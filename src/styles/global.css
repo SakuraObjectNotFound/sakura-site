@@ -520,6 +520,22 @@ h3 {
   margin-top: 1rem;
 }
 
+.post-zh {
+  max-width: 66ch;
+  margin: 1.2rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.post-zh strong {
+  color: var(--text);
+}
+
 .post-body-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 220px;

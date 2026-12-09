@@ -13,7 +13,7 @@ interface Props {
 }
 
 const { post, headings } = Astro.props;
-const { title, description, pubDate, updatedDate, tags } = post.data;
+const { title, description, summaryZh, pubDate, updatedDate, tags } = post.data;
 const minutes = readingTime(post.body);
 const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
 const url = new URL(Astro.url.pathname, site).toString();
@@ -49,6 +49,9 @@ const jsonLd = {
       <div class="tag-row">
         {tags.map((tag) => <span class="tag">{tag}</span>)}
       </div>
+      {summaryZh && (
+        <p class="post-zh" lang="zh-CN"><strong>中文摘要</strong> {summaryZh}</p>
+      )}
     </header>
 
     <div class="post-body-grid">

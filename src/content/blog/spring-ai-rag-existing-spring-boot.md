@@ -1,6 +1,7 @@
 ---
 title: "Add RAG to an Existing Spring Boot App with Spring AI and pgvector"
 description: "A practical, end-to-end walkthrough: schema, ingestion, retrieval, prompt assembly, and the failure modes you will hit in production."
+summaryZh: "在现有 Spring Boot 服务里用 Spring AI + pgvector 加 RAG：分块、入库、按租户检索、提示词组装，以及上线后最容易踩的坑。"
 pubDate: 2026-12-01
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true

@@ -1,6 +1,7 @@
 ---
 title: "WeChat Mini Program + Spring Boot AI Backend: Architecture Notes"
 description: "What changes when the client is a WeChat mini program: auth, streaming, rate limits, moderation, and the compliance details teams miss."
+summaryZh: "微信小程序接 LLM 的后端架构：code2session、WebSocket 流式、按 openid 限流、内容审核与域名/备案约束。"
 pubDate: 2026-10-28
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
