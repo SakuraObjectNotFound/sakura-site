@@ -28,7 +28,7 @@ src/components/      Header、Footer、卡片、TOC、广告位
 src/layouts/         基础布局、英文/中文文章布局
 src/pages/           英文路由：/、/blog/、/projects/、/about/、/privacy/
 src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/projects/、/zh/about/
-public/              favicon、OG 图、robots.txt、ads.txt
+public/              favicon、OG 图、robots.txt、ads.txt、/tool/ 工具箱镜像
 docs/                GitHub 增长计划
 ```
 
@@ -55,3 +55,4 @@ docs/                GitHub 增长计划
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
 - [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
+- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码、时间、文本、密码和图片工具。

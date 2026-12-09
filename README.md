@@ -29,7 +29,7 @@ src/components/       header, footer, cards, TOC, ad slot
 src/layouts/          base, post, Chinese post layouts
 src/pages/            English routes: /, /blog/, /projects/, /about/, /privacy/
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/projects/, /zh/about/
-public/               favicon, OG image, robots.txt, ads.txt
+public/               favicon, OG image, robots.txt, ads.txt, mirrored toolbox at /tool/
 docs/                 GitHub growth plan + review report
 scripts/              review metrics
 .claude/skills/       humanizer, content-seo, technical-tutorial-review
@@ -73,3 +73,4 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
 - [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.
+- [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.

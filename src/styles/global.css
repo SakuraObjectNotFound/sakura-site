@@ -857,6 +857,8 @@ h3 {
 
   .header-inner {
     gap: 0.7rem;
+    flex-wrap: wrap;
+    padding-top: 0.45rem;
   }
 
   .brand-text {
@@ -864,7 +866,12 @@ h3 {
   }
 
   .site-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
     gap: 0.65rem;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
   }
 
   .nav-link {
@@ -872,8 +879,9 @@ h3 {
   }
 
   .header-actions {
+    order: 2;
     gap: 0.45rem;
-    margin-left: 0.25rem;
+    margin-left: auto;
   }
 
   .icon-link[aria-label="GitHub"] {
