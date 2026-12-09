@@ -79,7 +79,7 @@ npm run build
 ## 发布前清单
 
 - [x] 作者：`SakuraObjectNotFound`
-- [x] 邮箱：`objectnotfound6@gmail.com`
+- [x] 联系邮箱已设置（不在公开报告中重复）
 - [x] 域名：`https://zhongjiarong.eu.cc`
 - [x] 中英代码块一致（可运行部分）
 - [x] 每篇 3 个内链

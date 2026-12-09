@@ -14,8 +14,8 @@ and the issues/PRs you leave on other projects.
 
 ### Weeks 1–2: foundations
 
-- Create the profile README (`<username>/<username>` repository). Start from
-  `D:\工具\gcp-service\github\profile\README.md`.
+- Create the profile README (`<username>/<username>` repository). Start from the published
+  profile at [SakuraObjectNotFound](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound).
 - Create the first real repo: `spring-boot-rag-pgvector`. Add a description, topics,
   MIT license, CI, and a quick start that works.
 - Publish the matching article and link both ways.
