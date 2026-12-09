@@ -23,18 +23,20 @@ npm run build
 ## Structure
 
 ```text
-src/content/blog/   articles (Markdown)
-src/components/     header, footer, cards, TOC, ad slot
-src/layouts/        base + post layout
-src/pages/          routes: /, /blog/, /projects/, /about/, /privacy/, /rss.xml
-public/             favicon, OG image, robots.txt, ads.txt
-docs/               GitHub growth plan
+src/content/blog/     English articles (Markdown)
+src/content/blog-zh/  Full Chinese versions (same slugs)
+src/components/       header, footer, cards, TOC, ad slot
+src/layouts/          base, post, Chinese post layouts
+src/pages/            English routes: /, /blog/, /projects/, /about/, /privacy/
+src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/projects/, /zh/about/
+public/               favicon, OG image, robots.txt, ads.txt
+docs/                 GitHub growth plan
 ```
 
 ## Content
 
-- English tutorials, one concrete problem per post.
-- Short Chinese summary in each post (`summaryZh` frontmatter).
+- English tutorials at `/blog/`; full Chinese versions at `/zh/blog/`.
+- English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
 

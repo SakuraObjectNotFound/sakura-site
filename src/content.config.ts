@@ -1,18 +1,25 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
-const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string().max(120),
-    description: z.string().max(300),
-    summaryZh: z.string().max(300).optional(),
-    pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
-  }),
+const postSchema = z.object({
+  title: z.string().max(120),
+  description: z.string().max(300),
+  summaryZh: z.string().max(300).optional(),
+  pubDate: z.coerce.date(),
+  updatedDate: z.coerce.date().optional(),
+  tags: z.array(z.string()).default([]),
+  featured: z.boolean().default(false),
+  draft: z.boolean().default(false),
 });
 
-export const collections = { blog };
+const blog = defineCollection({
+  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  schema: postSchema,
+});
+
+const blogZh = defineCollection({
+  loader: glob({ base: './src/content/blog-zh', pattern: '**/*.{md,mdx}' }),
+  schema: postSchema,
+});
+
+export const collections = { blog, blogZh };

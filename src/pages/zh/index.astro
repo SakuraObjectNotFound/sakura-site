@@ -1,0 +1,91 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCardZh from '../../components/PostCardZh.astro';
+import { projects } from '../../data/projects';
+import { AUTHOR, GITHUB_URL, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../../consts';
+import { postSlug } from '../../utils';
+
+const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latest = posts.slice(0, 6);
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const statusZh: Record<string, string> = {
+  'In progress': '进行中',
+  Planned: '计划中',
+  Released: '已发布',
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE_TITLE,
+  url: Astro.site,
+  description: SITE_DESCRIPTION_ZH,
+  inLanguage: 'zh-CN',
+  author: { '@type': 'Person', name: AUTHOR },
+};
+---
+
+<BaseLayout description={SITE_DESCRIPTION_ZH} lang="zh" rss="/zh/rss.xml">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <section class="hero shell">
+    <p class="eyebrow">Java · Spring Boot · LLM</p>
+    <h1>给 Java 团队的 AI 集成实战笔记。</h1>
+    <p class="hero-lead">
+      在现有 Spring Boot 系统里加 RAG、工具调用、流式输出，以及那些上线后才会遇到的细节。
+    </p>
+    <div class="hero-actions">
+      <a class="button primary" href="/zh/blog/">阅读文章</a>
+      <a class="button" href={GITHUB_URL}>GitHub</a>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="shell section">
+      <div class="section-head">
+        <h2>精选</h2>
+        <a href="/zh/blog/">全部文章 →</a>
+      </div>
+      <a class="featured-card" href={`/zh/blog/${postSlug(featured)}/`}>
+        <p class="eyebrow">最新</p>
+        <h3>{featured.data.title}</h3>
+        <p>{featured.data.description}</p>
+        <span class="text-link">阅读全文 →</span>
+      </a>
+    </section>
+  )}
+
+  <section class="shell section">
+    <div class="section-head">
+      <h2>最新文章</h2>
+      <a href="/zh/blog/">全部文章 →</a>
+    </div>
+    <div class="post-grid">
+      {latest.map((post) => <PostCardZh post={post} />)}
+    </div>
+  </section>
+
+  <section class="shell section">
+    <div class="section-head">
+      <h2>开源项目</h2>
+      <a href="/zh/projects/">全部项目 →</a>
+    </div>
+    <div class="project-grid">
+      {projects.slice(0, 3).map((project) => (
+        <article class="project-card">
+          <div class="project-top">
+            <h3>{project.name}</h3>
+            <span class="status">{statusZh[project.status] ?? project.status}</span>
+          </div>
+          <p>{project.descriptionZh ?? project.description}</p>
+          <div class="tag-row">
+            {project.tags.map((tag) => <span class="tag">{tag}</span>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

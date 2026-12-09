@@ -194,6 +194,13 @@ button {
   color: var(--text);
 }
 
+.lang-switch {
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.72rem;
+}
+
 .theme-toggle {
   width: 34px;
   height: 34px;
@@ -534,6 +541,12 @@ h3 {
 
 .post-zh strong {
   color: var(--text);
+}
+
+.post-zh a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
 }
 
 .post-body-grid {

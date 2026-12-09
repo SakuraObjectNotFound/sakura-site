@@ -1,6 +1,8 @@
 export const SITE_TITLE = 'Java AI Notes';
 export const SITE_DESCRIPTION =
   'Practical AI integration for Java and Spring Boot: RAG, tool calling, streaming, and the production details that matter.';
+export const SITE_DESCRIPTION_ZH =
+  '面向 Java / Spring Boot 的 AI 集成实战：RAG、工具调用、流式输出，以及上线后才会遇到的细节。';
 
 // Replace these with your own details before publishing.
 export const AUTHOR = 'ZJR';
@@ -11,4 +13,10 @@ export const NAV = [
   { href: '/blog/', label: 'Writing' },
   { href: '/projects/', label: 'Projects' },
   { href: '/about/', label: 'About' },
+];
+
+export const NAV_ZH = [
+  { href: '/zh/blog/', label: '文章' },
+  { href: '/zh/projects/', label: '项目' },
+  { href: '/zh/about/', label: '关于' },
 ];

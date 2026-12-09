@@ -21,10 +21,11 @@
 
 ## 目录约定
 
-- `src/content/blog/`：文章，一篇一个 `.md`，文件名即 slug。
+- `src/content/blog/`：英文文章，一篇一个 `.md`，文件名即 slug。
+- `src/content/blog-zh/`：中文全文，slug 与英文一致。
 - `src/components/`：可复用 UI；不要把页面逻辑塞进组件。
-- `src/layouts/`：页面骨架；`BaseLayout` 负责 SEO/head，`PostLayout` 负责文章。
-- `src/pages/`：路由；不要在这里写大段业务逻辑。
+- `src/layouts/`：页面骨架；`BaseLayout` 负责 SEO/head，`PostLayout` 英文文章，`PostLayoutZh` 中文文章。
+- `src/pages/`：英文路由；`src/pages/zh/` 中文路由。
 - `src/data/`：结构化数据（项目列表等）。
 - `src/styles/global.css`：设计 token 和全局样式；新增样式优先用变量。
 - `public/`：静态资源；`ads.txt`、`robots.txt` 必须放在根路径。
@@ -35,7 +36,9 @@
 - 第一人称、具体、有取舍；至少包含一个真实项目中的细节（bug、测量、成本、失败方案）。
 - 不要写“AI 味”的泛泛介绍；不要批量生成后直接发布。
 - 代码块必须带语言标签；关键 API 注明版本（如 Spring Boot 3.5 / Spring AI 1.0）。
-- 每篇带 `summaryZh`（≤300 字）中文摘要；正文保持英文。
+- 英文正文 + 中文全文：英文在 `/blog/`，中文在 `/zh/blog/`，两篇互相链接。
+- 英文文章带 `summaryZh`（≤300 字）中文摘要；中文全文不需要摘要。
+- 代码块和注释用英文；中文正文用简洁、通俗的中文。
 - Frontmatter 必填：
 
 ```yaml
@@ -58,7 +61,8 @@ draft: false
 - 标题具体，描述 150–300 字符，像搜索结果摘要。
 - 每篇至少一个内部链接。
 - 图片有 alt；代码有语言标签。
-- 发布前跑 `npm run build`，检查 canonical、sitemap、RSS。
+- 发布前跑 `npm run build`，检查英文/中文两套页面、canonical、sitemap、RSS。
+- 语言切换由 `Header` 按路径自动处理：`/blog/x/` ↔ `/zh/blog/x/`。
 - 站点域名变更时同步修改 `astro.config.mjs` 和 `public/robots.txt`。
 
 ## 命令

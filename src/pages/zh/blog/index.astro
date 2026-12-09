@@ -1,0 +1,28 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCardZh from '../../../components/PostCardZh.astro';
+
+const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+---
+
+<BaseLayout
+  title="文章"
+  description="Java、Spring Boot 与 LLM 集成的教程和实战笔记。"
+  lang="zh"
+  rss="/zh/rss.xml"
+>
+  <section class="shell page-head">
+    <p class="eyebrow">文章</p>
+    <h1>教程与实战笔记。</h1>
+    <p>少讲概念，多讲怎么落地：代码、取舍，以及上线后才会暴露的问题。</p>
+  </section>
+
+  <section class="shell section">
+    <div class="post-grid">
+      {posts.map((post) => <PostCardZh post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EMAIL, SITE_TITLE } from '../../consts';
+---
+
+<BaseLayout
+  title="隐私"
+  description={`${SITE_TITLE} 的隐私说明。`}
+  lang="zh"
+  rss="/zh/rss.xml"
+>
+  <section class="shell page-head">
+    <p class="eyebrow">隐私</p>
+    <h1>隐私说明。</h1>
+    <p>生效日期：2026 年 12 月 10 日。</p>
+  </section>
+
+  <section class="shell">
+    <div class="page-prose">
+      <p>这是一个个人技术博客，没有账号、支付或用户资料。下面是阅读时会涉及的数据。</p>
+
+      <h2>服务器日志</h2>
+      <p>
+        托管方可能记录标准请求日志（IP、User-Agent、Referer、时间），用于安全和运维，
+        保留时间按托管方政策。
+      </p>
+
+      <h2>统计</h2>
+      <p>如果启用统计，只用于了解聚合流量（比如哪篇文章被读），不用于识别个人。</p>
+
+      <h2>广告</h2>
+      <p>
+        本站可能展示 Google AdSense 广告。第三方供应商（包括 Google）会使用 Cookie，根据你此前对本站或其他网站的访问展示广告。
+        你可以在 <a href="https://www.google.com/settings/ads" rel="nofollow noopener" target="_blank">Google 广告设置</a>
+        中关闭个性化广告。
+      </p>
+
+      <h2>联系</h2>
+      <p>隐私相关问题：<a href={`mailto:${EMAIL}`}>{EMAIL}</a>。</p>
+    </div>
+  </section>
+</BaseLayout>

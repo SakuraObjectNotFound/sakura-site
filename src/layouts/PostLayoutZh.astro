@@ -1,0 +1,93 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import TOC from '../components/TOC.astro';
+import { AUTHOR } from '../consts';
+import { formatDateZh, postSlug, readingTimeZh } from '../utils';
+
+interface Props {
+  post: CollectionEntry<'blogZh'>;
+  headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTimeZh(post.body);
+const slug = postSlug(post);
+const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const url = new URL(Astro.url.pathname, site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { '@type': 'Person', name: AUTHOR },
+  mainEntityOfPage: url,
+  inLanguage: 'zh-CN',
+  keywords: tags.join(', '),
+};
+---
+
+<BaseLayout title={title} description={description} type="article" lang="zh" rss="/zh/rss.xml">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="post shell">
+    <header class="post-header">
+      <p class="eyebrow">文章</p>
+      <h1>{title}</h1>
+      <p class="post-lead">{description}</p>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDateZh(pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} 分钟阅读</span>
+        <span aria-hidden="true">·</span>
+        <span>{AUTHOR}</span>
+      </div>
+      <div class="tag-row">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+      <p class="post-zh">
+        <strong>English</strong>{' '}
+        <a href={`/blog/${slug}/`}>Read the English version →</a>
+      </p>
+    </header>
+
+    <div class="post-body-grid">
+      <div class="prose">
+        <slot />
+        <AdSlot lang="zh" />
+        <p class="post-footer-note">
+          读到这儿不容易。觉得有用的话，欢迎分享，或者 <a href="/zh/about/">来聊聊</a>。
+        </p>
+      </div>
+      <aside class="post-aside">
+        <TOC headings={headings} lang="zh" />
+      </aside>
+    </div>
+  </article>
+
+  <script>
+    document.querySelectorAll('pre').forEach((pre) => {
+      const button = document.createElement('button');
+      button.className = 'copy-code';
+      button.type = 'button';
+      button.textContent = '复制';
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = '已复制';
+          window.setTimeout(() => (button.textContent = '复制'), 1200);
+        } catch {
+          button.textContent = '失败';
+        }
+      });
+      pre.appendChild(button);
+    });
+  </script>
+</BaseLayout>

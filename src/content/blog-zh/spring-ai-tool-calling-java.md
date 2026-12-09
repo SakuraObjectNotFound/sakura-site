@@ -1,0 +1,146 @@
+---
+title: "Java 里的 Tool Calling：让 LLM 调用你的 Spring 服务"
+description: "用 Spring AI 把 Spring Bean 暴露成 LLM 工具：参数校验、授权、审计，以及哪些写操作不该开放。"
+pubDate: 2026-11-18
+tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
+featured: false
+draft: false
+---
+
+RAG 给模型上下文，工具调用给模型**动作**。与其指望它记住订单状态，不如暴露一个 Java 方法，让模型自己决定什么时候查。
+
+Demo 很简单：加个注解，把 Bean 传给 `ChatClient`，模型就能调。生产版本主要考虑的是：**哪些方法不该暴露**，以及拿到参数后怎么校验。
+
+## 流程
+
+1. 用户问：“订单 A-1001 到哪了？”
+2. 模型返回工具调用：`getOrder({ "orderId": "A-1001" })`。
+3. Spring AI 调用你的 Java 方法，把结果发回模型。
+4. 模型把结果变成人话。
+
+模型不会直接跑你的代码，它只是“点了菜”；真正执行的是你的应用。安全边界就在这里。
+
+## 一个只读例子
+
+```java
+public record Order(String id, String status, LocalDate estimatedDelivery) {}
+
+@Service
+public class OrderTools {
+
+  private final OrderRepository orders;
+
+  public OrderTools(OrderRepository orders) {
+    this.orders = orders;
+  }
+
+  @Tool(description = "Look up an order by its ID. Returns status and estimated delivery date.")
+  public Order getOrder(
+      @ToolParam(description = "Order ID, for example A-1001") String orderId) {
+    return orders.findById(orderId)
+        .orElseThrow(() -> new IllegalArgumentException("Unknown order: " + orderId));
+  }
+}
+```
+
+工具描述也是提示词的一部分。写给模型看：做什么、返回什么、什么时候用。描述含糊，调用就会乱来。
+
+## 接进 ChatClient
+
+```java
+@Service
+public class SupportService {
+
+  private final ChatClient chatClient;
+  private final OrderTools orderTools;
+
+  public SupportService(ChatClient.Builder builder, OrderTools orderTools) {
+    this.chatClient = builder.build();
+    this.orderTools = orderTools;
+  }
+
+  public String answer(String question) {
+    return chatClient.prompt()
+        .system("""
+            You are a support assistant. Use the provided tools for order facts.
+            Never invent an order status. If a tool fails, say so and ask for the order ID.
+            """)
+        .tools(orderTools)
+        .user(question)
+        .call()
+        .content();
+  }
+}
+```
+
+Spring AI 负责工具调用循环：把 schema 发给模型、执行被点名的办法、把结果送回去、再让模型生成最终回答。
+
+## 该有的护栏
+
+### 先只读
+
+从不能改状态的方法开始：`getOrder`、`getShipmentEta`、`searchKnowledgeBase`。写操作要另一套设计：用户确认、幂等键、审计日志；破坏性操作必须有明确的人工确认。
+
+### 参数校验
+
+模型会传 `null`、空串、别的租户的订单号。落库前先校验：
+
+```java
+if (orderId == null || !orderId.matches("[A-Z]-\\d{4}")) {
+  throw new IllegalArgumentException("Invalid order ID");
+}
+```
+
+别指望模型帮你校验，它不是安全控制。
+
+### 授权在工具里，不在提示词里
+
+工具跑在你的应用权限下。调用者只能看自己的订单，工具就必须检查身份和租户。让模型传 `tenantId` 不叫授权，叫“建议”。
+
+一个实用做法是把调用者上下文绑在工具外面：
+
+```java
+public String answer(String question, UserContext user) {
+  return chatClient.prompt()
+      .tools(new ScopedOrderTools(orders, user))
+      .user(question)
+      .call()
+      .content();
+}
+```
+
+`ScopedOrderTools` 只暴露当前用户的数据，模型怎么问都越不出去。
+
+### 结果别太大
+
+工具结果会消耗 token。返回小 DTO，不要整棵实体图。10KB JSON 让模型付钱，还会让答案变差。
+
+### 记录调用
+
+记工具名、脱敏后的参数、耗时、结果状态。默认别记密钥和完整 prompt。出问题时，工具调用就是“它为什么这么干”的审计线索。
+
+## 测试
+
+先直接测工具，它就是普通 Java：
+
+```java
+@Test
+void rejectsUnknownOrder() {
+  assertThrows(IllegalArgumentException.class, () -> tools.getOrder("A-9999"));
+}
+```
+
+再测模型集成：用一小批 prompt，断言“调对了工具、参数对、没调不该调的工具”，不要断言最终答案的措辞。
+
+## 边界
+
+- **工具太多会乱**。少而命名清晰；二十个工具就该拆助手或加路由。
+- **工具调用有延迟**。每轮往返都花时间和 token。查个简单事实，直接查库更快。
+- **schema 也是提示词**。参数名起得烂，模型就传错。
+- **模型和数据库没有共同事务**。工具写了数据、模型随后失败，需要补偿或幂等。
+
+## 我用的规则
+
+只要一个工具能改钱、改权限或造成不可逆状态，它就不进模型的工具列表，除非有确认步骤。其余的只读自动化，可以放心交给它。
+
+RAG 和工具调用是互补的：先检索制度文档，再查订单事实，最后让模型解释。下一篇对比 Spring AI 和 LangChain4j。

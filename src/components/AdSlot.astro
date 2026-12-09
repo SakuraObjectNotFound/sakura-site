@@ -1,12 +1,18 @@
 ---
+interface Props {
+  lang?: 'en' | 'zh';
+}
+
+const { lang = 'en' } = Astro.props;
 const client = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 const slot = import.meta.env.PUBLIC_ADSENSE_SLOT;
 const enabled = Boolean(client && slot);
+const label = lang === 'zh' ? '广告' : 'Advertisement';
 ---
 
 {enabled && (
-  <aside class="ad-slot" aria-label="Advertisement">
-    <span class="ad-label">Advertisement</span>
+  <aside class="ad-slot" aria-label={label}>
+    <span class="ad-label">{label}</span>
     <ins
       class="adsbygoogle"
       style="display:block"

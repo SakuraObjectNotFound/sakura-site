@@ -22,18 +22,20 @@ npm run build
 ## 目录
 
 ```text
-src/content/blog/   文章（Markdown）
-src/components/     Header、Footer、卡片、TOC、广告位
-src/layouts/        基础布局 + 文章布局
-src/pages/          路由：/、/blog/、/projects/、/about/、/privacy/、/rss.xml
-public/             favicon、OG 图、robots.txt、ads.txt
-docs/               GitHub 增长计划
+src/content/blog/    英文文章（Markdown）
+src/content/blog-zh/ 中文全文（与英文同 slug）
+src/components/      Header、Footer、卡片、TOC、广告位
+src/layouts/         基础布局、英文/中文文章布局
+src/pages/           英文路由：/、/blog/、/projects/、/about/、/privacy/
+src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/projects/、/zh/about/
+public/              favicon、OG 图、robots.txt、ads.txt
+docs/                GitHub 增长计划
 ```
 
 ## 内容规范
 
-- 英文教程；每篇只解决一个具体问题。
-- 每篇带一段中文摘要（`summaryZh` frontmatter）。
+- 英文教程在 `/blog/`，中文全文在 `/zh/blog/`。
+- 英文文章带中文摘要（`summaryZh`），并链接到中文全文。
 - 代码块标语言；注明 Spring AI 版本。
 - 草稿用 `draft: true`，不会进入构建和 RSS。
 

@@ -1,15 +1,20 @@
 ---
 import { AUTHOR, GITHUB_URL } from '../consts';
+
+const path = Astro.url.pathname;
+const isZh = path === '/zh' || path.startsWith('/zh/');
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <p>© {year} {AUTHOR}. Built with Astro. Hosted on Cloudflare Pages.</p>
+    <p>
+      © {year} {AUTHOR}. {isZh ? '用 Astro 构建，托管在 Cloudflare Pages。' : 'Built with Astro. Hosted on Cloudflare Pages.'}
+    </p>
     <p class="footer-links">
-      <a href="/privacy/">Privacy</a>
+      <a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私' : 'Privacy'}</a>
       <span aria-hidden="true">·</span>
-      <a href="/rss.xml">RSS</a>
+      <a href={isZh ? '/zh/rss.xml' : '/rss.xml'}>RSS</a>
       <span aria-hidden="true">·</span>
       <a href={GITHUB_URL}>GitHub</a>
     </p>
