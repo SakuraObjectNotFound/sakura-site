@@ -1,5 +1,5 @@
 export function postSlug(post: { id: string }) {
-  return post.id.replace(/\.mdx?$/, '');
+  return post.id.replace(/^(en|zh)\//, '').replace(/\.mdx?$/, '');
 }
 
 export function formatDate(date: Date) {

@@ -13,12 +13,20 @@ const postSchema = z.object({
 });
 
 const blog = defineCollection({
-  loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/blog',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => `en/${entry.replace(/\\/g, '/').replace(/\.mdx?$/, '')}`,
+  }),
   schema: postSchema,
 });
 
 const blogZh = defineCollection({
-  loader: glob({ base: './src/content/blog-zh', pattern: '**/*.{md,mdx}' }),
+  loader: glob({
+    base: './src/content/blog-zh',
+    pattern: '**/*.{md,mdx}',
+    generateId: ({ entry }) => `zh/${entry.replace(/\\/g, '/').replace(/\.mdx?$/, '')}`,
+  }),
   schema: postSchema,
 });
 

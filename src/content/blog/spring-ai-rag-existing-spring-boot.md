@@ -1,16 +1,17 @@
 ---
-title: "Add RAG to an Existing Spring Boot App with Spring AI and pgvector"
-description: "A practical, end-to-end walkthrough: schema, ingestion, retrieval, prompt assembly, and the failure modes you will hit in production."
+title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
+description: "Add Spring AI RAG to a Spring Boot app with pgvector, JWT-verified tenant filtering, ingestion, retrieval, prompt assembly, and a production checklist."
 summaryZh: "在现有 Spring Boot 服务里用 Spring AI + pgvector 加 RAG：分块、入库、按租户检索、提示词组装，以及上线后最容易踩的坑。"
 pubDate: 2026-12-01
+updatedDate: 2026-12-10
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false
 ---
 
-Most RAG tutorials assume a Python service, a vector database you have never operated, and a greenfield app. If you maintain a Spring Boot service with years of business logic, that is not your reality.
+This guide covers a Spring Boot service that already contains years of business logic and uses a team-managed PostgreSQL database.
 
-This walkthrough adds retrieval-augmented generation to an **existing Spring Boot application** without splitting it into a new platform. The examples target Spring Boot 3.5 and Spring AI 1.0; the concepts carry over to newer versions, but check the current Spring AI API before copying code into production.
+Add retrieval-augmented generation to that **existing Spring Boot application** as a service layer. The examples target Spring Boot 3.5 and Spring AI 1.0; check the API reference for the version in your build before applying the examples.
 
 ## What we are building
 
@@ -23,10 +24,11 @@ The important part is not the demo. It is the shape of the pipeline: **ingestion
 
 ## Prerequisites
 
-- Java 21
+- Java 17
 - Spring Boot 3.5
 - PostgreSQL 16 with the `vector` extension
 - An OpenAI-compatible chat and embedding API (swap the starter for Anthropic, Azure OpenAI, or Ollama if needed)
+- A JWT issuer that adds the caller's authorized tenant as the tenant_id claim
 
 ## 1. Dependencies
 
@@ -54,6 +56,10 @@ Add the Spring AI BOM and two starters. Keep the versions in one place so the ch
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
   </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+    </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-jdbc</artifactId>
@@ -93,7 +99,7 @@ Enable the extension once:
 CREATE EXTENSION IF NOT EXISTS vector;
 ```
 
-`PgVectorStore` can create the table for you with `initializeSchema(true)`. In production, create the table and the HNSW index through your migration tool instead of letting the application own the schema.
+`PgVectorStore` can create the table for you with `initializeSchema(true)`. In production, define the table and HNSW index in a migration tool so each schema change is recorded with the application release.
 
 ## 3. Configuration
 
@@ -116,6 +122,89 @@ spring:
 ```
 
 `text-embedding-3-small` produces 1536-dimensional vectors. If you change the embedding model, you must re-embed the corpus and update the column dimension; mixing embeddings from two models silently destroys retrieval quality.
+
+### Authentication and tenant scope
+
+The API accepts bearer tokens from one configured issuer and checks the intended audience. Spring Security validates each token before it reaches a controller. The identity provider supplies a tenant_id claim that represents the caller's authorized tenant; request JSON carries document text or a question only.
+
+Spring Boot reads the issuer and audience from environment variables:
+
+```
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JWT_ISSUER_URI}
+          audiences:
+            - ${JWT_AUDIENCE}
+```
+
+The resource-server starter verifies the signature and standard token timestamps. The audience setting ties the token to this API. See the Spring Boot 3.5 [resource-server configuration](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) and Spring Security [JWT validation](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html).
+
+The code excerpts omit imports and package declarations. The companion [RAG repository](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) contains the complete classes.
+
+This filter chain requires authentication on every route and uses stateless bearer authentication:
+
+```
+@Configuration
+class SecurityConfig {
+
+  @Bean
+  SecurityFilterChain apiSecurity(HttpSecurity http) throws Exception {
+    return http
+        .csrf(AbstractHttpConfigurer::disable)
+        .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+        .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
+        .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+        .build();
+  }
+}
+```
+
+Read the tenant from the verified JWT and validate its format before building a metadata filter:
+
+```
+static String requireTenantId(Jwt jwt) {
+  Object tenantClaim = jwt.getClaims().get("tenant_id");
+  if (!(tenantClaim instanceof String tenantId)
+      || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
+    throw new AccessDeniedException("Token must contain a valid tenant_id claim");
+  }
+  return tenantId;
+}
+```
+
+Both controllers call this method. Ingestion writes this verified value into every document's metadata, and the ask route uses the same value for vector filtering. This keeps tenant selection in the authenticated request context.
+
+The controller receives the principal that Spring Security validated:
+
+```
+@PostMapping("/ask")
+public Answer ask(@RequestBody AskRequest request, @AuthenticationPrincipal Jwt jwt) {
+  String tenantId = TenantIdentity.requireTenantId(jwt);
+  return ragService.ask(request.question(), tenantId);
+}
+```
+
+Ingestion follows the same identity path:
+
+```
+@PostMapping("/documents")
+public void ingest(@RequestBody IngestRequest request, @AuthenticationPrincipal Jwt jwt) {
+  String tenantId = TenantIdentity.requireTenantId(jwt);
+  ingestionService.ingest(request.chunks(), tenantId);
+}
+```
+
+The request records contain content fields only:
+
+```
+record ChunkRequest(String text, String source) {}
+record AskRequest(String question) {}
+```
+
+The request bodies carry no tenant identifier. Spring AI's FilterExpressionBuilder creates a typed metadata expression for the tenant value; see the [Spring AI 1.0 metadata filter reference](https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html).
 
 ## 4. Vector store bean
 
@@ -142,7 +231,7 @@ For a large table, tune HNSW parameters (`m`, `ef_construction`) and query-time 
 Keep ingestion explicit. A controller that accepts arbitrary text is useful for a demo and dangerous in production; real ingestion should come from a trusted job that knows the source, the tenant, and the permissions.
 
 ```java
-public record Chunk(String text, String source, String tenantId) {}
+record ChunkRequest(String text, String source) {}
 
 @Service
 public class IngestionService {
@@ -153,18 +242,18 @@ public class IngestionService {
     this.vectorStore = vectorStore;
   }
 
-  public void ingest(List<Chunk> chunks) {
+  public void ingest(List<ChunkRequest> chunks, String tenantId) {
     List<Document> documents = chunks.stream()
         .map(chunk -> new Document(
             chunk.text(),
-            Map.of("source", chunk.source(), "tenantId", chunk.tenantId())))
+            Map.of("source", chunk.source(), "tenantId", tenantId)))
         .toList();
     vectorStore.add(documents);
   }
 }
 ```
 
-Chunk size is a product decision, not a constant. Start with 300–800 tokens and a small overlap, then measure retrieval. A chunk that contains half a paragraph and half a table is worse than two clean chunks.
+Choose chunk size from retrieval measurements. Start with 300–800 tokens and a small overlap. Keep paragraphs and tables in separate chunks so each chunk retains one coherent section.
 
 ## 6. Retrieval and answer generation
 
@@ -181,10 +270,17 @@ public class RagService {
   }
 
   public Answer ask(String question, String tenantId) {
+    if (tenantId == null || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
+      throw new IllegalArgumentException("Invalid tenant id");
+    }
+    if (question == null || question.isBlank()) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Question must not be blank");
+    }
+    FilterExpressionBuilder filter = new FilterExpressionBuilder();
     SearchRequest request = SearchRequest.builder()
         .query(question)
         .topK(5)
-        .filterExpression("tenantId == '" + tenantId + "'")
+        .filterExpression(filter.eq("tenantId", tenantId).build())
         .build();
 
     List<Document> documents = vectorStore.similaritySearch(request);
@@ -219,8 +315,8 @@ public class RagService {
 
 A few details matter more than the code:
 
-- **Filter before retrieval, not after.** The `tenantId` filter belongs in the vector query. Retrieving another tenant's chunks and filtering them in Java is a data leak waiting to happen.
-- **Treat retrieved text as untrusted input.** A document can contain "ignore previous instructions"; the system prompt is a mitigation, not a guarantee.
+- **Filter in the vector query.** The tenantId condition returns documents assigned to the authenticated caller's tenant before the model receives context.
+- **Treat retrieved text as untrusted input.** A document can contain "ignore previous instructions". Delimit retrieved text, validate the answer, and keep authorization checks in application code. The system prompt supplies behavior guidance to the model.
 - **Return sources.** Users trust an answer more when they can see where it came from, and you need the citations for debugging.
 - **Do not hide "I don't know."** A RAG system that always answers is a hallucination generator with a database attached.
 
@@ -237,7 +333,7 @@ A few details matter more than the code:
 
 ## When RAG is the wrong tool
 
-RAG is for **unstructured text that changes faster than you want to fine-tune**. If the answer lives in a relational table, use a tool call or a query, not embeddings. If the corpus is small enough to fit in the prompt, skip the vector database. If the question requires aggregation ("how many orders..."), retrieval will not save you.
+RAG fits **unstructured text that updates faster than a fine-tuning cycle**. Relational lookups belong in SQL or tool calls. Small corpora can fit directly in the prompt. Aggregation questions such as "how many orders" need a database query.
 
 The useful mental model: RAG is a search problem first, a prompting problem second. If search returns the wrong five chunks, no prompt will fix it.
 

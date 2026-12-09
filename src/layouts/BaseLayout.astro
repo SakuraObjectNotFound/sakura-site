@@ -25,6 +25,13 @@ const {
 const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const canonical = new URL(Astro.url.pathname, site);
+const englishPath = lang === 'zh'
+  ? Astro.url.pathname.replace(/^\/zh(?=\/|$)/, '') || '/'
+  : Astro.url.pathname;
+const chinesePath = englishPath === '/' ? '/zh/' : '/zh' + englishPath;
+const hasLanguagePair = !['/404', '/404/'].includes(englishPath);
+const englishAlternate = new URL(englishPath, site);
+const chineseAlternate = new URL(chinesePath, site);
 const ogImage = new URL(image, site);
 const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 ---
@@ -37,6 +44,13 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {hasLanguagePair && (
+      <>
+        <link rel="alternate" hreflang="en" href={englishAlternate} />
+        <link rel="alternate" hreflang="zh-CN" href={chineseAlternate} />
+        <link rel="alternate" hreflang="x-default" href={englishAlternate} />
+      </>
+    )}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rss} />
     <meta name="author" content={AUTHOR} />
