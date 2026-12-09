@@ -1,0 +1,54 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, EMAIL, GITHUB_URL } from '../consts';
+---
+
+<BaseLayout
+  title="About"
+  description="Who writes Java AI Notes, what the site covers, and how to get in touch."
+>
+  <section class="shell page-head">
+    <p class="eyebrow">About</p>
+    <h1>Hi, I'm {AUTHOR}.</h1>
+    <p>
+      I'm a senior backend engineer working with Java, Spring Boot, WeChat mini programs, and AI
+      integration. This site is where I write down what I learn while shipping those systems.
+    </p>
+  </section>
+
+  <section class="shell">
+    <div class="page-prose">
+      <h2>What this site is</h2>
+      <p>
+        Java AI Notes is a working notebook, not a news site. The focus is narrow: how to add LLM
+        features to existing Java and Spring Boot systems without rewriting them. That means RAG,
+        tool calling, streaming, evaluation, cost control, and the operational details that decide
+        whether a demo survives production.
+      </p>
+
+      <h2>What I write about</h2>
+      <ul>
+        <li>Spring AI and LangChain4j in real Spring Boot services.</li>
+        <li>RAG with PostgreSQL and pgvector, including chunking and retrieval quality.</li>
+        <li>Streaming responses, tool calling, and guardrails for Java backends.</li>
+        <li>WeChat mini program backends that use LLMs safely.</li>
+        <li>Small, self-hosted infrastructure for AI-assisted development.</li>
+      </ul>
+
+      <h2>Why I publish</h2>
+      <p>
+        Most AI tutorials assume Python. Java teams have different constraints: existing services,
+        Spring's programming model, enterprise security, and years of production code. Writing
+        about that gap helps me think clearly, and hopefully saves someone else a week.
+      </p>
+
+      <h2>Work with me</h2>
+      <p>
+        I take on a small number of focused engagements around AI integration for Java systems.
+        If you have an existing Spring Boot service and a concrete AI feature in mind, email me at
+        <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Code and experiments live on
+        <a href={GITHUB_URL}>GitHub</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

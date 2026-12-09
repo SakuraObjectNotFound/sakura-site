@@ -1,0 +1,87 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import TOC from '../components/TOC.astro';
+import { AUTHOR } from '../consts';
+import { formatDate, readingTime } from '../utils';
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+  headings: MarkdownHeading[];
+}
+
+const { post, headings } = Astro.props;
+const { title, description, pubDate, updatedDate, tags } = post.data;
+const minutes = readingTime(post.body);
+const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const url = new URL(Astro.url.pathname, site).toString();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  author: { '@type': 'Person', name: AUTHOR },
+  mainEntityOfPage: url,
+  keywords: tags.join(', '),
+};
+---
+
+<BaseLayout title={title} description={description} type="article">
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <article class="post shell">
+    <header class="post-header">
+      <p class="eyebrow">Writing</p>
+      <h1>{title}</h1>
+      <p class="post-lead">{description}</p>
+      <div class="post-meta">
+        <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        <span aria-hidden="true">·</span>
+        <span>{minutes} min read</span>
+        <span aria-hidden="true">·</span>
+        <span>{AUTHOR}</span>
+      </div>
+      <div class="tag-row">
+        {tags.map((tag) => <span class="tag">{tag}</span>)}
+      </div>
+    </header>
+
+    <div class="post-body-grid">
+      <div class="prose">
+        <slot />
+        <AdSlot />
+        <p class="post-footer-note">
+          Thanks for reading. If this was useful, share it or <a href="/about/">get in touch</a>.
+        </p>
+      </div>
+      <aside class="post-aside">
+        <TOC headings={headings} />
+      </aside>
+    </div>
+  </article>
+
+  <script>
+    document.querySelectorAll('pre').forEach((pre) => {
+      const button = document.createElement('button');
+      button.className = 'copy-code';
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.addEventListener('click', async () => {
+        const code = pre.querySelector('code')?.innerText ?? pre.innerText;
+        try {
+          await navigator.clipboard.writeText(code);
+          button.textContent = 'Copied';
+          window.setTimeout(() => (button.textContent = 'Copy'), 1200);
+        } catch {
+          button.textContent = 'Failed';
+        }
+      });
+      pre.appendChild(button);
+    });
+  </script>
+</BaseLayout>

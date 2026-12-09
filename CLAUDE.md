@@ -1,0 +1,99 @@
+# Java AI Notes — 项目约定
+
+## 定位
+
+英文技术站，主题是 **Java / Spring Boot 的 AI 集成**：RAG、tool calling、streaming、评估、成本与生产落地。
+读者是英语市场的 Java 后端工程师和团队；内容必须基于真实项目经验，不做 AI 批量内容站。
+
+目标优先级：
+
+1. 分享可复用的教程与经验，建立个人技术品牌。
+2. 开源配套 demo，给 GitHub 导流。
+3. AdSense 只用于覆盖域名/服务器成本，不作为主要收入。
+
+## 技术栈
+
+- Astro 5 + Markdown content collections
+- 纯 CSS（无 Tailwind、无客户端框架）
+- Cloudflare Pages 部署
+- 可选 Google AdSense（环境变量控制）
+- GCP 只用于 demo/API，不参与静态站托管
+
+## 目录约定
+
+- `src/content/blog/`：文章，一篇一个 `.md`，文件名即 slug。
+- `src/components/`：可复用 UI；不要把页面逻辑塞进组件。
+- `src/layouts/`：页面骨架；`BaseLayout` 负责 SEO/head，`PostLayout` 负责文章。
+- `src/pages/`：路由；不要在这里写大段业务逻辑。
+- `src/data/`：结构化数据（项目列表等）。
+- `src/styles/global.css`：设计 token 和全局样式；新增样式优先用变量。
+- `public/`：静态资源；`ads.txt`、`robots.txt` 必须放在根路径。
+
+## 内容规范
+
+- 语言：英文；代码、命令、变量名、文件名、Git commit 用英文。
+- 第一人称、具体、有取舍；至少包含一个真实项目中的细节（bug、测量、成本、失败方案）。
+- 不要写“AI 味”的泛泛介绍；不要批量生成后直接发布。
+- 代码块必须带语言标签；关键 API 注明版本（如 Spring Boot 3.5 / Spring AI 1.0）。
+- Frontmatter 必填：
+
+```yaml
+---
+title: "..."
+description: "..."
+pubDate: 2026-12-01
+tags: ["Spring AI", "RAG"]
+featured: false
+draft: false
+---
+```
+
+- 草稿用 `draft: true`，不会进入构建和 RSS。
+- 修改文章时更新 `updatedDate`。
+- 相关文章之间加内部链接。
+
+## SEO 检查
+
+- 标题具体，描述 150–300 字符，像搜索结果摘要。
+- 每篇至少一个内部链接。
+- 图片有 alt；代码有语言标签。
+- 发布前跑 `npm run build`，检查 canonical、sitemap、RSS。
+- 站点域名变更时同步修改 `astro.config.mjs` 和 `public/robots.txt`。
+
+## 命令
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+## 部署
+
+- GitHub 仓库连接 Cloudflare Pages。
+- Framework preset: Astro；build: `npm run build`；output: `dist`。
+- 自定义域名在 Cloudflare Pages 的 Custom domains 配置。
+- 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
+
+## AdSense
+
+- 默认关闭；只有设置 `PUBLIC_ADSENSE_CLIENT` 和 `PUBLIC_ADSENSE_SLOT` 才渲染广告。
+- 审核通过后再改 `public/ads.txt`。
+- 不要点击自己的广告；不要鼓励点击。
+- EEA/UK 流量需要 Google 认证的 CMP；启用广告前先配置。
+- 广告只是覆盖成本，不能为了广告牺牲内容质量。
+
+## GitHub 配套
+
+- 每篇教程尽量对应一个可运行 repo 或一个明确的 demo 目录。
+- repo README 要包含：一句话定位、快速开始、截图/GIF、对应文章链接、License。
+- 不刷 star、不买粉；用内容和真实 issue/PR 增长。
+- 站点 `src/data/projects.ts` 与 GitHub repo 保持同步。
+
+## 禁止
+
+- 不要引入数据库、登录、评论系统，除非有明确需求。
+- 不要把 LLM API key 放在前端或仓库。
+- 不要使用 Vercel Hobby 承载商业 AdSense 站。
+- 不要为了“更新频率”发布低价值内容。

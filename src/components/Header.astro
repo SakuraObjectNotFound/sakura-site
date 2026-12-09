@@ -1,0 +1,48 @@
+---
+import { GITHUB_URL, NAV, SITE_TITLE } from '../consts';
+
+const path = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href="/" aria-label={`${SITE_TITLE} home`}>
+      <span class="brand-mark" aria-hidden="true">J/A</span>
+      <span class="brand-text">{SITE_TITLE}</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      {NAV.map((item) => (
+        <a
+          href={item.href}
+          class:list={['nav-link', { active: path.startsWith(item.href) }]}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="header-actions">
+      <a class="icon-link" href="/rss.xml" aria-label="RSS feed">RSS</a>
+      <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span aria-hidden="true">◐</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  const toggle = document.getElementById('theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current =
+      root.dataset.theme ||
+      (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {}
+  });
+</script>
