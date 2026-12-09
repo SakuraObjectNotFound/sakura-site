@@ -196,3 +196,9 @@ For a chat UI, stream. For a batch job or an API that returns JSON, do not add S
 ## Next
 
 The next step is usually tool calling: letting the model query your Spring services instead of guessing. That is the next article.
+
+## Related
+
+- [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
+- [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
+- [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)

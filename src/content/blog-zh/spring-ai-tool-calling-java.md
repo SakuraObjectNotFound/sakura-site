@@ -34,7 +34,7 @@ public class OrderTools {
     this.orders = orders;
   }
 
-  @Tool(description = "Look up an order by its ID. Returns status and estimated delivery date.")
+  @Tool(description = "Look up an order by its ID. Returns the status and estimated delivery date.")
   public Order getOrder(
       @ToolParam(description = "Order ID, for example A-1001") String orderId) {
     return orders.findById(orderId)
@@ -144,3 +144,9 @@ void rejectsUnknownOrder() {
 只要一个工具能改钱、改权限或造成不可逆状态，它就不进模型的工具列表，除非有确认步骤。其余的只读自动化，可以放心交给它。
 
 RAG 和工具调用是互补的：先检索制度文档，再查订单事实，最后让模型解释。下一篇对比 Spring AI 和 LangChain4j。
+
+## 相关阅读
+
+- [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [用 SSE 流式返回 LLM 响应](/zh/blog/streaming-llm-responses-spring-boot-sse/)
+- [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)

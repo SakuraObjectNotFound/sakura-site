@@ -30,7 +30,9 @@ src/layouts/          base, post, Chinese post layouts
 src/pages/            English routes: /, /blog/, /projects/, /about/, /privacy/
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/projects/, /zh/about/
 public/               favicon, OG image, robots.txt, ads.txt
-docs/                 GitHub growth plan
+docs/                 GitHub growth plan + review report
+scripts/              review metrics
+.claude/skills/       humanizer, content-seo, technical-tutorial-review
 ```
 
 ## Content
@@ -39,6 +41,21 @@ docs/                 GitHub growth plan
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
+
+## Review
+
+Project skills live in `.claude/skills/`:
+
+- `technical-tutorial-review` — accuracy, structure, EN/ZH consistency, pre-publish gate.
+- `humanizer` — remove AI writing tells.
+- `content-seo` — search intent, keyphrase, E-E-A-T, internal links.
+
+Run the metrics script and rebuild before publishing:
+
+```bash
+python -I scripts/review_articles.py
+npm run build
+```
 
 ## Deploy
 

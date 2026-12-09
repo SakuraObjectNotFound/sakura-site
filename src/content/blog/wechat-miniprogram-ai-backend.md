@@ -121,3 +121,9 @@ This is also why "just put the backend on a cheap overseas VPS" is not a complet
 The LLM call is the easy part. The auth, quota, moderation, and filing work is what makes it shippable.
 
 If you are building this and want a second pair of eyes on the architecture, the contact link is in the footer.
+
+## Related
+
+- [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
+- [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
+- [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)

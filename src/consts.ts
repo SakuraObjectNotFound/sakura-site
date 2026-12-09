@@ -5,9 +5,9 @@ export const SITE_DESCRIPTION_ZH =
   '面向 Java / Spring Boot 的 AI 集成实战：RAG、工具调用、流式输出，以及上线后才会遇到的细节。';
 
 // Replace these with your own details before publishing.
-export const AUTHOR = 'ZJR';
+export const AUTHOR = 'SakuraObjectNotFound';
 export const GITHUB_URL = 'https://github.com/SakuraObjectNotFound';
-export const EMAIL = 'you@example.com';
+export const EMAIL = 'objectnotfound6@gmail.com';
 
 export const NAV = [
   { href: '/blog/', label: 'Writing' },

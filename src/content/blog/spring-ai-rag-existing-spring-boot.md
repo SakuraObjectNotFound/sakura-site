@@ -246,3 +246,9 @@ The useful mental model: RAG is a search problem first, a prompting problem seco
 Once the basic pipeline works, add an evaluation set of 50–100 real questions with known answers. Measure retrieval recall separately from answer quality. Most teams discover that their prompt is fine and their chunking is not.
 
 The next article in this series covers streaming the answer to the browser with SSE, including the proxy settings that silently buffer the stream.
+
+## Related
+
+- [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
+- [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
+- [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)

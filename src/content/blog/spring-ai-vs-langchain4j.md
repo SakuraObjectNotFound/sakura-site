@@ -73,3 +73,9 @@ Pick one. Keep the LLM calls behind a thin service boundary (your own interface)
 For a Spring Boot service that needs RAG, streaming, and a few read-only tools, **Spring AI**. It is the smallest step from the code the team already has. For a non-Spring Java service or a genuinely agent-heavy product, evaluate LangChain4j seriously.
 
 The framework is not the moat. The moat is your understanding of the domain, the retrieval quality, and the guardrails. Pick the stack that lets you spend more time on those.
+
+## Related
+
+- [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
+- [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
+- [Tool calling in Java](/blog/spring-ai-tool-calling-java/)

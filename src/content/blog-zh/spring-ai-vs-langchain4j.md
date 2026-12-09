@@ -72,3 +72,9 @@ draft: false
 Spring Boot 服务要 RAG、流式、几个只读工具：**Spring AI**。它是离现有代码最近的一步。非 Spring Java，或者产品真的以 Agent 为核心：认真评估 LangChain4j。
 
 框架不是护城河。护城河是你对业务的理解、检索质量、护栏。选那个能让你把时间花在这些事上的栈。
+
+## 相关阅读
+
+- [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [用 SSE 流式返回 LLM 响应](/zh/blog/streaming-llm-responses-spring-boot-sse/)
+- [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)

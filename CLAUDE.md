@@ -65,6 +65,17 @@ draft: false
 - 语言切换由 `Header` 按路径自动处理：`/blog/x/` ↔ `/zh/blog/x/`。
 - 站点域名变更时同步修改 `astro.config.mjs` 和 `public/robots.txt`。
 
+## 审稿
+
+项目 Skill 在 `.claude/skills/`：
+
+- `technical-tutorial-review`：技术准确性、结构、中英一致性、发布门禁。
+- `humanizer`：去 AI 味，保留事实。
+- `content-seo`：搜索意图、关键词、E-E-A-T、内链。
+
+顺序：**技术准确 → 结构 → 中英一致 → SEO → 文风**。
+发布前跑 `python -I scripts/review_articles.py` 和 `npm run build`。
+
 ## 命令
 
 ```bash

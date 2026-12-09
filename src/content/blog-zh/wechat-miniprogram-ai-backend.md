@@ -120,3 +120,9 @@ public ChatResponse chat(@RequestBody ChatRequest request, @AuthenticationPrinci
 LLM 调用是简单的部分。登录、配额、审核、备案，才决定它能不能上线。
 
 如果正在做类似系统，想要第二双眼睛看架构，页脚有联系方式。
+
+## 相关阅读
+
+- [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
+- [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)

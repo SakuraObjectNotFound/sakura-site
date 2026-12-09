@@ -189,3 +189,9 @@ return chatClient.prompt()
 聊天 UI，值得流式；批处理或返回 JSON 的 API，别为了时髦上 SSE。
 
 下一篇聊工具调用：让模型查你的 Spring 服务，而不是靠猜。
+
+## 相关阅读
+
+- [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
+- [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)

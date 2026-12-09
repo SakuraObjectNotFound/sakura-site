@@ -145,3 +145,9 @@ Then test the model integration with a small set of prompts and expected tool ca
 If a tool can change money, access, or irreversible state, it does not go into the model's tool list without a confirmation step. Everything else is fair game for read-only automation.
 
 RAG and tool calling are complementary: retrieve the policy document, call the order service for the facts, then let the model explain the result. The next article compares Spring AI and LangChain4j for teams choosing a Java stack.
+
+## Related
+
+- [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
+- [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
+- [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
