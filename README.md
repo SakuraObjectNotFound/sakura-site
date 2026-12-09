@@ -71,5 +71,5 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 
 ## Related
 
-- [spring-boot-rag-pgvector](../../repos/spring-boot-rag-pgvector) — companion RAG demo.
-- [gcp-service](../../README.md) — personal infra/reading workspace.
+- [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
+- [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.

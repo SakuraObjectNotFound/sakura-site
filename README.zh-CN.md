@@ -53,5 +53,5 @@ docs/                GitHub 增长计划
 
 ## 相关
 
-- `../../repos/spring-boot-rag-pgvector` — 配套 RAG demo。
-- `../../README.md` — 个人基础设施/阅读知识库。
+- [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
+- [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。

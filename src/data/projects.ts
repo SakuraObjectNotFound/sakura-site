@@ -14,8 +14,9 @@ export const projects: Project[] = [
       'A minimal Spring Boot + Spring AI + pgvector example that adds retrieval-augmented answers to an existing service.',
     descriptionZh:
       '最小可运行的 Spring Boot + Spring AI + pgvector 示例：给现有服务加上基于检索的回答。',
-    status: 'In progress',
+    status: 'Released',
     tags: ['Spring AI', 'pgvector', 'RAG'],
+    href: 'https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector',
   },
   {
     name: 'spring-ai-tool-calling',

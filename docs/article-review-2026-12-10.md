@@ -83,6 +83,6 @@ npm run build
 - [x] 域名：`https://zhongjiarong.eu.cc`
 - [x] 中英代码块一致（可运行部分）
 - [x] 每篇 3 个内链
-- [ ] push 到 GitHub
+- [x] push 到 GitHub（三个 public repo）
 - [ ] Cloudflare Pages 连接 + 自定义域
 - [ ] AdSense 审核通过后再开广告
