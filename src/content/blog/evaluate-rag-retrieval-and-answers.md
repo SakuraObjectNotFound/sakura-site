@@ -1,0 +1,108 @@
+---
+title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
+description: "Score retrieved document coverage with Recall@k, then check answer relevance against the same context using Spring AI's RelevancyEvaluator."
+summaryZh: "用 Recall@k 检查检索覆盖，再用 Spring AI RelevancyEvaluator 对照同一批上下文评估回答。"
+pubDate: 2026-12-10
+tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
+featured: false
+draft: false
+---
+
+A RAG endpoint can return a fluent answer while retrieval misses the source. An evaluation run becomes useful when it records both the documents retrieved and the answer built from them.
+
+This guide separates the two checks. It uses fixed document labels for retrieval metrics and Spring AI 1.0's `RelevancyEvaluator` for answer-to-context relevance. The companion demo uses Spring Boot 3.5 and Spring AI 1.0.0; the evaluator API is shown in Spring AI's [1.0 reference](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html).
+
+## Keep a small, labeled question set
+
+Store evaluation cases next to the corpus version they describe. Each case needs a question, the stable IDs of relevant chunks, the facts a correct answer should include, and an `answerable` flag. Include direct lookups, questions that need two chunks, paraphrases, and questions whose answer is absent.
+
+The relevant IDs give retrieval a deterministic target. Required facts give a reviewer a short checklist for answer correctness. The `answerable` flag measures whether the system declines questions outside the corpus.
+
+## Measure retrieval before generation
+
+For one query, Recall@k is the share of labeled relevant IDs present in the first *k* results. Mean reciprocal rank (MRR) records the position of the first relevant result. Aggregate each metric across the fixed question set, and keep per-query scores so a regression points to a specific case.
+
+```java
+static double recallAtK(List<String> retrievedIds, Set<String> relevantIds, int k) {
+  if (k < 1 || relevantIds.isEmpty()) {
+    throw new IllegalArgumentException("k and relevant IDs must be present");
+  }
+  long hits = retrievedIds.stream()
+      .limit(k)
+      .distinct()
+      .filter(relevantIds::contains)
+      .count();
+  return hits / (double) relevantIds.size();
+}
+
+static double reciprocalRank(List<String> retrievedIds, Set<String> relevantIds) {
+  for (int i = 0; i < retrievedIds.size(); i++) {
+    if (relevantIds.contains(retrievedIds.get(i))) {
+      return 1.0 / (i + 1);
+    }
+  }
+  return 0.0;
+}
+```
+
+Give chunks stable source IDs when ingesting the corpus. Labeling UUIDs regenerated on every import makes comparisons harder to read. If a question depends on two chunks, include both IDs in its relevant set; Recall@k then shows whether the retriever found the full evidence set.
+
+## Check the answer against the retrieved context
+
+Spring AI's `RelevancyEvaluator` asks an evaluator model whether the response fits the question and the context supplied to the answer model. The following test uses `RetrievalAugmentationAdvisor`, which places its retrieved context in the `ChatResponse` metadata.
+
+Assume a Spring `@SpringBootTest` with `spring-boot-starter-test`, a configured `ChatModel`, and an isolated `pgVectorStore` seeded with the policy sentence “Orders received before 2 p.m. leave the same day.” Imports are omitted.
+
+```java
+@Test
+void answerIsRelevantToRetrievedContext() {
+  String question = "Which shipping orders leave on the same day?";
+
+  RetrievalAugmentationAdvisor ragAdvisor = RetrievalAugmentationAdvisor.builder()
+      .documentRetriever(VectorStoreDocumentRetriever.builder()
+          .vectorStore(pgVectorStore)
+          .build())
+      .build();
+
+  ChatResponse response = ChatClient.builder(chatModel).build()
+      .prompt(question)
+      .advisors(ragAdvisor)
+      .call()
+      .chatResponse();
+
+  EvaluationRequest request = new EvaluationRequest(
+      question,
+      response.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT),
+      response.getResult().getOutput().getText());
+
+  EvaluationResponse result = new RelevancyEvaluator(ChatClient.builder(chatModel))
+      .evaluate(request);
+
+  assertThat(result.isPass()).isTrue();
+}
+```
+
+The test keeps the evaluator context identical to the context retrieved for the answer. A hand-built RAG flow can pass its retrieved `Content` list into `EvaluationRequest` at the same point it assembles the prompt. Spring AI documents this evaluator as a relevance signal; the labeled-ID metric above measures retrieval coverage separately.
+
+## Turn scores into a useful review
+
+Record these values for each run:
+
+| Layer | Signal | What a change points to |
+|---|---|---|
+| Retrieval | Recall@k, MRR, result count | Chunking, metadata filters, embedding model, or index settings |
+| Answer | RelevancyEvaluator result, required-fact checklist | Prompt context, answer instructions, or model behavior |
+| Runtime | p50/p95 duration, input/output tokens, evaluator calls | User latency and evaluation spend |
+
+Spring AI exposes observations for its chat and vector-store components, and its response metadata can include token usage. Keep query text and source content out of default logs; retain case IDs, scores, model identifiers, and durations for trend review.
+
+Run retrieval metrics as deterministic CI checks. Run evaluator-model checks in an opt-in integration job with a pinned model and a fixed dataset. The evaluator uses an additional model call, so count its tokens and latency in the evaluation budget. Review disagreements against the source passages before changing a threshold.
+
+The first useful result is a failure map: cases with missing source IDs point to retrieval; cases with all expected IDs and a weak answer point to generation or context assembly. This map gives each change a measurable target.
+
+## References
+
+- [Spring AI 1.0 Evaluation Testing](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html)
+- [Spring AI 1.0 Observability](https://docs.spring.io/spring-ai/reference/1.0/observability/index.html)
+- [RAG with Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/)
+- [pgvector HNSW tuning](/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)

@@ -1,0 +1,107 @@
+---
+title: "Spring AI RAG 评估：分别检查检索与回答"
+description: "用 Recall@k 统计相关文档覆盖率，再用 Spring AI RelevancyEvaluator 对照实际检索上下文检查回答相关性。"
+pubDate: 2026-12-10
+tags: ["Spring AI", "RAG", "评估", "测试", "Java"]
+featured: false
+draft: false
+---
+
+RAG 接口可能返回流畅的回答，同时漏掉关键来源。评估记录需要同时保存检索到的文档和基于这些文档生成的回答，才能定位问题所在。
+
+本文把检查拆成两层：用固定文档标签计算检索指标，再用 Spring AI 1.0 的 `RelevancyEvaluator` 检查回答与上下文的相关性。配套示例使用 Spring Boot 3.5 和 Spring AI 1.0.0；评估器 API 见 Spring AI 的 [1.0 参考文档](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html)。
+
+## 准备一组小型标注问题
+
+评估数据应和对应的语料版本一起保存。每条记录包含问题、相关 chunk 的稳定 ID、正确回答应覆盖的事实，以及 `answerable` 标记。问题可以覆盖直接查询、依赖两个 chunk 的问题、改写表达，以及语料中没有答案的问题。
+
+相关 ID 为检索层提供确定的目标。必需事实为人工复核提供简短清单。`answerable` 标记用于统计系统对语料范围外问题的处理情况。
+
+## 先测检索，再测生成
+
+单条问题的 Recall@k 表示前 *k* 个结果中相关 ID 的覆盖比例。平均倒数排名（MRR）记录首个相关结果的位置。在固定问题集上分别汇总指标，并保留单题得分，让回归结果能定位到具体问题。
+
+```java
+static double recallAtK(List<String> retrievedIds, Set<String> relevantIds, int k) {
+  if (k < 1 || relevantIds.isEmpty()) {
+    throw new IllegalArgumentException("k and relevant IDs must be present");
+  }
+  long hits = retrievedIds.stream()
+      .limit(k)
+      .distinct()
+      .filter(relevantIds::contains)
+      .count();
+  return hits / (double) relevantIds.size();
+}
+
+static double reciprocalRank(List<String> retrievedIds, Set<String> relevantIds) {
+  for (int i = 0; i < retrievedIds.size(); i++) {
+    if (relevantIds.contains(retrievedIds.get(i))) {
+      return 1.0 / (i + 1);
+    }
+  }
+  return 0.0;
+}
+```
+
+入库时为 chunk 分配稳定的来源 ID。每次导入都重新生成 UUID，会让前后结果难以对照。如果一道题需要两个 chunk 才能回答，就把两个 ID 都放进相关集合；Recall@k 会显示检索是否找齐证据。
+
+## 对照检索上下文检查回答
+
+Spring AI 的 `RelevancyEvaluator` 会调用评估模型，检查回答是否符合问题和回答模型收到的上下文。下面的测试使用 `RetrievalAugmentationAdvisor`，检索上下文会保存在 `ChatResponse` 元数据中。
+
+示例假设使用 Spring `@SpringBootTest`、`spring-boot-starter-test`、已配置的 `ChatModel`，以及只放入这条政策文本的独立 `pgVectorStore`：“Orders received before 2 p.m. leave the same day.” 代码省略 import。
+
+```java
+@Test
+void answerIsRelevantToRetrievedContext() {
+  String question = "Which shipping orders leave on the same day?";
+
+  RetrievalAugmentationAdvisor ragAdvisor = RetrievalAugmentationAdvisor.builder()
+      .documentRetriever(VectorStoreDocumentRetriever.builder()
+          .vectorStore(pgVectorStore)
+          .build())
+      .build();
+
+  ChatResponse response = ChatClient.builder(chatModel).build()
+      .prompt(question)
+      .advisors(ragAdvisor)
+      .call()
+      .chatResponse();
+
+  EvaluationRequest request = new EvaluationRequest(
+      question,
+      response.getMetadata().get(RetrievalAugmentationAdvisor.DOCUMENT_CONTEXT),
+      response.getResult().getOutput().getText());
+
+  EvaluationResponse result = new RelevancyEvaluator(ChatClient.builder(chatModel))
+      .evaluate(request);
+
+  assertThat(result.isPass()).isTrue();
+}
+```
+
+测试传给评估器的上下文，正是回答模型检索到的上下文。手动组装 RAG 提示词时，可以在组装提示词的同一位置把检索到的 `Content` 列表传入 `EvaluationRequest`。Spring AI 的评估器给出相关性信号；上面的 ID 指标单独衡量检索覆盖率。
+
+## 让得分支持代码审查
+
+每次运行记录以下数据：
+
+| 层 | 指标 | 变化指向 |
+|---|---|---|
+| 检索 | Recall@k、MRR、结果数量 | 分块、metadata 过滤、embedding 模型或索引设置 |
+| 回答 | RelevancyEvaluator 结果、必需事实清单 | 提示词上下文、回答指令或模型行为 |
+| 运行 | p50/p95 耗时、输入/输出 token、评估器调用数 | 用户延迟和评估开销 |
+
+Spring AI 为聊天和向量存储组件提供观测能力，响应元数据也能包含 token 用量。默认日志保留 case ID、得分、模型标识和耗时；查询文本与来源内容由评估数据集单独管理。
+
+把检索指标作为确定性的 CI 检查。评估模型检查放在可选集成任务中，固定模型和数据集。评估器会额外调用一次模型，因此把它的 token 和耗时计入评估预算。调整阈值前，先对照来源段落复核模型判断不一致的案例。
+
+首轮结果应能呈现故障分布：缺少预期来源 ID 的案例指向检索；预期 ID 齐全、回答得分偏低的案例指向生成或上下文组装。这份分布为下一次改动提供可测目标。
+
+## 参考资料
+
+- [Spring AI 1.0 评估测试](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html)
+- [Spring AI 1.0 观测能力](https://docs.spring.io/spring-ai/reference/1.0/observability/index.html)
+- [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [pgvector HNSW 调优](/zh/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)

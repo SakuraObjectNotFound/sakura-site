@@ -1,0 +1,108 @@
+---
+title: "pgvector HNSW 调优：召回率、延迟与存储成本"
+description: "建立精确检索基线，用固定问题集调优 HNSW，测量索引体积，并把 token 用量整理成月度成本模型。"
+pubDate: 2026-12-10
+tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "性能"]
+featured: false
+draft: false
+---
+
+HNSW 索引会改变检索路径和返回的邻居。有效的调优需要在相同问题、过滤条件和语料上，把 ANN 结果与精确检索结果对照。记录索引体积和模型 token 后，就能把检索设置与月度账单联系起来。
+
+本文示例使用 PostgreSQL 16 和余弦距离向量列。请按服务实际表名、向量维度和过滤条件调整。先确认安装的扩展版本，因为 pgvector 1.0 调整了 HNSW iterative scan 的默认行为。
+
+```sql
+SELECT extversion
+FROM pg_extension
+WHERE extname = 'vector';
+```
+
+配套 RAG 示例设置 1,536 维余弦向量与 HNSW。本文提供一套可重复的测量方法，用来核对这些选择是否适合当前负载。
+
+## 建立精确检索基线
+
+当查询计划使用表扫描时，pgvector 执行精确近邻检索。精确结果可以作为 Recall@k 的参考集。使用与应用一致的租户条件和 metadata 过滤，运行一组接近实际流量的问题。
+
+```sql
+BEGIN;
+SET LOCAL enable_indexscan = off;
+SET LOCAL enable_indexonlyscan = off;
+
+EXPLAIN (ANALYZE, BUFFERS)
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
+COMMIT;
+```
+
+请使用与列维度一致的有效向量。保存每条精确查询的前 k 个 ID，作为参考集。该扫描会给出当前语料规模下的召回基线和延迟。
+
+## 创建 HNSW 并逐项调参
+
+初始批量入库后再创建索引。`m` 控制图中的连接数量，`ef_construction` 控制构建索引时使用的候选列表。更高的设置可以提升召回率，同时增加构建时间、写入成本和索引体积。
+
+```sql
+CREATE INDEX CONCURRENTLY IF NOT EXISTS document_chunk_embedding_hnsw
+ON document_chunk USING hnsw (embedding vector_cosine_ops)
+WITH (m = 16, ef_construction = 64);
+```
+
+使用和精确基线相同的向量、过滤条件与结果数量测量 ANN 查询。`ef_search` 扩大查询候选列表。过滤条件移除候选项时，iterative scan 可以继续搜索；`strict_order` 保留距离排序。
+
+```sql
+BEGIN;
+SET LOCAL hnsw.ef_search = 80;
+SET LOCAL hnsw.iterative_scan = strict_order;
+
+EXPLAIN (ANALYZE, BUFFERS, SETTINGS)
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
+COMMIT;
+```
+
+将 Recall@10、p50/p95 延迟、返回行数和 shared buffer 命中数与精确基线比较。每次运行使用相同的问题集。先调整 `ef_search`；当召回和写入速度需要另一种取舍时，再改 `m` 或 `ef_construction` 并重建索引。
+
+过滤条件会在 ANN 扫描返回候选项时生效。选择性较强的租户过滤可能让结果数量低于 `LIMIT`。记录各查询的租户选择性和结果数量，并确认生产环境使用的扩展版本与 iterative scan 设置。
+
+## 测量磁盘和请求开销
+
+直接测量数据库对象。以下查询分别报告 heap、所有索引和表的总占用，其中总占用包含相关存储。
+
+```sql
+SELECT
+  pg_size_pretty(pg_relation_size('document_chunk')) AS table_size,
+  pg_size_pretty(pg_indexes_size('document_chunk')) AS index_size,
+  pg_size_pretty(pg_total_relation_size('document_chunk')) AS total_size;
+```
+
+托管数据库成本还要计入实例计算资源、存储、备份和网络传输，并使用服务商当前价格。记录入库时的 embedding token，以及查询时聊天模型的输入/输出 token。月度估算可以按以下项目整理：
+
+```text
+database compute
++ allocated storage in GB × current storage price
++ backup storage and network transfer
++ new document tokens × embedding price
++ query input/output tokens × chat model prices
+```
+
+单精度 `vector(d)` 的向量载荷约为每行 `4 × d` 字节，尚未计入行头、metadata、TOAST 行为和索引开销。实际 schema 的存储数值应以数据库测量结果为准。HNSW 索引还会占用磁盘和内存；只有当召回测试确认降精度仍符合质量目标后，再评估 `halfvec` 或量化。
+
+## 保留可比较的基准记录
+
+记录扩展版本、PostgreSQL 版本、语料快照、embedding 模型、问题集、过滤条件、`ef_search`、索引构建时长、索引体积、Recall@k、p95 延迟和 token 总量。语料或模型变化后，这份记录可以提供相同的比较目标。
+
+pgvector 1.0.0 于 2026-12-08 发布，默认启用了 HNSW iterative scan，也调整了 IVFFlat 默认 probe 数量。跨扩展版本比较前，先阅读 [1.0.0 升级说明](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md)。
+
+索引取舍可以从四组实测数据描述：Recall@k 表示证据覆盖，p95 表示用户等待时间，relation size 表示数据库存储，token 用量表示模型开销。按照问题集和预算能够支持的目标调参。
+
+## 参考资料
+
+- [pgvector 1.0.0 README：索引与性能](https://github.com/pgvector/pgvector/blob/v1.0.0/README.md)
+- [PostgreSQL：EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
+- [Spring AI RAG 评估](/zh/blog/evaluate-rag-retrieval-and-answers/)
+- [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
