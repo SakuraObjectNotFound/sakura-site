@@ -6,6 +6,7 @@ import PostCard from '../../components/PostCard.astro';
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
+const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) => a.localeCompare(b));
 ---
 
 <BaseLayout
@@ -21,9 +22,18 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
     </p>
   </section>
 
-  <section class="shell section">
-    <div class="post-grid">
-      {posts.map((post) => <PostCard post={post} />)}
+  <section class="shell section article-directory" data-article-directory>
+    <div class="article-directory-head"><h2>Browse tutorials</h2><p>{posts.length} articles · Search by title or topic</p></div>
+    <label class="article-search"><span>Search articles</span><input type="search" data-article-search placeholder="Try RAG, MCP, Java…" /></label>
+    <div class="article-topics" aria-label="Topics">
+      <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">All</button>
+      {topics.map((topic) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false">{topic}</button>)}
     </div>
+    <p class="article-count" data-article-count aria-live="polite"></p>
+    <div class="post-grid" data-article-grid>
+      {posts.map((post) => <div class="article-result" data-search-text={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()} data-topics={JSON.stringify(post.data.tags)}><PostCard post={post} /></div>)}
+    </div>
+    <p class="article-empty" data-article-empty hidden>No articles match this search. Try another keyword or topic.</p>
   </section>
 </BaseLayout>
+<script src="../../scripts/article-directory.ts"></script>

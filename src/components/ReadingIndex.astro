@@ -28,6 +28,10 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   </div>
 </section>
 
+<nav class="shell reading-jump" aria-label={isZh ? '阅读分类' : 'Reading categories'}>
+  {categories.map((category) => <a href={`#${category.id}`}><span>{isZh ? category.zh : category.en}</span><span aria-hidden="true">↗</span></a>)}
+</nav>
+
 <section class="shell reading-editorial" aria-label={isZh ? '编辑说明' : 'Editorial note'}>
   <p>
     {isZh
