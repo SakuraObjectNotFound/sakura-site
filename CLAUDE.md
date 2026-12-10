@@ -86,7 +86,7 @@ npm run preview
 
 ## 部署
 
-- Worker `sakura-site` 提供正式站点 `sakura-site.objectnotfound6.workers.dev`。
+- Worker `sakura-site` 提供正式站点 `zhongjiarong.eu.cc`。
 - 运行 `npm run deploy:workers` 发布。静态路由和私有后端绑定位于 `wrangler.workers.jsonc`。
 - 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
 

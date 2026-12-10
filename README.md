@@ -2,7 +2,7 @@
 
 The source for Java AI Notes, the Reading Room, a browser toolbox, and Sakura Arcade.
 
-Site: **https://sakura-site.objectnotfound6.workers.dev** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
+Site: **https://zhongjiarong.eu.cc** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
 ## Stack
 
@@ -65,7 +65,7 @@ npm run build
 
 ## Deploy
 
-Cloudflare Workers serves the site at `sakura-site.objectnotfound6.workers.dev`. The Worker routes community requests to GCP through a private VPC Service.
+Cloudflare Workers serves the site at `zhongjiarong.eu.cc`. The Worker routes community requests to GCP through a private VPC Service.
 
 Run `npm run deploy:workers` to build and publish. GitHub Actions checks the build. Workers Builds can use `npm run build` as the build command and `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` as the deploy command.
 
@@ -81,8 +81,8 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 ## Related
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [Java AI Notes](https://sakura-site.objectnotfound6.workers.dev) — the live site.
-- [Toolbox](https://sakura-site.objectnotfound6.workers.dev/tool/) — browser-local developer and media tools.
-- [Sakura Arcade](https://sakura-site.objectnotfound6.workers.dev/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+- [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.
+- [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
+- [Sakura Arcade](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

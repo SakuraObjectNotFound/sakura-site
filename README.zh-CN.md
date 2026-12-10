@@ -2,7 +2,7 @@
 
 主站统一发布 Java AI 教程、阅读室、浏览器工具箱和 Sakura 游戏厅。
 
-站点地址：**https://sakura-site.objectnotfound6.workers.dev** · English: [README.md](README.md)
+站点地址：**https://zhongjiarong.eu.cc** · English: [README.md](README.md)
 
 ## 技术栈
 
@@ -48,7 +48,7 @@ docs/                GitHub 增长计划
 
 ## 部署
 
-Cloudflare Workers 提供站点 `sakura-site.objectnotfound6.workers.dev`，并通过私有 VPC Service 将社区请求转发至 GCP。
+Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Service 将社区请求转发至 GCP。
 
 运行 `npm run deploy:workers` 构建和发布。GitHub Actions 验证构建。Workers Builds 可使用 `npm run build` 构建，并用 `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` 发布。
 
@@ -64,8 +64,8 @@ Cloudflare Workers 提供站点 `sakura-site.objectnotfound6.workers.dev`，并�
 ## 相关
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [Java AI Notes](https://sakura-site.objectnotfound6.workers.dev) — 线上站点。
-- [浏览器工具箱](https://sakura-site.objectnotfound6.workers.dev/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
-- [Sakura 游戏厅](https://sakura-site.objectnotfound6.workers.dev/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
+- [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
+- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [Sakura 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
 新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。

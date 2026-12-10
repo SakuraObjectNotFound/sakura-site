@@ -174,15 +174,17 @@ def send_email_code(email, code):
     if settings is None:
         raise ApiError(503, "email_unavailable")
     message = EmailMessage()
-    message["Subject"] = "Java AI Notes verification code"
+    message["Subject"] = "Sakura Site verification code"
     message["From"] = settings["sender"]
     message["To"] = email
     message.set_content(
-        "Your Java AI Notes verification code is "
+        "Your Sakura Site verification code is "
         f"{code}. It expires in 10 minutes.\n\n"
+        "Verify at https://zhongjiarong.eu.cc/account/\n\n"
         "If you did not request this code, ignore this email.\n\n"
         "---\n"
-        f"你的验证码是 {code}，10 分钟内有效。\n"
+        f"你的 Sakura Site 验证码是 {code}，10 分钟内有效。\n"
+        "验证地址：https://zhongjiarong.eu.cc/zh/account/\n"
         "如果不是你本人操作，请忽略这封邮件。\n"
     )
     try:
