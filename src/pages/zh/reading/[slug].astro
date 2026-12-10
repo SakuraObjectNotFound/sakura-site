@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
 import ReadingOutline from '../../../components/ReadingOutline.astro';
+import CommunityPanel from '../../../components/CommunityPanel.astro';
 import { readingTimeZh } from '../../../utils';
 
 export async function getStaticPaths() {
@@ -46,4 +47,5 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
       <a class="reading-back-link" href="/zh/reading/">← 返回全部选读</a>
     </div>
   </article>
+  <div class="shell"><CommunityPanel lang="zh" thread={`reading:${entry.id}`} /></div>
 </ReadingLayout>

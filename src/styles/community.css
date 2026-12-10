@@ -1,0 +1,141 @@
+.forum-page {
+  max-width: 900px;
+  margin-block: clamp(2rem, 6vw, 5rem);
+}
+
+.forum-page > header {
+  margin-bottom: 2rem;
+}
+
+.forum-page > header h1 {
+  margin: 0 0 .4rem;
+  font-size: clamp(2.4rem, 6vw, 4.4rem);
+  line-height: 1.05;
+}
+
+.forum-page > header p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.community {
+  margin: 2rem 0;
+  padding: clamp(1rem, 4vw, 1.75rem);
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  overflow-wrap: anywhere;
+}
+
+.community [hidden] {
+  display: none;
+}
+
+.community h2, .community h3 {
+  margin: 0 0 .6rem;
+}
+
+.community-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.community-entry, .community [data-community-topic] {
+  padding: .95rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.community-entry a {
+  font-weight: 650;
+}
+
+.community-entry p, .community [data-community-topic] p {
+  margin: .35rem 0;
+}
+
+.community-body {
+  white-space: pre-wrap;
+}
+
+.community-byline, .community-status, .community-note {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.community-status:empty {
+  display: none;
+}
+
+.community-compose {
+  margin-top: 1.25rem;
+}
+
+.community-auth {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: .65rem;
+  margin-bottom: 1.15rem;
+}
+
+.community label {
+  display: grid;
+  gap: .3rem;
+  margin-bottom: .65rem;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.community-auth label {
+  margin: 0;
+}
+
+.community input, .community textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .5rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  color: var(--text);
+  background: var(--bg);
+  font: inherit;
+  font-weight: normal;
+}
+
+.community textarea {
+  resize: vertical;
+}
+
+.community button {
+  padding: .45rem .7rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--accent-soft);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.community button:disabled {
+  opacity: .55;
+  cursor: default;
+}
+
+.community button:focus-visible, .community input:focus-visible, .community textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.community-reply {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  align-items: center;
+  margin: .45rem 0;
+}
+
+.community-secondary {
+  margin: .45rem 0;
+}

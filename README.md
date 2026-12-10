@@ -69,6 +69,8 @@ Cloudflare Pages deploys the `main` branch of this repository to the `sakura-sit
 
 To publish manually, run `npm run build`, then `npx wrangler pages deploy dist --project-name sakura-site --branch main`. Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
+The forum and article comments share the community API. See the [GCP service and moderation guide](backend/community/README.md).
+
 ## AdSense
 
 Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then replace

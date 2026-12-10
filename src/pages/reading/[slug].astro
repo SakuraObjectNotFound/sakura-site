@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import ReadingOutline from '../../components/ReadingOutline.astro';
+import CommunityPanel from '../../components/CommunityPanel.astro';
 import { readingTime } from '../../utils';
 
 export async function getStaticPaths() {
@@ -46,4 +47,5 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
       <a class="reading-back-link" href="/reading/">← Back to all selections</a>
     </div>
   </article>
+  <div class="shell"><CommunityPanel thread={`reading:${entry.id}`} /></div>
 </ReadingLayout>

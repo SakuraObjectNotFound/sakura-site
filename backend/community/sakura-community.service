@@ -1,0 +1,25 @@
+[Unit]
+Description=Sakura community API
+After=network.target
+
+[Service]
+Type=simple
+User=sakura-community
+Group=sakura-community
+EnvironmentFile=/etc/sakura-community.env
+Environment=COMMUNITY_DB=/var/lib/sakura-community/community.sqlite3
+WorkingDirectory=/opt/sakura-community
+ExecStart=/usr/bin/python3 /opt/sakura-community/server.py serve
+StateDirectory=sakura-community
+StateDirectoryMode=0700
+Restart=on-failure
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+UMask=0077
+TasksMax=32
+MemoryMax=160M
+
+[Install]
+WantedBy=multi-user.target

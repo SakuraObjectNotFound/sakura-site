@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
 import TOC from '../components/TOC.astro';
+import CommunityPanel from '../components/CommunityPanel.astro';
 import { AUTHOR } from '../consts';
 import { formatDate, postSlug, readingTime } from '../utils';
 
@@ -74,6 +75,7 @@ const jsonLd = {
         <TOC headings={headings} />
       </aside>
     </div>
+    <CommunityPanel thread={`blog:${slug}`} />
   </article>
 
   <script>

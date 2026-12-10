@@ -1,0 +1,93 @@
+const json = (status, error) => Response.json({ error }, {
+  status,
+  headers: { 'Cache-Control': 'no-store' },
+});
+
+const route = /^(?:health|session|login|logout|topics|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
+
+async function readBody(request) {
+  const reader = request.body?.getReader();
+  if (!reader) return null;
+  const chunks = [];
+  let size = 0;
+
+  for (;;) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 16384) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+
+  const result = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return result;
+}
+
+export async function onRequest({ request, env }) {
+  if (!['GET', 'POST'].includes(request.method)) return json(405, 'method');
+
+  const url = new URL(request.url);
+  let path;
+  try {
+    path = decodeURIComponent(url.pathname).slice('/api/community/'.length);
+  } catch {
+    return json(400, 'invalid');
+  }
+  if (!route.test(path)) return json(404, 'missing');
+
+  if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
+    return json(403, 'forbidden');
+  }
+  if (!env.COMMUNITY_PROXY_KEY || !env.COMMUNITY_ORIGIN) return json(503, 'unavailable');
+
+  try {
+    const origin = new URL(env.COMMUNITY_ORIGIN);
+    if (origin.protocol !== 'https:' && origin.hostname !== '127.0.0.1') {
+      return json(503, 'unavailable');
+    }
+    const headers = { 'X-Community-Key': env.COMMUNITY_PROXY_KEY };
+    const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
+    if (session) headers.Cookie = session[1];
+
+    let body;
+    if (request.method === 'POST') {
+      if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return json(400, 'invalid');
+      body = await readBody(request);
+      if (!body) return json(400, 'invalid');
+      headers['Content-Type'] = 'application/json';
+    }
+    if (path === 'login') {
+      const client = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.COMMUNITY_PROXY_KEY + '\n' + client));
+      headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
+    }
+
+    const upstream = await fetch(new URL('/' + path + url.search, origin), {
+      method: request.method,
+      headers,
+      body,
+      redirect: 'manual',
+      signal: AbortSignal.timeout(4000),
+    });
+    if (upstream.status >= 500 || !upstream.headers.get('Content-Type')?.startsWith('application/json')) {
+      return json(503, 'unavailable');
+    }
+    const response = Response.json(await upstream.json(), {
+      status: upstream.status,
+      headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+    });
+    const cookie = upstream.headers.get('Set-Cookie');
+    if (cookie) response.headers.set('Set-Cookie', cookie);
+    return response;
+  } catch {
+    return json(503, 'unavailable');
+  }
+}

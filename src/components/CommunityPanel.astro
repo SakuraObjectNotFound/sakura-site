@@ -1,0 +1,53 @@
+---
+import { communityCopy } from '../community/copy';
+import '../styles/community.css';
+
+interface Props {
+  lang?: 'en' | 'zh';
+  thread?: string;
+}
+
+const { lang = 'en', thread } = Astro.props;
+const t = communityCopy[lang];
+---
+<section id="community" class="community" data-community data-lang={lang} data-thread={thread}
+         aria-label={thread ? t.comments : t.forum}>
+  {thread && <h2>{t.comments}</h2>}
+  <a data-community-home hidden href={lang === 'zh' ? '/zh/forum/' : '/forum/'}>{t.forumHome}</a>
+  <p class="community-status" data-community-status role="status">{t.loading}</p>
+  <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
+
+  <div data-community-topic hidden></div>
+  <ol data-community-list class="community-list"></ol>
+  <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
+
+  <div class="community-compose">
+    <form data-community-login class="community-auth">
+      <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="64" required /></label>
+      <button type="submit">{t.login}</button>
+    </form>
+    <div class="community-auth" data-community-account hidden>
+      <span data-community-user></span>
+      <button type="button" data-community-logout>{t.logout}</button>
+    </div>
+
+    <form data-community-compose>
+      <h3 data-community-new-topic hidden>{t.newTopic}</h3>
+      <label data-community-title hidden>{t.title}
+        <input name="title" type="text" minlength="2" maxlength="100" />
+      </label>
+      <div class="community-reply" data-community-reply hidden>
+        <span data-community-reply-name></span>
+        <button type="button" data-community-cancel>{t.cancelReply}</button>
+      </div>
+      <label>{t.message}<textarea name="body" rows="5" maxlength="3000" required></textarea></label>
+      <p class="community-note">{t.reviewNote}</p>
+      <button type="submit" disabled>{t.submit}</button>
+      <p class="community-status" data-community-feedback role="status"></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import '../community/client';
+</script>

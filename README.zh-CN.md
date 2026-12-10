@@ -52,6 +52,8 @@ GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 会运
 
 手动发布时，先运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
+论坛和文章评论共用一套社区 API。部署和审核步骤见 [GCP 社区服务说明](backend/community/README.md)。
+
 ## AdSense
 
 默认关闭。设置 `PUBLIC_ADSENSE_CLIENT` 和 `PUBLIC_ADSENSE_SLOT`，再替换 `public/ads.txt`。

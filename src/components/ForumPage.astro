@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CommunityPanel from './CommunityPanel.astro';
+import { communityCopy } from '../community/copy';
+
+interface Props { lang?: 'en' | 'zh' }
+const { lang = 'en' } = Astro.props;
+const t = communityCopy[lang];
+---
+<BaseLayout title={t.forum} description={t.forumSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
+  <div class="shell forum-page">
+    <header>
+      <h1>{t.forum}</h1>
+      <p>{t.forumSummary}</p>
+    </header>
+    <CommunityPanel lang={lang} />
+  </div>
+</BaseLayout>

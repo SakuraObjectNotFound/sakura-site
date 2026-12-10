@@ -5,6 +5,11 @@ dist/
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
+__pycache__/
+*.sqlite3
+*.sqlite3-*
 .DS_Store
 Thumbs.db
 preview-*.png
