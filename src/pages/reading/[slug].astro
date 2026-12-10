@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('reading')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fiction': 'Short fiction', 'chinese-fables': 'Chinese fable' };
+---
+<ReadingLayout title={data.titleEn} description={data.descriptionEn} alternatePath={`/zh/reading/${entry.id}/`}>
+  <article class="shell reading-article">
+    <nav class="reading-breadcrumb" aria-label="Breadcrumb"><a href="/reading/">Reading Room</a><span aria-hidden="true">/</span><a href={`/reading/#${data.category}`}>{categoryNames[data.category]}</a></nav>
+    <header class="reading-article-header">
+      <p class="reading-kicker">{categoryNames[data.category]} · {data.signalEn}</p>
+      <h1>{data.titleEn}</h1>
+      <p class="reading-article-lead">{data.descriptionEn}</p>
+      <div class="reading-meta"><span>{data.bylineEn}</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain text' : 'Source-linked reading note'}</span></div>
+      <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="author-note" aria-labelledby="author-note-title">
+      <p class="reading-kicker">Author’s note</p>
+      <h2 id="author-note-title">A response to this reading</h2>
+      <p>{data.authorNoteEn}</p>
+    </section>
+    <section class="reading-question" aria-labelledby="reader-question-title">
+      <p class="reading-kicker">A question for readers</p>
+      <h2 id="reader-question-title">{data.questionEn}</h2>
+      <p>Share your interpretation with someone reading alongside you.</p>
+    </section>
+    <div class="reading-content prose"><Content /></div>
+    <section class="reading-language-switch"><span>中文阅读：</span><a href={`/zh/reading/${entry.id}/`}>{data.titleZh} →</a></section>
+    <a class="reading-back-link" href="/reading/">← Back to all selections</a>
+  </article>
+</ReadingLayout>

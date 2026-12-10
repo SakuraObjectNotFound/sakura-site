@@ -1,0 +1,90 @@
+---
+import '../styles/global.css';
+import { AUTHOR } from '../consts';
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: 'en' | 'zh';
+  alternatePath: string;
+}
+
+const { title, description, lang = 'en', alternatePath } = Astro.props;
+const isZh = lang === 'zh';
+const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const canonical = new URL(Astro.url.pathname, site);
+const alternate = new URL(alternatePath, site);
+const switchHref = alternatePath;
+---
+
+<!doctype html>
+<html lang={isZh ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | {isZh ? '阅读室' : 'Reading Room'}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={AUTHOR} />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={isZh ? alternate : canonical} />
+    <link rel="alternate" hreflang="zh-CN" href={isZh ? canonical : alternate} />
+    <link rel="alternate" hreflang="x-default" href={isZh ? alternate : canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content={Astro.url.pathname.endsWith('/reading/') ? 'website' : 'article'} />
+    <meta property="og:title" content={`${title} | ${isZh ? '阅读室' : 'Reading Room'}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={isZh ? '阅读室' : 'Reading Room'} />
+    <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
+    <meta name="theme-color" content="#f5f0e7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151713" media="(prefers-color-scheme: dark)" />
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body class="reading-site">
+    <a class="skip-link" href="#main">{isZh ? '跳到正文' : 'Skip to content'}</a>
+    <header class="reading-header">
+      <div class="shell reading-header-inner">
+        <a class="reading-brand" href={isZh ? '/zh/reading/' : '/reading/'}>
+          <span class="reading-brand-mark" aria-hidden="true">R</span>
+          <span>{isZh ? '阅读室' : 'Reading Room'}</span>
+        </a>
+        <nav class="reading-nav" aria-label={isZh ? '阅读室导航' : 'Reading Room'}>
+          <a href={isZh ? '/zh/reading/' : '/reading/'}>{isZh ? '精选阅读' : 'Selections'}</a>
+          <a href={isZh ? '/zh/reading/#technology' : '/reading/#technology'}>{isZh ? '技术' : 'Technology'}</a>
+          <a href={isZh ? '/zh/reading/#essays' : '/reading/#essays'}>{isZh ? '散文' : 'Essays'}</a>
+          <a href={isZh ? '/zh/reading/#short-fiction' : '/reading/#short-fiction'}>{isZh ? '小说' : 'Fiction'}</a>
+          <a href={isZh ? '/zh/reading/#chinese-fables' : '/reading/#chinese-fables'}>{isZh ? '寓言' : 'Fables'}</a>
+        </nav>
+        <div class="reading-actions">
+          <a href={isZh ? '/zh/' : '/'}>{isZh ? '技术站' : 'Tech site'}</a>
+          <a class="reading-language" href={switchHref}>{isZh ? 'EN' : '中文'}</a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换主题' : 'Toggle color theme'}>◐</button>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="reading-footer">
+      <div class="shell reading-footer-inner">
+        <p>{isZh ? '阅读室 · 双语阅读札记与出处索引' : 'Reading Room · Bilingual reading notes and source links'}</p>
+        <p><a href={isZh ? '/zh/' : '/'}>{isZh ? 'SakuraObjectNotFound 的主页' : 'SakuraObjectNotFound home'}</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<script is:inline>
+  const toggle = document.getElementById('theme-toggle');
+  toggle?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const current = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = current === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>

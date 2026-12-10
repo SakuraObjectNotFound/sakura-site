@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ReadingIndex from '../../components/ReadingIndex.astro';
+import ReadingLayout from '../../layouts/ReadingLayout.astro';
+
+const entries = await getCollection('reading');
+---
+<ReadingLayout title="Bilingual reading selections" description="A bilingual reading room for technology papers, essays, short fiction, and Chinese fables." alternatePath="/zh/reading/">
+  <ReadingIndex entries={entries} />
+</ReadingLayout>

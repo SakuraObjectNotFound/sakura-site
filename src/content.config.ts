@@ -30,4 +30,35 @@ const blogZh = defineCollection({
   schema: postSchema,
 });
 
-export const collections = { blog, blogZh };
+const reading = defineCollection({
+  loader: glob({
+    base: './src/content/reading',
+    pattern: '**/*.md',
+    generateId: ({ entry }) => entry.replace(/\\/g, '/').replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    category: z.enum(['technology', 'essays', 'short-fiction', 'chinese-fables']),
+    weight: z.number().int().positive(),
+    titleEn: z.string().max(160),
+    titleZh: z.string().max(160),
+    descriptionEn: z.string().max(300),
+    descriptionZh: z.string().max(300),
+    bylineEn: z.string().max(120),
+    bylineZh: z.string().max(120),
+    signalEn: z.string().max(240),
+    signalZh: z.string().max(240),
+    sourceLabelEn: z.string().max(180),
+    sourceLabelZh: z.string().max(180),
+    sourceUrl: z.string().url(),
+    sourceDate: z.string().max(40),
+    readBasisEn: z.string().max(300),
+    readBasisZh: z.string().max(300),
+    authorNoteEn: z.string().max(900),
+    authorNoteZh: z.string().max(900),
+    questionEn: z.string().max(300),
+    questionZh: z.string().max(300),
+    publicDomain: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, blogZh, reading };

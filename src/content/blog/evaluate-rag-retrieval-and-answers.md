@@ -106,3 +106,4 @@ The first useful result is a failure map: cases with missing source IDs point to
 - [Spring AI 1.0 Observability](https://docs.spring.io/spring-ai/reference/1.0/observability/index.html)
 - [RAG with Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/)
 - [pgvector HNSW tuning](/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)
+- [Runnable project examples](/projects/)

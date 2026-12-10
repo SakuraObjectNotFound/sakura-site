@@ -1,0 +1,77 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { entries: CollectionEntry<'reading'>[]; lang?: 'en' | 'zh'; }
+const { entries, lang = 'en' } = Astro.props;
+const isZh = lang === 'zh';
+const categories = [
+  { id: 'technology', en: 'Technology', zh: '热点技术文章', enNote: 'Recent papers on agents, software engineering, and security.', zhNote: '围绕智能体、软件工程与安全的近期研究。' },
+  { id: 'essays', en: 'Essays', zh: '热点散文', enNote: 'Recent titles selected by reader polls and literary editors.', zhNote: '来自读者票选与文学编辑推荐的近期作品。' },
+  { id: 'short-fiction', en: 'Short Fiction', zh: '热点短篇小说', enNote: 'Stories featured in 2026 editorial selections and award coverage.', zhNote: '2026 年文学推荐与奖项报道中的短篇作品。' },
+  { id: 'chinese-fables', en: 'Chinese Fables', zh: '中国寓言', enNote: 'Public-domain classics and a current children’s literature shortlist.', zhNote: '公版古典寓言与当年儿童文学评选线索。' },
+];
+const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
+---
+
+<section class="reading-hero shell">
+  <p class="reading-kicker">{isZh ? '读原作 · 看依据 · 学表达' : 'Read the source · follow the evidence · learn the language'}</p>
+  <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading across languages.'}</h1>
+  <p class="reading-hero-copy">
+    {isZh
+      ? '这里收录技术研究、散文、短篇小说与中国寓言。每篇都附来源、双语导读、作者有感和一个供读者继续讨论的问题。'
+      : 'Explore technology papers, essays, short fiction, and Chinese fables. Each selection includes its source, a bilingual guide, an author’s note, and a question for readers.'}
+  </p>
+  <div class="reading-proof-row">
+    <span>{isZh ? '16 篇双语选读' : '16 bilingual selections'}</span>
+    <span>{isZh ? '4 个主题分类' : '4 subject collections'}</span>
+    <span>{isZh ? '来源逐篇标注' : 'Sources listed on every page'}</span>
+  </div>
+</section>
+
+<section class="shell reading-editorial" aria-label={isZh ? '编辑说明' : 'Editorial note'}>
+  <p>
+    {isZh
+      ? '选题信号来自近期论文、读者榜单、文学编辑推荐或评选名单。现代作品页面提供题录、内容提要和预读感想，并链接到原发布方；古典公版篇目附原文与新译。'
+      : 'Selection signals come from recent papers, reader polls, literary editors, and award lists. Pages on modern works offer bibliographic details, summaries, and preview notes with links to the original publisher. Public-domain classics include the source text and a fresh translation.'}
+  </p>
+  <p>
+    {isZh
+      ? '散文与小说的“作者有感”会标出依据范围。以公开简介为基础的篇目属于预读札记，读完原作后可以继续修订。'
+      : 'Each author’s note states the material behind its observations. Notes based on public descriptions are labeled as previews and can be revised after reading the full work.'}
+  </p>
+</section>
+
+<div class="shell reading-collections">
+  {categories.map((category) => {
+    const group = sorted.filter((entry) => entry.data.category === category.id);
+    return (
+      <section class="reading-category" id={category.id}>
+        <div class="reading-category-head">
+          <div>
+            <p class="reading-kicker">{isZh ? `${group.length} 篇选读` : `${group.length} selections`}</p>
+            <h2>{isZh ? category.zh : category.en}</h2>
+            <p>{isZh ? category.zhNote : category.enNote}</p>
+          </div>
+        </div>
+        <div class="reading-card-grid">
+          {group.map((entry) => {
+            const title = isZh ? entry.data.titleZh : entry.data.titleEn;
+            const description = isZh ? entry.data.descriptionZh : entry.data.descriptionEn;
+            const byline = isZh ? entry.data.bylineZh : entry.data.bylineEn;
+            const signal = isZh ? entry.data.signalZh : entry.data.signalEn;
+            const href = `/${isZh ? 'zh/' : ''}reading/${entry.id}/`;
+            return (
+              <article class="reading-card">
+                <p class="reading-card-signal">{signal}</p>
+                <h3><a href={href}>{title}</a></h3>
+                <p class="reading-card-byline">{byline}</p>
+                <p class="reading-card-copy">{description}</p>
+                <a class="reading-card-link" href={href}>{isZh ? '打开双语札记' : 'Open bilingual notes'} <span aria-hidden="true">→</span></a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
+</div>

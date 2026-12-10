@@ -25,10 +25,11 @@ npm run build
 ```text
 src/content/blog/     English articles (Markdown)
 src/content/blog-zh/  Full Chinese versions (same slugs)
+src/content/reading/ Bilingual reading selections (Markdown)
 src/components/       header, footer, cards, TOC, ad slot
-src/layouts/          base, post, Chinese post layouts
-src/pages/            English routes: /, /blog/, /projects/, /about/, /privacy/
-src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/projects/, /zh/about/
+src/layouts/          base, post, Chinese post, and Reading Room layouts
+src/pages/            English routes: /, /blog/, /reading/, /projects/, /about/, /privacy/
+src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
 public/               favicon, OG image, robots.txt, ads.txt, mirrored toolbox at /tool/
 docs/                 GitHub growth plan + review report
 scripts/              review metrics
@@ -41,6 +42,8 @@ scripts/              review metrics
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
+- Reading Room: `/reading/` and `/zh/reading/` use a separate bilingual identity on the same domain. The first 16 selections cover four categories and include an author’s note and reader question.
+- Modern literary works link to publishers and editorial sources with summaries and preview notes. Public-domain fables include the source text and a new English translation.
 
 ## Review
 
@@ -60,9 +63,8 @@ npm run build
 ## Deploy
 
 1. Push this repository to GitHub.
-2. Cloudflare Pages → Connect to Git → Astro.
-3. Build: `npm run build`; output: `dist`.
-4. Custom domain: `zhongjiarong.eu.cc`.
+2. Build with `npm run build`; upload `dist` to the `java-ai-notes` Pages project with Wrangler.
+3. Custom domain: `zhongjiarong.eu.cc`.
 
 ## AdSense
 

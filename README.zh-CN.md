@@ -24,10 +24,11 @@ npm run build
 ```text
 src/content/blog/    英文文章（Markdown）
 src/content/blog-zh/ 中文全文（与英文同 slug）
+src/content/reading/ 双语阅读选篇（Markdown）
 src/components/      Header、Footer、卡片、TOC、广告位
-src/layouts/         基础布局、英文/中文文章布局
-src/pages/           英文路由：/、/blog/、/projects/、/about/、/privacy/
-src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/projects/、/zh/about/
+src/layouts/         基础布局、英文/中文文章布局、阅读室布局
+src/pages/           英文路由：/、/blog/、/reading/、/projects/、/about/、/privacy/
+src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/reading/、/zh/projects/、/zh/about/
 public/              favicon、OG 图、robots.txt、ads.txt、/tool/ 工具箱镜像
 docs/                GitHub 增长计划
 ```
@@ -38,13 +39,14 @@ docs/                GitHub 增长计划
 - 英文文章带中文摘要（`summaryZh`），并链接到中文全文。
 - 代码块标语言；注明 Spring AI 版本。
 - 草稿用 `draft: true`，不会进入构建和 RSS。
+- 阅读室在 `/reading/` 与 `/zh/reading/`，使用同域下的独立双语品牌，按四类整理 16 篇选读，每篇附来源、作者有感和读者问题。
+- 现代文学作品页面包含出处、摘要和预读札记，并链接原发布方；公版寓言附原文与新译。
 
 ## 部署
 
 1. 推到 GitHub。
-2. Cloudflare Pages → 连接 Git → 选择 Astro。
-3. Build: `npm run build`；Output: `dist`。
-4. 自定义域：`zhongjiarong.eu.cc`。
+2. 运行 `npm run build`，再用 Wrangler 将 `dist` 上传到 `java-ai-notes` Pages 项目。
+3. 自定义域：`zhongjiarong.eu.cc`。
 
 ## AdSense
 
@@ -55,4 +57,4 @@ docs/                GitHub 增长计划
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
 - [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
-- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码、时间、文本、密码和图片工具。
+- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。

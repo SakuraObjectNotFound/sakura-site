@@ -1,0 +1,38 @@
+---
+import { getCollection, render } from 'astro:content';
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+
+export async function getStaticPaths() {
+  return (await getCollection('reading')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const data = entry.data;
+const categoryNames = { technology: '技术研究', essays: '散文', 'short-fiction': '短篇小说', 'chinese-fables': '中国寓言' };
+---
+<ReadingLayout lang="zh" title={data.titleZh} description={data.descriptionZh} alternatePath={`/reading/${entry.id}/`}>
+  <article class="shell reading-article" lang="zh-CN">
+    <nav class="reading-breadcrumb" aria-label="面包屑"><a href="/zh/reading/">阅读室</a><span aria-hidden="true">/</span><a href={`/zh/reading/#${data.category}`}>{categoryNames[data.category]}</a></nav>
+    <header class="reading-article-header">
+      <p class="reading-kicker">{categoryNames[data.category]} · {data.signalZh}</p>
+      <h1>{data.titleZh}</h1>
+      <p class="reading-article-lead">{data.descriptionZh}</p>
+      <div class="reading-meta"><span>{data.bylineZh}</span><span>{data.sourceDate}</span><span>{data.publicDomain ? '公版原文与新译' : '来源链接与阅读札记'}</span></div>
+      <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelZh} <span aria-hidden="true">↗</span></a>
+    </header>
+    <section class="author-note" aria-labelledby="author-note-title">
+      <p class="reading-kicker">作者有感</p>
+      <h2 id="author-note-title">这篇作品让我想到</h2>
+      <p>{data.authorNoteZh}</p>
+    </section>
+    <section class="reading-question" aria-labelledby="reader-question-title">
+      <p class="reading-kicker">留给读者的问题</p>
+      <h2 id="reader-question-title">{data.questionZh}</h2>
+      <p>欢迎带着自己的阅读经验继续想一想。</p>
+    </section>
+    <div class="reading-content prose"><Content /></div>
+    <section class="reading-language-switch"><span>Read in English:</span><a href={`/reading/${entry.id}/`}>{data.titleEn} →</a></section>
+    <a class="reading-back-link" href="/zh/reading/">← 返回全部选读</a>
+  </article>
+</ReadingLayout>

@@ -105,3 +105,4 @@ Spring AI 为聊天和向量存储组件提供观测能力，响应元数据也�
 - [Spring AI 1.0 观测能力](https://docs.spring.io/spring-ai/reference/1.0/observability/index.html)
 - [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [pgvector HNSW 调优](/zh/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)
+- [可运行的示例项目](/zh/projects/)

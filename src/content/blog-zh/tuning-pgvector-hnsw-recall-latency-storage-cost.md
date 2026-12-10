@@ -96,7 +96,7 @@ database compute
 
 记录扩展版本、PostgreSQL 版本、语料快照、embedding 模型、问题集、过滤条件、`ef_search`、索引构建时长、索引体积、Recall@k、p95 延迟和 token 总量。语料或模型变化后，这份记录可以提供相同的比较目标。
 
-pgvector 1.0.0 于 2026-12-08 发布，默认启用了 HNSW iterative scan，也调整了 IVFFlat 默认 probe 数量。跨扩展版本比较前，先阅读 [1.0.0 升级说明](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md)。
+pgvector 1.0.0 于 2026-12-08 发布，默认启用 HNSW iterative scan，并调整 IVFFlat 默认 probe 数量。该版本停止支持 PostgreSQL 13 和 14。升级前查看 [1.0.0 升级说明](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md)，并确认 PostgreSQL 版本符合要求。
 
 索引取舍可以从四组实测数据描述：Recall@k 表示证据覆盖，p95 表示用户等待时间，relation size 表示数据库存储，token 用量表示模型开销。按照问题集和预算能够支持的目标调参。
 
@@ -106,3 +106,4 @@ pgvector 1.0.0 于 2026-12-08 发布，默认启用了 HNSW iterative scan，也
 - [PostgreSQL：EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
 - [Spring AI RAG 评估](/zh/blog/evaluate-rag-retrieval-and-answers/)
 - [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
+- [可运行的示例项目](/zh/projects/)

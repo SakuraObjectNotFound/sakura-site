@@ -4,23 +4,24 @@ export const SITE_DESCRIPTION =
 export const SITE_DESCRIPTION_ZH =
   '面向 Java / Spring Boot 的 AI 集成实战：RAG、工具调用、流式输出，以及上线后才会遇到的细节。';
 
-// Replace these with your own details before publishing.
 export const AUTHOR = 'SakuraObjectNotFound';
 export const GITHUB_URL = 'https://github.com/SakuraObjectNotFound';
 export const EMAIL = 'objectnotfound6@gmail.com';
 
 export const NAV = [
   { href: '/blog/', label: 'Writing' },
+  { href: '/reading/', label: 'Reading Room' },
   { href: '/projects/', label: 'Projects' },
   { href: '/tool/', label: 'Tools' },
-  { href: 'https://home-zhongjiarong.pages.dev/', label: 'Play' },
+  { href: 'https://home.zhongjiarong.eu.cc/', label: 'Play' },
   { href: '/about/', label: 'About' },
 ];
 
 export const NAV_ZH = [
   { href: '/zh/blog/', label: '文章' },
+  { href: '/zh/reading/', label: '阅读室' },
   { href: '/zh/projects/', label: '项目' },
   { href: '/tool/', label: '工具箱' },
-  { href: 'https://home-zhongjiarong.pages.dev/', label: '小游戏' },
+  { href: 'https://home.zhongjiarong.eu.cc/', label: '小游戏' },
   { href: '/zh/about/', label: '关于' },
 ];

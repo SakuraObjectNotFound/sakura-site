@@ -1,0 +1,10 @@
+---
+import { getCollection } from 'astro:content';
+import ReadingIndex from '../../../components/ReadingIndex.astro';
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+
+const entries = await getCollection('reading');
+---
+<ReadingLayout lang="zh" title="双语精选阅读" description="技术研究、散文、短篇小说与中国寓言的双语阅读札记。" alternatePath="/reading/">
+  <ReadingIndex entries={entries} lang="zh" />
+</ReadingLayout>

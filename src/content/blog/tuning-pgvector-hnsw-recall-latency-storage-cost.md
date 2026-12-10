@@ -97,7 +97,7 @@ The vector payload for single-precision `vector(d)` values is roughly `4 × d` b
 
 Record the extension version, PostgreSQL version, corpus snapshot, embedding model, query set, filters, `ef_search`, index build duration, index size, Recall@k, p95 latency, and token totals. This record lets a later model or corpus change be compared against the same target.
 
-pgvector 1.0.0, released on 2026-12-08, enables iterative HNSW scans by default. The version also changes IVFFlat's default probe count. Check the [1.0.0 upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md) before comparing results across extension versions.
+pgvector 1.0.0, released on 2026-12-08, enables iterative HNSW scans by default and changes IVFFlat's default probe count. It drops support for PostgreSQL 13 and 14. Check the [1.0.0 upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md) and the PostgreSQL version before upgrading.
 
 An index is a measured trade-off: Recall@k describes retrieved evidence, p95 describes user wait, relation sizes describe database storage, and token usage describes model spend. Tune to the limits your question set and budget can show.
 
@@ -107,3 +107,4 @@ An index is a measured trade-off: Recall@k describes retrieved evidence, p95 des
 - [PostgreSQL: EXPLAIN](https://www.postgresql.org/docs/current/using-explain.html)
 - [RAG evaluation in Spring AI](/blog/evaluate-rag-retrieval-and-answers/)
 - [RAG with Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/)
+- [Runnable project examples](/projects/)
