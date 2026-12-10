@@ -48,9 +48,9 @@ docs/                GitHub 增长计划
 
 ## 部署
 
-1. 推到 GitHub。
-2. 运行 `npm run build`，再执行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
-3. 部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
+GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 会运行 `npm run build`，并发布 `dist` 目录。
+
+手动发布时，先运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
 ## AdSense
 

@@ -65,9 +65,9 @@ npm run build
 
 ## Deploy
 
-1. Push this repository to GitHub.
-2. Build with `npm run build`; upload `dist` to the `sakura-site` Pages project with `npx wrangler pages deploy dist --project-name sakura-site --branch main`.
-3. Set `PUBLIC_SITE_URL` to an HTTPS origin before building if deploying to another domain.
+Cloudflare Pages deploys the `main` branch of this repository to the `sakura-site` project. The build command is `npm run build` and the output directory is `dist`.
+
+To publish manually, run `npm run build`, then `npx wrangler pages deploy dist --project-name sakura-site --branch main`. Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
 ## AdSense
 

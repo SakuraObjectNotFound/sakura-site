@@ -86,8 +86,8 @@ npm run preview
 
 ## 部署
 
-- GitHub 保存源码。Cloudflare Pages 项目 `sakura-site` 通过 Wrangler Direct Upload 发布。
-- 运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
+- GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 运行 `npm run build` 并发布 `dist`。
+- 手动发布时，运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
 - 自定义域名在 Cloudflare Pages 的 Custom domains 配置。
 - 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
 
