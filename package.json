@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build --force && node scripts/set-static-site-url.mjs",
+    "deploy:workers": "npm run build && npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc",
     "preview": "astro preview",
     "astro": "astro"
   },

@@ -14,7 +14,7 @@
 
 - Astro 5 + Markdown content collections
 - 纯 CSS（无 Tailwind、无客户端框架）
-- Cloudflare Pages 部署
+- Cloudflare Pages 和 Workers Static Assets
 - 可选 Google AdSense（环境变量控制）
 - GCP 只用于 demo/API，不参与静态站托管
 
@@ -86,9 +86,8 @@ npm run preview
 
 ## 部署
 
-- GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 运行 `npm run build` 并发布 `dist`。
-- 手动发布时，运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
-- 自定义域名在 Cloudflare Pages 的 Custom domains 配置。
+- Cloudflare Pages 提供主域名和备用地址。
+- 运行 `npm run deploy:workers` 发布独立 Workers 版本。静态路由和私有后端绑定位于 `wrangler.workers.jsonc`。
 - 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
 
 ## AdSense

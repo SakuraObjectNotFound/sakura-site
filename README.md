@@ -2,13 +2,13 @@
 
 The source for Java AI Notes, the Reading Room, a browser toolbox, and Sakura Arcade.
 
-Site: **https://sakura-site-5it.pages.dev** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
+Site: **https://zhongjiarong.eu.cc** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
 ## Stack
 
 - Astro 5 + Markdown content collections
 - Plain CSS, no client framework
-- Cloudflare Pages (static)
+- Cloudflare Pages and Workers Static Assets
 - Optional Google AdSense
 
 ## Quick start
@@ -65,9 +65,11 @@ npm run build
 
 ## Deploy
 
-Cloudflare Pages deploys the `main` branch of this repository to the `sakura-site` project. The build command is `npm run build` and the output directory is `dist`.
+Cloudflare Pages serves `zhongjiarong.eu.cc` and its `pages.dev` fallback. The independent Workers deployment serves the same site and uses a private VPC Service to reach GCP. Both deployments share the community database.
 
-To publish manually, run `npm run build`, then `npx wrangler pages deploy dist --project-name sakura-site --branch main`. Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
+Run `npm run deploy:workers` to build and publish. GitHub Actions checks the build. Workers Builds can use `npm run build` as the build command and `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` as the deploy command.
+
+Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
 The forum and article comments share the community API. See the [GCP service and moderation guide](backend/community/README.md).
 
@@ -79,8 +81,8 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 ## Related
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [Java AI Notes](https://sakura-site-5it.pages.dev) — the live site.
-- [Toolbox](https://sakura-site-5it.pages.dev/tool/) — browser-local developer and media tools.
-- [Sakura Arcade](https://sakura-site-5it.pages.dev/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+- [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.
+- [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
+- [Sakura Arcade](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

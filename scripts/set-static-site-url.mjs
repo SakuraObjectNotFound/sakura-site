@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const site = process.env.PUBLIC_SITE_URL || 'https://sakura-site-5it.pages.dev';
+const site = process.env.PUBLIC_SITE_URL || 'https://zhongjiarong.eu.cc';
 if (site) {
   const parsed = new URL(site);
   if (parsed.protocol !== 'https:' || parsed.pathname !== '/' || parsed.search || parsed.hash) {

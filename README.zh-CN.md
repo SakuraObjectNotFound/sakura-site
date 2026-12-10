@@ -2,13 +2,13 @@
 
 主站统一发布 Java AI 教程、阅读室、浏览器工具箱和 Sakura 游戏厅。
 
-站点地址：**https://sakura-site-5it.pages.dev** · English: [README.md](README.md)
+站点地址：**https://zhongjiarong.eu.cc** · English: [README.md](README.md)
 
 ## 技术栈
 
 - Astro 5 + Markdown content collections
 - 纯 CSS，无客户端框架
-- Cloudflare Pages（静态托管）
+- Cloudflare Pages 和 Workers Static Assets
 - 可选 Google AdSense
 
 ## 本地运行
@@ -48,9 +48,11 @@ docs/                GitHub 增长计划
 
 ## 部署
 
-GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 会运行 `npm run build`，并发布 `dist` 目录。
+Cloudflare Pages 提供 `zhongjiarong.eu.cc` 和 `pages.dev` 备用地址。独立的 Workers 部署使用私有 VPC Service 接入 GCP。两处部署共用论坛数据库。
 
-手动发布时，先运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
+运行 `npm run deploy:workers` 构建和发布。GitHub Actions 验证构建。Workers Builds 可使用 `npm run build` 构建，并用 `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` 发布。
+
+部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
 论坛和文章评论共用一套社区 API。部署和审核步骤见 [GCP 社区服务说明](backend/community/README.md)。
 
@@ -62,8 +64,8 @@ GitHub 的 `main` 分支更新后，Cloudflare Pages 项目 `sakura-site` 会运
 ## 相关
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [Java AI Notes](https://sakura-site-5it.pages.dev) — 线上站点。
-- [浏览器工具箱](https://sakura-site-5it.pages.dev/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
-- [Sakura 游戏厅](https://sakura-site-5it.pages.dev/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
+- [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
+- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [Sakura 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
 新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。

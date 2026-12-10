@@ -31,7 +31,7 @@ async function readBody(request) {
   return result;
 }
 
-export async function onRequest({ request, env }) {
+export async function onRequest({ request, env, fetchOrigin = fetch }) {
   if (!['GET', 'POST'].includes(request.method)) return json(405, 'method');
 
   const url = new URL(request.url);
@@ -46,6 +46,12 @@ export async function onRequest({ request, env }) {
   if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
     return json(403, 'forbidden');
   }
+  const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
+  if (path === 'session' && request.method === 'GET' && !session) {
+    return Response.json({ name: null }, {
+      headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
+    });
+  }
   if (!env.COMMUNITY_PROXY_KEY || !env.COMMUNITY_ORIGIN) return json(503, 'unavailable');
 
   try {
@@ -54,7 +60,6 @@ export async function onRequest({ request, env }) {
       return json(503, 'unavailable');
     }
     const headers = { 'X-Community-Key': env.COMMUNITY_PROXY_KEY };
-    const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
     if (session) headers.Cookie = session[1];
 
     let body;
@@ -70,7 +75,7 @@ export async function onRequest({ request, env }) {
       headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
     }
 
-    const upstream = await fetch(new URL('/' + path + url.search, origin), {
+    const upstream = await fetchOrigin(new URL('/' + path + url.search, origin), {
       method: request.method,
       headers,
       body,

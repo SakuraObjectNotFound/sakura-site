@@ -1,0 +1,24 @@
+{
+  "name": "sakura-site",
+  "account_id": "c4fd9389c3eeb5863b0888854c9d8754",
+  "main": "workers/index.js",
+  "compatibility_date": "2026-12-10",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "COMMUNITY_ORIGIN": "http://127.0.0.1:8791"
+  },
+  "vpc_services": [
+    {
+      "binding": "COMMUNITY_BACKEND",
+      "service_id": "01a25ff4-6210-7433-9663-0fec20db415e"
+    }
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/community/*"]
+  }
+}
