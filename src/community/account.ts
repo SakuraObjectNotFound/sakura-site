@@ -1,0 +1,83 @@
+import { communityCopy } from './copy';
+
+export type Member = { name?: string | null; invited?: number; contributions?: number };
+export type Account = Member & { username?: string; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
+export type Copy = (typeof communityCopy)[keyof typeof communityCopy];
+
+export class RequestError extends Error {
+  constructor(public code: string) { super(code); }
+}
+
+export async function api<T>(path: string, data?: object): Promise<T> {
+  const response = await fetch('/api/community/' + path, {
+    method: data ? 'POST' : 'GET',
+    ...(data ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}),
+    cache: 'no-store',
+    signal: AbortSignal.timeout(6500),
+  });
+  const content = await response.json();
+  if (!response.ok) throw new RequestError(content.error);
+  return content;
+}
+
+export function errorText(error: unknown, text: Copy) {
+  if (error instanceof RequestError) {
+    switch (error.code) {
+      case 'invalid': return text.invalid;
+      case 'invalid_code': return text.invalid_code;
+      case 'invalid_login': return text.invalid_login;
+      case 'credentials': return text.credentials;
+      case 'username_taken': return text.username_taken;
+      case 'name_taken': return text.name_taken;
+      case 'rate_limit': return text.rate_limit;
+      case 'missing': return text.missing;
+      case 'login': return text.loginRequired;
+    }
+  }
+  return text.unavailable;
+}
+
+export function element(tag: string, text?: string, classes?: string) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (classes) node.className = classes;
+  return node;
+}
+
+export function memberBadges(member: Member, text: Copy) {
+  const count = member.contributions || 0;
+  const level = count >= 20 ? 4 : count >= 5 ? 3 : count >= 1 ? 2 : 1;
+  const badges = element('span', undefined, 'community-badges');
+  badges.append(element('span', text.level + ' ' + level + ' · ' + text.levels[level - 1], 'community-badge'));
+  if (member.invited) badges.append(element('span', text.invited, 'community-badge community-invited'));
+  return badges;
+}
+
+const change = new EventTarget();
+let account: Account | null = null;
+let revision = 0;
+let pending: Promise<void> | null = null;
+
+export function updateAccount(value: Account | null) {
+  revision++;
+  account = value?.name ? value : null;
+  change.dispatchEvent(new Event('change'));
+}
+
+export function watchAccount(handler: (value: Account | null) => void) {
+  change.addEventListener('change', () => handler(account));
+  handler(account);
+}
+
+export function refreshAccount() {
+  if (pending) return pending;
+  const previous = revision;
+  pending = api<Account>('session').then((member) => {
+    if (revision !== previous) return;
+    updateAccount(member);
+    if (member.renewable) void api('session/renew', {}).catch(() => {});
+  }).catch(() => {
+    if (revision === previous) updateAccount(null);
+  }).finally(() => { pending = null; });
+  return pending;
+}

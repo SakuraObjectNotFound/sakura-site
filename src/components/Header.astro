@@ -1,5 +1,6 @@
 ---
 import { GITHUB_URL, NAV, NAV_ZH, SITE_TITLE } from '../consts';
+import AccountNav from './AccountNav.astro';
 
 const path = Astro.url.pathname;
 const isZh = path === '/zh' || path.startsWith('/zh/');
@@ -40,6 +41,7 @@ if (isZh) {
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
         <span aria-hidden="true">◐</span>
       </button>
+      <AccountNav lang={isZh ? 'zh' : 'en'} />
     </div>
   </div>
 </header>

@@ -3,7 +3,7 @@ const json = (status, error) => Response.json({ error }, {
   headers: { 'Cache-Control': 'no-store' },
 });
 
-const route = /^(?:health|session(?:\/renew)?|login|register|logout|topics|moderation|invite|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
+const route = /^(?:health|session(?:\/renew)?|login|register|activate|logout|topics|moderation|invite|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
 
 async function readBody(request) {
   const reader = request.body?.getReader();
@@ -64,7 +64,7 @@ export async function onRequest({ request, env }) {
       if (!body) return json(400, 'invalid');
       headers['Content-Type'] = 'application/json';
     }
-    if (path === 'login' || path === 'register') {
+    if (path === 'login' || path === 'register' || path === 'activate') {
       const client = request.headers.get('CF-Connecting-IP') || 'unknown';
       const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.COMMUNITY_PROXY_KEY + '\n' + client));
       headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');

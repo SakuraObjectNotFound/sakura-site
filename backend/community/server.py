@@ -6,6 +6,7 @@ import os
 import re
 import secrets
 import sqlite3
+import sys
 import time
 from contextlib import contextmanager
 from http.cookies import SimpleCookie
@@ -25,6 +26,7 @@ BOARDS = ("general", "technology", "essays", "short-fiction", "chinese-fables")
 PASSWORD_WORKERS = BoundedSemaphore(2)
 USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
 OWNER = "sakuraobjectnotfound"
+SUPER_ADMIN = "objectnotfound"
 PUBLIC_AUTHOR = (
     "users.name,users.invited,"
     "(SELECT count(*) FROM posts AS contributions WHERE contributions.author=users.id "
@@ -94,6 +96,7 @@ def initialize():
             ("users", {
                 "username": "TEXT", "password": "TEXT", "invited": "INTEGER NOT NULL DEFAULT 0",
                 "moderator": "INTEGER NOT NULL DEFAULT 0",
+                "activation": "INTEGER NOT NULL DEFAULT 0",
             }),
             ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
             ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
@@ -144,10 +147,10 @@ def insert_post(db, key, user, body, parent=None):
     ).lastrowid
 
 
-def credentials(data):
+def credentials(data, minimum=12):
     username = clean(data, "username", 3, 24).lower()
     password = data.get("password")
-    if not re.fullmatch(USERNAME, username) or not isinstance(password, str) or not 12 <= len(password) <= 128:
+    if not re.fullmatch(USERNAME, username) or not isinstance(password, str) or not minimum <= len(password) <= 128:
         raise ApiError(400, "credentials")
     try:
         return username, password.encode("utf-8")
@@ -162,6 +165,16 @@ def password_digest(password, salt):
         return hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=3, dklen=32, maxmem=64 * 1024**2).hex()
     finally:
         PASSWORD_WORKERS.release()
+
+
+def encode_password(password):
+    salt = secrets.token_bytes(16)
+    return salt.hex() + ":" + password_digest(password, salt)
+
+
+def password_matches(password, stored):
+    salt, expected = stored.split(":")
+    return hmac.compare_digest(password_digest(password, bytes.fromhex(salt)), expected)
 
 
 def account_info(db, user_id):
@@ -232,7 +245,7 @@ class Service(BaseHTTPRequestHandler):
         return db.execute(
             "SELECT users.id,users.name,users.password,users.moderator,sessions.expires,sessions.created "
             "FROM sessions JOIN users ON users.id=sessions.user_id "
-            "WHERE sessions.token=? AND sessions.expires>?",
+            "WHERE sessions.token=? AND sessions.expires>? AND users.activation=0",
             (self.session_token(), int(time.time())),
         ).fetchone()
 
@@ -305,6 +318,8 @@ class Service(BaseHTTPRequestHandler):
             return self.login(data)
         if path == "/register":
             return self.register(data)
+        if path == "/activate":
+            return self.activate(data)
         with database(write=True) as db:
             if path == "/logout":
                 db.execute("DELETE FROM sessions WHERE token=?", (self.session_token(),))
@@ -386,16 +401,47 @@ class Service(BaseHTTPRequestHandler):
         return 200, {"ok": True}, None
 
     def login(self, data):
-        username, password = credentials(data)
+        username, password = credentials(data, minimum=1)
         self.auth_limit("login", 20, username)
         with database() as db:
-            user = db.execute("SELECT id,password FROM users WHERE username=?", (username,)).fetchone()
+            user = db.execute("SELECT id,password,activation FROM users WHERE username=?", (username,)).fetchone()
         stored = user["password"] if user and user["password"] else ("00" * 16 + ":" + "00" * 32)
-        salt, expected = stored.split(":")
-        matches = hmac.compare_digest(password_digest(password, bytes.fromhex(salt)), expected)
-        if not matches or not user:
+        if not password_matches(password, stored) or not user:
             raise ApiError(401, "invalid_login")
         with database(write=True) as db:
+            current = db.execute("SELECT password,activation FROM users WHERE id=?", (user["id"],)).fetchone()
+            if current is None or current["password"] != stored:
+                raise ApiError(401, "invalid_login")
+            if current["activation"]:
+                return 200, {"activation": True}, None
+            return self.sign_in(db, user["id"])
+
+    def activate(self, data):
+        username, initial_password = credentials(data, minimum=1)
+        _, new_password = credentials({"username": username, "password": data.get("new_password")})
+        self.auth_limit("activate", 10, username)
+        code = clean(data, "code", 43, 43)
+        if not re.fullmatch(r"[A-Za-z0-9_-]{43}", code) or initial_password == new_password:
+            raise ApiError(400, "invalid_code")
+        invite = digest(code)
+        now = int(time.time())
+        with database() as db:
+            user = db.execute(
+                "SELECT users.id,users.password FROM users JOIN invites ON invites.user_id=users.id "
+                "WHERE users.username=? AND users.activation=1 AND invites.token=? AND invites.expires>?",
+                (username, invite, now),
+            ).fetchone()
+        if not user or not password_matches(initial_password, user["password"]):
+            raise ApiError(401, "invalid_code")
+        replacement = encode_password(new_password)
+        with database(write=True) as db:
+            used = db.execute("DELETE FROM invites WHERE token=? AND user_id=? AND expires>?",
+                              (invite, user["id"], int(time.time())))
+            changed = db.execute("UPDATE users SET password=?,activation=0 WHERE id=? AND activation=1 AND password=?",
+                                 (replacement, user["id"], user["password"]))
+            if not used.rowcount or not changed.rowcount:
+                raise ApiError(401, "invalid_code")
+            db.execute("DELETE FROM sessions WHERE user_id=?", (user["id"],))
             return self.sign_in(db, user["id"])
 
     def register(self, data):
@@ -409,8 +455,7 @@ class Service(BaseHTTPRequestHandler):
         if code and not re.fullmatch(r"[A-Za-z0-9_-]{43}", code):
             raise ApiError(400, "invalid_code")
         token = digest(code)
-        salt = secrets.token_bytes(16)
-        stored = salt.hex() + ":" + password_digest(password, salt)
+        stored = encode_password(password)
         with database(write=True) as db:
             return self.create_account(db, username, name, stored, token if code else None)
 
@@ -429,7 +474,7 @@ class Service(BaseHTTPRequestHandler):
         if claim and claim["password"]:
             raise ApiError(400, "invalid_code")
         existing = claim or (member if member and not member["password"] else None)
-        if username == OWNER and (existing is None or existing["name"].lower() != OWNER):
+        if username == SUPER_ADMIN or (username == OWNER and (existing is None or existing["name"].lower() != OWNER)):
             raise ApiError(409, "username_taken")
         if db.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
             raise ApiError(409, "username_taken")
@@ -523,19 +568,46 @@ def admin(action, value):
                 print(json.dumps(row, ensure_ascii=False))
         elif action == "grant-admin":
             db.execute("INSERT OR IGNORE INTO users(name,invited) VALUES (?,1)", (value,))
-            db.execute("UPDATE users SET moderator=1 WHERE name=?", (value,))
+            db.execute("UPDATE users SET moderator=max(moderator,1) WHERE name=?", (value,))
         else:
             status = {"approve": 1, "hide": -1}[action]
             if db.execute("UPDATE posts SET approved=? WHERE id=?", (status, int(value))).rowcount != 1:
                 raise SystemExit("Post ID not found.")
 
 
+def bootstrap_super_admin():
+    temporary = sys.stdin.readline(129).rstrip("\r\n")
+    if not 1 <= len(temporary) <= 128:
+        raise SystemExit("Pass the initial password on standard input.")
+    stored = encode_password(temporary.encode())
+    code = secrets.token_urlsafe(32)
+    with database(write=True) as db:
+        user = db.execute("SELECT id,username,moderator,activation FROM users WHERE username=? OR name=? COLLATE NOCASE",
+                          (SUPER_ADMIN, "ObjectNotFound")).fetchone()
+        if user:
+            if user["username"] != SUPER_ADMIN or user["moderator"] != 2 or not user["activation"]:
+                raise SystemExit("The super-admin name is already assigned.")
+            user_id = user["id"]
+            db.execute("UPDATE users SET password=? WHERE id=?", (stored, user_id))
+            db.execute("DELETE FROM invites WHERE user_id=?", (user_id,))
+        else:
+            user_id = db.execute(
+                "INSERT INTO users(name,username,password,moderator,activation) VALUES (?,?,?,2,1)",
+                ("ObjectNotFound", SUPER_ADMIN, stored),
+            ).lastrowid
+        db.execute("INSERT INTO invites VALUES (?,?,?)", (digest(code), user_id, int(time.time()) + 86400))
+    print(code)
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["serve", "invite", "pending", "approve", "hide", "grant-admin"])
+    parser.add_argument("action", choices=["serve", "invite", "pending", "approve", "hide", "grant-admin", "bootstrap-admin"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
     initialize()
+    if args.action == "bootstrap-admin":
+        bootstrap_super_admin()
+        return
     if args.action != "serve":
         if args.action not in ("pending", "invite") and args.value is None:
             parser.error("This command requires a value.")

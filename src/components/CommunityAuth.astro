@@ -1,0 +1,64 @@
+---
+import { communityCopy } from '../community/copy';
+
+interface Props {
+  lang?: 'en' | 'zh';
+  accountPage?: boolean;
+}
+
+const { lang = 'en', accountPage = false } = Astro.props;
+const t = communityCopy[lang];
+---
+<div data-community-auth data-lang={lang} data-account-page={accountPage ? 'true' : undefined}>
+  <div data-community-guest hidden>
+    <div class="community-auth community-auth-tabs">
+      <button type="button" data-community-login-tab aria-pressed="true">{t.login}</button>
+      <button type="button" data-community-register-tab aria-pressed="false">{t.register}</button>
+    </div>
+    <form data-community-login class="community-auth" method="post">
+      <label>{t.username}<input name="username" autocomplete="username" minlength="3" maxlength="24" required /></label>
+      <label>{t.password}<input type="password" name="password" autocomplete="current-password" maxlength="128" required /></label>
+      <button type="submit">{t.login}</button>
+    </form>
+  </div>
+  <form data-community-register class="community-register" method="post" hidden>
+    <label>{t.username}
+      <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
+      <small>{t.usernameHint}</small>
+    </label>
+    <label>{t.password}
+      <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+      <small>{t.passwordHint}</small>
+    </label>
+    <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
+    <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="43" /></label>
+    <button type="submit">{t.register}</button>
+  </form>
+  <form data-community-activate class="community-register" method="post" hidden>
+    <h2>{t.activateAdmin}</h2>
+    <p>{t.activateNote}</p>
+    <input name="username" type="hidden" />
+    <label>{t.temporaryPassword}<input type="password" name="password" autocomplete="current-password" maxlength="128" required /></label>
+    <label>{t.activationCode}<input type="password" name="code" autocomplete="one-time-code" minlength="43" maxlength="43" required /></label>
+    <label>{t.newPassword}
+      <input type="password" name="new_password" autocomplete="new-password" minlength="12" maxlength="128" required />
+      <small>{t.passwordHint}</small>
+    </label>
+    <button type="submit">{t.activate}</button>
+    <button type="button" data-activation-cancel>{t.login}</button>
+  </form>
+  <div class="community-auth" data-community-account hidden>
+    <div>
+      <span data-community-user></span>
+      <span class="community-byline" data-community-account-name></span>
+      <span class="community-badge" data-community-role hidden></span>
+    </div>
+    <button type="button" data-community-setup hidden>{t.setup}</button>
+    <button type="button" data-community-logout>{t.logout}</button>
+  </div>
+  <p class="community-status" data-community-auth-feedback role="status"></p>
+</div>
+
+<script>
+  import '../community/account-forms';
+</script>

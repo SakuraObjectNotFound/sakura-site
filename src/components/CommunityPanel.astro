@@ -1,4 +1,5 @@
 ---
+import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
 import { boards, forumHref } from '../community/boards';
 import '../styles/community.css';
@@ -24,35 +25,7 @@ const t = communityCopy[lang];
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
   <div class="community-compose">
-    <div data-community-guest hidden>
-      <div class="community-auth community-auth-tabs">
-        <button type="button" data-community-login-tab aria-pressed="true">{t.login}</button>
-        <button type="button" data-community-register-tab aria-pressed="false">{t.register}</button>
-      </div>
-      <form data-community-login class="community-auth" method="post">
-        <label>{t.username}<input name="username" autocomplete="username" minlength="3" maxlength="24" required /></label>
-        <label>{t.password}<input type="password" name="password" autocomplete="current-password" minlength="12" maxlength="128" required /></label>
-        <button type="submit">{t.login}</button>
-      </form>
-    </div>
-    <form data-community-register class="community-register" method="post" hidden>
-      <label>{t.username}
-        <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
-        <small>{t.usernameHint}</small>
-      </label>
-      <label>{t.password}
-        <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
-        <small>{t.passwordHint}</small>
-      </label>
-      <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
-      <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="43" /></label>
-      <button type="submit">{t.register}</button>
-    </form>
-    <div class="community-auth" data-community-account hidden>
-      <span data-community-user></span>
-      <button type="button" data-community-setup hidden>{t.setup}</button>
-      <button type="button" data-community-logout>{t.logout}</button>
-    </div>
+    <CommunityAuth lang={lang} />
 
     <form data-community-compose method="post">
       <h3 data-community-new-topic hidden>{t.newTopic}</h3>

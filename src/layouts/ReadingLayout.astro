@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { AUTHOR } from '../consts';
+import AccountNav from '../components/AccountNav.astro';
 
 interface Props {
   title: string;
@@ -86,6 +87,7 @@ const switchHref = alternatePath;
           <a href={isZh ? '/zh/' : '/'}>{isZh ? '技术站' : 'Tech site'}</a>
           <a class="reading-language" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换主题' : 'Toggle color theme'}>◐</button>
+          <AccountNav lang={lang} />
         </div>
       </div>
     </header>

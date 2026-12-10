@@ -1,33 +1,9 @@
 import { communityCopy } from './copy';
 import { boards, forumHref } from './boards';
 
-type Member = { name?: string | null; invited?: number; contributions?: number };
-type Account = Member & { username?: string; moderator?: number; setup?: number; renewable?: boolean };
+import { api, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Member, type Account } from './account';
 type Entry = Member & { id: number; key?: string; title?: string; name: string; body?: string; created: number; reply_to?: string; board?: string; thread?: string };
 type Listing = { items: Entry[]; before: number | null; topic?: Entry };
-
-class RequestError extends Error {
-  constructor(public code: string) { super(code); }
-}
-
-async function api<T>(path: string, data?: object): Promise<T> {
-  const response = await fetch('/api/community/' + path, {
-    method: data ? 'POST' : 'GET',
-    ...(data ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}),
-    cache: 'no-store',
-    signal: AbortSignal.timeout(6500),
-  });
-  const content = await response.json();
-  if (!response.ok) throw new RequestError(content.error);
-  return content;
-}
-
-function element(tag: string, text?: string, classes?: string) {
-  const node = document.createElement(tag);
-  if (text) node.textContent = text;
-  if (classes) node.className = classes;
-  return node;
-}
 
 function start(root: HTMLElement) {
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
@@ -43,9 +19,6 @@ function start(root: HTMLElement) {
   const endpoint = key ? 'posts/' + encodeURIComponent(key) : 'topics';
   const draftKey = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
-  const login = find<HTMLFormElement>('login');
-  const register = find<HTMLFormElement>('register');
-  const guest = find('guest');
   const compose = find<HTMLFormElement>('compose');
   const title = compose.elements.namedItem('title') as HTMLInputElement;
   const body = compose.elements.namedItem('body') as HTMLTextAreaElement;
@@ -57,10 +30,6 @@ function start(root: HTMLElement) {
   const retry = find<HTMLButtonElement>('retry');
   const more = find<HTMLButtonElement>('more');
   const submit = compose.querySelector<HTMLButtonElement>('button[type=submit]')!;
-  const loginSubmit = login.querySelector<HTMLButtonElement>('button[type=submit]')!;
-  const registerSubmit = register.querySelector<HTMLButtonElement>('button[type=submit]')!;
-  const account = find('account');
-  const logout = find<HTMLButtonElement>('logout');
   const moderation = root.querySelector<HTMLDetailsElement>('[data-community-moderation]');
   let user: Account | null = null;
   let before: number | null = null;
@@ -112,52 +81,12 @@ function start(root: HTMLElement) {
     } catch {}
   }
 
-  function errorText(error: unknown) {
-    if (error instanceof RequestError) {
-      switch (error.code) {
-        case 'invalid': return text.invalid;
-        case 'invalid_code': return text.invalid_code;
-        case 'invalid_login': return text.invalid_login;
-        case 'credentials': return text.credentials;
-        case 'username_taken': return text.username_taken;
-        case 'name_taken': return text.name_taken;
-        case 'rate_limit': return text.rate_limit;
-        case 'missing': return text.missing;
-        case 'login': return text.loginRequired;
-      }
-    }
-    return text.unavailable;
-  }
-
   function syncActions() {
     submit.disabled = !user || !loaded || sending;
   }
 
-  function memberBadges(member: Member) {
-    const count = member.contributions || 0;
-    const level = count >= 20 ? 4 : count >= 5 ? 3 : count >= 1 ? 2 : 1;
-    const badges = element('span', undefined, 'community-badges');
-    badges.append(element('span', text.level + ' ' + level + ' · ' + text.levels[level - 1], 'community-badge'));
-    if (member.invited) badges.append(element('span', text.invited, 'community-badge community-invited'));
-    return badges;
-  }
-
-  function showRegistration(show: boolean) {
-    register.hidden = !show;
-    login.hidden = show;
-    find('login-tab').setAttribute('aria-pressed', String(!show));
-    find('register-tab').setAttribute('aria-pressed', String(show));
-  }
-
   function setUser(member: Account | null) {
     user = member?.name ? member : null;
-    guest.hidden = Boolean(user);
-    account.hidden = !user;
-    find('setup').hidden = !user?.setup;
-    if (user) {
-      showRegistration(false);
-      find('user').replaceChildren(text.signedIn + ' ' + user.name, memberBadges(user));
-    }
     if (moderation) {
       moderation.hidden = !user?.moderator;
       if (moderation.hidden) {
@@ -188,7 +117,7 @@ function start(root: HTMLElement) {
     line.append(entry.name, ' · ', time);
     if (entry.board) line.append(' · ' + boardName(entry.board));
     if (entry.reply_to) line.append(' · ' + text.replying + ' ' + entry.reply_to);
-    line.append(memberBadges(entry));
+    line.append(memberBadges(entry, text));
     return line;
   }
 
@@ -233,7 +162,7 @@ function start(root: HTMLElement) {
       status.textContent = page.items.length || append ? '' : articleKey ? text.noComments : key ? text.noReplies : text.noTopics;
       loaded = true;
     } catch (error) {
-      status.textContent = errorText(error);
+      status.textContent = errorText(error, text);
       retry.hidden = false;
       if (!append) loaded = false;
     } finally {
@@ -243,52 +172,10 @@ function start(root: HTMLElement) {
     }
   }
 
-  async function loadAccount() {
-    try {
-      const member = await api<Account>('session');
-      setUser(member);
-      if (member.renewable) void api('session/renew', {}).catch(() => {});
-    } catch {
-      setUser(null);
-    }
-  }
-
-  function bindAuth(form: HTMLFormElement, button: HTMLButtonElement, path: 'login' | 'register') {
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
-      button.disabled = true;
-      feedback.textContent = '';
-      try {
-        const session = await api<Account>(path, Object.fromEntries(new FormData(form)));
-        setUser(session);
-        form.reset();
-        if (!loaded) void populate();
-        body.focus();
-      } catch (error) {
-        feedback.textContent = errorText(error);
-      } finally {
-        button.disabled = false;
-      }
-    });
-  }
-
-  bindAuth(login, loginSubmit, 'login');
-  bindAuth(register, registerSubmit, 'register');
-  find('login-tab').addEventListener('click', () => showRegistration(false));
-  find('register-tab').addEventListener('click', () => showRegistration(true));
-  find('setup').addEventListener('click', () => showRegistration(register.hidden));
-
-  logout.addEventListener('click', async () => {
-    logout.disabled = true;
-    try {
-      await api('logout', {});
-      setUser(null);
-      feedback.textContent = '';
-    } catch (error) {
-      feedback.textContent = errorText(error);
-    } finally {
-      logout.disabled = false;
-    }
+  watchAccount(setUser);
+  root.addEventListener('community:signed-in', () => {
+    if (!loaded) void populate();
+    body.focus();
   });
 
   compose.addEventListener('input', saveDraft);
@@ -309,8 +196,8 @@ function start(root: HTMLElement) {
       }
       feedback.textContent = text.pending;
     } catch (error) {
-      feedback.textContent = errorText(error);
-      if (error instanceof RequestError && error.code === 'login') setUser(null);
+      feedback.textContent = errorText(error, text);
+      if (error instanceof RequestError && error.code === 'login') updateAccount(null);
     } finally {
       sending = false;
       syncActions();
@@ -320,7 +207,7 @@ function start(root: HTMLElement) {
   find('cancel').addEventListener('click', () => replyTo());
   retry.addEventListener('click', () => {
     void populate();
-    void loadAccount();
+    void refreshAccount();
   });
   more.addEventListener('click', () => void populate(true));
   if (moderation) {
@@ -339,7 +226,7 @@ function start(root: HTMLElement) {
         reviewList.replaceChildren(...pending.items.map(reviewCard));
         reviewStatus.textContent = pending.items.length ? '' : text.reviewEmpty;
       } catch (error) {
-        reviewStatus.textContent = errorText(error);
+        reviewStatus.textContent = errorText(error, text);
       } finally {
         reviewing = false;
       }
@@ -360,7 +247,7 @@ function start(root: HTMLElement) {
             await loadQueue();
             if (approve) void populate();
           } catch (error) {
-            reviewStatus.textContent = errorText(error);
+            reviewStatus.textContent = errorText(error, text);
           } finally {
             actions.querySelectorAll('button').forEach((control) => (control.disabled = false));
           }
@@ -384,14 +271,14 @@ function start(root: HTMLElement) {
         issued.querySelector('input')!.value = code;
         issued.hidden = false;
       } catch (error) {
-        reviewStatus.textContent = errorText(error);
+        reviewStatus.textContent = errorText(error, text);
       } finally {
         button.disabled = false;
       }
     });
   }
   void populate();
-  void loadAccount();
+  void refreshAccount();
 }
 
 document.querySelectorAll<HTMLElement>('[data-community]').forEach(start);
