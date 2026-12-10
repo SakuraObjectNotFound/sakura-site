@@ -2,7 +2,7 @@
 category: chinese-fables
 weight: 16
 titleEn: "Three Contemporary Fable Entries Recognized in 2026"
-titleZh: "2026 年谢璞儿童文学奖获奖寓言選讀"
+titleZh: "2026 年谢璞儿童文学奖获奖寓言选读"
 descriptionEn: "The 2026 Xie Pu Children’s Literature Award announced three Chinese fable entries, giving readers a current route into the genre."
 descriptionZh: "第七届谢璞儿童文学奖公示三篇或组寓言获奖作品，为读者提供当年的阅读线索。"
 bylineEn: "Li Riwei, Zhang Xianming, and Gui Jianxiong · award entries"
