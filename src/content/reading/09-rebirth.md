@@ -22,12 +22,20 @@ questionZh: "克制的结尾能给读者留下什么，而完整解释会拿走�
 publicDomain: false
 ---
 
-## Summary
+## A collection is more than its contents
 
-*Rebirth* is a collection of nine short stories. CNA’s award report describes the work as an exploration of death, relationships, and the continuation of life in ordinary settings, with humor alongside grief. The report says the judges valued the stories’ restrained endings, which leave ideas for readers to carry forward. The collection received the grand prize from a field of 276 entries.
+Liu Zijie's *Rebirth* is a collection of nine short stories and received the 2026 Golden Tripod Award's Grand Prize. The [Central News Agency report](https://www.cna.com.tw/news/acul/202611020032.aspx) introduces the book and its award. This Reading Room article offers an original guide to short-fiction reading; the stories remain available through their publisher and booksellers.
 
-## Evidence and scope
+A collection asks readers to move between separate narrative worlds. Each story establishes its own pace, voice, and expectation. A recurring image or change in tone can connect the pieces, while differences keep every story distinct. Reading one at a time makes those choices easier to notice.
 
-- Selection signal: winner of the 2026 Taiwan Literature Award Gold Book grand prize.
-- Public material: CNA reports the story count, number of entries, and judges’ views.
-- Reading focus: compare the judges’ comment about restraint with the ending of each story.
+## How an ending changes what came before
+
+Short fiction often leaves a large amount of interpretation to a small number of scenes. The last image, a withheld explanation, or a shift in the narrator's attention can alter the weight of earlier details. A reader can test this effect by writing down an expectation after the opening, then revisiting it after the ending.
+
+Tone also shapes interpretation. A humorous passage can make grief more visible through contrast in mood and rhythm. A quiet ending can give an ordinary action a second meaning. These possibilities invite readers to verify their interpretation in each story; the source report provides the award context, while the collection provides the text.
+
+## Keep a story notebook
+
+For each story, record the narrator, the central choice, one detail that returns, and the point where your understanding changes. Keep the notes short enough to compare across all nine pieces. After finishing the collection, group the stories by repeated questions or images.
+
+Then choose one ending and describe its effect in two versions: what the story explains, and what it leaves for the reader. This exercise helps identify how short fiction controls information. It also gives a reason to return to an earlier passage after the collection has changed your expectations.

@@ -60,6 +60,10 @@ const jsonLd = {
 
     <div class="post-body-grid">
       <div class="prose">
+        <details class="post-mobile-toc">
+          <summary>On this page</summary>
+          <TOC headings={headings} compact />
+        </details>
         <slot />
         <AdSlot />
         <p class="post-footer-note">

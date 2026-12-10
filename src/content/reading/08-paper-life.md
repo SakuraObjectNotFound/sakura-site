@@ -22,12 +22,22 @@ questionZh: "哪些书、课堂或交谈，成了你自己精神地图上的地�
 publicDomain: false
 ---
 
-## Summary
+## An intellectual life in ordinary scenes
 
-*Life on Paper* is a 2026 essay collection by Wang Yao. China Writers Network describes its subject as fragments of a personal intellectual history and an emotional map of an intellectual’s life. The report also covers a book discussion at the Shanghai Book Fair. Those public materials suggest a reading path through personal experience, scholarly life, and historical memory.
+Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) says eleven pieces first appeared in a column in *Shanghai Literature* and six were added for the collection. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
 
-## Evidence and scope
+The title invites a question about how a life becomes legible. A person's intellectual history may appear through books and ideas; it also grows through classrooms, friendships, family conversations, and repeated habits. Essays can connect these scales while keeping each detail in its lived setting.
 
-- Selection signal: the [China Writers Network 2026 fourth-issue literary-book shortlist](https://www.chinawriter.com.cn/n1/2026/0902/c459748-40791254.html) and a new-book event report.
-- Public material: the report describes the book’s theme and its Shanghai Book Fair discussion.
-- Reading focus: identify the people, places, and reading experiences that form the collection’s “inner map.”
+## Form as a way of thinking
+
+The book's public description notes an interest in bringing novelistic, poetic, and scholarly elements into essays. Form changes the reader's route through an idea. A scene can show a question taking shape. A remembered line can add a second voice. A short argument can clarify what the image has made the reader feel.
+
+Readers can notice when the writing moves between these modes. Ask what the scene contributes, what the reference adds, and where the author places uncertainty. This shows how form supports thought and gives stylistic changes a clear purpose.
+
+## Draw a personal map
+
+After reading a section, write down one place, one text, and one conversation connected to it. Add a line that explains how each item changed the narrator's thinking. This small map can reveal recurring subjects across essays.
+
+You can make a second map for your own life: a book that changed how you read, a class that opened a new question, or a conversation you still remember. Use a specific book, classroom, or conversation as each marker. The exercise places “intellectual life” in time and place.
+
+A collection assembled from earlier and newer pieces also gives readers a chance to notice continuity. Repeated questions can return with a different answer because the writer has changed, the context has changed, or the form has changed. That movement is part of the reading experience.

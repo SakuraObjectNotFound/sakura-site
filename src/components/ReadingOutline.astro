@@ -1,0 +1,38 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+  lang: 'en' | 'zh';
+  placement: 'desktop' | 'mobile';
+}
+
+const { headings, lang, placement } = Astro.props;
+const title = lang === 'zh' ? '本页目录' : 'On this page';
+const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const isZh = lang === 'zh';
+---
+
+{placement === 'desktop' ? (
+  <nav class="reading-outline-desktop" aria-label={title}>
+    <p class="reading-outline-title">{title}</p>
+    <ol class="reading-outline-list">
+      {items.map((heading) => (
+        <li class:list={[`depth-${heading.depth}`]}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+      ))}
+      <li><a href="#reading-reflection">{isZh ? '读后有感' : 'Reading reflection'}</a></li>
+      <li><a href="#reading-question">{isZh ? '思考' : 'Think about'}</a></li>
+    </ol>
+  </nav>
+) : (
+  <details class="reading-outline-mobile">
+    <summary>{title}</summary>
+    <ol class="reading-outline-list">
+      {items.map((heading) => (
+        <li class:list={[`depth-${heading.depth}`]}><a href={`#${heading.slug}`}>{heading.text}</a></li>
+      ))}
+      <li><a href="#reading-reflection">{isZh ? '读后有感' : 'Reading reflection'}</a></li>
+      <li><a href="#reading-question">{isZh ? '思考' : 'Think about'}</a></li>
+    </ol>
+  </details>
+)}

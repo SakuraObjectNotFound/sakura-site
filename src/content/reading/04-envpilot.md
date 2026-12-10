@@ -22,12 +22,26 @@ questionZh: "你的项目里，哪些环境配置错误反复出现，值得整�
 publicDomain: false
 ---
 
-## Summary
+## Why software setup repeats
 
-EnvPilot turns software setup trajectories into searchable experience. The authors introduce AES-Bench, which contains 112 real GitHub projects across nine programming languages, and report a 75% Pass@1 result on that benchmark. The paper studies structured experience and context-aware retrieval, then examines both mechanisms through ablation experiments. The result belongs to the authors’ setup tasks and evaluation process.
+Preparing a repository can involve runtime versions, system packages, language dependencies, environment variables, generated files, and commands that must run in a particular order. Project documentation covers some of these details. Others appear only after a command fails. An agent that starts each setup from scratch may repeat the same exploration across related projects.
 
-## Evidence and scope
+The [EnvPilot paper](https://arxiv.org/abs/2609.07357) studies whether an agent can reuse experience from earlier setup attempts. It stores information from execution trajectories in a structured memory and retrieves relevant guidance during a new task. The system begins with 667 curated experiences and adds a retrieval step to connect past cases to a current repository.
 
-- Selection signal: a September 2026 preprint on software setup in real repositories.
-- Evidence: the paper abstract, AES-Bench description, and reported experiments.
-- Reading focus: inspect the Pass@1 criteria, project-language mix, data sources, and memory retrieval strategy.
+## Experience needs context
+
+A remembered fix is useful when its conditions travel with it. A Java project may need a particular JDK and Maven combination; a Python project may depend on a system library that a lockfile cannot install. A note such as “install the missing package” may help on one machine and fail on another. A reusable record should include repository signals, tool versions, commands, the observed failure, and final verification.
+
+EnvPilot's retrieval design matters because similarity can surface a misleading recipe. Context-aware retrieval aims to connect a past trajectory to the current task. Structured experience gives the agent a way to combine setup strategies that have been checked in earlier runs.
+
+## Reading the benchmark result
+
+The paper introduces AES-Bench, a benchmark with 112 real GitHub instances across nine programming languages. The authors report a 75% Pass@1 success rate for EnvPilot and say structured experience and context-aware retrieval both contribute to its performance. Pass@1 records whether the first attempt passes the benchmark's checks. The figure describes this task set and evaluation procedure.
+
+A benchmark result provides a reason to study experience reuse; a team still needs a local trial. Repository versions, operating systems, hidden dependencies, and test commands shape setup success. A practical comparison should include clean-container builds, execution time, repeated attempts, and the quality of the final environment.
+
+## Turning setup logs into team knowledge
+
+Teams can start with a small library of verified setup records. Store each record beside its repository or in an internal knowledge base with an owner, date, environment, commands, and validation result. Let an agent retrieve the records and show which one it used. When a setup step changes, update the entry and keep its history.
+
+This approach turns trial and error into reviewable experience. Engineers can see why the agent selected a recipe, correct stale instructions, and add a record after an unusual failure. Useful memory is a tested trail with its conditions attached.

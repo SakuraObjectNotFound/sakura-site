@@ -22,12 +22,26 @@ questionZh: "在允许社区 skill 访问文件或凭据之前，你希望先看
 publicDomain: false
 ---
 
-## Summary
+## A skill belongs to the software supply chain
 
-The researchers behaviorally verified 98,380 entries from two community skill registries. They confirmed 157 malicious skills and recorded 632 vulnerabilities. The paper describes attacks that steal data or hijack an agent’s decisions, including instruction manipulation and abuse of platform mechanisms. The authors report that 93.6% of confirmed samples were removed within 30 days after responsible disclosure. These figures describe the registries and verification process used in this study.
+An agent skill can include instructions, configuration, and helper code. A registry makes these packages easy to discover, while an agent may follow their directions with access to files, tools, or credentials. That combination raises familiar supply-chain questions: who published the package, what does it execute, and which permissions accompany it?
 
-## Evidence and scope
+The [2026 arXiv study](https://arxiv.org/abs/2602.06547) examined 98,380 entries from two community registries. Its authors confirmed 157 malicious skills and catalogued 632 vulnerabilities. The report describes credential theft and instruction-based manipulation, including packages that use code and platform trust to extend their reach. Registry maintainers removed the confirmed samples after responsible disclosure.
 
-- Selection signal: community skill registries distribute files that can contain instructions and executable code.
-- Evidence: the v4 arXiv paper, dataset, and disclosure figures.
-- Reading focus: distinguish behavioral verification, static scanning, and judgments about malicious intent. The study’s counts do not establish a malicious-skill rate for every registry.
+## What the counts describe
+
+The study combines static pattern checks with behavioral verification. A suspicious string can point reviewers toward a package; observed behavior provides more direct evidence about its actions. The paper's counts describe two registries and the researchers' verification process. They describe the audited sample and give no rate for every registry or every package available today.
+
+The public dataset and detection pipeline give other researchers a way to repeat parts of the analysis. Reproduction needs clear labels, versioned snapshots, and a method for distinguishing intentional behavior from benign code that matches a pattern. Registry contents change, so a later audit may produce a different count.
+
+## A review path for agent skills
+
+Before installation, read the manifest and executable files. Look for network calls, shell commands, credential access, unexpected file reads, and instructions that ask an agent to conceal an action. Compare the declared purpose with the code's behavior.
+
+Run unfamiliar code in a disposable workspace with synthetic credentials and limited network access. Observe its file and process activity. Keep a record of the package version and source. These steps give reviewers concrete evidence for a decision about permissions.
+
+## Questions for a registry
+
+A useful registry can record publisher identity, repository history, release changes, dependency sources, and review status. Automated scans can flag patterns for people to inspect. A behavior test can show what a package does in a bounded environment. Users need an understandable permission summary and a route for reporting concerns.
+
+Agent ecosystems depend on fast sharing. They also depend on provenance and controls that make inspection part of installation. The paper offers observed attacks, a dataset, and a detection pipeline that product teams can use to improve how skills are reviewed and granted access.

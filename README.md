@@ -43,8 +43,8 @@ scripts/              review metrics
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
-- Reading Room: `/reading/` and `/zh/reading/` use a separate identity on the same domain. The browser remembers the chosen language; each route renders one language. The 16 selections cover four categories and include a reading reflection and a question to consider.
-- Modern literary works link to publishers and editorial sources with summaries and preview notes. Public-domain fables include the source text and a new English translation.
+- Reading Room: `/reading/` and `/zh/reading/` use a separate identity on the same domain. The browser remembers the chosen language; each route renders one language. The 16 selections have full original Reading Room articles, with a reading reflection and a question at the end.
+- Modern literary entries link to publisher information and include original reading guides. Public-domain fables include the source text and a fresh English translation.
 
 ## Review
 

@@ -22,12 +22,18 @@ questionZh: "当代寓言借动物或植物角色，能够表达哪些直接议�
 publicDomain: false
 ---
 
-## Summary
+## Three award entries
 
-The award notice for the seventh Xie Pu Children’s Literature Award, published on 8 December 2026, names three fable entries: Li Riwei’s “The Fierce Black Dog” and one other story, Zhang Xianming’s “Wild Vine and Maple” and two others, and Gui Jianxiong’s “The Horse and the Old Goat” and two others. The report provides titles and authors, which readers can use to locate the published stories.
+The [8 December 2026 award notice](https://m.voc.com.cn/xhn/news/202612/34459913.html) names three fable entries in the seventh Xie Pu Children's Literature Award: Li Riwei's *The Fierce Black Dog* and one other fable, Zhang Xianming's *Wild Vine and Maple* and two others, and Gui Jianxiong's *The Horse and the Old Goat* and two others. The notice gives readers titles and authors; this page provides an original guide to reading the genre. The contemporary stories themselves remain with their publishers.
 
-## Evidence and scope
+## What a fable can do
 
-- Selection signal: the award notice for the seventh Xie Pu Children’s Literature Award appeared on 8 December 2026.
-- Scope: the report lists the finalist entries. This page uses the titles and list information; it does not summarize the full stories.
-- Next step: locate the original publication, read the complete entries, and add plot summaries and reflections from the texts.
+A fable compresses a question into a small scene. An animal, plant, or object can make a human habit easier to see from the outside. The form often invites a reader to connect an action with a consequence, while leaving room to ask whether the lesson fits every situation.
+
+When reading a contemporary fable, observe who has power, what each character knows, and which detail changes the result. Then ask whether the ending gives a clear rule or leaves a problem open. A reader can compare two fables that use similar characters and discover different judgments.
+
+## Read the published entries
+
+Use the award list to locate the full stories through their magazines, books, or publishers. Keep each title and source beside your notes so the list remains distinct from the stories. Record one scene, one choice, and one question raised by the ending.
+
+The three entries named in the notice suggest several routes into the genre: a dog as a character, a relationship between plants, and an encounter between a horse and an older goat. The full works will determine how those images function. Reading them first keeps the interpretation close to the authors' choices.

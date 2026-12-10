@@ -22,12 +22,26 @@ questionZh: "如果从你的编码智能体配置中移除一个环节，你会�
 publicDomain: false
 ---
 
-## Summary
+## The work around a model call
 
-Every coding agent runs inside a harness, yet the contribution of that harness has been difficult to measure. HarnessTax studies how production coding-agent systems and their individual components affect cost and task success. It also asks when a harness adds expense and when it changes the problems a model can solve. The paper was submitted on 3 December 2026.
+A coding agent sends more than a user's request to a model. Each turn can also include system instructions, tool descriptions, earlier conversation, and command output. The harness decides which material to send and which actions the model can take. Those choices can add useful capabilities, as well as tokens, latency, and extra steps.
 
-## Evidence and scope
+The [HarnessTax study](https://arxiv.org/abs/2612.05657) measures these effects across eight models, three production harnesses, and four benchmarks. The authors compare cost with task success, then vary individual components to isolate their effects. This design helps separate a product's overall behavior from the contribution of one feature.
 
-- Selection signal: submitted in December 2026 and focused on coding-agent harnesses.
-- Evidence: the arXiv record and abstract.
-- Reading focus: inspect how the paper defines cost, success, and harness components, then compare its setup with your own development workflow.
+## Cost and success can move separately
+
+In the tested settings, harness choice often changed cost more than success rate. One example compares Claude Code with Pi on Terminal-Bench 4.0: Claude Code used about 2.1 times the cost. Success rates showed no statistically detectable difference in that comparison. The paper also reports a Codex subagent configuration that increased cost on Terminal-Bench 2.0 while success remained similar.
+
+These examples describe specific models and test sets. An image-heavy workflow may benefit from a feature that a shell benchmark never uses. A low-cost setup may also shift more review work to developers. Cost per accepted task gives a clearer comparison than cost per model call.
+
+## Where the harness tax accumulates
+
+The study points to repeated system prompts, tool definitions, and growing context as sources of expense. Tool descriptions consume input even when a model never calls those tools. Old logs may be sent again after their immediate value has passed. Parallel agents add calls and context; they can shorten a task when its parts divide cleanly.
+
+Teams can measure input and output tokens per task, repeated context, tool-call count, retries, wall-clock time, and accepted completion. A component-level experiment can then show whether an added tool or subagent changes results enough to justify its cost.
+
+## Reproducing the comparison
+
+Use a fixed task set and a common verifier. Record the model version, reasoning setting, harness release, tool permissions, and pricing. Run repeated trials to capture variation. Report success and cost together, then inspect cases where the harness changed what the model could do.
+
+This turns “Which agent is best?” into a question a team can answer for its own work. A small tool set may suit short maintenance tasks. A richer setup may help with visual input, delegation, or long experiments. Measure the configuration against the work the team runs.

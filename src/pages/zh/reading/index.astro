@@ -5,6 +5,6 @@ import ReadingLayout from '../../../layouts/ReadingLayout.astro';
 
 const entries = await getCollection('reading');
 ---
-<ReadingLayout lang="zh" title="精选阅读" description="阅读技术研究、散文、短篇小说与中国寓言，查看每篇选读的来源、导读与读后有感。" alternatePath="/reading/">
+<ReadingLayout lang="zh" title="精选阅读" description="阅读技术研究、散文、短篇小说与中国寓言的原创正文，并查看来源、文末读后有感与思考。" alternatePath="/reading/">
   <ReadingIndex entries={entries} lang="zh" />
 </ReadingLayout>

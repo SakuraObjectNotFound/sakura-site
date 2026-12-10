@@ -26,6 +26,14 @@ publicDomain: true
 
 > A man in the state of Song was plowing his field. A tree stump stood there. A hare ran into it, broke its neck, and died. The man set down his plow and kept watch by the stump, hoping to catch another hare. No other hare came, and people in the state of Song laughed at him. Those who try to govern people of their time with the policies of former kings are like the man who watched the stump.
 
-## Reading note
+## How the argument is built
 
-The final sentence connects the farmer’s choice to the chapter’s argument about governing. Read the accident, the farmer’s inference, and the author’s application as three distinct steps.
+The passage has three steps. First, an unexpected event gives the farmer a hare. Next, he treats that event as a repeatable method. Finally, the chapter applies his mistake to governing: a policy formed for an earlier age may fail when conditions change.
+
+The comparison asks readers to examine the evidence behind a rule. One successful outcome can be memorable. It can also result from chance, a condition that has since changed, or a combination of factors. The farmer's plan ignores those possibilities.
+
+## Testing a familiar method
+
+The fable stays useful when readers apply the question carefully. A method that worked once deserves a closer look before it becomes a routine. What conditions made it work? Are those conditions present again? What would count as evidence that the method has stopped working?
+
+Choose one habit at work or at home and answer those questions. The exercise turns an old story about a tree stump into a small test of present-day judgment.

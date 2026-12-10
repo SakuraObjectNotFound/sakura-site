@@ -22,12 +22,24 @@ questionZh: "反复走访同一片地方，会怎样改变写作者对山川与�
 publicDomain: false
 ---
 
-## Summary
+## A book built from repeated visits
 
-*Notes from Western Yunnan* brings together ten essays. Yang Yongkang made four research trips to the region over a decade, observing and recording its terrain and living communities. The editorial note describes the book through its mountains, plants, wildlife, and local lives, and names essays such as “White as a Snow Mountain” and “A Sky Full of Stars.”
+Yang Yongkang's *Notes from Western Yunnan* gathers ten essays drawn from four visits over a decade. The [China Writers Network shortlist entry](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes extended fieldwork and records the book's attention to terrain, plants, animals, and local life. This guide uses those published details to suggest a way into the collection.
 
-## Evidence and scope
+Repeated visits change what a writer can notice. The first trip may establish a route and a vocabulary for the place. Later trips make seasonal differences and local rhythms easier to see. Time also tests an early impression: a path that seemed empty may become a meeting point; a distant feature may prove central to daily life.
 
-- Selection signal: the 2026 fifth-issue literary-book shortlist from China Writers Network.
-- Publication: Beiyue Literature and Art Press, September 2026.
-- Scope: the public recommendation describes the collection and fieldwork; this page does not reproduce the essays.
+## Field observation and responsibility
+
+Nature writing gains depth when it connects a place to the people who live there. A mountain can appear as a view, a source of water, a route, or a memory. The writer's position matters: where the observer stands, how long they stay, who they speak with, and what they can learn from a short visit.
+
+A reader can track this movement through a notebook. Write down each place name, species, person, and time marker. Then ask what role each detail plays. Does it help establish a route? Does it carry a local history? Does it change how the narrator understands the scene?
+
+## Read with a map
+
+Keep a map of western Yunnan nearby and mark locations only when the source provides enough detail. Avoid filling blank areas with guesses. A map can help readers understand distance and terrain, while the essay remains responsible for the texture of a place: sound, weather, work, and conversation.
+
+After each section, write two lines: one about what the author saw and one about what the text lets the reader know. The gap between them is useful. It shows how field notes become literary selection, and how a long observation period can shape a concise scene.
+
+## Returning to a place
+
+A return visit can correct the certainty of a first impression. It can also reveal details a brief stop would miss. When reading the collection, look for signs that the writer's understanding has developed across time, then compare them with what remains constant in the description. That is one way to read fieldwork as both a source of knowledge and a form of relationship.

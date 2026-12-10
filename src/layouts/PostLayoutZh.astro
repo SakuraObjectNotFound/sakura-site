@@ -59,6 +59,10 @@ const jsonLd = {
 
     <div class="post-body-grid">
       <div class="prose">
+        <details class="post-mobile-toc">
+          <summary>本页目录</summary>
+          <TOC headings={headings} lang="zh" compact />
+        </details>
         <slot />
         <AdSlot lang="zh" />
         <p class="post-footer-note">

@@ -18,8 +18,8 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading and reflection.'}</h1>
   <p class="reading-hero-copy">
     {isZh
-      ? '这里收录技术研究、散文、短篇小说与中国寓言。中英文内容分开呈现，每页只显示一种语言；每篇都附来源、导读、读后有感和一个供读者思考的问题。'
-      : 'Explore technology papers, essays, short fiction, and Chinese fables. English and Chinese have separate pages, each with its source, a reading guide, a reflection, and a question to consider.'}
+      ? '这里收录技术研究、散文、短篇小说与中国寓言。中英文页面分开呈现。每篇都有阅读室原创正文、来源链接，以及放在文末的读后有感和思考；公版寓言附原文与新译。'
+      : 'Explore technology papers, essays, short fiction, and Chinese fables. Each language has its own page, with an original Reading Room article, source links, and a closing reflection and question. Public-domain fables include the source text and a fresh translation.'}
   </p>
   <div class="reading-proof-row">
     <span>{isZh ? '16 篇选读 · 中英分页面' : '16 reading selections'}</span>
@@ -31,13 +31,13 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
 <section class="shell reading-editorial" aria-label={isZh ? '编辑说明' : 'Editorial note'}>
   <p>
     {isZh
-      ? '选题信号来自近期论文、读者榜单、文学编辑推荐或评选名单。现代作品页面提供题录、内容提要和预读感想，并链接到原发布方；古典公版篇目附原文与新译。'
-      : 'Selection signals come from recent papers, reader polls, literary editors, and award lists. Pages on modern works offer bibliographic details, summaries, and preview notes with links to the original publisher. Public-domain classics include the source text and a fresh translation.'}
+      ? '技术文章依据论文整理，文学导读参考出版信息、作者访谈或编辑推荐；现代作品页附原作出处，方便继续阅读。'
+      : 'The articles draw on research papers, book information, interviews, and editorial recommendations. Modern literary entries include an original Reading Room essay and a link to the publisher.'}
   </p>
   <p>
     {isZh
-      ? '散文与小说的“读后有感”会标出依据范围。以公开简介为基础的篇目属于预读札记，读完原作后可以继续修订。'
-      : 'Each reading reflection states the material behind its observations. Notes based on public descriptions are labeled as previews and can be revised after reading the full work.'}
+      ? '散文与小说的原创导读标明资料范围；读后有感和思考都放在正文末尾。'
+      : 'The modern literature guides identify their source material. Each reading reflection and reader question follows the article.'}
   </p>
 </section>
 

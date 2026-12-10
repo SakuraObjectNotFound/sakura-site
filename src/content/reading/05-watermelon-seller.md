@@ -22,12 +22,20 @@ questionZh: "写作者把家庭记忆写成散文时，哪些细节适合留在�
 publicDomain: false
 ---
 
-## Summary
+## Place, family, and the public voice
 
-*The Watermelon Seller* follows Hong Ni’s memories of coastal Changhua and her family ties, including a mother who repairs fishing nets and a father who can feel like a distant relative. The essays also trace life between home and elsewhere, along with the writer’s effort to understand what she hides, wants, and chooses to share. The publisher describes a voice shaped by restraint, self-observation, and humor. In an interview, Hong Ni discusses the privacy boundaries she sets when writing about family.
+Hong Ni's first essay collection takes its title from the author's street-interview work. Public book information describes a childhood in coastal Changhua, family memories, leaving home for the north, and the experience of returning between places. It also identifies the writer's mother, who mends fishing nets, as part of that family portrait. This article is an original guide based on the [publisher information and interview coverage](https://www.cna.com.tw/proj_goodbook/literature/4443); the collection itself remains with its publisher.
 
-## Evidence and scope
+The setting offers a way into the essays. A coastline is both a lived neighborhood and a place people imagine from a distance. A family story also changes as it moves from memory to conversation and then to the page. Readers can watch how the narrator's public voice meets private experience, and how humor changes the distance between the two.
 
-- Selection signal: Hong Ni appeared on [Readmoo’s 2026 Mandarin-literature reader list](https://news.readmoo.com/2026/11/18/2026myvote/).
-- Publication: Yuan-Liou published the collection in April 2026; a CNA feature describes its themes.
-- Scope: the poll’s total votes describe the event and do not measure sales of this book.
+## Writing about people close to us
+
+Personal writing makes choices about consent, privacy, and emphasis. A family member may appear in a story, while the writer's memory remains only one view of a shared event. Details can make a scene vivid; they can also expose another person's private life. The writing question is therefore practical: what does a detail help the reader understand, and whose boundary does it cross?
+
+A useful way to read this collection is to notice where the narration pauses, makes a joke, or turns inward. Those moves can signal how the writer handles discomfort. They also remind readers that a narrator is shaping an account, even when the material comes from everyday life.
+
+## A reading practice
+
+Keep a short list of places, people, and shifts in tone. Beside each entry, mark whether it comes from the book description, an interview, or your own observation of the work. This separation makes interpretation easier to check after reading the collection.
+
+Then write one sentence about a memory you could share and one about a detail you would keep private. The difference can reveal what you consider yours to tell. That question gives the title a second meaning: a person who sells something in public also chooses what stays inside the family home.

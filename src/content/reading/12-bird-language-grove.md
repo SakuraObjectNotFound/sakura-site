@@ -22,12 +22,24 @@ questionZh: "群体里的玩笑从什么时候变成持续的排斥？谁应该�
 publicDomain: false
 ---
 
-## Summary
+## An image of exclusion
 
-*The Grove of Birdsong* is set in a university residence and follows Sichen, a student who understands animals but struggles to fit into his peer group. The recommendation reads the nets and chains in the bird sanctuary as reflections of his situation. It also describes teasing, quiet exclusion, and the narrator’s delayed guilt. Campus life and the fate of the birds share the same narrative space.
+Chen Xiaoshou's school story *The Grove of Birdsong* connects a student treated as an outsider with an enclosed bird grove. The [China Writers Network's September recommendation](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html) identifies the story's magazine publication and its recommenders. This original guide uses the public description as a starting point; it leaves the story itself with the magazine.
 
-## Evidence and scope
+The grove offers a physical image for a social boundary. A group can decide who belongs through repeated small choices: who is invited, whose words are taken seriously, and who becomes the subject of a joke. These actions may seem minor when viewed separately. Together they shape a person's space inside the group.
 
-- Selection signal: the September 2026 China Writers Network short-fiction recommendation.
-- Publication: *October*, issue 5 of 2026.
-- Reading focus: track how the sanctuary imagery enters the characters’ relationships and when the narrator recognizes personal responsibility.
+## Following the group's attention
+
+Readers can track who speaks, who watches, and who acts. A narrator may recognize a harm late, which changes how earlier observations feel. A reader can return to those scenes and ask what was visible at the time, what was ignored, and which character had the power to intervene.
+
+The bird grove gives that question a second setting. The treatment of a group of animals can echo the treatment of a student, while the comparison also asks what people notice about lives outside their own. A close reading stays with the story's specific details and lets them shape a wider interpretation gradually.
+
+## A practical reading map
+
+Make three columns: group actions, the student's response, and the narrator's understanding. Add details as they appear. Mark the point when a repeated behavior becomes a pattern. Then note whether a character names the pattern, changes it, or continues it.
+
+This map can help readers distinguish intent from impact. A person may describe an act as playful while another person experiences it as exclusion. A story can ask readers to attend to that difference and to the moment when someone chooses to respond.
+
+## Discussing responsibility
+
+When does a joke become a rule that keeps someone out? What can a bystander do when the pattern feels ordinary to the group? These questions work beyond the story because exclusion often grows through repeated habits. Reading closely can help readers notice how those habits begin and what interrupting them might require.

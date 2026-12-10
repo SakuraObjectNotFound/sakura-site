@@ -26,6 +26,14 @@ publicDomain: true
 
 > A man who lived near the frontier was skilled at reading omens. One day, for no apparent reason, his horse ran off into the territory of the Hu. Everyone came to console him. “How do you know this will not bring good fortune?” his father said. Months later, the horse returned with a fine horse from the Hu. Everyone congratulated him. “How do you know this will not bring misfortune?” his father replied. The household now had good horses, and his son loved to ride. He fell and broke his thigh. Everyone came to console them. “How do you know this will not bring good fortune?” his father said. A year later, the Hu invaded the frontier. The able-bodied men took up their bows and fought. Nine out of ten people living near the frontier died. The son was spared because of his injury, and father and son stayed together. Good fortune can turn into misfortune, and misfortune into good fortune; the changes have no fixed limit and their depths cannot be measured.
 
-## Reading note
+## The repeated question
 
-The passage repeats the neighbors’ acts of consolation and congratulations. That pattern shows how judgment depends on the information available at the time. The ending places one family’s experience within a wider upheaval.
+Each turn changes what the neighbors believe an event means. The father responds with a question that keeps the judgment open. The story builds its rhythm through loss, return, injury, and war; a later event gives an earlier one a different place in the sequence.
+
+This structure does not require readers to label every outcome as secretly good. It shows how limited a prediction can be when it relies on one moment. The family can respond to what has happened while leaving room for what remains unknown.
+
+## Separate event from forecast
+
+Try writing two sentences about a difficult event. The first states what happened. The second states what you predict will happen next. Keeping them separate can reduce the urge to treat a forecast as a fact.
+
+The story also points to how circumstance shapes a person's options. A single event may close one path and open another, while the wider context continues to change. Readers can notice both the immediate loss and later consequences while accepting that the full course of events remains unknown.

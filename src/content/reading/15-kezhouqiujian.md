@@ -26,6 +26,14 @@ publicDomain: true
 
 > A man from Chu was crossing a river by boat when his sword fell into the water. He quickly carved a mark on the boat and said, “This is where my sword fell in.” When the boat reached the other bank, he climbed into the water and searched beneath the mark. The boat had moved on, while the sword had stayed where it fell. To search for the sword this way was surely a mistake.
 
-## Reading note
+## The mark and the moving boat
 
-The fable appears in *Chajin*, a chapter about observing the present. The chapter extends the mark on the boat into a discussion of laws and changing circumstances. Compare the movement in the story with the change described in the argument.
+The traveler records a location on an object that continues to move. His mark stays visible, while the relation between the mark and the river changes. The error comes from treating a record of the past as a current map.
+
+The passage appears in *Chajin*, a chapter concerned with observing the present. Its image can help readers think about rules, measurements, and procedures that assume their setting remains fixed. A rule can stay the same while the conditions around it change.
+
+## Check the conditions
+
+When a workflow fails, ask which assumption it carries. Does a command depend on a particular directory, version, or permission? Does a policy assume a system that has since changed? Listing those conditions can reveal whether the procedure still matches the task.
+
+The story offers a compact check: record the change, then update the search. This applies to technical work and everyday decisions. A useful method links an action to its current result; an earlier mark records a past moment.

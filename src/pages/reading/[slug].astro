@@ -1,14 +1,17 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
+import ReadingOutline from '../../components/ReadingOutline.astro';
+import { readingTime } from '../../utils';
 
 export async function getStaticPaths() {
   return (await getCollection('reading')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
 }
 
 const { entry } = Astro.props;
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const data = entry.data;
+const minutes = readingTime(entry.body);
 const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fiction': 'Short fiction', 'chinese-fables': 'Chinese fable' };
 ---
 <ReadingLayout title={data.titleEn} description={data.descriptionEn} alternatePath={`/zh/reading/${entry.id}/`}>
@@ -18,19 +21,29 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
       <p class="reading-kicker">{categoryNames[data.category]} · {data.signalEn}</p>
       <h1>{data.titleEn}</h1>
       <p class="reading-article-lead">{data.descriptionEn}</p>
-      <div class="reading-meta"><span>{data.bylineEn}</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain text' : 'Source-linked reading note'}</span></div>
+      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain text and translation' : 'Original Reading Room article'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
     </header>
-    <section class="author-note" aria-labelledby="author-note-title">
-      <p class="reading-kicker">Reading reflection</p>
-      <h2 id="author-note-title">A response to this reading</h2>
-      <p>{data.authorNoteEn}</p>
-    </section>
-    <section class="reading-question" aria-labelledby="reader-question-title">
-      <p class="reading-kicker">Think about</p>
-      <h2 id="reader-question-title">{data.questionEn}</h2>
-    </section>
-    <div class="reading-content prose"><Content /></div>
-    <a class="reading-back-link" href="/reading/">← Back to all selections</a>
+    <div class="reading-body-grid">
+      <div class="reading-body-main">
+        <ReadingOutline headings={headings} lang="en" placement="mobile" />
+        <div class="reading-content prose"><Content /></div>
+      </div>
+      <aside class="reading-body-aside">
+        <ReadingOutline headings={headings} lang="en" placement="desktop" />
+      </aside>
+    </div>
+    <div class="reading-endnotes">
+      <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
+        <p class="reading-kicker">Reading reflection</p>
+        <h2 id="author-note-title">A response to this reading</h2>
+        <p>{data.authorNoteEn}</p>
+      </section>
+      <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">
+        <p class="reading-kicker">Think about</p>
+        <h2 id="reader-question-title">{data.questionEn}</h2>
+      </section>
+      <a class="reading-back-link" href="/reading/">← Back to all selections</a>
+    </div>
   </article>
 </ReadingLayout>

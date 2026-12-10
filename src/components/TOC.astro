@@ -4,16 +4,17 @@ import type { MarkdownHeading } from 'astro';
 interface Props {
   headings: MarkdownHeading[];
   lang?: 'en' | 'zh';
+  compact?: boolean;
 }
 
-const { headings, lang = 'en' } = Astro.props;
+const { headings, lang = 'en', compact = false } = Astro.props;
 const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const title = lang === 'zh' ? '本页目录' : 'On this page';
 ---
 
 {items.length > 1 && (
   <nav class="toc" aria-label={title}>
-    <p class="toc-title">{title}</p>
+    {!compact && <p class="toc-title">{title}</p>}
     <ul>
       {items.map((heading) => (
         <li class:list={[`depth-${heading.depth}`]}>
