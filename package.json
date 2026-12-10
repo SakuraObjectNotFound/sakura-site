@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build --force",
+    "build": "astro build --force && node scripts/set-static-site-url.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

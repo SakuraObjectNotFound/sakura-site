@@ -2,7 +2,7 @@
 
 面向 Java / Spring Boot 的 AI 集成教程与实践笔记，配可运行的开源 demo。
 
-目标域名：**https://zhongjiarong.eu.cc** · English: [README.md](README.md)
+站点地址：**https://sakura-site-5it.pages.dev** · English: [README.md](README.md)
 
 ## 技术栈
 
@@ -46,8 +46,8 @@ docs/                GitHub 增长计划
 ## 部署
 
 1. 推到 GitHub。
-2. 运行 `npm run build`，再用 Wrangler 将 `dist` 上传到 `java-ai-notes` Pages 项目。
-3. 自定义域：`zhongjiarong.eu.cc`。
+2. 运行 `npm run build`，再执行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
+3. 部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
 ## AdSense
 
@@ -57,5 +57,5 @@ docs/                GitHub 增长计划
 ## 相关
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
-- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [Java AI Notes](https://sakura-site-5it.pages.dev) — 线上站点。
+- [浏览器工具箱](https://sakura-site-5it.pages.dev/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。

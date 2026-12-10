@@ -3,7 +3,7 @@
 Practical AI integration for Java and Spring Boot — tutorials, field notes, and small
 open-source demos.
 
-Target domain: **https://zhongjiarong.eu.cc** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
+Site: **https://sakura-site-5it.pages.dev** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
 ## Stack
 
@@ -64,8 +64,8 @@ npm run build
 ## Deploy
 
 1. Push this repository to GitHub.
-2. Build with `npm run build`; upload `dist` to the `java-ai-notes` Pages project with Wrangler.
-3. Custom domain: `zhongjiarong.eu.cc`.
+2. Build with `npm run build`; upload `dist` to the `sakura-site` Pages project with `npx wrangler pages deploy dist --project-name sakura-site --branch main`.
+3. Set `PUBLIC_SITE_URL` to an HTTPS origin before building if deploying to another domain.
 
 ## AdSense
 
@@ -75,5 +75,5 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 ## Related
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.
-- [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
+- [Java AI Notes](https://sakura-site-5it.pages.dev) — the live site.
+- [Toolbox](https://sakura-site-5it.pages.dev/tool/) — browser-local developer and media tools.
