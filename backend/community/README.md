@@ -1,6 +1,6 @@
 # Forum and article comments
 
-Cloudflare Pages and Workers Static Assets each serve the site from `dist`. Both route `/api/community/*` to the GCP community service, which listens on `127.0.0.1:8791`. Pages reaches the service through its Tunnel hostname. Workers uses a private VPC Service. Both deployments use the same `COMMUNITY_PROXY_KEY` stored on GCP in `/etc/sakura-community.env`.
+Workers Static Assets serves the site from `dist`. The Worker routes `/api/community/*` through a private VPC Service to the GCP community service, which listens on `127.0.0.1:8791`. Both use the same `COMMUNITY_PROXY_KEY`, stored on GCP in `/etc/sakura-community.env`.
 
 The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count approved topics, comments, and replies. Signed-in readers can submit content for review. Administrators can review submissions and create 24-hour invite codes from the forum or use SSH.
 
@@ -14,7 +14,7 @@ The account page is available at `/account/` and `/zh/account/`. A new super adm
 
 Use Python 3.10 or later with SQLite support. Create a system user and group named `sakura-community`. Install `server.py` in `/opt/sakura-community` and `sakura-community.service` under `/etc/systemd/system`. Create `/etc/sakura-community.env` with mode `0600`, containing `COMMUNITY_PROXY_KEY` set to a random secret of at least 32 characters. Run `systemctl daemon-reload` and `systemctl enable --now sakura-community`. Systemd sets up the state directory at `/var/lib/sakura-community`.
 
-Set the Tunnel origin to `http://127.0.0.1:8791` and keep the listener on loopback. For Pages, store the Tunnel hostname as the HTTPS `COMMUNITY_ORIGIN`. For Workers, bind a VPC Service targeting the listener as `COMMUNITY_BACKEND` and set `COMMUNITY_ORIGIN` to `http://127.0.0.1:8791`. Use the same shared secret on the gateway and server.
+Bind a VPC Service targeting the loopback listener as `COMMUNITY_BACKEND` and set `COMMUNITY_ORIGIN` to `http://127.0.0.1:8791`. Use the same shared secret on the gateway and server.
 
 ## Moderation
 

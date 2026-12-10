@@ -17,7 +17,7 @@ const { post, headings } = Astro.props;
 const { title, description, summaryZh, pubDate, updatedDate, tags } = post.data;
 const minutes = readingTime(post.body);
 const slug = postSlug(post);
-const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const site = Astro.site ?? new URL('https://sakura-site.objectnotfound6.workers.dev');
 const url = new URL(Astro.url.pathname, site).toString();
 
 const jsonLd = {

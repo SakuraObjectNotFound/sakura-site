@@ -12,7 +12,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    site: context.site ?? 'https://zhongjiarong.eu.cc',
+    site: context.site ?? 'https://sakura-site.objectnotfound6.workers.dev',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,

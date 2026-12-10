@@ -1,4 +1,4 @@
-import { onRequest } from '../functions/api/community/[[path]].js';
+import { onRequest } from './community.js';
 
 const communityPrefix = '/api/community/';
 

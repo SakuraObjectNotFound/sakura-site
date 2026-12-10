@@ -14,7 +14,7 @@
 
 - Astro 5 + Markdown content collections
 - 纯 CSS（无 Tailwind、无客户端框架）
-- Cloudflare Pages 和 Workers Static Assets
+- Cloudflare Workers Static Assets
 - 可选 Google AdSense（环境变量控制）
 - GCP 只用于 demo/API，不参与静态站托管
 
@@ -86,8 +86,8 @@ npm run preview
 
 ## 部署
 
-- Cloudflare Pages 提供主域名和备用地址。
-- 运行 `npm run deploy:workers` 发布独立 Workers 版本。静态路由和私有后端绑定位于 `wrangler.workers.jsonc`。
+- Worker `sakura-site` 提供正式站点 `sakura-site.objectnotfound6.workers.dev`。
+- 运行 `npm run deploy:workers` 发布。静态路由和私有后端绑定位于 `wrangler.workers.jsonc`。
 - 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
 
 ## AdSense

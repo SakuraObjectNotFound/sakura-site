@@ -22,7 +22,7 @@ const {
   rss = '/rss.xml',
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const site = Astro.site ?? new URL('https://sakura-site.objectnotfound6.workers.dev');
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const canonical = new URL(Astro.url.pathname, site);
 const englishPath = lang === 'zh'
