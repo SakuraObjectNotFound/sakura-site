@@ -22,11 +22,20 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
   </section>
 
   <section class="shell section article-directory" data-article-directory data-lang="zh">
-    <div class="article-directory-head"><h2>浏览教程</h2><p>共 {posts.length} 篇 · 按标题或主题查找</p></div>
+    <div class="article-directory-head">
+      <div>
+        <p class="section-kicker">归档</p>
+        <h2>浏览教程</h2>
+      </div>
+      <p>共 {posts.length} 篇 · 按标题或主题查找</p>
+    </div>
     <label class="article-search"><span>搜索文章</span><input type="search" data-article-search placeholder="试试 RAG、MCP、Java…" /></label>
     <div class="article-topics" aria-label="文章主题">
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">全部</button>
       {topics.map((topic) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false">{topic}</button>)}
+      {topics.length > 8 && (
+        <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">更多主题 +</button>
+      )}
     </div>
     <p class="article-count" data-article-count aria-live="polite"></p>
     <div class="post-grid" data-article-grid>

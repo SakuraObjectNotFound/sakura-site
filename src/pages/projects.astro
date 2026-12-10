@@ -18,6 +18,13 @@ import { GITHUB_URL } from '../consts';
   </section>
 
   <section class="shell section">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">Repositories</p>
+        <h2>{projects.length} projects</h2>
+      </div>
+      <a href={GITHUB_URL}>GitHub ↗</a>
+    </div>
     <div class="project-grid">
       {projects.map((project) => (
         <article class="project-card">

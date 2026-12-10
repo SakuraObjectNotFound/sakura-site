@@ -3,7 +3,7 @@ const json = (status, error) => Response.json({ error }, {
   headers: { 'Cache-Control': 'no-store' },
 });
 
-const route = /^(?:health|session(?:\/renew)?|login|register|activate|logout|topics|moderation|invite|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
+const route = /^(?:health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
 
 async function readBody(request) {
   const reader = request.body?.getReader();
@@ -69,7 +69,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       if (!body) return json(400, 'invalid');
       headers['Content-Type'] = 'application/json';
     }
-    if (path === 'login' || path === 'register' || path === 'activate') {
+    if (path === 'login' || path === 'register' || path === 'activate' || path === 'email/code') {
       const client = request.headers.get('CF-Connecting-IP') || 'unknown';
       const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(env.COMMUNITY_PROXY_KEY + '\n' + client));
       headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
@@ -80,7 +80,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       headers,
       body,
       redirect: 'manual',
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(path === 'email/code' ? 15000 : 4000),
     });
     if (upstream.status >= 500 || !upstream.headers.get('Content-Type')?.startsWith('application/json')) {
       return json(503, 'unavailable');

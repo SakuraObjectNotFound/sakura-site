@@ -1,17 +1,15 @@
 .account-nav {
   min-width: 0;
-  border: 1px solid var(--border);
-  background: var(--bg-elev);
-  border-radius: .6rem;
   white-space: nowrap;
-  font-size: .8rem;
+  font-size: .78rem;
 }
 
-.account-nav-guest, .account-nav-member {
+.account-nav-guest,
+.account-nav-member {
   display: flex;
   align-items: center;
   gap: .3rem;
-  padding: .25rem .35rem;
+  padding: .2rem .25rem;
 }
 
 .account-nav [hidden] {
@@ -22,9 +20,9 @@
   display: flex;
   align-items: center;
   gap: .35rem;
-  padding: .2rem .25rem;
-  color: var(--text);
-  font-weight: 600;
+  padding: .18rem .2rem;
+  color: var(--muted);
+  font-weight: 500;
   text-decoration: none;
 }
 
@@ -37,6 +35,19 @@
   outline-offset: 2px;
 }
 
+.account-nav-guest a + a::before {
+  content: "/";
+  margin-right: .2rem;
+  color: var(--line-strong);
+}
+
+.account-nav-member {
+  padding: .2rem .4rem;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  background: var(--surface);
+}
+
 .account-nav-avatar {
   display: grid;
   flex: 0 0 auto;
@@ -44,7 +55,10 @@
   height: 1.25rem;
   place-items: center;
   background: var(--accent-soft);
-  border-radius: 50%;
+  color: var(--accent);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: .68rem;
 }
 
 .account-nav-member [data-account-label] {

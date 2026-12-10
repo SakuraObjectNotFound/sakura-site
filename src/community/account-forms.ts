@@ -17,11 +17,213 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
     const button = field.querySelector<HTMLButtonElement>('[data-password-toggle]')!;
     const reveal = (show: boolean) => {
       input.type = show ? 'text' : 'password';
-      button.textContent = show ? text.hidePassword : text.showPassword;
+      button.setAttribute('aria-pressed', String(show));
+      button.setAttribute('aria-label', show ? text.hidePassword : text.showPassword);
+      button.title = show ? text.hidePassword : text.showPassword;
     };
     button.addEventListener('click', () => reveal(input.type === 'password'));
     input.form?.addEventListener('reset', () => reveal(false));
     return { input, reveal };
+  });
+
+  const emailFields = [...root.querySelectorAll<HTMLElement>('[data-email-field]')];
+  const emailInput = register.elements.namedItem('email') as HTMLInputElement | null;
+  const emailCodeInput = register.elements.namedItem('email_code') as HTMLInputElement | null;
+  const emailSend = root.querySelector<HTMLButtonElement>('[data-email-send]');
+  const emailStatus = root.querySelector<HTMLElement>('[data-email-status]');
+  const emailSection = root.querySelector<HTMLElement>('[data-community-email-section]');
+  const emailCurrent = root.querySelector<HTMLElement>('[data-community-email-current]');
+  const emailForm = root.querySelector<HTMLFormElement>('[data-community-email-form]');
+  const accountEmailInput = emailForm?.elements.namedItem('email') as HTMLInputElement | null;
+  const accountEmailCode = emailForm?.elements.namedItem('email_code') as HTMLInputElement | null;
+  const accountEmailSend = root.querySelector<HTMLButtonElement>('[data-account-email-send]');
+  const accountEmailStatus = root.querySelector<HTMLElement>('[data-account-email-status]');
+  const nameForm = root.querySelector<HTMLFormElement>('[data-account-name-form]');
+  const nameInput = nameForm?.elements.namedItem('name') as HTMLInputElement | null;
+  const nameStatus = root.querySelector<HTMLElement>('[data-account-name-status]');
+  const passwordForm = root.querySelector<HTMLFormElement>('[data-account-password-form]');
+  const currentPasswordInput = passwordForm?.elements.namedItem('current_password') as HTMLInputElement | null;
+  const newPasswordInput = passwordForm?.elements.namedItem('new_password') as HTMLInputElement | null;
+  const confirmPasswordInput = passwordForm?.elements.namedItem('password_confirmation') as HTMLInputElement | null;
+  const passwordStatus = root.querySelector<HTMLElement>('[data-account-password-status]');
+  let emailTimer: number | undefined;
+  let accountEmailTimer: number | undefined;
+
+  const setEmailRequired = (required: boolean) => {
+    emailFields.forEach((field) => {
+      field.hidden = !required;
+    });
+    if (emailInput) emailInput.required = required;
+    if (emailCodeInput) emailCodeInput.required = required;
+    if (emailSection) emailSection.hidden = !required;
+  };
+
+  api<{ emailRequired?: boolean }>('config')
+    .then((config) => setEmailRequired(Boolean(config.emailRequired)))
+    .catch(() => setEmailRequired(false));
+
+  const startCountdown = () => {
+    if (!emailSend) return;
+    window.clearInterval(emailTimer);
+    let seconds = 60;
+    const tick = () => {
+      if (!emailSend) return;
+      emailSend.textContent = `${text.sendCode} (${seconds}s)`;
+      if (seconds <= 0) {
+        window.clearInterval(emailTimer);
+        emailSend.disabled = false;
+        emailSend.textContent = text.sendCode;
+        return;
+      }
+      seconds--;
+    };
+    tick();
+    emailTimer = window.setInterval(tick, 1000);
+  };
+
+  emailSend?.addEventListener('click', async () => {
+    if (!emailInput || !emailSend) return;
+    if (!emailInput.reportValidity()) return;
+    emailSend.disabled = true;
+    emailSend.textContent = text.sendingCode;
+    if (emailStatus) emailStatus.textContent = '';
+    try {
+      await api('email/code', { email: emailInput.value.trim() }, 15000);
+      if (emailStatus) emailStatus.textContent = text.codeSent;
+      startCountdown();
+    } catch (error) {
+      if (emailStatus) emailStatus.textContent = errorText(error, text);
+      emailSend.disabled = false;
+      emailSend.textContent = text.sendCode;
+    }
+  });
+
+  register.addEventListener('reset', () => {
+    window.clearInterval(emailTimer);
+    if (emailSend) {
+      emailSend.disabled = false;
+      emailSend.textContent = text.sendCode;
+    }
+    if (emailStatus) emailStatus.textContent = '';
+  });
+
+  const startAccountCountdown = () => {
+    if (!accountEmailSend) return;
+    window.clearInterval(accountEmailTimer);
+    let seconds = 60;
+    const tick = () => {
+      if (!accountEmailSend) return;
+      accountEmailSend.textContent = `${text.sendCode} (${seconds}s)`;
+      if (seconds <= 0) {
+        window.clearInterval(accountEmailTimer);
+        accountEmailSend.disabled = false;
+        accountEmailSend.textContent = text.sendCode;
+        return;
+      }
+      seconds--;
+    };
+    tick();
+    accountEmailTimer = window.setInterval(tick, 1000);
+  };
+
+  accountEmailSend?.addEventListener('click', async () => {
+    if (!accountEmailInput || !accountEmailSend) return;
+    if (!accountEmailInput.reportValidity()) return;
+    accountEmailSend.disabled = true;
+    accountEmailSend.textContent = text.sendingCode;
+    if (accountEmailStatus) accountEmailStatus.textContent = '';
+    try {
+      await api('email/code', { email: accountEmailInput.value.trim(), purpose: 'bind' }, 15000);
+      if (accountEmailStatus) accountEmailStatus.textContent = text.codeSent;
+      startAccountCountdown();
+    } catch (error) {
+      if (accountEmailStatus) accountEmailStatus.textContent = errorText(error, text);
+      accountEmailSend.disabled = false;
+      accountEmailSend.textContent = text.sendCode;
+    }
+  });
+
+  emailForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!accountEmailInput || !accountEmailCode || !emailForm) return;
+    const button = emailForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    if (accountEmailStatus) accountEmailStatus.textContent = '';
+    try {
+      const member = await api<Account>('email/bind', {
+        email: accountEmailInput.value.trim(),
+        email_code: accountEmailCode.value.trim(),
+      });
+      emailForm.reset();
+      updateAccount(member);
+      if (accountEmailStatus) accountEmailStatus.textContent = text.emailBound;
+    } catch (error) {
+      if (accountEmailStatus) accountEmailStatus.textContent = errorText(error, text);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  emailForm?.addEventListener('reset', () => {
+    window.clearInterval(accountEmailTimer);
+    if (accountEmailSend) {
+      accountEmailSend.disabled = false;
+      accountEmailSend.textContent = text.sendCode;
+    }
+    if (accountEmailStatus) accountEmailStatus.textContent = '';
+  });
+
+  nameForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!nameInput) return;
+    const button = nameForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    if (nameStatus) nameStatus.textContent = '';
+    try {
+      const member = await api<Account>('account/name', { name: nameInput.value.trim() });
+      updateAccount(member);
+      if (nameStatus) nameStatus.textContent = text.nameUpdated;
+    } catch (error) {
+      if (nameStatus) nameStatus.textContent = errorText(error, text);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  const clearPasswordMismatch = () => confirmPasswordInput?.setCustomValidity('');
+  currentPasswordInput?.addEventListener('input', clearPasswordMismatch);
+  newPasswordInput?.addEventListener('input', clearPasswordMismatch);
+  confirmPasswordInput?.addEventListener('input', clearPasswordMismatch);
+
+  passwordForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!currentPasswordInput || !newPasswordInput || !confirmPasswordInput) return;
+    if (newPasswordInput.value !== confirmPasswordInput.value) {
+      confirmPasswordInput.setCustomValidity(text.passwordMismatch);
+      confirmPasswordInput.reportValidity();
+      return;
+    }
+    confirmPasswordInput.setCustomValidity('');
+    const button = passwordForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (button) button.disabled = true;
+    if (passwordStatus) passwordStatus.textContent = '';
+    try {
+      await api('account/password', {
+        current_password: currentPasswordInput.value,
+        new_password: newPasswordInput.value,
+      });
+      passwordForm.reset();
+      if (passwordStatus) passwordStatus.textContent = text.passwordUpdated;
+    } catch (error) {
+      if (passwordStatus) passwordStatus.textContent = errorText(error, text);
+    } finally {
+      if (button) button.disabled = false;
+    }
+  });
+
+  passwordForm?.addEventListener('reset', () => {
+    confirmPasswordInput?.setCustomValidity('');
+    if (passwordStatus) passwordStatus.textContent = '';
   });
 
   function select(mode: 'login' | 'register' | 'activate') {
@@ -43,6 +245,8 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
     guest.hidden = Boolean(member);
     profile.hidden = !member;
     find('setup').hidden = !member?.setup;
+    if (emailCurrent) emailCurrent.textContent = member?.email || text.emailNotBound;
+    if (nameInput && document.activeElement !== nameInput) nameInput.value = member?.name || '';
     const admin = find('role');
     admin.hidden = !member?.moderator;
     admin.textContent = member?.moderator === 2 ? text.superAdmin : text.moderator;

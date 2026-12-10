@@ -23,6 +23,13 @@ const statusZh: Record<string, string> = {
   </section>
 
   <section class="shell section">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">仓库</p>
+        <h2>{projects.length} 个项目</h2>
+      </div>
+      <a href={GITHUB_URL}>GitHub ↗</a>
+    </div>
     <div class="project-grid">
       {projects.map((project) => (
         <article class="project-card">

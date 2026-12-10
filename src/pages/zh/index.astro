@@ -16,6 +16,7 @@ const statusZh: Record<string, string> = {
   Planned: '计划中',
   Released: '已发布',
 };
+const pad = (value: number) => String(value).padStart(2, '0');
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -31,53 +32,86 @@ const jsonLd = {
 <BaseLayout title="Java 团队的 AI 集成笔记" description={SITE_DESCRIPTION_ZH} lang="zh" rss="/zh/rss.xml">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-  <section class="hero shell">
-    <p class="eyebrow">Java · Spring Boot · LLM</p>
-    <h1>给 Java 团队的 AI 集成实战笔记。</h1>
-    <p class="hero-lead">
-      在现有 Spring Boot 系统里加 RAG、工具调用、流式输出，以及那些上线后才会遇到的细节。
-    </p>
-    <div class="hero-actions">
-      <a class="button primary" href="/zh/blog/">阅读文章</a>
-      <a class="button" href={GITHUB_URL}>GitHub</a>
+  <section class="masthead shell">
+    <div class="masthead-meta">
+      <span>Java · Spring Boot · LLM</span>
+      <span>实战笔记 · {new Date().getFullYear()}</span>
+    </div>
+    <div class="masthead-grid">
+      <h1>给 Java 团队的 AI 集成实战笔记。</h1>
+      <div class="masthead-side">
+        <p class="masthead-lead">
+          在现有 Spring Boot 系统里加 RAG、工具调用、流式输出，以及那些上线后才会遇到的细节。
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="/zh/blog/">阅读文章</a>
+          <a class="button" href={GITHUB_URL}>GitHub ↗</a>
+        </div>
+        <dl class="masthead-stats">
+          <div>
+            <dt>教程</dt>
+            <dd>{pad(posts.length)}</dd>
+          </div>
+          <div>
+            <dt>示例</dt>
+            <dd>{pad(projects.length)}</dd>
+          </div>
+          <div>
+            <dt>语言</dt>
+            <dd>中 / EN</dd>
+          </div>
+        </dl>
+      </div>
     </div>
   </section>
 
   {featured && (
     <section class="shell section">
       <div class="section-head">
-        <h2>精选</h2>
+        <div>
+          <p class="section-kicker">01 — 精选</p>
+          <h2>本期推荐</h2>
+        </div>
         <a href="/zh/blog/">全部文章 →</a>
       </div>
       <a class="featured-card" href={`/zh/blog/${postSlug(featured)}/`}>
-        <p class="eyebrow">最新</p>
-        <h3>{featured.data.title}</h3>
-        <p>{featured.data.description}</p>
-        <span class="text-link">阅读全文 →</span>
+        <span class="featured-number" aria-hidden="true">01</span>
+        <div class="featured-main">
+          <h3>{featured.data.title}</h3>
+          <p>{featured.data.description}</p>
+          <span class="text-link">阅读全文 →</span>
+        </div>
+        <span class="featured-arrow" aria-hidden="true">→</span>
       </a>
     </section>
   )}
 
   <section class="shell section">
     <div class="section-head">
-      <h2>最新文章</h2>
+      <div>
+        <p class="section-kicker">02 — 归档</p>
+        <h2>最新文章</h2>
+      </div>
       <a href="/zh/blog/">全部文章 →</a>
     </div>
-    <div class="post-grid">
-      {latest.map((post) => <PostCardZh post={post} />)}
+    <div class="post-grid has-index">
+      {latest.map((post, i) => <PostCardZh post={post} index={i + 1} />)}
     </div>
   </section>
 
   <section class="shell section">
     <div class="section-head">
-      <h2>开源项目</h2>
+      <div>
+        <p class="section-kicker">03 — 开源</p>
+        <h2>文章背后的代码</h2>
+      </div>
       <a href="/zh/projects/">全部项目 →</a>
     </div>
     <div class="project-grid">
       {projects.slice(0, 3).map((project) => (
         <article class="project-card">
           <div class="project-top">
-            <h3>{project.name}</h3>
+            <h3>{project.href ? <a class="text-link" href={project.href}>{project.name}</a> : project.name}</h3>
             <span class="status">{statusZh[project.status] ?? project.status}</span>
           </div>
           <p>{project.descriptionZh ?? project.description}</p>

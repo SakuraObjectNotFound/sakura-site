@@ -4,18 +4,43 @@ import { AUTHOR, GITHUB_URL } from '../consts';
 const path = Astro.url.pathname;
 const isZh = path === '/zh' || path.startsWith('/zh/');
 const year = new Date().getFullYear();
+const links = isZh
+  ? [
+      { href: '/zh/blog/', label: '文章' },
+      { href: '/zh/reading/', label: '阅读室' },
+      { href: '/zh/projects/', label: '项目' },
+      { href: '/zh/forum/', label: '论坛' },
+      { href: '/tool/', label: '工具箱' },
+      { href: '/play/', label: '小游戏' },
+    ]
+  : [
+      { href: '/blog/', label: 'Writing' },
+      { href: '/reading/', label: 'Reading' },
+      { href: '/projects/', label: 'Projects' },
+      { href: '/forum/', label: 'Forum' },
+      { href: '/tool/', label: 'Tools' },
+      { href: '/play/', label: 'Play' },
+    ];
 ---
 
 <footer class="site-footer">
   <div class="shell footer-inner">
-    <p>
-      © {year} {AUTHOR}. {isZh ? '用 Astro 构建，托管在 Cloudflare Workers。' : 'Built with Astro. Hosted on Cloudflare Workers.'}
-    </p>
-    <p class="footer-links">
+    <div class="footer-brand">
+      <span class="footer-seal" aria-hidden="true">桜</span>
+      <p>
+        {isZh
+          ? '写给 Java 工程师的 AI 集成笔记：教程、取舍，以及上线后才暴露的细节。'
+          : 'Field notes on putting LLMs into Java systems: tutorials, trade-offs, and the details that only show up in production.'}
+      </p>
+    </div>
+    <nav class="footer-links" aria-label={isZh ? '页脚导航' : 'Footer'}>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
       <a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私' : 'Privacy'}</a>
-      <span aria-hidden="true">·</span>
       <a href={isZh ? '/zh/rss.xml' : '/rss.xml'}>RSS</a>
-      <span aria-hidden="true">·</span>
+    </nav>
+    <p class="footer-meta">
+      © {year} {AUTHOR}<br />
+      {isZh ? 'Astro · Cloudflare Workers' : 'Astro · Cloudflare Workers'}<br />
       <a href={GITHUB_URL}>GitHub</a>
     </p>
   </div>

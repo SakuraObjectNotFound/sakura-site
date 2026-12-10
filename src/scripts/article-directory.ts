@@ -4,7 +4,27 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach((dire
   const articles = [...directory.querySelectorAll<HTMLElement>('.article-result')];
   const count = directory.querySelector<HTMLElement>('[data-article-count]');
   const empty = directory.querySelector<HTMLElement>('[data-article-empty]');
+  const more = directory.querySelector<HTMLButtonElement>('[data-article-topic-more]');
+  const lang = directory.dataset.lang === 'zh' ? 'zh' : 'en';
+  const extra = buttons.slice(8);
   let topic = '';
+  let expanded = false;
+
+  const renderMore = () => {
+    if (!more) return;
+    more.hidden = buttons.length <= 8;
+    more.setAttribute('aria-expanded', String(expanded));
+    more.textContent = expanded
+      ? lang === 'zh' ? '收起主题 −' : 'Fewer topics −'
+      : lang === 'zh' ? '更多主题 +' : 'More topics +';
+  };
+
+  const applyTopics = () => {
+    extra.forEach((button) => {
+      button.hidden = !expanded;
+    });
+    renderMore();
+  };
 
   const update = () => {
     const query = (search?.value ?? '').trim().toLocaleLowerCase();
@@ -15,9 +35,10 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach((dire
       article.hidden = !matches;
       if (matches) visible++;
     });
-    if (count) count.textContent = directory.dataset.lang === 'zh' ? `显示 ${visible} 篇` : `${visible} articles shown`;
+    if (count) count.textContent = lang === 'zh' ? `显示 ${visible} 篇` : `${visible} articles shown`;
     if (empty) empty.hidden = visible > 0;
   };
+
   buttons.forEach((button) => button.addEventListener('click', () => {
     topic = button.dataset.articleTopic ?? '';
     buttons.forEach((item) => {
@@ -25,8 +46,26 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach((dire
       item.classList.toggle('active', selected);
       item.setAttribute('aria-pressed', String(selected));
     });
+    if (topic && extra.some((item) => item.dataset.articleTopic === topic)) expanded = true;
+    applyTopics();
     update();
   }));
+
+  more?.addEventListener('click', () => {
+    expanded = !expanded;
+    if (!expanded && extra.some((button) => button.dataset.articleTopic === topic)) {
+      topic = '';
+      buttons.forEach((item) => {
+        const selected = !item.dataset.articleTopic;
+        item.classList.toggle('active', selected);
+        item.setAttribute('aria-pressed', String(selected));
+      });
+    }
+    applyTopics();
+    update();
+  });
+
   search?.addEventListener('input', update);
+  applyTopics();
   update();
 });

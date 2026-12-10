@@ -1,19 +1,19 @@
 import { communityCopy } from './copy';
 
 export type Member = { name?: string | null; invited?: number; contributions?: number };
-export type Account = Member & { username?: string; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
+export type Account = Member & { username?: string; email?: string | null; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
 export type Copy = (typeof communityCopy)[keyof typeof communityCopy];
 
 export class RequestError extends Error {
   constructor(public code: string) { super(code); }
 }
 
-export async function api<T>(path: string, data?: object): Promise<T> {
+export async function api<T>(path: string, data?: object, timeout = 6500): Promise<T> {
   const response = await fetch('/api/community/' + path, {
     method: data ? 'POST' : 'GET',
     ...(data ? { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) } : {}),
     cache: 'no-store',
-    signal: AbortSignal.timeout(6500),
+    signal: AbortSignal.timeout(timeout),
   });
   const content = await response.json();
   if (!response.ok) throw new RequestError(content.error);
@@ -29,6 +29,14 @@ export function errorText(error: unknown, text: Copy) {
       case 'credentials': return text.credentials;
       case 'username_taken': return text.username_taken;
       case 'name_taken': return text.name_taken;
+      case 'email_required': return text.email_required;
+      case 'email_invalid': return text.email_invalid;
+      case 'email_taken': return text.email_taken;
+      case 'code_invalid': return text.code_invalid;
+      case 'email_unavailable': return text.email_unavailable;
+      case 'email_failed': return text.email_failed;
+      case 'invalid_password': return text.invalid_password;
+      case 'password_same': return text.password_same;
       case 'rate_limit': return text.rate_limit;
       case 'missing': return text.missing;
       case 'login': return text.loginRequired;

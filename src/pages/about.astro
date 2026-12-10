@@ -9,14 +9,14 @@ import { AUTHOR, EMAIL, GITHUB_URL } from '../consts';
 >
   <section class="shell page-head">
     <p class="eyebrow">About</p>
-    <h1>Hi, I'm {AUTHOR}.</h1>
+    <h1>Hi, I'm <span class="about-handle">{AUTHOR}</span></h1>
     <p>
       I'm a senior backend engineer working with Java, Spring Boot, WeChat mini programs, and AI
       integration. This site is where I write down what I learn while shipping those systems.
     </p>
   </section>
 
-  <section class="shell">
+  <section class="shell section about-grid">
     <div class="page-prose">
       <h2>What this site is</h2>
       <p>
@@ -50,5 +50,17 @@ import { AUTHOR, EMAIL, GITHUB_URL } from '../consts';
         <a href={GITHUB_URL}>GitHub</a>.
       </p>
     </div>
+
+    <aside class="about-aside" aria-label="Elsewhere">
+      <h2>Now</h2>
+      <p>Writing Spring AI tutorials and keeping every demo runnable.</p>
+      <h2>Find me</h2>
+      <ul>
+        <li><a href={GITHUB_URL}>GitHub ↗</a></li>
+        <li><a href={`mailto:${EMAIL}`}>Email ↗</a></li>
+        <li><a href="/rss.xml">RSS feed</a></li>
+        <li><a href="/reading/">Reading Room</a></li>
+      </ul>
+    </aside>
   </section>
 </BaseLayout>

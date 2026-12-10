@@ -36,6 +36,7 @@ const jsonLd = {
 
 <BaseLayout title={title} description={description} type="article" lang="zh" rss="/zh/rss.xml">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <article class="post shell">
     <header class="post-header">
@@ -52,10 +53,10 @@ const jsonLd = {
       <div class="tag-row">
         {tags.map((tag) => <span class="tag">{tag}</span>)}
       </div>
-      <p class="post-zh">
-        <strong>English</strong>{' '}
+      <div class="post-zh">
+        <p class="post-zh-label">English</p>
         <a href={`/blog/${slug}/`} data-language-switch data-language-target="en">Read the English version →</a>
-      </p>
+      </div>
     </header>
 
     <div class="post-body-grid">
@@ -95,5 +96,19 @@ const jsonLd = {
       });
       pre.appendChild(button);
     });
+  </script>
+  <script is:inline>
+    (() => {
+      const bar = document.querySelector('.reading-progress span');
+      if (!bar) return;
+      const update = () => {
+        const root = document.documentElement;
+        const max = root.scrollHeight - root.clientHeight;
+        bar.style.width = max > 0 ? `${Math.min(100, (root.scrollTop / max) * 100)}%` : '0%';
+      };
+      document.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    })();
   </script>
 </BaseLayout>

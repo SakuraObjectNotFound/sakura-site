@@ -19,11 +19,11 @@ if (isZh) {
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href={home} aria-label={`${SITE_TITLE} home`}>
-      <span class="brand-mark" aria-hidden="true">J/A</span>
+      <span class="brand-mark" aria-hidden="true">桜</span>
       <span class="brand-text">{SITE_TITLE}</span>
     </a>
 
-    <nav class="site-nav" aria-label={isZh ? '主导航' : 'Main'}>
+    <nav class="site-nav" id="site-nav" aria-label={isZh ? '主导航' : 'Main'}>
       {nav.map((item) => (
         <a
           href={item.href}
@@ -42,6 +42,18 @@ if (isZh) {
         <span aria-hidden="true">◐</span>
       </button>
       <AccountNav lang={isZh ? 'zh' : 'en'} />
+      <button
+        id="nav-toggle"
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label={isZh ? '打开菜单' : 'Open menu'}
+        data-label-open={isZh ? '关闭菜单' : 'Close menu'}
+        data-label-close={isZh ? '打开菜单' : 'Open menu'}
+      >
+        <span class="nav-toggle-icon" aria-hidden="true"></span>
+      </button>
     </div>
   </div>
 </header>
@@ -58,5 +70,34 @@ if (isZh) {
     try {
       localStorage.setItem('theme', next);
     } catch {}
+  });
+
+  const siteHeader = document.querySelector('.site-header');
+  const navToggle = document.getElementById('nav-toggle');
+  const siteNav = document.getElementById('site-nav');
+  const setMenu = (open) => {
+    if (!siteHeader || !navToggle) return;
+    siteHeader.dataset.menuOpen = String(open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    navToggle.setAttribute(
+      'aria-label',
+      open ? navToggle.dataset.labelOpen : navToggle.dataset.labelClose
+    );
+  };
+
+  navToggle?.addEventListener('click', () => {
+    setMenu(siteHeader?.dataset.menuOpen !== 'true');
+  });
+  siteNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (siteHeader && !siteHeader.contains(event.target)) setMenu(false);
+  });
+  window.matchMedia('(min-width: 781px)').addEventListener('change', (event) => {
+    if (event.matches) setMenu(false);
   });
 </script>

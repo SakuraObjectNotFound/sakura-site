@@ -2,8 +2,9 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
+    <script>try{const t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f1e9">
+    <meta name="theme-color" content="#f3ede1">
     <meta name="description" content="在浏览器本地解码 JWT header 和 payload，查看声明与过期时间。">
     <link rel="canonical" href="https://zhongjiarong.eu.cc/tool/jwt/">
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -12,8 +13,9 @@
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="../"><span class="brand-mark">T</span><span>工具箱</span></a>
+      <a class="brand" href="../"><span class="brand-mark">具</span><span>工具箱</span></a>
       <nav class="top-nav" aria-label="站点导航"><a href="/">技术文章</a><a class="active" href="../" aria-current="page">工具箱</a><a href="/play/">小游戏</a></nav>
+          <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换主题"><span aria-hidden="true">◐</span></button>
     </header>
     <main class="page-main" data-tool="jwt">
       <a class="back-link" href="../">← 返回工具目录</a>
@@ -33,5 +35,6 @@
     </main>
     <footer class="site-footer"><span>JWT 内容留在当前浏览器页面</span><span><a href="../privacy/">隐私说明</a> · <a href="../">全部工具</a></span></footer>
     <script src="../assets/tool.js" defer></script>
+      <script src="/assets/theme.js" defer></script>
   </body>
 </html>

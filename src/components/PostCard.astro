@@ -4,14 +4,16 @@ import { formatDate, postSlug } from '../utils';
 
 interface Props {
   post: CollectionEntry<'blog'>;
+  index?: number;
 }
 
-const { post } = Astro.props;
+const { post, index } = Astro.props;
 const { title, description, pubDate, tags } = post.data;
 ---
 
 <article class="post-card">
   <a class="post-card-link" href={`/blog/${postSlug(post)}/`}>
+    {index && <span class="post-card-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
     <p class="post-card-date">
       <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
     </p>

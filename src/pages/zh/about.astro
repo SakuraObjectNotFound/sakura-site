@@ -11,14 +11,14 @@ import { AUTHOR, EMAIL, GITHUB_URL } from '../../consts';
 >
   <section class="shell page-head">
     <p class="eyebrow">关于</p>
-    <h1>你好，我是 {AUTHOR}。</h1>
+    <h1>你好，我是 <span class="about-handle">{AUTHOR}</span></h1>
     <p>
       资深后端工程师，日常写 Java、Spring Boot、微信小程序，也在把 AI 能力接进这些系统。
       这个站是边做边记的笔记本。
     </p>
   </section>
 
-  <section class="shell">
+  <section class="shell section about-grid">
     <div class="page-prose">
       <h2>这个站写什么</h2>
       <p>
@@ -43,5 +43,17 @@ import { AUTHOR, EMAIL, GITHUB_URL } from '../../consts';
         代码和实验在 <a href={GITHUB_URL}>GitHub</a>。
       </p>
     </div>
+
+    <aside class="about-aside" aria-label="其他入口">
+      <h2>现在</h2>
+      <p>写 Spring AI 教程，并保证每个示例都能跑。</p>
+      <h2>找到我</h2>
+      <ul>
+        <li><a href={GITHUB_URL}>GitHub ↗</a></li>
+        <li><a href={`mailto:${EMAIL}`}>邮箱 ↗</a></li>
+        <li><a href="/zh/rss.xml">RSS 订阅</a></li>
+        <li><a href="/zh/reading/">阅读室</a></li>
+      </ul>
+    </aside>
   </section>
 </BaseLayout>

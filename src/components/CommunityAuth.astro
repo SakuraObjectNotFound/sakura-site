@@ -18,7 +18,7 @@ const t = communityCopy[lang];
       <button type="button" data-community-register-tab aria-pressed="false">{t.register}</button>
     </div>
     <form data-community-login class="community-auth" method="post">
-      <label>{t.username}<input name="username" autocomplete="username" minlength="3" maxlength="24" required /></label>
+      <label>{t.loginIdentifier}<input name="username" autocomplete="username" minlength="3" maxlength="254" required /></label>
       <PasswordField id="community-login-password" name="password" label={t.password} lang={lang} autocomplete="current-password" />
       <button type="submit">{t.login}</button>
     </form>
@@ -28,10 +28,25 @@ const t = communityCopy[lang];
       <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
       <small>{t.usernameHint}</small>
     </label>
+    <div class="community-field" data-email-field hidden>
+      <label for="community-register-email">{t.email}</label>
+      <input id="community-register-email" name="email" type="email" autocomplete="email" maxlength="254" />
+      <small>{t.emailHint}</small>
+    </div>
+    <div class="community-field" data-email-field hidden>
+      <label for="community-register-email-code">{t.emailCode}</label>
+      <div class="community-code-control">
+        <input id="community-register-email-code" name="email_code" inputmode="numeric"
+          pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" />
+        <button type="button" data-email-send>{t.sendCode}</button>
+      </div>
+      <small>{t.emailCodeHint}</small>
+      <p class="community-code-status" data-email-status role="status"></p>
+    </div>
     <PasswordField id="community-register-password" name="password" label={t.password} lang={lang} autocomplete="new-password" hint={t.passwordHint} />
     <PasswordField id="community-register-confirm" name="password_confirmation" label={t.confirmPassword} lang={lang} autocomplete="new-password" />
     <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
-    <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="43" /></label>
+    <label>{t.code}<input type="password" name="code" autocomplete="off" maxlength="43" /></label>
     <button type="submit">{t.register}</button>
   </form>
   <form data-community-activate class="community-register" method="post" hidden>
@@ -64,6 +79,51 @@ const t = communityCopy[lang];
         <div><dt>{t.level}</dt><dd data-community-profile-level></dd></div>
         <div><dt>{t.accountMembership}</dt><dd data-community-profile-member></dd></div>
       </dl>
+      <section class="account-settings" data-community-settings>
+        <h3>{t.accountSettings}</h3>
+        <form data-account-name-form class="account-setting-form" method="post">
+          <div class="community-field">
+            <label for="community-account-name">{t.displayNameLabel}</label>
+            <input id="community-account-name" name="name" maxlength="32"
+              autocomplete="nickname" required />
+          </div>
+          <button type="submit">{t.saveName}</button>
+          <p class="community-code-status" data-account-name-status role="status"></p>
+        </form>
+        <form data-account-password-form class="account-setting-form" method="post">
+          <PasswordField id="community-account-current-password" name="current_password"
+            label={t.currentPassword} lang={lang} autocomplete="current-password" />
+          <PasswordField id="community-account-new-password" name="new_password"
+            label={t.newPassword} lang={lang} autocomplete="new-password" hint={t.passwordHint} />
+          <PasswordField id="community-account-confirm-password" name="password_confirmation"
+            label={t.confirmNewPassword} lang={lang} autocomplete="new-password" />
+          <button type="submit">{t.changePassword}</button>
+          <p class="community-code-status" data-account-password-status role="status"></p>
+        </form>
+      </section>
+      <section class="account-email" data-community-email-section hidden>
+        <h3>{t.accountEmail}</h3>
+        <p data-community-email-current>{t.emailNotBound}</p>
+        <form data-community-email-form class="account-email-form" method="post">
+          <div class="community-field">
+            <label for="community-account-email">{t.email}</label>
+            <input id="community-account-email" name="email" type="email"
+              autocomplete="email" maxlength="254" required />
+            <small>{t.emailHint}</small>
+          </div>
+          <div class="community-field">
+            <label for="community-account-email-code">{t.emailCode}</label>
+            <div class="community-code-control">
+              <input id="community-account-email-code" name="email_code" inputmode="numeric"
+                pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required />
+              <button type="button" data-account-email-send>{t.sendCode}</button>
+            </div>
+            <small>{t.emailCodeHint}</small>
+            <p class="community-code-status" data-account-email-status role="status"></p>
+          </div>
+          <button type="submit">{t.bindEmail}</button>
+        </form>
+      </section>
       <footer class="account-profile-footer">
         <div>
           <h3>{t.accountSession}</h3>

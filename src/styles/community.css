@@ -20,8 +20,10 @@
 
 .forum-boards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
-  gap: .65rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .forum-boards a {
@@ -29,21 +31,28 @@
   align-content: start;
   gap: .3rem;
   padding: .85rem 1rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--bg-elev);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
   color: var(--text);
   text-decoration: none;
 }
 
 .forum-boards a:hover, .forum-boards [aria-current] {
-  border-color: var(--accent);
+  border-color: var(--line);
   background: var(--accent-soft);
 }
 
 .forum-boards span {
   color: var(--muted);
   font-size: .9rem;
+}
+
+@media (max-width: 720px) {
+  .forum-boards {
+    grid-template-columns: 1fr;
+  }
 }
 
 .community {
@@ -75,11 +84,13 @@
 }
 
 .community-badge {
-  border-radius: 1rem;
+  border-radius: 2px;
   padding: .08rem .48rem;
   background: var(--accent-soft);
   color: var(--text);
-  font-size: .78rem;
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  letter-spacing: .02em;
 }
 
 .community-invited {
@@ -91,7 +102,7 @@
   padding: .85rem;
   margin: 1rem 0;
   border: 1px solid var(--border);
-  border-radius: .75rem;
+  border-radius: 2px;
 }
 
 .community-moderation summary {
@@ -108,7 +119,7 @@
 }
 
 .community [hidden] {
-  display: none;
+  display: none !important;
 }
 
 .community h2, .community h3 {
@@ -186,15 +197,51 @@
 }
 
 .community-password-control {
+  position: relative;
   display: flex;
   align-items: stretch;
-  gap: .4rem;
 }
 
-.community-password-control button {
-  flex-shrink: 0;
-  white-space: nowrap;
-  font-size: .82rem;
+.community-password-control input {
+  padding-right: 2.75rem;
+}
+
+.community .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: .25rem;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.community .password-toggle:hover {
+  background: var(--surface-2);
+  color: var(--accent);
+}
+
+.community .password-toggle .eye-off {
+  display: none;
+}
+
+.community .password-toggle[aria-pressed="true"] .eye-open {
+  display: none;
+}
+
+.community .password-toggle[aria-pressed="true"] .eye-off {
+  display: block;
+}
+
+input[type="password"]::-ms-reveal {
+  display: none;
 }
 
 .community-password-field small {
@@ -203,12 +250,50 @@
   color: var(--muted);
 }
 
+.community-field {
+  display: grid;
+  gap: .3rem;
+  margin-bottom: .65rem;
+}
+
+.community-field label {
+  margin: 0;
+}
+
+.community-field small {
+  color: var(--muted);
+  font-weight: normal;
+}
+
+.community-code-control {
+  display: flex;
+  gap: .45rem;
+  align-items: stretch;
+}
+
+.community-code-control input {
+  flex: 1;
+  min-width: 0;
+}
+
+.community-code-control button {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.community-code-status {
+  min-height: 1.2em;
+  margin: .15rem 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
 .community input, .community textarea, .community select {
   width: 100%;
   min-width: 0;
   padding: .5rem .7rem;
   border: 1px solid var(--border);
-  border-radius: .5rem;
+  border-radius: 2px;
   color: var(--text);
   background: var(--bg);
   font: inherit;
@@ -222,11 +307,17 @@
 .community button {
   padding: .45rem .7rem;
   border: 1px solid var(--border);
-  border-radius: .5rem;
-  background: var(--accent-soft);
+  border-radius: 2px;
+  background: var(--surface-2);
   color: var(--text);
   font: inherit;
+  font-size: .86rem;
   cursor: pointer;
+}
+
+.community button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .community button:disabled {

@@ -5,10 +5,12 @@ import json
 import os
 import re
 import secrets
+import smtplib
 import sqlite3
 import sys
 import time
 from contextlib import contextmanager
+from email.message import EmailMessage
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -27,6 +29,9 @@ PASSWORD_WORKERS = BoundedSemaphore(2)
 USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
 OWNER = "sakuraobjectnotfound"
 SUPER_ADMIN = "objectnotfound"
+EMAIL_CODE_AGE = 10 * 60
+EMAIL_CODE_ATTEMPTS = 5
+EMAIL_PATTERN = re.compile(r"[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}")
 PUBLIC_AUTHOR = (
     "users.name,users.invited,"
     "(SELECT count(*) FROM posts AS contributions WHERE contributions.author=users.id "
@@ -35,7 +40,8 @@ PUBLIC_AUTHOR = (
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
-  id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE
+  id INTEGER PRIMARY KEY, name TEXT NOT NULL UNIQUE,
+  email TEXT, email_verified INTEGER NOT NULL DEFAULT 0
 );
 CREATE TABLE IF NOT EXISTS invites (
   token TEXT PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id), expires INTEGER NOT NULL
@@ -63,6 +69,10 @@ CREATE TABLE IF NOT EXISTS submissions (
 );
 CREATE TABLE IF NOT EXISTS registration_invites (
   token TEXT PRIMARY KEY, expires INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS email_codes (
+  email TEXT PRIMARY KEY, code TEXT NOT NULL, expires INTEGER NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0, sent INTEGER NOT NULL
 );
 """
 
@@ -97,6 +107,7 @@ def initialize():
                 "username": "TEXT", "password": "TEXT", "invited": "INTEGER NOT NULL DEFAULT 0",
                 "moderator": "INTEGER NOT NULL DEFAULT 0",
                 "activation": "INTEGER NOT NULL DEFAULT 0",
+                "email": "TEXT", "email_verified": "INTEGER NOT NULL DEFAULT 0",
             }),
             ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
             ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
@@ -106,6 +117,7 @@ def initialize():
                 if column not in existing:
                     db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL")
         db.execute("UPDATE users SET invited=1 WHERE password IS NULL")
         db.execute("UPDATE sessions SET created=expires-? WHERE created=0", (14 * 86400,))
 
@@ -122,6 +134,75 @@ def clean(data, name, minimum, maximum):
     if not minimum <= len(value) <= maximum or re.search(r"[\x00\ud800-\udfff]", value):
         raise ApiError(400, "invalid")
     return value
+
+
+def normalize_email(value):
+    if not isinstance(value, str):
+        raise ApiError(400, "email_invalid")
+    email = value.strip().lower()
+    if (
+        len(email) > 254
+        or not EMAIL_PATTERN.fullmatch(email)
+        or re.search(r"[\x00-\x20\x7f]", email)
+    ):
+        raise ApiError(400, "email_invalid")
+    return email
+
+
+def smtp_settings():
+    host = os.environ.get("SMTP_HOST", "").strip()
+    sender = os.environ.get("SMTP_FROM", "").strip() or os.environ.get("SMTP_USER", "").strip()
+    if not host or not sender:
+        return None
+    try:
+        port = int(os.environ.get("SMTP_PORT", "587"))
+    except ValueError:
+        port = 587
+    return {
+        "host": host,
+        "port": port,
+        "sender": sender,
+        "user": os.environ.get("SMTP_USER", "").strip(),
+        "password": os.environ.get("SMTP_PASSWORD", ""),
+        "ssl": os.environ.get("SMTP_SSL", "0") == "1",
+        "starttls": os.environ.get("SMTP_STARTTLS", "1") == "1",
+    }
+
+
+def send_email_code(email, code):
+    settings = smtp_settings()
+    if settings is None:
+        raise ApiError(503, "email_unavailable")
+    message = EmailMessage()
+    message["Subject"] = "Java AI Notes verification code"
+    message["From"] = settings["sender"]
+    message["To"] = email
+    message.set_content(
+        "Your Java AI Notes verification code is "
+        f"{code}. It expires in 10 minutes.\n\n"
+        "If you did not request this code, ignore this email.\n\n"
+        "---\n"
+        f"你的验证码是 {code}，10 分钟内有效。\n"
+        "如果不是你本人操作，请忽略这封邮件。\n"
+    )
+    try:
+        if settings["ssl"]:
+            with smtplib.SMTP_SSL(settings["host"], settings["port"], timeout=8) as server:
+                if settings["user"]:
+                    server.login(settings["user"], settings["password"])
+                server.send_message(message)
+        else:
+            with smtplib.SMTP(settings["host"], settings["port"], timeout=8) as server:
+                server.ehlo()
+                if settings["starttls"]:
+                    server.starttls()
+                    server.ehlo()
+                if settings["user"]:
+                    server.login(settings["user"], settings["password"])
+                server.send_message(message)
+    except Exception as error:
+        print(f"email delivery failed: {type(error).__name__}", file=sys.stderr)
+        raise ApiError(503, "email_failed") from error
 
 
 def limit(db, actor, action, count, seconds):
@@ -158,6 +239,25 @@ def credentials(data, minimum=12):
         raise ApiError(400, "credentials") from error
 
 
+def login_credentials(data):
+    identifier = clean(data, "username", 3, 254).lower()
+    password = data.get("password")
+    if not isinstance(password, str) or not 1 <= len(password) <= 128:
+        raise ApiError(400, "credentials")
+    try:
+        encoded = password.encode("utf-8")
+    except UnicodeError as error:
+        raise ApiError(400, "credentials") from error
+    if "@" in identifier:
+        try:
+            identifier = normalize_email(identifier)
+        except ApiError as error:
+            raise ApiError(400, "credentials") from error
+    elif not re.fullmatch(USERNAME, identifier):
+        raise ApiError(400, "credentials")
+    return identifier, encoded
+
+
 def password_digest(password, salt):
     if not PASSWORD_WORKERS.acquire(blocking=False):
         raise ApiError(429, "rate_limit")
@@ -179,7 +279,7 @@ def password_matches(password, stored):
 
 def account_info(db, user_id):
     return dict(db.execute(
-        f"SELECT users.username,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
+        f"SELECT users.username,users.email,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
         "FROM users WHERE id=?", (user_id,)
     ).fetchone())
 
@@ -273,6 +373,8 @@ class Service(BaseHTTPRequestHandler):
             if path == "/health":
                 db.execute("SELECT 1 FROM users LIMIT 1")
                 return 200, {"ok": True}, None
+            if path == "/config":
+                return 200, {"emailRequired": smtp_settings() is not None}, None
             if path == "/session":
                 user = self.current_user(db)
                 if not user:
@@ -314,6 +416,14 @@ class Service(BaseHTTPRequestHandler):
             return 200, result, None
 
     def write(self, path, data):
+        if path == "/email/code":
+            return self.email_code(data)
+        if path == "/email/bind":
+            return self.email_bind(data)
+        if path == "/account/name":
+            return self.account_name(data)
+        if path == "/account/password":
+            return self.account_password(data)
         if path == "/login":
             return self.login(data)
         if path == "/register":
@@ -382,6 +492,133 @@ class Service(BaseHTTPRequestHandler):
             if username:
                 limit(db, f"account:{username}", action, 15, 600)
 
+    def code_digest(self, email, code):
+        return hmac.new(
+            self.server.proxy_key.encode(),
+            f"{email}:{code}".encode(),
+            hashlib.sha256,
+        ).hexdigest()
+
+    def check_email_code(self, db, email, code):
+        row = db.execute(
+            "SELECT code,expires,attempts FROM email_codes WHERE email=?", (email,)
+        ).fetchone()
+        if row is None:
+            return False
+        if row["expires"] < int(time.time()):
+            db.execute("DELETE FROM email_codes WHERE email=?", (email,))
+            return False
+        if row["attempts"] >= EMAIL_CODE_ATTEMPTS:
+            return False
+        if not hmac.compare_digest(row["code"], self.code_digest(email, code)):
+            db.execute("UPDATE email_codes SET attempts=attempts+1 WHERE email=?", (email,))
+            return False
+        db.execute("DELETE FROM email_codes WHERE email=?", (email,))
+        return True
+
+    def email_code(self, data):
+        email = normalize_email(data.get("email"))
+        if data.get("purpose") == "bind":
+            with database() as db:
+                user = self.current_user(db)
+            if user is None:
+                raise ApiError(401, "login")
+            self.auth_limit("email_bind_code", 6)
+        else:
+            self.auth_limit("email_code", 6)
+        code = f"{secrets.randbelow(1000000):06d}"
+        now = int(time.time())
+        with database(write=True) as db:
+            limit(db, f"email:{email}", "email_code", 3, 600)
+            limit(db, f"email:{email}", "email_code_day", 20, 86400)
+            limit(db, "all", "email_code", 120, 600)
+            db.execute("DELETE FROM email_codes WHERE expires<?", (now - 86400,))
+            db.execute(
+                "INSERT INTO email_codes(email,code,expires,attempts,sent) VALUES (?,?,?,0,?) "
+                "ON CONFLICT(email) DO UPDATE SET code=excluded.code,expires=excluded.expires,"
+                "attempts=0,sent=excluded.sent",
+                (email, self.code_digest(email, code), now + EMAIL_CODE_AGE, now),
+            )
+        try:
+            send_email_code(email, code)
+        except ApiError:
+            with database(write=True) as db:
+                db.execute("DELETE FROM email_codes WHERE email=?", (email,))
+            raise
+        return 200, {"sent": True}, None
+
+    def email_bind(self, data):
+        email = normalize_email(data.get("email"))
+        supplied = data.get("email_code")
+        if not isinstance(supplied, str) or not re.fullmatch(r"[0-9]{6}", supplied.strip()):
+            raise ApiError(400, "code_invalid")
+        code = supplied.strip()
+        result = None
+        with database(write=True) as db:
+            user = self.current_user(db)
+            if user is None:
+                raise ApiError(401, "login")
+            limit(db, f"user:{user['id']}", "bind_email", 5, 3600)
+            taken = db.execute(
+                "SELECT 1 FROM users WHERE email=? AND id<>?", (email, user["id"])
+            ).fetchone()
+            if taken:
+                raise ApiError(409, "email_taken")
+            if self.check_email_code(db, email, code):
+                db.execute(
+                    "UPDATE users SET email=?,email_verified=1 WHERE id=?", (email, user["id"])
+                )
+                result = (200, account_info(db, user["id"]), None)
+        if result is None:
+            raise ApiError(400, "code_invalid")
+        return result
+
+    def account_name(self, data):
+        name = clean(data, "name", 2, 32)
+        with database(write=True) as db:
+            user = self.current_user(db)
+            if user is None:
+                raise ApiError(401, "login")
+            limit(db, f"user:{user['id']}", "name_change", 10, 3600)
+            taken = db.execute(
+                "SELECT 1 FROM users WHERE name=? COLLATE NOCASE AND id<>?", (name, user["id"])
+            ).fetchone()
+            if taken:
+                raise ApiError(409, "name_taken")
+            db.execute("UPDATE users SET name=? WHERE id=?", (name, user["id"]))
+            return 200, account_info(db, user["id"]), None
+
+    def account_password(self, data):
+        current = data.get("current_password")
+        replacement = data.get("new_password")
+        if not isinstance(current, str) or not 1 <= len(current) <= 128:
+            raise ApiError(400, "credentials")
+        if not isinstance(replacement, str) or not 12 <= len(replacement) <= 128:
+            raise ApiError(400, "credentials")
+        try:
+            current_bytes = current.encode("utf-8")
+            replacement_bytes = replacement.encode("utf-8")
+        except UnicodeError as error:
+            raise ApiError(400, "credentials") from error
+        if hmac.compare_digest(current_bytes, replacement_bytes):
+            raise ApiError(400, "password_same")
+        with database(write=True) as db:
+            user = self.current_user(db)
+            if user is None:
+                raise ApiError(401, "login")
+            limit(db, f"user:{user['id']}", "password_change", 5, 600)
+            if not user["password"] or not password_matches(current_bytes, user["password"]):
+                raise ApiError(401, "invalid_password")
+            db.execute(
+                "UPDATE users SET password=? WHERE id=?",
+                (encode_password(replacement_bytes), user["id"]),
+            )
+            db.execute(
+                "DELETE FROM sessions WHERE user_id=? AND token<>?",
+                (user["id"], self.session_token()),
+            )
+            return 200, {"ok": True}, None
+
     def sign_in(self, db, user_id):
         now = int(time.time())
         db.execute("DELETE FROM sessions WHERE expires<=? OR token=?", (now, self.session_token()))
@@ -401,10 +638,15 @@ class Service(BaseHTTPRequestHandler):
         return 200, {"ok": True}, None
 
     def login(self, data):
-        username, password = credentials(data, minimum=1)
-        self.auth_limit("login", 20, username)
+        identifier, password = login_credentials(data)
+        self.auth_limit("login", 20, identifier)
+        query = (
+            "SELECT id,password,activation FROM users WHERE email=? AND email_verified=1"
+            if "@" in identifier
+            else "SELECT id,password,activation FROM users WHERE username=?"
+        )
         with database() as db:
-            user = db.execute("SELECT id,password,activation FROM users WHERE username=?", (username,)).fetchone()
+            user = db.execute(query, (identifier,)).fetchone()
         stored = user["password"] if user and user["password"] else ("00" * 16 + ":" + "00" * 32)
         if not password_matches(password, stored) or not user:
             raise ApiError(401, "invalid_login")
@@ -455,11 +697,26 @@ class Service(BaseHTTPRequestHandler):
         if code and not re.fullmatch(r"[A-Za-z0-9_-]{43}", code):
             raise ApiError(400, "invalid_code")
         token = digest(code)
+        email = None
+        email_code = None
+        if smtp_settings() is not None:
+            if not data.get("email"):
+                raise ApiError(400, "email_required")
+            email = normalize_email(data.get("email"))
+            supplied_code = data.get("email_code")
+            if not isinstance(supplied_code, str) or not re.fullmatch(r"[0-9]{6}", supplied_code.strip()):
+                raise ApiError(400, "code_invalid")
+            email_code = supplied_code.strip()
         stored = encode_password(password)
         with database(write=True) as db:
-            return self.create_account(db, username, name, stored, token if code else None)
+            result = self.create_account(
+                db, username, name, stored, token if code else None, email, email_code
+            )
+        if result is None:
+            raise ApiError(400, "code_invalid")
+        return result
 
-    def create_account(self, db, username, name, password, invite):
+    def create_account(self, db, username, name, password, invite, email=None, email_code=None):
         now = int(time.time())
         member = self.current_user(db)
         claim = db.execute(
@@ -478,16 +735,34 @@ class Service(BaseHTTPRequestHandler):
             raise ApiError(409, "username_taken")
         if db.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
             raise ApiError(409, "username_taken")
+        if existing is None and db.execute("SELECT 1 FROM users WHERE name=? COLLATE NOCASE", (name,)).fetchone():
+            raise ApiError(409, "name_taken")
+        if email:
+            if not self.check_email_code(db, email, email_code):
+                return None
+            taken = db.execute(
+                "SELECT 1 FROM users WHERE email=? AND id<>?",
+                (email, existing["id"] if existing else 0),
+            ).fetchone()
+            if taken:
+                raise ApiError(409, "email_taken")
         if existing:
             user_id = existing["id"]
-            db.execute("UPDATE users SET username=?,password=?,invited=1 WHERE id=?", (username, password, user_id))
+            if email:
+                db.execute(
+                    "UPDATE users SET username=?,password=?,invited=1,email=?,email_verified=1 WHERE id=?",
+                    (username, password, email, user_id),
+                )
+            else:
+                db.execute(
+                    "UPDATE users SET username=?,password=?,invited=1 WHERE id=?",
+                    (username, password, user_id),
+                )
             db.execute("DELETE FROM invites WHERE user_id=?", (user_id,))
         else:
-            if db.execute("SELECT 1 FROM users WHERE name=? COLLATE NOCASE", (name,)).fetchone():
-                raise ApiError(409, "name_taken")
             user_id = db.execute(
-                "INSERT INTO users(name,username,password,invited) VALUES (?,?,?,?)",
-                (name, username, password, int(bool(generic))),
+                "INSERT INTO users(name,username,password,invited,email,email_verified) VALUES (?,?,?,?,?,?)",
+                (name, username, password, int(bool(generic)), email, int(bool(email))),
             ).lastrowid
         if generic:
             db.execute("DELETE FROM registration_invites WHERE token=?", (invite,))

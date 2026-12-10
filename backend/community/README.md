@@ -8,11 +8,34 @@ The English and Chinese editions of a given article use the same thread. Drafts 
 
 The service hashes passwords with scrypt and stores session tokens as hashes. Browsers hold the session in a Secure, HttpOnly cookie. Sessions last 30 days, can renew in the final 7 days, and expire at most 90 days after sign-in. Logout revokes the token in SQLite.
 
-The account page is available at `/account/` and `/zh/account/`. A new super administrator signs in with the temporary password, then enters a private activation code and sets a new password. The service accepts the activation code once, for up to 24 hours, and issues the first session after activation.
+Email verification is optional. When SMTP is configured, new registrations require an email address and a six-digit code; codes expire after 10 minutes, allow five attempts, and are rate-limited per visitor and per address. Signed-in members can bind or change an email from the account page. When SMTP is not configured, the registration form stays in username/password mode and `/config` reports `emailRequired: false`.
+
+The account page is available at `/account/` and `/zh/account/`. Signed-in members can change their display name and password; a password change signs out other sessions. A new super administrator signs in with the temporary password, then enters a private activation code and sets a new password. The service accepts the activation code once, for up to 24 hours, and issues the first session after activation.
 
 ## GCP service
 
 Use Python 3.10 or later with SQLite support. Create a system user and group named `sakura-community`. Install `server.py` in `/opt/sakura-community` and `sakura-community.service` under `/etc/systemd/system`. Create `/etc/sakura-community.env` with mode `0600`, containing `COMMUNITY_PROXY_KEY` set to a random secret of at least 32 characters. Run `systemctl daemon-reload` and `systemctl enable --now sakura-community`. Systemd sets up the state directory at `/var/lib/sakura-community`.
+
+To enable email verification, add these variables to the same environment file and restart the service:
+
+```sh
+SMTP_HOST=smtp.example.com
+SMTP_PORT=587
+SMTP_USER=...
+SMTP_PASSWORD=...
+SMTP_FROM="Java AI Notes <no-reply@example.com>"
+# Optional: SMTP_SSL=1 for implicit TLS on port 465.
+# Optional: SMTP_STARTTLS=0 to disable STARTTLS on port 25.
+```
+
+The service adds `users.email`, `users.email_verified`, and the `email_codes` table on startup. The changes are idempotent. To migrate a running database before replacing the service, run:
+
+```sh
+sudo -u sakura-community COMMUNITY_DB=/var/lib/sakura-community/community.sqlite3 \
+  python3 /opt/sakura-community/migrate_email.py
+```
+
+The script writes a timestamped backup next to the database before altering it.
 
 Bind a VPC Service targeting the loopback listener as `COMMUNITY_BACKEND` and set `COMMUNITY_ORIGIN` to `http://127.0.0.1:8791`. Use the same shared secret on the gateway and server.
 

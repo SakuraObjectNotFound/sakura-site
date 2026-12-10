@@ -22,12 +22,21 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
     </p>
   </section>
 
-  <section class="shell section article-directory" data-article-directory>
-    <div class="article-directory-head"><h2>Browse tutorials</h2><p>{posts.length} articles · Search by title or topic</p></div>
+  <section class="shell section article-directory" data-article-directory data-lang="en">
+    <div class="article-directory-head">
+      <div>
+        <p class="section-kicker">Archive</p>
+        <h2>Browse tutorials</h2>
+      </div>
+      <p>{posts.length} articles · Search by title or topic</p>
+    </div>
     <label class="article-search"><span>Search articles</span><input type="search" data-article-search placeholder="Try RAG, MCP, Java…" /></label>
     <div class="article-topics" aria-label="Topics">
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">All</button>
       {topics.map((topic) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false">{topic}</button>)}
+      {topics.length > 8 && (
+        <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">More topics +</button>
+      )}
     </div>
     <p class="article-count" data-article-count aria-live="polite"></p>
     <div class="post-grid" data-article-grid>

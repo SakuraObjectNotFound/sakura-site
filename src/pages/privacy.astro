@@ -54,7 +54,9 @@ const effectiveDate = 'December 10, 2026';
 
       <h2>Forum and comments</h2>
       <p>
-        Registration creates a username and display name. The server stores a salted password hash,
+        Registration creates a username and display name. When email verification is enabled, the
+        server stores your email address and a hash of the one-time verification code; the email is
+        used only for account verification. The server stores a salted password hash,
         your submitted text, timestamps, and review status. Approved submissions, display names,
         contribution levels, and invite badges are public. The browser stores a 30-day sign-in cookie.
         Visiting the forum or comments during the final 7 days can renew it. Each sign-in lasts

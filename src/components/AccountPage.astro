@@ -2,21 +2,44 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
+import { forumHref } from '../community/boards';
 import '../styles/community.css';
 import '../styles/account-page.css';
 
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const t = communityCopy[lang];
+const isZh = lang === 'zh';
 ---
 <BaseLayout title={t.account} description={t.accountSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
   <div class="shell account-page">
     <header>
+      <p class="eyebrow">{isZh ? '论坛成员' : 'Forum membership'}</p>
       <h1>{t.account}</h1>
       <p>{t.accountSummary}</p>
     </header>
-    <section class="community" aria-label={t.account}>
-      <CommunityAuth lang={lang} accountPage />
-    </section>
+
+    <div class="account-layout">
+      <aside class="account-intro">
+        <p class="section-kicker">{isZh ? '账号能做什么' : 'What you get'}</p>
+        <h2>{isZh ? '发帖、评论，留下名字。' : 'Post, reply, and keep a profile.'}</h2>
+        <p>
+          {isZh
+            ? '账号用于论坛发帖和文章评论。提交内容会先经过审核，再公开展示。'
+            : 'An account is for forum posts and article comments. Submissions are reviewed before they appear.'}
+        </p>
+        <ul>
+          <li>{isZh ? '论坛发帖与文章评论' : 'Forum posts and article comments'}</li>
+          <li>{isZh ? '贡献等级与邀请徽章' : 'Contribution levels and invite badges'}</li>
+          <li>{isZh ? '30 天登录状态，活跃可续期' : 'A 30-day session, renewed while you visit'}</li>
+        </ul>
+        <p class="account-note">{isZh ? '邮箱仅用于账号验证。' : 'Email is used only for verification.'}</p>
+        <a class="account-forum-link" href={forumHref(lang)}>{isZh ? '先看看论坛' : 'Browse the forum'} →</a>
+      </aside>
+
+      <section class="community account-panel" aria-label={t.account}>
+        <CommunityAuth lang={lang} accountPage />
+      </section>
+    </div>
   </div>
 </BaseLayout>
