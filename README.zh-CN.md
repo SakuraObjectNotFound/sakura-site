@@ -24,7 +24,8 @@ npm run build
 ```text
 src/content/blog/    英文文章（Markdown）
 src/content/blog-zh/ 中文全文（与英文同 slug）
-src/content/reading/ 双语阅读选篇（Markdown）
+src/content/reading/ 英文阅读选篇（Markdown）
+src/content/reading-zh/ 中文阅读选篇（Markdown）
 src/components/      Header、Footer、卡片、TOC、广告位
 src/layouts/         基础布局、英文/中文文章布局、阅读室布局
 src/pages/           英文路由：/、/blog/、/reading/、/projects/、/about/、/privacy/
@@ -39,7 +40,7 @@ docs/                GitHub 增长计划
 - 英文文章带中文摘要（`summaryZh`），并链接到中文全文。
 - 代码块标语言；注明 Spring AI 版本。
 - 草稿用 `draft: true`，不会进入构建和 RSS。
-- 阅读室在 `/reading/` 与 `/zh/reading/`，使用同域下的独立双语品牌，按四类整理 16 篇选读，每篇附来源、作者有感和读者问题。
+- 阅读室在 `/reading/` 与 `/zh/reading/`，使用同域下的独立品牌，按四类整理 16 篇选读。浏览器会记住所选语言，每个页面只呈现对应语言，并附来源、读后有感和思考。
 - 现代文学作品页面包含出处、摘要和预读札记，并链接原发布方；公版寓言附原文与新译。
 
 ## 部署

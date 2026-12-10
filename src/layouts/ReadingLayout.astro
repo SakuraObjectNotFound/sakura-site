@@ -45,6 +45,27 @@ const switchHref = alternatePath;
         if (saved) document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
+    <script is:inline>
+      (() => {
+        const key = 'site-language';
+        const current = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+        try {
+          const preferred = localStorage.getItem(key);
+          if (preferred && preferred !== current) {
+            const hreflang = preferred === 'zh' ? 'zh-CN' : 'en';
+            const alternate = document.querySelector(`link[hreflang="${hreflang}"]`);
+            if (alternate?.href && new URL(alternate.href).pathname !== location.pathname) {
+              location.replace(alternate.href);
+            }
+          }
+        } catch {}
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('[data-language-switch]');
+          if (!link) return;
+          try { localStorage.setItem(key, link.dataset.languageTarget); } catch {}
+        });
+      })();
+    </script>
   </head>
   <body class="reading-site">
     <a class="skip-link" href="#main">{isZh ? '跳到正文' : 'Skip to content'}</a>
@@ -63,7 +84,7 @@ const switchHref = alternatePath;
         </nav>
         <div class="reading-actions">
           <a href={isZh ? '/zh/' : '/'}>{isZh ? '技术站' : 'Tech site'}</a>
-          <a class="reading-language" href={switchHref}>{isZh ? 'EN' : '中文'}</a>
+          <a class="reading-language" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
           <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换主题' : 'Toggle color theme'}>◐</button>
         </div>
       </div>
@@ -71,7 +92,7 @@ const switchHref = alternatePath;
     <main id="main"><slot /></main>
     <footer class="reading-footer">
       <div class="shell reading-footer-inner">
-        <p>{isZh ? '阅读室 · 双语阅读札记与出处索引' : 'Reading Room · Bilingual reading notes and source links'}</p>
+        <p>{isZh ? '阅读室 · 阅读选篇与出处索引' : 'Reading Room · Reading selections and source links'}</p>
         <p><a href={isZh ? '/zh/' : '/'}>{isZh ? 'SakuraObjectNotFound 的主页' : 'SakuraObjectNotFound home'}</a></p>
       </div>
     </footer>

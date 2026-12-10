@@ -15,14 +15,14 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
 
 <section class="reading-hero shell">
   <p class="reading-kicker">{isZh ? '读原作 · 看依据 · 学表达' : 'Read the source · follow the evidence · learn the language'}</p>
-  <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading across languages.'}</h1>
+  <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading and reflection.'}</h1>
   <p class="reading-hero-copy">
     {isZh
-      ? '这里收录技术研究、散文、短篇小说与中国寓言。每篇都附来源、双语导读、作者有感和一个供读者继续讨论的问题。'
-      : 'Explore technology papers, essays, short fiction, and Chinese fables. Each selection includes its source, a bilingual guide, an author’s note, and a question for readers.'}
+      ? '这里收录技术研究、散文、短篇小说与中国寓言。中英文内容分开呈现，每页只显示一种语言；每篇都附来源、导读、读后有感和一个供读者思考的问题。'
+      : 'Explore technology papers, essays, short fiction, and Chinese fables. English and Chinese have separate pages, each with its source, a reading guide, a reflection, and a question to consider.'}
   </p>
   <div class="reading-proof-row">
-    <span>{isZh ? '16 篇双语选读' : '16 bilingual selections'}</span>
+    <span>{isZh ? '16 篇选读 · 中英分页面' : '16 reading selections'}</span>
     <span>{isZh ? '4 个主题分类' : '4 subject collections'}</span>
     <span>{isZh ? '来源逐篇标注' : 'Sources listed on every page'}</span>
   </div>
@@ -36,8 +36,8 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   </p>
   <p>
     {isZh
-      ? '散文与小说的“作者有感”会标出依据范围。以公开简介为基础的篇目属于预读札记，读完原作后可以继续修订。'
-      : 'Each author’s note states the material behind its observations. Notes based on public descriptions are labeled as previews and can be revised after reading the full work.'}
+      ? '散文与小说的“读后有感”会标出依据范围。以公开简介为基础的篇目属于预读札记，读完原作后可以继续修订。'
+      : 'Each reading reflection states the material behind its observations. Notes based on public descriptions are labeled as previews and can be revised after reading the full work.'}
   </p>
 </section>
 
@@ -66,7 +66,7 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
                 <h3><a href={href}>{title}</a></h3>
                 <p class="reading-card-byline">{byline}</p>
                 <p class="reading-card-copy">{description}</p>
-                <a class="reading-card-link" href={href}>{isZh ? '打开双语札记' : 'Open bilingual notes'} <span aria-hidden="true">→</span></a>
+                <a class="reading-card-link" href={href}>{isZh ? '阅读选篇' : 'Read selection'} <span aria-hidden="true">→</span></a>
               </article>
             );
           })}

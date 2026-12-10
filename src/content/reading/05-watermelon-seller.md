@@ -22,35 +22,12 @@ questionZh: "写作者把家庭记忆写成散文时，哪些细节适合留在�
 publicDomain: false
 ---
 
-> Preview note: this response draws on the publisher’s description and the author interview. A full reading can add observations about the essays’ language and structure.
-
-> 预读说明：这篇读后感依据出版社书介与作者访谈。读完整本书后，可以继续补充语言和结构层面的观察。
-
-## 中文摘要
-
-《卖瓜的人》以作者在彰化海线的成长和家庭记忆为线索，写母亲补渔网、父女之间的距离、离乡后往返故乡与异地的生活，也观察作者如何面对压抑、欲望和公开表达。出版介绍谈到作品的克制自省与幽默；作者访谈谈到写及家人时设下的隐私边界。
-
-## English summary
+## Summary
 
 *The Watermelon Seller* follows Hong Ni’s memories of coastal Changhua and her family ties, including a mother who repairs fishing nets and a father who can feel like a distant relative. The essays also trace life between home and elsewhere, along with the writer’s effort to understand what she hides, wants, and chooses to share. The publisher describes a voice shaped by restraint, self-observation, and humor. In an interview, Hong Ni discusses the privacy boundaries she sets when writing about family.
 
-## 阅读依据
-
-- 选题信号：洪倪进入 [Readmoo 2026 年度华文人气作家文学类名单](https://news.readmoo.com/2026/11/18/2026myvote/)。
-- 出版信息：远流于 2026 年 4 月出版；中央社书介介绍作品主题。
-- 证据范围：年度投票总票数属于整场活动数据，不能当作本书销量。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: Hong Ni appeared on [Readmoo’s 2026 Mandarin-literature reader list](https://news.readmoo.com/2026/11/18/2026myvote/).
 - Publication: Yuan-Liou published the collection in April 2026; a CNA feature describes its themes.
 - Scope: the poll’s total votes describe the event and do not measure sales of this book.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| family ties | 家庭联系、亲情关系 | The essays explore family ties. |
-| privacy boundary | 隐私边界 | She sets a privacy boundary when writing about relatives. |
-| public voice | 公开表达的声音 | The collection moves between a public voice and private memory. |
-

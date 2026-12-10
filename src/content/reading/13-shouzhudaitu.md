@@ -22,27 +22,10 @@ questionZh: "一种方法曾经奏效后，出现什么新证据会让你愿意�
 publicDomain: true
 ---
 
-## 原文
-
-> 宋人有耕田者，田中有株，兔走触株，折颈而死。因释其耒而守株，冀复得兔。兔不可复得，而身为宋国笑。今欲以先王之政，治当世之民，皆守株之类也。
-
 ## English translation
 
 > A man in the state of Song was plowing his field. A tree stump stood there. A hare ran into it, broke its neck, and died. The man set down his plow and kept watch by the stump, hoping to catch another hare. No other hare came, and people in the state of Song laughed at him. Those who try to govern people of their time with the policies of former kings are like the man who watched the stump.
 
-## 阅读提示
-
-故事结尾把农夫的行为接到篇章的治国讨论。阅读时可以分别看偶然事件、农夫的推断和作者给出的现实应用。
-
 ## Reading note
 
 The final sentence connects the farmer’s choice to the chapter’s argument about governing. Read the accident, the farmer’s inference, and the author’s application as three distinct steps.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| set down his plow | 放下犁 | He set down his plow beside the stump. |
-| keep watch by | 守在……旁边 | The farmer kept watch by the stump. |
-| a method that worked once | 曾经奏效的方法 | One result cannot prove a method that worked once will always work. |
-

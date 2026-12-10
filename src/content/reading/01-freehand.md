@@ -22,31 +22,12 @@ questionZh: "在你的编码智能体配置里，哪些决策适合交给模型�
 publicDomain: false
 ---
 
-## 中文摘要
-
-论文提出 Freehand，让编码智能体通过 shell 使用工具，把记忆保存为可编辑文件，并查看成本反馈。作者在五类任务和三种前沿模型系列上比较框架表现，同时分析专用工具、提示规则与上下文策略。论文报告，Freehand 在所测配置中取得更高的平均任务分数和更低的平均成本；预设框架对不同能力模型的作用也有差异。
-
-## English summary
+## Summary
 
 Freehand gives coding agents a shell, editable files for memory, and feedback about cost. The authors compare harnesses across five task domains and three frontier model families, then study the effects of tools, prompt rules, and context strategies. They report higher average task scores and lower average costs for Freehand in the configurations they tested. Preset harnesses also affect models with different capabilities in different ways.
 
-## 阅读依据
-
-- 选题信号：论文于 2026 年 12 月初发布，讨论编码智能体的工具和运行框架。
-- 证据范围：论文摘要、全文实验与微软项目页。
-- 需要关注的边界：基准、模型版本、任务成功判定和成本口径都会影响结果。论文网页与项目页对成本变化的汇总数字使用不同口径，引用时应回到对应表格和版本。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: the paper appeared in early December 2026 and studies the tools and runtime of coding agents.
 - Evidence: the abstract, experiments, and Microsoft project page.
 - Scope: benchmarks, model versions, success criteria, and cost accounting affect the results. The paper and project page summarize cost changes with different figures, so a quotation should identify the relevant version and calculation.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| agent harness | 智能体运行框架 | The harness controls tool access and context. |
-| cost feedback | 成本反馈 | The agent receives cost feedback after each step. |
-| task domain | 任务领域 | The study covers five task domains. |
-

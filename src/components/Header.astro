@@ -34,7 +34,7 @@ if (isZh) {
     </nav>
 
     <div class="header-actions">
-      <a class="icon-link lang-switch" href={switchHref}>{isZh ? 'EN' : '中文'}</a>
+      <a class="icon-link lang-switch" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
       <a class="icon-link" href={rss} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
       <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">

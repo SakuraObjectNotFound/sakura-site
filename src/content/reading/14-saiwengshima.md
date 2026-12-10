@@ -22,27 +22,10 @@ questionZh: "一件事看起来明显是好是坏时，未来的什么变化可�
 publicDomain: true
 ---
 
-## 原文
-
-> 近塞上之人，有善术者，马无故亡而入胡。人皆吊之，其父曰：“此何遽不为福乎？”居数月，其马将胡骏马而归。人皆贺之，其父曰：“此何遽不能为祸乎？”家富良马，其子好骑，堕而折其髀。人皆吊之，其父曰：“此何遽不为福乎？”居一年，胡人大入塞，丁壮者引弦而战。近塞之人，死者十九。此独以跛之故，父子相保。故福之为祸，祸之为福，化不可极，深不可测也。
-
 ## English translation
 
 > A man who lived near the frontier was skilled at reading omens. One day, for no apparent reason, his horse ran off into the territory of the Hu. Everyone came to console him. “How do you know this will not bring good fortune?” his father said. Months later, the horse returned with a fine horse from the Hu. Everyone congratulated him. “How do you know this will not bring misfortune?” his father replied. The household now had good horses, and his son loved to ride. He fell and broke his thigh. Everyone came to console them. “How do you know this will not bring good fortune?” his father said. A year later, the Hu invaded the frontier. The able-bodied men took up their bows and fought. Nine out of ten people living near the frontier died. The son was spared because of his injury, and father and son stayed together. Good fortune can turn into misfortune, and misfortune into good fortune; the changes have no fixed limit and their depths cannot be measured.
 
-## 阅读提示
-
-原文用相似的邻人反应重复三次“吊”与“贺”，让读者看到判断依赖当时掌握的信息。结尾把个人遭遇放进更大的变动里。
-
 ## Reading note
 
 The passage repeats the neighbors’ acts of consolation and congratulations. That pattern shows how judgment depends on the information available at the time. The ending places one family’s experience within a wider upheaval.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| near the frontier | 靠近边塞 | The family lived near the frontier. |
-| come to console someone | 前来安慰某人 | Neighbors came to console the family. |
-| able-bodied | 身强力壮、具备劳动能力的 | The able-bodied men were called to fight. |
-

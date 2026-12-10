@@ -75,6 +75,27 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
         if (saved) document.documentElement.dataset.theme = saved;
       } catch {}
     </script>
+    <script is:inline>
+      (() => {
+        const key = 'site-language';
+        const current = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+        try {
+          const preferred = localStorage.getItem(key);
+          if (preferred && preferred !== current) {
+            const hreflang = preferred === 'zh' ? 'zh-CN' : 'en';
+            const alternate = document.querySelector(`link[hreflang="${hreflang}"]`);
+            if (alternate?.href && new URL(alternate.href).pathname !== location.pathname) {
+              location.replace(alternate.href);
+            }
+          }
+        } catch {}
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest('[data-language-switch]');
+          if (!link) return;
+          try { localStorage.setItem(key, link.dataset.languageTarget); } catch {}
+        });
+      })();
+    </script>
 
     {adsenseClient && (
       <script

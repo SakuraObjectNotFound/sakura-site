@@ -22,35 +22,12 @@ questionZh: "哪些书、课堂或交谈，成了你自己精神地图上的地�
 publicDomain: false
 ---
 
-> Preview note: this response follows public reporting about the book and its discussion. Reading the essays will add evidence about their scenes, references, and arrangement.
-
-> 预读说明：这篇读后感根据公开的新书报道与分享会主题撰写。阅读原作后，可以补充对场景、引用和编排的观察。
-
-## 中文摘要
-
-《纸上的生活》是王尧 2026 年出版的散文集。中国作家网报道将其主题概括为“个人精神史的切片，知识分子的情感地图”，并记录了作品在上海书展上的分享会。公开资料提供了阅读入口：观察散文怎样把个人经验、知识生活与时代记忆放在一起。
-
-## English summary
+## Summary
 
 *Life on Paper* is a 2026 essay collection by Wang Yao. China Writers Network describes its subject as fragments of a personal intellectual history and an emotional map of an intellectual’s life. The report also covers a book discussion at the Shanghai Book Fair. Those public materials suggest a reading path through personal experience, scholarly life, and historical memory.
 
-## 阅读依据
-
-- 选题信号：[中国作家网 2026 年第四期文学好书入围名单](https://www.chinawriter.com.cn/n1/2026/0902/c459748-40791254.html)与新书活动报道。
-- 公开材料：中国作家网记录了作品主题与上海书展分享会。
-- 阅读重点：进入原书后，核对“精神地图”如何由具体人物、地点和阅读经历组成。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: the [China Writers Network 2026 fourth-issue literary-book shortlist](https://www.chinawriter.com.cn/n1/2026/0902/c459748-40791254.html) and a new-book event report.
 - Public material: the report describes the book’s theme and its Shanghai Book Fair discussion.
 - Reading focus: identify the people, places, and reading experiences that form the collection’s “inner map.”
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| intellectual life | 知识生活 | The essays reflect on intellectual life. |
-| inner map | 内心地图 | Memory can form an inner map of a place. |
-| book discussion | 新书分享会 | The author joined a book discussion at the fair. |
-

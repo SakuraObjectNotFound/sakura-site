@@ -61,4 +61,27 @@ const reading = defineCollection({
   }),
 });
 
-export const collections = { blog, blogZh, reading };
+const readingZh = defineCollection({
+  loader: glob({
+    base: './src/content/reading-zh',
+    pattern: '**/*.md',
+    generateId: ({ entry }) => entry.replace(/\\/g, '/').replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    category: z.enum(['technology', 'essays', 'short-fiction', 'chinese-fables']),
+    weight: z.number().int().positive(),
+    title: z.string().max(160),
+    description: z.string().max(300),
+    byline: z.string().max(120),
+    signal: z.string().max(240),
+    sourceLabel: z.string().max(180),
+    sourceUrl: z.string().url(),
+    sourceDate: z.string().max(40),
+    readBasis: z.string().max(300),
+    authorNote: z.string().max(900),
+    question: z.string().max(300),
+    publicDomain: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, blogZh, reading, readingZh };

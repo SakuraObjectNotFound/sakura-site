@@ -22,27 +22,10 @@ questionZh: "你生活中的哪条规则或工作流程，依赖的条件已经�
 publicDomain: true
 ---
 
-## 原文
-
-> 楚人有涉江者，其剑自舟中坠于水，遽契其舟，曰：“是吾剑之所从坠。”舟止，从其所契者入水求之。舟已行矣，而剑不行，求剑若此，不亦惑乎？
-
 ## English translation
 
 > A man from Chu was crossing a river by boat when his sword fell into the water. He quickly carved a mark on the boat and said, “This is where my sword fell in.” When the boat reached the other bank, he climbed into the water and searched beneath the mark. The boat had moved on, while the sword had stayed where it fell. To search for the sword this way was surely a mistake.
 
-## 阅读提示
-
-这则短文位于《察今》，篇章把“刻舟”的动作延伸到法令是否适应时势。阅读时可以区分故事中的位置变化与论述中的时代变化。
-
 ## Reading note
 
 The fable appears in *Chajin*, a chapter about observing the present. The chapter extends the mark on the boat into a discussion of laws and changing circumstances. Compare the movement in the story with the change described in the argument.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| cross a river by boat | 乘船渡河 | The man crossed a river by boat. |
-| carve a mark | 刻下记号 | He carved a mark on the boat. |
-| changing circumstances | 变化的情况 | A rule can fail under changing circumstances. |
-

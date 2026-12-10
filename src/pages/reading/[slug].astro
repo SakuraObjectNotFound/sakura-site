@@ -22,17 +22,15 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
     </header>
     <section class="author-note" aria-labelledby="author-note-title">
-      <p class="reading-kicker">Author’s note</p>
+      <p class="reading-kicker">Reading reflection</p>
       <h2 id="author-note-title">A response to this reading</h2>
       <p>{data.authorNoteEn}</p>
     </section>
     <section class="reading-question" aria-labelledby="reader-question-title">
-      <p class="reading-kicker">A question for readers</p>
+      <p class="reading-kicker">Think about</p>
       <h2 id="reader-question-title">{data.questionEn}</h2>
-      <p>Share your interpretation with someone reading alongside you.</p>
     </section>
     <div class="reading-content prose"><Content /></div>
-    <section class="reading-language-switch"><span>中文阅读：</span><a href={`/zh/reading/${entry.id}/`}>{data.titleZh} →</a></section>
     <a class="reading-back-link" href="/reading/">← Back to all selections</a>
   </article>
 </ReadingLayout>

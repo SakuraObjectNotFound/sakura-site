@@ -22,31 +22,12 @@ questionZh: "当代寓言借动物或植物角色，能够表达哪些直接议�
 publicDomain: false
 ---
 
-## 获奖篇目
-
-2026 年 12 月 8 日公布的第七届谢璞儿童文学奖获奖公示列出三篇或组寓言：李日伟《“凶巴巴”的大黑狗》（外一则）、张贤明《野藤和枫树》（外二则）、桂剑雄《马与老山羊》（外二则）。报道提供篇名和作者信息，读者可据此查找原刊或出版版本。
-
-## English summary
+## Summary
 
 The award notice for the seventh Xie Pu Children’s Literature Award, published on 8 December 2026, names three fable entries: Li Riwei’s “The Fierce Black Dog” and one other story, Zhang Xianming’s “Wild Vine and Maple” and two others, and Gui Jianxiong’s “The Horse and the Old Goat” and two others. The report provides titles and authors, which readers can use to locate the published stories.
 
-## 阅读依据
-
-- 选题信号：第七届谢璞儿童文学奖获奖结果于 2026 年 12 月 8 日公布。
-- 证据范围：报道列出入围篇目；本页依据篇名与名单信息整理，没有读到三组作品全文。
-- 阅读下一步：查找原刊和出版信息，读完整篇目后再补充情节梗概与作者有感。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: the award notice for the seventh Xie Pu Children’s Literature Award appeared on 8 December 2026.
 - Scope: the report lists the finalist entries. This page uses the titles and list information; it does not summarize the full stories.
 - Next step: locate the original publication, read the complete entries, and add plot summaries and reflections from the texts.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| finalist list | 终评名单 | The finalist list names three fable entries. |
-| animal character | 动物角色 | An animal character can carry a human conflict. |
-| locate the published story | 找到刊载的作品 | Readers can use the reference to locate the published story. |
-

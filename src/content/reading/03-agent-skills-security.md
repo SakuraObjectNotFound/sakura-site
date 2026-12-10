@@ -22,31 +22,12 @@ questionZh: "在允许社区 skill 访问文件或凭据之前，你希望先看
 publicDomain: false
 ---
 
-## 中文摘要
-
-研究团队对两个社区技能库中的 98,380 个条目进行行为验证，确认 157 个恶意技能，并记录 632 个漏洞。论文将攻击归纳为窃取数据和劫持智能体决策等类型，也说明了技能如何通过指令操纵或平台机制扩大影响。作者称负责任披露后，30 天内有 93.6% 的已确认样本被移除。数字描述的是这次研究所检查的注册库和验证流程。
-
-## English summary
+## Summary
 
 The researchers behaviorally verified 98,380 entries from two community skill registries. They confirmed 157 malicious skills and recorded 632 vulnerabilities. The paper describes attacks that steal data or hijack an agent’s decisions, including instruction manipulation and abuse of platform mechanisms. The authors report that 93.6% of confirmed samples were removed within 30 days after responsible disclosure. These figures describe the registries and verification process used in this study.
 
-## 阅读依据
-
-- 选题信号：技能库生态扩大后，技能文件可能携带指令和代码。
-- 证据范围：arXiv v4 论文、作者的数据集与披露统计。
-- 阅读重点：区分行为验证、静态扫描与恶意意图判断；研究统计不能直接当作所有技能库的恶意比例。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: community skill registries distribute files that can contain instructions and executable code.
 - Evidence: the v4 arXiv paper, dataset, and disclosure figures.
 - Reading focus: distinguish behavioral verification, static scanning, and judgments about malicious intent. The study’s counts do not establish a malicious-skill rate for every registry.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| community registry | 社区注册库 | The skill was listed in a community registry. |
-| credential theft | 凭据窃取 | The report studies credential theft. |
-| responsible disclosure | 负责任披露 | The team followed a responsible disclosure process. |
-

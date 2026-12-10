@@ -25,7 +25,8 @@ npm run build
 ```text
 src/content/blog/     English articles (Markdown)
 src/content/blog-zh/  Full Chinese versions (same slugs)
-src/content/reading/ Bilingual reading selections (Markdown)
+src/content/reading/ English reading selections (Markdown)
+src/content/reading-zh/ Chinese reading selections (Markdown)
 src/components/       header, footer, cards, TOC, ad slot
 src/layouts/          base, post, Chinese post, and Reading Room layouts
 src/pages/            English routes: /, /blog/, /reading/, /projects/, /about/, /privacy/
@@ -42,7 +43,7 @@ scripts/              review metrics
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
-- Reading Room: `/reading/` and `/zh/reading/` use a separate bilingual identity on the same domain. The first 16 selections cover four categories and include an author’s note and reader question.
+- Reading Room: `/reading/` and `/zh/reading/` use a separate identity on the same domain. The browser remembers the chosen language; each route renders one language. The 16 selections cover four categories and include a reading reflection and a question to consider.
 - Modern literary works link to publishers and editorial sources with summaries and preview notes. Public-domain fables include the source text and a new English translation.
 
 ## Review

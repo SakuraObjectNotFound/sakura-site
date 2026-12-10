@@ -22,31 +22,12 @@ questionZh: "如果从你的编码智能体配置中移除一个环节，你会�
 publicDomain: false
 ---
 
-## 中文摘要
-
-每个编码智能体都运行在一套 harness 中，但框架本身贡献了多少能力、哪些组件最关键，过去缺少系统比较。HarnessTax 研究生产级编码智能体框架及各组件对成本和任务成功率的影响，并考察框架何时增加成本、何时改变模型可解决的任务范围。论文记录为 2026 年 12 月 3 日提交的研究。
-
-## English summary
+## Summary
 
 Every coding agent runs inside a harness, yet the contribution of that harness has been difficult to measure. HarnessTax studies how production coding-agent systems and their individual components affect cost and task success. It also asks when a harness adds expense and when it changes the problems a model can solve. The paper was submitted on 3 December 2026.
 
-## 阅读依据
-
-- 选题信号：论文于 2026 年 12 月提交，直接研究编码智能体的运行框架。
-- 证据范围：arXiv 题录与摘要。
-- 阅读重点：查看论文如何定义成本、任务成功与框架组件，再判断实验配置是否对应自己的开发流程。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: submitted in December 2026 and focused on coding-agent harnesses.
 - Evidence: the arXiv record and abstract.
 - Reading focus: inspect how the paper defines cost, success, and harness components, then compare its setup with your own development workflow.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| success rate | 成功率 | The team measured the success rate across tasks. |
-| individual component | 单个组件 | Each individual component was tested. |
-| add cost | 增加成本 | An extra tool call can add cost. |
-

@@ -22,35 +22,12 @@ questionZh: "群体里的玩笑从什么时候变成持续的排斥？谁应该�
 publicDomain: false
 ---
 
-> Preview note: this response follows the published recommendation and synopsis. The short story appeared in *October*, issue 5 of 2026.
-
-> 预读说明：这篇读后感依据公开推荐语与情节介绍。小说发表于《十月》2026 年第 5 期。
-
-## 中文摘要
-
-《鸟语林》以大学宿舍生活为背景，写通晓鸟兽、难以融入集体的学生司晨。推荐语将鸟语林里的网和铁链解读为人物处境的映照，也介绍同学之间的捉弄、疏远，以及叙述者迟来的愧疚。作品把校园日常与鸟类意象放在同一条叙事线上。
-
-## English summary
+## Summary
 
 *The Grove of Birdsong* is set in a university residence and follows Sichen, a student who understands animals but struggles to fit into his peer group. The recommendation reads the nets and chains in the bird sanctuary as reflections of his situation. It also describes teasing, quiet exclusion, and the narrator’s delayed guilt. Campus life and the fate of the birds share the same narrative space.
 
-## 阅读依据
-
-- 选题信号：中国作家网 2026 年 9 月“优选中短篇”推荐。
-- 刊载信息：《十月》2026 年第 5 期。
-- 阅读重点：观察鸟语林意象如何进入人物关系，以及叙述者何时理解自己的责任。
-
-## Reading basis
+## Evidence and scope
 
 - Selection signal: the September 2026 China Writers Network short-fiction recommendation.
 - Publication: *October*, issue 5 of 2026.
 - Reading focus: track how the sanctuary imagery enters the characters’ relationships and when the narrator recognizes personal responsibility.
-
-## English learning
-
-| Expression | 中文意思 | Example |
-|---|---|---|
-| social exclusion | 社会排斥 | The story examines social exclusion among students. |
-| bird sanctuary | 鸟类栖息地、鸟园 | The bird sanctuary reflects the student’s situation. |
-| belated guilt | 迟来的愧疚 | The narrator carries belated guilt. |
-
