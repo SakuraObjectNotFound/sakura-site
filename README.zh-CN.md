@@ -59,3 +59,4 @@ docs/                GitHub 增长计划
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
 - [Java AI Notes](https://sakura-site-5it.pages.dev) — 线上站点。
 - [浏览器工具箱](https://sakura-site-5it.pages.dev/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [小游戏](https://sakura-site-5it.pages.dev/play/) — 2048 与扫雷。

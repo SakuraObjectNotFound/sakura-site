@@ -77,3 +77,4 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
 - [Java AI Notes](https://sakura-site-5it.pages.dev) — the live site.
 - [Toolbox](https://sakura-site-5it.pages.dev/tool/) — browser-local developer and media tools.
+- [Games](https://sakura-site-5it.pages.dev/play/) — 2048 and Minesweeper.

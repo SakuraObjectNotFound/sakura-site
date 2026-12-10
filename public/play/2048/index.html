@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8eee5">
+    <meta name="description" content="在浏览器中玩 2048 数字合并游戏，支持键盘和触屏操作。">
+    <link rel="canonical" href="https://home.zhongjiarong.eu.cc/2048/">
+    <link rel="icon" href="/play/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/play/assets/site.css">
+    <title>2048 · Home 小游戏</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/play/"><span class="brand-mark">H</span><span>放松一下</span></a>
+      <nav class="top-nav" aria-label="主导航"><a href="/play/">游戏目录</a><a class="active" href="/play/2048/">2048</a><a href="/play/minesweeper/">扫雷</a><a class="tool-link" href="/tool/">开发工具箱</a><a href="/">主站</a></nav>
+    </header>
+    <main class="game-page" data-game="2048">
+      <a class="back-link" href="/play/">← 返回游戏目录</a>
+      <section class="game-title-row"><div><p class="eyebrow">PUZZLE · 01</p><h1>2048</h1><p>把相同数字合并到一起，试着拼出 2048。</p></div><div class="score-board"><div><span>分数</span><strong id="score">0</strong></div><div><span>最高分</span><strong id="best-score">0</strong></div></div></section>
+      <div class="game-controls"><button class="game-button" id="new-game" type="button">新游戏</button><span>方向键或 WASD 移动；手机上滑动棋盘。</span></div>
+      <div class="board-2048" id="board-2048" tabindex="0" role="group" aria-label="2048 棋盘，使用方向键移动方块"></div>
+      <div class="touch-controls" aria-label="移动方向">
+        <button type="button" data-direction="up" aria-label="向上">↑</button>
+        <div><button type="button" data-direction="left" aria-label="向左">←</button><button type="button" data-direction="down" aria-label="向下">↓</button><button type="button" data-direction="right" aria-label="向右">→</button></div>
+      </div>
+      <p class="game-status" id="game-status" role="status" aria-live="polite">新棋盘已准备好。</p>
+      <section class="game-help"><h2>玩法</h2><p>每次移动后会出现一个 2 或 4。两个相同数字相撞时会合并，分数按合并后的数字增加。棋盘填满且无法移动时，对局结束。</p></section>
+    </main>
+    <footer class="site-footer"><span>成绩保存在当前设备</span><span><a href="/play/privacy/">隐私说明</a> · <a href="/play/">选择另一款游戏</a></span></footer>
+    <script src="/play/assets/games.js" defer></script>
+  </body>
+</html>

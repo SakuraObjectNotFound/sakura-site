@@ -14,12 +14,15 @@ if (site) {
       if (entry.isDirectory()) await update(path);
       else if (/\.(html|xml|txt)$/.test(entry.name)) {
         const content = await readFile(path, 'utf8');
-        const next = content.replaceAll('https://zhongjiarong.eu.cc', replacement);
+        const next = content
+          .replaceAll('https://zhongjiarong.eu.cc', replacement)
+          .replaceAll('https://home.zhongjiarong.eu.cc/', replacement + '/play/');
         if (next !== content) await writeFile(path, next, 'utf8');
       }
     }
   }
   await update('dist/tool');
+  await update('dist/play');
   const robots = 'dist/robots.txt';
   const content = await readFile(robots, 'utf8');
   await writeFile(robots, content.replaceAll('https://zhongjiarong.eu.cc', replacement), 'utf8');

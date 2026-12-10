@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://zhongjiarong.eu.cc/sitemap-index.xml
 Sitemap: https://zhongjiarong.eu.cc/tool/sitemap.xml
+Sitemap: https://zhongjiarong.eu.cc/play/sitemap.xml

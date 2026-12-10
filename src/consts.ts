@@ -13,7 +13,7 @@ export const NAV = [
   { href: '/reading/', label: 'Reading Room' },
   { href: '/projects/', label: 'Projects' },
   { href: '/tool/', label: 'Tools' },
-  { href: 'https://home.zhongjiarong.eu.cc/', label: 'Play' },
+  { href: '/play/', label: 'Play' },
   { href: '/about/', label: 'About' },
 ];
 
@@ -22,6 +22,6 @@ export const NAV_ZH = [
   { href: '/zh/reading/', label: '阅读室' },
   { href: '/zh/projects/', label: '项目' },
   { href: '/tool/', label: '工具箱' },
-  { href: 'https://home.zhongjiarong.eu.cc/', label: '小游戏' },
+  { href: '/play/', label: '小游戏' },
   { href: '/zh/about/', label: '关于' },
 ];
