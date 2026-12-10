@@ -1,0 +1,33 @@
+---
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Sakura 游戏厅</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f7f5ed" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/play/favicon.svg" />
+    <link rel="stylesheet" href="/play/assets/arcade.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="site-bar">
+      <div class="wrap bar-inner">
+        <a class="arcade-logo" href="/play/"><span aria-hidden="true">✦</span> Sakura 游戏厅</a>
+        <nav aria-label="站点导航">
+          <a href="/play/">游戏目录</a>
+          <a href="/tool/">工具箱</a>
+          <a href="/zh/">主站</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="wrap site-footer"><span>SakuraObjectNotFound</span><a href="/play/privacy/">游戏数据与隐私</a></footer>
+  </body>
+</html>

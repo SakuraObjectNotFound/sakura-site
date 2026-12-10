@@ -1,0 +1,49 @@
+import { makeRound } from './core.js';
+import { read, visit, write } from './storage.js';
+import { puzzle } from './puzzle.js';
+import { memory } from './memory.js';
+import { reflex } from './reflex.js';
+import { arcade } from './motion.js';
+import { tabletop } from './tabletop.js';
+
+const registry = { ...puzzle, ...memory, ...reflex, ...arcade, ...tabletop };
+const panel = document.querySelector('[data-player]');
+const game = panel.dataset.player;
+const stage = document.querySelector('#game-stage');
+const start = document.querySelector('#game-start');
+const status = document.querySelector('#game-status');
+const best = document.querySelector('#game-best');
+let round;
+
+function showBest() {
+  const score = read('best-' + game, null);
+  best.hidden = typeof score !== 'number';
+  if (!best.hidden) best.textContent = `本机最高分 ${score}`;
+}
+
+function finish(score) {
+  if (Number.isFinite(score) && score > read('best-' + game, -1)) {
+    write('best-' + game, score);
+    showBest();
+  }
+  start.textContent = '再玩一局';
+}
+
+function run() {
+  round?.cancel();
+  stage.replaceChildren();
+  start.textContent = '重新开始';
+  status.textContent = '';
+  round = makeRound(stage, (message) => { status.textContent = message; }, finish);
+  try {
+    registry[game](round);
+    visit(game);
+    stage.querySelector('canvas, button, input')?.focus({ preventScroll: true });
+  } catch (error) {
+    round.finish('游戏启动失败，请刷新页面后重试。');
+    console.error(error);
+  }
+}
+
+start.addEventListener('click', run);
+showBest();

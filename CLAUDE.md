@@ -1,9 +1,8 @@
-# Java AI Notes — 项目约定
+# Sakura Site 项目约定
 
 ## 定位
 
-英文技术站，主题是 **Java / Spring Boot 的 AI 集成**：RAG、tool calling、streaming、评估、成本与生产落地。
-读者是英语市场的 Java 后端工程师和团队；内容必须基于真实项目经验，不做 AI 批量内容站。
+主站包含中英文 Java / Spring Boot AI 教程、阅读室、工具箱和小游戏。技术教程面向 Java 后端工程师，并注明示例的框架版本与验证范围。
 
 目标优先级：
 
@@ -25,10 +24,10 @@
 - `src/content/blog-zh/`：中文全文，slug 与英文一致。
 - `src/components/`：可复用 UI；不要把页面逻辑塞进组件。
 - `src/layouts/`：页面骨架；`BaseLayout` 负责 SEO/head，`PostLayout` 英文文章，`PostLayoutZh` 中文文章。
-- `src/pages/`：英文路由；`src/pages/zh/` 中文路由。
+- `src/pages/`：主站路由，`src/pages/zh/` 为中文路由，`src/pages/play/` 生成游戏目录和独立游戏页。
 - `src/data/`：结构化数据（项目列表等）。
 - `src/styles/global.css`：设计 token 和全局样式；新增样式优先用变量。
-- `public/`：静态资源；`ads.txt`、`robots.txt` 必须放在根路径。
+- `public/`：静态资源，包含工具箱、游戏脚本和样式。站点的 `ads.txt` 与 `robots.txt` 位于根路径。
 
 ## 内容规范
 
@@ -63,7 +62,7 @@ draft: false
 - 图片有 alt；代码有语言标签。
 - 发布前跑 `npm run build`，检查英文/中文两套页面、canonical、sitemap、RSS。
 - 语言切换由 `Header` 按路径自动处理：`/blog/x/` ↔ `/zh/blog/x/`。
-- 站点域名变更时同步修改 `astro.config.mjs` 和 `public/robots.txt`。
+- 通过 `PUBLIC_SITE_URL` 指定构建所用的标准地址，检查 Astro 页面和工具箱、游戏资源的 canonical 与站点地图。
 
 ## 审稿
 
@@ -87,8 +86,8 @@ npm run preview
 
 ## 部署
 
-- GitHub 仓库连接 Cloudflare Pages。
-- Framework preset: Astro；build: `npm run build`；output: `dist`。
+- GitHub 保存源码。Cloudflare Pages 项目 `sakura-site` 通过 Wrangler Direct Upload 发布。
+- 运行 `npm run build`，再运行 `npx wrangler pages deploy dist --project-name sakura-site --branch main`。
 - 自定义域名在 Cloudflare Pages 的 Custom domains 配置。
 - 不要把 `.env`、密钥、AdSense 私密配置提交到仓库。
 

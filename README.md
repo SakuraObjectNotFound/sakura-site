@@ -1,7 +1,6 @@
-# Java AI Notes
+# Sakura Site
 
-Practical AI integration for Java and Spring Boot — tutorials, field notes, and small
-open-source demos.
+The source for Java AI Notes, the Reading Room, a browser toolbox, and Sakura Arcade.
 
 Site: **https://sakura-site-5it.pages.dev** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
@@ -29,9 +28,12 @@ src/content/reading/ English reading selections (Markdown)
 src/content/reading-zh/ Chinese reading selections (Markdown)
 src/components/       header, footer, cards, TOC, ad slot
 src/layouts/          base, post, Chinese post, and Reading Room layouts
-src/pages/            English routes: /, /blog/, /reading/, /projects/, /about/, /privacy/
+src/pages/            Main site routes and /play/ game pages
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
-public/               favicon, OG image, robots.txt, ads.txt, mirrored toolbox at /tool/
+src/data/arcade.mjs   Game catalog and instructions
+public/tool/          Toolbox pages and browser utilities
+public/play/          Game scripts, styles, and the original two game pages
+public/               Favicon, OG image, robots.txt, and ads.txt
 docs/                 GitHub growth plan + review report
 scripts/              review metrics
 .claude/skills/       humanizer, content-seo, technical-tutorial-review
@@ -43,7 +45,7 @@ scripts/              review metrics
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
-- Reading Room: `/reading/` and `/zh/reading/` use a separate identity on the same domain. The browser remembers the chosen language; each route renders one language. The 16 selections have full original Reading Room articles, with a reading reflection and a question at the end.
+- The Reading Room pairs 16 selections with separate English and Chinese pages. Each page ends with a reflection and a question.
 - Modern literary entries link to publisher information and include original reading guides. Public-domain fables include the source text and a fresh English translation.
 
 ## Review
@@ -77,4 +79,6 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
 - [Java AI Notes](https://sakura-site-5it.pages.dev) — the live site.
 - [Toolbox](https://sakura-site-5it.pages.dev/tool/) — browser-local developer and media tools.
-- [Games](https://sakura-site-5it.pages.dev/play/) — 2048 and Minesweeper.
+- [Sakura Arcade](https://sakura-site-5it.pages.dev/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+
+Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

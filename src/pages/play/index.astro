@@ -1,0 +1,48 @@
+---
+import ArcadeLayout from '../../layouts/ArcadeLayout.astro';
+import { categories, classics, games } from '../../data/arcade.mjs';
+
+const catalog = [...games, ...classics];
+const spotlight = games.find((game) => game.id === 'star-drift')!;
+---
+<ArcadeLayout title="浏览器小游戏" description="浏览益智、记忆、反应、街机和棋盘游戏，支持搜索、收藏和最近玩过。">
+  <section class="arcade-hero" aria-labelledby="intro-title">
+    <div>
+      <h1 id="intro-title">选一局，<br />现在就玩。</h1>
+      <p>从解谜到街机，{catalog.length} 款小游戏打开浏览器就能玩。</p>
+      <a class="solid-button" href="#catalog">浏览全部游戏 <span aria-hidden="true">↓</span></a>
+    </div>
+    <a class="spotlight" href={`/play/${spotlight.id}/`}>
+      <span class="star-art" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span><span>▲</span></span>
+      <span class="spotlight-copy"><span>街机 · 键盘或触屏</span><strong>{spotlight.title}</strong><span>{spotlight.description}</span></span>
+      <span class="spotlight-arrow" aria-hidden="true">↗</span>
+    </a>
+  </section>
+
+  <section id="catalog" class="catalog" aria-labelledby="catalog-title">
+    <div class="catalog-heading">
+      <h2 id="catalog-title">游戏目录</h2>
+      <label class="search-label">搜索游戏<input type="search" id="game-search" placeholder="搜名称、分类或玩法" /></label>
+    </div>
+    <div class="catalog-filters" aria-label="筛选游戏">
+      <button type="button" aria-pressed="true" data-filter="all">全部</button>
+      {Object.entries(categories).map(([key, value]) => <button type="button" aria-pressed="false" data-filter={key}>{value}</button>)}
+      <button type="button" aria-pressed="false" data-filter="favorites">收藏</button>
+      <button type="button" aria-pressed="false" data-filter="recent">最近玩过</button>
+    </div>
+    <p class="catalog-count" id="game-count" role="status">{catalog.length} 款游戏</p>
+    <div class="catalog-grid" id="game-catalog">
+      {catalog.map(({id, title, category, icon, description}) => (
+        <article class="game-tile" data-game={id} data-category={category} data-search={`${title} ${categories[category as keyof typeof categories]} ${description}`}>
+          <a class="tile-link" href={`/play/${id}/`}>
+            <span class={`tile-art tone-${category}`} aria-hidden="true">{icon}</span>
+            <span class="tile-copy"><span class="tile-category">{categories[category as keyof typeof categories]}</span><strong>{title}</strong><span>{description}</span></span>
+          </a>
+          <button type="button" class="favorite" aria-label={`收藏 ${title}`} aria-pressed="false" data-favorite={id}>☆</button>
+        </article>
+      ))}
+    </div>
+    <p id="game-empty" class="empty" hidden></p>
+  </section>
+  <script is:inline type="module" src="/play/assets/arcade/catalog.js"></script>
+</ArcadeLayout>

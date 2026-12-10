@@ -1,0 +1,37 @@
+---
+import ArcadeLayout from '../../layouts/ArcadeLayout.astro';
+import { categories, games } from '../../data/arcade.mjs';
+
+export function getStaticPaths() {
+  return games.map((game) => ({ params: { game: game.id }, props: { game } }));
+}
+
+const { game } = Astro.props;
+const related = games.filter((entry) => entry.category === game.category && entry.id !== game.id).slice(0, 3);
+---
+<ArcadeLayout title={game.title} description={game.description}>
+  <section class="player-header">
+    <a class="back" href="/play/#catalog">← 游戏目录</a>
+    <span class="player-category">{categories[game.category as keyof typeof categories]}</span>
+    <h1>{game.title}</h1>
+    <p>{game.description}</p>
+  </section>
+  <section class="player-layout" aria-label={game.title}>
+    <div class="game-panel" data-player={game.id}>
+      <div class="game-tools">
+        <button type="button" class="solid-button" id="game-start">开始游戏</button>
+        <span id="game-best" hidden></span>
+      </div>
+      <p class="game-status" id="game-status" role="status" aria-atomic="true">点击开始游戏。</p>
+      <div id="game-stage" class="game-stage"></div>
+      <noscript><p>启用 JavaScript 后可开始游戏。</p></noscript>
+    </div>
+    <aside class="player-notes">
+      <h2>怎么玩</h2>
+      <p>{game.tip}</p>
+      <h2>同类游戏</h2>
+      <ul>{related.map((entry) => <li><a href={`/play/${entry.id}/`}>{entry.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
+    </aside>
+  </section>
+  <script is:inline type="module" src="/play/assets/arcade/player.js"></script>
+</ArcadeLayout>
