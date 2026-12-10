@@ -1,19 +1,21 @@
 ---
 import { communityCopy } from '../community/copy';
+import { boards, forumHref } from '../community/boards';
 import '../styles/community.css';
 
 interface Props {
   lang?: 'en' | 'zh';
   thread?: string;
+  board?: string;
 }
 
-const { lang = 'en', thread } = Astro.props;
+const { lang = 'en', thread, board } = Astro.props;
 const t = communityCopy[lang];
 ---
 <section id="community" class="community" data-community data-lang={lang} data-thread={thread}
          aria-label={thread ? t.comments : t.forum}>
-  {thread && <h2>{t.comments}</h2>}
-  <a data-community-home hidden href={lang === 'zh' ? '/zh/forum/' : '/forum/'}>{t.forumHome}</a>
+  {thread && <header class="community-heading"><h2>{t.comments}</h2><a href={forumHref(lang, board)}>{t.accessBoard} →</a></header>}
+  <a data-community-home hidden href={forumHref(lang)}>{t.forumHome}</a>
   <p class="community-status" data-community-status role="status">{t.loading}</p>
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
 
@@ -22,17 +24,43 @@ const t = communityCopy[lang];
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
   <div class="community-compose">
-    <form data-community-login class="community-auth">
-      <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="64" required /></label>
-      <button type="submit">{t.login}</button>
+    <div data-community-guest hidden>
+      <div class="community-auth community-auth-tabs">
+        <button type="button" data-community-login-tab aria-pressed="true">{t.login}</button>
+        <button type="button" data-community-register-tab aria-pressed="false">{t.register}</button>
+      </div>
+      <form data-community-login class="community-auth" method="post">
+        <label>{t.username}<input name="username" autocomplete="username" minlength="3" maxlength="24" required /></label>
+        <label>{t.password}<input type="password" name="password" autocomplete="current-password" minlength="12" maxlength="128" required /></label>
+        <button type="submit">{t.login}</button>
+      </form>
+    </div>
+    <form data-community-register class="community-register" method="post" hidden>
+      <label>{t.username}
+        <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
+        <small>{t.usernameHint}</small>
+      </label>
+      <label>{t.password}
+        <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
+        <small>{t.passwordHint}</small>
+      </label>
+      <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
+      <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="43" /></label>
+      <button type="submit">{t.register}</button>
     </form>
     <div class="community-auth" data-community-account hidden>
       <span data-community-user></span>
+      <button type="button" data-community-setup hidden>{t.setup}</button>
       <button type="button" data-community-logout>{t.logout}</button>
     </div>
 
-    <form data-community-compose>
+    <form data-community-compose method="post">
       <h3 data-community-new-topic hidden>{t.newTopic}</h3>
+      <label data-community-board-field hidden>{t.board}
+        <select name="board">
+          {boards.map((item) => <option value={item.id}>{item[lang]}</option>)}
+        </select>
+      </label>
       <label data-community-title hidden>{t.title}
         <input name="title" type="text" minlength="2" maxlength="100" />
       </label>
@@ -46,6 +74,18 @@ const t = communityCopy[lang];
       <p class="community-status" data-community-feedback role="status"></p>
     </form>
   </div>
+  {!thread && <details class="community-moderation" data-community-moderation hidden>
+    <summary>{t.moderation}</summary>
+    <div class="community-auth">
+      <button type="button" data-community-queue>{t.refreshQueue}</button>
+      <button type="button" data-community-invite>{t.issueInvite}</button>
+    </div>
+    <div data-community-issued hidden>
+      <label>{t.inviteReady}<input readonly /></label>
+    </div>
+    <p class="community-status" data-community-review-status role="status"></p>
+    <ol class="community-list" data-community-review-list></ol>
+  </details>}
 </section>
 
 <script>

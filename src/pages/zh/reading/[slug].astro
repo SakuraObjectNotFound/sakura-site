@@ -47,5 +47,5 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
       <a class="reading-back-link" href="/zh/reading/">← 返回全部选读</a>
     </div>
   </article>
-  <div class="shell"><CommunityPanel lang="zh" thread={`reading:${entry.id}`} /></div>
+  <div class="shell"><CommunityPanel lang="zh" thread={`reading:${entry.id}`} board={data.category} /></div>
 </ReadingLayout>

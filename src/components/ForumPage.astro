@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityPanel from './CommunityPanel.astro';
 import { communityCopy } from '../community/copy';
+import { boards, forumHref } from '../community/boards';
 
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
@@ -13,6 +14,17 @@ const t = communityCopy[lang];
       <h1>{t.forum}</h1>
       <p>{t.forumSummary}</p>
     </header>
+    <nav class="forum-boards" aria-label={t.board}>
+      <a href={forumHref(lang)} data-forum-board="" aria-current="page">
+        <strong>{t.allBoards}</strong>
+      </a>
+      {boards.map((board) => (
+        <a href={forumHref(lang, board.id)} data-forum-board={board.id}>
+          <strong>{board[lang]}</strong>
+          <span>{lang === 'zh' ? board.zhNote : board.enNote}</span>
+        </a>
+      ))}
+    </nav>
     <CommunityPanel lang={lang} />
   </div>
 </BaseLayout>

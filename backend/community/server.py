@@ -11,13 +11,25 @@ from contextlib import contextmanager
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import BoundedSemaphore
 from urllib.parse import parse_qs, unquote, urlsplit
 
 DB = Path(os.environ.get("COMMUNITY_DB", "community.sqlite3"))
 SESSION = "__Host-sakura-community"
-SESSION_AGE = 14 * 86400
+SESSION_AGE = 30 * 86400
+SESSION_MAX_AGE = 90 * 86400
+RENEW_WINDOW = 7 * 86400
 KEY = r"(?:blog|reading):[a-z0-9-]{1,100}|forum:[0-9a-f]{32}"
 LIMIT = 24
+BOARDS = ("general", "technology", "essays", "short-fiction", "chinese-fables")
+PASSWORD_WORKERS = BoundedSemaphore(2)
+USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
+OWNER = "sakuraobjectnotfound"
+PUBLIC_AUTHOR = (
+    "users.name,users.invited,"
+    "(SELECT count(*) FROM posts AS contributions WHERE contributions.author=users.id "
+    "AND contributions.approved=1) AS contributions"
+)
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -35,6 +47,7 @@ CREATE TABLE IF NOT EXISTS posts (
   body TEXT NOT NULL, created INTEGER NOT NULL, approved INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS posts_thread ON posts(thread, approved, id);
+CREATE INDEX IF NOT EXISTS posts_author ON posts(author, approved);
 CREATE TABLE IF NOT EXISTS topics (
   key TEXT PRIMARY KEY, title TEXT NOT NULL, root INTEGER NOT NULL REFERENCES posts(id)
 );
@@ -45,6 +58,9 @@ CREATE INDEX IF NOT EXISTS activity_time ON activity(at);
 CREATE TABLE IF NOT EXISTS submissions (
   author INTEGER NOT NULL REFERENCES users(id), token TEXT NOT NULL, at INTEGER NOT NULL,
   PRIMARY KEY(author,token)
+);
+CREATE TABLE IF NOT EXISTS registration_invites (
+  token TEXT PRIMARY KEY, expires INTEGER NOT NULL
 );
 """
 
@@ -73,6 +89,22 @@ def initialize():
     with database() as db:
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA)
+    with database(write=True) as db:
+        for table, columns in (
+            ("users", {
+                "username": "TEXT", "password": "TEXT", "invited": "INTEGER NOT NULL DEFAULT 0",
+                "moderator": "INTEGER NOT NULL DEFAULT 0",
+            }),
+            ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
+            ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
+        ):
+            existing = {row["name"] for row in db.execute(f"PRAGMA table_info({table})")}
+            for column, definition in columns.items():
+                if column not in existing:
+                    db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)")
+        db.execute("UPDATE users SET invited=1 WHERE password IS NULL")
+        db.execute("UPDATE sessions SET created=expires-? WHERE created=0", (14 * 86400,))
 
 
 def digest(token):
@@ -84,7 +116,7 @@ def clean(data, name, minimum, maximum):
     if not isinstance(value, str):
         raise ApiError(400, "invalid")
     value = value.strip()
-    if not minimum <= len(value) <= maximum or "\x00" in value:
+    if not minimum <= len(value) <= maximum or re.search(r"[\x00\ud800-\udfff]", value):
         raise ApiError(400, "invalid")
     return value
 
@@ -110,6 +142,46 @@ def insert_post(db, key, user, body, parent=None):
         "INSERT INTO posts(thread,author,parent,body,created) VALUES (?,?,?,?,?)",
         (key, user, parent, body, int(time.time())),
     ).lastrowid
+
+
+def credentials(data):
+    username = clean(data, "username", 3, 24).lower()
+    password = data.get("password")
+    if not re.fullmatch(USERNAME, username) or not isinstance(password, str) or not 12 <= len(password) <= 128:
+        raise ApiError(400, "credentials")
+    try:
+        return username, password.encode("utf-8")
+    except UnicodeError as error:
+        raise ApiError(400, "credentials") from error
+
+
+def password_digest(password, salt):
+    if not PASSWORD_WORKERS.acquire(blocking=False):
+        raise ApiError(429, "rate_limit")
+    try:
+        return hashlib.scrypt(password, salt=salt, n=2**15, r=8, p=3, dklen=32, maxmem=64 * 1024**2).hex()
+    finally:
+        PASSWORD_WORKERS.release()
+
+
+def account_info(db, user_id):
+    return dict(db.execute(
+        f"SELECT users.username,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
+        "FROM users WHERE id=?", (user_id,)
+    ).fetchone())
+
+
+def require_moderator(user):
+    if user is None or not user["moderator"]:
+        raise ApiError(403, "forbidden")
+
+
+def issue_registration_invite(db):
+    now = int(time.time())
+    db.execute("DELETE FROM registration_invites WHERE expires<=?", (now,))
+    code = secrets.token_urlsafe(32)
+    db.execute("INSERT INTO registration_invites VALUES (?,?)", (digest(code), now + 86400))
+    return code
 
 
 class Service(BaseHTTPRequestHandler):
@@ -146,15 +218,20 @@ class Service(BaseHTTPRequestHandler):
             raise ApiError(400, "invalid")
         return result
 
-    def session_token(self):
+    def bearer(self):
         cookie = SimpleCookie()
         cookie.load(self.headers.get("Cookie", ""))
         value = cookie[SESSION].value if SESSION in cookie else ""
-        return digest(value) if re.fullmatch(r"[A-Za-z0-9_-]{43}", value) else ""
+        return value if re.fullmatch(r"[A-Za-z0-9_-]{43}", value) else ""
+
+    def session_token(self):
+        token = self.bearer()
+        return digest(token) if token else ""
 
     def current_user(self, db):
         return db.execute(
-            "SELECT users.id,users.name FROM sessions JOIN users ON users.id=sessions.user_id "
+            "SELECT users.id,users.name,users.password,users.moderator,sessions.expires,sessions.created "
+            "FROM sessions JOIN users ON users.id=sessions.user_id "
             "WHERE sessions.token=? AND sessions.expires>?",
             (self.session_token(), int(time.time())),
         ).fetchone()
@@ -171,8 +248,9 @@ class Service(BaseHTTPRequestHandler):
         return self.write(path, self.read_json())
 
     def read(self, path, query):
+        params = parse_qs(query)
         try:
-            before = int(parse_qs(query).get("before", ["9223372036854775807"])[0])
+            before = int(params.get("before", ["9223372036854775807"])[0])
             if not 0 < before <= 9223372036854775807:
                 raise ValueError
         except ValueError as error:
@@ -184,19 +262,32 @@ class Service(BaseHTTPRequestHandler):
                 return 200, {"ok": True}, None
             if path == "/session":
                 user = self.current_user(db)
-                return 200, {"name": user["name"] if user else None}, None
+                if not user:
+                    return 200, {"name": None}, None
+                session = account_info(db, user["id"])
+                session["renewable"] = user["expires"] - int(time.time()) <= RENEW_WINDOW and (
+                    user["expires"] < user["created"] + SESSION_MAX_AGE
+                )
+                return 200, session, None
+            if path == "/moderation":
+                require_moderator(self.current_user(db))
+                return 200, {"items": moderation_rows(db)}, None
             if path == "/topics":
+                board = params.get("board", [""])[0]
+                if board and board not in BOARDS:
+                    raise ApiError(400, "invalid")
                 rows = db.execute(
-                    "SELECT topics.key,topics.title,posts.id,posts.created,users.name "
+                    f"SELECT topics.key,topics.title,topics.board,posts.id,posts.created,{PUBLIC_AUTHOR} "
                     "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
-                    "WHERE posts.approved=1 AND posts.id<? ORDER BY posts.id DESC LIMIT ?",
-                    (before, LIMIT + 1),
+                    "WHERE posts.approved=1 AND posts.id<? AND (?='' OR topics.board=?) "
+                    "ORDER BY posts.id DESC LIMIT ?",
+                    (before, board, board, LIMIT + 1),
                 ).fetchall()
                 return 200, page(rows), None
             key = post_key(path)
             topic = find_topic(db, key)
             rows = db.execute(
-                "SELECT posts.id,posts.body,posts.created,users.name, reply_user.name AS reply_to "
+                f"SELECT posts.id,posts.body,posts.created,{PUBLIC_AUTHOR},reply_user.name AS reply_to "
                 "FROM posts JOIN users ON users.id=posts.author "
                 "LEFT JOIN posts AS parent ON parent.id=posts.parent AND parent.approved=1 "
                 "LEFT JOIN users AS reply_user ON reply_user.id=parent.author "
@@ -212,11 +303,30 @@ class Service(BaseHTTPRequestHandler):
     def write(self, path, data):
         if path == "/login":
             return self.login(data)
+        if path == "/register":
+            return self.register(data)
         with database(write=True) as db:
             if path == "/logout":
                 db.execute("DELETE FROM sessions WHERE token=?", (self.session_token(),))
                 return 200, {"ok": True}, session_cookie("", 0)
             user = self.current_user(db)
+            if path == "/session/renew":
+                if user is None:
+                    raise ApiError(401, "login")
+                return self.renew(db, user)
+            if path == "/moderation":
+                require_moderator(user)
+                post_id, approve = data.get("id"), data.get("approve")
+                if type(post_id) is not int or not 0 < post_id < 2**63 or type(approve) is not bool:
+                    raise ApiError(400, "invalid")
+                changed = db.execute("UPDATE posts SET approved=? WHERE id=? AND approved=0", (1 if approve else -1, post_id))
+                if changed.rowcount != 1:
+                    raise ApiError(404, "missing")
+                return 200, {"ok": True}, None
+            if path == "/invite":
+                require_moderator(user)
+                limit(db, f"user:{user['id']}", "issue_invite", 12, 3600)
+                return 200, {"code": issue_registration_invite(db)}, None
             if user is None:
                 raise ApiError(401, "login")
             submission = clean(data, "submission", 36, 36)
@@ -232,9 +342,12 @@ class Service(BaseHTTPRequestHandler):
             body = clean(data, "body", 1, 3000)
             if path == "/topics":
                 title = clean(data, "title", 2, 100)
+                board = data.get("board", "general")
+                if board not in BOARDS:
+                    raise ApiError(400, "invalid")
                 key = "forum:" + secrets.token_hex(16)
                 root = insert_post(db, key, user["id"], body)
-                db.execute("INSERT INTO topics VALUES (?,?,?)", (key, title, root))
+                db.execute("INSERT INTO topics(key,title,root,board) VALUES (?,?,?,?)", (key, title, root, board))
             else:
                 key = post_key(path)
                 find_topic(db, key)
@@ -244,27 +357,96 @@ class Service(BaseHTTPRequestHandler):
                 insert_post(db, key, user["id"], body, parent)
         return 202, {"pending": True}, None
 
-    def login(self, data):
-        code = clean(data, "code", 32, 64)
+    def auth_limit(self, action, count, username=None):
         actor = self.headers.get("X-Community-Visitor", "shared")
         if not re.fullmatch(r"[a-f0-9]{64}", actor):
             actor = "shared"
-        now = int(time.time())
         with database(write=True) as db:
-            limit(db, actor, "login", 10, 600)
-            limit(db, "all", "login", 240, 600)
-            db.execute("DELETE FROM sessions WHERE expires<=?", (now,))
-            invite = db.execute(
-                "SELECT user_id FROM invites WHERE token=? AND expires>?", (digest(code), now)
-            ).fetchone()
-            if invite is None:
-                return 401, {"error": "invalid_code"}, None
-            db.execute("DELETE FROM invites WHERE token=?", (digest(code),))
-            db.execute("DELETE FROM sessions WHERE token=?", (self.session_token(),))
-            token = secrets.token_urlsafe(32)
-            db.execute("INSERT INTO sessions VALUES (?,?,?)", (digest(token), invite["user_id"], now + SESSION_AGE))
-            name = db.execute("SELECT name FROM users WHERE id=?", (invite["user_id"],)).fetchone()["name"]
-        return 200, {"name": name}, session_cookie(token, SESSION_AGE)
+            limit(db, actor, action, count, 600)
+            limit(db, "all", action, 120, 600)
+            if username:
+                limit(db, f"account:{username}", action, 15, 600)
+
+    def sign_in(self, db, user_id):
+        now = int(time.time())
+        db.execute("DELETE FROM sessions WHERE expires<=? OR token=?", (now, self.session_token()))
+        token = secrets.token_urlsafe(32)
+        db.execute("INSERT INTO sessions(token,user_id,expires,created) VALUES (?,?,?,?)",
+                   (digest(token), user_id, now + SESSION_AGE, now))
+        return 200, account_info(db, user_id), session_cookie(token, SESSION_AGE)
+
+    def renew(self, db, user):
+        now = int(time.time())
+        if user["expires"] - now > RENEW_WINDOW:
+            return 200, {"ok": True}, None
+        expires = min(now + SESSION_AGE, user["created"] + SESSION_MAX_AGE)
+        if expires > user["expires"]:
+            db.execute("UPDATE sessions SET expires=? WHERE token=?", (expires, self.session_token()))
+            return 200, {"ok": True}, session_cookie(self.bearer(), expires - now)
+        return 200, {"ok": True}, None
+
+    def login(self, data):
+        username, password = credentials(data)
+        self.auth_limit("login", 20, username)
+        with database() as db:
+            user = db.execute("SELECT id,password FROM users WHERE username=?", (username,)).fetchone()
+        stored = user["password"] if user and user["password"] else ("00" * 16 + ":" + "00" * 32)
+        salt, expected = stored.split(":")
+        matches = hmac.compare_digest(password_digest(password, bytes.fromhex(salt)), expected)
+        if not matches or not user:
+            raise ApiError(401, "invalid_login")
+        with database(write=True) as db:
+            return self.sign_in(db, user["id"])
+
+    def register(self, data):
+        username, password = credentials(data)
+        self.auth_limit("register", 8)
+        name = clean({"name": data.get("name") or username}, "name", 2, 32)
+        code = data.get("code", "")
+        if not isinstance(code, str):
+            raise ApiError(400, "invalid_code")
+        code = code.strip()
+        if code and not re.fullmatch(r"[A-Za-z0-9_-]{43}", code):
+            raise ApiError(400, "invalid_code")
+        token = digest(code)
+        salt = secrets.token_bytes(16)
+        stored = salt.hex() + ":" + password_digest(password, salt)
+        with database(write=True) as db:
+            return self.create_account(db, username, name, stored, token if code else None)
+
+    def create_account(self, db, username, name, password, invite):
+        now = int(time.time())
+        member = self.current_user(db)
+        claim = db.execute(
+            "SELECT users.id,users.name,users.password FROM invites JOIN users ON users.id=invites.user_id "
+            "WHERE invites.token=? AND invites.expires>?", (invite, now)
+        ).fetchone() if invite else None
+        generic = invite and db.execute(
+            "SELECT 1 FROM registration_invites WHERE token=? AND expires>?", (invite, now)
+        ).fetchone()
+        if invite and not claim and not generic:
+            raise ApiError(400, "invalid_code")
+        if claim and claim["password"]:
+            raise ApiError(400, "invalid_code")
+        existing = claim or (member if member and not member["password"] else None)
+        if username == OWNER and (existing is None or existing["name"].lower() != OWNER):
+            raise ApiError(409, "username_taken")
+        if db.execute("SELECT 1 FROM users WHERE username=?", (username,)).fetchone():
+            raise ApiError(409, "username_taken")
+        if existing:
+            user_id = existing["id"]
+            db.execute("UPDATE users SET username=?,password=?,invited=1 WHERE id=?", (username, password, user_id))
+            db.execute("DELETE FROM invites WHERE user_id=?", (user_id,))
+        else:
+            if db.execute("SELECT 1 FROM users WHERE name=? COLLATE NOCASE", (name,)).fetchone():
+                raise ApiError(409, "name_taken")
+            user_id = db.execute(
+                "INSERT INTO users(name,username,password,invited) VALUES (?,?,?,?)",
+                (name, username, password, int(bool(generic))),
+            ).lastrowid
+        if generic:
+            db.execute("DELETE FROM registration_invites WHERE token=?", (invite,))
+        return self.sign_in(db, user_id)
 
     def dispatch(self):
         try:
@@ -298,7 +480,7 @@ def find_topic(db, key):
     if not key.startswith("forum:"):
         return None
     topic = db.execute(
-        "SELECT topics.title,topics.root,posts.id,posts.body,posts.created,users.name "
+        f"SELECT topics.title,topics.root,topics.board,posts.id,posts.body,posts.created,{PUBLIC_AUTHOR} "
         "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
         "WHERE topics.key=? AND posts.approved=1",
         (key,),
@@ -312,25 +494,36 @@ def session_cookie(value, age):
     return f"{SESSION}={value}; Max-Age={age}; Path=/; Secure; HttpOnly; SameSite=Strict"
 
 
+def moderation_rows(db):
+    return [dict(row) for row in db.execute(
+        "SELECT posts.id,posts.thread,topics.title,topics.board,users.name,posts.body,posts.created "
+        "FROM posts JOIN users ON users.id=posts.author "
+        "LEFT JOIN topics ON topics.key=posts.thread "
+        "WHERE posts.approved=0 ORDER BY posts.id LIMIT 100"
+    )]
+
+
 def admin(action, value):
     with database(write=action != "pending") as db:
         if action == "invite":
+            if value is None:
+                print(issue_registration_invite(db))
+                return
             name = clean({"name": value}, "name", 2, 32)
-            db.execute("INSERT OR IGNORE INTO users(name) VALUES (?)", (name,))
-            user = db.execute("SELECT id FROM users WHERE name=?", (name,)).fetchone()
+            db.execute("INSERT OR IGNORE INTO users(name,invited) VALUES (?,1)", (name,))
+            user = db.execute("SELECT id,password FROM users WHERE name=?", (name,)).fetchone()
+            if user["password"]:
+                raise SystemExit("This member already has a password.")
             db.execute("DELETE FROM invites WHERE expires<=?", (int(time.time()),))
             code = secrets.token_urlsafe(32)
             db.execute("INSERT INTO invites VALUES (?,?,?)", (digest(code), user["id"], int(time.time()) + 86400))
             print(code)
         elif action == "pending":
-            rows = db.execute(
-                "SELECT posts.id,posts.thread,topics.title,users.name,posts.body "
-                "FROM posts JOIN users ON users.id=posts.author "
-                "LEFT JOIN topics ON topics.root=posts.id "
-                "WHERE posts.approved=0 ORDER BY posts.id LIMIT 100"
-            )
-            for row in rows:
-                print(json.dumps(dict(row), ensure_ascii=False))
+            for row in moderation_rows(db):
+                print(json.dumps(row, ensure_ascii=False))
+        elif action == "grant-admin":
+            db.execute("INSERT OR IGNORE INTO users(name,invited) VALUES (?,1)", (value,))
+            db.execute("UPDATE users SET moderator=1 WHERE name=?", (value,))
         else:
             status = {"approve": 1, "hide": -1}[action]
             if db.execute("UPDATE posts SET approved=? WHERE id=?", (status, int(value))).rowcount != 1:
@@ -339,20 +532,18 @@ def admin(action, value):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["serve", "invite", "pending", "approve", "hide"])
+    parser.add_argument("action", choices=["serve", "invite", "pending", "approve", "hide", "grant-admin"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
     initialize()
     if args.action != "serve":
-        if args.action != "pending" and args.value is None:
+        if args.action not in ("pending", "invite") and args.value is None:
             parser.error("This command requires a value.")
         admin(args.action, args.value)
         return
     key = os.environ.get("COMMUNITY_PROXY_KEY", "")
     if len(key) < 32:
         raise SystemExit("Set COMMUNITY_PROXY_KEY to a random secret of at least 32 characters.")
-    from threading import BoundedSemaphore
-
     class Server(ThreadingHTTPServer):
         slots = BoundedSemaphore(16)
 

@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { forumHref } from '../community/boards';
+import { communityCopy } from '../community/copy';
 
 interface Props { entries: CollectionEntry<'reading'>[]; lang?: 'en' | 'zh'; }
 const { entries, lang = 'en' } = Astro.props;
@@ -55,6 +57,7 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
             <p class="reading-kicker">{isZh ? `${group.length} 篇选读` : `${group.length} selections`}</p>
             <h2>{isZh ? category.zh : category.en}</h2>
             <p>{isZh ? category.zhNote : category.enNote}</p>
+            <a href={forumHref(lang, category.id)}>{communityCopy[lang].accessBoard} →</a>
           </div>
         </div>
         <div class="reading-card-grid">

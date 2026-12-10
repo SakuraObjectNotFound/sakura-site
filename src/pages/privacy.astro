@@ -54,9 +54,11 @@ const effectiveDate = 'December 10, 2026';
 
       <h2>Forum and comments</h2>
       <p>
-        An invite code signs you in under an assigned display name. The server stores the name,
-        your submitted text, timestamps, and review status. Approved submissions and their display
-        names are public. The browser stores a sign-in cookie for up to 14 days and keeps your draft
+        Registration creates a username and display name. The server stores a salted password hash,
+        your submitted text, timestamps, and review status. Approved submissions, display names,
+        contribution levels, and invite badges are public. The browser stores a 30-day sign-in cookie.
+        Visiting the forum or comments during the final 7 days can renew it. Each sign-in lasts
+        at most 90 days. The browser keeps your draft
         on this device until you submit or clear it. The service uses a keyed identifier derived
         from the connection address to limit sign-in attempts.
       </p>

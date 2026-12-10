@@ -2,7 +2,11 @@
 
 Pages serves the site from `dist`. Pages Functions handles only `/api/community/*`. The community service runs on GCP and listens on `127.0.0.1:8791`. Cloudflare Tunnel maps a dedicated HTTPS hostname to this listener. The production Pages secrets `COMMUNITY_ORIGIN` and `COMMUNITY_PROXY_KEY` set that hostname and the shared secret. The GCP service reads the same key from `/etc/sakura-community.env`.
 
-The API returns public topics and approved posts. An admin issues one-time invites that expire after 24 hours. Signed-in readers can submit topics, comments, and replies. Reviews are handled through SSH. The English and Chinese editions of a given article use the same thread. Drafts stay in the browser until submission or removal. A timeout in the community API leaves static pages available.
+The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count approved topics, comments, and replies. Signed-in readers can submit content for review. Administrators can review submissions and create 24-hour invite codes from the forum or use SSH.
+
+The English and Chinese editions of a given article use the same thread. Drafts stay in the browser until submission or removal. A timeout in the community API leaves static pages available.
+
+The service hashes passwords with scrypt and stores session tokens as hashes. Browsers hold the session in a Secure, HttpOnly cookie. Sessions last 30 days, can renew in the final 7 days, and expire at most 90 days after sign-in. Logout revokes the token in SQLite.
 
 ## GCP service
 
@@ -18,11 +22,12 @@ Run these commands on the GCP server as an administrator. Replace the display na
 sudo -u sakura-community sh
 export COMMUNITY_DB=/var/lib/sakura-community/community.sqlite3
 umask 077
-python3 /opt/sakura-community/server.py invite 'Reader'
+python3 /opt/sakura-community/server.py invite
+python3 /opt/sakura-community/server.py grant-admin 'SakuraObjectNotFound'
 python3 /opt/sakura-community/server.py pending
 python3 /opt/sakura-community/server.py approve 12
 python3 /opt/sakura-community/server.py hide 12
 exit
 ```
 
-Share the one-time code privately. To back up a live database, use SQLite's backup command or its backup API.
+Share the one-time code privately. Pass a display name to `invite` to issue a code for a reserved legacy account that is setting up a password. An existing legacy session can also set up a username and password from the forum. To back up a live database, use SQLite's backup command or its backup API.

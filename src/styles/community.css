@@ -18,6 +18,34 @@
   color: var(--muted);
 }
 
+.forum-boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: .65rem;
+}
+
+.forum-boards a {
+  display: grid;
+  align-content: start;
+  gap: .3rem;
+  padding: .85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.forum-boards a:hover, .forum-boards [aria-current] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.forum-boards span {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
 .community {
   margin: 2rem 0;
   padding: clamp(1rem, 4vw, 1.75rem);
@@ -26,6 +54,57 @@
   border-radius: var(--radius);
   background: var(--bg-elev);
   overflow-wrap: anywhere;
+}
+
+.community-heading, .community-review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1.1rem;
+}
+
+.community-heading {
+  justify-content: space-between;
+}
+
+.community-badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin: 0 .45rem;
+}
+
+.community-badge {
+  border-radius: 1rem;
+  padding: .08rem .48rem;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: .78rem;
+}
+
+.community-invited {
+  color: var(--accent-2);
+  border: 1px solid currentColor;
+}
+
+.community-register, .community-moderation {
+  padding: .85rem;
+  margin: 1rem 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+}
+
+.community-moderation summary {
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.community-moderation[open] summary {
+  margin-bottom: 1rem;
+}
+
+.community-auth-tabs [aria-pressed="true"] {
+  border-color: var(--accent);
 }
 
 .community [hidden] {
@@ -92,7 +171,7 @@
   margin: 0;
 }
 
-.community input, .community textarea {
+.community input, .community textarea, .community select {
   width: 100%;
   min-width: 0;
   padding: .5rem .7rem;
@@ -123,7 +202,7 @@
   cursor: default;
 }
 
-.community button:focus-visible, .community input:focus-visible, .community textarea:focus-visible {
+.community button:focus-visible, .community input:focus-visible, .community textarea:focus-visible, .community select:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }

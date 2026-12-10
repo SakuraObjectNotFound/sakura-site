@@ -55,7 +55,7 @@ const switchHref = alternatePath;
             const hreflang = preferred === 'zh' ? 'zh-CN' : 'en';
             const alternate = document.querySelector(`link[hreflang="${hreflang}"]`);
             if (alternate?.href && new URL(alternate.href).pathname !== location.pathname) {
-              location.replace(alternate.href);
+              location.replace(new URL(alternate.href).pathname + location.search + location.hash);
             }
           }
         } catch {}
