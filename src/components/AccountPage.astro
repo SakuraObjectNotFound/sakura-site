@@ -2,22 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
-import { forumHref } from '../community/boards';
 import '../styles/community.css';
+import '../styles/account-page.css';
 
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const t = communityCopy[lang];
 ---
 <BaseLayout title={t.account} description={t.accountSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
-  <div class="shell forum-page">
+  <div class="shell account-page">
     <header>
       <h1>{t.account}</h1>
       <p>{t.accountSummary}</p>
     </header>
     <section class="community" aria-label={t.account}>
       <CommunityAuth lang={lang} accountPage />
-      <p><a href={forumHref(lang)}>{t.forum} →</a></p>
     </section>
   </div>
 </BaseLayout>

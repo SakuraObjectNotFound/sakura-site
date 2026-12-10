@@ -89,6 +89,10 @@ function start(root: HTMLElement) {
     user = member?.name ? member : null;
     if (moderation) {
       moderation.hidden = !user?.moderator;
+      if (!moderation.hidden && location.hash === '#moderation' && !moderation.open) {
+        moderation.open = true;
+        moderation.scrollIntoView({ block: 'start' });
+      }
       if (moderation.hidden) {
         moderation.open = false;
         find('review-list').replaceChildren();

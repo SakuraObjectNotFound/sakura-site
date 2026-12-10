@@ -44,9 +44,12 @@ export function element(tag: string, text?: string, classes?: string) {
   return node;
 }
 
+export function contributionLevel(count: number) {
+  return count >= 20 ? 4 : count >= 5 ? 3 : count >= 1 ? 2 : 1;
+}
+
 export function memberBadges(member: Member, text: Copy) {
-  const count = member.contributions || 0;
-  const level = count >= 20 ? 4 : count >= 5 ? 3 : count >= 1 ? 2 : 1;
+  const level = contributionLevel(member.contributions || 0);
   const badges = element('span', undefined, 'community-badges');
   badges.append(element('span', text.level + ' ' + level + ' · ' + text.levels[level - 1], 'community-badge'));
   if (member.invited) badges.append(element('span', text.invited, 'community-badge community-invited'));

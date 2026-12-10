@@ -1,0 +1,139 @@
+.account-page {
+  max-width: 940px;
+  margin-block: clamp(2.1rem, 7vw, 5rem);
+}
+
+.account-page > header h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 6vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.account-page > header p {
+  margin: .55rem 0 0;
+  color: var(--muted);
+}
+
+.account-page > .community {
+  margin-block-start: 1.65rem;
+  padding: clamp(1rem, 4vw, 2rem);
+}
+
+.account-page form {
+  max-width: 34rem;
+}
+
+.account-profile-header {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(.75rem, 3vw, 1.25rem);
+}
+
+.account-profile-avatar {
+  display: grid;
+  width: clamp(3.25rem, 11vw, 4.5rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.account-identity h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 4vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.account-identity p {
+  margin: .25rem 0;
+  color: var(--muted);
+}
+
+.account-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .4rem;
+}
+
+.account-profile-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .65rem;
+  margin: 1.5rem 0;
+}
+
+.account-profile-stats > div {
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--bg);
+}
+
+.account-profile-stats dt {
+  margin-bottom: .25rem;
+  color: var(--muted);
+  font-size: .85rem;
+}
+
+.account-profile-stats dd {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.account-profile-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem 1.4rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.account-profile-footer h3 {
+  margin: 0 0 .2rem;
+  font-size: 1rem;
+}
+
+.account-profile-footer p {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.account-profile-footer nav {
+  display: grid;
+  gap: .45rem;
+  font-size: .92rem;
+}
+
+@media (max-width: 540px) {
+  .account-profile-header {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .account-profile-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-start;
+  }
+
+  .account-profile-stats {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  }
+
+  .account-page .community-auth label {
+    max-width: 100%;
+  }
+
+  .account-page .community-auth .community-password-field {
+    width: min(100%, 21rem);
+  }
+}

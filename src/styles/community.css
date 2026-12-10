@@ -171,6 +171,38 @@
   margin: 0;
 }
 
+.community-password-field {
+  margin-bottom: .65rem;
+  min-width: 0;
+}
+
+.community-password-field label {
+  display: block;
+  margin: 0 0 .3rem;
+}
+
+.community-auth .community-password-field {
+  margin: 0;
+}
+
+.community-password-control {
+  display: flex;
+  align-items: stretch;
+  gap: .4rem;
+}
+
+.community-password-control button {
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-size: .82rem;
+}
+
+.community-password-field small {
+  display: block;
+  margin-top: .3rem;
+  color: var(--muted);
+}
+
 .community input, .community textarea, .community select {
   width: 100%;
   min-width: 0;

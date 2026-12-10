@@ -1,5 +1,7 @@
 ---
 import { communityCopy } from '../community/copy';
+import PasswordField from './PasswordField.astro';
+import { forumHref } from '../community/boards';
 
 interface Props {
   lang?: 'en' | 'zh';
@@ -17,7 +19,7 @@ const t = communityCopy[lang];
     </div>
     <form data-community-login class="community-auth" method="post">
       <label>{t.username}<input name="username" autocomplete="username" minlength="3" maxlength="24" required /></label>
-      <label>{t.password}<input type="password" name="password" autocomplete="current-password" maxlength="128" required /></label>
+      <PasswordField id="community-login-password" name="password" label={t.password} lang={lang} autocomplete="current-password" />
       <button type="submit">{t.login}</button>
     </form>
   </div>
@@ -26,10 +28,8 @@ const t = communityCopy[lang];
       <input name="username" autocomplete="username" pattern="[A-Za-z0-9][A-Za-z0-9_]{2,23}" required />
       <small>{t.usernameHint}</small>
     </label>
-    <label>{t.password}
-      <input type="password" name="password" autocomplete="new-password" minlength="12" maxlength="128" required />
-      <small>{t.passwordHint}</small>
-    </label>
+    <PasswordField id="community-register-password" name="password" label={t.password} lang={lang} autocomplete="new-password" hint={t.passwordHint} />
+    <PasswordField id="community-register-confirm" name="password_confirmation" label={t.confirmPassword} lang={lang} autocomplete="new-password" />
     <label>{t.displayName}<input name="name" autocomplete="nickname" maxlength="32" /></label>
     <label>{t.code}<input type="password" name="code" autocomplete="one-time-code" maxlength="43" /></label>
     <button type="submit">{t.register}</button>
@@ -38,24 +38,54 @@ const t = communityCopy[lang];
     <h2>{t.activateAdmin}</h2>
     <p>{t.activateNote}</p>
     <input name="username" type="hidden" />
-    <label>{t.temporaryPassword}<input type="password" name="password" autocomplete="current-password" maxlength="128" required /></label>
+    <PasswordField id="community-temporary-password" name="password" label={t.temporaryPassword} lang={lang} autocomplete="current-password" />
     <label>{t.activationCode}<input type="password" name="code" autocomplete="one-time-code" minlength="43" maxlength="43" required /></label>
-    <label>{t.newPassword}
-      <input type="password" name="new_password" autocomplete="new-password" minlength="12" maxlength="128" required />
-      <small>{t.passwordHint}</small>
-    </label>
+    <PasswordField id="community-activation-password" name="new_password" label={t.newPassword} lang={lang} autocomplete="new-password" hint={t.passwordHint} />
+    <PasswordField id="community-activation-confirm" name="password_confirmation" label={t.confirmPassword} lang={lang} autocomplete="new-password" />
     <button type="submit">{t.activate}</button>
     <button type="button" data-activation-cancel>{t.login}</button>
   </form>
-  <div class="community-auth" data-community-account hidden>
-    <div>
-      <span data-community-user></span>
-      <span class="community-byline" data-community-account-name></span>
-      <span class="community-badge" data-community-role hidden></span>
+  {accountPage ? (
+    <div class="account-profile" data-community-account hidden>
+      <header class="account-profile-header">
+        <div class="account-profile-avatar" data-community-profile-avatar aria-hidden="true"></div>
+        <div class="account-identity">
+          <h2 data-community-user></h2>
+          <p data-community-account-name></p>
+          <span class="community-badge" data-community-role hidden></span>
+        </div>
+        <div class="account-profile-actions">
+          <button type="button" data-community-setup hidden>{t.setup}</button>
+          <button type="button" data-community-logout>{t.logout}</button>
+        </div>
+      </header>
+      <dl class="account-profile-stats">
+        <div><dt>{t.accountContributions}</dt><dd data-community-profile-count></dd></div>
+        <div><dt>{t.level}</dt><dd data-community-profile-level></dd></div>
+        <div><dt>{t.accountMembership}</dt><dd data-community-profile-member></dd></div>
+      </dl>
+      <footer class="account-profile-footer">
+        <div>
+          <h3>{t.accountSession}</h3>
+          <p>{t.accountSessionNote}</p>
+        </div>
+        <nav aria-label={t.forum}>
+          <a href={forumHref(lang)}>{t.accountBoardLink} →</a>
+          <a href={forumHref(lang) + '#moderation'} data-community-profile-moderation hidden>{t.moderation} →</a>
+        </nav>
+      </footer>
     </div>
-    <button type="button" data-community-setup hidden>{t.setup}</button>
-    <button type="button" data-community-logout>{t.logout}</button>
-  </div>
+  ) : (
+    <div class="community-auth" data-community-account hidden>
+      <div>
+        <span data-community-user></span>
+        <span class="community-byline" data-community-account-name></span>
+        <span class="community-badge" data-community-role hidden></span>
+      </div>
+      <button type="button" data-community-setup hidden>{t.setup}</button>
+      <button type="button" data-community-logout>{t.logout}</button>
+    </div>
+  )}
   <p class="community-status" data-community-auth-feedback role="status"></p>
 </div>
 

@@ -47,7 +47,7 @@ const t = communityCopy[lang];
       <p class="community-status" data-community-feedback role="status"></p>
     </form>
   </div>
-  {!thread && <details class="community-moderation" data-community-moderation hidden>
+  {!thread && <details id="moderation" class="community-moderation" data-community-moderation hidden>
     <summary>{t.moderation}</summary>
     <div class="community-auth">
       <button type="button" data-community-queue>{t.refreshQueue}</button>
