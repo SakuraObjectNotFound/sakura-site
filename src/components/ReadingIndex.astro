@@ -7,9 +7,9 @@ interface Props { entries: CollectionEntry<'reading'>[]; lang?: 'en' | 'zh'; }
 const { entries, lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
 const categories = [
-  { id: 'technology', en: 'Technology', zh: '热点技术文章', enNote: 'Recent papers on agents, software engineering, and security.', zhNote: '围绕智能体、软件工程与安全的近期研究。' },
-  { id: 'essays', en: 'Essays', zh: '热点散文', enNote: 'Recent titles selected by reader polls and literary editors.', zhNote: '来自读者票选与文学编辑推荐的近期作品。' },
-  { id: 'short-fiction', en: 'Short Fiction', zh: '热点短篇小说', enNote: 'Stories featured in 2026 editorial selections and award coverage.', zhNote: '2026 年文学推荐与奖项报道中的短篇作品。' },
+  { id: 'technology', en: 'Technology', zh: '热点技术文章', enNote: 'Research and open-source projects in AI, software engineering, and computing.', zhNote: '智能体、软件工程和计算技术的论文、项目与成果报道。' },
+  { id: 'essays', en: 'Essays', zh: '散文', enNote: 'Public-domain classics and contemporary essays selected by literary editors or readers.', zhNote: '可阅读全文的公版散文，以及编辑和读者推荐的现代作品。' },
+  { id: 'short-fiction', en: 'Short Fiction', zh: '短篇小说', enNote: 'Classic short fiction and stories featured in editorial selections and award coverage.', zhNote: '可阅读全文的公版短篇，以及文学推荐与奖项报道中的作品。' },
   { id: 'chinese-fables', en: 'Chinese Fables', zh: '中国寓言', enNote: 'Public-domain classics and a current children’s literature shortlist.', zhNote: '公版古典寓言与当年儿童文学评选线索。' },
 ];
 const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
@@ -20,11 +20,11 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading and reflection.'}</h1>
   <p class="reading-hero-copy">
     {isZh
-      ? '这里收录技术研究、散文、短篇小说与中国寓言。中英文页面分开呈现。每篇都有阅读室原创正文、来源链接，以及放在文末的读后有感和思考；公版寓言附原文与新译。'
-      : 'Explore technology papers, essays, short fiction, and Chinese fables. Each language has its own page, with an original Reading Room article, source links, and a closing reflection and question. Public-domain fables include the source text and a fresh translation.'}
+      ? '这里收录技术研究、散文、短篇小说和中国寓言，每篇都有独立的中文和英文页面。公版作品附完整原文和英文新译，现代作品可从来源入口继续阅读。'
+      : 'Explore technology, essays, short fiction, and Chinese fables in English and Chinese. Public-domain works come with the complete source text and a fresh English translation. Follow the source links to read contemporary work.'}
   </p>
   <div class="reading-proof-row">
-    <span>{isZh ? '16 篇选读 · 中英分页面' : '16 reading selections'}</span>
+    <span>{isZh ? `${sorted.length} 篇选读 · 中英分页面` : `${sorted.length} reading selections`}</span>
     <span>{isZh ? '4 个主题分类' : '4 subject collections'}</span>
     <span>{isZh ? '来源逐篇标注' : 'Sources listed on every page'}</span>
   </div>
@@ -38,8 +38,8 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   <p class="reading-kicker">{isZh ? '编辑说明' : 'Editorial note'}</p>
   <p>
     {isZh
-      ? '技术文章依据论文整理，文学导读参考出版信息、作者访谈或编辑推荐；现代作品页附原作出处，方便继续阅读。'
-      : 'The articles draw on research papers, book information, interviews, and editorial recommendations. Modern literary entries include an original Reading Room essay and a link to the publisher.'}
+      ? '技术选读依据论文、项目文档和成果报道。现代文学导读参考原作节选、出版信息和文学推荐。'
+      : 'Technology selections draw on research papers, project documentation and reporting. Modern literary guides draw on published excerpts, book information and editorial selections.'}
   </p>
   <p>
     {isZh

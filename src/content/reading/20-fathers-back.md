@@ -1,0 +1,39 @@
+---
+category: "essays"
+weight: 20
+titleEn: "My Father's Back"
+titleZh: "背影"
+descriptionEn: "Zhu Ziqing remembers his father seeing him off at a railway station, and reads that memory anew when a letter arrives years later."
+descriptionZh: "朱自清从浦口车站送别写起，在多年后父亲的来信中再回望那个背影。收录简体原文及英文新译。"
+bylineEn: "Zhu Ziqing"
+bylineZh: "朱自清"
+signalEn: "Classic essay · complete text"
+signalZh: "经典散文 · 公版全文"
+sourceLabelEn: "Compare the public-domain Chinese text at Wikisource"
+sourceLabelZh: "在维基文库校对公版原文"
+sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%83%8C%E5%BD%B1"
+sourceDate: "1925-11-22"
+readBasisEn: "Chinese text from the Wikisource transcription of the essay. The English translation is new to the Reading Room."
+readBasisZh: "中文据维基文库所收《背影》简体版转录。英文为阅读室新译。"
+authorNoteEn: "The story slows down when the father climbs the platform. That shift in pace gives the son's earlier impatience room to register before the reader reaches the letter."
+authorNoteZh: "父亲攀上月台的几步被写得很慢。读到后面的来信之前，儿子早先的不耐烦已经在这段放慢的叙述里变得可以体会。"
+questionEn: "How does the son come to read his father's repeated instructions differently?"
+questionZh: "父亲反复嘱咐的一些话，儿子在车站时和写文章时分别是怎样听懂的？"
+publicDomain: true
+---
+
+## English translation
+
+It has been more than two years since I saw my father. What I find hardest to forget is his back. That winter my grandmother died, and my father lost his position. Misfortunes were coming one on top of another. I went from Beijing to Xuzhou, intending to join him on the journey home for the funeral. When I saw him there and found our things strewn all over the courtyard, I thought again of my grandmother and could not keep the tears from falling. Father said, “Things have come to this. There is no need to grieve. Heaven always leaves a way forward.”
+
+Once home we sold and pawned belongings. Father made good the deficit and borrowed money for the funeral. Those were bleak days for the family, partly because of the funeral and partly because Father was out of work. When the funeral was over, he was to look for work in Nanjing and I was to return to my studies in Beijing, so we traveled together.
+
+In Nanjing, friends asked me out and I stayed a day. The next morning I had to cross the river to Pukou and take the afternoon train north. Father had said he would be too busy to see me off, so he arranged for a hotel attendant he knew to go with me. He gave the man careful instructions, several times over. Even then he worried that the attendant might prove unreliable and hesitated for a while. I was already twenty and had made the trip to Beijing two or three times. It was hardly an occasion for concern. After some more hesitation he decided to see me off himself. I told him two or three times that there was no need. “It's all right,” he said. “They wouldn't do it properly.”
+
+We crossed the river and entered the station. I bought the ticket while he watched the luggage. We had so much that we had to tip the porters to get through, and he set about settling a price with them. I was altogether too clever in those days. I always felt he put things badly and just had to interrupt. He settled on a price nevertheless and saw me onto the train. He chose a seat for me by the carriage door. I spread the purple wool coat he had made for me over the seat. He told me to take care on the way, to stay alert at night and not catch cold. He asked the attendant to look after me, too. I laughed to myself at how out of touch he was. Those men cared only about money, so why ask them for anything? Besides, at my age, could I not look after myself? Ah, when I think about it now, I really was too clever then.
+
+“Father, you can go,” I said. He looked out of the carriage. “I'll buy a few oranges. Stay here and don't wander off.” Across the tracks, I saw vendors waiting behind the railing on the other platform. To get there one had to drop down onto the tracks and climb up again on the other side. Father was a stout man, so the crossing would naturally be an effort. I offered to go, but he refused and I had to let him. In his little black cloth cap, black cloth jacket and dark blue padded gown, he shuffled to the edge and slowly lowered himself. That part went well enough. The climb up the far platform was harder. He grasped the top with both hands and drew his feet up. His broad body tipped a little to the left with the effort. I saw his back then, and my tears came at once. I wiped them quickly, afraid he might see, afraid anyone else might see. When I looked out again, he was already coming back with a load of bright red oranges. At the tracks he set the oranges down on the ground, lowered himself slowly, then gathered them in his arms again. When he reached our side, I hurried to steady him. He came onto the train with me and tipped all the oranges onto my fur coat. He brushed the dirt off his clothes, looking as though a weight had lifted. After a moment he said, “I'm going. Write when you get there.” I watched him leave. He went a few steps, looked back and saw me. “Go on inside. There's no one with your things.” When his back had disappeared among the people coming and going and I could no longer find him, I sat down again, and my tears returned.
+
+In recent years Father and I have both had to go from place to place. The family's circumstances have got worse by the day. He left home as a young man to make a living, stood on his own feet and accomplished much. Who would have thought his later years would be so dispiriting? What he saw around him grieved him, and he could hardly contain it. What weighed on him inside had to come out, so little household matters would often provoke his anger. He came to treat me differently. Yet after these two years apart he has forgotten my faults and now thinks only of me and of my son. After I came north, he wrote to me. “I am well,” the letter said, “except that the pain in my arm is severe. Raising chopsticks and taking up a pen have both become troublesome. I suppose the time of my departure is near.” When I came to those words, through the bright blur of tears I saw again that broad back in its blue padded gown and black jacket. Ah, when will I see him again?
+
+*Beijing, October.*

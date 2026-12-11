@@ -9,10 +9,10 @@ bylineEn: "Hong Ni · essay collection"
 bylineZh: "洪倪 · 散文集"
 signalEn: "Reader poll signal · 2026 Readmoo list"
 signalZh: "读者榜单线索 · 入选 Readmoo 2026 年度文学人气名单"
-sourceLabelEn: "Publisher and book information"
-sourceLabelZh: "中央社出版信息与书介"
-sourceUrl: "https://www.cna.com.tw/proj_goodbook/literature/4443"
-sourceDate: "2026-04-29"
+sourceLabelEn: "Find the authorized preview at Books.com.tw"
+sourceLabelZh: "在博客來电子书页试阅"
+sourceUrl: "https://www.books.com.tw/products/E050330987"
+sourceDate: "2026-05-01"
 readBasisEn: "Publisher information and an author interview; this note previews the collection through public descriptions."
 readBasisZh: "依据出版信息与作者访谈；这篇札记从公开简介预读作品。"
 authorNoteEn: "The collection interests me because it moves between a public voice and private memory. Hong Ni’s work as an interviewer brings her close to strangers, while the essays turn toward family and home. Her comments about privacy make the act of writing part of the subject: the writer chooses how close a family story can come to the page. I would watch for the places where humor changes that distance."
@@ -25,6 +25,8 @@ publicDomain: false
 ## Place, family, and the public voice
 
 Hong Ni's first essay collection takes its title from the author's street-interview work. Public book information describes a childhood in coastal Changhua, family memories, leaving home for the north, and the experience of returning between places. It also identifies the writer's mother, who mends fishing nets, as part of that family portrait. This article is an original guide based on the [publisher information and interview coverage](https://www.cna.com.tw/proj_goodbook/literature/4443); the collection itself remains with its publisher.
+
+For a sample of the original Chinese prose, open the [authorized ebook listing](https://www.books.com.tw/products/E050330987) and choose “試閱”. The listing includes the publisher's ebook edition.
 
 The setting offers a way into the essays. A coastline is both a lived neighborhood and a place people imagine from a distance. A family story also changes as it moves from memory to conversation and then to the page. Readers can watch how the narrator's public voice meets private experience, and how humor changes the distance between the two.
 

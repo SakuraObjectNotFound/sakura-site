@@ -9,9 +9,9 @@ bylineEn: "Chen Xiaoshou · short story, October, issue 5 (2026)"
 bylineZh: "陈小手 · 短篇小说，发表于《十月》2026 年第 5 期"
 signalEn: "Selected by China Writers Network’s monthly reading panel"
 signalZh: "中国作家网“优选中短篇”月度推荐"
-sourceLabelEn: "China Writers Network recommendation"
-sourceLabelZh: "中国作家网推荐与作品介绍"
-sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html"
+sourceLabelEn: "Read the original Chinese excerpt"
+sourceLabelZh: "阅读中国作家网原文节选"
+sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808249.html"
 sourceDate: "2026-09-30"
 readBasisEn: "The expert recommendation and its synopsis; this preview follows the published commentary and does not reproduce the story."
 readBasisZh: "依据专家推荐与情节介绍；本页整理公开评论，不收录小说全文。"
@@ -25,6 +25,8 @@ publicDomain: false
 ## An image of exclusion
 
 Chen Xiaoshou's school story *The Grove of Birdsong* connects a student treated as an outsider with an enclosed bird grove. The [China Writers Network's September recommendation](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html) identifies the story's magazine publication and its recommenders. This original guide uses the public description as a starting point; it leaves the story itself with the magazine.
+
+China Writers Network publishes an [excerpt of Chen Xiaoshou's original story](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808249.html). The complete story appeared in issue 5 of *October* in 2026.
 
 The grove offers a physical image for a social boundary. A group can decide who belongs through repeated small choices: who is invited, whose words are taken seriously, and who becomes the subject of a joke. These actions may seem minor when viewed separately. Together they shape a person's space inside the group.
 

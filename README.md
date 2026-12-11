@@ -45,8 +45,8 @@ scripts/              review metrics
 - English posts include a short Chinese summary (`summaryZh`) and a link to the full Chinese post.
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
-- The Reading Room pairs 16 selections with separate English and Chinese pages. Each page ends with a reflection and a question.
-- Modern literary entries link to publisher information and include original reading guides. Public-domain fables include the source text and a fresh English translation.
+- Reading Room selections have separate English and Chinese pages. Each page ends with a reflection and a question.
+- Modern literary guides link to publication information, excerpts or authorized previews. Public-domain literature includes the complete source text and a fresh English translation.
 
 ## Review
 
