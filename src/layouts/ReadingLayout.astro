@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import PagePreferences from '../components/PagePreferences.astro';
 import { AUTHOR } from '../consts';
 import AccountNav from '../components/AccountNav.astro';
 
@@ -32,7 +33,7 @@ const switchHref = alternatePath;
     <link rel="alternate" hreflang="zh-CN" href={isZh ? canonical : alternate} />
     <link rel="alternate" hreflang="x-default" href={isZh ? alternate : canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content={Astro.url.pathname.endsWith('/reading/') ? 'website' : 'article'} />
+    <meta property="og:type" content={Astro.url.pathname.endsWith('/reading/') || Astro.url.pathname.includes('/reading/shelf/') ? 'website' : 'article'} />
     <meta property="og:title" content={`${title} | ${isZh ? '阅读室' : 'Reading Room'}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -40,33 +41,7 @@ const switchHref = alternatePath;
     <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
     <meta name="theme-color" content="#f5f0e7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151713" media="(prefers-color-scheme: dark)" />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved) document.documentElement.dataset.theme = saved;
-      } catch {}
-    </script>
-    <script is:inline>
-      (() => {
-        const key = 'site-language';
-        const current = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
-        try {
-          const preferred = localStorage.getItem(key);
-          if (preferred && preferred !== current) {
-            const hreflang = preferred === 'zh' ? 'zh-CN' : 'en';
-            const alternate = document.querySelector(`link[hreflang="${hreflang}"]`);
-            if (alternate?.href && new URL(alternate.href).pathname !== location.pathname) {
-              location.replace(new URL(alternate.href).pathname + location.search + location.hash);
-            }
-          }
-        } catch {}
-        document.addEventListener('click', (event) => {
-          const link = event.target.closest('[data-language-switch]');
-          if (!link) return;
-          try { localStorage.setItem(key, link.dataset.languageTarget); } catch {}
-        });
-      })();
-    </script>
+    <PagePreferences />
   </head>
   <body class="reading-site">
     <a class="skip-link" href="#main">{isZh ? '跳到正文' : 'Skip to content'}</a>
@@ -78,10 +53,10 @@ const switchHref = alternatePath;
         </a>
         <nav class="reading-nav" id="reading-nav" aria-label={isZh ? '阅读室导航' : 'Reading Room'}>
           <a href={isZh ? '/zh/reading/' : '/reading/'}>{isZh ? '精选阅读' : 'Selections'}</a>
-          <a href={isZh ? '/zh/reading/#technology' : '/reading/#technology'}>{isZh ? '技术' : 'Technology'}</a>
-          <a href={isZh ? '/zh/reading/#essays' : '/reading/#essays'}>{isZh ? '散文' : 'Essays'}</a>
-          <a href={isZh ? '/zh/reading/#short-fiction' : '/reading/#short-fiction'}>{isZh ? '小说' : 'Fiction'}</a>
-          <a href={isZh ? '/zh/reading/#chinese-fables' : '/reading/#chinese-fables'}>{isZh ? '寓言' : 'Fables'}</a>
+          <a href={isZh ? '/zh/reading/shelf/technology/' : '/reading/shelf/technology/'}>{isZh ? '技术' : 'Technology'}</a>
+          <a href={isZh ? '/zh/reading/shelf/essays/' : '/reading/shelf/essays/'}>{isZh ? '散文' : 'Essays'}</a>
+          <a href={isZh ? '/zh/reading/shelf/short-fiction/' : '/reading/shelf/short-fiction/'}>{isZh ? '小说' : 'Fiction'}</a>
+          <a href={isZh ? '/zh/reading/shelf/chinese-fables/' : '/reading/shelf/chinese-fables/'}>{isZh ? '寓言' : 'Fables'}</a>
         </nav>
         <div class="reading-actions">
           <a class="reading-tech-link" href={isZh ? '/zh/' : '/'}>{isZh ? '技术站' : 'Tech site'}</a>
@@ -143,7 +118,10 @@ const switchHref = alternatePath;
     link.addEventListener('click', () => setReadingMenu(false));
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setReadingMenu(false);
+    if (event.key === 'Escape' && readingHeader?.dataset.menuOpen === 'true') {
+      setReadingMenu(false);
+      readingToggle?.focus();
+    }
   });
   document.addEventListener('click', (event) => {
     if (readingHeader && !readingHeader.contains(event.target)) setReadingMenu(false);

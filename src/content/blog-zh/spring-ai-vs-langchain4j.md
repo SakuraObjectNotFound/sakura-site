@@ -2,14 +2,15 @@
 title: "Spring AI 还是 LangChain4j：2026 年的 Java LLM 选型"
 description: "给已经在跑 Spring Boot 的团队：Spring AI 与 LangChain4j 的取舍、适用场景和维护成本。"
 pubDate: 2026-11-10
+updatedDate: "2026-12-12"
 tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]
 featured: false
 draft: false
 ---
 
-短答案：**已经在用 Spring Boot，就先上 Spring AI；需要更复杂的 Agent 抽象、或者根本不在 Spring 里，认真看 LangChain4j。**
+选型可以从现成的一条请求开始：在团队维护的 Java 服务里，让模型读一段资料、调用一个工具，再把失败原因记到日志中。把这条请求分别接入两个框架，才能看出哪套配置和调试方式更适合接手的人。
 
-这不是跑分，是给一个要维护好几年的团队做决策。
+如果团队长期维护 Spring Boot，可先从 Spring AI 做一次集成；独立 Java 服务也可以拿 LangChain4j 跑同一场景。
 
 ## 对比
 

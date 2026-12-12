@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-17. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+With five records and a page size of three, the first result needs a continuation. The second page needs a clear end condition so a diligent assistant does not keep requesting empty pages.
 
 ## Run the experiment
 

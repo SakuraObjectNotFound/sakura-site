@@ -3,14 +3,15 @@ title: "Spring AI vs LangChain4j: Choosing a Java LLM Stack in 2026"
 description: "A practical comparison for teams that already run Spring Boot: abstractions, RAG, tool calling, agents, and the maintenance trade-offs."
 summaryZh: "Spring AI 与 LangChain4j 的取舍：Spring 集成、RAG、tool calling、agent 能力与维护成本。"
 pubDate: 2026-11-10
+updatedDate: "2026-12-12"
 tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]
 featured: false
 draft: false
 ---
 
-The short answer: **if your application is already Spring Boot, start with Spring AI. If you need richer agent abstractions or you are not on Spring, look at LangChain4j.** Neither is a toy, and neither removes the hard parts.
+Choose one request your Java team already understands. Have a model read a passage, call a tool and leave a useful trace when the call fails. Repeating that task in both frameworks gives maintainers a concrete basis for comparing configuration and debugging.
 
-This is not a benchmark. It is a decision guide for a team that has to maintain the result for years.
+For a long-lived Spring Boot service, start by trying Spring AI. A team running a standalone Java service can put LangChain4j through the same exercise.
 
 ## The comparison
 

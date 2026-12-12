@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-26. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Two models each produce three coordinates, and the database will happily accept either triple. Record which model revision encoded the index and check it against the query before interpreting a distance.
 
 ## Run the experiment
 

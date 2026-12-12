@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-10. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+A reviewer follows an old notification and clicks approve on a draft delivered yesterday. Check that the instance is still waiting for a decision before consuming the result.
 
 ## Run the experiment
 

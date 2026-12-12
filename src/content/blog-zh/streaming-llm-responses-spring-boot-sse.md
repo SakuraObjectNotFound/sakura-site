@@ -2,12 +2,13 @@
 title: "用 SSE 在 Spring Boot 里流式返回 LLM 响应"
 description: "用 WebFlux + SSE 把 Spring AI 的 token 流式送到浏览器，并处理 Nginx、Cloudflare、超时和取消。"
 pubDate: 2026-11-24
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
 featured: false
 draft: false
 ---
 
-一个聊天功能如果等八秒才蹦出完整答案，用户会觉得它坏了——哪怕模型其实工作正常。流式输出解决的是“感知延迟”：第一个 token 几百毫秒就到了，用户可以边读边等。
+用户按下发送，模型要八秒才能写完。让第一段文字先出现在屏幕上，读者就能先读；窗口关掉时，也要把取消传回正在生成的那一端。把这两个时刻一起纳入流式接口的设计。
 
 在 Spring Boot 里，最顺手的做法是 **WebFlux + `Flux<String>` + SSE**。这篇给 WebFlux 版本、MVC 兜底方案，以及那些会悄悄把流缓冲成一大块的代理配置。
 

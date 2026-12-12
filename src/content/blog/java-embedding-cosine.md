@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-12. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Draw the query along the horizontal axis. One candidate runs three units across and four up. That right triangle is enough to check the cosine calculation by hand, including what breaks when the candidate has zero length.
 
 ## Run the experiment
 

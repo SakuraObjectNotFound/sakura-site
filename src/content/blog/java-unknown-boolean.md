@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-29. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+A customer explicitly declines renewal. Another email says nothing about renewal at all. A third state in the extraction result lets support distinguish an instruction to stop from a reason to ask a follow-up question.
 
 ## Run the experiment
 

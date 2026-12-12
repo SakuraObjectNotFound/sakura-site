@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-28. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+Either picture fits the allowance on its own. Both together may exceed the limit for one turn. Subtract each size from the remaining allowance in arrival order so a rejection can identify the first picture that did not fit.
 
 ## Run the experiment
 

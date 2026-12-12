@@ -63,6 +63,8 @@ CREATE TABLE IF NOT EXISTS activity (
   actor TEXT NOT NULL, action TEXT NOT NULL, at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS activity_time ON activity(at);
+CREATE INDEX IF NOT EXISTS activity_actor_action_time ON activity(actor, action, at);
+CREATE INDEX IF NOT EXISTS posts_pending ON posts(id) WHERE approved=0;
 CREATE TABLE IF NOT EXISTS submissions (
   author INTEGER NOT NULL REFERENCES users(id), token TEXT NOT NULL, at INTEGER NOT NULL,
   PRIMARY KEY(author,token)
@@ -117,6 +119,8 @@ def initialize():
                 if column not in existing:
                     db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)")
+        db.execute("CREATE INDEX IF NOT EXISTS topics_by_board ON topics(board, root)")
+        db.execute("CREATE INDEX IF NOT EXISTS topics_by_root ON topics(root)")
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL")
         db.execute("UPDATE users SET invited=1 WHERE password IS NULL")
         db.execute("UPDATE sessions SET created=expires-? WHERE created=0", (14 * 86400,))
@@ -393,12 +397,16 @@ class Service(BaseHTTPRequestHandler):
                 board = params.get("board", [""])[0]
                 if board and board not in BOARDS:
                     raise ApiError(400, "invalid")
+                where = "topics.root<? AND posts.approved=1"
+                values = [before]
+                if board:
+                    where += " AND topics.board=?"
+                    values.append(board)
                 rows = db.execute(
                     f"SELECT topics.key,topics.title,topics.board,posts.id,posts.created,{PUBLIC_AUTHOR} "
                     "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
-                    "WHERE posts.approved=1 AND posts.id<? AND (?='' OR topics.board=?) "
-                    "ORDER BY posts.id DESC LIMIT ?",
-                    (before, board, board, LIMIT + 1),
+                    f"WHERE {where} ORDER BY topics.root DESC LIMIT ?",
+                    (*values, LIMIT + 1),
                 ).fetchall()
                 return 200, page(rows), None
             key = post_key(path)

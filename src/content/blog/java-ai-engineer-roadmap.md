@@ -3,12 +3,13 @@ title: "A Java Developer’s Roadmap to AI Engineering"
 description: "Build an AI engineering learning plan around Java, Spring Boot, retrieval, tool calling, evaluation, and security."
 summaryZh: "从 AI 辅助 Java 开发开始，逐步实践模型接口、RAG、工具调用和评估。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
 
-Java developers already know how to build APIs, work with databases, and diagnose production problems. AI applications use those skills alongside model evaluation, data access controls, and careful handling of uncertain output.
+Start with a Java endpoint you know well. Ask a coding assistant to add a validation test and review its changes. Then put a model behind an application endpoint and arrange to replay a fixed set of inputs. Both exercises draw on the API, database and debugging skills you already use.
 
 ## Start with AI-assisted development
 

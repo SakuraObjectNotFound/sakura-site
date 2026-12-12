@@ -28,6 +28,7 @@ if (isZh) {
         <a
           href={item.href}
           class:list={['nav-link', { active: path.startsWith(item.href) }]}
+          aria-current={path === item.href ? 'page' : path.startsWith(item.href) ? 'location' : undefined}
         >
           {item.label}
         </a>
@@ -38,7 +39,7 @@ if (isZh) {
       <a class="icon-link lang-switch" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
       <a class="icon-link" href={rss} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
       <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换明暗主题' : 'Toggle color theme'}>
         <span aria-hidden="true">◐</span>
       </button>
       <AccountNav lang={isZh ? 'zh' : 'en'} />
@@ -92,7 +93,10 @@ if (isZh) {
     link.addEventListener('click', () => setMenu(false));
   });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenu(false);
+    if (event.key === 'Escape' && siteHeader?.dataset.menuOpen === 'true') {
+      setMenu(false);
+      navToggle?.focus();
+    }
   });
   document.addEventListener('click', (event) => {
     if (siteHeader && !siteHeader.contains(event.target)) setMenu(false);

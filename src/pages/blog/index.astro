@@ -40,7 +40,7 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
     </div>
     <p class="article-count" data-article-count aria-live="polite"></p>
     <div class="post-grid" data-article-grid>
-      {posts.map((post) => <div class="article-result" data-search-text={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()} data-topics={JSON.stringify(post.data.tags)}><PostCard post={post} /></div>)}
+      {posts.map((post) => <div class="article-result" data-topics={JSON.stringify(post.data.tags)}><PostCard post={post} /></div>)}
     </div>
     <p class="article-empty" data-article-empty hidden>No articles match this search. Try another keyword or topic.</p>
   </section>

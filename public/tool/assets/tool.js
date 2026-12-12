@@ -22,7 +22,10 @@ if (page === 'directory') {
   const count = document.querySelector('#tool-count');
   const empty = document.querySelector('#empty-tools');
   const filters = [...document.querySelectorAll('[data-filter]')];
-  let activeFilter = 'all';
+  const url = new URL(location.href);
+  let activeFilter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
+  search.value = url.searchParams.get('q') || '';
+  const searchTerms = new Map(cards.map(card => [card, (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase()]));
   let favorites = new Set();
   try {
     const stored = JSON.parse(localStorage.getItem('sakura-toolbox-favorites') || '[]');
@@ -31,11 +34,20 @@ if (page === 'directory') {
 
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();
+    for (const [key, value] of [['q', search.value.trim()], ['filter', activeFilter === 'all' ? '' : activeFilter]]) {
+      if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+    }
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    filters.forEach(item => {
+      const selected = item.dataset.filter === activeFilter;
+      item.classList.toggle('active', selected);
+      item.setAttribute('aria-pressed', String(selected));
+    });
     let visible = 0;
     for (const card of cards) {
       const categoryMatch = activeFilter === 'all'
         || (activeFilter === 'favorites' ? favorites.has(card.dataset.id) : card.dataset.category.split(' ').includes(activeFilter));
-      const searchMatch = !query || (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase().includes(query);
+      const searchMatch = !query || searchTerms.get(card).includes(query);
       const show = categoryMatch && searchMatch;
       card.hidden = !show;
       if (show) visible += 1;
@@ -54,11 +66,6 @@ if (page === 'directory') {
 
   filters.forEach((button) => button.addEventListener('click', () => {
     activeFilter = button.dataset.filter;
-    filters.forEach((item) => {
-      const selected = item === button;
-      item.classList.toggle('active', selected);
-      item.setAttribute('aria-pressed', String(selected));
-    });
     renderDirectory();
   }));
   cards.forEach((card) => card.querySelector('[data-favorite-button]')?.addEventListener('click', () => {

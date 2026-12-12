@@ -8,9 +8,7 @@ tags: ["Java", "AI", "RAG Evaluation"]
 
 > Series date 2026-08-20. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+One language group gets every answer right and another misses every question. The overall percentage can still look healthy when the first group is larger. Write down each denominator before deciding whose experience the average describes.
 
 ## Run the experiment
 

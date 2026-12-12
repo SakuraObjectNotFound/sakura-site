@@ -2,12 +2,13 @@
 title: "Java 里的 Tool Calling：让 LLM 调用你的 Spring 服务"
 description: "用 Spring AI 把 Spring Bean 暴露成 LLM 工具：参数校验、授权、审计，以及哪些写操作不该开放。"
 pubDate: 2026-11-18
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
 featured: false
 draft: false
 ---
 
-RAG 给模型上下文，工具调用给模型**动作**。与其指望它记住订单状态，不如暴露一个 Java 方法，让模型自己决定什么时候查。
+顾客要查今天的订单进度，最可靠的答案在订单服务里。把查询封装成一个 Java 方法，让模型提出调用请求，再由应用检查权限、执行查询并决定哪些字段能出现在答复里。
 
 Demo 很简单：加个注解，把 Bean 传给 `ChatClient`，模型就能调。生产版本主要考虑的是：**哪些方法不该暴露**，以及拿到参数后怎么校验。
 

@@ -43,3 +43,7 @@ const isZh = lang === 'zh';
     </div>
   </div>
 </BaseLayout>
+<script>
+  import { startAccountForms } from '../community/account-forms';
+  document.querySelectorAll<HTMLElement>('[data-account-page]').forEach(startAccountForms);
+</script>

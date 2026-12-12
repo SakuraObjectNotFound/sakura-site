@@ -2,12 +2,13 @@
 title: "Java 开发者入门：MCP、Skill 和工具调用"
 description: "通过订单查询场景理解 MCP、Agent Skill 和 Java 工具调用，并梳理权限与验证步骤。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
 draft: false
 ---
 
-假设你要做一个能回答订单问题的助手。模型需要知道订单状态，业务系统需要决定谁能访问订单，团队还想复用客服处理流程。工具调用、MCP 和 Skill 分别参与其中的不同环节。
+“我的订单寄到哪儿了？”从这句客服提问往下追，很快会遇见三件事：谁提供查单能力，模型怎样请求调用它，以及下一位客服如何照同一套步骤办事。沿着一次订单查询来看工具调用、MCP 和 Skill，各自的职责容易记得多。
 
 ## 一次订单查询如何流动
 

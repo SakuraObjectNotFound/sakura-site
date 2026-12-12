@@ -8,9 +8,7 @@ tags: ["Java", "AI", "RAG Evaluation"]
 
 > Series date 2026-08-08. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+The first two search results cover the same material. Taking the top two and then removing duplicates can leave the model with just one source. A short list containing a deliberate overlap makes the order of operations observable.
 
 ## Run the experiment
 

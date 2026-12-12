@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-14. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+“No such order” and “we do not know yet” lead support to give different advice. Give an empty lookup and a timed-out lookup distinct outcomes in the order tool’s contract.
 
 ## Run the experiment
 

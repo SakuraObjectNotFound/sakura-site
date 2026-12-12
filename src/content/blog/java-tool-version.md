@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-08. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+A pricing tool has a new contract while older requests are still being replayed. Dispatch by name and version together so an old set of arguments reaches the implementation that originally understood it.
 
 ## Run the experiment
 

@@ -8,9 +8,7 @@ tags: ["Java", "AI", "RAG Evaluation"]
 
 > Series date 2026-08-27. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+Three requests finish quickly and the fourth takes much longer. Which observed time appears at p95? Sort the four measurements and apply the stated nearest-rank rule so someone else can reproduce the chart.
 
 ## Run the experiment
 

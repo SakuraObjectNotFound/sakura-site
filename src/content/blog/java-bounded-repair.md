@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-28. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+A model sends an amount as text. The validator points to the field, the model tries again, and the same error comes back. Keeping the field path alongside the error type gives the repair loop a concrete reason to hand the record to a person.
 
 ## Run the experiment
 

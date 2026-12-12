@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-25. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+If billing dominates the queue, a handful of random tickets may contain no shipping cases at all. Reserve review places by category, work through a shuffled list, and keep the original category counts for any later estimate of overall performance.
 
 ## Run the experiment
 

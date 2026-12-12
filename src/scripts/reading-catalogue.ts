@@ -1,0 +1,89 @@
+import type { CatalogueEntry } from '../data/reading';
+
+async function setup(library: HTMLElement) {
+  const lang = library.dataset.lang === 'zh' ? 'zh' : 'en';
+  const zh = lang === 'zh';
+  const search = library.querySelector<HTMLInputElement>('input[type=search]')!;
+  const box = library.querySelector<HTMLElement>('[data-search-box]')!;
+  const status = box.querySelector('output')!;
+  const clear = box.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const shelves = library.querySelector<HTMLElement>('[data-shelves]')!;
+  const results = library.querySelector<HTMLElement>('[data-search-results]')!;
+  const list = results.querySelector('ul')!;
+  const more = results.querySelector<HTMLButtonElement>('[data-more]')!;
+  const retry = results.querySelector<HTMLButtonElement>('[data-retry]')!;
+  const pageSize = 24;
+  let data: Promise<CatalogueEntry[]> | undefined;
+  let revision = 0;
+  let matches: CatalogueEntry[] = [];
+  let shown = 0;
+  function readIndex() {
+    if (library.dataset.shelf) {
+      data ??= Promise.resolve(Array.from(shelves.querySelectorAll<HTMLAnchorElement>('li a'), a => ({
+        title: a.querySelector('strong')!.textContent!, href: a.href, description: a.querySelector('span')!.textContent!,
+        author: a.querySelector('small')!.textContent!, signal: '', category: library.dataset.shelf as CatalogueEntry['category'],
+      })));
+    } else {
+      data ??= fetch('/reading/catalogue/' + lang + '.json', {signal: AbortSignal.timeout(9000)}).then(async response => {
+        if (!response.ok) throw new Error(String(response.status));
+        return await response.json() as CatalogueEntry[];
+      }).catch(error => { data = undefined; throw error; });
+    }
+    return data;
+  }
+  function append(focus = false) {
+    const chunk = document.createDocumentFragment();
+    let first: HTMLAnchorElement | undefined;
+    for (const row of matches.slice(shown, shown + pageSize)) {
+      const li = document.createElement('li');
+      const a = document.createElement('a');
+      a.href = row.href;
+      for (const [tag, value] of [['strong', row.title], ['span', row.description], ['small', [row.author, row.signal].filter(Boolean).join(' · ')]]) {
+        const node = document.createElement(tag); node.textContent = value; a.append(node);
+      }
+      first ??= a; li.append(a); chunk.append(li);
+    }
+    list.append(chunk); shown = list.children.length; more.hidden = shown >= matches.length;
+    if (focus) first?.focus();
+  }
+  async function filter() {
+    const request = ++revision;
+    const q = search.value.trim();
+    const url = new URL(location.href);
+    if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
+    clear.hidden = !q; retry.hidden = true; more.hidden = true;
+    results.hidden = !q; shelves.hidden = false;
+    list.replaceChildren(); shown = 0;
+    status.value = q ? (zh ? '正在查找…' : 'Searching…') : '';
+    if (!q) return;
+    try {
+      const rows = await readIndex();
+      if (request !== revision) return;
+      const words = q.toLowerCase().split(/\s+/);
+      matches = rows.filter(row => {
+        const text = [row.title, row.author, row.description, row.signal].join(' ').toLowerCase();
+        return words.every(word => text.includes(word));
+      });
+      shelves.hidden = true;
+      status.value = matches.length
+        ? (zh ? `找到 ${matches.length} 篇` : `${matches.length} matching selection${matches.length === 1 ? '' : 's'}`)
+        : (zh ? '没有找到，试试作者名或较短的关键词。' : 'No matches. Try an author or a shorter search term.');
+      append();
+    } catch {
+      if (request !== revision) return;
+      status.value = zh ? '搜索索引暂时未能载入。你也可以按下方分类浏览。' : 'The search index could not load. You can browse the shelves below.';
+      retry.hidden = false;
+    }
+  }
+  search.addEventListener('input', filter);
+  more.addEventListener('click', () => append(true));
+  retry.addEventListener('click', filter);
+  clear.addEventListener('click', () => { search.value = ''; void filter(); search.focus(); });
+  search.value = new URLSearchParams(location.search).get('q') ?? '';
+  box.hidden = false;
+  await filter();
+}
+
+const library = document.querySelector<HTMLElement>('[data-reading-library]');
+if (library) void setup(library);

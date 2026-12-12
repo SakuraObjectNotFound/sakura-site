@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-29. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+A single point is convenient to store for a group of example queries. Sketch the examples first. If they form two distant clusters, the average can land in a patch of the page where no query ever appeared.
 
 ## Run the experiment
 

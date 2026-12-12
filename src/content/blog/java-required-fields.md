@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-25. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+An extraction completes and the expected key is present, but its value is a few spaces. Put that record beside a populated one when testing the point where extracted data becomes eligible for storage.
 
 ## Run the experiment
 

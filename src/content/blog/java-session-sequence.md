@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-25. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+The screen last displayed event 3. After reconnecting it receives 4 and then 6. The missing event is 5. Its number gives the client a precise place to resume.
 
 ## Run the experiment
 

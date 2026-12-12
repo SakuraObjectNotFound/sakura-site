@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-07. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Halfway through an import, the second coordinate on one row is NaN. At the input boundary the row and coordinate still have names. Preserve them in the error report while the bad value is easy to locate.
 
 ## Run the experiment
 

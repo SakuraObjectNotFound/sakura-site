@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-06. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+A parallel search expects two sources. Two completion notices in the inbox may both belong to the same retriever. Record which task IDs have finished before releasing the combined result.
 
 ## Run the experiment
 

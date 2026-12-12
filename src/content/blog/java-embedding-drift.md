@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-27. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Draw two arrows pointing the same way, one a unit long and one five times longer. A pipeline that promises unit vectors has changed something important even if a direction-based comparison still agrees.
 
 ## Run the experiment
 

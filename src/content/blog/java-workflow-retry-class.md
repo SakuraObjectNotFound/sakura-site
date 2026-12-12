@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-09. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+A scoring request and a payment request can both time out. One may be recalculated; the other needs a transaction check first. Give the retry policy the operation’s side effects as well as the failure reason.
 
 ## Run the experiment
 

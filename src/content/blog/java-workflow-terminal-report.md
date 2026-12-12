@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-12. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+The cost section is written and the risk section is empty. A generic completion message leaves the reader guessing what can be used. Compare the promised sections with the actual text and name the missing work.
 
 ## Run the experiment
 

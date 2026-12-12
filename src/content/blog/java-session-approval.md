@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-24. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+The confirmation screen shows a particular order and amount. If the amount changes before execution, the earlier approval belongs to the original proposal. Capture both fields at the point the reader confirms.
 
 ## Run the experiment
 

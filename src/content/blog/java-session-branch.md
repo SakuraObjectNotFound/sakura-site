@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-30. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+A reader edits the second question to try another answer. The new branch inherits the earlier exchange while the original answer stays where it was. Sketch the fork with three short messages before choosing which prefix to copy.
 
 ## Run the experiment
 

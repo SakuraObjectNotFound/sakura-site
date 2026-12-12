@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-27. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+A sentence ends with a tidy reference to p9. The request contained only three passages. Before showing the citation to a reader, compare it with the list of passage IDs actually sent with this request.
 
 ## Run the experiment
 

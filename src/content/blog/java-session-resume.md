@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-28. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+When a phone loses its connection, generation may still be running or the final sentence may already be stored. Read the saved turn state before choosing whether to reattach or replay the finished answer.
 
 ## Run the experiment
 

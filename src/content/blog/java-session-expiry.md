@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-29. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+A memory entry expires at time 100 and a reader arrives at exactly 100. Pass the clock value into the check and test the last valid instant and the expiry boundary in consecutive assertions.
 
 ## Run the experiment
 

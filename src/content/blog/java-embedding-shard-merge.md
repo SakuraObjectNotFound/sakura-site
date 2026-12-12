@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-29. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Two shards can each return the same promising document. Merge their candidates by document ID, decide which score survives for a duplicate, and only then hand the results to the next ranking step.
 
 ## Run the experiment
 

@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-10. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+The model returns D. Dispatch needs a queue with a business name. A small mapping table gives D a destination and gives an unfamiliar answer somewhere to go without silently creating a new queue.
 
 ## Run the experiment
 

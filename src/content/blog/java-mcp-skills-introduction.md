@@ -3,12 +3,13 @@ title: "MCP, Skills, and Tool Calling for Java Developers"
 description: "Follow an order lookup to understand MCP, agent skills, Java tool calling, and their permission boundaries."
 summaryZh: "通过订单查询理解 MCP、Skill 和工具调用，并检查 Java 服务的权限边界。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
 draft: false
 ---
 
-An order assistant needs order status, a business service that decides who may see it, and a repeatable support workflow. Tool calling, MCP, and skills each contribute to that flow.
+“Where is my order?” Follow that question from the chat box to the order service. Someone has to expose the lookup, the model has to request it, and the next support agent needs a repeatable way to handle the result. This one trip gives tool calling, MCP and a skill each a concrete job.
 
 ## Follow an order lookup
 

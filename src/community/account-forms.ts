@@ -1,7 +1,7 @@
-import { api, contributionLevel, errorText, memberBadges, refreshAccount, updateAccount, watchAccount, type Account } from './account';
+import { api, contributionLevel, errorText, memberBadges, updateAccount, watchAccount, type Account } from './account';
 import { communityCopy } from './copy';
 
-document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) => {
+export function startAccountForms(root: HTMLElement) {
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
   const text = communityCopy[lang];
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
@@ -58,9 +58,13 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
     if (emailSection) emailSection.hidden = !required;
   };
 
-  api<{ emailRequired?: boolean }>('config')
-    .then((config) => setEmailRequired(Boolean(config.emailRequired)))
-    .catch(() => setEmailRequired(false));
+  let configuration: Promise<void> | undefined;
+  function loadConfiguration() {
+    configuration ??= api<{ emailRequired: boolean }>('config')
+      .then(config => setEmailRequired(config.emailRequired))
+      .catch(error => { configuration = undefined; throw error; });
+    return configuration;
+  }
 
   const startCountdown = () => {
     if (!emailSend) return;
@@ -234,6 +238,9 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
     find('register-tab').setAttribute('aria-pressed', String(mode === 'register'));
     feedback.textContent = '';
     passwordFields.forEach(({ input, reveal }) => { if (input.form?.hidden) reveal(false); });
+    if (mode === 'register') void loadConfiguration().catch(error => {
+      if (!register.hidden) feedback.textContent = errorText(error, text);
+    });
     if (mode !== 'activate') activation.reset();
   }
 
@@ -254,6 +261,7 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
       select('login');
       find('account-name').textContent = member.username ? '@' + member.username : '';
       if (root.dataset.accountPage) {
+        void loadConfiguration().catch(error => { feedback.textContent = errorText(error, text); });
         const name = member.name || '';
         const count = member.contributions || 0;
         const level = contributionLevel(count);
@@ -298,6 +306,10 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
       button.disabled = true;
       feedback.textContent = '';
       try {
+        if (path === 'register') {
+          await loadConfiguration();
+          if (!form.reportValidity()) return;
+        }
         const fields = new FormData(form);
         fields.delete('password_confirmation');
         const data = Object.fromEntries(fields);
@@ -337,5 +349,4 @@ document.querySelectorAll<HTMLElement>('[data-community-auth]').forEach((root) =
       logout.disabled = false;
     }
   });
-  void refreshAccount();
-});
+}

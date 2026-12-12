@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-07. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+The fetch has committed its result, the draft is unfinished and the service restarts. Resume at the first step that lacks a committed output. A record that work began carries a different promise from one that its result is ready.
 
 ## Run the experiment
 

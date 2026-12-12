@@ -7,15 +7,29 @@ const cards = [...catalog.querySelectorAll('[data-game]')];
 const count = document.querySelector('#game-count');
 const empty = document.querySelector('#game-empty');
 const favorites = new Set(listed('favorites'));
-let filter = 'all';
+const url = new URL(location.href);
+let filter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
+search.value = url.searchParams.get('q') || '';
+let previousOrder = '';
 
 function update() {
   const query = search.value.trim().toLowerCase();
-  const recent = listed('recent');
-  const ordered = filter === 'recent'
-    ? cards.filter((card) => recent.includes(card.dataset.game)).sort((a, b) => recent.indexOf(a.dataset.game) - recent.indexOf(b.dataset.game))
-    : cards;
-  catalog.append(...ordered);
+  const recent = filter === 'recent' ? listed('recent') : [];
+  const order = filter === 'recent' ? 'recent:' + recent.join(',') : 'catalog';
+  if (order !== previousOrder) {
+    if (filter === 'recent') {
+      const byId = new Map(cards.map(card => [card.dataset.game, card]));
+      catalog.prepend(...recent.map(id => byId.get(id)).filter(Boolean));
+    } else if (previousOrder) {
+      catalog.append(...cards);
+    }
+    previousOrder = order;
+  }
+  for (const [key, value] of [['q', search.value.trim()], ['filter', filter === 'all' ? '' : filter]]) {
+    if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+  }
+  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  for (const option of filters) option.setAttribute('aria-pressed', String(option.dataset.filter === filter));
   let visible = 0;
   for (const card of cards) {
     const { game, category, search: keywords } = card.dataset;
@@ -25,8 +39,12 @@ function update() {
     card.hidden = !matchesFilter || !keywords.toLowerCase().includes(query);
     if (!card.hidden) visible++;
     const button = card.querySelector('[data-favorite]');
-    button.textContent = favorites.has(game) ? '★' : '☆';
-    button.setAttribute('aria-pressed', String(favorites.has(game)));
+    const selected = favorites.has(game);
+    if (button.getAttribute('aria-pressed') !== String(selected)) {
+      button.textContent = selected ? '★' : '☆';
+      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-label', (selected ? '取消收藏 ' : '收藏 ') + card.querySelector('strong').textContent);
+    }
   }
   count.textContent = `${visible} 款游戏`;
   empty.textContent = filter === 'favorites' && !query ? '点游戏卡片右上角的星星添加收藏。' :
@@ -42,7 +60,8 @@ catalog.addEventListener('click', (event) => {
     else favorites.add(id);
     write('favorites', [...favorites]);
     update();
-    if (!button.closest('article').hidden) button.focus({ preventScroll: true });
+    if (button.closest('article').hidden) filters.find(option => option.dataset.filter === filter)?.focus();
+    else button.focus({ preventScroll: true });
     return;
   }
   const link = event.target.closest('.tile-link');
@@ -51,7 +70,6 @@ catalog.addEventListener('click', (event) => {
 for (const button of filters) {
   button.addEventListener('click', () => {
     filter = button.dataset.filter;
-    for (const option of filters) option.setAttribute('aria-pressed', String(option === button));
     update();
   });
 }

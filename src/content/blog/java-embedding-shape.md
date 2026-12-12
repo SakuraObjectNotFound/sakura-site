@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-03. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+An import manifest promises two coordinates per row. When only one arrives, padding with zero supplies a direction the source never specified. Keep the row number so the exporter can regenerate it.
 
 ## Run the experiment
 

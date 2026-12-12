@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-08. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+A document appears twice in a list that has only a few processing slots. Deduplicate in input order before spending the slots. The resulting sequence explains which file ran and which still has to wait.
 
 ## Run the experiment
 

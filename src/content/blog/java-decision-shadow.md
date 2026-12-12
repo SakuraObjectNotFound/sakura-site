@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-26. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+Run the candidate router beside the current one and let the current version dispatch the ticket. At the end of the shift, join their logs by ticket ID. Cases with only one recorded answer need their own count.
 
 ## Run the experiment
 

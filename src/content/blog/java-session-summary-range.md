@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-27. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+A summary includes message ten. Starting the verbatim tail at ten repeats a piece of the conversation. Store the last covered sequence number with the summary and begin the tail at its successor.
 
 ## Run the experiment
 

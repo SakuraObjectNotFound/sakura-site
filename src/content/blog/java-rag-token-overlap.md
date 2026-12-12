@@ -8,9 +8,7 @@ tags: ["Java", "AI", "RAG Evaluation"]
 
 > Series date 2026-08-14. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+Two evaluation questions both contain “fee”. Count the shared words against all distinct words in the pair. Use that ratio to select questions for inspection, where a reader can judge whether their meanings actually coincide.
 
 ## Run the experiment
 

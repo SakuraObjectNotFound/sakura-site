@@ -3,12 +3,13 @@ title: "Tuning pgvector HNSW: Recall, Latency, and Storage Cost"
 description: "Build an exact-search baseline, tune HNSW against a fixed query set, measure index size, and turn token usage into a monthly cost model."
 summaryZh: "先建立精确检索基线，再按固定问题集调优 HNSW，并测量索引体积与每月用量成本。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
 featured: false
 draft: false
 ---
 
-An HNSW index changes the search path and the returned neighbors. A useful tuning run compares those results with exact search on the same questions, filters, and corpus. It also records index size and model tokens, which connect retrieval settings to the monthly bill.
+A faster lookup can still lose the passage a reader needs. Save the exact-search neighbours for a fixed set of questions before tuning HNSW. Replay the same filters and inputs at each setting so latency and recall share a baseline.
 
 The examples use PostgreSQL 16 and a cosine-distance vector column. Replace table names, dimensions, and filters with the schema in your service. Check the installed extension first because pgvector 1.0 changed HNSW iterative-scan defaults.
 

@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-21. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+Open four tickets the system approved automatically. A reviewer agrees with three decisions. Those four tickets form the denominator for this audit, including the one the system got wrong.
 
 ## Run the experiment
 

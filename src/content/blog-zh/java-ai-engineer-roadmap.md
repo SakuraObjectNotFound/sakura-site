@@ -2,12 +2,13 @@
 title: "Java 开发者转 AI 工程：从辅助编程到第一个应用"
 description: "用 Java 与 Spring Boot 建立 AI 工程学习路线：模型接口、RAG、工具调用、评估与安全。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
 
-你已经会写接口、处理数据库和排查线上问题，这些经验可以直接用在 AI 应用中。新的工作重点是把模型调用放进可观察、可验证的业务流程，并处理模型输出的不确定性。
+从手头一个熟悉的 Java 接口开始。先让编程助手给它补一条校验测试，自己审完改动；再把模型接进应用，让同一批输入能反复跑、出错能查。原有的接口、数据库和排障经验，在这两步里都用得上。
 
 ## 第一阶段：用 AI 辅助 Java 开发
 

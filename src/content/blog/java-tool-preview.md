@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-23. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+A model suggests removing one item from a shopping list. While the confirmation screen is open, the reader needs to inspect the proposed change and still be able to cancel. Apply it to a copy first.
 
 ## Run the experiment
 

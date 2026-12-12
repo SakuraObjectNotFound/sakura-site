@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-26. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+The warehouse wants one unit of length. Product pages may use centimetres or millimetres. Read the unit beside the number before choosing a multiplier, and keep the raw measurement available for review.
 
 ## Run the experiment
 

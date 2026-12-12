@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-15. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+An invoice for 19.90 should produce 1,990 cents. A second amount, 0.005, falls between cents. Detect that at conversion time so the caller can apply its own rounding policy.
 
 ## Run the experiment
 

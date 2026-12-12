@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-30. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+Two shops quote the same product in the same currency under different agreements. Include the tenant in the cache key so a perfectly ordinary hit returns a price belonging to the right shop.
 
 ## Run the experiment
 

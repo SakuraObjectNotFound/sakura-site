@@ -1,134 +1,55 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { catalogueEntry, readingShelves, type ReadingLanguage, type Shelf } from '../data/reading';
 import { forumHref } from '../community/boards';
-import { communityCopy } from '../community/copy';
+import '../styles/catalogue.css';
 
-interface Props { entries: CollectionEntry<'reading'>[]; lang?: 'en' | 'zh'; }
-const { entries, lang = 'en' } = Astro.props;
-const isZh = lang === 'zh';
-const categories = [
-  { id: 'technology', en: 'Technology', zh: '技术研究', enNote: 'AI research, Java design proposals and the internet standards behind everyday software.', zhNote: '从 AI 研究、Java 设计提案和互联网标准读懂日常开发中的问题。' },
-  { id: 'essays', en: 'Essays', zh: '散文', enNote: 'Public-domain classics and contemporary essays selected by literary editors or readers.', zhNote: '可阅读全文的公版散文，以及编辑和读者推荐的现代作品。' },
-  { id: 'short-fiction', en: 'Short Fiction', zh: '短篇小说', enNote: 'Classic short fiction and stories featured in editorial selections and award coverage.', zhNote: '可阅读全文的公版短篇，以及文学推荐与奖项报道中的作品。' },
-  { id: 'chinese-fables', en: 'Chinese Fables', zh: '中国寓言', enNote: 'Public-domain classics and a current children’s literature shortlist.', zhNote: '公版古典寓言与当年儿童文学评选线索。' },
-];
-const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
+interface Props { entries: CollectionEntry<'reading'>[]; lang?: ReadingLanguage; shelf?: Shelf; }
+const { entries, lang = 'en', shelf } = Astro.props;
+const zh = lang === 'zh';
+const home = zh ? '/zh/reading/' : '/reading/';
+const rows = [...entries].sort((a, b) => a.data.weight - b.data.weight).map(entry => catalogueEntry(entry, lang));
+const shelves = shelf ? [shelf] : readingShelves;
 ---
-
-<section class="reading-hero shell">
-  <p class="reading-kicker">{isZh ? '读原作 · 看依据 · 学表达' : 'Read the source · follow the evidence · learn the language'}</p>
-  <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading and reflection.'}</h1>
-  <p class="reading-hero-copy">
-    {isZh
-      ? '每篇都有独立的中文和英文页面。你可以读苏轼的随笔、蒲松龄的志怪、刘基的寓言，也可以从一个开发问题读进 Java 提案或网络协议。'
-      : 'Each selection has its own English and Chinese page. Read Su Shi’s notebooks, Pu Songling’s strange tales and Liu Ji’s fables, or follow a programming question into a Java proposal or an internet standard.'}
-  </p>
-  <div class="reading-proof-row">
-    <span>{isZh ? `${sorted.length} 篇选读 · 中英分页面` : `${sorted.length} reading selections`}</span>
-    <span>{isZh ? '4 个主题分类' : '4 subject collections'}</span>
-    <span>{isZh ? '来源逐篇标注' : 'Sources listed on every page'}</span>
+<div class="shell catalogue" data-reading-library data-lang={lang} data-shelf={shelf?.id}>
+  <header class="catalogue-heading">
+    {shelf && <a href={home + '#' + shelf.id}>← {zh ? '阅读室' : 'Reading Room'}</a>}
+    <h1>{shelf?.[lang] ?? (zh ? '阅读室' : 'Reading Room')}</h1>
+    <p>{shelf ? shelf[zh ? 'zhNote' : 'enNote'] : zh
+      ? '从苏轼的一顿便饭，读到一个 Java 方法的设计。选一栏慢慢读，或直接找你记得的那篇。'
+      : 'Read a page from Su Shi’s notebooks or trace the design of a Java method. Browse a shelf or find a piece by name.'}</p>
+  </header>
+  <div class="catalogue-search" data-search-box hidden>
+    <label for="reading-query">{shelf ? (zh ? '搜索本栏' : 'Search this shelf') : (zh ? '搜索全部选读' : 'Search all selections')}</label>
+    <div><input id="reading-query" type="search" placeholder={zh ? '篇名、作者或关键词' : 'Title, author or keyword'} /><button type="button" data-clear hidden>{zh ? '清除' : 'Clear'}</button></div>
+    <output for="reading-query" aria-live="polite"></output>
   </div>
-</section>
-
-<nav class="shell reading-jump" aria-label={isZh ? '阅读分类' : 'Reading categories'}>
-  {categories.map((category) => <a href={`#${category.id}`}><span>{isZh ? category.zh : category.en}</span><span aria-hidden="true">↗</span></a>)}
-</nav>
-
-<section class="shell reading-editorial" aria-label={isZh ? '编辑说明' : 'Editorial note'}>
-  <p class="reading-kicker">{isZh ? '编辑说明' : 'Editorial note'}</p>
-  <p>
-    {isZh
-      ? '技术选读依据论文、项目文档和成果报道。现代文学导读参考原作节选、出版信息和文学推荐。'
-      : 'Technology selections draw on research papers, project documentation and reporting. Modern literary guides draw on published excerpts, book information and editorial selections.'}
-  </p>
-  <p>
-    {isZh
-      ? '古典选篇在中文页刊出原文。英文页标明译文或改写，篇末附读后有感与思考题。'
-      : 'The Chinese pages carry the classical source texts. The English pages identify translations and retellings. Each selection ends with a reflection and a question.'}
-  </p>
-</section>
-
-<div class="shell reading-search" hidden data-reading-search>
-  <label for="reading-query">{isZh ? '搜索阅读室' : 'Search the Reading Room'}</label>
-  <input id="reading-query" type="search" placeholder={isZh ? '篇名、作者或关键词，如「苏轼」「JEP 395」' : 'Title, author or keyword, e.g. Su Shi or JEP 395'} />
-  <output for="reading-query" aria-live="polite" data-zh={isZh ? 'yes' : 'no'}></output>
-</div>
-
-<div class="shell reading-collections">
-  {categories.map((category) => {
-    const group = sorted.filter((entry) => entry.data.category === category.id);
-    return (
-      <section class="reading-category" id={category.id}>
-        <div class="reading-category-head">
-          <div>
-            <p class="reading-kicker">{isZh ? `${group.length} 篇选读` : `${group.length} selections`}</p>
-            <h2>{isZh ? category.zh : category.en}</h2>
-            <p>{isZh ? category.zhNote : category.enNote}</p>
-            <a href={forumHref(lang, category.id)}>{communityCopy[lang].accessBoard} →</a>
-          </div>
+  <section data-search-results hidden aria-label={zh ? '搜索结果' : 'Search results'}>
+    <ul class="catalogue-list" data-results></ul>
+    <button class="button" type="button" data-more hidden>{zh ? '显示更多结果' : 'Show more results'}</button>
+    <button class="button" type="button" data-retry hidden>{zh ? '重新搜索' : 'Retry search'}</button>
+  </section>
+  <div data-shelves>
+    {!shelf && <nav class="catalogue-tabs" aria-label={zh ? '阅读分类' : 'Reading shelves'}>
+      {readingShelves.map(s => <a href={home + 'shelf/' + s.id + '/'}>{s[lang]} <small>{rows.filter(row => row.category === s.id).length}</small></a>)}
+    </nav>}
+    {shelves.map(s => {
+      const group = rows.filter(row => row.category === s.id);
+      const preview = group.length < 4 ? group : [group[0], group[Math.floor(group.length / 2)], group[group.length - 1]];
+      return <section class="catalogue-shelf" id={s.id}>
+        <div class="catalogue-bar">
+          {shelf ? <span>{zh ? `全栏 ${group.length} 篇` : `${group.length} selections`}</span> : <h2>{s[lang]}</h2>}
+          <a href={shelf ? forumHref(lang, s.id) : home + 'shelf/' + s.id + '/'}>{shelf ? zh ? '进入本栏讨论' : 'Discuss this shelf' : zh ? `查看全部 ${group.length} 篇` : `Browse all ${group.length}`} →</a>
         </div>
-        <div class="reading-card-grid">
-          {group.map((entry) => {
-            const title = isZh ? entry.data.titleZh : entry.data.titleEn;
-            const description = isZh ? entry.data.descriptionZh : entry.data.descriptionEn;
-            const byline = isZh ? entry.data.bylineZh : entry.data.bylineEn;
-            const signal = isZh ? entry.data.signalZh : entry.data.signalEn;
-            const href = `/${isZh ? 'zh/' : ''}reading/${entry.id}/`;
-            return (
-              <article class="reading-card">
-                <p class="reading-card-signal">{signal}</p>
-                <h3><a href={href}>{title}</a></h3>
-                <p class="reading-card-byline">{byline}</p>
-                <p class="reading-card-copy">{description}</p>
-                <a class="reading-card-link" href={href}>{isZh ? '阅读选篇' : 'Read selection'} <span aria-hidden="true">→</span></a>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-    );
-  })}
+        <ul class:list={['catalogue-list', { 'catalogue-preview': !shelf }]}>
+          {(shelf ? group : preview).map(row => <li><a href={row.href}>
+            <strong>{row.title}</strong>
+            <span>{row.description}</span>
+            <small>{row.author} · {row.signal}</small>
+          </a></li>)}
+        </ul>
+      </section>;
+    })}
+  </div>
 </div>
-
-<script>
-  const search = document.querySelector<HTMLElement>('[data-reading-search]');
-  const input = search?.querySelector('input');
-  const output = search?.querySelector('output');
-  if (search && input && output) {
-    const groups = Array.from(document.querySelectorAll<HTMLElement>('.reading-category')).map((group) => ({
-      group,
-      cards: Array.from(group.querySelectorAll<HTMLElement>('.reading-card')).map(card => ({
-        card,
-        text: (card.textContent ?? '').toLowerCase(),
-      })),
-    }));
-    const filter = () => {
-      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      let total = 0;
-      for (const { group, cards } of groups) {
-        let visible = 0;
-        for (const { card, text } of cards) {
-          card.hidden = !words.every(word => text.includes(word));
-          if (!card.hidden) visible++;
-        }
-        group.hidden = visible === 0;
-        total += visible;
-      }
-      output.value = words.length
-        ? (output.dataset.zh === 'yes' ? `找到 ${total} 篇` : `${total} matching selection${total === 1 ? '' : 's'}`)
-        : '';
-    };
-    search.hidden = false;
-    input.addEventListener('input', filter);
-    window.addEventListener('pageshow', filter);
-    filter();
-  }
-</script>
-
-<style>
-  .reading-search { margin-block: 1.5rem; }
-  .reading-search label { display: block; font-weight: 650; margin-bottom: .45rem; }
-  .reading-search input { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .35rem; padding: .55rem .75rem; width: min(100%, 31rem); }
-  .reading-search output { display: block; margin-top: .4rem; }
-  .reading-search[hidden], .reading-card[hidden], .reading-category[hidden] { display: none; }
-</style>
+<script src="../scripts/reading-catalogue.ts"></script>

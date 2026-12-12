@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-28. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+An editor revises the returns policy. The page changes immediately, while search still retrieves the old meaning. For the cached vector, look up both the text revision that went into it and the model revision that encoded it.
 
 ## Run the experiment
 

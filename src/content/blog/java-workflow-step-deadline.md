@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-08. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+A user request has two seconds left and its next lookup normally gets ten. Recalculate the remaining time before starting the lookup and pass the smaller allowance down.
 
 ## Run the experiment
 

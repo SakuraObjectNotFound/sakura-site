@@ -3,14 +3,15 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { projects } from '../data/projects';
-import { AUTHOR, GITHUB_URL, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { postSlug } from '../utils';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
-const latest = posts.slice(0, 6);
+
 const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const latest = posts.filter(post => post.id !== featured?.id).slice(0, 6);
 const pad = (value: number) => String(value).padStart(2, '0');
 
 const jsonLd = {
@@ -32,15 +33,14 @@ const jsonLd = {
       <span>Field notes · {new Date().getFullYear()}</span>
     </div>
     <div class="masthead-grid">
-      <h1>Practical AI integration for Java teams.</h1>
+      <h1>AI engineering for Java teams</h1>
       <div class="masthead-side">
         <p class="masthead-lead">
-          Notes and tutorials on adding LLMs to existing Spring Boot systems — RAG, tool calling,
-          streaming, and the production details that actually matter.
+          Build a retrieval pipeline, call a Spring service from a model, and trace a request when it fails.
         </p>
         <div class="hero-actions">
-          <a class="button primary" href="/blog/">Read the writing</a>
-          <a class="button" href={GITHUB_URL}>GitHub ↗</a>
+          <a class="button primary" href="/blog/">Find a Java tutorial</a>
+          <a class="button" href="/reading/">Browse the Reading Room</a>
         </div>
         <dl class="masthead-stats">
           <div>
@@ -64,7 +64,6 @@ const jsonLd = {
     <section class="shell section">
       <div class="section-head">
         <div>
-          <p class="section-kicker">01 — Featured</p>
           <h2>Featured note</h2>
         </div>
         <a href="/blog/">All writing →</a>

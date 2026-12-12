@@ -8,12 +8,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <script is:inline>
-      try {
-        const saved = localStorage.getItem('theme');
-        if (saved) document.documentElement.dataset.theme = saved;
-      } catch {}
-    </script>
+    <script is:inline src="/assets/theme.js" defer></script>
     <title>{title} · Sakura 游戏厅</title>
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f7f5ed" />
@@ -38,6 +33,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </header>
     <main id="main" class="wrap"><slot /></main>
     <footer class="wrap site-footer"><span>SakuraObjectNotFound</span><a href="/play/privacy/">游戏数据与隐私</a></footer>
-    <script src="/assets/theme.js" defer></script>
+
   </body>
 </html>

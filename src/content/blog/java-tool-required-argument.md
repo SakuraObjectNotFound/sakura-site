@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-05. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+An order number can end in 17; a quantity can also be 17. Require the complete identifier your order system recognises, keeping its leading zeros and giving ambiguous input a chance to be clarified.
 
 ## Run the experiment
 

@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-22. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+Sending the hardest cases to reviewers can leave the automatic decision figures looking excellent. The person planning tomorrow’s shift needs another number. Count how many cases actually reached the review queue.
 
 ## Run the experiment
 

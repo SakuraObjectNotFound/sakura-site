@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-18. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+An approval report says the second threshold made more mistakes. Split those mistakes into approvals that should have been declined and declines that should have passed. Put the agreed cost beside each tally before choosing a threshold.
 
 ## Run the experiment
 

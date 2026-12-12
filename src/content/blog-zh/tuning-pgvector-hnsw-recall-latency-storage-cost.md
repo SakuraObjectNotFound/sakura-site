@@ -2,12 +2,13 @@
 title: "pgvector HNSW 调优：召回率、延迟与存储成本"
 description: "建立精确检索基线，用固定问题集调优 HNSW，测量索引体积，并把 token 用量整理成月度成本模型。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "性能"]
 featured: false
 draft: false
 ---
 
-HNSW 索引会改变检索路径和返回的邻居。有效的调优需要在相同问题、过滤条件和语料上，把 ANN 结果与精确检索结果对照。记录索引体积和模型 token 后，就能把检索设置与月度账单联系起来。
+调完索引，检索快了几十毫秒，先看看排进前几位的还是不是原来那些段落。先保存同一批查询的精确检索结果，再调整 HNSW。每次修改都用同一套问题和过滤条件对账，速度和召回才有共同的参照。
 
 本文示例使用 PostgreSQL 16 和余弦距离向量列。请按服务实际表名、向量维度和过滤条件调整。先确认安装的扩展版本，因为 pgvector 1.0 调整了 HNSW iterative scan 的默认行为。
 

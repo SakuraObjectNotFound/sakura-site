@@ -2,14 +2,13 @@
 title: "微信小程序 + Spring Boot AI 后端：架构笔记"
 description: "当客户端是微信小程序：登录、WebSocket 流式、按 openid 限流、内容审核，以及域名/备案这些容易漏的约束。"
 pubDate: 2026-10-28
+updatedDate: "2026-12-12"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
 draft: false
 ---
 
-微信小程序不能直接、安全地调 LLM。API key 一旦打进客户端包，等于公开；供应商只会看到一个匿名调用者；你也没地方做配额和审核。
-
-所以后端要干三件事：**认证用户、代理模型、执行策略**。下面是 Spring Boot 后端接小程序时的架构笔记。
+用户在小程序里发出一条消息。小程序把登录凭证和请求交给 Spring Boot，由后端核实用户、检查额度，再用服务端保存的密钥调用模型。后面每个超时、审核和用量记录，都能沿这条请求找到归属。
 
 ## 流程
 

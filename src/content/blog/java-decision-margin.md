@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-12. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+Billing scores 90 and shipping scores 81. A dispatcher shown only the winning score might send the ticket straight through. Pass both scores to the rule, then change 81 to 80 and see exactly where the decision changes.
 
 ## Run the experiment
 

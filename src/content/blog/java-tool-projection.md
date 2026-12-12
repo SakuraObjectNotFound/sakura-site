@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-29. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+An order lookup can return a dozen fields when a customer reply needs only status and an arrival estimate. Build the tool response from those named fields so internal notes stay at the service boundary.
 
 ## Run the experiment
 

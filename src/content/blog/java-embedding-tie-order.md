@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-26. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Yesterday’s and today’s scores match, yet two articles have exchanged places. Check for a tie. A secondary key gives the replay a definite ordering to verify.
 
 ## Run the experiment
 

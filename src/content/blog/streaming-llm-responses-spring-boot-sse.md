@@ -3,12 +3,13 @@ title: "Streaming LLM Responses in Spring Boot with SSE"
 description: "How to stream tokens from Spring AI to a browser without buffering, plus the MVC vs WebFlux trade-off and the proxy settings that break it."
 summaryZh: "用 WebFlux + SSE 把 Spring AI 的 token 流式返回浏览器，并处理 Nginx/Cloudflare 缓冲、超时和取消。"
 pubDate: 2026-11-24
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
 featured: false
 draft: false
 ---
 
-A chat feature that waits eight seconds for a complete answer feels broken even when the model is working correctly. Streaming fixes the perceived latency: the first token arrives in a few hundred milliseconds, and the user can start reading while the rest is generated.
+A reply takes eight seconds to finish. Deliver the opening words as they arrive so the reader can start, and carry cancellation upstream when the tab closes. Both events belong in the design of a streaming endpoint.
 
 In Spring Boot, the cleanest way to stream tokens to a browser is **Server-Sent Events** over a `Flux<String>`. This article shows the WebFlux version, the MVC fallback, and the infrastructure settings that quietly turn a stream back into a single response.
 

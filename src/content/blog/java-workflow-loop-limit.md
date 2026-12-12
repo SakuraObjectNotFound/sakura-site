@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Agent Workflows"]
 
 > Series date 2026-12-11. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+Returning to retrieval once can be a reasonable way to fill a gap. Several more visits deserve a trace a human can read. Count visits to the same step and preserve the path when the workflow stops.
 
 ## Run the experiment
 

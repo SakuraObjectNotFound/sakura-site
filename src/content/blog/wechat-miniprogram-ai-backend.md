@@ -3,14 +3,13 @@ title: "WeChat Mini Program + Spring Boot AI Backend: Architecture Notes"
 description: "What changes when the client is a WeChat mini program: auth, streaming, rate limits, moderation, and the compliance details teams miss."
 summaryZh: "微信小程序接 LLM 的后端架构：code2session、WebSocket 流式、按 openid 限流、内容审核与域名/备案约束。"
 pubDate: 2026-10-28
+updatedDate: "2026-12-12"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
 draft: false
 ---
 
-A WeChat mini program cannot safely call an LLM provider directly. The API key would live in the client bundle, the provider would see your mini program's traffic as one anonymous caller, and you would have no place to enforce quota or moderation.
-
-So the backend does three jobs: **authenticate the user, proxy the model, and enforce policy**. Here is the architecture I use for a Spring Boot backend behind a mini program.
+A reader sends a message from a WeChat mini program. Spring Boot verifies the user, checks the allowance and calls the model with a credential held on the server. Following that request gives timeouts, moderation and usage records a definite owner.
 
 ## The flow
 

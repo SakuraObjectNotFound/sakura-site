@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-24. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+One extra word, “free”, changes what a returns policy promises. Before considering the interpretation, locate the entire quoted passage in the supplied source, including that added word.
 
 ## Run the experiment
 

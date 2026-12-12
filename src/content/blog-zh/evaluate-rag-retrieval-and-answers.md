@@ -2,12 +2,13 @@
 title: "Spring AI RAG 评估：分别检查检索与回答"
 description: "用 Recall@k 统计相关文档覆盖率，再用 Spring AI RelevancyEvaluator 对照实际检索上下文检查回答相关性。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "评估", "测试", "Java"]
 featured: false
 draft: false
 ---
 
-RAG 接口可能返回流畅的回答，同时漏掉关键来源。评估记录需要同时保存检索到的文档和基于这些文档生成的回答，才能定位问题所在。
+用户问的是退款期限，回答写得很顺，却引用了配送条款。要追这次错误，得同时留下两份材料：检索器当时找回了什么，模型据此写出了什么。否则即使知道答案错了，也很难决定先改哪一处。
 
 本文把检查拆成两层：用固定文档标签计算检索指标，再用 Spring AI 1.0 的 `RelevancyEvaluator` 检查回答与上下文的相关性。配套示例使用 Spring Boot 3.5 和 Spring AI 1.0.0；评估器 API 见 Spring AI 的 [1.0 参考文档](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html)。
 

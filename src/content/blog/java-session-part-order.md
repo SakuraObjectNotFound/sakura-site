@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-31. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+A reply contains an introduction, an image reference and a caption. Concatenating all the text first moves the caption above its image. Render the parts in their recorded order so position keeps its meaning.
 
 ## Run the experiment
 

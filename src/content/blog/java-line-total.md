@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-30. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+An invoice prints the quantity, unit price and line total side by side. Those three fields give the importer a second way to read the amount. Put them in agreed units before comparing the printed and calculated totals.
 
 ## Run the experiment
 

@@ -2,12 +2,13 @@
 title: "Limit Concurrent Model Calls in Java"
 description: "Build a per-instance admission limit for a model client and test saturation and recovery with a deterministic Java 17 example."
 pubDate: 2026-12-12
+updatedDate: "2026-12-12"
 tags: ["Java", "LLM", "Concurrency"]
 featured: false
 draft: false
 ---
 
-Suppose a model endpoint can generate eight answers at once. What should the application do with request nine? Here we reject it immediately and let the UI keep the user's draft. This gives us a count of rejected requests and avoids accumulating work for people who have already closed the page.
+Eight replies are already being generated when a ninth reader presses Send. In this example the application returns a busy response immediately and leaves the draft in the input box. That gives us a count of rejected requests and avoids queueing work for readers who have already left.
 
 ## Make one slot busy
 

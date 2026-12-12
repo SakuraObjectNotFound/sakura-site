@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Chat Sessions"]
 
 > Series date 2026-10-26. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+Two browser tabs open revision 7. One saves while the other still holds its draft. Send the observed revision with the save so the server can recognise a stale write before it replaces newer text.
 
 ## Run the experiment
 

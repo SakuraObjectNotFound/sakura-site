@@ -3,13 +3,13 @@ title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
 description: "Add Spring AI RAG to a Spring Boot app with pgvector, JWT-verified tenant filtering, ingestion, retrieval, prompt assembly, and a production checklist."
 summaryZh: "在现有 Spring Boot 服务里用 Spring AI + pgvector 加 RAG：分块、入库、按租户检索、提示词组装，以及上线后最容易踩的坑。"
 pubDate: 2026-12-01
-updatedDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false
 ---
 
-This guide covers a Spring Boot service that already contains years of business logic and uses a team-managed PostgreSQL database.
+The service has years of business logic and the team already runs PostgreSQL. Pick one support question from the manual and follow it through passage retrieval, generation and source attribution. Each handoff gives the team something concrete to inspect.
 
 Add retrieval-augmented generation to that **existing Spring Boot application** as a service layer. The examples target Spring Boot 3.5 and Spring AI 1.0; check the API reference for the version in your build before applying the examples.
 

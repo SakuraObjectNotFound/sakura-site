@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-02. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+A customer is still asking about availability. If reservation is already in the tool list, the model sees an action intended for a later stage. Build the list from the ticket’s current state and test the enquiry and confirmation stages separately.
 
 ## Run the experiment
 

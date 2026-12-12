@@ -24,7 +24,7 @@ const t = communityCopy[lang];
   <ol data-community-list class="community-list"></ol>
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
-  <div class="community-compose">
+  <div class="community-compose" inert>
     <CommunityAuth lang={lang} />
 
     <form data-community-compose method="post">
@@ -62,5 +62,38 @@ const t = communityCopy[lang];
 </section>
 
 <script>
-  import '../community/client';
+  for (const panel of document.querySelectorAll<HTMLElement>('[data-community]')) {
+    const retry = panel.querySelector<HTMLButtonElement>('[data-community-retry]')!;
+    let loading = false;
+    async function mount() {
+      if (loading) return;
+      loading = true;
+      try {
+        const [{ startCommunity }, { startAccountForms }] = await Promise.all([
+          import('../community/client'), import('../community/account-forms'),
+        ]);
+        startAccountForms(panel.querySelector<HTMLElement>('[data-community-auth]')!);
+        retry.removeEventListener('click', mount);
+        startCommunity(panel);
+        panel.querySelector<HTMLElement>('.community-compose')!.inert = false;
+      } catch {
+        loading = false;
+        const status = panel.querySelector<HTMLElement>('[data-community-status]')!;
+        status.textContent = panel.dataset.lang === 'zh' ? '讨论区暂时无法载入。' : 'The discussion could not load.';
+        retry.hidden = false;
+      }
+    }
+    retry.addEventListener('click', mount);
+    if (panel.dataset.thread && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          observer.disconnect();
+          void mount();
+        }
+      }, { rootMargin: '300px' });
+      observer.observe(panel);
+    } else {
+      void mount();
+    }
+  }
 </script>

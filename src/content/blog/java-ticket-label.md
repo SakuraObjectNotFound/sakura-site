@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Structured Output"]
 
 > Series date 2026-06-13. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+A label with a little whitespace and a completely new queue name pose different dispatch questions. Normalise the spelling your contract accepts and give an unfamiliar label an explicit review destination.
 
 ## Run the experiment
 

@@ -8,9 +8,7 @@ tags: ["Java", "AI", "RAG Evaluation"]
 
 > Series date 2026-08-31. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+Two retrieval versions both hit on two questions. That total hides a lost result for a reader repeating yesterday’s search. Pair the results by question ID and hand the newly missed cases to the person reviewing the change.
 
 ## Run the experiment
 

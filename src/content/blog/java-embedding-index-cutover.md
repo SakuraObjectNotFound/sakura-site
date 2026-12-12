@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-30. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+The old and new indexes have the same number of entries. An extra draft can perfectly offset a missing published article. Use the frozen publication manifest to name the keys that disappeared before moving traffic.
 
 ## Run the experiment
 

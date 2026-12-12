@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Embeddings"]
 
 > Series date 2026-09-27. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+Five documents imported two at a time should leave three entries in the batch log. The last covers one document. Recording each interval makes it possible to identify the unfinished input when a job stops midway.
 
 ## Run the experiment
 

@@ -1,0 +1,15 @@
+---
+import { getCollection } from 'astro:content';
+import ReadingIndex from '../../../components/ReadingIndex.astro';
+import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import { readingShelves } from '../../../data/reading';
+
+export function getStaticPaths() {
+  return readingShelves.map(shelf => ({ params: { category: shelf.id }, props: { shelf } }));
+}
+const { shelf } = Astro.props;
+const entries = await getCollection('reading', ({ data }) => data.category === shelf.id);
+---
+<ReadingLayout lang="en" title={shelf.en} description={shelf.enNote} alternatePath={`/zh/reading/shelf/${shelf.id}/`}>
+  <ReadingIndex lang="en" entries={entries} shelf={shelf} />
+</ReadingLayout>

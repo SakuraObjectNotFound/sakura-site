@@ -5,10 +5,11 @@ import { api, element, errorText, memberBadges, RequestError, refreshAccount, up
 type Entry = Member & { id: number; key?: string; title?: string; name: string; body?: string; created: number; reply_to?: string; board?: string; thread?: string };
 type Listing = { items: Entry[]; before: number | null; topic?: Entry };
 
-function start(root: HTMLElement) {
+export function startCommunity(root: HTMLElement) {
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
   const text = communityCopy[lang];
   const locale = lang === 'zh' ? 'zh-CN' : 'en';
+  const dateFormat = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' });
   const query = new URLSearchParams(location.search);
   const topicParam = query.get('topic') ?? '';
   const forumTopic = /^[0-9a-f]{32}$/.test(topicParam) ? topicParam : '';
@@ -117,7 +118,7 @@ function start(root: HTMLElement) {
     const line = element('p', undefined, 'community-byline');
     const time = document.createElement('time');
     time.dateTime = date.toISOString();
-    time.textContent = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
+    time.textContent = dateFormat.format(date);
     line.append(entry.name, ' · ', time);
     if (entry.board) line.append(' · ' + boardName(entry.board));
     if (entry.reply_to) line.append(' · ' + text.replying + ' ' + entry.reply_to);
@@ -282,7 +283,4 @@ function start(root: HTMLElement) {
     });
   }
   void populate();
-  void refreshAccount();
 }
-
-document.querySelectorAll<HTMLElement>('[data-community]').forEach(start);

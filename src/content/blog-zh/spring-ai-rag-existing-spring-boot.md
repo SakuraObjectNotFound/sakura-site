@@ -2,13 +2,13 @@
 title: "Spring Boot 存量项目接入 Spring AI RAG 与 pgvector"
 description: "在现有 Spring Boot 服务中接入 Spring AI RAG，配置 pgvector、JWT 租户过滤、文档入库、检索和提示词组装。"
 pubDate: 2026-12-01
-updatedDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false
 ---
 
-本文面向已经运行多年的 Spring Boot 服务，服务中包含业务逻辑，团队也在维护 PostgreSQL 数据库。
+假设你的业务接口已经跑了几年，团队也在维护 PostgreSQL。现在要让客服直接问手册里的内容，先沿一次请求走通三个环节：找到相关段落、把段落交给模型、让回答带回出处。这样每一步都有自己的验收点。
 
 本文基于 Spring Boot 3.5、Spring AI 1.0 和 Java 17，在现有 Spring Boot 应用中加入检索增强生成（RAG）链路。使用其他版本时，请核对对应版本的 API。
 

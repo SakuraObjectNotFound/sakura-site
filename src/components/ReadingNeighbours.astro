@@ -1,0 +1,17 @@
+---
+import type { ReadingLink } from '../data/reading';
+interface Props { lang: 'zh' | 'en'; previous?: ReadingLink; next?: ReadingLink; }
+const { lang, previous, next } = Astro.props;
+const zh = lang === 'zh';
+const base = zh ? '/zh/reading/' : '/reading/';
+---
+<nav class="neighbours" aria-label={zh ? '同栏选读' : 'On this shelf'}>
+  {previous && <a rel="prev" href={base + previous.id + '/'}><small>{zh ? '← 同栏上一篇' : '← Previous on this shelf'}</small><span>{previous.title}</span></a>}
+  {next && <a rel="next" href={base + next.id + '/'}><small>{zh ? '同栏下一篇 →' : 'Next on this shelf →'}</small><span>{next.title}</span></a>}
+</nav>
+<style>
+  .neighbours { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: .75rem; margin-block: 1.5rem; }
+  a { display: grid; align-content: start; gap: .35rem; padding: .85rem 1rem; border: 1px solid var(--line); color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
+  small { color: var(--muted); }
+  a:hover span, a:focus-visible span { text-decoration: underline; color: var(--accent); }
+</style>

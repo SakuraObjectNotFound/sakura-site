@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-30. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+Two refund requests receive the same recommendation. One amount is small; the other requires two signatures. Read the amount from the order system before consulting the model’s uncertainty flag.
 
 ## Run the experiment
 

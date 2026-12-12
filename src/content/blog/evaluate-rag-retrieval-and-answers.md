@@ -3,12 +3,13 @@ title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
 description: "Score retrieved document coverage with Recall@k, then check answer relevance against the same context using Spring AI's RelevancyEvaluator."
 summaryZh: "用 Recall@k 检查检索覆盖，再用 Spring AI RelevancyEvaluator 对照同一批上下文评估回答。"
 pubDate: 2026-12-10
+updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false
 draft: false
 ---
 
-A RAG endpoint can return a fluent answer while retrieval misses the source. An evaluation run becomes useful when it records both the documents retrieved and the answer built from them.
+A reader asks about the refund deadline and receives a fluent answer drawn from the shipping policy. To trace that mistake, save what retrieval returned and what the model wrote from it. Those two records tell the reviewer where to start.
 
 This guide separates the two checks. It uses fixed document labels for retrieval metrics and Spring AI 1.0's `RelevancyEvaluator` for answer-to-context relevance. The companion demo uses Spring Boot 3.5 and Spring AI 1.0.0; the evaluator API is shown in Spring AI's [1.0 reference](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html).
 

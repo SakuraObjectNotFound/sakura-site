@@ -1,15 +1,17 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
+import ReadingNeighbours from '../../../components/ReadingNeighbours.astro';
+import { readingPaths } from '../../../data/reading';
 import ReadingOutline from '../../../components/ReadingOutline.astro';
 import CommunityPanel from '../../../components/CommunityPanel.astro';
 import { readingTimeZh } from '../../../utils';
 
 export async function getStaticPaths() {
-  return (await getCollection('readingZh')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+  return readingPaths(await getCollection('readingZh'), entry => entry.data.title);
 }
 
-const { entry } = Astro.props;
+const { entry, previous, next } = Astro.props;
 const { Content, headings } = await render(entry);
 const data = entry.data;
 const minutes = readingTimeZh(entry.body);
@@ -17,7 +19,7 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
 ---
 <ReadingLayout lang="zh" title={data.title} description={data.description} alternatePath={`/reading/${entry.id}/`}>
   <article class="shell reading-article" lang="zh-CN">
-    <nav class="reading-breadcrumb" aria-label="面包屑"><a href="/zh/reading/">阅读室</a><span aria-hidden="true">/</span><a href={`/zh/reading/#${data.category}`}>{categoryNames[data.category]}</a></nav>
+    <nav class="reading-breadcrumb" aria-label="面包屑"><a href="/zh/reading/">阅读室</a><span aria-hidden="true">/</span><a href={`/zh/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
     <header class="reading-article-header">
       <p class="reading-kicker">{categoryNames[data.category]} · {data.signal}</p>
       <h1>{data.title}</h1>
@@ -44,6 +46,7 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
         <p class="reading-kicker">思考</p>
         <h2 id="reader-question-title">{data.question}</h2>
       </section>
+      <ReadingNeighbours lang="zh" previous={previous} next={next} />
       <a class="reading-back-link" href="/zh/reading/">← 返回全部选读</a>
     </div>
   </article>

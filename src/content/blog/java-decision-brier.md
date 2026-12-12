@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Decision Models"]
 
 > Series date 2026-11-24. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+The log contains a prediction of 0.75. Scoring has to wait until the outcome is known. Pair that one forecast with each possible outcome and the two squared errors show exactly how much confidence cost.
 
 ## Run the experiment
 

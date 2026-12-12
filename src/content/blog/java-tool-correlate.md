@@ -8,9 +8,7 @@ tags: ["Java", "AI", "Tool Calling"]
 
 > Series date 2026-07-11. Written and first posted on 12 December 2026.
 
-## Problem and approach
-
-Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+In a parallel lookup, the first question can easily receive the last reply. Carry each call ID into the result assembly step so the answer for A stays attached to A, whatever order the packets arrive in.
 
 ## Run the experiment
 
