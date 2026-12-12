@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 orbax-checkpoint 的 0.11.33 和 0.11.34 两份 Python 发行文件，checkpoint_utils.construct_restore_args 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.11.33 with 0.11.34
 
-The definition of `orbax.checkpoint.checkpoint_utils.construct_restore_args` shows the following differences.
+Compare the signature of `orbax.checkpoint.checkpoint_utils.construct_restore_args` in 0.11.33 and 0.11.34. Start with the arguments your application passes by name.
 
 - New named parameters · `strict`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `orbax_checkpoint-0.11.33-py3-none-any.whl` and `orbax_checkpoint-0.11.34-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "orbax_checkpoint-0.11.34-py3-none-any.whl" "orbax.ch
 
 [PyPI · 0.11.33 · 2026-02-18](https://pypi.org/project/orbax-checkpoint/0.11.33/#files) · [PyPI · 0.11.34 · 2026-04-08](https://pypi.org/project/orbax-checkpoint/0.11.34/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.11.33 call to `construct_restore_args` and repeat it on 0.11.34 with the same arguments. Then pass `strict` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.11.34.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `strict` explicitly. The source signa
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `construct_restore_args` use when you omit `strict` in 0.11.34? Which observable result would you compare with 0.11.33?

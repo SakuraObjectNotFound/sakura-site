@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openrouter 的 0.9.2 和 0.10.0 两份 Python 发行文件，Models.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.9.2 with 0.10.0
 
-The definition of `openrouter.models_.Models.list` shows the following differences.
+Compare the signature of `openrouter.models_.Models.list` in 0.9.2 and 0.10.0. Start with the arguments your application passes by name.
 
 - New named parameters · `q`, `input_modalities`, `context`, `min_price`, `max_price`, `arch`, `model_authors`, `providers`, `distillable`, `zdr`, `region`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openrouter-0.9.2-py3-none-any.whl` and `openrouter-0.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openrouter-0.10.0-py3-none-any.whl" "openrouter.mode
 
 [PyPI · 0.9.2 · 2026-06-11](https://pypi.org/project/openrouter/0.9.2/#files) · [PyPI · 0.10.0 · 2026-06-17](https://pypi.org/project/openrouter/0.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.9.2 call to `list` and repeat it on 0.10.0 with the same arguments. Then pass `q` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.10.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `q` explicitly. The source signature 
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `list` use when you omit `q` in 0.10.0? Which observable result would you compare with 0.9.2?

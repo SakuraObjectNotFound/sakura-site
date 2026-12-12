@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 elasticsearch-haystack 6.2.0 与 6.3.0 的 Python 源文件，本次记录定位到 ElasticsearchDocumentStore.close_async。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 6.2.0 with 6.3.0
 
 The inspected source contains a definition for `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.close_async` in 6.3.0. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `elasticsearch_haystack-6.2.0-py3-none-any.whl` and `elasticsearch_haystack-6.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.3.0-py3-none-any.whl" "hays
 
 [PyPI · 6.2.0 · 2026-07-14](https://pypi.org/project/elasticsearch-haystack/6.2.0/#files) · [PyPI · 6.3.0 · 2026-07-22](https://pypi.org/project/elasticsearch-haystack/6.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+In two separate environments, follow the import path your application uses to reach `close_async`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would look up references to `close_async` and trace the import used by the app
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+If a project supports both 6.2.0 and 6.3.0, where should it check whether `close_async` is available?

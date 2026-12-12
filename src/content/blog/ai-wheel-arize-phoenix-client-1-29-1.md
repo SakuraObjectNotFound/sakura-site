@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 arize-phoenix-client 的 1.29.0 和 1.29.1 两份 Python 发行文件，Experiments.delete 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.29.0 with 1.29.1
 
-The definition of `phoenix.client.resources.experiments.Experiments.delete` shows the following differences.
+Compare the signature of `phoenix.client.resources.experiments.Experiments.delete` in 1.29.0 and 1.29.1. Start with the arguments your application passes by name.
 
 - New named parameters · `delete_project`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-1.29.0-py3-none-any.whl` and `arize_phoenix_client-1.29.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-1.29.1-py3-none-any.whl" "phoen
 
 [PyPI · 1.29.0 · 2026-02-13](https://pypi.org/project/arize-phoenix-client/1.29.0/#files) · [PyPI · 1.29.1 · 2026-02-24](https://pypi.org/project/arize-phoenix-client/1.29.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 1.29.0 call to `delete` and repeat it on 1.29.1 with the same arguments. Then pass `delete_project` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.29.1.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `delete_project` explicitly. The sour
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `delete` use when you omit `delete_project` in 1.29.1? Which observable result would you compare with 1.29.0?

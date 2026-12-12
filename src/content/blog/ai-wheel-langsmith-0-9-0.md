@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langsmith 0.8.18 与 0.9.0 的 Python 源文件，本次记录定位到 anonymizer.create_secret_anonymizer。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.8.18 with 0.9.0
 
 The inspected source contains a definition for `langsmith.anonymizer.create_secret_anonymizer` in 0.9.0. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `extra_rules`, `max_depth`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langsmith-0.8.18-py3-none-any.whl` and `langsmith-0.9.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would look up references to `create_secret_anonymizer` and trace the import us
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to anonymizer.create_secret_anonymizer before release?
+If a project supports both 0.8.18 and 0.9.0, where should it check whether `create_secret_anonymizer` is available?

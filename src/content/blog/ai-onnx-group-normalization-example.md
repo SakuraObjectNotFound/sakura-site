@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 21 号算子集中观察分组归一化。固定 test_group_normalization_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-08-26. First published on 2026-12-12.
-
 Elements in the same normalization group share statistics. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 24 in `x`, change `2.269755` to `3.269755`. 8 values change in `y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[3, 4, 2, 2]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
@@ -23,7 +23,7 @@ Elements in the same normalization group share statistics. The inputs come from 
 
 Explicit node attributes are `{"num_groups": 2}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_group_normalization_example", 24)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 24]: 2.269755 -> 3.269755

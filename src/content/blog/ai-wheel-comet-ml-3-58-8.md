@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 comet-ml 的 3.58.7 和 3.58.8 两份 Python 发行文件，model_helpers.download_s3_model_asset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.58.7 with 3.58.8
 
-The definition of `comet_ml.api_objects.model.model_helpers.download_s3_model_asset` shows the following differences.
+Compare the signature of `comet_ml.api_objects.model.model_helpers.download_s3_model_asset` in 3.58.7 and 3.58.8. Start with the arguments your application passes by name.
 
 - New named parameters · `download_options`, `parts_pool`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.58.7-py3-none-any.whl` and `comet_ml-3.58.8-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.8-py3-none-any.whl" "comet_ml.api_obje
 
 [PyPI · 3.58.7 · 2026-09-24](https://pypi.org/project/comet-ml/3.58.7/#files) · [PyPI · 3.58.8 · 2026-10-08](https://pypi.org/project/comet-ml/3.58.8/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 3.58.7 call to `download_s3_model_asset` and repeat it on 3.58.8 with the same arguments. Then pass `download_options` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.58.8.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `download_options` explicitly. The so
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `download_s3_model_asset` use when you omit `download_options` in 3.58.8? Which observable result would you compare with 3.58.7?

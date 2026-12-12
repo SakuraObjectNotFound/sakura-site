@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-27", "source": "https://arxiv.org/abs/2609.33757v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 在第二小节留一个空拍
 
-YuE2 把符号化作曲规划与声音生成接在一起。可读乐谱给评审多了一份证据，用来定位旋律、和声或最终声音在哪一步发生了变化。
+自己写四小节短句，在第二小节安排一拍休止。先找出乐谱里休止的位置，再听相应的录音，标出下一次起音。
+
+若休止写在谱上，录音里仍能听见声音，先区分前一个音的余响和新起的音符。两种现象需要在不同的环节检查。
+
+### 论文原文
 
 [YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality · arXiv v1 · 2026-09-27](https://arxiv.org/abs/2609.33757v1)
 

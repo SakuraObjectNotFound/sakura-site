@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pymilvus 的 2.6.9 和 2.6.10 两份 Python 发行文件，AsyncGrpcHandler.ensure_channel_ready 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.9 with 2.6.10
 
-The definition of `pymilvus.client.async_grpc_handler.AsyncGrpcHandler.ensure_channel_ready` shows the following differences.
+Compare the signature of `pymilvus.client.async_grpc_handler.AsyncGrpcHandler.ensure_channel_ready` in 2.6.9 and 2.6.10. Start with the arguments your application passes by name.
 
 - New named parameters · `timeout`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymilvus-2.6.9-py3-none-any.whl` and `pymilvus-2.6.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymilvus-2.6.10-py3-none-any.whl" "pymilvus.client.a
 
 [PyPI · 2.6.9 · 2026-02-10](https://pypi.org/project/pymilvus/2.6.9/#files) · [PyPI · 2.6.10 · 2026-03-13](https://pypi.org/project/pymilvus/2.6.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.6.9 call to `ensure_channel_ready` and repeat it on 2.6.10 with the same arguments. Then pass `timeout` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.10.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `timeout` explicitly. The source sign
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `ensure_channel_ready` use when you omit `timeout` in 2.6.10? Which observable result would you compare with 2.6.9?

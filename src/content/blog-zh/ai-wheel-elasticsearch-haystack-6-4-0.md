@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 6.3.0 到 6.4.0 的变化
 
-在 `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values` 的定义位置，可以看到这些差异。
+从 6.3.0 升到 6.4.0 时，先看 `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `from_`, `filters`
 - 旧版单有的形参 · `after`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `elasticsearch_haystack-6.3.0-py3-none-any.whl` 与 `elasticsearch_haystack-6.4.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.4.0-py3-none-any.whl" "hays
 
 [PyPI · 6.3.0 · 2026-07-22](https://pypi.org/project/elasticsearch-haystack/6.3.0/#files) · [PyPI · 6.4.0 · 2026-09-01](https://pypi.org/project/elasticsearch-haystack/6.4.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两个近义问题查同一份三段文字，保留每个问题返回的条目编号与顺序。
+在调用代码里搜索 `after`，挑一个具体的值，沿着封装层追到 `get_metadata_field_unique_values`。在 6.3.0 和 6.4.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.4.0-py3-none-any.whl" "hays
 
 ## 思考
 
-两个问题命中同一份材料时，哪一项结果仍可能不同？
+在 6.4.0 里重放一次 `get_metadata_field_unique_values` 调用，参数 `after` 最终去了哪里？把外层封装也一起查一遍。

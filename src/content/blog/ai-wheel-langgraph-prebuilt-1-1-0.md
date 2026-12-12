@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langgraph-prebuilt 1.0.13 与 1.1.0 的 Python 源文件，本次记录定位到 ToolRuntime.emit_output_delta。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.13 with 1.1.0
 
 The inspected source contains a definition for `langgraph.prebuilt.tool_node.ToolRuntime.emit_output_delta` in 1.1.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `delta`
 
 Parameters with no declared default include `delta`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_prebuilt-1.0.13-py3-none-any.whl` and `langgraph_prebuilt-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "langgraph_prebuilt-1.1.0-py3-none-any.whl" "langgrap
 
 [PyPI · 1.0.13 · 2026-04-30](https://pypi.org/project/langgraph-prebuilt/1.0.13/#files) · [PyPI · 1.1.0 · 2026-05-12](https://pypi.org/project/langgraph-prebuilt/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `emit_output_delta`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -43,4 +44,4 @@ I would look up references to `emit_output_delta` and trace the import used by t
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 1.0.13 and 1.1.0, where should it check whether `emit_output_delta` is available?

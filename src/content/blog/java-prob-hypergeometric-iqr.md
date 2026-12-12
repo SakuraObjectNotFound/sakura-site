@@ -10,14 +10,12 @@ draft: false
 summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
 ---
 
-Archive date 2026-01-09. First published on 2026-12-12.
+Interquartile range ≈ **1**.
 
-Marked items in a sample of six drawn without replacement from thirty items, eight of them marked.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.HypergeometricDistribution;

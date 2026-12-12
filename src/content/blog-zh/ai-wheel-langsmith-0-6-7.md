@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.6.6 到 0.6.7 的变化
 
-在 `langsmith.client.Client.create_feedback` 的定义位置，可以看到这些差异。
+从 0.6.6 升到 0.6.7 时，先看 `langsmith.client.Client.create_feedback` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `session_id`, `start_time`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langsmith-0.6.6-py3-none-any.whl` 与 `langsmith-0.6.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "langsmith-0.6.7-py3-none-any.whl" "langsmith.client.
 
 [PyPI · 0.6.6 · 2026-01-27](https://pypi.org/project/langsmith/0.6.6/#files) · [PyPI · 0.6.7 · 2026-01-31](https://pypi.org/project/langsmith/0.6.7/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备空结果与两页结果各一份，在本地样例里记录返回条数、次序以及终止条件。
+保留一条在 0.6.6 下通过的 `create_feedback` 调用，原样放到 0.6.7 里跑一遍。再按新签名给 `session_id` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "langsmith-0.6.7-py3-none-any.whl" "langsmith.client.
 
 ## 思考
 
-第二页没有记录时，调用方用哪个信号决定结束？
+用 0.6.7 调用 `create_feedback` 时，省略 `session_id` 会取什么值？你准备拿哪一项结果和 0.6.6 对照？

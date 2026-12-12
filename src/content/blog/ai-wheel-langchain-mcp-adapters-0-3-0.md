@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain-mcp-adapters 的 0.2.2 和 0.3.0 两份 Python 发行文件，tools.load_mcp_tools 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.2 with 0.3.0
 
-The definition of `langchain_mcp_adapters.tools.load_mcp_tools` shows the following differences.
+Compare the signature of `langchain_mcp_adapters.tools.load_mcp_tools` in 0.2.2 and 0.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `handle_tool_errors`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_mcp_adapters-0.2.2-py3-none-any.whl` and `langchain_mcp_adapters-0.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain_mcp_adapters-0.3.0-py3-none-any.whl" "lang
 
 [PyPI · 0.2.2 · 2026-03-16](https://pypi.org/project/langchain-mcp-adapters/0.2.2/#files) · [PyPI · 0.3.0 · 2026-06-10](https://pypi.org/project/langchain-mcp-adapters/0.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 0.2.2 call to `load_mcp_tools` and repeat it on 0.3.0 with the same arguments. Then pass `handle_tool_errors` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.3.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `handle_tool_errors` explicitly. The 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `load_mcp_tools` use when you omit `handle_tool_errors` in 0.3.0? Which observable result would you compare with 0.2.2?

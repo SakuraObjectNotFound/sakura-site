@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.6.26 到 0.7.0 的变化
+
+先在部署镜像里运行 `python --version`，把结果和下表两行 `Requires-Python` 逐一比对。开发机上的解释器如果更新，安装时就可能漏掉这处差异。
 
 | 发行版本 | Requires-Python 的声明 |
 |---|---|
 | 0.6.26 | `<4.0,>=3.9` |
 | 0.7.0 | `<4.0,>=3.10` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `llama_index_llms_openai-0.6.26-py3-none-any.whl` 与 `llama_index_llms_openai-0.7.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "llama_index_llms_openai-0.7.0-py3-none-any.whl"
 
 ## 思考
 
-要把 Requires-Python 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你还在维护的环境里，最旧的 Python 是哪个版本？它能安装表中的哪一版？

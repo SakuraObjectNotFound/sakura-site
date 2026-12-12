@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察按位异或。固定 test_bitwise_xor_ui64_bcast_3v1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-03-20. First published on 2026-12-12.
-
 The operand width and broadcasting shape both matter when comparing bit patterns. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 30 in `x`, change `732152370` to `732152371`. One value changes in `bitwisexor`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `uint64` | `[3, 4, 5]` | `1791095845, 2135392491, 946286476, 1857819720` |
@@ -22,7 +22,7 @@ The operand width and broadcasting shape both matter when comparing bit patterns
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_bitwise_xor_ui64_bcast_3v1d", 30)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 30]: 732152370 -> 732152371
@@ -50,7 +50,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `bitwisexor` at `[1, 2, 0]`. It moves from `1096955415` to `1096955414`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `bitwisexor` at `[1, 2, 0]`. It moves from `1096955415` to `1096955414`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

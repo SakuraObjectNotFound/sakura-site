@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 datasets 的 4.5.0 和 4.6.0 两份 Python 发行文件，Dataset.from_parquet 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.5.0 with 4.6.0
 
-The definition of `datasets.arrow_dataset.Dataset.from_parquet` shows the following differences.
+Compare the signature of `datasets.arrow_dataset.Dataset.from_parquet` in 4.5.0 and 4.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `filters`, `fragment_scan_options`, `on_bad_files`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `datasets-4.5.0-py3-none-any.whl` and `datasets-4.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `filters` explicitly. The source sign
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Dataset.from_parquet before release?
+What value does `from_parquet` use when you omit `filters` in 4.6.0? Which observable result would you compare with 4.5.0?

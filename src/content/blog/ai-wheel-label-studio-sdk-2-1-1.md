@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.1.0 和 2.1.1 两份 Python 发行文件，S3Client.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.0 with 2.1.1
 
-The definition of `label_studio_sdk.export_storage.s3.client.S3Client.create` shows the following differences.
+Compare the signature of `label_studio_sdk.export_storage.s3.client.S3Client.create` in 2.1.0 and 2.1.1. Start with the arguments your application passes by name.
 
 - New named parameters · `regex_filter`, `synchronizable`, `use_blob_urls`
 - New names without a default · `project`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.1.0-py3-none-any.whl` and `label_studio_sdk-2.1.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.1.1-py3-none-any.whl" "label_stud
 
 [PyPI · 2.1.0 · 2026-07-15](https://pypi.org/project/label-studio-sdk/2.1.0/#files) · [PyPI · 2.1.1 · 2026-08-10](https://pypi.org/project/label-studio-sdk/2.1.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `create` in your tests that worked with 2.1.0. Bind its arguments against the 2.1.1 signature. Record where `project` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `regex_filter` explicitly. The source
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `project`? What should happen if it reaches `create` without that value?

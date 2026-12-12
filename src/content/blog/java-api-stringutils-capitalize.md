@@ -10,12 +10,10 @@ draft: false
 summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.capitalize 把首字符改为大写。比较 4 组实际调用，分清返回值怎样随输入改变。"
 ---
 
-Archive date 2026-09-25. First published on 2026-12-12.
-
-Start with two calls. `StringUtils.capitalize("x")` yields `X` and `StringUtils.capitalize("cAt")` yields `CAt`. Keep the pair together when checking a library upgrade.
+`StringUtils.capitalize("x")` yields `X` and `StringUtils.capitalize("cAt")` yields `CAt`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.capitalize
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;

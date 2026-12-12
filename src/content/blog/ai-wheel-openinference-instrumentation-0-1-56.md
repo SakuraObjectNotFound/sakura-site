@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 openinference-instrumentation 的 0.1.55 和 0.1.56 两份 Python 发行文件，TraceConfig.mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.55 with 0.1.56
 
-The definition of `openinference.instrumentation.config.TraceConfig.mask` shows the following differences.
+Compare the signature of `openinference.instrumentation.config.TraceConfig.mask` in 0.1.55 and 0.1.56. Start with the arguments your application passes by name.
 
 - New named parameters · `externalize`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openinference_instrumentation-0.1.55-py3-none-any.whl` and `openinference_instrumentation-0.1.56-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openinference_instrumentation-0.1.56-py3-none-any.wh
 
 [PyPI · 0.1.55 · 2026-07-30](https://pypi.org/project/openinference-instrumentation/0.1.55/#files) · [PyPI · 0.1.56 · 2026-07-31](https://pypi.org/project/openinference-instrumentation/0.1.56/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 0.1.55 call to `mask` and repeat it on 0.1.56 with the same arguments. Then pass `externalize` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.1.56.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `externalize` explicitly. The source 
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `mask` use when you omit `externalize` in 0.1.56? Which observable result would you compare with 0.1.55?

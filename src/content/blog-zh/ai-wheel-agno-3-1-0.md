@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-01", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.0.11 到 3.1.0 的变化
 
-在 `agno.fs.db.DbFileSystem.list` 的定义位置，可以看到这些差异。
+从 3.0.11 升到 3.1.0 时，先看 `agno.fs.db.DbFileSystem.list` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `user_id`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `agno-3.0.11-py3-none-any.whl` 与 `agno-3.1.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "agno-3.1.0-py3-none-any.whl" "agno.fs.db.DbFileSyste
 
 [PyPI · 3.0.11 · 2026-09-23](https://pypi.org/project/agno/3.0.11/#files) · [PyPI · 3.1.0 · 2026-10-01](https://pypi.org/project/agno/3.1.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一份含空字段的最小文件，留存输入字节、解析后的字段和值，再做一次写回与重读。
+保留一条在 3.0.11 下通过的 `list` 调用，原样放到 3.1.0 里跑一遍。再按新签名给 `user_id` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "agno-3.1.0-py3-none-any.whl" "agno.fs.db.DbFileSyste
 
 ## 思考
 
-空字符串、缺失字段和显式空值会在哪一步失去区别？
+用 3.1.0 调用 `list` 时，省略 `user_id` 会取什么值？你准备拿哪一项结果和 3.0.11 对照？

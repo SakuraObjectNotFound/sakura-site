@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 xgboost 的 3.1.3 和 3.2.0 两份 Python 发行文件，Booster.boost 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.1.3 with 3.2.0
 
-The definition of `xgboost.core.Booster.boost` shows the following differences.
+Compare the signature of `xgboost.core.Booster.boost` in 3.1.3 and 3.2.0. Start with the arguments your application passes by name.
 
 - New named parameters · `fobj`
 - Names formerly required in the definition · `grad`, `hess`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `xgboost-3.1.3-py3-none-macosx_12_0_arm64.whl` and `xgboost-3.2.0-py3-none-macosx_12_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `fobj` explicitly. The source signatu
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Booster.boost before release?
+What value does `boost` use when you omit `fobj` in 3.2.0? Which observable result would you compare with 3.1.3?

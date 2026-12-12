@@ -9,18 +9,18 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-21，本文首次发布于 2026-12-12。
-
 当前最小值升高后，获选下标可能移动；并列时要核对选取规则。这组输入来自 ONNX 1.18.0 的节点测试。先核对原模型输出与标准张量，再只改第一个输入中的一个值。
 
-## 先读输入和算子属性
+把输入 `data` 展平后，将索引 2 处的值从 `3` 改为 `4`。输出 `result` 的数值都在允许的误差范围内。
+
+## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
 |---|---|---|---|
 | `data` | `float32` | `[2, 2]` | `2, 1, 3, 10` |
 
 模型显式指定的属性为 `{"axis": -1, "keepdims": 1}`。
 
-## 用同一份样本重现实验
+## 运行实验
 在 Python 3.13 环境中安装下面的版本，把[实验脚本](/labs/onnx_lab.py)保存为 `onnx_lab.py`，然后在同一目录运行 Python 代码。测试模型和参照张量随 ONNX 软件包安装。
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -32,7 +32,7 @@ from onnx_lab import probe
 probe("test_argmin_negative_axis_keepdims_example", 2)
 ```
 
-## 观察哪些输出跟着变化
+## 输出结果
 
 ```text
 data[flat 2]: 3 -> 4

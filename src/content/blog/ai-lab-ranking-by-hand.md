@@ -1,27 +1,40 @@
 ---
-title: "Score the first relevant search hit by hand"
-description: "Three searches all return evidence. Use reciprocal rank to measure how far a reader must scan before finding the first relevant result."
+title: "How far down the results do readers have to look?"
+description: "Two of three queries find a useful passage in the first five results. Move one hit down two places and calculate the effect on mean reciprocal rank."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
-summaryZh: "三次搜索都找到了资料，但第一条有用结果出现的位置各不相同。用倒数排名检查这三次搜索。"
+summaryZh: "只看前五条，三次查询里有两次找到答案。把其中一次的首条命中从第二位挪到第四位，看看分数变了多少。"
 ---
 
-## Exercise and reference answer
+A colleague asks which receipts to keep for a work trip by train. The first result links to the expense form. The second lists the documents they need. For this question, the first useful result is in second place.
 
-Exercise inputs: the first relevant result ranks first for A, second for B and outside the first five for C. Write down the reciprocal of each observed rank and score C as zero. Your values should be 1, 0.5 and 0, averaging 0.5. Move B's hit to fourth place and the mean becomes (1+0.25+0)/3, about 0.417. This measure tracks the first useful result.
+## Score three queries
 
-[TREC-8 Question Answering Track · 1999](https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf)
+Inspect the first five results for each query. If the first relevant result appears at rank `r`, award `1/r`. Give the query zero if none of the five results helps. The mean of those scores is the mean reciprocal rank at five, or MRR@5.
 
-[AI Practice Lab](/ai/lab/)
+| Query | First useful result | Score |
+|---|---|---:|
+| A | First | 1 |
+| B | Second | 0.5 |
+| C | Outside the top five or missing | 0 |
+
+The mean is `(1 + 0.5 + 0) / 3 = 0.5`. Query C still counts in the denominator. Leaving it out gives 0.75 and drops the hardest search from the evaluation.
+
+## Move B to fourth place
+
+Try the calculation before reading on. B now earns `1/4`, giving a mean of `1.25 / 3 ≈ 0.417`. In both runs, two queries out of three found a useful result. The lower score captures the two extra entries someone had to scan.
+
+[TREC-8 Question Answering Track · 1999](https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf) · [Back to the AI Practice Lab](/ai/lab/)
 
 ## Reflections
 
-Moving one result down by two places changes the score even though the page looks similar. I would use this measure for tasks where one good passage is enough.
+Deciding what counts as useful took more thought than the arithmetic. An expense form might be exactly what a first-time traveller needs. Someone looking for the receipt rules has to keep scrolling. I’d store the reason for each judgement alongside its query so the next person can repeat the test.
 
 ## A question to consider
 
-Which additional number would you record for a question requiring two distinct rules?
+If a claim needs evidence from both company policy and local regulations, how would you track whether the second source appeared in the top five?

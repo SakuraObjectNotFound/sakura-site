@@ -8,17 +8,18 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pymilvus 的 2.6.12 和 2.6.13 两份 Python 发行文件，decorators.deprecated 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.12 with 2.6.13
 
-The definition of `pymilvus.decorators.deprecated` shows the following differences.
+Compare the signature of `pymilvus.decorators.deprecated` in 2.6.12 and 2.6.13. Start with the arguments your application passes by name.
 
 - New named parameters · `api_name`, `replacement`, `reason`
 - Names found only in the earlier definition · `func`
 - Names formerly required in the definition · `func`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymilvus-2.6.12-py3-none-any.whl` and `pymilvus-2.6.13-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would record whether the caller supplies `api_name` explicitly. The source sig
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to decorators.deprecated before release?
+Where does `func` go when you replay a call to `deprecated` against 2.6.13? Check the wrapper as well as the function signature.

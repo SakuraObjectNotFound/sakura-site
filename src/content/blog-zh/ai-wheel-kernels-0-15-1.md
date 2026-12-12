@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-05-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.14.1 到 0.15.1 的变化
 
-在 `kernels.utils.load_kernel` 的定义位置，可以看到这些差异。
+从 0.14.1 升到 0.15.1 时，先看 `kernels.utils.load_kernel` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `revision`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `kernels-0.14.1-py3-none-any.whl` 与 `kernels-0.15.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "kernels-0.15.1-py3-none-any.whl" "kernels.utils.load
 
 [PyPI · 0.14.1 · 2026-05-14](https://pypi.org/project/kernels/0.14.1/#files) · [PyPI · 0.15.1 · 2026-05-29](https://pypi.org/project/kernels/0.15.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一份含空字段的最小文件，留存输入字节、解析后的字段和值，再做一次写回与重读。
+保留一条在 0.14.1 下通过的 `load_kernel` 调用，原样放到 0.15.1 里跑一遍。再按新签名给 `revision` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "kernels-0.15.1-py3-none-any.whl" "kernels.utils.load
 
 ## 思考
 
-空字符串、缺失字段和显式空值会在哪一步失去区别？
+用 0.15.1 调用 `load_kernel` 时，省略 `revision` 会取什么值？你准备拿哪一项结果和 0.14.1 对照？

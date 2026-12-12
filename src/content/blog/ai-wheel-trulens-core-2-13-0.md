@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 trulens-core 的 2.12.0 和 2.13.0 两份 Python 发行文件，DB.get_records_and_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.12.0 with 2.13.0
 
-The definition of `trulens.core.database.base.DB.get_records_and_feedback` shows the following differences.
+Compare the signature of `trulens.core.database.base.DB.get_records_and_feedback` in 2.12.0 and 2.13.0. Start with the arguments your application passes by name.
 
 - New named parameters · `matched_record_ids`, `include_conversation_context`, `start_time`, `end_time`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trulens_core-2.12.0-py3-none-any.whl` and `trulens_core-2.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `matched_record_ids` explicitly. The 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to DB.get_records_and_feedback before release?
+What value does `get_records_and_feedback` use when you omit `matched_record_ids` in 2.13.0? Which observable result would you compare with 2.12.0?

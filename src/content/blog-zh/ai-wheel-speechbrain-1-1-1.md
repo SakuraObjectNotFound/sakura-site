@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.1.0 到 1.1.1 的变化
 
-在 `speechbrain.dataio.dataio.load_data_csv` 的定义位置，可以看到这些差异。
+从 1.1.0 升到 1.1.1 时，先看 `speechbrain.dataio.dataio.load_data_csv` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `col_types`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `speechbrain-1.1.0-py3-none-any.whl` 与 `speechbrain-1.1.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "speechbrain-1.1.1-py3-none-any.whl" "speechbrain.dat
 
 [PyPI · 1.1.0 · 2026-03-31](https://pypi.org/project/speechbrain/1.1.0/#files) · [PyPI · 1.1.1 · 2026-08-27](https://pypi.org/project/speechbrain/1.1.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-取一段有开头静音的自录短句，保存采样率、静音长度和输出时间标记。
+保留一条在 1.1.0 下通过的 `load_data_csv` 调用，原样放到 1.1.1 里跑一遍。再按新签名给 `col_types` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-08/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "speechbrain-1.1.1-py3-none-any.whl" "speechbrain.dat
 
 ## 思考
 
-要分清边界变化和文本变化，需要同时留存哪两份输出？
+用 1.1.1 调用 `load_data_csv` 时，省略 `col_types` 会取什么值？你准备拿哪一项结果和 1.1.0 对照？

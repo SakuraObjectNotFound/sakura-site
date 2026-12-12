@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.28.0 到 2.29.0 的变化
 
-在 `haystack.components.generators.chat.llm.LLM.run` 的定义位置，可以看到这些差异。
+从 2.28.0 升到 2.29.0 时，先看 `haystack.components.generators.chat.llm.LLM.run` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `messages`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `haystack_ai-2.28.0-py3-none-any.whl` 与 `haystack_ai-2.29.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "haystack_ai-2.29.0-py3-none-any.whl" "haystack.compo
 
 [PyPI · 2.28.0 · 2026-04-20](https://pypi.org/project/haystack-ai/2.28.0/#files) · [PyPI · 2.29.0 · 2026-05-12](https://pypi.org/project/haystack-ai/2.29.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+在调用代码里搜索 `messages`，挑一个具体的值，沿着封装层追到 `run`。在 2.28.0 和 2.29.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "haystack_ai-2.29.0-py3-none-any.whl" "haystack.compo
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+在 2.29.0 里重放一次 `run` 调用，参数 `messages` 最终去了哪里？把外层封装也一起查一遍。

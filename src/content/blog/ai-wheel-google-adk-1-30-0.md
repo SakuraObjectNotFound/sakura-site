@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.29.0 和 1.30.0 两份 Python 发行文件，AgentRegistry.get_mcp_toolset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.29.0 with 1.30.0
 
-The definition of `google.adk.integrations.agent_registry.agent_registry.AgentRegistry.get_mcp_toolset` shows the following differences.
+Compare the signature of `google.adk.integrations.agent_registry.agent_registry.AgentRegistry.get_mcp_toolset` in 1.29.0 and 1.30.0. Start with the arguments your application passes by name.
 
 - New named parameters · `continue_uri`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.29.0-py3-none-any.whl` and `google_adk-1.30.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_adk-1.30.0-py3-none-any.whl" "google.adk.inte
 
 [PyPI · 1.29.0 · 2026-04-09](https://pypi.org/project/google-adk/1.29.0/#files) · [PyPI · 1.30.0 · 2026-04-13](https://pypi.org/project/google-adk/1.30.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.29.0 call to `get_mcp_toolset` and repeat it on 1.30.0 with the same arguments. Then pass `continue_uri` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.30.0.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `continue_uri` explicitly. The source
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `get_mcp_toolset` use when you omit `continue_uri` in 1.30.0? Which observable result would you compare with 1.29.0?

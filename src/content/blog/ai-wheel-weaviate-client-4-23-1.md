@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 weaviate-client 的 4.23.0 和 4.23.1 两份 Python 发行文件，GenerativeConfig.cohere 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.23.0 with 4.23.1
 
-The definition of `weaviate.collections.classes.generative.GenerativeConfig.cohere` shows the following differences.
+Compare the signature of `weaviate.collections.classes.generative.GenerativeConfig.cohere` in 4.23.0 and 4.23.1. Start with the arguments your application passes by name.
 
 - New named parameters · `frequency_penalty`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weaviate_client-4.23.0-py3-none-any.whl` and `weaviate_client-4.23.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weaviate_client-4.23.1-py3-none-any.whl" "weaviate.c
 
 [PyPI · 4.23.0 · 2026-08-13](https://pypi.org/project/weaviate-client/4.23.0/#files) · [PyPI · 4.23.1 · 2026-09-07](https://pypi.org/project/weaviate-client/4.23.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 4.23.0 call to `cohere` and repeat it on 4.23.1 with the same arguments. Then pass `frequency_penalty` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.23.1.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `frequency_penalty` explicitly. The s
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `cohere` use when you omit `frequency_penalty` in 4.23.1? Which observable result would you compare with 4.23.0?

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 atomic-agents 2.8.1 与 2.9.0 的 Python 源文件，本次记录定位到 BaseChatHistory.load。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.8.1 with 2.9.0
 
 The inspected source contains a definition for `atomic_agents.context.base_chat_history.BaseChatHistory.load` in 2.9.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `serialized_data`
 
 Parameters with no declared default include `serialized_data`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `atomic_agents-2.8.1-py3-none-any.whl` and `atomic_agents-2.9.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "atomic_agents-2.9.0-py3-none-any.whl" "atomic_agents
 
 [PyPI · 2.8.1 · 2026-06-09](https://pypi.org/project/atomic-agents/2.8.1/#files) · [PyPI · 2.9.0 · 2026-07-09](https://pypi.org/project/atomic-agents/2.9.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `load`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -43,4 +44,4 @@ I would look up references to `load` and trace the import used by the applicatio
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 2.8.1 and 2.9.0, where should it check whether `load` is available?

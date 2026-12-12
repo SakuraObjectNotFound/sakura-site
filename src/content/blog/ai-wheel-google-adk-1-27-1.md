@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.26.0 和 1.27.1 两份 Python 发行文件，tracing.trace_tool_call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.26.0 with 1.27.1
 
-The definition of `google.adk.telemetry.tracing.trace_tool_call` shows the following differences.
+Compare the signature of `google.adk.telemetry.tracing.trace_tool_call` in 1.26.0 and 1.27.1. Start with the arguments your application passes by name.
 
 - New named parameters · `error`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.26.0-py3-none-any.whl` and `google_adk-1.27.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_adk-1.27.1-py3-none-any.whl" "google.adk.tele
 
 [PyPI · 1.26.0 · 2026-02-26](https://pypi.org/project/google-adk/1.26.0/#files) · [PyPI · 1.27.1 · 2026-03-13](https://pypi.org/project/google-adk/1.27.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.26.0 call to `trace_tool_call` and repeat it on 1.27.1 with the same arguments. Then pass `error` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.27.1.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `error` explicitly. The source signat
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `trace_tool_call` use when you omit `error` in 1.27.1? Which observable result would you compare with 1.26.0?

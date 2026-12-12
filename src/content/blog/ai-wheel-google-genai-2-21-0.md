@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 google-genai 的 2.20.0 和 2.21.0 两份 Python 发行文件，Files.download 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.20.0 with 2.21.0
 
-The definition of `google.genai.files.Files.download` shows the following differences.
+Compare the signature of `google.genai.files.Files.download` in 2.20.0 and 2.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `destination`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_genai-2.20.0-py3-none-any.whl` and `google_genai-2.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_genai-2.21.0-py3-none-any.whl" "google.genai.
 
 [PyPI · 2.20.0 · 2026-08-25](https://pypi.org/project/google-genai/2.20.0/#files) · [PyPI · 2.21.0 · 2026-08-31](https://pypi.org/project/google-genai/2.21.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.20.0 call to `download` and repeat it on 2.21.0 with the same arguments. Then pass `destination` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.21.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `destination` explicitly. The source 
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `download` use when you omit `destination` in 2.21.0? Which observable result would you compare with 2.20.0?

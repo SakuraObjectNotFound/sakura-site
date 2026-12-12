@@ -1,23 +1,26 @@
 ---
-title: "LogNormal distribution — Sizing the share above a cutoff"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+title: "How often will a compressed file exceed 8 MiB? A Java example"
+description: "An upload endpoint accepts compressed files up to 8 MiB. Use a lognormal model and Java to estimate how often a file will exceed the limit."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "上传接口允许单个压缩包最大为 8 MiB。假设文件大小服从对数正态分布，用 Java 估算有多少次上传会超过限制。"
 ---
 
-Archive date 2026-12-02. First published on 2026-12-12.
+Let `X` be the compressed file size in MiB. Assume its natural logarithm, `ln(X)`, has a normal distribution with mean 2 and standard deviation 0.5. Under that model, about 44 uploads in every 100 exceed the limit.
 
-Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale.
+## Start with the files that fit
 
-## From the modelling assumptions to Java
-A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget.
+`cumulativeProbability(8)` gives `P(X ≤ 8)`, about 56.31%. A file of exactly 8 MiB fits. Subtract that probability from 1 to get `P(X > 8)`, about **43.69%**.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Both constructor arguments describe the logarithm of file size. The median gives us a quick check on the units. It is `exp(2)`, about 7.39 MiB. The limit sits just above the median, so we expect a little under half the files to exceed it.
+
+## Check the estimate in Java
+
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.LogNormalDistribution;
@@ -44,7 +47,9 @@ I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result 
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+I would compare the estimate with the rejection rate in the request logs. A list of successfully stored files leaves out every upload that crossed the limit. To estimate the rate, I need the rejected requests in the denominator too.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+The interface rounds file sizes to one decimal place. Two uploads both show 8.0 MiB, yet only one succeeds. Which measurement would you add to the log to explain why the second upload failed?

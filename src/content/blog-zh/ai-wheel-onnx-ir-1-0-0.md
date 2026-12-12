@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.2.1 到 1.0.0 的变化
 
-在 `onnx_ir.serde.serialize_graph_into` 的定义位置，可以看到这些差异。
+从 0.2.1 升到 1.0.0 时，先看 `onnx_ir.serde.serialize_graph_into` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `model_ir_version`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `onnx_ir-0.2.1-py3-none-any.whl` 与 `onnx_ir-1.0.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "onnx_ir-1.0.0-py3-none-any.whl" "onnx_ir.serde.seria
 
 [PyPI · 0.2.1 · 2026-04-20](https://pypi.org/project/onnx-ir/0.2.1/#files) · [PyPI · 1.0.0 · 2026-08-11](https://pypi.org/project/onnx-ir/1.0.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+保留一条在 0.2.1 下通过的 `serialize_graph_into` 调用，原样放到 1.0.0 里跑一遍。再按新签名给 `model_ir_version` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-08/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "onnx_ir-1.0.0-py3-none-any.whl" "onnx_ir.serde.seria
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+用 1.0.0 调用 `serialize_graph_into` 时，省略 `model_ir_version` 会取什么值？你准备拿哪一项结果和 0.2.1 对照？

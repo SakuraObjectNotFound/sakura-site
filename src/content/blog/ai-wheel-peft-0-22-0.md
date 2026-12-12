@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 peft 的 0.21.3 和 0.22.0 两份 Python 发行文件，lorafa.create_lorafa_optimizer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.21.3 with 0.22.0
 
-The definition of `peft.optimizers.lorafa.create_lorafa_optimizer` shows the following differences.
+Compare the signature of `peft.optimizers.lorafa.create_lorafa_optimizer` in 0.21.3 and 0.22.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `r`, `lora_alpha`, `lr`, `weight_decay`, `use_rslora`
 - Names formerly required in the definition · `r`, `lora_alpha`, `lr`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `peft-0.21.3-py3-none-any.whl` and `peft-0.22.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "peft-0.22.0-py3-none-any.whl" "peft.optimizers.loraf
 
 [PyPI · 0.21.3 · 2026-11-13](https://pypi.org/project/peft/0.21.3/#files) · [PyPI · 0.22.0 · 2026-11-19](https://pypi.org/project/peft/0.22.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Search your call sites for `r`. Trace one value through the wrapper down to `create_lorafa_optimizer`. Test the call with the same input on 0.21.3 and 0.22.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `r` explicitly. The source signature 
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does `r` go when you replay a call to `create_lorafa_optimizer` against 0.22.0? Check the wrapper as well as the function signature.

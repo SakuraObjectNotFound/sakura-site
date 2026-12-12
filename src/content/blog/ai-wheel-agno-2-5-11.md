@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 2.5.10 和 2.5.11 两份 Python 发行文件，GoogleDriveTools.list_files 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.10 with 2.5.11
 
-The definition of `agno.tools.google.drive.GoogleDriveTools.list_files` shows the following differences.
+Compare the signature of `agno.tools.google.drive.GoogleDriveTools.list_files` in 2.5.10 and 2.5.11. Start with the arguments your application passes by name.
 
 - New named parameters · `page_token`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-2.5.10-py3-none-any.whl` and `agno-2.5.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "agno-2.5.11-py3-none-any.whl" "agno.tools.google.dri
 
 [PyPI · 2.5.10 · 2026-03-17](https://pypi.org/project/agno/2.5.10/#files) · [PyPI · 2.5.11 · 2026-03-26](https://pypi.org/project/agno/2.5.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.5.10 call to `list_files` and repeat it on 2.5.11 with the same arguments. Then pass `page_token` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.5.11.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `page_token` explicitly. The source s
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `list_files` use when you omit `page_token` in 2.5.11? Which observable result would you compare with 2.5.10?

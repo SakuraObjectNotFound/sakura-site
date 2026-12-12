@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 anthropic 的 2.1.0 和 2.2.0 两份 Python 发行文件，Messages.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.0 with 2.2.0
 
-The definition of `anthropic.resources.beta.messages.messages.Messages.parse` shows the following differences.
+Compare the signature of `anthropic.resources.beta.messages.messages.Messages.parse` in 2.1.0 and 2.2.0. Start with the arguments your application passes by name.
 
 - New named parameters · `thread`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `anthropic-2.1.0-py3-none-any.whl` and `anthropic-2.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "anthropic-2.2.0-py3-none-any.whl" "anthropic.resourc
 
 [PyPI · 2.1.0 · 2026-10-21](https://pypi.org/project/anthropic/2.1.0/#files) · [PyPI · 2.2.0 · 2026-10-23](https://pypi.org/project/anthropic/2.2.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2.1.0 call to `parse` and repeat it on 2.2.0 with the same arguments. Then pass `thread` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.2.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `thread` explicitly. The source signa
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `parse` use when you omit `thread` in 2.2.0? Which observable result would you compare with 2.1.0?

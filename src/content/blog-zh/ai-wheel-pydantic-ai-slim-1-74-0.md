@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.73.0 到 1.74.0 的变化
 
 在扫描到的源码中，`pydantic_ai.mcp.MCPServer.get_instructions` 的定义出现于 1.74.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`ctx`
 
-其中没有默认值的形参为 `ctx`.
+其中没有默认值的形参为 `ctx`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `pydantic_ai_slim-1.73.0-py3-none-any.whl` 与 `pydantic_ai_slim-1.74.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "pydantic_ai_slim-1.74.0-py3-none-any.whl" "pydantic_
 
 [PyPI · 1.73.0 · 2026-03-27](https://pypi.org/project/pydantic-ai-slim/1.73.0/#files) · [PyPI · 1.74.0 · 2026-03-31](https://pypi.org/project/pydantic-ai-slim/1.74.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `get_instructions`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "pydantic_ai_slim-1.74.0-py3-none-any.whl" "pydantic_
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+假如项目要同时支持 1.73.0 和 1.74.0，你会在哪一步检查 `get_instructions` 是否可用？

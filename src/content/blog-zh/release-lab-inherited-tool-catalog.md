@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-06-06，本站首次发布于 2026-12-12。
-
 LangChain4j 1.16.0 支持继承父类和接口上声明的 @Tool 方法。重构后单元测试仍能直接调用实现类，模型看到的工具清单则需要另查。 [langchain4j/langchain4j 1.16.0 · 2026-06-05](https://github.com/langchain4j/langchain4j/releases/tag/1.16.0)
 
 ## 在项目里验证

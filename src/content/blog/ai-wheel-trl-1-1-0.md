@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 1.0.0 和 1.1.0 两份 Python 发行文件，chat_template_utils.parse_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.0 with 1.1.0
 
-The definition of `trl.chat_template_utils.parse_response` shows the following differences.
+Compare the signature of `trl.chat_template_utils.parse_response` in 1.0.0 and 1.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `tokenizer_or_processor`
 - Names found only in the earlier definition · `tokenizer`
 - New names without a default · `tokenizer_or_processor`
 - Names formerly required in the definition · `tokenizer`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-1.0.0-py3-none-any.whl` and `trl-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "trl-1.1.0-py3-none-any.whl" "trl.chat_template_utils
 
 [PyPI · 1.0.0 · 2026-03-30](https://pypi.org/project/trl/1.0.0/#files) · [PyPI · 1.1.0 · 2026-04-12](https://pypi.org/project/trl/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Find a call to `parse_response` in your tests that worked with 1.0.0. Bind its arguments against the 1.1.0 signature. Record where `tokenizer_or_processor` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `tokenizer_or_processor` explicitly. 
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does your caller get `tokenizer_or_processor`? What should happen if it reaches `parse_response` without that value?

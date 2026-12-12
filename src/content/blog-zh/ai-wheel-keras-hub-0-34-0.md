@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.33.0 到 0.34.0 的变化
 
-在 `keras_hub.src.tokenizers.byte_pair_tokenizer.split_strings_for_bpe` 的定义位置，可以看到这些差异。
+从 0.33.0 升到 0.34.0 时，先看 `keras_hub.src.tokenizers.byte_pair_tokenizer.split_strings_for_bpe` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `split_pattern_1`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `keras_hub-0.33.0-py3-none-any.whl` 与 `keras_hub-0.34.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "keras_hub-0.34.0-py3-none-any.whl" "keras_hub.src.to
 
 [PyPI · 0.33.0 · 2026-11-03](https://pypi.org/project/keras-hub/0.33.0/#files) · [PyPI · 0.34.0 · 2026-12-04](https://pypi.org/project/keras-hub/0.34.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+保留一条在 0.33.0 下通过的 `split_strings_for_bpe` 调用，原样放到 0.34.0 里跑一遍。再按新签名给 `split_pattern_1` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "keras_hub-0.34.0-py3-none-any.whl" "keras_hub.src.to
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+用 0.34.0 调用 `split_strings_for_bpe` 时，省略 `split_pattern_1` 会取什么值？你准备拿哪一项结果和 0.33.0 对照？

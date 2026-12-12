@@ -7,6 +7,7 @@ ai: {"kind": "news", "eventDate": "2026-03-17", "source": "https://github.com/an
 tags: ["AI News", "Model Catalog", "openai"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
 ## 对照这个版本的字段
@@ -22,9 +23,16 @@ draft: false
 
 [Models.dev · 2026-03-17](https://github.com/anomalyco/models.dev/blob/74099b7c9ca592e6606ecb7ad85413d0a6713528/providers/openai/models/gpt-5.4-mini.toml) · [Git](https://github.com/anomalyco/models.dev/commit/74099b7c9ca592e6606ecb7ad85413d0a6713528)
 
-## 拿一笔文本请求复算
+## 这次请求花多少钱
 
-假定输入 8,192 个普通文本 token，生成 1,000 个文本 token。两项分别按百万 token 折算，合计 0.010644 美元。账单还可能包含工具、缓存或分档费用，本例只算基础文本两项。
+这次请求输入 8,192 个未命中缓存的文本 token，输出 1,000 个。按表中的历史单价，两项合计 **0.010644 美元**。
+
+| 计费项 | 计算过程（美元） |
+|---|---|
+| 输入 | `8,192 × 0.75 ÷ 1,000,000 = 0.006144` |
+| 输出 | `1,000 × 4.5 ÷ 1,000,000 = 0.0045` |
+
+复核账单时，工具调用、缓存和阶梯计价要单独计算。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 numpyro 0.20.1 与 0.21.0 的 Python 源文件，本次记录定位到 calibration.vsbc_diagnostic。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.20.1 with 0.21.0
 
 The inspected source contains a definition for `numpyro.infer.calibration.vsbc_diagnostic` in 0.21.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `rng_key`, `model`, `guide`, `optim`, `loss`, `observed_sites`
 
 Parameters with no declared default include `rng_key`, `model`, `guide`, `optim`, `loss`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `numpyro-0.20.1-py3-none-any.whl` and `numpyro-0.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `vsbc_diagnostic` and trace the import used by the
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to calibration.vsbc_diagnostic before release?
+If a project supports both 0.20.1 and 0.21.0, where should it check whether `vsbc_diagnostic` is available?

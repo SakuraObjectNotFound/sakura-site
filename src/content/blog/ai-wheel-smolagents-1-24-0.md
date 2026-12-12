@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 smolagents 的 1.23.0 和 1.24.0 两份 Python 发行文件，local_python_executor.evaluate_python_code 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.23.0 with 1.24.0
 
-The definition of `smolagents.local_python_executor.evaluate_python_code` shows the following differences.
+Compare the signature of `smolagents.local_python_executor.evaluate_python_code` in 1.23.0 and 1.24.0. Start with the arguments your application passes by name.
 
 - New named parameters · `timeout_seconds`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `smolagents-1.23.0-py3-none-any.whl` and `smolagents-1.24.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "smolagents-1.24.0-py3-none-any.whl" "smolagents.loca
 
 [PyPI · 1.23.0 · 2025-11-17](https://pypi.org/project/smolagents/1.23.0/#files) · [PyPI · 1.24.0 · 2026-01-16](https://pypi.org/project/smolagents/1.24.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.23.0 call to `evaluate_python_code` and repeat it on 1.24.0 with the same arguments. Then pass `timeout_seconds` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.24.0.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `timeout_seconds` explicitly. The sou
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `evaluate_python_code` use when you omit `timeout_seconds` in 1.24.0? Which observable result would you compare with 1.23.0?

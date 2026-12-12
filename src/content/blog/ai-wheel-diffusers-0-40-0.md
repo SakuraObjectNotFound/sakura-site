@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 diffusers 的 0.39.0 和 0.40.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.39.0 with 0.40.0
 
-The definition of `diffusers.pipelines.pipeline_loading_utils.load_sub_model` shows the following differences.
+Compare the signature of `diffusers.pipelines.pipeline_loading_utils.load_sub_model` in 0.39.0 and 0.40.0. Start with the arguments your application passes by name.
 
 - New named parameters · `dtype`
 - Names found only in the earlier definition · `torch_dtype`, `from_flax`
 - New names without a default · `dtype`
 - Names formerly required in the definition · `torch_dtype`, `from_flax`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `diffusers-0.39.0-py3-none-any.whl` and `diffusers-0.40.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "diffusers-0.40.0-py3-none-any.whl" "diffusers.pipeli
 
 [PyPI · 0.39.0 · 2026-07-03](https://pypi.org/project/diffusers/0.39.0/#files) · [PyPI · 0.40.0 · 2026-08-20](https://pypi.org/project/diffusers/0.40.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Find a call to `load_sub_model` in your tests that worked with 0.39.0. Bind its arguments against the 0.40.0 signature. Record where `dtype` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `dtype` explicitly. The source signat
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does your caller get `dtype`? What should happen if it reaches `load_sub_model` without that value?

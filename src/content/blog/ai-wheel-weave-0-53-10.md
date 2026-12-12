@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.53.9 和 0.53.10 两份 Python 发行文件，agent_signal_filters.build_signal_filter_clause 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.53.9 with 0.53.10
 
-The definition of `weave.trace_server.query_builder.agent_signal_filters.build_signal_filter_clause` shows the following differences.
+Compare the signature of `weave.trace_server.query_builder.agent_signal_filters.build_signal_filter_clause` in 0.53.9 and 0.53.10. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `conversation_col`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.53.9-py3-none-any.whl` and `weave-0.53.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.53.10-py3-none-any.whl" "weave.trace_server.
 
 [PyPI · 0.53.9 · 2026-09-10](https://pypi.org/project/weave/0.53.9/#files) · [PyPI · 0.53.10 · 2026-09-24](https://pypi.org/project/weave/0.53.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Search your call sites for `conversation_col`. Trace one value through the wrapper down to `build_signal_filter_clause`. Test the call with the same input on 0.53.9 and 0.53.10, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `conversation_col` explicitly. The so
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does `conversation_col` go when you replay a call to `build_signal_filter_clause` against 0.53.10? Check the wrapper as well as the function signature.

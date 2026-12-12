@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 5.21.1 到 6.0.0 的变化
 
-在 `cohere.finetuning.client.FinetuningClient.update_finetuned_model` 的定义位置，可以看到这些差异。
+从 5.21.1 升到 6.0.0 时，先看 `cohere.finetuning.client.FinetuningClient.update_finetuned_model` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `status`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `cohere-5.21.1-py3-none-any.whl` 与 `cohere-6.0.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "cohere-6.0.0-py3-none-any.whl" "cohere.finetuning.cl
 
 [PyPI · 5.21.1 · 2026-03-26](https://pypi.org/project/cohere/5.21.1/#files) · [PyPI · 6.0.0 · 2026-04-08](https://pypi.org/project/cohere/6.0.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-保留一个单轮请求和一个带前文的请求；对照输入字段、响应结构和消费端最终读到的值。
+在调用代码里搜索 `status`，挑一个具体的值，沿着封装层追到 `update_finetuned_model`。在 5.21.1 和 6.0.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-04/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "cohere-6.0.0-py3-none-any.whl" "cohere.finetuning.cl
 
 ## 思考
 
-如果单轮样例通过，带前文的请求还会经过哪一条不同的数据路径？
+在 6.0.0 里重放一次 `update_finetuned_model` 调用，参数 `status` 最终去了哪里？把外层封装也一起查一遍。

@@ -10,14 +10,12 @@ draft: false
 summaryZh: "固定窗口内的消息条数，平均每窗 4 条。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
 ---
 
-Archive date 2026-11-01. First published on 2026-12-12.
+Cumulative probability at the median ≈ **62.883694%**.
 
-Messages per fixed window with a mean of four.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.PoissonDistribution;

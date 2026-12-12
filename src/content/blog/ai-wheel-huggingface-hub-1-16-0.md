@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 1.15.0 和 1.16.0 两份 Python 发行文件，HfApi.fetch_job_logs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.0 with 1.16.0
 
-The definition of `huggingface_hub.hf_api.HfApi.fetch_job_logs` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.fetch_job_logs` in 1.15.0 and 1.16.0. Start with the arguments your application passes by name.
 
 - New named parameters · `tail`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-1.15.0-py3-none-any.whl` and `huggingface_hub-1.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-1.16.0-py3-none-any.whl" "huggingfac
 
 [PyPI · 1.15.0 · 2026-05-15](https://pypi.org/project/huggingface-hub/1.15.0/#files) · [PyPI · 1.16.0 · 2026-05-21](https://pypi.org/project/huggingface-hub/1.16.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 1.15.0 call to `fetch_job_logs` and repeat it on 1.16.0 with the same arguments. Then pass `tail` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.16.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `tail` explicitly. The source signatu
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `fetch_job_logs` use when you omit `tail` in 1.16.0? Which observable result would you compare with 1.15.0?

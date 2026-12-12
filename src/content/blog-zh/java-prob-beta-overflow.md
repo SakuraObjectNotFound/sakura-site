@@ -9,14 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-07-05，本文首次发布于 2026-12-12。
+每 1,000 次预计超限的次数约为 **109.375**。
 
-取值在 0 到 1 的转化率，形状参数分别为 2 和 5。
-
-## 从模型假设写到 Java 算式
+## 用 Java 计算
 把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。
 
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.BetaDistribution;
@@ -30,7 +28,7 @@ class Demo {
 }
 ```
 
-## 复算这个数值
+## 核对输出
 
 ```text
 109.37500000

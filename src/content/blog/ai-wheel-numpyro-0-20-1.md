@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 numpyro 的 0.20.0 和 0.20.1 两份 Python 发行文件，util.progress_bar_factory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.20.0 with 0.20.1
 
-The definition of `numpyro.util.progress_bar_factory` shows the following differences.
+Compare the signature of `numpyro.util.progress_bar_factory` in 0.20.0 and 0.20.1. Start with the arguments your application passes by name.
 
 - New named parameters · `progress_rate`
 - New names without a default · `progress_rate`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `numpyro-0.20.0-py3-none-any.whl` and `numpyro-0.20.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `progress_rate` explicitly. The sourc
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to util.progress_bar_factory before release?
+Where does your caller get `progress_rate`? What should happen if it reaches `progress_bar_factory` without that value?

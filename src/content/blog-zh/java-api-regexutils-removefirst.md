@@ -9,12 +9,10 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-14，本文首次发布于 2026-12-12。
-
-先观察前两次调用。`RegExUtils.removeFirst("any", "")` 得到 `any`，而 `RegExUtils.removeFirst("abc", ".?")` 得到 `bc`。这对输入可以作为升级库时最小的一组检查。
+`RegExUtils.removeFirst("any", "")` 得到 `any`，而 `RegExUtils.removeFirst("abc", ".?")` 得到 `bc`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 RegExUtils.removeFirst
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;

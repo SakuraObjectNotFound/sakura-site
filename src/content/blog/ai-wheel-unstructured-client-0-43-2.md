@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 unstructured-client 0.42.12 与 0.43.2 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.42.12 with 0.43.2
+
+Check the interpreter in the deployment image with `python --version`. Compare that version with both `Requires-Python` entries below. A local install on a newer interpreter can hide a deployment failure.
 
 | Release | Declaration for Requires-Python |
 |---|---|
 | 0.42.12 | `>=3.9.2` |
 | 0.43.2 | `>=3.11` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unstructured_client-0.42.12-py3-none-any.whl` and `unstructured_client-0.43.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for Requires-Python beside these declaratio
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Requires-Python before release?
+Which Python version does your oldest supported environment use, and which of these two releases can it install?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 keras-hub 0.28.0 与 0.29.0 的 Python 源文件，本次记录定位到 Qwen3_5VisionEncoder.build。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.28.0 with 0.29.0
 
 The inspected source contains a definition for `keras_hub.src.models.qwen3_5.qwen3_5_vision_encoder.Qwen3_5VisionEncoder.build` in 0.29.0. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `input_shape`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras_hub-0.28.0-py3-none-any.whl` and `keras_hub-0.29.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "keras_hub-0.29.0-py3-none-any.whl" "keras_hub.src.mo
 
 [PyPI · 0.28.0 · 2026-04-16](https://pypi.org/project/keras-hub/0.28.0/#files) · [PyPI · 0.29.0 · 2026-05-05](https://pypi.org/project/keras-hub/0.29.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+In two separate environments, follow the import path your application uses to reach `build`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would look up references to `build` and trace the import used by the applicati
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+If a project supports both 0.28.0 and 0.29.0, where should it check whether `build` is available?

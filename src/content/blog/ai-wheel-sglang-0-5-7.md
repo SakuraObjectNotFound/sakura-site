@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 sglang 的 0.5.6 和 0.5.7 两份 Python 发行文件，bench_serving.sample_generated_shared_prefix_requests 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.5.6 with 0.5.7
 
-The definition of `sglang.bench_serving.sample_generated_shared_prefix_requests` shows the following differences.
+Compare the signature of `sglang.bench_serving.sample_generated_shared_prefix_requests` in 0.5.6 and 0.5.7. Start with the arguments your application passes by name.
 
 - New named parameters · `range_ratio`
 - New names without a default · `range_ratio`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sglang-0.5.6-py3-none-any.whl` and `sglang-0.5.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "sglang-0.5.7-py3-none-any.whl" "sglang.bench_serving
 
 [PyPI · 0.5.6 · 2025-12-03](https://pypi.org/project/sglang/0.5.6/#files) · [PyPI · 0.5.7 · 2026-01-01](https://pypi.org/project/sglang/0.5.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `sample_generated_shared_prefix_requests` in your tests that worked with 0.5.6. Bind its arguments against the 0.5.7 signature. Record where `range_ratio` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `range_ratio` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `range_ratio`? What should happen if it reaches `sample_generated_shared_prefix_requests` without that value?

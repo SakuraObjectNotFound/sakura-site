@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.9.9 到 2026.10.1 的变化
 
-在 `unsloth_zoo.mlx.decision.load_decision_model` 的定义位置，可以看到这些差异。
+从 2026.9.9 升到 2026.10.1 时，先看 `unsloth_zoo.mlx.decision.load_decision_model` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `family`, `subfolder`, `base_model`, `token`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.9.9-py3-none-any.whl` 与 `unsloth_zoo-2026.10.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.10.1-py3-none-any.whl" "unsloth_zoo
 
 [PyPI · 2026.9.9 · 2026-10-01](https://pypi.org/project/unsloth-zoo/2026.9.9/#files) · [PyPI · 2026.10.1 · 2026-10-06](https://pypi.org/project/unsloth-zoo/2026.10.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-保留一个单轮请求和一个带前文的请求；对照输入字段、响应结构和消费端最终读到的值。
+保留一条在 2026.9.9 下通过的 `load_decision_model` 调用，原样放到 2026.10.1 里跑一遍。再按新签名给 `family` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.10.1-py3-none-any.whl" "unsloth_zoo
 
 ## 思考
 
-如果单轮样例通过，带前文的请求还会经过哪一条不同的数据路径？
+用 2026.10.1 调用 `load_decision_model` 时，省略 `family` 会取什么值？你准备拿哪一项结果和 2026.9.9 对照？

@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察沿轴取最小值。固定 test_reduce_min_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-06-24. First published on 2026-12-12.
-
 The minimum changes only when the selected value or one of its competitors moves past it. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 6 in `data`, change `40` to `41`. All values in `reduced` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `data` | `float32` | `[3, 2, 2]` | `5, 1, 20, 2` |
@@ -22,7 +22,7 @@ The minimum changes only when the selected value or one of its competitors moves
 
 Explicit node attributes are `{"keepdims": 1}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_reduce_min_keepdims_example", 6)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 data[flat 6]: 40 -> 41

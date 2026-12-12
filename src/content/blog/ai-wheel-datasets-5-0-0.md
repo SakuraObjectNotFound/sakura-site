@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 datasets 的 4.8.5 和 5.0.0 两份 Python 发行文件，json.parse_traces_info 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.8.5 with 5.0.0
 
-The definition of `datasets.packaged_modules.json.json.parse_traces_info` shows the following differences.
+Compare the signature of `datasets.packaged_modules.json.json.parse_traces_info` in 4.8.5 and 5.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `trace_events`
 - Names found only in the earlier definition · `traces`
 - New names without a default · `trace_events`
 - Names formerly required in the definition · `traces`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `datasets-4.8.5-py3-none-any.whl` and `datasets-5.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "datasets-5.0.0-py3-none-any.whl" "datasets.packaged_
 
 [PyPI · 4.8.5 · 2026-04-27](https://pypi.org/project/datasets/4.8.5/#files) · [PyPI · 5.0.0 · 2026-06-05](https://pypi.org/project/datasets/5.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `parse_traces_info` in your tests that worked with 4.8.5. Bind its arguments against the 5.0.0 signature. Record where `trace_events` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `trace_events` explicitly. The source
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `trace_events`? What should happen if it reaches `parse_traces_info` without that value?

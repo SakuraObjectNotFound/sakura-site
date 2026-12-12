@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 txtai 的 9.14.0 和 9.15.0 两份 Python 发行文件，Vectors.batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 9.14.0 with 9.15.0
 
-The definition of `txtai.vectors.base.Vectors.batch` shows the following differences.
+Compare the signature of `txtai.vectors.base.Vectors.batch` in 9.14.0 and 9.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `checksums`
 - New names without a default · `checksums`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `txtai-9.14.0-py3-none-any.whl` and `txtai-9.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "txtai-9.15.0-py3-none-any.whl" "txtai.vectors.base.V
 
 [PyPI · 9.14.0 · 2026-10-06](https://pypi.org/project/txtai/9.14.0/#files) · [PyPI · 9.15.0 · 2026-11-23](https://pypi.org/project/txtai/9.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `batch` in your tests that worked with 9.14.0. Bind its arguments against the 9.15.0 signature. Record where `checksums` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `checksums` explicitly. The source si
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `checksums`? What should happen if it reaches `batch` without that value?

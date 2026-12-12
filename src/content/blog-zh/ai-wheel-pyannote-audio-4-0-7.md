@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-30", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.0.5 到 4.0.7 的变化
 
-在 `pyannote.audio.core.pipeline.Pipeline.from_pretrained` 的定义位置，可以看到这些差异。
+从 4.0.5 升到 4.0.7 时，先看 `pyannote.audio.core.pipeline.Pipeline.from_pretrained` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `subfolder`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `pyannote_audio-4.0.5-py3-none-any.whl` 与 `pyannote_audio-4.0.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "pyannote_audio-4.0.7-py3-none-any.whl" "pyannote.aud
 
 [PyPI · 4.0.5 · 2026-06-22](https://pypi.org/project/pyannote-audio/4.0.5/#files) · [PyPI · 4.0.7 · 2026-06-30](https://pypi.org/project/pyannote-audio/4.0.7/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-取一段有开头静音的自录短句，保存采样率、静音长度和输出时间标记。
+保留一条在 4.0.5 下通过的 `from_pretrained` 调用，原样放到 4.0.7 里跑一遍。再按新签名给 `subfolder` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "pyannote_audio-4.0.7-py3-none-any.whl" "pyannote.aud
 
 ## 思考
 
-要分清边界变化和文本变化，需要同时留存哪两份输出？
+用 4.0.7 调用 `from_pretrained` 时，省略 `subfolder` 会取什么值？你准备拿哪一项结果和 4.0.5 对照？

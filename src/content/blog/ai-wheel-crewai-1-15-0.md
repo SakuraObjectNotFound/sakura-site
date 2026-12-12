@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.14.7 和 1.15.0 两份 Python 发行文件，Flow.from_checkpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.7 with 1.15.0
 
-The definition of `crewai.flow.runtime.Flow.from_checkpoint` shows the following differences.
+Compare the signature of `crewai.flow.runtime.Flow.from_checkpoint` in 1.14.7 and 1.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `definition`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.14.7-py3-none-any.whl` and `crewai-1.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.15.0-py3-none-any.whl" "crewai.flow.runtime
 
 [PyPI · 1.14.7 · 2026-06-11](https://pypi.org/project/crewai/1.14.7/#files) · [PyPI · 1.15.0 · 2026-06-25](https://pypi.org/project/crewai/1.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 1.14.7 call to `from_checkpoint` and repeat it on 1.15.0 with the same arguments. Then pass `definition` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `definition` explicitly. The source s
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `from_checkpoint` use when you omit `definition` in 1.15.0? Which observable result would you compare with 1.14.7?

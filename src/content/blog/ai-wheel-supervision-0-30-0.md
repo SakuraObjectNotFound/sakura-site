@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 supervision 的 0.29.1 和 0.30.0 两份 Python 发行文件，downloader.download_assets 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.29.1 with 0.30.0
 
-The definition of `supervision.assets.downloader.download_assets` shows the following differences.
+Compare the signature of `supervision.assets.downloader.download_assets` in 0.29.1 and 0.30.0. Start with the arguments your application passes by name.
 
 - New named parameters · `directory`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `supervision-0.29.1-py3-none-any.whl` and `supervision-0.30.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "supervision-0.30.0-py3-none-any.whl" "supervision.as
 
 [PyPI · 0.29.1 · 2026-06-23](https://pypi.org/project/supervision/0.29.1/#files) · [PyPI · 0.30.0 · 2026-08-04](https://pypi.org/project/supervision/0.30.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 0.29.1 call to `download_assets` and repeat it on 0.30.0 with the same arguments. Then pass `directory` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.30.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `directory` explicitly. The source si
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `download_assets` use when you omit `directory` in 0.30.0? Which observable result would you compare with 0.29.1?

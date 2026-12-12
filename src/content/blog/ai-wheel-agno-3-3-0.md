@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 3.2.1 和 3.3.0 两份 Python 发行文件，CompanyManager.list_tasks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.2.1 with 3.3.0
 
-The definition of `agno.company.manager.CompanyManager.list_tasks` shows the following differences.
+Compare the signature of `agno.company.manager.CompanyManager.list_tasks` in 3.2.1 and 3.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `goal_id`, `has_goal`
 - Names found only in the earlier definition · `product_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-3.2.1-py3-none-any.whl` and `agno-3.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "agno-3.3.0-py3-none-any.whl" "agno.company.manager.C
 
 [PyPI · 3.2.1 · 2026-11-17](https://pypi.org/project/agno/3.2.1/#files) · [PyPI · 3.3.0 · 2026-12-02](https://pypi.org/project/agno/3.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Search your call sites for `product_id`. Trace one value through the wrapper down to `list_tasks`. Test the call with the same input on 3.2.1 and 3.3.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `goal_id` explicitly. The source sign
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does `product_id` go when you replay a call to `list_tasks` against 3.3.0? Check the wrapper as well as the function signature.

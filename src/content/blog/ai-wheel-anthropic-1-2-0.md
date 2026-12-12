@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 anthropic 的 1.1.0 和 1.2.0 两份 Python 发行文件，Files.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.1.0 with 1.2.0
 
-The definition of `anthropic.resources.beta.files.Files.list` shows the following differences.
+Compare the signature of `anthropic.resources.beta.files.Files.list` in 1.1.0 and 1.2.0. Start with the arguments your application passes by name.
 
 - New named parameters · `ids`, `page`
 - Names found only in the earlier definition · `after_id`, `before_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `anthropic-1.1.0-py3-none-any.whl` and `anthropic-1.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "anthropic-1.2.0-py3-none-any.whl" "anthropic.resourc
 
 [PyPI · 1.1.0 · 2026-08-26](https://pypi.org/project/anthropic/1.1.0/#files) · [PyPI · 1.2.0 · 2026-08-27](https://pypi.org/project/anthropic/1.2.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Search your call sites for `after_id`. Trace one value through the wrapper down to `list`. Test the call with the same input on 1.1.0 and 1.2.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `ids` explicitly. The source signatur
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does `after_id` go when you replay a call to `list` against 1.2.0? Check the wrapper as well as the function signature.

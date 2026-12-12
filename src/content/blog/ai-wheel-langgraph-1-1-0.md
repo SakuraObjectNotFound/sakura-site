@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langgraph 的 1.0.10 和 1.1.0 两份 Python 发行文件，Pregel.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.10 with 1.1.0
 
-The definition of `langgraph.pregel.main.Pregel.stream` shows the following differences.
+Compare the signature of `langgraph.pregel.main.Pregel.stream` in 1.0.10 and 1.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `version`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph-1.0.10-py3-none-any.whl` and `langgraph-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langgraph-1.1.0-py3-none-any.whl" "langgraph.pregel.
 
 [PyPI · 1.0.10 · 2026-02-27](https://pypi.org/project/langgraph/1.0.10/#files) · [PyPI · 1.1.0 · 2026-03-10](https://pypi.org/project/langgraph/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.0.10 call to `stream` and repeat it on 1.1.0 with the same arguments. Then pass `version` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.1.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `version` explicitly. The source sign
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `version` in 1.1.0? Which observable result would you compare with 1.0.10?

@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 20 号算子集中观察无穷值识别。固定 test_isinf_positive 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-02-07. First published on 2026-12-12.
-
 The mask changes only when a value crosses into or out of an infinity category. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 3 in `x`, change `3.6` to `4.6`. All values in `y` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[6]` | `-1.7, nan, inf, 3.6` |
 
 Explicit node attributes are `{"detect_negative": 0}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_isinf_positive", 3)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 3]: 3.6 -> 4.6

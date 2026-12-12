@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras-hub 的 0.31.1 和 0.32.0 两份 Python 发行文件，T5TransformerLayer.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.31.1 with 0.32.0
 
-The definition of `keras_hub.src.models.t5.t5_transformer_layer.T5TransformerLayer.call` shows the following differences.
+Compare the signature of `keras_hub.src.models.t5.t5_transformer_layer.T5TransformerLayer.call` in 0.31.1 and 0.32.0. Start with the arguments your application passes by name.
 
 - New named parameters · `self_attention_cache`, `self_attention_cache_update_index`, `cross_attention_cache`, `cross_attention_cache_update_index`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras_hub-0.31.1-py3-none-any.whl` and `keras_hub-0.32.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "keras_hub-0.32.0-py3-none-any.whl" "keras_hub.src.mo
 
 [PyPI · 0.31.1 · 2026-08-22](https://pypi.org/project/keras-hub/0.31.1/#files) · [PyPI · 0.32.0 · 2026-09-18](https://pypi.org/project/keras-hub/0.32.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.31.1 call to `call` and repeat it on 0.32.0 with the same arguments. Then pass `self_attention_cache` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.32.0.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `self_attention_cache` explicitly. Th
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `call` use when you omit `self_attention_cache` in 0.32.0? Which observable result would you compare with 0.31.1?

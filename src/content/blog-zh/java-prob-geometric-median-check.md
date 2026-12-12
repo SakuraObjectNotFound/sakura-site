@@ -9,14 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-21，本文首次发布于 2026-12-12。
+中位数处的累计概率约为 **57.8125%**。
 
-单次成功率 0.25 时，第一次成功前累计的失败次数。
-
-## 从模型假设写到 Java 算式
+## 用 Java 计算
 先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。
 
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.GeometricDistribution;
@@ -30,7 +28,7 @@ class Demo {
 }
 ```
 
-## 复算这个数值
+## 核对输出
 
 ```text
 0.57812500

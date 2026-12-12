@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.16.1 和 0.17.0 两份 Python 发行文件，layer.use_kernel_forward_from_hub 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.16.1 with 0.17.0
 
-The definition of `kernels.layer.layer.use_kernel_forward_from_hub` shows the following differences.
+Compare the signature of `kernels.layer.layer.use_kernel_forward_from_hub` in 0.16.1 and 0.17.0. Start with the arguments your application passes by name.
 
 - New named parameters · `condition`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.16.1-py3-none-any.whl` and `kernels-0.17.0-cp314-cp314t-win32.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `condition` explicitly. The source si
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to layer.use_kernel_forward_from_hub before release?
+What value does `use_kernel_forward_from_hub` use when you omit `condition` in 0.17.0? Which observable result would you compare with 0.16.1?

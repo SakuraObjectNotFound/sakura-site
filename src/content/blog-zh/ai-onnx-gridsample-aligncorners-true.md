@@ -9,11 +9,11 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-09，本文首次发布于 2026-12-12。
-
 插值和越界处理决定每个输出使用哪些来源像素。这组输入来自 ONNX 1.18.0 的节点测试。先核对原模型输出与标准张量，再只改第一个输入中的一个值。
 
-## 先读输入和算子属性
+把输入 `X` 展平后，将索引 3 处的值从 `3` 改为 `4`。输出 `Y` 有 6 个位置的数值发生变化。
+
+## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
 |---|---|---|---|
 | `X` | `float32` | `[1, 1, 3, 2]` | `0, 1, 2, 3` |
@@ -21,7 +21,7 @@ draft: false
 
 模型显式指定的属性为 `{"align_corners": 1, "mode": "linear"}`。
 
-## 用同一份样本重现实验
+## 运行实验
 在 Python 3.13 环境中安装下面的版本，把[实验脚本](/labs/onnx_lab.py)保存为 `onnx_lab.py`，然后在同一目录运行 Python 代码。测试模型和参照张量随 ONNX 软件包安装。
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_gridsample_aligncorners_true", 3)
 ```
 
-## 观察哪些输出跟着变化
+## 输出结果
 
 ```text
 X[flat 3]: 3 -> 4

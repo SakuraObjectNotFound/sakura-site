@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 pydantic-graph 1.107.0 与 2.0.0 的 Python 源文件，本次记录定位到 Graph.run_sync。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.107.0 with 2.0.0
 
 The inspected source contains a definition for `pydantic_graph.graph_builder.Graph.run_sync` in 2.0.0. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `state`, `deps`, `inputs`, `span`, `infer_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_graph-1.107.0-py3-none-any.whl` and `pydantic_graph-2.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_graph-2.0.0-py3-none-any.whl" "pydantic_gra
 
 [PyPI · 1.107.0 · 2026-06-10](https://pypi.org/project/pydantic-graph/1.107.0/#files) · [PyPI · 2.0.0 · 2026-06-23](https://pypi.org/project/pydantic-graph/2.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `run_sync`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would look up references to `run_sync` and trace the import used by the applic
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 1.107.0 and 2.0.0, where should it check whether `run_sync` is available?

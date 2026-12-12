@@ -1,6 +1,6 @@
 ---
-title: "Java 开发者入门：MCP、Skill 和工具调用"
-description: "通过订单查询场景理解 MCP、Agent Skill 和 Java 工具调用，并梳理权限与验证步骤。"
+title: "用 Java 查一笔订单，读懂 MCP 和 Skill"
+description: "客服问“包裹到哪儿了？”跟着一个订单号走过模型、工具和 Java 服务，看看谁负责查单，谁决定能看哪些字段。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "connections"}
@@ -9,38 +9,69 @@ featured: false
 draft: false
 ---
 
-“我的订单寄到哪儿了？”从这句客服提问往下追，很快会遇见三件事：谁提供查单能力，模型怎样请求调用它，以及下一位客服如何照同一套步骤办事。沿着一次订单查询来看工具调用、MCP 和 Skill，各自的职责容易记得多。
+“我的订单 A17 到哪儿了？”客服助手答：“已发货，预计周五送达。”把这句话拆开看，前半句需要发货记录，后半句还得有物流公司的预计时间。假如系统只查到了发货状态，那个“周五”是从哪里来的？
 
-## 一次订单查询如何流动
+## 先约定 Java 服务能回答什么
 
-1. 用户向助手提出订单查询请求，应用识别用户身份。
-2. 模型根据可用工具的描述生成工具调用请求。
-3. 应用或 MCP 客户端把请求发送给工具提供方。
-4. 服务端校验参数和用户权限，查询订单并返回允许展示的字段。
-5. 应用把结果交给模型生成回答，并记录必要的审计信息。
+先把模型放到一边。假设有一笔只属于当前顾客的演示订单，服务掌握它的状态，快递公司还没给送达日期。查单接口可以只返回下面两个字段。
 
-模型提出请求，真正执行查询的是应用或工具服务。订单编号是用户输入，不能作为权限证明。
+```json
+{
+  "status": "SHIPPED",
+  "estimatedDelivery": null
+}
+```
 
-## 工具调用与 MCP
+我会先拿这个响应写一个测试。客服可以说“包裹已经发出，快递公司还没给预计送达时间”。如果回答里多了一个日期，测试就该失败。这个用例把“查到了什么”和“允许说什么”连在了一起。
 
-工具调用是一种交互方式：模型产生工具名称和参数，运行环境执行工具并把结果传回模型。Spring AI 可以把 Java 方法作为工具使用，入门示例见[站内教程](/zh/blog/spring-ai-tool-calling-java/)。
+## 模型怎样请求工具调用
 
-MCP 规定了主机、客户端和服务端之间交换上下文与能力的方式。一个 MCP 服务可以提供工具、资源或提示模板。客户端发现服务端提供的能力后，应用可选择把工具提供给模型。具体传输和授权取决于客户端、服务端与协议版本，参见 [MCP 架构文档](https://modelcontextprotocol.io/docs/learn/architecture)。
+应用向模型介绍一个只读工具 `lookupOrder`，参数是订单号。收到顾客的问题后，模型可以给出这样的调用意图。这里省略了各家模型的消息外层。
 
-Spring AI 1.0 提供 MCP 客户端 starter，支持标准输入输出等连接方式。其配置需对照 [1.0 客户端文档](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)；2.x 的 API 和默认值可能不同，升级时应重新核对。
+```json
+{"name":"lookupOrder","arguments":{"orderId":"A17"}}
+```
 
-## Skill 怎么组织
+应用拿到请求，从已经验证的会话中取出顾客身份，再调用 Java 服务。服务按顾客和订单号一起查询，只返回允许展示的字段。订单号由顾客提供，身份由应用确认。想看如何将 Java 方法暴露为工具，可以接着读[用 Spring AI 调用 Java 方法](/zh/blog/spring-ai-tool-calling-java/)。
 
-一个 Skill 通常是带 `SKILL.md` 的目录，文件包含 YAML 元数据和具体操作说明，也可以附带脚本、参考资料或资源。宿主如何发现、加载和执行 Skill 取决于产品实现；先查看你使用的工具说明。
+## 多一个客户端时，MCP 放在哪儿
 
-例如，可以写一份订单排查 Skill：先核对身份，再查询订单状态，遇到信息不足时询问订单号，最后说明结果和可供人工处理的下一步。Skill 中不要放密钥，也不要把文本指令当作授权机制。格式要求见 [Agent Skills 规范](https://agentskills.io/specification)。
+现在给售后同事再做一个桌面助手。网页和桌面端都要知道工具叫什么、接受什么参数、结果长什么样。可以把查单能力放在一个 MCP 服务端，由两个宿主各自的客户端发现并调用它。服务端仍然调用原来的订单服务，权限检查也留在那里。
 
-## 做一个安全的小实验
+MCP 还支持资源和提示模板。具体可用的能力取决于两端协商的结果。这个例子只需要工具。使用 Spring AI 1.0 时，可以先按客户端文档配置一个本地标准输入输出连接。[MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI 1.0 客户端](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 
-1. 用假数据准备一个只读订单查询服务，返回状态和预计时间。
-2. 给工具定义清晰的参数和返回字段；服务端校验调用者身份与订单归属。
-3. 先直接调用 Java 工具，再按照所用版本的官方示例接入本地 MCP 服务。
-4. 写一份 Skill 描述排查顺序，并用自己的智能体工具验证是否能够发现该 Skill。
-5. 检查越权订单、错误参数、工具超时和工具输出包含恶意指令时的处理。
+## 把客服的处理习惯写进 Skill
 
-对外部服务和技能，检查来源、执行权限、网络请求与依赖；将工具返回的文本视为待处理数据。涉及退款、删除或转账等操作时，在服务端设置确认和权限控制。
+值班同事最清楚遇到缺失信息该怎么答。可以在 `order-status/SKILL.md` 里写一份简短的操作说明，交给支持 Agent Skills 的宿主加载。下面是示例文件。[Agent Skills 文件规范](https://agentskills.io/specification)
+
+```markdown
+---
+name: order-status
+description: Check a customer's shipment status and explain the delivery estimate.
+---
+
+1. Ask for the order ID if it is missing.
+2. Call lookupOrder for that order.
+3. Quote the delivery date only when the carrier supplies one.
+4. If the lookup times out, offer to try again.
+```
+
+Skill 让同事能一起维护答复步骤。订单的访问权限由服务端执行。密钥留在服务配置中，工具返回的文字按业务数据处理。
+
+## 拿三张工单验收
+
+| 顾客发来的信息 | 应当看到的行为 |
+|---|---|
+| “订单发了吗？” | 先问订单号，等待补充 |
+| “帮我查 A17” | 报告已发货，说明预计时间待定 |
+| 另一个账号询问 A17 | 服务端拒绝披露订单内容 |
+
+最后把查单服务切到模拟超时。读一遍助手的回答，看看顾客能否分清“这次没查到”和“包裹没发出”。这两个状态会让人做出完全不同的决定。
+
+## 读后有感
+
+我更愿意先写那条送达日期为空的用例。顺利送达的包裹很难暴露问题，恰好少一个字段时，工具、提示和客服口径之间的缝隙就看得见了。
+
+## 思考
+
+如果物流公司把预计时间从周五改到周一，下一次查单时，该怎样让顾客知道哪一条消息更新了？

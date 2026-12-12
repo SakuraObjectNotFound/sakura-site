@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 onnx-ir 0.1.16 与 0.2.0 的发行元数据，检查 sympy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.16 with 0.2.0
+
+Find `sympy` in the lockfile for your deployed application. Compare the pinned version with the declarations for 0.1.16 and 0.2.0. A dependency can also arrive through another package.
 
 | Release | Declaration for sympy |
 |---|---|
 | 0.1.16 | not listed directly |
 | 0.2.0 | `>=1.13` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `onnx_ir-0.1.16-py3-none-any.whl` and `onnx_ir-0.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for sympy beside these declarations. A mani
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to sympy before release?
+Which package in your environment sets the tightest constraint on `sympy`? What version would the resolver pick after the upgrade?

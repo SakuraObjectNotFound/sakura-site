@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 librosa 的 0.11.0 和 1.0.0 两份 Python 发行文件，audio.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.11.0 with 1.0.0
 
-The definition of `librosa.core.audio.stream` shows the following differences.
+Compare the signature of `librosa.core.audio.stream` in 0.11.0 and 1.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `sr`, `res_type`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `librosa-0.11.0-py3-none-any.whl` and `librosa-1.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "librosa-1.0.0-py3-none-any.whl" "librosa.core.audio.
 
 [PyPI · 0.11.0 · 2025-03-11](https://pypi.org/project/librosa/0.11.0/#files) · [PyPI · 1.0.0 · 2026-08-11](https://pypi.org/project/librosa/1.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.11.0 call to `stream` and repeat it on 1.0.0 with the same arguments. Then pass `sr` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.0.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `sr` explicitly. The source signature
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `sr` in 1.0.0? Which observable result would you compare with 0.11.0?

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 pydantic-ai-slim 1.73.0 与 1.74.0 的 Python 源文件，本次记录定位到 MCPServer.get_instructions。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.73.0 with 1.74.0
 
 The inspected source contains a definition for `pydantic_ai.mcp.MCPServer.get_instructions` in 1.74.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `ctx`
 
 Parameters with no declared default include `ctx`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_ai_slim-1.73.0-py3-none-any.whl` and `pydantic_ai_slim-1.74.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "pydantic_ai_slim-1.74.0-py3-none-any.whl" "pydantic_
 
 [PyPI · 1.73.0 · 2026-03-27](https://pypi.org/project/pydantic-ai-slim/1.73.0/#files) · [PyPI · 1.74.0 · 2026-03-31](https://pypi.org/project/pydantic-ai-slim/1.74.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `get_instructions`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -43,4 +44,4 @@ I would look up references to `get_instructions` and trace the import used by th
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 1.73.0 and 1.74.0, where should it check whether `get_instructions` is available?

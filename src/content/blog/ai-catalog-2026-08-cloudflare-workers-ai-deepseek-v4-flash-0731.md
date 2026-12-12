@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "cloudflare-workers-ai"]
 featured: false
 draft: false
 summaryZh: "2026-08-19 的 Models.dev 记录列出了 @cf/deepseek-ai/deepseek-v4-flash-0731 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00492448 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,18 @@ This entry concerns model ID `@cf/deepseek-ai/deepseek-v4-flash-0731` on cloudfl
 
 [Models.dev · 2026-08-19](https://github.com/anomalyco/models.dev/blob/ab6c64dc8917261cd504c1c52d94c7de6f5b20bf/providers/cloudflare-workers-ai/models/%40cf/deepseek-ai/deepseek-v4-flash-0731.toml) · [Git](https://github.com/anomalyco/models.dev/commit/ab6c64dc8917261cd504c1c52d94c7de6f5b20bf) · [Model TOML](https://github.com/anomalyco/models.dev/blob/ab6c64dc8917261cd504c1c52d94c7de6f5b20bf/models/deepseek/deepseek-v4-flash-0731.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.00492448.Applying the previous rates to the same traffic gives USD 0.00492448.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.00492448**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.44 ÷ 1,000,000 = 0.00360448` |
+| Output | `1,000 × 1.32 ÷ 1,000,000 = 0.00132` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
+
+At the previous rates, the same request would cost USD 0.00492448.
 
 [This month in AI](/ai/month/2026-08/)
 

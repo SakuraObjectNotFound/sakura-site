@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 anthropic 的 2.18.0 和 2.19.0 两份 Python 发行文件，Sessions.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.18.0 with 2.19.0
 
-The definition of `anthropic.resources.beta.sessions.sessions.Sessions.create` shows the following differences.
+Compare the signature of `anthropic.resources.beta.sessions.sessions.Sessions.create` in 2.18.0 and 2.19.0. Start with the arguments your application passes by name.
 
 - New named parameters · `async_tools`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `anthropic-2.18.0-py3-none-any.whl` and `anthropic-2.19.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "anthropic-2.19.0-py3-none-any.whl" "anthropic.resour
 
 [PyPI · 2.18.0 · 2026-12-07](https://pypi.org/project/anthropic/2.18.0/#files) · [PyPI · 2.19.0 · 2026-12-09](https://pypi.org/project/anthropic/2.19.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 2.18.0 call to `create` and repeat it on 2.19.0 with the same arguments. Then pass `async_tools` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.19.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `async_tools` explicitly. The source 
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `create` use when you omit `async_tools` in 2.19.0? Which observable result would you compare with 2.18.0?

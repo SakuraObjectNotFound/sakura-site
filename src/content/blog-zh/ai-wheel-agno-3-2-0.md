@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.1.12 到 3.2.0 的变化
 
-在 `agno.client.os.AgentOSClient.get_session_runs` 的定义位置，可以看到这些差异。
+从 3.1.12 升到 3.2.0 时，先看 `agno.client.os.AgentOSClient.get_session_runs` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `limit`, `before_run_index`, `after_run_index`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `agno-3.1.12-py3-none-any.whl` 与 `agno-3.2.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "agno-3.2.0-py3-none-any.whl" "agno.client.os.AgentOS
 
 [PyPI · 3.1.12 · 2026-10-29](https://pypi.org/project/agno/3.1.12/#files) · [PyPI · 3.2.0 · 2026-11-12](https://pypi.org/project/agno/3.2.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+保留一条在 3.1.12 下通过的 `get_session_runs` 调用，原样放到 3.2.0 里跑一遍。再按新签名给 `limit` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-11/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "agno-3.2.0-py3-none-any.whl" "agno.client.os.AgentOS
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+用 3.2.0 调用 `get_session_runs` 时，省略 `limit` 会取什么值？你准备拿哪一项结果和 3.1.12 对照？

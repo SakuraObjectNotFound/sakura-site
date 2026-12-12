@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-lm 的 0.31.1 和 0.31.2 两份 Python 发行文件，BatchGenerator.insert 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.31.1 with 0.31.2
 
-The definition of `mlx_lm.generate.BatchGenerator.insert` shows the following differences.
+Compare the signature of `mlx_lm.generate.BatchGenerator.insert` in 0.31.1 and 0.31.2. Start with the arguments your application passes by name.
 
 - New named parameters · `all_tokens`, `state_machines`
 - Names found only in the earlier definition · `prompt_checkpoints`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_lm-0.31.1-py3-none-any.whl` and `mlx_lm-0.31.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlx_lm-0.31.2-py3-none-any.whl" "mlx_lm.generate.Bat
 
 [PyPI · 0.31.1 · 2026-03-11](https://pypi.org/project/mlx-lm/0.31.1/#files) · [PyPI · 0.31.2 · 2026-04-07](https://pypi.org/project/mlx-lm/0.31.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Search your call sites for `prompt_checkpoints`. Trace one value through the wrapper down to `insert`. Test the call with the same input on 0.31.1 and 0.31.2, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `all_tokens` explicitly. The source s
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does `prompt_checkpoints` go when you replay a call to `insert` against 0.31.2? Check the wrapper as well as the function signature.

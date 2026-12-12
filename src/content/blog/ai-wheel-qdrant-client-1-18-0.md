@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 qdrant-client 的 1.17.1 和 1.18.0 两份 Python 发行文件，SyncServiceApi.metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.17.1 with 1.18.0
 
-The definition of `qdrant_client.http.api.service_api.SyncServiceApi.metrics` shows the following differences.
+Compare the signature of `qdrant_client.http.api.service_api.SyncServiceApi.metrics` in 1.17.1 and 1.18.0. Start with the arguments your application passes by name.
 
 - New named parameters · `per_collection`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `qdrant_client-1.17.1-py3-none-any.whl` and `qdrant_client-1.18.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "qdrant_client-1.18.0-py3-none-any.whl" "qdrant_clien
 
 [PyPI · 1.17.1 · 2026-03-13](https://pypi.org/project/qdrant-client/1.17.1/#files) · [PyPI · 1.18.0 · 2026-05-11](https://pypi.org/project/qdrant-client/1.18.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 1.17.1 call to `metrics` and repeat it on 1.18.0 with the same arguments. Then pass `per_collection` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.18.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `per_collection` explicitly. The sour
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `metrics` use when you omit `per_collection` in 1.18.0? Which observable result would you compare with 1.17.1?

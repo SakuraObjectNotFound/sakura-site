@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langgraph 1.1.9 与 1.1.10 的发行元数据，检查 langgraph-prebuilt 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.1.9 with 1.1.10
+
+Find `langgraph-prebuilt` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.1.9 and 1.1.10. A dependency can also arrive through another package.
 
 | Release | Declaration for langgraph-prebuilt |
 |---|---|
 | 1.1.9 | `<1.1.0,>=1.0.9` |
 | 1.1.10 | `<1.1.0,>=1.0.12` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph-1.1.9-py3-none-any.whl` and `langgraph-1.1.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for langgraph-prebuilt beside these declara
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to langgraph-prebuilt before release?
+Which package in your environment sets the tightest constraint on `langgraph-prebuilt`? What version would the resolver pick after the upgrade?

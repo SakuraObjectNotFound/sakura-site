@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 arize-phoenix-client 的 3.8.0 和 4.0.0 两份 Python 发行文件，Prompts.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.8.0 with 4.0.0
 
-The definition of `phoenix.client.resources.prompts.Prompts.create` shows the following differences.
+Compare the signature of `phoenix.client.resources.prompts.Prompts.create` in 3.8.0 and 4.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `tags`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-3.8.0-py3-none-any.whl` and `arize_phoenix_client-4.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-4.0.0-py3-none-any.whl" "phoeni
 
 [PyPI · 3.8.0 · 2026-11-23](https://pypi.org/project/arize-phoenix-client/3.8.0/#files) · [PyPI · 4.0.0 · 2026-12-10](https://pypi.org/project/arize-phoenix-client/4.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 3.8.0 call to `create` and repeat it on 4.0.0 with the same arguments. Then pass `tags` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.0.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `tags` explicitly. The source signatu
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `create` use when you omit `tags` in 4.0.0? Which observable result would you compare with 3.8.0?

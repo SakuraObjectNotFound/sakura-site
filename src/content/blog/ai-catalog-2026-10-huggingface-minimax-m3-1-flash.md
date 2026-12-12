@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
 summaryZh: "2026-10-26 的 Models.dev 记录列出了 MiniMaxAI/MiniMax-M3.1-Flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0018288 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `MiniMaxAI/MiniMax-M3.1-Flash` on huggingface. The 
 
 [Models.dev · 2026-10-26](https://github.com/anomalyco/models.dev/blob/0c7d956dbce18ce94129c784451719b8f83ed235/providers/huggingface/models/MiniMaxAI/MiniMax-M3.1-Flash.toml) · [Git](https://github.com/anomalyco/models.dev/commit/0c7d956dbce18ce94129c784451719b8f83ed235) · [Model TOML](https://github.com/anomalyco/models.dev/blob/0c7d956dbce18ce94129c784451719b8f83ed235/models/minimax/MiniMax-M3.1-Flash.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.0018288.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.0018288**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.15 ÷ 1,000,000 = 0.0012288` |
+| Output | `1,000 × 0.6 ÷ 1,000,000 = 0.0006` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-10/)
 

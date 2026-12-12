@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 pyannote-audio 4.0.3 与 4.0.4 的 Python 源文件，本次记录定位到 sample.load_stm。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.0.3 with 4.0.4
 
 The inspected source contains a definition for `pyannote.audio.sample.load_stm` in 4.0.4. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `file_stm`
 
 Parameters with no declared default include `file_stm`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pyannote_audio-4.0.3-py3-none-any.whl` and `pyannote_audio-4.0.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "pyannote_audio-4.0.4-py3-none-any.whl" "pyannote.aud
 
 [PyPI · 4.0.3 · 2025-12-07](https://pypi.org/project/pyannote-audio/4.0.3/#files) · [PyPI · 4.0.4 · 2026-02-07](https://pypi.org/project/pyannote-audio/4.0.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+In two separate environments, follow the import path your application uses to reach `load_stm`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -43,4 +44,4 @@ I would look up references to `load_stm` and trace the import used by the applic
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+If a project supports both 4.0.3 and 4.0.4, where should it check whether `load_stm` is available?

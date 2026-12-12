@@ -7,6 +7,7 @@ ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://github.com/an
 tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
 ## 对照这个版本的字段
@@ -22,9 +23,16 @@ draft: false
 
 [Models.dev · 2026-08-13](https://github.com/anomalyco/models.dev/blob/e7ff2fb1626c5efb425227ba00ffd1c2137400fe/providers/huggingface/models/deepseek-ai/DeepSeek-V3-0324.toml) · [Git](https://github.com/anomalyco/models.dev/commit/e7ff2fb1626c5efb425227ba00ffd1c2137400fe) · [Model TOML](https://github.com/anomalyco/models.dev/blob/e7ff2fb1626c5efb425227ba00ffd1c2137400fe/models/deepseek/deepseek-v3-0324.toml)
 
-## 拿一笔文本请求复算
+## 这次请求花多少钱
 
-假定输入 8,192 个普通文本 token，生成 1,000 个文本 token。两项分别按百万 token 折算，合计 0.00333184 美元。账单还可能包含工具、缓存或分档费用，本例只算基础文本两项。
+这次请求输入 8,192 个未命中缓存的文本 token，输出 1,000 个。按表中的历史单价，两项合计 **0.00333184 美元**。
+
+| 计费项 | 计算过程（美元） |
+|---|---|
+| 输入 | `8,192 × 0.27 ÷ 1,000,000 = 0.00221184` |
+| 输出 | `1,000 × 1.12 ÷ 1,000,000 = 0.00112` |
+
+复核账单时，工具调用、缓存和阶梯计价要单独计算。
 
 [本月 AI 情报](/zh/ai/month/2026-08/)
 

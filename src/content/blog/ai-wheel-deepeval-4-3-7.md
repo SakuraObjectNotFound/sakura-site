@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 deepeval 4.3.6 与 4.3.7 的 Python 源文件，本次记录定位到 analysis.frame_samples。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.3.6 with 4.3.7
 
 The inspected source contains a definition for `deepeval.metrics.voice.utils.analysis.frame_samples` in 4.3.7. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `samples`, `sample_rate`, `frame_ms`
 
 Parameters with no declared default include `samples`, `sample_rate`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.3.6-py3-none-any.whl` and `deepeval-4.3.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "deepeval-4.3.7-py3-none-any.whl" "deepeval.metrics.v
 
 [PyPI · 4.3.6 · 2026-11-25](https://pypi.org/project/deepeval/4.3.6/#files) · [PyPI · 4.3.7 · 2026-12-01](https://pypi.org/project/deepeval/4.3.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+In two separate environments, follow the import path your application uses to reach `frame_samples`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -43,4 +44,4 @@ I would look up references to `frame_samples` and trace the import used by the a
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+If a project supports both 4.3.6 and 4.3.7, where should it check whether `frame_samples` is available?

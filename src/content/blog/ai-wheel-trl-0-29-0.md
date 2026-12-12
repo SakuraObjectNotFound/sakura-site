@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 0.28.0 和 0.29.0 两份 Python 发行文件，utils.generate_model_card 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.28.0 with 0.29.0
 
-The definition of `trl.trainer.utils.generate_model_card` shows the following differences.
+Compare the signature of `trl.trainer.utils.generate_model_card` in 0.28.0 and 0.29.0. Start with the arguments your application passes by name.
 
 - New named parameters · `trackio_url`
 - New names without a default · `trackio_url`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-0.28.0-py3-none-any.whl` and `trl-0.29.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "trl-0.29.0-py3-none-any.whl" "trl.trainer.utils.gene
 
 [PyPI · 0.28.0 · 2026-02-10](https://pypi.org/project/trl/0.28.0/#files) · [PyPI · 0.29.0 · 2026-02-25](https://pypi.org/project/trl/0.29.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `generate_model_card` in your tests that worked with 0.28.0. Bind its arguments against the 0.29.0 signature. Record where `trackio_url` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `trackio_url` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `trackio_url`? What should happen if it reaches `generate_model_card` without that value?

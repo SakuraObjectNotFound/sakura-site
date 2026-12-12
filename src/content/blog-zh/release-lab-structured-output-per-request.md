@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-03-27，本站首次发布于 2026-12-12。
-
 Spring AI 1.1.4 加入动态关闭原生结构化输出的能力。一个接口返回对象、另一个接口写自由文本时，值得检查两个请求的设置是否彼此独立。 [spring-projects/spring-ai v1.1.4 · 2026-03-26](https://github.com/spring-projects/spring-ai/releases/tag/v1.1.4)
 
 ## 在项目里验证

@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察均值方差归一化。固定 test_mvn 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-08-03. First published on 2026-12-12.
-
 The selected axes determine which elements contribute to the mean and variance. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 13 in `X`, change `0.01665257` to `1.016653`. 9 values change in `Y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `X` | `float32` | `[3, 3, 3, 1]` | `0.8439683, 0.5665144, 0.05836735, 0.02916367` |
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_mvn", 13)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 X[flat 13]: 0.01665257 -> 1.016653

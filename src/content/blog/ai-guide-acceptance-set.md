@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI Guide", "Evaluation"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "保存五个输入及预期条件，让每一次改提示词都有可以复跑的检查。答案措辞可以不同，事实和状态要对得上。"
 ---
-
-Archive date 2026-11-26. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 skl2onnx 的 1.20.0 和 1.21.0 两份 Python 发行文件，nearest_neighbours.onnx_nearest_neighbors_indices_radius 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.20.0 with 1.21.0
 
-The definition of `skl2onnx.operator_converters.nearest_neighbours.onnx_nearest_neighbors_indices_radius` shows the following differences.
+Compare the signature of `skl2onnx.operator_converters.nearest_neighbours.onnx_nearest_neighbors_indices_radius` in 1.20.0 and 1.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `outlier_label`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `skl2onnx-1.20.0-py3-none-any.whl` and `skl2onnx-1.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "skl2onnx-1.21.0-py3-none-any.whl" "skl2onnx.operator
 
 [PyPI · 1.20.0 · 2026-01-30](https://pypi.org/project/skl2onnx/1.20.0/#files) · [PyPI · 1.21.0 · 2026-12-10](https://pypi.org/project/skl2onnx/1.21.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 1.20.0 call to `onnx_nearest_neighbors_indices_radius` and repeat it on 1.21.0 with the same arguments. Then pass `outlier_label` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.21.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `outlier_label` explicitly. The sourc
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `onnx_nearest_neighbors_indices_radius` use when you omit `outlier_label` in 1.21.0? Which observable result would you compare with 1.20.0?

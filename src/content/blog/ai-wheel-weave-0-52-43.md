@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.52.42 和 0.52.43 两份 Python 发行文件，llm_completion.lite_llm_completion 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.52.42 with 0.52.43
 
-The definition of `weave.trace_server.llm_completion.lite_llm_completion` shows the following differences.
+Compare the signature of `weave.trace_server.llm_completion.lite_llm_completion` in 0.52.42 and 0.52.43. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `return_type`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.52.42-py3-none-any.whl` and `weave-0.52.43-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.52.43-py3-none-any.whl" "weave.trace_server.
 
 [PyPI · 0.52.42 · 2026-06-02](https://pypi.org/project/weave/0.52.42/#files) · [PyPI · 0.52.43 · 2026-06-15](https://pypi.org/project/weave/0.52.43/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `return_type`. Trace one value through the wrapper down to `lite_llm_completion`. Test the call with the same input on 0.52.42 and 0.52.43, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `return_type` explicitly. The source 
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `return_type` go when you replay a call to `lite_llm_completion` against 0.52.43? Check the wrapper as well as the function signature.

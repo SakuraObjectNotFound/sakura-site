@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 1 号算子集中观察动量更新。固定 test_momentum 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-11-02. First published on 2026-12-12.
-
 A change to an optimizer input can appear in both the parameter and its carried state. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 0 in `R`, change `0.1` to `1.1`. 2 values change in `X_new`. All values in `V_new` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `R` | `float32` | `[]` | `0.1` |
@@ -25,7 +25,7 @@ A change to an optimizer input can appear in both the parameter and its carried 
 
 Explicit node attributes are `{"alpha": 0.949999988079071, "beta": 0.10000000149011612, "mode": "standard", "norm_coefficient": 0.0010000000474974513}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -37,7 +37,7 @@ from onnx_lab import probe
 probe("test_momentum", 0)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 R[flat 0]: 0.1 -> 1.1

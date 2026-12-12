@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "一份反复使用的交接规则可以放进 SKILL.md。下面给出一份最小文件、练习输入和验收条件。"
 ---
-
-Archive date 2026-07-08. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

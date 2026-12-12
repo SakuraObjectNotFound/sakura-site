@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.3.9 和 0.3.10 两份 Python 发行文件，chat_ui.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.9 with 0.3.10
 
-The definition of `mlx_vlm.chat_ui.chat` shows the following differences.
+Compare the signature of `mlx_vlm.chat_ui.chat` in 0.3.9 and 0.3.10. Start with the arguments your application passes by name.
 
 - New named parameters · `top_p`, `repetition_penalty`, `system_prompt`
 - New names without a default · `top_p`, `repetition_penalty`, `system_prompt`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.3.9-py3-none-any.whl` and `mlx_vlm-0.3.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.3.10-py3-none-any.whl" "mlx_vlm.chat_ui.ch
 
 [PyPI · 0.3.9 · 2025-12-03](https://pypi.org/project/mlx-vlm/0.3.9/#files) · [PyPI · 0.3.10 · 2026-01-28](https://pypi.org/project/mlx-vlm/0.3.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Find a call to `chat` in your tests that worked with 0.3.9. Bind its arguments against the 0.3.10 signature. Record where `top_p` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `top_p` explicitly. The source signat
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does your caller get `top_p`? What should happen if it reaches `chat` without that value?

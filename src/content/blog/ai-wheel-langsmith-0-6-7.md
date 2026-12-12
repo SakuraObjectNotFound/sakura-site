@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 langsmith 的 0.6.6 和 0.6.7 两份 Python 发行文件，Client.create_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.6.6 with 0.6.7
 
-The definition of `langsmith.client.Client.create_feedback` shows the following differences.
+Compare the signature of `langsmith.client.Client.create_feedback` in 0.6.6 and 0.6.7. Start with the arguments your application passes by name.
 
 - New named parameters · `session_id`, `start_time`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langsmith-0.6.6-py3-none-any.whl` and `langsmith-0.6.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langsmith-0.6.7-py3-none-any.whl" "langsmith.client.
 
 [PyPI · 0.6.6 · 2026-01-27](https://pypi.org/project/langsmith/0.6.6/#files) · [PyPI · 0.6.7 · 2026-01-31](https://pypi.org/project/langsmith/0.6.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 0.6.6 call to `create_feedback` and repeat it on 0.6.7 with the same arguments. Then pass `session_id` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.6.7.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `session_id` explicitly. The source s
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `create_feedback` use when you omit `session_id` in 0.6.7? Which observable result would you compare with 0.6.6?

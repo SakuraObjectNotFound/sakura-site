@@ -7,6 +7,7 @@ ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://github.com/an
 tags: ["AI News", "Model Catalog", "anthropic"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
 ## 对照这个版本的字段
@@ -22,9 +23,16 @@ draft: false
 
 [Models.dev · 2026-09-22](https://github.com/anomalyco/models.dev/blob/1ba7a9dff9a2be54e824d7211475b8d9d3b4c5de/providers/anthropic/models/claude-opus-5-5.toml) · [Git](https://github.com/anomalyco/models.dev/commit/1ba7a9dff9a2be54e824d7211475b8d9d3b4c5de) · [Model TOML](https://github.com/anomalyco/models.dev/blob/1ba7a9dff9a2be54e824d7211475b8d9d3b4c5de/models/anthropic/claude-opus-5-5.toml)
 
-## 拿一笔文本请求复算
+## 这次请求花多少钱
 
-假定输入 8,192 个普通文本 token，生成 1,000 个文本 token。两项分别按百万 token 折算，合计 0.052768 美元。账单还可能包含工具、缓存或分档费用，本例只算基础文本两项。
+这次请求输入 8,192 个未命中缓存的文本 token，输出 1,000 个。按表中的历史单价，两项合计 **0.052768 美元**。
+
+| 计费项 | 计算过程（美元） |
+|---|---|
+| 输入 | `8,192 × 4 ÷ 1,000,000 = 0.032768` |
+| 输出 | `1,000 × 20 ÷ 1,000,000 = 0.02` |
+
+复核账单时，工具调用、缓存和阶梯计价要单独计算。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 

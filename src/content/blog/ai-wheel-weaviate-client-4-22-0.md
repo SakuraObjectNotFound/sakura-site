@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 weaviate-client 4.21.3 与 4.22.0 的 Python 源文件，本次记录定位到 Boost.blend。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.21.3 with 4.22.0
 
 The inspected source contains a definition for `weaviate.collections.classes.grpc.Boost.blend` in 4.22.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `boosts`, `weight`, `depth`
 
 Parameters with no declared default include `boosts`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weaviate_client-4.21.3-py3-none-any.whl` and `weaviate_client-4.22.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `blend` and trace the import used by the applicati
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Boost.blend before release?
+If a project supports both 4.21.3 and 4.22.0, where should it check whether `blend` is available?

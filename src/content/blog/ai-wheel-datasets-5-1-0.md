@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 datasets 的 5.0.1 和 5.1.0 两份 Python 发行文件，distributed.split_dataset_by_node 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.0.1 with 5.1.0
 
-The definition of `datasets.distributed.split_dataset_by_node` shows the following differences.
+Compare the signature of `datasets.distributed.split_dataset_by_node` in 5.0.1 and 5.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `strategy`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `datasets-5.0.1-py3-none-any.whl` and `datasets-5.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `strategy` explicitly. The source sig
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to distributed.split_dataset_by_node before release?
+What value does `split_dataset_by_node` use when you omit `strategy` in 5.1.0? Which observable result would you compare with 5.0.1?

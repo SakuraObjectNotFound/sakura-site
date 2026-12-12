@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E4%B8%80%E4%BB%B6%E5%B0%8F%E4%BA%
 sourceDate: "1919-12-01"
 readBasisEn: "Wikisource's Call to Arms text, including the date added for the collected version. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库所收《呐喊》本简体转录，保留收入集子时添上的落款。英文为阅读室新译。"
-authorNoteEn: "The narrator gives the officer a handful of coins and then has to ask what he meant by it. That second movement makes me read the ending as a series of questions about his own position."
-authorNoteZh: "叙述者交出一把铜元以后，还要追问自己交钱是什么意思。故事因此留下一串关于他自身位置的问题。"
-questionEn: "At what point do you stop sharing the passenger's explanation of the incident?"
-questionZh: "读到哪一处时，你开始不再认同乘客对这件事的解释？"
+authorNoteEn: "The puller walks on, one step at a time. The man in the rickshaw can barely form a thought. Then his hand moves, reaching for the coins. At the pause after “Please give these to him…” I always wonder what he could have said if the policeman had asked, “What for?”"
+authorNoteZh: "车夫扶着人一步一步往前走，坐在车里的“我”却连一个念头也转不动。直到掏钱，手倒先动了。每读到“请你给他……”的省略号，我都想知道，要是巡警这时反问一句“给他做什么”，乘客能接上话吗？"
+questionEn: "If the policeman had taken the coins as the fare, would the passenger still have gone on questioning himself all the way home?"
+questionZh: "如果巡警把铜元当作车钱收下，“我”还会一路追问自己吗？"
 publicDomain: true
 ---
 
@@ -48,13 +48,13 @@ When he heard what the woman said, the puller did not hesitate. Still supporting
 
 A strange feeling came over me. The sight of his dusty back loomed suddenly larger. The farther he went, the larger it grew, until I had to look up to see him. More and more I felt him bearing down upon me, almost as though he meant to squeeze the smallness out from beneath my fur coat.
 
-Something in me seemed to have stalled. I sat without moving or thinking and only got down when I saw a policeman come out of the substation.
+For a moment I seemed to have lost the power to move. I sat there quite still, my mind a blank. Only when a policeman came out of the station did I climb down.
 
 “Find another rickshaw,” he said, coming toward me. “He can't take you any farther.”
 
 Without thinking, I fished a large handful of copper coins from my coat pocket and gave them to the policeman. “Please give these to him…”
 
-The wind had died completely, and the road was still quiet. I walked on thinking, almost afraid to think about myself. Put everything else aside. What had I meant by that handful of coins? Was I rewarding him? Was I in any position to judge him? I could give myself no answer.
+The wind had died completely, and the road was still quiet. I walked on, turning it over in my mind, almost afraid to turn my thoughts on myself. Leave the rest aside. What had I meant by that handful of coins? A reward? What right had I to sit in judgement on the man? I had no answer.
 
 I still remember this often. It still causes me pain and forces me to try to think about myself. The civil and military achievements of those years are like the old lines from Confucius and the poems I read as a child. I could not recite half a sentence. This one small incident alone keeps rising before my eyes, clearer at times than ever, making me ashamed, urging me to change and giving me more courage and hope.
 

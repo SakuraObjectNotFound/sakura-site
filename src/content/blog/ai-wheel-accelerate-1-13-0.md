@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 accelerate 的 1.12.0 和 1.13.0 两份 Python 发行文件，fsdp_utils.fsdp2_load_full_state_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.12.0 with 1.13.0
 
-The definition of `accelerate.utils.fsdp_utils.fsdp2_load_full_state_dict` shows the following differences.
+Compare the signature of `accelerate.utils.fsdp_utils.fsdp2_load_full_state_dict` in 1.12.0 and 1.13.0. Start with the arguments your application passes by name.
 
 - New named parameters · `cpu_offload`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `accelerate-1.12.0-py3-none-any.whl` and `accelerate-1.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "accelerate-1.13.0-py3-none-any.whl" "accelerate.util
 
 [PyPI · 1.12.0 · 2025-11-21](https://pypi.org/project/accelerate/1.12.0/#files) · [PyPI · 1.13.0 · 2026-03-04](https://pypi.org/project/accelerate/1.13.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 1.12.0 call to `fsdp2_load_full_state_dict` and repeat it on 1.13.0 with the same arguments. Then pass `cpu_offload` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.13.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `cpu_offload` explicitly. The source 
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `fsdp2_load_full_state_dict` use when you omit `cpu_offload` in 1.13.0? Which observable result would you compare with 1.12.0?

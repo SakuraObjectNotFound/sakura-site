@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 albucore 0.0.41 与 0.1.0 的发行元数据，检查 numkong 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.0.41 with 0.1.0
+
+Find `numkong` in the lockfile for your deployed application. Compare the pinned version with the declarations for 0.0.41 and 0.1.0. A dependency can also arrive through another package.
 
 | Release | Declaration for numkong |
 |---|---|
 | 0.0.41 | not listed directly |
 | 0.1.0 | `>=7.0.0` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.0.41-py3-none-any.whl` and `albucore-0.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for numkong beside these declarations. A ma
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to numkong before release?
+Which package in your environment sets the tightest constraint on `numkong`? What version would the resolver pick after the upgrade?

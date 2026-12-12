@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-03-26", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.11.1 到 1.12.1 的变化
 
-在 `crewai.memory.unified_memory.Memory.remember` 的定义位置，可以看到这些差异。
+从 1.11.1 升到 1.12.1 时，先看 `crewai.memory.unified_memory.Memory.remember` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `root_scope`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `crewai-1.11.1-py3-none-any.whl` 与 `crewai-1.12.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "crewai-1.12.1-py3-none-any.whl" "crewai.memory.unifi
 
 ## 思考
 
-要把 Memory.remember 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 1.12.1 调用 `remember` 时，省略 `root_scope` 会取什么值？你准备拿哪一项结果和 1.11.1 对照？

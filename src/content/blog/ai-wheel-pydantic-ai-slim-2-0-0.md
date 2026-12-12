@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 pydantic-ai-slim 的 1.107.0 和 2.0.0 两份 Python 发行文件，image_generation.image_generation_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.107.0 with 2.0.0
 
-The definition of `pydantic_ai.common_tools.image_generation.image_generation_tool` shows the following differences.
+Compare the signature of `pydantic_ai.common_tools.image_generation.image_generation_tool` in 1.107.0 and 2.0.0. Start with the arguments your application passes by name.
 
 - New names without a default · `native_tool`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_ai_slim-1.107.0-py3-none-any.whl` and `pydantic_ai_slim-2.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_ai_slim-2.0.0-py3-none-any.whl" "pydantic_a
 
 [PyPI · 1.107.0 · 2026-06-10](https://pypi.org/project/pydantic-ai-slim/1.107.0/#files) · [PyPI · 2.0.0 · 2026-06-23](https://pypi.org/project/pydantic-ai-slim/2.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `image_generation_tool` in your tests that worked with 1.107.0. Bind its arguments against the 2.0.0 signature. Record where `native_tool` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `native_tool` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `native_tool`? What should happen if it reaches `image_generation_tool` without that value?

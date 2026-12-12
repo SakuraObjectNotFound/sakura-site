@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察卷积窗口。固定 test_conv_with_strides_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-08-09. First published on 2026-12-12.
-
 One input location can contribute to several output receptive fields. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 17 in `x`, change `17` to `18`. 2 values change in `y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[1, 1, 7, 5]` | `0, 1, 2, 3` |
@@ -22,7 +22,7 @@ One input location can contribute to several output receptive fields. The inputs
 
 Explicit node attributes are `{"kernel_shape": [3, 3], "pads": [1, 1, 1, 1], "strides": [2, 2]}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_conv_with_strides_padding", 17)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 17]: 17 -> 18

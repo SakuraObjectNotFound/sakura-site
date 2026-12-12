@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 numpyro 0.19.0 与 0.20.0 的 Python 源文件，本次记录定位到 LeftTruncatedDistribution.cdf。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.19.0 with 0.20.0
 
 The inspected source contains a definition for `numpyro.distributions.truncated.LeftTruncatedDistribution.cdf` in 0.20.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `value`
 
 Parameters with no declared default include `value`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `numpyro-0.19.0-py3-none-any.whl` and `numpyro-0.20.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "numpyro-0.20.0-py3-none-any.whl" "numpyro.distributi
 
 [PyPI · 0.19.0 · 2025-08-05](https://pypi.org/project/numpyro/0.19.0/#files) · [PyPI · 0.20.0 · 2026-01-30](https://pypi.org/project/numpyro/0.20.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+In two separate environments, follow the import path your application uses to reach `cdf`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -43,4 +44,4 @@ I would look up references to `cdf` and trace the import used by the application
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+If a project supports both 0.19.0 and 0.20.0, where should it check whether `cdf` is available?

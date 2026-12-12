@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.15.8 和 1.15.9 两份 Python 发行文件，loader.load_skill 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.8 with 1.15.9
 
-The definition of `crewai.skills.loader.load_skill` shows the following differences.
+Compare the signature of `crewai.skills.loader.load_skill` in 1.15.8 and 1.15.9. Start with the arguments your application passes by name.
 
 - New named parameters · `activate`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.15.8-py3-none-any.whl` and `crewai-1.15.9-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.15.9-py3-none-any.whl" "crewai.skills.loade
 
 [PyPI · 1.15.8 · 2026-07-28](https://pypi.org/project/crewai/1.15.8/#files) · [PyPI · 1.15.9 · 2026-07-30](https://pypi.org/project/crewai/1.15.9/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 1.15.8 call to `load_skill` and repeat it on 1.15.9 with the same arguments. Then pass `activate` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.9.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `activate` explicitly. The source sig
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `load_skill` use when you omit `activate` in 1.15.9? Which observable result would you compare with 1.15.8?

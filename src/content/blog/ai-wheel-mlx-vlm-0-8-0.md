@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.7.12 和 0.8.0 两份 Python 发行文件，utils.load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.7.12 with 0.8.0
 
-The definition of `mlx_vlm.utils.load_model` shows the following differences.
+Compare the signature of `mlx_vlm.utils.load_model` in 0.7.12 and 0.8.0. Start with the arguments your application passes by name.
 
 - New named parameters · `sharding_group`, `progress_callback`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.7.12-py3-none-any.whl` and `mlx_vlm-0.8.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.8.0-py3-none-any.whl" "mlx_vlm.utils.load_
 
 [PyPI · 0.7.12 · 2026-11-04](https://pypi.org/project/mlx-vlm/0.7.12/#files) · [PyPI · 0.8.0 · 2026-11-16](https://pypi.org/project/mlx-vlm/0.8.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.7.12 call to `load_model` and repeat it on 0.8.0 with the same arguments. Then pass `sharding_group` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.8.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `sharding_group` explicitly. The sour
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `load_model` use when you omit `sharding_group` in 0.8.0? Which observable result would you compare with 0.7.12?

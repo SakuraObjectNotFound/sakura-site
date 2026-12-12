@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 arize-phoenix-client 的 2.5.0 和 2.6.0 两份 Python 发行文件，Datasets.create_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.0 with 2.6.0
 
-The definition of `phoenix.client.resources.datasets.Datasets.create_dataset` shows the following differences.
+Compare the signature of `phoenix.client.resources.datasets.Datasets.create_dataset` in 2.5.0 and 2.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `split_key`, `example_id_key`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-2.5.0-py3-none-any.whl` and `arize_phoenix_client-2.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-2.6.0-py3-none-any.whl" "phoeni
 
 [PyPI · 2.5.0 · 2026-04-25](https://pypi.org/project/arize-phoenix-client/2.5.0/#files) · [PyPI · 2.6.0 · 2026-04-29](https://pypi.org/project/arize-phoenix-client/2.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 2.5.0 call to `create_dataset` and repeat it on 2.6.0 with the same arguments. Then pass `split_key` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.0.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `split_key` explicitly. The source si
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `create_dataset` use when you omit `split_key` in 2.6.0? Which observable result would you compare with 2.5.0?

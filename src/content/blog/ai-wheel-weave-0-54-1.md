@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 weave 0.54.0 与 0.54.1 的 Python 源文件，本次记录定位到 WeaveOtelTracingProcessor.record_tool_call_id。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.54.0 with 0.54.1
 
 The inspected source contains a definition for `weave.integrations.openai_agents.otel_processor.WeaveOtelTracingProcessor.record_tool_call_id` in 0.54.1. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `span_id`, `call_id`
 
 Parameters with no declared default include `span_id`, `call_id`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.54.0-py3-none-any.whl` and `weave-0.54.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "weave-0.54.1-py3-none-any.whl" "weave.integrations.o
 
 [PyPI · 0.54.0 · 2026-10-23](https://pypi.org/project/weave/0.54.0/#files) · [PyPI · 0.54.1 · 2026-11-05](https://pypi.org/project/weave/0.54.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `record_tool_call_id`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -43,4 +44,4 @@ I would look up references to `record_tool_call_id` and trace the import used by
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 0.54.0 and 0.54.1, where should it check whether `record_tool_call_id` is available?

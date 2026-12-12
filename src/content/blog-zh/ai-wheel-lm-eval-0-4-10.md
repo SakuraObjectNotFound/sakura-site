@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-01-27", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.4.9 到 0.4.10 的变化
 
-在 `lm_eval.models.utils.truncate_tokens` 的定义位置，可以看到这些差异。
+从 0.4.9 升到 0.4.10 时，先看 `lm_eval.models.utils.truncate_tokens` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `side`
 - 旧版单有的形参 · `tokenizer`, `strategy`
 - 旧版单有的无默认值项 · `tokenizer`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `lm_eval-0.4.9-py3-none-any.whl` 与 `lm_eval-0.4.10-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "lm_eval-0.4.10-py3-none-any.whl" "lm_eval.models.uti
 
 [PyPI · 0.4.9 · 2025-06-19](https://pypi.org/project/lm-eval/0.4.9/#files) · [PyPI · 0.4.10 · 2026-01-27](https://pypi.org/project/lm-eval/0.4.10/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+在调用代码里搜索 `tokenizer`，挑一个具体的值，沿着封装层追到 `truncate_tokens`。在 0.4.9 和 0.4.10 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "lm_eval-0.4.10-py3-none-any.whl" "lm_eval.models.uti
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+在 0.4.10 里重放一次 `truncate_tokens` 调用，参数 `tokenizer` 最终去了哪里？把外层封装也一起查一遍。

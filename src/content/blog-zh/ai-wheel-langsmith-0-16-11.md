@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.16.10 到 0.16.11 的变化
 
-在 `langsmith.resources.data_planes.DataPlanesResource.create` 的定义位置，可以看到这些差异。
+从 0.16.10 升到 0.16.11 时，先看 `langsmith.resources.data_planes.DataPlanesResource.create` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `custom_hostname`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langsmith-0.16.10-py3-none-any.whl` 与 `langsmith-0.16.11-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "langsmith-0.16.11-py3-none-any.whl" "langsmith.resou
 
 ## 思考
 
-要把 DataPlanesResource.create 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 0.16.11 调用 `create` 时，省略 `custom_hostname` 会取什么值？你准备拿哪一项结果和 0.16.10 对照？

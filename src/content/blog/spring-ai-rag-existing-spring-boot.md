@@ -331,17 +331,25 @@ A few details matter more than the code:
 | Prompt injection in docs | Model follows document instructions | Delimit context; instruct the model; validate output |
 | Stale index | New documents never appear | Make ingestion part of the write path or a scheduled job |
 
-## When RAG is the wrong tool
+## Test tenant isolation with two return policies
 
-RAG fits **unstructured text that updates faster than a fine-tuning cycle**. Relational lookups belong in SQL or tool calls. Small corpora can fit directly in the prompt. Aggregation questions such as "how many orders" need a database query.
+Ask the same question from two shops’ support accounts. “How long after delivery can a customer return an item?” Give each shop a test policy with identical wording apart from the deadline. Import each passage under the corresponding account and attach a distinct source label.
 
-The useful mental model: RAG is a search problem first, a prompting problem second. If search returns the wrong five chunks, no prompt will fix it.
+| Signed in as | Policy | Expected source | Expected answer |
+|---|---|---|---|
+| Shop A | 7 days | `returns-a` | Within 7 days of delivery |
+| Shop B | 30 days | `returns-b` | Within 30 days of delivery |
+| Shop C, with an empty index | Unknown | None | The available documents do not specify a deadline |
 
-## What to build next
+Record the document ID, `tenantId` and `source` of each retrieved passage alongside the answer. If Shop A gets the right answer and a passage from Shop B enters the context, the test fails. Inspect the retrieval filter and the metadata written during ingestion before changing the prompt.
 
-Once the basic pipeline works, add an evaluation set of 50–100 real questions with known answers. Measure retrieval recall separately from answer quality. Most teams discover that their prompt is fine and their chunking is not.
+Next, change Shop A’s deadline to 14 days. Replace the old chunks using the application’s update procedure and repeat the question. Check whether the old passage still appears in the top five. This catches stale chunks and delays in indexing.
 
-The next article in this series covers streaming the answer to the browser with SSE, including the proxy settings that silently buffer the stream.
+## Trace an answer back to its source
+
+For each real support question, mark one passage that answers it. Record whether the top five results include that passage, then check the numbers, units and conditions in the reply. When retrieval succeeds and the deadline is wrong, inspect the text passed to the model for a missing qualifier such as “after delivery” or a cut-off exception.
+
+Use the operational database for order counts and the current status of a transaction. Retrieve policy wording, exceptions and return instructions from the manual so that a support agent can check the cited passages.
 
 ## Related
 

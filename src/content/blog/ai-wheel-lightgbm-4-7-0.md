@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 lightgbm 的 4.6.0 和 4.7.0 两份 Python 发行文件，LGBMModel.fit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.6.0 with 4.7.0
 
-The definition of `lightgbm.sklearn.LGBMModel.fit` shows the following differences.
+Compare the signature of `lightgbm.sklearn.LGBMModel.fit` in 4.6.0 and 4.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `eval_X`, `eval_y`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `lightgbm-4.6.0-py3-none-win_amd64.whl` and `lightgbm-4.7.0-py3-none-win_amd64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "lightgbm-4.7.0-py3-none-win_amd64.whl" "lightgbm.skl
 
 [PyPI · 4.6.0 · 2025-02-15](https://pypi.org/project/lightgbm/4.6.0/#files) · [PyPI · 4.7.0 · 2026-07-18](https://pypi.org/project/lightgbm/4.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 4.6.0 call to `fit` and repeat it on 4.7.0 with the same arguments. Then pass `eval_X` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.7.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `eval_X` explicitly. The source signa
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `fit` use when you omit `eval_X` in 4.7.0? Which observable result would you compare with 4.6.0?

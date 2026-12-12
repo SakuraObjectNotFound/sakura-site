@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-index-workflows 的 2.25.0 和 2.26.0 两份 Python 发行文件，state_store.serialize_dict_state_data 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.25.0 with 2.26.0
 
-The definition of `workflows.context.state_store.serialize_dict_state_data` shows the following differences.
+Compare the signature of `workflows.context.state_store.serialize_dict_state_data` in 2.25.0 and 2.26.0. Start with the arguments your application passes by name.
 
 - New named parameters · `encode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_workflows-2.25.0-py3-none-any.whl` and `llama_index_workflows-2.26.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "llama_index_workflows-2.26.0-py3-none-any.whl" "work
 
 [PyPI · 2.25.0 · 2026-09-25](https://pypi.org/project/llama-index-workflows/2.25.0/#files) · [PyPI · 2.26.0 · 2026-10-11](https://pypi.org/project/llama-index-workflows/2.26.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 2.25.0 call to `serialize_dict_state_data` and repeat it on 2.26.0 with the same arguments. Then pass `encode` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.26.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `encode` explicitly. The source signa
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `serialize_dict_state_data` use when you omit `encode` in 2.26.0? Which observable result would you compare with 2.25.0?

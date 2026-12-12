@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 pydantic-evals 的 1.107.7 和 2.52.0 两份 Python 发行文件，EvaluationReport.console_table 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.107.7 with 2.52.0
 
-The definition of `pydantic_evals.reporting.EvaluationReport.console_table` shows the following differences.
+Compare the signature of `pydantic_evals.reporting.EvaluationReport.console_table` in 1.107.7 and 2.52.0. Start with the arguments your application passes by name.
 
 - New named parameters · `ascii_only`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_evals-1.107.7-py3-none-any.whl` and `pydantic_evals-2.52.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_evals-2.52.0-py3-none-any.whl" "pydantic_ev
 
 [PyPI · 1.107.7 · 2026-09-30](https://pypi.org/project/pydantic-evals/1.107.7/#files) · [PyPI · 2.52.0 · 2026-09-30](https://pypi.org/project/pydantic-evals/2.52.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 1.107.7 call to `console_table` and repeat it on 2.52.0 with the same arguments. Then pass `ascii_only` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.52.0.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `ascii_only` explicitly. The source s
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `console_table` use when you omit `ascii_only` in 2.52.0? Which observable result would you compare with 1.107.7?

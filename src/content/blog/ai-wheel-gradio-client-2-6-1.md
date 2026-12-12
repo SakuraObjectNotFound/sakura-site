@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 gradio-client 的 2.6.0 和 2.6.1 两份 Python 发行文件，utils.stream_sse_v1plus 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.0 with 2.6.1
 
-The definition of `gradio_client.utils.stream_sse_v1plus` shows the following differences.
+Compare the signature of `gradio_client.utils.stream_sse_v1plus` in 2.6.0 and 2.6.1. Start with the arguments your application passes by name.
 
 - New named parameters · `pending_lock`
 - New names without a default · `pending_lock`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `gradio_client-2.6.0-py3-none-any.whl` and `gradio_client-2.6.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "gradio_client-2.6.1-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.6.0 · 2026-07-29](https://pypi.org/project/gradio-client/2.6.0/#files) · [PyPI · 2.6.1 · 2026-08-24](https://pypi.org/project/gradio-client/2.6.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `stream_sse_v1plus` in your tests that worked with 2.6.0. Bind its arguments against the 2.6.1 signature. Record where `pending_lock` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `pending_lock` explicitly. The source
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `pending_lock`? What should happen if it reaches `stream_sse_v1plus` without that value?

@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.13.2 到 1.14.2 的变化
 
-在 `faiss.swigfaiss.MaskedInvertedLists.prefetch_lists` 的定义位置，可以看到这些差异。
+从 1.13.2 升到 1.14.2 时，先看 `faiss.swigfaiss.MaskedInvertedLists.prefetch_lists` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `nlist_in`
 - 旧版单有的形参 · `nlist`
 - 新增无默认值项 · `nlist_in`
 - 旧版单有的无默认值项 · `nlist`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `faiss_cpu-1.13.2-cp310-abi3-macosx_14_0_arm64.whl` 与 `faiss_cpu-1.14.2-cp310-abi3-macosx_14_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "faiss_cpu-1.14.2-cp310-abi3-macosx_14_0_arm64.whl" "
 
 [PyPI · 1.13.2 · 2025-12-24](https://pypi.org/project/faiss-cpu/1.13.2/#files) · [PyPI · 1.14.2 · 2026-05-22](https://pypi.org/project/faiss-cpu/1.14.2/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两张尺寸不同、各有一个带颜色标记的图做对照，把尺寸、顺序与返回坐标连在同一条记录里。
+从测试里找一条在 1.13.2 上跑通过的 `prefetch_lists` 调用。把原参数按 1.14.2 的签名绑定一次，查清 `nlist_in` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "faiss_cpu-1.14.2-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## 思考
 
-若结果的行列顺序发生变化，哪个标记能最快暴露它？
+你的调用方从哪里取得 `nlist_in`？如果拿不到这个值，调用 `prefetch_lists` 的流程应该在哪一步停下来？

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langchain-google-genai 4.3.6 与 4.3.7 的 Python 源文件，本次记录定位到 ChatGoogleGenerativeAI.aclose。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.3.6 with 4.3.7
 
 The inspected source contains a definition for `langchain_google_genai.chat_models.ChatGoogleGenerativeAI.aclose` in 4.3.7. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_google_genai-4.3.6-py3-none-any.whl` and `langchain_google_genai-4.3.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain_google_genai-4.3.7-py3-none-any.whl" "lang
 
 [PyPI · 4.3.6 · 2026-08-26](https://pypi.org/project/langchain-google-genai/4.3.6/#files) · [PyPI · 4.3.7 · 2026-08-27](https://pypi.org/project/langchain-google-genai/4.3.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `aclose`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would look up references to `aclose` and trace the import used by the applicat
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 4.3.6 and 4.3.7, where should it check whether `aclose` is available?

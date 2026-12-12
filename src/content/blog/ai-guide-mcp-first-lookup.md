@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "用一项可重复的查询认识主机、客户端、服务器和工具。练习可先用下面的模拟结果走通，再换成组织批准的只读连接。"
 ---
-
-Archive date 2026-03-11. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

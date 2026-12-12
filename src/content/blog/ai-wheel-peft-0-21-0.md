@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 peft 的 0.20.0 和 0.21.0 两份 Python 发行文件，UniLoraLayer.update_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.20.0 with 0.21.0
 
-The definition of `peft.tuners.unilora.layer.UniLoraLayer.update_layer` shows the following differences.
+Compare the signature of `peft.tuners.unilora.layer.UniLoraLayer.update_layer` in 0.20.0 and 0.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `config`
 - Names found only in the earlier definition · `r`, `theta_d_length`, `unilora_dropout`
 - New names without a default · `config`
 - Names formerly required in the definition · `r`, `theta_d_length`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `peft-0.20.0-py3-none-any.whl` and `peft-0.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `config` explicitly. The source signa
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to UniLoraLayer.update_layer before release?
+Where does your caller get `config`? What should happen if it reaches `update_layer` without that value?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 1.10.0 和 1.11.0 两份 Python 发行文件，VLLMClient.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.10.0 with 1.11.0
 
-The definition of `trl.generation.vllm_client.VLLMClient.chat` shows the following differences.
+Compare the signature of `trl.generation.vllm_client.VLLMClient.chat` in 1.10.0 and 1.11.0. Start with the arguments your application passes by name.
 
 - New named parameters · `max_concurrent_requests`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-1.10.0-py3-none-any.whl` and `trl-1.11.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "trl-1.11.0-py3-none-any.whl" "trl.generation.vllm_cl
 
 [PyPI · 1.10.0 · 2026-08-13](https://pypi.org/project/trl/1.10.0/#files) · [PyPI · 1.11.0 · 2026-08-26](https://pypi.org/project/trl/1.11.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.10.0 call to `chat` and repeat it on 1.11.0 with the same arguments. Then pass `max_concurrent_requests` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.11.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `max_concurrent_requests` explicitly.
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `chat` use when you omit `max_concurrent_requests` in 1.11.0? Which observable result would you compare with 1.10.0?

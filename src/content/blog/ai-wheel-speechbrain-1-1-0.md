@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 speechbrain 的 1.0.3 和 1.1.0 两份 Python 发行文件，Pretrained.from_hparams 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.3 with 1.1.0
 
-The definition of `speechbrain.inference.interfaces.Pretrained.from_hparams` shows the following differences.
+Compare the signature of `speechbrain.inference.interfaces.Pretrained.from_hparams` in 1.0.3 and 1.1.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `pymodule_file`, `overrides`, `savedir`, `use_auth_token`, `revision`, `download_only`, `huggingface_cache_dir`, `overrides_must_match`, `local_strategy`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `speechbrain-1.0.3-py3-none-any.whl` and `speechbrain-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "speechbrain-1.1.0-py3-none-any.whl" "speechbrain.inf
 
 [PyPI · 1.0.3 · 2025-04-07](https://pypi.org/project/speechbrain/1.0.3/#files) · [PyPI · 1.1.0 · 2026-03-31](https://pypi.org/project/speechbrain/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Search your call sites for `pymodule_file`. Trace one value through the wrapper down to `from_hparams`. Test the call with the same input on 1.0.3 and 1.1.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `pymodule_file` explicitly. The sourc
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+Where does `pymodule_file` go when you replay a call to `from_hparams` against 1.1.0? Check the wrapper as well as the function signature.

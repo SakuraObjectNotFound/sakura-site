@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 haystack-ai 的 2.28.0 和 2.29.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.28.0 with 2.29.0
 
-The definition of `haystack.components.generators.chat.llm.LLM.run` shows the following differences.
+Compare the signature of `haystack.components.generators.chat.llm.LLM.run` in 2.28.0 and 2.29.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `messages`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-2.28.0-py3-none-any.whl` and `haystack_ai-2.29.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "haystack_ai-2.29.0-py3-none-any.whl" "haystack.compo
 
 [PyPI · 2.28.0 · 2026-04-20](https://pypi.org/project/haystack-ai/2.28.0/#files) · [PyPI · 2.29.0 · 2026-05-12](https://pypi.org/project/haystack-ai/2.29.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Search your call sites for `messages`. Trace one value through the wrapper down to `run`. Test the call with the same input on 2.28.0 and 2.29.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `messages` explicitly. The source sig
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does `messages` go when you replay a call to `run` against 2.29.0? Check the wrapper as well as the function signature.

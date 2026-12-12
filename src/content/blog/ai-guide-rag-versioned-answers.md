@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI Guide", "AI foundations"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "把查资料与写回答拆开各看一次。两份只有一个条款不同的文件，就能演示错误是在哪一步发生的。"
 ---
-
-Archive date 2026-09-24. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

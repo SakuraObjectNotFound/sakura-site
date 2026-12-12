@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.19.1 到 1.20.0 的变化
 
-在 `optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward` 的定义位置，可以看到这些差异。
+从 1.19.1 升到 1.20.0 时，先看 `optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `output_attentions`, `output_hidden_states`, `return_dict`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `optimum_habana-1.19.1-py3-none-any.whl` 与 `optimum_habana-1.20.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "optimum_habana-1.20.0-py3-none-any.whl" "optimum.hab
 
 [PyPI · 1.19.1 · 2025-10-21](https://pypi.org/project/optimum-habana/1.19.1/#files) · [PyPI · 1.20.0 · 2026-01-14](https://pypi.org/project/optimum-habana/1.20.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+在调用代码里搜索 `output_attentions`，挑一个具体的值，沿着封装层追到 `forward`。在 1.19.1 和 1.20.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "optimum_habana-1.20.0-py3-none-any.whl" "optimum.hab
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+在 1.20.0 里重放一次 `forward` 调用，参数 `output_attentions` 最终去了哪里？把外层封装也一起查一遍。

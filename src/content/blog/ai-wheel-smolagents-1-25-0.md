@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 smolagents 1.24.0 与 1.25.0 的 Python 源文件，本次记录定位到 SafeSerializer.dumps。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.24.0 with 1.25.0
 
 The inspected source contains a definition for `smolagents.serialization.SafeSerializer.dumps` in 1.25.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `obj`, `allow_pickle`
 
 Parameters with no declared default include `obj`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `smolagents-1.24.0-py3-none-any.whl` and `smolagents-1.25.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "smolagents-1.25.0-py3-none-any.whl" "smolagents.seri
 
 [PyPI · 1.24.0 · 2026-01-16](https://pypi.org/project/smolagents/1.24.0/#files) · [PyPI · 1.25.0 · 2026-05-14](https://pypi.org/project/smolagents/1.25.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `dumps`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -43,4 +44,4 @@ I would look up references to `dumps` and trace the import used by the applicati
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 1.24.0 and 1.25.0, where should it check whether `dumps` is available?

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.2.21 到 0.3.0 的变化
 
-在 `albucore.geometric.remap` 的定义位置，可以看到这些差异。
+从 0.2.21 升到 0.3.0 时，先看 `albucore.geometric.remap` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `layout`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `albucore-0.2.21-py3-none-any.whl` 与 `albucore-0.3.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "albucore-0.3.0-py3-none-any.whl" "albucore.geometric
 
 [PyPI · 0.2.21 · 2026-10-05](https://pypi.org/project/albucore/0.2.21/#files) · [PyPI · 0.3.0 · 2026-10-12](https://pypi.org/project/albucore/0.3.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+保留一条在 0.2.21 下通过的 `remap` 调用，原样放到 0.3.0 里跑一遍。再按新签名给 `layout` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "albucore-0.3.0-py3-none-any.whl" "albucore.geometric
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+用 0.3.0 调用 `remap` 时，省略 `layout` 会取什么值？你准备拿哪一项结果和 0.2.21 对照？

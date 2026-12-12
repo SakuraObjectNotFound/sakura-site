@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-05-25", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.4.5 到 2.4.7 的变化
 
-在 `mistralai.gcp.client.chat.Chat.stream` 的定义位置，可以看到这些差异。
+从 2.4.5 升到 2.4.7 时，先看 `mistralai.gcp.client.chat.Chat.stream` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `reasoning_effort`, `guardrails`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mistralai-2.4.5-py3-none-any.whl` 与 `mistralai-2.4.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "mistralai-2.4.7-py3-none-any.whl" "mistralai.gcp.cli
 
 [PyPI · 2.4.5 · 2026-05-07](https://pypi.org/project/mistralai/2.4.5/#files) · [PyPI · 2.4.7 · 2026-05-25](https://pypi.org/project/mistralai/2.4.7/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+保留一条在 2.4.5 下通过的 `stream` 调用，原样放到 2.4.7 里跑一遍。再按新签名给 `reasoning_effort` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "mistralai-2.4.7-py3-none-any.whl" "mistralai.gcp.cli
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+用 2.4.7 调用 `stream` 时，省略 `reasoning_effort` 会取什么值？你准备拿哪一项结果和 2.4.5 对照？

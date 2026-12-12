@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 pymupdf4llm 的 0.2.7 和 0.2.8 两份 Python 发行文件，document_layout.make_page_chunk 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.7 with 0.2.8
 
-The definition of `pymupdf4llm.helpers.document_layout.make_page_chunk` shows the following differences.
+Compare the signature of `pymupdf4llm.helpers.document_layout.make_page_chunk` in 0.2.7 and 0.2.8. Start with the arguments your application passes by name.
 
 - New named parameters · `string_lengths`
 - New names without a default · `string_lengths`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymupdf4llm-0.2.7-py3-none-any.whl` and `pymupdf4llm-0.2.8-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "pymupdf4llm-0.2.8-py3-none-any.whl" "pymupdf4llm.hel
 
 [PyPI · 0.2.7 · 2025-12-07](https://pypi.org/project/pymupdf4llm/0.2.7/#files) · [PyPI · 0.2.8 · 2026-01-04](https://pypi.org/project/pymupdf4llm/0.2.8/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `make_page_chunk` in your tests that worked with 0.2.7. Bind its arguments against the 0.2.8 signature. Record where `string_lengths` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `string_lengths` explicitly. The sour
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `string_lengths`? What should happen if it reaches `make_page_chunk` without that value?

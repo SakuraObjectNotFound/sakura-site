@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 llama-index-llms-openai 0.7.8 与 0.7.9 的 Python 源文件，本次记录定位到 utils.get_openai_reasoning_content。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.7.8 with 0.7.9
 
 The inspected source contains a definition for `llama_index.llms.openai.utils.get_openai_reasoning_content` in 0.7.9. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `message`
 
 Parameters with no declared default include `message`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_llms_openai-0.7.8-py3-none-any.whl` and `llama_index_llms_openai-0.7.9-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `get_openai_reasoning_content` and trace the impor
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to utils.get_openai_reasoning_content before release?
+If a project supports both 0.7.8 and 0.7.9, where should it check whether `get_openai_reasoning_content` is available?

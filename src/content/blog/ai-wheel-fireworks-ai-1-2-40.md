@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 fireworks-ai 的 1.2.39 和 1.2.40 两份 Python 发行文件，FiretitanTrainingClient.optim_step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.39 with 1.2.40
 
-The definition of `fireworks.training.sdk.client.FiretitanTrainingClient.optim_step` shows the following differences.
+Compare the signature of `fireworks.training.sdk.client.FiretitanTrainingClient.optim_step` in 1.2.39 and 1.2.40. Start with the arguments your application passes by name.
 
 - New named parameters · `optim_params`
 - Names formerly required in the definition · `adam_params`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `fireworks_ai-1.2.39-py3-none-any.whl` and `fireworks_ai-1.2.40-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.40-py3-none-any.whl" "fireworks.tra
 
 [PyPI · 1.2.39 · 2026-11-26](https://pypi.org/project/fireworks-ai/1.2.39/#files) · [PyPI · 1.2.40 · 2026-11-30](https://pypi.org/project/fireworks-ai/1.2.40/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Take a working 1.2.39 call to `optim_step` and repeat it on 1.2.40 with the same arguments. Then pass `optim_params` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.40.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `optim_params` explicitly. The source
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+What value does `optim_step` use when you omit `optim_params` in 1.2.40? Which observable result would you compare with 1.2.39?

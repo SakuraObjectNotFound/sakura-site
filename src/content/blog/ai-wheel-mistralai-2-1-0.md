@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 2.0.5 和 2.1.0 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.5 with 2.1.0
 
-The definition of `mistralai.client.chat.Chat.stream` shows the following differences.
+Compare the signature of `mistralai.client.chat.Chat.stream` in 2.0.5 and 2.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `additional_properties`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-2.0.5-py3-none-any.whl` and `mistralai-2.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mistralai-2.1.0-py3-none-any.whl" "mistralai.client.
 
 [PyPI · 2.0.5 · 2026-03-18](https://pypi.org/project/mistralai/2.0.5/#files) · [PyPI · 2.1.0 · 2026-03-20](https://pypi.org/project/mistralai/2.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.0.5 call to `stream` and repeat it on 2.1.0 with the same arguments. Then pass `additional_properties` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `additional_properties` explicitly. T
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `additional_properties` in 2.1.0? Which observable result would you compare with 2.0.5?

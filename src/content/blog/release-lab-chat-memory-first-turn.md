@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.15.1 的发布记录列出 ChatMemoryService.getOrCreateChatMemory 的并发修复。第一次创建会话时，两条消息可能同时抵达。"
 ---
 
-Archive date 2026-05-29. First published here on 2026-12-12.
-
 LangChain4j 1.15.1 includes a concurrency fix in ChatMemoryService.getOrCreateChatMemory. The first two messages in a conversation can arrive at the same time. [langchain4j/langchain4j 1.15.1 · 2026-05-28](https://github.com/langchain4j/langchain4j/releases/tag/1.15.1)
 
 ## Try it in your project

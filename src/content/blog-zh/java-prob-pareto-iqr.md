@@ -9,14 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-11-23，本文首次发布于 2026-12-12。
+四分位距约为 **0.97351727**。
 
-最低 2 MB、形状参数为 3 的大对象大小模型。
-
-## 从模型假设写到 Java 算式
+## 用 Java 计算
 分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。
 
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.ParetoDistribution;
@@ -30,7 +28,7 @@ class Demo {
 }
 ```
 
-## 复算这个数值
+## 核对输出
 
 ```text
 0.97351727

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langgraph 的 1.2.11 和 1.2.12 两份 Python 发行文件，types.interrupt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.11 with 1.2.12
 
-The definition of `langgraph.types.interrupt` shows the following differences.
+Compare the signature of `langgraph.types.interrupt` in 1.2.11 and 1.2.12. Start with the arguments your application passes by name.
 
 - New named parameters · `response_schema`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph-1.2.11-py3-none-any.whl` and `langgraph-1.2.12-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langgraph-1.2.12-py3-none-any.whl" "langgraph.types.
 
 [PyPI · 1.2.11 · 2026-08-11](https://pypi.org/project/langgraph/1.2.11/#files) · [PyPI · 1.2.12 · 2026-09-21](https://pypi.org/project/langgraph/1.2.12/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.2.11 call to `interrupt` and repeat it on 1.2.12 with the same arguments. Then pass `response_schema` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.12.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `response_schema` explicitly. The sou
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `interrupt` use when you omit `response_schema` in 1.2.12? Which observable result would you compare with 1.2.11?

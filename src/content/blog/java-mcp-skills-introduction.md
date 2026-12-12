@@ -1,7 +1,7 @@
 ---
-title: "MCP, Skills, and Tool Calling for Java Developers"
-description: "Follow an order lookup to understand MCP, agent skills, Java tool calling, and their permission boundaries."
-summaryZh: "通过订单查询理解 MCP、Skill 和工具调用，并检查 Java 服务的权限边界。"
+title: "An order lookup in Java with MCP and skills"
+description: "Trace a parcel enquiry from a chat message to a Java method. See how the model requests a lookup, where the service checks access and what a skill adds to the reply."
+summaryZh: "客服问“包裹到哪儿了？”跟着一个订单号走过模型、工具和 Java 服务，看看谁负责查单，谁决定能看哪些字段。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "connections"}
@@ -10,38 +10,69 @@ featured: false
 draft: false
 ---
 
-“Where is my order?” Follow that question from the chat box to the order service. Someone has to expose the lookup, the model has to request it, and the next support agent needs a repeatable way to handle the result. This one trip gives tool calling, MCP and a skill each a concrete job.
+“Where’s order A17?” The assistant replies, “It’s shipped and should arrive on Friday.” The first claim needs a dispatch record. The second needs a delivery estimate from the carrier. Where did Friday come from if the order service only confirmed dispatch?
 
-## Follow an order lookup
+## Start with the Java service
 
-1. The user requests an order lookup and the application identifies the user.
-2. The model produces a tool request using the available tool descriptions.
-3. The application or MCP client sends the request to the tool provider.
-4. The service validates parameters and authorization, then returns permitted fields.
-5. The application gives the result to the model and records the required audit information.
+Take a sample order belonging to the signed-in customer. The warehouse has shipped the parcel and the carrier has yet to give an arrival date. Here is the entire response the assistant needs.
 
-The model proposes the request; the application or tool service performs the lookup. An order ID supplied by a user does not establish permission to view it.
+```json
+{
+  "status": "SHIPPED",
+  "estimatedDelivery": null
+}
+```
 
-## Tool calling and MCP
+I’d turn this response into a test. “Your parcel has shipped. We’re waiting for the carrier to give us a delivery date” passes. Any reply that names a date fails. That gives the support team a precise way to check what the assistant says about a missing field.
 
-Tool calling is an interaction in which a model returns a tool name and arguments. A runtime executes the tool and sends the result back. Spring AI can expose Java methods as tools; start with the [Tool Calling tutorial](/blog/spring-ai-tool-calling-java/).
+## How the model requests a tool call
 
-MCP specifies how hosts, clients, and servers exchange capabilities and context. A server can provide tools, resources, or prompt templates. A client discovers those capabilities, and an application can choose which tools to offer a model. Transport and authorization depend on the client, server, and protocol version. See the [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture).
+The application describes a read-only tool called `lookupOrder` that takes an order ID. The model can then request a lookup. Stripped of the provider’s message envelope, the request might look like this.
 
-Spring AI 1.0 provides MCP client starters, including standard input/output transport. Consult the [1.0 client documentation](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html) for its configuration. Review the relevant documentation again when moving to 2.x because APIs and defaults may change.
+```json
+{"name":"lookupOrder","arguments":{"orderId":"A17"}}
+```
 
-## How a skill is organized
+The application gets the customer’s identity from the authenticated session and calls the Java service. The service looks up the order under that customer’s account and returns the fields the customer may see. The customer supplies the order ID. The application establishes identity. For the Java wiring, see [calling a Java method with Spring AI](/blog/spring-ai-tool-calling-java/).
 
-A skill commonly consists of a directory with a `SKILL.md` file containing YAML metadata and task instructions. It can also include scripts, references, and assets. Discovery and execution depend on the host product, so consult the documentation for your tool.
+## Where MCP fits when a second client arrives
 
-An order support skill might direct the agent to check identity, retrieve order status, ask for a missing order ID, and describe the next human support step. Keep secrets out of the skill. Authorization belongs in the service that provides access. The [Agent Skills specification](https://agentskills.io/specification) describes the file format.
+Suppose the support team now wants a desktop assistant. Both interfaces need to know the tool’s name, the arguments it accepts and the result it returns. Put the lookup behind an MCP server. Each host can use its own MCP client to discover and call the tool. The same order service still checks access.
 
-## Run a small experiment
+MCP also supports resources and prompt templates. The two ends negotiate their capabilities. This example needs only tools. With Spring AI 1.0, a local connection over standard input and output is a convenient starting point. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI 1.0 client](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 
-1. Create a read-only order service with synthetic data and return status and an estimated date.
-2. Define clear tool parameters and response fields; verify identity and order ownership on the server.
-3. Call the Java tool directly, then follow the official example for your version to connect a local MCP server.
-4. Write a skill describing the support sequence and check whether your agent discovers it.
-5. Examine unauthorized orders, invalid arguments, timeouts, and tool output containing malicious instructions.
+## Write down the support routine as a skill
 
-Review external skill and server sources, execution permissions, network requests, and dependencies. Treat returned tool text as data. For refunds, deletion, and transfers, enforce authorization and confirmation on the server.
+The people on the support desk know how to handle missing details. They can keep that routine in `order-status/SKILL.md` for a host that supports Agent Skills. A small example follows. [Agent Skills specification](https://agentskills.io/specification)
+
+```markdown
+---
+name: order-status
+description: Check a customer's shipment status and explain the delivery estimate.
+---
+
+1. Ask for the order ID if it is missing.
+2. Call lookupOrder for that order.
+3. Quote the delivery date only when the carrier supplies one.
+4. If the lookup times out, offer to try again.
+```
+
+The team can edit the wording and sequence together. The server enforces access to orders. Keep credentials in service configuration and treat text returned by the tool as business data.
+
+## Try three support tickets
+
+| Customer message | Expected behaviour |
+|---|---|
+| “Has my parcel shipped?” | Ask for the order ID and wait |
+| “Please check A17” | Confirm dispatch and explain that the estimate is pending |
+| A different account asks about A17 | The service withholds the order details |
+
+Finally, simulate a timeout. Read the answer as a customer. Can you tell whether the lookup failed or the warehouse has yet to send your parcel? The difference matters if you’re about to leave home to collect it.
+
+## Reflections
+
+I’d start with that missing date. A parcel that arrives on schedule tells me very little about the design. Take away one field and I can see exactly where the tool response and the support team’s promises drift apart.
+
+## A question to consider
+
+The carrier moves the estimate from Friday to Monday. How would you show the customer which part of the earlier answer has changed?

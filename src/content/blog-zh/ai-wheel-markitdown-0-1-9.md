@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.8 到 0.1.9 的变化
+
+先在部署用的锁文件里找到 `certifi`，记下实际锁定的版本，再对照 0.1.8 和 0.1.9 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | certifi 的声明 |
 |---|---|
 | 0.1.8 | 未列入直接依赖 |
 | 0.1.9 | `>=2026.10.19` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `markitdown-0.1.8-py3-none-any.whl` 与 `markitdown-0.1.9-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "markitdown-0.1.9-py3-none-any.whl"
 
 ## 思考
 
-要把 certifi 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `certifi` 的版本限制最严？升级后，解析器会选中哪个版本？

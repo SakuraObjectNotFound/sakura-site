@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.15.0 到 1.15.1 的变化
 
-在 `faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis` 的定义位置，可以看到这些差异。
+从 1.15.0 升到 1.15.1 时，先看 `faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `i`, `j`
 - 旧版单有的形参 · `arg2`, `arg3`
 - 新增无默认值项 · `i`, `j`
 - 旧版单有的无默认值项 · `arg2`, `arg3`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl` 与 `faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl" "
 
 [PyPI · 1.15.0 · 2026-08-03](https://pypi.org/project/faiss-cpu/1.15.0/#files) · [PyPI · 1.15.1 · 2026-09-16](https://pypi.org/project/faiss-cpu/1.15.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+从测试里找一条在 1.15.0 上跑通过的 `symmetric_dis` 调用。把原参数按 1.15.1 的签名绑定一次，查清 `i` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+你的调用方从哪里取得 `i`？如果拿不到这个值，调用 `symmetric_dis` 的流程应该在哪一步停下来？

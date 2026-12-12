@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 albucore 0.1.5 与 0.1.6 的 Python 源文件，本次记录定位到 weighted.multiply_add_numkong。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.5 with 0.1.6
 
 The inspected source contains a definition for `albucore.weighted.multiply_add_numkong` in 0.1.6. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `img`, `factor`, `value`
 
 Parameters with no declared default include `img`, `factor`, `value`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.1.5-py3-none-any.whl` and `albucore-0.1.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `multiply_add_numkong` and trace the import used b
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to weighted.multiply_add_numkong before release?
+If a project supports both 0.1.5 and 0.1.6, where should it check whether `multiply_add_numkong` is available?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 1.6.0 和 1.7.0 两份 Python 发行文件，utils.patch_chunked_lm_head 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.6.0 with 1.7.0
 
-The definition of `trl.trainer.utils.patch_chunked_lm_head` shows the following differences.
+Compare the signature of `trl.trainer.utils.patch_chunked_lm_head` in 1.6.0 and 1.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `output_router_logits`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-1.6.0-py3-none-any.whl` and `trl-1.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "trl-1.7.0-py3-none-any.whl" "trl.trainer.utils.patch
 
 [PyPI · 1.6.0 · 2026-06-11](https://pypi.org/project/trl/1.6.0/#files) · [PyPI · 1.7.0 · 2026-06-25](https://pypi.org/project/trl/1.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.6.0 call to `patch_chunked_lm_head` and repeat it on 1.7.0 with the same arguments. Then pass `output_router_logits` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.7.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `output_router_logits` explicitly. Th
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `patch_chunked_lm_head` use when you omit `output_router_logits` in 1.7.0? Which observable result would you compare with 1.6.0?

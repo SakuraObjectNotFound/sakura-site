@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openrouter 的 1.3.105 和 1.3.106 两份 Python 发行文件，PrivateProviders.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.3.105 with 1.3.106
 
-The definition of `openrouter.private_providers.PrivateProviders.create` shows the following differences.
+Compare the signature of `openrouter.private_providers.PrivateProviders.create` in 1.3.105 and 1.3.106. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `data_policy`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openrouter-1.3.105-py3-none-any.whl` and `openrouter-1.3.106-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `data_policy` explicitly. The source 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to PrivateProviders.create before release?
+Where does `data_policy` go when you replay a call to `create` against 1.3.106? Check the wrapper as well as the function signature.

@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
 summaryZh: "2026-11-29 的 Models.dev 记录列出了 tencent/Hy4-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0006096 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,18 @@ This entry concerns model ID `tencent/Hy4-flash` on huggingface. The date identi
 
 [Models.dev · 2026-11-29](https://github.com/anomalyco/models.dev/blob/d10ce0c5afe34972d33aa5f5dc2b2683389f6fd9/providers/huggingface/models/tencent/Hy4-flash.toml) · [Git](https://github.com/anomalyco/models.dev/commit/d10ce0c5afe34972d33aa5f5dc2b2683389f6fd9) · [Model TOML](https://github.com/anomalyco/models.dev/blob/d10ce0c5afe34972d33aa5f5dc2b2683389f6fd9/models/tencent/hy4-flash.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.0006096.Applying the previous rates to the same traffic gives USD 0.00085444.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.0006096**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.05 ÷ 1,000,000 = 0.0004096` |
+| Output | `1,000 × 0.2 ÷ 1,000,000 = 0.0002` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
+
+At the previous rates, the same request would cost USD 0.00085444.
 
 [This month in AI](/ai/month/2026-11/)
 

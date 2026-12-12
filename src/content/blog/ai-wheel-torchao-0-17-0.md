@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 torchao 的 0.16.0 和 0.17.0 两份 Python 发行文件，kernels.triton_fp8_blockwise_act_quant_lhs_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.16.0 with 0.17.0
 
-The definition of `torchao.prototype.blockwise_fp8_training.kernels.triton_fp8_blockwise_act_quant_lhs_kernel` shows the following differences.
+Compare the signature of `torchao.prototype.blockwise_fp8_training.kernels.triton_fp8_blockwise_act_quant_lhs_kernel` in 0.16.0 and 0.17.0. Start with the arguments your application passes by name.
 
 - New named parameters · `FP8_MAX`
 - New names without a default · `FP8_MAX`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `torchao-0.16.0-py3-none-any.whl` and `torchao-0.17.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "torchao-0.17.0-py3-none-any.whl" "torchao.prototype.
 
 [PyPI · 0.16.0 · 2026-02-10](https://pypi.org/project/torchao/0.16.0/#files) · [PyPI · 0.17.0 · 2026-03-30](https://pypi.org/project/torchao/0.17.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Find a call to `triton_fp8_blockwise_act_quant_lhs_kernel` in your tests that worked with 0.16.0. Bind its arguments against the 0.17.0 signature. Record where `FP8_MAX` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `FP8_MAX` explicitly. The source sign
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does your caller get `FP8_MAX`? What should happen if it reaches `triton_fp8_blockwise_act_quant_lhs_kernel` without that value?

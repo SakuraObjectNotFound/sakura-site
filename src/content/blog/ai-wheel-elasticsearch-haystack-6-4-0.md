@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 elasticsearch-haystack 的 6.3.0 和 6.4.0 两份 Python 发行文件，ElasticsearchDocumentStore.get_metadata_field_unique_values 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 6.3.0 with 6.4.0
 
-The definition of `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values` shows the following differences.
+Compare the signature of `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values` in 6.3.0 and 6.4.0. Start with the arguments your application passes by name.
 
 - New named parameters · `from_`, `filters`
 - Names found only in the earlier definition · `after`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `elasticsearch_haystack-6.3.0-py3-none-any.whl` and `elasticsearch_haystack-6.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.4.0-py3-none-any.whl" "hays
 
 [PyPI · 6.3.0 · 2026-07-22](https://pypi.org/project/elasticsearch-haystack/6.3.0/#files) · [PyPI · 6.4.0 · 2026-09-01](https://pypi.org/project/elasticsearch-haystack/6.4.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Search your call sites for `after`. Trace one value through the wrapper down to `get_metadata_field_unique_values`. Test the call with the same input on 6.3.0 and 6.4.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `from_` explicitly. The source signat
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does `after` go when you replay a call to `get_metadata_field_unique_values` against 6.4.0? Check the wrapper as well as the function signature.

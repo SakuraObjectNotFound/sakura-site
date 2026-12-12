@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 lm-eval 的 0.4.10 和 0.4.11 两份 Python 发行文件，VLLM_VLM.loglikelihood_rolling 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.10 with 0.4.11
 
-The definition of `lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rolling` shows the following differences.
+Compare the signature of `lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rolling` in 0.4.10 and 0.4.11. Start with the arguments your application passes by name.
 
 - New named parameters · `disable_tqdm`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `lm_eval-0.4.10-py3-none-any.whl` and `lm_eval-0.4.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "lm_eval-0.4.11-py3-none-any.whl" "lm_eval.models.vll
 
 [PyPI · 0.4.10 · 2026-01-27](https://pypi.org/project/lm-eval/0.4.10/#files) · [PyPI · 0.4.11 · 2026-02-13](https://pypi.org/project/lm-eval/0.4.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.4.10 call to `loglikelihood_rolling` and repeat it on 0.4.11 with the same arguments. Then pass `disable_tqdm` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.4.11.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `disable_tqdm` explicitly. The source
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `loglikelihood_rolling` use when you omit `disable_tqdm` in 0.4.11? Which observable result would you compare with 0.4.10?

@@ -7,6 +7,7 @@ ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://github.com/an
 tags: ["AI News", "Model Catalog", "stepfun"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
 ## 对照这个版本的字段
@@ -22,9 +23,18 @@ draft: false
 
 [Models.dev · 2026-06-29](https://github.com/anomalyco/models.dev/blob/bf2166576d0f7c14f3ed5e7954d4f90fd902adeb/providers/stepfun/models/step-3.7-flash.toml) · [Git](https://github.com/anomalyco/models.dev/commit/bf2166576d0f7c14f3ed5e7954d4f90fd902adeb) · [Model TOML](https://github.com/anomalyco/models.dev/blob/bf2166576d0f7c14f3ed5e7954d4f90fd902adeb/models/stepfun/step-3.7-flash.toml)
 
-## 拿一笔文本请求复算
+## 这次请求花多少钱
 
-假定输入 8,192 个普通文本 token，生成 1,000 个文本 token。两项分别按百万 token 折算，合计 0.0027884 美元。用同一组用量代入前一份记录，结果为 0.00268648 美元。账单还可能包含工具、缓存或分档费用，本例只算基础文本两项。
+这次请求输入 8,192 个未命中缓存的文本 token，输出 1,000 个。按表中的历史单价，两项合计 **0.0027884 美元**。
+
+| 计费项 | 计算过程（美元） |
+|---|---|
+| 输入 | `8,192 × 0.2 ÷ 1,000,000 = 0.0016384` |
+| 输出 | `1,000 × 1.15 ÷ 1,000,000 = 0.00115` |
+
+复核账单时，工具调用、缓存和阶梯计价要单独计算。
+
+按上一版的单价计算，同一次请求的费用为 0.00268648 美元。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 openai-agents 的 0.15.3 和 0.16.0 两份 Python 发行文件，tar_utils.validate_tarfile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.15.3 with 0.16.0
 
-The definition of `agents.sandbox.util.tar_utils.validate_tarfile` shows the following differences.
+Compare the signature of `agents.sandbox.util.tar_utils.validate_tarfile` in 0.15.3 and 0.16.0. Start with the arguments your application passes by name.
 
 - New named parameters · `allow_external_symlink_targets`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai_agents-0.15.3-py3-none-any.whl` and `openai_agents-0.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai_agents-0.16.0-py3-none-any.whl" "agents.sandb
 
 [PyPI · 0.15.3 · 2026-05-06](https://pypi.org/project/openai-agents/0.15.3/#files) · [PyPI · 0.16.0 · 2026-05-07](https://pypi.org/project/openai-agents/0.16.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 0.15.3 call to `validate_tarfile` and repeat it on 0.16.0 with the same arguments. Then pass `allow_external_symlink_targets` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.16.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `allow_external_symlink_targets` expl
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `validate_tarfile` use when you omit `allow_external_symlink_targets` in 0.16.0? Which observable result would you compare with 0.15.3?

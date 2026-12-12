@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 weaviate-client 4.22.0 与 4.23.0 的 Python 源文件，本次记录定位到 GenerativeConfig.deepseek。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.22.0 with 4.23.0
 
 The inspected source contains a definition for `weaviate.collections.classes.generative.GenerativeConfig.deepseek` in 4.23.0. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `base_url`, `model`, `temperature`, `max_tokens`, `frequency_penalty`, `presence_penalty`, `top_p`, `stop`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weaviate_client-4.22.0-py3-none-any.whl` and `weaviate_client-4.23.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weaviate_client-4.23.0-py3-none-any.whl" "weaviate.c
 
 [PyPI · 4.22.0 · 2026-06-18](https://pypi.org/project/weaviate-client/4.22.0/#files) · [PyPI · 4.23.0 · 2026-08-13](https://pypi.org/project/weaviate-client/4.23.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `deepseek`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would look up references to `deepseek` and trace the import used by the applic
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 4.22.0 and 4.23.0, where should it check whether `deepseek` is available?

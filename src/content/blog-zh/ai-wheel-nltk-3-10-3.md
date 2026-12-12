@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-08-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.10.2 到 3.10.3 的变化
 
-在 `nltk.internals.java` 的定义位置，可以看到这些差异。
+从 3.10.2 升到 3.10.3 时，先看 `nltk.internals.java` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `trusted_raw_options`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `nltk-3.10.2-py3-none-any.whl` 与 `nltk-3.10.3-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "nltk-3.10.3-py3-none-any.whl" "nltk.internals.java"
 
 ## 思考
 
-要把 internals.java 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 3.10.3 调用 `java` 时，省略 `trusted_raw_options` 会取什么值？你准备拿哪一项结果和 3.10.2 对照？

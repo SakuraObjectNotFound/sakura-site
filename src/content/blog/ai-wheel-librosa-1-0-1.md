@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 librosa 的 1.0.0 和 1.0.1 两份 Python 发行文件，effects.pitch_shift 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.0 with 1.0.1
 
-The definition of `librosa.effects.pitch_shift` shows the following differences.
+Compare the signature of `librosa.effects.pitch_shift` in 1.0.0 and 1.0.1. Start with the arguments your application passes by name.
 
 - New named parameters · `n_fft`, `hop_length`, `win_length`, `window`, `center`, `pad_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `librosa-1.0.0-py3-none-any.whl` and `librosa-1.0.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `n_fft` explicitly. The source signat
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to effects.pitch_shift before release?
+What value does `pitch_shift` use when you omit `n_fft` in 1.0.1? Which observable result would you compare with 1.0.0?

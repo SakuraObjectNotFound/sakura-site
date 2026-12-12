@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "把输入、写作、复核和发布分别交给明确的角色。你可以把下列虚构更新贴进现有聊天助手，在本地完成第一次练习。"
 ---
-
-Archive date 2026-12-10. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

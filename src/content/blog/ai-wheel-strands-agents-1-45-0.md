@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 strands-agents 的 1.44.0 和 1.45.0 两份 Python 发行文件，ContextOffloader.retrieve_offloaded_content 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.44.0 with 1.45.0
 
-The definition of `strands.vended_plugins.context_offloader.plugin.ContextOffloader.retrieve_offloaded_content` shows the following differences.
+Compare the signature of `strands.vended_plugins.context_offloader.plugin.ContextOffloader.retrieve_offloaded_content` in 1.44.0 and 1.45.0. Start with the arguments your application passes by name.
 
 - New named parameters · `pattern`, `line_range`, `context_lines`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `strands_agents-1.44.0-py3-none-any.whl` and `strands_agents-1.45.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "strands_agents-1.45.0-py3-none-any.whl" "strands.ven
 
 [PyPI · 1.44.0 · 2026-06-16](https://pypi.org/project/strands-agents/1.44.0/#files) · [PyPI · 1.45.0 · 2026-06-25](https://pypi.org/project/strands-agents/1.45.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 1.44.0 call to `retrieve_offloaded_content` and repeat it on 1.45.0 with the same arguments. Then pass `pattern` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.45.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `pattern` explicitly. The source sign
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `retrieve_offloaded_content` use when you omit `pattern` in 1.45.0? Which observable result would you compare with 1.44.0?

@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.21.0 公布了实验性的 DecisionModel，可以返回类型化答案与概率。是否把一条客服请求直接路由出去，还取决于你愿意承担哪种误分。"
 ---
 
-Archive date 2026-10-03. First published here on 2026-12-12.
-
 LangChain4j 1.21.0 introduced the experimental DecisionModel for typed answers with probabilities. Routing a support ticket also requires deciding which mistakes are acceptable. [langchain4j/langchain4j 1.21.0 · 2026-10-02](https://github.com/langchain4j/langchain4j/releases/tag/1.21.0)
 
 ## Try it in your project

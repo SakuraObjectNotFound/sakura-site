@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察广播扩展。固定 test_expand_dim_changed 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-12-10. First published on 2026-12-12.
-
 A single input coordinate may be represented at many output coordinates. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 1 in `data`, change `2` to `3`. 12 values change in `expanded`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `data` | `float32` | `[3, 1]` | `1, 2, 3` |
@@ -22,7 +22,7 @@ A single input coordinate may be represented at many output coordinates. The inp
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_expand_dim_changed", 1)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 data[flat 1]: 2 -> 3

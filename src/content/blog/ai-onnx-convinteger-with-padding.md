@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 10 号算子集中观察整数卷积。固定 test_convinteger_with_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-03-30. First published on 2026-12-12.
-
 Input and weight zero points affect the accumulated integer products. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 4 in `x`, change `6` to `7`. 4 values change in `y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `uint8` | `[1, 1, 3, 3]` | `2, 3, 4, 5` |
@@ -23,7 +23,7 @@ Input and weight zero points affect the accumulated integer products. The inputs
 
 Explicit node attributes are `{"pads": [1, 1, 1, 1]}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_convinteger_with_padding", 4)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 4]: 6 -> 7

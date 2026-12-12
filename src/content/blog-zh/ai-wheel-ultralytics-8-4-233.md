@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 8.4.232 到 8.4.233 的变化
 
 在扫描到的源码中，`ultralytics.utils.callbacks.comet.on_pretrain_routine_end` 的定义出现于 8.4.233，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`trainer`
 
-其中没有默认值的形参为 `trainer`.
+其中没有默认值的形参为 `trainer`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `ultralytics-8.4.232-py3-none-any.whl` 与 `ultralytics-8.4.233-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "ultralytics-8.4.233-py3-none-any.whl" "ultralytics.u
 
 [PyPI · 8.4.232 · 2026-12-10](https://pypi.org/project/ultralytics/8.4.232/#files) · [PyPI · 8.4.233 · 2026-12-10](https://pypi.org/project/ultralytics/8.4.233/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `on_pretrain_routine_end`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "ultralytics-8.4.233-py3-none-any.whl" "ultralytics.u
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+假如项目要同时支持 8.4.232 和 8.4.233，你会在哪一步检查 `on_pretrain_routine_end` 是否可用？

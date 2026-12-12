@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 1.10.0 和 1.10.1 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.10.0 with 1.10.1
 
-The definition of `mistralai_gcp.chat.Chat.stream` shows the following differences.
+Compare the signature of `mistralai_gcp.chat.Chat.stream` in 1.10.0 and 1.10.1. Start with the arguments your application passes by name.
 
 - New named parameters · `prompt_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-1.10.0-py3-none-any.whl` and `mistralai-1.10.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mistralai-1.10.1-py3-none-any.whl" "mistralai_gcp.ch
 
 [PyPI · 1.10.0 · 2025-12-17](https://pypi.org/project/mistralai/1.10.0/#files) · [PyPI · 1.10.1 · 2026-01-16](https://pypi.org/project/mistralai/1.10.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.10.0 call to `stream` and repeat it on 1.10.1 with the same arguments. Then pass `prompt_mode` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.10.1.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `prompt_mode` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `prompt_mode` in 1.10.1? Which observable result would you compare with 1.10.0?

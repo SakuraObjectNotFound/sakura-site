@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-index-workflows 的 2.19.1 和 2.20.0 两份 Python 发行文件，validate.validate_graph 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.19.1 with 2.20.0
 
-The definition of `workflows.representation.validate.validate_graph` shows the following differences.
+Compare the signature of `workflows.representation.validate.validate_graph` in 2.19.1 and 2.20.0. Start with the arguments your application passes by name.
 
 - New named parameters · `catch_error_steps`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_workflows-2.19.1-py3-none-any.whl` and `llama_index_workflows-2.20.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "llama_index_workflows-2.20.0-py3-none-any.whl" "work
 
 [PyPI · 2.19.1 · 2026-04-22](https://pypi.org/project/llama-index-workflows/2.19.1/#files) · [PyPI · 2.20.0 · 2026-04-24](https://pypi.org/project/llama-index-workflows/2.20.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.19.1 call to `validate_graph` and repeat it on 2.20.0 with the same arguments. Then pass `catch_error_steps` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.20.0.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `catch_error_steps` explicitly. The s
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `validate_graph` use when you omit `catch_error_steps` in 2.20.0? Which observable result would you compare with 2.19.1?

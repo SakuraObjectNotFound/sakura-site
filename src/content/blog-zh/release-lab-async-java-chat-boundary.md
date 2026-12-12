@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-09-05，本站首次发布于 2026-12-12。
-
 LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。 [langchain4j/langchain4j 1.20.0 · 2026-09-04](https://github.com/langchain4j/langchain4j/releases/tag/1.20.0)
 
 ## 在项目里验证

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-25", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.0.22 到 1.1.0 的变化
 
 在扫描到的源码中，`openrouter.beta_responses.BetaResponses.send` 的定义出现于 1.1.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`http_referer`, `x_open_router_title`, `x_open_router_categories`, `x_open_router_metadata`, `background`, `cache_control`, `debug`, `frequency_penalty`, `image_config`, `include`, `input`, `instructions`, `max_output_tokens`, `max_tool_calls`, `metadata`, `modalities`, `model`, `models`, `parallel_tool_calls`, `plugins`, `presence_penalty`, `previous_response_id`, `prompt`, `prompt_cache_key`, `prompt_cache_options`, `provider`, `reasoning`, `safety_identifier`, `service_tier`, `session_id`, `stop_server_tools_when`, `stream`, `temperature`, `text`, `tool_choice`, `tools`, `top_k`, `top_logprobs`, `top_p`, `trace`, `truncation`, `user`, `retries`, `server_url`, `timeout_ms`, `http_headers`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openrouter-1.0.22-py3-none-any.whl` 与 `openrouter-1.1.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "openrouter-1.1.0-py3-none-any.whl" "openrouter.beta_
 
 [PyPI · 1.0.22 · 2026-07-24](https://pypi.org/project/openrouter/1.0.22/#files) · [PyPI · 1.1.0 · 2026-07-25](https://pypi.org/project/openrouter/1.1.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-保留一个单轮请求和一个带前文的请求；对照输入字段、响应结构和消费端最终读到的值。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `send`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "openrouter-1.1.0-py3-none-any.whl" "openrouter.beta_
 
 ## 思考
 
-如果单轮样例通过，带前文的请求还会经过哪一条不同的数据路径？
+假如项目要同时支持 1.0.22 和 1.1.0，你会在哪一步检查 `send` 是否可用？

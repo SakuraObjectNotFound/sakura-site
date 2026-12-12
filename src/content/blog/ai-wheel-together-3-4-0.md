@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 together 的 3.3.0 和 3.4.0 两份 Python 发行文件，JigResource.deploy 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.3.0 with 3.4.0
 
-The definition of `together.resources.beta.jig.jig.JigResource.deploy` shows the following differences.
+Compare the signature of `together.resources.beta.jig.jig.JigResource.deploy` in 3.3.0 and 3.4.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model_name`, `traffic_weight`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `together-3.3.0-py3-none-any.whl` and `together-3.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `model_name` explicitly. The source s
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to JigResource.deploy before release?
+What value does `deploy` use when you omit `model_name` in 3.4.0? Which observable result would you compare with 3.3.0?

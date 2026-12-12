@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-01-17，本站首次发布于 2026-12-12。
-
 Transformers 4.57.6 修正了 Qwen2-VL 与 Qwen2.5-VL 配置保存后再读取时的模型类型。准备离线模型包时，权重没动，装载入口也可能已经变了。 [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
 
 ## 在项目里验证

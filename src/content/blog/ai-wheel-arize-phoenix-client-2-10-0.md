@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 arize-phoenix-client 2.9.0 与 2.10.0 的 Python 源文件，本次记录定位到 SuiteState.record_run。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.9.0 with 2.10.0
 
 The inspected source contains a definition for `phoenix.client.pytest.session.SuiteState.record_run` in 2.10.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `binding`, `record`, `start_time`, `end_time`, `passed`, `erro
 
 Parameters with no declared default include `binding`, `record`, `start_time`, `end_time`, `passed`, `error`, `pass_annotation`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-2.9.0-py3-none-any.whl` and `arize_phoenix_client-2.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-2.10.0-py3-none-any.whl" "phoen
 
 [PyPI · 2.9.0 · 2026-06-11](https://pypi.org/project/arize-phoenix-client/2.9.0/#files) · [PyPI · 2.10.0 · 2026-06-26](https://pypi.org/project/arize-phoenix-client/2.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `record_run`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -43,4 +44,4 @@ I would look up references to `record_run` and trace the import used by the appl
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 2.9.0 and 2.10.0, where should it check whether `record_run` is available?

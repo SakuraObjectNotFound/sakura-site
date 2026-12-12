@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-10-29，本站首次发布于 2026-12-12。
-
 LangChain4j 1.23.0 加入 AiServiceInvocationSummaryEvent，可汇集一次 AI Service 调用的事件。监控同时消费明细与汇总时，同一次动作可能会记两遍。 [langchain4j/langchain4j 1.23.0 · 2026-10-28](https://github.com/langchain4j/langchain4j/releases/tag/1.23.0)
 
 ## 在项目里验证

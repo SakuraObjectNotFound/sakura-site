@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 timm 的 1.0.25 和 1.0.26 两份 Python 发行文件，Block.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.25 with 1.0.26
 
-The definition of `timm.models.vision_transformer.Block.forward` shows the following differences.
+Compare the signature of `timm.models.vision_transformer.Block.forward` in 1.0.25 and 1.0.26. Start with the arguments your application passes by name.
 
 - New named parameters · `is_causal`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `timm-1.0.25-py3-none-any.whl` and `timm-1.0.26-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "timm-1.0.26-py3-none-any.whl" "timm.models.vision_tr
 
 [PyPI · 1.0.25 · 2026-02-23](https://pypi.org/project/timm/1.0.25/#files) · [PyPI · 1.0.26 · 2026-03-23](https://pypi.org/project/timm/1.0.26/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 1.0.25 call to `forward` and repeat it on 1.0.26 with the same arguments. Then pass `is_causal` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.0.26.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `is_causal` explicitly. The source si
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `forward` use when you omit `is_causal` in 1.0.26? Which observable result would you compare with 1.0.25?

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 gradio-client 2.7.1 与 2.7.2 的 Python 源文件，本次记录定位到 Endpoint.client。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.7.1 with 2.7.2
 
 The inspected source contains a definition for `gradio_client.client.Endpoint.client` in 2.7.2. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `client`
 
 Parameters with no declared default include `client`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `gradio_client-2.7.1-py3-none-any.whl` and `gradio_client-2.7.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "gradio_client-2.7.2-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.7.1 · 2026-09-18](https://pypi.org/project/gradio-client/2.7.1/#files) · [PyPI · 2.7.2 · 2026-10-02](https://pypi.org/project/gradio-client/2.7.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+In two separate environments, follow the import path your application uses to reach `client`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -43,4 +44,4 @@ I would look up references to `client` and trace the import used by the applicat
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+If a project supports both 2.7.1 and 2.7.2, where should it check whether `client` is available?

@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "准备一段经过同意的练习录音和一份逐字稿，检查转写中最会改变意思的三类细节。也可以直接用下方的转写样本做文字部分。"
 ---
-
-Archive date 2026-03-17. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

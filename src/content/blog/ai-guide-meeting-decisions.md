@@ -1,28 +1,37 @@
 ---
-title: "Turn meeting notes into decisions, actions and open questions"
-description: "Extract a usable meeting record while keeping proposals, decisions and open questions distinct."
+title: "Did anyone actually agree to a Friday switch?"
+description: "Use three remarks to separate a decision, an assigned action and a date still under discussion. Keep a reference to the speaker alongside every claim."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
-summaryZh: "从六句话里提取可发给同事的会议纪要，让建议、批准和未决事项各有去处。"
+summaryZh: "从三段发言里找出决议、负责人和待定日期。给每条纪要附上发言编号，方便同事复核。"
 ---
 
-Archive date 2026-01-28. First published here on 2026-12-12.
+On Monday morning a message arrives. “As agreed last week, we’ll switch on Friday.” You open the meeting notes and find three remarks.
 
-## Prepare the exercise
+- M1, He — “I suggest we switch on Friday.”
+- M2, Liu — “I still have some data to check. I’ll finish on Thursday.”
+- M3, He — “Agreed on the Thursday check. We’ll decide the switch date next time.”
 
-Number the remarks. M1, He: “I suggest we switch on Friday.” M2, Liu: “The data check is incomplete. I’ll finish it on Thursday.” M3, He: “Agreed on the Thursday check. We’ll decide the switch date later.” The three lines contain a proposal, a task and a decision. For real meetings, start with notes the participants have approved for this use.
+## Find the object of the agreement
 
-## Try it
+He agreed to the data check in M3. Friday appears in M1 as a suggestion. Reading those two lines together tells you which task you can put on the calendar.
 
-> Write three short sections: decisions, actions with owners, and open decisions. End each item with the remark IDs that support it. Preserve the difference between suggested and approved wording. Finish with one question for the chair. Source: [paste M1 to M3].
+## Ask for minutes you can verify
 
-## Check the result
+> Sort M1 to M3 into decisions, actions and open questions. Cite the remark IDs for each item. Give each action an owner and a deadline. Mark dates still under discussion as pending. Finish with one question for the chair.
 
-A usable record assigns the Thursday check to Liu and leaves the switch date open. If the summary announces a Friday switch, M3 gives you the correction. Ask the chair to confirm the unresolved point and keep the full notes as an attachment.
+| Item | Minutes | Evidence |
+|---|---|---|
+| Decision | Check the data on Thursday | M3 |
+| Action | Liu will finish the check on Thursday | M2, M3 |
+| Open question | Friday was proposed. The switch date is still pending | M1, M3 |
+
+One question for the chair might be “Who signs off the checks, and who sets the switch date once they do?” The answer also tells you whom to invite next time.
 
 ## Sources
 
@@ -31,8 +40,8 @@ A usable record assigns the Thursday check to Liu and leaves the switch date ope
 
 ## Reflections
 
-A useful record tells the next meeting what still needs an answer. Turning a suggestion into a decision can put an unapproved action in motion.
+Only a few words separate “Friday” from “agreed”. A whole data check separates Friday from approval. I’d keep the reference column so the person arranging cover can find the original exchange in seconds.
 
 ## A question to consider
 
-Which decisions should the chair confirm before the minutes go out?
+If M3 had consisted of the single word “Agreed”, how would you mark the ambiguity in the minutes?

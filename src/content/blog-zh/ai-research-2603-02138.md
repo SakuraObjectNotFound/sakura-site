@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-02", "source": "https://arxiv.org/abs/2603.02138v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 改一次颜色，留住原来的节拍
 
-OmniLottie 把矢量形状和动画参数表示为一串指令，输出面向 Lottie 动画。评估这种输出时，可以把后期编辑本身列为交付条件。
+给一个会跳动的圆点做交付测试。先把圆点从蓝色改成橙色，再把第二次弹起推迟四帧，保存两份独立的修改记录。
+
+逐帧看第一次弹起能否保持原样。如果改颜色时必须重画轨迹，或者第二次改动把第一次也推迟了，接手的人就得额外花时间拆开这些属性。
+
+### 论文原文
 
 [OmniLottie: Generating Vector Animations via Parameterized Lottie Tokens · arXiv v1 · 2026-03-02](https://arxiv.org/abs/2603.02138v1)
 

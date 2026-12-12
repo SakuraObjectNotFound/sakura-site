@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 ark-sdk-python 2.1.7 与 2.2.0 的发行元数据，检查 pyperclip 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.7 with 2.2.0
+
+Find `pyperclip` in the lockfile for your deployed application. Compare the pinned version with the declarations for 2.1.7 and 2.2.0. A dependency can also arrive through another package.
 
 | Release | Declaration for pyperclip |
 |---|---|
 | 2.1.7 | not listed directly |
 | 2.2.0 | any version |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `ark_sdk_python-2.1.7-py3-none-any.whl` and `ark_sdk_python-2.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for pyperclip beside these declarations. A 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to pyperclip before release?
+Which package in your environment sets the tightest constraint on `pyperclip`? What version would the resolver pick after the upgrade?

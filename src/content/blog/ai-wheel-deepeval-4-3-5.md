@@ -8,17 +8,18 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 4.3.4 和 4.3.5 两份 Python 发行文件，DuplexExchange.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.3.4 with 4.3.5
 
-The definition of `deepeval.voice.duplex.DuplexExchange.run` shows the following differences.
+Compare the signature of `deepeval.voice.duplex.DuplexExchange.run` in 4.3.4 and 4.3.5. Start with the arguments your application passes by name.
 
 - New named parameters · `prepared_barge`, `caller_spoke`
 - Names found only in the earlier definition · `barges_this_conversation`
 - Names formerly required in the definition · `barges_this_conversation`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.3.4-py3-none-any.whl` and `deepeval-4.3.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "deepeval-4.3.5-py3-none-any.whl" "deepeval.voice.dup
 
 [PyPI · 4.3.4 · 2026-11-11](https://pypi.org/project/deepeval/4.3.4/#files) · [PyPI · 4.3.5 · 2026-11-24](https://pypi.org/project/deepeval/4.3.5/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Search your call sites for `barges_this_conversation`. Trace one value through the wrapper down to `run`. Test the call with the same input on 4.3.4 and 4.3.5, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -43,4 +44,4 @@ I would record whether the caller supplies `prepared_barge` explicitly. The sour
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+Where does `barges_this_conversation` go when you replay a call to `run` against 4.3.5? Check the wrapper as well as the function signature.

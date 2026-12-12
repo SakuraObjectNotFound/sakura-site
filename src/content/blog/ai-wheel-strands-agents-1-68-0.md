@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 strands-agents 的 1.67.0 和 1.68.0 两份 Python 发行文件，Model.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.67.0 with 1.68.0
 
-The definition of `strands.models.model.Model.stream` shows the following differences.
+Compare the signature of `strands.models.model.Model.stream` in 1.67.0 and 1.68.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model_state`, `dynamic_trailing_blocks`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `strands_agents-1.67.0-py3-none-any.whl` and `strands_agents-1.68.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "strands_agents-1.68.0-py3-none-any.whl" "strands.mod
 
 [PyPI · 1.67.0 · 2026-11-25](https://pypi.org/project/strands-agents/1.67.0/#files) · [PyPI · 1.68.0 · 2026-11-27](https://pypi.org/project/strands-agents/1.68.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.67.0 call to `stream` and repeat it on 1.68.0 with the same arguments. Then pass `model_state` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.68.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `model_state` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `model_state` in 1.68.0? Which observable result would you compare with 1.67.0?

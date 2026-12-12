@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "用两份生效日期不同的说明编一张证据表，再由证据表生成简报。普通对话工具也能用粘贴的资料完成练习。"
 ---
-
-Archive date 2026-02-12. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

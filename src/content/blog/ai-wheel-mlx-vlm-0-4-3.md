@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.4.2 和 0.4.3 两份 Python 发行文件，generate.run_image 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.2 with 0.4.3
 
-The definition of `mlx_vlm.models.sam3.generate.run_image` shows the following differences.
+Compare the signature of `mlx_vlm.models.sam3.generate.run_image` in 0.4.2 and 0.4.3. Start with the arguments your application passes by name.
 
 - New named parameters · `annotator_name`, `opacity`, `contour_thickness`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.4.2-py3-none-any.whl` and `mlx_vlm-0.4.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.4.3-py3-none-any.whl" "mlx_vlm.models.sam3
 
 [PyPI · 0.4.2 · 2026-03-28](https://pypi.org/project/mlx-vlm/0.4.2/#files) · [PyPI · 0.4.3 · 2026-04-02](https://pypi.org/project/mlx-vlm/0.4.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.4.2 call to `run_image` and repeat it on 0.4.3 with the same arguments. Then pass `annotator_name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.4.3.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `annotator_name` explicitly. The sour
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `run_image` use when you omit `annotator_name` in 0.4.3? Which observable result would you compare with 0.4.2?

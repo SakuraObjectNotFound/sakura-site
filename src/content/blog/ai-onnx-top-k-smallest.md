@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k_smallest 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-09-19. First published on 2026-12-12.
-
 Inspect the values and indices together, especially when scores tie. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 6 in `x`, change `6` to `7`. One value changes in `values`. All values in `indices` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[3, 4]` | `0, 1, 2, 3` |
@@ -22,7 +22,7 @@ Inspect the values and indices together, especially when scores tie. The inputs 
 
 Explicit node attributes are `{"axis": 1, "largest": 0, "sorted": 1}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_top_k_smallest", 6)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 6]: 6 -> 7
@@ -53,7 +53,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `values` at `[1, 2]`. It moves from `6` to `7`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `values` at `[1, 2]`. It moves from `6` to `7`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

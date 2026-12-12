@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 qdrant-client 的 1.19.1 和 1.20.0 两份 Python 发行文件，QdrantClient.get_optimizations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.19.1 with 1.20.0
 
-The definition of `qdrant_client.qdrant_client.QdrantClient.get_optimizations` shows the following differences.
+Compare the signature of `qdrant_client.qdrant_client.QdrantClient.get_optimizations` in 1.19.1 and 1.20.0. Start with the arguments your application passes by name.
 
 - New named parameters · `with_`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `qdrant_client-1.19.1-py3-none-any.whl` and `qdrant_client-1.20.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "qdrant_client-1.20.0-py3-none-any.whl" "qdrant_clien
 
 [PyPI · 1.19.1 · 2026-09-16](https://pypi.org/project/qdrant-client/1.19.1/#files) · [PyPI · 1.20.0 · 2026-10-22](https://pypi.org/project/qdrant-client/1.20.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Take a working 1.19.1 call to `get_optimizations` and repeat it on 1.20.0 with the same arguments. Then pass `with_` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.20.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `with_` explicitly. The source signat
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+What value does `get_optimizations` use when you omit `with_` in 1.20.0? Which observable result would you compare with 1.19.1?

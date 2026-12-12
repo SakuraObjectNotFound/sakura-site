@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 albucore 0.2.16 与 0.2.18 的 Python 源文件，本次记录定位到 pad3d.pad3d。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.16 with 0.2.18
 
 The inspected source contains a definition for `albucore.pad3d.pad3d` in 0.2.18. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `volume`, `padding`, `value`
 
 Parameters with no declared default include `volume`, `padding`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.2.16-py3-none-any.whl` and `albucore-0.2.18-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `pad3d` and trace the import used by the applicati
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to pad3d.pad3d before release?
+If a project supports both 0.2.16 and 0.2.18, where should it check whether `pad3d` is available?

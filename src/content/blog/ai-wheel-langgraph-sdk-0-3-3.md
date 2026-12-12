@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langgraph-sdk 的 0.3.2 和 0.3.3 两份 Python 发行文件，CronClient.create_for_thread 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.2 with 0.3.3
 
-The definition of `langgraph_sdk.client.CronClient.create_for_thread` shows the following differences.
+Compare the signature of `langgraph_sdk.client.CronClient.create_for_thread` in 0.3.2 and 0.3.3. Start with the arguments your application passes by name.
 
 - New named parameters · `end_time`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_sdk-0.3.2-py3-none-any.whl` and `langgraph_sdk-0.3.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.3-py3-none-any.whl" "langgraph_sdk
 
 [PyPI · 0.3.2 · 2026-01-09](https://pypi.org/project/langgraph-sdk/0.3.2/#files) · [PyPI · 0.3.3 · 2026-01-13](https://pypi.org/project/langgraph-sdk/0.3.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 0.3.2 call to `create_for_thread` and repeat it on 0.3.3 with the same arguments. Then pass `end_time` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.3.3.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `end_time` explicitly. The source sig
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `create_for_thread` use when you omit `end_time` in 0.3.3? Which observable result would you compare with 0.3.2?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 2.9.0 和 3.0.0 两份 Python 发行文件，FirestoreDb.get_eval_run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.9.0 with 3.0.0
 
-The definition of `agno.db.firestore.firestore.FirestoreDb.get_eval_run` shows the following differences.
+Compare the signature of `agno.db.firestore.firestore.FirestoreDb.get_eval_run` in 2.9.0 and 3.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `user_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-2.9.0-py3-none-any.whl` and `agno-3.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "agno-3.0.0-py3-none-any.whl" "agno.db.firestore.fire
 
 [PyPI · 2.9.0 · 2026-08-13](https://pypi.org/project/agno/2.9.0/#files) · [PyPI · 3.0.0 · 2026-08-24](https://pypi.org/project/agno/3.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 2.9.0 call to `get_eval_run` and repeat it on 3.0.0 with the same arguments. Then pass `user_id` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.0.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `user_id` explicitly. The source sign
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `get_eval_run` use when you omit `user_id` in 3.0.0? Which observable result would you compare with 2.9.0?

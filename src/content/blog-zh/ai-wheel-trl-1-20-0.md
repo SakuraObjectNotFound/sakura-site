@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.19.0 到 1.20.0 的变化
 
-在 `trl.trainer.utils.compute_flops_per_token` 的定义位置，可以看到这些差异。
+从 1.19.0 升到 1.20.0 时，先看 `trl.trainer.utils.compute_flops_per_token` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `model`
 - 旧版单有的形参 · `config`
 - 新增无默认值项 · `model`
 - 旧版单有的无默认值项 · `config`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `trl-1.19.0-py3-none-any.whl` 与 `trl-1.20.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "trl-1.20.0-py3-none-any.whl" "trl.trainer.utils.comp
 
 [PyPI · 1.19.0 · 2026-11-25](https://pypi.org/project/trl/1.19.0/#files) · [PyPI · 1.20.0 · 2026-12-09](https://pypi.org/project/trl/1.20.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+从测试里找一条在 1.19.0 上跑通过的 `compute_flops_per_token` 调用。把原参数按 1.20.0 的签名绑定一次，查清 `model` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "trl-1.20.0-py3-none-any.whl" "trl.trainer.utils.comp
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+你的调用方从哪里取得 `model`？如果拿不到这个值，调用 `compute_flops_per_token` 的流程应该在哪一步停下来？

@@ -10,14 +10,12 @@ draft: false
 summaryZh: "六个独立标准正态残差的平方和。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
 ---
 
-Archive date 2026-01-01. First published on 2026-12-12.
+Expected count per 1,000 trials ≈ **173.57807091**.
 
-The sum of squares of six independent standard normal residuals.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.ChiSquaredDistribution;

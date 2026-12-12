@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.15.45 和 1.15.46 两份 Python 发行文件，conversation.agent_flow 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.45 with 1.15.46
 
-The definition of `crewai.agent.conversation.agent_flow` shows the following differences.
+Compare the signature of `crewai.agent.conversation.agent_flow` in 1.15.45 and 1.15.46. Start with the arguments your application passes by name.
 
 - New named parameters · `state`, `external_editable_state`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.15.45-py3-none-any.whl` and `crewai-1.15.46-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.15.46-py3-none-any.whl" "crewai.agent.conve
 
 [PyPI · 1.15.45 · 2026-11-24](https://pypi.org/project/crewai/1.15.45/#files) · [PyPI · 1.15.46 · 2026-11-30](https://pypi.org/project/crewai/1.15.46/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.15.45 call to `agent_flow` and repeat it on 1.15.46 with the same arguments. Then pass `state` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.46.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `state` explicitly. The source signat
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `agent_flow` use when you omit `state` in 1.15.46? Which observable result would you compare with 1.15.45?

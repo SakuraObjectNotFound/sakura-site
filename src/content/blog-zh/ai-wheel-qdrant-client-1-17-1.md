@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.17.0 到 1.17.1 的变化
 
-在 `qdrant_client.common.version_check.get_server_version` 的定义位置，可以看到这些差异。
+从 1.17.0 升到 1.17.1 时，先看 `qdrant_client.common.version_check.get_server_version` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `timeout`
 - 新增无默认值项 · `timeout`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `qdrant_client-1.17.0-py3-none-any.whl` 与 `qdrant_client-1.17.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "qdrant_client-1.17.1-py3-none-any.whl" "qdrant_clien
 
 [PyPI · 1.17.0 · 2026-02-19](https://pypi.org/project/qdrant-client/1.17.0/#files) · [PyPI · 1.17.1 · 2026-03-13](https://pypi.org/project/qdrant-client/1.17.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备空结果与两页结果各一份，在本地样例里记录返回条数、次序以及终止条件。
+从测试里找一条在 1.17.0 上跑通过的 `get_server_version` 调用。把原参数按 1.17.1 的签名绑定一次，查清 `timeout` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "qdrant_client-1.17.1-py3-none-any.whl" "qdrant_clien
 
 ## 思考
 
-第二页没有记录时，调用方用哪个信号决定结束？
+你的调用方从哪里取得 `timeout`？如果拿不到这个值，调用 `get_server_version` 的流程应该在哪一步停下来？

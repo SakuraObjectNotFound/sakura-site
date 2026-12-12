@@ -6,10 +6,9 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI 教程", "工具与技能"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
-
-资料归档于 2026-03-11，本站首次发布于 2026-12-12。
 
 ## 准备这次练习
 

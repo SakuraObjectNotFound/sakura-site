@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.3.11 和 0.3.12 两份 Python 发行文件，generate.generate_step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.11 with 0.3.12
 
-The definition of `mlx_vlm.generate.generate_step` shows the following differences.
+Compare the signature of `mlx_vlm.generate.generate_step` in 0.3.11 and 0.3.12. Start with the arguments your application passes by name.
 
 - New named parameters · `sampler`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.3.11-py3-none-any.whl` and `mlx_vlm-0.3.12-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.3.12-py3-none-any.whl" "mlx_vlm.generate.g
 
 [PyPI · 0.3.11 · 2026-02-04](https://pypi.org/project/mlx-vlm/0.3.11/#files) · [PyPI · 0.3.12 · 2026-02-16](https://pypi.org/project/mlx-vlm/0.3.12/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.3.11 call to `generate_step` and repeat it on 0.3.12 with the same arguments. Then pass `sampler` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.3.12.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `sampler` explicitly. The source sign
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate_step` use when you omit `sampler` in 0.3.12? Which observable result would you compare with 0.3.11?

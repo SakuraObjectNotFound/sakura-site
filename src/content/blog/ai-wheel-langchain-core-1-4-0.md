@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain-core 的 0.3.86 和 1.4.0 两份 Python 发行文件，utils.convert_to_openai_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.86 with 1.4.0
 
-The definition of `langchain_core.messages.utils.convert_to_openai_messages` shows the following differences.
+Compare the signature of `langchain_core.messages.utils.convert_to_openai_messages` in 0.3.86 and 1.4.0. Start with the arguments your application passes by name.
 
 - New named parameters · `pass_through_unknown_blocks`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_core-0.3.86-py3-none-any.whl` and `langchain_core-1.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain_core-1.4.0-py3-none-any.whl" "langchain_co
 
 [PyPI · 0.3.86 · 2026-05-07](https://pypi.org/project/langchain-core/0.3.86/#files) · [PyPI · 1.4.0 · 2026-05-11](https://pypi.org/project/langchain-core/1.4.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.3.86 call to `convert_to_openai_messages` and repeat it on 1.4.0 with the same arguments. Then pass `pass_through_unknown_blocks` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.4.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `pass_through_unknown_blocks` explici
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `convert_to_openai_messages` use when you omit `pass_through_unknown_blocks` in 1.4.0? Which observable result would you compare with 0.3.86?

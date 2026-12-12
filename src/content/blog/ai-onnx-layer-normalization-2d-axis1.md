@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_2d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-05-11. First published on 2026-12-12.
-
 The axis selects the block of dimensions that shares statistics. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 6 in `X`, change `0.9500884` to `1.950089`. 4 values change in `Y`. One value changes in `Mean`. One value changes in `InvStdDev`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `X` | `float32` | `[3, 4]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
@@ -23,7 +23,7 @@ The axis selects the block of dimensions that shares statistics. The inputs come
 
 Explicit node attributes are `{"axis": 1}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_layer_normalization_2d_axis1", 6)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 X[flat 6]: 0.9500884 -> 1.950089

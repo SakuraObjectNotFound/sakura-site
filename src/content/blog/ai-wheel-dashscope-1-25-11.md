@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 1.25.10 和 1.25.11 两份 Python 发行文件，QwenTtsRealtime.update_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.25.10 with 1.25.11
 
-The definition of `dashscope.audio.qwen_tts_realtime.qwen_tts_realtime.QwenTtsRealtime.update_session` shows the following differences.
+Compare the signature of `dashscope.audio.qwen_tts_realtime.qwen_tts_realtime.QwenTtsRealtime.update_session` in 1.25.10 and 1.25.11. Start with the arguments your application passes by name.
 
 - New named parameters · `instructions`, `optimize_instructions`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.25.10-py3-none-any.whl` and `dashscope-1.25.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-1.25.11-py3-none-any.whl" "dashscope.audio
 
 [PyPI · 1.25.10 · 2026-01-29](https://pypi.org/project/dashscope/1.25.10/#files) · [PyPI · 1.25.11 · 2026-02-03](https://pypi.org/project/dashscope/1.25.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Take a working 1.25.10 call to `update_session` and repeat it on 1.25.11 with the same arguments. Then pass `instructions` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.25.11.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `instructions` explicitly. The source
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+What value does `update_session` use when you omit `instructions` in 1.25.11? Which observable result would you compare with 1.25.10?

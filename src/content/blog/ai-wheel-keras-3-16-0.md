@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras 的 3.12.4 和 3.16.0 两份 Python 发行文件，rnn.cudnn_ok 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.12.4 with 3.16.0
 
-The definition of `keras.src.backend.jax.rnn.cudnn_ok` shows the following differences.
+Compare the signature of `keras.src.backend.jax.rnn.cudnn_ok` in 3.12.4 and 3.16.0. Start with the arguments your application passes by name.
 
 - New named parameters · `activation`, `recurrent_activation`, `unroll`, `use_bias`
 - New names without a default · `activation`, `recurrent_activation`, `unroll`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras-3.12.4-py3-none-any.whl` and `keras-3.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `activation` explicitly. The source s
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to rnn.cudnn_ok before release?
+Where does your caller get `activation`? What should happen if it reaches `cudnn_ok` without that value?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 langsmith 的 0.7.38 和 0.8.0 两份 Python 发行文件，Client.pull_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.7.38 with 0.8.0
 
-The definition of `langsmith.client.Client.pull_prompt` shows the following differences.
+Compare the signature of `langsmith.client.Client.pull_prompt` in 0.7.38 and 0.8.0. Start with the arguments your application passes by name.
 
 - New named parameters · `dangerously_pull_public_prompt`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langsmith-0.7.38-py3-none-any.whl` and `langsmith-0.8.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langsmith-0.8.0-py3-none-any.whl" "langsmith.client.
 
 [PyPI · 0.7.38 · 2026-04-29](https://pypi.org/project/langsmith/0.7.38/#files) · [PyPI · 0.8.0 · 2026-04-30](https://pypi.org/project/langsmith/0.8.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.7.38 call to `pull_prompt` and repeat it on 0.8.0 with the same arguments. Then pass `dangerously_pull_public_prompt` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.8.0.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `dangerously_pull_public_prompt` expl
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `pull_prompt` use when you omit `dangerously_pull_public_prompt` in 0.8.0? Which observable result would you compare with 0.7.38?

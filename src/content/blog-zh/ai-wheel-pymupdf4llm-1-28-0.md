@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.3.4 到 1.28.0 的变化
 
-在 `pymupdf4llm.helpers.utils.table_to_markdown` 的定义位置，可以看到这些差异。
+从 0.3.4 升到 1.28.0 时，先看 `pymupdf4llm.helpers.utils.table_to_markdown` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `cells`
 - 旧版单有的形参 · `table_blocks`, `table_item`, `markdown`, `ocrpage`
 - 新增无默认值项 · `cells`
 - 旧版单有的无默认值项 · `table_blocks`, `table_item`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `pymupdf4llm-0.3.4-py3-none-any.whl` 与 `pymupdf4llm-1.28.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -39,4 +40,4 @@ python inspect_ai_wheel.py "pymupdf4llm-1.28.0-py3-none-any.whl" "pymupdf4llm.he
 
 ## 思考
 
-要把 utils.table_to_markdown 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `cells`？如果拿不到这个值，调用 `table_to_markdown` 的流程应该在哪一步停下来？

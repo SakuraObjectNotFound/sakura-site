@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-01-10，本站首次发布于 2026-12-12。
-
 PEFT 0.18.1 修正了一项回归：此前意外要求 Transformers 至少为 4.52。打算支持旧训练环境时，需要知道依赖求解、导入模块和装载适配器分别能走多远。 [huggingface/peft v0.18.1 · 2026-01-09](https://github.com/huggingface/peft/releases/tag/v0.18.1)
 
 ## 在项目里验证

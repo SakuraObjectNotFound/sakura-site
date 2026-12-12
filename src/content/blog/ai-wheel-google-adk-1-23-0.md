@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.22.1 和 1.23.0 两份 Python 发行文件，TraceManager.push_span 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.22.1 with 1.23.0
 
-The definition of `google.adk.plugins.bigquery_agent_analytics_plugin.TraceManager.push_span` shows the following differences.
+Compare the signature of `google.adk.plugins.bigquery_agent_analytics_plugin.TraceManager.push_span` in 1.22.1 and 1.23.0. Start with the arguments your application passes by name.
 
 - New named parameters · `span_name`
 - Names found only in the earlier definition · `span_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.22.1-py3-none-any.whl` and `google_adk-1.23.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "google_adk-1.23.0-py3-none-any.whl" "google.adk.plug
 
 [PyPI · 1.22.1 · 2026-01-12](https://pypi.org/project/google-adk/1.22.1/#files) · [PyPI · 1.23.0 · 2026-01-22](https://pypi.org/project/google-adk/1.23.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Search your call sites for `span_id`. Trace one value through the wrapper down to `push_span`. Test the call with the same input on 1.22.1 and 1.23.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `span_name` explicitly. The source si
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does `span_id` go when you replay a call to `push_span` against 1.23.0? Check the wrapper as well as the function signature.

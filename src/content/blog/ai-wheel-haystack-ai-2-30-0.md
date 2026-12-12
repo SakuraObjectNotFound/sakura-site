@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 haystack-ai 2.29.0 与 2.30.0 的 Python 源文件，本次记录定位到 CountDocumentsAsyncTest.test_count_not_empty_async。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.29.0 with 2.30.0
 
 The inspected source contains a definition for `haystack.testing.document_store_async.CountDocumentsAsyncTest.test_count_not_empty_async` in 2.30.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `document_store`
 
 Parameters with no declared default include `document_store`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-2.29.0-py3-none-any.whl` and `haystack_ai-2.30.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "haystack_ai-2.30.0-py3-none-any.whl" "haystack.testi
 
 [PyPI · 2.29.0 · 2026-05-12](https://pypi.org/project/haystack-ai/2.29.0/#files) · [PyPI · 2.30.0 · 2026-06-03](https://pypi.org/project/haystack-ai/2.30.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `test_count_not_empty_async`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -43,4 +44,4 @@ I would look up references to `test_count_not_empty_async` and trace the import 
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 2.29.0 and 2.30.0, where should it check whether `test_count_not_empty_async` is available?

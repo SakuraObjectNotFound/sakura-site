@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 outlines 的 1.2.9 和 1.2.10 两份 Python 发行文件，llamacpp.from_llamacpp 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.9 with 1.2.10
 
-The definition of `outlines.models.llamacpp.from_llamacpp` shows the following differences.
+Compare the signature of `outlines.models.llamacpp.from_llamacpp` in 1.2.9 and 1.2.10. Start with the arguments your application passes by name.
 
 - New named parameters · `chat_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `outlines-1.2.9-py3-none-any.whl` and `outlines-1.2.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "outlines-1.2.10-py3-none-any.whl" "outlines.models.l
 
 [PyPI · 1.2.9 · 2025-11-24](https://pypi.org/project/outlines/1.2.9/#files) · [PyPI · 1.2.10 · 2026-02-06](https://pypi.org/project/outlines/1.2.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 1.2.9 call to `from_llamacpp` and repeat it on 1.2.10 with the same arguments. Then pass `chat_mode` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.10.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `chat_mode` explicitly. The source si
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `from_llamacpp` use when you omit `chat_mode` in 1.2.10? Which observable result would you compare with 1.2.9?

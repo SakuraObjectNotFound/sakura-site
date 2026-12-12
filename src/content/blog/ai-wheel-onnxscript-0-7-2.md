@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 onnxscript 的 0.7.1 和 0.7.2 两份 Python 发行文件，core.aten_mean 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.7.1 with 0.7.2
 
-The definition of `onnxscript.function_libs.torch_lib.ops.core.aten_mean` shows the following differences.
+Compare the signature of `onnxscript.function_libs.torch_lib.ops.core.aten_mean` in 0.7.1 and 0.7.2. Start with the arguments your application passes by name.
 
 - New named parameters · `dtype`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `onnxscript-0.7.1-py3-none-any.whl` and `onnxscript-0.7.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `dtype` explicitly. The source signat
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to core.aten_mean before release?
+What value does `aten_mean` use when you omit `dtype` in 0.7.2? Which observable result would you compare with 0.7.1?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 pydantic-evals 的 1.72.0 和 1.73.0 两份 Python 发行文件，Dataset.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.72.0 with 1.73.0
 
-The definition of `pydantic_evals.dataset.Dataset.evaluate` shows the following differences.
+Compare the signature of `pydantic_evals.dataset.Dataset.evaluate` in 1.72.0 and 1.73.0. Start with the arguments your application passes by name.
 
 - New named parameters · `lifecycle`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_evals-1.72.0-py3-none-any.whl` and `pydantic_evals-1.73.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_evals-1.73.0-py3-none-any.whl" "pydantic_ev
 
 [PyPI · 1.72.0 · 2026-03-26](https://pypi.org/project/pydantic-evals/1.72.0/#files) · [PyPI · 1.73.0 · 2026-03-27](https://pypi.org/project/pydantic-evals/1.73.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 1.72.0 call to `evaluate` and repeat it on 1.73.0 with the same arguments. Then pass `lifecycle` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.73.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `lifecycle` explicitly. The source si
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `evaluate` use when you omit `lifecycle` in 1.73.0? Which observable result would you compare with 1.72.0?

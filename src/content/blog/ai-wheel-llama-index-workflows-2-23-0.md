@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-index-workflows 的 2.22.2 和 2.23.0 两份 Python 发行文件，ExternalAsyncioAdapter.get_state_store 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.22.2 with 2.23.0
 
-The definition of `workflows.plugins.basic.ExternalAsyncioAdapter.get_state_store` shows the following differences.
+Compare the signature of `workflows.plugins.basic.ExternalAsyncioAdapter.get_state_store` in 2.22.2 and 2.23.0. Start with the arguments your application passes by name.
 
 - New named parameters · `namespace`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_workflows-2.22.2-py3-none-any.whl` and `llama_index_workflows-2.23.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "llama_index_workflows-2.23.0-py3-none-any.whl" "work
 
 [PyPI · 2.22.2 · 2026-06-30](https://pypi.org/project/llama-index-workflows/2.22.2/#files) · [PyPI · 2.23.0 · 2026-08-05](https://pypi.org/project/llama-index-workflows/2.23.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 2.22.2 call to `get_state_store` and repeat it on 2.23.0 with the same arguments. Then pass `namespace` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.23.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `namespace` explicitly. The source si
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `get_state_store` use when you omit `namespace` in 2.23.0? Which observable result would you compare with 2.22.2?

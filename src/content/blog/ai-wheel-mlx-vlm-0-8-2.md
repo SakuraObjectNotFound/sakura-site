@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.8.1 和 0.8.2 两份 Python 发行文件，utils.load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.8.1 with 0.8.2
 
-The definition of `mlx_vlm.utils.load_model` shows the following differences.
+Compare the signature of `mlx_vlm.utils.load_model` in 0.8.1 and 0.8.2. Start with the arguments your application passes by name.
 
 - New named parameters · `trust_remote_code`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.8.1-py3-none-any.whl` and `mlx_vlm-0.8.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.8.2-py3-none-any.whl" "mlx_vlm.utils.load_
 
 [PyPI · 0.8.1 · 2026-11-23](https://pypi.org/project/mlx-vlm/0.8.1/#files) · [PyPI · 0.8.2 · 2026-12-01](https://pypi.org/project/mlx-vlm/0.8.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.8.1 call to `load_model` and repeat it on 0.8.2 with the same arguments. Then pass `trust_remote_code` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.8.2.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `trust_remote_code` explicitly. The s
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `load_model` use when you omit `trust_remote_code` in 0.8.2? Which observable result would you compare with 0.8.1?

@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI Guide", "Prompting"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "把一段长对话压缩成可核对的交接卡，只保留已经确认的事实、仍有效的限制和下一步。"
 ---
-
-Archive date 2026-10-14. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

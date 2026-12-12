@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI Guide", "AI foundations"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "用“我周五能请假吗”读懂四个发展节点：建模文字关系、查找外部资料、学习遵循指令和连接业务工具。"
 ---
-
-Archive date 2026-04-16. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

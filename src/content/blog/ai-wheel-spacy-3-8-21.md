@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 spacy 3.8.18 与 3.8.21 的发行元数据，检查 thinc 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.8.18 with 3.8.21
+
+Find `thinc` in the lockfile for your deployed application. Compare the pinned version with the declarations for 3.8.18 and 3.8.21. A dependency can also arrive through another package.
 
 | Release | Declaration for thinc |
 |---|---|
 | 3.8.18 | `<8.4.0,>=8.3.12` |
 | 3.8.21 | `!=9.*,<10.1.0,>=8.3.12` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `spacy-3.8.18-cp312-cp312-macosx_11_0_arm64.whl` and `spacy-3.8.21-cp313-cp313-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for thinc beside these declarations. A mani
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to thinc before release?
+Which package in your environment sets the tightest constraint on `thinc`? What version would the resolver pick after the upgrade?

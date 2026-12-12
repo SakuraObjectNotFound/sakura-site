@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langgraph-checkpoint 4.2.0 与 4.3.0 的 Python 源文件，本次记录定位到 base.writes_sort_key。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.2.0 with 4.3.0
 
 The inspected source contains a definition for `langgraph.checkpoint.base.writes_sort_key` in 4.3.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `task_path`, `task_id`, `idx`
 
 Parameters with no declared default include `task_path`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_checkpoint-4.2.0-py3-none-any.whl` and `langgraph_checkpoint-4.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "langgraph_checkpoint-4.3.0-py3-none-any.whl" "langgr
 
 [PyPI · 4.2.0 · 2026-08-07](https://pypi.org/project/langgraph-checkpoint/4.2.0/#files) · [PyPI · 4.3.0 · 2026-10-12](https://pypi.org/project/langgraph-checkpoint/4.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `writes_sort_key`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -43,4 +44,4 @@ I would look up references to `writes_sort_key` and trace the import used by the
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 4.2.0 and 4.3.0, where should it check whether `writes_sort_key` is available?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 pymupdf4llm 的 1.28.0 和 1.28.2 两份 Python 发行文件，document_layout.parse_document 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.28.0 with 1.28.2
 
-The definition of `pymupdf4llm.helpers.document_layout.parse_document` shows the following differences.
+Compare the signature of `pymupdf4llm.helpers.document_layout.parse_document` in 1.28.0 and 1.28.2. Start with the arguments your application passes by name.
 
 - New named parameters · `render_html_tables`, `edge_threshold`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymupdf4llm-1.28.0-py3-none-any.whl` and `pymupdf4llm-1.28.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymupdf4llm-1.28.2-py3-none-any.whl" "pymupdf4llm.he
 
 [PyPI · 1.28.0 · 2026-06-29](https://pypi.org/project/pymupdf4llm/1.28.0/#files) · [PyPI · 1.28.2 · 2026-08-06](https://pypi.org/project/pymupdf4llm/1.28.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 1.28.0 call to `parse_document` and repeat it on 1.28.2 with the same arguments. Then pass `render_html_tables` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.28.2.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `render_html_tables` explicitly. The 
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `parse_document` use when you omit `render_html_tables` in 1.28.2? Which observable result would you compare with 1.28.0?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 unsloth-zoo 的 2026.1.4 和 2026.2.1 两份 Python 发行文件，vllm_utils.load_lora 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2026.1.4 with 2026.2.1
 
-The definition of `unsloth_zoo.vllm_utils.load_lora` shows the following differences.
+Compare the signature of `unsloth_zoo.vllm_utils.load_lora` in 2026.1.4 and 2026.2.1. Start with the arguments your application passes by name.
 
 - New named parameters · `lora_request_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unsloth_zoo-2026.1.4-py3-none-any.whl` and `unsloth_zoo-2026.2.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.2.1-py3-none-any.whl" "unsloth_zoo.
 
 [PyPI · 2026.1.4 · 2026-01-22](https://pypi.org/project/unsloth-zoo/2026.1.4/#files) · [PyPI · 2026.2.1 · 2026-02-10](https://pypi.org/project/unsloth-zoo/2026.2.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2026.1.4 call to `load_lora` and repeat it on 2026.2.1 with the same arguments. Then pass `lora_request_id` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2026.2.1.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `lora_request_id` explicitly. The sou
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `load_lora` use when you omit `lora_request_id` in 2026.2.1? Which observable result would you compare with 2026.1.4?

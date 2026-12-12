@@ -10,12 +10,10 @@ draft: false
 summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.scalb 作二的幂次缩放。比较 4 组实际调用，分清返回值怎样随输入改变。"
 ---
 
-Archive date 2026-08-10. First published on 2026-12-12.
-
-Start with two calls. `FastMath.scalb(-1.1e-7f,         151)` yields `-3.139945E38` and `FastMath.scalb(1.1754944e-38f,    -1)` yields `5.877472E-39`. Keep the pair together when checking a library upgrade.
+`FastMath.scalb(-1.1e-7f,         151)` yields `-3.139945E38` and `FastMath.scalb(1.1754944e-38f,    -1)` yields `5.877472E-39`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run FastMath.scalb
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;

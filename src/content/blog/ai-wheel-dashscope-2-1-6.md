@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 2.1.5 和 2.1.6 两份 Python 发行文件，SyncTransport.open_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.5 with 2.1.6
 
-The definition of `dashscope.transport.http.SyncTransport.open_stream` shows the following differences.
+Compare the signature of `dashscope.transport.http.SyncTransport.open_stream` in 2.1.5 and 2.1.6. Start with the arguments your application passes by name.
 
 - New named parameters · `content`, `data`, `files`, `max_error_body_bytes`, `follow_redirects`, `auth`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-2.1.5-py3-none-any.whl` and `dashscope-2.1.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-2.1.6-py3-none-any.whl" "dashscope.transpo
 
 [PyPI · 2.1.5 · 2026-12-04](https://pypi.org/project/dashscope/2.1.5/#files) · [PyPI · 2.1.6 · 2026-12-11](https://pypi.org/project/dashscope/2.1.6/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.1.5 call to `open_stream` and repeat it on 2.1.6 with the same arguments. Then pass `content` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.6.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `content` explicitly. The source sign
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `open_stream` use when you omit `content` in 2.1.6? Which observable result would you compare with 2.1.5?

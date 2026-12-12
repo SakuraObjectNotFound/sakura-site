@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 thinc 8.3.11 与 8.3.12 的发行元数据，检查 confection 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 8.3.11 with 8.3.12
+
+Find `confection` in the lockfile for your deployed application. Compare the pinned version with the declarations for 8.3.11 and 8.3.12. A dependency can also arrive through another package.
 
 | Release | Declaration for confection |
 |---|---|
 | 8.3.11 | `<1.1.0,>=0.0.1` |
 | 8.3.12 | `<2.0.0,>=1.1.0` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `thinc-8.3.11-cp313-cp313-macosx_11_0_arm64.whl` and `thinc-8.3.12-cp313-cp313-macosx_11_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for confection beside these declarations. A
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to confection before release?
+Which package in your environment sets the tightest constraint on `confection`? What version would the resolver pick after the upgrade?

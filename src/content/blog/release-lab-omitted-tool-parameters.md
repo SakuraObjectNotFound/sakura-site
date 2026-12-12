@@ -11,8 +11,6 @@ draft: false
 summaryZh: "LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。"
 ---
 
-Archive date 2026-05-16. First published here on 2026-12-12.
-
 LangChain4j 1.15.0 added defaults for tool parameters. A paginated lookup with no limit, an explicit zero and an explicit three gives you three distinct requests to inspect. [langchain4j/langchain4j 1.15.0 · 2026-05-15](https://github.com/langchain4j/langchain4j/releases/tag/1.15.0)
 
 ## Try it in your project

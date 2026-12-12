@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.25.1 和 1.26.0 两份 Python 发行文件，BigQueryAgentAnalyticsPlugin.on_model_error_callback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.25.1 with 1.26.0
 
-The definition of `google.adk.plugins.bigquery_agent_analytics_plugin.BigQueryAgentAnalyticsPlugin.on_model_error_callback` shows the following differences.
+Compare the signature of `google.adk.plugins.bigquery_agent_analytics_plugin.BigQueryAgentAnalyticsPlugin.on_model_error_callback` in 1.25.1 and 1.26.0. Start with the arguments your application passes by name.
 
 - New named parameters · `llm_request`
 - New names without a default · `llm_request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.25.1-py3-none-any.whl` and `google_adk-1.26.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "google_adk-1.26.0-py3-none-any.whl" "google.adk.plug
 
 [PyPI · 1.25.1 · 2026-02-18](https://pypi.org/project/google-adk/1.25.1/#files) · [PyPI · 1.26.0 · 2026-02-26](https://pypi.org/project/google-adk/1.26.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `on_model_error_callback` in your tests that worked with 1.25.1. Bind its arguments against the 1.26.0 signature. Record where `llm_request` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `llm_request` explicitly. The source 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `llm_request`? What should happen if it reaches `on_model_error_callback` without that value?

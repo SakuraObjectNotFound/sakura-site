@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 4.1.9 和 4.1.10 两份 Python 发行文件，EvaluationDataset.add_goldens_from_json_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.1.9 with 4.1.10
 
-The definition of `deepeval.dataset.dataset.EvaluationDataset.add_goldens_from_json_file` shows the following differences.
+Compare the signature of `deepeval.dataset.dataset.EvaluationDataset.add_goldens_from_json_file` in 4.1.9 and 4.1.10. Start with the arguments your application passes by name.
 
 - New named parameters · `persona_key_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.1.9-py3-none-any.whl` and `deepeval-4.1.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "deepeval-4.1.10-py3-none-any.whl" "deepeval.dataset.
 
 [PyPI · 4.1.9 · 2026-08-20](https://pypi.org/project/deepeval/4.1.9/#files) · [PyPI · 4.1.10 · 2026-08-21](https://pypi.org/project/deepeval/4.1.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 4.1.9 call to `add_goldens_from_json_file` and repeat it on 4.1.10 with the same arguments. Then pass `persona_key_name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.1.10.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `persona_key_name` explicitly. The so
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `add_goldens_from_json_file` use when you omit `persona_key_name` in 4.1.10? Which observable result would you compare with 4.1.9?

@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 sentence-transformers 的 5.3.0 和 5.4.0 两份 Python 发行文件，misc.fullname 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.3.0 with 5.4.0
 
-The definition of `sentence_transformers.util.misc.fullname` shows the following differences.
+Compare the signature of `sentence_transformers.util.misc.fullname` in 5.3.0 and 5.4.0. Start with the arguments your application passes by name.
 
 - New named parameters · `obj`
 - Names found only in the earlier definition · `o`
 - New names without a default · `obj`
 - Names formerly required in the definition · `o`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sentence_transformers-5.3.0-py3-none-any.whl` and `sentence_transformers-5.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `obj` explicitly. The source signatur
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to misc.fullname before release?
+Where does your caller get `obj`? What should happen if it reaches `fullname` without that value?

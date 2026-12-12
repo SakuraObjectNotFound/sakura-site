@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.25.16 到 1.25.17 的变化
 
 在扫描到的源码中，`dashscope.audio.http_tts.http_speech_synthesizer.HttpSpeechSynthesizer.call` 的定义出现于 1.25.17，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`model`, `text`, `voice`, `audio_format`, `sample_rate`, `stream`, `workspace`, `api_key`, `url`
 
-其中没有默认值的形参为 `model`, `text`, `voice`.
+其中没有默认值的形参为 `model`, `text`, `voice`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `dashscope-1.25.16-py3-none-any.whl` 与 `dashscope-1.25.17-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "dashscope-1.25.17-py3-none-any.whl" "dashscope.audio
 
 [PyPI · 1.25.16 · 2026-04-07](https://pypi.org/project/dashscope/1.25.16/#files) · [PyPI · 1.25.17 · 2026-04-16](https://pypi.org/project/dashscope/1.25.17/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-取一段有开头静音的自录短句，保存采样率、静音长度和输出时间标记。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `call`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-04/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "dashscope-1.25.17-py3-none-any.whl" "dashscope.audio
 
 ## 思考
 
-要分清边界变化和文本变化，需要同时留存哪两份输出？
+假如项目要同时支持 1.25.16 和 1.25.17，你会在哪一步检查 `call` 是否可用？

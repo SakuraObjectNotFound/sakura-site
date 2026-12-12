@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 ark-sdk-python 2.1.4 与 2.1.7 的发行元数据，检查 openpyxl 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.4 with 2.1.7
+
+Find `openpyxl` in the lockfile for your deployed application. Compare the pinned version with the declarations for 2.1.4 and 2.1.7. A dependency can also arrive through another package.
 
 | Release | Declaration for openpyxl |
 |---|---|
 | 2.1.4 | not listed directly |
 | 2.1.7 | any version |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `ark_sdk_python-2.1.4-py3-none-any.whl` and `ark_sdk_python-2.1.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for openpyxl beside these declarations. A m
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to openpyxl before release?
+Which package in your environment sets the tightest constraint on `openpyxl`? What version would the resolver pick after the upgrade?

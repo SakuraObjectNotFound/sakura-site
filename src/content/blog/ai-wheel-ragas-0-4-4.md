@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 ragas 的 0.4.3 和 0.4.4 两份 Python 发行文件，base.llm_factory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.3 with 0.4.4
 
-The definition of `ragas.llms.base.llm_factory` shows the following differences.
+Compare the signature of `ragas.llms.base.llm_factory` in 0.4.3 and 0.4.4. Start with the arguments your application passes by name.
 
 - New named parameters · `mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `ragas-0.4.3-py3-none-any.whl` and `ragas-0.4.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `mode` explicitly. The source signatu
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to base.llm_factory before release?
+What value does `llm_factory` use when you omit `mode` in 0.4.4? Which observable result would you compare with 0.4.3?

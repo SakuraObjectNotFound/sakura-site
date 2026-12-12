@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.52.23 和 0.52.24 两份 Python 发行文件，op.setup_dunder_weave_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.52.23 with 0.52.24
 
-The definition of `weave.trace.op.setup_dunder_weave_dict` shows the following differences.
+Compare the signature of `weave.trace.op.setup_dunder_weave_dict` in 0.52.23 and 0.52.24. Start with the arguments your application passes by name.
 
 - New named parameters · `op`
 - New names without a default · `op`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.52.23-py3-none-any.whl` and `weave-0.52.24-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "weave-0.52.24-py3-none-any.whl" "weave.trace.op.setu
 
 [PyPI · 0.52.23 · 2026-01-08](https://pypi.org/project/weave/0.52.23/#files) · [PyPI · 0.52.24 · 2026-01-15](https://pypi.org/project/weave/0.52.24/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Find a call to `setup_dunder_weave_dict` in your tests that worked with 0.52.23. Bind its arguments against the 0.52.24 signature. Record where `op` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `op` explicitly. The source signature
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+Where does your caller get `op`? What should happen if it reaches `setup_dunder_weave_dict` without that value?

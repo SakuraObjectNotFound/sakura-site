@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.7.10 和 0.7.11 两份 Python 发行文件，app.get_cached_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.7.10 with 0.7.11
 
-The definition of `mlx_vlm.server.app.get_cached_model` shows the following differences.
+Compare the signature of `mlx_vlm.server.app.get_cached_model` in 0.7.10 and 0.7.11. Start with the arguments your application passes by name.
 
 - New named parameters · `revision`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.7.10-py3-none-any.whl` and `mlx_vlm-0.7.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.7.11-py3-none-any.whl" "mlx_vlm.server.app
 
 [PyPI · 0.7.10 · 2026-10-21](https://pypi.org/project/mlx-vlm/0.7.10/#files) · [PyPI · 0.7.11 · 2026-10-28](https://pypi.org/project/mlx-vlm/0.7.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.7.10 call to `get_cached_model` and repeat it on 0.7.11 with the same arguments. Then pass `revision` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.7.11.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `revision` explicitly. The source sig
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `get_cached_model` use when you omit `revision` in 0.7.11? Which observable result would you compare with 0.7.10?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 1.25.13 和 1.25.14 两份 Python 发行文件，VideoSynthesis.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.25.13 with 1.25.14
 
-The definition of `dashscope.aigc.video_synthesis.VideoSynthesis.call` shows the following differences.
+Compare the signature of `dashscope.aigc.video_synthesis.VideoSynthesis.call` in 1.25.13 and 1.25.14. Start with the arguments your application passes by name.
 
 - New named parameters · `reference_urls`, `reference_url`, `media`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.25.13-py3-none-any.whl` and `dashscope-1.25.14-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-1.25.14-py3-none-any.whl" "dashscope.aigc.
 
 [PyPI · 1.25.13 · 2026-03-03](https://pypi.org/project/dashscope/1.25.13/#files) · [PyPI · 1.25.14 · 2026-03-16](https://pypi.org/project/dashscope/1.25.14/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 1.25.13 call to `call` and repeat it on 1.25.14 with the same arguments. Then pass `reference_urls` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.25.14.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `reference_urls` explicitly. The sour
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `call` use when you omit `reference_urls` in 1.25.14? Which observable result would you compare with 1.25.13?

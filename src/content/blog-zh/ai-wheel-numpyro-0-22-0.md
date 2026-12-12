@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.21.0 到 0.22.0 的变化
 
-在 `numpyro.infer.hmc.HMC.postprocess_fn` 的定义位置，可以看到这些差异。
+从 0.21.0 升到 0.22.0 时，先看 `numpyro.infer.hmc.HMC.postprocess_fn` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `model_args`, `model_kwargs`
 - 旧版单有的形参 · `args`, `kwargs`
 - 新增无默认值项 · `model_args`, `model_kwargs`
 - 旧版单有的无默认值项 · `args`, `kwargs`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `numpyro-0.21.0-py3-none-any.whl` 与 `numpyro-0.22.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -39,4 +40,4 @@ python inspect_ai_wheel.py "numpyro-0.22.0-py3-none-any.whl" "numpyro.infer.hmc.
 
 ## 思考
 
-要把 HMC.postprocess_fn 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `model_args`？如果拿不到这个值，调用 `postprocess_fn` 的流程应该在哪一步停下来？

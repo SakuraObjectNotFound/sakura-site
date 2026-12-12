@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 ultralytics 的 8.4.32 和 8.4.33 两份 Python 发行文件，tuner.run_ray_tune 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 8.4.32 with 8.4.33
 
-The definition of `ultralytics.utils.tuner.run_ray_tune` shows the following differences.
+Compare the signature of `ultralytics.utils.tuner.run_ray_tune` in 8.4.32 and 8.4.33. Start with the arguments your application passes by name.
 
 - New named parameters · `iterations`, `search_alg`
 - Names found only in the earlier definition · `max_samples`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `ultralytics-8.4.32-py3-none-any.whl` and `ultralytics-8.4.33-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "ultralytics-8.4.33-py3-none-any.whl" "ultralytics.ut
 
 [PyPI · 8.4.32 · 2026-03-30](https://pypi.org/project/ultralytics/8.4.32/#files) · [PyPI · 8.4.33 · 2026-03-31](https://pypi.org/project/ultralytics/8.4.33/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Search your call sites for `max_samples`. Trace one value through the wrapper down to `run_ray_tune`. Test the call with the same input on 8.4.32 and 8.4.33, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `iterations` explicitly. The source s
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does `max_samples` go when you replay a call to `run_ray_tune` against 8.4.33? Check the wrapper as well as the function signature.

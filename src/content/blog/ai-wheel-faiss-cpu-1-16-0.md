@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 faiss-cpu 的 1.15.1 和 1.16.0 两份 Python 发行文件，Index.train 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.1 with 1.16.0
 
-The definition of `faiss.swigfaiss.Index.train` shows the following differences.
+Compare the signature of `faiss.swigfaiss.Index.train` in 1.15.1 and 1.16.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `n`, `x`
 - Names formerly required in the definition · `n`, `x`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl` and `faiss_cpu-1.16.0-cp310-abi3-macosx_15_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "faiss_cpu-1.16.0-cp310-abi3-macosx_15_0_arm64.whl" "
 
 [PyPI · 1.15.1 · 2026-09-16](https://pypi.org/project/faiss-cpu/1.15.1/#files) · [PyPI · 1.16.0 · 2026-11-10](https://pypi.org/project/faiss-cpu/1.16.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Search your call sites for `n`. Trace one value through the wrapper down to `train`. Test the call with the same input on 1.15.1 and 1.16.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `n` explicitly. The source signature 
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does `n` go when you replay a call to `train` against 1.16.0? Check the wrapper as well as the function signature.

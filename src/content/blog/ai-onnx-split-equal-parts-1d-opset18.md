@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察按轴拆分张量。固定 test_split_equal_parts_1d_opset18 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-03-28. First published on 2026-12-12.
-
 The split boundaries identify the output that receives a particular input coordinate. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 3 in `input`, change `4` to `5`. All values in `output_1` stay within tolerance. One value changes in `output_2`. All values in `output_3` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `input` | `float32` | `[6]` | `1, 2, 3, 4` |
 
 Explicit node attributes are `{"axis": 0, "num_outputs": 3}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_split_equal_parts_1d_opset18", 3)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 input[flat 3]: 4 -> 5

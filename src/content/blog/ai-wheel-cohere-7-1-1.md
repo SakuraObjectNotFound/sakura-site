@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 cohere 的 7.1.0 和 7.1.1 两份 Python 发行文件，HttpClient.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 7.1.0 with 7.1.1
 
-The definition of `cohere.core.http_client.HttpClient.stream` shows the following differences.
+Compare the signature of `cohere.core.http_client.HttpClient.stream` in 7.1.0 and 7.1.1. Start with the arguments your application passes by name.
 
 - New named parameters · `optional_body`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `cohere-7.1.0-py3-none-any.whl` and `cohere-7.1.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "cohere-7.1.1-py3-none-any.whl" "cohere.core.http_cli
 
 [PyPI · 7.1.0 · 2026-08-26](https://pypi.org/project/cohere/7.1.0/#files) · [PyPI · 7.1.1 · 2026-08-31](https://pypi.org/project/cohere/7.1.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 7.1.0 call to `stream` and repeat it on 7.1.1 with the same arguments. Then pass `optional_body` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 7.1.1.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `optional_body` explicitly. The sourc
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `optional_body` in 7.1.1? Which observable result would you compare with 7.1.0?

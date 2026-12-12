@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras-hub 的 0.29.0 和 0.29.1 两份 Python 发行文件，Gemma4CausalLM.generate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.29.0 with 0.29.1
 
-The definition of `keras_hub.src.models.gemma4.gemma4_causal_lm.Gemma4CausalLM.generate` shows the following differences.
+Compare the signature of `keras_hub.src.models.gemma4.gemma4_causal_lm.Gemma4CausalLM.generate` in 0.29.0 and 0.29.1. Start with the arguments your application passes by name.
 
 - New named parameters · `assistant_model`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras_hub-0.29.0-py3-none-any.whl` and `keras_hub-0.29.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "keras_hub-0.29.1-py3-none-any.whl" "keras_hub.src.mo
 
 [PyPI · 0.29.0 · 2026-05-05](https://pypi.org/project/keras-hub/0.29.0/#files) · [PyPI · 0.29.1 · 2026-06-02](https://pypi.org/project/keras-hub/0.29.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.29.0 call to `generate` and repeat it on 0.29.1 with the same arguments. Then pass `assistant_model` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.29.1.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `assistant_model` explicitly. The sou
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate` use when you omit `assistant_model` in 0.29.1? Which observable result would you compare with 0.29.0?

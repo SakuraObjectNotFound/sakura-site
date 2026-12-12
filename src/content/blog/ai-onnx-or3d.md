@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 7 号算子集中观察逻辑或。固定 test_or3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-02-11. First published on 2026-12-12.
-
 A true value in the unchanged operand can mask a changed bit. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 30 in `x`, change `False` to `True`. One value changes in `or`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `bool` | `[3, 4, 5]` | `True, False, True, False` |
@@ -22,7 +22,7 @@ A true value in the unchanged operand can mask a changed bit. The inputs come fr
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_or3d", 30)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 30]: False -> True
@@ -50,7 +50,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `or` at `[1, 2, 0]`. It moves from `False` to `True`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `or` at `[1, 2, 0]`. It moves from `False` to `True`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

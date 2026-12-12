@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 2.0.2 和 2.0.3 两份 Python 发行文件，sdk.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.2 with 2.0.3
 
-The definition of `dashscope.acli.sdk.create_agent` shows the following differences.
+Compare the signature of `dashscope.acli.sdk.create_agent` in 2.0.2 and 2.0.3. Start with the arguments your application passes by name.
 
 - New named parameters · `oneshot`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-2.0.2-py3-none-any.whl` and `dashscope-2.0.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-2.0.3-py3-none-any.whl" "dashscope.acli.sd
 
 [PyPI · 2.0.2 · 2026-10-27](https://pypi.org/project/dashscope/2.0.2/#files) · [PyPI · 2.0.3 · 2026-10-30](https://pypi.org/project/dashscope/2.0.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.0.2 call to `create_agent` and repeat it on 2.0.3 with the same arguments. Then pass `oneshot` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.0.3.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `oneshot` explicitly. The source sign
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `create_agent` use when you omit `oneshot` in 2.0.3? Which observable result would you compare with 2.0.2?

@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 mlflow-skinny 的 3.17.2 和 3.18.0 两份 Python 发行文件，mcp_server_api.search_mcp_servers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.17.2 with 3.18.0
 
-The definition of `mlflow.server.mcp_server_api.search_mcp_servers` shows the following differences.
+Compare the signature of `mlflow.server.mcp_server_api.search_mcp_servers` in 3.17.2 and 3.18.0. Start with the arguments your application passes by name.
 
 - New named parameters · `request`
 - New names without a default · `request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlflow_skinny-3.17.2-py3-none-any.whl` and `mlflow_skinny-3.18.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlflow_skinny-3.18.0-py3-none-any.whl" "mlflow.serve
 
 [PyPI · 3.17.2 · 2026-10-21](https://pypi.org/project/mlflow-skinny/3.17.2/#files) · [PyPI · 3.18.0 · 2026-11-03](https://pypi.org/project/mlflow-skinny/3.18.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `search_mcp_servers` in your tests that worked with 3.17.2. Bind its arguments against the 3.18.0 signature. Record where `request` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `request` explicitly. The source sign
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `request`? What should happen if it reaches `search_mcp_servers` without that value?

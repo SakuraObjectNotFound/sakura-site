@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-01-04", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.2.7 到 0.2.8 的变化
 
-在 `pymupdf4llm.helpers.document_layout.make_page_chunk` 的定义位置，可以看到这些差异。
+从 0.2.7 升到 0.2.8 时，先看 `pymupdf4llm.helpers.document_layout.make_page_chunk` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `string_lengths`
 - 新增无默认值项 · `string_lengths`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `pymupdf4llm-0.2.7-py3-none-any.whl` 与 `pymupdf4llm-0.2.8-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymupdf4llm-0.2.8-py3-none-any.whl" "pymupdf4llm.hel
 
 [PyPI · 0.2.7 · 2025-12-07](https://pypi.org/project/pymupdf4llm/0.2.7/#files) · [PyPI · 0.2.8 · 2026-01-04](https://pypi.org/project/pymupdf4llm/0.2.8/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+从测试里找一条在 0.2.7 上跑通过的 `make_page_chunk` 调用。把原参数按 0.2.8 的签名绑定一次，查清 `string_lengths` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "pymupdf4llm-0.2.8-py3-none-any.whl" "pymupdf4llm.hel
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+你的调用方从哪里取得 `string_lengths`？如果拿不到这个值，调用 `make_page_chunk` 的流程应该在哪一步停下来？

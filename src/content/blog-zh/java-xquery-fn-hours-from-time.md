@@ -9,12 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-30，本文首次发布于 2026-12-12。
+先看第一条查询 `hours-from-time(xs:time("23:11:12.43")) eq 23`。
 
-读取查询结果时，空序列与含一个空串的序列会在打印时看起来相像。本例把条目数和每项的字符串值分别输出。第一项查询是 `hours-from-time(xs:time("23:11:12.43")) eq 23`。
+运行下面的程序，先找输出中以 `items` 开头的行。每条查询都返回 1 个条目。每个值外面都加了方括号，空字符串也能在日志里看清。
 
 ## 在 JVM 里运行这些查询
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;

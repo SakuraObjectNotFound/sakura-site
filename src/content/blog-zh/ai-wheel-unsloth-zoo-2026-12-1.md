@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.11.13 到 2026.12.1 的变化
 
-在 `unsloth_zoo.mlx.matmul.lane_qmm_geometry` 的定义位置，可以看到这些差异。
+从 2026.11.13 升到 2026.12.1 时，先看 `unsloth_zoo.mlx.matmul.lane_qmm_geometry` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `bits`, `dtype`, `reader`, `codes`
 - 新增无默认值项 · `bits`, `dtype`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.11.13-py3-none-any.whl` 与 `unsloth_zoo-2026.12.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +38,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.12.1-py3-none-any.whl" "unsloth_zoo
 
 ## 思考
 
-要把 matmul.lane_qmm_geometry 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `bits`？如果拿不到这个值，调用 `lane_qmm_geometry` 的流程应该在哪一步停下来？

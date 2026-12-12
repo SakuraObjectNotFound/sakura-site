@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.6.12 到 2.6.13 的变化
 
-在 `pymilvus.decorators.deprecated` 的定义位置，可以看到这些差异。
+从 2.6.12 升到 2.6.13 时，先看 `pymilvus.decorators.deprecated` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `api_name`, `replacement`, `reason`
 - 旧版单有的形参 · `func`
 - 旧版单有的无默认值项 · `func`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `pymilvus-2.6.12-py3-none-any.whl` 与 `pymilvus-2.6.13-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "pymilvus-2.6.13-py3-none-any.whl" "pymilvus.decorato
 
 ## 思考
 
-要把 decorators.deprecated 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在 2.6.13 里重放一次 `deprecated` 调用，参数 `func` 最终去了哪里？把外层封装也一起查一遍。

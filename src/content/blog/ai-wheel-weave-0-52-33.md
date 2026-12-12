@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.52.31 和 0.52.33 两份 Python 发行文件，api.publish 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.52.31 with 0.52.33
 
-The definition of `weave.trace.api.publish` shows the following differences.
+Compare the signature of `weave.trace.api.publish` in 0.52.31 and 0.52.33. Start with the arguments your application passes by name.
 
 - New named parameters · `tags`, `aliases`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.52.31-py3-none-any.whl` and `weave-0.52.33-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.52.33-py3-none-any.whl" "weave.trace.api.pub
 
 [PyPI · 0.52.31 · 2026-03-10](https://pypi.org/project/weave/0.52.31/#files) · [PyPI · 0.52.33 · 2026-03-12](https://pypi.org/project/weave/0.52.33/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 0.52.31 call to `publish` and repeat it on 0.52.33 with the same arguments. Then pass `tags` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.52.33.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `tags` explicitly. The source signatu
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `publish` use when you omit `tags` in 0.52.33? Which observable result would you compare with 0.52.31?

@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 14 号算子集中观察三角矩阵遮罩。固定 test_triu_square 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-03-05. First published on 2026-12-12.
-
 The triangular mask can conceal a change to an entry outside its selected region. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 9 in `x`, change `4` to `5`. One value changes in `y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `int64` | `[2, 3, 3]` | `5, 0, 3, 3` |
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_triu_square", 9)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 9]: 4 -> 5
@@ -50,7 +50,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0, 0]`. It moves from `4` to `5`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `y` at `[1, 0, 0]`. It moves from `4` to `5`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

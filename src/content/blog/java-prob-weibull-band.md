@@ -10,14 +10,12 @@ draft: false
 summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
 ---
 
-Archive date 2026-09-19. First published on 2026-12-12.
+Probability inside the interval ≈ **47.948258%**.
 
-A component lifetime model with shape 1.6 and scale eight hours.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.WeibullDistribution;

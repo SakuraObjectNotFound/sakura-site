@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 strands-agents 的 1.23.0 和 1.24.0 两份 Python 发行文件，Tracer.end_model_invoke_span 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.23.0 with 1.24.0
 
-The definition of `strands.telemetry.tracer.Tracer.end_model_invoke_span` shows the following differences.
+Compare the signature of `strands.telemetry.tracer.Tracer.end_model_invoke_span` in 1.23.0 and 1.24.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `error`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `strands_agents-1.23.0-py3-none-any.whl` and `strands_agents-1.24.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "strands_agents-1.24.0-py3-none-any.whl" "strands.tel
 
 [PyPI · 1.23.0 · 2026-01-21](https://pypi.org/project/strands-agents/1.23.0/#files) · [PyPI · 1.24.0 · 2026-01-29](https://pypi.org/project/strands-agents/1.24.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `error`. Trace one value through the wrapper down to `end_model_invoke_span`. Test the call with the same input on 1.23.0 and 1.24.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `error` explicitly. The source signat
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `error` go when you replay a call to `end_model_invoke_span` against 1.24.0? Check the wrapper as well as the function signature.

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.3.1 到 1.3.2 的变化
 
-在 `outlines.backends.get_json_schema_logits_processor` 的定义位置，可以看到这些差异。
+从 1.3.1 升到 1.3.2 时，先看 `outlines.backends.get_json_schema_logits_processor` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `whitespace_pattern`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `outlines-1.3.1-py3-none-any.whl` 与 `outlines-1.3.2-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "outlines-1.3.2-py3-none-any.whl" "outlines.backends.
 
 [PyPI · 1.3.1 · 2026-06-30](https://pypi.org/project/outlines/1.3.1/#files) · [PyPI · 1.3.2 · 2026-07-20](https://pypi.org/project/outlines/1.3.2/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+保留一条在 1.3.1 下通过的 `get_json_schema_logits_processor` 调用，原样放到 1.3.2 里跑一遍。再按新签名给 `whitespace_pattern` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "outlines-1.3.2-py3-none-any.whl" "outlines.backends.
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+用 1.3.2 调用 `get_json_schema_logits_processor` 时，省略 `whitespace_pattern` 会取什么值？你准备拿哪一项结果和 1.3.1 对照？

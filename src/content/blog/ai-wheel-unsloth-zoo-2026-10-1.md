@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 unsloth-zoo 的 2026.9.9 和 2026.10.1 两份 Python 发行文件，decision.load_decision_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2026.9.9 with 2026.10.1
 
-The definition of `unsloth_zoo.mlx.decision.load_decision_model` shows the following differences.
+Compare the signature of `unsloth_zoo.mlx.decision.load_decision_model` in 2026.9.9 and 2026.10.1. Start with the arguments your application passes by name.
 
 - New named parameters · `family`, `subfolder`, `base_model`, `token`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unsloth_zoo-2026.9.9-py3-none-any.whl` and `unsloth_zoo-2026.10.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.10.1-py3-none-any.whl" "unsloth_zoo
 
 [PyPI · 2026.9.9 · 2026-10-01](https://pypi.org/project/unsloth-zoo/2026.9.9/#files) · [PyPI · 2026.10.1 · 2026-10-06](https://pypi.org/project/unsloth-zoo/2026.10.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2026.9.9 call to `load_decision_model` and repeat it on 2026.10.1 with the same arguments. Then pass `family` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2026.10.1.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `family` explicitly. The source signa
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `load_decision_model` use when you omit `family` in 2026.10.1? Which observable result would you compare with 2026.9.9?

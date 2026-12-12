@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.8.18 到 0.9.0 的变化
 
 在扫描到的源码中，`langsmith.anonymizer.create_secret_anonymizer` 的定义出现于 0.9.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`extra_rules`, `max_depth`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langsmith-0.8.18-py3-none-any.whl` 与 `langsmith-0.9.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "langsmith-0.9.0-py3-none-any.whl" "langsmith.anonymi
 
 ## 思考
 
-要把 anonymizer.create_secret_anonymizer 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 0.8.18 和 0.9.0，你会在哪一步检查 `create_secret_anonymizer` 是否可用？

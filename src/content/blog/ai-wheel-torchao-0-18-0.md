@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 torchao 的 0.17.0 和 0.18.0 两份 Python 发行文件，api.gptq_quantize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.17.0 with 0.18.0
 
-The definition of `torchao.prototype.gptq.api.gptq_quantize` shows the following differences.
+Compare the signature of `torchao.prototype.gptq.api.gptq_quantize` in 0.17.0 and 0.18.0. Start with the arguments your application passes by name.
 
 - New named parameters · `W_t`
 - Names found only in the earlier definition · `W`
 - New names without a default · `W_t`
 - Names formerly required in the definition · `W`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `torchao-0.17.0-py3-none-any.whl` and `torchao-0.18.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "torchao-0.18.0-py3-none-any.whl" "torchao.prototype.
 
 [PyPI · 0.17.0 · 2026-03-30](https://pypi.org/project/torchao/0.17.0/#files) · [PyPI · 0.18.0 · 2026-08-03](https://pypi.org/project/torchao/0.18.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Find a call to `gptq_quantize` in your tests that worked with 0.17.0. Bind its arguments against the 0.18.0 signature. Record where `W_t` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `W_t` explicitly. The source signatur
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does your caller get `W_t`? What should happen if it reaches `gptq_quantize` without that value?

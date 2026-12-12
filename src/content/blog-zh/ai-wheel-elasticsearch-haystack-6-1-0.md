@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-05-04", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 6.0.0 到 6.1.0 的变化
 
 在扫描到的源码中，`haystack_integrations.components.retrievers.elasticsearch.inference_hybrid_retriever.ElasticsearchInferenceHybridRetriever.run_async` 的定义出现于 6.1.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`query`, `filters`, `top_k`
 
-其中没有默认值的形参为 `query`.
+其中没有默认值的形参为 `query`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `elasticsearch_haystack-6.0.0-py3-none-any.whl` 与 `elasticsearch_haystack-6.1.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.1.0-py3-none-any.whl" "hays
 
 [PyPI · 6.0.0 · 2026-04-22](https://pypi.org/project/elasticsearch-haystack/6.0.0/#files) · [PyPI · 6.1.0 · 2026-05-04](https://pypi.org/project/elasticsearch-haystack/6.1.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两个近义问题查同一份三段文字，保留每个问题返回的条目编号与顺序。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `run_async`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.1.0-py3-none-any.whl" "hays
 
 ## 思考
 
-两个问题命中同一份材料时，哪一项结果仍可能不同？
+假如项目要同时支持 6.0.0 和 6.1.0，你会在哪一步检查 `run_async` 是否可用？

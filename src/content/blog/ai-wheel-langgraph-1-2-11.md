@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langgraph 的 1.2.10 和 1.2.11 两份 Python 发行文件，StateGraph.add_node 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.10 with 1.2.11
 
-The definition of `langgraph.graph.state.StateGraph.add_node` shows the following differences.
+Compare the signature of `langgraph.graph.state.StateGraph.add_node` in 1.2.10 and 1.2.11. Start with the arguments your application passes by name.
 
 - New named parameters · `trace_policy`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph-1.2.10-py3-none-any.whl` and `langgraph-1.2.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langgraph-1.2.11-py3-none-any.whl" "langgraph.graph.
 
 [PyPI · 1.2.10 · 2026-07-28](https://pypi.org/project/langgraph/1.2.10/#files) · [PyPI · 1.2.11 · 2026-08-11](https://pypi.org/project/langgraph/1.2.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.2.10 call to `add_node` and repeat it on 1.2.11 with the same arguments. Then pass `trace_policy` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.11.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `trace_policy` explicitly. The source
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `add_node` use when you omit `trace_policy` in 1.2.11? Which observable result would you compare with 1.2.10?

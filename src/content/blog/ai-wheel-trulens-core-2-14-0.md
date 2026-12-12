@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 trulens-core 2.13.1 与 2.14.0 的 Python 源文件，本次记录定位到 parsers.parse_opencode。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.13.1 with 2.14.0
 
 The inspected source contains a definition for `trulens.core.otel.client_hooks.parsers.parse_opencode` in 2.14.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `payload`
 
 Parameters with no declared default include `payload`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trulens_core-2.13.1-py3-none-any.whl` and `trulens_core-2.14.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "trulens_core-2.14.0-py3-none-any.whl" "trulens.core.
 
 [PyPI · 2.13.1 · 2026-08-20](https://pypi.org/project/trulens-core/2.13.1/#files) · [PyPI · 2.14.0 · 2026-09-03](https://pypi.org/project/trulens-core/2.14.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+In two separate environments, follow the import path your application uses to reach `parse_opencode`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ I would look up references to `parse_opencode` and trace the import used by the 
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+If a project supports both 2.13.1 and 2.14.0, where should it check whether `parse_opencode` is available?

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.6.7 到 0.6.8 的变化
 
-在 `mlx_vlm.convert.convert` 的定义位置，可以看到这些差异。
+从 0.6.7 升到 0.6.8 时，先看 `mlx_vlm.convert.convert` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `quant_method`, `calibration`, `calibration_data`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mlx_vlm-0.6.7-py3-none-any.whl` 与 `mlx_vlm-0.6.8-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.6.8-py3-none-any.whl" "mlx_vlm.convert.con
 
 [PyPI · 0.6.7 · 2026-07-23](https://pypi.org/project/mlx-vlm/0.6.7/#files) · [PyPI · 0.6.8 · 2026-07-27](https://pypi.org/project/mlx-vlm/0.6.8/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一份含空字段的最小文件，留存输入字节、解析后的字段和值，再做一次写回与重读。
+保留一条在 0.6.7 下通过的 `convert` 调用，原样放到 0.6.8 里跑一遍。再按新签名给 `quant_method` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "mlx_vlm-0.6.8-py3-none-any.whl" "mlx_vlm.convert.con
 
 ## 思考
 
-空字符串、缺失字段和显式空值会在哪一步失去区别？
+用 0.6.8 调用 `convert` 时，省略 `quant_method` 会取什么值？你准备拿哪一项结果和 0.6.7 对照？

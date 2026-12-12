@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 14 号算子集中观察广播减法。固定 test_sub_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-02-14. First published on 2026-12-12.
-
 The order of the operands controls the sign of a residual. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 30 in `x`, change `0.1549474` to `1.154947`. One value changes in `z`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
@@ -22,7 +22,7 @@ The order of the operands controls the sign of a residual. The inputs come from 
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_sub_bcast", 30)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 30]: 0.1549474 -> 1.154947
@@ -50,7 +50,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[1, 2, 0]`. It moves from `0.8274078` to `1.827408`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `z` at `[1, 2, 0]`. It moves from `0.8274078` to `1.827408`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

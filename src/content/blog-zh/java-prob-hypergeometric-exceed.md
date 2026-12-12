@@ -9,14 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-19，本文首次发布于 2026-12-12。
+超过阈值的概率约为 **17.459475%**。
 
-从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。
-
-## 从模型假设写到 Java 算式
+## 用 Java 计算
 上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。
 
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.HypergeometricDistribution;
@@ -30,7 +28,7 @@ class Demo {
 }
 ```
 
-## 复算这个数值
+## 核对输出
 
 ```text
 0.17459475

@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-08-15，本站首次发布于 2026-12-12。
-
 LangChain4j 1.19.0 加入 AnthropicBatchChatModel。批量给三段文字分类时，必须能把一条失败结果也放回原来的位置。 [langchain4j/langchain4j 1.19.0 · 2026-08-14](https://github.com/langchain4j/langchain4j/releases/tag/1.19.0)
 
 ## 在项目里验证

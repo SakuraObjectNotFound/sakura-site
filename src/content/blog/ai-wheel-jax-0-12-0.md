@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 jax 0.11.2 与 0.12.0 的发行元数据，检查 numpy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.11.2 with 0.12.0
+
+Find `numpy` in the lockfile for your deployed application. Compare the pinned version with the declarations for 0.11.2 and 0.12.0. A dependency can also arrive through another package.
 
 | Release | Declaration for numpy |
 |---|---|
 | 0.11.2 | `>=2.1` |
 | 0.12.0 | `>=2.2` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `jax-0.11.2-py3-none-any.whl` and `jax-0.12.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for numpy beside these declarations. A mani
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to numpy before release?
+Which package in your environment sets the tightest constraint on `numpy`? What version would the resolver pick after the upgrade?

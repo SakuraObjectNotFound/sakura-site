@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 tritonclient 的 2.74.0 和 2.75.0 两份 Python 发行文件，InferenceServerClient.parse_response_body 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.74.0 with 2.75.0
 
-The definition of `tritonclient.http.aio.InferenceServerClient.parse_response_body` shows the following differences.
+Compare the signature of `tritonclient.http.aio.InferenceServerClient.parse_response_body` in 2.74.0 and 2.75.0. Start with the arguments your application passes by name.
 
 - New named parameters · `max_response_size`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `tritonclient-2.74.0-py3-none-any.whl` and `tritonclient-2.75.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "tritonclient-2.75.0-py3-none-any.whl" "tritonclient.
 
 [PyPI · 2.74.0 · 2026-11-02](https://pypi.org/project/tritonclient/2.74.0/#files) · [PyPI · 2.75.0 · 2026-11-17](https://pypi.org/project/tritonclient/2.75.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2.74.0 call to `parse_response_body` and repeat it on 2.75.0 with the same arguments. Then pass `max_response_size` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.75.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `max_response_size` explicitly. The s
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `parse_response_body` use when you omit `max_response_size` in 2.75.0? Which observable result would you compare with 2.74.0?

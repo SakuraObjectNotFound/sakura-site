@@ -10,14 +10,12 @@ draft: false
 summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
 ---
 
-Archive date 2026-10-03. First published on 2026-12-12.
+Probability inside the interval ≈ **38.507735%**.
 
-A one-sided heavy-tail waiting model with location zero and scale one.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.LevyDistribution;

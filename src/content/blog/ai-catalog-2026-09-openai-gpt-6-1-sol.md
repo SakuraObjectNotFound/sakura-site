@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "openai"]
 featured: false
 draft: false
 summaryZh: "2026-09-29 的 Models.dev 记录列出了 gpt-6.1-sol 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.026384 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `gpt-6.1-sol` on openai. The date identifies the ca
 
 [Models.dev · 2026-09-29](https://github.com/anomalyco/models.dev/blob/ae762dbd8d0e185e831d37a696199ac28c979aa6/providers/openai/models/gpt-6.1-sol.toml) · [Git](https://github.com/anomalyco/models.dev/commit/ae762dbd8d0e185e831d37a696199ac28c979aa6) · [Model TOML](https://github.com/anomalyco/models.dev/blob/ae762dbd8d0e185e831d37a696199ac28c979aa6/models/openai/gpt-6.1-sol.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.026384.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.026384**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 2 ÷ 1,000,000 = 0.016384` |
+| Output | `1,000 × 10 ÷ 1,000,000 = 0.01` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-09/)
 

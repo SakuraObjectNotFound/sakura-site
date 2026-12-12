@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-09", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 5.1.0 到 5.2.0 的变化
 
-在 `datasets.utils.json.get_json_field_path_from_pyarrow_json_error` 的定义位置，可以看到这些差异。
+从 5.1.0 升到 5.2.0 时，先看 `datasets.utils.json.get_json_field_path_from_pyarrow_json_error` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `examples`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `datasets-5.1.0-py3-none-any.whl` 与 `datasets-5.2.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "datasets-5.2.0-py3-none-any.whl" "datasets.utils.jso
 
 ## 思考
 
-要把 json.get_json_field_path_from_pyarrow_json_error 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 5.2.0 调用 `get_json_field_path_from_pyarrow_json_error` 时，省略 `examples` 会取什么值？你准备拿哪一项结果和 5.1.0 对照？

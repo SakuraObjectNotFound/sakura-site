@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain 1.2.14 与 1.2.15 的发行元数据，检查 langgraph 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.14 with 1.2.15
+
+Find `langgraph` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.2.14 and 1.2.15. A dependency can also arrive through another package.
 
 | Release | Declaration for langgraph |
 |---|---|
 | 1.2.14 | `<1.2.0,>=1.1.1` |
 | 1.2.15 | `<1.2.0,>=1.1.5` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain-1.2.14-py3-none-any.whl` and `langchain-1.2.15-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for langgraph beside these declarations. A 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to langgraph before release?
+Which package in your environment sets the tightest constraint on `langgraph`? What version would the resolver pick after the upgrade?

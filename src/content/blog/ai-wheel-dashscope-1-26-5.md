@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 1.26.4 和 1.26.5 两份 Python 发行文件，OmniRealtimeConversation.update_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.26.4 with 1.26.5
 
-The definition of `dashscope.audio.qwen_omni.omni_realtime.OmniRealtimeConversation.update_session` shows the following differences.
+Compare the signature of `dashscope.audio.qwen_omni.omni_realtime.OmniRealtimeConversation.update_session` in 1.26.4 and 1.26.5. Start with the arguments your application passes by name.
 
 - New named parameters · `input_audio_config`, `output_audio_config`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.26.4-py3-none-any.whl` and `dashscope-1.26.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-1.26.5-py3-none-any.whl" "dashscope.audio.
 
 [PyPI · 1.26.4 · 2026-07-17](https://pypi.org/project/dashscope/1.26.4/#files) · [PyPI · 1.26.5 · 2026-07-31](https://pypi.org/project/dashscope/1.26.5/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Take a working 1.26.4 call to `update_session` and repeat it on 1.26.5 with the same arguments. Then pass `input_audio_config` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.26.5.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `input_audio_config` explicitly. The 
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+What value does `update_session` use when you omit `input_audio_config` in 1.26.5? Which observable result would you compare with 1.26.4?

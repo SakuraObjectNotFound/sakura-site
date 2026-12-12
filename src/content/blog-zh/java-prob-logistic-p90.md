@@ -9,14 +9,12 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-09-17，本文首次发布于 2026-12-12。
+第 90 百分位数约为 **8.29583687**。
 
-中位数为 5、尺度为 1.5 的连续阈值模型。
-
-## 从模型假设写到 Java 算式
+## 用 Java 计算
 反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。
 
-安装 JDK 17 和 JBang，把下面代码保存为 `Demo.java`，在所在目录运行 `jbang Demo.java`。文件顶部的坐标指定依赖版本，首次运行需要下载依赖。
+把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.LogisticDistribution;
@@ -30,7 +28,7 @@ class Demo {
 }
 ```
 
-## 复算这个数值
+## 核对输出
 
 ```text
 8.29583687

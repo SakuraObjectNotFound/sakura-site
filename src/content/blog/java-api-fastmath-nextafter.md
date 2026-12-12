@@ -10,12 +10,10 @@ draft: false
 summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.nextAfter 取得朝目标方向相邻的浮点数。比较 3 组实际调用，分清返回值怎样随输入改变。"
 ---
 
-Archive date 2026-12-02. First published on 2026-12-12.
-
-Start with two calls. `FastMath.nextAfter(Float.NaN, 0F)` yields `NaN` and `FastMath.nextAfter(8.0, 2.142222222222222)` yields `7.999999999999999`. Keep the pair together when checking a library upgrade.
+`FastMath.nextAfter(Float.NaN, 0F)` yields `NaN` and `FastMath.nextAfter(8.0, 2.142222222222222)` yields `7.999999999999999`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run FastMath.nextAfter
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;

@@ -10,8 +10,6 @@ draft: false
 summaryZh: "Spring AI 1.0.5 修复了流式调用中 finishReason 的传递问题。用户已看到最后一个词时，应用仍可能需要知道回答是自然结束还是达到输出限制。"
 ---
 
-Archive date 2026-03-27. First published here on 2026-12-12.
-
 Spring AI 1.0.5 fixed propagation of finishReason in streaming operations. Once the final word is on screen, an application may still need to know whether the answer finished normally or reached an output limit. [spring-projects/spring-ai v1.0.5 · 2026-03-26](https://github.com/spring-projects/spring-ai/releases/tag/v1.0.5)
 
 ## Try it in your project

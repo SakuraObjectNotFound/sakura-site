@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 accelerate 的 1.14.0 和 1.15.0 两份 Python 发行文件，fsdp_utils.load_fsdp_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.0 with 1.15.0
 
-The definition of `accelerate.utils.fsdp_utils.load_fsdp_model` shows the following differences.
+Compare the signature of `accelerate.utils.fsdp_utils.load_fsdp_model` in 1.14.0 and 1.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `use_dcp`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `accelerate-1.14.0-py3-none-any.whl` and `accelerate-1.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "accelerate-1.15.0-py3-none-any.whl" "accelerate.util
 
 [PyPI · 1.14.0 · 2026-06-11](https://pypi.org/project/accelerate/1.14.0/#files) · [PyPI · 1.15.0 · 2026-09-09](https://pypi.org/project/accelerate/1.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 1.14.0 call to `load_fsdp_model` and repeat it on 1.15.0 with the same arguments. Then pass `use_dcp` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.0.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `use_dcp` explicitly. The source sign
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `load_fsdp_model` use when you omit `use_dcp` in 1.15.0? Which observable result would you compare with 1.14.0?

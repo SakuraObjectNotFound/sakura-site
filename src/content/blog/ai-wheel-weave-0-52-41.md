@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.52.38 和 0.52.41 两份 Python 发行文件，session.log_turn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.52.38 with 0.52.41
 
-The definition of `weave.session.session.log_turn` shows the following differences.
+Compare the signature of `weave.session.session.log_turn` in 0.52.38 and 0.52.41. Start with the arguments your application passes by name.
 
 - New named parameters · `started_at`, `ended_at`, `include_content`, `continue_parent_trace`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.52.38-py3-none-any.whl` and `weave-0.52.41-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.52.41-py3-none-any.whl" "weave.session.sessi
 
 [PyPI · 0.52.38 · 2026-04-29](https://pypi.org/project/weave/0.52.38/#files) · [PyPI · 0.52.41 · 2026-05-19](https://pypi.org/project/weave/0.52.41/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.52.38 call to `log_turn` and repeat it on 0.52.41 with the same arguments. Then pass `started_at` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.52.41.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `started_at` explicitly. The source s
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `log_turn` use when you omit `started_at` in 0.52.41? Which observable result would you compare with 0.52.38?

@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://arxiv.org/abs/2605.10616v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 给商品表换一列照片
 
-MulTaBench 研究含文字、图片和结构化列的表格任务。读评测时值得检查：图片是真能帮助判断，还是只与标签碰巧同时出现。
+做一张只含编号、价格和照片的表格，问哪一行是条纹杯。先遮住照片，再恢复原图，最后只交换条纹杯和纯色杯的照片。
+
+把三次选择的行号并排放好。若交换照片后答案跟着图片走，再换一套随机编号重试，可以进一步检查模型有没有依赖编号规律。
+
+### 论文原文
 
 [MulTaBench: Benchmarking Multimodal Tabular Learning with Text and Image · arXiv v1 · 2026-05-11](https://arxiv.org/abs/2605.10616v1)
 

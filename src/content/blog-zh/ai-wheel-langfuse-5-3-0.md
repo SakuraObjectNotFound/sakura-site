@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 5.2.0 到 5.3.0 的变化
 
-在 `langfuse.api.evaluation_commons.types.evaluator_type.EvaluatorType.visit` 的定义位置，可以看到这些差异。
+从 5.2.0 升到 5.3.0 时，先看 `langfuse.api.evaluation_commons.types.evaluator_type.EvaluatorType.visit` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `decision_model`
 - 新增无默认值项 · `decision_model`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langfuse-5.2.0-py3-none-any.whl` 与 `langfuse-5.3.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langfuse-5.3.0-py3-none-any.whl" "langfuse.api.evalu
 
 [PyPI · 5.2.0 · 2026-11-05](https://pypi.org/project/langfuse/5.2.0/#files) · [PyPI · 5.3.0 · 2026-12-02](https://pypi.org/project/langfuse/5.3.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+从测试里找一条在 5.2.0 上跑通过的 `visit` 调用。把原参数按 5.3.0 的签名绑定一次，查清 `decision_model` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "langfuse-5.3.0-py3-none-any.whl" "langfuse.api.evalu
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+你的调用方从哪里取得 `decision_model`？如果拿不到这个值，调用 `visit` 的流程应该在哪一步停下来？

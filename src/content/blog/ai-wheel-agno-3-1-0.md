@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 3.0.11 和 3.1.0 两份 Python 发行文件，DbFileSystem.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.0.11 with 3.1.0
 
-The definition of `agno.fs.db.DbFileSystem.list` shows the following differences.
+Compare the signature of `agno.fs.db.DbFileSystem.list` in 3.0.11 and 3.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `user_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-3.0.11-py3-none-any.whl` and `agno-3.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "agno-3.1.0-py3-none-any.whl" "agno.fs.db.DbFileSyste
 
 [PyPI · 3.0.11 · 2026-09-23](https://pypi.org/project/agno/3.0.11/#files) · [PyPI · 3.1.0 · 2026-10-01](https://pypi.org/project/agno/3.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 3.0.11 call to `list` and repeat it on 3.1.0 with the same arguments. Then pass `user_id` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.1.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `user_id` explicitly. The source sign
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `list` use when you omit `user_id` in 3.1.0? Which observable result would you compare with 3.0.11?

@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.1.0 到 2.2.0 的变化
 
 在扫描到的源码中，`gradio_client.snippet.generate_js_snippet` 的定义出现于 2.2.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`api_name`, `params`, `src`
 
-其中没有默认值的形参为 `api_name`, `params`, `src`.
+其中没有默认值的形参为 `api_name`, `params`, `src`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `gradio_client-2.1.0-py3-none-any.whl` 与 `gradio_client-2.2.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "gradio_client-2.2.0-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.1.0 · 2026-02-17](https://pypi.org/project/gradio-client/2.1.0/#files) · [PyPI · 2.2.0 · 2026-02-26](https://pypi.org/project/gradio-client/2.2.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `generate_js_snippet`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-02/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "gradio_client-2.2.0-py3-none-any.whl" "gradio_client
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+假如项目要同时支持 2.1.0 和 2.2.0，你会在哪一步检查 `generate_js_snippet` 是否可用？

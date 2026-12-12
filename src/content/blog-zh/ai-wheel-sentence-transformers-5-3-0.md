@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 5.2.3 到 5.3.0 的变化
 
-在 `sentence_transformers.losses.ContrastiveTensionLoss.ContrastiveTensionLoss.forward` 的定义位置，可以看到这些差异。
+从 5.2.3 升到 5.3.0 时，先看 `sentence_transformers.losses.ContrastiveTensionLoss.ContrastiveTensionLoss.forward` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的无默认值项 · `labels`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `sentence_transformers-5.2.3-py3-none-any.whl` 与 `sentence_transformers-5.3.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "sentence_transformers-5.3.0-py3-none-any.whl" "sente
 
 [PyPI · 5.2.3 · 2026-02-17](https://pypi.org/project/sentence-transformers/5.2.3/#files) · [PyPI · 5.3.0 · 2026-03-12](https://pypi.org/project/sentence-transformers/5.3.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `forward`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "sentence_transformers-5.3.0-py3-none-any.whl" "sente
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+用 5.3.0 调用 `forward` 时，省略 `labels` 会取什么值？你准备拿哪一项结果和 5.2.3 对照？

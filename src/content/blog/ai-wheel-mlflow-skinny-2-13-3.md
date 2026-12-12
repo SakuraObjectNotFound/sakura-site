@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 mlflow-skinny 的 2.11.5 和 2.13.3 两份 Python 发行文件，pyfunc.log_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.11.5 with 2.13.3
 
-The definition of `mlflow.pyfunc.log_model` shows the following differences.
+Compare the signature of `mlflow.pyfunc.log_model` in 2.11.5 and 2.13.3. Start with the arguments your application passes by name.
 
 - New named parameters · `code_paths`, `infer_code_paths`, `streamable`, `resources`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlflow_skinny-2.11.5-py3-none-any.whl` and `mlflow_skinny-2.13.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlflow_skinny-2.13.3-py3-none-any.whl" "mlflow.pyfun
 
 [PyPI · 2.11.5 · 2026-09-23](https://pypi.org/project/mlflow-skinny/2.11.5/#files) · [PyPI · 2.13.3 · 2026-09-24](https://pypi.org/project/mlflow-skinny/2.13.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2.11.5 call to `log_model` and repeat it on 2.13.3 with the same arguments. Then pass `code_paths` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.13.3.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `code_paths` explicitly. The source s
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `log_model` use when you omit `code_paths` in 2.13.3? Which observable result would you compare with 2.11.5?

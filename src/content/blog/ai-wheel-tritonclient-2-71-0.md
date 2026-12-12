@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 tritonclient 2.70.0 与 2.71.0 的 Python 源文件，本次记录定位到 InferenceServerClient.load_model。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.70.0 with 2.71.0
 
 The inspected source contains a definition for `tritonclient-2.71.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model` in 2.71.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `model_name`, `headers`, `config`, `files`, `client_timeout`
 
 Parameters with no declared default include `model_name`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `tritonclient-2.70.0-py3-none-any.whl` and `tritonclient-2.71.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "tritonclient-2.71.0-py3-none-any.whl" "tritonclient-
 
 [PyPI · 2.70.0 · 2026-06-26](https://pypi.org/project/tritonclient/2.70.0/#files) · [PyPI · 2.71.0 · 2026-07-29](https://pypi.org/project/tritonclient/2.71.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+In two separate environments, follow the import path your application uses to reach `load_model`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -43,4 +44,4 @@ I would look up references to `load_model` and trace the import used by the appl
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+If a project supports both 2.70.0 and 2.71.0, where should it check whether `load_model` is available?

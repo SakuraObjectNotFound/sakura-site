@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察循环隐状态。固定 test_simple_rnn_batchwise 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-10-12. First published on 2026-12-12.
-
 A change at one step can propagate into later hidden states. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 3 in `X`, change `4` to `5`. 4 values change in `Y`. 4 values change in `Y_h`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `X` | `float32` | `[3, 1, 2]` | `1, 2, 3, 4` |
@@ -23,7 +23,7 @@ A change at one step can propagate into later hidden states. The inputs come fro
 
 Explicit node attributes are `{"hidden_size": 4, "layout": 1}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_simple_rnn_batchwise", 3)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 X[flat 3]: 4 -> 5

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 docling-core 2.103.1 与 2.104.0 的 Python 源文件，本次记录定位到 common.is_safe_hyperlink。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.103.1 with 2.104.0
 
 The inspected source contains a definition for `docling_core.transforms.serializer.common.is_safe_hyperlink` in 2.104.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `uri`
 
 Parameters with no declared default include `uri`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling_core-2.103.1-py3-none-any.whl` and `docling_core-2.104.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "docling_core-2.104.0-py3-none-any.whl" "docling_core
 
 [PyPI · 2.103.1 · 2026-10-20](https://pypi.org/project/docling-core/2.103.1/#files) · [PyPI · 2.104.0 · 2026-10-22](https://pypi.org/project/docling-core/2.104.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+In two separate environments, follow the import path your application uses to reach `is_safe_hyperlink`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -43,4 +44,4 @@ I would look up references to `is_safe_hyperlink` and trace the import used by t
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+If a project supports both 2.103.1 and 2.104.0, where should it check whether `is_safe_hyperlink` is available?

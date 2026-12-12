@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 0.29.1 和 1.0.0 两份 Python 发行文件，VLLMClient.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.29.1 with 1.0.0
 
-The definition of `trl.generation.vllm_client.VLLMClient.chat` shows the following differences.
+Compare the signature of `trl.generation.vllm_client.VLLMClient.chat` in 0.29.1 and 1.0.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `truncate_prompt_tokens`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-0.29.1-py3-none-any.whl` and `trl-1.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "trl-1.0.0-py3-none-any.whl" "trl.generation.vllm_cli
 
 [PyPI · 0.29.1 · 2026-03-20](https://pypi.org/project/trl/0.29.1/#files) · [PyPI · 1.0.0 · 2026-03-30](https://pypi.org/project/trl/1.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Search your call sites for `truncate_prompt_tokens`. Trace one value through the wrapper down to `chat`. Test the call with the same input on 0.29.1 and 1.0.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `truncate_prompt_tokens` explicitly. 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does `truncate_prompt_tokens` go when you replay a call to `chat` against 1.0.0? Check the wrapper as well as the function signature.

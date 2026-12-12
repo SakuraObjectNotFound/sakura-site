@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 supervision 的 0.31.2 和 0.31.3 两份 Python 发行文件，yolo.save_yolo_annotations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.31.2 with 0.31.3
 
-The definition of `supervision.dataset.formats.yolo.save_yolo_annotations` shows the following differences.
+Compare the signature of `supervision.dataset.formats.yolo.save_yolo_annotations` in 0.31.2 and 0.31.3. Start with the arguments your application passes by name.
 
 - New named parameters · `ignore_crowd`, `merge_segments`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `supervision-0.31.2-py3-none-any.whl` and `supervision-0.31.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "supervision-0.31.3-py3-none-any.whl" "supervision.da
 
 [PyPI · 0.31.2 · 2026-10-24](https://pypi.org/project/supervision/0.31.2/#files) · [PyPI · 0.31.3 · 2026-10-28](https://pypi.org/project/supervision/0.31.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 0.31.2 call to `save_yolo_annotations` and repeat it on 0.31.3 with the same arguments. Then pass `ignore_crowd` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.31.3.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `ignore_crowd` explicitly. The source
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `save_yolo_annotations` use when you omit `ignore_crowd` in 0.31.3? Which observable result would you compare with 0.31.2?

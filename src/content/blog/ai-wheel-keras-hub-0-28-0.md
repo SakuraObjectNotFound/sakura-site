@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras-hub 的 0.27.1 和 0.28.0 两份 Python 发行文件，Gemma4MoEBlock.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.27.1 with 0.28.0
 
-The definition of `keras_hub.src.models.gemma4.gemma4_moe.Gemma4MoEBlock.call` shows the following differences.
+Compare the signature of `keras_hub.src.models.gemma4.gemma4_moe.Gemma4MoEBlock.call` in 0.27.1 and 0.28.0. Start with the arguments your application passes by name.
 
 - New named parameters · `dispatch_weights`
 - New names without a default · `dispatch_weights`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras_hub-0.27.1-py3-none-any.whl` and `keras_hub-0.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "keras_hub-0.28.0-py3-none-any.whl" "keras_hub.src.mo
 
 [PyPI · 0.27.1 · 2026-04-03](https://pypi.org/project/keras-hub/0.27.1/#files) · [PyPI · 0.28.0 · 2026-04-16](https://pypi.org/project/keras-hub/0.28.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Find a call to `call` in your tests that worked with 0.27.1. Bind its arguments against the 0.28.0 signature. Record where `dispatch_weights` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `dispatch_weights` explicitly. The so
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does your caller get `dispatch_weights`? What should happen if it reaches `call` without that value?

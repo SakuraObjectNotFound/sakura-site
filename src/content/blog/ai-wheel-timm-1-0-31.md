@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 timm 的 1.0.30 和 1.0.31 两份 Python 发行文件，vision_transformer.checkpoint_filter_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.30 with 1.0.31
 
-The definition of `timm.models.vision_transformer.checkpoint_filter_fn` shows the following differences.
+Compare the signature of `timm.models.vision_transformer.checkpoint_filter_fn` in 1.0.30 and 1.0.31. Start with the arguments your application passes by name.
 
 - New named parameters · `align_corners`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `timm-1.0.30-py3-none-any.whl` and `timm-1.0.31-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "timm-1.0.31-py3-none-any.whl" "timm.models.vision_tr
 
 [PyPI · 1.0.30 · 2026-09-22](https://pypi.org/project/timm/1.0.30/#files) · [PyPI · 1.0.31 · 2026-11-03](https://pypi.org/project/timm/1.0.31/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 1.0.30 call to `checkpoint_filter_fn` and repeat it on 1.0.31 with the same arguments. Then pass `align_corners` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.0.31.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `align_corners` explicitly. The sourc
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `checkpoint_filter_fn` use when you omit `align_corners` in 1.0.31? Which observable result would you compare with 1.0.30?

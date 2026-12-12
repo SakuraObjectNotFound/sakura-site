@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 txtai 9.9.0 与 9.10.0 的 Python 源文件，本次记录定位到 LiteRT.loadmodel。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 9.9.0 with 9.10.0
 
 The inspected source contains a definition for `txtai.vectors.dense.litert.LiteRT.loadmodel` in 9.10.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `path`
 
 Parameters with no declared default include `path`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `txtai-9.9.0-py3-none-any.whl` and `txtai-9.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "txtai-9.10.0-py3-none-any.whl" "txtai.vectors.dense.
 
 [PyPI · 9.9.0 · 2026-05-12](https://pypi.org/project/txtai/9.9.0/#files) · [PyPI · 9.10.0 · 2026-06-04](https://pypi.org/project/txtai/9.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+In two separate environments, follow the import path your application uses to reach `loadmodel`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -43,4 +44,4 @@ I would look up references to `loadmodel` and trace the import used by the appli
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+If a project supports both 9.9.0 and 9.10.0, where should it check whether `loadmodel` is available?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.38.0 和 2.7.0 两份 Python 发行文件，AgentEvaluator.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.38.0 with 2.7.0
 
-The definition of `google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate` shows the following differences.
+Compare the signature of `google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate` in 1.38.0 and 2.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `artifact_service`, `output_file`, `app_name`, `eval_set_results_manager`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.38.0-py3-none-any.whl` and `google_adk-2.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_adk-2.7.0-py3-none-any.whl" "google.adk.evalu
 
 [PyPI · 1.38.0 · 2026-08-07](https://pypi.org/project/google-adk/1.38.0/#files) · [PyPI · 2.7.0 · 2026-08-13](https://pypi.org/project/google-adk/2.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.38.0 call to `evaluate` and repeat it on 2.7.0 with the same arguments. Then pass `artifact_service` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.7.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `artifact_service` explicitly. The so
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `evaluate` use when you omit `artifact_service` in 2.7.0? Which observable result would you compare with 1.38.0?

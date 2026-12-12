@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 arize-phoenix-client 的 1.27.2 和 1.28.0 两份 Python 发行文件，Datasets.create_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.27.2 with 1.28.0
 
-The definition of `phoenix.client.resources.datasets.Datasets.create_dataset` shows the following differences.
+Compare the signature of `phoenix.client.resources.datasets.Datasets.create_dataset` in 1.27.2 and 1.28.0. Start with the arguments your application passes by name.
 
 - New named parameters · `span_id_key`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-1.27.2-py3-none-any.whl` and `arize_phoenix_client-1.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-1.28.0-py3-none-any.whl" "phoen
 
 [PyPI · 1.27.2 · 2026-01-08](https://pypi.org/project/arize-phoenix-client/1.27.2/#files) · [PyPI · 1.28.0 · 2026-01-21](https://pypi.org/project/arize-phoenix-client/1.28.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 1.27.2 call to `create_dataset` and repeat it on 1.28.0 with the same arguments. Then pass `span_id_key` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.28.0.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `span_id_key` explicitly. The source 
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `create_dataset` use when you omit `span_id_key` in 1.28.0? Which observable result would you compare with 1.27.2?

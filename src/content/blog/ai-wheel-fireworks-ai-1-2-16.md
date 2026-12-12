@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 fireworks-ai 的 1.2.15 和 1.2.16 两份 Python 发行文件，FiretitanServiceClient.create_training_client 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.15 with 1.2.16
 
-The definition of `fireworks.training.sdk.client.FiretitanServiceClient.create_training_client` shows the following differences.
+Compare the signature of `fireworks.training.sdk.client.FiretitanServiceClient.create_training_client` in 1.2.15 and 1.2.16. Start with the arguments your application passes by name.
 
 - New named parameters · `projection_head_dim`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `fireworks_ai-1.2.15-py3-none-any.whl` and `fireworks_ai-1.2.16-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.16-py3-none-any.whl" "fireworks.tra
 
 [PyPI · 1.2.15 · 2026-09-22](https://pypi.org/project/fireworks-ai/1.2.15/#files) · [PyPI · 1.2.16 · 2026-09-25](https://pypi.org/project/fireworks-ai/1.2.16/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Take a working 1.2.15 call to `create_training_client` and repeat it on 1.2.16 with the same arguments. Then pass `projection_head_dim` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.16.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `projection_head_dim` explicitly. The
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+What value does `create_training_client` use when you omit `projection_head_dim` in 1.2.16? Which observable result would you compare with 1.2.15?

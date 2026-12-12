@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 accelerate 的 1.15.0 和 1.16.0 两份 Python 发行文件，estimate.estimate_training_usage 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.0 with 1.16.0
 
-The definition of `accelerate.commands.estimate.estimate_training_usage` shows the following differences.
+Compare the signature of `accelerate.commands.estimate.estimate_training_usage` in 1.15.0 and 1.16.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `msamp_config`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `accelerate-1.15.0-py3-none-any.whl` and `accelerate-1.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "accelerate-1.16.0-py3-none-any.whl" "accelerate.comm
 
 [PyPI · 1.15.0 · 2026-09-09](https://pypi.org/project/accelerate/1.15.0/#files) · [PyPI · 1.16.0 · 2026-11-16](https://pypi.org/project/accelerate/1.16.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Search your call sites for `msamp_config`. Trace one value through the wrapper down to `estimate_training_usage`. Test the call with the same input on 1.15.0 and 1.16.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `msamp_config` explicitly. The source
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does `msamp_config` go when you replay a call to `estimate_training_usage` against 1.16.0? Check the wrapper as well as the function signature.

@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-03-21", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 8.3.11 到 8.3.12 的变化
+
+先在部署用的锁文件里找到 `confection`，记下实际锁定的版本，再对照 8.3.11 和 8.3.12 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | confection 的声明 |
 |---|---|
 | 8.3.11 | `<1.1.0,>=0.0.1` |
 | 8.3.12 | `<2.0.0,>=1.1.0` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `thinc-8.3.11-cp313-cp313-macosx_11_0_arm64.whl` 与 `thinc-8.3.12-cp313-cp313-macosx_11_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "thinc-8.3.12-cp313-cp313-macosx_11_0_arm64.whl"
 
 ## 思考
 
-要把 confection 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `confection` 的版本限制最严？升级后，解析器会选中哪个版本？

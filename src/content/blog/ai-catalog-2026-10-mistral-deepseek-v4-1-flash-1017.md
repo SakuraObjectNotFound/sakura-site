@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "mistral"]
 featured: false
 draft: false
 summaryZh: "2026-10-28 的 Models.dev 记录列出了 deepseek-v4-1-flash-1017 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0036576 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `deepseek-v4-1-flash-1017` on mistral. The date ide
 
 [Models.dev · 2026-10-28](https://github.com/anomalyco/models.dev/blob/e50cc75732888ecced66d5b2d2837d31e67640b0/providers/mistral/models/deepseek-v4-1-flash-1017.toml) · [Git](https://github.com/anomalyco/models.dev/commit/e50cc75732888ecced66d5b2d2837d31e67640b0) · [Model TOML](https://github.com/anomalyco/models.dev/blob/e50cc75732888ecced66d5b2d2837d31e67640b0/models/deepseek/deepseek-v4.1-flash-1017.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.0036576.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.0036576**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.3 ÷ 1,000,000 = 0.0024576` |
+| Output | `1,000 × 1.2 ÷ 1,000,000 = 0.0012` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-10/)
 

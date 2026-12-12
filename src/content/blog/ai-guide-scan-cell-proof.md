@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "让助手从表格提取数据，练习按页、行名和列名复核。用文字模拟一张扫描表，也能完成这次练习。"
 ---
-
-Archive date 2026-07-17. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

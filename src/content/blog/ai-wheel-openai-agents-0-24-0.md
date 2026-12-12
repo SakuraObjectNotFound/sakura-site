@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 openai-agents 的 0.23.1 和 0.24.0 两份 Python 发行文件，session_persistence.save_resumed_turn_items 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.23.1 with 0.24.0
 
-The definition of `agents.run_internal.session_persistence.save_resumed_turn_items` shows the following differences.
+Compare the signature of `agents.run_internal.session_persistence.save_resumed_turn_items` in 0.23.1 and 0.24.0. Start with the arguments your application passes by name.
 
 - New named parameters · `held_write`, `claim_held`, `handoff_input_filtered`, `filtered_context_items`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai_agents-0.23.1-py3-none-any.whl` and `openai_agents-0.24.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai_agents-0.24.0-py3-none-any.whl" "agents.run_i
 
 [PyPI · 0.23.1 · 2026-10-02](https://pypi.org/project/openai-agents/0.23.1/#files) · [PyPI · 0.24.0 · 2026-10-15](https://pypi.org/project/openai-agents/0.24.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.23.1 call to `save_resumed_turn_items` and repeat it on 0.24.0 with the same arguments. Then pass `held_write` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.24.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `held_write` explicitly. The source s
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `save_resumed_turn_items` use when you omit `held_write` in 0.24.0? Which observable result would you compare with 0.23.1?

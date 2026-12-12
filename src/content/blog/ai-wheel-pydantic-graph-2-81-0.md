@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 pydantic-graph 的 1.107.12 和 2.81.0 两份 Python 发行文件，GraphBuilder.join 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.107.12 with 2.81.0
 
-The definition of `pydantic_graph.graph_builder.GraphBuilder.join` shows the following differences.
+Compare the signature of `pydantic_graph.graph_builder.GraphBuilder.join` in 1.107.12 and 2.81.0. Start with the arguments your application passes by name.
 
 - New named parameters · `takes_ctx`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_graph-1.107.12-py3-none-any.whl` and `pydantic_graph-2.81.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_graph-2.81.0-py3-none-any.whl" "pydantic_gr
 
 [PyPI · 1.107.12 · 2026-12-09](https://pypi.org/project/pydantic-graph/1.107.12/#files) · [PyPI · 2.81.0 · 2026-12-11](https://pypi.org/project/pydantic-graph/2.81.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.107.12 call to `join` and repeat it on 2.81.0 with the same arguments. Then pass `takes_ctx` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.81.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `takes_ctx` explicitly. The source si
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `join` use when you omit `takes_ctx` in 2.81.0? Which observable result would you compare with 1.107.12?

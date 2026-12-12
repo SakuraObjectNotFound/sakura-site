@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 1 号算子集中观察阈值二值化。固定 test_ai_onnx_ml_binarizer 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-10-21. First published on 2026-12-12.
-
 An input change must cross the threshold to alter the binary output. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 30 in `X`, change `0.1549474` to `1.154947`. One value changes in `Y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `X` | `float32` | `[3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
 
 Explicit node attributes are `{"threshold": 1.0}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_ai_onnx_ml_binarizer", 30)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 X[flat 30]: 0.1549474 -> 1.154947
@@ -49,7 +49,7 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 2, 0]`. It moves from `0` to `1`, with 1 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+I would put the first checkpoint on `Y` at `[1, 2, 0]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
 Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

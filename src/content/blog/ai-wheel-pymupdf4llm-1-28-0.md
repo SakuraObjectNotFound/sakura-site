@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 pymupdf4llm 的 0.3.4 和 1.28.0 两份 Python 发行文件，utils.table_to_markdown 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.4 with 1.28.0
 
-The definition of `pymupdf4llm.helpers.utils.table_to_markdown` shows the following differences.
+Compare the signature of `pymupdf4llm.helpers.utils.table_to_markdown` in 0.3.4 and 1.28.0. Start with the arguments your application passes by name.
 
 - New named parameters · `cells`
 - Names found only in the earlier definition · `table_blocks`, `table_item`, `markdown`, `ocrpage`
 - New names without a default · `cells`
 - Names formerly required in the definition · `table_blocks`, `table_item`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymupdf4llm-0.3.4-py3-none-any.whl` and `pymupdf4llm-1.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `cells` explicitly. The source signat
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to utils.table_to_markdown before release?
+Where does your caller get `cells`? What should happen if it reaches `table_to_markdown` without that value?

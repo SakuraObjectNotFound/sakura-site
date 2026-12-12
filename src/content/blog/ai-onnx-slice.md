@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察对轴切片。固定 test_slice 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-09-06. First published on 2026-12-12.
-
 A changed element outside the selected slice cannot reach the result. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 500 in `x`, change `0.3827324` to `1.382732`. All values in `y` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[20, 10, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
@@ -25,7 +25,7 @@ A changed element outside the selected slice cannot reach the result. The inputs
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -37,7 +37,7 @@ from onnx_lab import probe
 probe("test_slice", 500)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 500]: 0.3827324 -> 1.382732

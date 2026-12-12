@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.10.0 到 1.10.1 的变化
 
-在 `mistralai_gcp.chat.Chat.stream` 的定义位置，可以看到这些差异。
+从 1.10.0 升到 1.10.1 时，先看 `mistralai_gcp.chat.Chat.stream` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `prompt_mode`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mistralai-1.10.0-py3-none-any.whl` 与 `mistralai-1.10.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "mistralai-1.10.1-py3-none-any.whl" "mistralai_gcp.ch
 
 [PyPI · 1.10.0 · 2025-12-17](https://pypi.org/project/mistralai/1.10.0/#files) · [PyPI · 1.10.1 · 2026-01-16](https://pypi.org/project/mistralai/1.10.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+保留一条在 1.10.0 下通过的 `stream` 调用，原样放到 1.10.1 里跑一遍。再按新签名给 `prompt_mode` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "mistralai-1.10.1-py3-none-any.whl" "mistralai_gcp.ch
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+用 1.10.1 调用 `stream` 时，省略 `prompt_mode` 会取什么值？你准备拿哪一项结果和 1.10.0 对照？

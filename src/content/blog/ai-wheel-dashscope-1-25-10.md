@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "逐项比对 dashscope 1.25.9 与 1.25.10 的 Python 源文件，本次记录定位到 SessionManager.reset。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.25.9 with 1.25.10
 
 The inspected source contains a definition for `dashscope.common.session_manager.SessionManager.reset` in 1.25.10. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.25.9-py3-none-any.whl` and `dashscope-1.25.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-1.25.10-py3-none-any.whl" "dashscope.commo
 
 [PyPI · 1.25.9 · 2026-01-21](https://pypi.org/project/dashscope/1.25.9/#files) · [PyPI · 1.25.10 · 2026-01-29](https://pypi.org/project/dashscope/1.25.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `reset`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would look up references to `reset` and trace the import used by the applicati
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 1.25.9 and 1.25.10, where should it check whether `reset` is available?

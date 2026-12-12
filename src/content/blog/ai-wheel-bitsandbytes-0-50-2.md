@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 bitsandbytes 的 0.50.1 和 0.50.2 两份 Python 发行文件，kernels_4bit.quantize_fp4_blockwise_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.50.1 with 0.50.2
 
-The definition of `bitsandbytes.backends.triton.kernels_4bit.quantize_fp4_blockwise_kernel` shows the following differences.
+Compare the signature of `bitsandbytes.backends.triton.kernels_4bit.quantize_fp4_blockwise_kernel` in 0.50.1 and 0.50.2. Start with the arguments your application passes by name.
 
 - New named parameters · `absmax_elements`
 - New names without a default · `absmax_elements`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `bitsandbytes-0.50.1-py3-none-macosx_14_0_arm64.whl` and `bitsandbytes-0.50.2-py3-none-macosx_14_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `absmax_elements` explicitly. The sou
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to kernels_4bit.quantize_fp4_blockwise_kernel before release?
+Where does your caller get `absmax_elements`? What should happen if it reaches `quantize_fp4_blockwise_kernel` without that value?

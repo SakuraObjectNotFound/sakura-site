@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 haystack-ai 的 2.31.1 和 3.5.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.31.1 with 3.5.0
 
-The definition of `haystack.components.generators.chat.llm.LLM.run` shows the following differences.
+Compare the signature of `haystack.components.generators.chat.llm.LLM.run` in 2.31.1 and 3.5.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `system_prompt`, `user_prompt`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-2.31.1-py3-none-any.whl` and `haystack_ai-3.5.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "haystack_ai-3.5.0-py3-none-any.whl" "haystack.compon
 
 [PyPI · 2.31.1 · 2026-11-03](https://pypi.org/project/haystack-ai/2.31.1/#files) · [PyPI · 3.5.0 · 2026-11-10](https://pypi.org/project/haystack-ai/3.5.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Search your call sites for `system_prompt`. Trace one value through the wrapper down to `run`. Test the call with the same input on 2.31.1 and 3.5.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `system_prompt` explicitly. The sourc
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does `system_prompt` go when you replay a call to `run` against 3.5.0? Check the wrapper as well as the function signature.

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 txtai 9.7.0 与 9.8.0 的 Python 源文件，本次记录定位到 application.createmcp。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 9.7.0 with 9.8.0
 
 The inspected source contains a definition for `txtai.api.application.createmcp` in 9.8.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `application`, `config`
 
 Parameters with no declared default include `application`, `config`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `txtai-9.7.0-py3-none-any.whl` and `txtai-9.8.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "txtai-9.8.0-py3-none-any.whl" "txtai.api.application
 
 [PyPI · 9.7.0 · 2026-03-20](https://pypi.org/project/txtai/9.7.0/#files) · [PyPI · 9.8.0 · 2026-04-29](https://pypi.org/project/txtai/9.8.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `createmcp`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -43,4 +44,4 @@ I would look up references to `createmcp` and trace the import used by the appli
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 9.7.0 and 9.8.0, where should it check whether `createmcp` is available?

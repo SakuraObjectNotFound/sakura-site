@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "mistral"]
 featured: false
 draft: false
 summaryZh: "2026-11-23 的 Models.dev 记录列出了 ministral-8b-latest 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0013788 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,18 @@ This entry concerns model ID `ministral-8b-latest` on mistral. The date identifi
 
 [Models.dev · 2026-11-23](https://github.com/anomalyco/models.dev/blob/a6dee4f194b473a5c22fc446827eba899604d807/providers/mistral/models/ministral-8b-latest.toml) · [Git](https://github.com/anomalyco/models.dev/commit/a6dee4f194b473a5c22fc446827eba899604d807) · [Model TOML](https://github.com/anomalyco/models.dev/blob/a6dee4f194b473a5c22fc446827eba899604d807/models/mistral/ministral-3-8b-instruct-2512.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.0013788.Applying the previous rates to the same traffic gives USD 0.0013788.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.0013788**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.15 ÷ 1,000,000 = 0.0012288` |
+| Output | `1,000 × 0.15 ÷ 1,000,000 = 0.00015` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
+
+At the previous rates, the same request would cost USD 0.0013788.
 
 [This month in AI](/ai/month/2026-11/)
 

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 pyannote-audio 的 4.0.5 和 4.0.7 两份 Python 发行文件，Pipeline.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.0.5 with 4.0.7
 
-The definition of `pyannote.audio.core.pipeline.Pipeline.from_pretrained` shows the following differences.
+Compare the signature of `pyannote.audio.core.pipeline.Pipeline.from_pretrained` in 4.0.5 and 4.0.7. Start with the arguments your application passes by name.
 
 - New named parameters · `subfolder`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pyannote_audio-4.0.5-py3-none-any.whl` and `pyannote_audio-4.0.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pyannote_audio-4.0.7-py3-none-any.whl" "pyannote.aud
 
 [PyPI · 4.0.5 · 2026-06-22](https://pypi.org/project/pyannote-audio/4.0.5/#files) · [PyPI · 4.0.7 · 2026-06-30](https://pypi.org/project/pyannote-audio/4.0.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Take a working 4.0.5 call to `from_pretrained` and repeat it on 4.0.7 with the same arguments. Then pass `subfolder` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.0.7.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `subfolder` explicitly. The source si
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+What value does `from_pretrained` use when you omit `subfolder` in 4.0.7? Which observable result would you compare with 4.0.5?

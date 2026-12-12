@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-05-01，本站首次发布于 2026-12-12。
-
 LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。 [langchain4j/langchain4j 1.14.0 · 2026-04-30](https://github.com/langchain4j/langchain4j/releases/tag/1.14.0)
 
 ## 在项目里验证

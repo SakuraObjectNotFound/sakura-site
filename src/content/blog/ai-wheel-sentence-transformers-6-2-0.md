@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 sentence-transformers 的 6.1.0 和 6.2.0 两份 Python 发行文件，CrossEncoder.rank 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 6.1.0 with 6.2.0
 
-The definition of `sentence_transformers.cross_encoder.model.CrossEncoder.rank` shows the following differences.
+Compare the signature of `sentence_transformers.cross_encoder.model.CrossEncoder.rank` in 6.1.0 and 6.2.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `apply_softmax`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sentence_transformers-6.1.0-py3-none-any.whl` and `sentence_transformers-6.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "sentence_transformers-6.2.0-py3-none-any.whl" "sente
 
 [PyPI · 6.1.0 · 2026-09-18](https://pypi.org/project/sentence-transformers/6.1.0/#files) · [PyPI · 6.2.0 · 2026-10-21](https://pypi.org/project/sentence-transformers/6.2.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+Search your call sites for `apply_softmax`. Trace one value through the wrapper down to `rank`. Test the call with the same input on 6.1.0 and 6.2.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `apply_softmax` explicitly. The sourc
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+Where does `apply_softmax` go when you replay a call to `rank` against 6.2.0? Check the wrapper as well as the function signature.

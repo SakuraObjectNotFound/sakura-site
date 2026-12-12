@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_4d_gqa 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-10-17. First published on 2026-12-12.
-
 One changed component can affect several positions through the attention weights. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 288 in `Q`, change `0.4973914` to `1.497391`. 8 values change in `Y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `Q` | `float32` | `[2, 9, 4, 8]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
@@ -23,7 +23,7 @@ One changed component can affect several positions through the attention weights
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_attention_4d_gqa", 288)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 Q[flat 288]: 0.4973914 -> 1.497391

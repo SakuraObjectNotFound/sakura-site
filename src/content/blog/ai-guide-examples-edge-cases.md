@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI Guide", "Prompting"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "三种工单标签，先给两个容易混淆的例子，再用没有示范过的句子验收。全程只需要文本对话。"
 ---
-
-Archive date 2026-05-08. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

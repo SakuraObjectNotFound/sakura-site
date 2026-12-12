@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-11-21，本站首次发布于 2026-12-12。
-
 Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。 [spring-projects/spring-ai v2.0.3 · 2026-11-20](https://github.com/spring-projects/spring-ai/releases/tag/v2.0.3)
 
 ## 在项目里验证

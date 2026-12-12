@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.15.21 和 1.15.22 两份 Python 发行文件，utils.prompt_user_for_trace_viewing 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.21 with 1.15.22
 
-The definition of `crewai.events.listeners.tracing.utils.prompt_user_for_trace_viewing` shows the following differences.
+Compare the signature of `crewai.events.listeners.tracing.utils.prompt_user_for_trace_viewing` in 1.15.21 and 1.15.22. Start with the arguments your application passes by name.
 
 - New named parameters · `sharing`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.15.21-py3-none-any.whl` and `crewai-1.15.22-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.15.22-py3-none-any.whl" "crewai.events.list
 
 [PyPI · 1.15.21 · 2026-09-09](https://pypi.org/project/crewai/1.15.21/#files) · [PyPI · 1.15.22 · 2026-09-16](https://pypi.org/project/crewai/1.15.22/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.15.21 call to `prompt_user_for_trace_viewing` and repeat it on 1.15.22 with the same arguments. Then pass `sharing` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.22.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `sharing` explicitly. The source sign
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `prompt_user_for_trace_viewing` use when you omit `sharing` in 1.15.22? Which observable result would you compare with 1.15.21?

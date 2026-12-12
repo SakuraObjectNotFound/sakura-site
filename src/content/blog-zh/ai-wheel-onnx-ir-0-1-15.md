@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.14 到 0.1.15 的变化
 
 在扫描到的源码中，`onnx_ir.passes.common.default_attributes.AddDefaultAttributesPass.call` 的定义出现于 0.1.15，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`model`
 
-其中没有默认值的形参为 `model`.
+其中没有默认值的形参为 `model`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `onnx_ir-0.1.14-py3-none-any.whl` 与 `onnx_ir-0.1.15-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "onnx_ir-0.1.15-py3-none-any.whl" "onnx_ir.passes.com
 
 ## 思考
 
-要把 AddDefaultAttributesPass.call 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 0.1.14 和 0.1.15，你会在哪一步检查 `call` 是否可用？

@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 flax 的 0.12.9 和 0.12.10 两份 Python 发行文件，GetVariable.transpose 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.9 with 0.12.10
 
-The definition of `flax.nnx.variablelib.GetVariable.transpose` shows the following differences.
+Compare the signature of `flax.nnx.variablelib.GetVariable.transpose` in 0.12.9 and 0.12.10. Start with the arguments your application passes by name.
 
 - New named parameters · `accum`
 - Names found only in the earlier definition · `_`, `hijax_var`, `treedef`, `avals`, `var_type`
 - New names without a default · `accum`
 - Names formerly required in the definition · `_`, `hijax_var`, `treedef`, `avals`, `var_type`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `flax-0.12.9-py3-none-any.whl` and `flax-0.12.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `accum` explicitly. The source signat
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to GetVariable.transpose before release?
+Where does your caller get `accum`? What should happen if it reaches `transpose` without that value?

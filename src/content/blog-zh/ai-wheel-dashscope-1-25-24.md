@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.25.23 到 1.25.24 的变化
 
 在扫描到的源码中，`dashscope.cli.Files.list` 的定义出现于 1.25.24，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`args`
 
-其中没有默认值的形参为 `args`.
+其中没有默认值的形参为 `args`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `dashscope-1.25.23-py3-none-any.whl` 与 `dashscope-1.25.24-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "dashscope-1.25.24-py3-none-any.whl" "dashscope.cli.F
 
 [PyPI · 1.25.23 · 2026-06-18](https://pypi.org/project/dashscope/1.25.23/#files) · [PyPI · 1.25.24 · 2026-06-23](https://pypi.org/project/dashscope/1.25.24/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一份含空字段的最小文件，留存输入字节、解析后的字段和值，再做一次写回与重读。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `list`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "dashscope-1.25.24-py3-none-any.whl" "dashscope.cli.F
 
 ## 思考
 
-空字符串、缺失字段和显式空值会在哪一步失去区别？
+假如项目要同时支持 1.25.23 和 1.25.24，你会在哪一步检查 `list` 是否可用？

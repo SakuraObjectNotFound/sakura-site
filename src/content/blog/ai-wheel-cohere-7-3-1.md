@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 cohere 的 7.3.0 和 7.3.1 两份 Python 发行文件，BaseClientWrapper.get_headers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 7.3.0 with 7.3.1
 
-The definition of `cohere.core.client_wrapper.BaseClientWrapper.get_headers` shows the following differences.
+Compare the signature of `cohere.core.client_wrapper.BaseClientWrapper.get_headers` in 7.3.0 and 7.3.1. Start with the arguments your application passes by name.
 
 - New named parameters · `include_token`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `cohere-7.3.0-py3-none-any.whl` and `cohere-7.3.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "cohere-7.3.1-py3-none-any.whl" "cohere.core.client_w
 
 [PyPI · 7.3.0 · 2026-10-21](https://pypi.org/project/cohere/7.3.0/#files) · [PyPI · 7.3.1 · 2026-11-04](https://pypi.org/project/cohere/7.3.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 7.3.0 call to `get_headers` and repeat it on 7.3.1 with the same arguments. Then pass `include_token` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 7.3.1.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `include_token` explicitly. The sourc
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `get_headers` use when you omit `include_token` in 7.3.1? Which observable result would you compare with 7.3.0?

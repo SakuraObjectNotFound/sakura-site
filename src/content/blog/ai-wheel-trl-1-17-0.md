@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 trl 的 1.16.0 和 1.17.0 两份 Python 发行文件，ChunkedLogProbFunction.backward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.16.0 with 1.17.0
 
-The definition of `trl.kernels.chunked_logprob.ChunkedLogProbFunction.backward` shows the following differences.
+Compare the signature of `trl.kernels.chunked_logprob.ChunkedLogProbFunction.backward` in 1.16.0 and 1.17.0. Start with the arguments your application passes by name.
 
 - New named parameters · `_grad_sq`, `_grad_mean`, `_grad_top1`, `grad_score`
 - New names without a default · `_grad_sq`, `_grad_mean`, `_grad_top1`, `grad_score`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trl-1.16.0-py3-none-any.whl` and `trl-1.17.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "trl-1.17.0-py3-none-any.whl" "trl.kernels.chunked_lo
 
 [PyPI · 1.16.0 · 2026-10-15](https://pypi.org/project/trl/1.16.0/#files) · [PyPI · 1.17.0 · 2026-10-29](https://pypi.org/project/trl/1.17.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `backward` in your tests that worked with 1.16.0. Bind its arguments against the 1.17.0 signature. Record where `_grad_sq` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `_grad_sq` explicitly. The source sig
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `_grad_sq`? What should happen if it reaches `backward` without that value?

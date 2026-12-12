@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.17.0 修复了 Elasticsearch 混合搜索全文分支的过滤条件。只检查融合后的第一条结果，可能漏掉另一条分支里的错配。"
 ---
 
-Archive date 2026-06-27. First published here on 2026-12-12.
-
 LangChain4j 1.17.0 fixed filter handling in the full-text branch of Elasticsearch hybrid search. Inspecting only the first fused result can hide a mismatch in one branch. [langchain4j/langchain4j 1.17.0 · 2026-06-26](https://github.com/langchain4j/langchain4j/releases/tag/1.17.0)
 
 ## Try it in your project

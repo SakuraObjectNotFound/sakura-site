@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 markitdown 的 0.1.9 和 0.1.10 两份 Python 发行文件，pre_process.pre_process_docx 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.9 with 0.1.10
 
-The definition of `markitdown.converter_utils.docx.pre_process.pre_process_docx` shows the following differences.
+Compare the signature of `markitdown.converter_utils.docx.pre_process.pre_process_docx` in 0.1.9 and 0.1.10. Start with the arguments your application passes by name.
 
 - New named parameters · `archive_limits`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `markitdown-0.1.9-py3-none-any.whl` and `markitdown-0.1.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "markitdown-0.1.10-py3-none-any.whl" "markitdown.conv
 
 [PyPI · 0.1.9 · 2026-10-21](https://pypi.org/project/markitdown/0.1.9/#files) · [PyPI · 0.1.10 · 2026-12-03](https://pypi.org/project/markitdown/0.1.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 0.1.9 call to `pre_process_docx` and repeat it on 0.1.10 with the same arguments. Then pass `archive_limits` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.1.10.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `archive_limits` explicitly. The sour
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `pre_process_docx` use when you omit `archive_limits` in 0.1.10? Which observable result would you compare with 0.1.9?

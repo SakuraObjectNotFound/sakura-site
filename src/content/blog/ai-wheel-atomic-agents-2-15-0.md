@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 atomic-agents 2.14.0 与 2.15.0 的 Python 源文件，本次记录定位到 llm_attempt_spans.register_client。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.14.0 with 2.15.0
 
 The inspected source contains a definition for `atomic_agents.observability.llm_attempt_spans.register_client` in 2.15.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `client`
 
 Parameters with no declared default include `client`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `atomic_agents-2.14.0-py3-none-any.whl` and `atomic_agents-2.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "atomic_agents-2.15.0-py3-none-any.whl" "atomic_agent
 
 [PyPI · 2.14.0 · 2026-10-20](https://pypi.org/project/atomic-agents/2.14.0/#files) · [PyPI · 2.15.0 · 2026-10-21](https://pypi.org/project/atomic-agents/2.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+In two separate environments, follow the import path your application uses to reach `register_client`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -43,4 +44,4 @@ I would look up references to `register_client` and trace the import used by the
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+If a project supports both 2.14.0 and 2.15.0, where should it check whether `register_client` is available?

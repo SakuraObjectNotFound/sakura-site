@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI Guide", "Evaluation"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "做一个自己可以复算的小实验，比较同类周报从拿到材料到被接受的总用时，并保留错误记录。"
 ---
-
-Archive date 2026-06-28. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

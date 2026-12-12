@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 23 号算子集中观察旋转位置编码。固定 test_rotary_embedding_no_position_ids_rotary_dim 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-08-28. First published on 2026-12-12.
-
 Pairs of coordinates share a position-dependent rotation. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 96 in `input`, change `0.5865129` to `1.586513`. 2 values change in `output`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `input` | `float32` | `[2, 4, 3, 8]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
@@ -23,7 +23,7 @@ Pairs of coordinates share a position-dependent rotation. The inputs come from t
 
 Explicit node attributes are `{"rotary_embedding_dim": 4}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_rotary_embedding_no_position_ids_rotary_dim", 96)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 input[flat 96]: 0.5865129 -> 1.586513

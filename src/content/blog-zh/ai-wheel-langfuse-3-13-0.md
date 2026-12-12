@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-02-06", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.12.1 到 3.13.0 的变化
 
-在 `langfuse.batch_evaluation.BatchEvaluationRunner.run_async` 的定义位置，可以看到这些差异。
+从 3.12.1 升到 3.13.0 时，先看 `langfuse.batch_evaluation.BatchEvaluationRunner.run_async` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `fetch_trace_fields`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langfuse-3.12.1-py3-none-any.whl` 与 `langfuse-3.13.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "langfuse-3.13.0-py3-none-any.whl" "langfuse.batch_ev
 
 [PyPI · 3.12.1 · 2026-01-27](https://pypi.org/project/langfuse/3.12.1/#files) · [PyPI · 3.13.0 · 2026-02-06](https://pypi.org/project/langfuse/3.13.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+保留一条在 3.12.1 下通过的 `run_async` 调用，原样放到 3.13.0 里跑一遍。再按新签名给 `fetch_trace_fields` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-02/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "langfuse-3.13.0-py3-none-any.whl" "langfuse.batch_ev
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+用 3.13.0 调用 `run_async` 时，省略 `fetch_trace_fields` 会取什么值？你准备拿哪一项结果和 3.12.1 对照？

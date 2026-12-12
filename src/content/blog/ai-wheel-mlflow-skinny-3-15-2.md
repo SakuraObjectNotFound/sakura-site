@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 mlflow-skinny 的 3.15.1 和 3.15.2 两份 Python 发行文件，datasets.get_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.15.1 with 3.15.2
 
-The definition of `mlflow.genai.datasets.get_dataset` shows the following differences.
+Compare the signature of `mlflow.genai.datasets.get_dataset` in 3.15.1 and 3.15.2. Start with the arguments your application passes by name.
 
 - New named parameters · `version`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlflow_skinny-3.15.1-py3-none-any.whl` and `mlflow_skinny-3.15.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `version` explicitly. The source sign
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to datasets.get_dataset before release?
+What value does `get_dataset` use when you omit `version` in 3.15.2? Which observable result would you compare with 3.15.1?

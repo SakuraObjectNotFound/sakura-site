@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 11 号算子集中观察创建等步长序列。固定 test_range_float_type_positive_delta 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-07-24. First published on 2026-12-12.
-
 Changing an endpoint can affect both output length and contents. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 0 in `start`, change `1` to `2`. 2 values change in `output`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `start` | `float32` | `[]` | `1` |
@@ -23,7 +23,7 @@ Changing an endpoint can affect both output length and contents. The inputs come
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -35,7 +35,7 @@ from onnx_lab import probe
 probe("test_range_float_type_positive_delta", 0)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 start[flat 0]: 1 -> 2

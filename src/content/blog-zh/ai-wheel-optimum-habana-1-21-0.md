@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.20.0 到 1.21.0 的变化
 
-在 `optimum.habana.utils.misc.speed_metrics` 的定义位置，可以看到这些差异。
+从 1.20.0 升到 1.21.0 时，先看 `optimum.habana.utils.misc.speed_metrics` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `end_time`
 - 新增无默认值项 · `end_time`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `optimum_habana-1.20.0-py3-none-any.whl` 与 `optimum_habana-1.21.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "optimum_habana-1.21.0-py3-none-any.whl" "optimum.hab
 
 [PyPI · 1.20.0 · 2026-01-14](https://pypi.org/project/optimum-habana/1.20.0/#files) · [PyPI · 1.21.0 · 2026-04-16](https://pypi.org/project/optimum-habana/1.21.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+从测试里找一条在 1.20.0 上跑通过的 `speed_metrics` 调用。把原参数按 1.21.0 的签名绑定一次，查清 `end_time` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "optimum_habana-1.21.0-py3-none-any.whl" "optimum.hab
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+你的调用方从哪里取得 `end_time`？如果拿不到这个值，调用 `speed_metrics` 的流程应该在哪一步停下来？

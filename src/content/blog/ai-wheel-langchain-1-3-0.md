@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain 的 1.2.18 和 1.3.0 两份 Python 发行文件，factory.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.18 with 1.3.0
 
-The definition of `langchain.agents.factory.create_agent` shows the following differences.
+Compare the signature of `langchain.agents.factory.create_agent` in 1.2.18 and 1.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `transformers`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain-1.2.18-py3-none-any.whl` and `langchain-1.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain-1.3.0-py3-none-any.whl" "langchain.agents.
 
 [PyPI · 1.2.18 · 2026-05-08](https://pypi.org/project/langchain/1.2.18/#files) · [PyPI · 1.3.0 · 2026-05-12](https://pypi.org/project/langchain/1.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.2.18 call to `create_agent` and repeat it on 1.3.0 with the same arguments. Then pass `transformers` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.3.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `transformers` explicitly. The source
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `create_agent` use when you omit `transformers` in 1.3.0? Which observable result would you compare with 1.2.18?

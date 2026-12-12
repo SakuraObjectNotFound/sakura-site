@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "逐项比对 fastembed 0.8.0 与 0.8.1 的 Python 源文件，本次记录定位到 LastTokenNormalizedEmbedding.load_onnx_model。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.8.0 with 0.8.1
 
 The inspected source contains a definition for `fastembed.text.last_token_normalized_embedding.LastTokenNormalizedEmbedding.load_onnx_model` in 0.8.1. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `fastembed-0.8.0-py3-none-any.whl` and `fastembed-0.8.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "fastembed-0.8.1-py3-none-any.whl" "fastembed.text.la
 
 [PyPI · 0.8.0 · 2026-03-23](https://pypi.org/project/fastembed/0.8.0/#files) · [PyPI · 0.8.1 · 2026-09-22](https://pypi.org/project/fastembed/0.8.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+In two separate environments, follow the import path your application uses to reach `load_onnx_model`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would look up references to `load_onnx_model` and trace the import used by the
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+If a project supports both 0.8.0 and 0.8.1, where should it check whether `load_onnx_model` is available?

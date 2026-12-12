@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 2.4.8 和 2.5.0 两份 Python 发行文件，AgentOSClient.delete_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.4.8 with 2.5.0
 
-The definition of `agno.client.os.AgentOSClient.delete_session` shows the following differences.
+Compare the signature of `agno.client.os.AgentOSClient.delete_session` in 2.4.8 and 2.5.0. Start with the arguments your application passes by name.
 
 - New named parameters · `user_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-2.4.8-py3-none-any.whl` and `agno-2.5.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "agno-2.5.0-py3-none-any.whl" "agno.client.os.AgentOS
 
 [PyPI · 2.4.8 · 2026-02-03](https://pypi.org/project/agno/2.4.8/#files) · [PyPI · 2.5.0 · 2026-02-12](https://pypi.org/project/agno/2.5.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 2.4.8 call to `delete_session` and repeat it on 2.5.0 with the same arguments. Then pass `user_id` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.5.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `user_id` explicitly. The source sign
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `delete_session` use when you omit `user_id` in 2.5.0? Which observable result would you compare with 2.4.8?

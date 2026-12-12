@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 openai-agents 的 0.24.0 和 0.25.0 两份 Python 发行文件，turn_preparation.get_model_settings 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.24.0 with 0.25.0
 
-The definition of `agents.run_internal.turn_preparation.get_model_settings` shows the following differences.
+Compare the signature of `agents.run_internal.turn_preparation.get_model_settings` in 0.24.0 and 0.25.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model`, `prepared_overrides`, `prompt`, `has_tools`
 - New names without a default · `model`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai_agents-0.24.0-py3-none-any.whl` and `openai_agents-0.25.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "openai_agents-0.25.0-py3-none-any.whl" "agents.run_i
 
 [PyPI · 0.24.0 · 2026-10-15](https://pypi.org/project/openai-agents/0.24.0/#files) · [PyPI · 0.25.0 · 2026-11-18](https://pypi.org/project/openai-agents/0.25.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `get_model_settings` in your tests that worked with 0.24.0. Bind its arguments against the 0.25.0 signature. Record where `model` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `model` explicitly. The source signat
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `model`? What should happen if it reaches `get_model_settings` without that value?

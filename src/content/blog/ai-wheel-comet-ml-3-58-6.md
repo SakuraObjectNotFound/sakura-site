@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 comet-ml 的 3.58.5 和 3.58.6 两份 Python 发行文件，connection_upload.send_direct_s3_multipart_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.58.5 with 3.58.6
 
-The definition of `comet_ml.connection.connection_upload.send_direct_s3_multipart_file` shows the following differences.
+Compare the signature of `comet_ml.connection.connection_upload.send_direct_s3_multipart_file` in 3.58.5 and 3.58.6. Start with the arguments your application passes by name.
 
 - New named parameters · `multipart_options`, `parts_pool`
 - New names without a default · `multipart_options`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.58.5-py3-none-any.whl` and `comet_ml-3.58.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.6-py3-none-any.whl" "comet_ml.connecti
 
 [PyPI · 3.58.5 · 2026-08-18](https://pypi.org/project/comet-ml/3.58.5/#files) · [PyPI · 3.58.6 · 2026-08-27](https://pypi.org/project/comet-ml/3.58.6/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `send_direct_s3_multipart_file` in your tests that worked with 3.58.5. Bind its arguments against the 3.58.6 signature. Record where `multipart_options` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `multipart_options` explicitly. The s
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `multipart_options`? What should happen if it reaches `send_direct_s3_multipart_file` without that value?

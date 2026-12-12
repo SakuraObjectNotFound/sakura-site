@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.5.0 和 0.6.0 两份 Python 发行文件，BatchQuantizedKVCache.make_mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.5.0 with 0.6.0
 
-The definition of `mlx_vlm.models.cache.BatchQuantizedKVCache.make_mask` shows the following differences.
+Compare the signature of `mlx_vlm.models.cache.BatchQuantizedKVCache.make_mask` in 0.5.0 and 0.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `N`, `return_array`
 - New names without a default · `N`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.5.0-py3-none-any.whl` and `mlx_vlm-0.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.6.0-py3-none-any.whl" "mlx_vlm.models.cach
 
 [PyPI · 0.5.0 · 2026-05-06](https://pypi.org/project/mlx-vlm/0.5.0/#files) · [PyPI · 0.6.0 · 2026-06-01](https://pypi.org/project/mlx-vlm/0.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Find a call to `make_mask` in your tests that worked with 0.5.0. Bind its arguments against the 0.6.0 signature. Record where `N` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `N` explicitly. The source signature 
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+Where does your caller get `N`? What should happen if it reaches `make_mask` without that value?

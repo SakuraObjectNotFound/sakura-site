@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-09-26，本站首次发布于 2026-12-12。
-
 LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。 [langchain4j/langchain4j 1.20.1 · 2026-09-25](https://github.com/langchain4j/langchain4j/releases/tag/1.20.1)
 
 ## 在项目里验证

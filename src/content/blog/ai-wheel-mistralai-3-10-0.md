@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 3.9.0 和 3.10.0 两份 Python 发行文件，client.init 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.0 with 3.10.0
 
-The definition of `mistralai.extra.voice_agents.client.init` shows the following differences.
+Compare the signature of `mistralai.extra.voice_agents.client.init` in 3.9.0 and 3.10.0. Start with the arguments your application passes by name.
 
 - New named parameters · `worker_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-3.9.0-py3-none-any.whl` and `mistralai-3.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mistralai-3.10.0-py3-none-any.whl" "mistralai.extra.
 
 [PyPI · 3.9.0 · 2026-11-24](https://pypi.org/project/mistralai/3.9.0/#files) · [PyPI · 3.10.0 · 2026-11-30](https://pypi.org/project/mistralai/3.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Take a working 3.9.0 call to `init` and repeat it on 3.10.0 with the same arguments. Then pass `worker_name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.10.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `worker_name` explicitly. The source 
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+What value does `init` use when you omit `worker_name` in 3.10.0? Which observable result would you compare with 3.9.0?

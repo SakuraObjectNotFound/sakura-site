@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openai 的 3.65.0 和 3.66.0 两份 Python 发行文件，Images.edit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.65.0 with 3.66.0
 
-The definition of `openai.resources.images.Images.edit` shows the following differences.
+Compare the signature of `openai.resources.images.Images.edit` in 3.65.0 and 3.66.0. Start with the arguments your application passes by name.
 
 - New named parameters · `moderation`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai-3.65.0-py3-none-any.whl` and `openai-3.66.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai-3.66.0-py3-none-any.whl" "openai.resources.im
 
 [PyPI · 3.65.0 · 2026-12-05](https://pypi.org/project/openai/3.65.0/#files) · [PyPI · 3.66.0 · 2026-12-07](https://pypi.org/project/openai/3.66.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 3.65.0 call to `edit` and repeat it on 3.66.0 with the same arguments. Then pass `moderation` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.66.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `moderation` explicitly. The source s
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `edit` use when you omit `moderation` in 3.66.0? Which observable result would you compare with 3.65.0?

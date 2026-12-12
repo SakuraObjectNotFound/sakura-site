@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 haystack-ai 的 3.0.0 和 3.1.0 两份 Python 发行文件，InMemoryDocumentStore.get_metadata_field_unique_values 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.0.0 with 3.1.0
 
-The definition of `haystack.document_stores.in_memory.document_store.InMemoryDocumentStore.get_metadata_field_unique_values` shows the following differences.
+Compare the signature of `haystack.document_stores.in_memory.document_store.InMemoryDocumentStore.get_metadata_field_unique_values` in 3.0.0 and 3.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `from_`, `size`, `filters`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-3.0.0-py3-none-any.whl` and `haystack_ai-3.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "haystack_ai-3.1.0-py3-none-any.whl" "haystack.docume
 
 [PyPI · 3.0.0 · 2026-07-20](https://pypi.org/project/haystack-ai/3.0.0/#files) · [PyPI · 3.1.0 · 2026-08-24](https://pypi.org/project/haystack-ai/3.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 3.0.0 call to `get_metadata_field_unique_values` and repeat it on 3.1.0 with the same arguments. Then pass `from_` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.1.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `from_` explicitly. The source signat
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `get_metadata_field_unique_values` use when you omit `from_` in 3.1.0? Which observable result would you compare with 3.0.0?

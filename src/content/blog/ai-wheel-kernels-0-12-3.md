@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.12.2 和 0.12.3 两份 Python 发行文件，deps.validate_dependencies 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.2 with 0.12.3
 
-The definition of `kernels.deps.validate_dependencies` shows the following differences.
+Compare the signature of `kernels.deps.validate_dependencies` in 0.12.2 and 0.12.3. Start with the arguments your application passes by name.
 
 - New named parameters · `kernel_module_name`
 - New names without a default · `kernel_module_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.12.2-py3-none-any.whl` and `kernels-0.12.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `kernel_module_name` explicitly. The 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to deps.validate_dependencies before release?
+Where does your caller get `kernel_module_name`? What should happen if it reaches `validate_dependencies` without that value?

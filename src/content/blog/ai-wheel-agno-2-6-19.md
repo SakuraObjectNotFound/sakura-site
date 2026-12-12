@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 2.6.18 和 2.6.19 两份 Python 发行文件，router.agent_continue_response_streamer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.18 with 2.6.19
 
-The definition of `agno.os.routers.agents.router.agent_continue_response_streamer` shows the following differences.
+Compare the signature of `agno.os.routers.agents.router.agent_continue_response_streamer` in 2.6.18 and 2.6.19. Start with the arguments your application passes by name.
 
 - New named parameters · `input`, `continue_from`, `fork`, `regenerate`, `replace_original`, `additional_instructions`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-2.6.18-py3-none-any.whl` and `agno-2.6.19-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "agno-2.6.19-py3-none-any.whl" "agno.os.routers.agent
 
 [PyPI · 2.6.18 · 2026-06-18](https://pypi.org/project/agno/2.6.18/#files) · [PyPI · 2.6.19 · 2026-06-23](https://pypi.org/project/agno/2.6.19/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.6.18 call to `agent_continue_response_streamer` and repeat it on 2.6.19 with the same arguments. Then pass `input` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.19.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `input` explicitly. The source signat
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `agent_continue_response_streamer` use when you omit `input` in 2.6.19? Which observable result would you compare with 2.6.18?

@@ -6,10 +6,9 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI 教程", "工作方法"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
-
-资料归档于 2026-09-20，本站首次发布于 2026-12-12。
 
 ## 准备这次练习
 

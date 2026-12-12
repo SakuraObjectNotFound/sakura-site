@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pymilvus 的 2.6.15 和 2.6.16 两份 Python 发行文件，VolumeFileManager.upload_file_to_volume 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.15 with 2.6.16
 
-The definition of `pymilvus.bulk_writer.volume_file_manager.VolumeFileManager.upload_file_to_volume` shows the following differences.
+Compare the signature of `pymilvus.bulk_writer.volume_file_manager.VolumeFileManager.upload_file_to_volume` in 2.6.15 and 2.6.16. Start with the arguments your application passes by name.
 
 - New named parameters · `upload_concurrency`, `max_retries`, `retry_interval`, `progress_callback`, `part_size`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymilvus-2.6.15-py3-none-any.whl` and `pymilvus-2.6.16-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymilvus-2.6.16-py3-none-any.whl" "pymilvus.bulk_wri
 
 [PyPI · 2.6.15 · 2026-06-01](https://pypi.org/project/pymilvus/2.6.15/#files) · [PyPI · 2.6.16 · 2026-06-25](https://pypi.org/project/pymilvus/2.6.16/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.6.15 call to `upload_file_to_volume` and repeat it on 2.6.16 with the same arguments. Then pass `upload_concurrency` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.16.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `upload_concurrency` explicitly. The 
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `upload_file_to_volume` use when you omit `upload_concurrency` in 2.6.16? Which observable result would you compare with 2.6.15?

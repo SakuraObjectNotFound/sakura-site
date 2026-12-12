@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langfuse 5.1.0 与 5.2.0 的 Python 源文件，本次记录定位到 LlmConnectionsClient.list_organization。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.1.0 with 5.2.0
 
 The inspected source contains a definition for `langfuse.api.llm_connections.client.LlmConnectionsClient.list_organization` in 5.2.0. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `page`, `limit`, `request_options`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langfuse-5.1.0-py3-none-any.whl` and `langfuse-5.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langfuse-5.2.0-py3-none-any.whl" "langfuse.api.llm_c
 
 [PyPI · 5.1.0 · 2026-10-30](https://pypi.org/project/langfuse/5.1.0/#files) · [PyPI · 5.2.0 · 2026-11-05](https://pypi.org/project/langfuse/5.2.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+In two separate environments, follow the import path your application uses to reach `list_organization`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would look up references to `list_organization` and trace the import used by t
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+If a project supports both 5.1.0 and 5.2.0, where should it check whether `list_organization` is available?

@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.3.215 到 1.3.216 的变化
 
 在扫描到的源码中，`openrouter.components.batchimagegenerationimage.BatchImageGenerationImage.serialize_model` 的定义出现于 1.3.216，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`handler`
 
-其中没有默认值的形参为 `handler`.
+其中没有默认值的形参为 `handler`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openrouter-1.3.215-py3-none-any.whl` 与 `openrouter-1.3.216-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "openrouter-1.3.216-py3-none-any.whl" "openrouter.com
 
 [PyPI · 1.3.215 · 2026-11-30](https://pypi.org/project/openrouter/1.3.215/#files) · [PyPI · 1.3.216 · 2026-11-30](https://pypi.org/project/openrouter/1.3.216/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `serialize_model`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "openrouter-1.3.216-py3-none-any.whl" "openrouter.com
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+假如项目要同时支持 1.3.215 和 1.3.216，你会在哪一步检查 `serialize_model` 是否可用？

@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 txtai 9.12.0 与 9.13.0 的发行元数据，检查 tqdm 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 9.12.0 with 9.13.0
+
+Find `tqdm` in the lockfile for your deployed application. Compare the pinned version with the declarations for 9.12.0 and 9.13.0. A dependency can also arrive through another package.
 
 | Release | Declaration for tqdm |
 |---|---|
 | 9.12.0 | not listed directly |
 | 9.13.0 | `>=4.66.3` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `txtai-9.12.0-py3-none-any.whl` and `txtai-9.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for tqdm beside these declarations. A manif
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to tqdm before release?
+Which package in your environment sets the tightest constraint on `tqdm`? What version would the resolver pick after the upgrade?

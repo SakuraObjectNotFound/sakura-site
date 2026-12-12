@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 fireworks-ai 的 1.2.10 和 1.2.11 两份 Python 发行文件，DeploymentSampler.async_completions_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.10 with 1.2.11
 
-The definition of `fireworks.training.sdk.sampling.DeploymentSampler.async_completions_stream` shows the following differences.
+Compare the signature of `fireworks.training.sdk.sampling.DeploymentSampler.async_completions_stream` in 1.2.10 and 1.2.11. Start with the arguments your application passes by name.
 
 - New named parameters · `prompt_cache_key`, `additional_headers_snapshot`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `fireworks_ai-1.2.10-py3-none-any.whl` and `fireworks_ai-1.2.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.11-py3-none-any.whl" "fireworks.tra
 
 [PyPI · 1.2.10 · 2026-08-30](https://pypi.org/project/fireworks-ai/1.2.10/#files) · [PyPI · 1.2.11 · 2026-08-31](https://pypi.org/project/fireworks-ai/1.2.11/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.2.10 call to `async_completions_stream` and repeat it on 1.2.11 with the same arguments. Then pass `prompt_cache_key` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.11.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `prompt_cache_key` explicitly. The so
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `async_completions_stream` use when you omit `prompt_cache_key` in 1.2.11? Which observable result would you compare with 1.2.10?

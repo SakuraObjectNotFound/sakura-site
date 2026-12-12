@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 trulens-core 的 2.5.2 和 2.5.3 两份 Python 发行文件，trace_compression.compress_trace_for_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.2 with 2.5.3
 
-The definition of `trulens.core.utils.trace_compression.compress_trace_for_feedback` shows the following differences.
+Compare the signature of `trulens.core.utils.trace_compression.compress_trace_for_feedback` in 2.5.2 and 2.5.3. Start with the arguments your application passes by name.
 
 - New named parameters · `preserve_plan`, `target_token_limit`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `trulens_core-2.5.2-py3-none-any.whl` and `trulens_core-2.5.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "trulens_core-2.5.3-py3-none-any.whl" "trulens.core.u
 
 [PyPI · 2.5.2 · 2025-12-11](https://pypi.org/project/trulens-core/2.5.2/#files) · [PyPI · 2.5.3 · 2026-01-15](https://pypi.org/project/trulens-core/2.5.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 2.5.2 call to `compress_trace_for_feedback` and repeat it on 2.5.3 with the same arguments. Then pass `preserve_plan` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.5.3.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `preserve_plan` explicitly. The sourc
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `compress_trace_for_feedback` use when you omit `preserve_plan` in 2.5.3? Which observable result would you compare with 2.5.2?

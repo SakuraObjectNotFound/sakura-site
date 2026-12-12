@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.0.17 和 2.0.18 两份 Python 发行文件，TasksClient.create_event 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.17 with 2.0.18
 
-The definition of `label_studio_sdk.tasks.client.TasksClient.create_event` shows the following differences.
+Compare the signature of `label_studio_sdk.tasks.client.TasksClient.create_event` in 2.0.17 and 2.0.18. Start with the arguments your application passes by name.
 
 - New named parameters · `annotation_draft_id`
 - Names found only in the earlier definition · `annotation_draft`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.0.17-py3-none-any.whl` and `label_studio_sdk-2.0.18-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.0.18-py3-none-any.whl" "label_stu
 
 [PyPI · 2.0.17 · 2026-01-23](https://pypi.org/project/label-studio-sdk/2.0.17/#files) · [PyPI · 2.0.18 · 2026-03-03](https://pypi.org/project/label-studio-sdk/2.0.18/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Search your call sites for `annotation_draft`. Trace one value through the wrapper down to `create_event`. Test the call with the same input on 2.0.17 and 2.0.18, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `annotation_draft_id` explicitly. The
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does `annotation_draft` go when you replay a call to `create_event` against 2.0.18? Check the wrapper as well as the function signature.

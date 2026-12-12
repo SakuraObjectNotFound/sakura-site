@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.0.3 到 1.1.0 的变化
 
-在 `speechbrain.inference.interfaces.Pretrained.from_hparams` 的定义位置，可以看到这些差异。
+从 1.0.3 升到 1.1.0 时，先看 `speechbrain.inference.interfaces.Pretrained.from_hparams` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `pymodule_file`, `overrides`, `savedir`, `use_auth_token`, `revision`, `download_only`, `huggingface_cache_dir`, `overrides_must_match`, `local_strategy`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `speechbrain-1.0.3-py3-none-any.whl` 与 `speechbrain-1.1.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "speechbrain-1.1.0-py3-none-any.whl" "speechbrain.inf
 
 [PyPI · 1.0.3 · 2025-04-07](https://pypi.org/project/speechbrain/1.0.3/#files) · [PyPI · 1.1.0 · 2026-03-31](https://pypi.org/project/speechbrain/1.1.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-取一段有开头静音的自录短句，保存采样率、静音长度和输出时间标记。
+在调用代码里搜索 `pymodule_file`，挑一个具体的值，沿着封装层追到 `from_hparams`。在 1.0.3 和 1.1.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "speechbrain-1.1.0-py3-none-any.whl" "speechbrain.inf
 
 ## 思考
 
-要分清边界变化和文本变化，需要同时留存哪两份输出？
+在 1.1.0 里重放一次 `from_hparams` 调用，参数 `pymodule_file` 最终去了哪里？把外层封装也一起查一遍。

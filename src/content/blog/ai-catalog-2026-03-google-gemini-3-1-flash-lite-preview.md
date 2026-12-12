@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "google"]
 featured: false
 draft: false
 summaryZh: "2026-03-13 的 Models.dev 记录列出了 gemini-3.1-flash-lite-preview 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.003548 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,18 @@ This entry concerns model ID `gemini-3.1-flash-lite-preview` on google. The date
 
 [Models.dev · 2026-03-13](https://github.com/anomalyco/models.dev/blob/1e3bc38b313814a76e1f46c122316f7cd039cd04/providers/google/models/gemini-3.1-flash-lite-preview.toml) · [Git](https://github.com/anomalyco/models.dev/commit/1e3bc38b313814a76e1f46c122316f7cd039cd04)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.003548.Applying the previous rates to the same traffic gives USD 0.007096.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.003548**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.25 ÷ 1,000,000 = 0.002048` |
+| Output | `1,000 × 1.5 ÷ 1,000,000 = 0.0015` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
+
+At the previous rates, the same request would cost USD 0.007096.
 
 [This month in AI](/ai/month/2026-03/)
 

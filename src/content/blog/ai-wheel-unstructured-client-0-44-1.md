@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 unstructured-client 的 0.44.0 和 0.44.1 两份 Python 发行文件，retries.retry_with_backoff 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.44.0 with 0.44.1
 
-The definition of `unstructured_client.utils.retries.retry_with_backoff` shows the following differences.
+Compare the signature of `unstructured_client.utils.retries.retry_with_backoff` in 0.44.0 and 0.44.1. Start with the arguments your application passes by name.
 
 - New named parameters · `min_attempts`, `absolute_max_elapsed_time_ms`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unstructured_client-0.44.0-py3-none-any.whl` and `unstructured_client-0.44.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "unstructured_client-0.44.1-py3-none-any.whl" "unstru
 
 [PyPI · 0.44.0 · 2026-05-07](https://pypi.org/project/unstructured-client/0.44.0/#files) · [PyPI · 0.44.1 · 2026-05-27](https://pypi.org/project/unstructured-client/0.44.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 0.44.0 call to `retry_with_backoff` and repeat it on 0.44.1 with the same arguments. Then pass `min_attempts` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.44.1.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `min_attempts` explicitly. The source
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `retry_with_backoff` use when you omit `min_attempts` in 0.44.1? Which observable result would you compare with 0.44.0?

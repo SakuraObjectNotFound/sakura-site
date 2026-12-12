@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-10-26", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.7.2 到 1.7.3 的变化
+
+先在部署用的锁文件里找到 `openai`，记下实际锁定的版本，再对照 1.7.2 和 1.7.3 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | openai 的声明 |
 |---|---|
 | 1.7.2 | `<4.0.0,>=2.45.0` |
 | 1.7.3 | `>=2.45.0` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langchain_openai-1.7.2-py3-none-any.whl` 与 `langchain_openai-1.7.3-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "langchain_openai-1.7.3-py3-none-any.whl"
 
 ## 思考
 
-要把 openai 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `openai` 的版本限制最严？升级后，解析器会选中哪个版本？

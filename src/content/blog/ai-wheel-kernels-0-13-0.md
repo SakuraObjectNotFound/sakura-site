@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.12.3 和 0.13.0 两份 Python 发行文件，utils.load_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.3 with 0.13.0
 
-The definition of `kernels.utils.load_kernel` shows the following differences.
+Compare the signature of `kernels.utils.load_kernel` in 0.12.3 and 0.13.0. Start with the arguments your application passes by name.
 
 - New named parameters · `backend`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.12.3-py3-none-any.whl` and `kernels-0.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "kernels-0.13.0-py3-none-any.whl" "kernels.utils.load
 
 [PyPI · 0.12.3 · 2026-03-20](https://pypi.org/project/kernels/0.12.3/#files) · [PyPI · 0.13.0 · 2026-04-10](https://pypi.org/project/kernels/0.13.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 0.12.3 call to `load_kernel` and repeat it on 0.13.0 with the same arguments. Then pass `backend` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.13.0.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `backend` explicitly. The source sign
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `load_kernel` use when you omit `backend` in 0.13.0? Which observable result would you compare with 0.12.3?

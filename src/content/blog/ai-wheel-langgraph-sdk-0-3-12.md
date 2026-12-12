@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langgraph-sdk 0.3.11 与 0.3.12 的 Python 源文件，本次记录定位到 cache.swr。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.11 with 0.3.12
 
 The inspected source contains a definition for `langgraph_sdk.cache.swr` in 0.3.12. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `key`, `loader`, `fresh_for`, `max_age`, `model`
 
 Parameters with no declared default include `key`, `loader`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_sdk-0.3.11-py3-none-any.whl` and `langgraph_sdk-0.3.12-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.12-py3-none-any.whl" "langgraph_sd
 
 [PyPI · 0.3.11 · 2026-03-11](https://pypi.org/project/langgraph-sdk/0.3.11/#files) · [PyPI · 0.3.12 · 2026-03-18](https://pypi.org/project/langgraph-sdk/0.3.12/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `swr`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -43,4 +44,4 @@ I would look up references to `swr` and trace the import used by the application
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 0.3.11 and 0.3.12, where should it check whether `swr` is available?

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 albucore 0.3.12 与 0.3.13 的 Python 源文件，本次记录定位到 torch_backend.sqrt_uint8_torch。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.12 with 0.3.13
 
 The inspected source contains a definition for `albucore.torch_backend.sqrt_uint8_torch` in 0.3.13. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `array`, `minimum_elements`, `out`
 
 Parameters with no declared default include `array`, `minimum_elements`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.3.12-py3-none-any.whl` and `albucore-0.3.13-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `sqrt_uint8_torch` and trace the import used by th
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to torch_backend.sqrt_uint8_torch before release?
+If a project supports both 0.3.12 and 0.3.13, where should it check whether `sqrt_uint8_torch` is available?

@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 zai-sdk 0.2.1 与 0.2.2 的发行元数据，检查 sniffio 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.1 with 0.2.2
+
+Find `sniffio` in the lockfile for your deployed application. Compare the pinned version with the declarations for 0.2.1 and 0.2.2. A dependency can also arrive through another package.
 
 | Release | Declaration for sniffio |
 |---|---|
 | 0.2.1 | not listed directly |
 | 0.2.2 | `>=1.3.1` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `zai_sdk-0.2.1-py3-none-any.whl` and `zai_sdk-0.2.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for sniffio beside these declarations. A ma
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to sniffio before release?
+Which package in your environment sets the tightest constraint on `sniffio`? What version would the resolver pick after the upgrade?

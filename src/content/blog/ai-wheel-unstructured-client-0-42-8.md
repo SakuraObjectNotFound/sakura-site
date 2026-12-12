@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 unstructured-client 0.42.6 与 0.42.8 的 Python 源文件，本次记录定位到 AstraDBConnectorConfig.additional_properties。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.42.6 with 0.42.8
 
 The inspected source contains a definition for `unstructured_client.models.shared.astradbconnectorconfig.AstraDBConnectorConfig.additional_properties` in 0.42.8. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `value`
 
 Parameters with no declared default include `value`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unstructured_client-0.42.6-py3-none-any.whl` and `unstructured_client-0.42.8-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "unstructured_client-0.42.8-py3-none-any.whl" "unstru
 
 [PyPI · 0.42.6 · 2025-12-17](https://pypi.org/project/unstructured-client/0.42.6/#files) · [PyPI · 0.42.8 · 2026-01-14](https://pypi.org/project/unstructured-client/0.42.8/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+In two separate environments, follow the import path your application uses to reach `additional_properties`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -43,4 +44,4 @@ I would look up references to `additional_properties` and trace the import used 
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+If a project supports both 0.42.6 and 0.42.8, where should it check whether `additional_properties` is available?

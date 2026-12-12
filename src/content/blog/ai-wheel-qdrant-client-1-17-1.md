@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 qdrant-client 的 1.17.0 和 1.17.1 两份 Python 发行文件，version_check.get_server_version 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.17.0 with 1.17.1
 
-The definition of `qdrant_client.common.version_check.get_server_version` shows the following differences.
+Compare the signature of `qdrant_client.common.version_check.get_server_version` in 1.17.0 and 1.17.1. Start with the arguments your application passes by name.
 
 - New named parameters · `timeout`
 - New names without a default · `timeout`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `qdrant_client-1.17.0-py3-none-any.whl` and `qdrant_client-1.17.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "qdrant_client-1.17.1-py3-none-any.whl" "qdrant_clien
 
 [PyPI · 1.17.0 · 2026-02-19](https://pypi.org/project/qdrant-client/1.17.0/#files) · [PyPI · 1.17.1 · 2026-03-13](https://pypi.org/project/qdrant-client/1.17.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Find a call to `get_server_version` in your tests that worked with 1.17.0. Bind its arguments against the 1.17.1 signature. Record where `timeout` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `timeout` explicitly. The source sign
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does your caller get `timeout`? What should happen if it reaches `get_server_version` without that value?

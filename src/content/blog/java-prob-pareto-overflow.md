@@ -10,14 +10,12 @@ draft: false
 summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
 ---
 
-Archive date 2026-10-28. First published on 2026-12-12.
+Expected count per 1,000 trials ≈ **64**.
 
-A heavy-tail model for objects at least 2 MB in size, with shape three.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.ParetoDistribution;

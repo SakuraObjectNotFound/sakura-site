@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 faiss-cpu 的 1.14.3 和 1.15.0 两份 Python 发行文件，swigfaiss.get_extra_distance_computer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.3 with 1.15.0
 
-The definition of `faiss.swigfaiss.get_extra_distance_computer` shows the following differences.
+Compare the signature of `faiss.swigfaiss.get_extra_distance_computer` in 1.14.3 and 1.15.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `nb`
 - Names formerly required in the definition · `nb`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl` and `faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `nb` explicitly. The source signature
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to swigfaiss.get_extra_distance_computer before release?
+Where does `nb` go when you replay a call to `get_extra_distance_computer` against 1.15.0? Check the wrapper as well as the function signature.

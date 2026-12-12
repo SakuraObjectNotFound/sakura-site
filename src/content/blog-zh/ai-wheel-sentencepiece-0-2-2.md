@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.2.1 到 0.2.2 的变化
 
-在 `sentencepiece.SentencePieceProcessor.SampleEncodeAndScore` 的定义位置，可以看到这些差异。
+从 0.2.1 升到 0.2.2 时，先看 `sentencepiece.SentencePieceProcessor.SampleEncodeAndScore` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `return_type`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `sentencepiece-0.2.1-cp312-cp312-win32.whl` 与 `sentencepiece-0.2.2-cp39-cp39-win_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "sentencepiece-0.2.2-cp39-cp39-win_arm64.whl" "senten
 
 [PyPI · 0.2.1 · 2025-08-12](https://pypi.org/project/sentencepiece/0.2.1/#files) · [PyPI · 0.2.2 · 2026-07-12](https://pypi.org/project/sentencepiece/0.2.2/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+保留一条在 0.2.1 下通过的 `SampleEncodeAndScore` 调用，原样放到 0.2.2 里跑一遍。再按新签名给 `return_type` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "sentencepiece-0.2.2-cp39-cp39-win_arm64.whl" "senten
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+用 0.2.2 调用 `SampleEncodeAndScore` 时，省略 `return_type` 会取什么值？你准备拿哪一项结果和 0.2.1 对照？

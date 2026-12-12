@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 0.36.1 和 1.4.0 两份 Python 发行文件，HfApi.list_models 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.36.1 with 1.4.0
 
-The definition of `huggingface_hub.hf_api.HfApi.list_models` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.list_models` in 0.36.1 and 1.4.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `language`, `library`, `tags`, `task`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-0.36.1-py3-none-any.whl` and `huggingface_hub-1.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-1.4.0-py3-none-any.whl" "huggingface
 
 [PyPI · 0.36.1 · 2026-02-02](https://pypi.org/project/huggingface-hub/0.36.1/#files) · [PyPI · 1.4.0 · 2026-02-04](https://pypi.org/project/huggingface-hub/1.4.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `language`. Trace one value through the wrapper down to `list_models`. Test the call with the same input on 0.36.1 and 1.4.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `language` explicitly. The source sig
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `language` go when you replay a call to `list_models` against 1.4.0? Check the wrapper as well as the function signature.

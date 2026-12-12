@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openrouter 的 0.1.3 和 0.6.0 两份 Python 发行文件，Embeddings.list_models 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.3 with 0.6.0
 
-The definition of `openrouter.embeddings.Embeddings.list_models` shows the following differences.
+Compare the signature of `openrouter.embeddings.Embeddings.list_models` in 0.1.3 and 0.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `http_referer`, `x_title`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openrouter-0.1.3-py3-none-any.whl` and `openrouter-0.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openrouter-0.6.0-py3-none-any.whl" "openrouter.embed
 
 [PyPI · 0.1.3 · 2026-01-22](https://pypi.org/project/openrouter/0.1.3/#files) · [PyPI · 0.6.0 · 2026-02-06](https://pypi.org/project/openrouter/0.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 0.1.3 call to `list_models` and repeat it on 0.6.0 with the same arguments. Then pass `http_referer` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.6.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `http_referer` explicitly. The source
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `list_models` use when you omit `http_referer` in 0.6.0? Which observable result would you compare with 0.1.3?

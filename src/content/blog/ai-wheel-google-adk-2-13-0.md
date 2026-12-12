@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 2.12.0 和 2.13.0 两份 Python 发行文件，EvaluationGenerator.convert_events_to_eval_invocations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.12.0 with 2.13.0
 
-The definition of `google.adk.evaluation.evaluation_generator.EvaluationGenerator.convert_events_to_eval_invocations` shows the following differences.
+Compare the signature of `google.adk.evaluation.evaluation_generator.EvaluationGenerator.convert_events_to_eval_invocations` in 2.12.0 and 2.13.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model_durations_per_invocation`, `tool_durations_per_invocation`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-2.12.0-py3-none-any.whl` and `google_adk-2.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_adk-2.13.0-py3-none-any.whl" "google.adk.eval
 
 [PyPI · 2.12.0 · 2026-10-13](https://pypi.org/project/google-adk/2.12.0/#files) · [PyPI · 2.13.0 · 2026-10-23](https://pypi.org/project/google-adk/2.13.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.12.0 call to `convert_events_to_eval_invocations` and repeat it on 2.13.0 with the same arguments. Then pass `model_durations_per_invocation` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.13.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `model_durations_per_invocation` expl
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `convert_events_to_eval_invocations` use when you omit `model_durations_per_invocation` in 2.13.0? Which observable result would you compare with 2.12.0?

@@ -10,14 +10,12 @@ draft: false
 summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
 ---
 
-Archive date 2026-06-25. First published on 2026-12-12.
+Interquartile range ≈ **2**.
 
-A heavy-tailed residual with location zero and scale one for testing a tail budget.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.CauchyDistribution;

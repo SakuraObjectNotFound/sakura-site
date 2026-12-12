@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.0.23 和 2.1.0 两份 Python 发行文件，PromptsClient.compatible_projects 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.23 with 2.1.0
 
-The definition of `label_studio_sdk.prompts.client.PromptsClient.compatible_projects` shows the following differences.
+Compare the signature of `label_studio_sdk.prompts.client.PromptsClient.compatible_projects` in 2.0.23 and 2.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `archived`, `ids`, `source_interface_id`, `state`, `title`, `workspaces`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.0.23-py3-none-any.whl` and `label_studio_sdk-2.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.1.0-py3-none-any.whl" "label_stud
 
 [PyPI · 2.0.23 · 2026-05-26](https://pypi.org/project/label-studio-sdk/2.0.23/#files) · [PyPI · 2.1.0 · 2026-07-15](https://pypi.org/project/label-studio-sdk/2.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2.0.23 call to `compatible_projects` and repeat it on 2.1.0 with the same arguments. Then pass `archived` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `archived` explicitly. The source sig
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `compatible_projects` use when you omit `archived` in 2.1.0? Which observable result would you compare with 2.0.23?

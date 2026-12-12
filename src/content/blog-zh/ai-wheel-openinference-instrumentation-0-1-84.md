@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.83 到 0.1.84 的变化
 
 在扫描到的源码中，`openinference.instrumentation.config.get_current_trace_config` 的定义出现于 0.1.84，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`default`
 
-其中没有默认值的形参为 `default`.
+其中没有默认值的形参为 `default`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openinference_instrumentation-0.1.83-py3-none-any.whl` 与 `openinference_instrumentation-0.1.84-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "openinference_instrumentation-0.1.84-py3-none-any.wh
 
 [PyPI · 0.1.83 · 2026-11-21](https://pypi.org/project/openinference-instrumentation/0.1.83/#files) · [PyPI · 0.1.84 · 2026-12-03](https://pypi.org/project/openinference-instrumentation/0.1.84/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `get_current_trace_config`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "openinference_instrumentation-0.1.84-py3-none-any.wh
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+假如项目要同时支持 0.1.83 和 0.1.84，你会在哪一步检查 `get_current_trace_config` 是否可用？

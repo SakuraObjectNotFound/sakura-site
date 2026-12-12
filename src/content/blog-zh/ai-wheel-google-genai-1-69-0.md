@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-03-28", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.68.0 到 1.69.0 的变化
+
+先在部署用的锁文件里找到 `google-auth`，记下实际锁定的版本，再对照 1.68.0 和 1.69.0 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | google-auth 的声明 |
 |---|---|
 | 1.68.0 | `<3.0.0,>=2.47.0` |
 | 1.69.0 | `<3.0.0,>=2.48.1` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `google_genai-1.68.0-py3-none-any.whl` 与 `google_genai-1.69.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "google_genai-1.69.0-py3-none-any.whl"
 
 ## 思考
 
-要把 google-auth 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `google-auth` 的版本限制最严？升级后，解析器会选中哪个版本？

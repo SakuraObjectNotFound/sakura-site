@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 onnx-ir 0.1.14 与 0.1.15 的 Python 源文件，本次记录定位到 AddDefaultAttributesPass.call。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.14 with 0.1.15
 
 The inspected source contains a definition for `onnx_ir.passes.common.default_attributes.AddDefaultAttributesPass.call` in 0.1.15. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `model`
 
 Parameters with no declared default include `model`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `onnx_ir-0.1.14-py3-none-any.whl` and `onnx_ir-0.1.15-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -39,4 +40,4 @@ I would look up references to `call` and trace the import used by the applicatio
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to AddDefaultAttributesPass.call before release?
+If a project supports both 0.1.14 and 0.1.15, where should it check whether `call` is available?

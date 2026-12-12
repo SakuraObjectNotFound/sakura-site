@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.0.24 到 1.0.25 的变化
 
-在 `timm.optim.adamp.projection` 的定义位置，可以看到这些差异。
+从 1.0.24 升到 1.0.25 时，先看 `timm.optim.adamp.projection` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `caution`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `timm-1.0.24-py3-none-any.whl` 与 `timm-1.0.25-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "timm-1.0.25-py3-none-any.whl" "timm.optim.adamp.proj
 
 [PyPI · 1.0.24 · 2026-01-07](https://pypi.org/project/timm/1.0.24/#files) · [PyPI · 1.0.25 · 2026-02-23](https://pypi.org/project/timm/1.0.25/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+保留一条在 1.0.24 下通过的 `projection` 调用，原样放到 1.0.25 里跑一遍。再按新签名给 `caution` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-02/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "timm-1.0.25-py3-none-any.whl" "timm.optim.adamp.proj
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+用 1.0.25 调用 `projection` 时，省略 `caution` 会取什么值？你准备拿哪一项结果和 1.0.24 对照？

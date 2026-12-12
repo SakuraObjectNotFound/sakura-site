@@ -9,11 +9,11 @@ featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-07，本文首次发布于 2026-12-12。
-
 张量布局和归约轴决定每项进入哪个累加结果。这组输入来自 ONNX 1.18.0 的节点测试。先核对原模型输出与标准张量，再只改第一个输入中的一个值。
 
-## 先读输入和算子属性
+把输入 `data` 展平后，将索引 6 处的值从 `-1.248256` 改为 `-0.2482557`。输出 `reduced` 有 1 个位置的数值发生变化。
+
+## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
 |---|---|---|---|
 | `data` | `float32` | `[3, 2, 2]` | `0.9762701, 4.303787, 2.055268, 0.8976637` |
@@ -21,7 +21,7 @@ draft: false
 
 模型显式指定的属性为 `{"keepdims": 1, "noop_with_empty_axes": 1}`。
 
-## 用同一份样本重现实验
+## 运行实验
 在 Python 3.13 环境中安装下面的版本，把[实验脚本](/labs/onnx_lab.py)保存为 `onnx_lab.py`，然后在同一目录运行 Python 代码。测试模型和参照张量随 ONNX 软件包安装。
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_reduce_sum_empty_axes_input_noop", 6)
 ```
 
-## 观察哪些输出跟着变化
+## 输出结果
 
 ```text
 data[flat 6]: -1.248256 -> -0.2482557

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-19", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.4.12 到 2.4.13 的变化
 
-在 `mistralai.client.runs.Runs.list_runs` 的定义位置，可以看到这些差异。
+从 2.4.12 升到 2.4.13 时，先看 `mistralai.client.runs.Runs.list_runs` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `root_execution_id`, `include_internal`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mistralai-2.4.12-py3-none-any.whl` 与 `mistralai-2.4.13-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "mistralai-2.4.13-py3-none-any.whl" "mistralai.client
 
 [PyPI · 2.4.12 · 2026-06-17](https://pypi.org/project/mistralai/2.4.12/#files) · [PyPI · 2.4.13 · 2026-06-19](https://pypi.org/project/mistralai/2.4.13/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+保留一条在 2.4.12 下通过的 `list_runs` 调用，原样放到 2.4.13 里跑一遍。再按新签名给 `root_execution_id` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "mistralai-2.4.13-py3-none-any.whl" "mistralai.client
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+用 2.4.13 调用 `list_runs` 时，省略 `root_execution_id` 会取什么值？你准备拿哪一项结果和 2.4.12 对照？

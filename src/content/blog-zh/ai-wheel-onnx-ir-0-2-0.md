@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.16 到 0.2.0 的变化
+
+先在部署用的锁文件里找到 `sympy`，记下实际锁定的版本，再对照 0.1.16 和 0.2.0 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | sympy 的声明 |
 |---|---|
 | 0.1.16 | 未列入直接依赖 |
 | 0.2.0 | `>=1.13` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `onnx_ir-0.1.16-py3-none-any.whl` 与 `onnx_ir-0.2.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "onnx_ir-0.2.0-py3-none-any.whl"
 
 ## 思考
 
-要把 sympy 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `sympy` 的版本限制最严？升级后，解析器会选中哪个版本？

@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 torchvision 0.25.0 与 0.26.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.25.0 with 0.26.0
+
+Check the interpreter in the deployment image with `python --version`. Compare that version with both `Requires-Python` entries below. A local install on a newer interpreter can hide a deployment failure.
 
 | Release | Declaration for Requires-Python |
 |---|---|
 | 0.25.0 | `>=3.10` |
 | 0.26.0 | `>=3.10,!=3.14.1` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `torchvision-0.25.0-cp313-cp313-macosx_12_0_arm64.whl` and `torchvision-0.26.0-cp313-cp313-macosx_12_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for Requires-Python beside these declaratio
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Requires-Python before release?
+Which Python version does your oldest supported environment use, and which of these two releases can it install?

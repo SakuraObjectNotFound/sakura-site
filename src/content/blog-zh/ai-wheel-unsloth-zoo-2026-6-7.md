@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.6.6 到 2026.6.7 的变化
 
 在扫描到的源码中，`unsloth_zoo.temporary_patches.lfm2_moe.patch_lfm2_moe` 的定义出现于 2026.6.7，另一份 wheel 中同一路径没有对应定义。
 
 该定义没有声明除实例或类以外的具名参数。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.6.6-py3-none-any.whl` 与 `unsloth_zoo-2026.6.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.6.7-py3-none-any.whl" "unsloth_zoo.
 
 ## 思考
 
-要把 lfm2_moe.patch_lfm2_moe 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 2026.6.6 和 2026.6.7，你会在哪一步检查 `patch_lfm2_moe` 是否可用？

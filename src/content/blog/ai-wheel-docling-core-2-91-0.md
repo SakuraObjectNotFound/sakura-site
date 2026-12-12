@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 docling-core 的 2.90.0 和 2.91.0 两份 Python 发行文件，DoclingDocument.add_list_item 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.90.0 with 2.91.0
 
-The definition of `docling_core.types.doc.document.DoclingDocument.add_list_item` shows the following differences.
+Compare the signature of `docling_core.types.doc.document.DoclingDocument.add_list_item` in 2.90.0 and 2.91.0. Start with the arguments your application passes by name.
 
 - New named parameters · `source`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling_core-2.90.0-py3-none-any.whl` and `docling_core-2.91.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "docling_core-2.91.0-py3-none-any.whl" "docling_core.
 
 [PyPI · 2.90.0 · 2026-08-03](https://pypi.org/project/docling-core/2.90.0/#files) · [PyPI · 2.91.0 · 2026-08-06](https://pypi.org/project/docling-core/2.91.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.90.0 call to `add_list_item` and repeat it on 2.91.0 with the same arguments. Then pass `source` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.91.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `source` explicitly. The source signa
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `add_list_item` use when you omit `source` in 2.91.0? Which observable result would you compare with 2.90.0?

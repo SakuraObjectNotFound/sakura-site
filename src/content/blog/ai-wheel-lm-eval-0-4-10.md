@@ -8,17 +8,18 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 lm-eval 的 0.4.9 和 0.4.10 两份 Python 发行文件，utils.truncate_tokens 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.9 with 0.4.10
 
-The definition of `lm_eval.models.utils.truncate_tokens` shows the following differences.
+Compare the signature of `lm_eval.models.utils.truncate_tokens` in 0.4.9 and 0.4.10. Start with the arguments your application passes by name.
 
 - New named parameters · `side`
 - Names found only in the earlier definition · `tokenizer`, `strategy`
 - Names formerly required in the definition · `tokenizer`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `lm_eval-0.4.9-py3-none-any.whl` and `lm_eval-0.4.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "lm_eval-0.4.10-py3-none-any.whl" "lm_eval.models.uti
 
 [PyPI · 0.4.9 · 2025-06-19](https://pypi.org/project/lm-eval/0.4.9/#files) · [PyPI · 0.4.10 · 2026-01-27](https://pypi.org/project/lm-eval/0.4.10/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+Search your call sites for `tokenizer`. Trace one value through the wrapper down to `truncate_tokens`. Test the call with the same input on 0.4.9 and 0.4.10, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -43,4 +44,4 @@ I would record whether the caller supplies `side` explicitly. The source signatu
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+Where does `tokenizer` go when you replay a call to `truncate_tokens` against 0.4.10? Check the wrapper as well as the function signature.

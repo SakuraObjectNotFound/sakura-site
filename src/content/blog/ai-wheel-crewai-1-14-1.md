@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.13.0 和 1.14.1 两份 Python 发行文件，handlers.is_call_handler_safe 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.13.0 with 1.14.1
 
-The definition of `crewai.events.utils.handlers.is_call_handler_safe` shows the following differences.
+Compare the signature of `crewai.events.utils.handlers.is_call_handler_safe` in 1.13.0 and 1.14.1. Start with the arguments your application passes by name.
 
 - New named parameters · `state`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.13.0-py3-none-any.whl` and `crewai-1.14.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.14.1-py3-none-any.whl" "crewai.events.utils
 
 [PyPI · 1.13.0 · 2026-04-02](https://pypi.org/project/crewai/1.13.0/#files) · [PyPI · 1.14.1 · 2026-04-08](https://pypi.org/project/crewai/1.14.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.13.0 call to `is_call_handler_safe` and repeat it on 1.14.1 with the same arguments. Then pass `state` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.14.1.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `state` explicitly. The source signat
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `is_call_handler_safe` use when you omit `state` in 1.14.1? Which observable result would you compare with 1.13.0?

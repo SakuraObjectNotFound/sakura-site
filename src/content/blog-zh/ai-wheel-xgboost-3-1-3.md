@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-01-10", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.1.2 到 3.1.3 的变化
+
+先在部署用的锁文件里找到 `nvidia-nccl-cu12`，记下实际锁定的版本，再对照 3.1.2 和 3.1.3 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | nvidia-nccl-cu12 的声明 |
 |---|---|
 | 3.1.2 | ` if platform_system == "Linux" and platform_machine != "aarch64"` |
 | 3.1.3 | ` if platform_system == "Linux"` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `xgboost-3.1.2-py3-none-macosx_12_0_arm64.whl` 与 `xgboost-3.1.3-py3-none-macosx_12_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "xgboost-3.1.3-py3-none-macosx_12_0_arm64.whl"
 
 ## 思考
 
-要把 nvidia-nccl-cu12 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `nvidia-nccl-cu12` 的版本限制最严？升级后，解析器会选中哪个版本？

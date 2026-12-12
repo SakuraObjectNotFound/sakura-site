@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "让助手生成一条 Excel 或 Sheets 公式，检查普通数值、零数量和新增行。你可以把样本直接打进任意练习工作簿。"
 ---
-
-Archive date 2026-08-18. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

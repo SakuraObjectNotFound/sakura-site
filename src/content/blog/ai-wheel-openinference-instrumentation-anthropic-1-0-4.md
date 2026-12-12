@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 openinference-instrumentation-anthropic 1.0.3 与 1.0.4 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.3 with 1.0.4
+
+Find `openinference-instrumentation` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.0.3 and 1.0.4. A dependency can also arrive through another package.
 
 | Release | Declaration for openinference-instrumentation |
 |---|---|
 | 1.0.3 | `>=0.1.49` |
 | 1.0.4 | `>=0.1.50` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openinference_instrumentation_anthropic-1.0.3-py3-none-any.whl` and `openinference_instrumentation_anthropic-1.0.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for openinference-instrumentation beside th
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to openinference-instrumentation before release?
+Which package in your environment sets the tightest constraint on `openinference-instrumentation`? What version would the resolver pick after the upgrade?

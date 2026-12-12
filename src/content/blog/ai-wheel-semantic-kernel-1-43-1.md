@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 semantic-kernel 的 1.43.0 和 1.43.1 两份 Python 发行文件，AgentThreadActions.invoke_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.43.0 with 1.43.1
 
-The definition of `semantic_kernel.agents.azure_ai.agent_thread_actions.AgentThreadActions.invoke_stream` shows the following differences.
+Compare the signature of `semantic_kernel.agents.azure_ai.agent_thread_actions.AgentThreadActions.invoke_stream` in 1.43.0 and 1.43.1. Start with the arguments your application passes by name.
 
 - New named parameters · `function_choice_behavior`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `semantic_kernel-1.43.0-py3-none-any.whl` and `semantic_kernel-1.43.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "semantic_kernel-1.43.1-py3-none-any.whl" "semantic_k
 
 [PyPI · 1.43.0 · 2026-06-03](https://pypi.org/project/semantic-kernel/1.43.0/#files) · [PyPI · 1.43.1 · 2026-06-17](https://pypi.org/project/semantic-kernel/1.43.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.43.0 call to `invoke_stream` and repeat it on 1.43.1 with the same arguments. Then pass `function_choice_behavior` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.43.1.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `function_choice_behavior` explicitly
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `invoke_stream` use when you omit `function_choice_behavior` in 1.43.1? Which observable result would you compare with 1.43.0?

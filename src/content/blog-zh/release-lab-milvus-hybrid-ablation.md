@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-08-15，本站首次发布于 2026-12-12。
-
 LangChain4j 1.19.0 更新了 Milvus 集成并支持混合搜索。只收集一种问法，很难看出文本匹配和向量召回分别贡献了什么。 [langchain4j/langchain4j 1.19.0 · 2026-08-14](https://github.com/langchain4j/langchain4j/releases/tag/1.19.0)
 
 ## 在项目里验证

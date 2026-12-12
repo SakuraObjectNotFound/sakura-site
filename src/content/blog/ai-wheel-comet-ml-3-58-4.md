@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 comet-ml 的 3.58.3 和 3.58.4 两份 Python 发行文件，connection_helpers.get_clientlib_params 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.58.3 with 3.58.4
 
-The definition of `comet_ml.connection.connection_helpers.get_clientlib_params` shows the following differences.
+Compare the signature of `comet_ml.connection.connection_helpers.get_clientlib_params` in 3.58.3 and 3.58.4. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `api_key`
 - Names formerly required in the definition · `api_key`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.58.3-py3-none-any.whl` and `comet_ml-3.58.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.4-py3-none-any.whl" "comet_ml.connecti
 
 [PyPI · 3.58.3 · 2026-06-16](https://pypi.org/project/comet-ml/3.58.3/#files) · [PyPI · 3.58.4 · 2026-07-16](https://pypi.org/project/comet-ml/3.58.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Search your call sites for `api_key`. Trace one value through the wrapper down to `get_clientlib_params`. Test the call with the same input on 3.58.3 and 3.58.4, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `api_key` explicitly. The source sign
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does `api_key` go when you replay a call to `get_clientlib_params` against 3.58.4? Check the wrapper as well as the function signature.

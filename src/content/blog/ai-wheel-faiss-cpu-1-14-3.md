@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 faiss-cpu 的 1.14.2 和 1.14.3 两份 Python 发行文件，VisitedTable.reserve 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.2 with 1.14.3
 
-The definition of `faiss.swigfaiss.VisitedTable.reserve` shows the following differences.
+Compare the signature of `faiss.swigfaiss.VisitedTable.reserve` in 1.14.2 and 1.14.3. Start with the arguments your application passes by name.
 
 - New named parameters · `arg2`
 - Names found only in the earlier definition · `n`
 - New names without a default · `arg2`
 - Names formerly required in the definition · `n`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `faiss_cpu-1.14.2-cp310-abi3-macosx_14_0_arm64.whl` and `faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `arg2` explicitly. The source signatu
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to VisitedTable.reserve before release?
+Where does your caller get `arg2`? What should happen if it reaches `reserve` without that value?

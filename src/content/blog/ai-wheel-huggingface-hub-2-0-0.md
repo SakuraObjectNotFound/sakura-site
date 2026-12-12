@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 1.33.0 和 2.0.0 两份 Python 发行文件，HfApi.list_models 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.33.0 with 2.0.0
 
-The definition of `huggingface_hub.hf_api.HfApi.list_models` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.list_models` in 1.33.0 and 2.0.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `model_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-1.33.0-py3-none-any.whl` and `huggingface_hub-2.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-2.0.0-py3-none-any.whl" "huggingface
 
 [PyPI · 1.33.0 · 2026-09-24](https://pypi.org/project/huggingface-hub/1.33.0/#files) · [PyPI · 2.0.0 · 2026-09-24](https://pypi.org/project/huggingface-hub/2.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `model_name`. Trace one value through the wrapper down to `list_models`. Test the call with the same input on 1.33.0 and 2.0.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `model_name` explicitly. The source s
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `model_name` go when you replay a call to `list_models` against 2.0.0? Check the wrapper as well as the function signature.

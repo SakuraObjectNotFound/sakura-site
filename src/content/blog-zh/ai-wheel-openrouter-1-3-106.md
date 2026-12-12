@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-31", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.3.105 到 1.3.106 的变化
 
-在 `openrouter.private_providers.PrivateProviders.create` 的定义位置，可以看到这些差异。
+从 1.3.105 升到 1.3.106 时，先看 `openrouter.private_providers.PrivateProviders.create` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `data_policy`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openrouter-1.3.105-py3-none-any.whl` 与 `openrouter-1.3.106-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "openrouter-1.3.106-py3-none-any.whl" "openrouter.pri
 
 ## 思考
 
-要把 PrivateProviders.create 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在 1.3.106 里重放一次 `create` 调用，参数 `data_policy` 最终去了哪里？把外层封装也一起查一遍。

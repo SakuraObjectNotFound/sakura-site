@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 faiss-cpu 的 1.15.0 和 1.15.1 两份 Python 发行文件，RaBitQDistanceComputer.symmetric_dis 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.0 with 1.15.1
 
-The definition of `faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis` shows the following differences.
+Compare the signature of `faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis` in 1.15.0 and 1.15.1. Start with the arguments your application passes by name.
 
 - New named parameters · `i`, `j`
 - Names found only in the earlier definition · `arg2`, `arg3`
 - New names without a default · `i`, `j`
 - Names formerly required in the definition · `arg2`, `arg3`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl` and `faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "faiss_cpu-1.15.1-cp310-abi3-macosx_14_0_arm64.whl" "
 
 [PyPI · 1.15.0 · 2026-08-03](https://pypi.org/project/faiss-cpu/1.15.0/#files) · [PyPI · 1.15.1 · 2026-09-16](https://pypi.org/project/faiss-cpu/1.15.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Find a call to `symmetric_dis` in your tests that worked with 1.15.0. Bind its arguments against the 1.15.1 signature. Record where `i` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `i` explicitly. The source signature 
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+Where does your caller get `i`? What should happen if it reaches `symmetric_dis` without that value?

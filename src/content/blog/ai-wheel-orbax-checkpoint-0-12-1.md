@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 orbax-checkpoint 0.12.0 与 0.12.1 的 Python 源文件，本次记录定位到 test_utils.get_composite_save_args。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.0 with 0.12.1
 
 The inspected source contains a definition for `orbax.checkpoint.test_utils.get_composite_save_args` in 0.12.1. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `pytree`
 
 Parameters with no declared default include `pytree`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `orbax_checkpoint-0.12.0-py3-none-any.whl` and `orbax_checkpoint-0.12.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "orbax_checkpoint-0.12.1-py3-none-any.whl" "orbax.che
 
 [PyPI · 0.12.0 · 2026-06-02](https://pypi.org/project/orbax-checkpoint/0.12.0/#files) · [PyPI · 0.12.1 · 2026-06-24](https://pypi.org/project/orbax-checkpoint/0.12.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+In two separate environments, follow the import path your application uses to reach `get_composite_save_args`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -43,4 +44,4 @@ I would look up references to `get_composite_save_args` and trace the import use
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+If a project supports both 0.12.0 and 0.12.1, where should it check whether `get_composite_save_args` is available?

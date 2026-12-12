@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 dspy 的 3.3.1 和 3.4.0 两份 Python 发行文件，BaseLM.acall 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.3.1 with 3.4.0
 
-The definition of `dspy.clients.base_lm.BaseLM.acall` shows the following differences.
+Compare the signature of `dspy.clients.base_lm.BaseLM.acall` in 3.3.1 and 3.4.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dspy-3.3.1-py3-none-any.whl` and `dspy-3.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dspy-3.4.0-py3-none-any.whl" "dspy.clients.base_lm.B
 
 [PyPI · 3.3.1 · 2026-08-21](https://pypi.org/project/dspy/3.3.1/#files) · [PyPI · 3.4.0 · 2026-09-25](https://pypi.org/project/dspy/3.4.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Search your call sites for `request`. Trace one value through the wrapper down to `acall`. Test the call with the same input on 3.3.1 and 3.4.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `request` explicitly. The source sign
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does `request` go when you replay a call to `acall` against 3.4.0? Check the wrapper as well as the function signature.

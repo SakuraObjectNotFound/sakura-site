@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 together 的 2.14.0 和 2.15.0 两份 Python 发行文件，JigResource.retrieve_logs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.14.0 with 2.15.0
 
-The definition of `together.resources.beta.jig.jig.JigResource.retrieve_logs` shows the following differences.
+Compare the signature of `together.resources.beta.jig.jig.JigResource.retrieve_logs` in 2.14.0 and 2.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `revision`, `version`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `together-2.14.0-py3-none-any.whl` and `together-2.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "together-2.15.0-py3-none-any.whl" "together.resource
 
 [PyPI · 2.14.0 · 2026-05-12](https://pypi.org/project/together/2.14.0/#files) · [PyPI · 2.15.0 · 2026-05-20](https://pypi.org/project/together/2.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 2.14.0 call to `retrieve_logs` and repeat it on 2.15.0 with the same arguments. Then pass `revision` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.15.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `revision` explicitly. The source sig
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `retrieve_logs` use when you omit `revision` in 2.15.0? Which observable result would you compare with 2.14.0?

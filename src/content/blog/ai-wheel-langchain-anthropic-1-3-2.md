@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain-anthropic 1.3.1 与 1.3.2 的发行元数据，检查 anthropic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.3.1 with 1.3.2
+
+Find `anthropic` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.3.1 and 1.3.2. A dependency can also arrive through another package.
 
 | Release | Declaration for anthropic |
 |---|---|
 | 1.3.1 | `<1.0.0,>=0.75.0` |
 | 1.3.2 | `<1.0.0,>=0.78.0` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_anthropic-1.3.1-py3-none-any.whl` and `langchain_anthropic-1.3.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for anthropic beside these declarations. A 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to anthropic before release?
+Which package in your environment sets the tightest constraint on `anthropic`? What version would the resolver pick after the upgrade?

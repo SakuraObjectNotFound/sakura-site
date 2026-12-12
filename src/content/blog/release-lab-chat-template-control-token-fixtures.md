@@ -10,8 +10,6 @@ draft: false
 summaryZh: "Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。"
 ---
 
-Archive date 2026-12-03. First published here on 2026-12-12.
-
 Transformers 5.25.1 fixed handling of tokenizer-configured control-token sanitization in chat templates. A user quoting a token name from documentation makes a small regression fixture. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
 
 ## Try it in your project

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 onnx-ir 的 1.0.0 和 1.1.0 两份 Python 发行文件，external_data.unload_from_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.0 with 1.1.0
 
-The definition of `onnx_ir.external_data.unload_from_model` shows the following differences.
+Compare the signature of `onnx_ir.external_data.unload_from_model` in 1.0.0 and 1.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `max_workers`, `max_in_flight_bytes`, `alignment`, `align_threshold`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `onnx_ir-1.0.0-py3-none-any.whl` and `onnx_ir-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "onnx_ir-1.1.0-py3-none-any.whl" "onnx_ir.external_da
 
 [PyPI · 1.0.0 · 2026-08-11](https://pypi.org/project/onnx-ir/1.0.0/#files) · [PyPI · 1.1.0 · 2026-10-20](https://pypi.org/project/onnx-ir/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 1.0.0 call to `unload_from_model` and repeat it on 1.1.0 with the same arguments. Then pass `max_workers` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.1.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `max_workers` explicitly. The source 
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `unload_from_model` use when you omit `max_workers` in 1.1.0? Which observable result would you compare with 1.0.0?

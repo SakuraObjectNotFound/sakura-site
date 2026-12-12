@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察最大值的索引。固定 test_argmax_negative_axis_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-07-15. First published on 2026-12-12.
-
 A score can move while the winning index stays in place. Check ties as well as the selected axis. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 2 in `data`, change `3` to `4`. All values in `result` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `data` | `float32` | `[2, 2]` | `2, 1, 3, 10` |
 
 Explicit node attributes are `{"axis": -1, "keepdims": 1}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_argmax_negative_axis_keepdims_example", 2)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 data[flat 2]: 3 -> 4

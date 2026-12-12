@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.16.0 到 1.16.1 的变化
 
-在 `faiss.swigfaiss.Index.train` 的定义位置，可以看到这些差异。
+从 1.16.0 升到 1.16.1 时，先看 `faiss.swigfaiss.Index.train` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `n`, `x`
 - 新增无默认值项 · `n`, `x`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `faiss_cpu-1.16.0-cp310-abi3-macosx_15_0_arm64.whl` 与 `faiss_cpu-1.16.1-cp310-abi3-macosx_15_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "faiss_cpu-1.16.1-cp310-abi3-macosx_15_0_arm64.whl" "
 
 [PyPI · 1.16.0 · 2026-11-10](https://pypi.org/project/faiss-cpu/1.16.0/#files) · [PyPI · 1.16.1 · 2026-12-04](https://pypi.org/project/faiss-cpu/1.16.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+从测试里找一条在 1.16.0 上跑通过的 `train` 调用。把原参数按 1.16.1 的签名绑定一次，查清 `n` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "faiss_cpu-1.16.1-cp310-abi3-macosx_15_0_arm64.whl" "
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+你的调用方从哪里取得 `n`？如果拿不到这个值，调用 `train` 的流程应该在哪一步停下来？

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.1.4 到 4.1.5 的变化
 
 在扫描到的源码中，`deepeval.telemetry.api.capture_login_event` 的定义出现于 4.1.5，另一份 wheel 中同一路径没有对应定义。
 
 该定义没有声明除实例或类以外的具名参数。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `deepeval-4.1.4-py3-none-any.whl` 与 `deepeval-4.1.5-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "deepeval-4.1.5-py3-none-any.whl" "deepeval.telemetry
 
 [PyPI · 4.1.4 · 2026-07-27](https://pypi.org/project/deepeval/4.1.4/#files) · [PyPI · 4.1.5 · 2026-07-31](https://pypi.org/project/deepeval/4.1.5/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `capture_login_event`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "deepeval-4.1.5-py3-none-any.whl" "deepeval.telemetry
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+假如项目要同时支持 4.1.4 和 4.1.5，你会在哪一步检查 `capture_login_event` 是否可用？

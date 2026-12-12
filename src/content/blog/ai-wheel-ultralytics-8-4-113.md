@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 ultralytics 的 8.4.112 和 8.4.113 两份 Python 发行文件，BaseModel.predict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 8.4.112 with 8.4.113
 
-The definition of `ultralytics.nn.tasks.BaseModel.predict` shows the following differences.
+Compare the signature of `ultralytics.nn.tasks.BaseModel.predict` in 8.4.112 and 8.4.113. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `visualize`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `ultralytics-8.4.112-py3-none-any.whl` and `ultralytics-8.4.113-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "ultralytics-8.4.113-py3-none-any.whl" "ultralytics.n
 
 [PyPI · 8.4.112 · 2026-07-29](https://pypi.org/project/ultralytics/8.4.112/#files) · [PyPI · 8.4.113 · 2026-07-30](https://pypi.org/project/ultralytics/8.4.113/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Search your call sites for `visualize`. Trace one value through the wrapper down to `predict`. Test the call with the same input on 8.4.112 and 8.4.113, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `visualize` explicitly. The source si
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does `visualize` go when you replay a call to `predict` against 8.4.113? Check the wrapper as well as the function signature.

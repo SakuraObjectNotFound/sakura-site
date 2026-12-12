@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 unsloth-zoo 的 2026.11.13 和 2026.12.1 两份 Python 发行文件，matmul.lane_qmm_geometry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2026.11.13 with 2026.12.1
 
-The definition of `unsloth_zoo.mlx.matmul.lane_qmm_geometry` shows the following differences.
+Compare the signature of `unsloth_zoo.mlx.matmul.lane_qmm_geometry` in 2026.11.13 and 2026.12.1. Start with the arguments your application passes by name.
 
 - New named parameters · `bits`, `dtype`, `reader`, `codes`
 - New names without a default · `bits`, `dtype`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unsloth_zoo-2026.11.13-py3-none-any.whl` and `unsloth_zoo-2026.12.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `bits` explicitly. The source signatu
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to matmul.lane_qmm_geometry before release?
+Where does your caller get `bits`? What should happen if it reaches `lane_qmm_geometry` without that value?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pymilvus 的 3.0.3 和 3.0.4 两份 Python 发行文件，global_topology.fetch_topology 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.0.3 with 3.0.4
 
-The definition of `pymilvus.client.global_topology.fetch_topology` shows the following differences.
+Compare the signature of `pymilvus.client.global_topology.fetch_topology` in 3.0.3 and 3.0.4. Start with the arguments your application passes by name.
 
 - New named parameters · `cached_version`, `on_topology_change`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymilvus-3.0.3-py3-none-any.whl` and `pymilvus-3.0.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymilvus-3.0.4-py3-none-any.whl" "pymilvus.client.gl
 
 [PyPI · 3.0.3 · 2026-11-10](https://pypi.org/project/pymilvus/3.0.3/#files) · [PyPI · 3.0.4 · 2026-11-30](https://pypi.org/project/pymilvus/3.0.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 3.0.3 call to `fetch_topology` and repeat it on 3.0.4 with the same arguments. Then pass `cached_version` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.0.4.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `cached_version` explicitly. The sour
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `fetch_topology` use when you omit `cached_version` in 3.0.4? Which observable result would you compare with 3.0.3?

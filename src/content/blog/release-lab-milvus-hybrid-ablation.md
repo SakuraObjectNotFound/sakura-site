@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.19.0 更新了 Milvus 集成并支持混合搜索。只收集一种问法，很难看出文本匹配和向量召回分别贡献了什么。"
 ---
 
-Archive date 2026-08-15. First published here on 2026-12-12.
-
 LangChain4j 1.19.0 updated its Milvus integration and added hybrid search. A single style of question makes it hard to tell what each retriever contributes. [langchain4j/langchain4j 1.19.0 · 2026-08-14](https://github.com/langchain4j/langchain4j/releases/tag/1.19.0)
 
 ## Try it in your project

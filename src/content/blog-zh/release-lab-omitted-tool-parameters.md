@@ -10,8 +10,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-05-16，本站首次发布于 2026-12-12。
-
 LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。 [langchain4j/langchain4j 1.15.0 · 2026-05-15](https://github.com/langchain4j/langchain4j/releases/tag/1.15.0)
 
 ## 在项目里验证

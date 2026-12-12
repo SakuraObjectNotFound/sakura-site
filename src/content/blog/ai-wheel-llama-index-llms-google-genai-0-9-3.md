@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 llama-index-llms-google-genai 的 0.9.2 和 0.9.3 两份 Python 发行文件，utils.create_file_part 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.9.2 with 0.9.3
 
-The definition of `llama_index.llms.google_genai.utils.create_file_part` shows the following differences.
+Compare the signature of `llama_index.llms.google_genai.utils.create_file_part` in 0.9.2 and 0.9.3. Start with the arguments your application passes by name.
 
 - New named parameters · `display_name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_llms_google_genai-0.9.2-py3-none-any.whl` and `llama_index_llms_google_genai-0.9.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "llama_index_llms_google_genai-0.9.3-py3-none-any.whl
 
 [PyPI · 0.9.2 · 2026-04-28](https://pypi.org/project/llama-index-llms-google-genai/0.9.2/#files) · [PyPI · 0.9.3 · 2026-05-13](https://pypi.org/project/llama-index-llms-google-genai/0.9.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 0.9.2 call to `create_file_part` and repeat it on 0.9.3 with the same arguments. Then pass `display_name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.9.3.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `display_name` explicitly. The source
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `create_file_part` use when you omit `display_name` in 0.9.3? Which observable result would you compare with 0.9.2?

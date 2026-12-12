@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.57.3 到 3.57.4 的变化
 
 在扫描到的源码中，`comet_ml.connection.ca_certs.setup_ca_certs_from_dir` 的定义出现于 3.57.4，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`dir_path`
 
-其中没有默认值的形参为 `dir_path`.
+其中没有默认值的形参为 `dir_path`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `comet_ml-3.57.3-py3-none-any.whl` 与 `comet_ml-3.57.4-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "comet_ml-3.57.4-py3-none-any.whl" "comet_ml.connecti
 
 ## 思考
 
-要把 ca_certs.setup_ca_certs_from_dir 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 3.57.3 和 3.57.4，你会在哪一步检查 `setup_ca_certs_from_dir` 是否可用？

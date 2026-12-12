@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://arxiv.org/abs/2607.25431v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 给函数换个文件
 
-CodeNib 为代码仓库建立词法、向量和结构视图，并把结果对应到源码范围。文件变化以后，可以检查旧索引的命中是否仍指向正确实现。
+在本地示例仓库给一个金额舍入函数做索引。记下命中的提交号、路径和行号。接着把函数移到另一个文件，在原处保留一个调用。
+
+重新检索后，分别点击定义和调用，确认每个命中打开的都是对应版本。旧链接仍能解释旧版本，当前版本的搜索应带你到新位置。
+
+### 论文原文
 
 [CodeNib: A Multi-View Data System for Serving Repository Context to Coding Agents · arXiv v1 · 2026-07-28](https://arxiv.org/abs/2607.25431v1)
 

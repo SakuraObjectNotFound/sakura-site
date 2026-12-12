@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_scales_cubic 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-08-26. First published on 2026-12-12.
-
 Coordinate transformation and interpolation determine which outputs depend on one input pixel. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 8 in `X`, change `9` to `10`. 35 values change in `Y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `X` | `float32` | `[1, 1, 4, 4]` | `1, 2, 3, 4` |
@@ -22,7 +22,7 @@ Coordinate transformation and interpolation determine which outputs depend on on
 
 Explicit node attributes are `{"mode": "cubic"}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_resize_upsample_scales_cubic", 8)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 X[flat 8]: 9 -> 10

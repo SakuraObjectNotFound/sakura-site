@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-09", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.17.3 到 0.18.2 的变化
 
-在 `kernels.layer.layer.kernelize_layer` 的定义位置，可以看到这些差异。
+从 0.17.3 升到 0.18.2 时，先看 `kernels.layer.layer.kernelize_layer` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `device_index`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `kernels-0.17.3-cp314-cp314t-win32.whl` 与 `kernels-0.18.2-cp314-cp314t-win32.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "kernels-0.18.2-cp314-cp314t-win32.whl" "kernels.laye
 
 ## 思考
 
-要把 layer.kernelize_layer 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 0.18.2 调用 `kernelize_layer` 时，省略 `device_index` 会取什么值？你准备拿哪一项结果和 0.17.3 对照？

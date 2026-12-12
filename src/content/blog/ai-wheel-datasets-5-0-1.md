@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 datasets 5.0.0 与 5.0.1 的 Python 源文件，本次记录定位到 xPath.is_dir。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.0.0 with 5.0.1
 
 The inspected source contains a definition for `datasets.utils.file_utils.xPath.is_dir` in 5.0.1. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `download_config`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `datasets-5.0.0-py3-none-any.whl` and `datasets-5.0.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "datasets-5.0.1-py3-none-any.whl" "datasets.utils.fil
 
 [PyPI · 5.0.0 · 2026-06-05](https://pypi.org/project/datasets/5.0.0/#files) · [PyPI · 5.0.1 · 2026-07-28](https://pypi.org/project/datasets/5.0.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+In two separate environments, follow the import path your application uses to reach `is_dir`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would look up references to `is_dir` and trace the import used by the applicat
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+If a project supports both 5.0.0 and 5.0.1, where should it check whether `is_dir` is available?

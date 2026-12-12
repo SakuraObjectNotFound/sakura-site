@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.52.23 到 0.52.24 的变化
 
-在 `weave.trace.op.setup_dunder_weave_dict` 的定义位置，可以看到这些差异。
+从 0.52.23 升到 0.52.24 时，先看 `weave.trace.op.setup_dunder_weave_dict` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `op`
 - 新增无默认值项 · `op`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `weave-0.52.23-py3-none-any.whl` 与 `weave-0.52.24-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.52.24-py3-none-any.whl" "weave.trace.op.setu
 
 [PyPI · 0.52.23 · 2026-01-08](https://pypi.org/project/weave/0.52.23/#files) · [PyPI · 0.52.24 · 2026-01-15](https://pypi.org/project/weave/0.52.24/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+从测试里找一条在 0.52.23 上跑通过的 `setup_dunder_weave_dict` 调用。把原参数按 0.52.24 的签名绑定一次，查清 `op` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "weave-0.52.24-py3-none-any.whl" "weave.trace.op.setu
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+你的调用方从哪里取得 `op`？如果拿不到这个值，调用 `setup_dunder_weave_dict` 的流程应该在哪一步停下来？

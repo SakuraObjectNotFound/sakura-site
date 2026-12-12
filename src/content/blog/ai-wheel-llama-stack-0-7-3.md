@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-stack 的 0.4.7 和 0.7.3 两份 Python 发行文件，VectorIORouter.openai_attach_file_to_vector_store 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.7 with 0.7.3
 
-The definition of `llama_stack.core.routers.vector_io.VectorIORouter.openai_attach_file_to_vector_store` shows the following differences.
+Compare the signature of `llama_stack.core.routers.vector_io.VectorIORouter.openai_attach_file_to_vector_store` in 0.4.7 and 0.7.3. Start with the arguments your application passes by name.
 
 - New named parameters · `request`
 - Names found only in the earlier definition · `file_id`, `attributes`, `chunking_strategy`
 - New names without a default · `request`
 - Names formerly required in the definition · `file_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_stack-0.4.7-py3-none-any.whl` and `llama_stack-0.7.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "llama_stack-0.7.3-py3-none-any.whl" "llama_stack.cor
 
 [PyPI · 0.4.7 · 2026-07-27](https://pypi.org/project/llama-stack/0.4.7/#files) · [PyPI · 0.7.3 · 2026-07-27](https://pypi.org/project/llama-stack/0.7.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `openai_attach_file_to_vector_store` in your tests that worked with 0.4.7. Bind its arguments against the 0.7.3 signature. Record where `request` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `request` explicitly. The source sign
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `request`? What should happen if it reaches `openai_attach_file_to_vector_store` without that value?

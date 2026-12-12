@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 docling 2.91.0 与 2.92.0 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.91.0 with 2.92.0
+
+Find `torch` in the lockfile for your deployed application. Compare the pinned version with the declarations for 2.91.0 and 2.92.0. A dependency can also arrive through another package.
 
 | Release | Declaration for torch |
 |---|---|
 | 2.91.0 | `<3.0.0,>=2.2.2` |
 | 2.92.0 | not listed directly |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling-2.91.0-py3-none-any.whl` and `docling-2.92.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for torch beside these declarations. A mani
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to torch before release?
+Which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?

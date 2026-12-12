@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 scikit-learn 的 1.9.1 和 1.10.0 两份 Python 发行文件，estimator_checks.check_array_api_input 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.9.1 with 1.10.0
 
-The definition of `sklearn.utils.estimator_checks.check_array_api_input` shows the following differences.
+Compare the signature of `sklearn.utils.estimator_checks.check_array_api_input` in 1.9.1 and 1.10.0. Start with the arguments your application passes by name.
 
 - New named parameters · `X_ns_and_device`, `other_ns_and_device`, `check_name`
 - Names found only in the earlier definition · `array_namespace`, `device_name`
 - New names without a default · `X_ns_and_device`
 - Names formerly required in the definition · `array_namespace`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `scikit_learn-1.9.1-cp313-cp313-win_arm64.whl` and `scikit_learn-1.10.0-cp313-cp313-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "scikit_learn-1.10.0-cp313-cp313-win_arm64.whl" "skle
 
 [PyPI · 1.9.1 · 2026-09-10](https://pypi.org/project/scikit-learn/1.9.1/#files) · [PyPI · 1.10.0 · 2026-12-09](https://pypi.org/project/scikit-learn/1.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Find a call to `check_array_api_input` in your tests that worked with 1.9.1. Bind its arguments against the 1.10.0 signature. Record where `X_ns_and_device` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `X_ns_and_device` explicitly. The sou
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does your caller get `X_ns_and_device`? What should happen if it reaches `check_array_api_input` without that value?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 anthropic 的 0.104.1 和 0.105.0 两份 Python 发行文件，AsyncWork.worker 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.104.1 with 0.105.0
 
-The definition of `anthropic.resources.beta.environments.work.AsyncWork.worker` shows the following differences.
+Compare the signature of `anthropic.resources.beta.environments.work.AsyncWork.worker` in 0.104.1 and 0.105.0. Start with the arguments your application passes by name.
 
 - New named parameters · `max_file_bytes`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `anthropic-0.104.1-py3-none-any.whl` and `anthropic-0.105.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `max_file_bytes` explicitly. The sour
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to AsyncWork.worker before release?
+What value does `worker` use when you omit `max_file_bytes` in 0.105.0? Which observable result would you compare with 0.104.1?

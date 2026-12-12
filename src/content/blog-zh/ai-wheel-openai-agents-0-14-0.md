@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-04-15", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.13.6 到 0.14.0 的变化
 
-在 `agents.run_internal.run_loop.get_new_response` 的定义位置，可以看到这些差异。
+从 0.13.6 升到 0.14.0 时，先看 `agents.run_internal.run_loop.get_new_response` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `bindings`, `prompt_cache_key_resolver`
 - 旧版单有的形参 · `agent`
 - 新增无默认值项 · `bindings`
 - 旧版单有的无默认值项 · `agent`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openai_agents-0.13.6-py3-none-any.whl` 与 `openai_agents-0.14.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "openai_agents-0.14.0-py3-none-any.whl" "agents.run_i
 
 [PyPI · 0.13.6 · 2026-04-09](https://pypi.org/project/openai-agents/0.13.6/#files) · [PyPI · 0.14.0 · 2026-04-15](https://pypi.org/project/openai-agents/0.14.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+从测试里找一条在 0.13.6 上跑通过的 `get_new_response` 调用。把原参数按 0.14.0 的签名绑定一次，查清 `bindings` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-04/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "openai_agents-0.14.0-py3-none-any.whl" "agents.run_i
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+你的调用方从哪里取得 `bindings`？如果拿不到这个值，调用 `get_new_response` 的流程应该在哪一步停下来？

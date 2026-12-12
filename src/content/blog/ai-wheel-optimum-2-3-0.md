@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 optimum 的 2.2.0 和 2.3.0 两份 Python 发行文件，quantizer.load_quantized_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.2.0 with 2.3.0
 
-The definition of `optimum.gptq.quantizer.load_quantized_model` shows the following differences.
+Compare the signature of `optimum.gptq.quantizer.load_quantized_model` in 2.2.0 and 2.3.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `max_input_length`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `optimum-2.2.0-py3-none-any.whl` and `optimum-2.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "optimum-2.3.0-py3-none-any.whl" "optimum.gptq.quanti
 
 [PyPI · 2.2.0 · 2026-06-09](https://pypi.org/project/optimum/2.2.0/#files) · [PyPI · 2.3.0 · 2026-08-04](https://pypi.org/project/optimum/2.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `max_input_length`. Trace one value through the wrapper down to `load_quantized_model`. Test the call with the same input on 2.2.0 and 2.3.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `max_input_length` explicitly. The so
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `max_input_length` go when you replay a call to `load_quantized_model` against 2.3.0? Check the wrapper as well as the function signature.

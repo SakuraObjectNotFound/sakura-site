@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 lightning-fabric 的 2.6.0 和 2.6.1 两份 Python 发行文件，Fabric.load 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.0 with 2.6.1
 
-The definition of `lightning_fabric.fabric.Fabric.load` shows the following differences.
+Compare the signature of `lightning_fabric.fabric.Fabric.load` in 2.6.0 and 2.6.1. Start with the arguments your application passes by name.
 
 - New named parameters · `weights_only`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `lightning_fabric-2.6.0-py3-none-any.whl` and `lightning_fabric-2.6.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "lightning_fabric-2.6.1-py3-none-any.whl" "lightning_
 
 [PyPI · 2.6.0 · 2025-11-28](https://pypi.org/project/lightning-fabric/2.6.0/#files) · [PyPI · 2.6.1 · 2026-01-30](https://pypi.org/project/lightning-fabric/2.6.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.6.0 call to `load` and repeat it on 2.6.1 with the same arguments. Then pass `weights_only` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.1.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `weights_only` explicitly. The source
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `load` use when you omit `weights_only` in 2.6.1? Which observable result would you compare with 2.6.0?

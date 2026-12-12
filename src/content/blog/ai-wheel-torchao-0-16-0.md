@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 torchao 的 0.15.0 和 0.16.0 两份 Python 发行文件，mx_mm.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.15.0 with 0.16.0
 
-The definition of `torchao.prototype.mx_formats.mx_linear.mx_mm.forward` shows the following differences.
+Compare the signature of `torchao.prototype.mx_formats.mx_linear.mx_mm.forward` in 0.15.0 and 0.16.0. Start with the arguments your application passes by name.
 
 - New named parameters · `mxfp8_dim0_cast_kernel_choice`, `mxfp8_dim1_cast_kernel_choice`
 - Names found only in the earlier definition · `mxfp8_cast_kernel_choice`
 - New names without a default · `mxfp8_dim0_cast_kernel_choice`, `mxfp8_dim1_cast_kernel_choice`
 - Names formerly required in the definition · `mxfp8_cast_kernel_choice`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `torchao-0.15.0-py3-none-any.whl` and `torchao-0.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `mxfp8_dim0_cast_kernel_choice` expli
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to mx_mm.forward before release?
+Where does your caller get `mxfp8_dim0_cast_kernel_choice`? What should happen if it reaches `forward` without that value?

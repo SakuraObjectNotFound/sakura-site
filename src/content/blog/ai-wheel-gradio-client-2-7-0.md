@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 gradio-client 2.6.1 与 2.7.0 的 Python 源文件，本次记录定位到 utils.encode_file_path。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.1 with 2.7.0
 
 The inspected source contains a definition for `gradio_client.utils.encode_file_path` in 2.7.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `path`
 
 Parameters with no declared default include `path`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `gradio_client-2.6.1-py3-none-any.whl` and `gradio_client-2.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "gradio_client-2.7.0-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.6.1 · 2026-08-24](https://pypi.org/project/gradio-client/2.6.1/#files) · [PyPI · 2.7.0 · 2026-09-11](https://pypi.org/project/gradio-client/2.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+In two separate environments, follow the import path your application uses to reach `encode_file_path`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ I would look up references to `encode_file_path` and trace the import used by th
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+If a project supports both 2.6.1 and 2.7.0, where should it check whether `encode_file_path` is available?

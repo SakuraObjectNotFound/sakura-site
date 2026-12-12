@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 docling 的 2.73.1 和 2.74.0 两份 Python 发行文件，DoclingParseDocumentBackend.load_page 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.73.1 with 2.74.0
 
-The definition of `docling.backend.docling_parse_backend.DoclingParseDocumentBackend.load_page` shows the following differences.
+Compare the signature of `docling.backend.docling_parse_backend.DoclingParseDocumentBackend.load_page` in 2.73.1 and 2.74.0. Start with the arguments your application passes by name.
 
 - New named parameters · `create_words`, `create_textlines`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling-2.73.1-py3-none-any.whl` and `docling-2.74.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "docling-2.74.0-py3-none-any.whl" "docling.backend.do
 
 [PyPI · 2.73.1 · 2026-02-13](https://pypi.org/project/docling/2.73.1/#files) · [PyPI · 2.74.0 · 2026-02-17](https://pypi.org/project/docling/2.74.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.73.1 call to `load_page` and repeat it on 2.74.0 with the same arguments. Then pass `create_words` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.74.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `create_words` explicitly. The source
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `load_page` use when you omit `create_words` in 2.74.0? Which observable result would you compare with 2.73.1?

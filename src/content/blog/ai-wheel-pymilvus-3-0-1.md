@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pymilvus 的 2.6.17 和 3.0.1 两份 Python 发行文件，MilvusClient.search 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.17 with 3.0.1
 
-The definition of `pymilvus.milvus_client.milvus_client.MilvusClient.search` shows the following differences.
+Compare the signature of `pymilvus.milvus_client.milvus_client.MilvusClient.search` in 2.6.17 and 3.0.1. Start with the arguments your application passes by name.
 
 - New named parameters · `function_chains`, `search_aggregation`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pymilvus-2.6.17-py3-none-any.whl` and `pymilvus-3.0.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pymilvus-3.0.1-py3-none-any.whl" "pymilvus.milvus_cl
 
 [PyPI · 2.6.17 · 2026-07-17](https://pypi.org/project/pymilvus/2.6.17/#files) · [PyPI · 3.0.1 · 2026-07-29](https://pypi.org/project/pymilvus/3.0.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 2.6.17 call to `search` and repeat it on 3.0.1 with the same arguments. Then pass `function_chains` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.0.1.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `function_chains` explicitly. The sou
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `search` use when you omit `function_chains` in 3.0.1? Which observable result would you compare with 2.6.17?

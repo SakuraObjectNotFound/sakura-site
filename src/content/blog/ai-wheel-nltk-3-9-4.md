@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 nltk 的 3.9.3 和 3.9.4 两份 Python 发行文件，texttiling.demo 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.3 with 3.9.4
 
-The definition of `nltk.tokenize.texttiling.demo` shows the following differences.
+Compare the signature of `nltk.tokenize.texttiling.demo` in 3.9.3 and 3.9.4. Start with the arguments your application passes by name.
 
 - New named parameters · `similarity_method`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `nltk-3.9.3-py3-none-any.whl` and `nltk-3.9.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "nltk-3.9.4-py3-none-any.whl" "nltk.tokenize.texttili
 
 [PyPI · 3.9.3 · 2026-02-24](https://pypi.org/project/nltk/3.9.3/#files) · [PyPI · 3.9.4 · 2026-03-24](https://pypi.org/project/nltk/3.9.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+Take a working 3.9.3 call to `demo` and repeat it on 3.9.4 with the same arguments. Then pass `similarity_method` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.9.4.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `similarity_method` explicitly. The s
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+What value does `demo` use when you omit `similarity_method` in 3.9.4? Which observable result would you compare with 3.9.3?

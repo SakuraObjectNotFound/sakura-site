@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "用一份虚构的借阅规则做三道小题。每次先回答，再让助手指出原文依据和答案还差什么。"
 ---
-
-Archive date 2026-09-20. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

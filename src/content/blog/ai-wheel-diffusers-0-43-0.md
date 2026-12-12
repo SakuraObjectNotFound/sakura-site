@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 diffusers 的 0.42.1 和 0.43.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.42.1 with 0.43.0
 
-The definition of `diffusers.pipelines.pipeline_loading_utils.load_sub_model` shows the following differences.
+Compare the signature of `diffusers.pipelines.pipeline_loading_utils.load_sub_model` in 0.42.1 and 0.43.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `provider`, `sess_options`, `provider_options`
 - Names formerly required in the definition · `provider`, `sess_options`, `provider_options`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `diffusers-0.42.1-py3-none-any.whl` and `diffusers-0.43.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "diffusers-0.43.0-py3-none-any.whl" "diffusers.pipeli
 
 [PyPI · 0.42.1 · 2026-10-27](https://pypi.org/project/diffusers/0.42.1/#files) · [PyPI · 0.43.0 · 2026-11-12](https://pypi.org/project/diffusers/0.43.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `provider`. Trace one value through the wrapper down to `load_sub_model`. Test the call with the same input on 0.42.1 and 0.43.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `provider` explicitly. The source sig
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `provider` go when you replay a call to `load_sub_model` against 0.43.0? Check the wrapper as well as the function signature.

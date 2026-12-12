@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.27.2 到 1.28.0 的变化
 
-在 `phoenix.client.resources.datasets.Datasets.create_dataset` 的定义位置，可以看到这些差异。
+从 1.27.2 升到 1.28.0 时，先看 `phoenix.client.resources.datasets.Datasets.create_dataset` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `span_id_key`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `arize_phoenix_client-1.27.2-py3-none-any.whl` 与 `arize_phoenix_client-1.28.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-1.28.0-py3-none-any.whl" "phoen
 
 [PyPI · 1.27.2 · 2026-01-08](https://pypi.org/project/arize-phoenix-client/1.27.2/#files) · [PyPI · 1.28.0 · 2026-01-21](https://pypi.org/project/arize-phoenix-client/1.28.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备空结果与两页结果各一份，在本地样例里记录返回条数、次序以及终止条件。
+保留一条在 1.27.2 下通过的 `create_dataset` 调用，原样放到 1.28.0 里跑一遍。再按新签名给 `span_id_key` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "arize_phoenix_client-1.28.0-py3-none-any.whl" "phoen
 
 ## 思考
 
-第二页没有记录时，调用方用哪个信号决定结束？
+用 1.28.0 调用 `create_dataset` 时，省略 `span_id_key` 会取什么值？你准备拿哪一项结果和 1.27.2 对照？

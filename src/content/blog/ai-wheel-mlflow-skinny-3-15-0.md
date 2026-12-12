@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 mlflow-skinny 的 3.14.0 和 3.15.0 两份 Python 发行文件，api.get_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.14.0 with 3.15.0
 
-The definition of `mlflow.server.assistant.api.get_config` shows the following differences.
+Compare the signature of `mlflow.server.assistant.api.get_config` in 3.14.0 and 3.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `request`
 - New names without a default · `request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlflow_skinny-3.14.0-py3-none-any.whl` and `mlflow_skinny-3.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlflow_skinny-3.15.0-py3-none-any.whl" "mlflow.serve
 
 [PyPI · 3.14.0 · 2026-06-17](https://pypi.org/project/mlflow-skinny/3.14.0/#files) · [PyPI · 3.15.0 · 2026-07-31](https://pypi.org/project/mlflow-skinny/3.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Find a call to `get_config` in your tests that worked with 3.14.0. Bind its arguments against the 3.15.0 signature. Record where `request` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `request` explicitly. The source sign
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does your caller get `request`? What should happen if it reaches `get_config` without that value?

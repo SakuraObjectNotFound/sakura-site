@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 flax 的 0.12.3 和 0.12.4 两份 Python 发行文件，spmd.get_pspec 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.3 with 0.12.4
 
-The definition of `flax.core.spmd.get_pspec` shows the following differences.
+Compare the signature of `flax.core.spmd.get_pspec` in 0.12.3 and 0.12.4. Start with the arguments your application passes by name.
 
 - New named parameters · `sharding`
 - Names found only in the earlier definition · `sharding_names`
 - New names without a default · `sharding`
 - Names formerly required in the definition · `sharding_names`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `flax-0.12.3-py3-none-any.whl` and `flax-0.12.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `sharding` explicitly. The source sig
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to spmd.get_pspec before release?
+Where does your caller get `sharding`? What should happen if it reaches `get_pspec` without that value?

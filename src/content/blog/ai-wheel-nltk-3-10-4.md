@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 nltk 的 3.10.3 和 3.10.4 两份 Python 发行文件，toolbox.remove_blanks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.10.3 with 3.10.4
 
-The definition of `nltk.toolbox.remove_blanks` shows the following differences.
+Compare the signature of `nltk.toolbox.remove_blanks` in 3.10.3 and 3.10.4. Start with the arguments your application passes by name.
 
 - New named parameters · `_depth`, `max_depth`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `nltk-3.10.3-py3-none-any.whl` and `nltk-3.10.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "nltk-3.10.4-py3-none-any.whl" "nltk.toolbox.remove_b
 
 [PyPI · 3.10.3 · 2026-08-12](https://pypi.org/project/nltk/3.10.3/#files) · [PyPI · 3.10.4 · 2026-10-21](https://pypi.org/project/nltk/3.10.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 3.10.3 call to `remove_blanks` and repeat it on 3.10.4 with the same arguments. Then pass `_depth` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.10.4.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `_depth` explicitly. The source signa
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `remove_blanks` use when you omit `_depth` in 3.10.4? Which observable result would you compare with 3.10.3?

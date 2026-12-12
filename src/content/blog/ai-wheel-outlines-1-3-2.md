@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 outlines 的 1.3.1 和 1.3.2 两份 Python 发行文件，backends.get_json_schema_logits_processor 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.3.1 with 1.3.2
 
-The definition of `outlines.backends.get_json_schema_logits_processor` shows the following differences.
+Compare the signature of `outlines.backends.get_json_schema_logits_processor` in 1.3.1 and 1.3.2. Start with the arguments your application passes by name.
 
 - New named parameters · `whitespace_pattern`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `outlines-1.3.1-py3-none-any.whl` and `outlines-1.3.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "outlines-1.3.2-py3-none-any.whl" "outlines.backends.
 
 [PyPI · 1.3.1 · 2026-06-30](https://pypi.org/project/outlines/1.3.1/#files) · [PyPI · 1.3.2 · 2026-07-20](https://pypi.org/project/outlines/1.3.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 1.3.1 call to `get_json_schema_logits_processor` and repeat it on 1.3.2 with the same arguments. Then pass `whitespace_pattern` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.3.2.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `whitespace_pattern` explicitly. The 
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `get_json_schema_logits_processor` use when you omit `whitespace_pattern` in 1.3.2? Which observable result would you compare with 1.3.1?

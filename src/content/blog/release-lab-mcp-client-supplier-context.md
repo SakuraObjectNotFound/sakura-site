@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。"
 ---
 
-Archive date 2026-09-26. First published here on 2026-12-12.
-
 LangChain4j 1.20.1 allowed parameters on methods annotated with @McpClientSupplier. An application that selects a catalogue per tenant can now test how it obtains the client for a particular call. [langchain4j/langchain4j 1.20.1 · 2026-09-25](https://github.com/langchain4j/langchain4j/releases/tag/1.20.1)
 
 ## Try it in your project

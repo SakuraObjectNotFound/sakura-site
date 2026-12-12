@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-06-18", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.21.3 到 4.22.0 的变化
 
 在扫描到的源码中，`weaviate.collections.classes.grpc.Boost.blend` 的定义出现于 4.22.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`boosts`, `weight`, `depth`
 
-其中没有默认值的形参为 `boosts`.
+其中没有默认值的形参为 `boosts`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `weaviate_client-4.21.3-py3-none-any.whl` 与 `weaviate_client-4.22.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "weaviate_client-4.22.0-py3-none-any.whl" "weaviate.c
 
 ## 思考
 
-要把 Boost.blend 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 4.21.3 和 4.22.0，你会在哪一步检查 `blend` 是否可用？

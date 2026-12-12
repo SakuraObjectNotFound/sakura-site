@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras-hub 的 0.29.1 和 0.30.0 两份 Python 发行文件，CachedMultiHeadAttention.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.29.1 with 0.30.0
 
-The definition of `keras_hub.src.layers.modeling.cached_multi_head_attention.CachedMultiHeadAttention.call` shows the following differences.
+Compare the signature of `keras_hub.src.layers.modeling.cached_multi_head_attention.CachedMultiHeadAttention.call` in 0.29.1 and 0.30.0. Start with the arguments your application passes by name.
 
 - New named parameters · `return_attention_scores`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras_hub-0.29.1-py3-none-any.whl` and `keras_hub-0.30.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "keras_hub-0.30.0-py3-none-any.whl" "keras_hub.src.la
 
 [PyPI · 0.29.1 · 2026-06-02](https://pypi.org/project/keras-hub/0.29.1/#files) · [PyPI · 0.30.0 · 2026-07-24](https://pypi.org/project/keras-hub/0.30.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.29.1 call to `call` and repeat it on 0.30.0 with the same arguments. Then pass `return_attention_scores` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.30.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `return_attention_scores` explicitly.
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `call` use when you omit `return_attention_scores` in 0.30.0? Which observable result would you compare with 0.29.1?

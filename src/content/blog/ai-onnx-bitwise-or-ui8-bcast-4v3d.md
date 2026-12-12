@@ -10,11 +10,11 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察按位或。固定 test_bitwise_or_ui8_bcast_4v3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-06-14. First published on 2026-12-12.
-
 Bits already set by the other operand remain set. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 180 in `x`, change `220` to `221`. All values in `bitwiseor` stay within tolerance.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `uint8` | `[3, 4, 5, 6]` | `37, 235, 140, 72` |
@@ -22,7 +22,7 @@ Bits already set by the other operand remain set. The inputs come from the ONNX 
 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -34,7 +34,7 @@ from onnx_lab import probe
 probe("test_bitwise_or_ui8_bcast_4v3d", 180)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 180]: 220 -> 221

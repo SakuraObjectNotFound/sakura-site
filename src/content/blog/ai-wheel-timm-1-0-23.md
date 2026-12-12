@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 timm 的 1.0.22 和 1.0.23 两份 Python 发行文件，muon.muon 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.22 with 1.0.23
 
-The definition of `timm.optim.muon.muon` shows the following differences.
+Compare the signature of `timm.optim.muon.muon` in 1.0.22 and 1.0.23. Start with the arguments your application passes by name.
 
 - New named parameters · `scale_eps`
 - New names without a default · `scale_eps`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `timm-1.0.22-py3-none-any.whl` and `timm-1.0.23-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "timm-1.0.23-py3-none-any.whl" "timm.optim.muon.muon"
 
 [PyPI · 1.0.22 · 2025-11-05](https://pypi.org/project/timm/1.0.22/#files) · [PyPI · 1.0.23 · 2026-01-05](https://pypi.org/project/timm/1.0.23/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Find a call to `muon` in your tests that worked with 1.0.22. Bind its arguments against the 1.0.23 signature. Record where `scale_eps` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `scale_eps` explicitly. The source si
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does your caller get `scale_eps`? What should happen if it reaches `muon` without that value?

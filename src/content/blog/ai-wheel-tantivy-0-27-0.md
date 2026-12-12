@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 tantivy 0.26.2 与 0.27.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.26.2 with 0.27.0
+
+Check the interpreter in the deployment image with `python --version`. Compare that version with both `Requires-Python` entries below. A local install on a newer interpreter can hide a deployment failure.
 
 | Release | Declaration for Requires-Python |
 |---|---|
 | 0.26.2 | `>=3.10` |
 | 0.27.0 | `>=3.11` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `tantivy-0.26.2-cp313-cp313-win_amd64.whl` and `tantivy-0.27.0-cp311-abi3-win_amd64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for Requires-Python beside these declaratio
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Requires-Python before release?
+Which Python version does your oldest supported environment use, and which of these two releases can it install?

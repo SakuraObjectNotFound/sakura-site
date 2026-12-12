@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-03-24", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.9.3 到 3.9.4 的变化
 
-在 `nltk.tokenize.texttiling.demo` 的定义位置，可以看到这些差异。
+从 3.9.3 升到 3.9.4 时，先看 `nltk.tokenize.texttiling.demo` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `similarity_method`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `nltk-3.9.3-py3-none-any.whl` 与 `nltk-3.9.4-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "nltk-3.9.4-py3-none-any.whl" "nltk.tokenize.texttili
 
 [PyPI · 3.9.3 · 2026-02-24](https://pypi.org/project/nltk/3.9.3/#files) · [PyPI · 3.9.4 · 2026-03-24](https://pypi.org/project/nltk/3.9.4/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+保留一条在 3.9.3 下通过的 `demo` 调用，原样放到 3.9.4 里跑一遍。再按新签名给 `similarity_method` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "nltk-3.9.4-py3-none-any.whl" "nltk.tokenize.texttili
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+用 3.9.4 调用 `demo` 时，省略 `similarity_method` 会取什么值？你准备拿哪一项结果和 3.9.3 对照？

@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langgraph-sdk 0.4.0 与 0.4.1 的 Python 源文件，本次记录定位到 MessagesDecoder.feed。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.4.0 with 0.4.1
 
 The inspected source contains a definition for `langgraph_sdk.stream.decoders.MessagesDecoder.feed` in 0.4.1. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `event`
 
 Parameters with no declared default include `event`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_sdk-0.4.0-py3-none-any.whl` and `langgraph_sdk-0.4.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "langgraph_sdk-0.4.1-py3-none-any.whl" "langgraph_sdk
 
 [PyPI · 0.4.0 · 2026-05-28](https://pypi.org/project/langgraph-sdk/0.4.0/#files) · [PyPI · 0.4.1 · 2026-06-01](https://pypi.org/project/langgraph-sdk/0.4.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `feed`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -43,4 +44,4 @@ I would look up references to `feed` and trace the import used by the applicatio
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 0.4.0 and 0.4.1, where should it check whether `feed` is available?

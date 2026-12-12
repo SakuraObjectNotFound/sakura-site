@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 openai-agents 的 0.18.3 和 0.19.0 两份 Python 发行文件，model_retry.stream_response_with_retry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.18.3 with 0.19.0
 
-The definition of `agents.run_internal.model_retry.stream_response_with_retry` shows the following differences.
+Compare the signature of `agents.run_internal.model_retry.stream_response_with_retry` in 0.18.3 and 0.19.0. Start with the arguments your application passes by name.
 
 - New named parameters · `replay_unsafe_request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai_agents-0.18.3-py3-none-any.whl` and `openai_agents-0.19.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai_agents-0.19.0-py3-none-any.whl" "agents.run_i
 
 [PyPI · 0.18.3 · 2026-07-17](https://pypi.org/project/openai-agents/0.18.3/#files) · [PyPI · 0.19.0 · 2026-07-27](https://pypi.org/project/openai-agents/0.19.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.18.3 call to `stream_response_with_retry` and repeat it on 0.19.0 with the same arguments. Then pass `replay_unsafe_request` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.19.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `replay_unsafe_request` explicitly. T
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream_response_with_retry` use when you omit `replay_unsafe_request` in 0.19.0? Which observable result would you compare with 0.18.3?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 optimum-intel 的 1.27.0 和 2.0.0 两份 Python 发行文件，accelerator_utils.openvino_infer_framework_load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.27.0 with 2.0.0
 
-The definition of `optimum.intel.pipelines.accelerator_utils.openvino_infer_framework_load_model` shows the following differences.
+Compare the signature of `optimum.intel.pipelines.accelerator_utils.openvino_infer_framework_load_model` in 1.27.0 and 2.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model_classes`, `framework`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `optimum_intel-1.27.0-py3-none-any.whl` and `optimum_intel-2.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "optimum_intel-2.0.0-py3-none-any.whl" "optimum.intel
 
 [PyPI · 1.27.0 · 2025-12-23](https://pypi.org/project/optimum-intel/1.27.0/#files) · [PyPI · 2.0.0 · 2026-06-10](https://pypi.org/project/optimum-intel/2.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 1.27.0 call to `openvino_infer_framework_load_model` and repeat it on 2.0.0 with the same arguments. Then pass `model_classes` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.0.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `model_classes` explicitly. The sourc
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `openvino_infer_framework_load_model` use when you omit `model_classes` in 2.0.0? Which observable result would you compare with 1.27.0?

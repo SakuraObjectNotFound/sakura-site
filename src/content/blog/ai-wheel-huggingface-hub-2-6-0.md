@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 2.5.0 和 2.6.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.0 with 2.6.0
 
-The definition of `huggingface_hub.hf_api.HfApi.run_job` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.run_job` in 2.5.0 and 2.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `scheduling_timeout`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-2.5.0-py3-none-any.whl` and `huggingface_hub-2.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-2.6.0-py3-none-any.whl" "huggingface
 
 [PyPI · 2.5.0 · 2026-11-26](https://pypi.org/project/huggingface-hub/2.5.0/#files) · [PyPI · 2.6.0 · 2026-12-04](https://pypi.org/project/huggingface-hub/2.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.5.0 call to `run_job` and repeat it on 2.6.0 with the same arguments. Then pass `scheduling_timeout` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.0.
 
 [This month in AI](/ai/month/2026-12/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `scheduling_timeout` explicitly. The 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `run_job` use when you omit `scheduling_timeout` in 2.6.0? Which observable result would you compare with 2.5.0?

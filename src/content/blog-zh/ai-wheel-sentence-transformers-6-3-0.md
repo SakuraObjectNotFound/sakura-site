@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-11", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 6.2.0 到 6.3.0 的变化
 
-在 `sentence_transformers.multi_vector_encoder.model.MultiVectorEncoder.encode_document` 的定义位置，可以看到这些差异。
+从 6.2.0 升到 6.3.0 时，先看 `sentence_transformers.multi_vector_encoder.model.MultiVectorEncoder.encode_document` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `truncate_dim`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `sentence_transformers-6.2.0-py3-none-any.whl` 与 `sentence_transformers-6.3.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "sentence_transformers-6.3.0-py3-none-any.whl" "sente
 
 [PyPI · 6.2.0 · 2026-10-21](https://pypi.org/project/sentence-transformers/6.2.0/#files) · [PyPI · 6.3.0 · 2026-11-11](https://pypi.org/project/sentence-transformers/6.3.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两个近义问题查同一份三段文字，保留每个问题返回的条目编号与顺序。
+保留一条在 6.2.0 下通过的 `encode_document` 调用，原样放到 6.3.0 里跑一遍。再按新签名给 `truncate_dim` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-11/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "sentence_transformers-6.3.0-py3-none-any.whl" "sente
 
 ## 思考
 
-两个问题命中同一份材料时，哪一项结果仍可能不同？
+用 6.3.0 调用 `encode_document` 时，省略 `truncate_dim` 会取什么值？你准备拿哪一项结果和 6.2.0 对照？

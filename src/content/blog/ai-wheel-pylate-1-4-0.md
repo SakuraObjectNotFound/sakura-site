@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 pylate 的 1.3.4 和 1.4.0 两份 Python 发行文件，ColBERT.tokenize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.3.4 with 1.4.0
 
-The definition of `pylate.models.colbert.ColBERT.tokenize` shows the following differences.
+Compare the signature of `pylate.models.colbert.ColBERT.tokenize` in 1.3.4 and 1.4.0. Start with the arguments your application passes by name.
 
 - New named parameters · `task`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pylate-1.3.4-py3-none-any.whl` and `pylate-1.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pylate-1.4.0-py3-none-any.whl" "pylate.models.colber
 
 [PyPI · 1.3.4 · 2025-10-16](https://pypi.org/project/pylate/1.3.4/#files) · [PyPI · 1.4.0 · 2026-02-25](https://pypi.org/project/pylate/1.4.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+Take a working 1.3.4 call to `tokenize` and repeat it on 1.4.0 with the same arguments. Then pass `task` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.4.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `task` explicitly. The source signatu
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+What value does `tokenize` use when you omit `task` in 1.4.0? Which observable result would you compare with 1.3.4?

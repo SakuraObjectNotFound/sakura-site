@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 unstructured-client 0.46.4 与 0.47.0 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.46.4 with 0.47.0
+
+Find `certifi` in the lockfile for your deployed application. Compare the pinned version with the declarations for 0.46.4 and 0.47.0. A dependency can also arrive through another package.
 
 | Release | Declaration for certifi |
 |---|---|
 | 0.46.4 | not listed directly |
 | 0.47.0 | `>=2026.10.19` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `unstructured_client-0.46.4-py3-none-any.whl` and `unstructured_client-0.47.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for certifi beside these declarations. A ma
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to certifi before release?
+Which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?

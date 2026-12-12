@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-06-13", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.14.2 到 1.14.3 的变化
 
-在 `faiss.swigfaiss.VisitedTable.reserve` 的定义位置，可以看到这些差异。
+从 1.14.2 升到 1.14.3 时，先看 `faiss.swigfaiss.VisitedTable.reserve` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `arg2`
 - 旧版单有的形参 · `n`
 - 新增无默认值项 · `arg2`
 - 旧版单有的无默认值项 · `n`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `faiss_cpu-1.14.2-cp310-abi3-macosx_14_0_arm64.whl` 与 `faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -39,4 +40,4 @@ python inspect_ai_wheel.py "faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## 思考
 
-要把 VisitedTable.reserve 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `arg2`？如果拿不到这个值，调用 `reserve` 的流程应该在哪一步停下来？

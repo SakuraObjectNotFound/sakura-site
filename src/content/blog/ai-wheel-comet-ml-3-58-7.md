@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 comet-ml 3.58.6 与 3.58.7 的 Python 源文件，本次记录定位到 BaseApiClient.update_api_key。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.58.6 with 3.58.7
 
 The inspected source contains a definition for `comet_ml.connection.connection_api.BaseApiClient.update_api_key` in 3.58.7. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `api_key`
 
 Parameters with no declared default include `api_key`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.58.6-py3-none-any.whl` and `comet_ml-3.58.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.7-py3-none-any.whl" "comet_ml.connecti
 
 [PyPI · 3.58.6 · 2026-08-27](https://pypi.org/project/comet-ml/3.58.6/#files) · [PyPI · 3.58.7 · 2026-09-24](https://pypi.org/project/comet-ml/3.58.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+In two separate environments, follow the import path your application uses to reach `update_api_key`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ I would look up references to `update_api_key` and trace the import used by the 
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+If a project supports both 3.58.6 and 3.58.7, where should it check whether `update_api_key` is available?

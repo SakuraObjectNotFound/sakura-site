@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.25.9 到 1.25.10 的变化
 
 在扫描到的源码中，`dashscope.common.session_manager.SessionManager.reset` 的定义出现于 1.25.10，另一份 wheel 中同一路径没有对应定义。
 
 该定义没有声明除实例或类以外的具名参数。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `dashscope-1.25.9-py3-none-any.whl` 与 `dashscope-1.25.10-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "dashscope-1.25.10-py3-none-any.whl" "dashscope.commo
 
 [PyPI · 1.25.9 · 2026-01-21](https://pypi.org/project/dashscope/1.25.9/#files) · [PyPI · 1.25.10 · 2026-01-29](https://pypi.org/project/dashscope/1.25.10/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `reset`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "dashscope-1.25.10-py3-none-any.whl" "dashscope.commo
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+假如项目要同时支持 1.25.9 和 1.25.10，你会在哪一步检查 `reset` 是否可用？

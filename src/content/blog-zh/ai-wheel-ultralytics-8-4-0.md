@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 8.3.253 到 8.4.0 的变化
 
-在 `ultralytics.utils.loss.BboxLoss.forward` 的定义位置，可以看到这些差异。
+从 8.3.253 升到 8.4.0 时，先看 `ultralytics.utils.loss.BboxLoss.forward` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `imgsz`, `stride`
 - 新增无默认值项 · `imgsz`, `stride`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `ultralytics-8.3.253-py3-none-any.whl` 与 `ultralytics-8.4.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "ultralytics-8.4.0-py3-none-any.whl" "ultralytics.uti
 
 [PyPI · 8.3.253 · 2026-01-13](https://pypi.org/project/ultralytics/8.3.253/#files) · [PyPI · 8.4.0 · 2026-01-14](https://pypi.org/project/ultralytics/8.4.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两张尺寸不同、各有一个带颜色标记的图做对照，把尺寸、顺序与返回坐标连在同一条记录里。
+从测试里找一条在 8.3.253 上跑通过的 `forward` 调用。把原参数按 8.4.0 的签名绑定一次，查清 `imgsz` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "ultralytics-8.4.0-py3-none-any.whl" "ultralytics.uti
 
 ## 思考
 
-若结果的行列顺序发生变化，哪个标记能最快暴露它？
+你的调用方从哪里取得 `imgsz`？如果拿不到这个值，调用 `forward` 的流程应该在哪一步停下来？

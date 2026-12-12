@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 txtai 的 9.13.0 和 9.14.0 两份 Python 发行文件，GGMLTensors.loadtensors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 9.13.0 with 9.14.0
 
-The definition of `txtai.ann.dense.ggml.GGMLTensors.loadtensors` shows the following differences.
+Compare the signature of `txtai.ann.dense.ggml.GGMLTensors.loadtensors` in 9.13.0 and 9.14.0. Start with the arguments your application passes by name.
 
 - New named parameters · `gguf`
 - New names without a default · `gguf`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `txtai-9.13.0-py3-none-any.whl` and `txtai-9.14.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "txtai-9.14.0-py3-none-any.whl" "txtai.ann.dense.ggml
 
 [PyPI · 9.13.0 · 2026-08-27](https://pypi.org/project/txtai/9.13.0/#files) · [PyPI · 9.14.0 · 2026-10-06](https://pypi.org/project/txtai/9.14.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `loadtensors` in your tests that worked with 9.13.0. Bind its arguments against the 9.14.0 signature. Record where `gguf` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `gguf` explicitly. The source signatu
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `gguf`? What should happen if it reaches `loadtensors` without that value?

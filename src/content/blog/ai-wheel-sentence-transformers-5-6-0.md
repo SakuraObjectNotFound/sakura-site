@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 sentence-transformers 5.5.1 与 5.6.0 的 Python 源文件，本次记录定位到 environment.is_dist_initialized。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.5.1 with 5.6.0
 
 The inspected source contains a definition for `sentence_transformers.util.environment.is_dist_initialized` in 5.6.0. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sentence_transformers-5.5.1-py3-none-any.whl` and `sentence_transformers-5.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would look up references to `is_dist_initialized` and trace the import used by
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to environment.is_dist_initialized before release?
+If a project supports both 5.5.1 and 5.6.0, where should it check whether `is_dist_initialized` is available?

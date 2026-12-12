@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.0.5 到 4.0.6 的变化
 
-在 `deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts` 的定义位置，可以看到这些差异。
+从 4.0.5 升到 4.0.6 时，先看 `deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `context_chunk_source_files`, `target_files_per_context`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `deepeval-4.0.5-py3-none-any.whl` 与 `deepeval-4.0.6-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "deepeval-4.0.6-py3-none-any.whl" "deepeval.synthesiz
 
 [PyPI · 4.0.5 · 2026-05-28](https://pypi.org/project/deepeval/4.0.5/#files) · [PyPI · 4.0.6 · 2026-06-10](https://pypi.org/project/deepeval/4.0.6/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+保留一条在 4.0.5 下通过的 `generate_goldens_from_contexts` 调用，原样放到 4.0.6 里跑一遍。再按新签名给 `context_chunk_source_files` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "deepeval-4.0.6-py3-none-any.whl" "deepeval.synthesiz
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+用 4.0.6 调用 `generate_goldens_from_contexts` 时，省略 `context_chunk_source_files` 会取什么值？你准备拿哪一项结果和 4.0.5 对照？

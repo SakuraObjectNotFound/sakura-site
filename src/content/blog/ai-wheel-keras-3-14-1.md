@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras 的 3.14.0 和 3.14.1 两份 Python 发行文件，legacy_h5_format.save_optimizer_weights_to_hdf5_group 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.14.0 with 3.14.1
 
-The definition of `keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group` shows the following differences.
+Compare the signature of `keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group` in 3.14.0 and 3.14.1. Start with the arguments your application passes by name.
 
 - New named parameters · `group`
 - Names found only in the earlier definition · `hdf5_group`
 - New names without a default · `group`
 - Names formerly required in the definition · `hdf5_group`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras-3.14.0-py3-none-any.whl` and `keras-3.14.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "keras-3.14.1-py3-none-any.whl" "keras.src.legacy.sav
 
 [PyPI · 3.14.0 · 2026-04-03](https://pypi.org/project/keras/3.14.0/#files) · [PyPI · 3.14.1 · 2026-05-07](https://pypi.org/project/keras/3.14.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Find a call to `save_optimizer_weights_to_hdf5_group` in your tests that worked with 3.14.0. Bind its arguments against the 3.14.1 signature. Record where `group` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `group` explicitly. The source signat
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does your caller get `group`? What should happen if it reaches `save_optimizer_weights_to_hdf5_group` without that value?

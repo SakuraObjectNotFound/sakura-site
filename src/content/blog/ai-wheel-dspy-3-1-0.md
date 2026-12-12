@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 dspy 的 3.0.4 和 3.1.0 两份 Python 发行文件，Cache.load_memory_cache 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.0.4 with 3.1.0
 
-The definition of `dspy.clients.cache.Cache.load_memory_cache` shows the following differences.
+Compare the signature of `dspy.clients.cache.Cache.load_memory_cache` in 3.0.4 and 3.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `allow_pickle`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dspy-3.0.4-py3-none-any.whl` and `dspy-3.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dspy-3.1.0-py3-none-any.whl" "dspy.clients.cache.Cac
 
 [PyPI · 3.0.4 · 2025-11-10](https://pypi.org/project/dspy/3.0.4/#files) · [PyPI · 3.1.0 · 2026-01-06](https://pypi.org/project/dspy/3.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 3.0.4 call to `load_memory_cache` and repeat it on 3.1.0 with the same arguments. Then pass `allow_pickle` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.1.0.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `allow_pickle` explicitly. The source
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `load_memory_cache` use when you omit `allow_pickle` in 3.1.0? Which observable result would you compare with 3.0.4?

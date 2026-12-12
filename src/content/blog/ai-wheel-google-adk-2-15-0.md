@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 2.14.1 和 2.15.0 两份 Python 发行文件，interactions_utils.generate_content_via_interactions 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.14.1 with 2.15.0
 
-The definition of `google.adk.models.interactions_utils.generate_content_via_interactions` shows the following differences.
+Compare the signature of `google.adk.models.interactions_utils.generate_content_via_interactions` in 2.14.1 and 2.15.0. Start with the arguments your application passes by name.
 
 - New named parameters · `exclude_runtime_tag`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-2.14.1-py3-none-any.whl` and `google_adk-2.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "google_adk-2.15.0-py3-none-any.whl" "google.adk.mode
 
 [PyPI · 2.14.1 · 2026-11-12](https://pypi.org/project/google-adk/2.14.1/#files) · [PyPI · 2.15.0 · 2026-11-20](https://pypi.org/project/google-adk/2.15.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.14.1 call to `generate_content_via_interactions` and repeat it on 2.15.0 with the same arguments. Then pass `exclude_runtime_tag` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.15.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `exclude_runtime_tag` explicitly. The
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate_content_via_interactions` use when you omit `exclude_runtime_tag` in 2.15.0? Which observable result would you compare with 2.14.1?

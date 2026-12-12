@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "逐项比对 keras 3.13.1 与 3.13.2 的 Python 源文件，本次记录定位到 TFSMLayer.from_config。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.13.1 with 3.13.2
 
 The inspected source contains a definition for `keras.src.export.tfsm_layer.TFSMLayer.from_config` in 3.13.2. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `config`, `custom_objects`, `safe_mode`
 
 Parameters with no declared default include `config`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras-3.13.1-py3-none-any.whl` and `keras-3.13.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "keras-3.13.2-py3-none-any.whl" "keras.src.export.tfs
 
 [PyPI · 3.13.1 · 2026-01-14](https://pypi.org/project/keras/3.13.1/#files) · [PyPI · 3.13.2 · 2026-01-30](https://pypi.org/project/keras/3.13.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+In two separate environments, follow the import path your application uses to reach `from_config`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -43,4 +44,4 @@ I would look up references to `from_config` and trace the import used by the app
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+If a project supports both 3.13.1 and 3.13.2, where should it check whether `from_config` is available?

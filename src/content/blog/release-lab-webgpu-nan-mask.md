@@ -10,8 +10,6 @@ draft: false
 summaryZh: "ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两者都返回布尔值，但正无穷和 NaN 应落在不同的位置。"
 ---
 
-Archive date 2026-11-17. First published here on 2026-12-12.
-
 Version 0.6.0 of ONNX Runtime’s WebGPU plugin added kernels including IsNaN and IsInf. Both return booleans. Positive infinity and NaN should light up different positions. [microsoft/onnxruntime plugin-ep-webgpu/v0.6.0 · 2026-11-16](https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu/v0.6.0)
 
 ## Try it in your project

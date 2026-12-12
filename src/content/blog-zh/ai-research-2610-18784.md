@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-13", "source": "https://arxiv.org/abs/2610.18784v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 在交接之后改一行数据
 
-CarryOn 研究把长流程的延续信息组织成可重用的任务对象。交给下一轮的材料可以包含已经核对的产物、尚欠的工作及需要重新读取的上下文。
+假设一份月报已完成清洗和汇总，图还没画。交接时留下输入版本、汇总表位置、核对过的总数以及待画的图。
+
+接手前先改一行原始数据。下一轮应当能找出受影响的汇总，重算后再画图。记录它重复做了哪些步骤，又跳过了哪些依赖已变化的步骤。
+
+### 论文原文
 
 [Pack Light, CarryOn: Building Object-Oriented Context for Long-Horizon Agents · arXiv v1 · 2026-10-13](https://arxiv.org/abs/2610.18784v1)
 

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 cohere 的 5.21.1 和 6.0.0 两份 Python 发行文件，FinetuningClient.update_finetuned_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.21.1 with 6.0.0
 
-The definition of `cohere.finetuning.client.FinetuningClient.update_finetuned_model` shows the following differences.
+Compare the signature of `cohere.finetuning.client.FinetuningClient.update_finetuned_model` in 5.21.1 and 6.0.0. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `status`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `cohere-5.21.1-py3-none-any.whl` and `cohere-6.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "cohere-6.0.0-py3-none-any.whl" "cohere.finetuning.cl
 
 [PyPI · 5.21.1 · 2026-03-26](https://pypi.org/project/cohere/5.21.1/#files) · [PyPI · 6.0.0 · 2026-04-08](https://pypi.org/project/cohere/6.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `status`. Trace one value through the wrapper down to `update_finetuned_model`. Test the call with the same input on 5.21.1 and 6.0.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `status` explicitly. The source signa
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `status` go when you replay a call to `update_finetuned_model` against 6.0.0? Check the wrapper as well as the function signature.

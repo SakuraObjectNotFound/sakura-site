@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.1.1 和 2.1.2 两份 Python 发行文件，TasksClient.create_event 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.1 with 2.1.2
 
-The definition of `label_studio_sdk.tasks.client.TasksClient.create_event` shows the following differences.
+Compare the signature of `label_studio_sdk.tasks.client.TasksClient.create_event` in 2.1.1 and 2.1.2. Start with the arguments your application passes by name.
 
 - New named parameters · `annotation_draft`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.1.1-py3-none-any.whl` and `label_studio_sdk-2.1.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.1.2-py3-none-any.whl" "label_stud
 
 [PyPI · 2.1.1 · 2026-08-10](https://pypi.org/project/label-studio-sdk/2.1.1/#files) · [PyPI · 2.1.2 · 2026-09-25](https://pypi.org/project/label-studio-sdk/2.1.2/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.1.1 call to `create_event` and repeat it on 2.1.2 with the same arguments. Then pass `annotation_draft` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.2.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `annotation_draft` explicitly. The so
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `create_event` use when you omit `annotation_draft` in 2.1.2? Which observable result would you compare with 2.1.1?

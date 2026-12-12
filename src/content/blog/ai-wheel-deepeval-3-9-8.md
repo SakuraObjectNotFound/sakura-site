@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 3.9.7 和 3.9.8 两份 Python 发行文件，utils.validate_evaluate_inputs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.7 with 3.9.8
 
-The definition of `deepeval.evaluate.utils.validate_evaluate_inputs` shows the following differences.
+Compare the signature of `deepeval.evaluate.utils.validate_evaluate_inputs` in 3.9.7 and 3.9.8. Start with the arguments your application passes by name.
 
 - Names found only in the earlier definition · `goldens`, `observed_callback`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-3.9.7-py3-none-any.whl` and `deepeval-3.9.8-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "deepeval-3.9.8-py3-none-any.whl" "deepeval.evaluate.
 
 [PyPI · 3.9.7 · 2026-04-14](https://pypi.org/project/deepeval/3.9.7/#files) · [PyPI · 3.9.8 · 2026-04-26](https://pypi.org/project/deepeval/3.9.8/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Search your call sites for `goldens`. Trace one value through the wrapper down to `validate_evaluate_inputs`. Test the call with the same input on 3.9.7 and 3.9.8, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `goldens` explicitly. The source sign
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+Where does `goldens` go when you replay a call to `validate_evaluate_inputs` against 3.9.8? Check the wrapper as well as the function signature.

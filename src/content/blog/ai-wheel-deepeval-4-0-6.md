@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 4.0.5 和 4.0.6 两份 Python 发行文件，Synthesizer.generate_goldens_from_contexts 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.0.5 with 4.0.6
 
-The definition of `deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts` shows the following differences.
+Compare the signature of `deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts` in 4.0.5 and 4.0.6. Start with the arguments your application passes by name.
 
 - New named parameters · `context_chunk_source_files`, `target_files_per_context`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.0.5-py3-none-any.whl` and `deepeval-4.0.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "deepeval-4.0.6-py3-none-any.whl" "deepeval.synthesiz
 
 [PyPI · 4.0.5 · 2026-05-28](https://pypi.org/project/deepeval/4.0.5/#files) · [PyPI · 4.0.6 · 2026-06-10](https://pypi.org/project/deepeval/4.0.6/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 4.0.5 call to `generate_goldens_from_contexts` and repeat it on 4.0.6 with the same arguments. Then pass `context_chunk_source_files` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.0.6.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `context_chunk_source_files` explicit
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate_goldens_from_contexts` use when you omit `context_chunk_source_files` in 4.0.6? Which observable result would you compare with 4.0.5?

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.16.0 到 0.16.1 的变化
 
-在 `kernels.utils.get_kernel` 的定义位置，可以看到这些差异。
+从 0.16.0 升到 0.16.1 时，先看 `kernels.utils.get_kernel` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `check_arch`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `kernels-0.16.0-py3-none-any.whl` 与 `kernels-0.16.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "kernels-0.16.1-py3-none-any.whl" "kernels.utils.get_
 
 ## 思考
 
-要把 utils.get_kernel 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+用 0.16.1 调用 `get_kernel` 时，省略 `check_arch` 会取什么值？你准备拿哪一项结果和 0.16.0 对照？

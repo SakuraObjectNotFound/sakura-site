@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openai 的 2.43.0 和 2.44.0 两份 Python 发行文件，BedrockOpenAI.copy 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.43.0 with 2.44.0
 
-The definition of `openai.lib.bedrock.BedrockOpenAI.copy` shows the following differences.
+Compare the signature of `openai.lib.bedrock.BedrockOpenAI.copy` in 2.43.0 and 2.44.0. Start with the arguments your application passes by name.
 
 - New named parameters · `provider`, `aws_profile`, `aws_access_key_id`, `aws_secret_access_key`, `aws_session_token`, `aws_credentials_provider`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai-2.43.0-py3-none-any.whl` and `openai-2.44.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `provider` explicitly. The source sig
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to BedrockOpenAI.copy before release?
+What value does `copy` use when you omit `provider` in 2.44.0? Which observable result would you compare with 2.43.0?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 comet-ml 的 3.58.0 和 3.58.1 两份 Python 发行文件，console.get_std_logger 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.58.0 with 3.58.1
 
-The definition of `comet_ml.console.get_std_logger` shows the following differences.
+Compare the signature of `comet_ml.console.get_std_logger` in 3.58.0 and 3.58.1. Start with the arguments your application passes by name.
 
 - New named parameters · `strip_inplace_updates`, `inplace_update_min_interval`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.58.0-py3-none-any.whl` and `comet_ml-3.58.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.1-py3-none-any.whl" "comet_ml.console.
 
 [PyPI · 3.58.0 · 2026-05-22](https://pypi.org/project/comet-ml/3.58.0/#files) · [PyPI · 3.58.1 · 2026-06-08](https://pypi.org/project/comet-ml/3.58.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 3.58.0 call to `get_std_logger` and repeat it on 3.58.1 with the same arguments. Then pass `strip_inplace_updates` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.58.1.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `strip_inplace_updates` explicitly. T
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `get_std_logger` use when you omit `strip_inplace_updates` in 3.58.1? Which observable result would you compare with 3.58.0?

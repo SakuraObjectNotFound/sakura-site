@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 fireworks-ai 1.2.28 与 1.2.29 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.28 with 1.2.29
+
+Find `certifi` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.2.28 and 1.2.29. A dependency can also arrive through another package.
 
 | Release | Declaration for certifi |
 |---|---|
 | 1.2.28 | not listed directly |
 | 1.2.29 | `>=2026.10.19` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `fireworks_ai-1.2.28-py3-none-any.whl` and `fireworks_ai-1.2.29-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for certifi beside these declarations. A ma
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to certifi before release?
+Which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?

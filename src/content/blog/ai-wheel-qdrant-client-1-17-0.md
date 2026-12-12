@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 qdrant-client 的 1.16.2 和 1.17.0 两份 Python 发行文件，rest_uploader.upload_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.16.2 with 1.17.0
 
-The definition of `qdrant_client.uploader.rest_uploader.upload_batch` shows the following differences.
+Compare the signature of `qdrant_client.uploader.rest_uploader.upload_batch` in 1.16.2 and 1.17.0. Start with the arguments your application passes by name.
 
 - New named parameters · `update_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `qdrant_client-1.16.2-py3-none-any.whl` and `qdrant_client-1.17.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "qdrant_client-1.17.0-py3-none-any.whl" "qdrant_clien
 
 [PyPI · 1.16.2 · 2025-12-12](https://pypi.org/project/qdrant-client/1.16.2/#files) · [PyPI · 1.17.0 · 2026-02-19](https://pypi.org/project/qdrant-client/1.17.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Take a working 1.16.2 call to `upload_batch` and repeat it on 1.17.0 with the same arguments. Then pass `update_mode` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.17.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `update_mode` explicitly. The source 
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+What value does `upload_batch` use when you omit `update_mode` in 1.17.0? Which observable result would you compare with 1.16.2?

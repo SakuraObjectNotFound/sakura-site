@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 dspy 的 3.3.0 和 3.3.1 两份 Python 发行文件，mcp.convert_mcp_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.3.0 with 3.3.1
 
-The definition of `dspy.utils.mcp.convert_mcp_tool` shows the following differences.
+Compare the signature of `dspy.utils.mcp.convert_mcp_tool` in 3.3.0 and 3.3.1. Start with the arguments your application passes by name.
 
 - New named parameters · `result_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dspy-3.3.0-py3-none-any.whl` and `dspy-3.3.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dspy-3.3.1-py3-none-any.whl" "dspy.utils.mcp.convert
 
 [PyPI · 3.3.0 · 2026-08-03](https://pypi.org/project/dspy/3.3.0/#files) · [PyPI · 3.3.1 · 2026-08-21](https://pypi.org/project/dspy/3.3.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 3.3.0 call to `convert_mcp_tool` and repeat it on 3.3.1 with the same arguments. Then pass `result_mode` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.3.1.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `result_mode` explicitly. The source 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `convert_mcp_tool` use when you omit `result_mode` in 3.3.1? Which observable result would you compare with 3.3.0?

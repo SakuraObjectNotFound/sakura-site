@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 cohere 的 7.2.0 和 7.3.0 两份 Python 发行文件，V2Client.rerank 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 7.2.0 with 7.3.0
 
-The definition of `cohere.v2.client.V2Client.rerank` shows the following differences.
+Compare the signature of `cohere.v2.client.V2Client.rerank` in 7.2.0 and 7.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `relevant_spans`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `cohere-7.2.0-py3-none-any.whl` and `cohere-7.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "cohere-7.3.0-py3-none-any.whl" "cohere.v2.client.V2C
 
 [PyPI · 7.2.0 · 2026-09-28](https://pypi.org/project/cohere/7.2.0/#files) · [PyPI · 7.3.0 · 2026-10-21](https://pypi.org/project/cohere/7.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 7.2.0 call to `rerank` and repeat it on 7.3.0 with the same arguments. Then pass `relevant_spans` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 7.3.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `relevant_spans` explicitly. The sour
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `rerank` use when you omit `relevant_spans` in 7.3.0? Which observable result would you compare with 7.2.0?

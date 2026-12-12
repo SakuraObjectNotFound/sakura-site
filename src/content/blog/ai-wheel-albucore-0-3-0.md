@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 albucore 的 0.2.21 和 0.3.0 两份 Python 发行文件，geometric.remap 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.21 with 0.3.0
 
-The definition of `albucore.geometric.remap` shows the following differences.
+Compare the signature of `albucore.geometric.remap` in 0.2.21 and 0.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `layout`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.2.21-py3-none-any.whl` and `albucore-0.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "albucore-0.3.0-py3-none-any.whl" "albucore.geometric
 
 [PyPI · 0.2.21 · 2026-10-05](https://pypi.org/project/albucore/0.2.21/#files) · [PyPI · 0.3.0 · 2026-10-12](https://pypi.org/project/albucore/0.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 0.2.21 call to `remap` and repeat it on 0.3.0 with the same arguments. Then pass `layout` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.3.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `layout` explicitly. The source signa
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `remap` use when you omit `layout` in 0.3.0? Which observable result would you compare with 0.2.21?

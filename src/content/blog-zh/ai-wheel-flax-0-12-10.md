@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.12.9 到 0.12.10 的变化
 
-在 `flax.nnx.variablelib.GetVariable.transpose` 的定义位置，可以看到这些差异。
+从 0.12.9 升到 0.12.10 时，先看 `flax.nnx.variablelib.GetVariable.transpose` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `accum`
 - 旧版单有的形参 · `_`, `hijax_var`, `treedef`, `avals`, `var_type`
 - 新增无默认值项 · `accum`
 - 旧版单有的无默认值项 · `_`, `hijax_var`, `treedef`, `avals`, `var_type`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `flax-0.12.9-py3-none-any.whl` 与 `flax-0.12.10-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -39,4 +40,4 @@ python inspect_ai_wheel.py "flax-0.12.10-py3-none-any.whl" "flax.nnx.variablelib
 
 ## 思考
 
-要把 GetVariable.transpose 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `accum`？如果拿不到这个值，调用 `transpose` 的流程应该在哪一步停下来？

@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 3.9.4 和 3.9.5 两份 Python 发行文件，Prompt.create_polling_task 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.4 with 3.9.5
 
-The definition of `deepeval.prompt.prompt.Prompt.create_polling_task` shows the following differences.
+Compare the signature of `deepeval.prompt.prompt.Prompt.create_polling_task` in 3.9.4 and 3.9.5. Start with the arguments your application passes by name.
 
 - New named parameters · `branch`
 - New names without a default · `branch`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-3.9.4-py3-none-any.whl` and `deepeval-3.9.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "deepeval-3.9.5-py3-none-any.whl" "deepeval.prompt.pr
 
 [PyPI · 3.9.4 · 2026-03-30](https://pypi.org/project/deepeval/3.9.4/#files) · [PyPI · 3.9.5 · 2026-03-31](https://pypi.org/project/deepeval/3.9.5/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `create_polling_task` in your tests that worked with 3.9.4. Bind its arguments against the 3.9.5 signature. Record where `branch` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `branch` explicitly. The source signa
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `branch`? What should happen if it reaches `create_polling_task` without that value?

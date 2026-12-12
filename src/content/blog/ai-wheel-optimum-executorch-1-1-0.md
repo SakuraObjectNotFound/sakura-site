@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 optimum-executorch 的 0.1.0 和 1.1.0 两份 Python 发行文件，quantization.quantize_model_ 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.0 with 1.1.0
 
-The definition of `optimum.exporters.executorch.quantization.quantize_model_` shows the following differences.
+Compare the signature of `optimum.exporters.executorch.quantization.quantize_model_` in 0.1.0 and 1.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `qparams_algorithm`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `optimum_executorch-0.1.0-py3-none-any.whl` and `optimum_executorch-1.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "optimum_executorch-1.1.0-py3-none-any.whl" "optimum.
 
 [PyPI · 0.1.0 · 2025-11-05](https://pypi.org/project/optimum-executorch/0.1.0/#files) · [PyPI · 1.1.0 · 2026-02-10](https://pypi.org/project/optimum-executorch/1.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.1.0 call to `quantize_model_` and repeat it on 1.1.0 with the same arguments. Then pass `qparams_algorithm` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.1.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `qparams_algorithm` explicitly. The s
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `quantize_model_` use when you omit `qparams_algorithm` in 1.1.0? Which observable result would you compare with 0.1.0?

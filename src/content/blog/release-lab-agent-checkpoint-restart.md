@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.13.0 增加了持久化与恢复智能体执行状态的能力。恢复测试需要看得见的副作用，否则整段重跑也可能得到同一段回答。"
 ---
 
-Archive date 2026-04-10. First published here on 2026-12-12.
-
 LangChain4j 1.13.0 made agent execution state persistable and recoverable. A restart test needs an observable side effect. Otherwise a complete rerun can look exactly like a successful resume. [langchain4j/langchain4j 1.13.0 · 2026-04-09](https://github.com/langchain4j/langchain4j/releases/tag/1.13.0)
 
 ## Try it in your project

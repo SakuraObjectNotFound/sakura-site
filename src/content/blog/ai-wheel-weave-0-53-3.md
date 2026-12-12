@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 weave 的 0.53.2 和 0.53.3 两份 Python 发行文件，WeaveClient.add_cost 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.53.2 with 0.53.3
 
-The definition of `weave.trace.weave_client.WeaveClient.add_cost` shows the following differences.
+Compare the signature of `weave.trace.weave_client.WeaveClient.add_cost` in 0.53.2 and 0.53.3. Start with the arguments your application passes by name.
 
 - New named parameters · `cache_read_input_token_cost`, `cache_creation_input_token_cost`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weave-0.53.2-py3-none-any.whl` and `weave-0.53.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "weave-0.53.3-py3-none-any.whl" "weave.trace.weave_cl
 
 [PyPI · 0.53.2 · 2026-07-16](https://pypi.org/project/weave/0.53.2/#files) · [PyPI · 0.53.3 · 2026-07-27](https://pypi.org/project/weave/0.53.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 0.53.2 call to `add_cost` and repeat it on 0.53.3 with the same arguments. Then pass `cache_read_input_token_cost` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.53.3.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `cache_read_input_token_cost` explici
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `add_cost` use when you omit `cache_read_input_token_cost` in 0.53.3? Which observable result would you compare with 0.53.2?

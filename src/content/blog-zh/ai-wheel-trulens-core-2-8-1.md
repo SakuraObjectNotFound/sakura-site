@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.8.0 到 2.8.1 的变化
 
 在扫描到的源码中，`trulens.core.utils.evaluator.Evaluator.get_last_error` 的定义出现于 2.8.1，另一份 wheel 中同一路径没有对应定义。
 
 该定义没有声明除实例或类以外的具名参数。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `trulens_core-2.8.0-py3-none-any.whl` 与 `trulens_core-2.8.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "trulens_core-2.8.1-py3-none-any.whl" "trulens.core.u
 
 [PyPI · 2.8.0 · 2026-04-30](https://pypi.org/project/trulens-core/2.8.0/#files) · [PyPI · 2.8.1 · 2026-05-14](https://pypi.org/project/trulens-core/2.8.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `get_last_error`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "trulens_core-2.8.1-py3-none-any.whl" "trulens.core.u
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+假如项目要同时支持 2.8.0 和 2.8.1，你会在哪一步检查 `get_last_error` 是否可用？

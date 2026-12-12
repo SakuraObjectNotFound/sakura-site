@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "逐项比对 docling-core 2.76.0 与 2.77.0 的 Python 源文件，本次记录定位到 BaseMeta.has_content。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.76.0 with 2.77.0
 
 The inspected source contains a definition for `docling_core.types.doc.document.BaseMeta.has_content` in 2.77.0. The corresponding path in the other wheel has no matching definition.
 
 The definition declares no named argument beyond the instance or class.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling_core-2.76.0-py3-none-any.whl` and `docling_core-2.77.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "docling_core-2.77.0-py3-none-any.whl" "docling_core.
 
 [PyPI · 2.76.0 · 2026-05-18](https://pypi.org/project/docling-core/2.76.0/#files) · [PyPI · 2.77.0 · 2026-05-19](https://pypi.org/project/docling-core/2.77.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+In two separate environments, follow the import path your application uses to reach `has_content`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would look up references to `has_content` and trace the import used by the app
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+If a project supports both 2.76.0 and 2.77.0, where should it check whether `has_content` is available?

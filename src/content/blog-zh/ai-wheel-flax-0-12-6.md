@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.12.5 到 0.12.6 的变化
 
-在 `flax.core.spmd.shard_value` 的定义位置，可以看到这些差异。
+从 0.12.5 升到 0.12.6 时，先看 `flax.core.spmd.shard_value` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `out_sharding`
 - 旧版单有的形参 · `sharding`
 - 新增无默认值项 · `out_sharding`
 - 旧版单有的无默认值项 · `sharding`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `flax-0.12.5-py3-none-any.whl` 与 `flax-0.12.6-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -39,4 +40,4 @@ python inspect_ai_wheel.py "flax-0.12.6-py3-none-any.whl" "flax.core.spmd.shard_
 
 ## 思考
 
-要把 spmd.shard_value 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+你的调用方从哪里取得 `out_sharding`？如果拿不到这个值，调用 `shard_value` 的流程应该在哪一步停下来？

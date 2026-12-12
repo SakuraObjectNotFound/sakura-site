@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-11-19，本站首次发布于 2026-12-12。
-
 LangChain4j 1.24.0 的 AgentMonitor 增加了对暂停状态的支持。同样是几十秒没有新输出，可能是模型还在生成，也可能是流程正等人签字。 [langchain4j/langchain4j 1.24.0 · 2026-11-18](https://github.com/langchain4j/langchain4j/releases/tag/1.24.0)
 
 ## 在项目里验证

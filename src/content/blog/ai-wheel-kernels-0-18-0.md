@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.17.2 和 0.18.0 两份 Python 发行文件，load.get_kernel_with_resolver 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.17.2 with 0.18.0
 
-The definition of `kernels.load.get_kernel_with_resolver` shows the following differences.
+Compare the signature of `kernels.load.get_kernel_with_resolver` in 0.17.2 and 0.18.0. Start with the arguments your application passes by name.
 
 - New named parameters · `kernel_validator`
 - New names without a default · `kernel_validator`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.17.2-cp314-cp314t-win32.whl` and `kernels-0.18.0-cp314-cp314t-win32.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "kernels-0.18.0-cp314-cp314t-win32.whl" "kernels.load
 
 [PyPI · 0.17.2 · 2026-10-02](https://pypi.org/project/kernels/0.17.2/#files) · [PyPI · 0.18.0 · 2026-10-28](https://pypi.org/project/kernels/0.18.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `get_kernel_with_resolver` in your tests that worked with 0.17.2. Bind its arguments against the 0.18.0 signature. Record where `kernel_validator` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `kernel_validator` explicitly. The so
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `kernel_validator`? What should happen if it reaches `get_kernel_with_resolver` without that value?

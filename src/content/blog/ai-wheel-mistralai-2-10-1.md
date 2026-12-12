@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 2.10.0 和 2.10.1 两份 Python 发行文件，Evaluations.create_pipeline_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.10.0 with 2.10.1
 
-The definition of `mistralai.client.evaluations.Evaluations.create_pipeline_config` shows the following differences.
+Compare the signature of `mistralai.client.evaluations.Evaluations.create_pipeline_config` in 2.10.0 and 2.10.1. Start with the arguments your application passes by name.
 
 - New named parameters · `definitions`
 - Names found only in the earlier definition · `definition`, `slug`, `group`
 - New names without a default · `definitions`
 - Names formerly required in the definition · `definition`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-2.10.0-py3-none-any.whl` and `mistralai-2.10.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "mistralai-2.10.1-py3-none-any.whl" "mistralai.client
 
 [PyPI · 2.10.0 · 2026-09-09](https://pypi.org/project/mistralai/2.10.0/#files) · [PyPI · 2.10.1 · 2026-09-15](https://pypi.org/project/mistralai/2.10.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Find a call to `create_pipeline_config` in your tests that worked with 2.10.0. Bind its arguments against the 2.10.1 signature. Record where `definitions` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `definitions` explicitly. The source 
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+Where does your caller get `definitions`? What should happen if it reaches `create_pipeline_config` without that value?

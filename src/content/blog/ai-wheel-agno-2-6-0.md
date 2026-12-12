@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 agno 的 2.5.17 和 2.6.0 两份 Python 发行文件，ScrapeGraphTools.searchscraper 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.17 with 2.6.0
 
-The definition of `agno.tools.scrapegraph.ScrapeGraphTools.searchscraper` shows the following differences.
+Compare the signature of `agno.tools.scrapegraph.ScrapeGraphTools.searchscraper` in 2.5.17 and 2.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `query`
 - Names found only in the earlier definition · `user_prompt`
 - New names without a default · `query`
 - Names formerly required in the definition · `user_prompt`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `agno-2.5.17-py3-none-any.whl` and `agno-2.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "agno-2.6.0-py3-none-any.whl" "agno.tools.scrapegraph
 
 [PyPI · 2.5.17 · 2026-04-15](https://pypi.org/project/agno/2.5.17/#files) · [PyPI · 2.6.0 · 2026-04-23](https://pypi.org/project/agno/2.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `searchscraper` in your tests that worked with 2.5.17. Bind its arguments against the 2.6.0 signature. Record where `query` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `query` explicitly. The source signat
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `query`? What should happen if it reaches `searchscraper` without that value?

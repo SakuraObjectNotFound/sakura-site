@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.0.1 到 3.0.2 的变化
+
+先在部署用的锁文件里找到 `langgraph-checkpoint`，记下实际锁定的版本，再对照 3.0.1 和 3.0.2 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | langgraph-checkpoint 的声明 |
 |---|---|
 | 3.0.1 | `<4.0.0,>=3` |
 | 3.0.2 | `<5.0.0,>=3` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langgraph_checkpoint_sqlite-3.0.1-py3-none-any.whl` 与 `langgraph_checkpoint_sqlite-3.0.2-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "langgraph_checkpoint_sqlite-3.0.2-py3-none-any.whl"
 
 ## 思考
 
-要把 langgraph-checkpoint 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `langgraph-checkpoint` 的版本限制最严？升级后，解析器会选中哪个版本？

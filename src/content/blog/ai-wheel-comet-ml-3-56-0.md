@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 comet-ml 3.55.0 与 3.56.0 的 Python 源文件，本次记录定位到 API.set_project_owner。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.55.0 with 3.56.0
 
 The inspected source contains a definition for `comet_ml.api.API.set_project_owner` in 3.56.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `project_id`, `user_name`
 
 Parameters with no declared default include `project_id`, `user_name`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `comet_ml-3.55.0-py3-none-any.whl` and `comet_ml-3.56.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "comet_ml-3.56.0-py3-none-any.whl" "comet_ml.api.API.
 
 [PyPI · 3.55.0 · 2025-12-09](https://pypi.org/project/comet-ml/3.55.0/#files) · [PyPI · 3.56.0 · 2026-02-11](https://pypi.org/project/comet-ml/3.56.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+In two separate environments, follow the import path your application uses to reach `set_project_owner`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -43,4 +44,4 @@ I would look up references to `set_project_owner` and trace the import used by t
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+If a project supports both 3.55.0 and 3.56.0, where should it check whether `set_project_owner` is available?

@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 sglang 的 0.5.8 和 0.5.9 两份 Python 发行文件，Gemma3ForConditionalGeneration.prepare_attn_masks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.5.8 with 0.5.9
 
-The definition of `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` shows the following differences.
+Compare the signature of `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` in 0.5.8 and 0.5.9. Start with the arguments your application passes by name.
 
 - New named parameters · `forward_batch`
 - Names found only in the earlier definition · `positions`
 - New names without a default · `forward_batch`
 - Names formerly required in the definition · `positions`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sglang-0.5.8-py3-none-any.whl` and `sglang-0.5.9-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "sglang-0.5.9-py3-none-any.whl" "sglang.srt.models.ge
 
 [PyPI · 0.5.8 · 2026-01-23](https://pypi.org/project/sglang/0.5.8/#files) · [PyPI · 0.5.9 · 2026-02-23](https://pypi.org/project/sglang/0.5.9/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `prepare_attn_masks` in your tests that worked with 0.5.8. Bind its arguments against the 0.5.9 signature. Record where `forward_batch` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `forward_batch` explicitly. The sourc
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `forward_batch`? What should happen if it reaches `prepare_attn_masks` without that value?

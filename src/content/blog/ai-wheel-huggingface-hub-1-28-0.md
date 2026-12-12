@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 1.27.0 和 1.28.0 两份 Python 发行文件，HfApi.update_inference_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.27.0 with 1.28.0
 
-The definition of `huggingface_hub.hf_api.HfApi.update_inference_endpoint` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.update_inference_endpoint` in 1.27.0 and 1.28.0. Start with the arguments your application passes by name.
 
 - New named parameters · `tensor_parallel_size`, `data_parallel_size`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-1.27.0-py3-none-any.whl` and `huggingface_hub-1.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-1.28.0-py3-none-any.whl" "huggingfac
 
 [PyPI · 1.27.0 · 2026-08-07](https://pypi.org/project/huggingface-hub/1.27.0/#files) · [PyPI · 1.28.0 · 2026-08-18](https://pypi.org/project/huggingface-hub/1.28.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 1.27.0 call to `update_inference_endpoint` and repeat it on 1.28.0 with the same arguments. Then pass `tensor_parallel_size` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.28.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `tensor_parallel_size` explicitly. Th
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `update_inference_endpoint` use when you omit `tensor_parallel_size` in 1.28.0? Which observable result would you compare with 1.27.0?

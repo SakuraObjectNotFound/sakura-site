@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 accelerate 的 1.13.0 和 1.14.0 两份 Python 发行文件，TensorBoardTracker.log_images 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.13.0 with 1.14.0
 
-The definition of `accelerate.tracking.TensorBoardTracker.log_images` shows the following differences.
+Compare the signature of `accelerate.tracking.TensorBoardTracker.log_images` in 1.13.0 and 1.14.0. Start with the arguments your application passes by name.
 
 - Names formerly required in the definition · `step`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `accelerate-1.13.0-py3-none-any.whl` and `accelerate-1.14.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "accelerate-1.14.0-py3-none-any.whl" "accelerate.trac
 
 [PyPI · 1.13.0 · 2026-03-04](https://pypi.org/project/accelerate/1.13.0/#files) · [PyPI · 1.14.0 · 2026-06-11](https://pypi.org/project/accelerate/1.14.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+In two separate environments, follow the import path your application uses to reach `log_images`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `step` explicitly. The source signatu
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `log_images` use when you omit `step` in 1.14.0? Which observable result would you compare with 1.13.0?

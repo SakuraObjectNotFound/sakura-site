@@ -10,8 +10,6 @@ draft: false
 summaryZh: "PEFT 0.18.1 修正了一项回归：此前意外要求 Transformers 至少为 4.52。打算支持旧训练环境时，需要知道依赖求解、导入模块和装载适配器分别能走多远。"
 ---
 
-Archive date 2026-01-10. First published here on 2026-12-12.
-
 PEFT 0.18.1 corrected a regression that inadvertently required Transformers 4.52 or later. Supporting an older training environment entails three different checks: resolving packages, importing them and loading the adapter. [huggingface/peft v0.18.1 · 2026-01-09](https://github.com/huggingface/peft/releases/tag/v0.18.1)
 
 ## Try it in your project

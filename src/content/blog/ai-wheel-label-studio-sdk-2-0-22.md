@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.0.21 和 2.0.22 两份 Python 发行文件，PromptsClient.subset_tasks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.21 with 2.0.22
 
-The definition of `label_studio_sdk.prompts.client.PromptsClient.subset_tasks` shows the following differences.
+Compare the signature of `label_studio_sdk.prompts.client.PromptsClient.subset_tasks` in 2.0.21 and 2.0.22. Start with the arguments your application passes by name.
 
 - New named parameters · `alignment_class`, `alignment_from_name`, `alignment_outcome`, `model_version`, `output_class`, `output_from_name`, `prediction_version_ids`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.0.21-py3-none-any.whl` and `label_studio_sdk-2.0.22-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.0.22-py3-none-any.whl" "label_stu
 
 [PyPI · 2.0.21 · 2026-05-04](https://pypi.org/project/label-studio-sdk/2.0.21/#files) · [PyPI · 2.0.22 · 2026-05-12](https://pypi.org/project/label-studio-sdk/2.0.22/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.0.21 call to `subset_tasks` and repeat it on 2.0.22 with the same arguments. Then pass `alignment_class` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.0.22.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `alignment_class` explicitly. The sou
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `subset_tasks` use when you omit `alignment_class` in 2.0.22? Which observable result would you compare with 2.0.21?

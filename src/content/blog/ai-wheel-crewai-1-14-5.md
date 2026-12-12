@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.14.4 和 1.14.5 两份 Python 发行文件，human_feedback.human_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.4 with 1.14.5
 
-The definition of `crewai.flow.human_feedback.human_feedback` shows the following differences.
+Compare the signature of `crewai.flow.human_feedback.human_feedback` in 1.14.4 and 1.14.5. Start with the arguments your application passes by name.
 
 - New named parameters · `learn_strict`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.14.4-py3-none-any.whl` and `crewai-1.14.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `learn_strict` explicitly. The source
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to human_feedback.human_feedback before release?
+What value does `human_feedback` use when you omit `learn_strict` in 1.14.5? Which observable result would you compare with 1.14.4?

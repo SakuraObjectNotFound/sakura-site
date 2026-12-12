@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-01-27", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.12.2 到 0.12.3 的变化
 
-在 `flax.nnx.graph.vars_as` 的定义位置，可以看到这些差异。
+从 0.12.2 升到 0.12.3 时，先看 `flax.nnx.graph.vars_as` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `hijax`, `ref`, `mutable`
 - 旧版单有的形参 · `is_hijax`, `has_ref`, `is_mutable`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `flax-0.12.2-py3-none-any.whl` 与 `flax-0.12.3-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "flax-0.12.3-py3-none-any.whl" "flax.nnx.graph.vars_a
 
 [PyPI · 0.12.2 · 2025-12-18](https://pypi.org/project/flax/0.12.2/#files) · [PyPI · 0.12.3 · 2026-01-27](https://pypi.org/project/flax/0.12.3/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+在调用代码里搜索 `is_hijax`，挑一个具体的值，沿着封装层追到 `vars_as`。在 0.12.2 和 0.12.3 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "flax-0.12.3-py3-none-any.whl" "flax.nnx.graph.vars_a
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+在 0.12.3 里重放一次 `vars_as` 调用，参数 `is_hijax` 最终去了哪里？把外层封装也一起查一遍。

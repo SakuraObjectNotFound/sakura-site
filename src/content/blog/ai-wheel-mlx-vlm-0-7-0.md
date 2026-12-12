@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-vlm 的 0.6.17 和 0.7.0 两份 Python 发行文件，utils.load_video 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.6.17 with 0.7.0
 
-The definition of `mlx_vlm.utils.load_video` shows the following differences.
+Compare the signature of `mlx_vlm.utils.load_video` in 0.6.17 and 0.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `sampling`
 - Names found only in the earlier definition · `fps`, `nframes`, `min_frames`, `max_frames`, `frame_factor`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_vlm-0.6.17-py3-none-any.whl` and `mlx_vlm-0.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.7.0-py3-none-any.whl" "mlx_vlm.utils.load_
 
 [PyPI · 0.6.17 · 2026-08-26](https://pypi.org/project/mlx-vlm/0.6.17/#files) · [PyPI · 0.7.0 · 2026-09-07](https://pypi.org/project/mlx-vlm/0.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Search your call sites for `fps`. Trace one value through the wrapper down to `load_video`. Test the call with the same input on 0.6.17 and 0.7.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `sampling` explicitly. The source sig
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+Where does `fps` go when you replay a call to `load_video` against 0.7.0? Check the wrapper as well as the function signature.

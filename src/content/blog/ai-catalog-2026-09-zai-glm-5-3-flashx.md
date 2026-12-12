@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "zai"]
 featured: false
 draft: false
 summaryZh: "2026-09-19 的 Models.dev 记录列出了 glm-5.3-flashx 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00428104 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `glm-5.3-flashx` on zai. The date identifies the ca
 
 [Models.dev · 2026-09-19](https://github.com/anomalyco/models.dev/blob/ebfeed5f5eb53e48f6fdf659cf9907ee0172ec03/providers/zai/models/glm-5.3-flashx.toml) · [Git](https://github.com/anomalyco/models.dev/commit/ebfeed5f5eb53e48f6fdf659cf9907ee0172ec03) · [Model TOML](https://github.com/anomalyco/models.dev/blob/ebfeed5f5eb53e48f6fdf659cf9907ee0172ec03/models/zhipuai/glm-5.3-flash.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.00428104.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.00428104**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 0.37 ÷ 1,000,000 = 0.00303104` |
+| Output | `1,000 × 1.25 ÷ 1,000,000 = 0.00125` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-09/)
 

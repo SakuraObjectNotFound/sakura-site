@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 langsmith 的 0.11.1 和 0.11.2 两份 Python 发行文件，livekit.configure_livekit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.11.1 with 0.11.2
 
-The definition of `langsmith.integrations.livekit.configure_livekit` shows the following differences.
+Compare the signature of `langsmith.integrations.livekit.configure_livekit` in 0.11.1 and 0.11.2. Start with the arguments your application passes by name.
 
 - New named parameters · `recording_mode`, `recording_timeout_seconds`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langsmith-0.11.1-py3-none-any.whl` and `langsmith-0.11.2-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `recording_mode` explicitly. The sour
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to livekit.configure_livekit before release?
+What value does `configure_livekit` use when you omit `recording_mode` in 0.11.2? Which observable result would you compare with 0.11.1?

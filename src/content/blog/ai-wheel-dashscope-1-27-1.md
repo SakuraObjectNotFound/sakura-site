@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 dashscope 的 1.27.0 和 1.27.1 两份 Python 发行文件，TranslationRecognizerChat.start 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.27.0 with 1.27.1
 
-The definition of `dashscope.audio.asr.translation_recognizer.TranslationRecognizerChat.start` shows the following differences.
+Compare the signature of `dashscope.audio.asr.translation_recognizer.TranslationRecognizerChat.start` in 1.27.0 and 1.27.1. Start with the arguments your application passes by name.
 
 - New named parameters · `disfluency_removal_enabled`, `diarization_enabled`, `speaker_count`, `timestamp_alignment_enabled`, `special_word_filter`, `audio_event_detection_enabled`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.27.0-py3-none-any.whl` and `dashscope-1.27.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "dashscope-1.27.1-py3-none-any.whl" "dashscope.audio.
 
 [PyPI · 1.27.0 · 2026-08-18](https://pypi.org/project/dashscope/1.27.0/#files) · [PyPI · 1.27.1 · 2026-08-21](https://pypi.org/project/dashscope/1.27.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Take a working 1.27.0 call to `start` and repeat it on 1.27.1 with the same arguments. Then pass `disfluency_removal_enabled` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.27.1.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `disfluency_removal_enabled` explicit
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+What value does `start` use when you omit `disfluency_removal_enabled` in 1.27.1? Which observable result would you compare with 1.27.0?

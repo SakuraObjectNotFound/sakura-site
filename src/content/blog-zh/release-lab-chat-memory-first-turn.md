@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-05-29，本站首次发布于 2026-12-12。
-
 LangChain4j 1.15.1 的发布记录列出 ChatMemoryService.getOrCreateChatMemory 的并发修复。第一次创建会话时，两条消息可能同时抵达。 [langchain4j/langchain4j 1.15.1 · 2026-05-28](https://github.com/langchain4j/langchain4j/releases/tag/1.15.1)
 
 ## 在项目里验证

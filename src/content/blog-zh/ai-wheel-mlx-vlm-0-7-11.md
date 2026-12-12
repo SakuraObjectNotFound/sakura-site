@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.7.10 到 0.7.11 的变化
 
-在 `mlx_vlm.server.app.get_cached_model` 的定义位置，可以看到这些差异。
+从 0.7.10 升到 0.7.11 时，先看 `mlx_vlm.server.app.get_cached_model` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `revision`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mlx_vlm-0.7.10-py3-none-any.whl` 与 `mlx_vlm-0.7.11-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.7.11-py3-none-any.whl" "mlx_vlm.server.app
 
 [PyPI · 0.7.10 · 2026-10-21](https://pypi.org/project/mlx-vlm/0.7.10/#files) · [PyPI · 0.7.11 · 2026-10-28](https://pypi.org/project/mlx-vlm/0.7.11/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+保留一条在 0.7.10 下通过的 `get_cached_model` 调用，原样放到 0.7.11 里跑一遍。再按新签名给 `revision` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "mlx_vlm-0.7.11-py3-none-any.whl" "mlx_vlm.server.app
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+用 0.7.11 调用 `get_cached_model` 时，省略 `revision` 会取什么值？你准备拿哪一项结果和 0.7.10 对照？

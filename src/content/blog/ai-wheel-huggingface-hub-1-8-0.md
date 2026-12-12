@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 huggingface-hub 的 1.7.2 和 1.8.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.7.2 with 1.8.0
 
-The definition of `huggingface_hub.hf_api.HfApi.run_job` shows the following differences.
+Compare the signature of `huggingface_hub.hf_api.HfApi.run_job` in 1.7.2 and 1.8.0. Start with the arguments your application passes by name.
 
 - New named parameters · `volumes`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `huggingface_hub-1.7.2-py3-none-any.whl` and `huggingface_hub-1.8.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "huggingface_hub-1.8.0-py3-none-any.whl" "huggingface
 
 [PyPI · 1.7.2 · 2026-03-20](https://pypi.org/project/huggingface-hub/1.7.2/#files) · [PyPI · 1.8.0 · 2026-03-25](https://pypi.org/project/huggingface-hub/1.8.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 1.7.2 call to `run_job` and repeat it on 1.8.0 with the same arguments. Then pass `volumes` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.8.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `volumes` explicitly. The source sign
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `run_job` use when you omit `volumes` in 1.8.0? Which observable result would you compare with 1.7.2?

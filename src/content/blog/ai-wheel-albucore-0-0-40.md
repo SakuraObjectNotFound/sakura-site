@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 albucore 的 0.0.39 和 0.0.40 两份 Python 发行文件，geometric.remap 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.0.39 with 0.0.40
 
-The definition of `albucore.geometric.remap` shows the following differences.
+Compare the signature of `albucore.geometric.remap` in 0.0.39 and 0.0.40. Start with the arguments your application passes by name.
 
 - New named parameters · `dst`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `albucore-0.0.39-py3-none-any.whl` and `albucore-0.0.40-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "albucore-0.0.40-py3-none-any.whl" "albucore.geometri
 
 [PyPI · 0.0.39 · 2026-02-22](https://pypi.org/project/albucore/0.0.39/#files) · [PyPI · 0.0.40 · 2026-02-26](https://pypi.org/project/albucore/0.0.40/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Take a working 0.0.39 call to `remap` and repeat it on 0.0.40 with the same arguments. Then pass `dst` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.0.40.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `dst` explicitly. The source signatur
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+What value does `remap` use when you omit `dst` in 0.0.40? Which observable result would you compare with 0.0.39?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-index-workflows 的 2.12.2 和 2.13.0 两份 Python 发行文件，resource.ResourceConfig 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.12.2 with 2.13.0
 
-The definition of `workflows.resource.ResourceConfig` shows the following differences.
+Compare the signature of `workflows.resource.ResourceConfig` in 2.12.2 and 2.13.0. Start with the arguments your application passes by name.
 
 - New named parameters · `label`, `description`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_index_workflows-2.12.2-py3-none-any.whl` and `llama_index_workflows-2.13.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "llama_index_workflows-2.13.0-py3-none-any.whl" "work
 
 [PyPI · 2.12.2 · 2026-01-15](https://pypi.org/project/llama-index-workflows/2.12.2/#files) · [PyPI · 2.13.0 · 2026-01-23](https://pypi.org/project/llama-index-workflows/2.13.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.12.2 call to `ResourceConfig` and repeat it on 2.13.0 with the same arguments. Then pass `label` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.13.0.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `label` explicitly. The source signat
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `ResourceConfig` use when you omit `label` in 2.13.0? Which observable result would you compare with 2.12.2?

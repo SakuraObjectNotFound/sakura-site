@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.9.0 到 1.9.1 的变化
 
 在扫描到的源码中，`sklearn.externals.array_api_compat.numpy.linalg.eig` 的定义出现于 1.9.1，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`x`
 
-其中没有默认值的形参为 `x`.
+其中没有默认值的形参为 `x`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `scikit_learn-1.9.0-cp313-cp313-win_arm64.whl` 与 `scikit_learn-1.9.1-cp313-cp313-win_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "scikit_learn-1.9.1-cp313-cp313-win_arm64.whl" "sklea
 
 [PyPI · 1.9.0 · 2026-06-02](https://pypi.org/project/scikit-learn/1.9.0/#files) · [PyPI · 1.9.1 · 2026-09-10](https://pypi.org/project/scikit-learn/1.9.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备空结果与两页结果各一份，在本地样例里记录返回条数、次序以及终止条件。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `eig`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "scikit_learn-1.9.1-cp313-cp313-win_arm64.whl" "sklea
 
 ## 思考
 
-第二页没有记录时，调用方用哪个信号决定结束？
+假如项目要同时支持 1.9.0 和 1.9.1，你会在哪一步检查 `eig` 是否可用？

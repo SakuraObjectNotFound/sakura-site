@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 jax 的 0.8.2 和 0.9.0 两份 Python 发行文件，collect_profile.main 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.8.2 with 0.9.0
 
-The definition of `jax.collect_profile.main` shows the following differences.
+Compare the signature of `jax.collect_profile.main` in 0.8.2 and 0.9.0. Start with the arguments your application passes by name.
 
 - New named parameters · `known_args`, `unknown_flags`
 - Names found only in the earlier definition · `args`
 - New names without a default · `known_args`, `unknown_flags`
 - Names formerly required in the definition · `args`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `jax-0.8.2-py3-none-any.whl` and `jax-0.9.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "jax-0.9.0-py3-none-any.whl" "jax.collect_profile.mai
 
 [PyPI · 0.8.2 · 2025-12-18](https://pypi.org/project/jax/0.8.2/#files) · [PyPI · 0.9.0 · 2026-01-20](https://pypi.org/project/jax/0.9.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `main` in your tests that worked with 0.8.2. Bind its arguments against the 0.9.0 signature. Record where `known_args` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `known_args` explicitly. The source s
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `known_args`? What should happen if it reaches `main` without that value?

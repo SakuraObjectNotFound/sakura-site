@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-10-08", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 3.58.7 到 3.58.8 的变化
 
-在 `comet_ml.api_objects.model.model_helpers.download_s3_model_asset` 的定义位置，可以看到这些差异。
+从 3.58.7 升到 3.58.8 时，先看 `comet_ml.api_objects.model.model_helpers.download_s3_model_asset` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `download_options`, `parts_pool`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `comet_ml-3.58.7-py3-none-any.whl` 与 `comet_ml-3.58.8-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "comet_ml-3.58.8-py3-none-any.whl" "comet_ml.api_obje
 
 [PyPI · 3.58.7 · 2026-09-24](https://pypi.org/project/comet-ml/3.58.7/#files) · [PyPI · 3.58.8 · 2026-10-08](https://pypi.org/project/comet-ml/3.58.8/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-保留一个单轮请求和一个带前文的请求；对照输入字段、响应结构和消费端最终读到的值。
+保留一条在 3.58.7 下通过的 `download_s3_model_asset` 调用，原样放到 3.58.8 里跑一遍。再按新签名给 `download_options` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "comet_ml-3.58.8-py3-none-any.whl" "comet_ml.api_obje
 
 ## 思考
 
-如果单轮样例通过，带前文的请求还会经过哪一条不同的数据路径？
+用 3.58.8 调用 `download_s3_model_asset` 时，省略 `download_options` 会取什么值？你准备拿哪一项结果和 3.58.7 对照？

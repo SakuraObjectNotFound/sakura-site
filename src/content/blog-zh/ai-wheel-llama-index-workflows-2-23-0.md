@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-08-05", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.22.2 到 2.23.0 的变化
 
-在 `workflows.plugins.basic.ExternalAsyncioAdapter.get_state_store` 的定义位置，可以看到这些差异。
+从 2.22.2 升到 2.23.0 时，先看 `workflows.plugins.basic.ExternalAsyncioAdapter.get_state_store` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `namespace`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `llama_index_workflows-2.22.2-py3-none-any.whl` 与 `llama_index_workflows-2.23.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "llama_index_workflows-2.23.0-py3-none-any.whl" "work
 
 [PyPI · 2.22.2 · 2026-06-30](https://pypi.org/project/llama-index-workflows/2.22.2/#files) · [PyPI · 2.23.0 · 2026-08-05](https://pypi.org/project/llama-index-workflows/2.23.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+保留一条在 2.22.2 下通过的 `get_state_store` 调用，原样放到 2.23.0 里跑一遍。再按新签名给 `namespace` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-08/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "llama_index_workflows-2.23.0-py3-none-any.whl" "work
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+用 2.23.0 调用 `get_state_store` 时，省略 `namespace` 会取什么值？你准备拿哪一项结果和 2.22.2 对照？

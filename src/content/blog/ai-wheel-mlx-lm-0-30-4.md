@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-lm 的 0.30.2 和 0.30.4 两份 Python 发行文件，ssm.ssm_attn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.30.2 with 0.30.4
 
-The definition of `mlx_lm.models.ssm.ssm_attn` shows the following differences.
+Compare the signature of `mlx_lm.models.ssm.ssm_attn` in 0.30.2 and 0.30.4. Start with the arguments your application passes by name.
 
 - New named parameters · `lengths`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_lm-0.30.2-py3-none-any.whl` and `mlx_lm-0.30.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_lm-0.30.4-py3-none-any.whl" "mlx_lm.models.ssm.s
 
 [PyPI · 0.30.2 · 2026-01-06](https://pypi.org/project/mlx-lm/0.30.2/#files) · [PyPI · 0.30.4 · 2026-01-19](https://pypi.org/project/mlx-lm/0.30.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.30.2 call to `ssm_attn` and repeat it on 0.30.4 with the same arguments. Then pass `lengths` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.30.4.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `lengths` explicitly. The source sign
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `ssm_attn` use when you omit `lengths` in 0.30.4? Which observable result would you compare with 0.30.2?

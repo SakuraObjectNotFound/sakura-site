@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.4.2 到 4.5.0 的变化
 
 在扫描到的源码中，`datasets.packaged_modules.lance.lance.resolve_dataset_uris` 的定义出现于 4.5.0，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`files`
 
-其中没有默认值的形参为 `files`.
+其中没有默认值的形参为 `files`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `datasets-4.4.2-py3-none-any.whl` 与 `datasets-4.5.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "datasets-4.5.0-py3-none-any.whl" "datasets.packaged_
 
 ## 思考
 
-要把 lance.resolve_dataset_uris 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 4.4.2 和 4.5.0，你会在哪一步检查 `resolve_dataset_uris` 是否可用？

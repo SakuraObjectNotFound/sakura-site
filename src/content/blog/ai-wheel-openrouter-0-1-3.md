@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "逐项比对 openrouter 0.1.2 与 0.1.3 的 Python 源文件，本次记录定位到 ListGuardrailsData.serialize_model。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.1.2 with 0.1.3
 
 The inspected source contains a definition for `openrouter.operations.listguardrails.ListGuardrailsData.serialize_model` in 0.1.3. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `handler`
 
 Parameters with no declared default include `handler`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openrouter-0.1.2-py3-none-any.whl` and `openrouter-0.1.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "openrouter-0.1.3-py3-none-any.whl" "openrouter.opera
 
 [PyPI · 0.1.2 · 2026-01-21](https://pypi.org/project/openrouter/0.1.2/#files) · [PyPI · 0.1.3 · 2026-01-22](https://pypi.org/project/openrouter/0.1.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+In two separate environments, follow the import path your application uses to reach `serialize_model`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -43,4 +44,4 @@ I would look up references to `serialize_model` and trace the import used by the
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+If a project supports both 0.1.2 and 0.1.3, where should it check whether `serialize_model` is available?

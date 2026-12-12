@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 haystack-ai 的 2.27.0 和 2.28.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.27.0 with 2.28.0
 
-The definition of `haystack.components.agents.agent.Agent.run` shows the following differences.
+Compare the signature of `haystack.components.agents.agent.Agent.run` in 2.27.0 and 2.28.0. Start with the arguments your application passes by name.
 
 - New names without a default · `messages`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-2.27.0-py3-none-any.whl` and `haystack_ai-2.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "haystack_ai-2.28.0-py3-none-any.whl" "haystack.compo
 
 [PyPI · 2.27.0 · 2026-04-01](https://pypi.org/project/haystack-ai/2.27.0/#files) · [PyPI · 2.28.0 · 2026-04-20](https://pypi.org/project/haystack-ai/2.28.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `run` in your tests that worked with 2.27.0. Bind its arguments against the 2.28.0 signature. Record where `messages` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `messages` explicitly. The source sig
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `messages`? What should happen if it reaches `run` without that value?

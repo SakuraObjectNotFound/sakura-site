@@ -10,8 +10,6 @@ draft: false
 summaryZh: "ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。"
 ---
 
-Archive date 2026-02-20. First published here on 2026-12-12.
-
 ONNX Runtime 1.24.2 includes a fix for Java support and JAR tests on macOS ARM64. The architecture of the running JVM matters as much as the model of the machine. [microsoft/onnxruntime v1.24.2 · 2026-02-19](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.2)
 
 ## Try it in your project

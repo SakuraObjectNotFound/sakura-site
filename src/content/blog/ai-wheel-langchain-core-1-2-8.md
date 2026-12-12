@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 langchain-core 的 0.3.83 和 1.2.8 两份 Python 发行文件，utils.get_buffer_string 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.3.83 with 1.2.8
 
-The definition of `langchain_core.messages.utils.get_buffer_string` shows the following differences.
+Compare the signature of `langchain_core.messages.utils.get_buffer_string` in 0.3.83 and 1.2.8. Start with the arguments your application passes by name.
 
 - New named parameters · `system_prefix`, `function_prefix`, `tool_prefix`, `message_separator`, `format`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_core-0.3.83-py3-none-any.whl` and `langchain_core-1.2.8-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain_core-1.2.8-py3-none-any.whl" "langchain_co
 
 [PyPI · 0.3.83 · 2026-01-13](https://pypi.org/project/langchain-core/0.3.83/#files) · [PyPI · 1.2.8 · 2026-02-02](https://pypi.org/project/langchain-core/1.2.8/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 0.3.83 call to `get_buffer_string` and repeat it on 1.2.8 with the same arguments. Then pass `system_prefix` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.2.8.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `system_prefix` explicitly. The sourc
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `get_buffer_string` use when you omit `system_prefix` in 1.2.8? Which observable result would you compare with 0.3.83?

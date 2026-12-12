@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 numpyro 的 0.21.0 和 0.22.0 两份 Python 发行文件，HMC.postprocess_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.21.0 with 0.22.0
 
-The definition of `numpyro.infer.hmc.HMC.postprocess_fn` shows the following differences.
+Compare the signature of `numpyro.infer.hmc.HMC.postprocess_fn` in 0.21.0 and 0.22.0. Start with the arguments your application passes by name.
 
 - New named parameters · `model_args`, `model_kwargs`
 - Names found only in the earlier definition · `args`, `kwargs`
 - New names without a default · `model_args`, `model_kwargs`
 - Names formerly required in the definition · `args`, `kwargs`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `numpyro-0.21.0-py3-none-any.whl` and `numpyro-0.22.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -40,4 +41,4 @@ I would record whether the caller supplies `model_args` explicitly. The source s
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to HMC.postprocess_fn before release?
+Where does your caller get `model_args`? What should happen if it reaches `postprocess_fn` without that value?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 gradio-client 的 2.5.0 和 2.6.0 两份 Python 发行文件，snippet.generate_js_snippet 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.5.0 with 2.6.0
 
-The definition of `gradio_client.snippet.generate_js_snippet` shows the following differences.
+Compare the signature of `gradio_client.snippet.generate_js_snippet` in 2.5.0 and 2.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `oauth_token`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `gradio_client-2.5.0-py3-none-any.whl` and `gradio_client-2.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "gradio_client-2.6.0-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.5.0 · 2026-04-20](https://pypi.org/project/gradio-client/2.5.0/#files) · [PyPI · 2.6.0 · 2026-07-29](https://pypi.org/project/gradio-client/2.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.5.0 call to `generate_js_snippet` and repeat it on 2.6.0 with the same arguments. Then pass `oauth_token` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.6.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `oauth_token` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate_js_snippet` use when you omit `oauth_token` in 2.6.0? Which observable result would you compare with 2.5.0?

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 nltk 的 3.9.2 和 3.9.3 两份 Python 发行文件，util.filestring 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.2 with 3.9.3
 
-The definition of `nltk.util.filestring` shows the following differences.
+Compare the signature of `nltk.util.filestring` in 3.9.2 and 3.9.3. Start with the arguments your application passes by name.
 
 - New named parameters · `allowed_dir`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `nltk-3.9.2-py3-none-any.whl` and `nltk-3.9.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "nltk-3.9.3-py3-none-any.whl" "nltk.util.filestring"
 
 [PyPI · 3.9.2 · 2025-10-01](https://pypi.org/project/nltk/3.9.2/#files) · [PyPI · 3.9.3 · 2026-02-24](https://pypi.org/project/nltk/3.9.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 3.9.2 call to `filestring` and repeat it on 3.9.3 with the same arguments. Then pass `allowed_dir` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.9.3.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `allowed_dir` explicitly. The source 
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `filestring` use when you omit `allowed_dir` in 3.9.3? Which observable result would you compare with 3.9.2?

@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.5 到 0.1.6 的变化
 
 在扫描到的源码中，`albucore.weighted.multiply_add_numkong` 的定义出现于 0.1.6，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`img`, `factor`, `value`
 
-其中没有默认值的形参为 `img`, `factor`, `value`.
+其中没有默认值的形参为 `img`, `factor`, `value`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `albucore-0.1.5-py3-none-any.whl` 与 `albucore-0.1.6-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -38,4 +39,4 @@ python inspect_ai_wheel.py "albucore-0.1.6-py3-none-any.whl" "albucore.weighted.
 
 ## 思考
 
-要把 weighted.multiply_add_numkong 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 0.1.5 和 0.1.6，你会在哪一步检查 `multiply_add_numkong` 是否可用？

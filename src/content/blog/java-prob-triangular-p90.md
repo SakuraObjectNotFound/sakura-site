@@ -10,14 +10,12 @@ draft: false
 summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
 ---
 
-Archive date 2026-07-23. First published on 2026-12-12.
+90th percentile ≈ **8.67620999**.
 
-A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.TriangularDistribution;

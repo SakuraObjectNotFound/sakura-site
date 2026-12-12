@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 haystack-ai 的 2.24.1 和 2.25.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.24.1 with 2.25.0
 
-The definition of `haystack.components.agents.agent.Agent.run` shows the following differences.
+Compare the signature of `haystack.components.agents.agent.Agent.run` in 2.24.1 and 2.25.0. Start with the arguments your application passes by name.
 
 - New named parameters · `user_prompt`
 - Names formerly required in the definition · `messages`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `haystack_ai-2.24.1-py3-none-any.whl` and `haystack_ai-2.25.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "haystack_ai-2.25.0-py3-none-any.whl" "haystack.compo
 
 [PyPI · 2.24.1 · 2026-02-12](https://pypi.org/project/haystack-ai/2.24.1/#files) · [PyPI · 2.25.0 · 2026-02-26](https://pypi.org/project/haystack-ai/2.25.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.24.1 call to `run` and repeat it on 2.25.0 with the same arguments. Then pass `user_prompt` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.25.0.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `user_prompt` explicitly. The source 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `run` use when you omit `user_prompt` in 2.25.0? Which observable result would you compare with 2.24.1?

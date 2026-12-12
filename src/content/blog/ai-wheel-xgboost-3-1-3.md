@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 xgboost 3.1.2 与 3.1.3 的发行元数据，检查 nvidia-nccl-cu12 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.1.2 with 3.1.3
+
+Find `nvidia-nccl-cu12` in the lockfile for your deployed application. Compare the pinned version with the declarations for 3.1.2 and 3.1.3. A dependency can also arrive through another package.
 
 | Release | Declaration for nvidia-nccl-cu12 |
 |---|---|
 | 3.1.2 | ` if platform_system == "Linux" and platform_machine != "aarch64"` |
 | 3.1.3 | ` if platform_system == "Linux"` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `xgboost-3.1.2-py3-none-macosx_12_0_arm64.whl` and `xgboost-3.1.3-py3-none-macosx_12_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for nvidia-nccl-cu12 beside these declarati
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to nvidia-nccl-cu12 before release?
+Which package in your environment sets the tightest constraint on `nvidia-nccl-cu12`? What version would the resolver pick after the upgrade?

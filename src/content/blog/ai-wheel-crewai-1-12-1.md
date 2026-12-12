@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.11.1 和 1.12.1 两份 Python 发行文件，Memory.remember 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.11.1 with 1.12.1
 
-The definition of `crewai.memory.unified_memory.Memory.remember` shows the following differences.
+Compare the signature of `crewai.memory.unified_memory.Memory.remember` in 1.11.1 and 1.12.1. Start with the arguments your application passes by name.
 
 - New named parameters · `root_scope`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.11.1-py3-none-any.whl` and `crewai-1.12.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `root_scope` explicitly. The source s
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Memory.remember before release?
+What value does `remember` use when you omit `root_scope` in 1.12.1? Which observable result would you compare with 1.11.1?

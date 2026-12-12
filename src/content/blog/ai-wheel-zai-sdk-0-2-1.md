@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 zai-sdk 的 0.2.0 和 0.2.1 两份 Python 发行文件，Transcriptions.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.2.0 with 0.2.1
 
-The definition of `zai.api_resource.audio.transcriptions.Transcriptions.create` shows the following differences.
+Compare the signature of `zai.api_resource.audio.transcriptions.Transcriptions.create` in 0.2.0 and 0.2.1. Start with the arguments your application passes by name.
 
 - New named parameters · `file_base64`, `prompt`, `hotwords`
 - Names found only in the earlier definition · `temperature`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `zai_sdk-0.2.0-py3-none-any.whl` and `zai_sdk-0.2.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "zai_sdk-0.2.1-py3-none-any.whl" "zai.api_resource.au
 
 [PyPI · 0.2.0 · 2025-12-22](https://pypi.org/project/zai-sdk/0.2.0/#files) · [PyPI · 0.2.1 · 2026-01-12](https://pypi.org/project/zai-sdk/0.2.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+Search your call sites for `temperature`. Trace one value through the wrapper down to `create`. Test the call with the same input on 0.2.0 and 0.2.1, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `file_base64` explicitly. The source 
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+Where does `temperature` go when you replay a call to `create` against 0.2.1? Check the wrapper as well as the function signature.

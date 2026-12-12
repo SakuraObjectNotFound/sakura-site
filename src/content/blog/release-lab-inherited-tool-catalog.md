@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.16.0 支持继承父类和接口上声明的 @Tool 方法。重构后单元测试仍能直接调用实现类，模型看到的工具清单则需要另查。"
 ---
 
-Archive date 2026-06-06. First published here on 2026-12-12.
-
 LangChain4j 1.16.0 added discovery of @Tool methods inherited from interfaces and superclasses. Calling the implementation directly exercises Java dispatch. The model sees a generated catalogue. [langchain4j/langchain4j 1.16.0 · 2026-06-05](https://github.com/langchain4j/langchain4j/releases/tag/1.16.0)
 
 ## Try it in your project

@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-23", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.0.16 到 2.0.17 的变化
 
-在 `label_studio_sdk.tasks.client.TasksClient.create` 的定义位置，可以看到这些差异。
+从 2.0.16 升到 2.0.17 时，先看 `label_studio_sdk.tasks.client.TasksClient.create` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增无默认值项 · `data`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `label_studio_sdk-2.0.16-py3-none-any.whl` 与 `label_studio_sdk-2.0.17-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.0.17-py3-none-any.whl" "label_stu
 
 [PyPI · 2.0.16 · 2025-12-09](https://pypi.org/project/label-studio-sdk/2.0.16/#files) · [PyPI · 2.0.17 · 2026-01-23](https://pypi.org/project/label-studio-sdk/2.0.17/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+从测试里找一条在 2.0.16 上跑通过的 `create` 调用。把原参数按 2.0.17 的签名绑定一次，查清 `data` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "label_studio_sdk-2.0.17-py3-none-any.whl" "label_stu
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+你的调用方从哪里取得 `data`？如果拿不到这个值，调用 `create` 的流程应该在哪一步停下来？

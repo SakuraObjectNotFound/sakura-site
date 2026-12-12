@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 pydantic-evals 1.61.0 与 1.62.0 的 Python 源文件，本次记录定位到 ROCAUCEvaluator.evaluate。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.61.0 with 1.62.0
 
 The inspected source contains a definition for `pydantic_evals.evaluators.report_common.ROCAUCEvaluator.evaluate` in 1.62.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `ctx`
 
 Parameters with no declared default include `ctx`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_evals-1.61.0-py3-none-any.whl` and `pydantic_evals-1.62.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "pydantic_evals-1.62.0-py3-none-any.whl" "pydantic_ev
 
 [PyPI · 1.61.0 · 2026-02-18](https://pypi.org/project/pydantic-evals/1.61.0/#files) · [PyPI · 1.62.0 · 2026-02-19](https://pypi.org/project/pydantic-evals/1.62.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+In two separate environments, follow the import path your application uses to reach `evaluate`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-02/)
 
@@ -43,4 +44,4 @@ I would look up references to `evaluate` and trace the import used by the applic
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+If a project supports both 1.61.0 and 1.62.0, where should it check whether `evaluate` is available?

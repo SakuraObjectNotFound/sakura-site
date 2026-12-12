@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-06-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 5.5.1 到 5.6.0 的变化
 
 在扫描到的源码中，`sentence_transformers.util.environment.is_dist_initialized` 的定义出现于 5.6.0，另一份 wheel 中同一路径没有对应定义。
 
 该定义没有声明除实例或类以外的具名参数。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `sentence_transformers-5.5.1-py3-none-any.whl` 与 `sentence_transformers-5.6.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -36,4 +37,4 @@ python inspect_ai_wheel.py "sentence_transformers-5.6.0-py3-none-any.whl" "sente
 
 ## 思考
 
-要把 environment.is_dist_initialized 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+假如项目要同时支持 5.5.1 和 5.6.0，你会在哪一步检查 `is_dist_initialized` 是否可用？

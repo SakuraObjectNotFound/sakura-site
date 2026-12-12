@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 sentence-transformers 的 5.4.1 和 5.5.0 两份 Python 发行文件，Transformer.preprocess 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 5.4.1 with 5.5.0
 
-The definition of `sentence_transformers.base.modules.transformer.Transformer.preprocess` shows the following differences.
+Compare the signature of `sentence_transformers.base.modules.transformer.Transformer.preprocess` in 5.4.1 and 5.5.0. Start with the arguments your application passes by name.
 
 - New named parameters · `processing_kwargs`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `sentence_transformers-5.4.1-py3-none-any.whl` and `sentence_transformers-5.5.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `processing_kwargs` explicitly. The s
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Transformer.preprocess before release?
+What value does `preprocess` use when you omit `processing_kwargs` in 5.5.0? Which observable result would you compare with 5.4.1?

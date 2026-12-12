@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "逐项比对 openrouter 1.3.215 与 1.3.216 的 Python 源文件，本次记录定位到 BatchImageGenerationImage.serialize_model。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.3.215 with 1.3.216
 
 The inspected source contains a definition for `openrouter.components.batchimagegenerationimage.BatchImageGenerationImage.serialize_model` in 1.3.216. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `handler`
 
 Parameters with no declared default include `handler`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openrouter-1.3.215-py3-none-any.whl` and `openrouter-1.3.216-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "openrouter-1.3.216-py3-none-any.whl" "openrouter.com
 
 [PyPI · 1.3.215 · 2026-11-30](https://pypi.org/project/openrouter/1.3.215/#files) · [PyPI · 1.3.216 · 2026-11-30](https://pypi.org/project/openrouter/1.3.216/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `serialize_model`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -43,4 +44,4 @@ I would look up references to `serialize_model` and trace the import used by the
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 1.3.215 and 1.3.216, where should it check whether `serialize_model` is available?

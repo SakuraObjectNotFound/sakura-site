@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 together 的 2.20.0 和 2.21.0 两份 Python 发行文件，FineTuningResource.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.20.0 with 2.21.0
 
-The definition of `together.resources.fine_tuning.FineTuningResource.create` shows the following differences.
+Compare the signature of `together.resources.fine_tuning.FineTuningResource.create` in 2.20.0 and 2.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `early_stopping_enabled`, `early_stopping_patience`, `early_stopping_min_delta`, `early_stopping_warmup_evals`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `together-2.20.0-py3-none-any.whl` and `together-2.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `early_stopping_enabled` explicitly. 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to FineTuningResource.create before release?
+What value does `create` use when you omit `early_stopping_enabled` in 2.21.0? Which observable result would you compare with 2.20.0?

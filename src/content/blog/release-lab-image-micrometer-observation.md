@@ -10,8 +10,6 @@ draft: false
 summaryZh: "Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。"
 ---
 
-Archive date 2026-11-21. First published here on 2026-12-12.
-
 Spring AI 2.0.3 fixed missing Micrometer metrics for images. Receiving an image proves the request reached the caller. The monitoring path has a separate result to verify. [spring-projects/spring-ai v2.0.3 · 2026-11-20](https://github.com/spring-projects/spring-ai/releases/tag/v2.0.3)
 
 ## Try it in your project

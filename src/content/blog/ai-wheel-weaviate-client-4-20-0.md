@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 weaviate-client 的 4.19.4 和 4.20.0 两份 Python 发行文件，ConnectionAsync.connect 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.19.4 with 4.20.0
 
-The definition of `weaviate.connect.v4.ConnectionAsync.connect` shows the following differences.
+Compare the signature of `weaviate.connect.v4.ConnectionAsync.connect` in 4.19.4 and 4.20.0. Start with the arguments your application passes by name.
 
 - New named parameters · `force`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weaviate_client-4.19.4-py3-none-any.whl` and `weaviate_client-4.20.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `force` explicitly. The source signat
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to ConnectionAsync.connect before release?
+What value does `connect` use when you omit `force` in 4.20.0? Which observable result would you compare with 4.19.4?

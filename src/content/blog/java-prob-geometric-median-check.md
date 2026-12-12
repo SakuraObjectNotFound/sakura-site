@@ -10,14 +10,12 @@ draft: false
 summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
 ---
 
-Archive date 2026-08-21. First published on 2026-12-12.
+Cumulative probability at the median ≈ **57.8125%**.
 
-Failures before the first success when each attempt succeeds with probability 0.25.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.GeometricDistribution;

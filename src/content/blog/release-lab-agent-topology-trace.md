@@ -10,8 +10,6 @@ draft: false
 summaryZh: "LangChain4j 1.12.1 加入智能体拓扑与执行过程的 HTML 报告。一张流程图可以画出三条路，一次调用只走其中一条。"
 ---
 
-Archive date 2026-03-06. First published here on 2026-12-12.
-
 LangChain4j 1.12.1 added an HTML report for agent topology and execution. A diagram may contain three possible paths even when a particular request took only one. [langchain4j/langchain4j 1.12.1 · 2026-03-05](https://github.com/langchain4j/langchain4j/releases/tag/1.12.1)
 
 ## Try it in your project

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
 summaryZh: "对照 weaviate-client 的 4.20.5 和 4.21.0 两份 Python 发行文件，Configure.inverted_index 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.20.5 with 4.21.0
 
-The definition of `weaviate.collections.classes.config.Configure.inverted_index` shows the following differences.
+Compare the signature of `weaviate.collections.classes.config.Configure.inverted_index` in 4.20.5 and 4.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `stopword_presets`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `weaviate_client-4.20.5-py3-none-any.whl` and `weaviate_client-4.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `stopword_presets` explicitly. The so
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to Configure.inverted_index before release?
+What value does `inverted_index` use when you omit `stopword_presets` in 4.21.0? Which observable result would you compare with 4.20.5?

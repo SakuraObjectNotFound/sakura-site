@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 anthropic 的 0.114.0 和 0.115.0 两份 Python 发行文件，Events.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.114.0 with 0.115.0
 
-The definition of `anthropic.resources.beta.sessions.events.Events.stream` shows the following differences.
+Compare the signature of `anthropic.resources.beta.sessions.events.Events.stream` in 0.114.0 and 0.115.0. Start with the arguments your application passes by name.
 
 - New named parameters · `event_deltas`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `anthropic-0.114.0-py3-none-any.whl` and `anthropic-0.115.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "anthropic-0.115.0-py3-none-any.whl" "anthropic.resou
 
 [PyPI · 0.114.0 · 2026-06-30](https://pypi.org/project/anthropic/0.114.0/#files) · [PyPI · 0.115.0 · 2026-06-30](https://pypi.org/project/anthropic/0.115.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.114.0 call to `stream` and repeat it on 0.115.0 with the same arguments. Then pass `event_deltas` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.115.0.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `event_deltas` explicitly. The source
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `event_deltas` in 0.115.0? Which observable result would you compare with 0.114.0?

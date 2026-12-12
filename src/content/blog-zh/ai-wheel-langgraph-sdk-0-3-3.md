@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.3.2 到 0.3.3 的变化
 
-在 `langgraph_sdk.client.CronClient.create_for_thread` 的定义位置，可以看到这些差异。
+从 0.3.2 升到 0.3.3 时，先看 `langgraph_sdk.client.CronClient.create_for_thread` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `end_time`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langgraph_sdk-0.3.2-py3-none-any.whl` 与 `langgraph_sdk-0.3.3-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.3-py3-none-any.whl" "langgraph_sdk
 
 [PyPI · 0.3.2 · 2026-01-09](https://pypi.org/project/langgraph-sdk/0.3.2/#files) · [PyPI · 0.3.3 · 2026-01-13](https://pypi.org/project/langgraph-sdk/0.3.3/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一个本地演示任务，分别保留输入、一次中间交付和完成状态；重新运行时比较三个检查点。
+保留一条在 0.3.2 下通过的 `create_for_thread` 调用，原样放到 0.3.3 里跑一遍。再按新签名给 `end_time` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-01/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.3-py3-none-any.whl" "langgraph_sdk
 
 ## 思考
 
-如果任务只完成前半段，哪个检查点足以确定可从哪里恢复？
+用 0.3.3 调用 `create_for_thread` 时，省略 `end_time` 会取什么值？你准备拿哪一项结果和 0.3.2 对照？

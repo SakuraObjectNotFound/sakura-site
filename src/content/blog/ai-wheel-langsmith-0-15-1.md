@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 langsmith 的 0.15.0 和 0.15.1 两份 Python 发行文件，Client.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.15.0 with 0.15.1
 
-The definition of `langsmith.client.Client.evaluate` shows the following differences.
+Compare the signature of `langsmith.client.Client.evaluate` in 0.15.0 and 0.15.1. Start with the arguments your application passes by name.
 
 - New named parameters · `upload_runs`
 - Names found only in the earlier definition · `upload_results`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langsmith-0.15.0-py3-none-any.whl` and `langsmith-0.15.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "langsmith-0.15.1-py3-none-any.whl" "langsmith.client
 
 [PyPI · 0.15.0 · 2026-11-17](https://pypi.org/project/langsmith/0.15.0/#files) · [PyPI · 0.15.1 · 2026-11-20](https://pypi.org/project/langsmith/0.15.1/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix one expected result and one known miss. Keep each record ID, score and denominator before comparing the aggregate.
+Search your call sites for `upload_results`. Trace one value through the wrapper down to `evaluate`. Test the call with the same input on 0.15.0 and 0.15.1, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `upload_runs` explicitly. The source 
 
 ## A question to consider
 
-Could the two records have exchanged scores while leaving the total unchanged?
+Where does `upload_results` go when you replay a call to `evaluate` against 0.15.1? Check the wrapper as well as the function signature.

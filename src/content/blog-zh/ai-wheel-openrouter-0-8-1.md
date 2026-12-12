@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.8.0 到 0.8.1 的变化
 
-在 `openrouter.credits.Credits.create_coinbase_charge` 的定义位置，可以看到这些差异。
+从 0.8.0 升到 0.8.1 时，先看 `openrouter.credits.Credits.create_coinbase_charge` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `security`, `amount`, `sender`, `chain_id`
 - 旧版单有的无默认值项 · `security`, `amount`, `sender`, `chain_id`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `openrouter-0.8.0-py3-none-any.whl` 与 `openrouter-0.8.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +38,4 @@ python inspect_ai_wheel.py "openrouter-0.8.1-py3-none-any.whl" "openrouter.credi
 
 ## 思考
 
-要把 Credits.create_coinbase_charge 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在 0.8.1 里重放一次 `create_coinbase_charge` 调用，参数 `security` 最终去了哪里？把外层封装也一起查一遍。

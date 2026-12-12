@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-08-03", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.14.3 到 1.15.0 的变化
 
-在 `faiss.swigfaiss.get_extra_distance_computer` 的定义位置，可以看到这些差异。
+从 1.14.3 升到 1.15.0 时，先看 `faiss.swigfaiss.get_extra_distance_computer` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `nb`
 - 旧版单有的无默认值项 · `nb`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl` 与 `faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +38,4 @@ python inspect_ai_wheel.py "faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## 思考
 
-要把 swigfaiss.get_extra_distance_computer 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在 1.15.0 里重放一次 `get_extra_distance_computer` 调用，参数 `nb` 最终去了哪里？把外层封装也一起查一遍。

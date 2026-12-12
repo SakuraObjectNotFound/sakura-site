@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 scikit-learn 的 1.8.0 和 1.9.0 两份 Python 发行文件，estimator_checks.check_array_api_input 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.8.0 with 1.9.0
 
-The definition of `sklearn.utils.estimator_checks.check_array_api_input` shows the following differences.
+Compare the signature of `sklearn.utils.estimator_checks.check_array_api_input` in 1.8.0 and 1.9.0. Start with the arguments your application passes by name.
 
 - New named parameters · `device_name`, `expect_only_array_outputs`
 - Names found only in the earlier definition · `device`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `scikit_learn-1.8.0-cp313-cp313-win_arm64.whl` and `scikit_learn-1.9.0-cp313-cp313-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "scikit_learn-1.9.0-cp313-cp313-win_arm64.whl" "sklea
 
 [PyPI · 1.8.0 · 2025-12-10](https://pypi.org/project/scikit-learn/1.8.0/#files) · [PyPI · 1.9.0 · 2026-06-02](https://pypi.org/project/scikit-learn/1.9.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Search your call sites for `device`. Trace one value through the wrapper down to `check_array_api_input`. Test the call with the same input on 1.8.0 and 1.9.0, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-06/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `device_name` explicitly. The source 
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+Where does `device` go when you replay a call to `check_array_api_input` against 1.9.0? Check the wrapper as well as the function signature.

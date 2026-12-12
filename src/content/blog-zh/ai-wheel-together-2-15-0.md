@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-05-20", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.14.0 到 2.15.0 的变化
 
-在 `together.resources.beta.jig.jig.JigResource.retrieve_logs` 的定义位置，可以看到这些差异。
+从 2.14.0 升到 2.15.0 时，先看 `together.resources.beta.jig.jig.JigResource.retrieve_logs` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `revision`, `version`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `together-2.14.0-py3-none-any.whl` 与 `together-2.15.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "together-2.15.0-py3-none-any.whl" "together.resource
 
 [PyPI · 2.14.0 · 2026-05-12](https://pypi.org/project/together/2.14.0/#files) · [PyPI · 2.15.0 · 2026-05-20](https://pypi.org/project/together/2.15.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两个近义问题查同一份三段文字，保留每个问题返回的条目编号与顺序。
+保留一条在 2.14.0 下通过的 `retrieve_logs` 调用，原样放到 2.15.0 里跑一遍。再按新签名给 `revision` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "together-2.15.0-py3-none-any.whl" "together.resource
 
 ## 思考
 
-两个问题命中同一份材料时，哪一项结果仍可能不同？
+用 2.15.0 调用 `retrieve_logs` 时，省略 `revision` 会取什么值？你准备拿哪一项结果和 2.14.0 对照？

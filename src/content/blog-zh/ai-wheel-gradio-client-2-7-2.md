@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-10-02", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2.7.1 到 2.7.2 的变化
 
 在扫描到的源码中，`gradio_client.client.Endpoint.client` 的定义出现于 2.7.2，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`client`
 
-其中没有默认值的形参为 `client`.
+其中没有默认值的形参为 `client`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `gradio_client-2.7.1-py3-none-any.whl` 与 `gradio_client-2.7.2-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "gradio_client-2.7.2-py3-none-any.whl" "gradio_client
 
 [PyPI · 2.7.1 · 2026-09-18](https://pypi.org/project/gradio-client/2.7.1/#files) · [PyPI · 2.7.2 · 2026-10-02](https://pypi.org/project/gradio-client/2.7.2/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `client`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-10/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "gradio_client-2.7.2-py3-none-any.whl" "gradio_client
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+假如项目要同时支持 2.7.1 和 2.7.2，你会在哪一步检查 `client` 是否可用？

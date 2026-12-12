@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 crewai 的 1.15.17 和 1.15.18 两份 Python 发行文件，ConsoleFormatter.handle_mcp_connection_failed 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.15.17 with 1.15.18
 
-The definition of `crewai.events.utils.console_formatter.ConsoleFormatter.handle_mcp_connection_failed` shows the following differences.
+Compare the signature of `crewai.events.utils.console_formatter.ConsoleFormatter.handle_mcp_connection_failed` in 1.15.17 and 1.15.18. Start with the arguments your application passes by name.
 
 - New named parameters · `status_code`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `crewai-1.15.17-py3-none-any.whl` and `crewai-1.15.18-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "crewai-1.15.18-py3-none-any.whl" "crewai.events.util
 
 [PyPI · 1.15.17 · 2026-08-20](https://pypi.org/project/crewai/1.15.17/#files) · [PyPI · 1.15.18 · 2026-08-27](https://pypi.org/project/crewai/1.15.18/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 1.15.17 call to `handle_mcp_connection_failed` and repeat it on 1.15.18 with the same arguments. Then pass `status_code` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.15.18.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `status_code` explicitly. The source 
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `handle_mcp_connection_failed` use when you omit `status_code` in 1.15.18? Which observable result would you compare with 1.15.17?

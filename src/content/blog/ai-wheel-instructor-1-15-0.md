@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 instructor 1.14.5 与 1.15.0 的发行元数据，检查 diskcache 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.5 with 1.15.0
+
+Find `diskcache` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.14.5 and 1.15.0. A dependency can also arrive through another package.
 
 | Release | Declaration for diskcache |
 |---|---|
 | 1.14.5 | `>=5.6.3` |
 | 1.15.0 | not listed directly |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `instructor-1.14.5-py3-none-any.whl` and `instructor-1.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for diskcache beside these declarations. A 
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to diskcache before release?
+Which package in your environment sets the tightest constraint on `diskcache`? What version would the resolver pick after the upgrade?

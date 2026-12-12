@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 4.2.9 和 4.3.0 两份 Python 发行文件，OpenAIModel.generate_samples 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.2.9 with 4.3.0
 
-The definition of `deepeval.models.llms.openai_model.OpenAIModel.generate_samples` shows the following differences.
+Compare the signature of `deepeval.models.llms.openai_model.OpenAIModel.generate_samples` in 4.2.9 and 4.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `audio`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.2.9-py3-none-any.whl` and `deepeval-4.3.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "deepeval-4.3.0-py3-none-any.whl" "deepeval.models.ll
 
 [PyPI · 4.2.9 · 2026-10-15](https://pypi.org/project/deepeval/4.2.9/#files) · [PyPI · 4.3.0 · 2026-10-15](https://pypi.org/project/deepeval/4.3.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 4.2.9 call to `generate_samples` and repeat it on 4.3.0 with the same arguments. Then pass `audio` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.3.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `audio` explicitly. The source signat
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `generate_samples` use when you omit `audio` in 4.3.0? Which observable result would you compare with 4.2.9?

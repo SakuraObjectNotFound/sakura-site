@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "逐项比对 supervision 0.30.4 与 0.30.5 的 Python 源文件，本次记录定位到 internal.metadata_values_equal。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.30.4 with 0.30.5
 
 The inspected source contains a definition for `supervision.detection.utils.internal.metadata_values_equal` in 0.30.5. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `value_a`, `value_b`
 
 Parameters with no declared default include `value_a`, `value_b`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `supervision-0.30.4-py3-none-any.whl` and `supervision-0.30.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "supervision-0.30.5-py3-none-any.whl" "supervision.de
 
 [PyPI · 0.30.4 · 2026-09-17](https://pypi.org/project/supervision/0.30.4/#files) · [PyPI · 0.30.5 · 2026-09-22](https://pypi.org/project/supervision/0.30.5/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+In two separate environments, follow the import path your application uses to reach `metadata_values_equal`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ I would look up references to `metadata_values_equal` and trace the import used 
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+If a project supports both 0.30.4 and 0.30.5, where should it check whether `metadata_values_equal` is available?

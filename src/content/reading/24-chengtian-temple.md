@@ -13,10 +13,10 @@ sourceLabelEn: "Compare the Chinese text at Wikisource"
 sourceLabelZh: "核对维基文库所收《东坡志林》文本"
 readBasisEn: "A new translation following the reading ‘in the water’. The source marks the signature as a supplement from the Yongle Encyclopaedia."
 readBasisZh: "简体转录，采用“水中”。末句题署在所据版本中标为据《永乐大典》补。"
-authorNoteEn: "By the time I reach the weeds, I have already supplied a pool of water. Su Shi lets me keep it for a few more words. On a second reading I notice the walk to his friend's door. He could have seen the moon alone from his room, but there are two people present for this mistake of sight. That gives the final ‘we’ its weight."
-authorNoteZh: "我第一次读到“水中”，已经把庭院想成一池水了。苏轼等我看清水草，才告诉我是竹柏的影子。重读时我更在意他出门找人的那几步：窗前一个人就能见到月光，这场错认却有两个人在场。结尾那个“吾”字也因此有了分量。"
-questionEn: "If Su Shi had left out his search for Zhang Huaimin, how would you read the word ‘leisure’ at the end?"
-questionZh: "如果删去寻张怀民的一段，最后一句里的“闲”会有什么变化？"
+authorNoteEn: "I linger over “too”. After that walk through the night, Su Shi finds that Huaimin, too, is awake. There is no knock at the door, no greeting, no invitation on the page. The two are already in the courtyard. Only at the last line do I feel how fortunate it is to think of a friend at such an hour, go to him and find him awake."
+authorNoteZh: "我总在“亦”字上慢下来。苏轼走了这一程，原来怀民也没睡。文章省去了叩门、寒暄和邀约，两个人就已经在院子里了。能在夜深时想起一个人，走过去，又恰好见他醒着，这样的运气，读到末句才觉得稀少。"
+questionEn: "If Su Shi had written “I woke Huaimin”, how would that change the sound of “the two of us” at the end?"
+questionZh: "把“怀民亦未寝”换成“唤起怀民”，结尾那句“吾两人”读起来还一样吗？"
 sourceUrl: "https://zh.wikisource.org/wiki/記承天寺夜遊"
 sourceDate: "1083"
 publicDomain: true
@@ -24,9 +24,9 @@ publicDomain: true
 
 ## English translation
 
-On the twelfth night of the tenth month in the sixth year of Yuanfeng, I was loosening my robe for bed when moonlight came in through the door. Glad of it, I got up and went out. Who was there to share the pleasure? I went to Chengtian Temple to find Zhang Huaimin. He was still awake. Together we walked in the courtyard.
+On the twelfth night of the tenth month in the sixth year of Yuanfeng, I was loosening my robe for bed when moonlight came in through the door. Glad of it, I got up and went out. Who was there to share the pleasure? I went to Chengtian Temple to find Zhang Huaimin. Huaimin, too, was still awake. We went out together into the courtyard.
 
-The ground lay clear as a pool of standing water. Waterweeds crossed and tangled in it. Shadows, as it turned out, of bamboo and cypress. What night is without a moon? What place without bamboo and cypress? All that is scarce is a pair of idle fellows like us.
+The courtyard lay clear and still as a pool. Under the water, strands of weed crossed and recrossed. They were the shadows of bamboo and cypress. What night has no moon? Where are there no bamboos or cypresses? The rare thing is to find two idlers like us.
 
 Set down by one Su, deputy commissioner of militia at Huangzhou.
 

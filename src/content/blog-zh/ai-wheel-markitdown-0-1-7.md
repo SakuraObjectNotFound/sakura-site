@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.1.6 到 0.1.7 的变化
 
 在扫描到的源码中，`markitdown.converter_utils.docx.math.omml.get_char` 的定义出现于 0.1.7，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`key`, `default`, `store`
 
-其中没有默认值的形参为 `key`.
+其中没有默认值的形参为 `key`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `markitdown-0.1.6-py3-none-any.whl` 与 `markitdown-0.1.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "markitdown-0.1.7-py3-none-any.whl" "markitdown.conve
 
 [PyPI · 0.1.6 · 2026-05-26](https://pypi.org/project/markitdown/0.1.6/#files) · [PyPI · 0.1.7 · 2026-07-29](https://pypi.org/project/markitdown/0.1.7/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-准备一份含空字段的最小文件，留存输入字节、解析后的字段和值，再做一次写回与重读。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `get_char`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "markitdown-0.1.7-py3-none-any.whl" "markitdown.conve
 
 ## 思考
 
-空字符串、缺失字段和显式空值会在哪一步失去区别？
+假如项目要同时支持 0.1.6 和 0.1.7，你会在哪一步检查 `get_char` 是否可用？

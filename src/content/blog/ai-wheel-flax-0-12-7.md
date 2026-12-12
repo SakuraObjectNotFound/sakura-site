@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 flax 的 0.12.6 和 0.12.7 两份 Python 发行文件，graphlib.merge 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.6 with 0.12.7
 
-The definition of `flax.nnx.graphlib.merge` shows the following differences.
+Compare the signature of `flax.nnx.graphlib.merge` in 0.12.6 and 0.12.7. Start with the arguments your application passes by name.
 
 - New named parameters · `graphdef_or_graphstate`, `recreate_variables`
 - Names found only in the earlier definition · `graphdef`, `state`
 - New names without a default · `graphdef_or_graphstate`
 - Names formerly required in the definition · `graphdef`, `state`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `flax-0.12.6-py3-none-any.whl` and `flax-0.12.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "flax-0.12.7-py3-none-any.whl" "flax.nnx.graphlib.mer
 
 [PyPI · 0.12.6 · 2026-03-20](https://pypi.org/project/flax/0.12.6/#files) · [PyPI · 0.12.7 · 2026-04-22](https://pypi.org/project/flax/0.12.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `merge` in your tests that worked with 0.12.6. Bind its arguments against the 0.12.7 signature. Record where `graphdef_or_graphstate` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `graphdef_or_graphstate` explicitly. 
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `graphdef_or_graphstate`? What should happen if it reaches `merge` without that value?

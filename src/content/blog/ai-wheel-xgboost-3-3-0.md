@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 xgboost 的 3.2.0 和 3.3.0 两份 Python 发行文件，dask.make_categorical 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.2.0 with 3.3.0
 
-The definition of `xgboost.testing.dask.make_categorical` shows the following differences.
+Compare the signature of `xgboost.testing.dask.make_categorical` in 3.2.0 and 3.3.0. Start with the arguments your application passes by name.
 
 - New named parameters · `n_targets`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `xgboost-3.2.0-py3-none-macosx_12_0_arm64.whl` and `xgboost-3.3.0-py3-none-macosx_12_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `n_targets` explicitly. The source si
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to dask.make_categorical before release?
+What value does `make_categorical` use when you omit `n_targets` in 3.3.0? Which observable result would you compare with 3.2.0?

@@ -10,12 +10,10 @@ draft: false
 summaryZh: "用 Apache Commons Codec 1.17.1 的 Base64.encodeBase64String 将字节编码为 Base64 字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
 ---
 
-Archive date 2026-03-24. First published on 2026-12-12.
-
-Start with two calls. `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` yields `Zg==` and `Base64.encodeBase64String(StringUtils.getBytesUtf8("fo"))` yields `Zm8=`. Keep the pair together when checking a library upgrade.
+`Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` yields `Zg==` and `Base64.encodeBase64String(StringUtils.getBytesUtf8("fo"))` yields `Zm8=`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run Base64.encodeBase64String
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;

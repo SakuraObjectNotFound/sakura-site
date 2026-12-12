@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langchain-text-splitters 1.1.2 与 1.1.3 的 Python 源文件，本次记录定位到 TokenTextSplitter.from_tiktoken_encoder。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.1.2 with 1.1.3
 
 The inspected source contains a definition for `langchain_text_splitters.base.TokenTextSplitter.from_tiktoken_encoder` in 1.1.3. The corresponding path in the other wheel has no matching definition.
 
 Named parameters: `encoding_name`, `model_name`, `allowed_special`, `disallowed_special`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langchain_text_splitters-1.1.2-py3-none-any.whl` and `langchain_text_splitters-1.1.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "langchain_text_splitters-1.1.3-py3-none-any.whl" "la
 
 [PyPI · 1.1.2 · 2026-04-16](https://pypi.org/project/langchain-text-splitters/1.1.2/#files) · [PyPI · 1.1.3 · 2026-10-02](https://pypi.org/project/langchain-text-splitters/1.1.3/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+In two separate environments, follow the import path your application uses to reach `from_tiktoken_encoder`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would look up references to `from_tiktoken_encoder` and trace the import used 
 
 ## A question to consider
 
-Which fixture could look unchanged on screen while differing in a character-by-character comparison?
+If a project supports both 1.1.2 and 1.1.3, where should it check whether `from_tiktoken_encoder` is available?

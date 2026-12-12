@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "anthropic"]
 featured: false
 draft: false
 summaryZh: "2026-07-24 的 Models.dev 记录列出了 claude-opus-5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.06596 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `claude-opus-5` on anthropic. The date identifies t
 
 [Models.dev · 2026-07-24](https://github.com/anomalyco/models.dev/blob/342b5572a06735d0efa8c3c419589051199459d8/providers/anthropic/models/claude-opus-5.toml) · [Git](https://github.com/anomalyco/models.dev/commit/342b5572a06735d0efa8c3c419589051199459d8) · [Model TOML](https://github.com/anomalyco/models.dev/blob/342b5572a06735d0efa8c3c419589051199459d8/models/anthropic/claude-opus-5.toml)
 
-## Work through a text request
+## Cost of a single request
 
-For 8,192 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.06596.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.06596**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `8,192 × 5 ÷ 1,000,000 = 0.04096` |
+| Output | `1,000 × 25 ÷ 1,000,000 = 0.025` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-07/)
 

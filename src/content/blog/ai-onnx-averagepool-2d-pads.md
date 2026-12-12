@@ -10,18 +10,18 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察局部平均池化。固定 test_averagepool_2d_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Archive date 2026-07-18. First published on 2026-12-12.
-
 Only windows covering the changed position can receive its contribution. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
 
-## Inspect the inputs and operator attributes
+At flat index 1176 in `x`, change `0.4209183` to `1.420918`. 9 values change in `y`.
+
+## Inputs and operator settings
 | Input | Type | Shape | First values |
 |---|---|---|---|
 | `x` | `float32` | `[1, 3, 28, 28]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
 
 Explicit node attributes are `{"kernel_shape": [3, 3], "pads": [2, 2, 2, 2]}`.
 
-## Reproduce the perturbation
+## Run the experiment
 In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -33,7 +33,7 @@ from onnx_lab import probe
 probe("test_averagepool_2d_pads", 1176)
 ```
 
-## See which outputs respond
+## What changed in the output
 
 ```text
 x[flat 1176]: 0.4209183 -> 1.420918

@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.7.0 到 0.7.1 的变化
 
 在扫描到的源码中，`onnxscript.function_libs.torch_lib.ops.vision.torchvision_deform_conv2d` 的定义出现于 0.7.1，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`input`, `weight`, `offset`, `mask`, `bias`, `stride_h`, `stride_w`, `pad_h`, `pad_w`, `dilation_h`, `dilation_w`, `groups`, `offset_groups`, `use_mask`
 
-其中没有默认值的形参为 `input`, `weight`, `offset`, `mask`, `bias`, `stride_h`, `stride_w`, `pad_h`, `pad_w`, `dilation_h`, `dilation_w`, `groups`, `offset_groups`, `use_mask`.
+其中没有默认值的形参为 `input`, `weight`, `offset`, `mask`, `bias`, `stride_h`, `stride_w`, `pad_h`, `pad_w`, `dilation_h`, `dilation_w`, `groups`, `offset_groups`, `use_mask`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `onnxscript-0.7.0-py3-none-any.whl` 与 `onnxscript-0.7.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "onnxscript-0.7.1-py3-none-any.whl" "onnxscript.funct
 
 [PyPI · 0.7.0 · 2026-04-20](https://pypi.org/project/onnxscript/0.7.0/#files) · [PyPI · 0.7.1 · 2026-06-29](https://pypi.org/project/onnxscript/0.7.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用两张尺寸不同、各有一个带颜色标记的图做对照，把尺寸、顺序与返回坐标连在同一条记录里。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `torchvision_deform_conv2d`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-06/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "onnxscript-0.7.1-py3-none-any.whl" "onnxscript.funct
 
 ## 思考
 
-若结果的行列顺序发生变化，哪个标记能最快暴露它？
+假如项目要同时支持 0.7.0 和 0.7.1，你会在哪一步检查 `torchvision_deform_conv2d` 是否可用？

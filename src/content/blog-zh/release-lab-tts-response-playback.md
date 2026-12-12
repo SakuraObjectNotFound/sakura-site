@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-07-18，本站首次发布于 2026-12-12。
-
 LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。 [langchain4j/langchain4j 1.18.0 · 2026-07-17](https://github.com/langchain4j/langchain4j/releases/tag/1.18.0)
 
 ## 在项目里验证

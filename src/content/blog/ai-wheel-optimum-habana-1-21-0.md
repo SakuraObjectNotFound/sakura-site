@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 optimum-habana 的 1.20.0 和 1.21.0 两份 Python 发行文件，misc.speed_metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.20.0 with 1.21.0
 
-The definition of `optimum.habana.utils.misc.speed_metrics` shows the following differences.
+Compare the signature of `optimum.habana.utils.misc.speed_metrics` in 1.20.0 and 1.21.0. Start with the arguments your application passes by name.
 
 - New named parameters · `end_time`
 - New names without a default · `end_time`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `optimum_habana-1.20.0-py3-none-any.whl` and `optimum_habana-1.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "optimum_habana-1.21.0-py3-none-any.whl" "optimum.hab
 
 [PyPI · 1.20.0 · 2026-01-14](https://pypi.org/project/optimum-habana/1.20.0/#files) · [PyPI · 1.21.0 · 2026-04-16](https://pypi.org/project/optimum-habana/1.21.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Fix a small batch and a seed. Save input order and the first output, then check the order before comparing repeated runs.
+Find a call to `speed_metrics` in your tests that worked with 1.20.0. Bind its arguments against the 1.21.0 signature. Record where `end_time` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `end_time` explicitly. The source sig
 
 ## A question to consider
 
-How would you verify ordering when both versions receive the same records?
+Where does your caller get `end_time`? What should happen if it reaches `speed_metrics` without that value?

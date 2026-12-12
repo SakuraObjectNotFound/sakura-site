@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.3.11 到 0.3.12 的变化
 
 在扫描到的源码中，`langgraph_sdk.cache.swr` 的定义出现于 0.3.12，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`key`, `loader`, `fresh_for`, `max_age`, `model`
 
-其中没有默认值的形参为 `key`, `loader`.
+其中没有默认值的形参为 `key`, `loader`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langgraph_sdk-0.3.11-py3-none-any.whl` 与 `langgraph_sdk-0.3.12-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.12-py3-none-any.whl" "langgraph_sd
 
 [PyPI · 0.3.11 · 2026-03-11](https://pypi.org/project/langgraph-sdk/0.3.11/#files) · [PyPI · 0.3.12 · 2026-03-18](https://pypi.org/project/langgraph-sdk/0.3.12/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `swr`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-03/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "langgraph_sdk-0.3.12-py3-none-any.whl" "langgraph_sd
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+假如项目要同时支持 0.3.11 和 0.3.12，你会在哪一步检查 `swr` 是否可用？

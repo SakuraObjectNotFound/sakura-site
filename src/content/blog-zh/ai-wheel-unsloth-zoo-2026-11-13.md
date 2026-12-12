@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.11.12 到 2026.11.13 的变化
 
-在 `unsloth_zoo.mlx.generate.prefill_image_prompt` 的定义位置，可以看到这些差异。
+从 2026.11.12 升到 2026.11.13 时，先看 `unsloth_zoo.mlx.generate.prefill_image_prompt` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `progress`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.11.12-py3-none-any.whl` 与 `unsloth_zoo-2026.11.13-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.11.13-py3-none-any.whl" "unsloth_zo
 
 [PyPI · 2026.11.12 · 2026-11-25](https://pypi.org/project/unsloth-zoo/2026.11.12/#files) · [PyPI · 2026.11.13 · 2026-11-30](https://pypi.org/project/unsloth-zoo/2026.11.13/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+保留一条在 2026.11.12 下通过的 `prefill_image_prompt` 调用，原样放到 2026.11.13 里跑一遍。再按新签名给 `progress` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-11/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.11.13-py3-none-any.whl" "unsloth_zo
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+用 2026.11.13 调用 `prefill_image_prompt` 时，省略 `progress` 会取什么值？你准备拿哪一项结果和 2026.11.12 对照？

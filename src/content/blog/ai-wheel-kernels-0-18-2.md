@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.17.3 和 0.18.2 两份 Python 发行文件，layer.kernelize_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.17.3 with 0.18.2
 
-The definition of `kernels.layer.layer.kernelize_layer` shows the following differences.
+Compare the signature of `kernels.layer.layer.kernelize_layer` in 0.17.3 and 0.18.2. Start with the arguments your application passes by name.
 
 - New named parameters · `device_index`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.17.3-cp314-cp314t-win32.whl` and `kernels-0.18.2-cp314-cp314t-win32.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -37,4 +38,4 @@ I would record whether the caller supplies `device_index` explicitly. The source
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to layer.kernelize_layer before release?
+What value does `kernelize_layer` use when you omit `device_index` in 0.18.2? Which observable result would you compare with 0.17.3?

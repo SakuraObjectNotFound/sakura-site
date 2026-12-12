@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-05-06", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.4.4 到 0.5.0 的变化
 
-在 `mlx_vlm.server.responses_endpoint` 的定义位置，可以看到这些差异。
+从 0.4.4 升到 0.5.0 时，先看 `mlx_vlm.server.responses_endpoint` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `request`
 - 旧版单有的形参 · `openai_request`
 - 新增无默认值项 · `request`
 - 旧版单有的无默认值项 · `openai_request`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `mlx_vlm-0.4.4-py3-none-any.whl` 与 `mlx_vlm-0.5.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "mlx_vlm-0.5.0-py3-none-any.whl" "mlx_vlm.server.resp
 
 [PyPI · 0.4.4 · 2026-04-04](https://pypi.org/project/mlx-vlm/0.4.4/#files) · [PyPI · 0.5.0 · 2026-05-06](https://pypi.org/project/mlx-vlm/0.5.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-保留一个单轮请求和一个带前文的请求；对照输入字段、响应结构和消费端最终读到的值。
+从测试里找一条在 0.4.4 上跑通过的 `responses_endpoint` 调用。把原参数按 0.5.0 的签名绑定一次，查清 `request` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-05/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "mlx_vlm-0.5.0-py3-none-any.whl" "mlx_vlm.server.resp
 
 ## 思考
 
-如果单轮样例通过，带前文的请求还会经过哪一条不同的数据路径？
+你的调用方从哪里取得 `request`？如果拿不到这个值，调用 `responses_endpoint` 的流程应该在哪一步停下来？

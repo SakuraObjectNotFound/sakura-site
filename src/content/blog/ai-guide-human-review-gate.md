@@ -6,11 +6,10 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "以调换会议时间为例，设计从只读查询到人工确认的流程。整套练习使用虚构日历和本地台账。"
 ---
-
-Archive date 2026-11-03. First published here on 2026-12-12.
 
 ## Prepare the exercise
 

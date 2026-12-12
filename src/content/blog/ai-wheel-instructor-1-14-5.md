@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 instructor 1.14.4 与 1.14.5 的发行元数据，检查 ty 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.14.4 with 1.14.5
+
+Find `ty` in the lockfile for your deployed application. Compare the pinned version with the declarations for 1.14.4 and 1.14.5. A dependency can also arrive through another package.
 
 | Release | Declaration for ty |
 |---|---|
 | 1.14.4 | `>=0.0.1a23` |
 | 1.14.5 | not listed directly |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `instructor-1.14.4-py3-none-any.whl` and `instructor-1.14.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for ty beside these declarations. A manifes
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to ty before release?
+Which package in your environment sets the tightest constraint on `ty`? What version would the resolver pick after the upgrade?

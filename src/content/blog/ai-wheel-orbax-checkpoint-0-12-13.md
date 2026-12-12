@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 orbax-checkpoint 的 0.12.12 和 0.12.13 两份 Python 发行文件，test_utils.is_compression_used 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.12.12 with 0.12.13
 
-The definition of `orbax.checkpoint.test_utils.is_compression_used` shows the following differences.
+Compare the signature of `orbax.checkpoint.test_utils.is_compression_used` in 0.12.12 and 0.12.13. Start with the arguments your application passes by name.
 
 - New named parameters · `expected_codec`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `orbax_checkpoint-0.12.12-py3-none-any.whl` and `orbax_checkpoint-0.12.13-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "orbax_checkpoint-0.12.13-py3-none-any.whl" "orbax.ch
 
 [PyPI · 0.12.12 · 2026-11-19](https://pypi.org/project/orbax-checkpoint/0.12.12/#files) · [PyPI · 0.12.13 · 2026-11-30](https://pypi.org/project/orbax-checkpoint/0.12.13/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 0.12.12 call to `is_compression_used` and repeat it on 0.12.13 with the same arguments. Then pass `expected_codec` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.12.13.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `expected_codec` explicitly. The sour
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `is_compression_used` use when you omit `expected_codec` in 0.12.13? Which observable result would you compare with 0.12.12?

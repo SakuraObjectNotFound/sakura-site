@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "逐项比对 langgraph-checkpoint-sqlite 3.0.3 与 3.1.0 的 Python 源文件，本次记录定位到 SqliteSaver.get_delta_channel_history。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.0.3 with 3.1.0
 
 The inspected source contains a definition for `langgraph.checkpoint.sqlite.SqliteSaver.get_delta_channel_history` in 3.1.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `config`, `channels`
 
 Parameters with no declared default include `config`, `channels`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `langgraph_checkpoint_sqlite-3.0.3-py3-none-any.whl` and `langgraph_checkpoint_sqlite-3.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "langgraph_checkpoint_sqlite-3.1.0-py3-none-any.whl" 
 
 [PyPI · 3.0.3 · 2026-01-19](https://pypi.org/project/langgraph-checkpoint-sqlite/3.0.3/#files) · [PyPI · 3.1.0 · 2026-05-12](https://pypi.org/project/langgraph-checkpoint-sqlite/3.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+In two separate environments, follow the import path your application uses to reach `get_delta_channel_history`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -43,4 +44,4 @@ I would look up references to `get_delta_channel_history` and trace the import u
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+If a project supports both 3.0.3 and 3.1.0, where should it check whether `get_delta_channel_history` is available?

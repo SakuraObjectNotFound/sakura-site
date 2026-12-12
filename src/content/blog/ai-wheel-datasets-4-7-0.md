@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 datasets 的 4.6.1 和 4.7.0 两份 Python 发行文件，Dataset.from_list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.6.1 with 4.7.0
 
-The definition of `datasets.arrow_dataset.Dataset.from_list` shows the following differences.
+Compare the signature of `datasets.arrow_dataset.Dataset.from_list` in 4.6.1 and 4.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `on_mixed_types`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `datasets-4.6.1-py3-none-any.whl` and `datasets-4.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "datasets-4.7.0-py3-none-any.whl" "datasets.arrow_dat
 
 [PyPI · 4.6.1 · 2026-02-27](https://pypi.org/project/datasets/4.6.1/#files) · [PyPI · 4.7.0 · 2026-03-09](https://pypi.org/project/datasets/4.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 4.6.1 call to `from_list` and repeat it on 4.7.0 with the same arguments. Then pass `on_mixed_types` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.7.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `on_mixed_types` explicitly. The sour
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `from_list` use when you omit `on_mixed_types` in 4.7.0? Which observable result would you compare with 4.6.1?

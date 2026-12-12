@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 label-studio-sdk 的 2.1.3 和 2.1.4 两份 Python 发行文件，hs_backends.run_hs_backend 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.1.3 with 2.1.4
 
-The definition of `label_studio_sdk.converter.hs_backends.run_hs_backend` shows the following differences.
+Compare the signature of `label_studio_sdk.converter.hs_backends.run_hs_backend` in 2.1.3 and 2.1.4. Start with the arguments your application passes by name.
 
 - New named parameters · `surface`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `label_studio_sdk-2.1.3-py3-none-any.whl` and `label_studio_sdk-2.1.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "label_studio_sdk-2.1.4-py3-none-any.whl" "label_stud
 
 [PyPI · 2.1.3 · 2026-10-29](https://pypi.org/project/label-studio-sdk/2.1.3/#files) · [PyPI · 2.1.4 · 2026-11-05](https://pypi.org/project/label-studio-sdk/2.1.4/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.1.3 call to `run_hs_backend` and repeat it on 2.1.4 with the same arguments. Then pass `surface` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.4.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `surface` explicitly. The source sign
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `run_hs_backend` use when you omit `surface` in 2.1.4? Which observable result would you compare with 2.1.3?

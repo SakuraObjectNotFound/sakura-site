@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 kernels 的 0.11.7 和 0.12.0 两份 Python 发行文件，utils.load_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.11.7 with 0.12.0
 
-The definition of `kernels.utils.load_kernel` shows the following differences.
+Compare the signature of `kernels.utils.load_kernel` in 0.11.7 and 0.12.0. Start with the arguments your application passes by name.
 
 - New names without a default · `lockfile`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `kernels-0.11.7-py3-none-any.whl` and `kernels-0.12.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "kernels-0.12.0-py3-none-any.whl" "kernels.utils.load
 
 [PyPI · 0.11.7 · 2026-01-08](https://pypi.org/project/kernels/0.11.7/#files) · [PyPI · 0.12.0 · 2026-01-24](https://pypi.org/project/kernels/0.12.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Find a call to `load_kernel` in your tests that worked with 0.11.7. Bind its arguments against the 0.12.0 signature. Record where `lockfile` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-01/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `lockfile` explicitly. The source sig
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+Where does your caller get `lockfile`? What should happen if it reaches `load_kernel` without that value?

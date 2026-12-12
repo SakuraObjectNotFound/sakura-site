@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openai 的 3.41.0 和 3.42.0 两份 Python 发行文件，Responses.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.41.0 with 3.42.0
 
-The definition of `openai.resources.responses.responses.Responses.parse` shows the following differences.
+Compare the signature of `openai.resources.responses.responses.Responses.parse` in 3.41.0 and 3.42.0. Start with the arguments your application passes by name.
 
 - New named parameters · `parse_as`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai-3.41.0-py3-none-any.whl` and `openai-3.42.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai-3.42.0-py3-none-any.whl" "openai.resources.re
 
 [PyPI · 3.41.0 · 2026-10-28](https://pypi.org/project/openai/3.41.0/#files) · [PyPI · 3.42.0 · 2026-10-31](https://pypi.org/project/openai/3.42.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 3.41.0 call to `parse` and repeat it on 3.42.0 with the same arguments. Then pass `parse_as` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.42.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `parse_as` explicitly. The source sig
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `parse` use when you omit `parse_as` in 3.42.0? Which observable result would you compare with 3.41.0?

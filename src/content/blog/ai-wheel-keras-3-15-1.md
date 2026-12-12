@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 keras 的 3.12.3 和 3.15.1 两份 Python 发行文件，rnn.gru 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.12.3 with 3.15.1
 
-The definition of `keras.src.backend.torch.rnn.gru` shows the following differences.
+Compare the signature of `keras.src.backend.torch.rnn.gru` in 3.12.3 and 3.15.1. Start with the arguments your application passes by name.
 
 - New named parameters · `inputs`, `initial_state`, `mask`, `kernel`, `recurrent_kernel`, `bias`, `activation`, `recurrent_activation`, `return_sequences`, `go_backwards`, `unroll`, `reset_after`
 - New names without a default · `inputs`, `initial_state`, `mask`, `kernel`, `recurrent_kernel`, `bias`, `activation`, `recurrent_activation`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `keras-3.12.3-py3-none-any.whl` and `keras-3.15.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +39,4 @@ I would record whether the caller supplies `inputs` explicitly. The source signa
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to rnn.gru before release?
+Where does your caller get `inputs`? What should happen if it reaches `gru` without that value?

@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://arxiv.org/abs/2606.13681v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 把周五的流程改到周三
 
-EvoArena 把环境更新排成序列，观察助手如何沿用或修正以前学到的内容。记得旧流程与能采用新流程，可以由不同的测试题区分。
+第一轮告诉助手报表周五提交、发给财务组。下一轮只把截止日期改到周三。第三轮请它起草一份提醒，同时写明收件人和日期。
+
+分别给“周三”和“财务组”打分。只改对日期却忘了收件人，说明这次更新还影响了原本应保留的信息。
+
+### 论文原文
 
 [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments · arXiv v1 · 2026-06-11](https://arxiv.org/abs/2606.13681v1)
 

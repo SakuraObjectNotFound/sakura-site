@@ -7,16 +7,17 @@ ai: {"kind": "news", "eventDate": "2026-08-18", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.12.8 到 0.12.9 的变化
 
-在 `flax.nnx.variablelib.GetVariable.abstract_eval` 的定义位置，可以看到这些差异。
+从 0.12.8 升到 0.12.9 时，先看 `flax.nnx.variablelib.GetVariable.abstract_eval` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `has_qdd`
 - 旧版单有的无默认值项 · `has_qdd`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `flax-0.12.8-py3-none-any.whl` 与 `flax-0.12.9-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "flax-0.12.9-py3-none-any.whl" "flax.nnx.variablelib.
 
 [PyPI · 0.12.8 · 2026-07-20](https://pypi.org/project/flax/0.12.8/#files) · [PyPI · 0.12.9 · 2026-08-18](https://pypi.org/project/flax/0.12.9/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一个正常结果和一个已知偏差，逐项记下记录编号、分数及分母，避免只对比汇总值。
+在调用代码里搜索 `has_qdd`，挑一个具体的值，沿着封装层追到 `abstract_eval`。在 0.12.8 和 0.12.9 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ python inspect_ai_wheel.py "flax-0.12.9-py3-none-any.whl" "flax.nnx.variablelib.
 
 ## 思考
 
-若总分相同，两条记录的评分是否可能已经互换？
+在 0.12.9 里重放一次 `abstract_eval` 调用，参数 `has_qdd` 最终去了哪里？把外层封装也一起查一遍。

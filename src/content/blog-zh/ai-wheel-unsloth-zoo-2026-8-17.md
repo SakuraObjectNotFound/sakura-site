@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.8.16 到 2026.8.17 的变化
 
-在 `unsloth_zoo.mlx.preference.tokenize_preference_row` 的定义位置，可以看到这些差异。
+从 2026.8.16 升到 2026.8.17 时，先看 `unsloth_zoo.mlx.preference.tokenize_preference_row` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `length_policy`
 - 旧版单有的形参 · `max_seq_length`
 - 新增无默认值项 · `length_policy`
 - 旧版单有的无默认值项 · `max_seq_length`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.8.16-py3-none-any.whl` 与 `unsloth_zoo-2026.8.17-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.8.17-py3-none-any.whl" "unsloth_zoo
 
 [PyPI · 2026.8.16 · 2026-08-27](https://pypi.org/project/unsloth-zoo/2026.8.16/#files) · [PyPI · 2026.8.17 · 2026-09-01](https://pypi.org/project/unsloth-zoo/2026.8.17/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一输入保留空字符串、带重音字符和末尾有空格三个变体，比较长度以及一次完整往返后的值。
+从测试里找一条在 2026.8.16 上跑通过的 `tokenize_preference_row` 调用。把原参数按 2026.8.17 的签名绑定一次，查清 `length_policy` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.8.17-py3-none-any.whl" "unsloth_zoo
 
 ## 思考
 
-哪个样例最容易在展示时看起来相同，却在逐字符比较时有差别？
+你的调用方从哪里取得 `length_policy`？如果拿不到这个值，调用 `tokenize_preference_row` 的流程应该在哪一步停下来？

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 nltk 的 3.9.4 和 3.10.0 两份 Python 发行文件，TokenSearcher.findall 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.9.4 with 3.10.0
 
-The definition of `nltk.text.TokenSearcher.findall` shows the following differences.
+Compare the signature of `nltk.text.TokenSearcher.findall` in 3.9.4 and 3.10.0. Start with the arguments your application passes by name.
 
 - New named parameters · `timeout`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `nltk-3.9.4-py3-none-any.whl` and `nltk-3.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "nltk-3.10.0-py3-none-any.whl" "nltk.text.TokenSearch
 
 [PyPI · 3.9.4 · 2026-03-24](https://pypi.org/project/nltk/3.9.4/#files) · [PyPI · 3.10.0 · 2026-07-08](https://pypi.org/project/nltk/3.10.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Take a working 3.9.4 call to `findall` and repeat it on 3.10.0 with the same arguments. Then pass `timeout` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 3.10.0.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `timeout` explicitly. The source sign
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+What value does `findall` use when you omit `timeout` in 3.10.0? Which observable result would you compare with 3.9.4?

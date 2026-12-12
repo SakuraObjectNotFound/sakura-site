@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-04-24，本站首次发布于 2026-12-12。
-
 LangChain4j 1.13.1 修正了有类型的 A2A 智能体如何取得实参类型。日志中的 17 既可能是数字，也可能是两个字符。 [langchain4j/langchain4j 1.13.1 · 2026-04-23](https://github.com/langchain4j/langchain4j/releases/tag/1.13.1)
 
 ## 在项目里验证

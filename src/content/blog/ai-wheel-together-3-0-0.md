@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 together 的 2.42.0 和 3.0.0 两份 Python 发行文件，EndpointsResource.retrieve 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.42.0 with 3.0.0
 
-The definition of `together.resources.endpoints.endpoints.EndpointsResource.retrieve` shows the following differences.
+Compare the signature of `together.resources.endpoints.endpoints.EndpointsResource.retrieve` in 2.42.0 and 3.0.0. Start with the arguments your application passes by name.
 
 - New named parameters · `id`, `project_id`
 - Names found only in the earlier definition · `endpoint_id`
 - New names without a default · `id`
 - Names formerly required in the definition · `endpoint_id`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `together-2.42.0-py3-none-any.whl` and `together-3.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "together-3.0.0-py3-none-any.whl" "together.resources
 
 [PyPI · 2.42.0 · 2026-10-18](https://pypi.org/project/together/2.42.0/#files) · [PyPI · 3.0.0 · 2026-10-22](https://pypi.org/project/together/3.0.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `retrieve` in your tests that worked with 2.42.0. Bind its arguments against the 3.0.0 signature. Record where `id` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `id` explicitly. The source signature
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `id`? What should happen if it reaches `retrieve` without that value?

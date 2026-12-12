@@ -7,16 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.2.5 到 4.2.6 的变化
+
+先在部署用的锁文件里找到 `langchain-core`，记下实际锁定的版本，再对照 4.2.5 和 4.2.6 的声明。即使直接依赖里找不到它，其他包也可能把它带进来。
 
 | 发行版本 | langchain-core 的声明 |
 |---|---|
 | 4.2.5 | `<2.0.0,>=1.3.2` |
 | 4.2.6 | `<2.0.0,>=1.4.7` |
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langchain_google_genai-4.2.5-py3-none-any.whl` 与 `langchain_google_genai-4.2.6-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -37,4 +40,4 @@ python inspect_ai_wheel.py "langchain_google_genai-4.2.6-py3-none-any.whl"
 
 ## 思考
 
-要把 langchain-core 的这次变化放进发布验收，你会选哪份现有环境记录或最小输入作对照？
+在你的项目里，哪个包对 `langchain-core` 的版本限制最严？升级后，解析器会选中哪个版本？

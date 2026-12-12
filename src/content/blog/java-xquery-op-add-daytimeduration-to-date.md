@@ -10,12 +10,12 @@ draft: false
 summaryZh: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长与日期相加。本例并排记录每次查询返回的条目数量和内容，跟踪 add-dayTimeDuration-to-date 在不同输入上的结果。"
 ---
 
-Archive date 2026-12-06. First published on 2026-12-12.
+The first query is `xs:date("1983-11-17Z") + xs:dayTimeDuration("P0DT0H0M0S")`.
 
-An empty result sequence and a sequence containing one empty string can look alike in a log. Print the item count before each string value. The first query is `xs:date("1983-11-17Z") + xs:dayTimeDuration("P0DT0H0M0S")`.
+Read the `items` lines first. Each query returns 1 item. The brackets around each value make an empty string visible in the log.
 
 ## Run the queries on the JVM
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;

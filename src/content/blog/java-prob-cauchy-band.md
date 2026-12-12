@@ -10,14 +10,12 @@ draft: false
 summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
 ---
 
-Archive date 2026-02-08. First published on 2026-12-12.
+Probability inside the interval ≈ **60.241638%**.
 
-A heavy-tailed residual with location zero and scale one for testing a tail budget.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.CauchyDistribution;

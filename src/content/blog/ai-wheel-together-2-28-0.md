@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "逐项比对 together 2.27.1 与 2.28.0 的 Python 源文件，本次记录定位到 RealtimeResource.transcription。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.27.1 with 2.28.0
 
 The inspected source contains a definition for `together.resources.realtime.RealtimeResource.transcription` in 2.28.0. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `model`, `input_audio_format`, `sample_rate`, `language`, `pro
 
 Parameters with no declared default include `model`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `together-2.27.1-py3-none-any.whl` and `together-2.28.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "together-2.28.0-py3-none-any.whl" "together.resource
 
 [PyPI · 2.27.1 · 2026-07-23](https://pypi.org/project/together/2.27.1/#files) · [PyPI · 2.28.0 · 2026-07-24](https://pypi.org/project/together/2.28.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+In two separate environments, follow the import path your application uses to reach `transcription`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -43,4 +44,4 @@ I would look up references to `transcription` and trace the import used by the a
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+If a project supports both 2.27.1 and 2.28.0, where should it check whether `transcription` is available?

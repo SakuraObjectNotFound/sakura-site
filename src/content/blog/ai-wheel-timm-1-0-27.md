@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 timm 的 1.0.26 和 1.0.27 两份 Python 发行文件，naflexvit.batch_patchify 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.26 with 1.0.27
 
-The definition of `timm.models.naflexvit.batch_patchify` shows the following differences.
+Compare the signature of `timm.models.naflexvit.batch_patchify` in 1.0.26 and 1.0.27. Start with the arguments your application passes by name.
 
 - New named parameters · `channels_last`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `timm-1.0.26-py3-none-any.whl` and `timm-1.0.27-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "timm-1.0.27-py3-none-any.whl" "timm.models.naflexvit
 
 [PyPI · 1.0.26 · 2026-03-23](https://pypi.org/project/timm/1.0.26/#files) · [PyPI · 1.0.27 · 2026-05-08](https://pypi.org/project/timm/1.0.27/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 1.0.26 call to `batch_patchify` and repeat it on 1.0.27 with the same arguments. Then pass `channels_last` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.0.27.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `channels_last` explicitly. The sourc
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `batch_patchify` use when you omit `channels_last` in 1.0.27? Which observable result would you compare with 1.0.26?

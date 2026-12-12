@@ -6,13 +6,18 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://arxiv.org/abs/2612.02428v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 summaryZh: "这篇综述从渲染的角度讨论视频生成：场景、走位或参考图可以事先指定，再由模型补全画面细节。读者可以据此区分创意自由与必须保留的约束。"
 ---
 
-What the paper studies
+## Run the same storyboard three times
 
-This survey views video generation as rendering from a specification. Scene layout, movement or references can be supplied in advance while the model fills in visual detail.
+Write a short shot description. A red umbrella enters from the left, passes a lamp at second two and leaves to the right. Treat direction, crossing time and exit position as three acceptance criteria.
+
+Generate three versions and compare frames at matching times. Check the required motion first, then assess rainfall, reflections and lighting separately. The next storyboard can spell out whichever cue proved ambiguous.
+
+### Research paper
 
 [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond · arXiv v1 · 2026-12-01](https://arxiv.org/abs/2612.02428v1)
 

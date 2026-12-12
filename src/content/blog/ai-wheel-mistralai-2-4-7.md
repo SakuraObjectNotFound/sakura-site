@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 2.4.5 和 2.4.7 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.4.5 with 2.4.7
 
-The definition of `mistralai.gcp.client.chat.Chat.stream` shows the following differences.
+Compare the signature of `mistralai.gcp.client.chat.Chat.stream` in 2.4.5 and 2.4.7. Start with the arguments your application passes by name.
 
 - New named parameters · `reasoning_effort`, `guardrails`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-2.4.5-py3-none-any.whl` and `mistralai-2.4.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mistralai-2.4.7-py3-none-any.whl" "mistralai.gcp.cli
 
 [PyPI · 2.4.5 · 2026-05-07](https://pypi.org/project/mistralai/2.4.5/#files) · [PyPI · 2.4.7 · 2026-05-25](https://pypi.org/project/mistralai/2.4.7/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 2.4.5 call to `stream` and repeat it on 2.4.7 with the same arguments. Then pass `reasoning_effort` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.4.7.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `reasoning_effort` explicitly. The so
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `stream` use when you omit `reasoning_effort` in 2.4.7? Which observable result would you compare with 2.4.5?

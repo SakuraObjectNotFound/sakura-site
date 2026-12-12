@@ -8,17 +8,18 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 llama-stack 的 0.6.1 和 0.7.0 两份 Python 发行文件，ToolGroupsRoutingTable.list_tools 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.6.1 with 0.7.0
 
-The definition of `llama_stack.core.routing_tables.toolgroups.ToolGroupsRoutingTable.list_tools` shows the following differences.
+Compare the signature of `llama_stack.core.routing_tables.toolgroups.ToolGroupsRoutingTable.list_tools` in 0.6.1 and 0.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `request`
 - Names found only in the earlier definition · `toolgroup_id`
 - New names without a default · `request`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `llama_stack-0.6.1-py3-none-any.whl` and `llama_stack-0.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "llama_stack-0.7.0-py3-none-any.whl" "llama_stack.cor
 
 [PyPI · 0.6.1 · 2026-03-30](https://pypi.org/project/llama-stack/0.6.1/#files) · [PyPI · 0.7.0 · 2026-04-01](https://pypi.org/project/llama-stack/0.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Find a call to `list_tools` in your tests that worked with 0.6.1. Bind its arguments against the 0.7.0 signature. Record where `request` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -43,4 +44,4 @@ I would record whether the caller supplies `request` explicitly. The source sign
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+Where does your caller get `request`? What should happen if it reaches `list_tools` without that value?

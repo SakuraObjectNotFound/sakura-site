@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 google-adk 的 1.36.2 和 2.6.0 两份 Python 发行文件，interactions_utils.convert_interaction_event_to_llm_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.36.2 with 2.6.0
 
-The definition of `google.adk.models.interactions_utils.convert_interaction_event_to_llm_response` shows the following differences.
+Compare the signature of `google.adk.models.interactions_utils.convert_interaction_event_to_llm_response` in 1.36.2 and 2.6.0. Start with the arguments your application passes by name.
 
 - New named parameters · `state`
 - Names found only in the earlier definition · `aggregated_parts`
 - New names without a default · `state`
 - Names formerly required in the definition · `aggregated_parts`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `google_adk-1.36.2-py3-none-any.whl` and `google_adk-2.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "google_adk-2.6.0-py3-none-any.whl" "google.adk.model
 
 [PyPI · 1.36.2 · 2026-07-21](https://pypi.org/project/google-adk/1.36.2/#files) · [PyPI · 2.6.0 · 2026-07-30](https://pypi.org/project/google-adk/2.6.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Find a call to `convert_interaction_event_to_llm_response` in your tests that worked with 1.36.2. Bind its arguments against the 2.6.0 signature. Record where `state` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `state` explicitly. The source signat
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+Where does your caller get `state`? What should happen if it reaches `convert_interaction_event_to_llm_response` without that value?

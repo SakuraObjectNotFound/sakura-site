@@ -8,16 +8,19 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 dspy 3.2.0 与 3.2.1 的发行元数据，检查 litellm 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 3.2.0 with 3.2.1
+
+Find `litellm` in the lockfile for your deployed application. Compare the pinned version with the declarations for 3.2.0 and 3.2.1. A dependency can also arrive through another package.
 
 | Release | Declaration for litellm |
 |---|---|
 | 3.2.0 | `<=1.82.6,>=1.64.0` |
 | 3.2.1 | `>=1.64.0` |
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dspy-3.2.0-py3-none-any.whl` and `dspy-3.2.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -38,4 +41,4 @@ I would place the project lock entry for litellm beside these declarations. A ma
 
 ## A question to consider
 
-Which existing environment record or minimal input would you retain when checking the change to litellm before release?
+Which package in your environment sets the tightest constraint on `litellm`? What version would the resolver pick after the upgrade?

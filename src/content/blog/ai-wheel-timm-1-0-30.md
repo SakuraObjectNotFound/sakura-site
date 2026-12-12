@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 timm 的 1.0.29 和 1.0.30 两份 Python 发行文件，naflexvit.get_block_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.0.29 with 1.0.30
 
-The definition of `timm.models.naflexvit.get_block_fn` shows the following differences.
+Compare the signature of `timm.models.naflexvit.get_block_fn` in 1.0.29 and 1.0.30. Start with the arguments your application passes by name.
 
 - New named parameters · `block_idx`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `timm-1.0.29-py3-none-any.whl` and `timm-1.0.30-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "timm-1.0.30-py3-none-any.whl" "timm.models.naflexvit
 
 [PyPI · 1.0.29 · 2026-08-28](https://pypi.org/project/timm/1.0.29/#files) · [PyPI · 1.0.30 · 2026-09-22](https://pypi.org/project/timm/1.0.30/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 1.0.29 call to `get_block_fn` and repeat it on 1.0.30 with the same arguments. Then pass `block_idx` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.0.30.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `block_idx` explicitly. The source si
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `get_block_fn` use when you omit `block_idx` in 1.0.30? Which observable result would you compare with 1.0.29?

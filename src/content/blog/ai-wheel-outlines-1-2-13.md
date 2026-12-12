@@ -8,16 +8,17 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 outlines 的 1.2.12 和 1.2.13 两份 Python 发行文件，dottxt.from_dottxt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.2.12 with 1.2.13
 
-The definition of `outlines.models.dottxt.from_dottxt` shows the following differences.
+Compare the signature of `outlines.models.dottxt.from_dottxt` in 1.2.12 and 1.2.13. Start with the arguments your application passes by name.
 
 - New named parameters · `model`
 - Names found only in the earlier definition · `model_name`, `model_revision`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `outlines-1.2.12-py3-none-any.whl` and `outlines-1.2.13-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "outlines-1.2.13-py3-none-any.whl" "outlines.models.d
 
 [PyPI · 1.2.12 · 2026-03-03](https://pypi.org/project/outlines/1.2.12/#files) · [PyPI · 1.2.13 · 2026-05-04](https://pypi.org/project/outlines/1.2.13/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Search your call sites for `model_name`. Trace one value through the wrapper down to `from_dottxt`. Test the call with the same input on 1.2.12 and 1.2.13, and check where each version consumes that value.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -42,4 +43,4 @@ I would record whether the caller supplies `model` explicitly. The source signat
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+Where does `model_name` go when you replay a call to `from_dottxt` against 1.2.13? Check the wrapper as well as the function signature.

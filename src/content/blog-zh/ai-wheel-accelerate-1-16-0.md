@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-11-16", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.15.0 到 1.16.0 的变化
 
-在 `accelerate.commands.estimate.estimate_training_usage` 的定义位置，可以看到这些差异。
+从 1.15.0 升到 1.16.0 时，先看 `accelerate.commands.estimate.estimate_training_usage` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 旧版单有的形参 · `msamp_config`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `accelerate-1.15.0-py3-none-any.whl` 与 `accelerate-1.16.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "accelerate-1.16.0-py3-none-any.whl" "accelerate.comm
 
 [PyPI · 1.15.0 · 2026-09-09](https://pypi.org/project/accelerate/1.15.0/#files) · [PyPI · 1.16.0 · 2026-11-16](https://pypi.org/project/accelerate/1.16.0/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+在调用代码里搜索 `msamp_config`，挑一个具体的值，沿着封装层追到 `estimate_training_usage`。在 1.15.0 和 1.16.0 上各跑一次同样的输入，记录两版代码分别在哪一步用到它。
 
 [本月 AI 情报](/zh/ai/month/2026-11/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "accelerate-1.16.0-py3-none-any.whl" "accelerate.comm
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+在 1.16.0 里重放一次 `estimate_training_usage` 调用，参数 `msamp_config` 最终去了哪里？把外层封装也一起查一遍。

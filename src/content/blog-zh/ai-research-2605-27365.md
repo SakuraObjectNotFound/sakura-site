@@ -6,12 +6,17 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-26", "source": "https://arxiv.org/abs/2605.27365v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
+updatedDate: 2026-12-12
 draft: false
 ---
 
-## 研究内容
+## 同一按钮，两个坐标系
 
-LocateAnything 研究用并行方式解码框和点，把一个物体的位置当成有内部关系的几何量来处理。页面标注场景尤其容易检查这种差别。
+在 800 像素宽的截图里，假设按钮的左右边界是 200 和 320。把整张图等比缩到 400 像素宽，预期边界就变成 100 和 160。
+
+先把两个预测框换到相同尺度，再比中心偏移和宽度变化。中心点落在按钮上，边框仍可能覆盖隔壁的控件，这会直接影响后续标注。
+
+### 论文原文
 
 [LocateAnything: Fast and High-Quality Vision-Language Grounding with Parallel Box Decoding · arXiv v1 · 2026-05-26](https://arxiv.org/abs/2605.27365v1)
 

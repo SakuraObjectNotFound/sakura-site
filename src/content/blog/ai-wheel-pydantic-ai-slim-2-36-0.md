@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 pydantic-ai-slim 的 2.35.3 和 2.36.0 两份 Python 发行文件，Agent.instructions 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.35.3 with 2.36.0
 
-The definition of `pydantic_ai.agent.Agent.instructions` shows the following differences.
+Compare the signature of `pydantic_ai.agent.Agent.instructions` in 2.35.3 and 2.36.0. Start with the arguments your application passes by name.
 
 - New named parameters · `name`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `pydantic_ai_slim-2.35.3-py3-none-any.whl` and `pydantic_ai_slim-2.36.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "pydantic_ai_slim-2.36.0-py3-none-any.whl" "pydantic_
 
 [PyPI · 2.35.3 · 2026-08-28](https://pypi.org/project/pydantic-ai-slim/2.35.3/#files) · [PyPI · 2.36.0 · 2026-08-29](https://pypi.org/project/pydantic-ai-slim/2.36.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+Take a working 2.35.3 call to `instructions` and repeat it on 2.36.0 with the same arguments. Then pass `name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.36.0.
 
 [This month in AI](/ai/month/2026-08/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `name` explicitly. The source signatu
 
 ## A question to consider
 
-If the task stops halfway, which checkpoint identifies a safe place to resume?
+What value does `instructions` use when you omit `name` in 2.36.0? Which observable result would you compare with 2.35.3?

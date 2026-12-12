@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
 summaryZh: "对照 mlx-lm 的 0.31.3 和 0.32.0 两份 Python 发行文件，generate.batch_generate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.31.3 with 0.32.0
 
-The definition of `mlx_lm.generate.batch_generate` shows the following differences.
+Compare the signature of `mlx_lm.generate.batch_generate` in 0.31.3 and 0.32.0. Start with the arguments your application passes by name.
 
 - New named parameters · `return_token_ids`, `return_logprobs`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mlx_lm-0.31.3-py3-none-any.whl` and `mlx_lm-0.32.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "mlx_lm-0.32.0-py3-none-any.whl" "mlx_lm.generate.bat
 
 [PyPI · 0.31.3 · 2026-04-22](https://pypi.org/project/mlx-lm/0.31.3/#files) · [PyPI · 0.32.0 · 2026-10-01](https://pypi.org/project/mlx-lm/0.32.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a short reply delivered in three chunks. Record the first chunk, the completion signal and the assembled text.
+Take a working 0.31.3 call to `batch_generate` and repeat it on 0.32.0 with the same arguments. Then pass `return_token_ids` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.32.0.
 
 [This month in AI](/ai/month/2026-10/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `return_token_ids` explicitly. The so
 
 ## A question to consider
 
-If the final text arrives without a completion signal, how will the consumer know it has finished?
+What value does `batch_generate` use when you omit `return_token_ids` in 0.32.0? Which observable result would you compare with 0.31.3?

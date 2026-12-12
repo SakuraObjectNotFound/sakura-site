@@ -8,9 +8,10 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "逐项比对 dashscope 1.25.16 与 1.25.17 的 Python 源文件，本次记录定位到 HttpSpeechSynthesizer.call。可以用两份原始 wheel 核对定义的位置与参数。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.25.16 with 1.25.17
 
 The inspected source contains a definition for `dashscope.audio.http_tts.http_speech_synthesizer.HttpSpeechSynthesizer.call` in 1.25.17. The corresponding path in the other wheel has no matching definition.
 
@@ -18,7 +19,7 @@ Named parameters: `model`, `text`, `voice`, `audio_format`, `sample_rate`, `stre
 
 Parameters with no declared default include `model`, `text`, `voice`.
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `dashscope-1.25.16-py3-none-any.whl` and `dashscope-1.25.17-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "dashscope-1.25.17-py3-none-any.whl" "dashscope.audio
 
 [PyPI · 1.25.16 · 2026-04-07](https://pypi.org/project/dashscope/1.25.16/#files) · [PyPI · 1.25.17 · 2026-04-16](https://pypi.org/project/dashscope/1.25.17/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Record a short sentence with leading silence. Keep the sample rate, silence duration and resulting time markers.
+In two separate environments, follow the import path your application uses to reach `call`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-04/)
 
@@ -43,4 +44,4 @@ I would look up references to `call` and trace the import used by the applicatio
 
 ## A question to consider
 
-Which two outputs would separate a boundary change from a change in transcription?
+If a project supports both 1.25.16 and 1.25.17, where should it check whether `call` is available?

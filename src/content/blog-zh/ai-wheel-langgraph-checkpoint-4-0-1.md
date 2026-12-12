@@ -7,17 +7,18 @@ ai: {"kind": "news", "eventDate": "2026-02-27", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 4.0.0 到 4.0.1 的变化
 
 在扫描到的源码中，`langgraph.checkpoint.base.BaseCheckpointSaver.with_allowlist` 的定义出现于 4.0.1，另一份 wheel 中同一路径没有对应定义。
 
 显式形参：`extra_allowlist`
 
-其中没有默认值的形参为 `extra_allowlist`.
+其中没有默认值的形参为 `extra_allowlist`。
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `langgraph_checkpoint-4.0.0-py3-none-any.whl` 与 `langgraph_checkpoint-4.0.1-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -30,9 +31,9 @@ python inspect_ai_wheel.py "langgraph_checkpoint-4.0.1-py3-none-any.whl" "langgr
 
 [PyPI · 4.0.0 · 2026-01-12](https://pypi.org/project/langgraph-checkpoint/4.0.0/#files) · [PyPI · 4.0.1 · 2026-02-27](https://pypi.org/project/langgraph-checkpoint/4.0.1/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-给同一会话写入两条不同的演示记录，再打开一个新会话，逐条检查各自能读回的内容。
+分别在两个版本的环境里，沿着项目实际使用的导入路径查找 `with_allowlist`。先记下两边能找到什么对象。能找到时，再核对签名，用本地样本试一次调用。
 
 [本月 AI 情报](/zh/ai/month/2026-02/)
 
@@ -42,4 +43,4 @@ python inspect_ai_wheel.py "langgraph_checkpoint-4.0.1-py3-none-any.whl" "langgr
 
 ## 思考
 
-关闭后重新打开时，哪一项应保留，哪一项只属于当前请求？
+假如项目要同时支持 4.0.0 和 4.0.1，你会在哪一步检查 `with_allowlist` 是否可用？

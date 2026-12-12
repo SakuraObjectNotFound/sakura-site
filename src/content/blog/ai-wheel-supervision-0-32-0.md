@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 supervision 的 0.31.7 和 0.32.0 两份 Python 发行文件，coco.load_coco_annotations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 0.31.7 with 0.32.0
 
-The definition of `supervision.dataset.formats.coco.load_coco_annotations` shows the following differences.
+Compare the signature of `supervision.dataset.formats.coco.load_coco_annotations` in 0.31.7 and 0.32.0. Start with the arguments your application passes by name.
 
 - New named parameters · `mask_rasterizer`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `supervision-0.31.7-py3-none-any.whl` and `supervision-0.32.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "supervision-0.32.0-py3-none-any.whl" "supervision.da
 
 [PyPI · 0.31.7 · 2026-11-11](https://pypi.org/project/supervision/0.31.7/#files) · [PyPI · 0.32.0 · 2026-11-18](https://pypi.org/project/supervision/0.32.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use two images of different sizes, each carrying a coloured mark. Keep dimensions, order and returned coordinates in one record.
+Take a working 0.31.7 call to `load_coco_annotations` and repeat it on 0.32.0 with the same arguments. Then pass `mask_rasterizer` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 0.32.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `mask_rasterizer` explicitly. The sou
 
 ## A question to consider
 
-Which mark would reveal a row-and-column swap most quickly?
+What value does `load_coco_annotations` use when you omit `mask_rasterizer` in 0.32.0? Which observable result would you compare with 0.31.7?

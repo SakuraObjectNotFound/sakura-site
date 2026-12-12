@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-09-25", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 1.2.15 到 1.2.16 的变化
 
-在 `fireworks.training.sdk.client.FiretitanServiceClient.create_training_client` 的定义位置，可以看到这些差异。
+从 1.2.15 升到 1.2.16 时，先看 `fireworks.training.sdk.client.FiretitanServiceClient.create_training_client` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `projection_head_dim`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `fireworks_ai-1.2.15-py3-none-any.whl` 与 `fireworks_ai-1.2.16-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.16-py3-none-any.whl" "fireworks.tra
 
 [PyPI · 1.2.15 · 2026-09-22](https://pypi.org/project/fireworks-ai/1.2.15/#files) · [PyPI · 1.2.16 · 2026-09-25](https://pypi.org/project/fireworks-ai/1.2.16/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+保留一条在 1.2.15 下通过的 `create_training_client` 调用，原样放到 1.2.16 里跑一遍。再按新签名给 `projection_head_dim` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-09/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.16-py3-none-any.whl" "fireworks.tra
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+用 1.2.16 调用 `create_training_client` 时，省略 `projection_head_dim` 会取什么值？你准备拿哪一项结果和 1.2.15 对照？

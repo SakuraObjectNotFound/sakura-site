@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 deepeval 的 4.2.5 和 4.2.6 两份 Python 发行文件，models.initialize_system_one_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 4.2.5 with 4.2.6
 
-The definition of `deepeval.metrics.utils.models.initialize_system_one_model` shows the following differences.
+Compare the signature of `deepeval.metrics.utils.models.initialize_system_one_model` in 4.2.5 and 4.2.6. Start with the arguments your application passes by name.
 
 - New named parameters · `model`, `eval_mode`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `deepeval-4.2.5-py3-none-any.whl` and `deepeval-4.2.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "deepeval-4.2.6-py3-none-any.whl" "deepeval.metrics.u
 
 [PyPI · 4.2.5 · 2026-09-22](https://pypi.org/project/deepeval/4.2.5/#files) · [PyPI · 4.2.6 · 2026-09-24](https://pypi.org/project/deepeval/4.2.6/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 4.2.5 call to `initialize_system_one_model` and repeat it on 4.2.6 with the same arguments. Then pass `model` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 4.2.6.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `model` explicitly. The source signat
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `initialize_system_one_model` use when you omit `model` in 4.2.6? Which observable result would you compare with 4.2.5?

@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "mistral"]
 featured: false
 draft: false
 summaryZh: "2026-11-29 的 Models.dev 记录列出了 voxtral-small-2507 的文本费率和长度上限。按 5,461 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0008461 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,18 @@ This entry concerns model ID `voxtral-small-2507` on mistral. The date identifie
 
 [Models.dev · 2026-11-29](https://github.com/anomalyco/models.dev/blob/ad3969fddcd5f6f0b2a1e0abcd926ff205eaf332/providers/mistral/models/voxtral-small-2507.toml) · [Git](https://github.com/anomalyco/models.dev/commit/ad3969fddcd5f6f0b2a1e0abcd926ff205eaf332)
 
-## Work through a text request
+## Cost of a single request
 
-For 5,461 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.0008461.Applying the previous rates to the same traffic gives USD 0.0009461.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 5,461 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.0008461**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `5,461 × 0.1 ÷ 1,000,000 = 0.0005461` |
+| Output | `1,000 × 0.3 ÷ 1,000,000 = 0.0003` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
+
+At the previous rates, the same request would cost USD 0.0009461.
 
 [This month in AI](/ai/month/2026-11/)
 

@@ -9,8 +9,6 @@ featured: false
 draft: false
 ---
 
-资料归档于 2026-03-27，本站首次发布于 2026-12-12。
-
 Spring AI 1.0.5 修复了流式调用中 finishReason 的传递问题。用户已看到最后一个词时，应用仍可能需要知道回答是自然结束还是达到输出限制。 [spring-projects/spring-ai v1.0.5 · 2026-03-26](https://github.com/spring-projects/spring-ai/releases/tag/v1.0.5)
 
 ## 在项目里验证

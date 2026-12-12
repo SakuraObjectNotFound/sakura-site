@@ -10,14 +10,12 @@ draft: false
 summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
 ---
 
-Archive date 2026-11-23. First published on 2026-12-12.
+Interquartile range ≈ **0.97351727**.
 
-A heavy-tail model for objects at least 2 MB in size, with shape three.
-
-## From the modelling assumptions to Java
+## Calculate it in Java
 Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches.
 
-Install JDK 17 and JBang, save the code as `Demo.java`, then run `jbang Demo.java` in its directory. The coordinates at the top pin the dependencies. The first run downloads them.
+Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.ParetoDistribution;

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
 summaryZh: "对照 instructor 的 1.16.0 和 1.17.0 两份 Python 发行文件，cache.load_cached_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 1.16.0 with 1.17.0
 
-The definition of `instructor.cache.load_cached_response` shows the following differences.
+Compare the signature of `instructor.cache.load_cached_response` in 1.16.0 and 1.17.0. Start with the arguments your application passes by name.
 
 - New named parameters · `context`, `strict`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `instructor-1.16.0-py3-none-any.whl` and `instructor-1.17.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "instructor-1.17.0-py3-none-any.whl" "instructor.cach
 
 [PyPI · 1.16.0 · 2026-08-27](https://pypi.org/project/instructor/1.16.0/#files) · [PyPI · 1.17.0 · 2026-09-09](https://pypi.org/project/instructor/1.17.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Write two distinct demo records in one session, open another session and inspect what each can read back.
+Take a working 1.16.0 call to `load_cached_response` and repeat it on 1.17.0 with the same arguments. Then pass `context` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 1.17.0.
 
 [This month in AI](/ai/month/2026-09/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `context` explicitly. The source sign
 
 ## A question to consider
 
-Which value should survive reopening, and which belongs only to the current request?
+What value does `load_cached_response` use when you omit `context` in 1.17.0? Which observable result would you compare with 1.16.0?

@@ -8,6 +8,7 @@ tags: ["AI News", "Model Catalog", "togetherai"]
 featured: false
 draft: false
 summaryZh: "2026-06-11 的 Models.dev 记录列出了 LiquidAI/LFM2-24B-A2B 的文本费率和长度上限。按 5,461 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00028383 美元。"
+updatedDate: 2026-12-12
 ---
 
 ## Read the versioned record
@@ -23,9 +24,16 @@ This entry concerns model ID `LiquidAI/LFM2-24B-A2B` on togetherai. The date ide
 
 [Models.dev · 2026-06-11](https://github.com/anomalyco/models.dev/blob/8521822a96646343d75923f5405d4b64687943bb/providers/togetherai/models/LiquidAI/LFM2-24B-A2B.toml) · [Git](https://github.com/anomalyco/models.dev/commit/8521822a96646343d75923f5405d4b64687943bb)
 
-## Work through a text request
+## Cost of a single request
 
-For 5,461 uncached text input tokens and 1,000 text output tokens, scale each rate by one million and add the charges. The result is USD 0.00028383.This example counts the two base text charges. Tool calls, caching and tiered rates need their own line items.
+For 5,461 uncached input tokens and 1,000 output tokens, the two charges add up to **USD 0.00028383**.
+
+| Text charge | Calculation in USD |
+|---|---|
+| Input | `5,461 × 0.03 ÷ 1,000,000 = 0.00016383` |
+| Output | `1,000 × 0.12 ÷ 1,000,000 = 0.00012` |
+
+This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
 
 [This month in AI](/ai/month/2026-06/)
 

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 openai 的 2.36.0 和 2.37.0 两份 Python 发行文件，Responses.compact 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.36.0 with 2.37.0
 
-The definition of `openai.resources.responses.responses.Responses.compact` shows the following differences.
+Compare the signature of `openai.resources.responses.responses.Responses.compact` in 2.36.0 and 2.37.0. Start with the arguments your application passes by name.
 
 - New named parameters · `service_tier`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `openai-2.36.0-py3-none-any.whl` and `openai-2.37.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "openai-2.37.0-py3-none-any.whl" "openai.resources.re
 
 [PyPI · 2.36.0 · 2026-05-07](https://pypi.org/project/openai/2.36.0/#files) · [PyPI · 2.37.0 · 2026-05-15](https://pypi.org/project/openai/2.37.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep a single-turn request and one with prior context. Compare the input fields, response structure and value read by the consumer.
+Take a working 2.36.0 call to `compact` and repeat it on 2.37.0 with the same arguments. Then pass `service_tier` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.37.0.
 
 [This month in AI](/ai/month/2026-05/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `service_tier` explicitly. The source
 
 ## A question to consider
 
-Which additional data path does a multi-turn request exercise after the single-turn case passes?
+What value does `compact` use when you omit `service_tier` in 2.37.0? Which observable result would you compare with 2.36.0?

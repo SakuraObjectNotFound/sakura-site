@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
 summaryZh: "对照 docling-core 的 2.107.1 和 2.108.0 两份 Python 发行文件，DoclingDocument.save_as_doclang_archive 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.107.1 with 2.108.0
 
-The definition of `docling_core.types.doc.document.DoclingDocument.save_as_doclang_archive` shows the following differences.
+Compare the signature of `docling_core.types.doc.document.DoclingDocument.save_as_doclang_archive` in 2.107.1 and 2.108.0. Start with the arguments your application passes by name.
 
 - New named parameters · `allow_local_media`, `source`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `docling_core-2.107.1-py3-none-any.whl` and `docling_core-2.108.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "docling_core-2.108.0-py3-none-any.whl" "docling_core
 
 [PyPI · 2.107.1 · 2026-11-16](https://pypi.org/project/docling-core/2.107.1/#files) · [PyPI · 2.108.0 · 2026-11-20](https://pypi.org/project/docling-core/2.108.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Use a tiny file with an empty field. Keep the original bytes and parsed values, then write the record out and read it back.
+Take a working 2.107.1 call to `save_as_doclang_archive` and repeat it on 2.108.0 with the same arguments. Then pass `allow_local_media` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.108.0.
 
 [This month in AI](/ai/month/2026-11/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `allow_local_media` explicitly. The s
 
 ## A question to consider
 
-At which step could an empty string, a missing field and an explicit null become indistinguishable?
+What value does `save_as_doclang_archive` use when you omit `allow_local_media` in 2.108.0? Which observable result would you compare with 2.107.1?

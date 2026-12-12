@@ -7,15 +7,16 @@ ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 2026.7.6 到 2026.7.7 的变化
 
-在 `unsloth_zoo.mlx.utils.iterate_training_batches` 的定义位置，可以看到这些差异。
+从 2026.7.6 升到 2026.7.7 时，先看 `unsloth_zoo.mlx.utils.iterate_training_batches` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `require_replayable`, `response_mask_fn`, `repeat`, `distributed_pad_mode`, `expected_rows_per_pass`, `length_window_batches`, `prefetch_batches`, `prefetch_skip_batches`, `prefetch_control`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `unsloth_zoo-2026.7.6-py3-none-any.whl` 与 `unsloth_zoo-2026.7.7-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -28,9 +29,9 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.7.7-py3-none-any.whl" "unsloth_zoo.
 
 [PyPI · 2026.7.6 · 2026-07-23](https://pypi.org/project/unsloth-zoo/2026.7.6/#files) · [PyPI · 2026.7.7 · 2026-07-29](https://pypi.org/project/unsloth-zoo/2026.7.7/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-固定一小批输入与随机种子，保存批次顺序和首轮输出；复跑时先检查输入顺序再比较结果。
+保留一条在 2026.7.6 下通过的 `iterate_training_batches` 调用，原样放到 2026.7.7 里跑一遍。再按新签名给 `require_replayable` 传一个有效值，比较新版两次运行的返回值和副作用。
 
 [本月 AI 情报](/zh/ai/month/2026-07/)
 
@@ -40,4 +41,4 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.7.7-py3-none-any.whl" "unsloth_zoo.
 
 ## 思考
 
-两个版本用到了同一批记录时，如何确认遍历顺序也相同？
+用 2026.7.7 调用 `iterate_training_batches` 时，省略 `require_replayable` 会取什么值？你准备拿哪一项结果和 2026.7.6 对照？

@@ -8,15 +8,16 @@ tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
 summaryZh: "对照 arize-phoenix-client 的 2.0.1 和 2.1.0 两份 Python 发行文件，Spans.get_spans 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.0.1 with 2.1.0
 
-The definition of `phoenix.client.resources.spans.Spans.get_spans` shows the following differences.
+Compare the signature of `phoenix.client.resources.spans.Spans.get_spans` in 2.0.1 and 2.1.0. Start with the arguments your application passes by name.
 
 - New named parameters · `name`, `span_kind`, `status_code`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `arize_phoenix_client-2.0.1-py3-none-any.whl` and `arize_phoenix_client-2.1.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -29,9 +30,9 @@ python inspect_ai_wheel.py "arize_phoenix_client-2.1.0-py3-none-any.whl" "phoeni
 
 [PyPI · 2.0.1 · 2026-03-14](https://pypi.org/project/arize-phoenix-client/2.0.1/#files) · [PyPI · 2.1.0 · 2026-03-18](https://pypi.org/project/arize-phoenix-client/2.1.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+Take a working 2.0.1 call to `get_spans` and repeat it on 2.1.0 with the same arguments. Then pass `name` explicitly using a value allowed by the new signature. Record which result or side effect changes between the two runs on 2.1.0.
 
 [This month in AI](/ai/month/2026-03/)
 
@@ -41,4 +42,4 @@ I would record whether the caller supplies `name` explicitly. The source signatu
 
 ## A question to consider
 
-When page two is empty, which signal tells the caller to stop?
+What value does `get_spans` use when you omit `name` in 2.1.0? Which observable result would you compare with 2.0.1?

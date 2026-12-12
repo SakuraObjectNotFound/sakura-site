@@ -8,18 +8,19 @@ tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
 summaryZh: "对照 mistralai 的 2.6.0 和 2.7.0 两份 Python 发行文件，SearchIndexes.set_index_summary 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+updatedDate: 2026-12-12
 ---
 
-## What changed in the distributions
+## Comparing 2.6.0 with 2.7.0
 
-The definition of `mistralai.client.search_indexes.SearchIndexes.set_index_summary` shows the following differences.
+Compare the signature of `mistralai.client.search_indexes.SearchIndexes.set_index_summary` in 2.6.0 and 2.7.0. Start with the arguments your application passes by name.
 
 - New named parameters · `language`, `content`, `status`, `translated`
 - Names found only in the earlier definition · `summary`
 - New names without a default · `language`, `content`, `status`, `translated`
 - Names formerly required in the definition · `summary`
 
-## How to check the evidence
+## Inspect both wheels
 
 The comparison uses `mistralai-2.6.0-py3-none-any.whl` and `mistralai-2.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
@@ -32,9 +33,9 @@ python inspect_ai_wheel.py "mistralai-2.7.0-py3-none-any.whl" "mistralai.client.
 
 [PyPI · 2.6.0 · 2026-07-06](https://pypi.org/project/mistralai/2.6.0/#files) · [PyPI · 2.7.0 · 2026-07-17](https://pypi.org/project/mistralai/2.7.0/#files)
 
-## A regression exercise for the application
+## A regression check for your project
 
-Query a three-passage collection with two paraphrases and keep the returned IDs in order.
+Find a call to `set_index_summary` in your tests that worked with 2.6.0. Bind its arguments against the 2.7.0 signature. Record where `language` should come from, then add that input to the fixture and check the resulting call.
 
 [This month in AI](/ai/month/2026-07/)
 
@@ -44,4 +45,4 @@ I would record whether the caller supplies `language` explicitly. The source sig
 
 ## A question to consider
 
-If both queries find the same material, which aspect of the result might still change?
+Where does your caller get `language`? What should happen if it reaches `set_index_summary` without that value?

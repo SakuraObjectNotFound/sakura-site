@@ -7,18 +7,19 @@ ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/proj
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
+updatedDate: 2026-12-12
 ---
 
-## 发行包里改了什么
+## 从 0.5.8 到 0.5.9 的变化
 
-在 `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` 的定义位置，可以看到这些差异。
+从 0.5.8 升到 0.5.9 时，先看 `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` 的签名。把项目里按名称传入的参数和下面的变化逐一对照。
 
 - 新增形参 · `forward_batch`
 - 旧版单有的形参 · `positions`
 - 新增无默认值项 · `forward_batch`
 - 旧版单有的无默认值项 · `positions`
 
-## 如何复核
+## 对照发行文件
 
 对照对象是 `sglang-0.5.8-py3-none-any.whl` 与 `sglang-0.5.9-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
@@ -31,9 +32,9 @@ python inspect_ai_wheel.py "sglang-0.5.9-py3-none-any.whl" "sglang.srt.models.ge
 
 [PyPI · 0.5.8 · 2026-01-23](https://pypi.org/project/sglang/0.5.8/#files) · [PyPI · 0.5.9 · 2026-02-23](https://pypi.org/project/sglang/0.5.9/#files)
 
-## 留给应用的一项回归练习
+## 在项目里做一次回归测试
 
-用一句分三段返回的短答，分别记录第一个片段、结束信号和拼接后的全文。
+从测试里找一条在 0.5.8 上跑通过的 `prepare_attn_masks` 调用。把原参数按 0.5.9 的签名绑定一次，查清 `forward_batch` 应该由谁传入。给测试数据补上这个值，再核对实际传参。
 
 [本月 AI 情报](/zh/ai/month/2026-02/)
 
@@ -43,4 +44,4 @@ python inspect_ai_wheel.py "sglang-0.5.9-py3-none-any.whl" "sglang.srt.models.ge
 
 ## 思考
 
-如果最后一段抵达而结束标志缺失，消费方怎样知道是否已经完成？
+你的调用方从哪里取得 `forward_batch`？如果拿不到这个值，调用 `prepare_attn_masks` 的流程应该在哪一步停下来？
