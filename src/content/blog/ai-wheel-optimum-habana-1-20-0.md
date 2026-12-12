@@ -21,8 +21,6 @@ Compare the signature of `optimum.habana.transformers.models.mllama.modeling_mll
 
 The comparison uses `optimum_habana-1.19.1-py3-none-any.whl` and `optimum_habana-1.20.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "optimum_habana-1.19.1-py3-none-any.whl" "optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward"
 python inspect_ai_wheel.py "optimum_habana-1.20.0-py3-none-any.whl" "optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward"

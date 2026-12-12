@@ -37,7 +37,8 @@ const alternate = new URL(alternatePath, site);
     <meta property="og:title" content={`${title} | ${isZh ? '阅读室' : 'Reading Room'}`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:site_name" content={isZh ? '阅读室' : 'Reading Room'} />
+    <meta property="og:site_name" content={AUTHOR} />
+    <meta property="og:image" content={new URL('/og-default.png', site)} />
     <meta property="og:locale" content={isZh ? 'zh_CN' : 'en_US'} />
     <meta name="theme-color" content="#f5f0e7" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#151713" media="(prefers-color-scheme: dark)" />
@@ -57,7 +58,8 @@ const alternate = new URL(alternatePath, site);
     <footer class="reading-footer">
       <div class="shell reading-footer-inner">
         <p>{isZh ? '阅读室 · 阅读选篇与出处索引' : 'Reading Room · Reading selections and source links'}</p>
-        <p><a href={isZh ? '/zh/' : '/'}>{isZh ? 'SakuraObjectNotFound 的主页' : 'SakuraObjectNotFound home'}</a></p>
+        <p><a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私与存储' : 'Privacy and storage'}</a></p>
+        <p><a href={isZh ? '/zh/' : '/'}>{isZh ? 'objectnotfound 的主页' : 'objectnotfound home'}</a></p>
       </div>
     </footer>
   </body>

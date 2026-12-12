@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 15 号算子集中观察按通道归一化。固定 test_batchnorm_example_training_mode 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The channel statistics, scale and bias each affect the observed output. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The channel statistics, scale and bias each affect the observed output.
 
 At flat index 60 in `x`, change `-0.6724604` to `0.3275396`. 40 values change in `y`. One value changes in `output_mean`. One value changes in `output_var`.
 
@@ -26,7 +26,6 @@ At flat index 60 in `x`, change `-0.6724604` to `0.3275396`. 40 values change in
 Explicit node attributes are `{"training_mode": 1}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -51,7 +50,6 @@ output_var: [3] -> [3]
 changed = 1
 first [0]: 0.9624102 -> 0.9609425
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_batchnorm_example_training_mode](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_batchnorm_example_training_mode)
@@ -63,4 +61,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `2.004529` to `2.00017`, with 40 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 80 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_2d_axis0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The axis selects the block of dimensions that shares statistics. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The axis selects the block of dimensions that shares statistics.
 
 At flat index 6 in `X`, change `0.9500884` to `1.950089`. 12 values change in `Y`. One value changes in `Mean`. One value changes in `InvStdDev`.
 
@@ -24,7 +24,6 @@ At flat index 6 in `X`, change `0.9500884` to `1.950089`. 12 values change in `Y
 Explicit node attributes are `{"axis": 0}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -49,7 +48,6 @@ InvStdDev: [1, 1] -> [1, 1]
 changed = 1
 first [0, 0]: 1.083743 -> 1.019845
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_2d_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_2d_axis0)
@@ -61,4 +59,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `Y` at `[0, 0]`. It moves from `3.107588` to `2.99351`, with 12 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+All 12 values in `Y` changed. Can you find an input for which at least one stays the same?

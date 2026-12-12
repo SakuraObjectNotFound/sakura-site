@@ -12,7 +12,6 @@ draft: false
 `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` 得到 `Zg==`，而 `Base64.encodeBase64String(StringUtils.getBytesUtf8("fo"))` 得到 `Zm8=`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 Base64.encodeBase64String
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [Zm9v]
 [Zng=]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` 改为 `Base64.encodeBase64String(StringUtils.getBytesUtf8("fx"))` 后，返回 `Zng=`。
 

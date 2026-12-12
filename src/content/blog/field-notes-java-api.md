@@ -1,0 +1,57 @@
+---
+title: "Which addition turned the byte counter negative?"
+description: "Add two valid chunk sizes and reproduce an int overflow. Test three ways of counting bytes with Java 17."
+pubDate: "2026-12-12"
+tags: ["Java", "Java 17", "Testing"]
+draft: false
+featured: false
+summaryZh: "把两个合法的分片长度相加，先复现 int 溢出，再用 Java 17 对比三种计数方式。"
+---
+
+The last chunk reports 600,000,000 bytes. The upload service has already received 1,800,000,000. Each value looks reasonable in a log. Together they produce a negative total. We can reproduce that failure with two numbers and leave the file system out of the test.
+
+## When does the expression become a long?
+
+Save the following as `ByteCount.java` and run `java ByteCount.java` with JDK 17. Predict which operation will throw before reading the output.
+
+```java
+class ByteCount {
+    public static void main(String[] args) {
+        int received = 1_800_000_000, chunk = 600_000_000;
+        long late = received + chunk;
+        System.out.println(late);
+        System.out.println((long) received + chunk);
+        try {
+            System.out.println(Math.addExact(received, chunk));
+        } catch (ArithmeticException e) {
+            System.out.println("overflow");
+        }
+    }
+}
+```
+
+```text
+-1894967296
+2400000000
+overflow
+```
+
+In the first addition, both operands are ints. The sum has already wrapped by the time Java widens it. Widening the first operand changes the arithmetic in the second expression. The third operation asks Java to enforce the range of an int and signal an overflow.
+
+## Decide what the interface promises
+
+If the protocol permits files over 2 GiB, follow the counter through the response field and database column. A cast back to int during serialisation can bring back the negative number. If the wire format imposes an int limit, validate the new total before accepting the chunk. Keep the previous count intact on failure and explain the limit in the response.
+
+For a boundary test, start two independent runs at `Integer.MAX_VALUE - 1`. Add 1 in the first run and 2 in the second. The first should reach the maximum. The second should trigger the limit.
+
+## Check the evidence
+
+[Compare three small Commons Math inputs](/blog/java-api-arithmeticutils-addandcheck/) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+
+## Reflections
+
+The line I would pause over in review is `long total = a + b`. I want to know the types of both operands before I look at the assignment.
+
+## A question to consider
+
+What check is still missing if the same chunk callback arrives twice?

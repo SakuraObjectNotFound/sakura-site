@@ -116,6 +116,15 @@ class ReadingInterface(unittest.TestCase):
         expect(cards).to_have_count(24)
         page.locator("[data-article-more]").click()
         expect(cards).to_have_count(48)
+        kind = page.locator("[data-article-kind]")
+        kind.select_option("experiment")
+        expect(cards).to_have_count(24)
+        expect(cards.first).to_contain_text("实验记录")
+        page.reload()
+        expect(kind).to_have_value("experiment")
+        kind.select_option("tutorial")
+        expect(cards.first).not_to_contain_text("实验记录")
+        kind.select_option("")
         page.locator('[data-article-topic="Java"]').click()
         page.locator("[data-article-search]").fill("8 MiB")
         expect(cards.filter(has_text="压缩包")).to_have_count(1)
@@ -134,6 +143,88 @@ class ReadingInterface(unittest.TestCase):
         page.goto(self.base + "/404.html")
         page.locator(".lang-switch").click()
         expect(page).to_have_url(self.base + "/zh/")
+
+    def test_privacy_choices(self):
+        page = self.page
+        page.goto(self.base + "/zh/privacy/")
+        page.on("dialog", lambda dialog: dialog.accept())
+        page.evaluate("""() => {
+          localStorage.setItem('community-draft:forum:1','private')
+          localStorage.setItem('unrelated','keep')
+        }""")
+        for key in ["time", "drafts"]:
+            setting = page.locator(f'[data-setting="{key}"]')
+            expect(setting).to_have_attribute("aria-pressed", "true")
+            setting.click()
+            expect(setting).to_have_attribute("aria-pressed", "false")
+        page.reload()
+        for key in ["time", "drafts"]:
+            expect(page.locator(f'[data-setting="{key}"]')).to_have_attribute("aria-pressed", "false")
+        page.locator('[data-erase="drafts"]').click()
+        expect(page.locator('[data-storage-status]')).to_contain_text("已清除")
+        self.assertIsNone(page.evaluate("localStorage.getItem('community-draft:forum:1')"))
+        self.assertEqual(page.evaluate("localStorage.getItem('unrelated')"), "keep")
+
+    def test_cost_calculator_and_sources(self):
+        page = self.page
+        ads = []
+        page.on("request", lambda req: ads.append(req.url) if re.search("doubleclick|googlesyndication", req.url) else None)
+        page.goto(self.base + "/zh/blog/ai-catalog-2026-02-alibaba-qvq-max/")
+        form = page.locator("[data-cost]")
+        expect(form.locator("output")).to_have_text("≈ USD 0.0146304")
+        form.locator("input").last.fill("100")
+        expect(form.locator("output")).to_have_text("≈ USD 1.46304")
+        form.locator("input").first.fill("-10")
+        expect(form.locator("output")).to_have_text("请检查数量")
+        form.locator("button").click()
+        expect(form.locator("output")).to_have_text("≈ USD 0.0146304")
+        expect(page.locator('meta[name="robots"]')).to_have_attribute('content', 'noindex, follow')
+        page.locator(".case-top a").click()
+        expect(page.locator('meta[name="robots"]')).to_have_attribute('content', 'index, follow')
+        expect(page.locator('.post-credit a')).to_have_text('objectnotfound')
+        page.goto(self.base + "/zh/reading/05-watermelon-seller/")
+        page.locator(".source-note summary").click()
+        expect(page.locator(".source-note")).to_contain_text("预读")
+        expect(page.locator(".source-note")).to_contain_text("objectnotfound")
+        expect(page.locator(".source-note a[href^='mailto:']")).to_be_visible()
+        self.assertFalse(ads)
+
+    def test_report_and_review(self):
+        page = self.page
+        sent = []
+        member = dict(name="Reader", member=9, moderator=0)
+        entry = dict(id=72, body="Public comment", revision=3, name="Guest", author_id=5,
+                     created=1770000000, thread="blog:field-notes-java-api")
+
+        def respond(route):
+            path = route.request.url.split("/api/community/")[1]
+            if path == "session":
+                return route.fulfill(json=member)
+            if path.startswith("entry/"):
+                sent.append((path, route.request.post_data_json))
+                return route.fulfill(json={"ok": True})
+            if path.startswith("posts/"):
+                return route.fulfill(json={"items": [entry]})
+            if path.startswith("moderation?reports=1") and len(sent) == 1:
+                row = dict(entry, reasons="rights", through=11, first_revision=2)
+                return route.fulfill(json={"items": [row]})
+            return route.fulfill(json={"items": []})
+
+        page.route("**/api/community/**", respond)
+        page.goto(self.base + "/zh/blog/field-notes-java-api/#community")
+        page.locator(".report-tools summary").click()
+        page.locator(".report-tools select").select_option("rights")
+        page.locator(".report-tools button").click()
+        expect(page.locator(".report-tools [role=status]")).to_contain_text("已通知站长")
+        self.assertEqual(sent, [("entry/report", {"id": 72, "revision": 3, "reason": "rights"})])
+        member.update(name="Owner", member=1, moderator=2)
+        page.goto(self.base + "/zh/forum/#moderation")
+        page.locator("[data-community-reports]").click()
+        expect(page.locator(".reported-reasons")).to_contain_text("侵权")
+        expect(page.locator(".reported-reasons")).to_contain_text("修改")
+        page.locator(".reported-reasons button").click()
+        expect(page.locator("[data-community-review-status]")).to_contain_text("没有待处理")
+        self.assertEqual(sent[-1], ("entry/resolve", {"id": 72, "revision": 3, "through": 11}))
 
     def test_responsive_navigation(self):
         page = self.page

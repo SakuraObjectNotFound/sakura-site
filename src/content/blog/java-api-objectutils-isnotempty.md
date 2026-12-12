@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.isNotEmpty 检查是�
 `ObjectUtils.isNotEmpty("")` yields `false` and `ObjectUtils.isNotEmpty("ab")` yields `true`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run ObjectUtils.isNotEmpty
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [false]
 [true]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `ObjectUtils.isNotEmpty("")` to `ObjectUtils.isNotEmpty("x")` gives `true`.
 

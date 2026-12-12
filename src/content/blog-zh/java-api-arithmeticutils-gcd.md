@@ -12,7 +12,6 @@ draft: false
 `ArithmeticUtils.gcd(0, 0)` 得到 `0`，而 `ArithmeticUtils.gcd(60247241209L, 153092023L)` 得到 `1`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 ArithmeticUtils.gcd
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -41,7 +40,6 @@ class Demo {
 [98304]
 [32768]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `ArithmeticUtils.gcd(3 * (1<<20), 9 * (1<<15))` 改为 `ArithmeticUtils.gcd(4 * (1<<20), 9 * (1<<15))` 后，返回 `32768`。
 

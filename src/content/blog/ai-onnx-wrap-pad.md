@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 23 号算子集中观察边界填充。固定 test_wrap_pad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The padding mode determines whether edge values are copied, reflected or replaced by a constant. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The padding mode determines whether edge values are copied, reflected or replaced by a constant.
 
 At flat index 30 in `x`, change `0` to `1`. 2 values change in `y`.
 
@@ -23,7 +23,6 @@ At flat index 30 in `x`, change `0` to `1`. 2 values change in `y`.
 Explicit node attributes are `{"mode": "wrap"}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -42,7 +41,6 @@ y: [1, 3, 6, 7] -> [1, 3, 6, 7]
 changed = 2
 first [0, 1, 3, 1]: 0 -> 1
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_wrap_pad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_wrap_pad)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[0, 1, 3, 1]`. It moves from `0` to `1`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 124 of 126 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

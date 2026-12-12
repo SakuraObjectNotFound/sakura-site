@@ -21,8 +21,6 @@ Compare the signature of `mlflow.pyfunc.log_model` in 2.11.5 and 2.13.3. Start w
 
 The comparison uses `mlflow_skinny-2.11.5-py3-none-any.whl` and `mlflow_skinny-2.13.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "mlflow_skinny-2.11.5-py3-none-any.whl" "mlflow.pyfunc.log_model"
 python inspect_ai_wheel.py "mlflow_skinny-2.13.3-py3-none-any.whl" "mlflow.pyfunc.log_model"

@@ -24,8 +24,6 @@ Compare the signature of `torchao.prototype.mx_formats.mx_linear.mx_mm.forward` 
 
 The comparison uses `torchao-0.15.0-py3-none-any.whl` and `torchao-0.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "torchao-0.15.0-py3-none-any.whl" "torchao.prototype.mx_formats.mx_linear.mx_mm.forward"
 python inspect_ai_wheel.py "torchao-0.16.0-py3-none-any.whl" "torchao.prototype.mx_formats.mx_linear.mx_mm.forward"

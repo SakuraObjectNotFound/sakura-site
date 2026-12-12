@@ -21,8 +21,6 @@ Compare the signature of `nltk.internals.java` in 3.10.2 and 3.10.3. Start with 
 
 The comparison uses `nltk-3.10.2-py3-none-any.whl` and `nltk-3.10.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "nltk-3.10.2-py3-none-any.whl" "nltk.internals.java"
 python inspect_ai_wheel.py "nltk-3.10.3-py3-none-any.whl" "nltk.internals.java"

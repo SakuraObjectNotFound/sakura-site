@@ -21,8 +21,6 @@ Compare the signature of `outlines.models.llamacpp.from_llamacpp` in 1.2.9 and 1
 
 The comparison uses `outlines-1.2.9-py3-none-any.whl` and `outlines-1.2.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "outlines-1.2.9-py3-none-any.whl" "outlines.models.llamacpp.from_llamacpp"
 python inspect_ai_wheel.py "outlines-1.2.10-py3-none-any.whl" "outlines.models.llamacpp.from_llamacpp"

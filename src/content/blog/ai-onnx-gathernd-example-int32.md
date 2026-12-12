@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察多维坐标取值。固定 test_gathernd_example_int32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The length of each index tuple controls the slice copied into the output. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The length of each index tuple controls the slice copied into the output.
 
 At flat index 2 in `data`, change `2` to `3`. All values in `output` stay within tolerance.
 
@@ -20,10 +20,9 @@ At flat index 2 in `data`, change `2` to `3`. All values in `output` stay within
 | `data` | `int32` | `[2, 2]` | `0, 1, 2, 3` |
 | `indices` | `int64` | `[2, 2]` | `0, 0, 1, 1` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ data[flat 2]: 2 -> 3
 output: [2] -> [2]
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gathernd_example_int32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gathernd_example_int32)
@@ -52,4 +50,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 Changing `data` produced no difference above tolerance in `output`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
 
 ## A question to consider
-Move the same change to another valid position in `data` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+None of the 2 values in `output` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?

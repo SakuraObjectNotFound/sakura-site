@@ -12,7 +12,6 @@ draft: false
 `FastMath.log(2, 4)` 得到 `2.0`，而 `FastMath.log(2, 8)` 得到 `3.0`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 FastMath.log
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -39,7 +38,6 @@ class Demo {
 [3.0]
 [1.2618595071429148]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `FastMath.log(2, 4)` 改为 `FastMath.log(3, 4)` 后，返回 `1.2618595071429148`。
 

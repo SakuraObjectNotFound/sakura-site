@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察通道转为空间位置。固定 test_depthtospace_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Look for the changed value at a new spatial coordinate. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Look for the changed value at a new spatial coordinate.
 
 At flat index 24 in `x`, change `36` to `37`. One value changes in `y`.
 
@@ -22,7 +22,6 @@ At flat index 24 in `x`, change `36` to `37`. One value changes in `y`.
 Explicit node attributes are `{"blocksize": 2, "mode": "DCR"}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ y: [1, 2, 4, 6] -> [1, 2, 4, 6]
 changed = 1
 first [0, 0, 1, 0]: 36 -> 37
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_depthtospace_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_depthtospace_example)
@@ -52,4 +50,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[0, 0, 1, 0]`. It moves from `36` to `37`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 47 of 48 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

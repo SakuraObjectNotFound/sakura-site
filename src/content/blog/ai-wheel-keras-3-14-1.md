@@ -24,8 +24,6 @@ Compare the signature of `keras.src.legacy.saving.legacy_h5_format.save_optimize
 
 The comparison uses `keras-3.14.0-py3-none-any.whl` and `keras-3.14.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "keras-3.14.0-py3-none-any.whl" "keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group"
 python inspect_ai_wheel.py "keras-3.14.1-py3-none-any.whl" "keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group"

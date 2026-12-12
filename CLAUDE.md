@@ -1,4 +1,4 @@
-# Sakura Site 项目约定
+# objectnotfound 项目约定
 
 ## 定位
 
@@ -97,10 +97,10 @@ npm run preview
 
 ## AdSense
 
-- 默认关闭；只有设置 `PUBLIC_ADSENSE_CLIENT` 和 `PUBLIC_ADSENSE_SLOT` 才渲染广告。
-- 审核通过后再改 `public/ads.txt`。
+- 广告投放已关闭。`PUBLIC_ADSENSE_CLIENT` 只用于生成验证标签和 `/ads.txt` 的真实发布商记录。无公开 ID 时留空。
+- `npm run audit:content` 检查双语内容、相似正文和阅读室来源。新收录公版原文需核对版本和授权，再登记 `scripts/reading-sources.json`。
 - 不要点击自己的广告；不要鼓励点击。
-- EEA/UK 流量需要 Google 认证的 CMP；启用广告前先配置。
+- 启用广告前核对 EEA、英国、瑞士等地区的适用要求并配置 Google 认证的 CMP。
 - 广告只是覆盖成本，不能为了广告牺牲内容质量。
 
 ## GitHub 配套

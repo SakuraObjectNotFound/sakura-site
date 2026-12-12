@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.replaceAll 替换正�
 `RegExUtils.replaceAll("", "", "zzz")` yields `zzz` and `RegExUtils.replaceAll("abc", "", "ZZ")` yields `ZZaZZbZZcZZ`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run RegExUtils.replaceAll
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [any]
 [zzzxzzz]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `RegExUtils.replaceAll("", "", "zzz")` to `RegExUtils.replaceAll("x", "", "zzz")` gives `zzzxzzz`.
 

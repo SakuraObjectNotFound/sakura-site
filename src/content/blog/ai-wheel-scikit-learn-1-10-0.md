@@ -24,8 +24,6 @@ Compare the signature of `sklearn.utils.estimator_checks.check_array_api_input` 
 
 The comparison uses `scikit_learn-1.9.1-cp313-cp313-win_arm64.whl` and `scikit_learn-1.10.0-cp313-cp313-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "scikit_learn-1.9.1-cp313-cp313-win_arm64.whl" "sklearn.utils.estimator_checks.check_array_api_input"
 python inspect_ai_wheel.py "scikit_learn-1.10.0-cp313-cp313-win_arm64.whl" "sklearn.utils.estimator_checks.check_array_api_input"

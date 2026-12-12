@@ -1,0 +1,47 @@
+---
+title: "Why do all three probabilities change when one score moves?"
+description: "Compute softmax twice for three candidates, then trace the first changed coordinate back to an ONNX fixture."
+pubDate: "2026-12-12"
+tags: ["ONNX", "AI Engineering", "Testing"]
+draft: false
+featured: false
+ai: {"kind": "guide", "topic": "evaluation"}
+summaryZh: "给三个候选项打分，手算两次 Softmax，再把数字和 ONNX 的输出坐标对上。"
+---
+
+A retriever scores three passages `-1, 0, 1`. After a keyword is added to the middle passage, its score moves from 0 to 1. The regression log flags the first passage first. Write out the denominator before looking for an indexing error.
+
+## Follow the arithmetic
+
+Exponentiate the three scores and divide each result by their sum. The sum starts at about 4.08616 and rises to about 5.80444. The first numerator stays fixed while its divisor grows.
+
+```python
+from math import exp
+
+for scores in [(-1, 0, 1), (-1, 1, 1)]:
+    weights = [exp(x) for x in scores]
+    print([round(w / sum(weights), 6) for w in weights])
+```
+
+```text
+[0.090031, 0.244728, 0.665241]
+[0.063379, 0.468311, 0.468311]
+```
+
+The third score also stays fixed. It now ties with the second, so the two probabilities should match. That gives us a check independent of how many decimal places the log prints.
+
+## Match the operator output
+
+Open the [three-value ONNX fixture](/blog/ai-onnx-softmax-example/). The line `x[flat 1]` identifies the edited input. The line `first [0, 0]` identifies the first output difference encountered in array order. The count `changed = 3` covers the entire row.
+
+Duplicate the original row, normalise along the last axis and change only the middle score of the first row. If the second row moves too, inspect the axis and the batch shape. This separates expected coupling within a row from interference across rows.
+
+[ONNX · Softmax](https://onnx.ai/onnx/operators/onnx__Softmax.html)
+
+## Reflections
+
+I want both the input coordinate and the first changed output in a failure log. Recording only one makes it easy for the next person to confuse the two.
+
+## A question to consider
+
+What happens to the denominator when you add 10 to every score? What happens to the probabilities?

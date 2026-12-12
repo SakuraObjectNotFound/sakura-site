@@ -23,8 +23,6 @@ Parameters with no declared default include `path`.
 
 The comparison uses `txtai-9.9.0-py3-none-any.whl` and `txtai-9.10.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "txtai-9.9.0-py3-none-any.whl" "txtai.vectors.dense.litert.LiteRT.loadmodel"
 python inspect_ai_wheel.py "txtai-9.10.0-py3-none-any.whl" "txtai.vectors.dense.litert.LiteRT.loadmodel"

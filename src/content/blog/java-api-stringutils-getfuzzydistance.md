@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.getFuzzyDistance 给�
 `StringUtils.getFuzzyDistance("", "", Locale.ENGLISH)` yields `0` and `StringUtils.getFuzzyDistance("Room", "o", Locale.ENGLISH)` yields `1`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.getFuzzyDistance
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -43,7 +42,6 @@ class Demo {
 [4]
 [0]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.getFuzzyDistance("", "", Locale.ENGLISH)` to `StringUtils.getFuzzyDistance("x", "", Locale.ENGLISH)` gives `0`.
 

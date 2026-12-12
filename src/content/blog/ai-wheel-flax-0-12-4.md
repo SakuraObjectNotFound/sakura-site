@@ -24,8 +24,6 @@ Compare the signature of `flax.core.spmd.get_pspec` in 0.12.3 and 0.12.4. Start 
 
 The comparison uses `flax-0.12.3-py3-none-any.whl` and `flax-0.12.4-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "flax-0.12.3-py3-none-any.whl" "flax.core.spmd.get_pspec"
 python inspect_ai_wheel.py "flax-0.12.4-py3-none-any.whl" "flax.core.spmd.get_pspec"

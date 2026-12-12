@@ -1,5 +1,7 @@
 ---
+import { excludedPage } from '../data/series.mjs';
 import '../styles/global.css';
+import { publisherIdentity } from '../data/publisher.mjs';
 import PagePreferences from '../components/PagePreferences.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -35,7 +37,7 @@ const hasLanguagePair = !['/404', '/404/'].includes(englishPath);
 const englishAlternate = new URL(englishPath, site);
 const chineseAlternate = new URL(chinesePath, site);
 const ogImage = new URL(image, site);
-const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
+const publisher = publisherIdentity(import.meta.env.PUBLIC_ADSENSE_CLIENT);
 ---
 
 <!doctype html>
@@ -56,7 +58,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={SITE_TITLE} href={rss} />
     <meta name="author" content={AUTHOR} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={excludedPage(Astro.url) ? 'noindex, follow' : 'index, follow'} />
 
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
@@ -73,14 +75,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
 
     <PagePreferences />
 
-    {adsenseClient && (
-      <script
-        async
-        is:inline
-        src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseClient}`}
-        crossorigin="anonymous"
-      ></script>
-    )}
+    {publisher && <meta name="google-adsense-account" content={publisher.client} />}
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>

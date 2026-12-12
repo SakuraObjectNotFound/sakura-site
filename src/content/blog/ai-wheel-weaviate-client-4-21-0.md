@@ -21,8 +21,6 @@ Compare the signature of `weaviate.collections.classes.config.Configure.inverted
 
 The comparison uses `weaviate_client-4.20.5-py3-none-any.whl` and `weaviate_client-4.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "weaviate_client-4.20.5-py3-none-any.whl" "weaviate.collections.classes.config.Configure.inverted_index"
 python inspect_ai_wheel.py "weaviate_client-4.21.0-py3-none-any.whl" "weaviate.collections.classes.config.Configure.inverted_index"

@@ -22,7 +22,6 @@ At flat index 30 in `x`, change `0.1549474` to `1.154947`. All values in `y` sta
 Explicit node attributes are `{"alpha": 2.0}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -40,7 +39,6 @@ x[flat 30]: 0.1549474 -> 1.154947
 y: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
@@ -51,8 +49,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-A count of changed values can hide an incorrect implementation. I would include a separate test at exactly 2, then check that the entire input value survives above the threshold.
+This pair can tell you whether a configuration was applied. Both thresholds, 1 and 2, produce zero for 0.1549474. The new input, 1.154947, sits between them. A runtime that drops the attribute and falls back to the default will now reveal the mistake.
 
 ## A question to consider
 
-If the comparison changes from `>` to `>=`, which of the three opening examples changes? Would the one-element experiment catch the edit?
+Could a test with an input of 3 still distinguish the default threshold from the configured one?

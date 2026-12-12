@@ -8,7 +8,7 @@ signal: "中国作家网 2026 年文学好书第五期入围作品"
 sourceLabel: "中国作家网入围名单与推荐语"
 sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
-readBasis: "依据中国作家网编辑推荐语；这篇札记属于公开书介预读。"
+readBasis: "依据中国作家网编辑推荐语。下文据公开书介预读。"
 authorNote: "推荐语把观察写成一种日常练习：看见树木的花序、听见鸟鸣、留意水泥缝里冒出的植物。我喜欢这些细节与古典诗文、童年记忆之间的连接。读这本书可以放慢速度，看一个季节的意味如何由叙述者选择注意的事物逐渐形成。"
 question: "日常生活中的哪一个小细节，能帮你记住这个季节？"
 publicDomain: false

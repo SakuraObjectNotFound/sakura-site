@@ -12,10 +12,7 @@ summaryZh: "在 Java 17 中用 Saxon-HE 12.5 时刻求差。本例并排记录�
 
 The first query is `(xs:time("13:00:00Z") - xs:time("17:00:00Z"))`.
 
-Read the `items` lines first. Each query returns 1 item. The brackets around each value make an empty string visible in the log.
-
 ## Run the queries on the JVM
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;
@@ -53,8 +50,6 @@ items = 1
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
 
-The queries come from the pinned QT3 cases below. I also checked their supplied result assertions.
-
 ## Sources and further reading
 - [2025-10-28 · W3C QT3 · op/subtract-times.xml](https://github.com/w3c/qt3tests/blob/4c2f350fc8f06334ff919d3690c922b74ded9492/op/subtract-times.xml)
 - [2017-03-21 · XQuery 3.1](https://www.w3.org/TR/2017/REC-xquery-31-20170321/)
@@ -66,4 +61,4 @@ The queries come from the pinned QT3 cases below. I also checked their supplied 
 The first run returns `["-PT4H"]` as displayed strings and the second returns `["PT8H3M35S"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
 
 ## A question to consider
-If the consumer stores one string, which type, ordering or cardinality information must it keep to recover the distinction in this example?
+The first result prints as `-PT4H`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?

@@ -23,8 +23,6 @@ Parameters with no declared default include `pixel_values`.
 
 The comparison uses `optimum_intel-2.1.0-py3-none-any.whl` and `optimum_intel-2.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "optimum_intel-2.1.0-py3-none-any.whl" "optimum.exporters.openvino.model_patcher.mistral3_vision_embed_forward"
 python inspect_ai_wheel.py "optimum_intel-2.2.0-py3-none-any.whl" "optimum.exporters.openvino.model_patcher.mistral3_vision_embed_forward"

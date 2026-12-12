@@ -20,8 +20,6 @@ updatedDate: 2026-12-12
 
 对照对象是 `sentencepiece-0.2.1-cp312-cp312-win32.whl` 与 `sentencepiece-0.2.2-cp39-cp39-win_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
-从两个版本的文件页取得上述 wheel，把[只读检查脚本](/labs/inspect_ai_wheel.py)放到同一目录，在 Python 3.10 或更高版本运行下面两行。脚本直接读取压缩包。
-
 ```shell
 python inspect_ai_wheel.py "sentencepiece-0.2.1-cp312-cp312-win32.whl" "sentencepiece.SentencePieceProcessor.SampleEncodeAndScore"
 python inspect_ai_wheel.py "sentencepiece-0.2.2-cp39-cp39-win_arm64.whl" "sentencepiece.SentencePieceProcessor.SampleEncodeAndScore"

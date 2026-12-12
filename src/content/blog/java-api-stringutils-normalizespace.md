@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.normalizeSpace 折叠
 `StringUtils.normalizeSpace("  a  ")` yields `a` and `StringUtils.normalizeSpace("  a  b   c  ")` yields `a b c`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.normalizeSpace
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 []
 [a x]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.normalizeSpace("  a  ")` to `StringUtils.normalizeSpace("  a  x")` gives `a x`.
 

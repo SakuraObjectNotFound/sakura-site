@@ -21,8 +21,6 @@ Compare the signature of `fastembed.text.text_embedding.TextEmbedding.add_custom
 
 The comparison uses `fastembed-0.8.1-py3-none-any.whl` and `fastembed-0.9.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "fastembed-0.8.1-py3-none-any.whl" "fastembed.text.text_embedding.TextEmbedding.add_custom_model"
 python inspect_ai_wheel.py "fastembed-0.9.0-py3-none-any.whl" "fastembed.text.text_embedding.TextEmbedding.add_custom_model"

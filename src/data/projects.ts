@@ -19,7 +19,7 @@ export const projects: Project[] = [
     href: 'https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector',
   },
   {
-    name: 'sakura-site',
+    name: 'objectnotfound · site',
     description: 'The Astro site, bilingual collections, browser tools and games, and the community service.',
     descriptionZh: 'Astro 主站、中英文内容、浏览器工具和游戏，以及论坛与阅读偏好服务。',
     status: 'Released',
@@ -27,7 +27,7 @@ export const projects: Project[] = [
     href: 'https://github.com/SakuraObjectNotFound/sakura-site',
   },
   {
-    name: 'SakuraObjectNotFound',
+    name: 'objectnotfound · GitHub',
     description: 'My GitHub profile, with selected writing, example code and contact details.',
     descriptionZh: 'GitHub 个人主页，整理代表文章、示例代码与联系方式。',
     status: 'Released',

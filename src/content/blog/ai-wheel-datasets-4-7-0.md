@@ -21,8 +21,6 @@ Compare the signature of `datasets.arrow_dataset.Dataset.from_list` in 4.6.1 and
 
 The comparison uses `datasets-4.6.1-py3-none-any.whl` and `datasets-4.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "datasets-4.6.1-py3-none-any.whl" "datasets.arrow_dataset.Dataset.from_list"
 python inspect_ai_wheel.py "datasets-4.7.0-py3-none-any.whl" "datasets.arrow_dataset.Dataset.from_list"

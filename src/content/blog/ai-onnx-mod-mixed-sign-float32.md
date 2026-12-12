@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察张量求余。固定 test_mod_mixed_sign_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Sign and the chosen remainder convention matter around zero. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Sign and the chosen remainder convention matter around zero.
 
 At flat index 3 in `x`, change `4.3` to `5.3`. One value changes in `z`.
 
@@ -23,7 +23,6 @@ At flat index 3 in `x`, change `4.3` to `5.3`. One value changes in `z`.
 Explicit node attributes are `{"fmod": 1}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -42,7 +41,6 @@ z: [6] -> [6]
 changed = 1
 first [3]: 0.1000004 -> 1.1
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mod_mixed_sign_float32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mod_mixed_sign_float32)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `z` at `[3]`. It moves from `0.1000004` to `1.1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `z`, 5 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

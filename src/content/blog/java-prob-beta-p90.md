@@ -15,7 +15,6 @@ summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。反
 ## Calculate it in Java
 The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff.
 
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.BetaDistribution;
@@ -34,7 +33,6 @@ class Demo {
 ```text
 0.51031631
 ```
-I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result with the independent SciPy implementation. The number describes the specified model. Estimate its parameters again before applying it to observations.
 
 ## Sources and further reading
 - [2016 · Commons Math 3.6.1 · BetaDistribution](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/main/java/org/apache/commons/math3/distribution/BetaDistribution.java)

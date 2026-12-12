@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { comparePosts } from '../data/series.mjs';
 import PostCard from './PostCard.astro';
 
 interface Props { lang: 'zh' | 'en' }
@@ -10,9 +11,9 @@ const prefix = zh ? '/zh' : '';
 const title = zh ? '技术文章' : 'Tech articles';
 const description = zh ? '查找 Java、Spring Boot、检索与模型测试教程。' : 'Find tutorials on Java, Spring Boot, retrieval and model testing.';
 const posts = (await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !data.ai)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
+  comparePosts
 );
-const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))];
+const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b));
 const priority = ['Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
 const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ...topics])];
@@ -33,7 +34,14 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false" hidden={i >= 7}>{topic}</button>)}
       {ordered.length > 7 && <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">{zh ? '更多主题 +' : 'More topics +'}</button>}
     </div>
-    <p class="article-count" data-article-count aria-live="polite">{posts.length} {zh ? '篇文章' : 'articles'}</p>
+    <div class="article-filter-row">
+      <p class="article-count" data-article-count aria-live="polite">{posts.length} {zh ? '篇文章' : 'articles'}</p>
+      <select data-article-kind hidden aria-label={zh ? '按文章类型筛选' : 'Filter by article type'}>
+        <option value="">{zh ? '全部类型' : 'All types'}</option>
+        <option value="tutorial">{zh ? '教程与文章' : 'Tutorials and articles'}</option>
+        <option value="experiment">{zh ? '实验记录' : 'Experiments'}</option>
+      </select>
+    </div>
     <div class="post-grid" data-article-grid>
       {posts.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
     </div>

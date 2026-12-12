@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察沿轴求乘积。固定 test_reduce_prod_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-A remaining zero factor can hide changes to other factors. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+A remaining zero factor can hide changes to other factors.
 
 At flat index 6 in `data`, change `7` to `8`. One value changes in `reduced`.
 
@@ -22,7 +22,6 @@ At flat index 6 in `data`, change `7` to `8`. One value changes in `reduced`.
 Explicit node attributes are `{"keepdims": 1}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ reduced: [1, 1, 1] -> [1, 1, 1]
 changed = 1
 first [0, 0, 0]: 4.790016e+08 -> 5.474304e+08
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_prod_default_axes_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_prod_default_axes_keepdims_example)
@@ -53,4 +51,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `reduced` at `[0, 0, 0]`. It moves from `4.790016e+08` to `5.474304e+08`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `data` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+All 1 values in `reduced` changed. Can you find an input for which at least one stays the same?

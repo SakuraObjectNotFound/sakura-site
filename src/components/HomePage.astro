@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import { isRecord } from '../data/series.mjs';
 import dusk from '../assets/dusk.webp';
 import { AUTHOR, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../consts';
 import { postSlug, readingTime, readingTimeZh } from '../utils';
@@ -24,10 +25,10 @@ const articles = new Map(posts.map(post => [postSlug(post), post]));
 const lead = articles.get('java-mcp-skills-introduction') ?? posts.find(post => post.data.featured) ?? posts[0];
 const columns = [
   { label: zh ? '技术文章' : 'Tech articles', path: '/blog/', entries: [
-    'spring-ai-rag-existing-spring-boot', 'streaming-llm-responses-spring-boot-sse', 'java-prob-lognormal-exceed',
+    'spring-ai-rag-existing-spring-boot', 'streaming-llm-responses-spring-boot-sse', 'field-notes-java-api',
   ] },
   { label: zh ? 'AI 专栏' : 'AI Desk', path: '/ai/', entries: [
-    'ai-guide-prompt-brief', 'ai-glossary-what-is-an-embedding', 'ai-lab-ranking-by-hand',
+    'ai-guide-prompt-brief', 'ai-glossary-what-is-an-embedding', 'field-notes-ai-onnx',
   ] },
 ];
 const picks = columns.map(column => ({
@@ -46,7 +47,7 @@ picks.push({
     return { href: base + '/reading/' + entry.id + '/', title: 'title' in entry.data ? entry.data.title : entry.data.titleEn, time: minutes(entry.body) };
   }),
 });
-const latest = posts.filter(post => post.data.ai?.kind === 'news')
+const latest = posts.filter(post => post.data.ai?.kind === 'news' && !isRecord(postSlug(post)))
   .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)).slice(0, 4);
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE,

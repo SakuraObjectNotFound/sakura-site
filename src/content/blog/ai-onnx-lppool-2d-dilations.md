@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察局部范数池化。固定 test_lppool_2d_dilations 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The pooling region determines which windows include the changed value. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The pooling region determines which windows include the changed value.
 
 At flat index 8 in `x`, change `9` to `10`. One value changes in `y`.
 
@@ -22,7 +22,6 @@ At flat index 8 in `x`, change `9` to `10`. One value changes in `y`.
 Explicit node attributes are `{"dilations": [2, 2], "kernel_shape": [2, 2], "p": 2, "strides": [1, 1]}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ y: [1, 1, 2, 2] -> [1, 1, 2, 2]
 changed = 1
 first [0, 0, 0, 0]: 14.56022 -> 15.19868
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lppool_2d_dilations](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lppool_2d_dilations)
@@ -53,4 +51,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `14.56022` to `15.19868`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

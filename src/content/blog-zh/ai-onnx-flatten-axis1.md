@@ -23,7 +23,6 @@ draft: false
 模型显式指定的属性为 `{"axis": 1}`。
 
 ## 运行实验
-在 Python 3.13 环境中安装下面的版本，把[实验脚本](/labs/onnx_lab.py)保存为 `onnx_lab.py`，然后在同一目录运行 Python 代码。测试模型和参照张量随 ONNX 软件包安装。
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -42,19 +41,18 @@ b: [2, 60] -> [2, 60]
 changed = 1
 first [1, 0]: 0.1589696 -> 1.15897
 ```
-浮点位置按相对容差 1e-5、绝对容差 1e-6 比较，整数与布尔值逐项精确比较。若形状不同，脚本只列出前后形状。
 
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX Flatten：默认轴 时，索引 60 落在第几行？](/zh/blog/ai-onnx-flatten-default-axis/)
+- [ONNX Flatten：采用默认轴时，索引 60 落在第几行？](/zh/blog/ai-onnx-flatten-default-axis/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
 
-我还会检查前一个元素。索引 59 和 60 分别落在 `[0, 59]` 和 `[1, 0]`。两点分属相邻的两行，后一个值刚好换行。这两个坐标可以一起写进回归测试，检查展平时的元素顺序。
+一批包含两张图，每张有三个通道，每个通道有 4 × 5 个值。索引 59 是第一张图右下角的最后一个通道值，60 已经属于第二张图。用 59 和 60 做一对测试，可以发现把相邻图片拼进同一行的错误。
 
 ## 思考
 
-如果把改动移到索引 119，你预计它会落在哪一行、哪一列？试着用行号乘以列数再加上列号，检查能否还原出 119。
+把批次扩到三张图，通道数和宽高不变。第三张图会从哪个一维索引开始？

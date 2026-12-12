@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 Precision.equalsIncludingNaN 让�
 `Precision.equalsIncludingNaN(0.0, -0.0, 1)` yields `true` and `Precision.equalsIncludingNaN(152.9374, 153.0000, .0625)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run Precision.equalsIncludingNaN
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -43,7 +42,6 @@ class Demo {
 [true]
 [true]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `Precision.equalsIncludingNaN(0.0, -0.0, 1)` to `Precision.equalsIncludingNaN(0.0, -0.0, 2)` gives `true`.
 

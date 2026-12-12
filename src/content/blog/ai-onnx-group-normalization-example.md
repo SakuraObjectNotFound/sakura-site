@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 21 号算子集中观察分组归一化。固定 test_group_normalization_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Elements in the same normalization group share statistics. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Elements in the same normalization group share statistics.
 
 At flat index 24 in `x`, change `2.269755` to `3.269755`. 8 values change in `y`.
 
@@ -24,7 +24,6 @@ At flat index 24 in `x`, change `2.269755` to `3.269755`. 8 values change in `y`
 Explicit node attributes are `{"num_groups": 2}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ y: [3, 4, 2, 2] -> [3, 4, 2, 2]
 changed = 8
 first [1, 2, 0, 0]: -1.441394 -> -1.792744
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_group_normalization_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_group_normalization_example)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[1, 2, 0, 0]`. It moves from `-1.441394` to `-1.792744`, with 8 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 40 of 48 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

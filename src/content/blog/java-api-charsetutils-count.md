@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 CharSetUtils.count 统计字符�
 `CharSetUtils.count("")` yields `0` and `CharSetUtils.count("hello", "el")` yields `3`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run CharSetUtils.count
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [5]
 [0]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `CharSetUtils.count("")` to `CharSetUtils.count("x")` gives `0`.
 

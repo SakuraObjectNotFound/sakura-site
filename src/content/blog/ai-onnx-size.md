@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 23 号算子集中观察统计元素数。固定 test_size 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-A value change preserves the count when dimensions stay fixed. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+A value change preserves the count when dimensions stay fixed.
 
 At flat index 30 in `x`, change `0.1549474` to `1.154947`. All values in `y` stay within tolerance.
 
@@ -19,10 +19,9 @@ At flat index 30 in `x`, change `0.1549474` to `1.154947`. All values in `y` sta
 |---|---|---|---|
 | `x` | `float32` | `[3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -40,7 +39,6 @@ x[flat 30]: 0.1549474 -> 1.154947
 y: [] -> []
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_size](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_size)
@@ -51,4 +49,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+None of the 1 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?

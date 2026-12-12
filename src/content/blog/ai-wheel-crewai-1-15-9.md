@@ -21,8 +21,6 @@ Compare the signature of `crewai.skills.loader.load_skill` in 1.15.8 and 1.15.9.
 
 The comparison uses `crewai-1.15.8-py3-none-any.whl` and `crewai-1.15.9-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "crewai-1.15.8-py3-none-any.whl" "crewai.skills.loader.load_skill"
 python inspect_ai_wheel.py "crewai-1.15.9-py3-none-any.whl" "crewai.skills.loader.load_skill"

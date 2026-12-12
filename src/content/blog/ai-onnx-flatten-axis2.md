@@ -24,7 +24,6 @@ At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `
 Explicit node attributes are `{"axis": 2}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ b: [6, 20] -> [6, 20]
 changed = 1
 first [3, 0]: 0.1589696 -> 1.15897
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
@@ -54,8 +52,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-I would also check the preceding element. Indices 59 and 60 map to `[2, 19]` and `[3, 0]`. The second value starts a new row. Testing both coordinates gives a regression test for the order of the values.
+This layout is handy for a mean per channel. The row is three times the sample index plus the channel index. Row 3 therefore belongs to sample 1, channel 0. With twenty pixels in that row, adding one at index 60 raises its mean by about 0.05. The other five means should stay put.
 
 ## A question to consider
 
-Where would a change at index 119 appear? Multiply your row number by the width and add the column number. Do you get 119 back?
+If you took column means instead, which column would change? What denominator would you use for the increment?

@@ -22,8 +22,6 @@ updatedDate: 2026-12-12
 
 对照对象是 `tritonclient-2.67.0-py3-none-any.whl` 与 `tritonclient-2.68.0-py3-none-any.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
-从两个版本的文件页取得上述 wheel，把[只读检查脚本](/labs/inspect_ai_wheel.py)放到同一目录，在 Python 3.10 或更高版本运行下面两行。脚本直接读取压缩包。
-
 ```shell
 python inspect_ai_wheel.py "tritonclient-2.67.0-py3-none-any.whl" "tritonclient-2.68.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model"
 python inspect_ai_wheel.py "tritonclient-2.68.0-py3-none-any.whl" "tritonclient-2.68.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model"

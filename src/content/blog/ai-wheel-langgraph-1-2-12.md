@@ -21,8 +21,6 @@ Compare the signature of `langgraph.types.interrupt` in 1.2.11 and 1.2.12. Start
 
 The comparison uses `langgraph-1.2.11-py3-none-any.whl` and `langgraph-1.2.12-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "langgraph-1.2.11-py3-none-any.whl" "langgraph.types.interrupt"
 python inspect_ai_wheel.py "langgraph-1.2.12-py3-none-any.whl" "langgraph.types.interrupt"

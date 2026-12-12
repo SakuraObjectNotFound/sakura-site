@@ -21,8 +21,6 @@ Compare the signature of `strands.event_loop.streaming.stream_messages` in 1.61.
 
 The comparison uses `strands_agents-1.61.1-py3-none-any.whl` and `strands_agents-1.62.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "strands_agents-1.61.1-py3-none-any.whl" "strands.event_loop.streaming.stream_messages"
 python inspect_ai_wheel.py "strands_agents-1.62.0-py3-none-any.whl" "strands.event_loop.streaming.stream_messages"

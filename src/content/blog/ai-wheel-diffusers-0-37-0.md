@@ -22,8 +22,6 @@ Compare the signature of `diffusers.pipelines.pipeline_loading_utils.load_sub_mo
 
 The comparison uses `diffusers-0.36.0-py3-none-any.whl` and `diffusers-0.37.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "diffusers-0.36.0-py3-none-any.whl" "diffusers.pipelines.pipeline_loading_utils.load_sub_model"
 python inspect_ai_wheel.py "diffusers-0.37.0-py3-none-any.whl" "diffusers.pipelines.pipeline_loading_utils.load_sub_model"

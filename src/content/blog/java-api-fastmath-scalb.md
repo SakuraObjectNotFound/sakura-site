@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.scalb 作二的幂次缩�
 `FastMath.scalb(-1.1e-7f,         151)` yields `-3.139945E38` and `FastMath.scalb(1.1754944e-38f,    -1)` yields `5.877472E-39`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run FastMath.scalb
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [2.5269841324701218E-175]
 [2.938736E-39]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `FastMath.scalb(1.1754944e-38f,    -1)` to `FastMath.scalb(1.1754944e-38f,    -2)` gives `2.938736E-39`.
 

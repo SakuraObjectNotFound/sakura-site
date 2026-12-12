@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 Precision.round 对小数按指定
 `Precision.round(0.0, 2)` yields `0.0` and `Precision.round(39.245, 2)` yields `39.25`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run Precision.round
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [30.1]
 [0.0]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `Precision.round(0.0, 2)` to `Precision.round(0.0, 3)` gives `0.0`.
 

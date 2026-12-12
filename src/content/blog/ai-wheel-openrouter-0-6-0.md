@@ -21,8 +21,6 @@ Compare the signature of `openrouter.embeddings.Embeddings.list_models` in 0.1.3
 
 The comparison uses `openrouter-0.1.3-py3-none-any.whl` and `openrouter-0.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "openrouter-0.1.3-py3-none-any.whl" "openrouter.embeddings.Embeddings.list_models"
 python inspect_ai_wheel.py "openrouter-0.6.0-py3-none-any.whl" "openrouter.embeddings.Embeddings.list_models"

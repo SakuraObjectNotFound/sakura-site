@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripAccents 去除�
 `StringUtils.stripAccents("control")` yields `control` and `StringUtils.stripAccents("")` yields `""`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.stripAccents
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 []
 [controlx]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.stripAccents("control")` to `StringUtils.stripAccents("controlx")` gives `controlx`.
 

@@ -1,6 +1,7 @@
 import { api, element, errorText, type Copy, type Member } from './account';
 
 export type Entry = Member & {
+  reasons?: string; through?: number; first_revision?: number;
   id: number; author_id?: number; revision: number; key?: string; title?: string;
   name: string; body?: string; created: number; reply_to?: string;
   board?: string; thread?: string; deleted?: number; is_topic?: number;

@@ -1,15 +1,17 @@
+import { comparePosts, isRecord } from '../../data/series.mjs';
 import { getCollection } from 'astro:content';
 import { postSlug, formatDate as label } from '../../utils';
 
 export async function GET() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.ai))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+    .sort(comparePosts);
   return Response.json(posts.map(post => ({
     href: `/blog/${postSlug(post)}/`,
+    record: isRecord(postSlug(post)) || undefined,
     title: post.data.title,
     description: post.data.description,
     tags: post.data.tags,
     date: post.data.pubDate.toISOString(),
-    label: (post.data.firstPublished ? 'Archive · ' : '') + label(post.data.pubDate),
+    label: (isRecord(postSlug(post)) ? 'Experiment · ' : post.data.firstPublished ? 'Archive · ' : '') + label(post.data.pubDate),
   })));
 }

@@ -21,8 +21,6 @@ Compare the signature of `pymilvus.client.async_grpc_handler.AsyncGrpcHandler.en
 
 The comparison uses `pymilvus-2.6.9-py3-none-any.whl` and `pymilvus-2.6.10-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "pymilvus-2.6.9-py3-none-any.whl" "pymilvus.client.async_grpc_handler.AsyncGrpcHandler.ensure_channel_ready"
 python inspect_ai_wheel.py "pymilvus-2.6.10-py3-none-any.whl" "pymilvus.client.async_grpc_handler.AsyncGrpcHandler.ensure_channel_ready"

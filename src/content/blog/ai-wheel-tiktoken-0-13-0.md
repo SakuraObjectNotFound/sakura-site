@@ -24,8 +24,6 @@ Find `regex` in the lockfile for your deployed application. Compare the pinned v
 
 The comparison uses `tiktoken-0.12.0-cp312-cp312-win_amd64.whl` and `tiktoken-0.13.0-cp313-cp313t-win_amd64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "tiktoken-0.12.0-cp312-cp312-win_amd64.whl"
 python inspect_ai_wheel.py "tiktoken-0.13.0-cp313-cp313t-win_amd64.whl"

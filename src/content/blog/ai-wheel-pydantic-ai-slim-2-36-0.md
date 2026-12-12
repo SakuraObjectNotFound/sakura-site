@@ -21,8 +21,6 @@ Compare the signature of `pydantic_ai.agent.Agent.instructions` in 2.35.3 and 2.
 
 The comparison uses `pydantic_ai_slim-2.35.3-py3-none-any.whl` and `pydantic_ai_slim-2.36.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "pydantic_ai_slim-2.35.3-py3-none-any.whl" "pydantic_ai.agent.Agent.instructions"
 python inspect_ai_wheel.py "pydantic_ai_slim-2.36.0-py3-none-any.whl" "pydantic_ai.agent.Agent.instructions"

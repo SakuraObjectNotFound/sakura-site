@@ -1,0 +1,45 @@
+---
+title: "Two thresholds, two denominators and one batch of samples"
+description: "Of 100 requests, 40 take over 200 ms and 10 take over 500 ms. Answer two questions about the same log."
+pubDate: "2026-12-12"
+tags: ["Java", "Probability", "Commons Math"]
+draft: false
+featured: false
+summaryZh: "一百个请求中，四十个超过 200 毫秒，十个超过 500 毫秒。怎样分别回答值班同事和产品经理？"
+---
+
+One dashboard says 10%. Another says 25%. They cover the same minute and even agree on the ID of the slowest request. Start by counting the requests each chart admits.
+
+## Split the log into three buckets
+
+Out of 100 requests, 60 finish within 200 ms, 30 fall in `(200, 500]` and 10 exceed 500 ms. A product manager asking about the full population gets `10 / 100`. An engineer browsing the slow-request list asks how often those requests exceed 500 ms. That fraction is `10 / 40`.
+
+## Put the condition in the Java method
+
+A zero denominator means we have no sample for the conditional rate. Put this method in a Java 17 class. Returning `OptionalDouble.empty()` lets the dashboard say “No slow requests”.
+
+```java
+static java.util.OptionalDouble severeAmongSlow(long[] millis) {
+    long slow = 0, severe = 0;
+    for (long ms : millis) {
+        if (ms > 200) slow++;
+        if (ms > 500) severe++;
+    }
+    return slow == 0 ? java.util.OptionalDouble.empty()
+                     : java.util.OptionalDouble.of((double) severe / slow);
+}
+```
+
+## Try the same calculation with a distribution
+
+In the [beta example](/blog/java-prob-beta-conditional/), the condition is a conversion rate above 0.2 and the target is a rate above 0.5. Every case above 0.5 also exceeds 0.2. With cumulative distribution function `F`, the fraction is `(1-F(0.5))/(1-F(0.2))`. Shape parameters 2 and 5 give about 16.69%. The variable here is a conversion rate. The latency log illustrated the counting rule.
+
+[Commons Math 3.6.1 · RealDistribution](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/RealDistribution.html)
+
+## Reflections
+
+I would label each chart with its denominator. “Severe delays among all requests” and “Severe delays among slow requests” stay intelligible even in a screenshot that crops out the filters.
+
+## A question to consider
+
+If the log keeps only slow requests, which counter do you need to recover the rate for all requests?

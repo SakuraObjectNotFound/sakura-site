@@ -1,0 +1,98 @@
+---
+import { series, familyOf } from '../data/series.mjs';
+interface Props { slug:string; lang:'zh'|'en'; body:string }
+const {slug,lang,body} = Astro.props;
+const zh = lang==='zh';
+const tr = (cn:string,en:string) => zh ? cn : en;
+const family = familyOf(slug);
+const prefix = zh ? '/zh' : '';
+const guide = prefix + '/blog/field-notes-' + family + '/';
+const price = [...body.matchAll(/([\d,]+) × ([\d.eE+-]+) ÷ 1,000,000/g)].map(m => [Number(m[1].replaceAll(',','')), Number(m[2])]);
+const cases = body.match(/\x60\x60\x60text\n([\s\S]*?)\n\x60\x60\x60/)?.[1] ?? '';
+const java = body.match(/\x60\x60\x60java\n([\s\S]*?)\n\x60\x60\x60/)?.[1] ?? '';
+const calls = family === 'java-api' ? [...java.matchAll(/^ +show\((.*)\);/gm)].map(m=>m[1]) :
+  family === 'java-xquery' ? [...java.matchAll(/^ +"(.*)",?$/gm)].map(m=>m[1].replaceAll('\\"','"').replaceAll('\\\\','\\')) : [];
+const answers = family === 'java-api' ? cases.split('\n') : cases.split(/(?=^items = )/m);
+const tensors = [...cases.matchAll(/^(\S+): (\[.*?\]) -> (\[.*?\])(?:\nchanged = (\d+))?/gm)].map(m => {
+  const size = JSON.parse(m[3]).reduce((a:number,b:number) => a*b, 1);
+  const ratio = m[2]===m[3] && m[4] && size ? Number(m[4])/size : undefined;
+  return {name:m[1], shape:m[3], ratio:ratio === undefined ? tr('单独核对形状','Check shape separately') :
+    m[4]+' / '+size+' · '+(ratio*100).toLocaleString(zh?'zh-CN':'en',{maximumFractionDigits:4})+'%'};
+});
+const versions = [...body.matchAll(/\[PyPI · (.+?) · (\d{4}-\d{2}-\d{2})\]/g)];
+const diffDays = versions.length===2 ? (Date.parse(versions[1][2])-Date.parse(versions[0][2]))/86400000 : null;
+const prob = /var d = new ([^;]+);/.exec(java)?.[1];
+const formula = /double value = (.+);/.exec(java)?.[1];
+---
+{family && <section class="case-panel" data-case={family}>
+  <div class="case-top">
+    <strong>{series[family][zh ? 0 : 1]}</strong>
+    <a href={guide}>{tr('方法与完整案例','Worked example')} →</a>
+  </div>
+  {calls.length>0 && calls.length===answers.length && <>
+    <p>{tr('先猜返回值，再逐行展开核对。','Predict each result, then open the row to check it.')}</p>
+    {calls.map((call,i)=><details class="check-call">
+      <summary><code>{call}</code></summary><samp>{answers[i].trim()}</samp>
+    </details>)}
+  </>}
+  {prob && <div class="case-formula">
+    <code>{prob}</code>
+    <details><summary>{tr('查看代入的公式与结果','See the expression and result')}</summary>
+    <code>{formula}</code><samp>{cases}</samp></details>
+  </div>}
+  {tensors.length>0 && <div class="tensor-list">
+    <p>{tr('每个输出中变化的位置占比','Share of changed positions in each output')}</p>
+    {tensors.map(t=><div><code>{t.name} {t.shape}</code><samp>{t.ratio}</samp></div>)}
+  </div>}
+  {diffDays!==null && <p>{versions[0][1]} → {versions[1][1]} · {tr('两次发布相隔 ','Interval of ')}{Math.abs(diffDays)}{tr(' 天',Math.abs(diffDays)===1?' day':' days')}</p>}
+  {price.length===2 && <form class="cost-form" data-cost hidden>
+    <p>{tr('按这份历史快照试算，输入与输出均按未缓存文本计费。','Estimate uncached text charges at the rates in this snapshot.')}</p>
+    {price.map(([n,rate],i)=><label>{i===0 ? tr('输入 token','Input tokens') : tr('输出 token','Output tokens')}
+      <input type="number" min="0" max="1000000000" required value={n} data-rate={rate}/></label>)}
+    <label>{tr('请求次数','Requests')}<input type="number" required min="1" max="100000000" value="1" /></label>
+    <output aria-live="polite"></output>
+    <button type="reset">{tr('恢复样本','Reset')}</button>
+  </form>}
+  <details class="method"><summary>{tr('复现实验与适用范围','Reproduction and scope')}</summary>
+  {family.startsWith('java-') && <p>{tr('使用 JDK 17，把下方代码保存为 Demo.java，运行 ','With JDK 17, save the listing as Demo.java and run ')}<code>jbang Demo.java</code>{tr('。首次运行会下载文件首行列出的依赖。','. JBang resolves the dependencies in the header on the first run.')}</p>}
+  {family==='java-api' && <p>{tr('最外层方括号由打印函数添加，空字符串和数组需要结合实际类型来读。','The print helper adds the outer brackets. Check the return type when reading strings and arrays.')}</p>}
+  {family==='java-xquery' && <p>{tr('样本取自下方固定版本的 QT3 测试。先看 items 条目数，再核对每个值和顺序。','The queries use the linked QT3 revision. Compare item counts before values and order.')}</p>}
+  {family==='java-prob' && <p>{tr('数值仅对列出的分布和参数成立。代入业务数据之前，先重新估计参数并核对单位。','The value depends on this model and its parameters. Refit the model and check units before using observed data.')}</p>}
+  {family==='ai-onnx' && <p><a href="/labs/onnx_lab.py" download>onnx_lab.py</a> · {tr('用 Python 3.13 在脚本目录运行下方命令。原始样本随 ONNX 1.18.0 安装。先用参照张量校验原模型，再改动第一个输入中的一个值。浮点数比较的相对容差为 1e-5，绝对容差为 1e-6。整数和布尔值逐项比较，形状改变时单独检查。','Use Python 3.13 in the script directory. ONNX 1.18.0 includes the fixtures. Check the original model against its reference tensors before changing one value in the first input. Float comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integer and Boolean comparisons are exact. Check shape changes separately.')}</p>}
+  {family==='ai-wheel' && <p><a href="/labs/inspect_ai_wheel.py" download>inspect_ai_wheel.py</a> · {tr('从文末 PyPI 链接下载指定的两个 wheel，与脚本放在同一目录。用 Python 3.10 或更新版本执行下方命令。静态检查只能验证文件中的声明。','Download both wheels from the linked PyPI pages. Run the commands beside the script with Python 3.10 or later. This inspects static declarations in the archives.')}</p>}
+  {family==='ai-catalog' && <p>{tr('每项的 token 数乘以对应的每百万单价，再除以一百万。请另核对上下文限制、缓存、工具和阶梯费率。','Multiply each token count by its rate per million and divide by one million. Check context limits, caching, tools and pricing tiers separately.')}</p>}
+  </details>
+</section>}
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-cost]').forEach(form => {
+    const fields = Array.from(form.querySelectorAll('input'));
+    const output = form.querySelector('output')!;
+    function calculate() {
+      const [input, generated, requests] = fields.map(field => field.valueAsNumber);
+      const cost = (input * Number(fields[0].dataset.rate) + generated * Number(fields[1].dataset.rate)) * requests / 1e6;
+      output.value = fields.every(f => f.validity.valid) && Number.isFinite(cost)
+        ? '≈ USD ' + cost.toLocaleString('en-US', {maximumSignificantDigits: 10})
+        : (document.documentElement.lang.startsWith('zh') ? '请检查数量' : 'Check the counts');
+    }
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('input', calculate);
+    form.addEventListener('reset', () => setTimeout(calculate, 0));
+    form.hidden = false;
+    calculate();
+  });
+</script>
+<style>
+  .case-panel { font: .94rem/1.65 var(--font-sans); border: 1px solid var(--line); border-radius: .55rem; padding: 1rem 1.15rem; margin: 0 0 1.45rem; background: var(--surface); overflow-wrap: anywhere; }
+  .case-top, .tensor-list div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .3rem; }
+  p { margin: .55rem 0; }
+  a, summary, button { color: var(--accent); cursor: pointer; }
+  details { margin-top: .6rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+  .case-formula { margin-top: .5rem; }
+  code, samp { font: .87rem/1.65 var(--font-mono); white-space: pre-wrap; }
+  samp { display: block; background: var(--paper-deep); padding: .3rem .55rem; margin: .22rem 0; }
+  .cost-form:not([hidden]) { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr)); gap: .65rem; }
+  .cost-form p { grid-column: 1/-1; }
+  label { font-size: .85rem; }
+  input, button { width: 100%; background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); padding: .5rem; font: inherit; border-radius: .3rem; }
+  output { align-self: center; font-weight: bold; }
+</style>

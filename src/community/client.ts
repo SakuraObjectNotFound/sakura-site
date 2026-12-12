@@ -1,3 +1,4 @@
+import { reportTools, reviewReport } from './reports';
 import { communityCopy } from './copy';
 import { entryActions, type Entry } from './entry-actions';
 import { discussions } from './discussions';
@@ -22,7 +23,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   if (picks) picks.hidden = Boolean(forumTopic || pick || (board && board !== 'technology'));
   const key = articleKey || (pick ? 'blog:' + pick.slug : '') || (forumTopic ? 'forum:' + forumTopic : '');
   const endpoint = key ? 'posts/' + encodeURIComponent(key) : 'topics';
-  const draftKey = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
+  const draftScope = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
   const compose = find<HTMLFormElement>('compose');
   const title = compose.elements.namedItem('title') as HTMLInputElement;
@@ -82,21 +83,31 @@ export function startCommunity(root: HTMLElement, opened = false) {
     }
   }
 
-  try {
-    const draft = JSON.parse(localStorage.getItem(draftKey) || '{}');
-    if (typeof draft.title === 'string') title.value = draft.title.slice(0, 100);
-    if (typeof draft.body === 'string') body.value = draft.body.slice(0, 3000);
-    if (!key && boards.some((item) => item.id === draft.board)) boardSelect.value = draft.board;
-  } catch {}
+  const draftKey = () => draftScope + ':account:' + user?.member;
+  function restoreDraft() {
+    title.value = body.value = '';
+    boardSelect.value = board || 'general';
+    replyTo();
+    submissionId = crypto.randomUUID();
+    if (!user?.member) return;
+    try {
+      if (localStorage.getItem('community-drafts-disabled') === '1') return;
+      const draft = JSON.parse(localStorage.getItem(draftKey()) || '{}');
+      if (typeof draft.title === 'string') title.value = draft.title.slice(0, 100);
+      if (typeof draft.body === 'string') body.value = draft.body.slice(0, 3000);
+      if (!key && boards.some(item => item.id === draft.board)) boardSelect.value = draft.board;
+    } catch {}
+  }
 
   let submissionId = crypto.randomUUID();
   function saveDraft() {
     submissionId = crypto.randomUUID();
     try {
+      if (!user?.member || localStorage.getItem('community-drafts-disabled') === '1') return;
       if (title.value || body.value) {
-        localStorage.setItem(draftKey, JSON.stringify({ title: title.value, body: body.value, board: boardSelect.value }));
+        localStorage.setItem(draftKey(), JSON.stringify({ title: title.value, body: body.value, board: boardSelect.value }));
       } else {
-        localStorage.removeItem(draftKey);
+        localStorage.removeItem(draftKey());
       }
     } catch {}
   }
@@ -108,6 +119,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   function setUser(member: Account | null) {
     const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator;
     user = member?.name ? member : null;
+    if (identityChanged) restoreDraft();
     if (user) openDiscussion();
     if (!requested) {
       status.textContent = '';
@@ -116,6 +128,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
     }
     if (identityChanged) render();
     if (moderation) {
+      find("reports").hidden = user?.moderator !== 2;
       find("queue").hidden = user?.moderator !== 2;
       if (identityChanged) {
         find("review-list").replaceChildren();
@@ -157,11 +170,13 @@ export function startCommunity(root: HTMLElement, opened = false) {
     if (entry.board) line.append(' · ' + boardName(entry.board));
     if (entry.reply_to) line.append(' · ' + text.replying + ' ' + entry.reply_to);
     line.append(memberBadges(entry, text));
+    if (entry.id) line.append(' · #' + entry.id);
     return line;
   }
 
   function actions(entry: Entry) {
-    if (entry.deleted || !user || (user.member !== entry.author_id && user.moderator !== 2)) return [];
+    if (entry.deleted || !user) return [];
+    if (user.member !== entry.author_id && user.moderator !== 2) return [reportTools(entry, lang === 'zh', text)];
     return [entryActions(entry, text, async (removed) => {
       if (removed && parent === entry.id) replyTo();
       await Promise.all([populate(), moderation?.open ? refreshManagement?.() : undefined]);
@@ -290,6 +305,14 @@ export function startCommunity(root: HTMLElement, opened = false) {
     const reviewStatus = find('review-status');
     const reviewList = find('review-list');
     const next = find<HTMLButtonElement>('review-more');
+    const reports = find<HTMLButtonElement>('reports');
+    let reportsOnly = false;
+    reports.addEventListener('click', () => {
+      reportsOnly = !reportsOnly;
+      reports.setAttribute('aria-pressed', String(reportsOnly));
+      reviewList.replaceChildren();
+      void loadMessages();
+    });
     let cursor: number | null = null;
     let generation = 0;
     async function loadMessages(append = false) {
@@ -299,7 +322,10 @@ export function startCommunity(root: HTMLElement, opened = false) {
       reviewStatus.textContent = text.loading;
       next.disabled = true;
       try {
-        const page = await api<Listing>('moderation' + (append && cursor ? '?before=' + cursor : ''));
+        const query = new URLSearchParams();
+        if (reportsOnly) query.set('reports', '1');
+        if (append && cursor) query.set('before', String(cursor));
+        const page = await api<Listing>('moderation' + (query.size ? '?' + query : ''));
         if (version !== generation || user?.member !== member) return;
         if (!append) reviewList.replaceChildren();
         for (const entry of page.items) {
@@ -310,11 +336,12 @@ export function startCommunity(root: HTMLElement, opened = false) {
             : (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/#community';
           source.textContent = entry.title || (section === 'reading' ? (lang === 'zh' ? '阅读室' : 'Reading Room') : (lang === 'zh' ? '文章' : 'Article')) + ' · ' + slug;
           item.append(source, byline(entry), element('p', entry.body, 'community-body'), ...actions(entry));
+          if (entry.reasons) item.append(reviewReport(entry, lang === 'zh', text, () => loadMessages()));
           reviewList.append(item);
         }
         cursor = page.before;
         next.hidden = !cursor;
-        reviewStatus.textContent = page.items.length || append ? '' : text.reviewEmpty;
+        reviewStatus.textContent = page.items.length || append ? '' : reportsOnly ? (lang === 'zh' ? '没有待处理的举报。' : 'No open reports.') : text.reviewEmpty;
       } catch (error) {
         if (version === generation && user?.member === member) reviewStatus.textContent = errorText(error, text);
       } finally {

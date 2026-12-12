@@ -1,5 +1,6 @@
 import { getCollection } from 'astro:content';
 import { blogTopics, type ArticleRecord, type Language } from '../../data/reader';
+import { isRecord } from '../../data/series.mjs';
 import { postSlug, readingTime, readingTimeZh } from '../../utils';
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
     for (const post of lang === 'zh' ? translations : posts) {
       const slug = postSlug(post);
       const original = originals.get(slug) ?? post;
-      rows.push({id: 'blog:' + slug, title: post.data.title, ai: post.data.ai ? true : undefined, topics: blogTopics(original.data.tags, original.data.ai),
+      rows.push({id: 'blog:' + slug, record: isRecord(slug) || undefined, title: post.data.title, ai: post.data.ai ? true : undefined, topics: blogTopics(original.data.tags, original.data.ai),
         date: post.data.pubDate.toISOString().slice(0,10), minutes: lang === 'zh' ? readingTimeZh(post.body) : readingTime(post.body)});
     }
     for (const entry of lang === 'zh' ? translatedReadings : readings) {

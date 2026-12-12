@@ -24,7 +24,6 @@ At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `
 Explicit node attributes are `{"axis": -4}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ b: [1, 120] -> [1, 120]
 changed = 1
 first [0, 60]: 0.1589696 -> 1.15897
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
@@ -54,8 +52,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-I would also check the preceding element. Indices 59 and 60 map to `[0, 59]` and `[0, 60]`. Both positions sit in the same row, one column apart. Testing both coordinates gives a regression test for the order of the values.
+With a four-dimensional input, `axis=-4` happens to agree with `axis=0`. An exporter that always substitutes zero could pass this test. Prepend a dimension of size two. At rank five, −4 now resolves to 1, yielding two rows of 120 values. A hard-coded zero yields one row of 240.
 
 ## A question to consider
 
-Where would a change at index 119 appear? Multiply your row number by the width and add the column number. Do you get 119 back?
+If you prepended a dimension of size one, could the output shape alone still expose a hard-coded zero?

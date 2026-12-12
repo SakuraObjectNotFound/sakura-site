@@ -33,8 +33,6 @@ For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up 
 | Input | `8,192 × 0.29 ÷ 1,000,000 = 0.00237568` |
 | Output | `1,000 × 0.59 ÷ 1,000,000 = 0.00059` |
 
-This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
-
 At the previous rates, the same request would cost USD 0.00296568.
 
 [This month in AI](/ai/month/2026-04/)

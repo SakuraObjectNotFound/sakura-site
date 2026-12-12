@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Codec 1.17.1 的 StringUtils.newStringUsAscii 从
 `StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9v"))` yields `foo` and `StringUtils.newStringUsAscii(Base64.decodeBase64("Zg=="))` yields `f`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.newStringUsAscii
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;
@@ -43,7 +42,6 @@ class Demo {
 [fo]
 [foo]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9v"))` to `StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9vx"))` gives `foo`.
 

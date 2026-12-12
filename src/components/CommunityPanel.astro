@@ -1,4 +1,5 @@
 ---
+import { EMAIL } from '../consts';
 import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
 import { boards, forumHref } from '../community/boards';
@@ -24,6 +25,10 @@ const t = communityCopy[lang];
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
 
   <div data-community-topic hidden></div>
+  <p class="community-note report-help">
+    {lang === 'zh' ? '登录后可举报发言。访客或权利人可通过邮件提供页面网址和发言编号。' : 'Sign in to report a post, or email the page URL and post number to the site owner.'}
+    <a href={'mailto:' + EMAIL + '?subject=Community%20report'}>{lang === 'zh' ? '联系站长' : 'Contact the site owner'}</a>
+  </p>
   <ol data-community-list class="community-list"></ol>
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
@@ -53,6 +58,7 @@ const t = communityCopy[lang];
   {!thread && <details id="moderation" class="community-moderation" data-community-moderation hidden>
     <summary>{t.moderation}</summary>
     <div class="community-auth">
+      <button type="button" data-community-reports aria-pressed="false">{lang === 'zh' ? '只看待处理举报' : 'Open reports only'}</button>
       <button type="button" data-community-queue>{t.refreshQueue}</button>
       <button type="button" data-community-invite>{t.issueInvite}</button>
     </div>

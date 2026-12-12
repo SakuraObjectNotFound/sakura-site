@@ -12,10 +12,7 @@ summaryZh: "在 Java 17 中用 Saxon-HE 12.5 构造字符串。本例并排记�
 
 The first query is `<a>Today is {xs:date('2012-05-05')}</a>`.
 
-Read the `items` lines first. Each query returns 1 item. The brackets around each value make an empty string visible in the log.
-
 ## Run the queries on the JVM
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;
@@ -52,8 +49,6 @@ items = 1
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
-
-The queries come from the pinned QT3 cases below. I also checked their supplied result assertions.
 
 ## Sources and further reading
 - [2025-10-28 · W3C QT3 · prod/StringConstructor.xml](https://github.com/w3c/qt3tests/blob/4c2f350fc8f06334ff919d3690c922b74ded9492/prod/StringConstructor.xml)

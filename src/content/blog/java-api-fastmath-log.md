@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.log 计算对数。比较
 `FastMath.log(2, 4)` yields `2.0` and `FastMath.log(2, 8)` yields `3.0`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run FastMath.log
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 [3.0]
 [1.2618595071429148]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `FastMath.log(2, 4)` to `FastMath.log(3, 4)` gives `1.2618595071429148`.
 

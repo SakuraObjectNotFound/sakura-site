@@ -24,8 +24,6 @@ Find `thinc` in the lockfile for your deployed application. Compare the pinned v
 
 The comparison uses `spacy-3.8.18-cp312-cp312-macosx_11_0_arm64.whl` and `spacy-3.8.21-cp313-cp313-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "spacy-3.8.18-cp312-cp312-macosx_11_0_arm64.whl"
 python inspect_ai_wheel.py "spacy-3.8.21-cp313-cp313-win_arm64.whl"

@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Codec 1.17.1 的 Base64.isBase64 检查 Base64 �
 `Base64.isBase64(new byte[] { 0 })` yields `false` and `Base64.isBase64(new byte[] { 'A' })` yields `true`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run Base64.isBase64
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [true]
 [true]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `Base64.isBase64(new byte[] { 'A' })` to `Base64.isBase64(new byte[] { 'X' })` gives `true`.
 

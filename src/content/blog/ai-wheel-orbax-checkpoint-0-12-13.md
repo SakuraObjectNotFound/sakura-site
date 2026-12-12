@@ -21,8 +21,6 @@ Compare the signature of `orbax.checkpoint.test_utils.is_compression_used` in 0.
 
 The comparison uses `orbax_checkpoint-0.12.12-py3-none-any.whl` and `orbax_checkpoint-0.12.13-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "orbax_checkpoint-0.12.12-py3-none-any.whl" "orbax.checkpoint.test_utils.is_compression_used"
 python inspect_ai_wheel.py "orbax_checkpoint-0.12.13-py3-none-any.whl" "orbax.checkpoint.test_utils.is_compression_used"

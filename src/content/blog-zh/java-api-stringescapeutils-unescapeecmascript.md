@@ -12,7 +12,6 @@ draft: false
 `StringEscapeUtils.unescapeEcmaScript("8lvc1u+6B#-I")` 得到 `8lvc1u+6B#-I`，而 `StringEscapeUtils.unescapeEcmaScript(null)` 得到 `null`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 StringEscapeUtils.unescapeEcmaScript
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-text:1.13.0
 import java.util.Arrays;
@@ -39,7 +38,6 @@ class Demo {
 [null]
 [8lvc1u+6B#-Ix]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `StringEscapeUtils.unescapeEcmaScript("8lvc1u+6B#-I")` 改为 `StringEscapeUtils.unescapeEcmaScript("8lvc1u+6B#-Ix")` 后，返回 `8lvc1u+6B#-Ix`。
 

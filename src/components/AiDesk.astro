@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { isRecord } from '../data/series.mjs';
 import AiPractice from './AiPractice.astro';
 import { sections, sectionOf, type Section } from '../data/ai';
 import { postSlug } from '../utils';
@@ -19,7 +20,7 @@ const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.dr
 const news = posts.flatMap(post => {
   const item = post.data.ai;
   if (item?.kind !== 'news') return [];
-  return [{ ...item, day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
+  return [{ ...item, record: isRecord(postSlug(post)), day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
 }).sort((a, b) => b.day.localeCompare(a.day) || a.href.localeCompare(b.href));
 const byMonth = new Map<string, typeof news>();
 for (const item of news) {
@@ -49,7 +50,8 @@ const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => 
     .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)),
 }));
 const shelf = learning.find(item => item.key === view);
-const latest = news[0];
+const highlights = news.filter(item => !item.record);
+const latest = highlights[0];
 ---
 <BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
   <div class="shell ai-desk">
@@ -69,7 +71,7 @@ const latest = news[0];
           <h3><a href={latest.href}>{latest.title}</a></h3>
           <p>{latest.description}</p>
         </article>}
-        {news.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
+        {highlights.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
         <a class="desk-more" href={base + 'news/'}>{label('查看完整时间线', 'Open the full timeline')} →</a>
       </section>
       <section class="desk-learn">

@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeJson �
 `StringEscapeUtils.unescapeJson(" ")` yields `" "` and `StringEscapeUtils.unescapeJson("a:b")` yields `a:b`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringEscapeUtils.unescapeJson
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-text:1.13.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 []
 [ x]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringEscapeUtils.unescapeJson(" ")` to `StringEscapeUtils.unescapeJson(" x")` gives `" x"`.
 

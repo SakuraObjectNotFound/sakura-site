@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察按多维坐标写入。固定 test_scatternd 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-A scatter update may replace all or part of a selected slice. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+A scatter update may replace all or part of a selected slice.
 
 At flat index 32 in `data`, change `8` to `9`. All values in `y` stay within tolerance.
 
@@ -21,10 +21,9 @@ At flat index 32 in `data`, change `8` to `9`. All values in `y` stay within tol
 | `indices` | `int64` | `[2, 1]` | `0, 2` |
 | `updates` | `float32` | `[2, 4, 4]` | `5, 5, 5, 5` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -42,7 +41,6 @@ data[flat 32]: 8 -> 9
 y: [4, 4, 4] -> [4, 4, 4]
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_scatternd](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatternd)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 Changing `data` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
 
 ## A question to consider
-Move the same change to another valid position in `data` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+None of the 64 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?

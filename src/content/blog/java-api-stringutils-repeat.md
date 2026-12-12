@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.repeat 按固定次�
 `StringUtils.repeat("a", 3)` yields `aaa` and `StringUtils.repeat('z', 3)` yields `zzz`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.repeat
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [ababab]
 [axaxax]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.repeat("a", 3)` to `StringUtils.repeat("ax", 3)` gives `axaxax`.
 

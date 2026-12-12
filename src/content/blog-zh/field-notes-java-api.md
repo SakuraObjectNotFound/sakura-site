@@ -1,0 +1,56 @@
+---
+title: "累计字节数突然变成负数，应该查哪次加法？"
+description: "把两个合法的分片长度相加，先复现 int 溢出，再用 Java 17 对比三种计数方式。"
+pubDate: "2026-12-12"
+tags: ["Java", "Java 17", "Testing"]
+draft: false
+featured: false
+---
+
+分片上传的最后一次回调带回 600,000,000 字节。前面已经收了 1,800,000,000 字节。两个值单独打印都正常，合计却变成了负数。先把文件读写放在一边，这个故障只需要两行输入。
+
+## 在哪一步把类型改成 long
+
+把下面的代码保存成 `ByteCount.java`，用 JDK 17 执行 `java ByteCount.java`。先盖住输出，判断哪一行会报错。
+
+```java
+class ByteCount {
+    public static void main(String[] args) {
+        int received = 1_800_000_000, chunk = 600_000_000;
+        long late = received + chunk;
+        System.out.println(late);
+        System.out.println((long) received + chunk);
+        try {
+            System.out.println(Math.addExact(received, chunk));
+        } catch (ArithmeticException e) {
+            System.out.println("overflow");
+        }
+    }
+}
+```
+
+```text
+-1894967296
+2400000000
+overflow
+```
+
+第一行先用 int 做加法，结果已经回绕，随后才扩大成 long。第二行先扩大左侧操作数，整次加法都按 long 进行。第三行明确要求结果必须能装进 int，超过上限就抛出异常。
+
+## 给接口选一个承诺
+
+如果协议允许文件超过 2 GiB，我会把累计值、接口字段和数据库列一起检查。只改内部变量，返回 JSON 时再转换成 int，负数还会回来。如果外部协议规定了 int 上限，就在接收分片前校验新总量，失败时保持原计数，返回能解释限制的错误。
+
+再测一次边界。把 `received` 设成 `Integer.MAX_VALUE - 1`，分两次分别加 1 和 2。前者应保留最大值，后者应走超限分支。两次测试从相同的初始状态开始。
+
+## 复查材料
+
+[对照 Commons Math 的三个小整数样本](/zh/blog/java-api-arithmeticutils-addandcheck/) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+
+## 读后有感
+
+最容易误读的一行是 `long total = a + b`。我会在代码评审里问清楚两个操作数的类型，再看等号左边。
+
+## 思考
+
+如果这次回调被重复投递一次，扩大类型之后还缺哪项检查？

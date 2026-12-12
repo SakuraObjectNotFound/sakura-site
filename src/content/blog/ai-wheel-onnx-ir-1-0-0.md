@@ -21,8 +21,6 @@ Compare the signature of `onnx_ir.serde.serialize_graph_into` in 0.2.1 and 1.0.0
 
 The comparison uses `onnx_ir-0.2.1-py3-none-any.whl` and `onnx_ir-1.0.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "onnx_ir-0.2.1-py3-none-any.whl" "onnx_ir.serde.serialize_graph_into"
 python inspect_ai_wheel.py "onnx_ir-1.0.0-py3-none-any.whl" "onnx_ir.serde.serialize_graph_into"

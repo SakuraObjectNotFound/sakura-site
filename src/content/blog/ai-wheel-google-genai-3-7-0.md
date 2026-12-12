@@ -21,8 +21,6 @@ Compare the signature of `google.genai.types.Part.from_function_response` in 3.6
 
 The comparison uses `google_genai-3.6.1-py3-none-any.whl` and `google_genai-3.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "google_genai-3.6.1-py3-none-any.whl" "google.genai.types.Part.from_function_response"
 python inspect_ai_wheel.py "google_genai-3.7.0-py3-none-any.whl" "google.genai.types.Part.from_function_response"

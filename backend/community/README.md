@@ -16,6 +16,12 @@ Email verification is optional. When SMTP is configured, new registrations requi
 
 The account page is available at `/account/` and `/zh/account/`. Signed-in members can change their display name and password; a password change signs out other sessions. A new super administrator signs in with the temporary password, then enters a private activation code and sets a new password. The service accepts the activation code once, for up to 24 hours, and issues the first session after activation.
 
+## Reports
+
+Signed-in readers can report another member’s public post or comment. POST `/entry/report` takes `id`, `revision` and `reason`. The service accepts at most 12 new reports per account per hour and deduplicates by member, post and revision. Reports do not automatically hide messages.
+
+The site owner can open `/zh/forum/#moderation` and filter pending reports. GET `/moderation?reports=1` includes grouped reasons without reporter details. POST `/entry/resolve` takes `id`, `revision` and `through` to keep the post and clear only reports already seen. Edits preserve reports, and deleting a post clears them. The service creates this table at startup. Back up SQLite before updating.
+
 ## GCP service
 
 Use Python 3.10 or later with SQLite support. Create a system user and group named `sakura-community`. Install `server.py` in `/opt/sakura-community` and `sakura-community.service` under `/etc/systemd/system`. Create `/etc/sakura-community.env` with mode `0600`, containing `COMMUNITY_PROXY_KEY` set to a random secret of at least 32 characters. Run `systemctl daemon-reload` and `systemctl enable --now sakura-community`. Systemd sets up the state directory at `/var/lib/sakura-community`.
@@ -27,7 +33,7 @@ SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_USER=...
 SMTP_PASSWORD=...
-SMTP_FROM="Sakura Site <no-reply@example.com>"
+SMTP_FROM="objectnotfound <no-reply@example.com>"
 # Optional: SMTP_SSL=1 for implicit TLS on port 465.
 # Optional: SMTP_STARTTLS=0 to disable STARTTLS on port 25.
 ```

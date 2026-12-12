@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察Mish 激活。固定 test_mish 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-A change near zero passes through both the input factor and its nonlinear gate. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+A change near zero passes through both the input factor and its nonlinear gate.
 
 At flat index 5000 in `X`, change `0.0010001` to `1.001`. One value changes in `Y`.
 
@@ -19,10 +19,9 @@ At flat index 5000 in `X`, change `0.0010001` to `1.001`. One value changes in `
 |---|---|---|---|
 | `X` | `float32` | `[10000]` | `-10, -9.998, -9.995999, -9.993999` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ Y: [10000] -> [10000]
 changed = 1
 first [5000]: 0.0006003801 -> 0.8661476
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mish](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mish)
@@ -52,4 +50,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `Y` at `[5000]`. It moves from `0.0006003801` to `0.8661476`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `Y`, 9999 of 10000 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 22 号算子集中观察可变形卷积。固定 test_basic_deform_conv_without_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Learned offsets change where the kernel reads its input. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Learned offsets change where the kernel reads its input.
 
 At flat index 4 in `X`, change `4` to `5`. 4 values change in `Y_without_padding`.
 
@@ -24,7 +24,6 @@ At flat index 4 in `X`, change `4` to `5`. 4 values change in `Y_without_padding
 Explicit node attributes are `{"kernel_shape": [2, 2], "pads": [0, 0, 0, 0]}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ Y_without_padding: [1, 1, 2, 2] -> [1, 1, 2, 2]
 changed = 4
 first [0, 0, 0, 0]: 9.5 -> 10.5
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_basic_deform_conv_without_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_basic_deform_conv_without_padding)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `Y_without_padding` at `[0, 0, 0, 0]`. It moves from `9.5` to `10.5`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+All 4 values in `Y_without_padding` changed. Can you find an input for which at least one stays the same?

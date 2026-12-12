@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ReadingCredit from '../../components/ReadingCredit.astro';
 import ReadingTools from '../../components/ReadingTools.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import ReadingNeighbours from '../../components/ReadingNeighbours.astro';
@@ -28,8 +29,9 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
     <header class="reading-article-header">
       <h1>{data.titleEn}</h1>
       <p class="reading-article-lead">{data.descriptionEn}</p>
-      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain work' : 'Original Reading Room article'}</span></div>
+      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain original' : data.category === 'technology' ? 'Technical commentary' : 'Preview'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
+      <ReadingCredit lang="en" source={data.sourceUrl} title={data.titleEn} basis={data.readBasisEn} label={data.sourceLabelEn} publicDomain={data.publicDomain} category={data.category} />
     </header>
     <ReaderPanel view="article" lang="en" article={"reading:" + entry.id} topics={[data.category]} />
     <div class="reading-body-grid">

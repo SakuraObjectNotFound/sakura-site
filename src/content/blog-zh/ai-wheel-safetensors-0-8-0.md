@@ -20,8 +20,6 @@ updatedDate: 2026-12-12
 
 对照对象是 `safetensors-0.7.0-cp38-abi3-win32.whl` 与 `safetensors-0.8.0-cp310-abi3-win_arm64.whl`。记录的是这两份发行包中的 Python 源码或元数据。
 
-从两个版本的文件页取得上述 wheel，把[只读检查脚本](/labs/inspect_ai_wheel.py)放到同一目录，在 Python 3.10 或更高版本运行下面两行。脚本直接读取压缩包。
-
 ```shell
 python inspect_ai_wheel.py "safetensors-0.7.0-cp38-abi3-win32.whl" "safetensors.torch.load_model"
 python inspect_ai_wheel.py "safetensors-0.8.0-cp310-abi3-win_arm64.whl" "safetensors.torch.load_model"

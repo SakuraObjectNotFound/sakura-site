@@ -22,8 +22,6 @@ Compare the signature of `ultralytics.utils.tuner.run_ray_tune` in 8.4.32 and 8.
 
 The comparison uses `ultralytics-8.4.32-py3-none-any.whl` and `ultralytics-8.4.33-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "ultralytics-8.4.32-py3-none-any.whl" "ultralytics.utils.tuner.run_ray_tune"
 python inspect_ai_wheel.py "ultralytics-8.4.33-py3-none-any.whl" "ultralytics.utils.tuner.run_ray_tune"

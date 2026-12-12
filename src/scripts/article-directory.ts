@@ -1,4 +1,4 @@
-type Article = { href: string; title: string; description: string; tags: string[]; date: string; label: string };
+type Article = { record?: boolean; href: string; title: string; description: string; tags: string[]; date: string; label: string };
 document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(directory => {
   const search = directory.querySelector<HTMLInputElement>('[data-article-search]')!;
   const topics = [...directory.querySelectorAll<HTMLButtonElement>('[data-article-topic]')];
@@ -13,6 +13,9 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   const initialCards = [...grid.children];
   const params = new URLSearchParams(location.search);
   let topic = topics.some(b => b.dataset.articleTopic === params.get('topic')) ? params.get('topic')! : '';
+  const kind = directory.querySelector<HTMLSelectElement>('[data-article-kind]')!;
+  kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? '';
+  kind.hidden = false;
   search.value = params.get('q') ?? '';
   let expanded = topics.slice(8).some(b => b.dataset.articleTopic === topic);
   let limit = pageSize;
@@ -56,14 +59,14 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     const current = ++revision;
     const query = search.value.trim();
     const url = new URL(location.href);
-    for (const [k, v] of [['q', query], ['topic', topic]]) {
+    for (const [k, v] of [['q', query], ['topic', topic], ['kind', kind.value]]) {
       if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
     }
     if (url.href !== location.href) history.replaceState(history.state, '', url);
     let matching = total;
     let shown = initialCards.length;
     markTopics();
-    if (!query && !topic && limit === pageSize) {
+    if (!query && !topic && !kind.value && limit === pageSize) {
       grid.replaceChildren(...initialCards);
     } else {
       status.textContent = zh ? '正在读取文章目录…' : 'Loading articles…';
@@ -75,7 +78,9 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         const all = await catalogue;
         if (current !== revision) return;
         const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-        const results = all.filter(a => (!topic || a.tags.includes(topic)) &&
+        const results = all.filter(a =>
+          (!kind.value || (kind.value === 'experiment') === Boolean(a.record)) &&
+          (!topic || a.tags.includes(topic)) &&
           words.every(word => [a.title, a.description, ...a.tags].join(' ').toLowerCase().includes(word)));
         matching = results.length;
         const visible = results.slice(0, limit);
@@ -101,6 +106,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     limit = pageSize;
     void update();
   }));
+  kind.addEventListener('change', () => { limit = pageSize; void update(); });
   expand?.addEventListener('click', () => { expanded = !expanded; markTopics(); });
   search.addEventListener('input', () => {
     window.clearTimeout(searchTimer);

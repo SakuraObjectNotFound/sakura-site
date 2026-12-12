@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 13 号算子集中观察对数概率归一化。固定 test_logsoftmax_axis_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-One changed score affects the shared normalizer along the selected axis. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+One changed score affects the shared normalizer along the selected axis.
 
 At flat index 30 in `x`, change `0.1549474` to `1.154947`. 4 values change in `y`.
 
@@ -22,7 +22,6 @@ At flat index 30 in `x`, change `0.1549474` to `1.154947`. 4 values change in `y
 Explicit node attributes are `{"axis": 1}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ y: [3, 4, 5] -> [3, 4, 5]
 changed = 4
 first [1, 0, 0]: -0.4155794 -> -0.5136812
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_logsoftmax_axis_1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_logsoftmax_axis_1)
@@ -53,4 +51,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `y` at `[1, 0, 0]`. It moves from `-0.4155794` to `-0.5136812`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `y`, 56 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

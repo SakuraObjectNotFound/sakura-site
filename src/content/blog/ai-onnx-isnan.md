@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 20 号算子集中观察非数值识别。固定 test_isnan 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-A finite perturbation can leave a NaN mask unchanged throughout the tensor. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+A finite perturbation can leave a NaN mask unchanged throughout the tensor.
 
 At flat index 3 in `x`, change `2.8` to `3.8`. All values in `y` stay within tolerance.
 
@@ -19,10 +19,9 @@ At flat index 3 in `x`, change `2.8` to `3.8`. All values in `y` stay within tol
 |---|---|---|---|
 | `x` | `float32` | `[6]` | `-1.2, nan, inf, 2.8` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -40,7 +39,6 @@ x[flat 3]: 2.8 -> 3.8
 y: [6] -> [6]
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_isnan](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_isnan)
@@ -51,4 +49,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
 
 ## A question to consider
-Move the same change to another valid position in `x` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+None of the 6 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?

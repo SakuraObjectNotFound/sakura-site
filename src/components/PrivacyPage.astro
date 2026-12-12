@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, EMAIL } from '../consts';
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const t = (cn:string, en:string) => zh ? cn : en;
+const base = zh ? '/zh' : '';
+const title = t('隐私与存储', 'Privacy and storage');
+---
+<BaseLayout title={title} description={t('管理本机阅读记录、草稿和登录 Cookie，了解数据用途与广告状态。', 'Manage reading history and drafts. Learn how sign-in cookies, account data and advertising work.')} lang={lang} rss={base + '/rss.xml'}>
+  <div class="shell privacy-page">
+    <header>
+      <p class="eyebrow">{AUTHOR} · <time datetime="2026-12-12">2026-12-12</time></p>
+      <h1>{title}</h1>
+      <p>{t('阅读公开文章无需登录。下面的设置只影响当前浏览器和域名。', 'Public articles are open to visitors. These controls apply to this browser and domain.')}</p>
+    </header>
+    <section class="settings" aria-labelledby="local-title">
+      <h2 id="local-title">{t('本机设置','On this device')}</h2>
+      <div class="setting"><div>
+        <h3>{t('广告与广告 Cookie','Advertising and ad cookies')}</h3>
+        <p>{t('本站当前不加载广告脚本，不设置广告 Cookie，也不向广告商发送阅读记录。','This site currently loads no ad scripts, sets no ad cookies and shares no reading history with advertisers.')}</p>
+      </div><strong>{t('已关闭','Off')}</strong></div>
+      <div class="setting"><div>
+        <h3>{t('访客阅读计时','Guest reading timer')}</h3>
+        <p>{t('默认开启。只记录文章在前台且你近期有操作的时间。暂停后保留历史记录。','On by default. Counts active time with an article in focus. Pausing keeps existing history.')}</p>
+        <button type="button" data-erase="time" disabled>{t('清除访客阅读时长','Clear guest reading times')}</button>
+      </div><button type="button" data-setting="time" disabled>{t('读取中','Loading')}</button></div>
+      <div class="setting"><div>
+        <h3>{t('保存发言草稿','Save discussion drafts')}</h3>
+        <p>{t('登录后按账号和话题在本机保存。共享设备上可以关闭并清除本站所有本机草稿。','Drafts are stored locally by account and discussion. On a shared device you can turn this off and clear all local drafts for this site.')}</p>
+        <button type="button" data-erase="drafts" disabled>{t('清除本站所有本机草稿','Clear all local drafts')}</button>
+      </div><button type="button" data-setting="drafts" disabled>{t('读取中','Loading')}</button></div>
+      <p role="status" data-storage-status></p>
+      <noscript>{t('可在浏览器设置中管理或删除本站数据。','Manage or delete site data in browser settings.')}</noscript>
+    </section>
+    <section class="page-prose">
+      <h2>{t('浏览器保存哪些内容','What your browser stores')}</h2>
+      <p>{t('IndexedDB 保存访客收藏、关注和有效阅读时长，首页据此在本机推荐内容。浏览器还会记住语言、主题、字号、工具收藏、游戏进度和岗位练习。登录后使用独立的账号档案。','IndexedDB holds guest bookmarks, follows and active reading times for local recommendations. Browser storage also remembers language, theme, text size, favourite tools, game progress and role checklists. Account profiles are separate.')}</p>
+      <p>{t('清除浏览器中的站点数据会移除本机记录并退出登录。清除本机数据后，服务器上的账号资料仍然保留。','Clearing site data removes local records and signs you out. Your account data remains on the server.')}</p>
+      <h2>{t('会话 Cookie 与账号','Session cookie and account')}</h2>
+      <p>{t('登录后，浏览器通过仅限 HTTPS 的 HttpOnly Cookie 发送会话标识。有效期 30 天，最后 7 天内可续期，单次登录最长 90 天。退出后服务端会撤销该会话。','After sign-in, an HTTPS-only HttpOnly cookie carries a session identifier. A session lasts 30 days and can renew in its final seven days, up to 90 days from sign-in. Signing out revokes that session.')}</p>
+      <p>{t('GCP 上的社区服务保存用户名、昵称、加盐密码哈希和绑定的邮箱，验证邮件由邮件服务商投递。别人能看到你的昵称、徽章和公开发言。举报记录包括发言编号、版本、类别、举报账号和时间，站长可查看被举报内容和原因，处理结束或删除发言时移除相应举报。','The community service on GCP stores your username, display name, salted password hash and linked email. A mail provider delivers verification codes. Your display name, badges and posted messages are public. Reports store the post ID, revision, category, reporting account and time. The site owner sees the post and reasons. Resolving reports or deleting the post clears the corresponding reports.')}</p>
+      <p>{t('账号的关注、收藏可跨设备使用。账号计时默认关闭，开启后保存文章标识、有效阅读秒数和最近阅读时间。','Follows and saved articles sync across devices. Account timing is off by default. Enabling it stores the article ID, active seconds and latest reading time.')} <a href={base + '/account/#reader'}>{t('管理我的阅读','Manage my reading')}</a></p>
+      <h2>{t('请求、日志和服务商','Requests, logs and providers')}</h2>
+      <p>{t('Cloudflare 提供页面与网络防护。请求可能包含 IP 地址、浏览器信息、访问时间、来源和网址。搜索词会进入网址，复制链接时也会带上。社区服务用连接地址生成的带密钥标识限制频繁请求。托管日志保留期由服务商及其配置决定。','Cloudflare serves the pages and provides network protection. Requests can include an IP address, browser, time, referrer and URL. Search terms appear in the URL and in shared links. The community service uses a keyed identifier derived from the connection address for rate limiting. Hosting log retention depends on provider settings.')}</p>
+      <h2>{t('广告授权','Advertising consent')}</h2>
+      <p>{t('目前没有广告授权需要你同意。将来如果启用 Google AdSense，Google 及合作方可能使用 Cookie、IP 地址和其他标识符来投放广告、衡量效果及防范欺诈。本站会先更新说明，在适用地区提供同意、拒绝和撤回入口。','There is currently no ad consent to grant. If Google AdSense is introduced, Google and partners may use cookies, IP addresses and other identifiers to serve and measure ads and prevent fraud. We will update this notice and provide controls for consent, refusal and withdrawal where applicable before activation.')}</p>
+      <p><a href="https://policies.google.com/technologies/partner-sites">{t('Google 如何使用合作网站的数据','How Google uses data from partner sites')}</a></p>
+      <h2>{t('联系与数据请求','Contact and data requests')}</h2>
+      <p>{t('要查询、更正或删除账号资料，请提供用户名和请求范围。举报侵权时请提供网页地址、原始出处和权利说明。请勿发送密码、验证码或会话标识。','For access, correction or deletion requests, include your username and the data concerned. For copyright concerns, send the page address, source and rights information. Keep passwords, codes and session tokens private.')}</p>
+      <a href={'mailto:' + EMAIL}>{EMAIL}</a>
+    </section>
+  </div>
+</BaseLayout>
+<script src="../scripts/storage-settings.ts"></script>
+<style>
+  .privacy-page { max-width: 48rem; padding: 2.4rem 0 4rem; }
+  .privacy-page h1 { font-size: clamp(2rem,5vw,3rem); margin: .4rem 0; }
+  .settings { margin-block: 2rem; padding: clamp(1rem,3vw,1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
+  .settings h2, .settings h3 { margin: 0; }
+  .setting { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; align-items: start; padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }
+  .setting h3 { font: 650 1rem var(--font-sans); }
+  .setting p { color: var(--muted); font-size: .9rem; margin: .3rem 0; }
+  .setting button { cursor: pointer; color: var(--accent); background: transparent; font: inherit; font-size: .88rem; border: none; padding: .4rem 0; text-decoration: underline; }
+  .setting [data-setting], .setting strong { font-size: .85rem; border: 1px solid var(--line-strong); border-radius: .35rem; text-decoration: none; padding: .42rem .7rem; }
+  .setting [aria-pressed=true] { background: var(--ink); color: var(--paper); }
+  .settings [role=status]:empty { margin: 0; }
+</style>

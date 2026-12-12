@@ -1,6 +1,6 @@
-# Sakura Site
+# objectnotfound
 
-Sakura Site publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
+objectnotfound publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
 
 The [AI Desk](https://zhongjiarong.eu.cc/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
 
@@ -28,7 +28,7 @@ src/content/blog/     English articles (Markdown)
 src/content/blog-zh/  Full Chinese versions (same slugs)
 src/content/reading/ English reading selections (Markdown)
 src/content/reading-zh/ Chinese reading selections (Markdown)
-src/components/       header, footer, cards, TOC, ad slot
+src/components/       header, footer, cards, TOC, interactive cases
 src/layouts/          BaseLayout, shared ArticleLayout and ReadingLayout
 src/pages/            Main site, toolbox and arcade routes
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
@@ -38,7 +38,7 @@ backend/community/    Python service, SQLite schema and tests on GCP
 src/data/arcade.mjs   Game catalog and instructions
 public/tool/          Toolbox scripts, styles and static assets
 public/play/          Game scripts, styles and static assets
-public/               Favicon, OG image, robots.txt, and ads.txt
+public/               Favicon, OG image, robots.txt and lab scripts
 docs/                 GitHub growth plan + review report
 scripts/              review metrics
 .claude/skills/       humanizer, content-seo, technical-tutorial-review
@@ -82,6 +82,8 @@ Install Python Playwright and Chromium. The tests serve the built files locally 
 
 ```bash
 npm run build
+node --test tests/publisher.test.mjs
+python -m unittest discover -s backend/community
 python tests/site_navigation.py
 python tests/guest_reading.py
 python tests/reading_interface.py
@@ -99,16 +101,19 @@ The forum, article comments and reading profiles share an account and community 
 
 ## AdSense
 
-Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then replace
-`public/ads.txt`. For EEA/UK traffic, configure a certified CMP before enabling ads.
+Advertising is off. With `PUBLIC_ADSENSE_CLIENT` blank, `/ads.txt` contains a comment and the site makes no seller claim. Once assigned, set the public `pub-` ID in the build environment and rebuild. Check the seller row and verification meta tag against the account. This does not load an ad script. Before serving ads, review the [publisher policies](https://support.google.com/publisherpolicies/answer/10502938), update the privacy notice and configure a [Google-certified CMP](https://support.google.com/adsense/answer/13554116) for applicable traffic. Keep unreviewed user posts and reference records outside ad placements.
+
+## Editing and moderation
+
+`npm run audit:content` runs before each build. It checks bilingual pairs, source records and similar prose in standalone articles. Investigate flagged pages and verify the rights to the underlying work and edition before listing a public-domain source in `scripts/reading-sources.json`. Search and archives include technical reference records. They use `noindex, follow` and stay out of the sitemap and RSS. Members can report messages. The site owner can handle them in the forum moderation panel. The privacy page controls local reading time and draft storage.
 
 ## Related
 
 - [GitHub profile repository](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — author profile and selected projects.
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [Sakura Site](https://zhongjiarong.eu.cc) — the live site.
+- [objectnotfound](https://zhongjiarong.eu.cc) — the live site.
 - [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
-- [Sakura Arcade](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+- [Browser games](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

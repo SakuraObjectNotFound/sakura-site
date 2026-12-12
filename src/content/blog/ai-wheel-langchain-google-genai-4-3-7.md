@@ -21,8 +21,6 @@ The definition declares no named argument beyond the instance or class.
 
 The comparison uses `langchain_google_genai-4.3.6-py3-none-any.whl` and `langchain_google_genai-4.3.7-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "langchain_google_genai-4.3.6-py3-none-any.whl" "langchain_google_genai.chat_models.ChatGoogleGenerativeAI.aclose"
 python inspect_ai_wheel.py "langchain_google_genai-4.3.7-py3-none-any.whl" "langchain_google_genai.chat_models.ChatGoogleGenerativeAI.aclose"

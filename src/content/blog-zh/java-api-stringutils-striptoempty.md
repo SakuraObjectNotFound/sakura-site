@@ -12,7 +12,6 @@ draft: false
 `StringUtils.stripToEmpty("  ab c  ")` 得到 `ab c`，而 `StringUtils.stripToEmpty("")` 得到 `""`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 StringUtils.stripToEmpty
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -41,7 +40,6 @@ class Demo {
 []
 [ab c  x]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `StringUtils.stripToEmpty("  ab c  ")` 改为 `StringUtils.stripToEmpty("  ab c  x")` 后，返回 `ab c  x`。
 

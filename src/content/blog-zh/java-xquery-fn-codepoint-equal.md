@@ -14,7 +14,6 @@ draft: false
 运行下面的程序，先找输出中以 `items` 开头的行。3 条查询依次返回 1、1、0 个条目。每个值外面都加了方括号，空字符串也能在日志里看清。
 
 ## 在 JVM 里运行这些查询
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;
@@ -51,8 +50,6 @@ items = 0
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
 
-样本取自下方固定提交里的 QT3 用例。验证时也执行了这些用例提供的结果断言。
-
 ## 资料与延伸阅读
 - [2025-10-28 · W3C QT3 · fn/codepoint-equal.xml](https://github.com/w3c/qt3tests/blob/4c2f350fc8f06334ff919d3690c922b74ded9492/fn/codepoint-equal.xml)
 - [2017-03-21 · XQuery 3.1](https://www.w3.org/TR/2017/REC-xquery-31-20170321/)
@@ -64,4 +61,4 @@ items = 0
 第一组返回 `["true"]`，第二组是 `["false"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
 
 ## 思考
-如果下游只保存一个字符串，还需要保存哪些类型、顺序或条目数量信息才能恢复本例的差异？
+第 3 条查询返回空序列。若给它补上一个空字符串，`count()` 和 `empty()` 的结果分别会怎样变化？

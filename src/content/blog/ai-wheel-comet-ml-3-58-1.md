@@ -21,8 +21,6 @@ Compare the signature of `comet_ml.console.get_std_logger` in 3.58.0 and 3.58.1.
 
 The comparison uses `comet_ml-3.58.0-py3-none-any.whl` and `comet_ml-3.58.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "comet_ml-3.58.0-py3-none-any.whl" "comet_ml.console.get_std_logger"
 python inspect_ai_wheel.py "comet_ml-3.58.1-py3-none-any.whl" "comet_ml.console.get_std_logger"

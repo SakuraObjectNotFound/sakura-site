@@ -21,8 +21,6 @@ Compare the signature of `safetensors.torch.load_model` in 0.7.0 and 0.8.0. Star
 
 The comparison uses `safetensors-0.7.0-cp38-abi3-win32.whl` and `safetensors-0.8.0-cp310-abi3-win_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "safetensors-0.7.0-cp38-abi3-win32.whl" "safetensors.torch.load_model"
 python inspect_ai_wheel.py "safetensors-0.8.0-cp310-abi3-win_arm64.whl" "safetensors.torch.load_model"

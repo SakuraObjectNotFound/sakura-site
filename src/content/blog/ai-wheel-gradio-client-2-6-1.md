@@ -22,8 +22,6 @@ Compare the signature of `gradio_client.utils.stream_sse_v1plus` in 2.6.0 and 2.
 
 The comparison uses `gradio_client-2.6.0-py3-none-any.whl` and `gradio_client-2.6.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "gradio_client-2.6.0-py3-none-any.whl" "gradio_client.utils.stream_sse_v1plus"
 python inspect_ai_wheel.py "gradio_client-2.6.1-py3-none-any.whl" "gradio_client.utils.stream_sse_v1plus"

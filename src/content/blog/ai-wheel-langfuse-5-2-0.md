@@ -21,8 +21,6 @@ Named parameters: `page`, `limit`, `request_options`
 
 The comparison uses `langfuse-5.1.0-py3-none-any.whl` and `langfuse-5.2.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "langfuse-5.1.0-py3-none-any.whl" "langfuse.api.llm_connections.client.LlmConnectionsClient.list_organization"
 python inspect_ai_wheel.py "langfuse-5.2.0-py3-none-any.whl" "langfuse.api.llm_connections.client.LlmConnectionsClient.list_organization"

@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 16 号算子集中观察按条件选择分支。固定 test_where_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The condition picks the contributing source at each output coordinate. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The condition picks the contributing source at each output coordinate.
 
 At flat index 2 in `condition`, change `True` to `False`. One value changes in `z`.
 
@@ -21,10 +21,9 @@ At flat index 2 in `condition`, change `True` to `False`. One value changes in `
 | `x` | `float32` | `[2, 2]` | `1, 2, 3, 4` |
 | `y` | `float32` | `[2, 2]` | `9, 8, 7, 6` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ z: [2, 2] -> [2, 2]
 changed = 1
 first [1, 0]: 3 -> 7
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_where_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_where_example)
@@ -55,4 +53,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `z` at `[1, 0]`. It moves from `3` to `7`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `condition` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `z`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

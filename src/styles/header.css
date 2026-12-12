@@ -338,3 +338,17 @@
 @media (max-width: 445px) {
   .header-inner:has(.site-search-link) .brand-text { display: none; }
 }
+
+.site-header .brand-mark { font: bold .78rem var(--font-mono, monospace); letter-spacing: -.08em; }
+.site-header .brand-text { font-family: Georgia, serif; letter-spacing: -.045em; font-size: 1.12rem; }
+@media (max-width: 640px) {
+  .site-header .brand-text { font-size: .94rem; }
+  .header-actions .icon-link:not(.lang-switch), .account-nav-guest a + a { display: none; }
+  .header-actions .account-nav-member [data-account-label] { display: none; }
+}
+@media (min-width: 370px) and (max-width: 464px) {
+  .site-header .header-inner .brand-text { display: inline; font-size: .92rem; }
+  .header-inner .brand-mark { display: none; }
+  .site-header .header-inner { gap: .2rem; width: calc(100% - 1rem); }
+  .site-header .header-actions { gap: .09rem; }
+}

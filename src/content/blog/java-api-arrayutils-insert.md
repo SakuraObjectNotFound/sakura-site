@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.insert 按下标插入
 `ArrayUtils.insert(0, new int[0], null)` yields `[]` and `ArrayUtils.insert(42, (int[]) null, null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run ArrayUtils.insert
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 [null]
 [null]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 ## Sources and further reading
 - [2024 · Apache Commons Lang · ArrayUtilsInsertTest.java](https://github.com/apache/commons-lang/blob/rel/commons-lang-3.17.0/src/test/java/org/apache/commons/lang3/ArrayUtilsInsertTest.java)

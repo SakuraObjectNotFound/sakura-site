@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Codec 1.17.1 的 Base64.encodeBase64String 将字
 `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` yields `Zg==` and `Base64.encodeBase64String(StringUtils.getBytesUtf8("fo"))` yields `Zm8=`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run Base64.encodeBase64String
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;
@@ -43,7 +42,6 @@ class Demo {
 [Zm9v]
 [Zng=]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` to `Base64.encodeBase64String(StringUtils.getBytesUtf8("fx"))` gives `Zng=`.
 

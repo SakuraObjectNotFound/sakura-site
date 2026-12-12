@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeEcmaScrip
 `StringEscapeUtils.escapeEcmaScript("He didn't say, \"stop!\"")` yields `He didn\'t say, \"stop!\"` and `StringEscapeUtils.escapeEcmaScript(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringEscapeUtils.escapeEcmaScript
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-text:1.13.0
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 [null]
 [He didn\'t say, \"stop!\"x]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringEscapeUtils.escapeEcmaScript("He didn't say, \"stop!\"")` to `StringEscapeUtils.escapeEcmaScript("He didn't say, \"stop!\"x")` gives `He didn\'t say, \"stop!\"x`.
 

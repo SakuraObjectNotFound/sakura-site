@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Sakura Press — a small-press design system for the site
+   objectnotfound — a small-press design system for the site
    Paper, ink, one vermilion signal. Rules instead of shadows.
    ========================================================================== */
 
@@ -412,7 +412,18 @@ h3 {
 .month-menu { max-width: 100%; }
 .month-menu[open] { flex-basis: 100%; }
 .month-menu summary { color: var(--accent); cursor: pointer; }
-.article-count { color: var(--muted); font-size: .85rem; }
+.article-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; justify-content: space-between; margin: 0 0 .9rem; }
+.article-filter-row .article-count { color: var(--muted); font-size: .85rem; margin: 0; }
+.article-filter-row select {
+  font: inherit;
+  font-size: .88rem;
+  color: var(--ink);
+  background-color: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: .4rem;
+  padding: .4rem .65rem;
+  min-height: 2.35rem;
+}
 .directory-query {
   display: block;
   width: min(100%, 46rem);
@@ -850,24 +861,7 @@ article.large-type .prose h3 { font-size: 1.24em; }
   border-radius: var(--radius);
 }
 
-.ad-slot {
-  display: grid;
-  place-items: center;
-  min-height: 120px;
-  margin: 2.5rem 0;
-  padding: 1rem;
-  border: 1px dashed var(--line-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
 
-.ad-label {
-  color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
 
 /* --------------------------------------------------------------------------
    Prose pages
@@ -1446,3 +1440,5 @@ article.large-type .prose h3 { font-size: 1.24em; }
     transition-duration: 0.01ms !important;
   }
 }
+
+.footer-seal { font: bold .78rem var(--font-mono); letter-spacing: -.08em; }

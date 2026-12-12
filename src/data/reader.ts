@@ -1,7 +1,7 @@
 import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
-export type ArticleRecord = { id: string; title: string; ai?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
+export type ArticleRecord = { id: string; title: string; ai?: boolean; record?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
 export type ReaderItem = { article: string; saved: number; seconds: number; last_read: number };
 export type ReaderProfile = { member: number; topics: string[]; tracking: boolean; epoch: number; now: number; items: ReaderItem[] };
 
@@ -76,7 +76,7 @@ export function recommend(records: ArticleRecord[], profile: ReaderProfile, limi
   const candidates = records.filter(record => !seen.has(record.id)).map(record => {
     const matched = [...record.topics].sort((a,b) => weights[b] - weights[a]);
     const topic = matched[0];
-    const score = weights[topic] + (weights[matched[1]] || 0) * 0.12;
+    const score = (weights[topic] + (weights[matched[1]] || 0) * 0.12) * (record.record ? 0.6 : 1);
     const reason = followed.has(topic) ? 'follow' : savedWeights.has(topic) ? 'save' : 'read';
     return {record, topic, score, reason};
   }).filter(c => c.score > 0)

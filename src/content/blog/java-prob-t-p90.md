@@ -15,7 +15,6 @@ summaryZh: "七个自由度下标准化均值误差的参考分布。反向累�
 ## Calculate it in Java
 The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff.
 
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.TDistribution;
@@ -34,7 +33,6 @@ class Demo {
 ```text
 1.41492393
 ```
-I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result with the independent SciPy implementation. The number describes the specified model. Estimate its parameters again before applying it to observations.
 
 ## Sources and further reading
 - [2016 · Commons Math 3.6.1 · TDistribution](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/main/java/org/apache/commons/math3/distribution/TDistribution.java)

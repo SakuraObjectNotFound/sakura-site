@@ -9,7 +9,7 @@ featured: false
 draft: false
 ---
 
-一个值可能改变分组数，也可能改变反向下标和计数。这组输入来自 ONNX 1.18.0 的节点测试。先核对原模型输出与标准张量，再只改第一个输入中的一个值。
+一个值可能改变分组数，也可能改变反向下标和计数。
 
 把输入 `X` 展平后，将索引 4 处的值从 `0` 改为 `1`。输出 `Y` 的形状从 `[2, 3]` 变成 `[3, 3]`。输出 `indices` 的形状从 `[2]` 变成 `[3]`。输出 `inverse_indices` 有 2 个位置的数值发生变化。输出 `counts` 的形状从 `[2]` 变成 `[3]`。
 
@@ -21,7 +21,6 @@ draft: false
 模型显式指定的属性为 `{"axis": 0, "sorted": 1}`。
 
 ## 运行实验
-在 Python 3.13 环境中安装下面的版本，把[实验脚本](/labs/onnx_lab.py)保存为 `onnx_lab.py`，然后在同一目录运行 Python 代码。测试模型和参照张量随 ONNX 软件包安装。
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ changed = 2
 first [1]: 0 -> 1
 counts: [2] -> [3]
 ```
-浮点位置按相对容差 1e-5、绝对容差 1e-6 比较，整数与布尔值逐项精确比较。若形状不同，脚本只列出前后形状。
 
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_axis)
@@ -54,4 +52,4 @@ counts: [2] -> [3]
 输出 `Y` 从 `[2, 3]` 变成 `[3, 3]`。调用方需要先重新核对形状，再决定怎样比较对应元素。
 
 ## 思考
-保留其他输入，在 `X` 的另一个有效位置作同样改动。你预计哪些输出位置仍会变化，怎样验证这个预期？
+`inverse_indices` 有 1 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？

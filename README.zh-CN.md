@@ -1,6 +1,6 @@
-# Sakura Site（中文说明）
+# objectnotfound（中文说明）
 
-Sakura Site 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
+objectnotfound 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
 
 [AI 专栏](https://zhongjiarong.eu.cc/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
 
@@ -28,7 +28,7 @@ src/content/blog/    英文文章（Markdown）
 src/content/blog-zh/ 中文全文（与英文同 slug）
 src/content/reading/ 英文阅读选篇（Markdown）
 src/content/reading-zh/ 中文阅读选篇（Markdown）
-src/components/      Header、Footer、卡片、TOC、广告位
+src/components/      Header、Footer、卡片、TOC、交互练习
 src/layouts/         基础布局、中英文共用的文章布局、阅读室布局
 src/pages/           主站、工具箱与游戏厅页面
 src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/reading/、/zh/projects/、/zh/about/
@@ -38,7 +38,7 @@ backend/community/   GCP 上的 Python 服务、SQLite 数据模型与测试
 src/data/arcade.mjs  游戏目录、分类与玩法说明
 public/tool/         工具脚本、样式和静态资源
 public/play/         游戏脚本、样式和静态资源
-public/              favicon、OG 图、robots.txt、ads.txt
+public/              favicon、OG 图、robots.txt、实验脚本
 docs/                GitHub 增长计划
 ```
 
@@ -63,6 +63,8 @@ docs/                GitHub 增长计划
 
 ```bash
 npm run build
+node --test tests/publisher.test.mjs
+python -m unittest discover -s backend/community
 python tests/site_navigation.py
 python tests/guest_reading.py
 python tests/reading_interface.py
@@ -80,16 +82,19 @@ Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Servi
 
 ## AdSense
 
-默认关闭。设置 `PUBLIC_ADSENSE_CLIENT` 和 `PUBLIC_ADSENSE_SLOT`，再替换 `public/ads.txt`。
-面向 EEA/UK 流量时，先配置 Google 认证的 CMP 再开广告。
+广告已关闭。`PUBLIC_ADSENSE_CLIENT` 留空时，`/ads.txt` 只包含注释。取得真实的公开 `pub-` ID 后，在构建环境里填写并重新构建。核对卖方记录与验证标签是否和账号一致。该配置不会加载广告脚本。开启投放前先复核 [Google 发布商政策](https://support.google.com/publisherpolicies/answer/10502938?hl=zh-Hans)、更新隐私说明，并对适用流量配置 [Google 认证的 CMP](https://support.google.com/adsense/answer/13554116?hl=zh-Hans)。未经核对的用户发言、参考记录页不安排广告。
+
+## 内容与社区管理
+
+每次构建先跑 `npm run audit:content`，检查中英文配对、阅读室来源与独立文章正文相似度。增加公版作品前要核对原作与所用版本的权利，再登记到 `scripts/reading-sources.json`。实验记录保留在站内检索与归档中，使用 `noindex, follow`，不进入站点地图和 RSS。会员可举报发言，站长在论坛管理区处理。访客可在隐私页管理本机阅读时长与草稿。
 
 ## 相关
 
 - [GitHub 个人主页](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — 作者介绍与项目入口。
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [Sakura Site](https://zhongjiarong.eu.cc) — 线上站点。
+- [objectnotfound](https://zhongjiarong.eu.cc) — 线上站点。
 - [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
-- [Sakura 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
+- [objectnotfound 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
 新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。

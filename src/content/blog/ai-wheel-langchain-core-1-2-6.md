@@ -21,8 +21,6 @@ Compare the signature of `langchain_core.tools.convert.tool` in 0.3.81 and 1.2.6
 
 The comparison uses `langchain_core-0.3.81-py3-none-any.whl` and `langchain_core-1.2.6-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "langchain_core-0.3.81-py3-none-any.whl" "langchain_core.tools.convert.tool"
 python inspect_ai_wheel.py "langchain_core-1.2.6-py3-none-any.whl" "langchain_core.tools.convert.tool"

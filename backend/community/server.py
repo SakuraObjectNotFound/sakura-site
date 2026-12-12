@@ -58,6 +58,12 @@ CREATE TABLE IF NOT EXISTS posts (
 );
 CREATE INDEX IF NOT EXISTS posts_thread ON posts(thread, approved, id);
 CREATE INDEX IF NOT EXISTS posts_author ON posts(author, approved);
+CREATE TABLE IF NOT EXISTS reports (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, post INTEGER NOT NULL REFERENCES posts(id),
+  reporter INTEGER NOT NULL REFERENCES users(id), revision INTEGER NOT NULL,
+  reason TEXT NOT NULL, created INTEGER NOT NULL, UNIQUE(post, reporter, revision)
+);
+CREATE INDEX IF NOT EXISTS reports_post ON reports(post);
 CREATE TABLE IF NOT EXISTS topics (
   key TEXT PRIMARY KEY, title TEXT NOT NULL, root INTEGER NOT NULL REFERENCES posts(id)
 );
@@ -188,16 +194,16 @@ def send_email_code(email, code):
     if settings is None:
         raise ApiError(503, "email_unavailable")
     message = EmailMessage()
-    message["Subject"] = "Sakura Site verification code"
+    message["Subject"] = "objectnotfound verification code"
     message["From"] = settings["sender"]
     message["To"] = email
     message.set_content(
-        "Your Sakura Site verification code is "
+        "Your objectnotfound verification code is "
         f"{code}. It expires in 10 minutes.\n\n"
         "Verify at https://zhongjiarong.eu.cc/account/\n\n"
         "If you did not request this code, ignore this email.\n\n"
         "---\n"
-        f"你的 Sakura Site 验证码是 {code}，10 分钟内有效。\n"
+        f"你的 objectnotfound 验证码是 {code}，10 分钟内有效。\n"
         "验证地址：https://zhongjiarong.eu.cc/zh/account/\n"
         "如果不是你本人操作，请忽略这封邮件。\n"
     )
@@ -260,6 +266,38 @@ def check_content(*parts):
         raise ApiError(422, issue)
 
 
+REPORT_REASONS = ("spam", "harassment", "rights", "unsafe", "privacy", "other")
+
+
+def handle_report(db, user, data, *, resolve):
+    post, revision = data.get("id"), data.get("revision")
+    if type(post) is not int or not 0 < post < 2**63 or type(revision) is not int:
+        raise ApiError(400, "invalid")
+    if resolve and user["moderator"] != 2:
+        raise ApiError(403, "forbidden")
+    row = db.execute("SELECT author,revision FROM posts WHERE id=? AND approved=1", (post,)).fetchone()
+    if row is None:
+        raise ApiError(404, "missing")
+    if revision != row["revision"]:
+        raise ApiError(409, "stale")
+    if resolve:
+        through = data.get("through")
+        if type(through) is not int or not 0 < through < 2**63:
+            raise ApiError(400, "invalid")
+        # Keep reports received since the moderator opened this list.
+        db.execute("DELETE FROM reports WHERE post=? AND id<=?", (post, through))
+        return
+    reason = data.get("reason")
+    if reason not in REPORT_REASONS or user["id"] == row["author"]:
+        raise ApiError(400, "invalid")
+    if db.execute("SELECT 1 FROM reports WHERE post=? AND reporter=? AND revision=?",
+                  (post, user["id"], revision)).fetchone():
+        return
+    limit(db, f"user:{user['id']}", "report", 12, 3600)
+    db.execute("INSERT INTO reports(post,reporter,revision,reason,created) VALUES (?,?,?,?,?)",
+               (post, user["id"], revision, reason, int(time.time())))
+
+
 def change_entry(db, user, action, data):
     post_id, revision = data.get("id"), data.get("revision")
     if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int:
@@ -277,6 +315,7 @@ def change_entry(db, user, action, data):
     limit(db, f"user:{user['id']}", "edit_post", 120, 600)
     if action == "delete":
         body, title, status = "", "", -2
+        db.execute("DELETE FROM reports WHERE post=?", (post_id,))
     else:
         body = clean(data, "body", 1, 3000)
         title = clean(data, "title", 2, 100) if row["root"] else ""
@@ -472,11 +511,16 @@ class Service(BaseHTTPRequestHandler):
                 user = self.current_user(db)
                 if not user or user["moderator"] != 2:
                     raise ApiError(403, "forbidden")
+                only_reports = params.get("reports", [""])[0] == "1"
                 rows = db.execute(
                     f"SELECT posts.id,posts.revision,posts.thread,posts.body,posts.created,{PUBLIC_AUTHOR},"
+                    "flags.reasons,flags.through,flags.first_revision,"
                     "topics.title,topics.board,(topics.root=posts.id) AS is_topic FROM posts "
                     "JOIN users ON users.id=posts.author LEFT JOIN topics ON topics.key=posts.thread "
-                    "WHERE posts.approved=1 AND posts.id<? ORDER BY posts.id DESC LIMIT ?", (before,LIMIT+1)
+                    "LEFT JOIN (SELECT post,group_concat(DISTINCT reason) AS reasons,max(id) AS through,"
+                    "min(revision) AS first_revision FROM reports GROUP BY post) flags ON flags.post=posts.id "
+                    "WHERE posts.approved=1 AND posts.id<? AND (?=0 OR flags.post IS NOT NULL) "
+                    "ORDER BY posts.id DESC LIMIT ?", (before, int(only_reports), LIMIT+1)
                 ).fetchall()
                 return 200, page(rows), None
             if path == "/topics":
@@ -541,6 +585,9 @@ class Service(BaseHTTPRequestHandler):
                 return 200, {"code": issue_registration_invite(db)}, None
             if user is None:
                 raise ApiError(401, "login")
+            if path in ("/entry/report", "/entry/resolve"):
+                handle_report(db, user, data, resolve=path == "/entry/resolve")
+                return 200, {"ok": True}, None
             if path in ("/entry/edit", "/entry/delete"):
                 change_entry(db, user, path.rsplit("/", 1)[1], data)
                 return 200, {"ok": True}, None

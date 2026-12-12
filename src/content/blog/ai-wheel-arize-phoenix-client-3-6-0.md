@@ -21,8 +21,6 @@ Compare the signature of `phoenix.client.resources.sessions.Sessions.get_session
 
 The comparison uses `arize_phoenix_client-3.5.0-py3-none-any.whl` and `arize_phoenix_client-3.6.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "arize_phoenix_client-3.5.0-py3-none-any.whl" "phoenix.client.resources.sessions.Sessions.get_sessions_dataframe"
 python inspect_ai_wheel.py "arize_phoenix_client-3.6.0-py3-none-any.whl" "phoenix.client.resources.sessions.Sessions.get_sessions_dataframe"

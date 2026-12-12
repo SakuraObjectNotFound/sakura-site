@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.upperCase 将文本�
 `StringUtils.upperCase("fOo test THING")` yields `FOO TEST THING` and `StringUtils.upperCase("")` yields `""`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.upperCase
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [null]
 [FOO TEST THINGX]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringUtils.upperCase("fOo test THING")` to `StringUtils.upperCase("fOo test THINGx")` gives `FOO TEST THINGX`.
 

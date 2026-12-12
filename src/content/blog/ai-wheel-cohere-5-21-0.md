@@ -21,8 +21,6 @@ Named parameters: `config`
 
 The comparison uses `cohere-5.20.7-py3-none-any.whl` and `cohere-5.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "cohere-5.20.7-py3-none-any.whl" "cohere.core.logging.create_logger"
 python inspect_ai_wheel.py "cohere-5.21.0-py3-none-any.whl" "cohere.core.logging.create_logger"

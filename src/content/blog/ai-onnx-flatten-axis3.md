@@ -24,7 +24,6 @@ At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `
 Explicit node attributes are `{"axis": 3}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ b: [24, 5] -> [24, 5]
 changed = 1
 first [12, 0]: 0.1589696 -> 1.15897
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
@@ -53,8 +51,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-I would also check the preceding element. Indices 59 and 60 map to `[11, 4]` and `[12, 0]`. The second value starts a new row. Testing both coordinates gives a regression test for the order of the values.
+The last dimension stays intact. Each row is a five-value window, and row 12 covers indices 60 through 64. A Python slice needs 65 as the stop index here. With `values[60:64]` you would silently discard the fifth value.
 
 ## A question to consider
 
-Where would a change at index 119 appear? Multiply your row number by the width and add the column number. Do you get 119 back?
+Use indices 64 and 65 as a pair of test inputs. Which one lands in the next row, and why?

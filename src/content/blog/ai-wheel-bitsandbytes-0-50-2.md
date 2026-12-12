@@ -22,8 +22,6 @@ Compare the signature of `bitsandbytes.backends.triton.kernels_4bit.quantize_fp4
 
 The comparison uses `bitsandbytes-0.50.1-py3-none-macosx_14_0_arm64.whl` and `bitsandbytes-0.50.2-py3-none-macosx_14_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "bitsandbytes-0.50.1-py3-none-macosx_14_0_arm64.whl" "bitsandbytes.backends.triton.kernels_4bit.quantize_fp4_blockwise_kernel"
 python inspect_ai_wheel.py "bitsandbytes-0.50.2-py3-none-macosx_14_0_arm64.whl" "bitsandbytes.backends.triton.kernels_4bit.quantize_fp4_blockwise_kernel"

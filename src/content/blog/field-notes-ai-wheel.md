@@ -1,0 +1,55 @@
+---
+title: "Test an old Python call against a new signature"
+description: "Bind one call against three signatures to separate argument errors from behaviour that needs an integration test."
+pubDate: "2026-12-12"
+tags: ["Python", "AI Tooling", "Testing"]
+draft: false
+featured: false
+ai: {"kind": "guide", "topic": "connections"}
+summaryZh: "把一条调用分别交给三个函数签名。先查参数能否绑定，再决定哪些行为需要集成测试。"
+---
+
+An [accelerate release record](/blog/ai-wheel-accelerate-1-13-0/) shows a new parameter called `cpu_offload`. Two pieces of evidence help you judge the impact on your job. Find the arguments your code actually supplies and the default used when the new parameter is omitted.
+
+## Start with a binding test
+
+These three local functions model changes to a signature. The names and defaults are illustrative. Run them with Python 3.10 or later.
+
+```python
+from inspect import signature
+
+def old(path): pass
+def optional(path, *, cache=True): pass
+def required(path, *, cache): pass
+
+for fn in (old, optional, required):
+    try:
+        signature(fn).bind("demo/")
+        print(fn.__name__, "OK")
+    except TypeError:
+        print(fn.__name__, "check arguments")
+```
+
+```text
+old OK
+optional OK
+required check arguments
+```
+
+Every call supplies a directory alone. The second signature accepts it. The third requires a value for `cache`. If your project usually calls `load(path, True)`, try adding `True` as a second positional argument. Parameters after the star require a keyword.
+
+## Check the actual wheels
+
+Use the two commands in the release record to inspect the downloaded wheels. Note the module path, keyword parameters and defaults. If a definition disappears, follow the import used by the application. The old entry point may forward calls to a different module. The inspection script reads source and metadata from the archive.
+
+After binding succeeds, give each version the same test input in an isolated environment. Compare the saved artifact and memory use. Both require a run of the real implementation.
+
+[PyPA · Wheel](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) · [Python · Signature.bind](https://docs.python.org/3/library/inspect.html#inspect.Signature.bind)
+
+## Reflections
+
+One call from a test environment can take a long list of irrelevant migration chores off my desk. Seeing the actual arguments tells me where to spend time.
+
+## A question to consider
+
+Both versions accept the old call. The default changed from True to False. Which behaviour should a test cover?

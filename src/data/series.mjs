@@ -1,0 +1,31 @@
+// Experimental records remain available in the archive and on-site search.
+export function comparePosts(a, b) {
+  const rank = entry => {
+    const slug = entry.id.replace(/^(en|zh)\//, '').replace(/\.mdx?$/, '');
+    return isRecord(slug) ? 1 : 0;
+  };
+  return rank(a) - rank(b) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id);
+}
+
+export const series = {
+  'java-api': ['Java 边界测试', 'Java boundary tests'],
+  'java-xquery': ['XQuery 查询结果', 'XQuery results'],
+  'java-prob': ['概率计算', 'Probability calculations'],
+  'ai-onnx': ['ONNX 算子对照', 'ONNX operators'],
+  'ai-wheel': ['Python 版本变化', 'Python release changes'],
+  'ai-catalog': ['模型历史费率', 'Historical model rates'],
+};
+
+export function familyOf(slug) {
+  return Object.keys(series).find(prefix => slug.startsWith(prefix + '-'));
+}
+
+export function isRecord(slug) {
+  return Boolean(familyOf(slug)) && !/^(?:java-prob-lognormal-exceed$|ai-onnx-(?:flatten-|thresholdedrelu))/.test(slug);
+}
+
+export function excludedPage(url) {
+  const path = new URL(url, 'https://example.org').pathname.replace(/^\/zh(?=\/)/, '');
+  const slug = /^\/blog\/([^/]+)\/?$/.exec(path)?.[1];
+  return (slug && isRecord(slug)) || /^\/(?:account|404)\/?$/.test(path);
+}

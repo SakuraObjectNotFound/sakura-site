@@ -1,4 +1,5 @@
 ---
+import { isRecord } from '../data/series.mjs';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate, formatDateZh, postSlug } from '../utils';
 
@@ -14,7 +15,7 @@ const { title, description, pubDate, tags } = post.data;
 <article class="post-card">
   <a class="post-card-link" href={(zh ? '/zh' : '') + '/blog/' + postSlug(post) + '/'}>
     <p class="post-card-date">
-      {post.data.firstPublished && <span>{zh ? '归档' : 'Archive'} · </span>}<time datetime={pubDate.toISOString()}>{zh ? formatDateZh(pubDate) : formatDate(pubDate)}</time>
+      {isRecord(postSlug(post)) ? <span>{zh ? '实验记录' : 'Experiment'} · </span> : post.data.firstPublished && <span>{zh ? '归档' : 'Archive'} · </span>}<time datetime={pubDate.toISOString()}>{zh ? formatDateZh(pubDate) : formatDate(pubDate)}</time>
     </p>
     <h3>{title}</h3>
     <p class="post-card-description">{description}</p>

@@ -24,7 +24,6 @@ At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ b: [5, 24] -> [5, 24]
 changed = 1
 first [2, 12]: 0.1589696 -> 1.15897
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
@@ -54,8 +52,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-I would also check the preceding element. Indices 59 and 60 map to `[2, 11]` and `[2, 12]`. Both positions sit in the same row, one column apart. Testing both coordinates gives a regression test for the order of the values.
+For an export test, I would run two graphs on the same input. One omits axis and the other sets it to 1. Check that both shapes are `[5, 24]`, then compare row 2, column 12. If a loader produces `[1, 120]`, check how it fills in absent attributes.
 
 ## A question to consider
 
-Where would a change at index 119 appear? Multiply your row number by the width and add the column number. Do you get 119 back?
+What is the smallest positive size of the first dimension that would expose a mistaken default of zero?

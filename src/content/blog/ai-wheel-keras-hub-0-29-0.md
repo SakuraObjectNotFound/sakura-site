@@ -21,8 +21,6 @@ Named parameters: `input_shape`
 
 The comparison uses `keras_hub-0.28.0-py3-none-any.whl` and `keras_hub-0.29.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "keras_hub-0.28.0-py3-none-any.whl" "keras_hub.src.models.qwen3_5.qwen3_5_vision_encoder.Qwen3_5VisionEncoder.build"
 python inspect_ai_wheel.py "keras_hub-0.29.0-py3-none-any.whl" "keras_hub.src.models.qwen3_5.qwen3_5_vision_encoder.Qwen3_5VisionEncoder.build"

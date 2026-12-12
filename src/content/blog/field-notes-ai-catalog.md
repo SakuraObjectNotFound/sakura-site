@@ -1,0 +1,38 @@
+---
+title: "What does halving a prompt save over a month?"
+description: "Compare two edits under the same historical token rates, then add the cost of a retry."
+pubDate: "2026-12-12"
+tags: ["AI Engineering", "Model Catalog", "Evaluation"]
+draft: false
+featured: false
+ai: {"kind": "guide", "topic": "work"}
+summaryZh: "用同一份历史费率算两种改动，再把一次失败重试加回账单。"
+---
+
+Suppose a summarisation job processes 10,000 documents each month. Use this [qvq-max catalogue snapshot from 17 February 2026](/blog/ai-catalog-2026-02-alibaba-qvq-max/) as a worked example. One million input tokens cost $1.20 and one million output tokens cost $4.80 in the snapshot. The example covers uncached text. Use your contract rates for a real budget.
+
+## Three runs on paper
+
+| Plan | Input per document | Output per document | Cost for 10,000 documents (USD) |
+|---|---:|---:|---:|
+| Original | 8,192 | 1,000 | 146.304 |
+| Half the input | 4,096 | 1,000 | 97.152 |
+| Half the output | 8,192 | 500 | 122.304 |
+
+Halving the input saves 4,096 tokens per call. Multiply that by the input rate and divide by a million to get $0.0049152 per call, or $49.152 per month. The output rate is four times as high. How many tokens you can remove matters too.
+
+## Put the retries back in
+
+Suppose one short request in ten misses an important date and needs a second pass with the original prompt. Those 1,000 full calls cost $14.6304. The new total is $111.7824, a saving of $34.5216 before human review time.
+
+Choose some summaries with known answers and check the dates, amounts and responsible people individually. If the missing dates came from a section you cut, restore that section and look for repeated boilerplate elsewhere.
+
+[Models.dev · qvq-max · 2026-02-17](https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/alibaba/models/qvq-max.toml)
+
+## Reflections
+
+I would add a column for documents that passed review. A document delivered after a retry counts once in that column. Both calls belong on the bill.
+
+## A question to consider
+
+At what retry rate would full-length retries consume the entire saving from shorter inputs?

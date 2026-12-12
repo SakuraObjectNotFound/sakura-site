@@ -12,7 +12,6 @@ draft: false
 `CharUtils.toIntValue('7')` 得到 `7`，而 `CharUtils.toIntValue('0')` 得到 `0`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 CharUtils.toIntValue
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -41,7 +40,6 @@ class Demo {
 [5]
 [8]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 最后一行是本站追加的对照。原调用 `CharUtils.toIntValue('7')` 改为 `CharUtils.toIntValue('8')` 后，返回 `8`。
 

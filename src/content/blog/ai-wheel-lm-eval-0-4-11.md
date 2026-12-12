@@ -21,8 +21,6 @@ Compare the signature of `lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rollin
 
 The comparison uses `lm_eval-0.4.10-py3-none-any.whl` and `lm_eval-0.4.11-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "lm_eval-0.4.10-py3-none-any.whl" "lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rolling"
 python inspect_ai_wheel.py "lm_eval-0.4.11-py3-none-any.whl" "lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rolling"

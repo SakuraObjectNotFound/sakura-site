@@ -21,8 +21,6 @@ Compare the signature of `mlx_lm.generate.batch_generate` in 0.31.3 and 0.32.0. 
 
 The comparison uses `mlx_lm-0.31.3-py3-none-any.whl` and `mlx_lm-0.32.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "mlx_lm-0.31.3-py3-none-any.whl" "mlx_lm.generate.batch_generate"
 python inspect_ai_wheel.py "mlx_lm-0.32.0-py3-none-any.whl" "mlx_lm.generate.batch_generate"

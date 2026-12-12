@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 CombinatoricsUtils.stirlingS2 计�
 `CombinatoricsUtils.stirlingS2(0, 0)` yields `1` and `CombinatoricsUtils.stirlingS2( 6, 3)` yields `90`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run CombinatoricsUtils.stirlingS2
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [1050]
 [301]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `CombinatoricsUtils.stirlingS2( 6, 3)` to `CombinatoricsUtils.stirlingS2( 7, 3)` gives `301`.
 

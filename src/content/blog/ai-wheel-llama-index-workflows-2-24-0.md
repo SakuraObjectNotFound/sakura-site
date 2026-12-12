@@ -21,8 +21,6 @@ Compare the signature of `workflows.context.context_types.SerializedContext.from
 
 The comparison uses `llama_index_workflows-2.23.3-py3-none-any.whl` and `llama_index_workflows-2.24.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "llama_index_workflows-2.23.3-py3-none-any.whl" "workflows.context.context_types.SerializedContext.from_dict_auto"
 python inspect_ai_wheel.py "llama_index_workflows-2.24.0-py3-none-any.whl" "workflows.context.context_types.SerializedContext.from_dict_auto"

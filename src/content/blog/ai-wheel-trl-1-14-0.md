@@ -21,8 +21,6 @@ Compare the signature of `trl.trainer.utils.selective_log_softmax` in 1.13.0 and
 
 The comparison uses `trl-1.13.0-py3-none-any.whl` and `trl-1.14.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "trl-1.13.0-py3-none-any.whl" "trl.trainer.utils.selective_log_softmax"
 python inspect_ai_wheel.py "trl-1.14.0-py3-none-any.whl" "trl.trainer.utils.selective_log_softmax"

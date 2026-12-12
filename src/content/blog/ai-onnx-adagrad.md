@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 1 号算子集中观察梯度平方累积。固定 test_adagrad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-The accumulator and the updated weight play different roles at the next optimization step. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+The accumulator and the updated weight play different roles at the next optimization step.
 
 At flat index 0 in `R`, change `0.1` to `1.1`. One value changes in `X_new`. All values in `H_new` stay within tolerance.
 
@@ -26,7 +26,6 @@ At flat index 0 in `R`, change `0.1` to `1.1`. One value changes in `X_new`. All
 Explicit node attributes are `{"decay_factor": 0.10000000149011612, "epsilon": 9.999999747378752e-06, "norm_coefficient": 0.0010000000474974513}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -47,7 +46,6 @@ first [0]: 1.057696 -> 1.634658
 H_new: [1] -> [1]
 changed = 0
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_adagrad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_adagrad)

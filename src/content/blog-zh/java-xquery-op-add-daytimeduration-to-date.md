@@ -11,10 +11,7 @@ draft: false
 
 先看第一条查询 `xs:date("1983-11-17Z") + xs:dayTimeDuration("P0DT0H0M0S")`。
 
-运行下面的程序，先找输出中以 `items` 开头的行。每条查询都返回 1 个条目。每个值外面都加了方括号，空字符串也能在日志里看清。
-
 ## 在 JVM 里运行这些查询
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS net.sf.saxon:Saxon-HE:12.5
 import net.sf.saxon.s9api.Processor;
@@ -52,8 +49,6 @@ items = 1
 
 日期、时刻、按月计的时长和按秒计的时长属于不同类型。先圈出每个构造函数，再标记表达式里出现的显式时区；跨月与跨午夜的边界要分别验收。
 
-样本取自下方固定提交里的 QT3 用例。验证时也执行了这些用例提供的结果断言。
-
 ## 资料与延伸阅读
 - [2025-10-28 · W3C QT3 · op/add-dayTimeDuration-to-date.xml](https://github.com/w3c/qt3tests/blob/4c2f350fc8f06334ff919d3690c922b74ded9492/op/add-dayTimeDuration-to-date.xml)
 - [2017-03-21 · XQuery 3.1](https://www.w3.org/TR/2017/REC-xquery-31-20170321/)
@@ -65,4 +60,4 @@ items = 1
 第一组返回 `["1983-11-17Z"]`，第二组是 `["1970-01-01Z"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
 
 ## 思考
-如果下游只保存一个字符串，还需要保存哪些类型、顺序或条目数量信息才能恢复本例的差异？
+第一个结果打印为 `1983-11-17Z`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？

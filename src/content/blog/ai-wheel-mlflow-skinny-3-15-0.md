@@ -22,8 +22,6 @@ Compare the signature of `mlflow.server.assistant.api.get_config` in 3.14.0 and 
 
 The comparison uses `mlflow_skinny-3.14.0-py3-none-any.whl` and `mlflow_skinny-3.15.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "mlflow_skinny-3.14.0-py3-none-any.whl" "mlflow.server.assistant.api.get_config"
 python inspect_ai_wheel.py "mlflow_skinny-3.15.0-py3-none-any.whl" "mlflow.server.assistant.api.get_config"

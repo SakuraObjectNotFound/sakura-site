@@ -24,8 +24,6 @@ Check the interpreter in the deployment image with `python --version`. Compare t
 
 The comparison uses `tantivy-0.26.2-cp313-cp313-win_amd64.whl` and `tantivy-0.27.0-cp311-abi3-win_amd64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "tantivy-0.26.2-cp313-cp313-win_amd64.whl"
 python inspect_ai_wheel.py "tantivy-0.27.0-cp311-abi3-win_amd64.whl"

@@ -1,0 +1,44 @@
+---
+title: "Can Java distinguish a missing value from an empty string?"
+description: "Use a missing discount code to check XQuery cardinality, string length and Java mapping."
+pubDate: "2026-12-12"
+tags: ["Java", "XQuery", "Saxon"]
+draft: false
+featured: false
+summaryZh: "用一笔没有折扣码的订单，检查 XQuery 的条目数、字符串长度和 Java 映射。"
+---
+
+A support export shows blank discount codes. Some source orders have no `code` element. Others contain an empty element. The first can mean the customer left the field alone. The second can record a deliberate removal. Export both as a blank cell and a later import has to guess.
+
+## Keep the shape of the result
+
+Put these four expressions into the `queries` array in the [Saxon example](/blog/java-xquery-fn-avg/). Use Java 17 and Saxon-HE 12.5. Keep the loop that prints `size()` and each item separately.
+
+```java
+String[] queries = {
+    "<order/>/code/string()",
+    "<order><code/></order>/code/string()",
+    "<order><code>0</code></order>/code/string()",
+    "<order><code>A</code><code>B</code></order>/code/string()"
+};
+```
+
+The first expression yields zero items. The second returns one string of length zero. The third also returns one item, this time a string of length one. The last expression produces two items, a useful reminder that the element can occur twice.
+
+## Define the update before converting the value
+
+For this example, a missing element preserves the previous code. An empty string clears it. A single nonempty value replaces it. Two elements cause a validation error with the order ID. Start every test with `OLD` in the database and check what survives the update. The duplicate case should leave the previous value intact.
+
+Wrapping the whole query in `string()` loses information early. In particular, `string(())` yields an empty string. Count first, then decide how to read each item.
+
+## Check the evidence
+
+[W3C · fn:count](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-count) · [W3C · fn:string](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-string)
+
+## Reflections
+
+An empty pair of brackets in a log used to send me looking for an encoding problem. An item count next to the value tells me whether the upstream system supplied a value at all.
+
+## A question to consider
+
+If an order can take several discount codes, how would you preserve their order?

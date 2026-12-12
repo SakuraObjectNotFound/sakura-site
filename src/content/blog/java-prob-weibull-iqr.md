@@ -15,7 +15,6 @@ Interquartile range ≈ **6.13975563**.
 ## Calculate it in Java
 Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches.
 
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.WeibullDistribution;
@@ -34,7 +33,6 @@ class Demo {
 ```text
 6.13975563
 ```
-I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result with the independent SciPy implementation. The number describes the specified model. Estimate its parameters again before applying it to observations.
 
 ## Sources and further reading
 - [2016 · Commons Math 3.6.1 · WeibullDistribution](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/main/java/org/apache/commons/math3/distribution/WeibullDistribution.java)

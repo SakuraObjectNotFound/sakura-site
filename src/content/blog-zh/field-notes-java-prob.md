@@ -1,0 +1,44 @@
+---
+title: "同一批样本，为什么两个超限比例都对？"
+description: "一百个请求中，四十个超过 200 毫秒，十个超过 500 毫秒。怎样分别回答值班同事和产品经理？"
+pubDate: "2026-12-12"
+tags: ["Java", "Probability", "Commons Math"]
+draft: false
+featured: false
+---
+
+一张监控图显示 10%，另一张显示 25%。两张图选的是同一分钟，连最慢那条请求的 ID 都一样。先核对进入统计的请求数。
+
+## 画三格就够了
+
+一百次请求中，60 次耗时不超过 200 毫秒，30 次落在 `(200, 500]`，10 次超过 500 毫秒。产品经理问所有用户里遇到严重延迟的请求占多少，答案是 `10 / 100`。值班同事点开慢请求列表后问其中多少超过 500 毫秒，答案是 `10 / 40`。两人看的是同一批慢请求。
+
+## 把条件写进 Java 代码
+
+对原始请求计数时，分母为零代表没有可用样本。下面这段方法可以直接放进 Java 17 的类里。`OptionalDouble.empty()` 让仪表板有机会显示“暂无慢请求”。
+
+```java
+static java.util.OptionalDouble severeAmongSlow(long[] millis) {
+    long slow = 0, severe = 0;
+    for (long ms : millis) {
+        if (ms > 200) slow++;
+        if (ms > 500) severe++;
+    }
+    return slow == 0 ? java.util.OptionalDouble.empty()
+                     : java.util.OptionalDouble.of((double) severe / slow);
+}
+```
+
+## 从观测值换成分布
+
+[贝塔分布算例](/zh/blog/java-prob-beta-conditional/) 把条件改为转化率超过 0.2，目标是超过 0.5。设累计概率为 `F`，由于满足后者的样本也满足前者，答案是 `(1-F(0.5))/(1-F(0.2))`。在形状参数 2 和 5 下约为 16.69%。这里的变量是转化率，示例中的毫秒数只用于演示计数。
+
+[Commons Math 3.6.1 · RealDistribution](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/RealDistribution.html)
+
+## 读后有感
+
+我会把分母写进图例，标成“全部请求中的严重延迟”和“慢请求中的严重延迟”。这样换了筛选条件，截图也保留着解释它的线索。
+
+## 思考
+
+如果监控仅保存了慢请求，计算全部请求的超限比例还需要哪个计数器？

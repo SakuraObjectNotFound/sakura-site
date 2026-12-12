@@ -22,8 +22,6 @@ Compare the signature of `fireworks.training.sdk.client.FiretitanSamplingClient.
 
 The comparison uses `fireworks_ai-1.2.42-py3-none-any.whl` and `fireworks_ai-1.2.43-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "fireworks_ai-1.2.42-py3-none-any.whl" "fireworks.training.sdk.client.FiretitanSamplingClient.create"
 python inspect_ai_wheel.py "fireworks_ai-1.2.43-py3-none-any.whl" "fireworks.training.sdk.client.FiretitanSamplingClient.create"

@@ -12,7 +12,6 @@ draft: false
 `Hex.encodeHexString(new byte[] { 10 }, true)` 得到 `0a`，而 `Hex.encodeHexString(new byte[] { 10 }, false)` 得到 `0A`。升级依赖后，先把这两次调用的结果和原来的输出逐项对照。
 
 ## 运行 Hex.encodeHexString
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
 ```java
 //DEPS commons-codec:commons-codec:1.17.1
 import java.util.Arrays;
@@ -37,7 +36,6 @@ class Demo {
 [0a]
 [0A]
 ```
-外层方括号来自打印辅助函数，可用来辨认空串和数组边界。
 
 ## 资料与延伸阅读
 - [2024 · Apache Commons Codec · HexTest.java](https://github.com/apache/commons-codec/blob/rel/commons-codec-1.17.1/src/test/java/org/apache/commons/codec/binary/HexTest.java)

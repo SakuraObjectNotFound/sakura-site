@@ -21,8 +21,6 @@ Compare the signature of `tritonclient.http.aio.InferenceServerClient.parse_resp
 
 The comparison uses `tritonclient-2.74.0-py3-none-any.whl` and `tritonclient-2.75.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "tritonclient-2.74.0-py3-none-any.whl" "tritonclient.http.aio.InferenceServerClient.parse_response_body"
 python inspect_ai_wheel.py "tritonclient-2.75.0-py3-none-any.whl" "tritonclient.http.aio.InferenceServerClient.parse_response_body"

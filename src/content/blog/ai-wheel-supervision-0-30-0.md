@@ -21,8 +21,6 @@ Compare the signature of `supervision.assets.downloader.download_assets` in 0.29
 
 The comparison uses `supervision-0.29.1-py3-none-any.whl` and `supervision-0.30.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "supervision-0.29.1-py3-none-any.whl" "supervision.assets.downloader.download_assets"
 python inspect_ai_wheel.py "supervision-0.30.0-py3-none-any.whl" "supervision.assets.downloader.download_assets"

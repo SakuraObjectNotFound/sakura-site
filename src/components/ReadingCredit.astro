@@ -1,0 +1,38 @@
+---
+import { AUTHOR, EMAIL } from '../consts';
+interface Props {
+  lang: 'zh' | 'en';
+  source: string;
+  title: string;
+  basis: string;
+  label: string;
+  publicDomain: boolean;
+  category: string;
+}
+const { lang, source, title, basis, label, publicDomain, category } = Astro.props;
+const zh = lang === 'zh';
+const wiki = new URL(source).hostname === 'zh.wikisource.org';
+const scope = publicDomain
+  ? (zh ? '中文底本与本站译文' : 'Source text and site translation')
+  : category === 'technology' ? (zh ? '技术选读与出处' : 'Technical commentary and source')
+  : (zh ? '依据公开资料的预读' : 'Preview based on published material');
+const contact = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent((zh ? '出处或版权反馈 · ' : 'Source or rights query · ') + title)
+  + '&body=' + encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href + '\n\n' + (zh ? '涉及段落、原始出处与权利说明：' : 'Passage, original source and rights information'));
+---
+<details class="source-note">
+  <summary>{scope} · {zh ? '来源与版权' : 'Sources and rights'}</summary>
+  <p>{basis}</p>
+  <p><a href={source} target="_blank" rel="noopener noreferrer">{label} ↗</a></p>
+  {publicDomain ? <p>{zh
+    ? '公版标记仅指原作。现代校注、排版及他人译本的权利另计。本站按列出的中文底本整理段落，部分篇目采用简体字及现代标点。'
+    : 'The public-domain label applies to the original work. Modern annotations, editions and other translations may carry separate rights. The Chinese text may use simplified characters and updated punctuation.'}</p>
+    : <p>{zh ? '原作权利由相应权利人保留。此页为本站导读，英文版翻译本站导读。' : 'The underlying work remains with its rights holders. The English edition covers this site’s commentary.'}</p>}
+  {wiki && <p>{zh ? '底本由维基文库贡献者整理。涉及其受许可的编辑内容时，按来源页标明的条款及' : 'Transcription by Wikisource contributors. For licensed editorial contributions, see the source page and '}
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>{zh ? ' 处理。' : '.'}</p>}
+  <p>{zh ? '本站编写与翻译' : 'Site editing and translation'} · <a href={zh ? '/zh/about/' : '/about/'}>{AUTHOR}</a>　<a href={contact}>{zh ? '纠错或提出权利请求' : 'Report an error or rights concern'}</a></p>
+</details>
+<style>
+  .source-note { margin-top: .8rem; background: var(--surface); border: 1px solid var(--line); padding: .6rem 1rem; border-radius: .4rem; font: .9rem/1.7 var(--font-sans); color: var(--ink-soft); }
+  summary { cursor: pointer; color: var(--accent); font-weight: 550; }
+  p { margin: .55rem 0; }
+</style>

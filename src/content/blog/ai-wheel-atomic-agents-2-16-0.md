@@ -23,8 +23,6 @@ Parameters with no declared default include `span`, `value`, `direction`, `confi
 
 The comparison uses `atomic_agents-2.15.0-py3-none-any.whl` and `atomic_agents-2.16.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "atomic_agents-2.15.0-py3-none-any.whl" "atomic_agents.observability.message_payloads.write_messages"
 python inspect_ai_wheel.py "atomic_agents-2.16.0-py3-none-any.whl" "atomic_agents.observability.message_payloads.write_messages"

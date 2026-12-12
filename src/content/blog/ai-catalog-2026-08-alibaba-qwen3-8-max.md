@@ -33,8 +33,6 @@ For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up 
 | Input | `8,192 × 2 ÷ 1,000,000 = 0.016384` |
 | Output | `1,000 × 6 ÷ 1,000,000 = 0.006` |
 
-This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
-
 [This month in AI](/ai/month/2026-08/)
 
 ## Reflections
@@ -43,4 +41,4 @@ Another 1,000 tokens of output add USD 0.006 at these rates. For summaries I wou
 
 ## A question to consider
 
-If input volume rises to 16,384 tokens and output stays fixed, which charge changes?
+At these rates, ten full retries per 100 requests add USD 0.22384. Would halving every input cover those retries if output lengths stayed the same? Compare 100 original requests with 110 shorter ones in the calculator.

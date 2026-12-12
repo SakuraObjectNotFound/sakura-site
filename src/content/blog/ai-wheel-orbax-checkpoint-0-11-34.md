@@ -21,8 +21,6 @@ Compare the signature of `orbax.checkpoint.checkpoint_utils.construct_restore_ar
 
 The comparison uses `orbax_checkpoint-0.11.33-py3-none-any.whl` and `orbax_checkpoint-0.11.34-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "orbax_checkpoint-0.11.33-py3-none-any.whl" "orbax.checkpoint.checkpoint_utils.construct_restore_args"
 python inspect_ai_wheel.py "orbax_checkpoint-0.11.34-py3-none-any.whl" "orbax.checkpoint.checkpoint_utils.construct_restore_args"

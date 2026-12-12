@@ -22,8 +22,6 @@ Compare the signature of `kernels.load.get_kernel_with_resolver` in 0.17.2 and 0
 
 The comparison uses `kernels-0.17.2-cp314-cp314t-win32.whl` and `kernels-0.18.0-cp314-cp314t-win32.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "kernels-0.17.2-cp314-cp314t-win32.whl" "kernels.load.get_kernel_with_resolver"
 python inspect_ai_wheel.py "kernels-0.18.0-cp314-cp314t-win32.whl" "kernels.load.get_kernel_with_resolver"

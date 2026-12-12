@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 18 号算子集中观察将列块还原到图像。固定 test_col2im 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Overlapping blocks can contribute to the same output pixel. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Overlapping blocks can contribute to the same output pixel.
 
 At flat index 12 in `input`, change `13` to `14`. One value changes in `output`.
 
@@ -21,10 +21,9 @@ At flat index 12 in `input`, change `13` to `14`. One value changes in `output`.
 | `image_shape` | `int64` | `[2]` | `5, 5` |
 | `block_shape` | `int64` | `[2]` | `1, 5` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+This node uses default attributes.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -43,7 +42,6 @@ output: [1, 1, 5, 5] -> [1, 1, 5, 5]
 changed = 1
 first [0, 0, 2, 2]: 13 -> 14
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_col2im](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_col2im)
@@ -54,4 +52,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `output` at `[0, 0, 2, 2]`. It moves from `13` to `14`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `input` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `output`, 24 of 25 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

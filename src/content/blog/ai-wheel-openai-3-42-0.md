@@ -21,8 +21,6 @@ Compare the signature of `openai.resources.responses.responses.Responses.parse` 
 
 The comparison uses `openai-3.41.0-py3-none-any.whl` and `openai-3.42.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "openai-3.41.0-py3-none-any.whl" "openai.resources.responses.responses.Responses.parse"
 python inspect_ai_wheel.py "openai-3.42.0-py3-none-any.whl" "openai.resources.responses.responses.Responses.parse"

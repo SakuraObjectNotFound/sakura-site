@@ -11,7 +11,7 @@ const intro = zh
 ---
 <BaseLayout title={zh ? '关于' : 'About'} description={intro} lang={lang} rss={base + '/rss.xml'}>
   <section class="shell page-head">
-    <h1>{zh ? '关于 Sakura Site' : 'About Sakura Site'}</h1>
+    <h1>{zh ? '关于 objectnotfound' : 'About objectnotfound'}</h1>
     <p>{zh ? '我是' : 'I’m'} <span class="about-handle">{AUTHOR}</span>{zh ? '。' : '. '}{intro}</p>
   </section>
   <section class="shell section about-grid">
@@ -25,6 +25,9 @@ const intro = zh
       <h2>{zh ? '把一个问题留给下一位读者' : 'Leave a question for the next reader'}</h2>
       <p>{zh ? '阅读室收录散文、短篇小说、中国寓言和技术选读。每篇末尾都有「读后有感」和「思考」。你可以切换语言重读，在原文下留言，或到论坛另开话题。' : 'The Reading Room collects essays, short fiction, Chinese fables and technical selections. Each ends with a reflection and a question. Switch languages to reread a passage, leave a comment there or open a topic in the forum.'}</p>
       <p><a href={base + '/reading/'}>{zh ? '去阅读室' : 'Visit the Reading Room'}</a> · <a href={base + '/forum/'}>{zh ? '去论坛' : 'Join the forum'}</a></p>
+      <h2>{zh ? '文章是怎样整理的' : 'How the articles are prepared'}</h2>
+      <p>{zh ? '本站使用 AI 辅助起草和翻译，部分实验记录由脚本从测试数据、发行文件和历史费率表整理而来。教程解释一个完整问题，记录页保留单次实验的输入、结果和出处。涉及版本和费用时，请以对应日期的原始文件为准。' : 'AI assists with drafting and translation. Scripts turn test fixtures, release files and historical price tables into reference records. A tutorial works through a problem, while a record documents the inputs, results and source for a specific case. Check dated sources for version and price details.'}</p>
+      <p>{zh ? '阅读室标明原作者、底本和导读依据。发现错误或权利问题时，请发来页面地址和相关段落。' : 'Reading Room entries credit the author and identify their source material. To report an error or a rights concern, include the page address and the passage in question.'} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
     </div>
     <aside class="about-aside">
       <h2>{zh ? '项目与联系' : 'Projects and contact'}</h2>

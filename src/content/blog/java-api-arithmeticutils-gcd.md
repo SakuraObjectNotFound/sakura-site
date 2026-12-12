@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.gcd 计算两个�
 `ArithmeticUtils.gcd(0, 0)` yields `0` and `ArithmeticUtils.gcd(60247241209L, 153092023L)` yields `1`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run ArithmeticUtils.gcd
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [98304]
 [32768]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `ArithmeticUtils.gcd(3 * (1<<20), 9 * (1<<15))` to `ArithmeticUtils.gcd(4 * (1<<20), 9 * (1<<15))` gives `32768`.
 

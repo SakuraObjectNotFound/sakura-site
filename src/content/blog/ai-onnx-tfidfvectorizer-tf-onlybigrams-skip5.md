@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_onlybigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Changing a token can affect several n-gram counts before weighting. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Changing a token can affect several n-gram counts before weighting.
 
 At flat index 6 in `X`, change `8` to `9`. One value changes in `Y`.
 
@@ -22,7 +22,6 @@ At flat index 6 in `X`, change `8` to `9`. One value changes in `Y`.
 Explicit node attributes are `{"max_gram_length": 2, "max_skip_count": 5, "min_gram_length": 2, "mode": "TF", "ngram_counts": [0, 4], "ngram_indexes": [0, 1, 2, 3, 4, 5, 6], "pool_int64s": [2, 3, 5, 4, 5, 6, 7, 8, 6, 7]}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ Y: [7] -> [7]
 changed = 1
 first [5]: 3 -> 2
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_onlybigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_onlybigrams_skip5)
@@ -53,4 +51,4 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 I would put the first checkpoint on `Y` at `[5]`. It moves from `3` to `2`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+In `Y`, 6 of 7 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?

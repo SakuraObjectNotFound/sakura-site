@@ -21,8 +21,6 @@ Compare the signature of `kernels.utils.get_kernel` in 0.16.0 and 0.16.1. Start 
 
 The comparison uses `kernels-0.16.0-py3-none-any.whl` and `kernels-0.16.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "kernels-0.16.0-py3-none-any.whl" "kernels.utils.get_kernel"
 python inspect_ai_wheel.py "kernels-0.16.1-py3-none-any.whl" "kernels.utils.get_kernel"

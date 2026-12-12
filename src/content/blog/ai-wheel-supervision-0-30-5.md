@@ -23,8 +23,6 @@ Parameters with no declared default include `value_a`, `value_b`.
 
 The comparison uses `supervision-0.30.4-py3-none-any.whl` and `supervision-0.30.5-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "supervision-0.30.4-py3-none-any.whl" "supervision.detection.utils.internal.metadata_values_equal"
 python inspect_ai_wheel.py "supervision-0.30.5-py3-none-any.whl" "supervision.detection.utils.internal.metadata_values_equal"

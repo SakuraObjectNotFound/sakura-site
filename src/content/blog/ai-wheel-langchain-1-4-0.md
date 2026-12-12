@@ -21,8 +21,6 @@ Named parameters: `cache_mode`
 
 The comparison uses `langchain-1.3.18-py3-none-any.whl` and `langchain-1.4.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "langchain-1.3.18-py3-none-any.whl" "langchain.mcp.adapter.MCPAdapter.list_tools"
 python inspect_ai_wheel.py "langchain-1.4.0-py3-none-any.whl" "langchain.mcp.adapter.MCPAdapter.list_tools"

@@ -1,0 +1,43 @@
+---
+title: "空序列、空字符串和零，传回 Java 后还分得清吗？"
+description: "用一笔没有折扣码的订单，检查 XQuery 的条目数、字符串长度和 Java 映射。"
+pubDate: "2026-12-12"
+tags: ["Java", "XQuery", "Saxon"]
+draft: false
+featured: false
+---
+
+客服导出一张订单表，发现有些折扣码一栏是空的。查原始 XML，有些订单完全没有 `code` 元素，有些有一个空元素。前者可能从未提交，后者可能是用户主动清空。导出程序若直接写空白，回导时就很难还原这次操作。
+
+## 先保留结果的形状
+
+在 [Saxon 查询样例](/zh/blog/java-xquery-fn-avg/) 的 `queries` 数组里放入下面四条表达式。使用 Java 17 和 Saxon-HE 12.5，保留循环里的 `size()` 以及逐项打印。
+
+```java
+String[] queries = {
+    "<order/>/code/string()",
+    "<order><code/></order>/code/string()",
+    "<order><code>0</code></order>/code/string()",
+    "<order><code>A</code><code>B</code></order>/code/string()"
+};
+```
+
+第一行求得空序列，条目数为 0。第二行得到一个长度为 0 的字符串，条目数为 1。第三行也有一个条目，字符串长度为 1。最后一行会给出两个值，提醒调用方同一个字段也可能重复出现。
+
+## 回写之前先决定缺失的含义
+
+我给更新接口约定四种行为。缺失就保留原值，空字符串就清除，单个非空值就更新，重复节点则返回一条带订单号的校验错误。用旧折扣码 `OLD` 做起点，分别检查四次回写的结果。重复节点的请求还要确认旧值没有被部分覆盖。
+
+把 `string()` 包在整个查询外层会提早丢掉一部分信息。例如 `string(())` 给出空字符串。应当先看数量，再决定是不是取值。
+
+## 复查材料
+
+[W3C · fn:count](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-count) · [W3C · fn:string](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-string)
+
+## 读后有感
+
+以前看日志里两个方括号，我会先怀疑编码。把条目数印在同一行，排查就可以从上游有没有传值开始。
+
+## 思考
+
+如果业务允许多个折扣码叠加，最后一条输入应该怎样保存顺序？

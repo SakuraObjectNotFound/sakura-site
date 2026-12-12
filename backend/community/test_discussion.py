@@ -32,6 +32,40 @@ class DiscussionTest(unittest.TestCase):
             call(*args, **kwargs)
         self.assertEqual(caught.exception.code, code)
 
+    def test_report_privacy_and_concurrent_resolution(self):
+        route = "/posts/blog:test"
+        self.post(route, body="Check the source")
+        entry, = self.read(route)["items"]
+        ref = {"id": entry["id"], "revision": 0}
+        self.refused("invalid", self.post, "/entry/report", **ref, reason="other")
+        self.member = 2
+        self.refused("invalid", self.post, "/entry/report", **ref, reason="free text")
+        for _ in range(2):
+            self.post("/entry/report", **ref, reason="rights")
+        self.refused("forbidden", self.read, "/moderation", "reports=1")
+        self.refused("forbidden", self.post, "/entry/resolve", **ref, through=2)
+        public, = self.read(route)["items"]
+        self.assertNotIn("reasons", public)
+        self.member = 4
+        report, = self.read("/moderation", "reports=1")["items"]
+        self.assertEqual(report["reasons"], "rights")
+        self.assertNotIn("reporter", report)
+        with server.database() as db:
+            self.assertEqual(db.execute("SELECT COUNT(*) FROM reports").fetchone()[0], 1)
+        self.member = 3
+        self.post("/entry/report", **ref, reason="privacy")
+        self.member = 4
+        self.post("/entry/resolve", **ref, through=report["through"])
+        report, = self.read("/moderation", "reports=1")["items"]
+        self.assertEqual(report["reasons"], "privacy")
+        self.member = 1
+        self.post("/entry/edit", **ref, body="Updated source")
+        self.member = 4
+        self.refused("stale", self.post, "/entry/resolve", **ref, through=report["through"])
+        self.assertEqual(self.read("/moderation", "reports=1")["items"][0]["first_revision"], 0)
+        self.post("/entry/delete", id=ref["id"], revision=1)
+        self.assertEqual(self.read("/moderation", "reports=1")["items"], [])
+
     def test_ownership_filter_and_replies(self):
         self.refused("content_insult", self.post, "/topics", title="你是废物", body="一段正文")
         submission = str(uuid4())

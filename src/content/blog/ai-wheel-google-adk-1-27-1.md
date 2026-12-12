@@ -21,8 +21,6 @@ Compare the signature of `google.adk.telemetry.tracing.trace_tool_call` in 1.26.
 
 The comparison uses `google_adk-1.26.0-py3-none-any.whl` and `google_adk-1.27.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "google_adk-1.26.0-py3-none-any.whl" "google.adk.telemetry.tracing.trace_tool_call"
 python inspect_ai_wheel.py "google_adk-1.27.1-py3-none-any.whl" "google.adk.telemetry.tracing.trace_tool_call"

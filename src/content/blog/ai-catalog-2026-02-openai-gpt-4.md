@@ -33,8 +33,6 @@ For 1,365 uncached input tokens and 1,000 output tokens, the two charges add up 
 | Input | `1,365 × 30 ÷ 1,000,000 = 0.04095` |
 | Output | `1,000 × 60 ÷ 1,000,000 = 0.06` |
 
-This estimate uses the rates in the linked snapshot. Account for tools, caching and volume tiers separately.
-
 [This month in AI](/ai/month/2026-02/)
 
 ## Reflections

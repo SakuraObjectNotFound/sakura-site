@@ -22,7 +22,6 @@ At flat index 2 in `x`, change `1.2` to `2.2`. One value changes in `y`.
 Explicit node attributes are `{"alpha": 2.0}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ y: [5] -> [5]
 changed = 1
 first [2]: 0 -> 2.2
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
@@ -51,8 +49,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-A count of changed values can hide an incorrect implementation. I would include a separate test at exactly 2, then check that the entire input value survives above the threshold.
+It is easy to return only the excess above the threshold. The expression `max(x - 2, 0)` passes the check at 1.2, then returns just 0.2 for 2.2. Alongside the change count, test that the output retains the full value of 2.2.
 
 ## A question to consider
 
-If the comparison changes from `>` to `>=`, which of the three opening examples changes? Would the one-element experiment catch the edit?
+One implementation uses an inclusive comparison. Another subtracts the threshold. Which two inputs would distinguish the errors?

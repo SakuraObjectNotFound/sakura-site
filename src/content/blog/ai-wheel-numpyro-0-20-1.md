@@ -22,8 +22,6 @@ Compare the signature of `numpyro.util.progress_bar_factory` in 0.20.0 and 0.20.
 
 The comparison uses `numpyro-0.20.0-py3-none-any.whl` and `numpyro-0.20.1-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "numpyro-0.20.0-py3-none-any.whl" "numpyro.util.progress_bar_factory"
 python inspect_ai_wheel.py "numpyro-0.20.1-py3-none-any.whl" "numpyro.util.progress_bar_factory"

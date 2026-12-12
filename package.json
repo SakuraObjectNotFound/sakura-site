@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build --force && node scripts/set-static-site-url.mjs",
+    "audit:content": "node scripts/check-content.mjs",
+    "build": "node --test tests/publisher.test.mjs && npm run audit:content && astro build --force && node scripts/set-static-site-url.mjs",
     "deploy:workers": "npm run build && npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc",
     "preview": "astro preview",
     "astro": "astro"
@@ -13,6 +14,7 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.0.0",
-    "astro": "^5.0.0"
+    "astro": "^5.0.0",
+    "js-yaml": "^4.3.3"
   }
 }

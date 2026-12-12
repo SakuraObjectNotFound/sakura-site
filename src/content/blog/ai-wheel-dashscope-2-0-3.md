@@ -21,8 +21,6 @@ Compare the signature of `dashscope.acli.sdk.create_agent` in 2.0.2 and 2.0.3. S
 
 The comparison uses `dashscope-2.0.2-py3-none-any.whl` and `dashscope-2.0.3-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "dashscope-2.0.2-py3-none-any.whl" "dashscope.acli.sdk.create_agent"
 python inspect_ai_wheel.py "dashscope-2.0.3-py3-none-any.whl" "dashscope.acli.sdk.create_agent"

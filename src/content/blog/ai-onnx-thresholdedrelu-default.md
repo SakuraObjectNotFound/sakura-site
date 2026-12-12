@@ -22,7 +22,6 @@ At flat index 30 in `x`, change `0.1549474` to `1.154947`. One value changes in 
 The node has no explicit attributes. The linked model records the node and the order of its feeds.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -41,7 +40,6 @@ y: [3, 4, 5] -> [3, 4, 5]
 changed = 1
 first [1, 2, 0]: 0 -> 1.154947
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
@@ -52,8 +50,8 @@ Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e
 
 ## Reflections
 
-A count of changed values can hide an incorrect implementation. I would include a separate test at exactly 1, then check that the entire input value survives above the threshold.
+For the default threshold I would keep an input of exactly 1. That value is representable in binary floating point and separates `>` from `>=`. Testing only 0.9 and 1.1 gives the same result for both implementations.
 
 ## A question to consider
 
-If the comparison changes from `>` to `>=`, which of the three opening examples changes? Would the one-element experiment catch the edit?
+Set the threshold to zero. At an input of exactly zero, can the numerical output distinguish these two comparisons?

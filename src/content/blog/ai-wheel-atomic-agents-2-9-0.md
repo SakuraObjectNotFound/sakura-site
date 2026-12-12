@@ -23,8 +23,6 @@ Parameters with no declared default include `serialized_data`.
 
 The comparison uses `atomic_agents-2.8.1-py3-none-any.whl` and `atomic_agents-2.9.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "atomic_agents-2.8.1-py3-none-any.whl" "atomic_agents.context.base_chat_history.BaseChatHistory.load"
 python inspect_ai_wheel.py "atomic_agents-2.9.0-py3-none-any.whl" "atomic_agents.context.base_chat_history.BaseChatHistory.load"

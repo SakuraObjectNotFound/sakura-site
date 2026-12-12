@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeHtml3 为
 `StringEscapeUtils.escapeHtml3("a")` yields `a` and `StringEscapeUtils.escapeHtml3("<b>a")` yields `&lt;b&gt;a`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringEscapeUtils.escapeHtml3
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-text:1.13.0
 import java.util.Arrays;
@@ -42,7 +41,6 @@ class Demo {
 [null]
 [ax]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 The final line is an additional experiment. Changing `StringEscapeUtils.escapeHtml3("a")` to `StringEscapeUtils.escapeHtml3("ax")` gives `ax`.
 

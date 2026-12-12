@@ -1,3 +1,4 @@
+import { isRecord } from '../data/series.mjs';
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import type { APIContext } from 'astro';
@@ -5,7 +6,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { postSlug } from '../utils';
 
 export async function GET(context: APIContext) {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  const posts = (await getCollection('blog', ({ data }) => !data.draft)).filter(post => !isRecord(postSlug(post))).sort(
     (a, b) => (b.data.firstPublished ?? b.data.pubDate).valueOf() - (a.data.firstPublished ?? a.data.pubDate).valueOf() || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 

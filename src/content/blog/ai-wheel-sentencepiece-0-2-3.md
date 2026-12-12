@@ -24,8 +24,6 @@ Check the interpreter in the deployment image with `python --version`. Compare t
 
 The comparison uses `sentencepiece-0.2.2-cp39-cp39-win_arm64.whl` and `sentencepiece-0.2.3-cp310-cp310-macosx_11_0_arm64.whl`. Findings refer to Python source or metadata in those specific artifacts.
 
-Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
-
 ```shell
 python inspect_ai_wheel.py "sentencepiece-0.2.2-cp39-cp39-win_arm64.whl"
 python inspect_ai_wheel.py "sentencepiece-0.2.3-cp310-cp310-macosx_11_0_arm64.whl"

@@ -10,7 +10,7 @@ draft: false
 summaryZh: "在 ONNX 17 号算子集中观察Hamming 窗。固定 test_hammingwindow_symmetric 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 ---
 
-Compare both the number and values of the taper coefficients. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+Compare both the number and values of the taper coefficients.
 
 At flat index 0 in `x`, change `10` to `11`. The shape of `y` changes from `[10]` to `[11]`.
 
@@ -22,7 +22,6 @@ At flat index 0 in `x`, change `10` to `11`. The shape of `y` changes from `[10]
 Explicit node attributes are `{"periodic": 0}`.
 
 ## Run the experiment
-In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
 ```
@@ -39,7 +38,6 @@ probe("test_hammingwindow_symmetric", 0)
 x[flat 0]: 10 -> 11
 y: [10] -> [11]
 ```
-Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
 
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_hammingwindow_symmetric](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_hammingwindow_symmetric)

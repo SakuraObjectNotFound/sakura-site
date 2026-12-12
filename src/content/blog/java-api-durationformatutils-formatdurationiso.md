@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Lang 3.17.0 的 DurationFormatUtils.formatDuratio
 `DurationFormatUtils.formatDurationISO(1L)` yields `P0Y0M0DT0H0M0.001S` and `DurationFormatUtils.formatDurationISO(0L)` yields `P0Y0M0DT0H0M0.000S`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run DurationFormatUtils.formatDurationISO
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-lang3:3.17.0
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 [P0Y0M0DT0H0M0.000S]
 [P0Y0M0DT0H0M0.010S]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 ## Sources and further reading
 - [2024 · Apache Commons Lang · DurationFormatUtilsTest.java](https://github.com/apache/commons-lang/blob/rel/commons-lang-3.17.0/src/test/java/org/apache/commons/lang3/time/DurationFormatUtilsTest.java)

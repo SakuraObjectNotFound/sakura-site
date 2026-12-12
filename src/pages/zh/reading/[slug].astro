@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ReadingCredit from '../../../components/ReadingCredit.astro';
 import ReadingTools from '../../../components/ReadingTools.astro';
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
 import ReadingNeighbours from '../../../components/ReadingNeighbours.astro';
@@ -28,8 +29,9 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
     <header class="reading-article-header">
       <h1>{data.title}</h1>
       <p class="reading-article-lead">{data.description}</p>
-      <div class="reading-meta"><span>{data.byline}</span><span>约 {minutes} 分钟阅读</span><span>{data.sourceDate}</span><span>{data.publicDomain ? '公版作品' : '阅读室原创导读'}</span></div>
+      <div class="reading-meta"><span>{data.byline}</span><span>约 {minutes} 分钟阅读</span><span>{data.sourceDate.replace('shortlist published', '入围名单公布于')}</span><span>{data.publicDomain ? '中文原作属公版' : data.category === 'technology' ? '技术导读' : '预读札记'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabel} <span aria-hidden="true">↗</span></a>
+      <ReadingCredit lang="zh" source={data.sourceUrl} title={data.title} basis={data.readBasis} label={data.sourceLabel} publicDomain={data.publicDomain} category={data.category} />
     </header>
     <ReaderPanel view="article" lang="zh" article={"reading:" + entry.id} topics={[data.category]} />
     <div class="reading-body-grid">

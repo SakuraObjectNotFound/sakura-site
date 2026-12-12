@@ -13,7 +13,6 @@ summaryZh: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.pow 计算整数�
 `ArithmeticUtils.pow(21, 0)` yields `1` and `ArithmeticUtils.pow(21, 7)` yields `1801088541`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run ArithmeticUtils.pow
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import java.util.Arrays;
@@ -40,7 +39,6 @@ class Demo {
 [1801088541]
 [1801088541]
 ```
-The print helper supplies the outer brackets so that empty strings and array boundaries remain visible.
 
 ## Sources and further reading
 - [2016 · Apache Commons Math · ArithmeticUtilsTest.java](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/test/java/org/apache/commons/math3/util/ArithmeticUtilsTest.java)
