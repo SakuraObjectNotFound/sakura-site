@@ -7,7 +7,7 @@ interface Props { entries: CollectionEntry<'reading'>[]; lang?: 'en' | 'zh'; }
 const { entries, lang = 'en' } = Astro.props;
 const isZh = lang === 'zh';
 const categories = [
-  { id: 'technology', en: 'Technology', zh: '热点技术文章', enNote: 'Research and open-source projects in AI, software engineering, and computing.', zhNote: '智能体、软件工程和计算技术的论文、项目与成果报道。' },
+  { id: 'technology', en: 'Technology', zh: '技术研究', enNote: 'AI research, Java design proposals and the internet standards behind everyday software.', zhNote: '从 AI 研究、Java 设计提案和互联网标准读懂日常开发中的问题。' },
   { id: 'essays', en: 'Essays', zh: '散文', enNote: 'Public-domain classics and contemporary essays selected by literary editors or readers.', zhNote: '可阅读全文的公版散文，以及编辑和读者推荐的现代作品。' },
   { id: 'short-fiction', en: 'Short Fiction', zh: '短篇小说', enNote: 'Classic short fiction and stories featured in editorial selections and award coverage.', zhNote: '可阅读全文的公版短篇，以及文学推荐与奖项报道中的作品。' },
   { id: 'chinese-fables', en: 'Chinese Fables', zh: '中国寓言', enNote: 'Public-domain classics and a current children’s literature shortlist.', zhNote: '公版古典寓言与当年儿童文学评选线索。' },
@@ -20,8 +20,8 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   <h1>{isZh ? '把好文章放在一起读。' : 'A room for reading and reflection.'}</h1>
   <p class="reading-hero-copy">
     {isZh
-      ? '这里收录技术研究、散文、短篇小说和中国寓言，每篇都有独立的中文和英文页面。公版作品附完整原文和英文新译，现代作品可从来源入口继续阅读。'
-      : 'Explore technology, essays, short fiction, and Chinese fables in English and Chinese. Public-domain works come with the complete source text and a fresh English translation. Follow the source links to read contemporary work.'}
+      ? '每篇都有独立的中文和英文页面。你可以读苏轼的随笔、蒲松龄的志怪、刘基的寓言，也可以从一个开发问题读进 Java 提案或网络协议。'
+      : 'Each selection has its own English and Chinese page. Read Su Shi’s notebooks, Pu Songling’s strange tales and Liu Ji’s fables, or follow a programming question into a Java proposal or an internet standard.'}
   </p>
   <div class="reading-proof-row">
     <span>{isZh ? `${sorted.length} 篇选读 · 中英分页面` : `${sorted.length} reading selections`}</span>
@@ -43,10 +43,16 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
   </p>
   <p>
     {isZh
-      ? '散文与小说的原创导读标明资料范围；读后有感和思考都放在正文末尾。'
-      : 'The modern literature guides identify their source material. Each reading reflection and reader question follows the article.'}
+      ? '古典选篇在中文页刊出原文。英文页标明译文或改写，篇末附读后有感与思考题。'
+      : 'The Chinese pages carry the classical source texts. The English pages identify translations and retellings. Each selection ends with a reflection and a question.'}
   </p>
 </section>
+
+<div class="shell reading-search" hidden data-reading-search>
+  <label for="reading-query">{isZh ? '搜索阅读室' : 'Search the Reading Room'}</label>
+  <input id="reading-query" type="search" placeholder={isZh ? '篇名、作者或关键词，如「苏轼」「JEP 395」' : 'Title, author or keyword, e.g. Su Shi or JEP 395'} />
+  <output for="reading-query" aria-live="polite" data-zh={isZh ? 'yes' : 'no'}></output>
+</div>
 
 <div class="shell reading-collections">
   {categories.map((category) => {
@@ -83,3 +89,46 @@ const sorted = [...entries].sort((a, b) => a.data.weight - b.data.weight);
     );
   })}
 </div>
+
+<script>
+  const search = document.querySelector<HTMLElement>('[data-reading-search]');
+  const input = search?.querySelector('input');
+  const output = search?.querySelector('output');
+  if (search && input && output) {
+    const groups = Array.from(document.querySelectorAll<HTMLElement>('.reading-category')).map((group) => ({
+      group,
+      cards: Array.from(group.querySelectorAll<HTMLElement>('.reading-card')).map(card => ({
+        card,
+        text: (card.textContent ?? '').toLowerCase(),
+      })),
+    }));
+    const filter = () => {
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let total = 0;
+      for (const { group, cards } of groups) {
+        let visible = 0;
+        for (const { card, text } of cards) {
+          card.hidden = !words.every(word => text.includes(word));
+          if (!card.hidden) visible++;
+        }
+        group.hidden = visible === 0;
+        total += visible;
+      }
+      output.value = words.length
+        ? (output.dataset.zh === 'yes' ? `找到 ${total} 篇` : `${total} matching selection${total === 1 ? '' : 's'}`)
+        : '';
+    };
+    search.hidden = false;
+    input.addEventListener('input', filter);
+    window.addEventListener('pageshow', filter);
+    filter();
+  }
+</script>
+
+<style>
+  .reading-search { margin-block: 1.5rem; }
+  .reading-search label { display: block; font-weight: 650; margin-bottom: .45rem; }
+  .reading-search input { font: inherit; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: .35rem; padding: .55rem .75rem; width: min(100%, 31rem); }
+  .reading-search output { display: block; margin-top: .4rem; }
+  .reading-search[hidden], .reading-card[hidden], .reading-category[hidden] { display: none; }
+</style>

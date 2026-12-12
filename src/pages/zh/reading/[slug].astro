@@ -22,7 +22,7 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
       <p class="reading-kicker">{categoryNames[data.category]} · {data.signal}</p>
       <h1>{data.title}</h1>
       <p class="reading-article-lead">{data.description}</p>
-      <div class="reading-meta"><span>{data.byline}</span><span>约 {minutes} 分钟阅读</span><span>{data.sourceDate}</span><span>{data.publicDomain ? '公版原文与新译' : '阅读室原创导读'}</span></div>
+      <div class="reading-meta"><span>{data.byline}</span><span>约 {minutes} 分钟阅读</span><span>{data.sourceDate}</span><span>{data.publicDomain ? '公版作品' : '阅读室原创导读'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabel} <span aria-hidden="true">↗</span></a>
     </header>
     <div class="reading-body-grid">

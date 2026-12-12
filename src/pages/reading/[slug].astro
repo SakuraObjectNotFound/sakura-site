@@ -22,7 +22,7 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
       <p class="reading-kicker">{categoryNames[data.category]} · {data.signalEn}</p>
       <h1>{data.titleEn}</h1>
       <p class="reading-article-lead">{data.descriptionEn}</p>
-      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain text and translation' : 'Original Reading Room article'}</span></div>
+      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain work' : 'Original Reading Room article'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
     </header>
     <div class="reading-body-grid">
