@@ -110,6 +110,8 @@ main {
   text-transform: uppercase;
 }
 
+.hero .eyebrow { text-transform: none; }
+
 .hero h1 {
   max-width: 800px;
   margin: 1rem 0;

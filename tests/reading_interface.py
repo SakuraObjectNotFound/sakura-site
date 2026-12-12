@@ -9,7 +9,7 @@ import unittest
 
 from playwright.sync_api import expect, sync_playwright
 
-from guest_reading import StaticFiles
+from site_navigation import NavigationFiles
 
 
 class ReadingInterface(unittest.TestCase):
@@ -18,7 +18,7 @@ class ReadingInterface(unittest.TestCase):
         dist = Path(__file__).resolve().parents[1] / "dist"
         if not (dist / "index.html").exists():
             raise RuntimeError("Run npm run build first.")
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticFiles, directory=dist))
+        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(NavigationFiles, directory=dist))
         Thread(target=server.serve_forever, daemon=True).start()
         cls.addClassCleanup(server.server_close)
         cls.addClassCleanup(server.shutdown)
