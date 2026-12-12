@@ -4,6 +4,7 @@ description: "The January 26 release changes tokenization and weight loading. A 
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://github.com/huggingface/transformers/releases/tag/v5.0.0", "publisher": "transformers"}
 tags: ["AI News", "transformers"]
 featured: false
 draft: false

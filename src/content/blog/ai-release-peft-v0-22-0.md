@@ -4,6 +4,7 @@ description: "PEFT 0.22.0 added PaCA on November 19. It adapts selected input co
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://github.com/huggingface/peft/releases/tag/v0.22.0", "publisher": "peft"}
 tags: ["AI News", "peft"]
 featured: false
 draft: false

@@ -10,6 +10,7 @@ export const EMAIL = 'objectnotfound6@gmail.com';
 
 export const NAV = [
   { href: '/blog/', label: 'Writing' },
+  { href: '/ai/', label: 'AI Desk' },
   { href: '/reading/', label: 'Reading Room' },
   { href: '/forum/', label: 'Forum' },
   { href: '/projects/', label: 'Projects' },
@@ -20,6 +21,7 @@ export const NAV = [
 
 export const NAV_ZH = [
   { href: '/zh/blog/', label: '文章' },
+  { href: '/zh/ai/', label: 'AI 专栏' },
   { href: '/zh/reading/', label: '阅读室' },
   { href: '/zh/forum/', label: '论坛' },
   { href: '/zh/projects/', label: '项目' },

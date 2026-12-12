@@ -4,6 +4,7 @@ description: "PEFT 0.19.0 introduced GraLoRA on April 14. It applies low-rank ad
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://github.com/huggingface/peft/releases/tag/v0.19.0", "publisher": "peft"}
 tags: ["AI News", "peft"]
 featured: false
 draft: false

@@ -3,6 +3,7 @@ title: "Java 开发者入门：MCP、Skill 和工具调用"
 description: "通过订单查询场景理解 MCP、Agent Skill 和 Java 工具调用，并梳理权限与验证步骤。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
+ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
 draft: false

@@ -4,6 +4,7 @@ description: "LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分�
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false

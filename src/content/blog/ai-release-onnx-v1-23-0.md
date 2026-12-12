@@ -4,6 +4,7 @@ description: "ONNX 1.23.0 advanced the IR from 13 to 14 on September 18 and adde
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/onnx/onnx/releases/tag/v1.23.0", "publisher": "onnx"}
 tags: ["AI News", "onnx"]
 featured: false
 draft: false

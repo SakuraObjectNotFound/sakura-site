@@ -4,6 +4,7 @@ description: "10 月 8 日的 LangChain4j 1.22.0 在 Anthropic 集成里增加�
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-10-08", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.22.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false

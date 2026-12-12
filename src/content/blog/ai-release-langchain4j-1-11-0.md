@@ -4,6 +4,7 @@ description: "LangChain4j 1.11.0 added hybrid search to the Elasticsearch integr
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.11.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false

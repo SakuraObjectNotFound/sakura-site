@@ -1881,7 +1881,7 @@ h3 {
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 1080px) {
   .header-inner {
     flex-wrap: nowrap;
     gap: 0.55rem;
@@ -1924,7 +1924,7 @@ h3 {
     color: var(--accent);
   }
 
-  .nav-toggle {
+  .site-header .nav-toggle {
     display: inline-flex;
   }
 
@@ -1935,7 +1935,9 @@ h3 {
     padding-left: 0;
     gap: 0.35rem;
   }
+}
 
+@media (max-width: 780px) {
   .icon-link[aria-label="GitHub"] {
     display: none;
   }

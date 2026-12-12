@@ -8,6 +8,10 @@ const postSchema = z.object({
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
   firstPublished: z.coerce.date().optional(),
+  ai: z.discriminatedUnion('kind', [
+    z.object({ kind: z.literal('news'), eventDate: z.coerce.date(), source: z.string().url(), publisher: z.string().min(1) }),
+    z.object({ kind: z.literal('guide'), topic: z.enum(['prompts', 'connections', 'work', 'evaluation', 'history']) }),
+  ]).optional(),
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),

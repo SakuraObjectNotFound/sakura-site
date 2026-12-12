@@ -4,6 +4,7 @@ description: "12 月 10 日的 LangChain4j 1.25.0 为 AI Services 增加工具�
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.25.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false

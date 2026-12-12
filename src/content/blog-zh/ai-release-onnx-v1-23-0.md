@@ -4,6 +4,7 @@ description: "9 月 18 日的 ONNX 1.23.0 将 IR 从 13 提升到 14，并记录
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/onnx/onnx/releases/tag/v1.23.0", "publisher": "onnx"}
 tags: ["AI News", "onnx"]
 featured: false
 draft: false

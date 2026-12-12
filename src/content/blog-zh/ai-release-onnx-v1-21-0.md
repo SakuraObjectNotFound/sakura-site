@@ -4,6 +4,7 @@ description: "3 月 27 日的 ONNX 1.21.0 将算子集提到 26，发布记录�
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://github.com/onnx/onnx/releases/tag/v1.21.0", "publisher": "onnx"}
 tags: ["AI News", "onnx"]
 featured: false
 draft: false

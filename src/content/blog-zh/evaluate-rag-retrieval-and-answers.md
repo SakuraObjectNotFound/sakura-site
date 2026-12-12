@@ -3,6 +3,7 @@ title: "Spring AI RAG 评估：分别检查检索与回答"
 description: "用 Recall@k 统计相关文档覆盖率，再用 Spring AI RelevancyEvaluator 对照实际检索上下文检查回答相关性。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
+ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "评估", "测试", "Java"]
 featured: false
 draft: false

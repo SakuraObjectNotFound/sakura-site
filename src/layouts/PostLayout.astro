@@ -33,13 +33,13 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={title} description={description} type="article">
+<BaseLayout title={title} description={description} type="article" sectionHref={post.data.ai ? '/ai/' : undefined}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="reading-progress" aria-hidden="true"><span></span></div>
 
   <article class="post shell">
     <header class="post-header">
-      <p class="eyebrow">Writing</p>
+      <p class="eyebrow">{post.data.ai ? <a href={post.data.ai.kind === 'news' ? '/ai/news/' : '/ai/guides/'}>{post.data.ai.kind === 'news' ? 'AI news' : 'AI guides'}</a> : 'Writing'}</p>
       <h1>{title}</h1>
       <p class="post-lead">{description}</p>
       <div class="post-meta">

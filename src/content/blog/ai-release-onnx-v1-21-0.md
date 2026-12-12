@@ -4,6 +4,7 @@ description: "ONNX 1.21.0 raised the operator set to 26 on March 27. Its release
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://github.com/onnx/onnx/releases/tag/v1.21.0", "publisher": "onnx"}
 tags: ["AI News", "onnx"]
 featured: false
 draft: false

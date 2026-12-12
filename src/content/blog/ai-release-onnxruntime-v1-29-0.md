@@ -4,6 +4,7 @@ description: "ONNX Runtime 1.29.0 documented the deprecation direction for WebGL
 pubDate: 2026-08-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-08-12", "source": "https://github.com/microsoft/onnxruntime/releases/tag/v1.29.0", "publisher": "onnxruntime"}
 tags: ["AI News", "onnxruntime"]
 featured: false
 draft: false

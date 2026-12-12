@@ -4,6 +4,7 @@ description: "Follow an order lookup to understand MCP, agent skills, Java tool 
 summaryZh: "通过订单查询理解 MCP、Skill 和工具调用，并检查 Java 服务的权限边界。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
+ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
 draft: false

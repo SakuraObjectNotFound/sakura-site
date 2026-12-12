@@ -4,6 +4,7 @@ description: "6 月 9 日的 Safetensors 0.8.0 改动了底层 serialize 和 ser
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://github.com/safetensors/safetensors/releases/tag/v0.8.0", "publisher": "safetensors"}
 tags: ["AI News", "safetensors"]
 featured: false
 draft: false

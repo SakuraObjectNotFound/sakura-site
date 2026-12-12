@@ -1,0 +1,139 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { postSlug } from '../utils';
+
+interface Props { lang: 'en' | 'zh'; view?: string }
+const { lang, view } = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const base = prefix + '/ai/';
+const label = (chinese: string, english: string) => zh ? chinese : english;
+const desk = label('AI 专栏', 'AI Desk');
+const newsLabel = label('资讯时间线', 'News timeline');
+const guideLabel = label('使用教程', 'Practical guides');
+const title = view === 'news' ? newsLabel : view === 'guides' ? guideLabel : desk;
+const intro = view === 'news'
+  ? label('按事件日期浏览模型、工具与研究动态，每条附原始公告或论文。', 'Browse model releases, tools and research by event date. Each entry includes its primary source.')
+  : view === 'guides'
+    ? label('选一个手头的任务，从样例开始，照着验收方法检查自己的结果。', 'Choose a task, try the worked example and use its checks on your own result.')
+    : label('跟进 AI 的变化，学写提示词，把模型、资料和工具用到日常工作里。', 'Follow developments in AI and learn to use prompts, sources and tools in everyday work.');
+const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !!data.ai);
+const news = posts.flatMap(post => {
+  const item = post.data.ai;
+  if (item?.kind !== 'news') return [];
+  return [{ ...item, day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
+}).sort((a, b) => b.day.localeCompare(a.day) || a.href.localeCompare(b.href));
+const months = [...new Set(news.map(item => item.day.slice(0, 7)))];
+const monthFormat = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthLabel = (month: string) => monthFormat.format(new Date(month + '-01T00:00:00Z'));
+const topics = [
+  { key: 'prompts', title: label('提示词与上下文', 'Prompts and context') },
+  { key: 'work', title: label('日常工作', 'Everyday work') },
+  { key: 'connections', title: label('MCP、技能与工具', 'MCP, skills and tools') },
+  { key: 'evaluation', title: label('核验结果与衡量效率', 'Verification and productivity') },
+  { key: 'history', title: label('AI 发展与基础', 'History and fundamentals') },
+];
+const guides = posts.filter(p => p.data.ai?.kind === 'guide').sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+const groups = topics.map(topic => ({
+  ...topic, entries: guides.filter(p => p.data.ai?.kind === 'guide' && p.data.ai.topic === topic.key),
+})).filter(group => group.entries.length);
+const tabs = [
+  { path: base, title: label('概览', 'Overview'), active: !view },
+  { path: base + 'news/', title: newsLabel, active: view === 'news' },
+  { path: base + 'guides/', title: guideLabel, active: view === 'guides' },
+];
+const latest = news[0];
+---
+<BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
+  <div class="shell ai-desk">
+    <header class="desk-head">
+      {view && <a href={base}>{desk}</a>}
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </header>
+    <nav class="desk-tabs" aria-label={desk}>
+      {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}>{tab.title}</a>)}
+    </nav>
+    {!view && <div class="desk-overview">
+      <section>
+        <h2>{label('最近发生了什么', 'Recent developments')}</h2>
+        {latest && <article class="desk-lead">
+          <p class="desk-meta"><time datetime={latest.day}>{latest.day}</time> · {latest.publisher}</p>
+          <h3><a href={latest.href}>{latest.title}</a></h3>
+          <p>{latest.description}</p>
+        </article>}
+        {news.slice(1, 4).map(item => <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>)}
+        <a class="desk-more" href={base + 'news/'}>{label('查看完整时间线', 'Open the full timeline')} →</a>
+      </section>
+      <section class="desk-learn">
+        <h2>{label('从一个任务开始', 'Start with a task')}</h2>
+        {groups.map(group => <div>
+          <a class="desk-topic" href={base + 'guides/#' + group.key}>{group.title}</a>
+          <p><a href={prefix + '/blog/' + postSlug(group.entries[0]) + '/'}>{group.entries[0].data.title}</a></p>
+        </div>)}
+        <a class="desk-more" href={base + 'guides/'}>{label('浏览全部教程', 'Browse all guides')} →</a>
+      </section>
+    </div>}
+    {view && <div class="desk-directory">
+      <nav class="desk-index" aria-label={view === 'news' ? label('按月查阅', 'Jump to a month') : label('教程主题', 'Guide topics')}>
+        <h2>{view === 'news' ? label('按月查阅', 'By month') : label('按主题查阅', 'By topic')}</h2>
+        {view === 'news'
+          ? months.map(month => <a href={'#m-' + month}>{monthLabel(month)}</a>)
+          : groups.map(group => <a href={'#' + group.key}>{group.title}</a>)}
+      </nav>
+      <div class="desk-groups">
+        {view === 'news' ? months.map(month => <section id={'m-' + month}>
+          <h2>{monthLabel(month)}</h2>
+          {news.filter(item => item.day.startsWith(month)).map(item => <article class="desk-item">
+            <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
+            <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
+          </article>)}
+        </section>) : groups.map(group => <section id={group.key}>
+          <h2>{group.title}</h2>
+          {group.entries.map(post => <article class="desk-item">
+            <h3><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h3><p>{post.data.description}</p>
+          </article>)}
+        </section>)}
+      </div>
+    </div>}
+  </div>
+</BaseLayout>
+
+<style>
+  .ai-desk { padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .desk-head h1 { margin: .35rem 0; font: 650 clamp(2.4rem, 7vw, 5rem)/1.12 var(--font-display); }
+  .desk-head > p { max-width: 60ch; color: var(--muted); margin-block: .8rem 1.6rem; }
+  .desk-tabs { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--line-strong); }
+  .desk-tabs a { display: inline-block; padding-block: .6rem; color: var(--muted); text-decoration: none; }
+  .desk-tabs a[aria-current] { color: var(--accent); border-bottom: 3px solid currentColor; }
+  .desk-overview, .desk-directory { display: grid; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 2rem; }
+  .desk-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+  .desk-directory { grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); }
+  .ai-desk h2, .ai-desk h3 { font-family: var(--font-display); line-height: 1.3; }
+  .ai-desk h2 { margin: 0 0 .6rem; }
+  .ai-desk h3 { margin: .3rem 0; font-size: 1.3rem; }
+  .ai-desk h3 a, .desk-brief a, .desk-learn p a { color: var(--ink); text-decoration: none; }
+  .ai-desk h3 a:hover, .desk-brief a:hover, .desk-learn p a:hover { text-decoration: underline; }
+  .desk-lead { padding: 1.2rem 0 1.5rem; border-block: 2px solid var(--ink); }
+  .desk-lead h3 { font-size: clamp(1.65rem, 3.5vw, 2.5rem); }
+  .desk-lead p, .desk-item p { margin: .5rem 0 0; max-width: 68ch; }
+  .desk-meta, .desk-brief time { color: var(--muted); font-size: .83rem; font-variant-numeric: tabular-nums; }
+  .desk-meta a { color: inherit; }
+  .desk-brief { display: grid; grid-template-columns: 6rem 1fr; padding: .7rem 0; margin: 0; gap: .4rem; border-bottom: 1px solid var(--line); }
+  .desk-learn { padding: 1.2rem clamp(1rem, 3vw, 2rem); background: var(--surface); border: 1px solid var(--line); }
+  .desk-learn > div, .desk-item { padding: 1rem 0; border-bottom: 1px solid var(--line); }
+  .desk-learn p { margin: .2rem 0 0; }
+  .desk-topic, .desk-more, .desk-head > a { color: var(--accent); }
+  .desk-topic { font-size: .85rem; }
+  .desk-more { display: inline-block; margin-top: 1.15rem; }
+  .desk-index { align-self: start; display: grid; gap: .35rem; }
+  .desk-index h2 { font-size: 1rem; }
+  .desk-index a { padding-block: .25rem; color: var(--ink-soft); }
+  .desk-groups section { scroll-margin-top: 5.5rem; margin-bottom: 2rem; border-top: 2px solid var(--ink); padding-top: .85rem; }
+  @media (max-width: 780px) {
+    .desk-overview, .desk-directory { grid-template-columns: minmax(0,1fr); }
+    .desk-index { display: flex; flex-wrap: wrap; gap: .35rem 1rem; }
+    .desk-index h2 { flex-basis: 100%; }
+  }
+</style>

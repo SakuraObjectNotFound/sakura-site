@@ -4,6 +4,7 @@ description: "5 月 8 日的 ONNX Runtime 1.26.0 发布记录指向一个可选�
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://github.com/microsoft/onnxruntime/releases/tag/v1.26.0", "publisher": "onnxruntime"}
 tags: ["AI News", "onnxruntime"]
 featured: false
 draft: false

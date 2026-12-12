@@ -4,6 +4,7 @@ description: "Score retrieved document coverage with Recall@k, then check answer
 summaryZh: "用 Recall@k 检查检索覆盖，再用 Spring AI RelevancyEvaluator 对照同一批上下文评估回答。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
+ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false
 draft: false

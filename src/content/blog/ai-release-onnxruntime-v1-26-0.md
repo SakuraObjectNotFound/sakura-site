@@ -4,6 +4,7 @@ description: "The May 8 ONNX Runtime 1.26.0 notes link an optional memory-mapped
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://github.com/microsoft/onnxruntime/releases/tag/v1.26.0", "publisher": "onnxruntime"}
 tags: ["AI News", "onnxruntime"]
 featured: false
 draft: false

@@ -4,6 +4,7 @@ description: "7 月 17 日发布的 LangChain4j 1.18.0 加入了可在崩溃后�
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-07-17", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.18.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
