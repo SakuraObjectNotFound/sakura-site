@@ -29,7 +29,7 @@ src/content/blog-zh/ 中文全文（与英文同 slug）
 src/content/reading/ 英文阅读选篇（Markdown）
 src/content/reading-zh/ 中文阅读选篇（Markdown）
 src/components/      Header、Footer、卡片、TOC、广告位
-src/layouts/         基础布局、英文/中文文章布局、阅读室布局
+src/layouts/         基础布局、中英文共用的文章布局、阅读室布局
 src/pages/           主站、工具箱与游戏厅页面
 src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/reading/、/zh/projects/、/zh/about/
 src/community/       账号、阅读偏好、讨论与发言管理界面
@@ -51,7 +51,22 @@ docs/                GitHub 增长计划
 - 阅读室按四类整理选读，中英文页面独立。正文末尾依次是读后有感和思考。
 - 现代文学条目提供原创导读、作品出处和已核实的节选或试读入口。公版文学附完整原文和英文新译。
 
+首页按 `/` 可搜索技术文章、AI 专栏和阅读室的标题、作者及主题。第一次搜索或生成推荐时，浏览器载入当前语言的索引，两处共用同一份数据。首页选读在 `src/components/HomePage.astro` 维护。
+
+技术文章与 AI 专栏的中英文版共用 `ArticleLayout.astro`。`ReadingTools.astro` 为文章和阅读室提供字号、阅读进度、代码复制和章节定位。中英文章节数一致时，切换语言会定位到对应序号的小节。
+
 访客的关注、收藏和有效阅读时长保存在当前域名的 IndexedDB。首页在本机根据这些记录推荐文章。公开发言按需从社区服务读取，登录后使用独立的账号阅读档案。
+
+## 浏览器回归测试
+
+安装 Python Playwright 和 Chromium 后运行以下命令。测试启动本地静态服务器，模拟社区离线和目录请求失败，检查导航、搜索重试、中英文切换、字号、收藏和阅读计时。使用本机 Chrome 或 Edge 时，可将环境变量 `CHROMIUM_PATH` 指向浏览器可执行文件。
+
+```bash
+npm run build
+python tests/site_navigation.py
+python tests/guest_reading.py
+python tests/reading_interface.py
+```
 
 ## 部署
 

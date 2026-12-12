@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ReadingTools from '../../../components/ReadingTools.astro';
 import ReadingLayout from '../../../layouts/ReadingLayout.astro';
 import ReadingNeighbours from '../../../components/ReadingNeighbours.astro';
 import { readingPaths } from '../../../data/reading';
@@ -20,9 +21,11 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
 ---
 <ReadingLayout lang="zh" title={data.title} description={data.description} alternatePath={`/reading/${entry.id}/`}>
   <article class="shell reading-article" lang="zh-CN">
-    <nav class="reading-breadcrumb" aria-label="面包屑"><a href="/zh/reading/">阅读室</a><span aria-hidden="true">/</span><a href={`/zh/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
+    <div class="article-tools">
+      <nav class="reading-breadcrumb" aria-label="面包屑"><a href="/zh/reading/">阅读室</a><span aria-hidden="true">/</span><a href={`/zh/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
+      <ReadingTools lang="zh" />
+    </div>
     <header class="reading-article-header">
-      <p class="reading-kicker">{categoryNames[data.category]} · {data.signal}</p>
       <h1>{data.title}</h1>
       <p class="reading-article-lead">{data.description}</p>
       <div class="reading-meta"><span>{data.byline}</span><span>约 {minutes} 分钟阅读</span><span>{data.sourceDate}</span><span>{data.publicDomain ? '公版作品' : '阅读室原创导读'}</span></div>
@@ -40,8 +43,7 @@ const categoryNames = { technology: '技术研究', essays: '散文', 'short-fic
     </div>
     <div class="reading-endnotes">
       <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
-        <p class="reading-kicker">读后有感</p>
-        <h2 id="author-note-title">读完之后，我想到</h2>
+        <h2 id="author-note-title">读后有感</h2>
         <p>{data.authorNote}</p>
       </section>
       <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">

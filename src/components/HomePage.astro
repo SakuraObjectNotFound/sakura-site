@@ -1,0 +1,97 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import dusk from '../assets/dusk.webp';
+import { AUTHOR, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../consts';
+import { postSlug, readingTime, readingTimeZh } from '../utils';
+import { projects } from '../data/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReaderPanel from './ReaderPanel.astro';
+import LibrarySearch from './LibrarySearch.astro';
+import '../styles/home.css';
+
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const base = zh ? '/zh' : '';
+const description = zh ? SITE_DESCRIPTION_ZH : SITE_DESCRIPTION;
+const minutes = zh ? readingTimeZh : readingTime;
+const [posts, books] = await Promise.all([
+  getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft),
+  getCollection(zh ? 'readingZh' : 'reading'),
+]);
+const articles = new Map(posts.map(post => [postSlug(post), post]));
+const lead = articles.get('java-mcp-skills-introduction') ?? posts.find(post => post.data.featured) ?? posts[0];
+const columns = [
+  { label: zh ? '技术文章' : 'Tech articles', path: '/blog/', entries: [
+    'spring-ai-rag-existing-spring-boot', 'streaming-llm-responses-spring-boot-sse', 'java-prob-lognormal-exceed',
+  ] },
+  { label: zh ? 'AI 专栏' : 'AI Desk', path: '/ai/', entries: [
+    'ai-guide-prompt-brief', 'ai-glossary-what-is-an-embedding', 'ai-lab-ranking-by-hand',
+  ] },
+];
+const picks = columns.map(column => ({
+  ...column,
+  links: column.entries.flatMap(slug => {
+    const post = articles.get(slug);
+    return post ? [{ href: base + '/blog/' + slug + '/', title: post.data.title, time: minutes(post.body) }] : [];
+  }),
+}));
+picks.push({
+  label: zh ? '阅读室' : 'Reading Room', path: '/reading/', entries: [],
+  links: ['essays', 'short-fiction', 'chinese-fables'].flatMap(category => {
+    const entry = books.filter(book => book.data.category === category && book.data.publicDomain)
+      .sort((a,b) => a.data.weight - b.data.weight)[0];
+    if (!entry) return [];
+    return { href: base + '/reading/' + entry.id + '/', title: 'title' in entry.data ? entry.data.title : entry.data.titleEn, time: minutes(entry.body) };
+  }),
+});
+const latest = posts.filter(post => post.data.ai?.kind === 'news')
+  .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)).slice(0, 4);
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE,
+  url: new URL(base + '/', Astro.site), description, inLanguage: zh ? 'zh-CN' : 'en',
+  author: { '@type': 'Person', name: AUTHOR },
+};
+---
+<BaseLayout description={description} lang={lang} rss={base + '/rss.xml'}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <div class="shell front">
+    <LibrarySearch lang={lang} />
+    <section data-public-feed aria-label={zh ? '本期选读' : 'Featured article'}>
+      <a class="featured-card" href={base + '/blog/' + postSlug(lead) + '/'}>
+        <div class="lead-copy">
+          <div class="lead-meta">{zh ? '本期选读' : 'Editor’s pick'} <span>Java · AI</span></div>
+          <h1>{lead.data.title}</h1>
+          <p>{lead.data.description}</p>
+          <span class="lead-link">{zh ? '继续阅读' : 'Read the guide'} <span aria-hidden="true">→</span></span>
+        </div>
+        <Image src={dusk} widths={[480, 720, 1080, 1400]} sizes="(max-width: 740px) 95vw, (max-width: 1228px) 52vw, 650px" format="avif" quality={45} loading="eager" fetchpriority="high" alt="" />
+      </a>
+    </section>
+  </div>
+  <ReaderPanel view="home" lang={lang} />
+  <div class="shell front">
+    <div class="reading-picks">
+      {picks.map(column => <section>
+        <h2><a href={base + column.path}>{column.label}<span aria-hidden="true">↗</span></a></h2>
+        <ul>{column.links.map(item => <li>
+          <a href={item.href}><span>{item.title}</span><small>{item.time}{zh ? ' 分钟' : ' min'}</small></a>
+        </li>)}</ul>
+      </section>)}
+    </div>
+    <div class="front-bottom">
+      <section>
+        <h2><a href={base + '/ai/news/'}>{zh ? '近期 AI 情报' : 'AI briefings'}<span aria-hidden="true">↗</span></a></h2>
+        <ul>{latest.map(post => <li><a href={base + '/blog/' + postSlug(post) + '/'}>
+          <span>{post.data.title}</span>
+          {post.data.ai?.kind === 'news' && <time datetime={post.data.ai.eventDate.toISOString()}>{post.data.ai.eventDate.toISOString().slice(0,10)}</time>}
+        </a></li>)}</ul>
+      </section>
+      <section>
+        <h2><a href={base + '/projects/'}>{zh ? '开源项目' : 'Open source'}<span aria-hidden="true">↗</span></a></h2>
+        <ul>{projects.map(project => <li><a href={project.href}>{project.name}<small>GitHub ↗</small></a></li>)}</ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

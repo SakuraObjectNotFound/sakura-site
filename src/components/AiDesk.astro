@@ -63,7 +63,7 @@ const latest = news[0];
     </nav>
     {!view && <div class="desk-overview">
       <section>
-        <h2>{label('最近发生了什么', 'Recent developments')}</h2>
+        <h2>{label('近期 AI 情报', 'Recent developments')}</h2>
         {latest && <article class="desk-lead">
           <p class="desk-meta"><time datetime={latest.day}>{latest.day}</time> · {latest.publisher}</p>
           <h3><a href={latest.href}>{latest.title}</a></h3>
@@ -117,8 +117,8 @@ const latest = news[0];
 </BaseLayout>
 
 <style>
-  .ai-desk { padding-block: clamp(2rem, 5vw, 4.5rem); overflow-wrap: anywhere; }
-  .desk-head h1 { margin: .35rem 0; font: 650 clamp(2.4rem, 7vw, 5rem)/1.12 var(--font-display); }
+  .ai-desk { padding-block: clamp(1.6rem, 3.5vw, 3rem); overflow-wrap: anywhere; }
+  .desk-head h1 { margin: .35rem 0; font: 650 clamp(2rem, 4vw, 3.2rem)/1.12 var(--font-display); }
   .desk-head > p { max-width: 60ch; color: var(--muted); margin-block: .8rem 1.6rem; }
   .desk-tabs { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--line-strong); }
   .desk-tabs a { display: inline-block; padding-block: .6rem; color: var(--muted); text-decoration: none; }

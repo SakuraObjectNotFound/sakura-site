@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ReadingTools from '../../components/ReadingTools.astro';
 import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import ReadingNeighbours from '../../components/ReadingNeighbours.astro';
 import { readingPaths } from '../../data/reading';
@@ -20,9 +21,11 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
 ---
 <ReadingLayout title={data.titleEn} description={data.descriptionEn} alternatePath={`/zh/reading/${entry.id}/`}>
   <article class="shell reading-article">
-    <nav class="reading-breadcrumb" aria-label="Breadcrumb"><a href="/reading/">Reading Room</a><span aria-hidden="true">/</span><a href={`/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
+    <div class="article-tools">
+      <nav class="reading-breadcrumb" aria-label="Breadcrumb"><a href="/reading/">Reading Room</a><span aria-hidden="true">/</span><a href={`/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
+      <ReadingTools lang="en" />
+    </div>
     <header class="reading-article-header">
-      <p class="reading-kicker">{categoryNames[data.category]} · {data.signalEn}</p>
       <h1>{data.titleEn}</h1>
       <p class="reading-article-lead">{data.descriptionEn}</p>
       <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain work' : 'Original Reading Room article'}</span></div>
@@ -40,8 +43,7 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
     </div>
     <div class="reading-endnotes">
       <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
-        <p class="reading-kicker">Reading reflection</p>
-        <h2 id="author-note-title">A response to this reading</h2>
+        <h2 id="author-note-title">Reflections</h2>
         <p>{data.authorNoteEn}</p>
       </section>
       <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">

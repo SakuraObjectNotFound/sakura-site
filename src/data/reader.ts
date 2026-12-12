@@ -1,9 +1,25 @@
 import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
-export type ArticleRecord = { id: string; title: string; topics: string[]; date: string; minutes: number };
+export type ArticleRecord = { id: string; title: string; ai?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
 export type ReaderItem = { article: string; saved: number; seconds: number; last_read: number };
 export type ReaderProfile = { member: number; topics: string[]; tracking: boolean; epoch: number; now: number; items: ReaderItem[] };
+
+const libraries = new Map<Language, Promise<ArticleRecord[]>>();
+export function loadLibrary(lang: Language) {
+  let pending = libraries.get(lang);
+  if (!pending) {
+    pending = fetch('/reader-index/' + lang + '.json').then(response => {
+      if (!response.ok) throw new Error('catalog');
+      return response.json() as Promise<ArticleRecord[]>;
+    }).catch(error => {
+      libraries.delete(lang);
+      throw error;
+    });
+    libraries.set(lang, pending);
+  }
+  return pending;
+}
 
 export const topics: Record<string, string[]> = topicLabels;
 export const topicName = (id: string, lang: Language) => topics[id]?.[lang === 'zh' ? 0 : 1] ?? id;

@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
-import PostLayoutZh from '../../../layouts/PostLayoutZh.astro';
+import ArticleLayout from '../../../layouts/ArticleLayout.astro';
 import { postSlug } from '../../../utils';
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -16,6 +16,6 @@ const { post } = Astro.props;
 const { Content, headings } = await render(post);
 ---
 
-<PostLayoutZh post={post} headings={headings}>
+<ArticleLayout post={post} headings={headings}>
   <Content />
-</PostLayoutZh>
+</ArticleLayout>

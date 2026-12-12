@@ -80,11 +80,10 @@ def main() -> None:
         for slug in sorted(missing):
             print(f"- {slug}")
 
-    layout_en = (ROOT / "src/layouts/PostLayout.astro").read_text(encoding="utf-8")
-    layout_zh = (ROOT / "src/layouts/PostLayoutZh.astro").read_text(encoding="utf-8")
+    layout = (ROOT / "src/layouts/ArticleLayout.astro").read_text(encoding="utf-8")
     print("\n## Cross-links\n")
-    print(f"- EN -> ZH in PostLayout: {'/zh/blog/' in layout_en}")
-    print(f"- ZH -> EN in PostLayoutZh: {'/blog/' in layout_zh}")
+    print(f"- EN -> ZH in ArticleLayout: {'/zh/blog/' in layout}")
+    print(f"- ZH -> EN in ArticleLayout: {'/blog/' in layout}")
 
 
 if __name__ == "__main__":

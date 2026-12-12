@@ -18,6 +18,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   let limit = pageSize;
   let catalogue: Promise<Article[]> | undefined;
   let revision = 0;
+  let searchTimer: number;
 
   function card(article: Article) {
     const original = initialCards[0].cloneNode(true) as HTMLElement;
@@ -35,7 +36,6 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
       span.textContent = tag;
       return span;
     }));
-    original.dataset.topics = JSON.stringify(article.tags);
     return original;
   }
 
@@ -102,7 +102,12 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     void update();
   }));
   expand?.addEventListener('click', () => { expanded = !expanded; markTopics(); });
-  search.addEventListener('input', () => { limit = pageSize; void update(); });
+  search.addEventListener('input', () => {
+    window.clearTimeout(searchTimer);
+    revision++;
+    limit = pageSize;
+    searchTimer = window.setTimeout(update, 120);
+  });
   next.addEventListener('click', () => { limit += pageSize; void update(); });
   void update();
 });

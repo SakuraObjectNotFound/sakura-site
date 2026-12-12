@@ -1,27 +1,25 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { formatDate, postSlug } from '../utils';
+import { formatDate, formatDateZh, postSlug } from '../utils';
 
 interface Props {
-  post: CollectionEntry<'blog'>;
-  index?: number;
+  post: CollectionEntry<'blog'> | CollectionEntry<'blogZh'>;
 }
 
-const { post, index } = Astro.props;
+const { post } = Astro.props;
+const zh = post.collection === 'blogZh';
 const { title, description, pubDate, tags } = post.data;
 ---
 
 <article class="post-card">
-  <a class="post-card-link" href={`/blog/${postSlug(post)}/`}>
-    {index && <span class="post-card-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
+  <a class="post-card-link" href={(zh ? '/zh' : '') + '/blog/' + postSlug(post) + '/'}>
     <p class="post-card-date">
-      {post.data.firstPublished && <span>Archive · </span>}<time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+      {post.data.firstPublished && <span>{zh ? '归档' : 'Archive'} · </span>}<time datetime={pubDate.toISOString()}>{zh ? formatDateZh(pubDate) : formatDate(pubDate)}</time>
     </p>
     <h3>{title}</h3>
     <p class="post-card-description">{description}</p>
     <div class="tag-row">
       {tags.slice(0, 3).map((tag) => <span class="tag">{tag}</span>)}
     </div>
-    <span class="text-link">Read the article →</span>
   </a>
 </article>

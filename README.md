@@ -29,7 +29,7 @@ src/content/blog-zh/  Full Chinese versions (same slugs)
 src/content/reading/ English reading selections (Markdown)
 src/content/reading-zh/ Chinese reading selections (Markdown)
 src/components/       header, footer, cards, TOC, ad slot
-src/layouts/          base, post, Chinese post, and Reading Room layouts
+src/layouts/          BaseLayout, shared ArticleLayout and ReadingLayout
 src/pages/            Main site, toolbox and arcade routes
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
 src/community/        Account, reading preferences and discussion clients
@@ -43,6 +43,12 @@ docs/                 GitHub growth plan + review report
 scripts/              review metrics
 .claude/skills/       humanizer, content-seo, technical-tutorial-review
 ```
+
+## Reader experience
+
+Press `/` on the home page to search titles, authors and topics across the three collections. The browser fetches the current language’s index on the first query or when it needs recommendations. The two views share that request. Edit the featured selection in `src/components/HomePage.astro`.
+
+Both languages use `ArticleLayout.astro`. Article pages and the Reading Room share text size, progress, code copying and section navigation through `ReadingTools.astro`. The language switch keeps the current section when both versions have matching heading counts.
 
 ## Content
 
@@ -69,6 +75,17 @@ npm run build
 ```
 
 Guest follows, bookmarks and active reading times are stored in IndexedDB on the current origin. The home page ranks articles in the browser. Public messages load on request. Signing in opens a separate account reading profile.
+
+## Browser checks
+
+Install Python Playwright and Chromium. The tests serve the built files locally and simulate a community outage and a failed index request. They check navigation, search retries, language switching, text size, bookmarks and the reading timer. Set `CHROMIUM_PATH` to use an existing Chrome or Edge executable.
+
+```bash
+npm run build
+python tests/site_navigation.py
+python tests/guest_reading.py
+python tests/reading_interface.py
+```
 
 ## Deploy
 

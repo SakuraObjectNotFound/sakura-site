@@ -1,0 +1,22 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const zh = Astro.props.lang === 'zh';
+const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articles, AI guides and the Reading Room';
+---
+<div class="front-search" role="search" hidden>
+  <label>
+    <span class="lens" aria-hidden="true"></span>
+    <input id="library-search" type="search" autocomplete="off" maxlength="100" placeholder={zh ? '搜篇名、作者或主题' : 'Search the library'} aria-label={label} aria-controls="library-results"/>
+    <kbd aria-hidden="true">/</kbd>
+  </label>
+  <a href={(zh ? '/zh' : '') + '/account/#reader'}>{zh ? '我的收藏' : 'Saved articles'} <span aria-hidden="true">↗</span></a>
+</div>
+<section id="library-results" hidden aria-label={zh ? '搜索结果' : 'Search results'}>
+  <div class="result-summary">
+    <output for="library-search" aria-live="polite"></output>
+    <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
+  </div>
+  <ul></ul>
+  <button type="button" class="button" data-more-results hidden></button>
+</section>
+<script src="../scripts/library-search.ts"></script>

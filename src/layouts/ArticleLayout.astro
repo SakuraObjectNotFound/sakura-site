@@ -1,0 +1,81 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import type { MarkdownHeading } from 'astro';
+import BaseLayout from './BaseLayout.astro';
+import TOC from '../components/TOC.astro';
+import ReaderPanel from '../components/ReaderPanel.astro';
+import ReadingTools from '../components/ReadingTools.astro';
+import AdSlot from '../components/AdSlot.astro';
+import CommunityPanel from '../components/CommunityPanel.astro';
+import { sections, sectionOf } from '../data/ai';
+import { blogTopics } from '../data/reader';
+import { AUTHOR } from '../consts';
+import { formatDate, formatDateZh, postSlug, readingTime, readingTimeZh } from '../utils';
+
+interface Props {
+  post: CollectionEntry<'blog'> | CollectionEntry<'blogZh'>;
+  headings: MarkdownHeading[];
+}
+const { post, headings } = Astro.props;
+const zh = post.collection === 'blogZh';
+const lang = zh ? 'zh' : 'en';
+const base = zh ? '/zh' : '';
+const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
+const slug = postSlug(post);
+const original = zh ? await getEntry('blog', 'en/' + slug) : post;
+const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
+const showDate = zh ? formatDateZh : formatDate;
+const published = firstPublished ?? pubDate;
+const section = ai ? sectionOf(ai) : undefined;
+const sectionHref = section ? base + '/ai/' + section + '/' : base + '/blog/';
+const hasToc = headings.filter(h => h.depth === 2 || h.depth === 3).length > 1;
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting',
+  headline: title, description, datePublished: published.toISOString(),
+  dateModified: (updatedDate ?? published).toISOString(),
+  author: { '@type': 'Person', name: AUTHOR },
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
+  inLanguage: zh ? 'zh-CN' : 'en', keywords: tags.join(', '),
+};
+---
+<BaseLayout title={title} description={description} type="article" lang={lang} rss={base + '/rss.xml'} sectionHref={sectionHref}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <article class="post shell">
+    <header class="post-header">
+      <div class="article-tools">
+        <a href={sectionHref}>{section ? sections[section][lang] : zh ? '技术文章' : 'Tech articles'}</a>
+        <ReadingTools lang={lang} />
+      </div>
+      <h1>{title}</h1>
+      <p class="post-lead">{description}</p>
+      <div class="post-meta">
+        <time datetime={published.toISOString()}>{showDate(published)}</time>
+        {pubDate.valueOf() !== published.valueOf() &&
+          <span>{zh ? '资料归档 ' : 'Archived '}<time datetime={pubDate.toISOString()}>{showDate(pubDate)}</time></span>}
+        {updatedDate && updatedDate > published &&
+          <span>{zh ? '更新于 ' : 'Updated '}<time datetime={updatedDate.toISOString()}>{showDate(updatedDate)}</time></span>}
+        <span>{minutes}{zh ? ' 分钟阅读' : ' min read'}</span>
+        <a href={(zh ? '/blog/' : '/zh/blog/') + slug + '/'} data-language-switch data-language-target={zh ? 'en' : 'zh'} lang={zh ? 'en' : 'zh-CN'}>
+          {zh ? 'Read in English' : '阅读中文全文'} →
+        </a>
+      </div>
+    </header>
+    <ReaderPanel view="article" lang={lang} article={'blog:' + slug} topics={blogTopics(original?.data.tags ?? tags, ai)} />
+    <div class="post-body-grid">
+      <div class="post-text">
+        {hasToc && <details class="post-mobile-toc">
+          <summary>{zh ? '本页目录' : 'On this page'}</summary>
+          <TOC headings={headings} lang={lang} compact />
+        </details>}
+        <div class="prose"><slot /></div>
+        <footer class="post-credit">
+          <a href={base + '/about/'}>{AUTHOR}</a>
+          <div class="tag-row">{tags.map(tag => <span class="tag">{tag}</span>)}</div>
+        </footer>
+        <AdSlot lang={lang} />
+      </div>
+      {hasToc && <aside class="post-aside"><TOC headings={headings} lang={lang} /></aside>}
+    </div>
+    <CommunityPanel lang={lang} thread={'blog:' + slug} board="technology" />
+  </article>
+</BaseLayout>

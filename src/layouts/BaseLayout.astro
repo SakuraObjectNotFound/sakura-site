@@ -84,7 +84,7 @@ const adsenseClient = import.meta.env.PUBLIC_ADSENSE_CLIENT;
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
-    <Header sectionHref={Astro.props.sectionHref} />
+    <Header sectionHref={Astro.props.sectionHref} alternatePath={hasLanguagePair ? undefined : "/zh/"} />
     <main id="main">
       <slot />
     </main>

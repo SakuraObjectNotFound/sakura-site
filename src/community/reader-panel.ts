@@ -1,5 +1,5 @@
 import { api, element, guestReadingAvailable, refreshAccount, watchAccount, RequestError } from './account';
-import { articleHref, recommend, topics, topicName, type ArticleRecord, type Language, type ReaderProfile } from '../data/reader';
+import { articleHref, loadLibrary, recommend, topics, topicName, type ArticleRecord, type Language, type ReaderProfile } from '../data/reader';
 import { changeGuest, guestProfile, type ReaderChange } from './guest-reader';
 import { startReadingClock } from './reading-clock';
 
@@ -19,7 +19,6 @@ export function startReader(root: HTMLElement) {
   let revision = 0;
   let profile: ReaderProfile | undefined;
   let catalog: ArticleRecord[] = [];
-  let catalogPromise: Promise<ArticleRecord[]> | undefined;
   let index = new Map<string, ArticleRecord>();
   let stopClock: ((save:boolean) => void) | undefined;
   let clockEpoch = -1;
@@ -27,6 +26,7 @@ export function startReader(root: HTMLElement) {
   let bookmarkLimit = 12;
   let historyLimit = 12;
   let openedLibrary = false;
+  let topicsOpen = false;
   let writing = false;
 
   const link = (href:string, label:string) => {
@@ -57,12 +57,12 @@ export function startReader(root: HTMLElement) {
       if (seq !== revision) return;
       if (p.member !== member) { fallback(); resetClock(false); void refreshAccount(); return; }
       const interests = p.topics.length || p.items.some(i => i.saved || (p.tracking && i.seconds >= 12));
-      if (!member && view === 'home' && !interests) {
+      if (view === 'home' && !interests) {
         profile = p;
         message.textContent = '';
         fallback();
         root.hidden = false;
-        const preferences = link(accountHref,tr('本机阅读偏好','Reading preferences on this device'));
+        const preferences = link(accountHref, member ? tr('管理阅读兴趣','Manage interests') : tr('本机阅读偏好','Reading preferences on this device'));
         preferences.className = 'reader-device-link';
         body.append(preferences);
         return;
@@ -70,11 +70,7 @@ export function startReader(root: HTMLElement) {
       const needsCatalog = view === 'home' || (view === 'account' && p.items.length > 0);
       if (needsCatalog && !catalog.length) {
         loadingCatalog = true;
-        catalogPromise ??= fetch('/reader-index/'+lang+'.json').then(async r => {
-          if (!r.ok) throw new Error('catalog');
-          return await r.json() as ArticleRecord[];
-        }).catch(error => { catalogPromise=undefined; throw error; });
-        const rows = await catalogPromise;
+        const rows = await loadLibrary(lang);
         loadingCatalog = false;
         if (seq !== revision) return;
         catalog = rows; index = new Map(rows.map(row => [row.id,row]));
@@ -131,17 +127,39 @@ export function startReader(root: HTMLElement) {
     const a=actions();
     a.append(button(row?.saved ? tr('已收藏','Saved') : tr('收藏文章','Save article'),
       () => void change({action:'bookmark',article,enabled:!row?.saved}),Boolean(row?.saved)));
-    for (const topic of articleTopics) a.append(topicButton(p,topic));
-    if (!p.tracking) a.append(button(tr('开启前台阅读计时','Enable active reading time'),() => void change({action:'tracking',enabled:true})));
-    a.append(link(accountHref,member ? tr('我的阅读','My reading') : tr('本机阅读记录','Reading on this device')));
+    if (articleTopics.length) {
+      const follows = document.createElement('details');
+      follows.className = 'reader-topics';
+      follows.open = topicsOpen;
+      follows.addEventListener('toggle', () => { if (follows.isConnected) topicsOpen = follows.open; });
+      const followed = articleTopics.filter(id => p.topics.includes(id)).length;
+      follows.append(element('summary', tr('关注主题', 'Topics') + (followed ? ' (' + followed + ')' : '')));
+      const choices = actions();
+      for (const id of articleTopics) choices.append(topicButton(p, id));
+      follows.append(choices);
+      a.append(follows);
+    }
+    a.append(link(accountHref,tr('我的阅读','My reading')));
     body.append(a);
-    if (p.tracking) body.append(element('small',(member ? tr('已开启前台阅读计时','Active reading timer is on') : tr('阅读时长仅保存在此浏览器','Reading time is saved in this browser')) + (row?.seconds ? ' · '+duration(row.seconds) : '')));
+    const timer = element('small', p.tracking
+      ? (member ? tr('正在记录阅读时长', 'Reading timer on') : tr('阅读时长仅保存在此浏览器', 'Reading time stays in this browser')) + (row?.seconds ? ' · ' + duration(row.seconds) : '')
+      : tr('已暂停阅读计时', 'Reading timer paused'));
+    timer.append(' ', button(p.tracking ? tr('暂停计时', 'Pause timer') : tr('恢复计时', 'Resume timer'),
+      () => void change({action:'tracking', enabled:!p.tracking})));
+    body.append(timer);
   }
   function renderHome(p:ReaderProfile) {
     const recommended = mode === 'recommended';
     const matches = recommended ? recommend(catalog,p) : [];
     const heading = recommended ? tr('为你推荐','For you') : tr('最新文章','Latest articles');
-    body.append(element('h2',heading));
+    body.append(element('h1',heading));
+    const recent = p.items.filter(item => item.seconds > 0 && index.has(item.article))
+      .sort((a, b) => b.last_read - a.last_read)[0];
+    if (recent && p.tracking) {
+      const resume = link(articleHref(recent.article, lang), tr('接着读 · ', 'Continue reading · ') + index.get(recent.article)!.title);
+      resume.className = 'resume-reading';
+      body.append(resume);
+    }
     const switcher=actions();
     switcher.append(button(tr('为你推荐','For you'),() => {mode='recommended';render();},recommended),
       button(tr('按时间','By date'),() => {mode='latest';render();},!recommended),
@@ -179,7 +197,6 @@ export function startReader(root: HTMLElement) {
     }));
     settings.append(element('h3',tr('阅读记录','Reading activity')),
       element('p',tr('开启后，文章在前台且近期有操作时才计时。首页会参考近期阅读；你可以暂停计时或清除记录。','When enabled, the timer counts time on a focused article while you are recently active. Recent reading helps order your home feed. You can pause the timer or clear your history.')),a);
-    body.append(followed,settings);
     for (const saved of [true,false]) {
       const sec=element('section');
       const rows=p.items.filter(i => saved ? i.saved>0 : i.seconds>0)
@@ -199,6 +216,7 @@ export function startReader(root: HTMLElement) {
       if (rows.length>cap) sec.append(button(tr('显示更多','Show more'),() => {if (saved) bookmarkLimit+=12; else historyLimit+=12;render();}));
       body.append(sec);
     }
+    body.append(followed,settings);
   }
   function render() {
     if (!profile) return;

@@ -16,8 +16,20 @@
       const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
       if (!link) return;
       const target = new URL(link.href);
-      target.search ||= location.search;
-      target.hash ||= location.hash;
+      if (!['/404', '/404/', '/404.html'].includes(location.pathname)) {
+        target.search = location.search;
+        target.hash = location.hash;
+      }
+      const prose = document.querySelector('article .prose');
+      if (prose && target.pathname !== location.pathname) {
+        const headings = [...prose.querySelectorAll('h2[id],h3[id]')];
+        const current = headings.filter(h => h.getBoundingClientRect().top <= 130).length - 1;
+        const closing = [...document.querySelectorAll('#reading-reflection,#reading-question,#community')]
+          .filter(h => h.getBoundingClientRect().top <= 130).pop();
+        if (closing) target.hash = closing.id;
+        else if (current >= 0) target.hash = 'part-' + current + '-' + headings.length;
+        else target.hash = '';
+      }
       link.href = target.href;
       try { localStorage.setItem('site-language', link.dataset.languageTarget); } catch {}
     });

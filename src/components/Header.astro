@@ -50,6 +50,7 @@ if (isZh) {
       <a class="header-home" href={home} aria-current={path === home ? 'page' : undefined}
          data-en-href={sharedSection ? '/' : undefined} data-en-label={sharedSection ? 'Home' : undefined}>{isZh ? '首页' : 'Home'}</a>
       {!sharedSection && <a class="icon-link lang-switch" href={alternatePath ?? switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>}
+      {!sharedSection && path !== home && <a class="site-search-link" href={home + '#library-search'} aria-label={isZh ? '搜索全站文章' : 'Search all articles'}><span class="lens" aria-hidden="true"></span></a>}
       <a class="icon-link" href={rss} data-en-href={sharedSection ? '/rss.xml' : undefined} data-en-aria={sharedSection ? 'RSS feed' : undefined} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
       <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换明暗主题' : 'Toggle color theme'}>

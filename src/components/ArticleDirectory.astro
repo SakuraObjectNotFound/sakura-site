@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from './PostCard.astro';
+
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const title = zh ? '技术文章' : 'Tech articles';
+const description = zh ? '查找 Java、Spring Boot、检索与模型测试教程。' : 'Find tutorials on Java, Spring Boot, retrieval and model testing.';
+const posts = (await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !data.ai)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
+);
+const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))];
+const topics = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b));
+const priority = ['Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
+const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ...topics])];
+---
+<BaseLayout title={title} description={description} lang={lang} rss={prefix + '/rss.xml'}>
+  <section class="shell section article-directory" data-article-directory data-catalogue={prefix + '/blog/catalogue.json'} data-total={posts.length} data-lang={lang}>
+    <header class="article-directory-head">
+      <h1>{title}</h1>
+      <details class="month-menu">
+        <summary>{zh ? '按月浏览' : 'Browse by month'}</summary>
+        <nav class="article-topics" aria-label={zh ? '按月浏览' : 'Browse by month'}>{months.map(month =>
+          <a class="article-topic" href={prefix + '/blog/month/' + month + '/'}>{month}</a>)}</nav>
+      </details>
+    </header>
+    <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
+    <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
+      <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
+      {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false" hidden={i >= 7}>{topic}</button>)}
+      {ordered.length > 7 && <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">{zh ? '更多主题 +' : 'More topics +'}</button>}
+    </div>
+    <p class="article-count" data-article-count aria-live="polite">{posts.length} {zh ? '篇文章' : 'articles'}</p>
+    <div class="post-grid" data-article-grid>
+      {posts.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
+    </div>
+    <button type="button" class="button" data-article-more hidden>{zh ? '显示更多文章' : 'Show more articles'}</button>
+    <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'}</p>
+    <p><a href={prefix + '/forum/?board=technology'}>{zh ? '到技术板块讨论' : 'Discuss in the technology forum'} →</a></p>
+  </section>
+</BaseLayout>
+<script src="../scripts/article-directory.ts"></script>
