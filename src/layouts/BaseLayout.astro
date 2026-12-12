@@ -1,7 +1,7 @@
 ---
 import { excludedPage } from '../data/series.mjs';
 import '../styles/global.css';
-import { publisherIdentity } from '../data/publisher.mjs';
+import PublisherMeta from '../components/PublisherMeta.astro';
 import PagePreferences from '../components/PagePreferences.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -37,7 +37,6 @@ const hasLanguagePair = !['/404', '/404/'].includes(englishPath);
 const englishAlternate = new URL(englishPath, site);
 const chineseAlternate = new URL(chinesePath, site);
 const ogImage = new URL(image, site);
-const publisher = publisherIdentity(import.meta.env.PUBLIC_ADSENSE_CLIENT);
 ---
 
 <!doctype html>
@@ -75,7 +74,7 @@ const publisher = publisherIdentity(import.meta.env.PUBLIC_ADSENSE_CLIENT);
 
     <PagePreferences />
 
-    {publisher && <meta name="google-adsense-account" content={publisher.client} />}
+    <PublisherMeta />
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>

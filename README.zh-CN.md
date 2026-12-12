@@ -82,7 +82,7 @@ Cloudflare Workers 提供站点 `objectnotfound.top`，并通过私有 VPC Servi
 
 ## AdSense
 
-广告已关闭。`PUBLIC_ADSENSE_CLIENT` 留空时，`/ads.txt` 只包含注释。取得真实的公开 `pub-` ID 后，在构建环境里填写并重新构建。核对卖方记录与验证标签是否和账号一致。该配置不会加载广告脚本。开启投放前先复核 [Google 发布商政策](https://support.google.com/publisherpolicies/answer/10502938?hl=zh-Hans)、更新隐私说明，并对适用流量配置 [Google 认证的 CMP](https://support.google.com/adsense/answer/13554116?hl=zh-Hans)。未经核对的用户发言、参考记录页不安排广告。
+广告投放保持关闭。正式域名使用 `src/data/publisher.mjs` 里的公开发布商编号，在各页面生成验证标签，并在 `/ads.txt` 发布对应记录。其他域名默认不声明卖方。构建时可用 `PUBLIC_ADSENSE_CLIENT` 覆盖编号，显式设置为空字符串可关闭验证标记和卖方记录。开启投放前先复核 [Google 发布商政策](https://support.google.com/publisherpolicies/answer/10502938?hl=zh-Hans)、更新隐私说明，并对适用流量配置 [Google 认证的 CMP](https://support.google.com/adsense/answer/13554116?hl=zh-Hans)。未经核对的用户发言、参考记录页不安排广告。
 
 ## 内容与社区管理
 

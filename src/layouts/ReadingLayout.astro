@@ -3,6 +3,7 @@ import '../styles/global.css';
 import PagePreferences from '../components/PagePreferences.astro';
 import { AUTHOR } from '../consts';
 import Header from '../components/Header.astro';
+import PublisherMeta from '../components/PublisherMeta.astro';
 
 interface Props {
   title: string;
@@ -27,6 +28,7 @@ const alternate = new URL(alternatePath, site);
     <title>{title} | {isZh ? '阅读室' : 'Reading Room'}</title>
     <meta name="description" content={description} />
     <meta name="author" content={AUTHOR} />
+    <PublisherMeta />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en" href={isZh ? alternate : canonical} />

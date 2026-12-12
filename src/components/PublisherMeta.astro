@@ -1,0 +1,5 @@
+---
+import { sitePublisher } from '../data/publisher.mjs';
+const publisher = sitePublisher(Astro.site, import.meta.env.PUBLIC_ADSENSE_CLIENT);
+---
+{publisher && <meta name="google-adsense-account" content={publisher.client} />}

@@ -1,6 +1,7 @@
 ---
 import { AUTHOR } from '../consts';
 import Header from '../components/Header.astro';
+import PublisherMeta from '../components/PublisherMeta.astro';
 
 interface Props { title: string; description: string; stylesheet: string }
 const { title, description, stylesheet } = Astro.props;
@@ -14,6 +15,7 @@ const section = Astro.url.pathname.startsWith('/tool/') ? 'tool' : 'play';
     <meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)" />
     <meta name="author" content={AUTHOR} />
+    <PublisherMeta />
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />

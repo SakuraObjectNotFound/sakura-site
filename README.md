@@ -101,7 +101,7 @@ The forum, article comments and reading profiles share an account and community 
 
 ## AdSense
 
-Advertising is off. With `PUBLIC_ADSENSE_CLIENT` blank, `/ads.txt` contains a comment and the site makes no seller claim. Once assigned, set the public `pub-` ID in the build environment and rebuild. Check the seller row and verification meta tag against the account. This does not load an ad script. Before serving ads, review the [publisher policies](https://support.google.com/publisherpolicies/answer/10502938), update the privacy notice and configure a [Google-certified CMP](https://support.google.com/adsense/answer/13554116) for applicable traffic. Keep unreviewed user posts and reference records outside ad placements.
+Ad delivery is off. For `objectnotfound.top`, `src/data/publisher.mjs` supplies the public publisher ID for the verification meta tag and `/ads.txt`. Other site origins default to no claim. Set `PUBLIC_ADSENSE_CLIENT` to override the public ID or explicitly set it to an empty string to disable both outputs. Before serving ads, review the [publisher policies](https://support.google.com/publisherpolicies/answer/10502938), update the privacy notice and configure a [Google-certified CMP](https://support.google.com/adsense/answer/13554116) for applicable traffic. Keep unreviewed user posts and reference records outside ad placements.
 
 ## Editing and moderation
 

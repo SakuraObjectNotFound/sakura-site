@@ -1,3 +1,11 @@
+// This public identifier is also published verbatim in ads.txt. No ad loader is enabled.
+export const productionSeller = 'pub-2732386501523887';
+
+export function sitePublisher(site, override) {
+  const onPrimary = site && new URL(site).origin === 'https://objectnotfound.top';
+  return publisherIdentity(override ?? (onPrimary ? productionSeller : ''));
+}
+
 // Publisher verification is independent of ad delivery.
 export function publisherIdentity(input) {
   const raw = String(input ?? '').trim();

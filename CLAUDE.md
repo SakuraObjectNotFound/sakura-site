@@ -97,7 +97,7 @@ npm run preview
 
 ## AdSense
 
-- 广告投放已关闭。`PUBLIC_ADSENSE_CLIENT` 只用于生成验证标签和 `/ads.txt` 的真实发布商记录。无公开 ID 时留空。
+- 广告投放已关闭。正式域名的公开发布商编号在 `src/data/publisher.mjs` 中，`PUBLIC_ADSENSE_CLIENT` 可覆盖该编号。仅生成验证标签与 `/ads.txt` 卖方记录。
 - `npm run audit:content` 检查双语内容、相似正文和阅读室来源。新收录公版原文需核对版本和授权，再登记 `scripts/reading-sources.json`。
 - 不要点击自己的广告；不要鼓励点击。
 - 启用广告前核对 EEA、英国、瑞士等地区的适用要求并配置 Google 认证的 CMP。

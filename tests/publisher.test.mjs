@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { publisherIdentity } from '../src/data/publisher.mjs';
+import { publisherIdentity, sitePublisher, productionSeller } from '../src/data/publisher.mjs';
 import { excludedPage, isRecord, comparePosts } from '../src/data/series.mjs';
 import { onRequest } from '../workers/community.js';
 
@@ -32,6 +32,18 @@ test('staff endpoints require the session, allowed method and same-origin writes
   assert.equal((await onRequest({request: new Request(origin+'/api/community/admin/unknown'),env})).status,404);
   assert.ok(excludedPage('/admin/') && excludedPage('/zh/admin/'));
   assert.equal(excludedPage('/zh/ai/lab/code/'),false);
+});
+
+test('the public seller and verification tag match only on the configured site', () => {
+  const site = new URL('https://objectnotfound.top');
+  assert.deepEqual(sitePublisher(site), {
+    client: 'ca-' + productionSeller,
+    seller: 'google.com, ' + productionSeller + ', DIRECT, f08c47fec0942fa0',
+  });
+  assert.equal(sitePublisher(site, ''), null);
+  assert.equal(sitePublisher('https://objectnotfound.top.example.org'), null);
+  assert.equal(sitePublisher(undefined), null);
+  assert.equal(sitePublisher('https://example.org', productionSeller).client, 'ca-' + productionSeller);
 });
 
 test('a blank publisher ID makes no seller claim', () => {
