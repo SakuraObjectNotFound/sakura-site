@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { sections, sectionOf } from '../data/ai';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -17,6 +18,7 @@ const { post, headings } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
 const minutes = readingTime(post.body);
 const slug = postSlug(post);
+const deskSection = post.data.ai ? sectionOf(post.data.ai) : undefined;
 const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
 const url = new URL(Astro.url.pathname, site).toString();
 
@@ -26,7 +28,7 @@ const jsonLd = {
   headline: title,
   description,
   datePublished: (post.data.firstPublished ?? pubDate).toISOString(),
-  dateModified: (updatedDate ?? pubDate).toISOString(),
+  dateModified: (updatedDate ?? post.data.firstPublished ?? pubDate).toISOString(),
   author: { '@type': 'Person', name: AUTHOR },
   mainEntityOfPage: url,
   keywords: tags.join(', '),
@@ -39,12 +41,13 @@ const jsonLd = {
 
   <article class="post shell">
     <header class="post-header">
-      <p class="eyebrow">{post.data.ai ? <a href={post.data.ai.kind === 'news' ? '/ai/news/' : '/ai/guides/'}>{post.data.ai.kind === 'news' ? 'AI news' : 'AI guides'}</a> : 'Writing'}</p>
+      <p class="eyebrow">{deskSection ? <a href={'/ai/' + deskSection + '/'}>{sections[deskSection].en}</a> : 'Writing'}</p>
       <h1>{title}</h1>
       <p class="post-lead">{description}</p>
       <div class="post-meta">
         {post.data.firstPublished && <span>Archive date</span>}
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+        {post.data.firstPublished && post.data.firstPublished.valueOf() !== pubDate.valueOf() && <span>· First published here <time datetime={post.data.firstPublished.toISOString()}>{formatDate(post.data.firstPublished)}</time></span>}
         <span aria-hidden="true">·</span>
         <span>{minutes} min read</span>
         <span aria-hidden="true">·</span>

@@ -1,0 +1,65 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { postSlug } from '../utils';
+interface Props { lang: 'en' | 'zh'; month: string; posts: (CollectionEntry<'blog'> | CollectionEntry<'blogZh'>)[] }
+const {lang, month, posts} = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const title = zh ? month + ' · AI 情报' : month + ' · AI Intelligence';
+const category = (tags: string[]) => tags.includes('AI Tooling') ? 'software' : tags.includes('Model Catalog') ? 'models' : 'reports';
+const filters = [
+  ['all', zh ? '全部' : 'All'],
+  ['reports', zh ? '研究与公告' : 'Research and announcements'],
+  ['models', zh ? '模型目录变动' : 'Model catalog changes'],
+  ['software', zh ? '工具发行记录' : 'Software releases'],
+].map(([key, label]) => ({key, label, count: posts.filter(p => key === 'all' || category(p.data.tags) === key).length}));
+const groups = new Map<string, typeof posts>();
+for (const post of posts) {
+  if (post.data.ai?.kind !== 'news') continue;
+  const day = post.data.ai.eventDate.toISOString().slice(0,10);
+  if (!groups.has(day)) groups.set(day, []);
+  groups.get(day)!.push(post);
+}
+---
+<BaseLayout title={title} lang={lang} rss={prefix + '/rss.xml'}>
+  <div class="shell archive">
+    <a href={prefix + '/ai/news/#m-' + month}>{zh ? '全部月份' : 'All months'}</a>
+    <h1>{title}</h1>
+    <p>{zh ? '本月共 ' + posts.length + ' 篇，按事件日期排列。' : posts.length + ' articles, ordered by event date.'}</p>
+    <label hidden data-filter-label>{zh ? '按资料类型筛选' : 'Filter by source type'}
+      <select data-news-filter>{filters.filter(f => f.count).map(f => <option value={f.key}>{f.label} ({f.count})</option>)}</select>
+    </label>
+    {Array.from(groups.keys()).sort().reverse().map(day => <section data-news-day>
+      <h2><time datetime={day}>{day}</time></h2>
+      <ul>{groups.get(day)!.sort((a,b) => a.id.localeCompare(b.id)).map(post => <li data-kind={category(post.data.tags)}>
+        <h3><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h3>
+        <p>{post.data.description}</p>
+      </li>)}</ul>
+    </section>)}
+  </div>
+</BaseLayout>
+<script>
+  const filter = document.querySelector<HTMLSelectElement>('[data-news-filter]');
+  const label = document.querySelector<HTMLElement>('[data-filter-label]');
+  if (filter && label) {
+    label.hidden = false;
+    const update = () => {
+      document.querySelectorAll<HTMLElement>('[data-news-day]').forEach(day => {
+        const rows = Array.from(day.querySelectorAll<HTMLElement>('[data-kind]'));
+        rows.forEach(row => { row.hidden = filter.value !== 'all' && row.dataset.kind !== filter.value; });
+        day.hidden = rows.every(row => row.hidden);
+      });
+    };
+    filter.addEventListener('change', update);
+    update();
+  }
+</script>
+<style>
+  .archive { max-width: 55rem; padding-block: 2.5rem; overflow-wrap: anywhere; }
+  h1 { font-family: var(--font-display); font-size: clamp(2.2rem,5vw,4rem); margin: .5rem 0; }
+  h2 { border-top: 1px solid var(--line); padding-top: 1rem; font-variant-numeric: tabular-nums; }
+  ul { list-style: none; padding: 0; } li { margin-bottom: 1.2rem; }
+  h3, li p { margin: .3rem 0; overflow-wrap: anywhere; } li p { color: var(--muted); }
+  select { margin-inline-start: .5rem; padding: .4rem; color: var(--ink); background: var(--surface); }
+</style>

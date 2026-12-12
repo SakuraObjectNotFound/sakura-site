@@ -715,6 +715,7 @@ h3 {
 }
 
 .post-card h3 {
+  overflow-wrap: anywhere;
   grid-area: title;
   margin: 0;
   font-size: clamp(1.18rem, 2.2vw, 1.5rem);
@@ -969,6 +970,7 @@ h3 {
 }
 
 .post-header {
+  overflow-wrap: anywhere;
   max-width: 860px;
   padding: 3.8rem 0 2.2rem;
 }
@@ -1118,6 +1120,7 @@ h3 {
    -------------------------------------------------------------------------- */
 
 .prose {
+  overflow-wrap: anywhere;
   min-width: 0;
   max-width: var(--measure);
   font-size: 1.02rem;

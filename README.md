@@ -2,6 +2,8 @@
 
 The source for Java AI Notes, the Reading Room, a browser toolbox, and Sakura Arcade.
 
+The [AI Desk](https://zhongjiarong.eu.cc/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
+
 Site: **https://zhongjiarong.eu.cc** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
 ## Stack

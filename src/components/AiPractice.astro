@@ -1,0 +1,64 @@
+---
+interface Props { lang: 'en' | 'zh'; section: 'lab' | 'roles' }
+const { lang, section } = Astro.props;
+const zh = lang === 'zh';
+const exercises = [
+  { key:'ranking-by-hand', title:['算一次倒数排名','Calculate reciprocal rank'], prompt:['三次查询的首个相关结果分别在第 1 位、第 2 位和前五条之外。按缺失记 0，平均倒数排名是多少？','Three searches place the first relevant result at rank one, rank two and outside the first five. Score the miss as zero. What is the mean reciprocal rank?'], options:[['0.25','0.5','0.75'],['0.25','0.5','0.75']], correct:1, answer:['(1 + 0.5 + 0) ÷ 3 = 0.5。','(1 + 0.5 + 0) ÷ 3 = 0.5.'] },
+  { key:'separate-shape-evidence', title:['核对负责人','Check the owner'], prompt:['原文写“负责人待定”。owner 必填，允许为 null。哪份记录同时符合格式和原文？','The note says “owner pending”. The owner key is required and allows null. Which record fits both the schema and the evidence?'], options:[['{}','{"owner":"Lee"}','{"owner":null}'],['{}','{"owner":"Lee"}','{"owner":null}']], correct:2, answer:['显式的 null 保留了必填字段，也保留了“待定”。','An explicit null preserves the required key and the pending assignment.'] },
+  { key:'schedule-timezone', title:['换算日历日期','Convert a calendar date'], prompt:['在 UTC+08:00 的日历中，2026-02-03T17:30:00Z 应查哪一天？','Which date should a UTC+08:00 calendar look up for 2026-02-03T17:30:00Z?'], options:[['02-03','02-04','02-05'],['02-03','02-04','02-05']], correct:1, answer:['加八小时得到当地 2 月 4 日 01:30。','Adding eight hours gives 01:30 on 4 February.'] },
+];
+const roles = [
+  { key:'java-integrator', title:['Java 后端工程师','Java backend engineer'], checks:[['重放成功请求，核对库存值','Replay the successful request and verify stock'],['区分未知商品与服务超时','Distinguish an unknown item from a timeout'],['用请求编号追到数据来源','Trace the data source using the request ID']] },
+  { key:'editor-evidence', title:['内容编辑','Content editor'], checks:[['标注数字的分子与分母','Identify the numerator and denominator'],['核对正文中描述比例的动词','Check the verb used to describe the share'],['把改句对应到原始表格行','Trace the revision to the source row']] },
+  { key:'product-owner', title:['产品经理','Product manager'], checks:[['为三种会议记录建立参考答案','Prepare reference answers for three kinds of notes'],['请两人分别评分','Collect independent scores from two reviewers'],['记录分歧和验收条件的修订','Record disagreements and rubric revisions']] },
+];
+const i = zh ? 0 : 1;
+const prefix = zh ? '/zh' : '';
+---
+<section class="practice" aria-label={zh ? '自测' : 'Self-assessment'}>
+  <h2>{section === 'lab' ? (zh ? '先试一题' : 'Try an exercise') : (zh ? '我的岗位自评' : 'My role checklist')}</h2>
+  {section === 'lab' ? exercises.map(ex => <details>
+    <summary>{ex.title[i]}</summary><p>{ex.prompt[i]}</p>
+    <form data-quiz data-correct={ex.correct} data-right={zh ? '答对了。' : 'Correct.'} data-retry={zh ? '再试一次。' : 'Try again.'} data-reason={ex.answer[i]}>
+      <fieldset><legend>{zh ? '选择答案' : 'Choose an answer'}</legend>
+        {ex.options[i].map((option,n) => <label><input type="radio" name="answer" value={n} required /> {option}</label>)}
+      </fieldset>
+      <button hidden data-check type="submit">{zh ? '核对答案' : 'Check answer'}</button><output aria-live="polite"></output>
+    </form>
+    <a href={prefix+'/blog/ai-lab-'+ex.key+'/'}>{zh ? '阅读完整解法' : 'Read the worked solution'} →</a>
+  </details>) : <>
+    <p>{zh ? '勾选你已经交付、而且同事能够复核的项目。勾选记录保存在当前浏览器。' : 'Mark the items you have delivered and a colleague can verify. Selections are saved in this browser.'}</p>
+    {roles.map(role => <details><summary>{role.title[i]}</summary>
+      <fieldset><legend>{zh ? '交付物' : 'Deliverables'}</legend>{role.checks.map((check,n) => <label><input type="checkbox" data-milestone={role.key+'-'+n} /> {check[i]}</label>)}</fieldset>
+      <a href={prefix+'/blog/ai-roles-'+role.key+'/'}>{zh ? '查看任务和验收条件' : 'Read the assignment and criteria'} →</a>
+    </details>)}
+  </>}
+</section>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-quiz]').forEach(form => {
+    const button = form.querySelector<HTMLButtonElement>('[data-check]');
+    if (button) button.hidden = false;
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const output = form.querySelector('output');
+      const correct = new FormData(form).get('answer') === form.dataset.correct;
+      if (output) output.textContent = correct ? form.dataset.right + ' ' + form.dataset.reason : form.dataset.retry || '';
+    });
+  });
+  document.querySelectorAll<HTMLInputElement>('[data-milestone]').forEach(input => {
+    const key = 'sakura:ai-role:v1:' + input.dataset.milestone;
+    try { input.checked = localStorage.getItem(key) === '1'; } catch {}
+    input.addEventListener('change', () => {
+      try { if (input.checked) localStorage.setItem(key, '1'); else localStorage.removeItem(key); } catch {}
+    });
+  });
+</script>
+<style>
+  .practice { margin: 1.6rem 0; max-width: 52rem; }
+  details { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  summary { font-weight: 650; cursor: pointer; }
+  fieldset { margin: .7rem 0; padding: .6rem 1rem; border: 1px solid var(--line); }
+  label { display: block; padding: .35rem 0; }
+  button { padding: .45rem .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: .35rem; cursor: pointer; }
+  output { margin-inline-start: .5rem; } details a { display: inline-block; margin-top: .7rem; }
+</style>

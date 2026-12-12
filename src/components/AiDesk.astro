@@ -1,6 +1,8 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import AiPractice from './AiPractice.astro';
+import { sections, sectionOf, type Section } from '../data/ai';
 import { postSlug } from '../utils';
 
 interface Props { lang: 'en' | 'zh'; view?: string }
@@ -10,21 +12,21 @@ const prefix = zh ? '/zh' : '';
 const base = prefix + '/ai/';
 const label = (chinese: string, english: string) => zh ? chinese : english;
 const desk = label('AI 专栏', 'AI Desk');
-const newsLabel = label('资讯时间线', 'News timeline');
-const guideLabel = label('使用教程', 'Practical guides');
-const title = view === 'news' ? newsLabel : view === 'guides' ? guideLabel : desk;
-const intro = view === 'news'
-  ? label('按事件日期浏览模型、工具与研究动态，每条附原始公告或论文。', 'Browse model releases, tools and research by event date. Each entry includes its primary source.')
-  : view === 'guides'
-    ? label('选一个手头的任务，从样例开始，照着验收方法检查自己的结果。', 'Choose a task, try the worked example and use its checks on your own result.')
-    : label('跟进 AI 的变化，学写提示词，把模型、资料和工具用到日常工作里。', 'Follow developments in AI and learn to use prompts, sources and tools in everyday work.');
+const current = view && Object.hasOwn(sections, view) ? view as Section : undefined;
+const title = current ? sections[current][lang] : desk;
+const intro = current ? sections[current].intro[lang] : label('查阅 AI 情报，学一个术语，或挑一项与工作有关的练习。', 'Read an AI briefing, explore a term or try an exercise related to your work.');
 const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !!data.ai);
 const news = posts.flatMap(post => {
   const item = post.data.ai;
   if (item?.kind !== 'news') return [];
   return [{ ...item, day: item.eventDate.toISOString().slice(0, 10), title: post.data.title, description: post.data.description, href: prefix + '/blog/' + postSlug(post) + '/' }];
 }).sort((a, b) => b.day.localeCompare(a.day) || a.href.localeCompare(b.href));
-const months = [...new Set(news.map(item => item.day.slice(0, 7)))];
+const byMonth = new Map<string, typeof news>();
+for (const item of news) {
+  const month = item.day.slice(0, 7);
+  if (!byMonth.has(month)) byMonth.set(month, []);
+  byMonth.get(month)!.push(item);
+}
 const monthFormat = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const monthLabel = (month: string) => monthFormat.format(new Date(month + '-01T00:00:00Z'));
 const topics = [
@@ -40,9 +42,13 @@ const groups = topics.map(topic => ({
 })).filter(group => group.entries.length);
 const tabs = [
   { path: base, title: label('概览', 'Overview'), active: !view },
-  { path: base + 'news/', title: newsLabel, active: view === 'news' },
-  { path: base + 'guides/', title: guideLabel, active: view === 'guides' },
+  ...Object.entries(sections).map(([key, item]) => ({ path: base + key + '/', title: item[lang], active: view === key })),
 ];
+const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => ({
+  key, ...sections[key], posts: posts.filter(p => p.data.ai && sectionOf(p.data.ai) === key)
+    .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)),
+}));
+const shelf = learning.find(item => item.key === view);
 const latest = news[0];
 ---
 <BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
@@ -75,20 +81,30 @@ const latest = news[0];
         <a class="desk-more" href={base + 'guides/'}>{label('浏览全部教程', 'Browse all guides')} →</a>
       </section>
     </div>}
-    {view && <div class="desk-directory">
+    {!view && <section class="desk-shelves">
+      {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]}</a></h2><p>{item.intro[lang]}</p></div>)}
+    </section>}
+    {(view === 'lab' || view === 'roles') && <AiPractice section={view} lang={lang} />}
+    {shelf && <section class="desk-shelf-list">
+      {shelf.posts.map(post => <article class="desk-item">
+        <h2><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h2><p>{post.data.description}</p>
+      </article>)}
+    </section>}
+    {(view === 'news' || view === 'guides') && <div class="desk-directory">
       <nav class="desk-index" aria-label={view === 'news' ? label('按月查阅', 'Jump to a month') : label('教程主题', 'Guide topics')}>
         <h2>{view === 'news' ? label('按月查阅', 'By month') : label('按主题查阅', 'By topic')}</h2>
         {view === 'news'
-          ? months.map(month => <a href={'#m-' + month}>{monthLabel(month)}</a>)
+          ? Array.from(byMonth.keys(), month => <a href={'#m-' + month}>{monthLabel(month)}</a>)
           : groups.map(group => <a href={'#' + group.key}>{group.title}</a>)}
       </nav>
       <div class="desk-groups">
-        {view === 'news' ? months.map(month => <section id={'m-' + month}>
+        {view === 'news' ? Array.from(byMonth, ([month, entries]) => <section id={'m-' + month}>
           <h2>{monthLabel(month)}</h2>
-          {news.filter(item => item.day.startsWith(month)).map(item => <article class="desk-item">
+          {entries.slice(0, 3).map(item => <article class="desk-item">
             <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
             <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
           </article>)}
+          <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 篇情报', 'Read all ' + entries.length + ' briefings')} →</a>
         </section>) : groups.map(group => <section id={group.key}>
           <h2>{group.title}</h2>
           {group.entries.map(post => <article class="desk-item">
@@ -101,7 +117,7 @@ const latest = news[0];
 </BaseLayout>
 
 <style>
-  .ai-desk { padding-block: clamp(2rem, 5vw, 4.5rem); }
+  .ai-desk { padding-block: clamp(2rem, 5vw, 4.5rem); overflow-wrap: anywhere; }
   .desk-head h1 { margin: .35rem 0; font: 650 clamp(2.4rem, 7vw, 5rem)/1.12 var(--font-display); }
   .desk-head > p { max-width: 60ch; color: var(--muted); margin-block: .8rem 1.6rem; }
   .desk-tabs { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--line-strong); }
@@ -110,7 +126,7 @@ const latest = news[0];
   .desk-overview, .desk-directory { display: grid; gap: clamp(1.5rem, 4vw, 4rem); padding-top: 2rem; }
   .desk-overview { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
   .desk-directory { grid-template-columns: minmax(9rem, 1fr) minmax(0, 4fr); }
-  .ai-desk h2, .ai-desk h3 { font-family: var(--font-display); line-height: 1.3; }
+  .ai-desk h2, .ai-desk h3 { font-family: var(--font-display); line-height: 1.3; overflow-wrap: anywhere; }
   .ai-desk h2 { margin: 0 0 .6rem; }
   .ai-desk h3 { margin: .3rem 0; font-size: 1.3rem; }
   .ai-desk h3 a, .desk-brief a, .desk-learn p a { color: var(--ink); text-decoration: none; }
@@ -128,6 +144,11 @@ const latest = news[0];
   .desk-topic { font-size: .85rem; }
   .desk-more { display: inline-block; margin-top: 1.15rem; }
   .desk-index { align-self: start; display: grid; gap: .35rem; }
+  .desk-shelves { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1.2rem; margin-top: 2rem; }
+  .desk-shelves > div { border-top: 2px solid var(--accent); padding-top: 1rem; }
+  .desk-shelves h2, .desk-shelf-list h2 { font-size: 1.25rem; }
+  .desk-shelves p { color: var(--muted); }
+  .desk-shelf-list { max-width: 52rem; }
   .desk-index h2 { font-size: 1rem; }
   .desk-index a { padding-block: .25rem; color: var(--ink-soft); }
   .desk-groups section { scroll-margin-top: 5.5rem; margin-bottom: 2rem; border-top: 2px solid var(--ink); padding-top: .85rem; }

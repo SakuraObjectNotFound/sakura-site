@@ -1,5 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { sections, sectionOf } from '../data/ai';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -17,6 +18,7 @@ const { post, headings } = Astro.props;
 const { title, description, pubDate, updatedDate, tags } = post.data;
 const minutes = readingTimeZh(post.body);
 const slug = postSlug(post);
+const deskSection = post.data.ai ? sectionOf(post.data.ai) : undefined;
 const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
 const url = new URL(Astro.url.pathname, site).toString();
 
@@ -26,7 +28,7 @@ const jsonLd = {
   headline: title,
   description,
   datePublished: (post.data.firstPublished ?? pubDate).toISOString(),
-  dateModified: (updatedDate ?? pubDate).toISOString(),
+  dateModified: (updatedDate ?? post.data.firstPublished ?? pubDate).toISOString(),
   author: { '@type': 'Person', name: AUTHOR },
   mainEntityOfPage: url,
   inLanguage: 'zh-CN',
@@ -40,12 +42,13 @@ const jsonLd = {
 
   <article class="post shell">
     <header class="post-header">
-      <p class="eyebrow">{post.data.ai ? <a href={post.data.ai.kind === 'news' ? '/zh/ai/news/' : '/zh/ai/guides/'}>{post.data.ai.kind === 'news' ? 'AI 资讯' : 'AI 使用教程'}</a> : '文章'}</p>
+      <p class="eyebrow">{deskSection ? <a href={'/zh/ai/' + deskSection + '/'}>{sections[deskSection].zh}</a> : '文章'}</p>
       <h1>{title}</h1>
       <p class="post-lead">{description}</p>
       <div class="post-meta">
         {post.data.firstPublished && <span>资料归档</span>}
         <time datetime={pubDate.toISOString()}>{formatDateZh(pubDate)}</time>
+        {post.data.firstPublished && post.data.firstPublished.valueOf() !== pubDate.valueOf() && <span>· 本站首发 <time datetime={post.data.firstPublished.toISOString()}>{formatDateZh(post.data.firstPublished)}</time></span>}
         <span aria-hidden="true">·</span>
         <span>{minutes} 分钟阅读</span>
         <span aria-hidden="true">·</span>

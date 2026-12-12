@@ -1,0 +1,46 @@
+---
+title: "pydantic-ai-slim 2.21.0 · UsageLimits.check_per_request_input_tokens appears in the wheel"
+description: "A comparison of pydantic-ai-slim 2.20.0 and 2.21.0 locates a change at UsageLimits.check_per_request_input_tokens. Both original wheels are available to inspect the definition and its arguments."
+pubDate: 2026-07-31
+firstPublished: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/pydantic-ai-slim/2.21.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
+tags: ["AI News", "AI Tooling", "Prompts and workflows"]
+featured: false
+draft: false
+summaryZh: "逐项比对 pydantic-ai-slim 2.20.0 与 2.21.0 的 Python 源文件，本次记录定位到 UsageLimits.check_per_request_input_tokens。可以用两份原始 wheel 核对定义的位置与参数。"
+---
+
+## What changed in the distributions
+
+The inspected source contains a definition for `pydantic_ai.usage.UsageLimits.check_per_request_input_tokens` in 2.21.0. The corresponding path in the other wheel has no matching definition.
+
+Named parameters: `request_input_tokens`
+
+Parameters with no declared default include `request_input_tokens`.
+
+## How to check the evidence
+
+The comparison uses `pydantic_ai_slim-2.20.0-py3-none-any.whl` and `pydantic_ai_slim-2.21.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
+
+Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
+
+```shell
+python inspect_ai_wheel.py "pydantic_ai_slim-2.20.0-py3-none-any.whl" "pydantic_ai.usage.UsageLimits.check_per_request_input_tokens"
+python inspect_ai_wheel.py "pydantic_ai_slim-2.21.0-py3-none-any.whl" "pydantic_ai.usage.UsageLimits.check_per_request_input_tokens"
+```
+
+[PyPI · 2.20.0 · 2026-07-29](https://pypi.org/project/pydantic-ai-slim/2.20.0/#files) · [PyPI · 2.21.0 · 2026-07-30](https://pypi.org/project/pydantic-ai-slim/2.21.0/#files)
+
+## A regression exercise for the application
+
+Keep an empty input, an accented character and trailing whitespace as separate cases. Compare lengths and values after a round trip.
+
+[This month in AI](/ai/month/2026-07/)
+
+## Reflections
+
+I would look up references to `check_per_request_input_tokens` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+
+## A question to consider
+
+Which fixture could look unchanged on screen while differing in a character-by-character comparison?

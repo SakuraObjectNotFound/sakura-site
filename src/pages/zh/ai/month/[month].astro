@@ -1,0 +1,6 @@
+---
+import AiMonth from '../../../../components/AiMonth.astro';
+import { newsMonths } from '../../../../data/ai-months';
+export const getStaticPaths = () => newsMonths('blogZh');
+---
+<AiMonth lang="zh" {...Astro.props} />

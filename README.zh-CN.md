@@ -2,6 +2,8 @@
 
 主站统一发布 Java AI 教程、阅读室、浏览器工具箱和 Sakura 游戏厅。
 
+[AI 专栏](https://zhongjiarong.eu.cc/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
+
 站点地址：**https://zhongjiarong.eu.cc** · English: [README.md](README.md)
 
 ## 技术栈

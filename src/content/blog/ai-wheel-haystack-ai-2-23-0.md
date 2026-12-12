@@ -1,0 +1,44 @@
+---
+title: "haystack-ai 2.23.0 · from_function.tool adds the named parameter outputs_to_string"
+description: "Comparing the 2.22.0 and 2.23.0 Python distributions reveals a change to from_function.tool. The source definitions identify the named parameters and which ones have no default."
+pubDate: 2026-01-28
+firstPublished: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-01-27", "source": "https://pypi.org/project/haystack-ai/2.23.0/#files", "publisher": "haystack-ai · PyPI"}
+tags: ["AI News", "AI Tooling", "Search and indexing"]
+featured: false
+draft: false
+summaryZh: "对照 haystack-ai 的 2.22.0 和 2.23.0 两份 Python 发行文件，from_function.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+---
+
+## What changed in the distributions
+
+The definition of `haystack.tools.from_function.tool` shows the following differences.
+
+- New named parameters · `outputs_to_string`
+
+## How to check the evidence
+
+The comparison uses `haystack_ai-2.22.0-py3-none-any.whl` and `haystack_ai-2.23.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
+
+Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
+
+```shell
+python inspect_ai_wheel.py "haystack_ai-2.22.0-py3-none-any.whl" "haystack.tools.from_function.tool"
+python inspect_ai_wheel.py "haystack_ai-2.23.0-py3-none-any.whl" "haystack.tools.from_function.tool"
+```
+
+[PyPI · 2.22.0 · 2026-01-08](https://pypi.org/project/haystack-ai/2.22.0/#files) · [PyPI · 2.23.0 · 2026-01-27](https://pypi.org/project/haystack-ai/2.23.0/#files)
+
+## A regression exercise for the application
+
+Use a local demo task and retain its input, one intermediate artifact and its completion state. Compare all three on replay.
+
+[This month in AI](/ai/month/2026-01/)
+
+## Reflections
+
+I would record whether the caller supplies `outputs_to_string` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+
+## A question to consider
+
+If the task stops halfway, which checkpoint identifies a safe place to resume?

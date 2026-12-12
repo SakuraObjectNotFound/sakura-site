@@ -1,0 +1,44 @@
+---
+title: "huggingface-hub 2.5.0 · HfApi.update_webhook now requires watched"
+description: "Comparing the 2.4.0 and 2.5.0 Python distributions reveals a change to HfApi.update_webhook. The source definitions identify the named parameters and which ones have no default."
+pubDate: 2026-11-27
+firstPublished: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/huggingface-hub/2.5.0/#files", "publisher": "huggingface-hub · PyPI"}
+tags: ["AI News", "AI Tooling", "Model APIs"]
+featured: false
+draft: false
+summaryZh: "对照 huggingface-hub 的 2.4.0 和 2.5.0 两份 Python 发行文件，HfApi.update_webhook 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+---
+
+## What changed in the distributions
+
+The definition of `huggingface_hub.hf_api.HfApi.update_webhook` shows the following differences.
+
+- New names without a default · `watched`, `domains`
+
+## How to check the evidence
+
+The comparison uses `huggingface_hub-2.4.0-py3-none-any.whl` and `huggingface_hub-2.5.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
+
+Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
+
+```shell
+python inspect_ai_wheel.py "huggingface_hub-2.4.0-py3-none-any.whl" "huggingface_hub.hf_api.HfApi.update_webhook"
+python inspect_ai_wheel.py "huggingface_hub-2.5.0-py3-none-any.whl" "huggingface_hub.hf_api.HfApi.update_webhook"
+```
+
+[PyPI · 2.4.0 · 2026-10-29](https://pypi.org/project/huggingface-hub/2.4.0/#files) · [PyPI · 2.5.0 · 2026-11-26](https://pypi.org/project/huggingface-hub/2.5.0/#files)
+
+## A regression exercise for the application
+
+Keep an empty result and a two-page result as local fixtures. Capture item counts, ordering and the stop condition.
+
+[This month in AI](/ai/month/2026-11/)
+
+## Reflections
+
+I would record whether the caller supplies `watched` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+
+## A question to consider
+
+When page two is empty, which signal tells the caller to stop?

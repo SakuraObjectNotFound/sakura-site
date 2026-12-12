@@ -1,0 +1,41 @@
+---
+title: "llama-index-llms-openai 0.7.0 · the Python installation requirement"
+description: "Compare the llama-index-llms-openai manifests for 0.6.26 and 0.7.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+pubDate: 2026-03-13
+firstPublished: 2026-12-12
+ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-llms-openai/0.7.0/#files", "publisher": "llama-index-llms-openai · PyPI"}
+tags: ["AI News", "AI Tooling", "Search and indexing"]
+featured: false
+draft: false
+summaryZh: "对照 llama-index-llms-openai 0.6.26 与 0.7.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+---
+
+## What changed in the distributions
+
+| Release | Declaration for Requires-Python |
+|---|---|
+| 0.6.26 | `<4.0,>=3.9` |
+| 0.7.0 | `<4.0,>=3.10` |
+
+## How to check the evidence
+
+The comparison uses `llama_index_llms_openai-0.6.26-py3-none-any.whl` and `llama_index_llms_openai-0.7.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
+
+Download the named wheels from their versioned file pages and place the [inspection script](/labs/inspect_ai_wheel.py) beside them. Run these commands with Python 3.10 or later. The script reads the archives directly.
+
+```shell
+python inspect_ai_wheel.py "llama_index_llms_openai-0.6.26-py3-none-any.whl"
+python inspect_ai_wheel.py "llama_index_llms_openai-0.7.0-py3-none-any.whl"
+```
+
+[PyPI · 0.6.26 · 2026-03-05](https://pypi.org/project/llama-index-llms-openai/0.6.26/#files) · [PyPI · 0.7.0 · 2026-03-12](https://pypi.org/project/llama-index-llms-openai/0.7.0/#files)
+
+[This month in AI](/ai/month/2026-03/)
+
+## Reflections
+
+I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+
+## A question to consider
+
+Which existing environment record or minimal input would you retain when checking the change to Requires-Python before release?

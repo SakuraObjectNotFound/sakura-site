@@ -11,6 +11,7 @@ const postSchema = z.object({
   ai: z.discriminatedUnion('kind', [
     z.object({ kind: z.literal('news'), eventDate: z.coerce.date(), source: z.string().url(), publisher: z.string().min(1) }),
     z.object({ kind: z.literal('guide'), topic: z.enum(['prompts', 'connections', 'work', 'evaluation', 'history']) }),
+    z.object({ kind: z.enum(['glossary', 'handbook', 'lab', 'roles']) }),
   ]).optional(),
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),

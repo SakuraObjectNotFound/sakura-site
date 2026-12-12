@@ -1,8 +1,10 @@
 ---
 import AiDesk from '../../../components/AiDesk.astro';
 
+import { sections } from '../../../data/ai';
+
 export function getStaticPaths() {
-  return [undefined, 'news', 'guides'].map(view => ({ params: { view } }));
+  return [undefined, ...Object.keys(sections)].map(view => ({ params: { view } }));
 }
 ---
 <AiDesk lang="zh" view={Astro.params.view} />
