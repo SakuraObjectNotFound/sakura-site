@@ -7,6 +7,7 @@ const postSchema = z.object({
   summaryZh: z.string().max(300).optional(),
   pubDate: z.coerce.date(),
   updatedDate: z.coerce.date().optional(),
+  firstPublished: z.coerce.date().optional(),
   tags: z.array(z.string()).default([]),
   featured: z.boolean().default(false),
   draft: z.boolean().default(false),

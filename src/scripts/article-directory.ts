@@ -1,79 +1,108 @@
-document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach((directory) => {
-  const search = directory.querySelector<HTMLInputElement>('[data-article-search]');
-  const buttons = [...directory.querySelectorAll<HTMLButtonElement>('[data-article-topic]')];
-  const articles = [...directory.querySelectorAll<HTMLElement>('.article-result')].map(node => {
-    const tags: string[] = JSON.parse(node.dataset.topics ?? '[]');
-    const text = [node.querySelector('h3')?.textContent, node.querySelector('.post-card-description')?.textContent, ...tags].join(' ').toLowerCase();
-    return { node, tags, text };
-  });
-  const count = directory.querySelector<HTMLElement>('[data-article-count]');
-  const empty = directory.querySelector<HTMLElement>('[data-article-empty]');
-  const more = directory.querySelector<HTMLButtonElement>('[data-article-topic-more]');
-  const lang = directory.dataset.lang === 'zh' ? 'zh' : 'en';
-  const extra = buttons.slice(8);
+type Article = { href: string; title: string; description: string; tags: string[]; date: string; label: string };
+document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(directory => {
+  const search = directory.querySelector<HTMLInputElement>('[data-article-search]')!;
+  const topics = [...directory.querySelectorAll<HTMLButtonElement>('[data-article-topic]')];
+  const grid = directory.querySelector<HTMLElement>('[data-article-grid]')!;
+  const status = directory.querySelector<HTMLElement>('[data-article-count]')!;
+  const empty = directory.querySelector<HTMLElement>('[data-article-empty]')!;
+  const expand = directory.querySelector<HTMLButtonElement>('[data-article-topic-more]');
+  const next = directory.querySelector<HTMLButtonElement>('[data-article-more]')!;
+  const zh = directory.dataset.lang === 'zh';
+  const pageSize = 24;
+  const total = Number(directory.dataset.total);
+  const initialCards = [...grid.children];
   const params = new URLSearchParams(location.search);
-  const savedTopic = params.get('topic');
-  let topic = buttons.find(button => button.dataset.articleTopic === savedTopic)?.dataset.articleTopic ?? '';
-  let expanded = extra.some(button => button.dataset.articleTopic === topic);
-  if (search) search.value = params.get('q') ?? '';
-  function markSelected() {
-    for (const button of buttons) {
+  let topic = topics.some(b => b.dataset.articleTopic === params.get('topic')) ? params.get('topic')! : '';
+  search.value = params.get('q') ?? '';
+  let expanded = topics.slice(8).some(b => b.dataset.articleTopic === topic);
+  let limit = pageSize;
+  let catalogue: Promise<Article[]> | undefined;
+  let revision = 0;
+
+  function card(article: Article) {
+    const original = initialCards[0].cloneNode(true) as HTMLElement;
+    const anchor = original.querySelector('a')!;
+    anchor.href = article.href;
+    original.querySelector('h3')!.textContent = article.title;
+    original.querySelector('.post-card-description')!.textContent = article.description;
+    const time = document.createElement('time');
+    time.dateTime = article.date;
+    time.textContent = article.label;
+    original.querySelector('.post-card-date')!.replaceChildren(time);
+    original.querySelector('.tag-row')!.replaceChildren(...article.tags.slice(0, 3).map(tag => {
+      const span = document.createElement('span');
+      span.className = 'tag';
+      span.textContent = tag;
+      return span;
+    }));
+    original.dataset.topics = JSON.stringify(article.tags);
+    return original;
+  }
+
+  function markTopics() {
+    topics.forEach((button, index) => {
       const active = button.dataset.articleTopic === topic;
+      button.hidden = index >= 8 && !expanded && !active;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
+    });
+    if (expand) {
+      expand.setAttribute('aria-expanded', String(expanded));
+      expand.textContent = expanded ? (zh ? '收起主题 −' : 'Fewer topics −') : (zh ? '更多主题 +' : 'More topics +');
     }
   }
 
-  const renderMore = () => {
-    if (!more) return;
-    more.hidden = buttons.length <= 8;
-    more.setAttribute('aria-expanded', String(expanded));
-    more.textContent = expanded
-      ? lang === 'zh' ? '收起主题 −' : 'Fewer topics −'
-      : lang === 'zh' ? '更多主题 +' : 'More topics +';
-  };
-
-  const applyTopics = () => {
-    extra.forEach((button) => {
-      button.hidden = !expanded && button.dataset.articleTopic !== topic;
-    });
-    renderMore();
-  };
-
-  const update = () => {
-    const query = (search?.value ?? '').trim().toLocaleLowerCase();
-    const words = query.split(/\s+/).filter(Boolean);
+  async function update() {
+    const current = ++revision;
+    const query = search.value.trim();
     const url = new URL(location.href);
-    for (const [key, value] of [['topic', topic], ['q', search?.value.trim() ?? '']]) {
-      if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
+    for (const [k, v] of [['q', query], ['topic', topic]]) {
+      if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
     }
     if (url.href !== location.href) history.replaceState(history.state, '', url);
-    let visible = 0;
-    articles.forEach(({ node, tags, text }) => {
-      const matches = words.every(word => text.includes(word)) && (!topic || tags.includes(topic));
-      node.hidden = !matches;
-      if (matches) visible++;
-    });
-    if (count) count.textContent = lang === 'zh' ? `显示 ${visible} 篇` : `${visible} articles shown`;
-    if (empty) empty.hidden = visible > 0;
-  };
-
-  buttons.forEach((button) => button.addEventListener('click', () => {
+    let matching = total;
+    let shown = initialCards.length;
+    markTopics();
+    if (!query && !topic && limit === pageSize) {
+      grid.replaceChildren(...initialCards);
+    } else {
+      status.textContent = zh ? '正在读取文章目录…' : 'Loading articles…';
+      try {
+        catalogue ??= fetch(directory.dataset.catalogue!).then(response => {
+          if (!response.ok) throw new Error(String(response.status));
+          return response.json() as Promise<Article[]>;
+        });
+        const all = await catalogue;
+        if (current !== revision) return;
+        const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+        const results = all.filter(a => (!topic || a.tags.includes(topic)) &&
+          words.every(word => [a.title, a.description, ...a.tags].join(' ').toLowerCase().includes(word)));
+        matching = results.length;
+        const visible = results.slice(0, limit);
+        shown = visible.length;
+        grid.replaceChildren(...visible.map(card));
+      } catch {
+        catalogue = undefined;
+        if (current !== revision) return;
+        status.textContent = zh ? '目录读取失败。可重试，或使用上方的月份链接。' : 'The catalogue could not load. Retry or use a month link above.';
+        empty.hidden = true;
+        next.hidden = false;
+        next.textContent = zh ? '重试' : 'Retry';
+        return;
+      }
+    }
+    empty.hidden = matching !== 0;
+    status.textContent = zh ? '已显示 ' + shown + ' / ' + matching + ' 篇' : 'Showing ' + shown + ' of ' + matching;
+    next.hidden = shown >= matching;
+    next.textContent = zh ? '显示更多文章' : 'Show more articles';
+  }
+  topics.forEach(button => button.addEventListener('click', () => {
     topic = button.dataset.articleTopic ?? '';
-    markSelected();
-    if (topic && extra.some((item) => item.dataset.articleTopic === topic)) expanded = true;
-    applyTopics();
-    update();
+    limit = pageSize;
+    void update();
   }));
-
-  more?.addEventListener('click', () => {
-    expanded = !expanded;
-    applyTopics();
-    update();
-  });
-
-  search?.addEventListener('input', update);
-  markSelected();
-  applyTopics();
-  update();
+  expand?.addEventListener('click', () => { expanded = !expanded; markTopics(); });
+  search.addEventListener('input', () => { limit = pageSize; void update(); });
+  next.addEventListener('click', () => { limit += pageSize; void update(); });
+  void update();
 });

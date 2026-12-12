@@ -25,7 +25,7 @@ const jsonLd = {
   '@type': 'BlogPosting',
   headline: title,
   description,
-  datePublished: pubDate.toISOString(),
+  datePublished: (post.data.firstPublished ?? pubDate).toISOString(),
   dateModified: (updatedDate ?? pubDate).toISOString(),
   author: { '@type': 'Person', name: AUTHOR },
   mainEntityOfPage: url,
@@ -44,6 +44,7 @@ const jsonLd = {
       <h1>{title}</h1>
       <p class="post-lead">{description}</p>
       <div class="post-meta">
+        {post.data.firstPublished && <span>资料归档</span>}
         <time datetime={pubDate.toISOString()}>{formatDateZh(pubDate)}</time>
         <span aria-hidden="true">·</span>
         <span>{minutes} 分钟阅读</span>

@@ -1,0 +1,64 @@
+---
+title: "LayerNormalization in ONNX — 4d axis3"
+description: "Trace LayerNormalization on fixture test_layer_normalization_4d_axis3 at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+pubDate: 2026-10-12
+firstPublished: 2026-12-12
+updatedDate: 2026-12-12
+tags: ["AI Engineering", "ONNX", "Model Testing"]
+featured: false
+draft: false
+summaryZh: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_4d_axis3 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+---
+
+Archive date 2026-10-12. First published on 2026-12-12.
+
+The axis selects the block of dimensions that shares statistics. The inputs come from the ONNX 1.18.0 node tests. Check the unmodified run against the supplied reference tensors before changing a single value in the first input.
+
+## Inspect the inputs and operator attributes
+| Input | Type | Shape | First values |
+|---|---|---|---|
+| `X` | `float32` | `[2, 3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
+| `W` | `float32` | `[5]` | `-1.298687, 1.276075, 1.325014, 0.2053326` |
+| `B` | `float32` | `[5]` | `2.339625, -0.2764328, -0.259577, 0.3644812` |
+
+Explicit node attributes are `{"axis": 3}`.
+
+## Reproduce the perturbation
+In Python 3.13, install the versions below and save the [experiment helper](/labs/onnx_lab.py) as `onnx_lab.py`. Run the Python example in that directory. The ONNX wheel includes the model and reference tensors.
+```shell
+python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
+```
+
+```python
+from onnx_lab import probe
+
+probe("test_layer_normalization_4d_axis3", 60)
+```
+
+## See which outputs respond
+
+```text
+X[flat 60]: -0.6724604 -> 0.3275396
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 5
+first [1, 0, 0, 0]: 2.326436 -> 0.9309464
+Mean: [2, 3, 4, 1] -> [2, 3, 4, 1]
+changed = 1
+first [1, 0, 0, 0]: -0.6788033 -> -0.4788033
+InvStdDev: [2, 3, 4, 1] -> [2, 3, 4, 1]
+changed = 1
+first [1, 0, 0, 0]: 1.601117 -> 1.345203
+```
+Floating-point comparisons use relative tolerance 1e-5 and absolute tolerance 1e-6. Integers and booleans are compared exactly. A shape change is reported separately.
+
+## Sources and further reading
+- [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_4d_axis3](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_4d_axis3)
+- [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
+- [LayerNormalization in ONNX — 4d axis2](/blog/ai-onnx-layer-normalization-4d-axis2/)
+- [2026-10 tutorial archive](/blog/month/2026-10/)
+
+## Reflections
+I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `2.326436` to `0.9309464`, with 5 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+## A question to consider
+Move the same change to another valid position in `X` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?

@@ -6,7 +6,7 @@ import { postSlug } from '../../utils';
 
 export async function GET(context: APIContext) {
   const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+    (a, b) => (b.data.firstPublished ?? b.data.pubDate).valueOf() - (a.data.firstPublished ?? a.data.pubDate).valueOf() || b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
   );
 
   return rss({
@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
     site: context.site ?? 'https://zhongjiarong.eu.cc',
     items: posts.map((post) => ({
       title: post.data.title,
-      pubDate: post.data.pubDate,
+      pubDate: post.data.firstPublished ?? post.data.pubDate,
       description: post.data.description,
       link: `/zh/blog/${postSlug(post)}/`,
     })),

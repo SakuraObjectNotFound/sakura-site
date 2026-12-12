@@ -15,7 +15,7 @@ const { title, description, pubDate, tags } = post.data;
   <a class="post-card-link" href={`/zh/blog/${postSlug(post)}/`}>
     {index && <span class="post-card-index" aria-hidden="true">{String(index).padStart(2, '0')}</span>}
     <p class="post-card-date">
-      <time datetime={pubDate.toISOString()}>{formatDateZh(pubDate)}</time>
+      {post.data.firstPublished && <span>归档 · </span>}<time datetime={pubDate.toISOString()}>{formatDateZh(pubDate)}</time>
     </p>
     <h3>{title}</h3>
     <p class="post-card-description">{description}</p>

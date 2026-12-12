@@ -4,8 +4,9 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCardZh from '../../../components/PostCardZh.astro';
 
 const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
 );
+const months = [...new Set(posts.map((post) => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
 const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b) => a.localeCompare(b));
 ---
 
@@ -21,7 +22,7 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
     <p>从 Java 与 Spring Boot 出发，学习 AI 集成、检索、工具调用与工程实践。</p>
   </section>
 
-  <section class="shell section article-directory" data-article-directory data-lang="zh">
+  <section class="shell section article-directory" data-article-directory data-catalogue="/zh/blog/catalogue.json" data-total={posts.length} data-lang="zh">
     <div class="article-directory-head">
       <div>
         <p class="section-kicker">归档</p>
@@ -29,6 +30,7 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
       </div>
       <p>共 {posts.length} 篇 · 按标题或主题查找</p>
     </div>
+    <nav class="article-topics" aria-label="按月查阅">{months.map(month => <a class="article-topic" href={`/zh/blog/month/${month}/`}>{month}</a>)}</nav>
     <label class="article-search"><span>搜索文章</span><input type="search" data-article-search placeholder="试试 RAG、MCP、Java…" /></label>
     <div class="article-topics" aria-label="文章主题">
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">全部</button>
@@ -39,8 +41,9 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
     </div>
     <p class="article-count" data-article-count aria-live="polite"></p>
     <div class="post-grid" data-article-grid>
-      {posts.map((post) => <div class="article-result" data-topics={JSON.stringify(post.data.tags)}><PostCardZh post={post} /></div>)}
+      {posts.slice(0, 24).map((post) => <div class="article-result" data-topics={JSON.stringify(post.data.tags)}><PostCardZh post={post} /></div>)}
     </div>
+    <button type="button" class="button" data-article-more hidden>显示更多文章</button>
     <p class="article-empty" data-article-empty hidden>没有找到相关文章，试试其他关键词或主题。</p>
   </section>
   <p class="shell"><a href="/zh/forum/?board=technology">到技术板块讨论 →</a></p>
