@@ -11,11 +11,18 @@ from playwright.sync_api import expect, sync_playwright
 from guest_reading import StaticFiles
 
 
+class NavigationFiles(StaticFiles):
+    def end_headers(self):
+        if self.path.startswith(("/tool/", "/play/")):
+            self.send_header("Content-Security-Policy", "script-src 'self'; style-src 'self'; connect-src 'none'")
+        super().end_headers()
+
+
 class SiteNavigation(unittest.TestCase):
     def test_return_from_tools_and_games(self):
         dist = Path(__file__).resolve().parents[1] / "dist"
         self.assertTrue((dist / "tool/json/index.html").is_file(), "Build the site first.")
-        with ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticFiles, directory=dist)) as server:
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(NavigationFiles, directory=dist)) as server:
             Thread(target=server.serve_forever, daemon=True).start()
             try:
                 with sync_playwright() as playwright:
@@ -36,6 +43,11 @@ class SiteNavigation(unittest.TestCase):
                                 link = page.locator(".header-home")
                                 expect(link).to_be_in_viewport()
                                 expect(link).to_have_attribute("href", home)
+                                if width == 320:
+                                    page.locator("#nav-toggle").click()
+                                    expect(page.locator(f"#site-nav a[href='{section}']")).to_be_visible()
+                                    page.keyboard.press("Escape")
+                                    expect(page.locator("#nav-toggle")).to_be_focused()
                                 link.click()
                                 self.assertEqual(urlsplit(page.url).path, home)
                         page.close()

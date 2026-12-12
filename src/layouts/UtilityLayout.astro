@@ -1,6 +1,5 @@
 ---
 import Header from '../components/Header.astro';
-import PagePreferences from '../components/PagePreferences.astro';
 
 interface Props { title: string; description: string; stylesheet: string }
 const { title, description, stylesheet } = Astro.props;
@@ -18,7 +17,7 @@ const section = Astro.url.pathname.startsWith('/tool/') ? 'tool' : 'play';
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
     <link rel="stylesheet" href={stylesheet} />
     <title>{title}</title>
-    <PagePreferences />
+    <script is:inline src="/assets/theme.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>
