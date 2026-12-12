@@ -2,7 +2,7 @@
 
 Workers Static Assets serves the site from `dist`. The Worker routes `/api/community/*` through a private VPC Service to the GCP community service, which listens on `127.0.0.1:8791`. Both use the same `COMMUNITY_PROXY_KEY`, stored on GCP in `/etc/sakura-community.env`.
 
-The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count approved topics, comments, and replies. Signed-in readers can submit content for review. Administrators can review submissions and create 24-hour invite codes from the forum or use SSH.
+The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count published messages. The site owner has a dedicated badge. Authors can edit or delete their own topics, comments and replies. The site owner can manage all published messages from the forum. Delegated moderators can issue invitation codes.
 
 The English and Chinese editions of a given article use the same thread. Drafts stay in the browser until submission or removal. A timeout in the community API leaves static pages available.
 
@@ -27,7 +27,7 @@ SMTP_HOST=smtp.example.com
 SMTP_PORT=587
 SMTP_USER=...
 SMTP_PASSWORD=...
-SMTP_FROM="Java AI Notes <no-reply@example.com>"
+SMTP_FROM="Sakura Site <no-reply@example.com>"
 # Optional: SMTP_SSL=1 for implicit TLS on port 465.
 # Optional: SMTP_STARTTLS=0 to disable STARTTLS on port 25.
 ```
@@ -43,9 +43,13 @@ The script writes a timestamped backup next to the database before altering it.
 
 Bind a VPC Service targeting the loopback listener as `COMMUNITY_BACKEND` and set `COMMUNITY_ORIGIN` to `http://127.0.0.1:8791`. Use the same shared secret on the gateway and server.
 
-## Moderation
+## Messages and invitations
 
-Run these commands on the GCP server as an administrator. Replace the display name and post IDs with the intended values. Run the SQLite commands as the service user to preserve ownership of the database and its journal files.
+Messages publish as soon as the server accepts their title and body. The server checks new and edited text for personal insults, threats, explicit solicitations and offers of pirated material. A rejection returns HTTP 422 with a category that the browser translates for the reader. The same rules apply to the site owner. Automated keyword checks cover the expressions in the rules.
+
+A signed-in author or the site owner can edit or delete a published entry. Edits carry the last known revision. A concurrent change returns HTTP 409. Deletion clears the text. A deleted topic with surviving replies remains readable and closes to new replies. At startup the service applies the text rules to legacy pending entries. Previously hidden entries stay hidden.
+
+Use the forum’s site management panel to page through published messages. The following commands issue a registration invite or grant invite management to a named member.
 
 ```sh
 sudo -u sakura-community sh
@@ -53,9 +57,6 @@ export COMMUNITY_DB=/var/lib/sakura-community/community.sqlite3
 umask 077
 python3 /opt/sakura-community/server.py invite
 python3 /opt/sakura-community/server.py grant-admin 'SakuraObjectNotFound'
-python3 /opt/sakura-community/server.py pending
-python3 /opt/sakura-community/server.py approve 12
-python3 /opt/sakura-community/server.py hide 12
 exit
 ```
 

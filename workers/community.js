@@ -3,7 +3,7 @@ const json = (status, error) => Response.json({ error }, {
   headers: { 'Cache-Control': 'no-store' },
 });
 
-const route = /^(?:health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
+const route = /^(?:health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|entry\/(?:edit|delete)|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
 
 async function readBody(request) {
   const reader = request.body?.getReader();

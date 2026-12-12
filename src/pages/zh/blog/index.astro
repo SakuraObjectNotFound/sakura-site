@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCardZh from '../../../components/PostCardZh.astro';
 
-const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('blogZh', ({ data }) => !data.draft && !data.ai)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
 );
 const months = [...new Set(posts.map((post) => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
@@ -11,13 +11,13 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
 ---
 
 <BaseLayout
-  title="文章"
+  title="技术文章"
   description="Java、Spring Boot 与 LLM 集成的教程和实战笔记。"
   lang="zh"
   rss="/zh/rss.xml"
 >
   <section class="shell page-head">
-    <p class="eyebrow">文章</p>
+    <p class="eyebrow">技术文章</p>
     <h1>教程与实战笔记。</h1>
     <p>从 Java 与 Spring Boot 出发，学习 AI 集成、检索、工具调用与工程实践。</p>
   </section>

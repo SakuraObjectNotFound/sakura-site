@@ -7,7 +7,7 @@ import { projects } from '../../data/projects';
 import { AUTHOR, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../../consts';
 import { postSlug } from '../../utils';
 
-const posts = (await getCollection('blogZh', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('blogZh', ({ data }) => !data.draft && !data.ai)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
@@ -31,7 +31,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title="Java 团队的 AI 集成笔记" description={SITE_DESCRIPTION_ZH} lang="zh" rss="/zh/rss.xml">
+<BaseLayout title="Sakura Site 首页" description={SITE_DESCRIPTION_ZH} lang="zh" rss="/zh/rss.xml">
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
   <section class="masthead shell">
@@ -40,10 +40,10 @@ const jsonLd = {
       <span>实战笔记 · {new Date().getFullYear()}</span>
     </div>
     <div class="masthead-grid">
-      <h1>给 Java 开发者的 AI 实战笔记</h1>
+      <h1>写代码，也读故事</h1>
       <div class="masthead-side">
         <p class="masthead-lead">
-          给 Spring Boot 服务接上模型，试一次检索、一次工具调用，再看看失败的请求停在哪一步。
+          从 Java 实战教程开始，跟进 AI 研究，或到阅读室读一篇散文。
         </p>
         <div class="hero-actions">
           <a class="button primary" href="/zh/blog/">找 Java 教程</a>
@@ -56,7 +56,7 @@ const jsonLd = {
             <dd>{pad(posts.length)}</dd>
           </div>
           <div>
-            <dt>示例</dt>
+            <dt>公开仓库</dt>
             <dd>{pad(projects.length)}</dd>
           </div>
           <div>
@@ -79,7 +79,6 @@ const jsonLd = {
         <a href="/zh/blog/">全部文章 →</a>
       </div>
       <a class="featured-card" href={`/zh/blog/${postSlug(featured)}/`}>
-        <span class="featured-number" aria-hidden="true">01</span>
         <div class="featured-main">
           <h3>{featured.data.title}</h3>
           <p>{featured.data.description}</p>
@@ -93,7 +92,6 @@ const jsonLd = {
   <section class="shell section" data-public-feed>
     <div class="section-head">
       <div>
-        <p class="section-kicker">02 — 归档</p>
         <h2>最新文章</h2>
       </div>
       <a href="/zh/blog/">全部文章 →</a>
@@ -106,8 +104,7 @@ const jsonLd = {
   <section class="shell section">
     <div class="section-head">
       <div>
-        <p class="section-kicker">03 — 开源</p>
-        <h2>文章背后的代码</h2>
+        <h2>开源项目</h2>
       </div>
       <a href="/zh/projects/">全部项目 →</a>
     </div>

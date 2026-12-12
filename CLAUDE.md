@@ -2,7 +2,7 @@
 
 ## 定位
 
-主站包含中英文 Java / Spring Boot AI 教程、阅读室、工具箱和小游戏。技术教程面向 Java 后端工程师，并注明示例的框架版本与验证范围。
+主站包含技术文章、AI 专栏、阅读室、论坛、工具箱和游戏厅。开源项目从首页、关于页和页脚进入。技术教程面向 Java 后端工程师，并注明示例的框架版本与验证范围。
 
 目标优先级：
 
@@ -16,7 +16,7 @@
 - 纯 CSS（无 Tailwind、无客户端框架）
 - Cloudflare Workers Static Assets
 - 可选 Google AdSense（环境变量控制）
-- GCP 只用于 demo/API，不参与静态站托管
+- GCP 的 Python 服务和 SQLite 保存账号、论坛、评论与阅读档案。静态站由 Cloudflare Workers 提供。
 
 ## 目录约定
 
@@ -25,6 +25,7 @@
 - `src/components/`：可复用 UI；不要把页面逻辑塞进组件。
 - `src/layouts/`：页面骨架；`BaseLayout` 负责 SEO/head，`PostLayout` 英文文章，`PostLayoutZh` 中文文章。
 - `src/pages/`：主站路由，`src/pages/zh/` 为中文路由，`src/pages/play/` 生成游戏目录和独立游戏页。
+- `src/community/` 与 `backend/community/` 实现账号、收藏、计时与发言。发言通过关键词检查后发布，作者和站长可改删。论坛本期讨论在 `src/community/discussions.ts` 中关联原文讨论串。
 - `src/data/`：结构化数据（项目列表等）。
 - `src/styles/global.css`：设计 token 和全局样式；新增样式优先用变量。
 - `public/`：静态资源，包含工具箱、游戏脚本和样式。站点的 `ads.txt` 与 `robots.txt` 位于根路径。

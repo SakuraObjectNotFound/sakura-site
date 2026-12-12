@@ -1,28 +1,10 @@
 ---
-import { AUTHOR, GITHUB_URL } from '../consts';
+import { AUTHOR, GITHUB_URL, NAV, NAV_ZH, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH } from '../consts';
 
 const path = Astro.url.pathname;
 const isZh = path === '/zh' || path.startsWith('/zh/');
 const year = new Date().getFullYear();
-const links = isZh
-  ? [
-      { href: '/zh/blog/', label: '文章' },
-      { href: '/zh/ai/', label: 'AI 专栏' },
-      { href: '/zh/reading/', label: '阅读室' },
-      { href: '/zh/projects/', label: '项目' },
-      { href: '/zh/forum/', label: '论坛' },
-      { href: '/tool/', label: '工具箱' },
-      { href: '/play/', label: '小游戏' },
-    ]
-  : [
-      { href: '/blog/', label: 'Writing' },
-      { href: '/ai/', label: 'AI Desk' },
-      { href: '/reading/', label: 'Reading' },
-      { href: '/projects/', label: 'Projects' },
-      { href: '/forum/', label: 'Forum' },
-      { href: '/tool/', label: 'Tools' },
-      { href: '/play/', label: 'Play' },
-    ];
+const links = isZh ? NAV_ZH : NAV;
 ---
 
 <footer class="site-footer">
@@ -30,13 +12,12 @@ const links = isZh
     <div class="footer-brand">
       <span class="footer-seal" aria-hidden="true">桜</span>
       <p>
-        {isZh
-          ? '写给 Java 工程师的 AI 集成笔记：教程、取舍，以及上线后才暴露的细节。'
-          : 'Field notes on putting LLMs into Java systems: tutorials, trade-offs, and the details that only show up in production.'}
+        {isZh ? SITE_DESCRIPTION_ZH : SITE_DESCRIPTION}
       </p>
     </div>
     <nav class="footer-links" aria-label={isZh ? '页脚导航' : 'Footer'}>
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      <a href={isZh ? '/zh/projects/' : '/projects/'}>{isZh ? '开源项目' : 'Projects'}</a>
       <a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私' : 'Privacy'}</a>
       <a href={isZh ? '/zh/rss.xml' : '/rss.xml'}>RSS</a>
     </nav>

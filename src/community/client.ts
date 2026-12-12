@@ -1,8 +1,9 @@
 import { communityCopy } from './copy';
+import { entryActions, type Entry } from './entry-actions';
+import { discussions } from './discussions';
 import { boards, forumHref } from './boards';
 
-import { api, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Member, type Account } from './account';
-type Entry = Member & { id: number; key?: string; title?: string; name: string; body?: string; created: number; reply_to?: string; board?: string; thread?: string };
+import { api, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Account } from './account';
 type Listing = { items: Entry[]; before: number | null; topic?: Entry };
 
 export function startCommunity(root: HTMLElement) {
@@ -16,7 +17,10 @@ export function startCommunity(root: HTMLElement) {
   const board = boards.find((entry) => entry.id === query.get('board'))?.id || '';
   const boardName = (id?: string) => boards.find((entry) => entry.id === id)?.[lang];
   const articleKey = root.dataset.thread;
-  const key = articleKey || (forumTopic ? 'forum:' + forumTopic : '');
+  const pick = !articleKey && !forumTopic && discussions.find(d => d.slug === query.get('discuss'));
+  const picks = document.querySelector<HTMLElement>('[data-forum-picks]');
+  if (picks) picks.hidden = Boolean(forumTopic || pick || (board && board !== 'technology'));
+  const key = articleKey || (pick ? 'blog:' + pick.slug : '') || (forumTopic ? 'forum:' + forumTopic : '');
   const endpoint = key ? 'posts/' + encodeURIComponent(key) : 'topics';
   const draftKey = 'community-draft:' + (key || (board ? 'forum:' + board : 'forum'));
   const find = <T extends HTMLElement>(id: string) => root.querySelector<T>('[data-community-' + id + ']')!;
@@ -35,12 +39,15 @@ export function startCommunity(root: HTMLElement) {
   let user: Account | null = null;
   let before: number | null = null;
   let parent: number | undefined;
-  let busy = false;
+  let loadVersion = 0;
+  let rows: Entry[] = [];
+  let activeTopic: Entry | undefined;
+  let refreshManagement: (() => Promise<void>) | undefined;
   let loaded = false;
   let sending = false;
 
   const home = find<HTMLAnchorElement>('home');
-  home.hidden = !forumTopic;
+  home.hidden = !forumTopic && !pick;
   if (!articleKey && board) home.href = forumHref(lang, board);
   find('title').hidden = Boolean(key);
   find('board-field').hidden = Boolean(key);
@@ -58,6 +65,7 @@ export function startCommunity(root: HTMLElement) {
     if (switcher) {
       const target = new URL(switcher.href);
       if (board) target.searchParams.set('board', board);
+      if (pick) target.searchParams.set('discuss', pick.slug);
       if (forumTopic) target.searchParams.set('topic', forumTopic);
       switcher.href = target.href;
     }
@@ -83,12 +91,21 @@ export function startCommunity(root: HTMLElement) {
   }
 
   function syncActions() {
-    submit.disabled = !user || !loaded || sending;
+    submit.disabled = !user || !loaded || sending || Boolean(activeTopic?.deleted);
   }
 
   function setUser(member: Account | null) {
+    const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator;
     user = member?.name ? member : null;
+    if (identityChanged) render();
     if (moderation) {
+      find("queue").hidden = user?.moderator !== 2;
+      if (identityChanged) {
+        find("review-list").replaceChildren();
+        find("review-more").hidden = true;
+        find("review-status").textContent = "";
+        if (moderation.open && user?.moderator === 2) void refreshManagement?.();
+      }
       moderation.hidden = !user?.moderator;
       if (!moderation.hidden && location.hash === '#moderation' && !moderation.open) {
         moderation.open = true;
@@ -126,28 +143,54 @@ export function startCommunity(root: HTMLElement) {
     return line;
   }
 
+  function actions(entry: Entry) {
+    if (entry.deleted || !user || (user.member !== entry.author_id && user.moderator !== 2)) return [];
+    return [entryActions(entry, text, async (removed) => {
+      if (removed && parent === entry.id) replyTo();
+      await Promise.all([populate(), moderation?.open ? refreshManagement?.() : undefined]);
+      void refreshAccount();
+    })];
+  }
+
+  function render() {
+    if (activeTopic) {
+      topic.replaceChildren(element('h2', activeTopic.deleted ? text.removedTopic : activeTopic.title));
+      if (activeTopic.deleted) topic.append(element('p', text.closed));
+      else topic.append(byline(activeTopic), element('p', activeTopic.body, 'community-body'), ...actions(activeTopic));
+      topic.hidden = false;
+    } else if (pick) {
+      topic.replaceChildren(element('h2', pick[lang].title), element('p', pick[lang].detail));
+      topic.hidden = false;
+    } else {
+      topic.replaceChildren();
+      topic.hidden = true;
+    }
+    list.replaceChildren(...rows.map(card));
+  }
+
   function card(entry: Entry) {
     const item = element('li', undefined, 'community-entry');
-    if (entry.key && entry.title) {
+    if (entry.key) {
       const link = document.createElement('a');
       const params = new URLSearchParams({ topic: entry.key.slice('forum:'.length) });
       if (entry.board) params.set('board', entry.board);
       link.href = '?' + params.toString();
-      link.textContent = entry.title;
-      item.append(link, byline(entry));
+      link.textContent = entry.deleted ? text.removedTopic : entry.title || '';
+      item.append(link);
+      if (!entry.deleted) item.append(byline(entry));
     } else {
       const button = document.createElement('button');
       button.type = 'button';
       button.textContent = text.reply;
       button.addEventListener('click', () => replyTo(entry));
-      item.append(byline(entry), element('p', entry.body, 'community-body'), button);
+      button.hidden = Boolean(activeTopic?.deleted);
+      item.append(byline(entry), element('p', entry.body, 'community-body'), button, ...actions(entry));
     }
     return item;
   }
 
   async function populate(append = false) {
-    if (busy) return;
-    busy = true;
+    const version = ++loadVersion;
     retry.hidden = true;
     more.disabled = true;
     status.textContent = text.loading;
@@ -156,22 +199,27 @@ export function startCommunity(root: HTMLElement) {
       if (!key && board) params.set('board', board);
       if (append && before) params.set('before', String(before));
       const page = await api<Listing>(endpoint + (params.size ? '?' + params : ''));
-      if (!append) list.replaceChildren();
-      if (page.topic) {
-        topic.replaceChildren(element('h2', page.topic.title), byline(page.topic), element('p', page.topic.body, 'community-body'));
-        topic.hidden = false;
-      }
-      list.append(...page.items.map(card));
+      if (version !== loadVersion) return;
+      activeTopic = page.topic;
+      rows = append ? rows.concat(page.items) : page.items;
+      render();
       before = page.before;
       more.hidden = !before;
       status.textContent = page.items.length || append ? '' : articleKey ? text.noComments : key ? text.noReplies : text.noTopics;
       loaded = true;
     } catch (error) {
+      if (version !== loadVersion) return;
+      if (error instanceof RequestError && error.code === 'missing' && !append) {
+        activeTopic = undefined;
+        rows = [];
+        render();
+        more.hidden = true;
+      }
       status.textContent = errorText(error, text);
       retry.hidden = false;
       if (!append) loaded = false;
     } finally {
-      busy = false;
+      if (version !== loadVersion) return;
       more.disabled = false;
       syncActions();
     }
@@ -199,7 +247,10 @@ export function startCommunity(root: HTMLElement) {
         replyTo();
         saveDraft();
       }
-      feedback.textContent = text.pending;
+      feedback.textContent = text.published;
+      await populate();
+      if (moderation?.open) void refreshManagement?.();
+      void refreshAccount();
     } catch (error) {
       feedback.textContent = errorText(error, text);
       if (error instanceof RequestError && error.code === 'login') updateAccount(null);
@@ -218,53 +269,42 @@ export function startCommunity(root: HTMLElement) {
   if (moderation) {
     const reviewStatus = find('review-status');
     const reviewList = find('review-list');
-    let reviewing = false;
-
-    async function loadQueue() {
-      if (!user?.moderator || reviewing) return;
-      reviewing = true;
+    const next = find<HTMLButtonElement>('review-more');
+    let cursor: number | null = null;
+    let generation = 0;
+    async function loadMessages(append = false) {
+      const member = user?.member;
+      if (user?.moderator !== 2) return;
+      const version = ++generation;
       reviewStatus.textContent = text.loading;
-      const session = user;
+      next.disabled = true;
       try {
-        const pending = await api<{ items: Entry[] }>('moderation');
-        if (user !== session) return;
-        reviewList.replaceChildren(...pending.items.map(reviewCard));
-        reviewStatus.textContent = pending.items.length ? '' : text.reviewEmpty;
+        const page = await api<Listing>('moderation' + (append && cursor ? '?before=' + cursor : ''));
+        if (version !== generation || user?.member !== member) return;
+        if (!append) reviewList.replaceChildren();
+        for (const entry of page.items) {
+          const item = element('li', undefined, 'community-entry');
+          const source = document.createElement('a');
+          const [section, slug] = (entry.thread || '').split(':');
+          source.href = section === 'forum' ? forumHref(lang, entry.board) + '&topic=' + slug + '#community'
+            : (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/#community';
+          source.textContent = entry.title || (section === 'reading' ? (lang === 'zh' ? '阅读室' : 'Reading Room') : (lang === 'zh' ? '文章' : 'Article')) + ' · ' + slug;
+          item.append(source, byline(entry), element('p', entry.body, 'community-body'), ...actions(entry));
+          reviewList.append(item);
+        }
+        cursor = page.before;
+        next.hidden = !cursor;
+        reviewStatus.textContent = page.items.length || append ? '' : text.reviewEmpty;
       } catch (error) {
-        reviewStatus.textContent = errorText(error, text);
+        if (version === generation && user?.member === member) reviewStatus.textContent = errorText(error, text);
       } finally {
-        reviewing = false;
+        if (version === generation) next.disabled = false;
       }
     }
-
-    function reviewCard(entry: Entry) {
-      const item = element('li', undefined, 'community-entry');
-      item.append(element('strong', entry.title || entry.thread), byline(entry), element('p', entry.body, 'community-body'));
-      const actions = element('div', undefined, 'community-review-actions');
-      for (const approve of [true, false]) {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.textContent = approve ? text.approve : text.reject;
-        button.addEventListener('click', async () => {
-          actions.querySelectorAll('button').forEach((control) => (control.disabled = true));
-          try {
-            await api('moderation', { id: entry.id, approve });
-            await loadQueue();
-            if (approve) void populate();
-          } catch (error) {
-            reviewStatus.textContent = errorText(error, text);
-          } finally {
-            actions.querySelectorAll('button').forEach((control) => (control.disabled = false));
-          }
-        });
-        actions.append(button);
-      }
-      item.append(actions);
-      return item;
-    }
-
-    moderation.addEventListener('toggle', () => { if (moderation.open) void loadQueue(); });
-    find('queue').addEventListener('click', () => void loadQueue());
+    refreshManagement = () => loadMessages();
+    moderation.addEventListener('toggle', () => { if (moderation.open) void loadMessages(); });
+    find('queue').addEventListener('click', () => void loadMessages());
+    next.addEventListener('click', () => void loadMessages(true));
     find<HTMLButtonElement>('invite').addEventListener('click', async (event) => {
       const button = event.currentTarget as HTMLButtonElement;
       const session = user;

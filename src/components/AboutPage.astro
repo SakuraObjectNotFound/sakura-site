@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, EMAIL, GITHUB_URL } from '../consts';
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const base = zh ? '/zh' : '';
+const intro = zh
+  ? '我写 Java 和 Spring Boot 后端，也在这里记录把模型接进现有服务的过程。阅读室把同一篇作品分成中英文两页，方便对照阅读。'
+  : 'I work on Java and Spring Boot services. Here I write about adding models to those systems. In the Reading Room, each selection has separate Chinese and English pages so you can compare the two readings.';
+---
+<BaseLayout title={zh ? '关于' : 'About'} description={intro} lang={lang} rss={base + '/rss.xml'}>
+  <section class="shell page-head">
+    <h1>{zh ? '关于 Sakura Site' : 'About Sakura Site'}</h1>
+    <p>{zh ? '我是' : 'I’m'} <span class="about-handle">{AUTHOR}</span>{zh ? '。' : '. '}{intro}</p>
+  </section>
+  <section class="shell section about-grid">
+    <div class="page-prose">
+      <h2>{zh ? '从一个工程问题读起' : 'Start with an engineering question'}</h2>
+      <p>{zh ? '如果你维护着一个 Spring Boot 服务，可以从检索增强生成（RAG）、工具调用或流式输出入手。配套示例展示了文档怎样进入 pgvector，又怎样变成带出处的回答。' : 'If you maintain a Spring Boot service, start with retrieval, tool calling or streamed responses. The companion project follows a document into pgvector and back out as a source for an answer.'}</p>
+      <p><a href={base + '/blog/'}>{zh ? '技术文章' : 'Tech articles'}</a> · <a href={base + '/projects/'}>{zh ? '开源项目' : 'Open-source projects'}</a></p>
+      <h2>{zh ? '跟一条 AI 消息，再动手试试' : 'Follow a research question into practice'}</h2>
+      <p>{zh ? 'AI 情报按事件日期收录论文与工具更新。遇到生词可以查术语，想试一个工作场景可以去实训室，也可以用岗位能力对标找下一项练习。' : 'The AI Desk indexes papers and tool releases by event date. Look up an unfamiliar term, try a task in the lab or use the role guides to choose a skill to practise.'}</p>
+      <a href={base + '/ai/'}>{zh ? '进入 AI 专栏' : 'Explore the AI Desk'}</a>
+      <h2>{zh ? '把一个问题留给下一位读者' : 'Leave a question for the next reader'}</h2>
+      <p>{zh ? '阅读室收录散文、短篇小说、中国寓言和技术选读。每篇末尾都有「读后有感」和「思考」。你可以切换语言重读，在原文下留言，或到论坛另开话题。' : 'The Reading Room collects essays, short fiction, Chinese fables and technical selections. Each ends with a reflection and a question. Switch languages to reread a passage, leave a comment there or open a topic in the forum.'}</p>
+      <p><a href={base + '/reading/'}>{zh ? '去阅读室' : 'Visit the Reading Room'}</a> · <a href={base + '/forum/'}>{zh ? '去论坛' : 'Join the forum'}</a></p>
+    </div>
+    <aside class="about-aside">
+      <h2>{zh ? '项目与联系' : 'Projects and contact'}</h2>
+      <ul>
+        <li><a href={GITHUB_URL + '/sakura-site'}>{zh ? '主站源码' : 'Site source'}</a></li>
+        <li><a href={GITHUB_URL + '/spring-boot-rag-pgvector'}>{zh ? 'Spring Boot RAG 示例' : 'Spring Boot RAG example'}</a></li>
+        <li><a href={GITHUB_URL}>{zh ? 'GitHub 主页' : 'GitHub profile'}</a></li>
+        <li><a href={'mailto:' + EMAIL}>{EMAIL}</a></li>
+        <li><a href={base + '/rss.xml'}>RSS</a></li>
+      </ul>
+    </aside>
+  </section>
+</BaseLayout>

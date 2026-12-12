@@ -1,6 +1,6 @@
 # Sakura Site
 
-The source for Java AI Notes, the Reading Room, a browser toolbox, and Sakura Arcade.
+Sakura Site publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
 
 The [AI Desk](https://zhongjiarong.eu.cc/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
 
@@ -32,6 +32,9 @@ src/components/       header, footer, cards, TOC, ad slot
 src/layouts/          base, post, Chinese post, and Reading Room layouts
 src/pages/            Main site routes and /play/ game pages
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
+src/community/        Account, reading preferences and discussion clients
+workers/              Cloudflare Worker and community API gateway
+backend/community/    Python service, SQLite schema and tests on GCP
 src/data/arcade.mjs   Game catalog and instructions
 public/tool/          Toolbox pages and browser utilities
 public/play/          Game scripts, styles, and the original two game pages
@@ -73,7 +76,7 @@ Run `npm run deploy:workers` to build and publish. GitHub Actions checks the bui
 
 Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
-The forum and article comments share the community API. See the [GCP service and moderation guide](backend/community/README.md).
+The forum, article comments and reading profiles share an account and community API. Messages publish after an automated text check. Authors and the site owner can edit and remove them. See the [GCP service guide](backend/community/README.md).
 
 ## AdSense
 
@@ -82,8 +85,10 @@ Off by default. Set `PUBLIC_ADSENSE_CLIENT` and `PUBLIC_ADSENSE_SLOT`, then repl
 
 ## Related
 
+- [GitHub profile repository](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — author profile and selected projects.
+
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [Java AI Notes](https://zhongjiarong.eu.cc) — the live site.
+- [Sakura Site](https://zhongjiarong.eu.cc) — the live site.
 - [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
 - [Sakura Arcade](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
 

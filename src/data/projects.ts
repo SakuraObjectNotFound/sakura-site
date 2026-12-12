@@ -19,21 +19,19 @@ export const projects: Project[] = [
     href: 'https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector',
   },
   {
-    name: 'spring-ai-tool-calling',
-    description:
-      'Examples of exposing Spring services as LLM tools with validation, logging, and guardrails.',
-    descriptionZh:
-      '把 Spring 服务暴露成 LLM 工具的示例：参数校验、日志、权限与防护。',
-    status: 'Planned',
-    tags: ['Spring AI', 'Tool calling'],
+    name: 'sakura-site',
+    description: 'The Astro site, bilingual collections, browser tools and games, and the community service.',
+    descriptionZh: 'Astro 主站、中英文内容、浏览器工具和游戏，以及论坛与阅读偏好服务。',
+    status: 'Released',
+    tags: ['Astro', 'Workers', 'Python', 'SQLite'],
+    href: 'https://github.com/SakuraObjectNotFound/sakura-site',
   },
   {
-    name: 'wechat-miniprogram-ai-backend',
-    description:
-      'Architecture notes and a small backend for WeChat mini programs that talk to LLMs safely.',
-    descriptionZh:
-      '微信小程序接 LLM 的后端架构与小示例：登录、限流、流式输出与内容审核。',
-    status: 'Planned',
-    tags: ['WeChat', 'Spring Boot', 'LLM'],
+    name: 'SakuraObjectNotFound',
+    description: 'My GitHub profile, with selected writing, example code and contact details.',
+    descriptionZh: 'GitHub 个人主页，整理代表文章、示例代码与联系方式。',
+    status: 'Released',
+    tags: ['GitHub', 'Markdown'],
+    href: 'https://github.com/SakuraObjectNotFound/SakuraObjectNotFound',
   },
 ];

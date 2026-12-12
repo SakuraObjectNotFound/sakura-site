@@ -7,7 +7,7 @@ import { projects } from '../data/projects';
 import { AUTHOR, SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 import { postSlug } from '../utils';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.ai)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 
@@ -34,10 +34,10 @@ const jsonLd = {
       <span>Field notes · {new Date().getFullYear()}</span>
     </div>
     <div class="masthead-grid">
-      <h1>AI engineering for Java teams</h1>
+      <h1>Code, research and reading</h1>
       <div class="masthead-side">
         <p class="masthead-lead">
-          Build a retrieval pipeline, call a Spring service from a model, and trace a request when it fails.
+          Try a Java tutorial, catch up on AI research or settle into the Reading Room with an essay.
         </p>
         <div class="hero-actions">
           <a class="button primary" href="/blog/">Find a Java tutorial</a>
@@ -50,7 +50,7 @@ const jsonLd = {
             <dd>{pad(posts.length)}</dd>
           </div>
           <div>
-            <dt>Demos</dt>
+            <dt>Public repos</dt>
             <dd>{pad(projects.length)}</dd>
           </div>
           <div>
@@ -73,7 +73,6 @@ const jsonLd = {
         <a href="/blog/">All writing →</a>
       </div>
       <a class="featured-card" href={`/blog/${postSlug(featured)}/`}>
-        <span class="featured-number" aria-hidden="true">01</span>
         <div class="featured-main">
           <h3>{featured.data.title}</h3>
           <p>{featured.data.description}</p>
@@ -87,7 +86,6 @@ const jsonLd = {
   <section class="shell section" data-public-feed>
     <div class="section-head">
       <div>
-        <p class="section-kicker">02 — Archive</p>
         <h2>Latest writing</h2>
       </div>
       <a href="/blog/">All posts →</a>
@@ -100,8 +98,7 @@ const jsonLd = {
   <section class="shell section">
     <div class="section-head">
       <div>
-        <p class="section-kicker">03 — Open source</p>
-        <h2>Code behind the notes</h2>
+        <h2>Open-source projects</h2>
       </div>
       <a href="/projects/">All projects →</a>
     </div>

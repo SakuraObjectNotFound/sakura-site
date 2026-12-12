@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { discussions } from '../community/discussions';
 import CommunityPanel from './CommunityPanel.astro';
 import { communityCopy } from '../community/copy';
 import { boards, forumHref } from '../community/boards';
@@ -12,7 +13,7 @@ const t = communityCopy[lang];
   <div class="shell forum-page">
     <header>
       <h1>{t.forum}</h1>
-      <p>{t.forumSummary}</p>
+      <p>{t.forumSummary} <a href="#community">{lang === 'zh' ? '查看发言' : 'View messages'}</a></p>
     </header>
     <nav class="forum-boards" aria-label={t.board}>
       <a href={forumHref(lang)} data-forum-board="" aria-current="page">
@@ -25,6 +26,18 @@ const t = communityCopy[lang];
         </a>
       ))}
     </nav>
+    <section class="forum-picks" data-forum-picks>
+      <h2>{lang === 'zh' ? '本期讨论' : 'Discussion starters'}</h2>
+      <div>{discussions.map(d => (
+        <article>
+          <small><time datetime={d.date}>{d.date}</time> · arXiv</small>
+          <h3><a href={forumHref(lang, 'technology') + '&discuss=' + d.slug + '#community'}>{d[lang].title}</a></h3>
+          <p>{d[lang].detail}</p>
+          <a href={(lang === 'zh' ? '/zh' : '') + '/blog/' + d.slug + '/'}>{lang === 'zh' ? '站内解读' : 'Read the article'}</a>
+          <a href={d.source}>{lang === 'zh' ? '论文原文' : 'Read the paper'}</a>
+        </article>
+      ))}</div>
+    </section>
     <CommunityPanel lang={lang} />
   </div>
 </BaseLayout>

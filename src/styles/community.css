@@ -341,3 +341,21 @@ input[type="password"]::-ms-reveal {
 .community-secondary {
   margin: .45rem 0;
 }
+
+.forum-picks { margin-block: 2rem; }
+.forum-picks > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1.25rem; }
+.forum-picks article { border-top: 2px solid var(--accent); padding: 1rem 0; }
+.forum-picks h3 { margin: .45rem 0; font-size: 1.15rem; }
+.forum-picks p { margin: .5rem 0 .9rem; color: var(--muted); }
+.forum-picks article > a { margin-inline-end: 1rem; }
+.community-entry-actions { margin-block: .35rem; }
+.community-entry-actions button + button { margin-inline-start: .4rem; }
+.community-entry-actions label { display: grid; gap: .3rem; margin-bottom: .6rem; }
+.community-body, .community-entry, [data-community-topic] { overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .forum-boards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .forum-boards a { align-content: center; min-height: 3rem; padding: .55rem .65rem; }
+  .forum-boards a span { display: none; }
+  .forum-boards strong { overflow-wrap: anywhere; }
+}

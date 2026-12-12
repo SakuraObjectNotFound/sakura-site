@@ -10,6 +10,7 @@ import sqlite3
 import sys
 import time
 import reader
+import unicodedata
 from contextlib import contextmanager
 from email.message import EmailMessage
 from http.cookies import SimpleCookie
@@ -34,7 +35,7 @@ EMAIL_CODE_AGE = 10 * 60
 EMAIL_CODE_ATTEMPTS = 5
 EMAIL_PATTERN = re.compile(r"[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}")
 PUBLIC_AUTHOR = (
-    "users.name,users.invited,"
+    "users.name,users.invited,users.id AS author_id,users.moderator,"
     "(SELECT count(*) FROM posts AS contributions WHERE contributions.author=users.id "
     "AND contributions.approved=1) AS contributions"
 )
@@ -113,6 +114,7 @@ def initialize():
                 "activation": "INTEGER NOT NULL DEFAULT 0",
                 "email": "TEXT", "email_verified": "INTEGER NOT NULL DEFAULT 0",
             }),
+            ("posts", {"revision": "INTEGER NOT NULL DEFAULT 0"}),
             ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
             ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
         ):
@@ -125,6 +127,12 @@ def initialize():
         db.execute("CREATE INDEX IF NOT EXISTS topics_by_root ON topics(root)")
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_email ON users(email) WHERE email IS NOT NULL")
         db.execute("UPDATE users SET invited=1 WHERE password IS NULL")
+        pending = db.execute(
+            "SELECT posts.id,body,title FROM posts LEFT JOIN topics ON topics.root=posts.id WHERE approved=0"
+        ).fetchall()
+        for post in pending:
+            status = -1 if blocked(post["body"], post["title"] or "") else 1
+            db.execute("UPDATE posts SET approved=? WHERE id=?", (status, post["id"]))
         db.execute("UPDATE sessions SET created=expires-? WHERE created=0", (14 * 86400,))
 
 
@@ -225,13 +233,72 @@ def limit(db, actor, action, count, seconds):
     db.execute("INSERT INTO activity VALUES (?,?,?)", (actor, action, now))
 
 
+# Match targeted abuse and explicit solicitations while allowing discussion of the subjects.
+CONTENT_RULES = {
+    "insult": r"傻[逼屄]|[操肏]你[妈媽]|你[这个個是]*(?:废物|廢物|畜生)|去死吧|\b(?:fuck you|you(?:'re| are)? (?:an? )?(?:idiot|moron|piece of shit))\b",
+    "threat": r"(?:我要|我会|我會|一起)(?:杀了|殺了|砍死|弄死)你|\bi(?:'ll| will) (?:kill|shoot) you\b",
+    "explicit": r"(?:色情|成人视频|成人影片|裸聊)(?:资源|資源|下载|下載|链接|連結|加群)|\b(?:download|watch|share) (?:free )?porn(?:ography)?\b",
+    "piracy": r"(?:求|提供|分享)(?:盗版|盜版|破解软件|破解軟體)|(?:盗版|盜版)(?:下载|下載|资源|資源|链接|連結)[:：]?\s*(?:https?://|加群|私聊|私信)|\b(?:download|share) (?:pirated (?:copies|movies|software)|cracked software)\b",
+}
+CHECKS = [(code, re.compile(pattern)) for code, pattern in CONTENT_RULES.items()]
+
+def blocked(*parts):
+    for part in parts:
+        normalized = unicodedata.normalize("NFKC", part).casefold()
+        normalized = "".join(ch for ch in normalized if unicodedata.category(ch) != "Cf")
+        normalized = re.sub(r"(?<=[\u3400-\u9fff])[\s._·-]+(?=[\u3400-\u9fff])", "", normalized)
+        normalized = " ".join(normalized.split())
+        for code, pattern in CHECKS:
+            if pattern.search(normalized):
+                return "content_" + code
+    return None
+
+
+def check_content(*parts):
+    issue = blocked(*parts)
+    if issue:
+        raise ApiError(422, issue)
+
+
+def change_entry(db, user, action, data):
+    post_id, revision = data.get("id"), data.get("revision")
+    if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int:
+        raise ApiError(400, "invalid")
+    row = db.execute(
+        "SELECT author,revision,topics.root FROM posts LEFT JOIN topics ON topics.root=posts.id "
+        "WHERE posts.id=? AND approved=1", (post_id,)
+    ).fetchone()
+    if row is None:
+        raise ApiError(404, "missing")
+    if row["author"] != user["id"] and user["moderator"] != 2:
+        raise ApiError(403, "forbidden")
+    if row["revision"] != revision:
+        raise ApiError(409, "stale")
+    limit(db, f"user:{user['id']}", "edit_post", 120, 600)
+    if action == "delete":
+        body, title, status = "", "", -2
+    else:
+        body = clean(data, "body", 1, 3000)
+        title = clean(data, "title", 2, 100) if row["root"] else ""
+        check_content(title, body)
+        status = 1
+    db.execute("UPDATE posts SET body=?,approved=?,revision=revision+1 WHERE id=?", (body, status, post_id))
+    if row["root"]:
+        db.execute("UPDATE topics SET title=? WHERE root=?", (title, post_id))
+
+
+# A removed topic stays reachable while it has published replies.
+VISIBLE_TOPIC = ("(posts.approved=1 OR (posts.approved=-2 AND EXISTS "
+                 "(SELECT 1 FROM posts AS replies WHERE replies.thread=topics.key AND replies.approved=1)))")
+
+
 def insert_post(db, key, user, body, parent=None):
     if parent is not None and not db.execute(
         "SELECT 1 FROM posts WHERE id=? AND thread=? AND approved=1", (parent, key)
     ).fetchone():
         raise ApiError(404, "missing")
     return db.execute(
-        "INSERT INTO posts(thread,author,parent,body,created) VALUES (?,?,?,?,?)",
+        "INSERT INTO posts(thread,author,parent,body,created,approved) VALUES (?,?,?,?,?,1)",
         (key, user, parent, body, int(time.time())),
     ).lastrowid
 
@@ -287,7 +354,7 @@ def password_matches(password, stored):
 
 def account_info(db, user_id):
     return dict(db.execute(
-        f"SELECT users.id AS member,users.username,users.email,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
+        f"SELECT users.id AS member,users.username,users.email,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
         "FROM users WHERE id=?", (user_id,)
     ).fetchone())
 
@@ -402,19 +469,27 @@ class Service(BaseHTTPRequestHandler):
                 )
                 return 200, session, None
             if path == "/moderation":
-                require_moderator(self.current_user(db))
-                return 200, {"items": moderation_rows(db)}, None
+                user = self.current_user(db)
+                if not user or user["moderator"] != 2:
+                    raise ApiError(403, "forbidden")
+                rows = db.execute(
+                    f"SELECT posts.id,posts.revision,posts.thread,posts.body,posts.created,{PUBLIC_AUTHOR},"
+                    "topics.title,topics.board,(topics.root=posts.id) AS is_topic FROM posts "
+                    "JOIN users ON users.id=posts.author LEFT JOIN topics ON topics.key=posts.thread "
+                    "WHERE posts.approved=1 AND posts.id<? ORDER BY posts.id DESC LIMIT ?", (before,LIMIT+1)
+                ).fetchall()
+                return 200, page(rows), None
             if path == "/topics":
                 board = params.get("board", [""])[0]
                 if board and board not in BOARDS:
                     raise ApiError(400, "invalid")
-                where = "topics.root<? AND posts.approved=1"
+                where = "topics.root<? AND " + VISIBLE_TOPIC
                 values = [before]
                 if board:
                     where += " AND topics.board=?"
                     values.append(board)
                 rows = db.execute(
-                    f"SELECT topics.key,topics.title,topics.board,posts.id,posts.created,{PUBLIC_AUTHOR} "
+                    f"SELECT topics.key,topics.title,topics.board,posts.id,posts.approved=-2 AS deleted,posts.created,{PUBLIC_AUTHOR} "
                     "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
                     f"WHERE {where} ORDER BY topics.root DESC LIMIT ?",
                     (*values, LIMIT + 1),
@@ -423,7 +498,7 @@ class Service(BaseHTTPRequestHandler):
             key = post_key(path)
             topic = find_topic(db, key)
             rows = db.execute(
-                f"SELECT posts.id,posts.body,posts.created,{PUBLIC_AUTHOR},reply_user.name AS reply_to "
+                f"SELECT posts.id,posts.revision,posts.body,posts.created,{PUBLIC_AUTHOR},reply_user.name AS reply_to "
                 "FROM posts JOIN users ON users.id=posts.author "
                 "LEFT JOIN posts AS parent ON parent.id=posts.parent AND parent.approved=1 "
                 "LEFT JOIN users AS reply_user ON reply_user.id=parent.author "
@@ -433,7 +508,7 @@ class Service(BaseHTTPRequestHandler):
             ).fetchall()
             result = page(rows)
             if topic:
-                result["topic"] = dict(topic)
+                result["topic"] = public_entry(topic)
             return 200, result, None
 
     def write(self, path, data):
@@ -460,21 +535,17 @@ class Service(BaseHTTPRequestHandler):
                 if user is None:
                     raise ApiError(401, "login")
                 return self.renew(db, user)
-            if path == "/moderation":
-                require_moderator(user)
-                post_id, approve = data.get("id"), data.get("approve")
-                if type(post_id) is not int or not 0 < post_id < 2**63 or type(approve) is not bool:
-                    raise ApiError(400, "invalid")
-                changed = db.execute("UPDATE posts SET approved=? WHERE id=? AND approved=0", (1 if approve else -1, post_id))
-                if changed.rowcount != 1:
-                    raise ApiError(404, "missing")
-                return 200, {"ok": True}, None
             if path == "/invite":
                 require_moderator(user)
                 limit(db, f"user:{user['id']}", "issue_invite", 12, 3600)
                 return 200, {"code": issue_registration_invite(db)}, None
             if user is None:
                 raise ApiError(401, "login")
+            if path in ("/entry/edit", "/entry/delete"):
+                change_entry(db, user, path.rsplit("/", 1)[1], data)
+                return 200, {"ok": True}, None
+            if path == "/moderation":
+                raise ApiError(405, "method")
             if path.startswith("/reader/"):
                 return 200, reader.update(db, user["id"], path.split("/")[-1], data, ApiError), None
             submission = clean(data, "submission", 36, 36)
@@ -484,12 +555,14 @@ class Service(BaseHTTPRequestHandler):
             db.execute("DELETE FROM submissions WHERE at<?", (now - 86400,))
             fresh = db.execute("INSERT OR IGNORE INTO submissions VALUES (?,?,?)", (user["id"], submission, now))
             if not fresh.rowcount:
-                return 202, {"pending": True}, None
+                return 200, {"published": True}, None
             limit(db, f"user:{user['id']}", "post", 8, 600)
             limit(db, "all", "post", 240, 86400)
             body = clean(data, "body", 1, 3000)
+            check_content(body)
             if path == "/topics":
                 title = clean(data, "title", 2, 100)
+                check_content(title)
                 board = data.get("board", "general")
                 if board not in BOARDS:
                     raise ApiError(400, "invalid")
@@ -498,12 +571,14 @@ class Service(BaseHTTPRequestHandler):
                 db.execute("INSERT INTO topics(key,title,root,board) VALUES (?,?,?,?)", (key, title, root, board))
             else:
                 key = post_key(path)
-                find_topic(db, key)
+                topic = find_topic(db, key)
+                if topic and topic["deleted"]:
+                    raise ApiError(409, "closed")
                 parent = data.get("parent")
                 if parent is not None and (type(parent) is not int or not 0 < parent < 2**63):
                     raise ApiError(400, "invalid")
                 insert_post(db, key, user["id"], body, parent)
-        return 202, {"pending": True}, None
+        return 201, {"published": True}, None
 
     def auth_limit(self, action, count, username=None):
         actor = self.headers.get("X-Community-Visitor", "shared")
@@ -807,9 +882,17 @@ class Service(BaseHTTPRequestHandler):
     do_POST = dispatch
 
 
+def public_entry(row):
+    entry = dict(row)
+    if entry.get("deleted"):
+        for field in ("author_id", "name", "invited", "moderator", "contributions"):
+            entry.pop(field, None)
+    return entry
+
+
 def page(rows):
     visible = rows[:LIMIT]
-    return {"items": [dict(row) for row in visible], "before": visible[-1]["id"] if len(rows) > LIMIT else None}
+    return {"items": [public_entry(row) for row in visible], "before": visible[-1]["id"] if len(rows) > LIMIT else None}
 
 
 def post_key(path):
@@ -823,9 +906,9 @@ def find_topic(db, key):
     if not key.startswith("forum:"):
         return None
     topic = db.execute(
-        f"SELECT topics.title,topics.root,topics.board,posts.id,posts.body,posts.created,{PUBLIC_AUTHOR} "
+        f"SELECT topics.title,topics.root,topics.board,1 AS is_topic,posts.approved=-2 AS deleted,posts.id,posts.revision,posts.body,posts.created,{PUBLIC_AUTHOR} "
         "FROM topics JOIN posts ON posts.id=topics.root JOIN users ON users.id=posts.author "
-        "WHERE topics.key=? AND posts.approved=1",
+        f"WHERE topics.key=? AND {VISIBLE_TOPIC}",
         (key,),
     ).fetchone()
     if topic is None:
@@ -837,17 +920,8 @@ def session_cookie(value, age):
     return f"{SESSION}={value}; Max-Age={age}; Path=/; Secure; HttpOnly; SameSite=Strict"
 
 
-def moderation_rows(db):
-    return [dict(row) for row in db.execute(
-        "SELECT posts.id,posts.thread,topics.title,topics.board,users.name,posts.body,posts.created "
-        "FROM posts JOIN users ON users.id=posts.author "
-        "LEFT JOIN topics ON topics.key=posts.thread "
-        "WHERE posts.approved=0 ORDER BY posts.id LIMIT 100"
-    )]
-
-
 def admin(action, value):
-    with database(write=action != "pending") as db:
+    with database(write=True) as db:
         if action == "invite":
             if value is None:
                 print(issue_registration_invite(db))
@@ -861,16 +935,9 @@ def admin(action, value):
             code = secrets.token_urlsafe(32)
             db.execute("INSERT INTO invites VALUES (?,?,?)", (digest(code), user["id"], int(time.time()) + 86400))
             print(code)
-        elif action == "pending":
-            for row in moderation_rows(db):
-                print(json.dumps(row, ensure_ascii=False))
         elif action == "grant-admin":
             db.execute("INSERT OR IGNORE INTO users(name,invited) VALUES (?,1)", (value,))
             db.execute("UPDATE users SET moderator=max(moderator,1) WHERE name=?", (value,))
-        else:
-            status = {"approve": 1, "hide": -1}[action]
-            if db.execute("UPDATE posts SET approved=? WHERE id=?", (status, int(value))).rowcount != 1:
-                raise SystemExit("Post ID not found.")
 
 
 def bootstrap_super_admin():
@@ -899,7 +966,7 @@ def bootstrap_super_admin():
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("action", choices=["serve", "invite", "pending", "approve", "hide", "grant-admin", "bootstrap-admin"])
+    parser.add_argument("action", choices=["serve", "invite", "grant-admin", "bootstrap-admin"])
     parser.add_argument("value", nargs="?")
     args = parser.parse_args()
     initialize()
@@ -907,7 +974,7 @@ def main():
         bootstrap_super_admin()
         return
     if args.action != "serve":
-        if args.action not in ("pending", "invite") and args.value is None:
+        if args.action != "invite" and args.value is None:
             parser.error("This command requires a value.")
         admin(args.action, args.value)
         return

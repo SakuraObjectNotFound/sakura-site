@@ -1,6 +1,6 @@
 # Sakura Site（中文说明）
 
-主站统一发布 Java AI 教程、阅读室、浏览器工具箱和 Sakura 游戏厅。
+Sakura Site 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
 
 [AI 专栏](https://zhongjiarong.eu.cc/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
 
@@ -32,6 +32,9 @@ src/components/      Header、Footer、卡片、TOC、广告位
 src/layouts/         基础布局、英文/中文文章布局、阅读室布局
 src/pages/           主站路由与 /play/ 游戏页面
 src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/reading/、/zh/projects/、/zh/about/
+src/community/       账号、阅读偏好、讨论与发言管理界面
+workers/             Cloudflare Worker 和社区 API 网关
+backend/community/   GCP 上的 Python 服务、SQLite 数据模型与测试
 src/data/arcade.mjs  游戏目录、分类与玩法说明
 public/tool/         工具箱页面和浏览器工具
 public/play/         游戏脚本、样式和原有两款游戏
@@ -56,7 +59,7 @@ Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Servi
 
 部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
-论坛和文章评论共用一套社区 API。部署和审核步骤见 [GCP 社区服务说明](backend/community/README.md)。
+论坛、文章评论和阅读档案共用账号与社区 API。发言经过文字检查即时公开，作者和站长可以编辑或删除。部署与权限见 [GCP 社区服务说明](backend/community/README.md)。
 
 ## AdSense
 
@@ -65,8 +68,10 @@ Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Servi
 
 ## 相关
 
+- [GitHub 个人主页](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — 作者介绍与项目入口。
+
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [Java AI Notes](https://zhongjiarong.eu.cc) — 线上站点。
+- [Sakura Site](https://zhongjiarong.eu.cc) — 线上站点。
 - [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
 - [Sakura 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 

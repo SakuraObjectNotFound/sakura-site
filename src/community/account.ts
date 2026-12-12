@@ -1,7 +1,7 @@
 import { communityCopy } from './copy';
 
-export type Member = { name?: string | null; invited?: number; contributions?: number };
-export type Account = Member & { member?: number; username?: string; email?: string | null; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
+export type Member = { moderator?: number; name?: string | null; invited?: number; contributions?: number };
+export type Account = Member & { member?: number; username?: string; email?: string | null; setup?: number; renewable?: boolean; activation?: boolean };
 export type Copy = (typeof communityCopy)[keyof typeof communityCopy];
 
 export class RequestError extends Error {
@@ -23,6 +23,13 @@ export async function api<T>(path: string, data?: object, timeout = 6500): Promi
 export function errorText(error: unknown, text: Copy) {
   if (error instanceof RequestError) {
     switch (error.code) {
+      case 'stale': return text.stale;
+      case 'forbidden': return text.forbidden;
+      case 'closed': return text.closed;
+      case 'content_insult': return text.content_insult;
+      case 'content_threat': return text.content_threat;
+      case 'content_explicit': return text.content_explicit;
+      case 'content_piracy': return text.content_piracy;
       case 'invalid': return text.invalid;
       case 'invalid_code': return text.invalid_code;
       case 'invalid_login': return text.invalid_login;
@@ -59,6 +66,10 @@ export function contributionLevel(count: number) {
 export function memberBadges(member: Member, text: Copy) {
   const level = contributionLevel(member.contributions || 0);
   const badges = element('span', undefined, 'community-badges');
+  if (member.moderator === 2) {
+    badges.append(element('span', text.superAdmin, 'community-badge community-invited'));
+    return badges;
+  }
   badges.append(element('span', text.level + ' ' + level + ' · ' + text.levels[level - 1], 'community-badge'));
   if (member.invited) badges.append(element('span', text.invited, 'community-badge community-invited'));
   return badges;

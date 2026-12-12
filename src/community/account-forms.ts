@@ -255,7 +255,7 @@ export function startAccountForms(root: HTMLElement) {
     if (emailCurrent) emailCurrent.textContent = member?.email || text.emailNotBound;
     if (nameInput && document.activeElement !== nameInput) nameInput.value = member?.name || '';
     const admin = find('role');
-    admin.hidden = !member?.moderator;
+    admin.hidden = !member?.moderator || (member.moderator === 2 && !root.dataset.accountPage);
     admin.textContent = member?.moderator === 2 ? text.superAdmin : text.moderator;
     if (member) {
       select('login');
@@ -268,6 +268,7 @@ export function startAccountForms(root: HTMLElement) {
         find('user').textContent = name;
         find('profile-avatar').textContent = Array.from(name)[0]?.toUpperCase() || '';
         find('profile-count').textContent = new Intl.NumberFormat(lang).format(count);
+        find('profile-level').parentElement!.hidden = member.moderator === 2;
         find('profile-level').textContent = level + ' · ' + text.levels[level - 1];
         find('profile-member').textContent = member.invited ? text.invited : text.accountMember;
         find('profile-moderation').hidden = !member.moderator;

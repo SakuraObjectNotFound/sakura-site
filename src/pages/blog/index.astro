@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.ai)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
 );
 const months = [...new Set(posts.map((post) => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
@@ -11,11 +11,11 @@ const topics = [...new Set(posts.flatMap((post) => post.data.tags))].sort((a, b)
 ---
 
 <BaseLayout
-  title="Writing"
+  title="Tech Articles"
   description="Tutorials and field notes on Java, Spring Boot, and LLM integration."
 >
   <section class="shell page-head">
-    <p class="eyebrow">Writing</p>
+    <p class="eyebrow">Tech Articles</p>
     <h1>Tutorials and field notes.</h1>
     <p>
       Practical AI integration for Java and Spring Boot — code, trade-offs, and the production

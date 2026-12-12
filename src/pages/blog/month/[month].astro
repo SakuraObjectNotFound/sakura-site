@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
 export async function getStaticPaths() {
-  const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+  const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.ai)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
   const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))];
   return months.map(month => ({params: {month}, props: {posts: posts.filter(post => post.data.pubDate.toISOString().startsWith(month))}}));
 }
