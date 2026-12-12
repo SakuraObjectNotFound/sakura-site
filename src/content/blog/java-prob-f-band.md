@@ -39,7 +39,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+At 2, the cumulative share reaches 84.9073921%. Of the original population, 36.6037906% lies at or below 0.7. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 0.7 under `FDistribution(5, 12)`? Would rounding the observations first change the count?

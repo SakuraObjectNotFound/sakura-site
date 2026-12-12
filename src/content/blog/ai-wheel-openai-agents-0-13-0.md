@@ -36,8 +36,8 @@ Take a working 0.12.5 call to `items_to_messages` and repeat it on 0.13.0 with t
 
 ## Reflections
 
-I would record whether the caller supplies `base_url` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.models.chatcmpl_converter.Converter.items_to_messages` gained `base_url` with a default in 0.13.0. I would first replay the call used in 0.12.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `items_to_messages` use when you omit `base_url` in 0.13.0? Which observable result would you compare with 0.12.5?
+Which layer builds the arguments for `agents.models.chatcmpl_converter.Converter.items_to_messages`? What test would tell you whether it still controls `base_url` after the move from 0.12.5 to 0.13.0?

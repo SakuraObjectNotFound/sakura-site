@@ -44,13 +44,31 @@ first [1]: 0 -> 1
 counts: [2] -> [3]
 ```
 
+## Try a different input position
+
+```python
+probe("test_unique_sorted_with_axis", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 3] -> [3, 3]
+indices: [2] -> [3]
+inverse_indices: [3] -> [3]
+changed = 2
+first [0]: 0 -> 1
+counts: [2] -> [3]
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The shape of `Y` moves from `[2, 3]` to `[3, 3]`. The caller must establish how coordinates correspond before comparing elements.
+
+I changed flat indices 4 and 0 of `X` in separate `Unique` runs. Each run changed 2 entries in `inverse_indices`. The first reported coordinates were `[1]` and `[0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `inverse_indices`, 1 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_unique_sorted_with_axis`, can `first` tell you how much the two sets of 2 positions overlap? Which indices would you retain?

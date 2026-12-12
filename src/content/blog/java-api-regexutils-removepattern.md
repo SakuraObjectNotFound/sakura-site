@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `RegExUtils.removePattern("
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`RegExUtils.removePattern("ABCabc123", "[a-z]")` returns `"ABC123"` of length 6. Compare `RegExUtils.removePattern("", "")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `any`?
+
+When you use `RegExUtils.removePattern` on your own data, which input would need a different downstream action from the case returning `any`?

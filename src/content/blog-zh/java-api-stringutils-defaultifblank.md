@@ -50,7 +50,9 @@ class Demo {
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+`StringUtils.defaultIfBlank("", "NULL")` 返回 `"NULL"`，长度为 4。再看 `StringUtils.defaultIfBlank("", "")`，结果是 `""`，长度为 0。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.defaultIfBlank` 用在自己的数据里，哪一种输入必须与 `NULL` 对应的情况分开处理？

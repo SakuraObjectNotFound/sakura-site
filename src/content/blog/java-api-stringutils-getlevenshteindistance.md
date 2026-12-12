@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.getLevenshtein
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+I checked the objects passed to `show`. `StringUtils.getLevenshteinDistance("", "a")` supplied `1` (`Integer`) and `StringUtils.getLevenshteinDistance("", "Aa")` supplied `2` (`Integer`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `StringUtils.getLevenshteinDistance` on your own data, which input would need a different downstream action from the case returning `0`?

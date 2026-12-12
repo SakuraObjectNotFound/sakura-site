@@ -36,7 +36,7 @@ Take a working 3.8.2 call to `update_current_trace` and repeat it on 3.8.3 with 
 
 ## Reflections
 
-I would record whether the caller supplies `test_case_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`deepeval.tracing.context.update_current_trace` gained `test_case_id` with a default in 3.8.3. I would first replay the call used in 3.8.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

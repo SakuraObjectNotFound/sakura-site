@@ -1,5 +1,5 @@
 ---
-title: "ONNX Unique：排序 含 负轴"
+title: "ONNX Unique：沿负轴去重并排序"
 description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
@@ -43,6 +43,25 @@ first [0]: 1 -> 2
 counts: [2] -> [3]
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_unique_sorted_with_negative_axis", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3, 2] -> [3, 2]
+changed = 1
+first [0, 1]: 1 -> 2
+indices: [2] -> [2]
+changed = 0
+inverse_indices: [3] -> [3]
+changed = 0
+counts: [2] -> [2]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_negative_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_negative_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +69,9 @@ counts: [2] -> [3]
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-输出 `Y` 从 `[3, 2]` 变成 `[3, 3]`。调用方需要先重新核对形状，再决定怎样比较对应元素。
+
+每次都重新加载 `Unique` 的原始输入。改 `X` 的展平索引 4（`0` 到 `1`），`inverse_indices` 有 2 项变化。改索引 0（`1` 到 `2`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`inverse_indices` 有 1 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_unique_sorted_with_negative_axis` 中，若把索引 4 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

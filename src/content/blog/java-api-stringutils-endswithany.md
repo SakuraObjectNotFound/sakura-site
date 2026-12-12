@@ -10,7 +10,7 @@ draft: false
 summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.endsWithAny 检查多个候选后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
 ---
 
-`StringUtils.endsWithAny("abcXYZ", "")` yields `true` and `StringUtils.endsWithAny("abcXYZ", null)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.
+`StringUtils.endsWithAny("abcXYZ", "")` yields `true` and `StringUtils.endsWithAny("abcXYZ", (CharSequence[]) null)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.
 
 ## Run StringUtils.endsWithAny
 ```java
@@ -26,7 +26,7 @@ class Demo {
     public static void main(String[] args) {
         java.util.Locale.setDefault(java.util.Locale.ROOT);
         show(StringUtils.endsWithAny("abcXYZ", ""));
-        show(StringUtils.endsWithAny("abcXYZ", null));
+        show(StringUtils.endsWithAny("abcXYZ", (CharSequence[]) null));
         show(StringUtils.endsWithAny("abcXYZ", "def", "XYZ"));
         show(StringUtils.endsWithAny("abcXYZx", ""));
     }
@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.endsWithAny("a
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+An empty suffix is still a candidate and `"abcXYZ"` matches it. With `(CharSequence[]) null` there is no candidate at all. Parsing a missing configuration value as `[""]` could let every non-null string through.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+A lone comma in the configuration produces two empty suffixes. Which filenames would the validator accept, and where would you filter the empty entries?

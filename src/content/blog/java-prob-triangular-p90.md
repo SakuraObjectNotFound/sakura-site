@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+Putting the quantile 8.67621 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 8.67621 down to a whole number. Would `TriangularDistribution(2, 5, 11)` still cover 90%, and how would you check?

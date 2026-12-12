@@ -41,6 +41,18 @@ output: [2] -> [2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_compress_default_axis", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output: [2] -> [2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_compress_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_compress_default_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ changed = 0
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Changing `input` produced no difference above tolerance in `output`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `Compress`, neither the first edit (`4` to `5`) nor the second (`1` to `2`) changed `output` beyond tolerance. That covers just two changes, at indices 3 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 2 values in `output` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_compress_default_axis`. Which value would you change first to make at least one difference visible in `output`, and why?

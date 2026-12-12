@@ -42,7 +42,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
+
 Try 0.001 and an amount outside the integer range. Both deserve explicit error handling.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A payment API accepts whole cents. Which layer should decide whether to round or reject an amount of 1.255?

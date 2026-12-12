@@ -36,7 +36,7 @@ Take a working 0.114.0 call to `stream` and repeat it on 0.115.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `event_deltas` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.beta.sessions.events.Events.stream` gained `event_deltas` with a default in 0.115.0. I would first replay the call used in 0.114.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

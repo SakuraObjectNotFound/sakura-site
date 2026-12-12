@@ -39,8 +39,8 @@ Find a call to `format_warning` in your tests that worked with 0.27.0. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `message` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`supervision.utils.internal.format_warning` requires `message` in 0.28.0. The name `msg` from 0.27.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `message`? What should happen if it reaches `format_warning` without that value?
+Which layer builds the arguments for `supervision.utils.internal.format_warning`? What test would tell you whether it still controls `message` after the move from 0.27.0 to 0.28.0?

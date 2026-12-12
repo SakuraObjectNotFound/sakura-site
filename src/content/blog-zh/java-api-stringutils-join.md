@@ -26,7 +26,7 @@ class Demo {
         java.util.Locale.setDefault(java.util.Locale.ROOT);
         show(StringUtils.join(null, "", "a"));
         show(StringUtils.join("a", "b", "c"));
-        show(StringUtils.join(null));
+        show(StringUtils.join((Object[]) null));
         show(StringUtils.join(null, "x", "a"));
     }
 }
@@ -50,7 +50,9 @@ class Demo {
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+第一行传了三个元素，首项是 `null`，拼完还剩 `"a"`。第三行传入的整个数组都是空引用，结果也为 `null`。写调用代码时把数组类型标出来，读者才看得出这里究竟传了几个参数。
 
 ## 思考
-把 `StringUtils.join` 用在自己的数据里，哪一种输入必须与 `a` 对应的情况分开处理？
+
+把第三行换成 `StringUtils.join(new Object[]{null})`，你预计会收到空字符串还是空引用？

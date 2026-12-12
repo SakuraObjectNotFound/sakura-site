@@ -36,7 +36,7 @@ Take a working 1.1.0 call to `load_data_csv` and repeat it on 1.1.1 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `col_types` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`speechbrain.dataio.dataio.load_data_csv` gained `col_types` with a default in 1.1.1. I would first replay the call used in 1.1.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

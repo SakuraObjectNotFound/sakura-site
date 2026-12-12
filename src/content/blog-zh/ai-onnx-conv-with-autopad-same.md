@@ -1,5 +1,5 @@
 ---
-title: "ONNX Conv：含 自动填充 保持尺寸"
+title: "ONNX Conv：自动填充以保持尺寸"
 description: "在 ONNX 22 号算子集中观察卷积窗口。固定 test_conv_with_autopad_same 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
@@ -41,13 +41,28 @@ changed = 1
 first [0, 0, 1, 1]: 108 -> 109
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_conv_with_autopad_same", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 3, 3] -> [1, 1, 3, 3]
+changed = 1
+first [0, 0, 0, 0]: 12 -> 13
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_conv_with_autopad_same](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_conv_with_autopad_same)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 1, 1]` 设检查点。该位置从 `108` 变到 `109`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Conv` 的两次实验里，`changed` 都是 1。改输入索引 12，输出 `[0, 0, 1, 1]` 从 `108` 变为 `109`。改索引 0，变化移到了 `[0, 0, 0, 0]`，从 `12` 变为 `13`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`y` 有 8 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_conv_with_autopad_same` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[0, 0, 1, 1]` 和 `[0, 0, 0, 0]`？

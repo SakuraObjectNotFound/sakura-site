@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 1 covers 48.045977%, while 2 covers 82.5405246%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `HypergeometricDistribution(30, 8, 6)`, how many extra exceedances per thousand would you expect if the cutoff fell from 2 to 1?

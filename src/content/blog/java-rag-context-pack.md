@@ -4,6 +4,7 @@ description: "After reserving space for the question and answer, pack pre-tokeni
 pubDate: "2026-08-11"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "为问题和输出预留空间后，只剩少量 token。例子接收已经分词的长度，跳过装不下的段落，保留原始优先级。"
 ---
 
 > Series date 2026-08-11. Written and first posted on 12 December 2026.

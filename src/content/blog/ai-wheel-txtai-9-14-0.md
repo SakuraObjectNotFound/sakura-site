@@ -37,7 +37,7 @@ Find a call to `loadtensors` in your tests that worked with 9.13.0. Bind its arg
 
 ## Reflections
 
-I would record whether the caller supplies `gguf` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `txtai.ann.dense.ggml.GGMLTensors.loadtensors` that omits `gguf`. The 9.13.0 signature did not require it, but 9.14.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "langsmith-0.9.0-py3-none-any.whl" "langsmith.anonymi
 
 ## Reflections
 
-I would look up references to `create_secret_anonymizer` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.9.0 source contains a synchronous definition for `langsmith.anonymizer.create_secret_anonymizer`. The scan found none at that path in 0.8.18. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

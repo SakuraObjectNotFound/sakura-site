@@ -36,8 +36,8 @@ Take a working 1.27.0 call to `start` and repeat it on 1.27.1 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `disfluency_removal_enabled` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.audio.asr.translation_recognizer.TranslationRecognizerChat.start` gained `disfluency_removal_enabled` with a default in 1.27.1. I would first replay the call used in 1.27.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `start` use when you omit `disfluency_removal_enabled` in 1.27.1? Which observable result would you compare with 1.27.0?
+Which layer builds the arguments for `dashscope.audio.asr.translation_recognizer.TranslationRecognizerChat.start`? What test would tell you whether it still controls `disfluency_removal_enabled` after the move from 1.27.0 to 1.27.1?

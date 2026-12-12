@@ -36,8 +36,8 @@ Take a working 5.20.5 call to `embed` and repeat it on 5.20.6 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `output_dimension` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`cohere.manually_maintained.cohere_aws.client.Client.embed` gained `output_dimension` with a default in 5.20.6. I would first replay the call used in 5.20.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `embed` use when you omit `output_dimension` in 5.20.6? Which observable result would you compare with 5.20.5?
+Which layer builds the arguments for `cohere.manually_maintained.cohere_aws.client.Client.embed`? What test would tell you whether it still controls `output_dimension` after the move from 5.20.5 to 5.20.6?

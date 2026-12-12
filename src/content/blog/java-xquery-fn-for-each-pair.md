@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,19 +46,19 @@ class Demo {
 
 ```text
 items = 4
-  value = [3]
-  value = [5]
-  value = [7]
-  value = [9]
+  xs:integer = [3]
+  xs:integer = [5]
+  xs:integer = [7]
+  xs:integer = [9]
 items = 5
-  value = [aa-AA]
-  value = [bb-BB]
-  value = [cc-cc]
-  value = [dd-dd]
-  value = [ee-EE]
+  xs:string = [aa-AA]
+  xs:string = [bb-BB]
+  xs:string = [cc-cc]
+  xs:string = [dd-dd]
+  xs:string = [ee-EE]
 items = 2
-  value = [1]
-  value = [3]
+  xs:integer = [1]
+  xs:integer = [3]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -68,7 +71,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["3", "5", "7", "9"]` as displayed strings and the second returns `["aa-AA", "bb-BB", "cc-cc", "dd-dd", "ee-EE"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `let $in := 1 to 5 return for-each-pair($in, tail($in), function($a, $b){$a+$b})` would keep `3`. This run produced 4 items and ended with `9`. An assertion on the first value alone could let 3 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 5 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `let $in := 1 to 5 return for-each-pair($in, tail($in), function($a, $b){$a+$b})`. How would you test all 4 items in result 1 for both omissions and changes in order?

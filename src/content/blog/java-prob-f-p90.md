@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+Putting the quantile 2.3940223 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 2.3940223 down to a whole number. Would `FDistribution(5, 12)` still cover 90%, and how would you check?

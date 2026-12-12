@@ -42,6 +42,19 @@ changed = 1
 first []: -0.9564096 -> -1.107767
 ```
 
+## Try a different input position
+
+```python
+probe("test_einsum_inner_prod", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+z: [] -> []
+changed = 1
+first []: -0.9564096 -> -1.933687
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_einsum_inner_prod](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_einsum_inner_prod)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first []: -0.9564096 -> -1.107767
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[]`. It moves from `-0.9564096` to `-1.107767`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 2 and 0 both reach `[]` in `z`. Its original value of `-0.9564096` becomes `-1.107767` and `-1.933687` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-All 1 values in `z` changed. Can you find an input for which at least one stays the same?
+
+In `test_einsum_inner_prod`, change both inputs together. Could you predict the change at `[]` by adding the two separate effects?

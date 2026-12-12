@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Correlation breaks the six-degree-of-freedom interpretation. Check how residuals were sampled and standardised.
+
+Each window has a 17.3578071% chance of exceeding 9. Scaling to 250 windows gives an expected count of 43.3945177. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `ChiSquaredDistribution(6)`. What is the expected total for the day?

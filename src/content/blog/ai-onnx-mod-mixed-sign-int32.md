@@ -42,13 +42,28 @@ changed = 1
 first [3]: 0 -> -1
 ```
 
+## Try a different input position
+
+```python
+probe("test_mod_mixed_sign_int32", 0)
+```
+
+```text
+x[flat 0]: -4 -> -3
+z: [6] -> [6]
+changed = 1
+first [0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mod_mixed_sign_int32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mod_mixed_sign_int32)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[3]`. It moves from `0` to `-1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Mod` runs report one change. Editing flat index 3 moves the output at `[3]` from `0` to `-1`. Editing 0 changes `[0]` from `0` to `1`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `z`, 5 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_mod_mixed_sign_int32` were swapped, what would a count-only test miss? How would you check both `[3]` and `[0]`?

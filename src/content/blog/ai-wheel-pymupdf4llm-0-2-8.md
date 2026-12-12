@@ -37,7 +37,7 @@ Find a call to `make_page_chunk` in your tests that worked with 0.2.7. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `string_lengths` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `pymupdf4llm.helpers.document_layout.make_page_chunk` that omits `string_lengths`. The 0.2.7 signature did not require it, but 0.2.8 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

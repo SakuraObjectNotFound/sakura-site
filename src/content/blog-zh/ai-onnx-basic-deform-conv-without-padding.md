@@ -42,13 +42,28 @@ changed = 4
 first [0, 0, 0, 0]: 9.5 -> 10.5
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_basic_deform_conv_without_padding", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y_without_padding: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 9.5 -> 10
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_basic_deform_conv_without_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_basic_deform_conv_without_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `Y_without_padding` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `9.5` 变到 `10.5`，同一输出共有 4 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `DeformConv` 的原始输入。改 `X` 的展平索引 4（`4` 到 `5`），`Y_without_padding` 有 4 项变化。改索引 0（`0` 到 `1`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `Y_without_padding` 的全部 4 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_basic_deform_conv_without_padding` 中，若把索引 4 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

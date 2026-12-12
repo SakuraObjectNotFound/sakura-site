@@ -36,7 +36,7 @@ Take a working 0.4.10 call to `loglikelihood_rolling` and repeat it on 0.4.11 wi
 
 ## Reflections
 
-I would record whether the caller supplies `disable_tqdm` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`lm_eval.models.vllm_vlms.VLLM_VLM.loglikelihood_rolling` gained `disable_tqdm` with a default in 0.4.11. I would first replay the call used in 0.4.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

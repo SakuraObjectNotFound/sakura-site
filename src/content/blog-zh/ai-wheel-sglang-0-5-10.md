@@ -37,8 +37,8 @@ python inspect_ai_wheel.py "sglang-0.5.10-py3-none-any.whl" "sglang.bench_one_ba
 
 ## 读后有感
 
-我会在记录里单列 `profile_start_step` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `sglang 0.5.10` 时，我会先在配置字典里找 `device`。`sglang.bench_one_batch.latency_test_run_once` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 
-在 0.5.10 里重放一次 `latency_test_run_once` 调用，参数 `device` 最终去了哪里？把外层封装也一起查一遍。
+项目中哪一层组装了传给 `sglang.bench_one_batch.latency_test_run_once` 的参数？从 0.5.9 升到 0.5.10 后，怎样用一次测试查明 `device` 是否仍由这一层决定？

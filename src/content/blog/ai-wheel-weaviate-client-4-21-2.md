@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "weaviate_client-4.21.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for packaging beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`weaviate-client 4.21.2` lists `packaging` as a direct dependency. I would check the 4.21.0 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `packaging`? What version would the resolver pick after the upgrade?
+When moving to `weaviate-client 4.21.2`, which package in your environment sets the tightest constraint on `packaging`? What version would the resolver pick after the upgrade?

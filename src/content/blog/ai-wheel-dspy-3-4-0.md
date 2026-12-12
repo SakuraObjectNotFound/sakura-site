@@ -36,7 +36,7 @@ Search your call sites for `request`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `dspy 3.4.0`, I would search configuration dictionaries for `request`. The signature of `dspy.clients.base_lm.BaseLM.acall` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

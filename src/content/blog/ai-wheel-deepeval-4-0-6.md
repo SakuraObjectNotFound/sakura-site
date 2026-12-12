@@ -36,8 +36,8 @@ Take a working 4.0.5 call to `generate_goldens_from_contexts` and repeat it on 4
 
 ## Reflections
 
-I would record whether the caller supplies `context_chunk_source_files` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts` gained `context_chunk_source_files` with a default in 4.0.6. I would first replay the call used in 4.0.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `generate_goldens_from_contexts` use when you omit `context_chunk_source_files` in 4.0.6? Which observable result would you compare with 4.0.5?
+Which layer builds the arguments for `deepeval.synthesizer.synthesizer.Synthesizer.generate_goldens_from_contexts`? What test would tell you whether it still controls `context_chunk_source_files` after the move from 4.0.5 to 4.0.6?

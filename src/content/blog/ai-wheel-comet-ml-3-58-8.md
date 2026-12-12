@@ -36,8 +36,8 @@ Take a working 3.58.7 call to `download_s3_model_asset` and repeat it on 3.58.8 
 
 ## Reflections
 
-I would record whether the caller supplies `download_options` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`comet_ml.api_objects.model.model_helpers.download_s3_model_asset` gained `download_options` with a default in 3.58.8. I would first replay the call used in 3.58.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `download_s3_model_asset` use when you omit `download_options` in 3.58.8? Which observable result would you compare with 3.58.7?
+Which layer builds the arguments for `comet_ml.api_objects.model.model_helpers.download_s3_model_asset`? What test would tell you whether it still controls `download_options` after the move from 3.58.7 to 3.58.8?

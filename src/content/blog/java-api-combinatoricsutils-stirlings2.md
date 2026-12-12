@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `CombinatoricsUtils.stirlin
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `CombinatoricsUtils.stirlingS2( 6, 3)` supplied `90` (`Long`) and `CombinatoricsUtils.stirlingS2( 7, 3)` supplied `301` (`Long`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `CombinatoricsUtils.stirlingS2` on your own data, which input would need a different downstream action from the case returning `1`?

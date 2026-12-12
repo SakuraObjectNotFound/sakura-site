@@ -36,7 +36,7 @@ Take a working 0.30.5 call to `remove` and repeat it on 0.30.6 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `return_prompt_caches` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_lm.generate.BatchGenerator.remove` gained `return_prompt_caches` with a default in 0.30.6. I would first replay the call used in 0.30.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

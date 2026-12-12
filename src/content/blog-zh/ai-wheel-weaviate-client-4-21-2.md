@@ -34,8 +34,8 @@ python inspect_ai_wheel.py "weaviate_client-4.21.2-py3-none-any.whl"
 
 ## 读后有感
 
-我会把项目锁文件里的 packaging 与这两条声明并排放置。元数据约束描述解析器可以选择的范围；实际装进环境的版本还要看其他依赖和锁文件。
+`weaviate-client 4.21.2` 把 `packaging` 列为了直接依赖。先翻一下 4.21.0 的锁文件，看看其他包是否早已引入它。若旧环境已经有它，这次变动还会多出一条要满足的约束。
 
 ## 思考
 
-在你的项目里，哪个包对 `packaging` 的版本限制最严？升级后，解析器会选中哪个版本？
+升级到 `weaviate-client 4.21.2` 时，哪个包对 `packaging` 的版本限制最严？升级后，解析器会选中哪个版本？

@@ -42,6 +42,19 @@ changed = 3
 first [1, 0]: 4 -> 5
 ```
 
+## Try a different input position
+
+```python
+probe("test_cumsum_2d_axis_1", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [2, 3] -> [2, 3]
+changed = 3
+first [0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_cumsum_2d_axis_1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_cumsum_2d_axis_1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [1, 0]: 4 -> 5
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0]`. It moves from `4` to `5`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `x` in separate `CumSum` runs. Each run changed 3 entries in `y`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+I would compare the first runs of `test_cumsum_2d_axis_1` and [`test_cumsum_2d_negative_axis`](/blog/ai-onnx-cumsum-2d-negative-axis/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `y`, 3 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_cumsum_2d_axis_1`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

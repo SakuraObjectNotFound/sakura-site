@@ -43,6 +43,18 @@ changed = 1
 first [2, 0, 0]: 8 -> 9
 ```
 
+## Try a different input position
+
+```python
+probe("test_scatternd_max", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+y: [4, 4, 4] -> [4, 4, 4]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_scatternd_max](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatternd_max)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,11 @@ first [2, 0, 0]: 8 -> 9
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2, 0, 0]`. It moves from `8` to `9`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `ScatterND` fixture. Perturbing `data` at flat index 32 (`8` to `9`) changes one entry in `y`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_scatternd_min`](/blog/ai-onnx-scatternd-min/). Start with `reduction` (`"max"` here, `"min"` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 63 of 64 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_scatternd_max`, use the same starting value at indices 32 and 0 and repeat both runs. Would the counts follow the values or the positions?

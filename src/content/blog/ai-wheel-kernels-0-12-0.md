@@ -36,7 +36,7 @@ Find a call to `load_kernel` in your tests that worked with 0.11.7. Bind its arg
 
 ## Reflections
 
-I would record whether the caller supplies `lockfile` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `kernels.utils.load_kernel` that omits `lockfile`. The 0.11.7 signature did not require it, but 0.12.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

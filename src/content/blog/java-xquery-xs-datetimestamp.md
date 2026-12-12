@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,9 +43,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [2011-07-28T00:00:00+01:00]
+  xs:dateTimeStamp = [2011-07-28T00:00:00+01:00]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -55,7 +58,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The first run returns `["2011-07-28T00:00:00+01:00"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:dateTimeStamp(xs:date("2011-07-28+01:00"))` and query 2 each yield one item, yet the type changes from `xs:dateTimeStamp` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `2011-07-28T00:00:00+01:00`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:dateTimeStamp`, how should it handle the `xs:boolean` returned by `exists(fn:timezone-from-dateTime(xs:dateTimeStamp("2011-07-28T12:34:56-08:00")))`?

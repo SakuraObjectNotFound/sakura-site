@@ -41,7 +41,9 @@ false
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
+
 Canonical normalisation collapses equivalent spellings. Accent removal is a separate search decision.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Should a search for an unaccented letter find its accented counterpart? How far does NFC alone get you?

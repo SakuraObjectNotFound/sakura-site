@@ -41,6 +41,19 @@ changed = 1
 first [1, 2]: 1.20238 -> 2.20238
 ```
 
+## Try a different input position
+
+```python
+probe("test_einsum_batch_diagonal", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 5] -> [3, 5]
+changed = 1
+first [0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_einsum_batch_diagonal](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_einsum_batch_diagonal)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1, 2]: 1.20238 -> 2.20238
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2]`. It moves from `1.20238` to `2.20238`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Einsum` runs report one change. Editing flat index 37 moves the output at `[1, 2]` from `1.20238` to `2.20238`. Editing 0 changes `[0, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 14 of 15 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_einsum_batch_diagonal` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

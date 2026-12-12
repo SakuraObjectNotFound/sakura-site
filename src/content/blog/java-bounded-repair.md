@@ -4,6 +4,7 @@ description: "Allow one repair after validation fails. If the same field and err
 pubDate: "2026-06-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
 ---
 
 > Series date 2026-06-28. Written and first posted on 12 December 2026.

@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,12 +46,12 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 2
-  value = [true]
-  value = [false]
+  xs:boolean = [true]
+  xs:boolean = [false]
 ```
 
 Nodes carry identity and document position. Two nodes that print the same text can come from different constructions. Track their origin when testing set membership or order.
@@ -61,7 +64,9 @@ Nodes carry identity and document position. Two nodes that print the same text c
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["false"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `declare variable $e := attribute name {()}; $e is $e, <is/> is <is/>` would keep `true`. This run produced 2 items and ended with `false`. An assertion on the first value alone could let 1 missing items go unnoticed.
 
 ## A question to consider
-Query 3 returns 2 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `declare variable $var := <elem/>; $var is $var`. How would you test all 2 items in result 3 for both omissions and changes in order?

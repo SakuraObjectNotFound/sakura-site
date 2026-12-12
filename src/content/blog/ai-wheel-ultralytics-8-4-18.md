@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `torch2executorch` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 8.4.18 source contains a synchronous definition for `ultralytics.utils.export.executorch.torch2executorch`. The scan found none at that path in 8.4.17. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.stripToNull(" 
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+I would keep separate assertions for `StringUtils.stripToNull("")` and `StringUtils.stripToNull("é")`. They return `null` and `"é"`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `StringUtils.stripToNull`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `ab c`?
+
+When you use `StringUtils.stripToNull` on your own data, which input would need a different downstream action from the case returning `ab c`?

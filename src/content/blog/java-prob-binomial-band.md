@@ -40,7 +40,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+At 6, the cumulative share reaches 96.1399157%. Of the original population, 25.2815348% lies at or below 2. Subtracting the two readings isolates the interval.Exactly 16.7790298% of the mass sits at 2.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `BinomialDistribution(12, 0.3)`, what probability would you report if the lower endpoint 2 counted too?

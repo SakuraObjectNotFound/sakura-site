@@ -36,7 +36,7 @@ Take a working 2.31.0 call to `check_file` and repeat it on 2.32.0 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `progress_callback` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.lib.utils.files.check_file` gained `progress_callback` with a default in 2.32.0. I would first replay the call used in 2.31.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

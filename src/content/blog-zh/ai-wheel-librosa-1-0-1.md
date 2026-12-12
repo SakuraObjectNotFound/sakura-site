@@ -31,8 +31,8 @@ python inspect_ai_wheel.py "librosa-1.0.1-py3-none-any.whl" "librosa.effects.pit
 
 ## 读后有感
 
-我会在记录里单列 `n_fft` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`librosa.effects.pitch_shift` 在 1.0.1 新增了 `n_fft`，并给它留了默认值。我的第一条测试会沿用 1.0.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 1.0.1 调用 `pitch_shift` 时，省略 `n_fft` 会取什么值？你准备拿哪一项结果和 1.0.0 对照？
+项目中哪一层组装了传给 `librosa.effects.pitch_shift` 的参数？从 1.0.0 升到 1.0.1 后，怎样用一次测试查明 `n_fft` 是否仍由这一层决定？

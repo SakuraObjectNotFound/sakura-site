@@ -36,7 +36,7 @@ Take a working 1.67.0 call to `list` and repeat it on 1.91.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `format` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`cerebras.cloud.sdk.resources.models.ModelsResource.list` gained `format` with a default in 1.91.0. I would first replay the call used in 1.67.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

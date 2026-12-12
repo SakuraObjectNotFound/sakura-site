@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "datasets-5.1.0-py3-none-any.whl" "datasets.distribut
 
 ## Reflections
 
-I would record whether the caller supplies `strategy` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.distributed.split_dataset_by_node` gained `strategy` with a default in 5.1.0. I would first replay the call used in 5.0.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

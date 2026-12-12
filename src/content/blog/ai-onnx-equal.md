@@ -41,6 +41,18 @@ z: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_equal", 0)
+```
+
+```text
+x[flat 0]: 17 -> 18
+z: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_equal](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_equal)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,11 @@ changed = 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `z`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `Equal`, neither the first edit (`1` to `2`) nor the second (`17` to `18`) changed `z` beyond tolerance. That covers just two changes, at indices 30 and 0. I would keep those input pairs alongside a positive control that does affect the output.
+
+Compare the inputs here (`int32 [3, 4, 5], int32 [3, 4, 5]`) with those in [`test_equal_bcast`](/blog/ai-onnx-equal-bcast/) (`int32 [3, 4, 5], int32 [5]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-None of the 60 values in `z` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_equal`. Which value would you change first to make at least one difference visible in `z`, and why?

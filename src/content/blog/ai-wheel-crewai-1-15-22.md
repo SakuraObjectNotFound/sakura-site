@@ -36,7 +36,7 @@ Take a working 1.15.21 call to `prompt_user_for_trace_viewing` and repeat it on 
 
 ## Reflections
 
-I would record whether the caller supplies `sharing` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.events.listeners.tracing.utils.prompt_user_for_trace_viewing` gained `sharing` with a default in 1.15.22. I would first replay the call used in 1.15.21, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

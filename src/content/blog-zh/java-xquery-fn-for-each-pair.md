@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,19 +45,19 @@ class Demo {
 
 ```text
 items = 4
-  value = [3]
-  value = [5]
-  value = [7]
-  value = [9]
+  xs:integer = [3]
+  xs:integer = [5]
+  xs:integer = [7]
+  xs:integer = [9]
 items = 5
-  value = [aa-AA]
-  value = [bb-BB]
-  value = [cc-cc]
-  value = [dd-dd]
-  value = [ee-EE]
+  xs:string = [aa-AA]
+  xs:string = [bb-BB]
+  xs:string = [cc-cc]
+  xs:string = [dd-dd]
+  xs:string = [ee-EE]
 items = 2
-  value = [1]
-  value = [3]
+  xs:integer = [1]
+  xs:integer = [3]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -67,7 +70,9 @@ items = 2
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-第一组返回 `["3", "5", "7", "9"]`，第二组是 `["aa-AA", "bb-BB", "cc-cc", "dd-dd", "ee-EE"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `let $in := 1 to 5 return for-each-pair($in, tail($in), function($a, $b){$a+$b})` 交给只读首项的调用方，能留下的就只有 `3`。本次查询共返回 4 项，最后一项是 `9`。只断言第一项，少返回 3 项也可能通过。
 
 ## 思考
-第 2 条查询返回 5 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `let $in := 1 to 5 return for-each-pair($in, tail($in), function($a, $b){$a+$b})` 所在的这组查询。怎样为第 1 组的 4 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

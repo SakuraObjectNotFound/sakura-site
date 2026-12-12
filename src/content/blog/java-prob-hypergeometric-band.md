@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+At 3, the cumulative share reaches 97.0645447%. Of the original population, 12.5658709% lies at or below 0. Subtracting the two readings isolates the interval.Exactly 12.5658709% of the mass sits at 0.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `HypergeometricDistribution(30, 8, 6)`, what probability would you report if the lower endpoint 0 counted too?

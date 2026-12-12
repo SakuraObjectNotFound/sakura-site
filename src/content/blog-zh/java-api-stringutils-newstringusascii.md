@@ -51,7 +51,9 @@ class Demo {
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-把规则应用到用户文字之前，增加含重音的字母、全角数字或混合大小写的样本。协议字段与显示名称经常需要不同的字符范围。
+
+`StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9vx"))` 返回 `"foo"`，长度为 3。再看 `StringUtils.newStringUsAscii(Base64.decodeBase64("x"))`，结果是 `""`，长度为 0。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.newStringUsAscii` 用在自己的数据里，哪一种输入必须与 `foo` 对应的情况分开处理？

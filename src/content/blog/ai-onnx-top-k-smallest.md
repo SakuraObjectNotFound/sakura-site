@@ -44,6 +44,21 @@ indices: [3, 3] -> [3, 3]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_top_k_smallest", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+values: [3, 3] -> [3, 3]
+changed = 1
+first [0, 0]: 0 -> 1
+indices: [3, 3] -> [3, 3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_top_k_smallest](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_top_k_smallest)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +66,9 @@ changed = 0
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `values` at `[1, 2]`. It moves from `6` to `7`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `TopK` runs report one change. Editing flat index 6 moves the output at `[1, 2]` from `6` to `7`. Editing 0 changes `[0, 0]` from `0` to `1`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `values`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_top_k_smallest` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

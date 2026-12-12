@@ -45,6 +45,22 @@ changed = 5
 first [1, 0]: -1.655161 -> -2.005683
 ```
 
+## Try a different input position
+
+```python
+probe("test_sce_sum_log_prob", 0)
+```
+
+```text
+x[flat 0]: 0.5488135 -> 1.548814
+z: [] -> []
+changed = 1
+first []: 4.684155 -> 4.973788
+log_prob: [3, 5] -> [3, 5]
+changed = 5
+first [0, 0]: -1.632154 -> -0.9217879
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_sce_sum_log_prob](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_sce_sum_log_prob)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +68,9 @@ first [1, 0]: -1.655161 -> -2.005683
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[]`. It moves from `4.684155` to `5.034676`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+I changed flat indices 7 and 0 of `x` in separate `SoftmaxCrossEntropyLoss` runs. Each run changed 5 entries in `log_prob`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-All 1 values in `z` changed. Can you find an input for which at least one stays the same?
+
+In `test_sce_sum_log_prob`, can `first` tell you how much the two sets of 5 positions overlap? Which indices would you retain?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.escapeCs
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.escapeCsv("foo,bar")` returns `"\"foo,bar\""` of length 9. Compare `StringEscapeUtils.escapeCsv("")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `"foo,bar"`?
+
+When you use `StringEscapeUtils.escapeCsv` on your own data, which input would need a different downstream action from the case returning `"foo,bar"`?

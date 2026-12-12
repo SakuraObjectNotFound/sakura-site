@@ -41,7 +41,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
+
 This is a ratio between two probabilities. A probability over the full vocabulary also needs its normalizing denominator.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Add ten to both scores. How much does the gap between them change, and what happens to the odds?

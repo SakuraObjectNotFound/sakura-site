@@ -46,7 +46,11 @@ y: [10] -> [11]
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 The shape of `y` moves from `[10]` to `[11]`. The caller must establish how coordinates correspond before comparing elements.
 
+Compare this run with [`test_hammingwindow_symmetric`](/blog/ai-onnx-hammingwindow-symmetric/). Start with `periodic` (omitted here, `0` there). Check shapes separately from values to see where the setting makes a difference.
+
 ## A question to consider
-This input has one position. If you retain the type and shape but choose another valid value, which output would you inspect first?
+
+In `test_blackmanwindow`, replace the single input value while preserving its type and shape. Which output would you examine first?

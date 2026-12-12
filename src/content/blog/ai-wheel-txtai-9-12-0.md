@@ -39,8 +39,8 @@ Find a call to `get` in your tests that worked with 9.11.0. Bind its arguments a
 
 ## Reflections
 
-I would record whether the caller supplies `path` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`txtai.api.factory.APIFactory.get` requires `path` in 9.12.0. The name `api` from 9.11.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `path`? What should happen if it reaches `get` without that value?
+Which layer builds the arguments for `txtai.api.factory.APIFactory.get`? What test would tell you whether it still controls `path` after the move from 9.11.0 to 9.12.0?

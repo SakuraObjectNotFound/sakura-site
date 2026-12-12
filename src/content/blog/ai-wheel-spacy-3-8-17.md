@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "spacy-3.8.17-cp312-cp312-macosx_11_0_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `Python 3.15.0` as a boundary case. It satisfies the specifier in `spacy 3.8.17` and falls outside the one in 3.8.16. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `spacy 3.8.17` meet both `<3.15,>=3.9` and `<3.16,>=3.9`? Which constraint could block a rollback?

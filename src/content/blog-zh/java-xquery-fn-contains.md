@@ -28,7 +28,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -39,9 +42,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 ```
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
@@ -54,7 +57,9 @@ items = 1
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-第一组返回 `["true"]`，第二组是 `["false"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`fn:contains("AAAAABBBBBCCCCC","BBBBB")` 交给 Java 的是布尔值 `true`。我会给这个测试再加一条断言，核对序列里的项确实是 `xs:boolean`。把字符串 `"false"` 交给 `fn:boolean`，结果反而是 `true`，因为它有五个字符。
 
 ## 思考
-第一个结果打印为 `true`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+`fn:contains("AAAAABBBBBCCCCC","BBBBB")` 得到 `true`。如果把它的输出写成字符串再读回来，用 `xs:boolean` 转换和用 `fn:boolean` 判断，哪种做法能保留原来的真假？再试一下相反的值。

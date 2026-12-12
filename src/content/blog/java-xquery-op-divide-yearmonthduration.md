@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [P0M]
+  xs:yearMonthDuration = [P0M]
 items = 1
-  value = [P1Y10M]
+  xs:string = [P1Y10M]
 items = 1
-  value = [-P5Y]
+  xs:yearMonthDuration = [-P5Y]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["P0M"]` as displayed strings and the second returns `["P1Y10M"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:yearMonthDuration("P0Y0M") div xs:double("0.1")` and query 2 each yield one item, yet the type changes from `xs:yearMonthDuration` to `xs:string`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `P0M`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:yearMonthDuration`, how should it handle the `xs:string` returned by `fn:string(xs:yearMonthDuration("P03Y08M") div 2.0)`?

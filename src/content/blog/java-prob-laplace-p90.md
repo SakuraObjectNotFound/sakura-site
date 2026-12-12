@@ -39,7 +39,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Positive and negative errors cancel in the mean. Inspect each tail to preserve the direction of the miss.
+
+Putting the quantile 3.2188758 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 3.2188758 down to a whole number. Would `LaplaceDistribution(0, 2)` still cover 90%, and how would you check?

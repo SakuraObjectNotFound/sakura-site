@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `BooleanUtils.xor(new boole
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+As an `if` condition, `BooleanUtils.xor(new boolean[] { true })` takes the branch and `BooleanUtils.xor(new boolean[] { false })` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `BooleanUtils.xor` on your own data, which input would need a different downstream action from the case returning `false`?

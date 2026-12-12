@@ -36,8 +36,8 @@ Take a working 1.27.0 call to `update_inference_endpoint` and repeat it on 1.28.
 
 ## Reflections
 
-I would record whether the caller supplies `tensor_parallel_size` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`huggingface_hub.hf_api.HfApi.update_inference_endpoint` gained `tensor_parallel_size` with a default in 1.28.0. I would first replay the call used in 1.27.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `update_inference_endpoint` use when you omit `tensor_parallel_size` in 1.28.0? Which observable result would you compare with 1.27.0?
+Which layer builds the arguments for `huggingface_hub.hf_api.HfApi.update_inference_endpoint`? What test would tell you whether it still controls `tensor_parallel_size` after the move from 1.27.0 to 1.28.0?

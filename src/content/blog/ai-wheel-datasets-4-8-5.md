@@ -36,8 +36,8 @@ Take a working 4.8.4 call to `embed_array_storage` and repeat it on 4.8.5 with t
 
 ## Reflections
 
-I would record whether the caller supplies `local_files` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.table.embed_array_storage` gained `local_files` with a default in 4.8.5. I would first replay the call used in 4.8.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `embed_array_storage` use when you omit `local_files` in 4.8.5? Which observable result would you compare with 4.8.4?
+Which layer builds the arguments for `datasets.table.embed_array_storage`? What test would tell you whether it still controls `local_files` after the move from 4.8.4 to 4.8.5?

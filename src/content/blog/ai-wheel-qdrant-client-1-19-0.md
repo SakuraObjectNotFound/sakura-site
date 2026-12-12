@@ -36,7 +36,7 @@ Find a call to `get_embedding_size` in your tests that worked with 1.18.0. Bind 
 
 ## Reflections
 
-I would record whether the caller supplies `model_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `qdrant_client.qdrant_fastembed.QdrantFastembedMixin.get_embedding_size` that omits `model_name`. The 1.18.0 signature did not require it, but 1.19.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

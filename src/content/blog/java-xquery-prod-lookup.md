@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,16 +46,16 @@ class Demo {
 
 ```text
 items = 5
-  value = [A]
-  value = [B]
-  value = [C]
-  value = [D]
-  value = [E]
+  xs:string = [A]
+  xs:string = [B]
+  xs:string = [C]
+  xs:string = [D]
+  xs:string = [E]
 items = 2
-  value = [a]
-  value = [c]
+  xs:string = [a]
+  xs:string = [c]
 items = 1
-  value = [13]
+  xs:integer = [13]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -65,7 +68,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["A", "B", "C", "D", "E"]` as displayed strings and the second returns `["a", "c"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `fn:data([['A', 'B', 'C'], ['D', 'E'], []]?*?*)` would keep `A`. This run produced 5 items and ended with `E`. An assertion on the first value alone could let 4 missing items go unnoticed.
 
 ## A question to consider
-Query 1 returns 5 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `fn:data([['A', 'B', 'C'], ['D', 'E'], []]?*?*)`. How would you test all 5 items in result 1 for both omissions and changes in order?

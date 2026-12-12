@@ -41,13 +41,28 @@ bitwiseor: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_bitwise_or_ui64_bcast_3v1d", 0)
+```
+
+```text
+x[flat 0]: 1791095845 -> 1791095846
+bitwiseor: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 1791095845 -> 1791095847
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_bitwise_or_ui64_bcast_3v1d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_bitwise_or_ui64_bcast_3v1d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `bitwiseor`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `BitwiseOr` fixture. Perturbing `x` at flat index 30 (`732152370` to `732152371`) changes 0 entries in `bitwiseor`, compared with 1 at index 0 (`1791095845` to `1791095846`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 60 values in `bitwiseor` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_bitwise_or_ui64_bcast_3v1d`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

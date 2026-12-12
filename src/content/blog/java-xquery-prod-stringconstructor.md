@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [Today is `2012-05-05`]
+  XdmNode = [Today is `2012-05-05`]
 items = 1
-  value = [ *2012-05-05* ]
+  xs:string = [ *2012-05-05* ]
 items = 1
-  value = [` ** `]
+  xs:string = [` ** `]
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
@@ -58,7 +61,9 @@ Preserve whitespace and Unicode spelling when reproducing the input. Browsers an
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The first run returns `["Today is 2012-05-05"]` as displayed strings and the second returns `[" *2012-05-05* "]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+The first query and query 2 each yield one item, yet the type changes from `XdmNode` to `xs:string`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-If the consumer stores one string, which type, ordering or cardinality information must it keep to recover the distinction in this example?
+
+If the caller accepts only `XdmNode`, how should it handle the `xs:string` returned by `` ``[ *`{xs:date('2012-05-05')}`* ]`` ``?

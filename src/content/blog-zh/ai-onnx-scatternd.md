@@ -41,6 +41,18 @@ y: [4, 4, 4] -> [4, 4, 4]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_scatternd", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+y: [4, 4, 4] -> [4, 4, 4]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_scatternd](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatternd)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ changed = 0
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-输入 `data` 的改动在输出 `y` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+在 `ScatterND` 中，一次把 `8` 改成 `9`，另一次把 `1` 改成 `2`，`y` 都没有出现超出容差的差异。样本只覆盖了索引 32 和 0 的这两次改动。我会先保留改动前后的输入值，再找一个能让输出改变的例子。
 
 ## 思考
-这次 `y` 的 64 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+读一遍 `test_scatternd` 的输入表。想让 `y` 至少有一处可见变化，你会先改哪个值？为什么？

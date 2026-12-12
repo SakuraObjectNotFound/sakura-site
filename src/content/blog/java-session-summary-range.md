@@ -4,6 +4,7 @@ description: "A saved summary covers events through a watermark. Append only raw
 pubDate: "2026-10-27"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
 ---
 
 > Series date 2026-10-27. Written and first posted on 12 December 2026.

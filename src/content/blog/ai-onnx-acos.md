@@ -1,5 +1,5 @@
 ---
-title: "Acos in ONNX — a one-element change (Acos)"
+title: "Acos in ONNX — a one-element change, input shape [3, 4, 5]"
 description: "Trace Acos on fixture test_acos at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
@@ -48,7 +48,9 @@ first [1, 2, 0]: 1.303053 -> nan
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `1.303053` to `nan`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Flat index 30 maps to `[1, 2, 0]`. Adding one takes the input to `1.264556`, outside the closed interval `[-1, 1]` where `acos` returns finite real values. The output changes from `1.303053` to `NaN`. I would check `isfinite` before comparing numerical errors.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+How many radians should acos return at exactly 1? Try a value just above 1. Where would you flag the domain error?

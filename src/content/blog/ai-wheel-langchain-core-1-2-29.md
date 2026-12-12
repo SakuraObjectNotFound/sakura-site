@@ -36,8 +36,8 @@ Take a working 0.3.84 call to `count_tokens_approximately` and repeat it on 1.2.
 
 ## Reflections
 
-I would record whether the caller supplies `tokens_per_image` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_core.messages.utils.count_tokens_approximately` gained `tokens_per_image` with a default in 1.2.29. I would first replay the call used in 0.3.84, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `count_tokens_approximately` use when you omit `tokens_per_image` in 1.2.29? Which observable result would you compare with 0.3.84?
+Which layer builds the arguments for `langchain_core.messages.utils.count_tokens_approximately`? What test would tell you whether it still controls `tokens_per_image` after the move from 0.3.84 to 1.2.29?

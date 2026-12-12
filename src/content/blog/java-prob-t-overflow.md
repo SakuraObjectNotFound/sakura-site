@@ -40,7 +40,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Degrees of freedom control tail weight. The same cut has a different meaning in a small sample.
+
+Each window has a 4.2809664% chance of exceeding 2. Scaling to 250 windows gives an expected count of 10.7024161. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `TDistribution(7)`. What is the expected total for the day?

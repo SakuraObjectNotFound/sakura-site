@@ -36,8 +36,8 @@ Take a working 2026.9.9 call to `load_decision_model` and repeat it on 2026.10.1
 
 ## Reflections
 
-I would record whether the caller supplies `family` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.decision.load_decision_model` gained `family` with a default in 2026.10.1. I would first replay the call used in 2026.9.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `load_decision_model` use when you omit `family` in 2026.10.1? Which observable result would you compare with 2026.9.9?
+Which layer builds the arguments for `unsloth_zoo.mlx.decision.load_decision_model`? What test would tell you whether it still controls `family` after the move from 2026.9.9 to 2026.10.1?

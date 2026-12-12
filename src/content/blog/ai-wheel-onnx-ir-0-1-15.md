@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "onnx_ir-0.1.15-py3-none-any.whl" "onnx_ir.passes.com
 
 ## Reflections
 
-I would look up references to `call` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.1.15 source contains a synchronous definition for `onnx_ir.passes.common.default_attributes.AddDefaultAttributesPass.call`. The scan found none at that path in 0.1.14. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

@@ -44,6 +44,19 @@ changed = 2
 first [1, 0, 0, 0]: -0.1000517 -> 0.4520265
 ```
 
+## Try a different input position
+
+```python
+probe("test_rotary_embedding_with_rotary_dim", 0)
+```
+
+```text
+input[flat 0]: 0.5488135 -> 1.548814
+output: [2, 4, 3, 8] -> [2, 4, 3, 8]
+changed = 2
+first [0, 0, 0, 0]: 0.1588506 -> 0.6761591
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_rotary_embedding_with_rotary_dim](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_rotary_embedding_with_rotary_dim)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +64,11 @@ first [1, 0, 0, 0]: -0.1000517 -> 0.4520265
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[1, 0, 0, 0]`. It moves from `-0.1000517` to `0.4520265`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 96 and 0 of `input` in separate `RotaryEmbedding` runs. Each run changed 2 entries in `output`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_rotary_embedding`](/blog/ai-onnx-rotary-embedding/). Start with `rotary_embedding_dim` (`4` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `output`, 190 of 192 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_rotary_embedding_with_rotary_dim`, can `first` tell you how much the two sets of 2 positions overlap? Which indices would you retain?

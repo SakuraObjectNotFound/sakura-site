@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "kernels-0.17.0-cp314-cp314t-win32.whl" "kernels.laye
 
 ## Reflections
 
-I would record whether the caller supplies `condition` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.layer.layer.use_kernel_forward_from_hub` gained `condition` with a default in 0.17.0. I would first replay the call used in 0.16.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

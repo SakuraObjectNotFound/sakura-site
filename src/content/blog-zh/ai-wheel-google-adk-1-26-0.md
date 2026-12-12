@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "google_adk-1.26.0-py3-none-any.whl" "google.adk.plug
 
 ## 读后有感
 
-我会在记录里单列 `llm_request` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `google.adk.plugins.bigquery_agent_analytics_plugin.BigQueryAgentAnalyticsPlugin.on_model_error_callback` 的测试里保留一次省略 `llm_request` 的调用。1.25.1 的签名没有要求提供它，1.26.0 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 

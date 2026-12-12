@@ -39,8 +39,8 @@ Find a call to `get_off_policy_mask` in your tests that worked with 0.27.0. Bind
 
 ## Reflections
 
-I would record whether the caller supplies `sampling_per_token_logps` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.trainer.grpo_trainer.GRPOTrainer.get_off_policy_mask` requires `sampling_per_token_logps` in 0.27.1. The name `old_per_token_logps` from 0.27.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `sampling_per_token_logps`? What should happen if it reaches `get_off_policy_mask` without that value?
+Which layer builds the arguments for `trl.trainer.grpo_trainer.GRPOTrainer.get_off_policy_mask`? What test would tell you whether it still controls `sampling_per_token_logps` after the move from 0.27.0 to 0.27.1?

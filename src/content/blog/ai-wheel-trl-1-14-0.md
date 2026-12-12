@@ -36,8 +36,8 @@ Take a working 1.13.0 call to `selective_log_softmax` and repeat it on 1.14.0 wi
 
 ## Reflections
 
-I would record whether the caller supplies `temperature` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.trainer.utils.selective_log_softmax` gained `temperature` with a default in 1.14.0. I would first replay the call used in 1.13.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `selective_log_softmax` use when you omit `temperature` in 1.14.0? Which observable result would you compare with 1.13.0?
+Which layer builds the arguments for `trl.trainer.utils.selective_log_softmax`? What test would tell you whether it still controls `temperature` after the move from 1.13.0 to 1.14.0?

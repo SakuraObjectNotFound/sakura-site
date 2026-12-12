@@ -1,5 +1,5 @@
 ---
-title: "ONNX BatchNormalization：训练 模式"
+title: "ONNX BatchNormalization：训练模式下的输出"
 description: "在 ONNX 15 号算子集中观察按通道归一化。固定 test_batchnorm_example_training_mode 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-11-28
 firstPublished: 2026-12-12
@@ -50,6 +50,25 @@ changed = 1
 first [0]: 0.9624102 -> 0.9609425
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_batchnorm_example_training_mode", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 40
+first [0, 0, 0, 0]: 2.004529 -> 2.341448
+output_mean: [3] -> [3]
+changed = 1
+first [0]: -0.38078 -> -0.37828
+output_var: [3] -> [3]
+changed = 1
+first [0]: 0.9624102 -> 0.9731251
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_batchnorm_example_training_mode](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_batchnorm_example_training_mode)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -57,7 +76,11 @@ first [0]: 0.9624102 -> 0.9609425
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `2.004529` 变到 `2.00017`，同一输出共有 40 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `BatchNormalization` 中分别改动 `x` 的展平索引 60 和 0，`y` 各有 40 项变化，最先报告的坐标分别是 `[0, 0, 0, 0]` 和 `[0, 0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
+
+对照 [`test_batchnorm_epsilon_training_mode`](/zh/blog/ai-onnx-batchnorm-epsilon-training-mode/) 时，我会先核对 `epsilon`。本例省略了这一项，对照例中为 `0.009999999776482582`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`y` 有 80 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_batchnorm_example_training_mode` 里，若只记录 `first`，能判断这两组各 40 个位置有多少处重叠吗？还需要保存哪些索引？

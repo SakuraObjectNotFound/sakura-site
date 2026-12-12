@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Positive and negative errors cancel in the mean. Inspect each tail to preserve the direction of the miss.
+
+At 3, the cumulative share reaches 88.843492%. Of the original population, 18.3939721% lies at or below -2. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include -2 under `LaplaceDistribution(0, 2)`? Would rounding the observations first change the count?

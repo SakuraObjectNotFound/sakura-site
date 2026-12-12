@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `FastMath.floorMod(+4, +3)`
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`FastMath.floorMod(+4, +3)` returned `1`. When I tried `FastMath.floorMod(+4, +0)`, it threw `MathArithmeticException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `FastMath.floorMod` on your own data, which input would need a different downstream action from the case returning `1`?

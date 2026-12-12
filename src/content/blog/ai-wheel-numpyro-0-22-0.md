@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "numpyro-0.22.0-py3-none-any.whl" "numpyro.infer.hmc.
 
 ## Reflections
 
-I would record whether the caller supplies `model_args` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`numpyro.infer.hmc.HMC.postprocess_fn` requires `model_args` in 0.22.0. The name `args` from 0.21.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `model_args`? What should happen if it reaches `postprocess_fn` without that value?
+Which layer builds the arguments for `numpyro.infer.hmc.HMC.postprocess_fn`? What test would tell you whether it still controls `model_args` after the move from 0.21.0 to 0.22.0?

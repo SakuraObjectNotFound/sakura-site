@@ -45,13 +45,28 @@ changed = 1
 first [10, 0, 0]: 0.3827324 -> 1.382732
 ```
 
+## Try a different input position
+
+```python
+probe("test_slice_neg", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [20, 9, 5] -> [20, 9, 5]
+changed = 1
+first [0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_slice_neg](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_slice_neg)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[10, 0, 0]`. It moves from `0.3827324` to `1.382732`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Slice` runs report one change. Editing flat index 500 moves the output at `[10, 0, 0]` from `0.3827324` to `1.382732`. Editing 0 changes `[0, 0, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 899 of 900 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_slice_neg` were swapped, what would a count-only test miss? How would you check both `[10, 0, 0]` and `[0, 0, 0]`?

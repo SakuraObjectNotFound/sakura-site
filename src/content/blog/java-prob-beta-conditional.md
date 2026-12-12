@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+The first cut at 0.2 retains 65.536% of all observations. Just 10.9375% of the original set clears 0.5. I would label the denominator of 16.6893005% as observations above 0.2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 0.2 under `BetaDistribution(2, 5)`. How many would you expect to clear 0.5?

@@ -4,6 +4,7 @@ description: "A support question has several equivalent manuals. When any one is
 pubDate: "2026-08-03"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
 ---
 
 > Series date 2026-08-03. Written and first posted on 12 December 2026.

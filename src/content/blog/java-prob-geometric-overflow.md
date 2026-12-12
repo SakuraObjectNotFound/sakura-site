@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+Each window has a 17.7978516% chance of exceeding 5. Scaling to 250 windows gives an expected count of 44.4946289. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `GeometricDistribution(0.25)`. What is the expected total for the day?

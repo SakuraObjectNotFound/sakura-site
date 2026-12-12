@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 7 covers 89.9887085%, while 8 covers 92.4915314%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `GeometricDistribution(0.25)`, how many extra exceedances per thousand would you expect if the cutoff fell from 8 to 7?

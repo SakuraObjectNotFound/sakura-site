@@ -36,7 +36,7 @@ Take a working 2.6.9 call to `ensure_channel_ready` and repeat it on 2.6.10 with
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymilvus.client.async_grpc_handler.AsyncGrpcHandler.ensure_channel_ready` gained `timeout` with a default in 2.6.10. I would first replay the call used in 2.6.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

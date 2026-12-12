@@ -37,8 +37,8 @@ Search your call sites for `is_hijax`. Trace one value through the wrapper down 
 
 ## Reflections
 
-I would record whether the caller supplies `hijax` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `flax 0.12.3`, I would search configuration dictionaries for `is_hijax`. The signature of `flax.nnx.graph.vars_as` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `is_hijax` go when you replay a call to `vars_as` against 0.12.3? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `flax.nnx.graph.vars_as`? What test would tell you whether it still controls `is_hijax` after the move from 0.12.2 to 0.12.3?

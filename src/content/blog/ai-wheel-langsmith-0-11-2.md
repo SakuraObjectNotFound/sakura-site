@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "langsmith-0.11.2-py3-none-any.whl" "langsmith.integr
 
 ## Reflections
 
-I would record whether the caller supplies `recording_mode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.integrations.livekit.configure_livekit` gained `recording_mode` with a default in 0.11.2. I would first replay the call used in 0.11.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `configure_livekit` use when you omit `recording_mode` in 0.11.2? Which observable result would you compare with 0.11.1?
+Which layer builds the arguments for `langsmith.integrations.livekit.configure_livekit`? What test would tell you whether it still controls `recording_mode` after the move from 0.11.1 to 0.11.2?

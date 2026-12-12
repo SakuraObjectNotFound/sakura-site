@@ -1,5 +1,5 @@
 ---
-title: "HardSigmoid in ONNX — a one-element change (HardSigmoid)"
+title: "HardSigmoid in ONNX — a one-element change, input shape [3, 4, 5]"
 description: "Trace HardSigmoid on fixture test_hardsigmoid at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
@@ -41,6 +41,18 @@ changed = 1
 first [1, 2, 0]: 0.6774737 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_hardsigmoid", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_hardsigmoid](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_hardsigmoid)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ first [1, 2, 0]: 0.6774737 -> 1
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `0.6774737` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `HardSigmoid` fixture. Perturbing `x` at flat index 30 (`0.1549474` to `1.154947`) changes one entry in `y`, compared with 0 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_hardsigmoid`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

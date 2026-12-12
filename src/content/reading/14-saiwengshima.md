@@ -15,10 +15,10 @@ sourceUrl: "https://ctext.org/huainanzi/ren-xian-xun/zhs"
 sourceDate: "Western Han period"
 readBasisEn: "Classical passage from Huainanzi; English translation prepared for this reading guide."
 readBasisZh: "依据《淮南子》原文；英文为本阅读札记新译。"
-authorNoteEn: "The story keeps revising what a neighbor thinks an event means: a missing horse, a return with another horse, an injury, and a war. Its repeated question slows down immediate judgment. I find the ending’s idea of change useful as a reminder to separate what has happened from what we predict will happen next."
-authorNoteZh: "故事不断改写邻人对一件事的判断：马走失、带马归来、儿子受伤、边境战争。反复出现的问句让即时判断慢下来。我觉得结尾关于变化的提醒很实用：把已经发生的事，与我们预测接下来会发生的事分开。"
-questionEn: "When an event feels clearly good or bad, what future detail might change your reading of it?"
-questionZh: "一件事看起来明显是好是坏时，未来的什么变化可能改变你的判断？"
+authorNoteEn: "The neighbours come to console the family and, a few months later, to congratulate them. Each visit calls for a familiar phrase. The old man answers with a question. When I reach the line about nine in ten dying, I think of the earlier visitors. Whose sons once rode past this door?"
+authorNoteZh: "邻人来宽慰，过了几个月又来道贺。每次旁人都已经想好了该说哪一种话，老人却只回一句问话。读到“死者十九”，我又想到早先来串门的那些人。谁家的儿子也曾骑马经过这扇门？"
+questionEn: "Cover the closing judgement. After which visit would you stop the tale? Whose ending would that be?"
+questionZh: "若把最后一句议论遮住，你会把故事停在哪一次邻人来访之后？停在这里，会是谁家的结局？"
 publicDomain: true
 ---
 

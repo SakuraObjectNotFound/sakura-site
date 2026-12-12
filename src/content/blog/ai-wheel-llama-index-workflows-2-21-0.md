@@ -36,7 +36,7 @@ Take a working 2.20.0 call to `replay_ticks_stream` and repeat it on 2.21.0 with
 
 ## Reflections
 
-I would record whether the caller supplies `run_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.runtime.control_loop.replay_ticks_stream` gained `run_id` with a default in 2.21.0. I would first replay the call used in 2.20.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

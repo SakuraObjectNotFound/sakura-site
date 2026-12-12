@@ -42,7 +42,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
+
 Clamping to month end loses the original day. Retain the contractual anchor across repeated renewals.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Starting at the end of January, do two one-month additions land on the same March date as adding two months at once?

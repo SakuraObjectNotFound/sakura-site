@@ -36,8 +36,8 @@ Take a working 2.87.1 call to `save_as_markdown` and repeat it on 2.88.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `enable_chart_tables` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.DoclingDocument.save_as_markdown` gained `enable_chart_tables` with a default in 2.88.0. I would first replay the call used in 2.87.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_as_markdown` use when you omit `enable_chart_tables` in 2.88.0? Which observable result would you compare with 2.87.1?
+Which layer builds the arguments for `docling_core.types.doc.document.DoclingDocument.save_as_markdown`? What test would tell you whether it still controls `enable_chart_tables` after the move from 2.87.1 to 2.88.0?

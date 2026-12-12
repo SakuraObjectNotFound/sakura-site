@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [a text Node]
+  XdmNode = [a text Node]
 items = 1
-  value = [A text Node]
+  XdmNode = [A text Node]
 items = 1
-  value = [text node]
+  XdmNode = [text node]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -58,7 +61,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The first run returns `["a text Node"]` as displayed strings and the second returns `["A text Node"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`let $var := text {"a text Node"} return fn:root($var)` still returns a node. Reading `a text Node` gives me its text. To navigate the tree later, I would keep the `XdmNode` itself.
 
 ## A question to consider
-The first result prints as `a text Node`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+What happens if Java calls `getRoot()` on the returned node? How does the result relate to the node you started with?

@@ -36,8 +36,8 @@ Take a working 2.8.0 call to `list` and repeat it on 2.9.0 with the same argumen
 
 ## Reflections
 
-I would record whether the caller supplies `sort_field` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.client.beta_prompts.BetaPrompts.list` gained `sort_field` with a default in 2.9.0. I would first replay the call used in 2.8.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `list` use when you omit `sort_field` in 2.9.0? Which observable result would you compare with 2.8.0?
+Which layer builds the arguments for `mistralai.client.beta_prompts.BetaPrompts.list`? What test would tell you whether it still controls `sort_field` after the move from 2.8.0 to 2.9.0?

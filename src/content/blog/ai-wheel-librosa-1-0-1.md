@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "librosa-1.0.1-py3-none-any.whl" "librosa.effects.pit
 
 ## Reflections
 
-I would record whether the caller supplies `n_fft` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`librosa.effects.pitch_shift` gained `n_fft` with a default in 1.0.1. I would first replay the call used in 1.0.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `pitch_shift` use when you omit `n_fft` in 1.0.1? Which observable result would you compare with 1.0.0?
+Which layer builds the arguments for `librosa.effects.pitch_shift`? What test would tell you whether it still controls `n_fft` after the move from 1.0.0 to 1.0.1?

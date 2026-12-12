@@ -47,7 +47,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`ArithmeticUtils.pow(21, 7)` and `ArithmeticUtils.pow(21l, 7l)` both print `1801088541`. Inside `show`, `value.getClass().getSimpleName()` reveals a `Integer` in the first call and a `Long` in the second. A text comparison would miss that difference.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `ArithmeticUtils.pow` on your own data, which input would need a different downstream action from the case returning `1`?

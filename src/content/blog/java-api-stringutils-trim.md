@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `StringUtils.trim("")` to `
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.trim("x")` returns `"x"` of length 1. Compare `StringUtils.trim(" ")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `""`?
+
+When you use `StringUtils.trim` on your own data, which input would need a different downstream action from the case returning `""`?

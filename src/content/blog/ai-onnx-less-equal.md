@@ -41,13 +41,29 @@ less_equal: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_less_equal", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+less_equal: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_less_equal](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_less_equal)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `less_equal`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `LessOrEqual`, neither the first edit (`0.1549474` to `1.154947`) nor the second (`1.764052` to `2.764052`) changed `less_equal` beyond tolerance. That covers just two changes, at indices 30 and 0. I would keep those input pairs alongside a positive control that does affect the output.
+
+Compare the inputs here (`float32 [3, 4, 5], float32 [3, 4, 5]`) with those in [`test_less_equal_bcast`](/blog/ai-onnx-less-equal-bcast/) (`float32 [3, 4, 5], float32 [5]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-None of the 60 values in `less_equal` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_less_equal`. Which value would you change first to make at least one difference visible in `less_equal`, and why?

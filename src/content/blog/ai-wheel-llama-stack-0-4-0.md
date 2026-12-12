@@ -39,8 +39,8 @@ Find a call to `openai_create_vector_store_file_batch` in your tests that worked
 
 ## Reflections
 
-I would record whether the caller supplies `params` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routing_tables.vector_stores.VectorStoresRoutingTable.openai_create_vector_store_file_batch` requires `params` in 0.4.0. The name `file_ids` from 0.3.5 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `params`? What should happen if it reaches `openai_create_vector_store_file_batch` without that value?
+Which layer builds the arguments for `llama_stack.core.routing_tables.vector_stores.VectorStoresRoutingTable.openai_create_vector_store_file_batch`? What test would tell you whether it still controls `params` after the move from 0.3.5 to 0.4.0?

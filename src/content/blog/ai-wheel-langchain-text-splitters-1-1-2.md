@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_text_splitters-1.1.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for langchain-core beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `langchain-core 1.2.13` as a boundary case. It satisfies the specifier in `langchain-text-splitters 1.1.1` and falls outside the one in 1.1.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `langchain-core`? What version would the resolver pick after the upgrade?
+Does the version of `langchain-core` used with `langchain-text-splitters 1.1.2` meet both `<2.0.0,>=1.2.13` and `<2.0.0,>=1.2.31`? Which constraint could block a rollback?

@@ -36,7 +36,7 @@ Take a working 2.60.2 call to `get_row_bounding_boxes` and repeat it on 2.61.0 w
 
 ## Reflections
 
-I would record whether the caller supplies `minimal` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.TableData.get_row_bounding_boxes` gained `minimal` with a default in 2.61.0. I would first replay the call used in 2.60.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

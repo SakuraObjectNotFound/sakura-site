@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "gluonts-0.16.3-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for numpy beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `numpy 2.2` as a boundary case. It satisfies the specifier in `gluonts 0.16.3` and falls outside the one in 0.16.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `numpy`? What version would the resolver pick after the upgrade?
+Does the version of `numpy` used with `gluonts 0.16.3` meet both `<2.2,>=1.16` and `<2.5,>=1.16`? Which constraint could block a rollback?

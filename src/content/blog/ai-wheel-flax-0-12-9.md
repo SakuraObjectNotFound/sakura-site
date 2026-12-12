@@ -37,7 +37,7 @@ Search your call sites for `has_qdd`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `has_qdd` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `flax 0.12.9`, I would search configuration dictionaries for `has_qdd`. The signature of `flax.nnx.variablelib.GetVariable.abstract_eval` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

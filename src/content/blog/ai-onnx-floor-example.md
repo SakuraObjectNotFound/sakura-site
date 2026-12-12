@@ -1,5 +1,5 @@
 ---
-title: "Floor in ONNX — a one-element change (Floor)"
+title: "Floor in ONNX — a one-element change, input shape [3]"
 description: "Trace Floor on fixture test_floor_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-05-18
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 1
 first [1]: 1 -> 2
 ```
 
+## Try a different input position
+
+```python
+probe("test_floor_example", 0)
+```
+
+```text
+x[flat 0]: -1.5 -> -0.5
+y: [3] -> [3]
+changed = 1
+first [0]: -2 -> -1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_floor_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_floor_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1]: 1 -> 2
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1]`. It moves from `1` to `2`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Floor` runs report one change. Editing flat index 1 moves the output at `[1]` from `1` to `2`. Editing 0 changes `[0]` from `-2` to `-1`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_floor_example` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

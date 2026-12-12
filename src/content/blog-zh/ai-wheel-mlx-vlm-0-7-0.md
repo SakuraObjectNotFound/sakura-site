@@ -36,8 +36,8 @@ python inspect_ai_wheel.py "mlx_vlm-0.7.0-py3-none-any.whl" "mlx_vlm.utils.load_
 
 ## 读后有感
 
-我会在记录里单列 `sampling` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `mlx-vlm 0.7.0` 时，我会先在配置字典里找 `fps`。`mlx_vlm.utils.load_video` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 
-在 0.7.0 里重放一次 `load_video` 调用，参数 `fps` 最终去了哪里？把外层封装也一起查一遍。
+项目中哪一层组装了传给 `mlx_vlm.utils.load_video` 的参数？从 0.6.17 升到 0.7.0 后，怎样用一次测试查明 `fps` 是否仍由这一层决定？

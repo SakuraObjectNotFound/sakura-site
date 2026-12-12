@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+At 5, the cumulative share reaches 82.2021484%. Of the original population, 43.75% lies at or below 1. Subtracting the two readings isolates the interval.Exactly 18.75% of the mass sits at 1.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `GeometricDistribution(0.25)`, what probability would you report if the lower endpoint 1 counted too?

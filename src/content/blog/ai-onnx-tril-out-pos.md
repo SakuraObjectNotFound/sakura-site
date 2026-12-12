@@ -42,6 +42,19 @@ changed = 1
 first [2, 0]: 7 -> 8
 ```
 
+## Try a different input position
+
+```python
+probe("test_tril_out_pos", 0)
+```
+
+```text
+x[flat 0]: 5 -> 6
+y: [4, 5] -> [4, 5]
+changed = 1
+first [0, 0]: 5 -> 6
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tril_out_pos](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tril_out_pos)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [2, 0]: 7 -> 8
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2, 0]`. It moves from `7` to `8`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Trilu` runs report one change. Editing flat index 10 moves the output at `[2, 0]` from `7` to `8`. Editing 0 changes `[0, 0]` from `5` to `6`. A count alone would miss a misplaced value.
+
+I would compare the first runs of `test_tril_out_pos` and [`test_tril_pos`](/blog/ai-onnx-tril-pos/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `y`, 19 of 20 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_tril_out_pos` were swapped, what would a count-only test miss? How would you check both `[2, 0]` and `[0, 0]`?

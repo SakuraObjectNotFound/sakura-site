@@ -39,7 +39,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The exponential waiting time is memoryless. Scheduled bursts give you a reason to revisit that assumption.
+
+Mark the median 4.1588831 between 1.7260924 and 8.3177662. The lower half of that interval spans 2.4327906 and the upper half spans 4.1588831. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `ExponentialDistribution(6)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

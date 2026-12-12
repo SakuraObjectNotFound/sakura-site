@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [AQIDBA==]
+  xs:base64Binary = [AQIDBA==]
 items = 1
-  value = [01020304]
+  xs:hexBinary = [01020304]
 items = 1
-  value = [qrvM]
+  xs:base64Binary = [qrvM]
 ```
 
 Write down the cardinality allowed by the caller, then check the actual type. An empty sequence, one empty string and a boolean false behave differently in later operations even if a UI renders all three as blank.
@@ -58,7 +61,9 @@ Write down the cardinality allowed by the caller, then check the actual type. An
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The first run returns `["AQIDBA=="]` as displayed strings and the second returns `["01020304"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:base64Binary(xs:hexBinary("01020304"))` and query 2 each yield one item, yet the type changes from `xs:base64Binary` to `xs:hexBinary`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `AQIDBA==`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:base64Binary`, how should it handle the `xs:hexBinary` returned by `xs:hexBinary(xs:base64Binary("AQIDBA=="))`?

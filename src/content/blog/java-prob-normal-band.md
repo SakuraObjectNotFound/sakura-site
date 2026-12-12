@@ -40,7 +40,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-A symmetric curve can conceal a second population of slow requests. Inspect those requests separately.
+
+At 14, the cumulative share reaches 84.1344746%. Of the original population, 30.8537539% lies at or below 11. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 11 under `NormalDistribution(12, 2)`? Would rounding the observations first change the count?

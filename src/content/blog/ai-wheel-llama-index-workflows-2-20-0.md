@@ -36,7 +36,7 @@ Take a working 2.19.1 call to `validate_graph` and repeat it on 2.20.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `catch_error_steps` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.representation.validate.validate_graph` gained `catch_error_steps` with a default in 2.20.0. I would first replay the call used in 2.19.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

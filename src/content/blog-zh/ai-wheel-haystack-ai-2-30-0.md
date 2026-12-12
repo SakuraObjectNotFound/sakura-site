@@ -37,7 +37,7 @@ python inspect_ai_wheel.py "haystack_ai-2.30.0-py3-none-any.whl" "haystack.testi
 
 ## 读后有感
 
-我会先查应用里谁引用了 `test_count_not_empty_async`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 2.30.0 的源码里，`haystack.testing.document_store_async.CountDocumentsAsyncTest.test_count_not_empty_async` 是异步定义。2.29.0 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

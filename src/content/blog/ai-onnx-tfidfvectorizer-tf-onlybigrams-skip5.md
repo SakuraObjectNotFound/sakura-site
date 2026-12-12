@@ -1,5 +1,5 @@
 ---
-title: "TfIdfVectorizer in ONNX — tf onlybigrams skip5"
+title: "TfIdfVectorizer in ONNX — counting bigrams with gaps of up to 5 tokens"
 description: "Trace TfIdfVectorizer on fixture test_tfidfvectorizer_tf_onlybigrams_skip5 at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
@@ -41,6 +41,18 @@ changed = 1
 first [5]: 3 -> 2
 ```
 
+## Try a different input position
+
+```python
+probe("test_tfidfvectorizer_tf_onlybigrams_skip5", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [7] -> [7]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_onlybigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_onlybigrams_skip5)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,11 @@ first [5]: 3 -> 2
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[5]`. It moves from `3` to `2`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `TfIdfVectorizer` fixture. Perturbing `X` at flat index 6 (`8` to `9`) changes one entry in `Y`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_tfidfvectorizer_tf_only_bigrams_skip0`](/blog/ai-onnx-tfidfvectorizer-tf-only-bigrams-skip0/). Start with `max_skip_count` (`5` here, `0` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `Y`, 6 of 7 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_tfidfvectorizer_tf_onlybigrams_skip5`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

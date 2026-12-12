@@ -42,6 +42,19 @@ changed = 1
 first [1, 2]: 0.2088768 -> 1.208877
 ```
 
+## Try a different input position
+
+```python
+probe("test_castlike_DOUBLE_to_FLOAT", 0)
+```
+
+```text
+input[flat 0]: 0.3154284 -> 1.315428
+output: [3, 4] -> [3, 4]
+changed = 1
+first [0, 0]: 0.3154283 -> 1.315428
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_castlike_DOUBLE_to_FLOAT](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_castlike_DOUBLE_to_FLOAT)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 2]: 0.2088768 -> 1.208877
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[1, 2]`. It moves from `0.2088768` to `1.208877`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `CastLike` runs report one change. Editing flat index 6 moves the output at `[1, 2]` from `0.2088768` to `1.208877`. Editing 0 changes `[0, 0]` from `0.3154283` to `1.315428`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `output`, 11 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_castlike_DOUBLE_to_FLOAT` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

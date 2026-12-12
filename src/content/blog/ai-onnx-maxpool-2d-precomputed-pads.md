@@ -41,6 +41,18 @@ changed = 1
 first [0, 0, 0, 0]: 13 -> 14
 ```
 
+## Try a different input position
+
+```python
+probe("test_maxpool_2d_precomputed_pads", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 5, 5] -> [1, 1, 5, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_maxpool_2d_precomputed_pads](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_maxpool_2d_precomputed_pads)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,11 @@ first [0, 0, 0, 0]: 13 -> 14
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `13` to `14`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `MaxPool` fixture. Perturbing `x` at flat index 12 (`13` to `14`) changes one entry in `y`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+I would compare the first runs of `test_maxpool_2d_precomputed_pads` and [`test_maxpool_with_argmax_2d_precomputed_pads`](/blog/ai-onnx-maxpool-with-argmax-2d-precomputed-pads/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `y`, 24 of 25 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_maxpool_2d_precomputed_pads`, use the same starting value at indices 12 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -4,6 +4,7 @@ description: "A shipping question needs the parcel status. The service object al
 pubDate: "2026-07-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
 ---
 
 > Series date 2026-07-29. Written and first posted on 12 December 2026.

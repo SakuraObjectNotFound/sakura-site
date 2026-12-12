@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "langsmith-0.16.11-py3-none-any.whl" "langsmith.resou
 
 ## Reflections
 
-I would record whether the caller supplies `custom_hostname` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.resources.data_planes.DataPlanesResource.create` gained `custom_hostname` with a default in 0.16.11. I would first replay the call used in 0.16.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

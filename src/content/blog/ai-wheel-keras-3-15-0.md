@@ -33,8 +33,8 @@ python inspect_ai_wheel.py "keras-3.15.0-py3-none-any.whl" "keras.src.backend.ja
 
 ## Reflections
 
-I would record whether the caller supplies `inputs` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `keras.src.backend.jax.rnn.gru` that omits `inputs`. The 3.12.2 signature did not require it, but 3.15.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `inputs`? What should happen if it reaches `gru` without that value?
+Which layer builds the arguments for `keras.src.backend.jax.rnn.gru`? What test would tell you whether it still controls `inputs` after the move from 3.12.2 to 3.15.0?

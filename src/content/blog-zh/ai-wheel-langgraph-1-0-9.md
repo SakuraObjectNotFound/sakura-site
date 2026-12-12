@@ -34,8 +34,8 @@ python inspect_ai_wheel.py "langgraph-1.0.9-py3-none-any.whl"
 
 ## 读后有感
 
-我会把项目锁文件里的 langgraph-prebuilt 与这两条声明并排放置。元数据约束描述解析器可以选择的范围；实际装进环境的版本还要看其他依赖和锁文件。
+取 `langgraph-prebuilt 1.0.7` 作为边界样本。它符合 `langgraph 1.0.8` 的版本约束，却落在 1.0.9 的允许范围之外。这只检验表中这一项，完整安装还要看平台和其他依赖。
 
 ## 思考
 
-在你的项目里，哪个包对 `langgraph-prebuilt` 的版本限制最严？升级后，解析器会选中哪个版本？
+在你部署 `langgraph 1.0.9` 的环境中，实际锁定的 `langgraph-prebuilt` 版本同时符合 `<1.1.0,>=1.0.7` 和 `<1.1.0,>=1.0.8` 吗？如果需要回滚，哪一项会先阻止它？

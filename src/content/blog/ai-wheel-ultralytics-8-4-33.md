@@ -37,8 +37,8 @@ Search your call sites for `max_samples`. Trace one value through the wrapper do
 
 ## Reflections
 
-I would record whether the caller supplies `iterations` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `ultralytics 8.4.33`, I would search configuration dictionaries for `max_samples`. The signature of `ultralytics.utils.tuner.run_ray_tune` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `max_samples` go when you replay a call to `run_ray_tune` against 8.4.33? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `ultralytics.utils.tuner.run_ray_tune`? What test would tell you whether it still controls `max_samples` after the move from 8.4.32 to 8.4.33?

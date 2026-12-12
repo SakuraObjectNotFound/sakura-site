@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "google_genai-1.69.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for google-auth beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `google-auth 2.47.0` as a boundary case. It satisfies the specifier in `google-genai 1.68.0` and falls outside the one in 1.69.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `google-auth`? What version would the resolver pick after the upgrade?
+Does the version of `google-auth` used with `google-genai 1.69.0` meet both `<3.0.0,>=2.47.0` and `<3.0.0,>=2.48.1`? Which constraint could block a rollback?

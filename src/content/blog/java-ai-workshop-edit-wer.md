@@ -42,7 +42,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
+
 Many insertions can push WER above one. Clipping to 100% hides excessively long transcripts.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A reference has 20 words. If all 25 errors are insertions, how long is the transcript? What does a rate of 1.25 measure?

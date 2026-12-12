@@ -36,7 +36,7 @@ Take a working 1.19.1 call to `get_optimizations` and repeat it on 1.20.0 with t
 
 ## Reflections
 
-I would record whether the caller supplies `with_` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`qdrant_client.qdrant_client.QdrantClient.get_optimizations` gained `with_` with a default in 1.20.0. I would first replay the call used in 1.19.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

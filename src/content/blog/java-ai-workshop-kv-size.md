@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
+
 Paging, alignment and unused batch slots can add storage. This calculates one layer's logical payload.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Scale the 512-token result to 32 layers. How many MiB is that, and what doubles for two independent sequences?

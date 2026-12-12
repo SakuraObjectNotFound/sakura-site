@@ -42,7 +42,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
+
 Minus one millisecond belongs to the final slot of the previous second. Truncation toward zero changes the partition.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Split one millisecond before the epoch into seconds and a non-negative remainder. Can you reconstruct −1 exactly?

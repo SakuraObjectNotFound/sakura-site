@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `ClassPathUtils.pathToPacka
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`ClassPathUtils.pathToPackage("a")` returns `"a"` of length 1. Compare `ClassPathUtils.pathToPackage("")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+When you use `ClassPathUtils.pathToPackage` on your own data, which input would need a different downstream action from the case returning `a`?

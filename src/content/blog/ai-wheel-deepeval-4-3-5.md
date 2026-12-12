@@ -38,8 +38,8 @@ Search your call sites for `barges_this_conversation`. Trace one value through t
 
 ## Reflections
 
-I would record whether the caller supplies `prepared_barge` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `deepeval 4.3.5`, I would search configuration dictionaries for `barges_this_conversation`. The signature of `deepeval.voice.duplex.DuplexExchange.run` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `barges_this_conversation` go when you replay a call to `run` against 4.3.5? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `deepeval.voice.duplex.DuplexExchange.run`? What test would tell you whether it still controls `barges_this_conversation` after the move from 4.3.4 to 4.3.5?

@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,18 +45,18 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 8
-  value = [65]
-  value = [32]
-  value = [83]
-  value = [116]
-  value = [114]
-  value = [105]
-  value = [110]
-  value = [103]
+  xs:integer = [65]
+  xs:integer = [32]
+  xs:integer = [83]
+  xs:integer = [116]
+  xs:integer = [114]
+  xs:integer = [105]
+  xs:integer = [110]
+  xs:integer = [103]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 ```
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
@@ -66,7 +69,9 @@ items = 1
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-第一组返回 `["true"]`，第二组是 `["65", "32", "83", "116", "114", "105", "110", "103"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `fn:string-to-codepoints(xs:string("A String"))` 交给只读首项的调用方，能留下的就只有 `65`。本次查询共返回 8 项，最后一项是 `103`。只断言第一项，少返回 7 项也可能通过。
 
 ## 思考
-第 2 条查询返回 8 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `fn:exists(fn:string-to-codepoints("A String"))` 所在的这组查询。怎样为第 2 组的 8 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

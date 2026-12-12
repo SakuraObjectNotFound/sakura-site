@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_mcp_adapters-0.3.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for mcp beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `mcp 2.0.0` as a boundary case. It satisfies the specifier in `langchain-mcp-adapters 0.3.1` and falls outside the one in 0.3.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `mcp`? What version would the resolver pick after the upgrade?
+Does the version of `mcp` used with `langchain-mcp-adapters 0.3.2` meet both `>=1.24.0` and `<2.0.0,>=1.24.0`? Which constraint could block a rollback?

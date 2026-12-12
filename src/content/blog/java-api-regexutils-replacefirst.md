@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `RegExUtils.replaceFirst(""
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I compared `"zzz"` from `RegExUtils.replaceFirst("", "", "zzz")` with `"zzzx"` from `RegExUtils.replaceFirst("x", "", "zzz")`. Counting from one, the first difference is at position 4. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `zzz`?
+
+When you use `RegExUtils.replaceFirst` on your own data, which input would need a different downstream action from the case returning `zzz`?

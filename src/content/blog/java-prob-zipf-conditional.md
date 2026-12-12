@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Ranks start at one. Map unobserved keys explicitly before converting identifiers into ranks.
+
+The first cut at 2 retains 48.6133003% of all observations. Just 22.8442087% of the original set clears 7. I would label the denominator of 46.9916845% as observations above 2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 2 under `ZipfDistribution(30, 1.3)`. How many would you expect to clear 7?

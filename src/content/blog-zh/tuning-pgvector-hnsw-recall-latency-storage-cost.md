@@ -108,3 +108,11 @@ pgvector 1.0.0 于 2026-12-08 发布，默认启用 HNSW iterative scan，并调
 - [Spring AI RAG 评估](/zh/blog/evaluate-rag-retrieval-and-answers/)
 - [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [可运行的示例项目](/zh/projects/)
+
+## 读后有感
+
+若两组参数的平均召回率相同，我会摊开各自漏掉的问题。一组漏的是十个近义问法，另一组漏的是唯一一条停服流程。给高风险问题单列一栏，才知道索引节省的几毫秒换来了什么。
+
+## 思考
+
+哪些问题值得在近似检索之后再跑一次精确查询？你会用什么条件触发它？

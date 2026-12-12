@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-1]
+  xs:negativeInteger = [-1]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [65535]
+  xs:unsignedShort = [65535]
 ```
 
 Record the numeric input type beside the value. Identical printed digits can originate from integers, decimals or doubles, a distinction that matters to later division and rounding.
@@ -58,7 +61,9 @@ Record the numeric input type beside the value. Identical printed digits can ori
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The first run returns `["-1"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:round-half-to-even(xs:negativeInteger("-1"))` and query 2 each yield one item, yet the type changes from `xs:negativeInteger` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `-1`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:negativeInteger`, how should it handle the `xs:boolean` returned by `round-half-to-even(3.567812E+3, 2) eq 3567.81E0`?

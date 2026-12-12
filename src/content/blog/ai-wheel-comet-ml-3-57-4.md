@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "comet_ml-3.57.4-py3-none-any.whl" "comet_ml.connecti
 
 ## Reflections
 
-I would look up references to `setup_ca_certs_from_dir` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 3.57.4 source contains a synchronous definition for `comet_ml.connection.ca_certs.setup_ca_certs_from_dir`. The scan found none at that path in 3.57.3. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

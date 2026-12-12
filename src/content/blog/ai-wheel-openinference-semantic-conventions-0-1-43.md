@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "openinference_semantic_conventions-0.1.43-py3-none-a
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `Python 3.15.0` as a boundary case. It satisfies the specifier in `openinference-semantic-conventions 0.1.43` and falls outside the one in 0.1.42. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `openinference-semantic-conventions 0.1.43` meet both `<3.15,>=3.10` and `<3.16,>=3.10`? Which constraint could block a rollback?

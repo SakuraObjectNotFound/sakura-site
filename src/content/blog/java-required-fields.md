@@ -4,6 +4,7 @@ description: "Before importing an expense claim, list every missing field in dec
 pubDate: "2026-06-25"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
 ---
 
 > Series date 2026-06-25. Written and first posted on 12 December 2026.

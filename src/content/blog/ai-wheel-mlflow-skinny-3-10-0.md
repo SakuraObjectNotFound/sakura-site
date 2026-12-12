@@ -39,8 +39,8 @@ Find a call to `link_prompts_to_trace` in your tests that worked with 3.9.0. Bin
 
 ## Reflections
 
-I would record whether the caller supplies `trace_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlflow.store.tracking.abstract_store.AbstractStore.link_prompts_to_trace` requires `trace_id` in 3.10.0. The name `_trace_id` from 3.9.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `trace_id`? What should happen if it reaches `link_prompts_to_trace` without that value?
+Which layer builds the arguments for `mlflow.store.tracking.abstract_store.AbstractStore.link_prompts_to_trace`? What test would tell you whether it still controls `trace_id` after the move from 3.9.0 to 3.10.0?

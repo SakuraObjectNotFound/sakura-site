@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+At 8, the cumulative share reaches 83.3333333%. Of the original population, 14.8148148% lies at or below 4. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 4 under `TriangularDistribution(2, 5, 11)`? Would rounding the observations first change the count?

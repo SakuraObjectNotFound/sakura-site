@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
+
 References, prefix sharing and fragmentation affect physical use. This counts logical pages for one sequence.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Token 17 opens a second page. How many more tokens would open a third?

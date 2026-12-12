@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.countMatches("
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+I checked the objects passed to `show`. `StringUtils.countMatches("abba", "a")` supplied `2` (`Integer`) and `StringUtils.countMatches("ab", "")` supplied `0` (`Integer`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `StringUtils.countMatches` on your own data, which input would need a different downstream action from the case returning `0`?

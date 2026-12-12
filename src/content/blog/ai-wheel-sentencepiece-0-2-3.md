@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "sentencepiece-0.2.3-cp310-cp310-macosx_11_0_arm64.wh
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `Python 3.9.0` as a boundary case. It satisfies the specifier in `sentencepiece 0.2.2` and falls outside the one in 0.2.3. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `sentencepiece 0.2.3` meet both `>=3.9` and `>=3.10`? Which constraint could block a rollback?

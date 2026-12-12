@@ -34,8 +34,8 @@ python inspect_ai_wheel.py "pymilvus-2.6.13-py3-none-any.whl" "pymilvus.decorato
 
 ## Reflections
 
-I would record whether the caller supplies `api_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `pymilvus 2.6.13`, I would search configuration dictionaries for `func`. The signature of `pymilvus.decorators.deprecated` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `func` go when you replay a call to `deprecated` against 2.6.13? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `pymilvus.decorators.deprecated`? What test would tell you whether it still controls `func` after the move from 2.6.12 to 2.6.13?

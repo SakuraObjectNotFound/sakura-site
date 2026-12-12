@@ -37,8 +37,8 @@ For 5,333 uncached input tokens and 1,000 output tokens, the two charges add up 
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.0003 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `mistral / voxtral-small-latest`, 100 original requests cost USD 0.08333. With 2,666 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.062326. That is USD 0.021004 less.
 
 ## A question to consider
 
-If input volume rises to 10,666 tokens and output stays fixed, which charge changes?
+For 110 calls to `mistral / voxtral-small-latest` with 2,666 input tokens each and a budget of USD 0.08333, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

@@ -36,7 +36,7 @@ Take a working 2.5.10 call to `list_files` and repeat it on 2.5.11 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `page_token` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.tools.google.drive.GoogleDriveTools.list_files` gained `page_token` with a default in 2.5.11. I would first replay the call used in 2.5.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

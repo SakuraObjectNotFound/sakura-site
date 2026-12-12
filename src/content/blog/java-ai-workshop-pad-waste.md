@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
+
 Compare total padding across bucket policies and record time spent waiting for similar lengths.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Split the shortest and longest sequences into different batches. Can you find a split that saves no padding?

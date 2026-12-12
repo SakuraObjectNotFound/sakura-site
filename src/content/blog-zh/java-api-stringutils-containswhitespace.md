@@ -50,7 +50,9 @@ class Demo {
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-再试一次相邻的两处匹配，并保留原始下标。查找结果用于切片或高亮时，调用方还需要处理匹配失败的返回值。
+
+把 `StringUtils.containsWhitespace` 放进 `if`，`StringUtils.containsWhitespace("a\t")` 会进入分支，`StringUtils.containsWhitespace("a")` 则会跳过。做回归测试时，我会给两条路径各留一个可观察的结果，以免只测到了条件成立的那一边。
 
 ## 思考
+
 把 `StringUtils.containsWhitespace` 用在自己的数据里，哪一种输入必须与 `false` 对应的情况分开处理？

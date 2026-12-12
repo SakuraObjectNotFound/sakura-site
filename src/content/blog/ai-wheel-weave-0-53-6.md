@@ -36,8 +36,8 @@ Take a working 0.53.4 call to `record` and repeat it on 0.53.6 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `input_messages` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.conversation.conversation.SubAgent.record` gained `input_messages` with a default in 0.53.6. I would first replay the call used in 0.53.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `record` use when you omit `input_messages` in 0.53.6? Which observable result would you compare with 0.53.4?
+Which layer builds the arguments for `weave.conversation.conversation.SubAgent.record`? What test would tell you whether it still controls `input_messages` after the move from 0.53.4 to 0.53.6?

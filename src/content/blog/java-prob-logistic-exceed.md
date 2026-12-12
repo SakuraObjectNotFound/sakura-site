@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Increasing scale spreads the thresholds. A hit rate measured at a single cut cannot describe that change.
+
+The cumulative curve reads 66.0756369% at 6. I would mark the upper tail separately as 33.9243631% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `LogisticDistribution(5, 1.5)`, what happens to the expected count above 6 and its share when the sample grows from 100 to 1,000?

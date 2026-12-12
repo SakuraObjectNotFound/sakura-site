@@ -39,8 +39,8 @@ Find a call to `score_batch` in your tests that worked with 0.4.4. Bind its argu
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routers.eval_scoring.ScoringRouter.score_batch` requires `request` in 0.5.0. The name `dataset_id` from 0.4.4 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `request`? What should happen if it reaches `score_batch` without that value?
+Which layer builds the arguments for `llama_stack.core.routers.eval_scoring.ScoringRouter.score_batch`? What test would tell you whether it still controls `request` after the move from 0.4.4 to 0.5.0?

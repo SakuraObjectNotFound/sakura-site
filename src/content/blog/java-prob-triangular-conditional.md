@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+The first cut at 4 retains 85.1851852% of all observations. Just 16.6666667% of the original set clears 8. I would label the denominator of 19.5652174% as observations above 4.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 4 under `TriangularDistribution(2, 5, 11)`. How many would you expect to clear 8?

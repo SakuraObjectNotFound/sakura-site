@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
+
 Weight by actual counts for a partial final batch or unequal replica sizes.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+The last update receives three of four scheduled accumulation steps. How many examples contributed if you update immediately?

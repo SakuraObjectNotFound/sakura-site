@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `Base64.isBase64(new byte[]
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+As an `if` condition, `Base64.isBase64(new byte[] { 'A' })` takes the branch and `Base64.isBase64(new byte[] { 1 })` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `Base64.isBase64` on your own data, which input would need a different downstream action from the case returning `false`?

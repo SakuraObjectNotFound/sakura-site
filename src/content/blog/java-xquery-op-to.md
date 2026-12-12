@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,13 +46,13 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [4]
+  xs:integer = [4]
 items = 3
-  value = [1]
-  value = [2]
-  value = [3]
+  xs:integer = [1]
+  xs:integer = [2]
+  xs:integer = [3]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -62,7 +65,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["4"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `let $x := <e>3</e> return 1 to $x` would keep `1`. This run produced 3 items and ended with `3`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 3 returns 3 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `deep-equal((-1, -2, -3, -4), reverse(-4 to -1))`. How would you test all 3 items in result 3 for both omissions and changes in order?

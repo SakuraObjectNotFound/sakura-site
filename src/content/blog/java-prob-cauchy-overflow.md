@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The Cauchy mean and variance are undefined. Quantiles remain meaningful reference points.
+
+Each window has a 14.7583618% chance of exceeding 2. Scaling to 250 windows gives an expected count of 36.8959044. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `CauchyDistribution(0, 1)`. What is the expected total for the day?

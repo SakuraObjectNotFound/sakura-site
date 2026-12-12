@@ -36,7 +36,7 @@ Take a working 3.6.0 call to `list` and repeat it on 3.7.0 with the same argumen
 
 ## Reflections
 
-I would record whether the caller supplies `channel` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.models.configs.ConfigsResource.list` gained `channel` with a default in 3.7.0. I would first replay the call used in 3.6.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

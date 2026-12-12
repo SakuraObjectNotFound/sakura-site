@@ -36,7 +36,7 @@ Take a working 0.16.3 call to `log_once` and repeat it on 0.17.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `level` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`gluonts.model.forecast_generator.log_once` gained `level` with a default in 0.17.0. I would first replay the call used in 0.16.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

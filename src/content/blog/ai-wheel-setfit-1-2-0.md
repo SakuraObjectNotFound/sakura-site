@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "setfit-1.2.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for evaluate beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `evaluate 0.3.0` as a boundary case. It satisfies the specifier in `setfit 1.1.3` and falls outside the one in 1.2.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `evaluate`? What version would the resolver pick after the upgrade?
+Does the version of `evaluate` used with `setfit 1.2.0` meet both `>=0.3.0` and `>=0.4.6`? Which constraint could block a rollback?

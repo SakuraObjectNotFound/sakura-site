@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `from_tiktoken_encoder` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.1.3 source contains a synchronous definition for `langchain_text_splitters.base.TokenTextSplitter.from_tiktoken_encoder`. The scan found none at that path in 1.1.2. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

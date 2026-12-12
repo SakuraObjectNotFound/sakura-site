@@ -1,5 +1,5 @@
 ---
-title: "TfIdfVectorizer in ONNX — tf onlybigrams levelempty"
+title: "TfIdfVectorizer in ONNX — counting bigrams with an empty unigram list"
 description: "Trace TfIdfVectorizer on fixture test_tfidfvectorizer_tf_onlybigrams_levelempty at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
@@ -41,6 +41,18 @@ changed = 1
 first [1]: 1 -> 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_tfidfvectorizer_tf_onlybigrams_levelempty", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3] -> [3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_onlybigrams_levelempty](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_onlybigrams_levelempty)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,11 @@ first [1]: 1 -> 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1]`. It moves from `1` to `0`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `TfIdfVectorizer` fixture. Perturbing `X` at flat index 6 (`8` to `9`) changes one entry in `Y`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_tfidfvectorizer_tf_onlybigrams_skip5`](/blog/ai-onnx-tfidfvectorizer-tf-onlybigrams-skip5/). Start with `max_skip_count` (`0` here, `5` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `Y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_tfidfvectorizer_tf_onlybigrams_levelempty`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

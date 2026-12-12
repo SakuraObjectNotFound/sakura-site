@@ -36,8 +36,8 @@ Take a working 2.4.12 call to `list_runs` and repeat it on 2.4.13 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `root_execution_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.client.runs.Runs.list_runs` gained `root_execution_id` with a default in 2.4.13. I would first replay the call used in 2.4.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `list_runs` use when you omit `root_execution_id` in 2.4.13? Which observable result would you compare with 2.4.12?
+Which layer builds the arguments for `mistralai.client.runs.Runs.list_runs`? What test would tell you whether it still controls `root_execution_id` after the move from 2.4.12 to 2.4.13?

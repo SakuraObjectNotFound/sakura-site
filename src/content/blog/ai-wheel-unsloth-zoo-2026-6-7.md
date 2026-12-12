@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.6.7-py3-none-any.whl" "unsloth_zoo.
 
 ## Reflections
 
-I would look up references to `patch_lfm2_moe` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 2026.6.7 source contains a synchronous definition for `unsloth_zoo.temporary_patches.lfm2_moe.patch_lfm2_moe`. The scan found none at that path in 2026.6.6. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
+
 The divisor is a positive capacity. Validate that when constructing the buffer.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+From slot zero, would nine steps backwards land on the same slot as one step backwards?

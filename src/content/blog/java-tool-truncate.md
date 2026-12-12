@@ -4,6 +4,7 @@ description: "An emoji may occupy two Java chars. Count code points for this pre
 pubDate: "2026-07-31"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
 ---
 
 > Series date 2026-07-31. Written and first posted on 12 December 2026.

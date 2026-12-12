@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "haystack_ai-3.6.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for pydantic-core beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`haystack-ai 3.6.0` lists `pydantic-core` as a direct dependency. I would check the 3.5.0 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `pydantic-core`? What version would the resolver pick after the upgrade?
+When moving to `haystack-ai 3.6.0`, which package in your environment sets the tightest constraint on `pydantic-core`? What version would the resolver pick after the upgrade?

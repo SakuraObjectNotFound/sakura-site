@@ -36,8 +36,8 @@ Take a working 1.28.0 call to `parse_document` and repeat it on 1.28.2 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `render_html_tables` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymupdf4llm.helpers.document_layout.parse_document` gained `render_html_tables` with a default in 1.28.2. I would first replay the call used in 1.28.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `parse_document` use when you omit `render_html_tables` in 1.28.2? Which observable result would you compare with 1.28.0?
+Which layer builds the arguments for `pymupdf4llm.helpers.document_layout.parse_document`? What test would tell you whether it still controls `render_html_tables` after the move from 1.28.0 to 1.28.2?

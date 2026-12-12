@@ -42,13 +42,28 @@ changed = 5
 first [1, 0, 0, 0]: 0.1622839 -> -0.082458
 ```
 
+## Try a different input position
+
+```python
+probe("test_rms_normalization_4d_axis3", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 5
+first [0, 0, 0, 0]: -0.2460135 -> -0.3310955
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_rms_normalization_4d_axis3](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_rms_normalization_4d_axis3)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.1622839` to `-0.082458`, with 5 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 60 and 0 of `X` in separate `RMSNormalization` runs. Each run changed 5 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 115 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_rms_normalization_4d_axis3`, can `first` tell you how much the two sets of 5 positions overlap? Which indices would you retain?

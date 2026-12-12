@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+Mark the median 5.8038476 between 4.5980762 and 7.3257654. The lower half of that interval spans 1.2057714 and the upper half spans 1.5219178. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `TriangularDistribution(2, 5, 11)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

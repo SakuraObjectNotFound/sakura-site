@@ -39,7 +39,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Spread represents expected squared amplitude. Document whether a sensor reports amplitude or power.
+
+Each window has a 25.4772654% chance of exceeding 2. Scaling to 250 windows gives an expected count of 63.6931636. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `NakagamiDistribution(2, 3)`. What is the expected total for the day?

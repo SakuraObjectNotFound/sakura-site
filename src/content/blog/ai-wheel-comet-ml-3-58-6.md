@@ -37,8 +37,8 @@ Find a call to `send_direct_s3_multipart_file` in your tests that worked with 3.
 
 ## Reflections
 
-I would record whether the caller supplies `multipart_options` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `comet_ml.connection.connection_upload.send_direct_s3_multipart_file` that omits `multipart_options`. The 3.58.5 signature did not require it, but 3.58.6 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `multipart_options`? What should happen if it reaches `send_direct_s3_multipart_file` without that value?
+Which layer builds the arguments for `comet_ml.connection.connection_upload.send_direct_s3_multipart_file`? What test would tell you whether it still controls `multipart_options` after the move from 3.58.5 to 3.58.6?

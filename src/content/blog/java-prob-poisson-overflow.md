@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+Each window has a 11.0673978% chance of exceeding 6. Scaling to 250 windows gives an expected count of 27.6684946. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `PoissonDistribution(4)`. What is the expected total for the day?

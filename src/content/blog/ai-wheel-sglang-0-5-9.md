@@ -39,8 +39,8 @@ Find a call to `prepare_attn_masks` in your tests that worked with 0.5.8. Bind i
 
 ## Reflections
 
-I would record whether the caller supplies `forward_batch` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` requires `forward_batch` in 0.5.9. The name `positions` from 0.5.8 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `forward_batch`? What should happen if it reaches `prepare_attn_masks` without that value?
+Which layer builds the arguments for `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks`? What test would tell you whether it still controls `forward_batch` after the move from 0.5.8 to 0.5.9?

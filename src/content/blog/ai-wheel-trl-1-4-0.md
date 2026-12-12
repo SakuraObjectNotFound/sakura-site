@@ -39,8 +39,8 @@ Find a call to `parse_response` in your tests that worked with 1.3.0. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `tokenizer` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.chat_template_utils.parse_response` requires `tokenizer` in 1.4.0. The name `processing_class` from 1.3.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `tokenizer`? What should happen if it reaches `parse_response` without that value?
+Which layer builds the arguments for `trl.chat_template_utils.parse_response`? What test would tell you whether it still controls `tokenizer` after the move from 1.3.0 to 1.4.0?

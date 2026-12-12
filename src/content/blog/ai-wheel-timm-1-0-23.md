@@ -37,7 +37,7 @@ Find a call to `muon` in your tests that worked with 1.0.22. Bind its arguments 
 
 ## Reflections
 
-I would record whether the caller supplies `scale_eps` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `timm.optim.muon.muon` that omits `scale_eps`. The 1.0.22 signature did not require it, but 1.0.23 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

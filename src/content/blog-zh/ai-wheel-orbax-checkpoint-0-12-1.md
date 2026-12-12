@@ -37,7 +37,7 @@ python inspect_ai_wheel.py "orbax_checkpoint-0.12.1-py3-none-any.whl" "orbax.che
 
 ## 读后有感
 
-我会先查应用里谁引用了 `get_composite_save_args`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 0.12.1 的源码里，`orbax.checkpoint.test_utils.get_composite_save_args` 是同步定义。0.12.0 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

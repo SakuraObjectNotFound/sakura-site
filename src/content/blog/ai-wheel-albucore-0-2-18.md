@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "albucore-0.2.18-py3-none-any.whl" "albucore.pad3d.pa
 
 ## Reflections
 
-I would look up references to `pad3d` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.2.18 source contains a synchronous definition for `albucore.pad3d.pad3d`. The scan found none at that path in 0.2.16. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

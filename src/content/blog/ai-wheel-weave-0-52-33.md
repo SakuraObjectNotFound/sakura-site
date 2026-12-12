@@ -36,8 +36,8 @@ Take a working 0.52.31 call to `publish` and repeat it on 0.52.33 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `tags` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.trace.api.publish` gained `tags` with a default in 0.52.33. I would first replay the call used in 0.52.31, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `publish` use when you omit `tags` in 0.52.33? Which observable result would you compare with 0.52.31?
+Which layer builds the arguments for `weave.trace.api.publish`? What test would tell you whether it still controls `tags` after the move from 0.52.31 to 0.52.33?

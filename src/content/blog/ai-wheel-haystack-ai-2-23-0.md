@@ -36,7 +36,7 @@ Take a working 2.22.0 call to `tool` and repeat it on 2.23.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `outputs_to_string` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`haystack.tools.from_function.tool` gained `outputs_to_string` with a default in 2.23.0. I would first replay the call used in 2.22.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

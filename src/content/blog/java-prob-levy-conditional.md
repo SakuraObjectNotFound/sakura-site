@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The model has an infinite mean. A budget based on a finite sample mean can hinge on a single large observation.
+
+The first cut at 0.7 retains 76.8002276% of all observations. Just 38.2924923% of the original set clears 4. I would label the denominator of 49.8598682% as observations above 0.7.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 0.7 under `LevyDistribution(0, 1)`. How many would you expect to clear 4?

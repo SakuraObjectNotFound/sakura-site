@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "langfuse-3.13.0-py3-none-any.whl" "langfuse.batch_ev
 
 ## 读后有感
 
-我会在记录里单列 `fetch_trace_fields` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`langfuse.batch_evaluation.BatchEvaluationRunner.run_async` 在 3.13.0 新增了 `fetch_trace_fields`，并给它留了默认值。我的第一条测试会沿用 3.12.1 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 

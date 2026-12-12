@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "llama_index_vector_stores_qdrant-0.10.0-py3-none-any
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `Python 3.9.0` as a boundary case. It satisfies the specifier in `llama-index-vector-stores-qdrant 0.9.2` and falls outside the one in 0.10.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `llama-index-vector-stores-qdrant 0.10.0` meet both `<3.14,>=3.9` and `<3.14,>=3.10`? Which constraint could block a rollback?

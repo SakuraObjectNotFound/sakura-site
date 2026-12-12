@@ -1,7 +1,7 @@
 ---
 title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
 description: "Score retrieved document coverage with Recall@k, then check answer relevance against the same context using Spring AI's RelevancyEvaluator."
-summaryZh: "用 Recall@k 检查检索覆盖，再用 Spring AI RelevancyEvaluator 对照同一批上下文评估回答。"
+summaryZh: "用 Recall@k 统计相关文档覆盖率，再用 Spring AI RelevancyEvaluator 对照实际检索上下文检查回答相关性。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "evaluation"}
@@ -109,3 +109,11 @@ The first useful result is a failure map: cases with missing source IDs point to
 - [RAG with Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/)
 - [pgvector HNSW tuning](/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)
 - [Runnable project examples](/projects/)
+
+## Reflections
+
+Suppose a refund window changes from seven days to fourteen. Retrieval finds both editions. An answer citing the old one can still score well for relevance. I would log the effective date and the clause the answer actually used, then rerun the case the next time the policy changes.
+
+## A question to consider
+
+Ask the same question the day before and the day after the change. Which edition should each answer cite, and which date belongs in the test fixture?

@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "llama_index_llms_google_genai-0.9.3-py3-none-any.whl
 
 ## 读后有感
 
-我会在记录里单列 `display_name` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`llama_index.llms.google_genai.utils.create_file_part` 在 0.9.3 新增了 `display_name`，并给它留了默认值。我的第一条测试会沿用 0.9.2 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 

@@ -39,8 +39,8 @@ Find a call to `load_sub_model` in your tests that worked with 0.39.0. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `dtype` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`diffusers.pipelines.pipeline_loading_utils.load_sub_model` requires `dtype` in 0.40.0. The name `torch_dtype` from 0.39.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `dtype`? What should happen if it reaches `load_sub_model` without that value?
+Which layer builds the arguments for `diffusers.pipelines.pipeline_loading_utils.load_sub_model`? What test would tell you whether it still controls `dtype` after the move from 0.39.0 to 0.40.0?

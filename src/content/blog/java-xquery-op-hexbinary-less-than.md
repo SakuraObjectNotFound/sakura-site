@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 1
-  value = [88]
+  xs:hexBinary = [88]
 ```
 
 Identify the operand types and comparison operator in each expression. A general comparison looks for a matching pair across sequences. A value comparison takes at most one atomic value per operand. Include type and cardinality in a regression test name.
@@ -58,7 +61,9 @@ Identify the operand types and comparison operator in each expression. A general
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["false"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:untypedAtomic("0001") < xs:hexBinary("0002")` and query 3 each yield one item, yet the type changes from `xs:boolean` to `xs:hexBinary`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `true`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:boolean`, how should it handle the `xs:hexBinary` returned by `min((xs:hexBinary('aa'), xs:hexBinary('bb'), xs:hexBinary('88')))`?

@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langfuse-4.16.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for opentelemetry-api beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `opentelemetry-api 1.33.1` as a boundary case. It satisfies the specifier in `langfuse 4.15.6` and falls outside the one in 4.16.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `opentelemetry-api`? What version would the resolver pick after the upgrade?
+Does the version of `opentelemetry-api` used with `langfuse 4.16.0` meet both `<2,>=1.33.1` and `<2,>=1.45.0`? Which constraint could block a rollback?

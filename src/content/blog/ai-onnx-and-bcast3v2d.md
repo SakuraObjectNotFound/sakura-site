@@ -42,6 +42,18 @@ changed = 1
 first [1, 2, 0]: True -> False
 ```
 
+## Try a different input position
+
+```python
+probe("test_and_bcast3v2d", 0)
+```
+
+```text
+x[flat 0]: False -> True
+and: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_and_bcast3v2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_and_bcast3v2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,9 @@ first [1, 2, 0]: True -> False
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `and` at `[1, 2, 0]`. It moves from `True` to `False`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `And` fixture. Perturbing `x` at flat index 30 (`True` to `False`) changes one entry in `and`, compared with 0 at index 0 (`False` to `True`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `and`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_and_bcast3v2d`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

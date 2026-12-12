@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.chomp("foobar"
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.chomp("foo ", "foo")` returns `"foo "` of length 4. Compare `StringUtils.chomp(" ", "")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `foobar`?
+
+When you use `StringUtils.chomp` on your own data, which input would need a different downstream action from the case returning `foobar`?

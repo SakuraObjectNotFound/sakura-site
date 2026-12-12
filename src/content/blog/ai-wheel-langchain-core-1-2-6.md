@@ -36,7 +36,7 @@ Take a working 0.3.81 call to `tool` and repeat it on 1.2.6 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `extras` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_core.tools.convert.tool` gained `extras` with a default in 1.2.6. I would first replay the call used in 0.3.81, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

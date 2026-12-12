@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+The first cut at 0 retains 87.4341291% of all observations. Just 2.9354553% of the original set clears 3. I would label the denominator of 3.3573335% as observations above 0.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 0 under `HypergeometricDistribution(30, 8, 6)`. How many would you expect to clear 3?

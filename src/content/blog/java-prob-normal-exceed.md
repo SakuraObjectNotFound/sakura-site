@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-A symmetric curve can conceal a second population of slow requests. Inspect those requests separately.
+
+The cumulative curve reads 59.8706326% at 12.5. I would mark the upper tail separately as 40.1293674% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `NormalDistribution(12, 2)`, what happens to the expected count above 12.5 and its share when the sample grows from 100 to 1,000?

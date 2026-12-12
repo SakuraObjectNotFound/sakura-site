@@ -43,6 +43,18 @@ y: [20, 10, 1] -> [20, 10, 1]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_slice_negative_axes", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [20, 10, 1] -> [20, 10, 1]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_slice_negative_axes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_slice_negative_axes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,11 @@ changed = 0
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `Slice`, neither the first edit (`0.3827324` to `1.382732`) nor the second (`1.764052` to `2.764052`) changed `y` beyond tolerance. That covers just two changes, at indices 500 and 0. I would keep those input pairs alongside a positive control that does affect the output.
+
+Compare the inputs here (`float32 [20, 10, 5], int64 [3], int64 [3], int64 [3]`) with those in [`test_slice_default_axes`](/blog/ai-onnx-slice-default-axes/) (`float32 [20, 10, 5], int64 [3], int64 [3]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-None of the 200 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_slice_negative_axes`. Which value would you change first to make at least one difference visible in `y`, and why?

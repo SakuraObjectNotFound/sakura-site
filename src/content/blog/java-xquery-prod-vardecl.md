@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [100]
+  xs:integer = [100]
 items = 1
-  value = [08:03:35Z]
+  xs:time = [08:03:35Z]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -58,7 +61,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["100"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`declare variable $var as item( )* := 1 ;  1 eq 1` and query 2 each yield one item, yet the type changes from `xs:boolean` to `xs:integer`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `true`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:boolean`, how should it handle the `xs:integer` returned by `declare variable $var as xs:decimal := 100; $var`?

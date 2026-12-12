@@ -42,6 +42,19 @@ changed = 1
 first []: 1.692594 -> 1.721238
 ```
 
+## Try a different input position
+
+```python
+probe("test_sce_mean_3d", 0)
+```
+
+```text
+x[flat 0]: 0.5488135 -> 1.548814
+z: [] -> []
+changed = 1
+first []: 1.692594 -> 1.739039
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_sce_mean_3d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_sce_mean_3d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first []: 1.692594 -> 1.721238
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[]`. It moves from `1.692594` to `1.721238`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 15 and 0 both reach `[]` in `z`. Its original value of `1.692594` becomes `1.721238` and `1.739039` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-All 1 values in `z` changed. Can you find an input for which at least one stays the same?
+
+In `test_sce_mean_3d`, change both inputs together. Could you predict the change at `[]` by adding the two separate effects?

@@ -50,7 +50,9 @@ class Demo {
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+`StringUtils.reverseDelimited("", '.')` 返回 `""`，长度为 0。再看 `StringUtils.reverseDelimited(" ", '.')`，结果是 `" "`，长度为 1。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.reverseDelimited` 用在自己的数据里，哪一种输入必须与 `a b c` 对应的情况分开处理？

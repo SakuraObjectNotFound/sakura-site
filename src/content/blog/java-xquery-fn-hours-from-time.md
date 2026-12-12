@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [-10]
+  xs:integer = [-10]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["1"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`hours-from-time(xs:time("23:11:12.43")) eq 23` and query 2 each yield one item, yet the type changes from `xs:boolean` to `xs:integer`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `true`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:boolean`, how should it handle the `xs:integer` returned by `fn:hours-from-time(xs:time("01:23:00+05:00"))`?

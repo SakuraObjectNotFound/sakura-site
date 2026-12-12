@@ -15,29 +15,21 @@ sourceUrl: "https://www.books.com.tw/products/E050330987"
 sourceDate: "2026-05-01"
 readBasisEn: "Publisher information and an author interview; this note previews the collection through public descriptions."
 readBasisZh: "依据出版信息与作者访谈；以下是对公开书介的预读。"
-authorNoteEn: "The collection interests me because it moves between a public voice and private memory. Hong Ni’s work as an interviewer brings her close to strangers, while the essays turn toward family and home. Her comments about privacy make the act of writing part of the subject: the writer chooses how close a family story can come to the page. I would watch for the places where humor changes that distance."
-authorNoteZh: "这本散文集让我留意公众表达与私人记忆之间的移动。洪倪做街访时接近陌生人，写散文时转向家庭与故乡。她对隐私边界的讨论，也让写作行为成为作品的一部分：写作者要决定一段家庭经历可以走到纸面多近。我会关注幽默出现的位置，以及它怎样改变叙述距离。"
-questionEn: "When a writer turns a family memory into an essay, what details should remain private?"
-questionZh: "写作者把家庭记忆写成散文时，哪些细节适合留在文字之外？"
+authorNoteEn: "The detail about mending nets held my attention. Where was the tear? How did she tighten the thread? A mother could teach her daughter both things. Would she also want to explain why money was tight that year? Those questions ask for different kinds of permission."
+authorNoteZh: "书介里的补网让我停了一会儿。写母亲的手，补的是哪一道破口，线怎样收紧，问到这里，母亲可以教女儿。若再追问那年家里为什么缺钱，母亲还愿意讲吗？写到亲人的时候，我想把这两次开口分开。"
+questionEn: "A relative agrees to let you write about an incident. Which paragraph of the finished piece would you show them first?"
+questionZh: "家人允许你把一件往事写下来。写完以后，你会把哪一段先拿去给当事人看？"
 publicDomain: false
 ---
 
-## Place, family, and the public voice
+## When the camera turns towards home
 
 Hong Ni's first essay collection takes its title from the author's street-interview work. Public book information describes a childhood in coastal Changhua, family memories, leaving home for the north, and the experience of returning between places. It also identifies the writer's mother, who mends fishing nets, as part of that family portrait. This article is an original guide based on the [publisher information and interview coverage](https://www.cna.com.tw/proj_goodbook/literature/4443); the collection itself remains with its publisher.
 
 For a sample of the original Chinese prose, open the [authorized ebook listing](https://www.books.com.tw/products/E050330987) and choose “試閱”. The listing includes the publisher's ebook edition.
 
-The setting offers a way into the essays. A coastline is both a lived neighborhood and a place people imagine from a distance. A family story also changes as it moves from memory to conversation and then to the page. Readers can watch how the narrator's public voice meets private experience, and how humor changes the distance between the two.
+## Who gets to tell the story of a pair of hands?
 
-## Writing about people close to us
+Try writing two sentences about mending a net. In the first, record only what a bystander could see. In the second, let a daughter guess what her mother was thinking. Fold the paper over the second sentence. Can you still picture the work? If you can barely locate the tear, the next question might be how large the hole was.
 
-Personal writing makes choices about consent, privacy, and emphasis. A family member may appear in a story, while the writer's memory remains only one view of a shared event. Details can make a scene vivid; they can also expose another person's private life. The writing question is therefore practical: what does a detail help the reader understand, and whose boundary does it cross?
-
-A useful way to read this collection is to notice where the narration pauses, makes a joke, or turns inward. Those moves can signal how the writer handles discomfort. They also remind readers that a narrator is shaping an account, even when the material comes from everyday life.
-
-## A reading practice
-
-Keep a short list of places, people, and shifts in tone. Beside each entry, mark whether it comes from the book description, an interview, or your own observation of the work. This separation makes interpretation easier to check after reading the collection.
-
-Then write one sentence about a memory you could share and one about a detail you would keep private. The difference can reveal what you consider yours to tell. That question gives the title a second meaning: a person who sells something in public also chooses what stays inside the family home.
+This exercise grew out of the book description. A person interviewed in the street can see the camera. Someone chatting at home has little reason to expect a casual remark to appear in print. As I read Hong Ni, I want to notice when she hands the telling back to a member of the family.

@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Degrees of freedom control tail weight. The same cut has a different meaning in a small sample.
+
+At 2, the cumulative share reaches 95.7190336%. Of the original population, 17.5308331% lies at or below -1. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include -1 under `TDistribution(7)`? Would rounding the observations first change the count?

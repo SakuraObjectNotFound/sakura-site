@@ -33,8 +33,8 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.12.1-py3-none-any.whl" "unsloth_zoo
 
 ## Reflections
 
-I would record whether the caller supplies `bits` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `unsloth_zoo.mlx.matmul.lane_qmm_geometry` that omits `bits`. The 2026.11.13 signature did not require it, but 2026.12.1 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `bits`? What should happen if it reaches `lane_qmm_geometry` without that value?
+Which layer builds the arguments for `unsloth_zoo.mlx.matmul.lane_qmm_geometry`? What test would tell you whether it still controls `bits` after the move from 2026.11.13 to 2026.12.1?

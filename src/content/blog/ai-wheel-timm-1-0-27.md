@@ -36,7 +36,7 @@ Take a working 1.0.26 call to `batch_patchify` and repeat it on 1.0.27 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `channels_last` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.models.naflexvit.batch_patchify` gained `channels_last` with a default in 1.0.27. I would first replay the call used in 1.0.26, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

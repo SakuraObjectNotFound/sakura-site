@@ -1,5 +1,5 @@
 ---
-title: "ONNX TfIdfVectorizer：TensorFlow 仅 二元词组 跳过 0 项"
+title: "ONNX TfIdfVectorizer：统计二元组词频，只取相邻词元"
 description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_only_bigrams_skip0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
@@ -40,13 +40,29 @@ changed = 1
 first [5]: 1 -> 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_tfidfvectorizer_tf_only_bigrams_skip0", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [7] -> [7]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_only_bigrams_skip0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_only_bigrams_skip0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[5]` 设检查点。该位置从 `1` 变到 `0`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `TfIdfVectorizer` 的原始输入。改 `X` 的展平索引 6（`8` 到 `9`），`Y` 有 1 项变化。改索引 0（`1` 到 `2`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+
+对照 [`test_tfidfvectorizer_tf_onlybigrams_levelempty`](/zh/blog/ai-onnx-tfidfvectorizer-tf-onlybigrams-levelempty/) 时，我会先核对 `ngram_counts`。本例中这一项为 `[0, 4]`，对照例中为 `[0, 0]`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`Y` 有 6 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_tfidfvectorizer_tf_only_bigrams_skip0` 中，若把索引 6 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

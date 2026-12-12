@@ -42,6 +42,19 @@ changed = 1
 first [1, 2, 0, 0]: False -> True
 ```
 
+## Try a different input position
+
+```python
+probe("test_or4d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+or: [3, 4, 5, 6] -> [3, 4, 5, 6]
+changed = 1
+first [0, 0, 0, 0]: True -> False
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_or4d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_or4d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [1, 2, 0, 0]: False -> True
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `or` at `[1, 2, 0, 0]`. It moves from `False` to `True`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Or` runs report one change. Editing flat index 180 moves the output at `[1, 2, 0, 0]` from `False` to `True`. Editing 0 changes `[0, 0, 0, 0]` from `True` to `False`. A count alone would miss a misplaced value.
+
+Compare the inputs here (`bool [3, 4, 5, 6], bool [3, 4, 5, 6]`) with those in [`test_or_bcast4v2d`](/blog/ai-onnx-or-bcast4v2d/) (`bool [3, 4, 5, 6], bool [5, 6]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-In `or`, 359 of 360 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_or4d` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0, 0]` and `[0, 0, 0, 0]`?

@@ -36,7 +36,7 @@ Take a working 1.2.21 call to `load_prompt` and repeat it on 1.2.22 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `allow_dangerous_paths` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_core.prompts.loading.load_prompt` gained `allow_dangerous_paths` with a default in 1.2.22. I would first replay the call used in 1.2.21, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

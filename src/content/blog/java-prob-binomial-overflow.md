@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+Each window has a 3.8600843% chance of exceeding 6. Scaling to 250 windows gives an expected count of 9.6502108. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `BinomialDistribution(12, 0.3)`. What is the expected total for the day?

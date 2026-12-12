@@ -40,6 +40,19 @@ changed = 1
 first [1, 2, 0]: 0 -> 1.154947
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_thresholdedrelu_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## 资料与延伸阅读
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_default)
@@ -49,8 +62,8 @@ first [1, 2, 0]: 0 -> 1.154947
 
 ## 读后有感
 
-测试默认值时，我会特意保留恰好等于 1 的样本。浮点数能精确表示 1，用它就能分辨 `>` 和 `>=`。若只选 0.9 和 1.1，两种写法给出的结果完全相同。
+在 `ThresholdedRelu` 的两次实验里，`changed` 都是 1。改输入索引 30，输出 `[1, 2, 0]` 从 `0` 变为 `1.154947`。改索引 0，变化移到了 `[0, 0, 0]`，从 `1.764052` 变为 `2.764052`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
 
-若把阈值从 1 改成 0，输入刚好等于 0 时，单看输出数值还能分辨这两个比较符吗？
+给 `test_thresholdedrelu_default` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 2, 0]` 和 `[0, 0, 0]`？

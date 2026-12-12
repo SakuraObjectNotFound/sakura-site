@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `BooleanUtils.toString(true
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+`BooleanUtils.toString(true, "Y", "N")` returns `"Y"` of length 1. Compare `BooleanUtils.toString(true, "", "N")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `Y`?
+
+When you use `BooleanUtils.toString` on your own data, which input would need a different downstream action from the case returning `Y`?

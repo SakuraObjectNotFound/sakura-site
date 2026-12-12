@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `WordUtils.capitalizeFully(
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+`WordUtils.capitalizeFully("  ")` returns `"  "` of length 2. Compare `WordUtils.capitalizeFully(" ")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `I`?
+
+When you use `WordUtils.capitalizeFully` on your own data, which input would need a different downstream action from the case returning `I`?

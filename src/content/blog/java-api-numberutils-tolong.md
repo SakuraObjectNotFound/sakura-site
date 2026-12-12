@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.toLong("")` to
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `NumberUtils.toLong("")` supplied `0` (`Long`) and `NumberUtils.toLong("é", 5L)` supplied `5` (`Long`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `NumberUtils.toLong` on your own data, which input would need a different downstream action from the case returning `0`?

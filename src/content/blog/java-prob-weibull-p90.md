@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+Putting the quantile 13.4733252 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 13.4733252 down to a whole number. Would `WeibullDistribution(1.6, 8)` still cover 90%, and how would you check?

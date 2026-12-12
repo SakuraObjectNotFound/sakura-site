@@ -36,8 +36,8 @@ Take a working 3.0.10 call to `tools` and repeat it on 3.0.11 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `transport` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.knowledge.page.filesystem.PageFileSystem.tools` gained `transport` with a default in 3.0.11. I would first replay the call used in 3.0.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `tools` use when you omit `transport` in 3.0.11? Which observable result would you compare with 3.0.10?
+Which layer builds the arguments for `agno.knowledge.page.filesystem.PageFileSystem.tools`? What test would tell you whether it still controls `transport` after the move from 3.0.10 to 3.0.11?

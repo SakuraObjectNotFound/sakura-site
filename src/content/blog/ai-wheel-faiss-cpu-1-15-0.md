@@ -33,7 +33,7 @@ python inspect_ai_wheel.py "faiss_cpu-1.15.0-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## Reflections
 
-I would record whether the caller supplies `nb` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `faiss-cpu 1.15.0`, I would search configuration dictionaries for `nb`. The signature of `faiss.swigfaiss.get_extra_distance_computer` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

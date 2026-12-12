@@ -39,8 +39,8 @@ Find a call to `parse_traces_info` in your tests that worked with 4.8.5. Bind it
 
 ## Reflections
 
-I would record whether the caller supplies `trace_events` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.packaged_modules.json.json.parse_traces_info` requires `trace_events` in 5.0.0. The name `traces` from 4.8.5 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `trace_events`? What should happen if it reaches `parse_traces_info` without that value?
+Which layer builds the arguments for `datasets.packaged_modules.json.json.parse_traces_info`? What test would tell you whether it still controls `trace_events` after the move from 4.8.5 to 5.0.0?

@@ -45,6 +45,23 @@ output_3: [2, 2] -> [2, 2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_split_2d_uneven_split_opset18", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output_1: [2, 3] -> [2, 3]
+changed = 1
+first [0, 0]: 1 -> 2
+output_2: [2, 3] -> [2, 3]
+changed = 0
+output_3: [2, 2] -> [2, 2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_split_2d_uneven_split_opset18](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_split_2d_uneven_split_opset18)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +69,9 @@ changed = 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `output_1` at `[1, 0]`. It moves from `9` to `10`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Split` runs report one change. Editing flat index 8 moves the output at `[1, 0]` from `9` to `10`. Editing 0 changes `[0, 0]` from `1` to `2`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `output_1`, 5 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_split_2d_uneven_split_opset18` were swapped, what would a count-only test miss? How would you check both `[1, 0]` and `[0, 0]`?

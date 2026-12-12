@@ -37,7 +37,7 @@ Find a call to `setup_dunder_weave_dict` in your tests that worked with 0.52.23.
 
 ## Reflections
 
-I would record whether the caller supplies `op` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `weave.trace.op.setup_dunder_weave_dict` that omits `op`. The 0.52.23 signature did not require it, but 0.52.24 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

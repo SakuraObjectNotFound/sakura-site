@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,15 +45,15 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [5]
+  xs:integer = [5]
 items = 5
-  value = [2]
-  value = [4]
-  value = [6]
-  value = [8]
-  value = [10]
+  xs:integer = [2]
+  xs:integer = [4]
+  xs:integer = [6]
+  xs:integer = [8]
+  xs:integer = [10]
 ```
 
 先写出调用方允许的基数，再检查实际的类型。空序列、一个空串、一个布尔假值在后续调用中的行为各不相同，即使界面把它们显示为空。
@@ -63,7 +66,9 @@ items = 5
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-第一组返回 `["true"]`，第二组是 `["5"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `(1 to 10)[. mod 2 = 0] treat as xs:integer*` 交给只读首项的调用方，能留下的就只有 `2`。本次查询共返回 5 项，最后一项是 `10`。只断言第一项，少返回 4 项也可能通过。
 
 ## 思考
-第 3 条查询返回 5 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `(remove((5, 1e0), 2) treat as xs:integer) eq 5` 所在的这组查询。怎样为第 3 组的 5 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

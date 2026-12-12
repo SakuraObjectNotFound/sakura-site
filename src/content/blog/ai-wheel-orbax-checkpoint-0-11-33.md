@@ -37,7 +37,7 @@ Search your call sites for `replica_axis_index`. Trace one value through the wra
 
 ## Reflections
 
-I would record whether the caller supplies `replica_axis_index` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `orbax-checkpoint 0.11.33`, I would search configuration dictionaries for `replica_axis_index`. The signature of `orbax.checkpoint.test_utils.create_single_replica_restore_args` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

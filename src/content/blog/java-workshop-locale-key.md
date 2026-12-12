@@ -42,7 +42,9 @@ index
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
+
 A fixed locale settles case mapping. Retain a display form for names that carry linguistic information.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+After a switch to a Turkish locale, which key should the protocol use for ID? What about the label a reader sees?

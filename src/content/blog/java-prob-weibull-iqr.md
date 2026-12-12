@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+Mark the median 6.3621792 between 3.6720661 and 9.8118217. The lower half of that interval spans 2.6901132 and the upper half spans 3.4496425. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `WeibullDistribution(1.6, 8)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

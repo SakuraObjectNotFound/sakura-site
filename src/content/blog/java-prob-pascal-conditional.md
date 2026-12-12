@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+The first cut at 2 retains 68.256% of all observations. Just 16.7289754% of the original set clears 7. I would label the denominator of 24.5091646% as observations above 2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 2 under `PascalDistribution(3, 0.4)`. How many would you expect to clear 7?

@@ -36,7 +36,7 @@ Take a working 2.90.0 call to `add_list_item` and repeat it on 2.91.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `source` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.DoclingDocument.add_list_item` gained `source` with a default in 2.91.0. I would first replay the call used in 2.90.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

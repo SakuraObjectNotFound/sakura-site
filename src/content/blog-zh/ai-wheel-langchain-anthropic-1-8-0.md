@@ -37,7 +37,7 @@ python inspect_ai_wheel.py "langchain_anthropic-1.8.0-py3-none-any.whl" "langcha
 
 ## 读后有感
 
-我会先查应用里谁引用了 `wrap_model_call`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 1.8.0 的源码里，`langchain_anthropic.middleware.pause_turn.AnthropicPauseTurnMiddleware.wrap_model_call` 是同步定义。1.7.13 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

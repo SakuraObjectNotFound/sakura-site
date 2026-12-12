@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "huggingface_hub-2.3.0-py3-none-any.whl" "huggingface
 
 ## 读后有感
 
-我会在记录里单列 `request_id` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`huggingface_hub.hf_api.HfApi.accept_access_request` 在 2.3.0 仍然接收 `user`，只是允许调用方省略它。先用 2.2.0 的原值重跑，再删掉这一个实参，才能看出默认值有没有改变业务结果。
 
 ## 思考
 

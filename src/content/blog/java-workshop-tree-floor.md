@@ -42,7 +42,9 @@ null
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
+
 A lookup before the first record returns null. Route that branch to a deliberate default.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A request arrives before the first configuration takes effect. How does a missing result differ from using a default?

@@ -39,7 +39,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+Putting the quantile 0.5103163 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 0.5103163 down to a whole number. Would `BetaDistribution(2, 5)` still cover 90%, and how would you check?

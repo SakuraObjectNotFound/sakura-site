@@ -40,6 +40,18 @@ y: [4, 5] -> [4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_eyelike_populate_off_main_diagonal", 0)
+```
+
+```text
+x[flat 0]: 44 -> 45
+y: [4, 5] -> [4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_eyelike_populate_off_main_diagonal](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_eyelike_populate_off_main_diagonal)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +59,9 @@ changed = 0
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `EyeLike`, neither the first edit (`70` to `71`) nor the second (`44` to `45`) changed `y` beyond tolerance. That covers just two changes, at indices 10 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 20 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_eyelike_populate_off_main_diagonal`. Which value would you change first to make at least one difference visible in `y`, and why?

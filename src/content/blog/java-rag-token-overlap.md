@@ -4,6 +4,7 @@ description: "Near duplicates give one intent extra weight in an evaluation set.
 pubDate: "2026-08-14"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
 ---
 
 > Series date 2026-08-14. Written and first posted on 12 December 2026.

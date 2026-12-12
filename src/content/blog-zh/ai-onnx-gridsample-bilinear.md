@@ -41,6 +41,19 @@ changed = 5
 first [0, 0, 0, 2]: 1.7 -> 1.91
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_gridsample_bilinear", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 4] -> [1, 1, 2, 4]
+changed = 4
+first [0, 0, 0, 0]: 0 -> 0.25
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample_bilinear](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample_bilinear)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 2]: 1.7 -> 1.91
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 0, 2]` 设检查点。该位置从 `1.7` 变到 `1.91`，同一输出共有 5 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `GridSample` 的原始输入。改 `X` 的展平索引 3（`3` 到 `4`），`Y` 有 5 项变化。改索引 0（`0` 到 `1`），变化的有 4 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`Y` 有 3 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_gridsample_bilinear` 中，若把索引 3 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

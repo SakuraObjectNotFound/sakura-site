@@ -36,7 +36,7 @@ Take a working 2.108.0 call to `from_pretrained` and repeat it on 2.109.0 with t
 
 ## Reflections
 
-I would record whether the caller supplies `artifacts_path` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.transforms.chunker.tokenizer.huggingface.HuggingFaceTokenizer.from_pretrained` gained `artifacts_path` with a default in 2.109.0. I would first replay the call used in 2.108.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

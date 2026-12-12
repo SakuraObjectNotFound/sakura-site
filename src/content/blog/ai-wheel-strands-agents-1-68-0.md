@@ -36,8 +36,8 @@ Take a working 1.67.0 call to `stream` and repeat it on 1.68.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `model_state` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`strands.models.model.Model.stream` gained `model_state` with a default in 1.68.0. I would first replay the call used in 1.67.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `stream` use when you omit `model_state` in 1.68.0? Which observable result would you compare with 1.67.0?
+Which layer builds the arguments for `strands.models.model.Model.stream`? What test would tell you whether it still controls `model_state` after the move from 1.67.0 to 1.68.0?

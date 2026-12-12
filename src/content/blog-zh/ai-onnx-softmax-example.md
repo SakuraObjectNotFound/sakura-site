@@ -40,13 +40,28 @@ changed = 3
 first [0, 0]: 0.09003057 -> 0.06337893
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_softmax_example", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [1, 3] -> [1, 3]
+changed = 3
+first [0, 0]: 0.09003057 -> 0.2119416
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_softmax_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_softmax_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0]` 设检查点。该位置从 `0.09003057` 变到 `0.06337893`，同一输出共有 3 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Softmax` 中分别改动 `x` 的展平索引 1 和 0，`y` 各有 3 项变化，最先报告的坐标分别是 `[0, 0]` 和 `[0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-这次 `y` 的全部 3 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_softmax_example` 里，若只记录 `first`，能判断这两组各 3 个位置有多少处重叠吗？还需要保存哪些索引？

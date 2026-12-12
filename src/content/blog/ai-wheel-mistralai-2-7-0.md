@@ -39,8 +39,8 @@ Find a call to `set_index_summary` in your tests that worked with 2.6.0. Bind it
 
 ## Reflections
 
-I would record whether the caller supplies `language` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.client.search_indexes.SearchIndexes.set_index_summary` requires `language` in 2.7.0. The name `summary` from 2.6.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `language`? What should happen if it reaches `set_index_summary` without that value?
+Which layer builds the arguments for `mistralai.client.search_indexes.SearchIndexes.set_index_summary`? What test would tell you whether it still controls `language` after the move from 2.6.0 to 2.7.0?

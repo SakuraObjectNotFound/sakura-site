@@ -41,6 +41,19 @@ changed = 1
 first [1]: 2 -> 3
 ```
 
+## Try a different input position
+
+```python
+probe("test_max_one_input", 0)
+```
+
+```text
+data_0[flat 0]: 3 -> 4
+result: [3] -> [3]
+changed = 1
+first [0]: 3 -> 4
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_max_one_input](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_max_one_input)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1]: 2 -> 3
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `result` at `[1]`. It moves from `2` to `3`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Max` runs report one change. Editing flat index 1 moves the output at `[1]` from `2` to `3`. Editing 0 changes `[0]` from `3` to `4`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `result`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_max_one_input` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

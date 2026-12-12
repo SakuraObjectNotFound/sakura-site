@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "openinference_instrumentation_anthropic-1.1.0-py3-no
 
 ## Reflections
 
-I would place the project lock entry for openinference-semantic-conventions beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `openinference-semantic-conventions 0.1.17` as a boundary case. It satisfies the specifier in `openinference-instrumentation-anthropic 1.0.6` and falls outside the one in 1.1.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `openinference-semantic-conventions`? What version would the resolver pick after the upgrade?
+Does the version of `openinference-semantic-conventions` used with `openinference-instrumentation-anthropic 1.1.0` meet both `>=0.1.17` and `>=0.1.30`? Which constraint could block a rollback?

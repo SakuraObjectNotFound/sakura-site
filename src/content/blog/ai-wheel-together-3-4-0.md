@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "together-3.4.0-py3-none-any.whl" "together.resources
 
 ## Reflections
 
-I would record whether the caller supplies `model_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.beta.jig.jig.JigResource.deploy` gained `model_name` with a default in 3.4.0. I would first replay the call used in 3.3.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `deploy` use when you omit `model_name` in 3.4.0? Which observable result would you compare with 3.3.0?
+Which layer builds the arguments for `together.resources.beta.jig.jig.JigResource.deploy`? What test would tell you whether it still controls `model_name` after the move from 3.3.0 to 3.4.0?

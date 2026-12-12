@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [0]
+  xs:nonNegativeInteger = [0]
 items = 1
-  value = [44633]
+  xs:unsignedShort = [44633]
 items = 1
-  value = [65535]
+  xs:unsignedShort = [65535]
 ```
 
 Write down the cardinality allowed by the caller, then check the actual type. An empty sequence, one empty string and a boolean false behave differently in later operations even if a UI renders all three as blank.
@@ -58,7 +61,9 @@ Write down the cardinality allowed by the caller, then check the actual type. An
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["0"]` as displayed strings and the second returns `["44633"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:zero-or-one(xs:nonNegativeInteger("0"))` and query 2 each yield one item, yet the type changes from `xs:nonNegativeInteger` to `xs:unsignedShort`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `0`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:nonNegativeInteger`, how should it handle the `xs:unsignedShort` returned by `fn:zero-or-one(xs:unsignedShort("44633"))`?

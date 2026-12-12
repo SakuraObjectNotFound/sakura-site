@@ -36,7 +36,7 @@ Take a working 0.1.0 call to `quantize_model_` and repeat it on 1.1.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `qparams_algorithm` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`optimum.exporters.executorch.quantization.quantize_model_` gained `qparams_algorithm` with a default in 1.1.0. I would first replay the call used in 0.1.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

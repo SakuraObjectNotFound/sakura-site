@@ -37,8 +37,8 @@ Search your call sites for `model_name`. Trace one value through the wrapper dow
 
 ## Reflections
 
-I would record whether the caller supplies `model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `outlines 1.2.13`, I would search configuration dictionaries for `model_name`. The signature of `outlines.models.dottxt.from_dottxt` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `model_name` go when you replay a call to `from_dottxt` against 1.2.13? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `outlines.models.dottxt.from_dottxt`? What test would tell you whether it still controls `model_name` after the move from 1.2.12 to 1.2.13?

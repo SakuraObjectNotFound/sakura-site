@@ -36,8 +36,8 @@ Take a working 0.4.2 call to `formfield` and repeat it on 0.5.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `form_class` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pgvector.django.sparsevec.SparseVectorField.formfield` gained `form_class` with a default in 0.5.0. I would first replay the call used in 0.4.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `formfield` use when you omit `form_class` in 0.5.0? Which observable result would you compare with 0.4.2?
+Which layer builds the arguments for `pgvector.django.sparsevec.SparseVectorField.formfield`? What test would tell you whether it still controls `form_class` after the move from 0.4.2 to 0.5.0?

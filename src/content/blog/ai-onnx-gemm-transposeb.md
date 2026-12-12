@@ -43,6 +43,19 @@ changed = 4
 first [1, 0]: 3.144036 -> 3.943195
 ```
 
+## Try a different input position
+
+```python
+probe("test_gemm_transposeB", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+y: [3, 4] -> [3, 4]
+changed = 4
+first [0, 0]: 2.774257 -> 3.552414
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gemm_transposeB](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gemm_transposeB)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [1, 0]: 3.144036 -> 3.943195
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0]`. It moves from `3.144036` to `3.943195`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 9 and 0 of `a` in separate `Gemm` runs. Each run changed 4 entries in `y`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `y`, 8 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gemm_transposeB`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

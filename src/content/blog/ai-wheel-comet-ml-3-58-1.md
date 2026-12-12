@@ -36,8 +36,8 @@ Take a working 3.58.0 call to `get_std_logger` and repeat it on 3.58.1 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `strip_inplace_updates` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`comet_ml.console.get_std_logger` gained `strip_inplace_updates` with a default in 3.58.1. I would first replay the call used in 3.58.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_std_logger` use when you omit `strip_inplace_updates` in 3.58.1? Which observable result would you compare with 3.58.0?
+Which layer builds the arguments for `comet_ml.console.get_std_logger`? What test would tell you whether it still controls `strip_inplace_updates` after the move from 3.58.0 to 3.58.1?

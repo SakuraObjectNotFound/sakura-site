@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "markitdown-0.1.9-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for certifi beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`markitdown 0.1.9` lists `certifi` as a direct dependency. I would check the 0.1.8 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?
+When moving to `markitdown 0.1.9`, which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?

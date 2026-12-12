@@ -42,7 +42,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
+
 Define resets on the local calendar and use elapsed instants to measure the interval.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A report groups elapsed time into 24-hour windows from midnight. Which part of the next day slips into the 23-hour day in New York?

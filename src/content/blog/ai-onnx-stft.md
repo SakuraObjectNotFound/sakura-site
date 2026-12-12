@@ -43,13 +43,28 @@ changed = 18
 first [0, 7, 0, 0]: 1016 -> 1017
 ```
 
+## Try a different input position
+
+```python
+probe("test_stft", 0)
+```
+
+```text
+signal[flat 0]: 0 -> 1
+output: [1, 15, 9, 2] -> [1, 15, 9, 2]
+changed = 9
+first [0, 0, 0, 0]: 120 -> 121
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_stft](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_stft)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[0, 7, 0, 0]`. It moves from `1016` to `1017`, with 18 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `STFT` fixture. Perturbing `signal` at flat index 64 (`64` to `65`) changes 18 entries in `output`, compared with 9 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `output`, 252 of 270 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_stft`, use the same starting value at indices 64 and 0 and repeat both runs. Would the counts follow the values or the positions?

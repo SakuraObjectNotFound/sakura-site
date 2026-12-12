@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.lastIndexOfIgn
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+I checked the objects passed to `show`. `StringUtils.lastIndexOfIgnoreCase("", "")` supplied `0` (`Integer`) and `StringUtils.lastIndexOfIgnoreCase(" ", "")` supplied `1` (`Integer`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `StringUtils.lastIndexOfIgnoreCase` on your own data, which input would need a different downstream action from the case returning `0`?

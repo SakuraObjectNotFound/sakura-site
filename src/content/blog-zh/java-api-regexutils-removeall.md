@@ -50,7 +50,9 @@ class Demo {
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-取第一次返回的文本再运行同一规则，检查第二次是否还会改变内容。这个测试能帮助判断导入任务重试时能否复用已处理的字段。
+
+我会为 `RegExUtils.removeAll("any", "")` 和 `RegExUtils.removeAll(null, "")` 分别保留断言。前者返回 `"any"`，后者返回 `null`。如果在记录结果时就把空引用换成默认值，排查时还得重跑一遍才能知道 `RegExUtils.removeAll` 究竟返回了什么。
 
 ## 思考
+
 把 `RegExUtils.removeAll` 用在自己的数据里，哪一种输入必须与 `any` 对应的情况分开处理？

@@ -43,6 +43,19 @@ changed = 1
 first [3, 0]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_flatten_axis2", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [6, 20] -> [6, 20]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis2](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis2)
@@ -52,8 +65,8 @@ first [3, 0]: 0.1589696 -> 1.15897
 
 ## Reflections
 
-This layout is handy for a mean per channel. The row is three times the sample index plus the channel index. Row 3 therefore belongs to sample 1, channel 0. With twenty pixels in that row, adding one at index 60 raises its mean by about 0.05. The other five means should stay put.
+Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[3, 0]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
 
 ## A question to consider
 
-If you took column means instead, which column would change? What denominator would you use for the increment?
+If the two results in `test_flatten_axis2` were swapped, what would a count-only test miss? How would you check both `[3, 0]` and `[0, 0]`?

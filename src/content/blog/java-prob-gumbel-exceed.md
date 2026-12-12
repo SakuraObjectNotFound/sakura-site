@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Maxima depend on block length. Minute-level and hourly maxima support different fitted parameters.
+
+The cumulative curve reads 69.2200628% at 12. I would mark the upper tail separately as 30.7799372% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `GumbelDistribution(10, 2)`, what happens to the expected count above 12 and its share when the sample grows from 100 to 1,000?

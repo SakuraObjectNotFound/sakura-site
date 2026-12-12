@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "pydantic_graph-2.52.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for anyio beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`pydantic-graph 2.52.0` lists `anyio` as a direct dependency. I would check the 1.107.7 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `anyio`? What version would the resolver pick after the upgrade?
+When moving to `pydantic-graph 2.52.0`, which package in your environment sets the tightest constraint on `anyio`? What version would the resolver pick after the upgrade?

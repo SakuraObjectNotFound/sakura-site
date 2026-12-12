@@ -36,7 +36,7 @@ Take a working 3.9.3 call to `demo` and repeat it on 3.9.4 with the same argumen
 
 ## Reflections
 
-I would record whether the caller supplies `similarity_method` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`nltk.tokenize.texttiling.demo` gained `similarity_method` with a default in 3.9.4. I would first replay the call used in 3.9.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.defaultIfEmpty
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+`StringUtils.defaultIfEmpty("", "NULL")` returns `"NULL"` of length 4. Compare `StringUtils.defaultIfEmpty(" ", "NULL")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `NULL`?
+
+When you use `StringUtils.defaultIfEmpty` on your own data, which input would need a different downstream action from the case returning `NULL`?

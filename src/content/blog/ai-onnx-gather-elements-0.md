@@ -42,13 +42,28 @@ changed = 1
 first [1, 1]: 3 -> 4
 ```
 
+## Try a different input position
+
+```python
+probe("test_gather_elements_0", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+y: [2, 2] -> [2, 2]
+changed = 2
+first [0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gather_elements_0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gather_elements_0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 1]`. It moves from `3` to `4`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `GatherElements` fixture. Perturbing `data` at flat index 2 (`3` to `4`) changes one entry in `y`, compared with 2 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gather_elements_0`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

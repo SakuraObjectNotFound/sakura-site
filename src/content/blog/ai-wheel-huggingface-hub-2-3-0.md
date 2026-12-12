@@ -37,7 +37,7 @@ Take a working 2.2.0 call to `accept_access_request` and repeat it on 2.3.0 with
 
 ## Reflections
 
-I would record whether the caller supplies `request_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`huggingface_hub.hf_api.HfApi.accept_access_request` still accepts `user` in 2.3.0, but callers can now omit it. I would replay the value used with 2.2.0 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+At 6, the cumulative share reaches 88.9326022%. Of the original population, 23.8103306% lies at or below 2. Subtracting the two readings isolates the interval.Exactly 14.6525111% of the mass sits at 2.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `PoissonDistribution(4)`, what probability would you report if the lower endpoint 2 counted too?

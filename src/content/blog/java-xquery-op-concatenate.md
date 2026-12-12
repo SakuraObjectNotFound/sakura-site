@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,14 +46,14 @@ class Demo {
 
 ```text
 items = 2
-  value = [2004-12-25Z]
-  value = [2004-12-26Z]
+  xs:date = [2004-12-25Z]
+  xs:date = [2004-12-26Z]
 items = 3
-  value = [true]
-  value = [false]
-  value = [true]
+  xs:boolean = [true]
+  xs:boolean = [false]
+  xs:boolean = [true]
 items = 1
-  value = [1972-12-31T00:00:00Z]
+  xs:dateTime = [1972-12-31T00:00:00Z]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -63,7 +66,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["2004-12-25Z", "2004-12-26Z"]` as displayed strings and the second returns `["true", "false", "true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `(xs:date("2004-12-25Z"),xs:date("2004-12-26Z"))` would keep `2004-12-25Z`. This run produced 2 items and ended with `2004-12-26Z`. An assertion on the first value alone could let 1 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 3 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `(xs:date("2004-12-25Z"),xs:date("2004-12-26Z"))`. How would you test all 2 items in result 1 for both omissions and changes in order?

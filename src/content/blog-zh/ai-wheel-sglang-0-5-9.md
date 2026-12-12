@@ -38,8 +38,8 @@ python inspect_ai_wheel.py "sglang-0.5.9-py3-none-any.whl" "sglang.srt.models.ge
 
 ## 读后有感
 
-我会在记录里单列 `forward_batch` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` 在 0.5.9 要求提供 `forward_batch`，而 0.5.8 里的 `positions` 已经从具名参数中消失。我会先追查旧值从哪儿来，再确认它能否拿来填新参数。只改名字可能把另一种数据送进函数。
 
 ## 思考
 
-你的调用方从哪里取得 `forward_batch`？如果拿不到这个值，调用 `prepare_attn_masks` 的流程应该在哪一步停下来？
+项目中哪一层组装了传给 `sglang.srt.models.gemma3_mm.Gemma3ForConditionalGeneration.prepare_attn_masks` 的参数？从 0.5.8 升到 0.5.9 后，怎样用一次测试查明 `forward_batch` 是否仍由这一层决定？

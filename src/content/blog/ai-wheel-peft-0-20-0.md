@@ -39,8 +39,8 @@ Find a call to `update_layer` in your tests that worked with 0.19.1. Bind its ar
 
 ## Reflections
 
-I would record whether the caller supplies `config` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`peft.tuners.oft.layer.Embedding.update_layer` requires `config` in 0.20.0. The name `oft_block_size` from 0.19.1 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `config`? What should happen if it reaches `update_layer` without that value?
+Which layer builds the arguments for `peft.tuners.oft.layer.Embedding.update_layer`? What test would tell you whether it still controls `config` after the move from 0.19.1 to 0.20.0?

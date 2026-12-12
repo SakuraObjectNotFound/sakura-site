@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_openai-1.1.11-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for openai beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `openai 2.20.0` as a boundary case. It satisfies the specifier in `langchain-openai 1.1.10` and falls outside the one in 1.1.11. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `openai`? What version would the resolver pick after the upgrade?
+Does the version of `openai` used with `langchain-openai 1.1.11` meet both `<3.0.0,>=2.20.0` and `<3.0.0,>=2.26.0`? Which constraint could block a rollback?

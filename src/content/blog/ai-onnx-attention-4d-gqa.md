@@ -43,6 +43,19 @@ changed = 8
 first [1, 0, 0, 0]: 0.4974971 -> 0.4848378
 ```
 
+## Try a different input position
+
+```python
+probe("test_attention_4d_gqa", 0)
+```
+
+```text
+Q[flat 0]: 0.5488135 -> 1.548814
+Y: [2, 9, 4, 8] -> [2, 9, 4, 8]
+changed = 8
+first [0, 0, 0, 0]: 0.6527755 -> 0.6620674
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_attention_4d_gqa](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_attention_4d_gqa)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [1, 0, 0, 0]: 0.4974971 -> 0.4848378
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.4974971` to `0.4848378`, with 8 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 288 and 0 of `Q` in separate `Attention` runs. Each run changed 8 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 568 of 576 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_attention_4d_gqa`, can `first` tell you how much the two sets of 8 positions overlap? Which indices would you retain?

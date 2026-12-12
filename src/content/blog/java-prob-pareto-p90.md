@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The lower bound defines the population. Smaller files need their own count in a storage estimate.
+
+Putting the quantile 4.3088694 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 4.3088694 down to a whole number. Would `ParetoDistribution(2, 3)` still cover 90%, and how would you check?

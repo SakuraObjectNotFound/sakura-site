@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.remove("a", ""
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.remove("a", "")` returns `"a"` of length 1. Compare `StringUtils.remove("a", "a")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+When you use `StringUtils.remove` on your own data, which input would need a different downstream action from the case returning `a`?

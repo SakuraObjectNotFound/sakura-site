@@ -45,7 +45,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`ObjectUtils.toString(Boolean.TRUE)` returns `"true"` of length 4. Compare `ObjectUtils.toString(null)`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `ObjectUtils.toString` on your own data, which input would need a different downstream action from the case returning `true`?

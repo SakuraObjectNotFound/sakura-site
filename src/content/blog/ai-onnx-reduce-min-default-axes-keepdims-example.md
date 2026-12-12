@@ -40,6 +40,18 @@ reduced: [1, 1, 1] -> [1, 1, 1]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_min_default_axes_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 5 -> 6
+reduced: [1, 1, 1] -> [1, 1, 1]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_min_default_axes_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_min_default_axes_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +59,9 @@ changed = 0
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Changing `data` produced no difference above tolerance in `reduced`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `ReduceMin`, neither the first edit (`40` to `41`) nor the second (`5` to `6`) changed `reduced` beyond tolerance. That covers just two changes, at indices 6 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 1 values in `reduced` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_reduce_min_default_axes_keepdims_example`. Which value would you change first to make at least one difference visible in `reduced`, and why?

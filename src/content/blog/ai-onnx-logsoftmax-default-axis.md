@@ -41,6 +41,19 @@ changed = 5
 first [1, 2, 0]: -2.464021 -> -1.600484
 ```
 
+## Try a different input position
+
+```python
+probe("test_logsoftmax_default_axis", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 5
+first [0, 0, 0]: -1.488776 -> -0.8164438
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_logsoftmax_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_logsoftmax_default_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,11 @@ first [1, 2, 0]: -2.464021 -> -1.600484
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `-2.464021` to `-1.600484`, with 5 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 30 and 0 of `x` in separate `LogSoftmax` runs. Each run changed 5 entries in `y`. The first reported coordinates were `[1, 2, 0]` and `[0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_logsoftmax_axis_2`](/blog/ai-onnx-logsoftmax-axis-2/). Start with `axis` (omitted here, `2` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 55 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_logsoftmax_default_axis`, can `first` tell you how much the two sets of 5 positions overlap? Which indices would you retain?

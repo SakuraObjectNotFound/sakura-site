@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-0]
+  xs:float = [-0]
 items = 1
-  value = [0]
+  xs:double = [0]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Record the numeric input type beside the value. Identical printed digits can originate from integers, decimals or doubles, a distinction that matters to later division and rounding.
@@ -58,7 +61,9 @@ Record the numeric input type beside the value. Identical printed digits can ori
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["-0"]` as displayed strings and the second returns `["0"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:float("-10000000") mod xs:float("-10000000")` and query 2 each yield one item, yet the type changes from `xs:float` to `xs:double`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `-0`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:float`, how should it handle the `xs:double` returned by `xs:double("10000000") mod xs:double("10000000")`?

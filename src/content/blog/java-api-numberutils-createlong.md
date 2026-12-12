@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `NumberUtils.createLong("12
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`NumberUtils.createLong("12345")` returned `12345`. When I tried `NumberUtils.createLong("")`, it threw `NumberFormatException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `12345`?
+
+When you use `NumberUtils.createLong` on your own data, which input would need a different downstream action from the case returning `12345`?

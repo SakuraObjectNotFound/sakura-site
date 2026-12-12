@@ -45,6 +45,19 @@ changed = 1
 first [2, 2]: 5 -> 4
 ```
 
+## Try a different input position
+
+```python
+probe("test_nonmaxsuppression_suppress_by_IOU", 0)
+```
+
+```text
+boxes[flat 0]: 0 -> 1
+selected_indices: [3, 3] -> [3, 3]
+changed = 1
+first [2, 2]: 5 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_nonmaxsuppression_suppress_by_IOU](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nonmaxsuppression_suppress_by_IOU)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +65,11 @@ first [2, 2]: 5 -> 4
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `selected_indices` at `[2, 2]`. It moves from `5` to `4`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 12 and 0 both reach `[2, 2]` in `selected_indices`. Its original value of `5` becomes `4` and `1` in the separate runs. One output position can respond to more than one input.
+
+Compare this run with [`test_nonmaxsuppression_center_point_box_format`](/blog/ai-onnx-nonmaxsuppression-center-point-box-format/). Start with `center_point_box` (omitted here, `1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `selected_indices`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_nonmaxsuppression_suppress_by_IOU`, change both inputs together. Could you predict the change at `[2, 2]` by adding the two separate effects?

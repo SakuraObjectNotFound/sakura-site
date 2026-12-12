@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would record whether the caller supplies `step` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`accelerate.tracking.TensorBoardTracker.log_images` still accepts `step` in 1.14.0, but callers can now omit it. I would replay the value used with 1.13.0 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

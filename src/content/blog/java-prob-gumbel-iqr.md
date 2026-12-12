@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Maxima depend on block length. Minute-level and hourly maxima support different fitted parameters.
+
+Mark the median 10.7330258 between 9.3467315 and 12.4917986. The lower half of that interval spans 1.3862944 and the upper half spans 1.7587728. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `GumbelDistribution(10, 2)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

@@ -36,7 +36,7 @@ Take a working 1.0.27 call to `forward_intermediates` and repeat it on 1.0.28 wi
 
 ## Reflections
 
-I would record whether the caller supplies `output_dict` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.models.gemma4_vit.Gemma4VitEncoder.forward_intermediates` gained `output_dict` with a default in 1.0.28. I would first replay the call used in 1.0.27, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

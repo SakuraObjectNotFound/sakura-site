@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Positive and negative errors cancel in the mean. Inspect each tail to preserve the direction of the miss.
+
+Each window has a 11.156508% chance of exceeding 3. Scaling to 250 windows gives an expected count of 27.89127. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `LaplaceDistribution(0, 2)`. What is the expected total for the day?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 3 covers 45.568%, while 4 covers 58.0096%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `PascalDistribution(3, 0.4)`, how many extra exceedances per thousand would you expect if the cutoff fell from 4 to 3?

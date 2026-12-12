@@ -41,6 +41,19 @@ changed = 1
 first [0, 0, 0]: 4.790016e+08 -> 5.474304e+08
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_prod_default_axes_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+reduced: [1, 1, 1] -> [1, 1, 1]
+changed = 1
+first [0, 0, 0]: 4.790016e+08 -> 9.580032e+08
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_prod_default_axes_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_prod_default_axes_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0]: 4.790016e+08 -> 5.474304e+08
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[0, 0, 0]`. It moves from `4.790016e+08` to `5.474304e+08`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 6 and 0 both reach `[0, 0, 0]` in `reduced`. Its original value of `4.790016e+08` becomes `5.474304e+08` and `9.580032e+08` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-All 1 values in `reduced` changed. Can you find an input for which at least one stays the same?
+
+In `test_reduce_prod_default_axes_keepdims_example`, change both inputs together. Could you predict the change at `[0, 0, 0]` by adding the two separate effects?

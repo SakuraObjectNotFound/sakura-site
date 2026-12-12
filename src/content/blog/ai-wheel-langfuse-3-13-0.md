@@ -36,7 +36,7 @@ Take a working 3.12.1 call to `run_async` and repeat it on 3.13.0 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `fetch_trace_fields` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langfuse.batch_evaluation.BatchEvaluationRunner.run_async` gained `fetch_trace_fields` with a default in 3.13.0. I would first replay the call used in 3.12.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

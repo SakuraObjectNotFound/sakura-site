@@ -41,6 +41,19 @@ changed = 9
 first [0, 0, 1, 0]: 1.5 -> 1.75
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_resize_upsample_scales_linear", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [1, 1, 4, 4] -> [1, 1, 4, 4]
+changed = 9
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_resize_upsample_scales_linear](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_resize_upsample_scales_linear)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 1, 0]: 1.5 -> 1.75
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 1, 0]` 设检查点。该位置从 `1.5` 变到 `1.75`，同一输出共有 9 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Resize` 中分别改动 `X` 的展平索引 2 和 0，`Y` 各有 9 项变化，最先报告的坐标分别是 `[0, 0, 1, 0]` 和 `[0, 0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`Y` 有 7 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_resize_upsample_scales_linear` 里，若只记录 `first`，能判断这两组各 9 个位置有多少处重叠吗？还需要保存哪些索引？

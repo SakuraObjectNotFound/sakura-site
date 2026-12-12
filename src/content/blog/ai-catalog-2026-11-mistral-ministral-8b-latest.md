@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.0013788.
 
 ## Reflections
 
-I would test the revised output limit of 262144 and keep the previous boundary of 128000 as a regression case.
+At the recorded rates for `mistral / ministral-8b-latest`, 100 original requests cost USD 0.13788. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.084084. That is USD 0.053796 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `mistral / ministral-8b-latest` with 4,096 input tokens each and a budget of USD 0.13788, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

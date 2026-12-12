@@ -36,7 +36,7 @@ Take a working 2.0.2 call to `create_agent` and repeat it on 2.0.3 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `oneshot` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.acli.sdk.create_agent` gained `oneshot` with a default in 2.0.3. I would first replay the call used in 2.0.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

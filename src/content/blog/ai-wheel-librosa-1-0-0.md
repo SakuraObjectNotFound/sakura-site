@@ -36,8 +36,8 @@ Take a working 0.11.0 call to `stream` and repeat it on 1.0.0 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `sr` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`librosa.core.audio.stream` gained `sr` with a default in 1.0.0. I would first replay the call used in 0.11.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `stream` use when you omit `sr` in 1.0.0? Which observable result would you compare with 0.11.0?
+Which layer builds the arguments for `librosa.core.audio.stream`? What test would tell you whether it still controls `sr` after the move from 0.11.0 to 1.0.0?

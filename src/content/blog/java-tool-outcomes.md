@@ -4,6 +4,7 @@ description: "An absent order calls for checking the identifier. A timeout leave
 pubDate: "2026-07-14"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "订单查无记录可以告诉用户核对编号；超时只说明这次查询没完成。保留上游状态，防止助手把临时故障写成业务结论。"
 ---
 
 > Series date 2026-07-14. Written and first posted on 12 December 2026.

@@ -36,7 +36,7 @@ Take a working 2.5.0 call to `create_model_from_schema` and repeat it on 2.6.0 w
 
 ## Reflections
 
-I would record whether the caller supplies `is_output_schema` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`atomic_agents.connectors.mcp.schema_transformer.SchemaTransformer.create_model_from_schema` gained `is_output_schema` with a default in 2.6.0. I would first replay the call used in 2.5.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

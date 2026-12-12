@@ -43,13 +43,28 @@ changed = 20
 first [1, 0, 0, 0]: 1.164026 -> 1.641211
 ```
 
+## Try a different input position
+
+```python
+probe("test_instancenorm_epsilon", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 20
+first [0, 0, 0, 0]: 1.851736 -> 2.177485
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_instancenorm_epsilon](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_instancenorm_epsilon)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0, 0, 0]`. It moves from `1.164026` to `1.641211`, with 20 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 60 and 0 of `x` in separate `InstanceNormalization` runs. Each run changed 20 entries in `y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `y`, 100 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_instancenorm_epsilon`, can `first` tell you how much the two sets of 20 positions overlap? Which indices would you retain?

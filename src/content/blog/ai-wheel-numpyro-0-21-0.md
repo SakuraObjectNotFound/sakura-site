@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "numpyro-0.21.0-py3-none-any.whl" "numpyro.infer.cali
 
 ## Reflections
 
-I would look up references to `vsbc_diagnostic` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.21.0 source contains a synchronous definition for `numpyro.infer.calibration.vsbc_diagnostic`. The scan found none at that path in 0.20.1. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

@@ -33,7 +33,7 @@ python inspect_ai_wheel.py "kernels-0.12.3-py3-none-any.whl" "kernels.deps.valid
 
 ## Reflections
 
-I would record whether the caller supplies `kernel_module_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `kernels.deps.validate_dependencies` that omits `kernel_module_name`. The 0.12.2 signature did not require it, but 0.12.3 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

@@ -42,6 +42,19 @@ changed = 3
 first [1, 0]: 2.753052 -> 3.73167
 ```
 
+## Try a different input position
+
+```python
+probe("test_gemm_default_no_bias", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+y: [2, 3] -> [2, 3]
+changed = 3
+first [0, 0]: 3.494512 -> 4.473131
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gemm_default_no_bias](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gemm_default_no_bias)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 0]: 2.753052 -> 3.73167
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0]`. It moves from `2.753052` to `3.73167`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 10 and 0 of `a` in separate `Gemm` runs. Each run changed 3 entries in `y`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `y`, 3 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gemm_default_no_bias`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

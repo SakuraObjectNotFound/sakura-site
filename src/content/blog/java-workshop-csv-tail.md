@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
+
 A negative split limit preserves trailing fields. Quoted CSV calls for a parser that understands quoting.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Why keep three fields in a row containing just two commas? How should an empty final field differ from an absent one in storage?

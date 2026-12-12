@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "paddleocr-3.7.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for paddlex beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `paddlex 3.6.0` as a boundary case. It satisfies the specifier in `paddleocr 3.6.0` and falls outside the one in 3.7.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `paddlex`? What version would the resolver pick after the upgrade?
+Does the version of `paddlex` used with `paddleocr 3.7.0` meet both `<3.7.0,>=3.6.0` and `<3.8.0,>=3.7.0`? Which constraint could block a rollback?

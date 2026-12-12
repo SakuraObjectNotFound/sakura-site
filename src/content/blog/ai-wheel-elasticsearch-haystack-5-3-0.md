@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "elasticsearch_haystack-5.3.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for haystack-ai beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `haystack-ai 2.22.0` as a boundary case. It satisfies the specifier in `elasticsearch-haystack 5.2.0` and falls outside the one in 5.3.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `haystack-ai`? What version would the resolver pick after the upgrade?
+Does the version of `haystack-ai` used with `elasticsearch-haystack 5.3.0` meet both `>=2.22.0` and `>=2.24.0`? Which constraint could block a rollback?

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "flax-0.12.12-py3-none-any.whl" "flax.nnx.module.Modu
 
 ## Reflections
 
-I would record whether the caller supplies `capture_noop` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`flax.nnx.module.Module.sow` gained `capture_noop` with a default in 0.12.12. I would first replay the call used in 0.12.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

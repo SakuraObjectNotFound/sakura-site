@@ -1,5 +1,5 @@
 ---
-title: "ONNX TfIdfVectorizer：TensorFlow 批次 一元与二元词组 跳过 5 项"
+title: "ONNX TfIdfVectorizer：批量统计一元组和二元组词频，最多跳过 5 个词元"
 description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_batch_uniandbigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
@@ -39,6 +39,19 @@ Y: [2, 7] -> [2, 7]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_tfidfvectorizer_tf_batch_uniandbigrams_skip5", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 7] -> [2, 7]
+changed = 1
+first [0, 0]: 0 -> 1
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_batch_uniandbigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_batch_uniandbigrams_skip5)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -46,7 +59,9 @@ changed = 0
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-输入 `X` 的改动在输出 `Y` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+每次都重新加载 `TfIdfVectorizer` 的原始输入。改 `X` 的展平索引 6（`8` 到 `9`），`Y` 没有一项变化。改索引 0（`1` 到 `2`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `Y` 的 14 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+在 `test_tfidfvectorizer_tf_batch_uniandbigrams_skip5` 中，若把索引 6 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

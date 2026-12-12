@@ -36,7 +36,7 @@ Take a working 2.36.0 call to `compact` and repeat it on 2.37.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `service_tier` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openai.resources.responses.responses.Responses.compact` gained `service_tier` with a default in 2.37.0. I would first replay the call used in 2.36.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

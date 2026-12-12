@@ -36,8 +36,8 @@ Take a working 0.13.0 call to `ensure_traceable` and repeat it on 0.14.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `agent_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.run_helpers.ensure_traceable` gained `agent_id` with a default in 0.14.0. I would first replay the call used in 0.13.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `ensure_traceable` use when you omit `agent_id` in 0.14.0? Which observable result would you compare with 0.13.0?
+Which layer builds the arguments for `langsmith.run_helpers.ensure_traceable`? What test would tell you whether it still controls `agent_id` after the move from 0.13.0 to 0.14.0?

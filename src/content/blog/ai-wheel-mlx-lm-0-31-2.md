@@ -37,8 +37,8 @@ Search your call sites for `prompt_checkpoints`. Trace one value through the wra
 
 ## Reflections
 
-I would record whether the caller supplies `all_tokens` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `mlx-lm 0.31.2`, I would search configuration dictionaries for `prompt_checkpoints`. The signature of `mlx_lm.generate.BatchGenerator.insert` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `prompt_checkpoints` go when you replay a call to `insert` against 0.31.2? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `mlx_lm.generate.BatchGenerator.insert`? What test would tell you whether it still controls `prompt_checkpoints` after the move from 0.31.1 to 0.31.2?

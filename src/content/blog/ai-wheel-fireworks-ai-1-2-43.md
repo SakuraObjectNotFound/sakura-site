@@ -37,7 +37,7 @@ Take a working 1.2.42 call to `create` and repeat it on 1.2.43 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `workload_identity` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`fireworks.training.sdk.client.FiretitanSamplingClient.create` still accepts `api_key` in 1.2.43, but callers can now omit it. I would replay the value used with 1.2.42 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

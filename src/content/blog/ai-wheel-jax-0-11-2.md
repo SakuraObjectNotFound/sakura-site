@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "jax-0.11.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for jaxlib beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `jaxlib 0.11.1` as a boundary case. It satisfies the specifier in `jax 0.11.1` and falls outside the one in 0.11.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `jaxlib`? What version would the resolver pick after the upgrade?
+Does the version of `jaxlib` used with `jax 0.11.2` meet both `<=0.11.1,>=0.11.1` and `<=0.11.2,>=0.11.2`? Which constraint could block a rollback?

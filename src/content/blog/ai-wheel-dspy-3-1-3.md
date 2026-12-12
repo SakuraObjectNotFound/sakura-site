@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "dspy-3.1.3-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for gepa beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `gepa 0.0.24` as a boundary case. It satisfies the specifier in `dspy 3.1.2` and falls outside the one in 3.1.3. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `gepa`? What version would the resolver pick after the upgrade?
+Does the version of `gepa` used with `dspy 3.1.3` meet both `==0.0.24` and `==0.0.26`? Which constraint could block a rollback?

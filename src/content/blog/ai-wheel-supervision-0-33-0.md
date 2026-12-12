@@ -36,8 +36,8 @@ Take a working 0.32.3 call to `with_soft_nms` and repeat it on 0.33.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `overlap_metric` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`supervision.detection.core.Detections.with_soft_nms` gained `overlap_metric` with a default in 0.33.0. I would first replay the call used in 0.32.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `with_soft_nms` use when you omit `overlap_metric` in 0.33.0? Which observable result would you compare with 0.32.3?
+Which layer builds the arguments for `supervision.detection.core.Detections.with_soft_nms`? What test would tell you whether it still controls `overlap_metric` after the move from 0.32.3 to 0.33.0?

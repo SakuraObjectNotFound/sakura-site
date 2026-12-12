@@ -1,7 +1,7 @@
 ---
 title: "Tool Calling in Java: Let the LLM Call Your Spring Services"
 description: "A small, safe pattern for exposing Spring beans as LLM tools with Spring AI, including validation, authorization, and the guardrails demos skip."
-summaryZh: "把 Spring Bean 暴露成 LLM 工具：@Tool 写法、参数校验、授权、审计，以及哪些写操作不该开放。"
+summaryZh: "用 Spring AI 把 Spring Bean 暴露成 LLM 工具：参数校验、授权、审计，以及哪些写操作不该开放。"
 pubDate: 2026-11-18
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
@@ -152,3 +152,11 @@ RAG and tool calling are complementary: retrieve the policy document, call the o
 - [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
 - [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
+
+## Reflections
+
+I would send a booking request twice. On the first attempt, the service commits the booking and the reply gets lost. One click can produce two calls. Recording the booking reference alongside the request ID lets me trace what the second call did.
+
+## A question to consider
+
+A guest really does want two identical rooms. How would your service distinguish a second booking from a retry of the first?

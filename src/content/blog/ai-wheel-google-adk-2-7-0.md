@@ -36,8 +36,8 @@ Take a working 1.38.0 call to `evaluate` and repeat it on 2.7.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `artifact_service` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate` gained `artifact_service` with a default in 2.7.0. I would first replay the call used in 1.38.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `evaluate` use when you omit `artifact_service` in 2.7.0? Which observable result would you compare with 1.38.0?
+Which layer builds the arguments for `google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate`? What test would tell you whether it still controls `artifact_service` after the move from 1.38.0 to 2.7.0?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.unescape
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.unescapeJson("")` returns `""` of length 0. Compare `StringEscapeUtils.unescapeJson("é")`, which returns `"é"` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `" "`?
+
+When you use `StringEscapeUtils.unescapeJson` on your own data, which input would need a different downstream action from the case returning `" "`?

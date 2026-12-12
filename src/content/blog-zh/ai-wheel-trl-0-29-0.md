@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "trl-0.29.0-py3-none-any.whl" "trl.trainer.utils.gene
 
 ## 读后有感
 
-我会在记录里单列 `trackio_url` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `trl.trainer.utils.generate_model_card` 的测试里保留一次省略 `trackio_url` 的调用。0.28.0 的签名没有要求提供它，0.29.0 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 

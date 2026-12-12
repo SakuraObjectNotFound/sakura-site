@@ -41,13 +41,30 @@ result: [3] -> [3]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_max_float32", 0)
+```
+
+```text
+data_0[flat 0]: 3 -> 4
+result: [3] -> [3]
+changed = 1
+first [0]: 3 -> 4
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_max_float32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_max_float32)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Changing `data_0` produced no difference above tolerance in `result`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `Max` fixture. Perturbing `data_0` at flat index 1 (`2` to `3`) changes 0 entries in `result`, compared with 1 at index 0 (`3` to `4`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare the inputs here (`float32 [3], float32 [3]`) with those in [`test_max_int32`](/blog/ai-onnx-max-int32/) (`int32 [3], int32 [3]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-None of the 3 values in `result` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_max_float32`, use the same starting value at indices 1 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `ArithmeticUtils.gcd(3 * (1
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`ArithmeticUtils.gcd(60247241209L, 153092023L)` and `ArithmeticUtils.gcd(1, 0)` both print `1`. Inside `show`, `value.getClass().getSimpleName()` reveals a `Long` in the first call and a `Integer` in the second. A text comparison would miss that difference.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `ArithmeticUtils.gcd` on your own data, which input would need a different downstream action from the case returning `0`?

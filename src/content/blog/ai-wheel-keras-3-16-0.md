@@ -33,8 +33,8 @@ python inspect_ai_wheel.py "keras-3.16.0-py3-none-any.whl" "keras.src.backend.ja
 
 ## Reflections
 
-I would record whether the caller supplies `activation` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `keras.src.backend.jax.rnn.cudnn_ok` that omits `activation`. The 3.12.4 signature did not require it, but 3.16.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `activation`? What should happen if it reaches `cudnn_ok` without that value?
+Which layer builds the arguments for `keras.src.backend.jax.rnn.cudnn_ok`? What test would tell you whether it still controls `activation` after the move from 3.12.4 to 3.16.0?

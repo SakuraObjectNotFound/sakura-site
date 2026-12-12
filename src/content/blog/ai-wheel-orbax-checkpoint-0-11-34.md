@@ -36,7 +36,7 @@ Take a working 0.11.33 call to `construct_restore_args` and repeat it on 0.11.34
 
 ## Reflections
 
-I would record whether the caller supplies `strict` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`orbax.checkpoint.checkpoint_utils.construct_restore_args` gained `strict` with a default in 0.11.34. I would first replay the call used in 0.11.33, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ false
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
+
 Share these fixtures with the frontend if the product treats nonbreaking spaces as blank.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Could a run of non-breaking spaces pasted from a web page pass a required-field check? Which characters should your rule cover?

@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-P5DT30M30S]
+  xs:dayTimeDuration = [-P5DT30M30S]
 items = 1
-  value = [P1DT14H4M]
+  xs:string = [P1DT14H4M]
 items = 1
-  value = [PT0S]
+  xs:dayTimeDuration = [PT0S]
 ```
 
 日期、时刻、按月计的时长和按秒计的时长属于不同类型。先圈出每个构造函数，再标记表达式里出现的显式时区；跨月与跨午夜的边界要分别验收。
@@ -57,7 +60,9 @@ items = 1
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["-P5DT30M30S"]`，第二组是 `["P1DT14H4M"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`(xs:dayTimeDuration("P10DT01H01M") div -2.0)` 和第 2 条都只返回一项，类型却从 `xs:dayTimeDuration` 换成了 `xs:string`。我会在调用 `getStringValue()` 前读出类型。等到只剩字符串，就得靠猜了。
 
 ## 思考
-第一个结果打印为 `-P5DT30M30S`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+如果调用方只接受 `xs:dayTimeDuration`，它该怎样处理 `fn:string(xs:dayTimeDuration("P03DT04H08M") div 2.0)` 给出的 `xs:string`？

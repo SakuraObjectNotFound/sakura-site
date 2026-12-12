@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "torchvision-0.28.0-cp314-cp314t-macosx_14_0_arm64.wh
 
 ## Reflections
 
-I would place the project lock entry for torch beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `torch 2.12.1` as a boundary case. It satisfies the specifier in `torchvision 0.27.1` and falls outside the one in 0.28.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?
+Does the version of `torch` used with `torchvision 0.28.0` meet both `==2.12.1` and `==2.13.0`? Which constraint could block a rollback?

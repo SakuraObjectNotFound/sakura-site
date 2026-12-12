@@ -36,8 +36,8 @@ Take a working 0.6.6 call to `create_feedback` and repeat it on 0.6.7 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `session_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.client.Client.create_feedback` gained `session_id` with a default in 0.6.7. I would first replay the call used in 0.6.6, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `create_feedback` use when you omit `session_id` in 0.6.7? Which observable result would you compare with 0.6.6?
+Which layer builds the arguments for `langsmith.client.Client.create_feedback`? What test would tell you whether it still controls `session_id` after the move from 0.6.6 to 0.6.7?

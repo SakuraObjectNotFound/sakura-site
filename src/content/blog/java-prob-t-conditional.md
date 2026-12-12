@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Degrees of freedom control tail weight. The same cut has a different meaning in a small sample.
+
+The first cut at -1 retains 82.4691669% of all observations. Just 4.2809664% of the original set clears 2. I would label the denominator of 5.1909903% as observations above -1.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above -1 under `TDistribution(7)`. How many would you expect to clear 2?

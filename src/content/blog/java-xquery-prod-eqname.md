@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,15 +46,15 @@ class Demo {
 
 ```text
 items = 5
-  value = [2]
-  value = [4]
-  value = [6]
-  value = [8]
-  value = [10]
+  xs:integer = [2]
+  xs:integer = [4]
+  xs:integer = [6]
+  xs:integer = [8]
+  xs:integer = [10]
 items = 1
-  value = [25]
+  xs:integer = [25]
 items = 1
-  value = [42]
+  xs:integer = [42]
 ```
 
 Identify whether the result is a node, an atomic value or a container before serializing. The string value drops part of its structure. Assert names, namespaces or children directly on the original result when those matter.
@@ -64,7 +67,9 @@ Identify whether the result is a node, an atomic value or a container before ser
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["2", "4", "6", "8", "10"]` as displayed strings and the second returns `["25"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `for $Q{}T in 1 to 5 return $Q{  }T + $T` would keep `2`. This run produced 5 items and ended with `10`. An assertion on the first value alone could let 4 missing items go unnoticed.
 
 ## A question to consider
-Query 1 returns 5 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `for $Q{}T in 1 to 5 return $Q{  }T + $T`. How would you test all 5 items in result 1 for both omissions and changes in order?

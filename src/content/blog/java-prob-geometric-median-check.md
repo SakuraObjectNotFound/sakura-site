@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 1 covers 43.75%, while 2 covers 57.8125%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `GeometricDistribution(0.25)`, how many extra exceedances per thousand would you expect if the cutoff fell from 2 to 1?

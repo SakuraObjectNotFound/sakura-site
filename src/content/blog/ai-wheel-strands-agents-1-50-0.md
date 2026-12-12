@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "strands_agents-1.50.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for httpx beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`strands-agents 1.50.0` lists `httpx` as a direct dependency. I would check the 1.48.0 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `httpx`? What version would the resolver pick after the upgrade?
+When moving to `strands-agents 1.50.0`, which package in your environment sets the tightest constraint on `httpx`? What version would the resolver pick after the upgrade?

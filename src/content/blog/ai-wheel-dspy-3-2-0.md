@@ -36,8 +36,8 @@ Take a working 3.1.3 call to `configure_cache` and repeat it on 3.2.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `restrict_pickle` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dspy.clients.configure_cache` gained `restrict_pickle` with a default in 3.2.0. I would first replay the call used in 3.1.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `configure_cache` use when you omit `restrict_pickle` in 3.2.0? Which observable result would you compare with 3.1.3?
+Which layer builds the arguments for `dspy.clients.configure_cache`? What test would tell you whether it still controls `restrict_pickle` after the move from 3.1.3 to 3.2.0?

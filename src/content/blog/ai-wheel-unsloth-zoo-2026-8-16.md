@@ -36,8 +36,8 @@ Take a working 2026.8.15 call to `save_pretrained_gguf` and repeat it on 2026.8.
 
 ## Reflections
 
-I would record whether the caller supplies `token` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.utils.save_pretrained_gguf` gained `token` with a default in 2026.8.16. I would first replay the call used in 2026.8.15, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_pretrained_gguf` use when you omit `token` in 2026.8.16? Which observable result would you compare with 2026.8.15?
+Which layer builds the arguments for `unsloth_zoo.mlx.utils.save_pretrained_gguf`? What test would tell you whether it still controls `token` after the move from 2026.8.15 to 2026.8.16?

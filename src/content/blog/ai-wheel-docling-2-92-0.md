@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "docling-2.92.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for torch beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`docling 2.92.0` omits `torch` from its direct dependencies. If the application imports it too, a successful import in an older environment can hide a missing declaration. I would check again after a clean installation.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?
+When moving to `docling 2.92.0`, which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?

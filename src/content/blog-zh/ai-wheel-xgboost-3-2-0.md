@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "xgboost-3.2.0-py3-none-macosx_12_0_arm64.whl" "xgboo
 
 ## 读后有感
 
-我会在记录里单列 `fobj` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`xgboost.core.Booster.boost` 在 3.2.0 仍然接收 `grad`，只是允许调用方省略它。先用 3.1.3 的原值重跑，再删掉这一个实参，才能看出默认值有没有改变业务结果。
 
 ## 思考
 

@@ -42,6 +42,18 @@ changed = 1
 first [1, 0, 0]: 4 -> 5
 ```
 
+## Try a different input position
+
+```python
+probe("test_gathernd_example_float32", 0)
+```
+
+```text
+data[flat 0]: 0 -> 1
+output: [2, 1, 2] -> [2, 1, 2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gathernd_example_float32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gathernd_example_float32)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,11 @@ first [1, 0, 0]: 4 -> 5
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[1, 0, 0]`. It moves from `4` to `5`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `GatherND` fixture. Perturbing `data` at flat index 4 (`4` to `5`) changes one entry in `output`, compared with 0 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_gathernd_example_int32_batch_dim1`](/blog/ai-onnx-gathernd-example-int32-batch-dim1/). Start with `batch_dims` (omitted here, `1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `output`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gathernd_example_float32`, use the same starting value at indices 4 and 0 and repeat both runs. Would the counts follow the values or the positions?

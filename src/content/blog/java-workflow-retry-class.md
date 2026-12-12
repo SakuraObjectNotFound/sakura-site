@@ -4,6 +4,7 @@ description: "Scoring a draft is repeatable. A lost receipt after a payment need
 pubDate: "2026-12-09"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
 ---
 
 > Series date 2026-12-09. Written and first posted on 12 December 2026.

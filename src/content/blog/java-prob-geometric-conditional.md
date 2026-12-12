@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+The first cut at 1 retains 56.25% of all observations. Just 17.7978516% of the original set clears 5. I would label the denominator of 31.640625% as observations above 1.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 1 under `GeometricDistribution(0.25)`. How many would you expect to clear 5?

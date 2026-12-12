@@ -37,8 +37,8 @@ Search your call sites for `upload_results`. Trace one value through the wrapper
 
 ## Reflections
 
-I would record whether the caller supplies `upload_runs` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `langsmith 0.15.1`, I would search configuration dictionaries for `upload_results`. The signature of `langsmith.client.Client.evaluate` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `upload_results` go when you replay a call to `evaluate` against 0.15.1? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `langsmith.client.Client.evaluate`? What test would tell you whether it still controls `upload_results` after the move from 0.15.0 to 0.15.1?

@@ -36,7 +36,7 @@ Take a working 3.41.0 call to `parse` and repeat it on 3.42.0 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `parse_as` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openai.resources.responses.responses.Responses.parse` gained `parse_as` with a default in 3.42.0. I would first replay the call used in 3.41.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

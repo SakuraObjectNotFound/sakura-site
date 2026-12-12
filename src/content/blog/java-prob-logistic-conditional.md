@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Increasing scale spreads the thresholds. A hit rate measured at a single cut cannot describe that change.
+
+The first cut at 4 retains 66.0756369% of all observations. Just 20.8608527% of the original set clears 7. I would label the denominator of 31.5711716% as observations above 4.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 4 under `LogisticDistribution(5, 1.5)`. How many would you expect to clear 7?

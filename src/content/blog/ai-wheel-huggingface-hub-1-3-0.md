@@ -36,7 +36,7 @@ Search your call sites for `_repo`. Trace one value through the wrapper down to 
 
 ## Reflections
 
-I would record whether the caller supplies `_repo` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `huggingface-hub 1.3.0`, I would search configuration dictionaries for `_repo`. The signature of `huggingface_hub.hf_api.HfApi.run_uv_job` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

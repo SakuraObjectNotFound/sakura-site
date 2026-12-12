@@ -4,6 +4,7 @@ description: "The lookup contract takes a capital O and six ASCII digits. Exact 
 pubDate: "2026-07-05"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
 ---
 
 > Series date 2026-07-05. Written and first posted on 12 December 2026.

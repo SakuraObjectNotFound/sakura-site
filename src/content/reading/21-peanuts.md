@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%90%BD%E8%8A%B1%E7%94%9F"
 sourceDate: "1922-08-10"
 readBasisEn: "Based on the Wikisource transcription, which retains the historical use of 底. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
-authorNoteEn: "I like that each child notices a different use before their father says what he values. The conversation gives an ordinary meal enough room to become an essay."
-authorNoteZh: "父亲说出自己的看法以前，几个孩子已经各讲了一样花生的好处。这样的对话给一顿家常饭留出了成为文章的空间。"
-questionEn: "How does the conversation change when the father describes where a peanut grows?"
-questionZh: "父亲谈到花生果实生长的位置时，一家人在谈论的事情发生了什么变化？"
+authorNoteEn: "The sister thinks of the taste. The brother thinks of oil. Then the child telling the story thinks of everyone who can afford a handful. I like the way that last answer makes room at the table for a stranger with only a few coins."
+authorNoteZh: "姊姊先尝出香味，哥哥想到油，轮到“我”，想到的是谁都买得起。我喜欢这个小孩子把饭桌往外推了一推，推到连素不相识、手里只剩几文钱的人也坐得下。"
+questionEn: "Suppose the father arrived just in time to hear the three answers. Which one would he pick up first?"
+questionZh: "若父亲当晚来迟一步，只听见孩子们的三句回答，你觉得他会先接哪一句？"
 publicDomain: true
 ---
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.firstNonBlank(
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+I would keep separate assertions for `StringUtils.firstNonBlank(null, "a")` and `StringUtils.firstNonBlank(null, "")`. They return `"a"` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `StringUtils.firstNonBlank`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `abc`?
+
+When you use `StringUtils.firstNonBlank` on your own data, which input would need a different downstream action from the case returning `abc`?

@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "pymupdf4llm-1.28.0-py3-none-any.whl" "pymupdf4llm.he
 
 ## Reflections
 
-I would record whether the caller supplies `cells` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymupdf4llm.helpers.utils.table_to_markdown` requires `cells` in 1.28.0. The name `table_blocks` from 0.3.4 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `cells`? What should happen if it reaches `table_to_markdown` without that value?
+Which layer builds the arguments for `pymupdf4llm.helpers.utils.table_to_markdown`? What test would tell you whether it still controls `cells` after the move from 0.3.4 to 1.28.0?

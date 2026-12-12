@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "semantic_kernel-1.44.1-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for mcp beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `mcp 2.0` as a boundary case. It satisfies the specifier in `semantic-kernel 1.44.0` and falls outside the one in 1.44.1. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `mcp`? What version would the resolver pick after the upgrade?
+Does the version of `mcp` used with `semantic-kernel 1.44.1` meet both `>=1.26.0` and `<2.0,>=1.26.0`? Which constraint could block a rollback?

@@ -36,7 +36,7 @@ Search your call sites for `model_name`. Trace one value through the wrapper dow
 
 ## Reflections
 
-I would record whether the caller supplies `model_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `huggingface-hub 2.0.0`, I would search configuration dictionaries for `model_name`. The signature of `huggingface_hub.hf_api.HfApi.list_models` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

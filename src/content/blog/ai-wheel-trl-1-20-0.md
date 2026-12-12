@@ -39,8 +39,8 @@ Find a call to `compute_flops_per_token` in your tests that worked with 1.19.0. 
 
 ## Reflections
 
-I would record whether the caller supplies `model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.trainer.utils.compute_flops_per_token` requires `model` in 1.20.0. The name `config` from 1.19.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `model`? What should happen if it reaches `compute_flops_per_token` without that value?
+Which layer builds the arguments for `trl.trainer.utils.compute_flops_per_token`? What test would tell you whether it still controls `model` after the move from 1.19.0 to 1.20.0?

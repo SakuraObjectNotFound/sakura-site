@@ -4,6 +4,7 @@ description: "One hundred English cases can swamp two Chinese cases. Compute the
 pubDate: "2026-08-20"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
 ---
 
 > Series date 2026-08-20. Written and first posted on 12 December 2026.

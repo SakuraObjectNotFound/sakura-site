@@ -42,13 +42,28 @@ changed = 6
 first [0, 0, 2, 0]: 2.2 -> 2.25
 ```
 
+## Try a different input position
+
+```python
+probe("test_gridsample", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 6, 6] -> [1, 1, 6, 6]
+changed = 4
+first [0, 0, 0, 0]: 0 -> 0.25
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 2, 0]`. It moves from `2.2` to `2.25`, with 6 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `GridSample` fixture. Perturbing `X` at flat index 8 (`8` to `9`) changes 6 entries in `Y`, compared with 4 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 30 of 36 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gridsample`, use the same starting value at indices 8 and 0 and repeat both runs. Would the counts follow the values or the positions?

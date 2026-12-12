@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+The first cut at 2 retains 76.1896694% of all observations. Just 11.0673978% of the original set clears 6. I would label the denominator of 14.5261135% as observations above 2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 2 under `PoissonDistribution(4)`. How many would you expect to clear 6?

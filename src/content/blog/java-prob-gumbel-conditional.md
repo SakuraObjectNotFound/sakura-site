@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Maxima depend on block length. Minute-level and hourly maxima support different fitted parameters.
+
+The first cut at 9 retains 80.7704354% of all observations. Just 12.6576982% of the original set clears 14. I would label the denominator of 15.6712021% as observations above 9.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 9 under `GumbelDistribution(10, 2)`. How many would you expect to clear 14?

@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,18 +46,18 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 8
-  value = [65]
-  value = [32]
-  value = [83]
-  value = [116]
-  value = [114]
-  value = [105]
-  value = [110]
-  value = [103]
+  xs:integer = [65]
+  xs:integer = [32]
+  xs:integer = [83]
+  xs:integer = [116]
+  xs:integer = [114]
+  xs:integer = [105]
+  xs:integer = [110]
+  xs:integer = [103]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
@@ -67,7 +70,9 @@ Preserve whitespace and Unicode spelling when reproducing the input. Browsers an
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["65", "32", "83", "116", "114", "105", "110", "103"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `fn:string-to-codepoints(xs:string("A String"))` would keep `65`. This run produced 8 items and ended with `103`. An assertion on the first value alone could let 7 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 8 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `fn:exists(fn:string-to-codepoints("A String"))`. How would you test all 8 items in result 2 for both omissions and changes in order?

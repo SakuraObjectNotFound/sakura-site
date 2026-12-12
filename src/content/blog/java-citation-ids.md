@@ -4,6 +4,7 @@ description: "A document may exist in the corpus without ever entering the promp
 pubDate: "2026-06-27"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "资料库可能有一万份文档，本轮只给模型三份。引用校验要对照本轮的 ID 集合，否则一个真实存在但本轮没见过的文档也会蒙混过关。"
 ---
 
 > Series date 2026-06-27. Written and first posted on 12 December 2026.

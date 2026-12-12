@@ -36,8 +36,8 @@ Take a working 2.7.4 call to `list_events` and repeat it on 2.8.0 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `end_date` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.tools.google.calendar.GoogleCalendarTools.list_events` gained `end_date` with a default in 2.8.0. I would first replay the call used in 2.7.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `list_events` use when you omit `end_date` in 2.8.0? Which observable result would you compare with 2.7.4?
+Which layer builds the arguments for `agno.tools.google.calendar.GoogleCalendarTools.list_events`? What test would tell you whether it still controls `end_date` after the move from 2.7.4 to 2.8.0?

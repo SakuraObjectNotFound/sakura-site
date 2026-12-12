@@ -37,7 +37,7 @@ Find a call to `batch` in your tests that worked with 9.14.0. Bind its arguments
 
 ## Reflections
 
-I would record whether the caller supplies `checksums` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `txtai.vectors.base.Vectors.batch` that omits `checksums`. The 9.14.0 signature did not require it, but 9.15.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

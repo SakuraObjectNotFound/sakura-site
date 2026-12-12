@@ -37,8 +37,8 @@ For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up 
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.015 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `xai / grok-3`, 100 original requests cost USD 3.9576. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 3.00168. That is USD 0.95592 less.
 
 ## A question to consider
 
-At these rates, ten full retries per 100 requests add USD 0.39576. Would halving every input cover those retries if output lengths stayed the same? Compare 100 original requests with 110 shorter ones in the calculator.
+For 110 calls to `xai / grok-3` with 4,096 input tokens each and a budget of USD 3.9576, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

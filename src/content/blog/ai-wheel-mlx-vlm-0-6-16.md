@@ -36,8 +36,8 @@ Take a working 0.6.15 call to `convert` and repeat it on 0.6.16 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `mtp` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_vlm.convert.convert` gained `mtp` with a default in 0.6.16. I would first replay the call used in 0.6.15, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `convert` use when you omit `mtp` in 0.6.16? Which observable result would you compare with 0.6.15?
+Which layer builds the arguments for `mlx_vlm.convert.convert`? What test would tell you whether it still controls `mtp` after the move from 0.6.15 to 0.6.16?

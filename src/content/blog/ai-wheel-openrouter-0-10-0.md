@@ -36,8 +36,8 @@ Take a working 0.9.2 call to `list` and repeat it on 0.10.0 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `q` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openrouter.models_.Models.list` gained `q` with a default in 0.10.0. I would first replay the call used in 0.9.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `list` use when you omit `q` in 0.10.0? Which observable result would you compare with 0.9.2?
+Which layer builds the arguments for `openrouter.models_.Models.list`? What test would tell you whether it still controls `q` after the move from 0.9.2 to 0.10.0?

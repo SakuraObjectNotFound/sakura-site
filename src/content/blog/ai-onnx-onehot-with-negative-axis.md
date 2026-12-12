@@ -43,6 +43,19 @@ changed = 2
 first [1, 2, 0]: 3 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_onehot_with_negative_axis", 0)
+```
+
+```text
+indices[flat 0]: 1 -> 2
+y: [2, 10, 2] -> [2, 10, 2]
+changed = 2
+first [0, 1, 0]: 3 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_onehot_with_negative_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_onehot_with_negative_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,11 @@ first [1, 2, 0]: 3 -> 1
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `3` to `1`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 2 and 0 of `indices` in separate `OneHot` runs. Each run changed 2 entries in `y`. The first reported coordinates were `[1, 2, 0]` and `[0, 1, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_onehot_with_axis`](/blog/ai-onnx-onehot-with-axis/). Start with `axis` (`-2` here, `1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 38 of 40 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_onehot_with_negative_axis`, can `first` tell you how much the two sets of 2 positions overlap? Which indices would you retain?

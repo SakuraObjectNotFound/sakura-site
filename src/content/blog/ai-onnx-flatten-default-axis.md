@@ -43,6 +43,19 @@ changed = 1
 first [2, 12]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_flatten_default_axis", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [5, 24] -> [5, 24]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_default_axis)
@@ -52,8 +65,8 @@ first [2, 12]: 0.1589696 -> 1.15897
 
 ## Reflections
 
-For an export test, I would run two graphs on the same input. One omits axis and the other sets it to 1. Check that both shapes are `[5, 24]`, then compare row 2, column 12. If a loader produces `[1, 120]`, check how it fills in absent attributes.
+Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[2, 12]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
 
 ## A question to consider
 
-What is the smallest positive size of the first dimension that would expose a mistaken default of zero?
+If the two results in `test_flatten_default_axis` were swapped, what would a count-only test miss? How would you check both `[2, 12]` and `[0, 0]`?

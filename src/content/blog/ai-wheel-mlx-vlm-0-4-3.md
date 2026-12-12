@@ -36,8 +36,8 @@ Take a working 0.4.2 call to `run_image` and repeat it on 0.4.3 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `annotator_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_vlm.models.sam3.generate.run_image` gained `annotator_name` with a default in 0.4.3. I would first replay the call used in 0.4.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `run_image` use when you omit `annotator_name` in 0.4.3? Which observable result would you compare with 0.4.2?
+Which layer builds the arguments for `mlx_vlm.models.sam3.generate.run_image`? What test would tell you whether it still controls `annotator_name` after the move from 0.4.2 to 0.4.3?

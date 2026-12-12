@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-A symmetric curve can conceal a second population of slow requests. Inspect those requests separately.
+
+The first cut at 11 retains 69.1462461% of all observations. Just 15.8655254% of the original set clears 14. I would label the denominator of 22.9448832% as observations above 11.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 11 under `NormalDistribution(12, 2)`. How many would you expect to clear 14?

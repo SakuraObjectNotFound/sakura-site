@@ -36,8 +36,8 @@ Take a working 0.22.0 call to `collect_pty_output` and repeat it on 0.22.1 with 
 
 ## Reflections
 
-I would record whether the caller supplies `poll_output` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.sandbox.session.pty_output.collect_pty_output` gained `poll_output` with a default in 0.22.1. I would first replay the call used in 0.22.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `collect_pty_output` use when you omit `poll_output` in 0.22.1? Which observable result would you compare with 0.22.0?
+Which layer builds the arguments for `agents.sandbox.session.pty_output.collect_pty_output`? What test would tell you whether it still controls `poll_output` after the move from 0.22.0 to 0.22.1?

@@ -36,7 +36,7 @@ Take a working 1.17.1 call to `metrics` and repeat it on 1.18.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `per_collection` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`qdrant_client.http.api.service_api.SyncServiceApi.metrics` gained `per_collection` with a default in 1.18.0. I would first replay the call used in 1.17.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

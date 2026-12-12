@@ -4,6 +4,7 @@ description: "Grade factuality, completeness and clarity separately. Make factua
 pubDate: "2026-11-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
 ---
 
 > Series date 2026-11-28. Written and first posted on 12 December 2026.

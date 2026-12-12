@@ -42,6 +42,19 @@ changed = 1
 first [0, 1, 2]: -0.1513572 -> 0.8486428
 ```
 
+## Try a different input position
+
+```python
+probe("test_squeeze_negative_axes", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 5] -> [1, 3, 5]
+changed = 1
+first [0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_squeeze_negative_axes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_squeeze_negative_axes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 1, 2]: -0.1513572 -> 0.8486428
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 2]`. It moves from `-0.1513572` to `0.8486428`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Squeeze` runs report one change. Editing flat index 7 moves the output at `[0, 1, 2]` from `-0.1513572` to `0.8486428`. Editing 0 changes `[0, 0, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 14 of 15 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_squeeze_negative_axes` were swapped, what would a count-only test miss? How would you check both `[0, 1, 2]` and `[0, 0, 0]`?

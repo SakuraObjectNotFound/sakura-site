@@ -42,7 +42,9 @@ ff
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
+
 A byte cast retains the low eight bits. Validate out-of-range protocol inputs before casting.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+One log writes f and another writes 0f. Where does a missing zero create ambiguity when several bytes are joined?

@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "txtai-9.15.0-py3-none-any.whl" "txtai.vectors.base.V
 
 ## 读后有感
 
-我会在记录里单列 `checksums` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `txtai.vectors.base.Vectors.batch` 的测试里保留一次省略 `checksums` 的调用。9.14.0 的签名没有要求提供它，9.15.0 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 

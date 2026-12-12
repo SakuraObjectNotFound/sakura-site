@@ -125,3 +125,11 @@ LLM 调用是简单的部分。登录、配额、审核、备案，才决定它�
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
 - [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
+
+## 读后有感
+
+手机从无线网络切到蜂窝网络时，最后一条消息可能已经送到服务端，回执还在路上。我会让客户端在重连后带上最后确认的消息序号，把恢复对话和创建新回答分成两次操作。
+
+## 思考
+
+用户切回小程序，看见一条只显示了一半的回复。服务器已经生成完了，你会从哪一段开始补发？

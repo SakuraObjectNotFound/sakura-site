@@ -41,6 +41,19 @@ changed = 1
 first [1, 2, 0]: 0 -> 1.154947
 ```
 
+## Try a different input position
+
+```python
+probe("test_thresholdedrelu_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_default)
@@ -50,8 +63,8 @@ first [1, 2, 0]: 0 -> 1.154947
 
 ## Reflections
 
-For the default threshold I would keep an input of exactly 1. That value is representable in binary floating point and separates `>` from `>=`. Testing only 0.9 and 1.1 gives the same result for both implementations.
+Both `ThresholdedRelu` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `0` to `1.154947`. Editing 0 changes `[0, 0, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
 
 ## A question to consider
 
-Set the threshold to zero. At an input of exactly zero, can the numerical output distinguish these two comparisons?
+If the two results in `test_thresholdedrelu_default` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

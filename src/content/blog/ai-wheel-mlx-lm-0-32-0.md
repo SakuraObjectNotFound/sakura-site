@@ -36,8 +36,8 @@ Take a working 0.31.3 call to `batch_generate` and repeat it on 0.32.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `return_token_ids` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_lm.generate.batch_generate` gained `return_token_ids` with a default in 0.32.0. I would first replay the call used in 0.31.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `batch_generate` use when you omit `return_token_ids` in 0.32.0? Which observable result would you compare with 0.31.3?
+Which layer builds the arguments for `mlx_lm.generate.batch_generate`? What test would tell you whether it still controls `return_token_ids` after the move from 0.31.3 to 0.32.0?

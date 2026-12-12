@@ -47,7 +47,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `FastMath.nextAfter(8.0, 2.142222222222222)` supplied `7.999999999999999` (`Double`) and `FastMath.nextAfter(8.0, 34.27555555555555)` supplied `8.000000000000002` (`Double`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `NaN`?
+
+When you use `FastMath.nextAfter` on your own data, which input would need a different downstream action from the case returning `NaN`?

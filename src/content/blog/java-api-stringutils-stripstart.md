@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.stripStart("  
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.stripStart("  abc  ", "")` returns `"  abc  "` of length 7. Compare `StringUtils.stripStart(" ", "")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `"  abc  "`?
+
+When you use `StringUtils.stripStart` on your own data, which input would need a different downstream action from the case returning `"  abc  "`?

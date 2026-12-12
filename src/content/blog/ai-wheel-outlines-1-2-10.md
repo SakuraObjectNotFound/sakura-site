@@ -36,7 +36,7 @@ Take a working 1.2.9 call to `from_llamacpp` and repeat it on 1.2.10 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `chat_mode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`outlines.models.llamacpp.from_llamacpp` gained `chat_mode` with a default in 1.2.10. I would first replay the call used in 1.2.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

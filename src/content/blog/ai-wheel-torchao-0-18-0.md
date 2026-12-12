@@ -39,8 +39,8 @@ Find a call to `gptq_quantize` in your tests that worked with 0.17.0. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `W_t` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`torchao.prototype.gptq.api.gptq_quantize` requires `W_t` in 0.18.0. The name `W` from 0.17.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `W_t`? What should happen if it reaches `gptq_quantize` without that value?
+Which layer builds the arguments for `torchao.prototype.gptq.api.gptq_quantize`? What test would tell you whether it still controls `W_t` after the move from 0.17.0 to 0.18.0?

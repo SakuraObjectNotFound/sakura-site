@@ -36,7 +36,7 @@ Search your call sites for `max_input_length`. Trace one value through the wrapp
 
 ## Reflections
 
-I would record whether the caller supplies `max_input_length` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `optimum 2.3.0`, I would search configuration dictionaries for `max_input_length`. The signature of `optimum.gptq.quantizer.load_quantized_model` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

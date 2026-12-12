@@ -43,13 +43,28 @@ changed = 1
 first [0, 0, 2, 2]: 13 -> 14
 ```
 
+## Try a different input position
+
+```python
+probe("test_col2im", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output: [1, 1, 5, 5] -> [1, 1, 5, 5]
+changed = 1
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_col2im](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_col2im)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[0, 0, 2, 2]`. It moves from `13` to `14`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Col2Im` runs report one change. Editing flat index 12 moves the output at `[0, 0, 2, 2]` from `13` to `14`. Editing 0 changes `[0, 0, 0, 0]` from `1` to `2`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `output`, 24 of 25 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_col2im` were swapped, what would a count-only test miss? How would you check both `[0, 0, 2, 2]` and `[0, 0, 0, 0]`?

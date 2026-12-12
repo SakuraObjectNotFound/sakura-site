@@ -36,7 +36,7 @@ Take a working 0.2.1 call to `serialize_graph_into` and repeat it on 1.0.0 with 
 
 ## Reflections
 
-I would record whether the caller supplies `model_ir_version` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`onnx_ir.serde.serialize_graph_into` gained `model_ir_version` with a default in 1.0.0. I would first replay the call used in 0.2.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

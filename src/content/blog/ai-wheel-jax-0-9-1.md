@@ -38,8 +38,8 @@ Search your call sites for `host_tracer_level`. Trace one value through the wrap
 
 ## Reflections
 
-I would record whether the caller supplies `xprof_options` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `jax 0.9.1`, I would search configuration dictionaries for `host_tracer_level`. The signature of `jax.collect_profile.collect_profile` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `host_tracer_level` go when you replay a call to `collect_profile` against 0.9.1? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `jax.collect_profile.collect_profile`? What test would tell you whether it still controls `host_tracer_level` after the move from 0.8.3 to 0.9.1?

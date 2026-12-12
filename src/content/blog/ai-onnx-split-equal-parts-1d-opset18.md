@@ -45,13 +45,34 @@ output_3: [2] -> [2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_split_equal_parts_1d_opset18", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output_1: [2] -> [2]
+changed = 1
+first [0]: 1 -> 2
+output_2: [2] -> [2]
+changed = 0
+output_3: [2] -> [2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_split_equal_parts_1d_opset18](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_split_equal_parts_1d_opset18)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Changing `input` produced no difference above tolerance in `output_1`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `Split` fixture. Perturbing `input` at flat index 3 (`4` to `5`) changes 0 entries in `output_1`, compared with 1 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_split_1d_uneven_split_opset18`](/blog/ai-onnx-split-1d-uneven-split-opset18/). Start with `axis` (`0` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-None of the 2 values in `output_1` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_split_equal_parts_1d_opset18`, use the same starting value at indices 3 and 0 and repeat both runs. Would the counts follow the values or the positions?

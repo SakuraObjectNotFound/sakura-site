@@ -36,7 +36,7 @@ Take a working 2.5.0 call to `run_job` and repeat it on 2.6.0 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `scheduling_timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`huggingface_hub.hf_api.HfApi.run_job` gained `scheduling_timeout` with a default in 2.6.0. I would first replay the call used in 2.5.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

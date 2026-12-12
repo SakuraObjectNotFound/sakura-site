@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_google_genai-4.2.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for google-genai beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `google-genai 1.56.0` as a boundary case. It satisfies the specifier in `langchain-google-genai 4.2.1` and falls outside the one in 4.2.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `google-genai`? What version would the resolver pick after the upgrade?
+Does the version of `google-genai` used with `langchain-google-genai 4.2.2` meet both `<2.0.0,>=1.56.0` and `<2.0.0,>=1.65.0`? Which constraint could block a rollback?

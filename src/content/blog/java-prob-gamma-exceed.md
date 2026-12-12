@@ -40,7 +40,11 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The second argument is a scale. An events-per-second rate belongs in its reciprocal.
+
+The cumulative curve reads 57.6809919% at 6. I would mark the upper tail separately as 42.3190081% so the alert has an unambiguous direction.
+
+The numbers agree with the [chi-square example with six degrees of freedom](/blog/java-prob-chisquared-exceed/). A gamma distribution with shape 3 and scale 2 is precisely that chi-square distribution.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `GammaDistribution(3, 2)`, what happens to the expected count above 6 and its share when the sample grows from 100 to 1,000?

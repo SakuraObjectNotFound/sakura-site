@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langgraph-1.1.10-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for langgraph-prebuilt beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `langgraph-prebuilt 1.0.9` as a boundary case. It satisfies the specifier in `langgraph 1.1.9` and falls outside the one in 1.1.10. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `langgraph-prebuilt`? What version would the resolver pick after the upgrade?
+Does the version of `langgraph-prebuilt` used with `langgraph 1.1.10` meet both `<1.1.0,>=1.0.9` and `<1.1.0,>=1.0.12`? Which constraint could block a rollback?

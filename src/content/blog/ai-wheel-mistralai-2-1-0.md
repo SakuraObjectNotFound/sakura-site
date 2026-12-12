@@ -36,7 +36,7 @@ Take a working 2.0.5 call to `stream` and repeat it on 2.1.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `additional_properties` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.client.chat.Chat.stream` gained `additional_properties` with a default in 2.1.0. I would first replay the call used in 2.0.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

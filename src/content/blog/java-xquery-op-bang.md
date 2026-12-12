@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,17 +46,17 @@ class Demo {
 
 ```text
 items = 3
-  value = [false]
-  value = [false]
-  value = [true]
+  xs:boolean = [false]
+  xs:boolean = [false]
+  xs:boolean = [true]
 items = 3
-  value = [4]
-  value = [5]
-  value = [6]
+  xs:integer = [4]
+  xs:integer = [5]
+  xs:integer = [6]
 items = 3
-  value = [3]
-  value = [4]
-  value = [5]
+  xs:integer = [3]
+  xs:integer = [4]
+  xs:integer = [5]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -66,7 +69,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The first run returns `["false", "false", "true"]` as displayed strings and the second returns `["4", "5", "6"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `("red", "blue", "green")!(position() = last())` would keep `false`. This run produced 3 items and ended with `true`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 1 returns 3 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `("red", "blue", "green")!(position() = last())`. How would you test all 3 items in result 1 for both omissions and changes in order?

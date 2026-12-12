@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [test]
+  xs:normalizedString = [test]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [5]
+  xs:normalizedString = [5]
 ```
 
 Write down the cardinality allowed by the caller, then check the actual type. An empty sequence, one empty string and a boolean false behave differently in later operations even if a UI renders all three as blank.
@@ -58,7 +61,9 @@ Write down the cardinality allowed by the caller, then check the actual type. An
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The first run returns `["test"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:normalizedString(xs:normalizedString("test"))` and query 2 each yield one item, yet the type changes from `xs:normalizedString` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `test`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:normalizedString`, how should it handle the `xs:boolean` returned by `xs:normalizedString("test") castable as xs:normalizedString`?

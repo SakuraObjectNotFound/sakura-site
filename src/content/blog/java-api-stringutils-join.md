@@ -27,7 +27,7 @@ class Demo {
         java.util.Locale.setDefault(java.util.Locale.ROOT);
         show(StringUtils.join(null, "", "a"));
         show(StringUtils.join("a", "b", "c"));
-        show(StringUtils.join(null));
+        show(StringUtils.join((Object[]) null));
         show(StringUtils.join(null, "x", "a"));
     }
 }
@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.join(null, "",
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+The first call passes three elements. The first element is `null` and the joined string is `"a"`. The third call passes a null array and returns `null`. The array cast makes it clear which case the caller intended.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+Replace the third call with `StringUtils.join(new Object[]{null})`. Would you expect an empty string or a null reference?

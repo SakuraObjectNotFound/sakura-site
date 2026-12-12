@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The model has an infinite mean. A budget based on a finite sample mean can hinge on a single large observation.
+
+The cumulative curve reads 47.9500122% at 2. I would mark the upper tail separately as 52.0499878% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `LevyDistribution(0, 1)`, what happens to the expected count above 2 and its share when the sample grows from 100 to 1,000?

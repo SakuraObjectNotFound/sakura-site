@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `Precision.equalsIncludingN
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+As an `if` condition, `Precision.equalsIncludingNaN(1.0, 1 + FastMath.ulp(1d), 1)` takes the branch and `Precision.equalsIncludingNaN(1.0, 0 + FastMath.ulp(1d), 1)` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `Precision.equalsIncludingNaN` on your own data, which input would need a different downstream action from the case returning `true`?

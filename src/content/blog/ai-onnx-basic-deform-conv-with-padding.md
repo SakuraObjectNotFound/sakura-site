@@ -43,6 +43,19 @@ changed = 4
 first [0, 0, 1, 1]: 8 -> 9
 ```
 
+## Try a different input position
+
+```python
+probe("test_basic_deform_conv_with_padding", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y_with_padding: [1, 1, 4, 4] -> [1, 1, 4, 4]
+changed = 4
+first [0, 0, 0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_basic_deform_conv_with_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_basic_deform_conv_with_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 0, 1, 1]: 8 -> 9
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `Y_with_padding` at `[0, 0, 1, 1]`. It moves from `8` to `9`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 4 and 0 of `X` in separate `DeformConv` runs. Each run changed 4 entries in `Y_with_padding`. The first reported coordinates were `[0, 0, 1, 1]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y_with_padding`, 12 of 16 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_basic_deform_conv_with_padding`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

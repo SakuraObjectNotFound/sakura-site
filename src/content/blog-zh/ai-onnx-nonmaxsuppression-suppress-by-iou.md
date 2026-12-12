@@ -44,6 +44,19 @@ changed = 1
 first [2, 2]: 5 -> 4
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_nonmaxsuppression_suppress_by_IOU", 0)
+```
+
+```text
+boxes[flat 0]: 0 -> 1
+selected_indices: [3, 3] -> [3, 3]
+changed = 1
+first [2, 2]: 5 -> 1
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_nonmaxsuppression_suppress_by_IOU](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nonmaxsuppression_suppress_by_IOU)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +64,11 @@ first [2, 2]: 5 -> 4
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-我会先在输出 `selected_indices` 的 `[2, 2]` 设检查点。该位置从 `5` 变到 `4`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+分别改动展平索引 12 和 0，两次变化都出现在 `selected_indices` 的 `[2, 2]`。这个位置从原来的 `5` 分别变成 `4` 和 `1`。一个输出位置可以对多处输入作出反应。
+
+对照 [`test_nonmaxsuppression_center_point_box_format`](/zh/blog/ai-onnx-nonmaxsuppression-center-point-box-format/) 时，我会先核对 `center_point_box`。本例省略了这一项，对照例中为 `1`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`selected_indices` 有 8 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_nonmaxsuppression_suppress_by_IOU` 里同时改动这两个位置，`[2, 2]` 的变化量能从两次单独实验相加得到吗？

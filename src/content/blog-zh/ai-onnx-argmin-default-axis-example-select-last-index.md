@@ -1,5 +1,5 @@
 ---
-title: "ONNX ArgMin：默认参数 轴 并列取末项"
+title: "ONNX ArgMin：使用默认轴，并列时取最后一项"
 description: "在 ONNX 13 号算子集中观察最小值的索引。固定 test_argmin_default_axis_example_select_last_index 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-04-12
 firstPublished: 2026-12-12
@@ -39,6 +39,19 @@ result: [1, 2] -> [1, 2]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_argmin_default_axis_example_select_last_index", 0)
+```
+
+```text
+data[flat 0]: 2 -> 3
+result: [1, 2] -> [1, 2]
+changed = 1
+first [0, 0]: 0 -> 1
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_argmin_default_axis_example_select_last_index](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_argmin_default_axis_example_select_last_index)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -46,7 +59,9 @@ changed = 0
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-输入 `data` 的改动在输出 `result` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+每次都重新加载 `ArgMin` 的原始输入。改 `data` 的展平索引 2（`3` 到 `4`），`result` 没有一项变化。改索引 0（`2` 到 `3`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `result` 的 2 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+在 `test_argmin_default_axis_example_select_last_index` 中，若把索引 2 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

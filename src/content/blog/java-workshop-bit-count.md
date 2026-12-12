@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
+
 Reserved bits also count. Intersect the input with the supported mask when the protocol reserves bits.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Set only the high bit of a 32-bit integer. The value becomes negative. How many flags are on?

@@ -43,6 +43,18 @@ changed = 1
 first []: -34.29766 -> -35.23845
 ```
 
+## Try a different input position
+
+```python
+probe("test_nllloss_NCd1d2_with_weight_reduction_sum", 0)
+```
+
+```text
+input[flat 0]: 0.5488135 -> 1.548814
+loss: [] -> []
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_nllloss_NCd1d2_with_weight_reduction_sum](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nllloss_NCd1d2_with_weight_reduction_sum)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,11 @@ first []: -34.29766 -> -35.23845
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `loss` at `[]`. It moves from `-34.29766` to `-35.23845`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `NegativeLogLikelihoodLoss` fixture. Perturbing `input` at flat index 270 (`0.9774951` to `1.977495`) changes one entry in `loss`, compared with 0 at index 0 (`0.5488135` to `1.548814`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_nllloss_NCd1d2_with_weight`](/blog/ai-onnx-nllloss-ncd1d2-with-weight/). Start with `reduction` (`"sum"` here, `"none"` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-All 1 values in `loss` changed. Can you find an input for which at least one stays the same?
+
+In `test_nllloss_NCd1d2_with_weight_reduction_sum`, use the same starting value at indices 270 and 0 and repeat both runs. Would the counts follow the values or the positions?

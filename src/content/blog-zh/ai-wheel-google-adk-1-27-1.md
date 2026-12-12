@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "google_adk-1.27.1-py3-none-any.whl" "google.adk.tele
 
 ## 读后有感
 
-我会在记录里单列 `error` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`google.adk.telemetry.tracing.trace_tool_call` 在 1.27.1 新增了 `error`，并给它留了默认值。我的第一条测试会沿用 1.26.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 

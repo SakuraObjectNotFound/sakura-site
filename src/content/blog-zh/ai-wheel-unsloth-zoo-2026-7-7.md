@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.7.7-py3-none-any.whl" "unsloth_zoo.
 
 ## 读后有感
 
-我会在记录里单列 `require_replayable` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`unsloth_zoo.mlx.utils.iterate_training_batches` 在 2026.7.7 新增了 `require_replayable`，并给它留了默认值。我的第一条测试会沿用 2026.7.6 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 2026.7.7 调用 `iterate_training_batches` 时，省略 `require_replayable` 会取什么值？你准备拿哪一项结果和 2026.7.6 对照？
+项目中哪一层组装了传给 `unsloth_zoo.mlx.utils.iterate_training_batches` 的参数？从 2026.7.6 升到 2026.7.7 后，怎样用一次测试查明 `require_replayable` 是否仍由这一层决定？

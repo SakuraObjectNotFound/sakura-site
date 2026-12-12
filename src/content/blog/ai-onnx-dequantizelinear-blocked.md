@@ -43,6 +43,19 @@ changed = 1
 first [0, 2, 0, 0]: 10 -> 15
 ```
 
+## Try a different input position
+
+```python
+probe("test_dequantizelinear_blocked", 0)
+```
+
+```text
+x[flat 0]: 3 -> 4
+y: [1, 4, 3, 2] -> [1, 4, 3, 2]
+changed = 1
+first [0, 0, 0, 0]: 6 -> 9
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_dequantizelinear_blocked](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_dequantizelinear_blocked)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 2, 0, 0]: 10 -> 15
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 2, 0, 0]`. It moves from `10` to `15`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `DequantizeLinear` runs report one change. Editing flat index 12 moves the output at `[0, 2, 0, 0]` from `10` to `15`. Editing 0 changes `[0, 0, 0, 0]` from `6` to `9`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 23 of 24 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_dequantizelinear_blocked` were swapped, what would a count-only test miss? How would you check both `[0, 2, 0, 0]` and `[0, 0, 0, 0]`?

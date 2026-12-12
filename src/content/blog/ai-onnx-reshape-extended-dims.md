@@ -42,6 +42,19 @@ changed = 1
 first [1, 0, 0, 0]: 0.5680445 -> 1.568045
 ```
 
+## Try a different input position
+
+```python
+probe("test_reshape_extended_dims", 0)
+```
+
+```text
+data[flat 0]: 0.5488135 -> 1.548814
+reshaped: [2, 3, 2, 2] -> [2, 3, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reshape_extended_dims](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reshape_extended_dims)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [1, 0, 0, 0]: 0.5680445 -> 1.568045
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `reshaped` at `[1, 0, 0, 0]`. It moves from `0.5680445` to `1.568045`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Reshape` runs report one change. Editing flat index 12 moves the output at `[1, 0, 0, 0]` from `0.5680445` to `1.568045`. Editing 0 changes `[0, 0, 0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+
+I would compare the first runs of `test_reshape_extended_dims` and [`test_reshape_zero_dim`](/blog/ai-onnx-reshape-zero-dim/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `reshaped`, 23 of 24 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_reshape_extended_dims` were swapped, what would a count-only test miss? How would you check both `[1, 0, 0, 0]` and `[0, 0, 0, 0]`?

@@ -31,8 +31,8 @@ python inspect_ai_wheel.py "together-2.21.0-py3-none-any.whl" "together.resource
 
 ## 读后有感
 
-我会在记录里单列 `early_stopping_enabled` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`together.resources.fine_tuning.FineTuningResource.create` 在 2.21.0 新增了 `early_stopping_enabled`，并给它留了默认值。我的第一条测试会沿用 2.20.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 2.21.0 调用 `create` 时，省略 `early_stopping_enabled` 会取什么值？你准备拿哪一项结果和 2.20.0 对照？
+项目中哪一层组装了传给 `together.resources.fine_tuning.FineTuningResource.create` 的参数？从 2.20.0 升到 2.21.0 后，怎样用一次测试查明 `early_stopping_enabled` 是否仍由这一层决定？

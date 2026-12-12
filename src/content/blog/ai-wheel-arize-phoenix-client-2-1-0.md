@@ -36,8 +36,8 @@ Take a working 2.0.1 call to `get_spans` and repeat it on 2.1.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`phoenix.client.resources.spans.Spans.get_spans` gained `name` with a default in 2.1.0. I would first replay the call used in 2.0.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_spans` use when you omit `name` in 2.1.0? Which observable result would you compare with 2.0.1?
+Which layer builds the arguments for `phoenix.client.resources.spans.Spans.get_spans`? What test would tell you whether it still controls `name` after the move from 2.0.1 to 2.1.0?

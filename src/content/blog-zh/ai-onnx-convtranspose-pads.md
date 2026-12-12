@@ -1,5 +1,5 @@
 ---
-title: "ONNX ConvTranspose：填充 (ConvTranspose)"
+title: "ONNX ConvTranspose：设置转置卷积的填充量"
 description: "在 ONNX 22 号算子集中观察转置卷积。固定 test_convtranspose_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-04-18
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 18
 first [0, 0, 2, 0]: 7 -> 8
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_convtranspose_pads", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 2, 7, 3] -> [1, 2, 7, 3]
+changed = 4
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_convtranspose_pads](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_convtranspose_pads)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 2, 0]: 7 -> 8
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 2, 0]` 设检查点。该位置从 `7` 变到 `8`，同一输出共有 18 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `ConvTranspose` 的原始输入。改 `X` 的展平索引 4（`4` 到 `5`），`Y` 有 18 项变化。改索引 0（`0` 到 `1`），变化的有 4 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`Y` 有 24 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_convtranspose_pads` 中，若把索引 4 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

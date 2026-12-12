@@ -41,6 +41,19 @@ changed = 3
 first [0, 0]: -2.407606 -> -2.758624
 ```
 
+## Try a different input position
+
+```python
+probe("test_logsoftmax_example_1", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [1, 3] -> [1, 3]
+changed = 3
+first [0, 0]: -2.407606 -> -1.551445
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_logsoftmax_example_1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_logsoftmax_example_1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0]: -2.407606 -> -2.758624
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0]`. It moves from `-2.407606` to `-2.758624`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 1 and 0 of `x` in separate `LogSoftmax` runs. Each run changed 3 entries in `y`. The first reported coordinates were `[0, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-All 3 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_logsoftmax_example_1`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

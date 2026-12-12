@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Positive and negative errors cancel in the mean. Inspect each tail to preserve the direction of the miss.
+
+The first cut at -2 retains 81.6060279% of all observations. Just 11.156508% of the original set clears 3. I would label the denominator of 13.6711813% as observations above -2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above -2 under `LaplaceDistribution(0, 2)`. How many would you expect to clear 3?

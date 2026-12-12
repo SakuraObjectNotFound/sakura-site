@@ -36,7 +36,7 @@ Take a working 3.0.11 call to `list` and repeat it on 3.1.0 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `user_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.fs.db.DbFileSystem.list` gained `user_id` with a default in 3.1.0. I would first replay the call used in 3.0.11, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

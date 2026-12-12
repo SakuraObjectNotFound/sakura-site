@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Timer resolution collapses continuous delays into buckets. Collision rates also depend on the bucket width.
+
+Putting the quantile 7.4 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 7.4 down to a whole number. Would `UniformRealDistribution(2, 8)` still cover 90%, and how would you check?

@@ -49,6 +49,25 @@ changed = 1
 first [1, 0, 0, 0]: 1.359028 -> 1.340018
 ```
 
+## Try a different input position
+
+```python
+probe("test_layer_normalization_4d_axis2", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 20
+first [0, 0, 0, 0]: 1.490855 -> 1.698914
+Mean: [2, 3, 1, 1] -> [2, 3, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.5693346 -> 0.6193346
+InvStdDev: [2, 3, 1, 1] -> [2, 3, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 1.176209 -> 1.060121
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_4d_axis2](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_4d_axis2)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -56,7 +75,9 @@ first [1, 0, 0, 0]: 1.359028 -> 1.340018
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `1.049898` to `1.35635`, with 20 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 60 and 0 of `X` in separate `LayerNormalization` runs. Each run changed 20 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 100 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_layer_normalization_4d_axis2`, can `first` tell you how much the two sets of 20 positions overlap? Which indices would you retain?

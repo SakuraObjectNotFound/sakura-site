@@ -4,6 +4,7 @@ description: "Give the model a small first page. An offset works for this immuta
 pubDate: "2026-07-17"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 ---
 
 > Series date 2026-07-17. Written and first posted on 12 December 2026.

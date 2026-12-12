@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "pytorch_lightning-2.6.1-py3-none-any.whl" "lightning
 
 ## 读后有感
 
-我会在记录里单列 `weights_only` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`lightning_fabric.fabric.Fabric.load` 在 pytorch-lightning 2.6.1 新增了 `weights_only`，并给它留了默认值。我的第一条测试会沿用 2.6.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 2.6.1 调用 `load` 时，省略 `weights_only` 会取什么值？你准备拿哪一项结果和 2.6.0 对照？
+从训练脚本发起恢复时，在哪一层能确认 `weights_only` 最终传给了 `Fabric.load`？如果训练器已经指定了值，底层默认值还会起作用吗？

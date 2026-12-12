@@ -36,8 +36,8 @@ Take a working 2.0.21 call to `subset_tasks` and repeat it on 2.0.22 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `alignment_class` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.prompts.client.PromptsClient.subset_tasks` gained `alignment_class` with a default in 2.0.22. I would first replay the call used in 2.0.21, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `subset_tasks` use when you omit `alignment_class` in 2.0.22? Which observable result would you compare with 2.0.21?
+Which layer builds the arguments for `label_studio_sdk.prompts.client.PromptsClient.subset_tasks`? What test would tell you whether it still controls `alignment_class` after the move from 2.0.21 to 2.0.22?

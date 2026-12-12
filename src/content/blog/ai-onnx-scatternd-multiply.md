@@ -43,6 +43,19 @@ changed = 1
 first [2, 0, 0]: 8 -> 9
 ```
 
+## Try a different input position
+
+```python
+probe("test_scatternd_multiply", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+y: [4, 4, 4] -> [4, 4, 4]
+changed = 1
+first [0, 0, 0]: 5 -> 10
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_scatternd_multiply](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatternd_multiply)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [2, 0, 0]: 8 -> 9
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2, 0, 0]`. It moves from `8` to `9`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `ScatterND` runs report one change. Editing flat index 32 moves the output at `[2, 0, 0]` from `8` to `9`. Editing 0 changes `[0, 0, 0]` from `5` to `10`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 63 of 64 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_scatternd_multiply` were swapped, what would a count-only test miss? How would you check both `[2, 0, 0]` and `[0, 0, 0]`?

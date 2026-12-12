@@ -36,7 +36,7 @@ Take a working 2026.1.4 call to `load_lora` and repeat it on 2026.2.1 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `lora_request_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.vllm_utils.load_lora` gained `lora_request_id` with a default in 2026.2.1. I would first replay the call used in 2026.1.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

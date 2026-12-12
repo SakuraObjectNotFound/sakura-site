@@ -41,6 +41,19 @@ changed = 2
 first [0, 0, 0, 2]: 1.7 -> 1.91
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_gridsample_zeros_padding", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 4] -> [1, 1, 2, 4]
+changed = 2
+first [0, 0, 0, 2]: 1.7 -> 1.91
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample_zeros_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample_zeros_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 2]: 1.7 -> 1.91
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 0, 2]` 设检查点。该位置从 `1.7` 变到 `1.91`，同一输出共有 2 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `GridSample` 中分别改动 `X` 的展平索引 3 和 0，`Y` 各有 2 项变化，最先报告的坐标分别是 `[0, 0, 0, 2]` 和 `[0, 0, 0, 2]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`Y` 有 6 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_gridsample_zeros_padding` 里，若只记录 `first`，能判断这两组各 2 个位置有多少处重叠吗？还需要保存哪些索引？

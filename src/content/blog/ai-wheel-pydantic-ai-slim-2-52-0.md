@@ -36,7 +36,7 @@ Find a call to `x_search_tool` in your tests that worked with 1.107.7. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `native_tool` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `pydantic_ai.common_tools.x_search.x_search_tool` that omits `native_tool`. The 1.107.7 signature did not require it, but 2.52.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.stripToEmpty("
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+`StringUtils.stripToEmpty("  ab c  ")` returns `"ab c"` of length 4. Compare `StringUtils.stripToEmpty(" ")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `ab c`?
+
+When you use `StringUtils.stripToEmpty` on your own data, which input would need a different downstream action from the case returning `ab c`?

@@ -36,7 +36,7 @@ Take a working 1.43.0 call to `invoke_stream` and repeat it on 1.43.1 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `function_choice_behavior` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`semantic_kernel.agents.azure_ai.agent_thread_actions.AgentThreadActions.invoke_stream` gained `function_choice_behavior` with a default in 1.43.1. I would first replay the call used in 1.43.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

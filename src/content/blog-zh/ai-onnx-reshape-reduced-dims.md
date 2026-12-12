@@ -41,6 +41,19 @@ changed = 1
 first [1, 0]: 0.5680445 -> 1.568045
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_reshape_reduced_dims", 0)
+```
+
+```text
+data[flat 0]: 0.5488135 -> 1.548814
+reshaped: [2, 12] -> [2, 12]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_reshape_reduced_dims](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reshape_reduced_dims)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1, 0]: 0.5680445 -> 1.568045
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-我会先在输出 `reshaped` 的 `[1, 0]` 设检查点。该位置从 `0.5680445` 变到 `1.568045`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Reshape` 的两次实验里，`changed` 都是 1。改输入索引 12，输出 `[1, 0]` 从 `0.5680445` 变为 `1.568045`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`reshaped` 有 23 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_reshape_reduced_dims` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 0]` 和 `[0, 0]`？

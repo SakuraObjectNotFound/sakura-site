@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.escapeEc
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.escapeEcmaScript("He didn't say, \"stop!\"")` returns `"He didn\\'t say, \\\"stop!\\\""` of length 25. Compare `StringEscapeUtils.escapeEcmaScript(" ")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `He didn\'t say, \"stop!\"`?
+
+When you use `StringEscapeUtils.escapeEcmaScript` on your own data, which input would need a different downstream action from the case returning `He didn\'t say, \"stop!\"`?

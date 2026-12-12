@@ -37,7 +37,7 @@ Find a call to `run_training_continuation_determinism` in your tests that worked
 
 ## Reflections
 
-I would record whether the caller supplies `learning_to_rank` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `xgboost.testing.continuation.run_training_continuation_determinism` that omits `learning_to_rank`. The 3.3.0 signature did not require it, but 3.4.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

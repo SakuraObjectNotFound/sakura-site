@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "trl-1.7.1-py3-none-any.whl" "trl.chat_template_utils
 
 ## 读后有感
 
-我会在记录里单列 `prefix` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`trl.chat_template_utils.parse_response` 在 1.7.1 新增了 `prefix`，并给它留了默认值。我的第一条测试会沿用 1.7.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 

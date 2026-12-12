@@ -4,6 +4,7 @@ description: "Removing one carton of milk should leave the other carton in the b
 pubDate: "2026-07-23"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "用户想去掉一份牛奶。预览应复制原清单、只删除一次，再把差异交给用户，避免确认按钮出现前就改动购物车。"
 ---
 
 > Series date 2026-07-23. Written and first posted on 12 December 2026.

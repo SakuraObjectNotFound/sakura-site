@@ -36,8 +36,8 @@ Search your call sites for `output_attentions`. Trace one value through the wrap
 
 ## Reflections
 
-I would record whether the caller supplies `output_attentions` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `optimum-habana 1.20.0`, I would search configuration dictionaries for `output_attentions`. The signature of `optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `output_attentions` go when you replay a call to `forward` against 1.20.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `optimum.habana.transformers.models.mllama.modeling_mllama.GaudiMllamaVisionEncoder.forward`? What test would tell you whether it still controls `output_attentions` after the move from 1.19.1 to 1.20.0?

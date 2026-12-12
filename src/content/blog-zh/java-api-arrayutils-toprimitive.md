@@ -50,7 +50,9 @@ class Demo {
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+`ArrayUtils.toPrimitive(new Byte[]{1})` 和 `ArrayUtils.toPrimitive(new Short[]{1})` 在屏幕上都写作 `[1]`。给 `show` 加一行 `value.getClass().getSimpleName()`，就能看到前者传进来的是 `byte[]`，后者是 `short[]`。只比对日志会漏掉这层区别。
 
 ## 思考
+
 把 `ArrayUtils.toPrimitive` 用在自己的数据里，哪一种输入必须与 `[1]` 对应的情况分开处理？

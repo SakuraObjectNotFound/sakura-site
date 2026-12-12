@@ -36,7 +36,7 @@ Take a working 0.11.1 call to `chat_message_to_gemini` and repeat it on 0.11.2 w
 
 ## Reflections
 
-I would record whether the caller supplies `tool_id_to_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_index.llms.google_genai.utils.chat_message_to_gemini` gained `tool_id_to_name` with a default in 0.11.2. I would first replay the call used in 0.11.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

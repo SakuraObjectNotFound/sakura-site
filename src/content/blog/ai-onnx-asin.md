@@ -47,7 +47,9 @@ first [1, 2, 0]: 0.2677431 -> nan
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `0.2677431` to `nan`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Flat index 30 maps to `[1, 2, 0]`. Adding one takes the input to `1.264556`, outside the closed interval `[-1, 1]` where `asin` returns finite real values. The output changes from `0.2677431` to `NaN`. I would check `isfinite` before comparing numerical errors.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+Try -1 and -1.01. Which input should give a finite negative angle? How would a test distinguish a sign change from a domain error?

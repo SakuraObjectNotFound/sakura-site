@@ -36,7 +36,7 @@ Search your call sites for `messages`. Trace one value through the wrapper down 
 
 ## Reflections
 
-I would record whether the caller supplies `messages` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `haystack-ai 2.29.0`, I would search configuration dictionaries for `messages`. The signature of `haystack.components.generators.chat.llm.LLM.run` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

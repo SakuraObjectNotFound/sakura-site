@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = ["\\\/\"\r\t\n "]
+  xs:string = ["\\\/\"\r\t\n "]
 items = 1
-  value = [["A","B","C","D","E"]]
+  xs:string = [["A","B","C","D","E"]]
 items = 1
-  value = [[true,false]]
+  xs:string = [[true,false]]
 ```
 
 Identify whether the result is a node, an atomic value or a container before serializing. The string value drops part of its structure. Assert names, namespaces or children directly on the original result when those matter.
@@ -58,7 +61,9 @@ Identify whether the result is a node, an atomic value or a container before ser
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The first run returns `["\"\\\\\\/\\\"\\r\\t\\n \""]` as displayed strings and the second returns `["[\"A\",\"B\",\"C\",\"D\",\"E\"]"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xml-to-json(json-to-xml('"\\\/\"\r\t\n\u0020"'))` returns a string. Its value `"\\\/\"\r\t\n "` contains 15 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `"\\\/\"\r\t\n "`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `"\\\/\"\r\t\n "`? Try the comparison again with an empty string.

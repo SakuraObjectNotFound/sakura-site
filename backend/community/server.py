@@ -200,11 +200,11 @@ def send_email_code(email, code):
     message.set_content(
         "Your objectnotfound verification code is "
         f"{code}. It expires in 10 minutes.\n\n"
-        "Verify at https://zhongjiarong.eu.cc/account/\n\n"
+        "Verify at https://objectnotfound.top/account/\n\n"
         "If you did not request this code, ignore this email.\n\n"
         "---\n"
         f"你的 objectnotfound 验证码是 {code}，10 分钟内有效。\n"
-        "验证地址：https://zhongjiarong.eu.cc/zh/account/\n"
+        "验证地址：https://objectnotfound.top/zh/account/\n"
         "如果不是你本人操作，请忽略这封邮件。\n"
     )
     try:

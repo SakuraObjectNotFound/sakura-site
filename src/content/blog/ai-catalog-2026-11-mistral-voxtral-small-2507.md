@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.0009461.
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.0003 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `mistral / voxtral-small-2507`, 100 original requests cost USD 0.08461. With 2,730 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.06303. That is USD 0.02158 less.
 
 ## A question to consider
 
-If input volume rises to 10,922 tokens and output stays fixed, which charge changes?
+For 110 calls to `mistral / voxtral-small-2507` with 2,730 input tokens each and a budget of USD 0.08461, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

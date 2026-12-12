@@ -34,8 +34,8 @@ python inspect_ai_wheel.py "openinference_instrumentation_anthropic-3.3.8-py3-no
 
 ## 读后有感
 
-我会把项目锁文件里的 openinference-instrumentation 与这两条声明并排放置。元数据约束描述解析器可以选择的范围；实际装进环境的版本还要看其他依赖和锁文件。
+取 `openinference-instrumentation 0.1.79` 作为边界样本。它符合 `openinference-instrumentation-anthropic 3.3.7` 的版本约束，却落在 3.3.8 的允许范围之外。这只检验表中这一项，完整安装还要看平台和其他依赖。
 
 ## 思考
 
-在你的项目里，哪个包对 `openinference-instrumentation` 的版本限制最严？升级后，解析器会选中哪个版本？
+在你部署 `openinference-instrumentation-anthropic 3.3.8` 的环境中，实际锁定的 `openinference-instrumentation` 版本同时符合 `>=0.1.79` 和 `>=0.1.81` 吗？如果需要回滚，哪一项会先阻止它？

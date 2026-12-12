@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [a  b]
+  xs:string = [a  b]
 ```
 
 Identify whether the result is a node, an atomic value or a container before serializing. The string value drops part of its structure. Assert names, namespaces or children directly on the original result when those matter.
@@ -58,7 +61,9 @@ Identify whether the result is a node, an atomic value or a container before ser
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["1"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`count(document {text {'te'}, text {'xt'}}/text())` and query 2 each yield one item, yet the type changes from `xs:integer` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `1`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:integer`, how should it handle the `xs:boolean` returned by `data(text {"content"}) instance of xs:untypedAtomic`?

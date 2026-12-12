@@ -42,6 +42,19 @@ changed = 1
 first [2]: 2 -> 2.25
 ```
 
+## Try a different input position
+
+```python
+probe("test_dequantizelinear_e4m3fn", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [5] -> [5]
+changed = 1
+first [0]: 0 -> 0.00390625
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_dequantizelinear_e4m3fn](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_dequantizelinear_e4m3fn)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [2]: 2 -> 2.25
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2]`. It moves from `2` to `2.25`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `DequantizeLinear` runs report one change. Editing flat index 2 moves the output at `[2]` from `2` to `2.25`. Editing 0 changes `[0]` from `0` to `0.00390625`. A count alone would miss a misplaced value.
+
+Compare the inputs here (`(numpy.uint8, [('e4m3fn', 'u1')]) [5], float32 []`) with those in [`test_dequantizelinear_e4m3fn_zero_point`](/blog/ai-onnx-dequantizelinear-e4m3fn-zero-point/) (`(numpy.uint8, [('e4m3fn', 'u1')]) [5], float32 [], (numpy.uint8, [('e4m3fn', 'u1')]) [1]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-In `y`, 4 of 5 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_dequantizelinear_e4m3fn` were swapped, what would a count-only test miss? How would you check both `[2]` and `[0]`?

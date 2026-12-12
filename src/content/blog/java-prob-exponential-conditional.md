@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The exponential waiting time is memoryless. Scheduled bursts give you a reason to revisit that assumption.
+
+The first cut at 3 retains 60.653066% of all observations. Just 22.313016% of the original set clears 9. I would label the denominator of 36.7879441% as observations above 3.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 3 under `ExponentialDistribution(6)`. How many would you expect to clear 9?

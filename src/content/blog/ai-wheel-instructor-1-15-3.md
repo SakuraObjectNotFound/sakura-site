@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `parse_tools` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.15.3 source contains a synchronous definition for `instructor.v2.core.function_calls.ResponseSchema.parse_tools`. The scan found none at that path in 1.15.1. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

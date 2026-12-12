@@ -43,6 +43,19 @@ changed = 1
 first [0, 1, 0, 0, 0]: 61 -> 62
 ```
 
+## Try a different input position
+
+```python
+probe("test_col2im_5d", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output: [1, 2, 3, 4, 5] -> [1, 2, 3, 4, 5]
+changed = 1
+first [0, 0, 0, 0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_col2im_5d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_col2im_5d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 1, 0, 0, 0]: 61 -> 62
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[0, 1, 0, 0, 0]`. It moves from `61` to `62`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Col2Im` runs report one change. Editing flat index 60 moves the output at `[0, 1, 0, 0, 0]` from `61` to `62`. Editing 0 changes `[0, 0, 0, 0, 0]` from `1` to `2`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `output`, 119 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_col2im_5d` were swapped, what would a count-only test miss? How would you check both `[0, 1, 0, 0, 0]` and `[0, 0, 0, 0, 0]`?

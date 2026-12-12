@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_core-1.7.3-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for certifi beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`langchain-core 1.7.3` lists `certifi` as a direct dependency. I would check the 1.7.2 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?
+When moving to `langchain-core 1.7.3`, which package in your environment sets the tightest constraint on `certifi`? What version would the resolver pick after the upgrade?

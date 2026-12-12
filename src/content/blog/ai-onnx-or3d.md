@@ -42,13 +42,27 @@ changed = 1
 first [1, 2, 0]: False -> True
 ```
 
+## Try a different input position
+
+```python
+probe("test_or3d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+or: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_or3d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_or3d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `or` at `[1, 2, 0]`. It moves from `False` to `True`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Or` fixture. Perturbing `x` at flat index 30 (`False` to `True`) changes one entry in `or`, compared with 0 at index 0 (`True` to `False`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `or`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_or3d`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

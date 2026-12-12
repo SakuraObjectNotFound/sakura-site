@@ -36,7 +36,7 @@ Take a working 0.82.0 call to `stream` and repeat it on 0.83.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `cache_control` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.messages.messages.Messages.stream` gained `cache_control` with a default in 0.83.0. I would first replay the call used in 0.82.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

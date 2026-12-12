@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "spacy-3.8.15-cp313-cp313-macosx_11_0_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for click beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`spacy 3.8.15` lists `click` as a direct dependency. I would check the 3.8.14 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `click`? What version would the resolver pick after the upgrade?
+When moving to `spacy 3.8.15`, which package in your environment sets the tightest constraint on `click`? What version would the resolver pick after the upgrade?

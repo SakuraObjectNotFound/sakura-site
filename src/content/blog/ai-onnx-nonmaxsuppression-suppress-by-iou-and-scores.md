@@ -50,7 +50,9 @@ selected_indices: [2, 3] -> [3, 3]
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 The shape of `selected_indices` moves from `[2, 3]` to `[3, 3]`. The caller must establish how coordinates correspond before comparing elements.
 
 ## A question to consider
-Move the same change to another valid position in `boxes` if one is available, or try a second value. Which output coordinates do you expect to move, and how would you check?
+
+The output grows from two rows to three. Hold the boxes and the IoU threshold fixed and vary only the score threshold. How would you identify what controls the third selection?

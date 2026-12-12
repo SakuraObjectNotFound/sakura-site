@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,12 +45,12 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 2
-  value = [true]
-  value = [false]
+  xs:boolean = [true]
+  xs:boolean = [false]
 ```
 
 节点有身份和文档位置。即使两个节点打印出相同的文本，也有可能是两次构造得到的不同节点。做集合或排序检查时先追踪来源。
@@ -60,7 +63,9 @@ items = 2
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-第一组返回 `["true"]`，第二组是 `["false"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `declare variable $e := attribute name {()}; $e is $e, <is/> is <is/>` 交给只读首项的调用方，能留下的就只有 `true`。本次查询共返回 2 项，最后一项是 `false`。只断言第一项，少返回 1 项也可能通过。
 
 ## 思考
-第 3 条查询返回 2 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `declare variable $var := <elem/>; $var is $var` 所在的这组查询。怎样为第 3 组的 2 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

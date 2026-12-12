@@ -38,8 +38,8 @@ Find a call to `list_tools` in your tests that worked with 0.6.1. Bind its argum
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routing_tables.toolgroups.ToolGroupsRoutingTable.list_tools` requires `request` in 0.7.0. The name `toolgroup_id` from 0.6.1 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `request`? What should happen if it reaches `list_tools` without that value?
+Which layer builds the arguments for `llama_stack.core.routing_tables.toolgroups.ToolGroupsRoutingTable.list_tools`? What test would tell you whether it still controls `request` after the move from 0.6.1 to 0.7.0?

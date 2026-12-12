@@ -36,7 +36,7 @@ Take a working 3.65.0 call to `edit` and repeat it on 3.66.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `moderation` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openai.resources.images.Images.edit` gained `moderation` with a default in 3.66.0. I would first replay the call used in 3.65.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -4,6 +4,7 @@ description: "Three prompt variants vote on the same case. Require a strict majo
 pubDate: "2026-11-15"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "三个提示模板给同一问题打标签。只有超过半数才通过；平票或各投一类时进入复核，同时保留每票的模板版本。"
 ---
 
 > Series date 2026-11-15. Written and first posted on 12 December 2026.

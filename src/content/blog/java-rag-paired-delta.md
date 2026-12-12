@@ -4,6 +4,7 @@ description: "Two releases can have identical aggregate scores and entirely diff
 pubDate: "2026-08-31"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
 ---
 
 > Series date 2026-08-31. Written and first posted on 12 December 2026.

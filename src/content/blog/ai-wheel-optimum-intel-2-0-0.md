@@ -36,8 +36,8 @@ Take a working 1.27.0 call to `openvino_infer_framework_load_model` and repeat i
 
 ## Reflections
 
-I would record whether the caller supplies `model_classes` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`optimum.intel.pipelines.accelerator_utils.openvino_infer_framework_load_model` gained `model_classes` with a default in 2.0.0. I would first replay the call used in 1.27.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `openvino_infer_framework_load_model` use when you omit `model_classes` in 2.0.0? Which observable result would you compare with 1.27.0?
+Which layer builds the arguments for `optimum.intel.pipelines.accelerator_utils.openvino_infer_framework_load_model`? What test would tell you whether it still controls `model_classes` after the move from 1.27.0 to 2.0.0?

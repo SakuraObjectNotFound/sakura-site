@@ -46,6 +46,22 @@ changed = 6
 first [1, 0, 0]: 0.1751368 -> 0.1548234
 ```
 
+## Try a different input position
+
+```python
+probe("test_gru_batchwise", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3, 1, 1, 6] -> [3, 1, 1, 6]
+changed = 6
+first [0, 0, 0, 0]: 0.1903002 -> 0.2058683
+Y_h: [3, 1, 6] -> [3, 1, 6]
+changed = 6
+first [0, 0, 0]: 0.1903002 -> 0.2058683
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gru_batchwise](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gru_batchwise)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -53,7 +69,9 @@ first [1, 0, 0]: 0.1751368 -> 0.1548234
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.1751368` to `0.1548234`, with 6 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `X` in separate `GRU` runs. Each run changed 6 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 12 of 18 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gru_batchwise`, can `first` tell you how much the two sets of 6 positions overlap? Which indices would you retain?

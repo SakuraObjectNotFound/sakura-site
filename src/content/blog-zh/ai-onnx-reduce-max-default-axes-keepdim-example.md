@@ -1,5 +1,5 @@
 ---
-title: "ONNX ReduceMax：默认参数 轴组 保留维度"
+title: "ONNX ReduceMax：按默认轴归约并保留维度"
 description: "在 ONNX 18 号算子集中观察沿轴取最大值。固定 test_reduce_max_default_axes_keepdim_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
@@ -39,6 +39,18 @@ reduced: [1, 1, 1] -> [1, 1, 1]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_reduce_max_default_axes_keepdim_example", 0)
+```
+
+```text
+data[flat 0]: 5 -> 6
+reduced: [1, 1, 1] -> [1, 1, 1]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_max_default_axes_keepdim_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_max_default_axes_keepdim_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -46,7 +58,9 @@ changed = 0
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-输入 `data` 的改动在输出 `reduced` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+在 `ReduceMax` 中，一次把 `40` 改成 `41`，另一次把 `5` 改成 `6`，`reduced` 都没有出现超出容差的差异。样本只覆盖了索引 6 和 0 的这两次改动。我会先保留改动前后的输入值，再找一个能让输出改变的例子。
 
 ## 思考
-这次 `reduced` 的 1 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+读一遍 `test_reduce_max_default_axes_keepdim_example` 的输入表。想让 `reduced` 至少有一处可见变化，你会先改哪个值？为什么？

@@ -1,7 +1,7 @@
 ---
 title: "A Java Developer’s Roadmap to AI Engineering"
 description: "Build an AI engineering learning plan around Java, Spring Boot, retrieval, tool calling, evaluation, and security."
-summaryZh: "从 AI 辅助 Java 开发开始，逐步实践模型接口、RAG、工具调用和评估。"
+summaryZh: "用 Java 与 Spring Boot 建立 AI 工程学习路线：模型接口、RAG、工具调用、评估与安全。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
@@ -49,3 +49,11 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 - [Spring AI 1.0 ChatClient](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html)
 - [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
 - [Agent Skills specification](https://agentskills.io/specification)
+
+## Reflections
+
+I would keep ten questions from week one and ask them again in week four, after adding retrieval and tools. When an old failure turns into a pass, trace the evidence. Rephrasing the question can expose a lucky guess after a prompt edit.
+
+## A question to consider
+
+Pick a question the documents leave open. What should count as a pass here? Would you expect a follow-up question, a list of missing facts or a handoff to a colleague?

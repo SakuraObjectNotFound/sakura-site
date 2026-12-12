@@ -1,7 +1,7 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
-const site = process.env.PUBLIC_SITE_URL || 'https://zhongjiarong.eu.cc';
+const site = process.env.PUBLIC_SITE_URL || 'https://objectnotfound.top';
 if (site) {
   const parsed = new URL(site);
   if (parsed.protocol !== 'https:' || parsed.pathname !== '/' || parsed.search || parsed.hash) {
@@ -15,8 +15,7 @@ if (site) {
       else if (/\.(html|xml|txt)$/.test(entry.name)) {
         const content = await readFile(path, 'utf8');
         const next = content
-          .replaceAll('https://zhongjiarong.eu.cc', replacement)
-          .replaceAll('https://home.zhongjiarong.eu.cc/', replacement + '/play/');
+          .replaceAll('https://objectnotfound.top', replacement);
         if (next !== content) await writeFile(path, next, 'utf8');
       }
     }
@@ -25,5 +24,5 @@ if (site) {
   await update('dist/play');
   const robots = 'dist/robots.txt';
   const content = await readFile(robots, 'utf8');
-  await writeFile(robots, content.replaceAll('https://zhongjiarong.eu.cc', replacement), 'utf8');
+  await writeFile(robots, content.replaceAll('https://objectnotfound.top', replacement), 'utf8');
 }

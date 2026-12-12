@@ -36,7 +36,7 @@ Take a working 1.27.2 call to `create_dataset` and repeat it on 1.28.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `span_id_key` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`phoenix.client.resources.datasets.Datasets.create_dataset` gained `span_id_key` with a default in 1.28.0. I would first replay the call used in 1.27.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

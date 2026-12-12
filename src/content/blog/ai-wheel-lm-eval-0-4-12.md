@@ -39,8 +39,8 @@ Find a call to `chunks` in your tests that worked with 0.4.11. Bind its argument
 
 ## Reflections
 
-I would record whether the caller supplies `_iter` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`lm_eval.models.utils.chunks` requires `_iter` in 0.4.12. The name `iter` from 0.4.11 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `_iter`? What should happen if it reaches `chunks` without that value?
+Which layer builds the arguments for `lm_eval.models.utils.chunks`? What test would tell you whether it still controls `_iter` after the move from 0.4.11 to 0.4.12?

@@ -1,5 +1,5 @@
 ---
-title: "ONNX Unique：排序 含 轴"
+title: "ONNX Unique：沿指定轴去重并排序"
 description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
@@ -43,13 +43,31 @@ first [1]: 0 -> 1
 counts: [2] -> [3]
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_unique_sorted_with_axis", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 3] -> [3, 3]
+indices: [2] -> [3]
+inverse_indices: [3] -> [3]
+changed = 2
+first [0]: 0 -> 1
+counts: [2] -> [3]
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-输出 `Y` 从 `[2, 3]` 变成 `[3, 3]`。调用方需要先重新核对形状，再决定怎样比较对应元素。
+
+在 `Unique` 中分别改动 `X` 的展平索引 4 和 0，`inverse_indices` 各有 2 项变化，最先报告的坐标分别是 `[1]` 和 `[0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`inverse_indices` 有 1 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_unique_sorted_with_axis` 里，若只记录 `first`，能判断这两组各 2 个位置有多少处重叠吗？还需要保存哪些索引？

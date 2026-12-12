@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.leftPad("", 5)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.leftPad("", 5)` returns `"     "` of length 5. Compare `StringUtils.leftPad("x", 5)`, which returns `"    x"` of length 5. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `"     "`?
+
+When you use `StringUtils.leftPad` on your own data, which input would need a different downstream action from the case returning `"     "`?

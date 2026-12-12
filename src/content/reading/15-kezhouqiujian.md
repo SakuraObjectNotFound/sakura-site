@@ -15,10 +15,10 @@ sourceUrl: "https://ctext.org/text.pl?if=gb&node=23676&remap=gb&show=parallel"
 sourceDate: "Late Warring States period"
 readBasisEn: "Classical passage from Lüshi Chunqiu; English translation prepared for this reading guide."
 readBasisZh: "依据《吕氏春秋·察今》原文；英文为本阅读札记新译。"
-authorNoteEn: "The man marks the boat at the point where his sword falls, then searches from that mark after the boat has moved. The scene makes the mismatch between a remembered location and a changed situation easy to picture. The chapter uses it to discuss laws and circumstances. I read the fable as a practical reminder to check whether the conditions behind a rule still hold."
-authorNoteZh: "剑落水时，楚人刻下船的位置；船移动后，他仍按刻痕寻找。这个画面让人很容易看到记忆中的位置与已经变化的环境之间的错位。篇章借它讨论法与时势。我把寓言读成一个实用提醒：先检查规则成立的条件是否仍然存在。"
-questionEn: "Which rule or workflow in your life depends on conditions that have already changed?"
-questionZh: "你生活中的哪条规则或工作流程，依赖的条件已经发生变化？"
+authorNoteEn: "Slip a scrap of paper into a book and days later it will open at the right page. The notch in the boat looks rather like a bookmark. The page travels with the marker. The place in the river stays behind. That is where I begin to understand the traveller’s confidence."
+authorNoteZh: "为赶时间在书里夹一张纸，过几天还能翻到原来那一页。船边那道刻痕看起来也像一枚书签。可书页跟着书签走，江里那个位置却留在了原地。我到这里才明白，楚人为何会那么笃定。"
+questionEn: "When you move house, which labels can travel with the boxes and which marks belong in the rooms you leave behind?"
+questionZh: "搬一次家，哪些记号可以跟着箱子走，哪些记号必须留在原先的房间里？"
 publicDomain: true
 ---
 

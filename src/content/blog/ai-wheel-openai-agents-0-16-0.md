@@ -36,7 +36,7 @@ Take a working 0.15.3 call to `validate_tarfile` and repeat it on 0.16.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `allow_external_symlink_targets` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.sandbox.util.tar_utils.validate_tarfile` gained `allow_external_symlink_targets` with a default in 0.16.0. I would first replay the call used in 0.15.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -42,6 +42,18 @@ changed = 1
 first [2, 0]: 7 -> 8
 ```
 
+## Try a different input position
+
+```python
+probe("test_tril_neg", 0)
+```
+
+```text
+x[flat 0]: 5 -> 6
+y: [4, 5] -> [4, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tril_neg](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tril_neg)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,9 @@ first [2, 0]: 7 -> 8
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2, 0]`. It moves from `7` to `8`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Trilu` fixture. Perturbing `x` at flat index 10 (`7` to `8`) changes one entry in `y`, compared with 0 at index 0 (`5` to `6`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 19 of 20 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_tril_neg`, use the same starting value at indices 10 and 0 and repeat both runs. Would the counts follow the values or the positions?

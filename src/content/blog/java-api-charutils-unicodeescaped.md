@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `CharUtils.unicodeEscaped('
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+I would keep separate assertions for `CharUtils.unicodeEscaped('L')` and `CharUtils.unicodeEscaped(null)`. They return `"\\u004c"` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `CharUtils.unicodeEscaped`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `\u004c`?
+
+When you use `CharUtils.unicodeEscaped` on your own data, which input would need a different downstream action from the case returning `\u004c`?

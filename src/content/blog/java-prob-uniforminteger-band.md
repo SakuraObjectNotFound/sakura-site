@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+At 6, the cumulative share reaches 71.4285714%. Of the original population, 28.5714286% lies at or below 3. Subtracting the two readings isolates the interval.Exactly 14.2857143% of the mass sits at 3.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `UniformIntegerDistribution(2, 8)`, what probability would you report if the lower endpoint 3 counted too?

@@ -36,8 +36,8 @@ Take a working 4.2.5 call to `initialize_system_one_model` and repeat it on 4.2.
 
 ## Reflections
 
-I would record whether the caller supplies `model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`deepeval.metrics.utils.models.initialize_system_one_model` gained `model` with a default in 4.2.6. I would first replay the call used in 4.2.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `initialize_system_one_model` use when you omit `model` in 4.2.6? Which observable result would you compare with 4.2.5?
+Which layer builds the arguments for `deepeval.metrics.utils.models.initialize_system_one_model`? What test would tell you whether it still controls `model` after the move from 4.2.5 to 4.2.6?

@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `MathUtils.copySign(1, 0)` 
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`MathUtils.copySign(1L, -2L)` and `MathUtils.copySign(1, -1)` both print `-1`. Inside `show`, `value.getClass().getSimpleName()` reveals a `Long` in the first call and a `Integer` in the second. A text comparison would miss that difference.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `MathUtils.copySign` on your own data, which input would need a different downstream action from the case returning `1`?

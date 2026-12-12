@@ -36,8 +36,8 @@ Take a working 3.10.1 call to `log_model` and repeat it on 3.11.1 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `uv_project_path` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlflow.pyfunc.log_model` gained `uv_project_path` with a default in 3.11.1. I would first replay the call used in 3.10.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `log_model` use when you omit `uv_project_path` in 3.11.1? Which observable result would you compare with 3.10.1?
+Which layer builds the arguments for `mlflow.pyfunc.log_model`? What test would tell you whether it still controls `uv_project_path` after the move from 3.10.1 to 3.11.1?

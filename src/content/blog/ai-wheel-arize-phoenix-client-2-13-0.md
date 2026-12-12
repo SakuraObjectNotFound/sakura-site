@@ -36,7 +36,7 @@ Take a working 2.12.0 call to `get_base_url` and repeat it on 2.13.0 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `credential_source` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`phoenix.client.utils.config.get_base_url` gained `credential_source` with a default in 2.13.0. I would first replay the call used in 2.12.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

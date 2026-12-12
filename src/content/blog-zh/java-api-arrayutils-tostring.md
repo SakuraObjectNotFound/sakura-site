@@ -50,7 +50,9 @@ class Demo {
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+我把 `ArrayUtils.toString(new String[]{"pink", "blue"})` 的结果 `"{pink,blue}"` 和 `ArrayUtils.toString(new String[]{"", "blue"})` 的结果 `"{,blue}"` 并排写下。两串文本从第 2 个字符起就有区别。核对到这里，就能看出这次输入改动影响了输出的哪一段。
 
 ## 思考
+
 把 `ArrayUtils.toString` 用在自己的数据里，哪一种输入必须与 `{}` 对应的情况分开处理？

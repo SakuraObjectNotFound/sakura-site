@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 3 covers 49.2515773%, while 4 covers 72.365547%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `BinomialDistribution(12, 0.3)`, how many extra exceedances per thousand would you expect if the cutoff fell from 4 to 3?

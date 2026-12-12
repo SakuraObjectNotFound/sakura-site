@@ -1,5 +1,5 @@
 ---
-title: "ONNX Conv：含 步幅 填充"
+title: "ONNX Conv：同时设置步幅和填充"
 description: "在 ONNX 22 号算子集中观察卷积窗口。固定 test_conv_with_strides_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 2
 first [0, 0, 1, 1]: 108 -> 109
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_conv_with_strides_padding", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 4, 3] -> [1, 1, 4, 3]
+changed = 1
+first [0, 0, 0, 0]: 12 -> 13
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_conv_with_strides_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_conv_with_strides_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,11 @@ first [0, 0, 1, 1]: 108 -> 109
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 1, 1]` 设检查点。该位置从 `108` 变到 `109`，同一输出共有 2 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `Conv` 的原始输入。改 `x` 的展平索引 17（`17` 到 `18`），`y` 有 2 项变化。改索引 0（`0` 到 `1`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+
+对照 [`test_conv_with_strides_no_padding`](/zh/blog/ai-onnx-conv-with-strides-no-padding/) 时，我会先核对 `pads`。本例中这一项为 `[1, 1, 1, 1]`，对照例中为 `[0, 0, 0, 0]`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`y` 有 10 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_conv_with_strides_padding` 中，若把索引 17 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

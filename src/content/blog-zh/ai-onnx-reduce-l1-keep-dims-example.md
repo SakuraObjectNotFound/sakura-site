@@ -41,6 +41,19 @@ changed = 1
 first [1, 1, 0]: 15 -> 16
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_reduce_l1_keep_dims_example", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+reduced: [3, 2, 1] -> [3, 2, 1]
+changed = 1
+first [0, 0, 0]: 3 -> 4
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_l1_keep_dims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_l1_keep_dims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,11 @@ first [1, 1, 0]: 15 -> 16
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-我会先在输出 `reduced` 的 `[1, 1, 0]` 设检查点。该位置从 `15` 变到 `16`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `ReduceL1` 的两次实验里，`changed` 都是 1。改输入索引 6，输出 `[1, 1, 0]` 从 `15` 变为 `16`。改索引 0，变化移到了 `[0, 0, 0]`，从 `3` 变为 `4`。只检查变化数量，坐标写错了也察觉不到。
+
+我还会把 `test_reduce_l1_keep_dims_example` 和 [`test_reduce_l1_negative_axes_keep_dims_example`](/zh/blog/ai-onnx-reduce-l1-negative-axes-keep-dims-example/) 的第一次运行并排看。若只留下输出形状和变化数量，能从记录里认出用的是哪一份输入吗？
 
 ## 思考
-`reduced` 有 5 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_reduce_l1_keep_dims_example` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 1, 0]` 和 `[0, 0, 0]`？

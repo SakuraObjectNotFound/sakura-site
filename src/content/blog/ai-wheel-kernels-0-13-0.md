@@ -36,7 +36,7 @@ Take a working 0.12.3 call to `load_kernel` and repeat it on 0.13.0 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `backend` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.utils.load_kernel` gained `backend` with a default in 0.13.0. I would first replay the call used in 0.12.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

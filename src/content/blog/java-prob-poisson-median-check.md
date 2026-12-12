@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 3 covers 43.347012%, while 4 covers 62.8836935%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `PoissonDistribution(4)`, how many extra exceedances per thousand would you expect if the cutoff fell from 4 to 3?

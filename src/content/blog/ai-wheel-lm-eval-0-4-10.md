@@ -38,8 +38,8 @@ Search your call sites for `tokenizer`. Trace one value through the wrapper down
 
 ## Reflections
 
-I would record whether the caller supplies `side` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `lm-eval 0.4.10`, I would search configuration dictionaries for `tokenizer`. The signature of `lm_eval.models.utils.truncate_tokens` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `tokenizer` go when you replay a call to `truncate_tokens` against 0.4.10? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `lm_eval.models.utils.truncate_tokens`? What test would tell you whether it still controls `tokenizer` after the move from 0.4.9 to 0.4.10?

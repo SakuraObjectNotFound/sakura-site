@@ -36,7 +36,7 @@ Take a working 0.53.12 call to `process_batch_with_retry` and repeat it on 0.53.
 
 ## Reflections
 
-I would record whether the caller supplies `split_invalid` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.trace_server_bindings.http_utils.process_batch_with_retry` gained `split_invalid` with a default in 0.53.13. I would first replay the call used in 0.53.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

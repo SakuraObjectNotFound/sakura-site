@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+Mark the median 2 between 0 and 4. The lower half of that interval spans 2 and the upper half spans 2. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `GeometricDistribution(0.25)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

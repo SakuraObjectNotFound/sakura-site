@@ -38,8 +38,8 @@ Find a call to `list_chat_completions` in your tests that worked with 0.4.6. Bin
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routers.inference.InferenceRouter.list_chat_completions` requires `request` in 0.5.3. The name `after` from 0.4.6 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `request`? What should happen if it reaches `list_chat_completions` without that value?
+Which layer builds the arguments for `llama_stack.core.routers.inference.InferenceRouter.list_chat_completions`? What test would tell you whether it still controls `request` after the move from 0.4.6 to 0.5.3?

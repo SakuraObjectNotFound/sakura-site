@@ -36,7 +36,7 @@ Take a working 0.9.2 call to `create_file_part` and repeat it on 0.9.3 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `display_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_index.llms.google_genai.utils.create_file_part` gained `display_name` with a default in 0.9.3. I would first replay the call used in 0.9.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

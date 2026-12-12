@@ -4,6 +4,7 @@ description: "Equal row counts can conceal missing documents. Compare against a 
 pubDate: "2026-09-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
 ---
 
 > Series date 2026-09-30. Written and first posted on 12 December 2026.

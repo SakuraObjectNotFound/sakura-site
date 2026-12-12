@@ -50,7 +50,9 @@ class Demo {
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-取第一次返回的文本再运行同一规则，检查第二次是否还会改变内容。这个测试能帮助判断导入任务重试时能否复用已处理的字段。
+
+`StringUtils.replacePattern("", "", "zzz")` 返回 `"zzz"`，长度为 3。再看 `StringUtils.replacePattern("", " ", "zzz")`，结果是 `""`，长度为 0。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.replacePattern` 用在自己的数据里，哪一种输入必须与 `zzz` 对应的情况分开处理？

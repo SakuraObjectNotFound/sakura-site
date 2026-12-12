@@ -42,6 +42,19 @@ changed = 9
 first [0, 0, 0, 0]: 54 -> 55
 ```
 
+## Try a different input position
+
+```python
+probe("test_basic_conv_without_padding", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 3, 3] -> [1, 1, 3, 3]
+changed = 1
+first [0, 0, 0, 0]: 54 -> 55
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_basic_conv_without_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_basic_conv_without_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 0, 0, 0]: 54 -> 55
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `54` to `55`, with 9 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Conv` fixture. Perturbing `x` at flat index 12 (`12` to `13`) changes 9 entries in `y`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-All 9 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_basic_conv_without_padding`, use the same starting value at indices 12 and 0 and repeat both runs. Would the counts follow the values or the positions?

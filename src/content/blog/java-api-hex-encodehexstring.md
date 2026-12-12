@@ -44,7 +44,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+I compared `"0A"` from `Hex.encodeHexString(new byte[] { 10 }, false)` with `"00"` from `Hex.encodeHexString(new byte[] { 0 }, false)`. Counting from one, the first difference is at position 2. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0a`?
+
+When you use `Hex.encodeHexString` on your own data, which input would need a different downstream action from the case returning `0a`?

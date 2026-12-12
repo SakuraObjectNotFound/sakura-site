@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `ArrayUtils.toPrimitive(new
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`ArrayUtils.toPrimitive(new Byte[]{1})` and `ArrayUtils.toPrimitive(new Short[]{1})` both print `[1]`. Inside `show`, `value.getClass().getSimpleName()` reveals a `byte[]` in the first call and a `short[]` in the second. A text comparison would miss that difference.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `[1]`?
+
+When you use `ArrayUtils.toPrimitive` on your own data, which input would need a different downstream action from the case returning `[1]`?

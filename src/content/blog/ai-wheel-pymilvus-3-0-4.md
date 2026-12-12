@@ -36,8 +36,8 @@ Take a working 3.0.3 call to `fetch_topology` and repeat it on 3.0.4 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `cached_version` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymilvus.client.global_topology.fetch_topology` gained `cached_version` with a default in 3.0.4. I would first replay the call used in 3.0.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `fetch_topology` use when you omit `cached_version` in 3.0.4? Which observable result would you compare with 3.0.3?
+Which layer builds the arguments for `pymilvus.client.global_topology.fetch_topology`? What test would tell you whether it still controls `cached_version` after the move from 3.0.3 to 3.0.4?

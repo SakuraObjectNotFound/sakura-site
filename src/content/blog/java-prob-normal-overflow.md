@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-A symmetric curve can conceal a second population of slow requests. Inspect those requests separately.
+
+Each window has a 15.8655254% chance of exceeding 14. Scaling to 250 windows gives an expected count of 39.6638135. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `NormalDistribution(12, 2)`. What is the expected total for the day?

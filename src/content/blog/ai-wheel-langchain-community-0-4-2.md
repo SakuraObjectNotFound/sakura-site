@@ -36,7 +36,7 @@ Take a working 0.4.1 call to `load_local` and repeat it on 0.4.2 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `io_flags` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_community.vectorstores.faiss.FAISS.load_local` gained `io_flags` with a default in 0.4.2. I would first replay the call used in 0.4.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

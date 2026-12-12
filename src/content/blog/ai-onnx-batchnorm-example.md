@@ -45,6 +45,19 @@ changed = 1
 first [1, 0, 0, 0]: 1.235944 -> 1.617061
 ```
 
+## Try a different input position
+
+```python
+probe("test_batchnorm_example", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 1
+first [0, 0, 0, 0]: 2.164541 -> 2.545658
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_batchnorm_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_batchnorm_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +65,9 @@ first [1, 0, 0, 0]: 1.235944 -> 1.617061
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0, 0, 0]`. It moves from `1.235944` to `1.617061`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `BatchNormalization` runs report one change. Editing flat index 60 moves the output at `[1, 0, 0, 0]` from `1.235944` to `1.617061`. Editing 0 changes `[0, 0, 0, 0]` from `2.164541` to `2.545658`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 119 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_batchnorm_example` were swapped, what would a count-only test miss? How would you check both `[1, 0, 0, 0]` and `[0, 0, 0, 0]`?

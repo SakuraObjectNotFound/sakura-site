@@ -36,7 +36,7 @@ Take a working 3.11.1 call to `log_model` and repeat it on 3.12.0 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `base_model_path` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlflow.transformers.log_model` gained `base_model_path` with a default in 3.12.0. I would first replay the call used in 3.11.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -36,8 +36,8 @@ Take a working 2.0.23 call to `compatible_projects` and repeat it on 2.1.0 with 
 
 ## Reflections
 
-I would record whether the caller supplies `archived` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.prompts.client.PromptsClient.compatible_projects` gained `archived` with a default in 2.1.0. I would first replay the call used in 2.0.23, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `compatible_projects` use when you omit `archived` in 2.1.0? Which observable result would you compare with 2.0.23?
+Which layer builds the arguments for `label_studio_sdk.prompts.client.PromptsClient.compatible_projects`? What test would tell you whether it still controls `archived` after the move from 2.0.23 to 2.1.0?

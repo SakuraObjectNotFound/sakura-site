@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+The cumulative curve reads 58.0096% at 4. I would mark the upper tail separately as 41.9904% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `PascalDistribution(3, 0.4)`, what happens to the expected count above 4 and its share when the sample grows from 100 to 1,000?

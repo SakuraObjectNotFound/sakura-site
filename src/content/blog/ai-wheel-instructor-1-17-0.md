@@ -36,8 +36,8 @@ Take a working 1.16.0 call to `load_cached_response` and repeat it on 1.17.0 wit
 
 ## Reflections
 
-I would record whether the caller supplies `context` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`instructor.cache.load_cached_response` gained `context` with a default in 1.17.0. I would first replay the call used in 1.16.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `load_cached_response` use when you omit `context` in 1.17.0? Which observable result would you compare with 1.16.0?
+Which layer builds the arguments for `instructor.cache.load_cached_response`? What test would tell you whether it still controls `context` after the move from 1.16.0 to 1.17.0?

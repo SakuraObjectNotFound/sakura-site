@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langgraph_checkpoint_sqlite-3.0.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for langgraph-checkpoint beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `langgraph-checkpoint 4` as a boundary case. It satisfies the specifier in `langgraph-checkpoint-sqlite 3.0.2` and falls outside the one in 3.0.1. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `langgraph-checkpoint`? What version would the resolver pick after the upgrade?
+Does the version of `langgraph-checkpoint` used with `langgraph-checkpoint-sqlite 3.0.2` meet both `<4.0.0,>=3` and `<5.0.0,>=3`? Which constraint could block a rollback?

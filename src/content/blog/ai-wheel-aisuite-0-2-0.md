@@ -36,8 +36,8 @@ Take a working 0.1.14 call to `execute_tool` and repeat it on 0.2.0 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `tool_policy` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`aisuite.utils.tools.Tools.execute_tool` gained `tool_policy` with a default in 0.2.0. I would first replay the call used in 0.1.14, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `execute_tool` use when you omit `tool_policy` in 0.2.0? Which observable result would you compare with 0.1.14?
+Which layer builds the arguments for `aisuite.utils.tools.Tools.execute_tool`? What test would tell you whether it still controls `tool_policy` after the move from 0.1.14 to 0.2.0?

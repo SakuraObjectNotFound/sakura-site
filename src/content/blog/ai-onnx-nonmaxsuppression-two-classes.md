@@ -44,6 +44,18 @@ selected_indices: [4, 3] -> [4, 3]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_nonmaxsuppression_two_classes", 0)
+```
+
+```text
+boxes[flat 0]: 0 -> 1
+selected_indices: [4, 3] -> [4, 3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_nonmaxsuppression_two_classes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nonmaxsuppression_two_classes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +63,9 @@ changed = 0
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Changing `boxes` produced no difference above tolerance in `selected_indices`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `NonMaxSuppression`, neither the first edit (`0` to `1`) nor the second (`0` to `1`) changed `selected_indices` beyond tolerance. That covers just two changes, at indices 12 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 12 values in `selected_indices` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_nonmaxsuppression_two_classes`. Which value would you change first to make at least one difference visible in `selected_indices`, and why?

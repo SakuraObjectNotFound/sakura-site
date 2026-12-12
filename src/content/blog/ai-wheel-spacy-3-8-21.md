@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "spacy-3.8.21-cp313-cp313-win_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for thinc beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `thinc 8.4.0` as a boundary case. It satisfies the specifier in `spacy 3.8.21` and falls outside the one in 3.8.18. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `thinc`? What version would the resolver pick after the upgrade?
+Does the version of `thinc` used with `spacy 3.8.21` meet both `<8.4.0,>=8.3.12` and `!=9.*,<10.1.0,>=8.3.12`? Which constraint could block a rollback?

@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "datasets-4.6.0-py3-none-any.whl" "datasets.arrow_dat
 
 ## Reflections
 
-I would record whether the caller supplies `filters` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.arrow_dataset.Dataset.from_parquet` gained `filters` with a default in 4.6.0. I would first replay the call used in 4.5.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `from_parquet` use when you omit `filters` in 4.6.0? Which observable result would you compare with 4.5.0?
+Which layer builds the arguments for `datasets.arrow_dataset.Dataset.from_parquet`? What test would tell you whether it still controls `filters` after the move from 4.5.0 to 4.6.0?

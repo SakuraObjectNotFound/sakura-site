@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,20 +46,20 @@ class Demo {
 
 ```text
 items = 3
-  value = [four]
-  value = [five]
-  value = [six]
+  xs:string = [four]
+  xs:string = [five]
+  xs:string = [six]
 items = 6
-  value = [JOHN]
-  value = [MARY]
-  value = [JANE]
-  value = [ANNE]
-  value = [PETER]
-  value = [IAN]
+  xs:string = [JOHN]
+  xs:string = [MARY]
+  xs:string = [JANE]
+  xs:string = [ANNE]
+  xs:string = [PETER]
+  xs:string = [IAN]
 items = 3
-  value = [jane]
-  value = [anne]
-  value = [peter]
+  xs:string = [jane]
+  xs:string = [anne]
+  xs:string = [peter]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -69,7 +72,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["four", "five", "six"]` as displayed strings and the second returns `["JOHN", "MARY", "JANE", "ANNE", "PETER", "IAN"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `for-each((4, 5, 6), [(), (), (), "four", "five", "six"])` would keep `four`. This run produced 3 items and ended with `six`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 6 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `for-each((4, 5, 6), [(), (), (), "four", "five", "six"])`. How would you test all 3 items in result 1 for both omissions and changes in order?

@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [Today is `2012-05-05`]
+  XdmNode = [Today is `2012-05-05`]
 items = 1
-  value = [ *2012-05-05* ]
+  xs:string = [ *2012-05-05* ]
 items = 1
-  value = [` ** `]
+  xs:string = [` ** `]
 ```
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
@@ -57,7 +60,9 @@ items = 1
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-第一组返回 `["Today is 2012-05-05"]`，第二组是 `[" *2012-05-05* "]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+第一条查询和第 2 条都只返回一项，类型却从 `XdmNode` 换成了 `xs:string`。我会在调用 `getStringValue()` 前读出类型。等到只剩字符串，就得靠猜了。
 
 ## 思考
-如果下游只保存一个字符串，还需要保存哪些类型、顺序或条目数量信息才能恢复本例的差异？
+
+如果调用方只接受 `XdmNode`，它该怎样处理 `` ``[ *`{xs:date('2012-05-05')}`* ]`` `` 给出的 `xs:string`？

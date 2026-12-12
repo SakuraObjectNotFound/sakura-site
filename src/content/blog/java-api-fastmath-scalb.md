@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `FastMath.scalb(1.1754944e-
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `FastMath.scalb(2.2250738585072014E-308, 442)` supplied `2.5269841324701218E-175` (`Double`) and `FastMath.scalb(2.2250738585072014E-0, 442)` supplied `2.526984132470122E133` (`Double`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `-3.139945E38`?
+
+When you use `FastMath.scalb` on your own data, which input would need a different downstream action from the case returning `-3.139945E38`?

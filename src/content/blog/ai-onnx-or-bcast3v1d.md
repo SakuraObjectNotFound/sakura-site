@@ -42,6 +42,19 @@ changed = 1
 first [1, 2, 0]: True -> False
 ```
 
+## Try a different input position
+
+```python
+probe("test_or_bcast3v1d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+or: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: True -> False
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_or_bcast3v1d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_or_bcast3v1d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 2, 0]: True -> False
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `or` at `[1, 2, 0]`. It moves from `True` to `False`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Or` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `True` to `False`. Editing 0 changes `[0, 0, 0]` from `True` to `False`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `or`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_or_bcast3v1d` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

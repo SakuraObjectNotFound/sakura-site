@@ -2,9 +2,9 @@
 
 objectnotfound publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
 
-The [AI Desk](https://zhongjiarong.eu.cc/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
+The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
 
-Site: **https://zhongjiarong.eu.cc** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
+Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
 ## Stack
 
@@ -91,7 +91,7 @@ python tests/reading_interface.py
 
 ## Deploy
 
-Cloudflare Workers serves the site at `zhongjiarong.eu.cc`. The Worker routes community requests to GCP through a private VPC Service.
+Cloudflare Workers serves the site at `objectnotfound.top`. The Worker routes community requests to GCP through a private VPC Service.
 
 Run `npm run deploy:workers` to build and publish. GitHub Actions checks the build. Workers Builds can use `npm run build` as the build command and `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` as the deploy command.
 
@@ -112,8 +112,8 @@ Advertising is off. With `PUBLIC_ADSENSE_CLIENT` blank, `/ads.txt` contains a co
 - [GitHub profile repository](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — author profile and selected projects.
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — companion RAG demo.
-- [objectnotfound](https://zhongjiarong.eu.cc) — the live site.
-- [Toolbox](https://zhongjiarong.eu.cc/tool/) — browser-local developer and media tools.
-- [Browser games](https://zhongjiarong.eu.cc/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+- [objectnotfound](https://objectnotfound.top) — the live site.
+- [Toolbox](https://objectnotfound.top/tool/) — browser-local developer and media tools.
+- [Browser games](https://objectnotfound.top/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

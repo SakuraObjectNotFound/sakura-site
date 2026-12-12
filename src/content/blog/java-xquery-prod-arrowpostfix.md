@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [Tuesday]
+  xs:string = [Tuesday]
 items = 1
-  value = [first]
+  xs:string = [first]
 items = 1
-  value = [$3]
+  xs:string = [$3]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -58,7 +61,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["Tuesday"]` as displayed strings and the second returns `["first"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`"Tu" => (map{"Mo": "Monday", "Tu": "Tuesday"})()` returns a string. Its value `Tuesday` contains 7 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `Tuesday`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `Tuesday`? Try the comparison again with an empty string.

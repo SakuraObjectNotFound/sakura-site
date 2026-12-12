@@ -49,7 +49,9 @@ class Demo {
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+给 `show` 加上类型输出后，`CombinatoricsUtils.stirlingS2( 6, 3)` 传进来的是 `Long` 值 `90`，`CombinatoricsUtils.stirlingS2( 7, 3)` 传进来的是 `Long` 值 `301`。我会在转换成业务字段的类型之前核对一次这两个值。
 
 ## 思考
+
 把 `CombinatoricsUtils.stirlingS2` 用在自己的数据里，哪一种输入必须与 `1` 对应的情况分开处理？

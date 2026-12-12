@@ -49,6 +49,22 @@ counts: [4] -> [4]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_unique_not_sorted_without_axis", 0)
+```
+
+```text
+X[flat 0]: 2 -> 3
+Y: [4] -> [3]
+indices: [4] -> [3]
+inverse_indices: [6] -> [6]
+changed = 3
+first [3]: 2 -> 0
+counts: [4] -> [3]
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_unique_not_sorted_without_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_not_sorted_without_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -56,7 +72,9 @@ changed = 0
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[2]`. It moves from `3` to `4`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Unique` fixture. Perturbing `X` at flat index 3 (`3` to `4`) changes 2 entries in `inverse_indices`, compared with 3 at index 0 (`2` to `3`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 2 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_unique_not_sorted_without_axis`, use the same starting value at indices 3 and 0 and repeat both runs. Would the counts follow the values or the positions?

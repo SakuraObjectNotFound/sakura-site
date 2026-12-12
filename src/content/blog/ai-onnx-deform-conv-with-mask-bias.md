@@ -45,6 +45,19 @@ changed = 4
 first [0, 0, 0, 0]: 10.5 -> 11.5
 ```
 
+## Try a different input position
+
+```python
+probe("test_deform_conv_with_mask_bias", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 10.5 -> 11
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_deform_conv_with_mask_bias](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_deform_conv_with_mask_bias)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +65,9 @@ first [0, 0, 0, 0]: 10.5 -> 11.5
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 0, 0]`. It moves from `10.5` to `11.5`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `DeformConv` fixture. Perturbing `X` at flat index 4 (`4` to `5`) changes 4 entries in `Y`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-All 4 values in `Y` changed. Can you find an input for which at least one stays the same?
+
+In `test_deform_conv_with_mask_bias`, use the same starting value at indices 4 and 0 and repeat both runs. Would the counts follow the values or the positions?

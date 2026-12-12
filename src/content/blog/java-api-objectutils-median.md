@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `ObjectUtils.median("foo")`
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`ObjectUtils.median("foo", "bar")` returns `"bar"` of length 3. Compare `ObjectUtils.median("", "bar")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `foo`?
+
+When you use `ObjectUtils.median` on your own data, which input would need a different downstream action from the case returning `foo`?

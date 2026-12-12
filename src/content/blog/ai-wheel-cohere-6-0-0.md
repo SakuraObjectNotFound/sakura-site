@@ -36,7 +36,7 @@ Search your call sites for `status`. Trace one value through the wrapper down to
 
 ## Reflections
 
-I would record whether the caller supplies `status` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `cohere 6.0.0`, I would search configuration dictionaries for `status`. The signature of `cohere.finetuning.client.FinetuningClient.update_finetuned_model` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

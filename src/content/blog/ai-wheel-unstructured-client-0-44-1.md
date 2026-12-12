@@ -36,8 +36,8 @@ Take a working 0.44.0 call to `retry_with_backoff` and repeat it on 0.44.1 with 
 
 ## Reflections
 
-I would record whether the caller supplies `min_attempts` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unstructured_client.utils.retries.retry_with_backoff` gained `min_attempts` with a default in 0.44.1. I would first replay the call used in 0.44.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `retry_with_backoff` use when you omit `min_attempts` in 0.44.1? Which observable result would you compare with 0.44.0?
+Which layer builds the arguments for `unstructured_client.utils.retries.retry_with_backoff`? What test would tell you whether it still controls `min_attempts` after the move from 0.44.0 to 0.44.1?

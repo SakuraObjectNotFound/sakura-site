@@ -37,7 +37,7 @@ Find a call to `sample_generated_shared_prefix_requests` in your tests that work
 
 ## Reflections
 
-I would record whether the caller supplies `range_ratio` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `sglang.bench_serving.sample_generated_shared_prefix_requests` that omits `range_ratio`. The 0.5.6 signature did not require it, but 0.5.7 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

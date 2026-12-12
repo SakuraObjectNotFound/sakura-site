@@ -36,8 +36,8 @@ Take a working 0.2.9 call to `parse_document` and repeat it on 0.3.3 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `force_ocr` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymupdf4llm.helpers.document_layout.parse_document` gained `force_ocr` with a default in 0.3.3. I would first replay the call used in 0.2.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `parse_document` use when you omit `force_ocr` in 0.3.3? Which observable result would you compare with 0.2.9?
+Which layer builds the arguments for `pymupdf4llm.helpers.document_layout.parse_document`? What test would tell you whether it still controls `force_ocr` after the move from 0.2.9 to 0.3.3?

@@ -39,7 +39,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Maxima depend on block length. Minute-level and hourly maxima support different fitted parameters.
+
+At 14, the cumulative share reaches 87.3423018%. Of the original population, 19.2295646% lies at or below 9. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 9 under `GumbelDistribution(10, 2)`? Would rounding the observations first change the count?

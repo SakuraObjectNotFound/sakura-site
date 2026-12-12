@@ -1,5 +1,5 @@
 ---
-title: "Exp in ONNX — a one-element change (Exp)"
+title: "Exp in ONNX — a one-element change, input shape [3, 4, 5]"
 description: "Trace Exp on fixture test_exp at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-04-24
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 1
 first [1, 2, 0]: 1.167597 -> 3.173856
 ```
 
+## Try a different input position
+
+```python
+probe("test_exp", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 5.83604 -> 15.864
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_exp](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_exp)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1, 2, 0]: 1.167597 -> 3.173856
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `1.167597` to `3.173856`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Exp` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `1.167597` to `3.173856`. Editing 0 changes `[0, 0, 0]` from `5.83604` to `15.864`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_exp` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

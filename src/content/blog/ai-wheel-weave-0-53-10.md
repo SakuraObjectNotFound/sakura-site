@@ -36,7 +36,7 @@ Search your call sites for `conversation_col`. Trace one value through the wrapp
 
 ## Reflections
 
-I would record whether the caller supplies `conversation_col` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `weave 0.53.10`, I would search configuration dictionaries for `conversation_col`. The signature of `weave.trace_server.query_builder.agent_signal_filters.build_signal_filter_clause` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

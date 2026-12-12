@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+The first cut at 6 retains 66.1470989% of all observations. Just 27.2532962% of the original set clears 10. I would label the denominator of 41.2010453% as observations above 6.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 6 under `LogNormalDistribution(2, 0.5)`. How many would you expect to clear 10?

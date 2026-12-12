@@ -39,8 +39,8 @@ Find a call to `get_new_response` in your tests that worked with 0.13.6. Bind it
 
 ## Reflections
 
-I would record whether the caller supplies `bindings` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.run_internal.run_loop.get_new_response` requires `bindings` in 0.14.0. The name `agent` from 0.13.6 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `bindings`? What should happen if it reaches `get_new_response` without that value?
+Which layer builds the arguments for `agents.run_internal.run_loop.get_new_response`? What test would tell you whether it still controls `bindings` after the move from 0.13.6 to 0.14.0?

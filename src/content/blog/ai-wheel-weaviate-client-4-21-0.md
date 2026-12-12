@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "weaviate_client-4.21.0-py3-none-any.whl" "weaviate.c
 
 ## Reflections
 
-I would record whether the caller supplies `stopword_presets` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weaviate.collections.classes.config.Configure.inverted_index` gained `stopword_presets` with a default in 4.21.0. I would first replay the call used in 4.20.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

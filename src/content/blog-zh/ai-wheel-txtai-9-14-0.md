@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "txtai-9.14.0-py3-none-any.whl" "txtai.ann.dense.ggml
 
 ## 读后有感
 
-我会在记录里单列 `gguf` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `txtai.ann.dense.ggml.GGMLTensors.loadtensors` 的测试里保留一次省略 `gguf` 的调用。9.13.0 的签名没有要求提供它，9.14.0 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 

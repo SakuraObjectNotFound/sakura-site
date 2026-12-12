@@ -42,6 +42,19 @@ changed = 12
 first [0, 1, 0]: 2 -> 3
 ```
 
+## Try a different input position
+
+```python
+probe("test_expand_dim_changed", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+expanded: [2, 3, 6] -> [2, 3, 6]
+changed = 12
+first [0, 0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_expand_dim_changed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_expand_dim_changed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 1, 0]: 2 -> 3
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `expanded` at `[0, 1, 0]`. It moves from `2` to `3`, with 12 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 1 and 0 of `data` in separate `Expand` runs. Each run changed 12 entries in `expanded`. The first reported coordinates were `[0, 1, 0]` and `[0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `expanded`, 24 of 36 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_expand_dim_changed`, can `first` tell you how much the two sets of 12 positions overlap? Which indices would you retain?

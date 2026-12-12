@@ -42,7 +42,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
+
 An entirely ignored batch has a zero denominator and needs an explicit aggregation rule.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+One batch has two valid labels and another has none. Which denominator should you use for their combined loss?

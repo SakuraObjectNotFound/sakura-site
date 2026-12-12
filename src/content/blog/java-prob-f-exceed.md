@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+The cumulative curve reads 67.3032893% at 1.3. I would mark the upper tail separately as 32.6967107% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `FDistribution(5, 12)`, what happens to the expected count above 1.3 and its share when the sample grows from 100 to 1,000?

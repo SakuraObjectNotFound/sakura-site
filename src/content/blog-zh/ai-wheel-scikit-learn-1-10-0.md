@@ -38,8 +38,8 @@ python inspect_ai_wheel.py "scikit_learn-1.10.0-cp313-cp313-win_arm64.whl" "skle
 
 ## 读后有感
 
-我会在记录里单列 `X_ns_and_device` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`sklearn.utils.estimator_checks.check_array_api_input` 在 1.10.0 要求提供 `X_ns_and_device`，而 1.9.1 里的 `array_namespace` 已经从具名参数中消失。我会先追查旧值从哪儿来，再确认它能否拿来填新参数。只改名字可能把另一种数据送进函数。
 
 ## 思考
 
-你的调用方从哪里取得 `X_ns_and_device`？如果拿不到这个值，调用 `check_array_api_input` 的流程应该在哪一步停下来？
+项目中哪一层组装了传给 `sklearn.utils.estimator_checks.check_array_api_input` 的参数？从 1.9.1 升到 1.10.0 后，怎样用一次测试查明 `X_ns_and_device` 是否仍由这一层决定？

@@ -42,7 +42,9 @@ c
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
+
 This is a lexical comparison. Resolving symbolic links requires filesystem information.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Two inputs yield a/b. If a is a symbolic link to another directory, what can the normalised text tell you about file identity?

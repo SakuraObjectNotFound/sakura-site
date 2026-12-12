@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "llama_index_llms_openai-0.7.9-py3-none-any.whl" "lla
 
 ## Reflections
 
-I would look up references to `get_openai_reasoning_content` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.7.9 source contains a synchronous definition for `llama_index.llms.openai.utils.get_openai_reasoning_content`. The scan found none at that path in 0.7.8. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

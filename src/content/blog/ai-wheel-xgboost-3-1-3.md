@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "xgboost-3.1.3-py3-none-macosx_12_0_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for nvidia-nccl-cu12 beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+I would check the machine architecture first. On Linux aarch64, 3.1.2 excludes this dependency. The 3.1.3 marker checks only the system name. Try resolving the same requirements on both Linux x86_64 and aarch64.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `nvidia-nccl-cu12`? What version would the resolver pick after the upgrade?
+How would each marker evaluate on a macOS laptop and on a Linux aarch64 deployment host?

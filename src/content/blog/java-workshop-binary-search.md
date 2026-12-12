@@ -42,7 +42,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
+
 For a negative result r the insertion index is -r-1. Define a tie policy for keys already present.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Search an empty array. What are the return value and insertion point? With duplicate keys, would a hit identify the leftmost entry?

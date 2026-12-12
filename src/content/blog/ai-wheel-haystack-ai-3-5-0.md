@@ -36,8 +36,8 @@ Search your call sites for `system_prompt`. Trace one value through the wrapper 
 
 ## Reflections
 
-I would record whether the caller supplies `system_prompt` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `haystack-ai 3.5.0`, I would search configuration dictionaries for `system_prompt`. The signature of `haystack.components.generators.chat.llm.LLM.run` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `system_prompt` go when you replay a call to `run` against 3.5.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `haystack.components.generators.chat.llm.LLM.run`? What test would tell you whether it still controls `system_prompt` after the move from 2.31.1 to 3.5.0?

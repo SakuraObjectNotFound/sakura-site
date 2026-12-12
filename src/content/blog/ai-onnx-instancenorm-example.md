@@ -43,6 +43,19 @@ changed = 3
 first [0, 1, 0, 0]: -0.8371035 -> -0.06063616
 ```
 
+## Try a different input position
+
+```python
+probe("test_instancenorm_example", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [1, 2, 1, 3] -> [1, 2, 1, 3]
+changed = 3
+first [0, 0, 0, 0]: -1.224736 -> -0.7070909
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_instancenorm_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_instancenorm_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 1, 0, 0]: -0.8371035 -> -0.06063616
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 0, 0]`. It moves from `-0.8371035` to `-0.06063616`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `x` in separate `InstanceNormalization` runs. Each run changed 3 entries in `y`. The first reported coordinates were `[0, 1, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `y`, 3 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_instancenorm_example`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "openrouter-1.3.106-py3-none-any.whl" "openrouter.pri
 
 ## Reflections
 
-I would record whether the caller supplies `data_policy` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `openrouter 1.3.106`, I would search configuration dictionaries for `data_policy`. The signature of `openrouter.private_providers.PrivateProviders.create` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

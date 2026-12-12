@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "agno-3.2.0-py3-none-any.whl" "agno.client.os.AgentOS
 
 ## 读后有感
 
-我会在记录里单列 `limit` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`agno.client.os.AgentOSClient.get_session_runs` 在 3.2.0 新增了 `limit`，并给它留了默认值。我的第一条测试会沿用 3.1.12 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 3.2.0 调用 `get_session_runs` 时，省略 `limit` 会取什么值？你准备拿哪一项结果和 3.1.12 对照？
+项目中哪一层组装了传给 `agno.client.os.AgentOSClient.get_session_runs` 的参数？从 3.1.12 升到 3.2.0 后，怎样用一次测试查明 `limit` 是否仍由这一层决定？

@@ -44,13 +44,28 @@ changed = 2
 first [2, 0]: -50 -> -49
 ```
 
+## Try a different input position
+
+```python
+probe("test_matmulinteger", 0)
+```
+
+```text
+A[flat 0]: 11 -> 12
+Y: [4, 2] -> [4, 2]
+changed = 2
+first [0, 0]: -38 -> -37
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_matmulinteger](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_matmulinteger)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[2, 0]`. It moves from `-50` to `-49`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 6 and 0 of `A` in separate `MatMulInteger` runs. Each run changed 2 entries in `Y`. The first reported coordinates were `[2, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 6 of 8 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_matmulinteger`, can `first` tell you how much the two sets of 2 positions overlap? Which indices would you retain?

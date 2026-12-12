@@ -46,7 +46,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+I compared `"P0Y0M0DT0H0M0.001S"` from `DurationFormatUtils.formatDurationISO(1L)` with `"P0Y0M0DT0H0M0.010S"` from `DurationFormatUtils.formatDurationISO(10L)`. Counting from one, the first difference is at position 16. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `P0Y0M0DT0H0M0.001S`?
+
+When you use `DurationFormatUtils.formatDurationISO` on your own data, which input would need a different downstream action from the case returning `P0Y0M0DT0H0M0.001S`?

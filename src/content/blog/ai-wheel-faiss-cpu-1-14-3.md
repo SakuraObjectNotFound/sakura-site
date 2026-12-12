@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "faiss_cpu-1.14.3-cp310-abi3-macosx_14_0_arm64.whl" "
 
 ## Reflections
 
-I would record whether the caller supplies `arg2` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`faiss.swigfaiss.VisitedTable.reserve` requires `arg2` in 1.14.3. The name `n` from 1.14.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `arg2`? What should happen if it reaches `reserve` without that value?
+Which layer builds the arguments for `faiss.swigfaiss.VisitedTable.reserve`? What test would tell you whether it still controls `arg2` after the move from 1.14.2 to 1.14.3?

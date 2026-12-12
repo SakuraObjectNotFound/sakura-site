@@ -39,8 +39,8 @@ Find a call to `query_chunks` in your tests that worked with 0.5.2. Bind its arg
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routing_tables.vector_stores.VectorStoresRoutingTable.query_chunks` requires `request` in 0.6.0. The name `vector_store_id` from 0.5.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `request`? What should happen if it reaches `query_chunks` without that value?
+Which layer builds the arguments for `llama_stack.core.routing_tables.vector_stores.VectorStoresRoutingTable.query_chunks`? What test would tell you whether it still controls `request` after the move from 0.5.2 to 0.6.0?

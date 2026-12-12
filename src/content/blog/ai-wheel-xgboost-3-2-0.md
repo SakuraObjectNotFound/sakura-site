@@ -33,7 +33,7 @@ python inspect_ai_wheel.py "xgboost-3.2.0-py3-none-macosx_12_0_arm64.whl" "xgboo
 
 ## Reflections
 
-I would record whether the caller supplies `fobj` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`xgboost.core.Booster.boost` still accepts `grad` in 3.2.0, but callers can now omit it. I would replay the value used with 3.1.3 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

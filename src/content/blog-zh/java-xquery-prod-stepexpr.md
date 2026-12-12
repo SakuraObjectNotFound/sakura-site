@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,7 +45,7 @@ class Demo {
 ```text
 items = 0
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 把表达式拆成“当前有哪些条目”和“下一步对每一项做什么”。筛选或展开后，位置编号可能改变；在过滤前后分别记录一次序列最容易看出变化。
@@ -55,7 +58,9 @@ items = 1
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `[]`，第二组是 `["true"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`declare variable $var := document {<a>123</a>}; $var[(/)<5]` 的结果是空序列。这里的 `items = 0` 很关键。即使一项的值为空字符串，Java 也会进一次循环，这条查询却一次也不进。
 
 ## 思考
-第 1 条查询返回空序列。若给它补上一个空字符串，`count()` 和 `empty()` 的结果分别会怎样变化？
+
+回到 `declare variable $var := document {<a>123</a>}; $var[(/)<5]` 所在的这组查询。第 1 条查询若改为返回 `("")`，`count` 和 `exists` 各会给出什么结果？调用方能保留这两种空值的区别吗？

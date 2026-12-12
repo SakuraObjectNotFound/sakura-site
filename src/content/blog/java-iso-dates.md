@@ -4,6 +4,7 @@ description: "A booking needs a real calendar date. Parse the agreed ISO represe
 pubDate: "2026-06-18"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "正则能检查外形，日历才能检查闰年。约定接口只接收 ISO 日期，把无效文本留在原始工单中，避免替用户猜一个新日期。"
 ---
 
 > Series date 2026-06-18. Written and first posted on 12 December 2026.

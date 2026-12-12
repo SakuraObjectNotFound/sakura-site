@@ -50,7 +50,9 @@ class Demo {
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+把 `BooleanUtils.toBooleanDefaultIfNull` 放进 `if`，`BooleanUtils.toBooleanDefaultIfNull(null, true)` 会进入分支，`BooleanUtils.toBooleanDefaultIfNull(null, false)` 则会跳过。做回归测试时，我会给两条路径各留一个可观察的结果，以免只测到了条件成立的那一边。
 
 ## 思考
+
 把 `BooleanUtils.toBooleanDefaultIfNull` 用在自己的数据里，哪一种输入必须与 `true` 对应的情况分开处理？

@@ -47,7 +47,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+I would keep separate assertions for `BooleanUtils.toStringOnOff(true)` and `BooleanUtils.toStringOnOff(null)`. They return `"on"` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `BooleanUtils.toStringOnOff`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `on`?
+
+When you use `BooleanUtils.toStringOnOff` on your own data, which input would need a different downstream action from the case returning `on`?

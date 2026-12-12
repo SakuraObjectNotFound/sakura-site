@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [31]
+  xs:integer = [31]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The first run returns `["1"]` as displayed strings and the second returns `["31"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:day-from-date(xs:date("2000-01-01+05:00"))` and query 3 each yield one item, yet the type changes from `xs:integer` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `1`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:integer`, how should it handle the `xs:boolean` returned by `day-from-date(xs:date("2000-02-03")) eq 3`?

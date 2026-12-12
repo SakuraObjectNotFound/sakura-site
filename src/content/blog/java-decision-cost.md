@@ -4,6 +4,7 @@ description: "An incorrect approval may cost as much as five mistaken refusals. 
 pubDate: "2026-11-18"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
 ---
 
 > Series date 2026-11-18. Written and first posted on 12 December 2026.

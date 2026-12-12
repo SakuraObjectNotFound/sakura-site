@@ -36,7 +36,7 @@ Take a working 1.13.0 call to `is_call_handler_safe` and repeat it on 1.14.1 wit
 
 ## Reflections
 
-I would record whether the caller supplies `state` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.events.utils.handlers.is_call_handler_safe` gained `state` with a default in 1.14.1. I would first replay the call used in 1.13.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Spread represents expected squared amplitude. Document whether a sensor reports amplitude or power.
+
+Putting the quantile 2.4154876 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 2.4154876 down to a whole number. Would `NakagamiDistribution(2, 3)` still cover 90%, and how would you check?

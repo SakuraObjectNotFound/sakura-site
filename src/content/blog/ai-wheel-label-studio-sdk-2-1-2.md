@@ -36,7 +36,7 @@ Take a working 2.1.1 call to `create_event` and repeat it on 2.1.2 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `annotation_draft` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.tasks.client.TasksClient.create_event` gained `annotation_draft` with a default in 2.1.2. I would first replay the call used in 2.1.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -42,13 +42,29 @@ changed = 1
 first [1, 0, 0]: 40 -> 41
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_max_negative_axes_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 5 -> 6
+reduced: [3, 1, 2] -> [3, 1, 2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_max_negative_axes_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_max_negative_axes_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[1, 0, 0]`. It moves from `40` to `41`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `ReduceMax` fixture. Perturbing `data` at flat index 6 (`40` to `41`) changes one entry in `reduced`, compared with 0 at index 0 (`5` to `6`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_reduce_max_do_not_keepdims_example`](/blog/ai-onnx-reduce-max-do-not-keepdims-example/). Start with `keepdims` (`1` here, `0` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `reduced`, 5 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_reduce_max_negative_axes_keepdims_example`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

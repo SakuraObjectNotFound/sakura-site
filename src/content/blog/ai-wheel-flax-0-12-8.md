@@ -36,7 +36,7 @@ Take a working 0.12.7 call to `clone` and repeat it on 0.12.8 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `arrays` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`flax.nnx.graphlib.clone` gained `arrays` with a default in 0.12.8. I would first replay the call used in 0.12.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

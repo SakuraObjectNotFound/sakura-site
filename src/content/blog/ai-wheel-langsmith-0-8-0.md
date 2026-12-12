@@ -36,7 +36,7 @@ Take a working 0.7.38 call to `pull_prompt` and repeat it on 0.8.0 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `dangerously_pull_public_prompt` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.client.Client.pull_prompt` gained `dangerously_pull_public_prompt` with a default in 0.8.0. I would first replay the call used in 0.7.38, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

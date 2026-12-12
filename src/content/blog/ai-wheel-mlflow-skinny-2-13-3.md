@@ -36,8 +36,8 @@ Take a working 2.11.5 call to `log_model` and repeat it on 2.13.3 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `code_paths` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlflow.pyfunc.log_model` gained `code_paths` with a default in 2.13.3. I would first replay the call used in 2.11.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `log_model` use when you omit `code_paths` in 2.13.3? Which observable result would you compare with 2.11.5?
+Which layer builds the arguments for `mlflow.pyfunc.log_model`? What test would tell you whether it still controls `code_paths` after the move from 2.11.5 to 2.13.3?

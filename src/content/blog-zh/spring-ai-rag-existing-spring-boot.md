@@ -343,3 +343,11 @@ public class RagService {
 - [用 SSE 流式返回 LLM 响应](/zh/blog/streaming-llm-responses-spring-boot-sse/)
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
+
+## 读后有感
+
+两家店的退货期限相同时，越界取回另一家店的手册，也能写出正确的天数。这让我更愿意把相同答案留在测试里。先断言每个候选片段的店铺编号，再核对最后的回答，两次检查抓到的是两类故障。
+
+## 思考
+
+如果 A 店暂时没有退货手册，而 B 店有一份高度匹配的文档，检索层和回答层分别应该返回什么？

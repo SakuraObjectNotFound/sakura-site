@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,20 +44,20 @@ class Demo {
 
 ```text
 items = 7
-  value = [1]
-  value = [2]
-  value = [2]
-  value = [3]
-  value = [3]
-  value = [4]
-  value = [4]
+  xs:integer = [1]
+  xs:integer = [2]
+  xs:integer = [2]
+  xs:integer = [3]
+  xs:integer = [3]
+  xs:integer = [4]
+  xs:integer = [4]
 items = 6
-  value = [1]
-  value = [2]
-  value = [2]
-  value = [3]
-  value = [3]
-  value = [4]
+  xs:integer = [1]
+  xs:integer = [2]
+  xs:integer = [2]
+  xs:integer = [3]
+  xs:integer = [3]
+  xs:integer = [4]
 ```
 
 把表达式拆成“当前有哪些条目”和“下一步对每一项做什么”。筛选或展开后，位置编号可能改变；在过滤前后分别记录一次序列最容易看出变化。
@@ -67,7 +70,9 @@ items = 6
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["1", "2", "2", "3", "3", "4", "4"]`，第二组是 `["1", "2", "2", "3", "3", "4"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `for sliding window $w in (1, 2, 3, 4) start at $s when fn:true() end at $e when $e - $s eq 1 return $w` 交给只读首项的调用方，能留下的就只有 `1`。本次查询共返回 7 项，最后一项是 `4`。只断言第一项，少返回 6 项也可能通过。
 
 ## 思考
-第 1 条查询返回 7 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `for sliding window $w in (1, 2, 3, 4) start at $s when fn:true() end at $e when $e - $s eq 1 return $w` 所在的这组查询。怎样为第 1 组的 7 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

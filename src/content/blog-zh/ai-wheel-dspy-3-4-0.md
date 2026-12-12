@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "dspy-3.4.0-py3-none-any.whl" "dspy.clients.base_lm.B
 
 ## 读后有感
 
-我会在记录里单列 `request` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `dspy 3.4.0` 时，我会先在配置字典里找 `request`。`dspy.clients.base_lm.BaseLM.acall` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 

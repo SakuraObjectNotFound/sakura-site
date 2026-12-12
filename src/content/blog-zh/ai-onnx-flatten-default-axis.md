@@ -42,6 +42,19 @@ changed = 1
 first [2, 12]: 0.1589696 -> 1.15897
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_flatten_default_axis", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [5, 24] -> [5, 24]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_default_axis)
@@ -51,8 +64,8 @@ first [2, 12]: 0.1589696 -> 1.15897
 
 ## 读后有感
 
-阅读导出模型时，我会比较两份图，一份省略 axis，另一份明确写 1。给它们同一份输入，先检查两边形状都是 `[5, 24]`，再比较第 2 行第 12 列。若一边读成 `[1, 120]`，先看看加载器有没有把缺失属性填成 0。
+在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[2, 12]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
 
-要让误填 0 的问题在小样本里也暴露出来，第一维最少需要几个元素？
+给 `test_flatten_default_axis` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[2, 12]` 和 `[0, 0]`？

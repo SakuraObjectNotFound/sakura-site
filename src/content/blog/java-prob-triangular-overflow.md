@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+Each window has a 16.6666667% chance of exceeding 8. Scaling to 250 windows gives an expected count of 41.6666667. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `TriangularDistribution(2, 5, 11)`. What is the expected total for the day?

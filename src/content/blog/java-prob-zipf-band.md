@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Ranks start at one. Map unobserved keys explicitly before converting identifiers into ranks.
+
+At 7, the cumulative share reaches 77.1557913%. Of the original population, 51.3866997% lies at or below 2. Subtracting the two readings isolates the interval.Exactly 14.8418293% of the mass sits at 2.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `ZipfDistribution(30, 1.3)`, what probability would you report if the lower endpoint 2 counted too?

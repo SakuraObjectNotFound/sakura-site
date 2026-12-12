@@ -43,6 +43,19 @@ changed = 1
 first [2]: 56 -> 60
 ```
 
+## Try a different input position
+
+```python
+probe("test_quantizelinear_e4m3fn", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [5] -> [5]
+changed = 1
+first [0]: 0 -> 48
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_quantizelinear_e4m3fn](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_quantizelinear_e4m3fn)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [2]: 56 -> 60
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2]`. It moves from `56` to `60`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `QuantizeLinear` runs report one change. Editing flat index 2 moves the output at `[2]` from `56` to `60`. Editing 0 changes `[0]` from `0` to `48`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 4 of 5 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_quantizelinear_e4m3fn` were swapped, what would a count-only test miss? How would you check both `[2]` and `[0]`?

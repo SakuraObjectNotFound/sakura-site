@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 1
-  value = []
+  xs:anyURI = []
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
@@ -58,7 +61,9 @@ Preserve whitespace and Unicode spelling when reproducing the input. Browsers an
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The first run returns `["false"]` as displayed strings and the second returns `[""]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:boolean(fn:namespace-uri(<element />))` and query 2 each yield one item, yet the type changes from `xs:boolean` to `xs:anyURI`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `false`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:boolean`, how should it handle the `xs:anyURI` returned by `fn:namespace-uri(element elementNode {"with no namespace"})`?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+At 10, the cumulative share reaches 72.7467038%. Of the original population, 33.8529011% lies at or below 6. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 6 under `LogNormalDistribution(2, 0.5)`? Would rounding the observations first change the count?

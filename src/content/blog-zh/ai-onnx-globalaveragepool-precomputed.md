@@ -40,6 +40,19 @@ changed = 1
 first [0, 0, 0, 0]: 5 -> 5.111111
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_globalaveragepool_precomputed", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 1, 1] -> [1, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 5 -> 5.111111
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_globalaveragepool_precomputed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_globalaveragepool_precomputed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ first [0, 0, 0, 0]: 5 -> 5.111111
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `5` 变到 `5.111111`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+分别改动展平索引 4 和 0，两次变化都出现在 `y` 的 `[0, 0, 0, 0]`。这个位置从原来的 `5` 分别变成 `5.111111` 和 `5.111111`。一个输出位置可以对多处输入作出反应。
 
 ## 思考
-这次 `y` 的全部 1 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_globalaveragepool_precomputed` 里同时改动这两个位置，`[0, 0, 0, 0]` 的变化量能从两次单独实验相加得到吗？

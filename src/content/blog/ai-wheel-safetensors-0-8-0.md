@@ -36,7 +36,7 @@ Take a working 0.7.0 call to `load_model` and repeat it on 0.8.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `backend` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`safetensors.torch.load_model` gained `backend` with a default in 0.8.0. I would first replay the call used in 0.7.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

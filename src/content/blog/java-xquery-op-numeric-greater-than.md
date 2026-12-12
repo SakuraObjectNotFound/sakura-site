@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,9 +43,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Identify the operand types and comparison operator in each expression. A general comparison looks for a matching pair across sequences. A value comparison takes at most one atomic value per operand. Include type and cardinality in a regression test name.
@@ -55,7 +58,9 @@ Identify the operand types and comparison operator in each expression. A general
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["false"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:unsignedShort("0") gt xs:unsignedShort("0")` gives Java the boolean `false`. I would also assert the item type, `xs:boolean`. Passing the string `"false"` to `fn:boolean` gives `true` because the string has five characters.
 
 ## A question to consider
-The first result prints as `false`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+`xs:unsignedShort("0") gt xs:unsignedShort("0")` returned `false`. After a text round trip, would an `xs:boolean` cast and a call to `fn:boolean` both recover that value? Try the opposite value as well.

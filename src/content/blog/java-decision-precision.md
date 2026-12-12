@@ -4,6 +4,7 @@ description: "Operators want to know how many accepted tickets belonged there. D
 pubDate: "2026-11-21"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
 ---
 
 > Series date 2026-11-21. Written and first posted on 12 December 2026.

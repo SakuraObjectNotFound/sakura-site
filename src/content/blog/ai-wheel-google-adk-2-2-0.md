@@ -39,8 +39,8 @@ Find a call to `build_interactions_request_log` in your tests that worked with 1
 
 ## Reflections
 
-I would record whether the caller supplies `input_steps` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.models.interactions_utils.build_interactions_request_log` requires `input_steps` in 2.2.0. The name `input_turns` from 1.34.3 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `input_steps`? What should happen if it reaches `build_interactions_request_log` without that value?
+Which layer builds the arguments for `google.adk.models.interactions_utils.build_interactions_request_log`? What test would tell you whether it still controls `input_steps` after the move from 1.34.3 to 2.2.0?

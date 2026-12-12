@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 7 covers 85.7142857%, while 8 covers 100%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `UniformIntegerDistribution(2, 8)`, how many extra exceedances per thousand would you expect if the cutoff fell from 8 to 7?

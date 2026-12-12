@@ -108,3 +108,11 @@ Spring AI 为聊天和向量存储组件提供观测能力，响应元数据也�
 - [Spring AI 与 pgvector RAG 示例](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [pgvector HNSW 调优](/zh/blog/tuning-pgvector-hnsw-recall-latency-storage-cost/)
 - [可运行的示例项目](/zh/projects/)
+
+## 读后有感
+
+假设退款期限从七天改成了十四天。检索结果把新旧两版都找到了，回答引用旧版，相关性得分仍可能很高。我会在评估表里加两列，分别记生效日期和回答实际采用的条款。下一次规则改动时，直接重跑这一题。
+
+## 思考
+
+同一段问话发生在新规生效的前一天和后一天，各自应该引用哪一版？测试数据里要补上哪个时间字段？

@@ -42,7 +42,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
+
 Sum contributions across lists by stable document ID. The ranks here start at one.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+One document ranks second on two lists. Another ranks first on just one. Which wins with the constant used here?

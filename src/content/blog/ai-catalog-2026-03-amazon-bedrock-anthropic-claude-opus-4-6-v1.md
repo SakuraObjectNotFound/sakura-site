@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.06596.
 
 ## Reflections
 
-I would test the revised context limit of 1000000 and keep the previous boundary of 200000 as a regression case.
+At the recorded rates for `amazon-bedrock / anthropic.claude-opus-4-6-v1`, 100 original requests cost USD 6.596. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 5.0028. That is USD 1.5932 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `amazon-bedrock / anthropic.claude-opus-4-6-v1` with 4,096 input tokens each and a budget of USD 6.596, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

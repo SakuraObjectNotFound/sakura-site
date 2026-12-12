@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.contains("", "
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+As an `if` condition, `StringUtils.contains("", "")` takes the branch and `StringUtils.contains("", " ")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `StringUtils.contains` on your own data, which input would need a different downstream action from the case returning `true`?

@@ -4,6 +4,7 @@ description: "Neighbouring chunks from the same manual leak information across s
 pubDate: "2026-08-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "同一手册的相邻切片落在训练和测试两边会使结果虚高。用稳定的文档族标识选分组，让重新切片也不会改变归属。"
 ---
 
 > Series date 2026-08-28. Written and first posted on 12 December 2026.

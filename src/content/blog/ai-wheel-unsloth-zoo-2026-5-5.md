@@ -36,8 +36,8 @@ Take a working 2026.5.4 call to `save_pretrained_merged` and repeat it on 2026.5
 
 ## Reflections
 
-I would record whether the caller supplies `repo_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.utils.save_pretrained_merged` gained `repo_id` with a default in 2026.5.5. I would first replay the call used in 2026.5.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_pretrained_merged` use when you omit `repo_id` in 2026.5.5? Which observable result would you compare with 2026.5.4?
+Which layer builds the arguments for `unsloth_zoo.mlx.utils.save_pretrained_merged`? What test would tell you whether it still controls `repo_id` after the move from 2026.5.4 to 2026.5.5?

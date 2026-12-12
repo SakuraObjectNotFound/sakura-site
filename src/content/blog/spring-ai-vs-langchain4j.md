@@ -1,7 +1,7 @@
 ---
 title: "Spring AI vs LangChain4j: Choosing a Java LLM Stack in 2026"
 description: "A practical comparison for teams that already run Spring Boot: abstractions, RAG, tool calling, agents, and the maintenance trade-offs."
-summaryZh: "Spring AI 与 LangChain4j 的取舍：Spring 集成、RAG、tool calling、agent 能力与维护成本。"
+summaryZh: "给已经在跑 Spring Boot 的团队：Spring AI 与 LangChain4j 的取舍、适用场景和维护成本。"
 pubDate: 2026-11-10
 updatedDate: "2026-12-12"
 tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]
@@ -80,3 +80,11 @@ The framework is not the moat. The moat is your understanding of the domain, the
 - [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
 - [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
+
+## Reflections
+
+I would ask the colleague taking the next on-call shift to trace one timed-out request in each implementation. How quickly can they find the request ID, retry count and time spent in tools? Those details matter long after the demo.
+
+## A question to consider
+
+You get one incident drill per implementation. Which failure would tell you the most about the logging and monitoring you already have?

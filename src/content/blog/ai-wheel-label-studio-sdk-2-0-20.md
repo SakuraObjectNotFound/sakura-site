@@ -36,8 +36,8 @@ Take a working 2.0.19 call to `delete` and repeat it on 2.0.20 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `all_` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.workspaces.members.bulk.client.BulkClient.delete` gained `all_` with a default in 2.0.20. I would first replay the call used in 2.0.19, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `delete` use when you omit `all_` in 2.0.20? Which observable result would you compare with 2.0.19?
+Which layer builds the arguments for `label_studio_sdk.workspaces.members.bulk.client.BulkClient.delete`? What test would tell you whether it still controls `all_` after the move from 2.0.19 to 2.0.20?

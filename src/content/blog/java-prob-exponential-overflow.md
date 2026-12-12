@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The exponential waiting time is memoryless. Scheduled bursts give you a reason to revisit that assumption.
+
+Each window has a 22.313016% chance of exceeding 9. Scaling to 250 windows gives an expected count of 55.78254. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `ExponentialDistribution(6)`. What is the expected total for the day?

@@ -36,8 +36,8 @@ Take a working 3.5.0 call to `transcribe_stream` and repeat it on 3.6.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `diarize` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.extra.realtime.transcription.RealtimeTranscription.transcribe_stream` gained `diarize` with a default in 3.6.0. I would first replay the call used in 3.5.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `transcribe_stream` use when you omit `diarize` in 3.6.0? Which observable result would you compare with 3.5.0?
+Which layer builds the arguments for `mistralai.extra.realtime.transcription.RealtimeTranscription.transcribe_stream`? What test would tell you whether it still controls `diarize` after the move from 3.5.0 to 3.6.0?

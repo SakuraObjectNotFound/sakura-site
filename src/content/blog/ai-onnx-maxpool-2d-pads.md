@@ -41,6 +41,19 @@ changed = 7
 first [0, 1, 14, 0]: 1.221385 -> 1.420918
 ```
 
+## Try a different input position
+
+```python
+probe("test_maxpool_2d_pads", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 30, 30] -> [1, 3, 30, 30]
+changed = 9
+first [0, 0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_maxpool_2d_pads](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_maxpool_2d_pads)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 1, 14, 0]: 1.221385 -> 1.420918
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 14, 0]`. It moves from `1.221385` to `1.420918`, with 7 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `MaxPool` fixture. Perturbing `x` at flat index 1176 (`0.4209183` to `1.420918`) changes 7 entries in `y`, compared with 9 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 2693 of 2700 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_maxpool_2d_pads`, use the same starting value at indices 1176 and 0 and repeat both runs. Would the counts follow the values or the positions?

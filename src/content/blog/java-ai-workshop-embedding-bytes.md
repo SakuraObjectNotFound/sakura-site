@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
+
 Graph edges, record identifiers and alignment overhead each need a separate count.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A million 768-dimensional vectors move from four bytes per component to two. How many bytes disappear from the payload, and which index costs remain?

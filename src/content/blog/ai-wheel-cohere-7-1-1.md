@@ -36,7 +36,7 @@ Take a working 7.1.0 call to `stream` and repeat it on 7.1.1 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `optional_body` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`cohere.core.http_client.HttpClient.stream` gained `optional_body` with a default in 7.1.1. I would first replay the call used in 7.1.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

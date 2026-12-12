@@ -4,6 +4,7 @@ description: "Two shops may both stock SKU 17. Include tenant, SKU and currency 
 pubDate: "2026-07-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
+summaryZh: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
 ---
 
 > Series date 2026-07-30. Written and first posted on 12 December 2026.

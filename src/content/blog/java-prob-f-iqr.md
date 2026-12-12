@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+Mark the median 0.9212415 between 0.5297478 and 1.5389214. The lower half of that interval spans 0.3914937 and the upper half spans 0.6176799. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `FDistribution(5, 12)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

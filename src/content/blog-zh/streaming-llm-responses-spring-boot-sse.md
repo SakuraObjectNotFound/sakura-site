@@ -196,3 +196,11 @@ return chatClient.prompt()
 - [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
+
+## 读后有感
+
+我想在同一张图上标出三个时刻，服务端发出第一段、浏览器收到第一段、读者看到第一个字。前两个点挨得很近，第三个却很远时，就该看前端攒了多少内容才更新一次界面。跨机器比较时间戳前，还要核对时钟。
+
+## 思考
+
+页面收到两段文字后立刻关闭，怎样在服务端确认上游生成也停了？

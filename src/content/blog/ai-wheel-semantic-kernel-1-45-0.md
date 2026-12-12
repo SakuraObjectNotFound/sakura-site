@@ -36,8 +36,8 @@ Search your call sites for `client_secret`. Trace one value through the wrapper 
 
 ## Reflections
 
-I would record whether the caller supplies `client_secret` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `semantic-kernel 1.45.0`, I would search configuration dictionaries for `client_secret`. The signature of `semantic_kernel.agents.copilot_studio.copilot_studio_agent.CopilotStudioAgent.create_client` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `client_secret` go when you replay a call to `create_client` against 1.45.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `semantic_kernel.agents.copilot_studio.copilot_studio_agent.CopilotStudioAgent.create_client`? What test would tell you whether it still controls `client_secret` after the move from 1.44.1 to 1.45.0?

@@ -42,6 +42,19 @@ changed = 4
 first [2, 1, 0]: -0.7903074 -> -0.8184896
 ```
 
+## Try a different input position
+
+```python
+probe("test_einsum_batch_matmul", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+z: [5, 2, 4] -> [5, 2, 4]
+changed = 4
+first [0, 0, 0]: -0.2449757 -> -0.09002823
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_einsum_batch_matmul](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_einsum_batch_matmul)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [2, 1, 0]: -0.7903074 -> -0.8184896
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[2, 1, 0]`. It moves from `-0.7903074` to `-0.8184896`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 15 and 0 of `x` in separate `Einsum` runs. Each run changed 4 entries in `z`. The first reported coordinates were `[2, 1, 0]` and `[0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `z`, 36 of 40 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_einsum_batch_matmul`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

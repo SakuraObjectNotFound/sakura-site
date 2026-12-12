@@ -36,8 +36,8 @@ Take a working 3.4.0 call to `get_traces` and repeat it on 3.5.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `error` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`phoenix.client.resources.traces.Traces.get_traces` gained `error` with a default in 3.5.0. I would first replay the call used in 3.4.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_traces` use when you omit `error` in 3.5.0? Which observable result would you compare with 3.4.0?
+Which layer builds the arguments for `phoenix.client.resources.traces.Traces.get_traces`? What test would tell you whether it still controls `error` after the move from 3.4.0 to 3.5.0?

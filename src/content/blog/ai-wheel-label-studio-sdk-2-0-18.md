@@ -37,8 +37,8 @@ Search your call sites for `annotation_draft`. Trace one value through the wrapp
 
 ## Reflections
 
-I would record whether the caller supplies `annotation_draft_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `label-studio-sdk 2.0.18`, I would search configuration dictionaries for `annotation_draft`. The signature of `label_studio_sdk.tasks.client.TasksClient.create_event` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `annotation_draft` go when you replay a call to `create_event` against 2.0.18? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `label_studio_sdk.tasks.client.TasksClient.create_event`? What test would tell you whether it still controls `annotation_draft` after the move from 2.0.17 to 2.0.18?

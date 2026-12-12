@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "timm-1.0.29-py3-none-any.whl" "timm.data.loader.crea
 
 ## 读后有感
 
-我会在记录里单列 `input_size_choices` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`timm.data.loader.create_loader` 在 1.0.29 新增了 `input_size_choices`，并给它留了默认值。我的第一条测试会沿用 1.0.28 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 1.0.29 调用 `create_loader` 时，省略 `input_size_choices` 会取什么值？你准备拿哪一项结果和 1.0.28 对照？
+项目中哪一层组装了传给 `timm.data.loader.create_loader` 的参数？从 1.0.28 升到 1.0.29 后，怎样用一次测试查明 `input_size_choices` 是否仍由这一层决定？

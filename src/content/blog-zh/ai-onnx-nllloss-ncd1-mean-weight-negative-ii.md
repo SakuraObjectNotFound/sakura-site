@@ -42,6 +42,18 @@ changed = 1
 first []: -0.4426596 -> -0.5381241
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_nllloss_NCd1_mean_weight_negative_ii", 0)
+```
+
+```text
+input[flat 0]: 0.5488135 -> 1.548814
+loss: [] -> []
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_nllloss_NCd1_mean_weight_negative_ii](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nllloss_NCd1_mean_weight_negative_ii)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,9 @@ first []: -0.4426596 -> -0.5381241
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-我会先在输出 `loss` 的 `[]` 设检查点。该位置从 `-0.4426596` 变到 `-0.5381241`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `NegativeLogLikelihoodLoss` 的原始输入。改 `input` 的展平索引 45（`0.6706378` 到 `1.670638`），`loss` 有 1 项变化。改索引 0（`0.5488135` 到 `1.548814`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `loss` 的全部 1 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_nllloss_NCd1_mean_weight_negative_ii` 中，若把索引 45 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

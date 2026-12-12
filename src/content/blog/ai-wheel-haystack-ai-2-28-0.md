@@ -36,7 +36,7 @@ Find a call to `run` in your tests that worked with 2.27.0. Bind its arguments a
 
 ## Reflections
 
-I would record whether the caller supplies `messages` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `haystack.components.agents.agent.Agent.run` that omits `messages`. The 2.27.0 signature did not require it, but 2.28.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

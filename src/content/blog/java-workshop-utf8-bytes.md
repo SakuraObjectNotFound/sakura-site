@@ -42,7 +42,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
+
 These lengths measure transport cost. A truncation rule also has to preserve complete code points.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+A field allows six UTF-8 bytes. Will the example’s Chinese character fit alongside the teacup emoji?

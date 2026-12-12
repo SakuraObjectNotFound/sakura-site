@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Timer resolution collapses continuous delays into buckets. Collision rates also depend on the bucket width.
+
+Mark the median 5 between 3.5 and 6.5. The lower half of that interval spans 1.5 and the upper half spans 1.5. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `UniformRealDistribution(2, 8)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

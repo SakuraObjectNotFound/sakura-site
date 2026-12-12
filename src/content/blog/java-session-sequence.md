@@ -4,6 +4,7 @@ description: "Resume from the last acknowledged event. Stop at the first sequenc
 pubDate: "2026-10-25"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
 ---
 
 > Series date 2026-10-25. Written and first posted on 12 December 2026.

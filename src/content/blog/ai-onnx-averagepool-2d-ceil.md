@@ -41,6 +41,19 @@ changed = 2
 first [0, 0, 0, 0]: 6 -> 6.111111
 ```
 
+## Try a different input position
+
+```python
+probe("test_averagepool_2d_ceil", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 6 -> 6.111111
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_averagepool_2d_ceil](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_averagepool_2d_ceil)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 6 -> 6.111111
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `6` to `6.111111`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `AveragePool` fixture. Perturbing `x` at flat index 8 (`9` to `10`) changes 2 entries in `y`, compared with 1 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 2 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_averagepool_2d_ceil`, use the same starting value at indices 8 and 0 and repeat both runs. Would the counts follow the values or the positions?

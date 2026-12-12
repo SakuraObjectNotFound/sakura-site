@@ -36,7 +36,7 @@ Search your call sites for `visualize`. Trace one value through the wrapper down
 
 ## Reflections
 
-I would record whether the caller supplies `visualize` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `ultralytics 8.4.113`, I would search configuration dictionaries for `visualize`. The signature of `ultralytics.nn.tasks.BaseModel.predict` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

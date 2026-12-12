@@ -39,7 +39,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+Putting the quantile 14.024079 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 14.024079 down to a whole number. Would `LogNormalDistribution(2, 0.5)` still cover 90%, and how would you check?

@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "markitdown-0.1.5-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for onnxruntime beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`markitdown 0.1.5` omits `onnxruntime` from its direct dependencies. If the application imports it too, a successful import in an older environment can hide a missing declaration. I would check again after a clean installation.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `onnxruntime`? What version would the resolver pick after the upgrade?
+When moving to `markitdown 0.1.5`, which package in your environment sets the tightest constraint on `onnxruntime`? What version would the resolver pick after the upgrade?

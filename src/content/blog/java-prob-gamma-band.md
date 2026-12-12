@@ -39,7 +39,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The second argument is a scale. An events-per-second rate belongs in its reciprocal.
+
+At 8, the cumulative share reaches 76.1896694%. Of the original population, 32.3323584% lies at or below 4. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 4 under `GammaDistribution(3, 2)`? Would rounding the observations first change the count?

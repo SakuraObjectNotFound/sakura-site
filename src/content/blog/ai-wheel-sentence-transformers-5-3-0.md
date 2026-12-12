@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would record whether the caller supplies `labels` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sentence_transformers.losses.ContrastiveTensionLoss.ContrastiveTensionLoss.forward` still accepts `labels` in 5.3.0, but callers can now omit it. I would replay the value used with 5.2.3 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

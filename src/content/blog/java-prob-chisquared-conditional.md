@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Correlation breaks the six-degree-of-freedom interpretation. Check how residuals were sampled and standardised.
+
+The first cut at 3 retains 80.8846831% of all observations. Just 17.3578071% of the original set clears 9. I would label the denominator of 21.4599433% as observations above 3.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 3 under `ChiSquaredDistribution(6)`. How many would you expect to clear 9?

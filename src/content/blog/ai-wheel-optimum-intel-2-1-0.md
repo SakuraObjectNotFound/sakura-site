@@ -36,8 +36,8 @@ Take a working 2.0.0 call to `get_vlm_text_generation_config` and repeat it on 2
 
 ## Reflections
 
-I would record whether the caller supplies `task` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`optimum.exporters.openvino.model_configs.get_vlm_text_generation_config` gained `task` with a default in 2.1.0. I would first replay the call used in 2.0.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_vlm_text_generation_config` use when you omit `task` in 2.1.0? Which observable result would you compare with 2.0.0?
+Which layer builds the arguments for `optimum.exporters.openvino.model_configs.get_vlm_text_generation_config`? What test would tell you whether it still controls `task` after the move from 2.0.0 to 2.1.0?

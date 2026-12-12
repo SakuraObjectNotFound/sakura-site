@@ -42,6 +42,19 @@ changed = 2
 first [0, 0, 0, 2]: 1.7 -> 1.91
 ```
 
+## Try a different input position
+
+```python
+probe("test_gridsample_zeros_padding", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 4] -> [1, 1, 2, 4]
+changed = 2
+first [0, 0, 0, 2]: 1.7 -> 1.91
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample_zeros_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample_zeros_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 0, 0, 2]: 1.7 -> 1.91
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 0, 2]`. It moves from `1.7` to `1.91`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `X` in separate `GridSample` runs. Each run changed 2 entries in `Y`. The first reported coordinates were `[0, 0, 0, 2]` and `[0, 0, 0, 2]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 6 of 8 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gridsample_zeros_padding`, can `first` tell you how much the two sets of 2 positions overlap? Which indices would you retain?

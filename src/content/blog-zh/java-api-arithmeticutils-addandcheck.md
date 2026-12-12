@@ -46,7 +46,9 @@ class Demo {
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+只拿到结果 `1`，我分不出调用方传的是 `ArithmeticUtils.addAndCheck(2L, -1L)` 里的参数，还是 `ArithmeticUtils.addAndCheck(-1L, 2L)` 里的参数。如果要追查输入在哪一步丢了差异，我会在调用 `ArithmeticUtils.addAndCheck` 前就把这两个样例分开。
 
 ## 思考
+
 把 `ArithmeticUtils.addAndCheck` 用在自己的数据里，哪一种输入必须与 `1` 对应的情况分开处理？

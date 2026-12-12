@@ -37,8 +37,8 @@ Search your call sites for `after_id`. Trace one value through the wrapper down 
 
 ## Reflections
 
-I would record whether the caller supplies `ids` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `anthropic 1.2.0`, I would search configuration dictionaries for `after_id`. The signature of `anthropic.resources.beta.files.Files.list` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `after_id` go when you replay a call to `list` against 1.2.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `anthropic.resources.beta.files.Files.list`? What test would tell you whether it still controls `after_id` after the move from 1.1.0 to 1.2.0?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+Mark the median 5 between 3 and 7. The lower half of that interval spans 2 and the upper half spans 2. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `UniformIntegerDistribution(2, 8)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

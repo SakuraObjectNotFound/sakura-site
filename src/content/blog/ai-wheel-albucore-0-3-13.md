@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "albucore-0.3.13-py3-none-any.whl" "albucore.torch_ba
 
 ## Reflections
 
-I would look up references to `sqrt_uint8_torch` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.3.13 source contains a synchronous definition for `albucore.torch_backend.sqrt_uint8_torch`. The scan found none at that path in 0.3.12. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

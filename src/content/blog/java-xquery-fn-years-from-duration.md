@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [0]
+  xs:integer = [0]
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [-1]
+  xs:integer = [-1]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The first run returns `["0"]` as displayed strings and the second returns `["1"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:years-from-duration(xs:dayTimeDuration('P1D'))` yields `0` of type `xs:integer`. Every query here returns that type, with `-1` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `0`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `fn:years-from-duration(xs:dayTimeDuration('P1D'))`, if you saved only the text of `0`, how would you recover `xs:integer` on readback? Which conversions would still be necessary if you kept the type?

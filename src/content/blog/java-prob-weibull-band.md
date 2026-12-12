@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+At 10, the cumulative share reaches 76.0470402%. Of the original population, 28.0987817% lies at or below 4. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 4 under `WeibullDistribution(1.6, 8)`? Would rounding the observations first change the count?

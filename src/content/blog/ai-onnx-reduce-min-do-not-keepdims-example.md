@@ -41,6 +41,19 @@ reduced: [3, 2] -> [3, 2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_min_do_not_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 5 -> 6
+reduced: [3, 2] -> [3, 2]
+changed = 1
+first [0, 0]: 5 -> 6
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_min_do_not_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_min_do_not_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,11 @@ changed = 0
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Changing `data` produced no difference above tolerance in `reduced`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `ReduceMin` fixture. Perturbing `data` at flat index 6 (`40` to `41`) changes 0 entries in `reduced`, compared with 1 at index 0 (`5` to `6`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_reduce_min_keepdims_example`](/blog/ai-onnx-reduce-min-keepdims-example/). Start with `keepdims` (`0` here, `1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-None of the 6 values in `reduced` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_reduce_min_do_not_keepdims_example`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

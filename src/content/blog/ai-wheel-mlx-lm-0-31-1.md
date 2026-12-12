@@ -36,8 +36,8 @@ Take a working 0.30.7 call to `make_logits_processors` and repeat it on 0.31.1 w
 
 ## Reflections
 
-I would record whether the caller supplies `presence_penalty` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_lm.sample_utils.make_logits_processors` gained `presence_penalty` with a default in 0.31.1. I would first replay the call used in 0.30.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `make_logits_processors` use when you omit `presence_penalty` in 0.31.1? Which observable result would you compare with 0.30.7?
+Which layer builds the arguments for `mlx_lm.sample_utils.make_logits_processors`? What test would tell you whether it still controls `presence_penalty` after the move from 0.30.7 to 0.31.1?

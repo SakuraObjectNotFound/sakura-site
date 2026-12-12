@@ -36,8 +36,8 @@ python inspect_ai_wheel.py "flax-0.12.3-py3-none-any.whl" "flax.nnx.graph.vars_a
 
 ## 读后有感
 
-我会在记录里单列 `hijax` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `flax 0.12.3` 时，我会先在配置字典里找 `is_hijax`。`flax.nnx.graph.vars_as` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 
-在 0.12.3 里重放一次 `vars_as` 调用，参数 `is_hijax` 最终去了哪里？把外层封装也一起查一遍。
+项目中哪一层组装了传给 `flax.nnx.graph.vars_as` 的参数？从 0.12.2 升到 0.12.3 后，怎样用一次测试查明 `is_hijax` 是否仍由这一层决定？

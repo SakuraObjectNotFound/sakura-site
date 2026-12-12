@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "sentence_transformers-5.6.0-py3-none-any.whl" "sente
 
 ## Reflections
 
-I would look up references to `is_dist_initialized` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 5.6.0 source contains a synchronous definition for `sentence_transformers.util.environment.is_dist_initialized`. The scan found none at that path in 5.5.1. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

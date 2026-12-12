@@ -36,7 +36,7 @@ Take a working 1.3.1 call to `get_json_schema_logits_processor` and repeat it on
 
 ## Reflections
 
-I would record whether the caller supplies `whitespace_pattern` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`outlines.backends.get_json_schema_logits_processor` gained `whitespace_pattern` with a default in 1.3.2. I would first replay the call used in 1.3.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -36,7 +36,7 @@ Search your call sites for `truncate_prompt_tokens`. Trace one value through the
 
 ## Reflections
 
-I would record whether the caller supplies `truncate_prompt_tokens` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `trl 1.0.0`, I would search configuration dictionaries for `truncate_prompt_tokens`. The signature of `trl.generation.vllm_client.VLLMClient.chat` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

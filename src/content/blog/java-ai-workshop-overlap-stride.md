@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
+
 An overlap equal to the chunk width gives zero stride. Check that at configuration load time.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+If overlap equals chunk length, where does the next chunk start? Which check should run before the first iteration?

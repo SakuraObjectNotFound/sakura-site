@@ -36,8 +36,8 @@ Take a working 2.1.2 call to `create` and repeat it on 2.1.3 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `annotator_column_access_grant` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.projects.client.ProjectsClient.create` gained `annotator_column_access_grant` with a default in 2.1.3. I would first replay the call used in 2.1.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `create` use when you omit `annotator_column_access_grant` in 2.1.3? Which observable result would you compare with 2.1.2?
+Which layer builds the arguments for `label_studio_sdk.projects.client.ProjectsClient.create`? What test would tell you whether it still controls `annotator_column_access_grant` after the move from 2.1.2 to 2.1.3?

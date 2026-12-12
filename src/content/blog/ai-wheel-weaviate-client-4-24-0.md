@@ -36,7 +36,7 @@ Take a working 4.23.1 call to `backup` and repeat it on 4.24.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `read` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weaviate.rbac.models.Permissions.backup` gained `read` with a default in 4.24.0. I would first replay the call used in 4.23.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

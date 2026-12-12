@@ -42,6 +42,19 @@ changed = 1
 first [0, 60]: 0.1589696 -> 1.15897
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_flatten_negative_axis4", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [1, 120] -> [1, 120]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_negative_axis4](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_negative_axis4)
@@ -51,8 +64,10 @@ first [0, 60]: 0.1589696 -> 1.15897
 
 ## 读后有感
 
-这次用四维输入，`axis=-4` 和 `axis=0` 恰好重合。若导出工具直接把负轴写死为 0，在测试里看不出问题。可以在输入最前面加一个长度为 2 的维度。五维时 −4 对应 1，应该得到两行，每行 120 个值。写死为 0 会得到一行 240 个值。
+在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[0, 60]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
+
+对照 [`test_flatten_axis0`](/zh/blog/ai-onnx-flatten-axis0/) 时，我会先核对 `axis`。本例中这一项为 `-4`，对照例中为 `0`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
 
-如果在最前面加的是长度为 1 的维度，单看输出形状，还能识别写死为 0 的错误吗？
+给 `test_flatten_negative_axis4` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[0, 60]` 和 `[0, 0]`？

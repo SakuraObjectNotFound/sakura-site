@@ -42,6 +42,19 @@ changed = 1
 first [0, 60]: 0.1589696 -> 1.15897
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_flatten_axis0", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [1, 120] -> [1, 120]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis0)
@@ -51,8 +64,10 @@ first [0, 60]: 0.1589696 -> 1.15897
 
 ## 读后有感
 
-假设最左边的 2 是两位用户的样本数。把这 120 个值交给一层按行打分的模型，它只能看到一行。即便没有打乱任何元素，两位用户也会收到同一个分数。我会在调用前检查行数与请求中的用户数是否一致。
+在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[0, 60]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
+
+对照 [`test_flatten_negative_axis4`](/zh/blog/ai-onnx-flatten-negative-axis4/) 时，我会先核对 `axis`。本例中这一项为 `0`，对照例中为 `-4`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
 
-如果让两个样本分别占一行，应该选哪个 axis？把第一个样本的最后一列和第二个样本的第一列写出来。
+给 `test_flatten_axis0` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[0, 60]` 和 `[0, 0]`？

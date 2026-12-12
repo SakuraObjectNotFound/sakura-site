@@ -36,7 +36,7 @@ Take a working 2.76.0 call to `run_stream` and repeat it on 2.77.0 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `compact` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_ai.agent.abstract.AbstractAgent.run_stream` gained `compact` with a default in 2.77.0. I would first replay the call used in 2.76.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

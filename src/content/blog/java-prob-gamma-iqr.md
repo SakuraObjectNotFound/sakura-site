@@ -40,7 +40,11 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The second argument is a scale. An events-per-second rate belongs in its reciprocal.
+
+Mark the median 5.3481206 between 3.4545988 and 7.8408041. The lower half of that interval spans 1.8935218 and the upper half spans 2.4926835. A single width hides where the median falls.
+
+The numbers agree with the [chi-square example with six degrees of freedom](/blog/java-prob-chisquared-iqr/). A gamma distribution with shape 3 and scale 2 is precisely that chi-square distribution.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `GammaDistribution(3, 2)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

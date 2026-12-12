@@ -36,7 +36,7 @@ Take a working 3.9.2 call to `filestring` and repeat it on 3.9.3 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `allowed_dir` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`nltk.util.filestring` gained `allowed_dir` with a default in 3.9.3. I would first replay the call used in 3.9.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

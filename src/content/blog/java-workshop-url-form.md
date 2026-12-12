@@ -43,7 +43,9 @@ a b
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
+
 These rules belong to form encoding. A URL path segment has its own escaping semantics.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+What does a literal plus sign decode to in a form, and what does %2B become?

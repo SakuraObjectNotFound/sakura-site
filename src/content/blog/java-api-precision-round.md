@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `Precision.round(0.0, 2)` t
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+From `30.1` alone I cannot tell whether the caller ran `Precision.round(30.095d, 2)` or `Precision.round(30.095d, 1)`. To trace where the distinction disappears, I would start with separate test cases just before the call to `Precision.round`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0.0`?
+
+When you use `Precision.round` on your own data, which input would need a different downstream action from the case returning `0.0`?

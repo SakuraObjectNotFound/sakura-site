@@ -36,7 +36,7 @@ Take a working 0.8.1 call to `add_custom_model` and repeat it on 0.9.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `output_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`fastembed.text.text_embedding.TextEmbedding.add_custom_model` gained `output_name` with a default in 0.9.0. I would first replay the call used in 0.8.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

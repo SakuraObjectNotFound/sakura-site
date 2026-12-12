@@ -50,7 +50,9 @@ class Demo {
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+我会为 `StringUtils.stripToNull("")` 和 `StringUtils.stripToNull("é")` 分别保留断言。前者返回 `null`，后者返回 `"é"`。如果在记录结果时就把空引用换成默认值，排查时还得重跑一遍才能知道 `StringUtils.stripToNull` 究竟返回了什么。
 
 ## 思考
+
 把 `StringUtils.stripToNull` 用在自己的数据里，哪一种输入必须与 `ab c` 对应的情况分开处理？

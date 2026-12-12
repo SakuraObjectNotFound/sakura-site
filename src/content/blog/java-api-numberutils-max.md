@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.max(5)` to `Nu
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+From `9` alone I cannot tell whether the caller ran `NumberUtils.max(6, 9)` or `NumberUtils.max(0, 9)`. To trace where the distinction disappears, I would start with separate test cases just before the call to `NumberUtils.max`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `5`?
+
+When you use `NumberUtils.max` on your own data, which input would need a different downstream action from the case returning `5`?

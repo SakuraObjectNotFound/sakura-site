@@ -47,7 +47,9 @@ first [1]: 0 -> inf
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1]`. It moves from `0` to `inf`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+The `inf` led me back to the input. Adding one to zero lands exactly on the boundary of the real domain of atanh. Try 0.9, 0.99 and 0.999 to see the result grow. I would log the infinity at 1 separately from the `NaN` beyond it.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+Which element would a check using only `isnan` miss? What would `isfinite` tell you?

@@ -4,6 +4,7 @@ description: "Approval covers one proposed refund. Compare the stored order and 
 pubDate: "2026-10-24"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "用户确认的是某一张订单的一次退款金额。执行前重新对照保存的订单与金额；身份、失效时间与防重放需要由外围服务另行校验。"
 ---
 
 > Series date 2026-10-24. Written and first posted on 12 December 2026.

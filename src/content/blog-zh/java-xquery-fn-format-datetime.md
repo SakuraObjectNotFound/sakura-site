@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [15 February 2015 @ 13:00 +01:00]
+  xs:string = [15 February 2015 @ 13:00 +01:00]
 items = 1
-  value = [15 August 2015 @ 14:00 +02:00]
+  xs:string = [15 August 2015 @ 14:00 +02:00]
 items = 1
-  value = [15 August 2015 @ 14:00 CEST]
+  xs:string = [15 August 2015 @ 14:00 CEST]
 ```
 
 日期、时刻、按月计的时长和按秒计的时长属于不同类型。先圈出每个构造函数，再标记表达式里出现的显式时区；跨月与跨午夜的边界要分别验收。
@@ -57,7 +60,9 @@ items = 1
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 
 ## 读后有感
-第一组返回 `["15 February 2015 @ 13:00 +01:00"]`，第二组是 `["15 August 2015 @ 14:00 +02:00"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`format-dateTime(xs:dateTime('2015-02-15T12:00:00Z'), '[D] [MNn] [Y0001] @ [H01]:[m01] [Z]', 'en', (), 'Europe/Paris')` 给出一个字符串。把结果 `15 February 2015 @ 13:00 +01:00` 按 Unicode 码点逐个数，一共有 31 个。记录时我会把字符数和 `items = 1` 分开，免得把字符串长度当作序列长度。
 
 ## 思考
-第一个结果打印为 `15 February 2015 @ 13:00 +01:00`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+对第一项 `15 February 2015 @ 13:00 +01:00` 分别做 `string-length` 和 `count`，结果会一样吗？把它替换成空字符串再算一次呢？

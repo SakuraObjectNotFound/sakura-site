@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 Recover the left boundary by multiplying the bucket number by its width.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Which bucket contains the millisecond before time zero? How would integer division group events on either side of zero?

@@ -41,13 +41,28 @@ changed = 1
 first [1, 1, 1, 0]: 0.01665257 -> 1.016653
 ```
 
+## Try a different input position
+
+```python
+probe("test_celu", 0)
+```
+
+```text
+X[flat 0]: 0.8439683 -> 1.843968
+Y: [3, 3, 3, 1] -> [3, 3, 3, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.8439683 -> 1.843968
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_celu](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_celu)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 1, 1, 0]`. It moves from `0.01665257` to `1.016653`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Celu` runs report one change. Editing flat index 13 moves the output at `[1, 1, 1, 0]` from `0.01665257` to `1.016653`. Editing 0 changes `[0, 0, 0, 0]` from `0.8439683` to `1.843968`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `Y`, 26 of 27 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_celu` were swapped, what would a count-only test miss? How would you check both `[1, 1, 1, 0]` and `[0, 0, 0, 0]`?

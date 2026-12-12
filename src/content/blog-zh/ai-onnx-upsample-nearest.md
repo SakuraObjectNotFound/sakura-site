@@ -41,13 +41,28 @@ changed = 6
 first [0, 0, 2, 0]: 3 -> 4
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_upsample_nearest", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [1, 1, 4, 6] -> [1, 1, 4, 6]
+changed = 6
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_upsample_nearest](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_upsample_nearest)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 2, 0]` 设检查点。该位置从 `3` 变到 `4`，同一输出共有 6 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Upsample` 中分别改动 `X` 的展平索引 2 和 0，`Y` 各有 6 项变化，最先报告的坐标分别是 `[0, 0, 2, 0]` 和 `[0, 0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`Y` 有 18 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_upsample_nearest` 里，若只记录 `first`，能判断这两组各 6 个位置有多少处重叠吗？还需要保存哪些索引？

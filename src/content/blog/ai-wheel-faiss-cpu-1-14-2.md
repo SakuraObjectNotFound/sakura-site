@@ -39,8 +39,8 @@ Find a call to `prefetch_lists` in your tests that worked with 1.13.2. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `nlist_in` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`faiss.swigfaiss.MaskedInvertedLists.prefetch_lists` requires `nlist_in` in 1.14.2. The name `nlist` from 1.13.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `nlist_in`? What should happen if it reaches `prefetch_lists` without that value?
+Which layer builds the arguments for `faiss.swigfaiss.MaskedInvertedLists.prefetch_lists`? What test would tell you whether it still controls `nlist_in` after the move from 1.13.2 to 1.14.2?

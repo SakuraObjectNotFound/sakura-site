@@ -36,7 +36,7 @@ Take a working 1.39.2 call to `to_kernel_process` and repeat it on 1.39.3 with t
 
 ## Reflections
 
-I would record whether the caller supplies `allowed_module_prefixes` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`semantic_kernel.processes.dapr_runtime.dapr_process_info.DaprProcessInfo.to_kernel_process` gained `allowed_module_prefixes` with a default in 1.39.3. I would first replay the call used in 1.39.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

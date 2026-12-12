@@ -1,5 +1,5 @@
 ---
-title: "Atanh in ONNX — a one-element change (Atanh)"
+title: "Atanh in ONNX — a one-element change, input shape [3, 4, 5]"
 description: "Trace Atanh on fixture test_atanh at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
@@ -48,7 +48,9 @@ first [1, 2, 0]: 0.2710005 -> nan
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `0.2710005` to `nan`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Flat index 30 maps to `[1, 2, 0]`. Adding one takes the input to `1.264556`, outside the open interval `(-1, 1)` where `atanh` returns finite real values. The output changes from `0.2710005` to `NaN`. I would check `isfinite` before comparing numerical errors.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+Try 0.99, 1 and 1.01 in the same cell. Which gives a finite value, which gives infinity and which gives NaN?

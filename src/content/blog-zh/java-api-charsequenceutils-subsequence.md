@@ -49,7 +49,9 @@ class Demo {
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+`CharSequenceUtils.subSequence("012", 2)` 得到 `"2"`。我又试了 `CharSequenceUtils.subSequence("", 2)`，这次抛出了 `StringIndexOutOfBoundsException`。如果调用方只在拿到返回值后才做校验，这个输入会直接跳过校验。可以用 `assertThrows` 单独保留这条用例。
 
 ## 思考
+
 把 `CharSequenceUtils.subSequence` 用在自己的数据里，哪一种输入必须与 `012` 对应的情况分开处理？

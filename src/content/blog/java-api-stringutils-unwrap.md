@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.unwrap("a", "a
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.unwrap("a", "a")` returns `"a"` of length 1. Compare `StringUtils.unwrap("", "a")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+When you use `StringUtils.unwrap` on your own data, which input would need a different downstream action from the case returning `a`?

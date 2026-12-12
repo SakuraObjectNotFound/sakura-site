@@ -36,7 +36,7 @@ Take a working 1.23.0 call to `evaluate_python_code` and repeat it on 1.24.0 wit
 
 ## Reflections
 
-I would record whether the caller supplies `timeout_seconds` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`smolagents.local_python_executor.evaluate_python_code` gained `timeout_seconds` with a default in 1.24.0. I would first replay the call used in 1.23.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

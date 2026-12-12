@@ -37,7 +37,7 @@ Search your call sites for `api_key`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `api_key` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `comet-ml 3.58.4`, I would search configuration dictionaries for `api_key`. The signature of `comet_ml.connection.connection_helpers.get_clientlib_params` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

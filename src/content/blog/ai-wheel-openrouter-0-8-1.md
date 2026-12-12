@@ -33,8 +33,8 @@ python inspect_ai_wheel.py "openrouter-0.8.1-py3-none-any.whl" "openrouter.credi
 
 ## Reflections
 
-I would record whether the caller supplies `security` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `openrouter 0.8.1`, I would search configuration dictionaries for `security`. The signature of `openrouter.credits.Credits.create_coinbase_charge` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `security` go when you replay a call to `create_coinbase_charge` against 0.8.1? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `openrouter.credits.Credits.create_coinbase_charge`? What test would tell you whether it still controls `security` after the move from 0.8.0 to 0.8.1?

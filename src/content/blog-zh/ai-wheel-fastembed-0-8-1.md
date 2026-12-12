@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "fastembed-0.8.1-py3-none-any.whl" "fastembed.text.la
 
 ## 读后有感
 
-我会先查应用里谁引用了 `load_onnx_model`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 0.8.1 的源码里，`fastembed.text.last_token_normalized_embedding.LastTokenNormalizedEmbedding.load_onnx_model` 是同步定义。0.8.0 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

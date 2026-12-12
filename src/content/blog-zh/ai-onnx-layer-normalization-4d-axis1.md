@@ -1,5 +1,5 @@
 ---
-title: "ONNX LayerNormalization：4 维 轴 1"
+title: "ONNX LayerNormalization：沿轴 1 处理 4 维张量"
 description: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_4d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-06-22
 firstPublished: 2026-12-12
@@ -48,6 +48,25 @@ changed = 1
 first [1, 0, 0, 0]: 0.9734881 -> 0.9792173
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_layer_normalization_4d_axis1", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 60
+first [0, 0, 0, 0]: -3.401187 -> -4.719182
+Mean: [2, 1, 1, 1] -> [2, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.07666729 -> 0.09333396
+InvStdDev: [2, 1, 1, 1] -> [2, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.9435337 -> 0.9144315
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_4d_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_4d_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -55,7 +74,9 @@ first [1, 0, 0, 0]: 0.9734881 -> 0.9792173
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[1, 0, 0, 0]` 设检查点。该位置从 `0.3668126` 变到 `-1.118443`，同一输出共有 59 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `LayerNormalization` 的原始输入。改 `X` 的展平索引 60（`-0.6724604` 到 `0.3275396`），`Y` 有 59 项变化。改索引 0（`1.764052` 到 `2.764052`），变化的有 60 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`Y` 有 61 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_layer_normalization_4d_axis1` 中，若把索引 60 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

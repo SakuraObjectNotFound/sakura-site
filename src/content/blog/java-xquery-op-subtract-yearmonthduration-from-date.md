@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [1999-02-28Z]
+  xs:date = [1999-02-28Z]
 items = 1
-  value = [1999-08-30]
+  xs:date = [1999-08-30]
 items = 1
-  value = [1983-11-17Z]
+  xs:date = [1983-11-17Z]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["1999-02-28Z"]` as displayed strings and the second returns `["1999-08-30"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:date("2000-02-29Z") - xs:yearMonthDuration("P1Y")` yields `1999-02-28Z` of type `xs:date`. Every query here returns that type, with `1983-11-17Z` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `1999-02-28Z`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `xs:date("2000-02-29Z") - xs:yearMonthDuration("P1Y")`, if you saved only the text of `1999-02-28Z`, how would you recover `xs:date` on readback? Which conversions would still be necessary if you kept the type?

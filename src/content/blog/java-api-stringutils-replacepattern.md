@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.replacePattern
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.replacePattern("", "", "zzz")` returns `"zzz"` of length 3. Compare `StringUtils.replacePattern("", " ", "zzz")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `zzz`?
+
+When you use `StringUtils.replacePattern` on your own data, which input would need a different downstream action from the case returning `zzz`?

@@ -36,8 +36,8 @@ Take a working 0.3.83 call to `get_buffer_string` and repeat it on 1.2.8 with th
 
 ## Reflections
 
-I would record whether the caller supplies `system_prefix` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_core.messages.utils.get_buffer_string` gained `system_prefix` with a default in 1.2.8. I would first replay the call used in 0.3.83, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_buffer_string` use when you omit `system_prefix` in 1.2.8? Which observable result would you compare with 0.3.83?
+Which layer builds the arguments for `langchain_core.messages.utils.get_buffer_string`? What test would tell you whether it still controls `system_prefix` after the move from 0.3.83 to 1.2.8?

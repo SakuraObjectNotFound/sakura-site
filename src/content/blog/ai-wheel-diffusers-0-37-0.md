@@ -37,7 +37,7 @@ Find a call to `load_sub_model` in your tests that worked with 0.36.0. Bind its 
 
 ## Reflections
 
-I would record whether the caller supplies `disable_mmap` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `diffusers.pipelines.pipeline_loading_utils.load_sub_model` that omits `disable_mmap`. The 0.36.0 signature did not require it, but 0.37.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

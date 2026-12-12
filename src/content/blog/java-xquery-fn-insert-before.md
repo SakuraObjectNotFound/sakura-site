@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,17 +46,17 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 4
-  value = [a]
-  value = [ ]
-  value = [b]
-  value = [c]
+  xs:string = [a]
+  xs:string = [ ]
+  xs:string = [b]
+  xs:string = [c]
 items = 4
-  value = [a]
-  value = [-0]
-  value = [b]
-  value = [c]
+  xs:string = [a]
+  xs:float = [-0]
+  xs:string = [b]
+  xs:string = [c]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -66,7 +69,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["a", " ", "b", "c"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `fn:insert-before( ("a", "b", "c"),2, xs:string(" "))` would keep `a`. This run produced 4 items and ended with `c`. An assertion on the first value alone could let 3 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 4 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `count(insert-before((1, 2, 3, 4), 30, ())) eq 4`. How would you test all 4 items in result 2 for both omissions and changes in order?

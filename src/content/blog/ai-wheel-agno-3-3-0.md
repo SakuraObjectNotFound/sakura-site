@@ -37,8 +37,8 @@ Search your call sites for `product_id`. Trace one value through the wrapper dow
 
 ## Reflections
 
-I would record whether the caller supplies `goal_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `agno 3.3.0`, I would search configuration dictionaries for `product_id`. The signature of `agno.company.manager.CompanyManager.list_tasks` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `product_id` go when you replay a call to `list_tasks` against 3.3.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `agno.company.manager.CompanyManager.list_tasks`? What test would tell you whether it still controls `product_id` after the move from 3.2.1 to 3.3.0?

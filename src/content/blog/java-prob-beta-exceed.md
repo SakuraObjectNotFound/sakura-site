@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+The cumulative curve reads 57.9825% at 0.3. I would mark the upper tail separately as 42.0175% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `BetaDistribution(2, 5)`, what happens to the expected count above 0.3 and its share when the sample grows from 100 to 1,000?

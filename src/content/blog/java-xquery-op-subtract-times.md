@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-PT4H]
+  xs:dayTimeDuration = [-PT4H]
 items = 1
-  value = [PT8H3M35S]
+  xs:dayTimeDuration = [PT8H3M35S]
 items = 1
-  value = [-PT8H3M35S]
+  xs:dayTimeDuration = [-PT8H3M35S]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["-PT4H"]` as displayed strings and the second returns `["PT8H3M35S"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`(xs:time("13:00:00Z") - xs:time("17:00:00Z"))` yields `-PT4H` of type `xs:dayTimeDuration`. Every query here returns that type, with `-PT8H3M35S` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `-PT4H`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `(xs:time("13:00:00Z") - xs:time("17:00:00Z"))`, if you saved only the text of `-PT4H`, how would you recover `xs:dayTimeDuration` on readback? Which conversions would still be necessary if you kept the type?

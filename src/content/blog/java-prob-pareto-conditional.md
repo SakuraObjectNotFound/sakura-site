@@ -39,7 +39,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The lower bound defines the population. Smaller files need their own count in a storage estimate.
+
+The first cut at 2.5 retains 51.2% of all observations. Just 6.4% of the original set clears 5. I would label the denominator of 12.5% as observations above 2.5.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 2.5 under `ParetoDistribution(2, 3)`. How many would you expect to clear 5?

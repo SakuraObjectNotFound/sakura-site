@@ -36,7 +36,7 @@ Take a working 3.8.0 call to `create` and repeat it on 4.0.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `tags` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`phoenix.client.resources.prompts.Prompts.create` gained `tags` with a default in 4.0.0. I would first replay the call used in 3.8.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -3,7 +3,7 @@ import { excludedPage } from './src/data/series.mjs';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: process.env.PUBLIC_SITE_URL || 'https://zhongjiarong.eu.cc',
+  site: process.env.PUBLIC_SITE_URL || 'https://objectnotfound.top',
   integrations: [sitemap({ filter: url => !excludedPage(url) })],
   markdown: {
     shikiConfig: {

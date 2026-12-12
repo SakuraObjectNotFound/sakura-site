@@ -41,6 +41,19 @@ changed = 1
 first [0, 0, 0, 0]: 6 -> 6.25
 ```
 
+## Try a different input position
+
+```python
+probe("test_averagepool_2d_dilations", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 6 -> 6.25
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_averagepool_2d_dilations](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_averagepool_2d_dilations)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 6 -> 6.25
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `6` to `6.25`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 8 and 0 both reach `[0, 0, 0, 0]` in `y`. Its original value of `6` becomes `6.25` and `6.25` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-In `y`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_averagepool_2d_dilations`, change both inputs together. Could you predict the change at `[0, 0, 0, 0]` by adding the two separate effects?

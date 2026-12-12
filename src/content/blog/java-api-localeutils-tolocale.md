@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `LocaleUtils.toLocale("en_0
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`LocaleUtils.toLocale("en_001_US_POSIX")` returned `en_001_US_POSIX`. When I tried `LocaleUtils.toLocale("0")`, it threw `IllegalArgumentException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `en_001_US_POSIX`?
+
+When you use `LocaleUtils.toLocale` on your own data, which input would need a different downstream action from the case returning `en_001_US_POSIX`?

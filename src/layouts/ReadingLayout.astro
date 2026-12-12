@@ -13,7 +13,7 @@ interface Props {
 
 const { title, description, lang = 'en', alternatePath } = Astro.props;
 const isZh = lang === 'zh';
-const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
+const site = Astro.site ?? new URL('https://objectnotfound.top');
 const canonical = new URL(Astro.url.pathname, site);
 const alternate = new URL(alternatePath, site);
 

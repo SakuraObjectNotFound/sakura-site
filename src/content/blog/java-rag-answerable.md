@@ -4,6 +4,7 @@ description: "Guessing without evidence and declining an answerable question hav
 pubDate: "2026-08-17"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "在没有答案的资料里硬猜，与有证据却拒答，是两种不同的损失。先按人工标注的可回答性和系统是否回答生成四格计数。"
 ---
 
 > Series date 2026-08-17. Written and first posted on 12 December 2026.

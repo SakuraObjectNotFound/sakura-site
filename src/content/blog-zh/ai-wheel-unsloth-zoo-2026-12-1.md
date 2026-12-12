@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.12.1-py3-none-any.whl" "unsloth_zoo
 
 ## 读后有感
 
-我会在记录里单列 `bits` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `unsloth_zoo.mlx.matmul.lane_qmm_geometry` 的测试里保留一次省略 `bits` 的调用。2026.11.13 的签名没有要求提供它，2026.12.1 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 
-你的调用方从哪里取得 `bits`？如果拿不到这个值，调用 `lane_qmm_geometry` 的流程应该在哪一步停下来？
+项目中哪一层组装了传给 `unsloth_zoo.mlx.matmul.lane_qmm_geometry` 的参数？从 2026.11.13 升到 2026.12.1 后，怎样用一次测试查明 `bits` 是否仍由这一层决定？

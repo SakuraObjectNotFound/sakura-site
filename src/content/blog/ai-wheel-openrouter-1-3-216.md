@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `serialize_model` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.3.216 source contains a synchronous definition for `openrouter.components.batchimagegenerationimage.BatchImageGenerationImage.serialize_model`. The scan found none at that path in 1.3.215. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

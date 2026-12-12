@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.02024.
 
 ## Reflections
 
-I would test the revised context limit of 131072 and keep the previous boundary of 128000 as a regression case.
+At the recorded rates for `google / gemini-2.5-computer-use-preview-10-2025`, 100 original requests cost USD 2.024. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 1.6632. That is USD 0.3608 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `google / gemini-2.5-computer-use-preview-10-2025` with 4,096 input tokens each and a budget of USD 2.024, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

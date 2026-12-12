@@ -37,8 +37,8 @@ Find a call to `train` in your tests that worked with 1.16.0. Bind its arguments
 
 ## Reflections
 
-I would record whether the caller supplies `n` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `faiss.swigfaiss.Index.train` that omits `n`. The 1.16.0 signature did not require it, but 1.16.1 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `n`? What should happen if it reaches `train` without that value?
+Which layer builds the arguments for `faiss.swigfaiss.Index.train`? What test would tell you whether it still controls `n` after the move from 1.16.0 to 1.16.1?

@@ -36,8 +36,8 @@ python inspect_ai_wheel.py "mlx_lm-0.31.2-py3-none-any.whl" "mlx_lm.generate.Bat
 
 ## 读后有感
 
-我会在记录里单列 `all_tokens` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `mlx-lm 0.31.2` 时，我会先在配置字典里找 `prompt_checkpoints`。`mlx_lm.generate.BatchGenerator.insert` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 
-在 0.31.2 里重放一次 `insert` 调用，参数 `prompt_checkpoints` 最终去了哪里？把外层封装也一起查一遍。
+项目中哪一层组装了传给 `mlx_lm.generate.BatchGenerator.insert` 的参数？从 0.31.1 升到 0.31.2 后，怎样用一次测试查明 `prompt_checkpoints` 是否仍由这一层决定？

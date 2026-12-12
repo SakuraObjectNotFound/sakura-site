@@ -36,7 +36,7 @@ Take a working 2.71.0 call to `validate_tree` and repeat it on 2.72.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `raise_on_error` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.DoclingDocument.validate_tree` gained `raise_on_error` with a default in 2.72.0. I would first replay the call used in 2.71.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -2,6 +2,7 @@
 title: "用两栏文档检查千帆 OCR 的阅读顺序"
 description: "Qianfan-OCR 把版面分析与文档转写放进同一模型，可在给出正文前生成版面信息。对两栏资料，段落先后和单个字的识别准确度应分别核验。"
 pubDate: 2026-03-15
+updatedDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://arxiv.org/abs/2603.13398v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]

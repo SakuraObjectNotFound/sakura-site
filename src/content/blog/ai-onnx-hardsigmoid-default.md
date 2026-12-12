@@ -41,13 +41,28 @@ changed = 1
 first [1, 2, 0]: 0.5309895 -> 0.7309895
 ```
 
+## Try a different input position
+
+```python
+probe("test_hardsigmoid_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 0.8528105 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_hardsigmoid_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_hardsigmoid_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0]`. It moves from `0.5309895` to `0.7309895`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `HardSigmoid` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `0.5309895` to `0.7309895`. Editing 0 changes `[0, 0, 0]` from `0.8528105` to `1`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_hardsigmoid_default` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

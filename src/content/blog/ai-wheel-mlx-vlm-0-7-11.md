@@ -36,7 +36,7 @@ Take a working 0.7.10 call to `get_cached_model` and repeat it on 0.7.11 with th
 
 ## Reflections
 
-I would record whether the caller supplies `revision` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_vlm.server.app.get_cached_model` gained `revision` with a default in 0.7.11. I would first replay the call used in 0.7.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.isAlphaSpace("
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+As an `if` condition, `StringUtils.isAlphaSpace("")` takes the branch and `StringUtils.isAlphaSpace("0")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `StringUtils.isAlphaSpace` on your own data, which input would need a different downstream action from the case returning `true`?

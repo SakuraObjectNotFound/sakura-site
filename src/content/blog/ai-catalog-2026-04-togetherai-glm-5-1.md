@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.0158688.
 
 ## Reflections
 
-I would test the revised context limit of 202752 and keep the previous boundary of 200000 as a regression case.
+At the recorded rates for `togetherai / zai-org/GLM-5.1`, 100 original requests cost USD 1.58688. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 1.114784. That is USD 0.472096 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `togetherai / zai-org/GLM-5.1` with 4,096 input tokens each and a budget of USD 1.58688, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

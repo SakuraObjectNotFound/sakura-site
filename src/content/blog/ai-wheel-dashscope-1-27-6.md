@@ -36,7 +36,7 @@ Take a working 1.27.5 call to `tool_result_for_history` and repeat it on 1.27.6 
 
 ## Reflections
 
-I would record whether the caller supplies `note` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.acli.utils.messages.tool_result_for_history` gained `note` with a default in 1.27.6. I would first replay the call used in 1.27.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

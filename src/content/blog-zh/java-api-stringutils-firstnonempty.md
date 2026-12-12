@@ -50,7 +50,9 @@ class Demo {
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+`StringUtils.firstNonEmpty(null, "a")` 返回 `"a"`，长度为 1。再看 `StringUtils.firstNonEmpty(null, " ")`，结果是 `" "`，长度为 1。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.firstNonEmpty` 用在自己的数据里，哪一种输入必须与 `abc` 对应的情况分开处理？

@@ -41,6 +41,19 @@ and: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_and3d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+and: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: True -> False
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_and3d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_and3d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ changed = 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `and`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `And` fixture. Perturbing `x` at flat index 30 (`False` to `True`) changes 0 entries in `and`, compared with 1 at index 0 (`True` to `False`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 60 values in `and` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_and3d`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

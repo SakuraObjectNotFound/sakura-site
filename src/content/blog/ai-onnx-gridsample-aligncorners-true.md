@@ -42,6 +42,19 @@ changed = 6
 first [0, 0, 0, 1]: 1.25 -> 1.375
 ```
 
+## Try a different input position
+
+```python
+probe("test_gridsample_aligncorners_true", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 4] -> [1, 1, 2, 4]
+changed = 4
+first [0, 0, 0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample_aligncorners_true](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample_aligncorners_true)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 0, 0, 1]: 1.25 -> 1.375
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 0, 1]`. It moves from `1.25` to `1.375`, with 6 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `GridSample` fixture. Perturbing `X` at flat index 3 (`3` to `4`) changes 6 entries in `Y`, compared with 4 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 2 of 8 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gridsample_aligncorners_true`, use the same starting value at indices 3 and 0 and repeat both runs. Would the counts follow the values or the positions?

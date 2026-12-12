@@ -36,8 +36,8 @@ Take a working 0.8.4 call to `function_tool` and repeat it on 0.9.0 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.tool.function_tool` gained `timeout` with a default in 0.9.0. I would first replay the call used in 0.8.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `function_tool` use when you omit `timeout` in 0.9.0? Which observable result would you compare with 0.8.4?
+Which layer builds the arguments for `agents.tool.function_tool`? What test would tell you whether it still controls `timeout` after the move from 0.8.4 to 0.9.0?

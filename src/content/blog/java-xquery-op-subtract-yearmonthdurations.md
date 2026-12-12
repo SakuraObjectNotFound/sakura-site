@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [P0M]
+  xs:yearMonthDuration = [P0M]
 items = 1
-  value = [P1000Y6M]
+  xs:yearMonthDuration = [P1000Y6M]
 items = 1
-  value = [-P1000Y6M]
+  xs:yearMonthDuration = [-P1000Y6M]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["P0M"]` as displayed strings and the second returns `["P1000Y6M"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:yearMonthDuration("P0Y0M") - xs:yearMonthDuration("P0Y0M")` yields `P0M` of type `xs:yearMonthDuration`. Every query here returns that type, with `-P1000Y6M` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `P0M`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `xs:yearMonthDuration("P0Y0M") - xs:yearMonthDuration("P0Y0M")`, if you saved only the text of `P0M`, how would you recover `xs:yearMonthDuration` on readback? Which conversions would still be necessary if you kept the type?

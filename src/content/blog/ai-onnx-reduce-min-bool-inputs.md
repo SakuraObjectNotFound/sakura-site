@@ -42,13 +42,28 @@ changed = 1
 first [2, 0]: False -> True
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_min_bool_inputs", 0)
+```
+
+```text
+data[flat 0]: True -> False
+reduced: [4, 1] -> [4, 1]
+changed = 1
+first [0, 0]: True -> False
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_min_bool_inputs](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_min_bool_inputs)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[2, 0]`. It moves from `False` to `True`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `ReduceMin` runs report one change. Editing flat index 4 moves the output at `[2, 0]` from `False` to `True`. Editing 0 changes `[0, 0]` from `True` to `False`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `reduced`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_reduce_min_bool_inputs` were swapped, what would a count-only test miss? How would you check both `[2, 0]` and `[0, 0]`?

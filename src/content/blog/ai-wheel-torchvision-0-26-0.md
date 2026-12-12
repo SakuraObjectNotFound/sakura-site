@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "torchvision-0.26.0-cp313-cp313-macosx_12_0_arm64.whl
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+The `Python` declarations differ between 0.25.0 and `torchvision 0.26.0`. Testing the version numbers in the two specifiers produced the same decisions for those samples. Those examples alone do not establish equivalence.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `torchvision 0.26.0` meet both `>=3.10` and `>=3.10,!=3.14.1`? Which constraint could block a rollback?

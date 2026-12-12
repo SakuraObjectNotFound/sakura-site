@@ -43,6 +43,19 @@ changed = 1
 first [1]: 9 -> 10
 ```
 
+## Try a different input position
+
+```python
+probe("test_sum_example", 0)
+```
+
+```text
+data_0[flat 0]: 3 -> 4
+result: [3] -> [3]
+changed = 1
+first [0]: 6 -> 7
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_sum_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_sum_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [1]: 9 -> 10
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `result` at `[1]`. It moves from `9` to `10`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Sum` runs report one change. Editing flat index 1 moves the output at `[1]` from `9` to `10`. Editing 0 changes `[0]` from `6` to `7`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `result`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_sum_example` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.overlay("", "z
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.overlay("", "zzzz", 0, 0)` returns `"zzzz"` of length 4. Compare `StringUtils.overlay("", "", 0, 0)`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `zzzz`?
+
+When you use `StringUtils.overlay` on your own data, which input would need a different downstream action from the case returning `zzzz`?

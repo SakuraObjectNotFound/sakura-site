@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
+
 Centred padding requires a different count. Record the frontend configuration with the model.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Why do the 159 extra samples between lengths 400 and 559 still leave you one frame short of two?

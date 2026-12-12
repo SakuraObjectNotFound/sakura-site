@@ -4,6 +4,7 @@ description: "Refund risk changes with transaction size. Read the amount from th
 pubDate: "2026-11-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
 ---
 
 > Series date 2026-11-30. Written and first posted on 12 December 2026.

@@ -36,7 +36,7 @@ Take a working 0.3.86 call to `convert_to_openai_messages` and repeat it on 1.4.
 
 ## Reflections
 
-I would record whether the caller supplies `pass_through_unknown_blocks` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_core.messages.utils.convert_to_openai_messages` gained `pass_through_unknown_blocks` with a default in 1.4.0. I would first replay the call used in 0.3.86, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

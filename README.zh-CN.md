@@ -2,9 +2,9 @@
 
 objectnotfound 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
 
-[AI 专栏](https://zhongjiarong.eu.cc/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
+[AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
 
-站点地址：**https://zhongjiarong.eu.cc** · English: [README.md](README.md)
+站点地址：**https://objectnotfound.top** · English: [README.md](README.md)
 
 ## 技术栈
 
@@ -72,7 +72,7 @@ python tests/reading_interface.py
 
 ## 部署
 
-Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Service 将社区请求转发至 GCP。
+Cloudflare Workers 提供站点 `objectnotfound.top`，并通过私有 VPC Service 将社区请求转发至 GCP。
 
 运行 `npm run deploy:workers` 构建和发布。GitHub Actions 验证构建。Workers Builds 可使用 `npm run build` 构建，并用 `npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc` 发布。
 
@@ -93,8 +93,8 @@ Cloudflare Workers 提供站点 `zhongjiarong.eu.cc`，并通过私有 VPC Servi
 - [GitHub 个人主页](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — 作者介绍与项目入口。
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
-- [objectnotfound](https://zhongjiarong.eu.cc) — 线上站点。
-- [浏览器工具箱](https://zhongjiarong.eu.cc/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
-- [objectnotfound 游戏厅](https://zhongjiarong.eu.cc/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
+- [objectnotfound](https://objectnotfound.top) — 线上站点。
+- [浏览器工具箱](https://objectnotfound.top/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [objectnotfound 游戏厅](https://objectnotfound.top/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
 新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。

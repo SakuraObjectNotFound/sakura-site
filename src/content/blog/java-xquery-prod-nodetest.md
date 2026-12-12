@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,9 +43,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [5]
+  xs:integer = [5]
 items = 1
-  value = [4]
+  xs:integer = [4]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -55,7 +58,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["5"]` as displayed strings and the second returns `["4"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`(4, 5)[position() = 2][last() = 1][last() = 1][last()]` yields `5` of type `xs:integer`. Every query here returns that type, with `4` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `5`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `(4, 5)[position() = 2][last() = 1][last() = 1][last()]`, if you saved only the text of `5`, how would you recover `xs:integer` on readback? Which conversions would still be necessary if you kept the type?

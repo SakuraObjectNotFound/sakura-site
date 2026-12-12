@@ -52,7 +52,9 @@ The final line is an additional experiment. Changing `StringUtils.newStringUsAsc
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+`StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9vx"))` returns `"foo"` of length 3. Compare `StringUtils.newStringUsAscii(Base64.decodeBase64("x"))`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `foo`?
+
+When you use `StringUtils.newStringUsAscii` on your own data, which input would need a different downstream action from the case returning `foo`?

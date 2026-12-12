@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+Each window has a 2.9354553% chance of exceeding 3. Scaling to 250 windows gives an expected count of 7.3386384. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `HypergeometricDistribution(30, 8, 6)`. What is the expected total for the day?

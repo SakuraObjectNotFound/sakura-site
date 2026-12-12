@@ -43,7 +43,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 Removing padding or inserting line breaks changes the length contract.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+One byte and two bytes both encode to four characters. How does the trailing padding distinguish them?

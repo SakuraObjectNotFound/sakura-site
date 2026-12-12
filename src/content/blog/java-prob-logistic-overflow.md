@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Increasing scale spreads the thresholds. A hit rate measured at a single cut cannot describe that change.
+
+Each window has a 20.8608527% chance of exceeding 7. Scaling to 250 windows gives an expected count of 52.1521318. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `LogisticDistribution(5, 1.5)`. What is the expected total for the day?

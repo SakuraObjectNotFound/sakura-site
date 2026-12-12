@@ -41,6 +41,18 @@ or: [3, 4] -> [3, 4]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_or2d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+or: [3, 4] -> [3, 4]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_or2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_or2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ changed = 0
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `or`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `Or`, neither the first edit (`True` to `False`) nor the second (`True` to `False`) changed `or` beyond tolerance. That covers just two changes, at indices 6 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 12 values in `or` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_or2d`. Which value would you change first to make at least one difference visible in `or`, and why?

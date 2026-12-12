@@ -36,7 +36,7 @@ Take a working 1.0.30 call to `checkpoint_filter_fn` and repeat it on 1.0.31 wit
 
 ## Reflections
 
-I would record whether the caller supplies `align_corners` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.models.vision_transformer.checkpoint_filter_fn` gained `align_corners` with a default in 1.0.31. I would first replay the call used in 1.0.30, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

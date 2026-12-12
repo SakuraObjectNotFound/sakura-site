@@ -36,7 +36,7 @@ Take a working 4.23.0 call to `cohere` and repeat it on 4.23.1 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `frequency_penalty` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weaviate.collections.classes.generative.GenerativeConfig.cohere` gained `frequency_penalty` with a default in 4.23.1. I would first replay the call used in 4.23.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

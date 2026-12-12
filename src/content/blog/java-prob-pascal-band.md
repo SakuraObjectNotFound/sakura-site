@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+At 7, the cumulative share reaches 83.2710246%. Of the original population, 31.744% lies at or below 2. Subtracting the two readings isolates the interval.Exactly 13.824% of the mass sits at 2.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+For `PascalDistribution(3, 0.4)`, what probability would you report if the lower endpoint 2 counted too?

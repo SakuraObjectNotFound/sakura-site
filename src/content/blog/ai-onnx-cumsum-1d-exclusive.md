@@ -42,13 +42,28 @@ changed = 2
 first [3]: 6 -> 7
 ```
 
+## Try a different input position
+
+```python
+probe("test_cumsum_1d_exclusive", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [5] -> [5]
+changed = 4
+first [1]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_cumsum_1d_exclusive](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_cumsum_1d_exclusive)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[3]`. It moves from `6` to `7`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `CumSum` fixture. Perturbing `x` at flat index 2 (`3` to `4`) changes 2 entries in `y`, compared with 4 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 3 of 5 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_cumsum_1d_exclusive`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -36,7 +36,7 @@ Take a working 0.17.5 call to `function_tool` and repeat it on 0.17.6 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `custom_data_extractor` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.tool.function_tool` gained `custom_data_extractor` with a default in 0.17.6. I would first replay the call used in 0.17.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

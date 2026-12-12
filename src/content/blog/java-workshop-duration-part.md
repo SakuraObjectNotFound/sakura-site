@@ -42,7 +42,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
+
 Use component values for the clock display and totals for quotas. Give them different field names.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Display one hour and one minute as both total minutes and a clock minute field. What goes in each?

@@ -36,7 +36,7 @@ Take a working 0.3.2 call to `create_for_thread` and repeat it on 0.3.3 with the
 
 ## Reflections
 
-I would record whether the caller supplies `end_time` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langgraph_sdk.client.CronClient.create_for_thread` gained `end_time` with a default in 0.3.3. I would first replay the call used in 0.3.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

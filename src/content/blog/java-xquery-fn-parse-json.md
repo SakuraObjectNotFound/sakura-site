@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,9 +46,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [false]
+  xs:boolean = [false]
 items = 1
-  value = [93.7]
+  xs:double = [93.7]
 items = 0
 ```
 
@@ -59,7 +62,9 @@ Identify whether the result is a node, an atomic value or a container before ser
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The first run returns `["false"]` as displayed strings and the second returns `["93.7"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`parse-json('null', map{'spec':'RFC4627'})` returns the empty sequence. The crucial line is `items = 0`. An empty string would still take Java through the loop once. This result skips the loop entirely.
 
 ## A question to consider
-Query 3 returns an empty sequence. How would `count()` and `empty()` change if you substituted one empty string?
+
+Consider the group that starts with `parse-json('false', map{'spec':'RFC4627'})`. If query 3 returned `("")` instead, what would `count` and `exists` report? Can the caller preserve that distinction?

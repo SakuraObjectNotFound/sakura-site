@@ -36,7 +36,7 @@ Take a working 7.2.0 call to `rerank` and repeat it on 7.3.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `relevant_spans` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`cohere.v2.client.V2Client.rerank` gained `relevant_spans` with a default in 7.3.0. I would first replay the call used in 7.2.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -1,5 +1,5 @@
 ---
-title: "TfIdfVectorizer in ONNX — tf batch uniandbigrams skip5"
+title: "TfIdfVectorizer in ONNX — batch counts for unigrams and bigrams with gaps of up to 5 tokens"
 description: "Trace TfIdfVectorizer on fixture test_tfidfvectorizer_tf_batch_uniandbigrams_skip5 at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
@@ -40,6 +40,19 @@ Y: [2, 7] -> [2, 7]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_tfidfvectorizer_tf_batch_uniandbigrams_skip5", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 7] -> [2, 7]
+changed = 1
+first [0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_batch_uniandbigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_batch_uniandbigrams_skip5)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ changed = 0
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Changing `X` produced no difference above tolerance in `Y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `TfIdfVectorizer` fixture. Perturbing `X` at flat index 6 (`8` to `9`) changes 0 entries in `Y`, compared with 1 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 14 values in `Y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_tfidfvectorizer_tf_batch_uniandbigrams_skip5`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

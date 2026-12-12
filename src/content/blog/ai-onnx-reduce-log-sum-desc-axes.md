@@ -42,13 +42,28 @@ changed = 1
 first [1]: 2.429826 -> 2.514215
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_log_sum_desc_axes", 0)
+```
+
+```text
+data[flat 0]: 0.5488135 -> 1.548814
+reduced: [3] -> [3]
+changed = 1
+first [0]: 2.453682 -> 2.536162
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_log_sum_desc_axes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_log_sum_desc_axes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[1]`. It moves from `2.429826` to `2.514215`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `ReduceLogSum` runs report one change. Editing flat index 30 moves the output at `[1]` from `2.429826` to `2.514215`. Editing 0 changes `[0]` from `2.453682` to `2.536162`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `reduced`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_reduce_log_sum_desc_axes` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

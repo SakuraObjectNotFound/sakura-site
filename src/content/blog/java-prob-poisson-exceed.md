@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+The cumulative curve reads 62.8836935% at 4. I would mark the upper tail separately as 37.1163065% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `PoissonDistribution(4)`, what happens to the expected count above 4 and its share when the sample grows from 100 to 1,000?

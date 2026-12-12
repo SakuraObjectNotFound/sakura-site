@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "fireworks_ai-1.2.43-py3-none-any.whl" "fireworks.tra
 
 ## 读后有感
 
-我会在记录里单列 `workload_identity` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`fireworks.training.sdk.client.FiretitanSamplingClient.create` 在 1.2.43 仍然接收 `api_key`，只是允许调用方省略它。先用 1.2.42 的原值重跑，再删掉这一个实参，才能看出默认值有没有改变业务结果。
 
 ## 思考
 

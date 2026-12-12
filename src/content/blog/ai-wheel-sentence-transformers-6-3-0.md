@@ -36,7 +36,7 @@ Take a working 6.2.0 call to `encode_document` and repeat it on 6.3.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `truncate_dim` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sentence_transformers.multi_vector_encoder.model.MultiVectorEncoder.encode_document` gained `truncate_dim` with a default in 6.3.0. I would first replay the call used in 6.2.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

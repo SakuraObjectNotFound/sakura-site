@@ -36,7 +36,7 @@ Take a working 2.35.3 call to `instructions` and repeat it on 2.36.0 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_ai.agent.Agent.instructions` gained `name` with a default in 2.36.0. I would first replay the call used in 2.35.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

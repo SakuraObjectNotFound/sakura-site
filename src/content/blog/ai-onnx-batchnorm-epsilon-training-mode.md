@@ -51,13 +51,36 @@ changed = 1
 first [0]: 0.1313822 -> 0.1325844
 ```
 
+## Try a different input position
+
+```python
+probe("test_batchnorm_epsilon_training_mode", 0)
+```
+
+```text
+x[flat 0]: 0.4074618 -> 1.407462
+y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 40
+first [0, 0, 0, 0]: 1.578124 -> 2.276174
+output_mean: [3] -> [3]
+changed = 1
+first [0]: -1.265391 -> -1.262891
+output_var: [3] -> [3]
+changed = 1
+first [0]: 0.1313822 -> 0.1361022
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_batchnorm_epsilon_training_mode](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_batchnorm_epsilon_training_mode)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `1.578124` to `1.557485`, with 40 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 60 and 0 of `x` in separate `BatchNormalization` runs. Each run changed 40 entries in `y`. The first reported coordinates were `[0, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_batchnorm_example_training_mode`](/blog/ai-onnx-batchnorm-example-training-mode/). Start with `epsilon` (`0.009999999776482582` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 80 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_batchnorm_epsilon_training_mode`, can `first` tell you how much the two sets of 40 positions overlap? Which indices would you retain?

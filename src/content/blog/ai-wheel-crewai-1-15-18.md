@@ -36,7 +36,7 @@ Take a working 1.15.17 call to `handle_mcp_connection_failed` and repeat it on 1
 
 ## Reflections
 
-I would record whether the caller supplies `status_code` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.events.utils.console_formatter.ConsoleFormatter.handle_mcp_connection_failed` gained `status_code` with a default in 1.15.18. I would first replay the call used in 1.15.17, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

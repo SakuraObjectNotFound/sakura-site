@@ -47,7 +47,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+From `1.0` alone I cannot tell whether the caller ran `FastMath.copySign(1d, 2.0)` or `FastMath.copySign(1d, Double.NaN)`. To trace where the distinction disappears, I would start with separate test cases just before the call to `FastMath.copySign`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1.0`?
+
+When you use `FastMath.copySign` on your own data, which input would need a different downstream action from the case returning `1.0`?

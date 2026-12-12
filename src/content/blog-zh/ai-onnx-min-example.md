@@ -42,6 +42,18 @@ changed = 1
 first [1]: 2 -> 3
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_min_example", 0)
+```
+
+```text
+data_0[flat 0]: 3 -> 4
+result: [3] -> [3]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_min_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_min_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,11 @@ first [1]: 2 -> 3
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-我会先在输出 `result` 的 `[1]` 设检查点。该位置从 `2` 变到 `3`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `Min` 的原始输入。改 `data_0` 的展平索引 1（`2` 到 `3`），`result` 有 1 项变化。改索引 0（`3` 到 `4`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+
+还有一组可以对照的输入。本例是 `float32 [3], float32 [3], float32 [3]`，[`test_min_float32`](/zh/blog/ai-onnx-min-float32/) 用的是 `float32 [3], float32 [3]`。两边都按展平索引改值，先把索引还原成坐标再比较。
 
 ## 思考
-`result` 有 2 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_min_example` 中，若把索引 1 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

@@ -37,8 +37,8 @@ Search your call sites for `span_id`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `span_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `google-adk 1.23.0`, I would search configuration dictionaries for `span_id`. The signature of `google.adk.plugins.bigquery_agent_analytics_plugin.TraceManager.push_span` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `span_id` go when you replay a call to `push_span` against 1.23.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `google.adk.plugins.bigquery_agent_analytics_plugin.TraceManager.push_span`? What test would tell you whether it still controls `span_id` after the move from 1.22.1 to 1.23.0?

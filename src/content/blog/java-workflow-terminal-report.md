@@ -4,6 +4,7 @@ description: "A research run may finish two sections and lack evidence for a thi
 pubDate: "2026-12-12"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "研究助手可能写完两节却漏了一节的资料。将预期章节与实际产物相减，给用户显示缺失清单；列表为空时仍需另做内容验收。"
 ---
 
 > Series date 2026-12-12. Written and first posted on 12 December 2026.

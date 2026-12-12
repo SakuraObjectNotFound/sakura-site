@@ -43,6 +43,19 @@ changed = 8
 first [1, 2, 0, 0]: -1.435646 -> -1.787774
 ```
 
+## Try a different input position
+
+```python
+probe("test_group_normalization_epsilon", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 2, 2] -> [3, 4, 2, 2]
+changed = 8
+first [0, 0, 0, 0]: -1.892878 -> -2.917282
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_group_normalization_epsilon](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_group_normalization_epsilon)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,11 @@ first [1, 2, 0, 0]: -1.435646 -> -1.787774
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 2, 0, 0]`. It moves from `-1.435646` to `-1.787774`, with 8 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 24 and 0 of `x` in separate `GroupNormalization` runs. Each run changed 8 entries in `y`. The first reported coordinates were `[1, 2, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_group_normalization_example`](/blog/ai-onnx-group-normalization-example/). Start with `epsilon` (`0.009999999776482582` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 40 of 48 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_group_normalization_epsilon`, can `first` tell you how much the two sets of 8 positions overlap? Which indices would you retain?

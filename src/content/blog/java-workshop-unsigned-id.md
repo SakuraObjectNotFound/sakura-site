@@ -40,7 +40,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
+
 Check the database column range before writing the decoded identifier.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Pass 4294967295 to an interface reading signed 32-bit integers. How would it interpret the same bits?

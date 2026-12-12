@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "onnxscript-0.7.2-py3-none-any.whl" "onnxscript.funct
 
 ## Reflections
 
-I would record whether the caller supplies `dtype` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`onnxscript.function_libs.torch_lib.ops.core.aten_mean` gained `dtype` with a default in 0.7.2. I would first replay the call used in 0.7.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

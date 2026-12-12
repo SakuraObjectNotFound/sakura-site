@@ -42,6 +42,19 @@ changed = 1
 first [12, 0]: 0.1589696 -> 1.15897
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_flatten_axis3", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [24, 5] -> [24, 5]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis3](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis3)
@@ -50,8 +63,8 @@ first [12, 0]: 0.1589696 -> 1.15897
 
 ## 读后有感
 
-最后一维单独保留，读者可以把每行看作一个长度为 5 的窗口。第 12 行覆盖索引 60 到 64。如果要取出这个窗口，Python 的右端点要写成 65。用 `values[60:64]` 会少拿最后一个数。
+在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[12, 0]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
 
-把索引 64 和 65 作为一对测试值。哪一个会落到下一行？为什么？
+给 `test_flatten_axis3` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[12, 0]` 和 `[0, 0]`？

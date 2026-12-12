@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "einops-0.8.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for Requires-Python beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `Python 3.8.0` as a boundary case. It satisfies the specifier in `einops 0.8.1` and falls outside the one in 0.8.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which Python version does your oldest supported environment use, and which of these two releases can it install?
+Does the version of `Python` used with `einops 0.8.2` meet both `>=3.8` and `>=3.9`? Which constraint could block a rollback?

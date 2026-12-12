@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_anthropic-1.7.7-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for pydantic beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `pydantic 3.0.0` as a boundary case. It satisfies the specifier in `langchain-anthropic 1.7.7` and falls outside the one in 1.7.6. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `pydantic`? What version would the resolver pick after the upgrade?
+Does the version of `pydantic` used with `langchain-anthropic 1.7.7` meet both `<3.0.0,>=2.7.4` and `>=2.7.4`? Which constraint could block a rollback?

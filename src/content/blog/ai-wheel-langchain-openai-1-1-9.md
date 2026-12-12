@@ -36,7 +36,7 @@ Take a working 1.1.8 call to `get_num_tokens_from_messages` and repeat it on 1.1
 
 ## Reflections
 
-I would record whether the caller supplies `allow_fetching_images` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_openai.chat_models.base.BaseChatOpenAI.get_num_tokens_from_messages` gained `allow_fetching_images` with a default in 1.1.9. I would first replay the call used in 1.1.8, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

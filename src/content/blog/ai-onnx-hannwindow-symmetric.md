@@ -46,7 +46,11 @@ y: [10] -> [11]
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
+
 The shape of `y` moves from `[10]` to `[11]`. The caller must establish how coordinates correspond before comparing elements.
 
+Compare this run with [`test_hannwindow`](/blog/ai-onnx-hannwindow/). Start with `periodic` (`0` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
+
 ## A question to consider
-This input has one position. If you retain the type and shape but choose another valid value, which output would you inspect first?
+
+In `test_hannwindow_symmetric`, replace the single input value while preserving its type and shape. Which output would you examine first?

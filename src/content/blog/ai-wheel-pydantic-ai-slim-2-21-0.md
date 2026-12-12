@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `check_per_request_input_tokens` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 2.21.0 source contains a synchronous definition for `pydantic_ai.usage.UsageLimits.check_per_request_input_tokens`. The scan found none at that path in 2.20.0. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

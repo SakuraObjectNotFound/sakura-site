@@ -36,7 +36,7 @@ Take a working 3.9.4 call to `findall` and repeat it on 3.10.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`nltk.text.TokenSearcher.findall` gained `timeout` with a default in 3.10.0. I would first replay the call used in 3.9.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

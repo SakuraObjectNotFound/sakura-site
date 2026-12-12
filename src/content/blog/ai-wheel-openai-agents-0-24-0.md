@@ -36,8 +36,8 @@ Take a working 0.23.1 call to `save_resumed_turn_items` and repeat it on 0.24.0 
 
 ## Reflections
 
-I would record whether the caller supplies `held_write` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.run_internal.session_persistence.save_resumed_turn_items` gained `held_write` with a default in 0.24.0. I would first replay the call used in 0.23.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_resumed_turn_items` use when you omit `held_write` in 0.24.0? Which observable result would you compare with 0.23.1?
+Which layer builds the arguments for `agents.run_internal.session_persistence.save_resumed_turn_items`? What test would tell you whether it still controls `held_write` after the move from 0.23.1 to 0.24.0?

@@ -49,7 +49,9 @@ class Demo {
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+`MathUtils.copySign(1L, -2L)` 和 `MathUtils.copySign(1, -1)` 在屏幕上都写作 `-1`。给 `show` 加一行 `value.getClass().getSimpleName()`，就能看到前者传进来的是 `Long`，后者是 `Integer`。只比对日志会漏掉这层区别。
 
 ## 思考
+
 把 `MathUtils.copySign` 用在自己的数据里，哪一种输入必须与 `1` 对应的情况分开处理？

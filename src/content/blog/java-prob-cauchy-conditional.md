@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The Cauchy mean and variance are undefined. Quantiles remain meaningful reference points.
+
+The first cut at -1 retains 75% of all observations. Just 14.7583618% of the original set clears 2. I would label the denominator of 19.6778157% as observations above -1.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above -1 under `CauchyDistribution(0, 1)`. How many would you expect to clear 2?

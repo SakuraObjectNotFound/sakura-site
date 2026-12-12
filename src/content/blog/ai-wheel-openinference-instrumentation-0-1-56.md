@@ -36,7 +36,7 @@ Take a working 0.1.55 call to `mask` and repeat it on 0.1.56 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `externalize` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openinference.instrumentation.config.TraceConfig.mask` gained `externalize` with a default in 0.1.56. I would first replay the call used in 0.1.55, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

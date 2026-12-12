@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "datasets-4.5.0-py3-none-any.whl" "datasets.packaged_
 
 ## Reflections
 
-I would look up references to `resolve_dataset_uris` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 4.5.0 source contains a synchronous definition for `datasets.packaged_modules.lance.lance.resolve_dataset_uris`. The scan found none at that path in 4.4.2. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

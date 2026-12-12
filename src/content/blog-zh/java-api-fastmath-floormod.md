@@ -50,7 +50,9 @@ class Demo {
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+`FastMath.floorMod(+4, +3)` 得到 `1`。我又试了 `FastMath.floorMod(+4, +0)`，这次抛出了 `MathArithmeticException`。如果调用方只在拿到返回值后才做校验，这个输入会直接跳过校验。可以用 `assertThrows` 单独保留这条用例。
 
 ## 思考
+
 把 `FastMath.floorMod` 用在自己的数据里，哪一种输入必须与 `1` 对应的情况分开处理？

@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "elasticsearch_haystack-6.3.0-py3-none-any.whl" "hays
 
 ## 读后有感
 
-我会先查应用里谁引用了 `close_async`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 6.3.0 的源码里，`haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.close_async` 是异步定义。6.2.0 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

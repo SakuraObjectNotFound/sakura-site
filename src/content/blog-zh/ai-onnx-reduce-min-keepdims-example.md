@@ -40,6 +40,19 @@ reduced: [3, 1, 2] -> [3, 1, 2]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_reduce_min_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 5 -> 6
+reduced: [3, 1, 2] -> [3, 1, 2]
+changed = 1
+first [0, 0, 0]: 5 -> 6
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_min_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_min_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,11 @@ changed = 0
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-输入 `data` 的改动在输出 `reduced` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+每次都重新加载 `ReduceMin` 的原始输入。改 `data` 的展平索引 6（`40` 到 `41`），`reduced` 没有一项变化。改索引 0（`5` 到 `6`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+
+我还会把 `test_reduce_min_keepdims_example` 和 [`test_reduce_min_negative_axes_keepdims_example`](/zh/blog/ai-onnx-reduce-min-negative-axes-keepdims-example/) 的第一次运行并排看。若只留下输出形状和变化数量，能从记录里认出用的是哪一份输入吗？
 
 ## 思考
-这次 `reduced` 的 6 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+在 `test_reduce_min_keepdims_example` 中，若把索引 6 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

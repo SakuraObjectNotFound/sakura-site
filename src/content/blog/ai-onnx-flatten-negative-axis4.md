@@ -43,6 +43,19 @@ changed = 1
 first [0, 60]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_flatten_negative_axis4", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [1, 120] -> [1, 120]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_negative_axis4](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_negative_axis4)
@@ -52,8 +65,10 @@ first [0, 60]: 0.1589696 -> 1.15897
 
 ## Reflections
 
-With a four-dimensional input, `axis=-4` happens to agree with `axis=0`. An exporter that always substitutes zero could pass this test. Prepend a dimension of size two. At rank five, −4 now resolves to 1, yielding two rows of 120 values. A hard-coded zero yields one row of 240.
+Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[0, 60]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+
+Compare this run with [`test_flatten_axis0`](/blog/ai-onnx-flatten-axis0/). Start with `axis` (`-4` here, `0` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
 
-If you prepended a dimension of size one, could the output shape alone still expose a hard-coded zero?
+If the two results in `test_flatten_negative_axis4` were swapped, what would a count-only test miss? How would you check both `[0, 60]` and `[0, 0]`?

@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-P732132DT11H11M11S]
+  xs:dayTimeDuration = [-P732132DT11H11M11S]
 items = 1
-  value = [P337DT2H12M]
+  xs:dayTimeDuration = [P337DT2H12M]
 items = 1
-  value = [P730D]
+  xs:dayTimeDuration = [P730D]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The first run returns `["-P732132DT11H11M11S"]` as displayed strings and the second returns `["P337DT2H12M"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:dateTime("0001-01-01T01:01:01Z") - xs:dateTime("2005-07-06T12:12:12Z")` yields `-P732132DT11H11M11S` of type `xs:dayTimeDuration`. Every query here returns that type, with `P730D` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `-P732132DT11H11M11S`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `xs:dateTime("0001-01-01T01:01:01Z") - xs:dateTime("2005-07-06T12:12:12Z")`, if you saved only the text of `-P732132DT11H11M11S`, how would you recover `xs:dayTimeDuration` on readback? Which conversions would still be necessary if you kept the type?

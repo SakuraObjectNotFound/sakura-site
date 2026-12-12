@@ -37,7 +37,7 @@ Find a call to `get_server_version` in your tests that worked with 1.17.0. Bind 
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `qdrant_client.common.version_check.get_server_version` that omits `timeout`. The 1.17.0 signature did not require it, but 1.17.1 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

@@ -43,6 +43,19 @@ changed = 4
 first [0, 0, 0, 0]: 12 -> 13
 ```
 
+## Try a different input position
+
+```python
+probe("test_convinteger_without_padding", 0)
+```
+
+```text
+x[flat 0]: 2 -> 3
+y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 12 -> 13
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_convinteger_without_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_convinteger_without_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 0, 0, 0]: 12 -> 13
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `12` to `13`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `ConvInteger` fixture. Perturbing `x` at flat index 4 (`6` to `7`) changes 4 entries in `y`, compared with 1 at index 0 (`2` to `3`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-All 4 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_convinteger_without_padding`, use the same starting value at indices 4 and 0 and repeat both runs. Would the counts follow the values or the positions?

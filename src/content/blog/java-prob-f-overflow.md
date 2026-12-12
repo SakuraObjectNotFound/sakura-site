@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+Each window has a 15.0926079% chance of exceeding 2. Scaling to 250 windows gives an expected count of 37.7315198. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `FDistribution(5, 12)`. What is the expected total for the day?

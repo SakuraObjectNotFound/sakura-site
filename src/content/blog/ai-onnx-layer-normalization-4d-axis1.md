@@ -49,6 +49,25 @@ changed = 1
 first [1, 0, 0, 0]: 0.9734881 -> 0.9792173
 ```
 
+## Try a different input position
+
+```python
+probe("test_layer_normalization_4d_axis1", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 60
+first [0, 0, 0, 0]: -3.401187 -> -4.719182
+Mean: [2, 1, 1, 1] -> [2, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.07666729 -> 0.09333396
+InvStdDev: [2, 1, 1, 1] -> [2, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.9435337 -> 0.9144315
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_4d_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_4d_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -56,7 +75,9 @@ first [1, 0, 0, 0]: 0.9734881 -> 0.9792173
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.3668126` to `-1.118443`, with 59 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `LayerNormalization` fixture. Perturbing `X` at flat index 60 (`-0.6724604` to `0.3275396`) changes 59 entries in `Y`, compared with 60 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 61 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_layer_normalization_4d_axis1`, use the same starting value at indices 60 and 0 and repeat both runs. Would the counts follow the values or the positions?

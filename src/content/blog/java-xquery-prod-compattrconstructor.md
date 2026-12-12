@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [a  b]
+  xs:untypedAtomic = [a  b]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [0]
+  xs:integer = [0]
 ```
 
 Identify whether the result is a node, an atomic value or a container before serializing. The string value drops part of its structure. Assert names, namespaces or children directly on the original result when those matter.
@@ -58,7 +61,9 @@ Identify whether the result is a node, an atomic value or a container before ser
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["a  b"]` as displayed strings and the second returns `["true"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:data(attribute attr {'a', element a {}, 'b'})` and query 2 each yield one item, yet the type changes from `xs:untypedAtomic` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `a  b`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:untypedAtomic`, how should it handle the `xs:boolean` returned by `data(attribute foo {"content"}) instance of xs:untypedAtomic`?

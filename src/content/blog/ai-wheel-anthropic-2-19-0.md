@@ -36,7 +36,7 @@ Take a working 2.18.0 call to `create` and repeat it on 2.19.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `async_tools` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.beta.sessions.sessions.Sessions.create` gained `async_tools` with a default in 2.19.0. I would first replay the call used in 2.18.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

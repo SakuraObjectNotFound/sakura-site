@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,9 +46,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [Division by zero]
+  xs:string = [Division by zero]
 items = 1
-  value = [0]
+  xs:integer = [0]
 items = 0
 ```
 
@@ -59,7 +62,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The first run returns `["Division by zero"]` as displayed strings and the second returns `["0"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`try {1 div 0} catch * {}` returns the empty sequence. The crucial line is `items = 0`. An empty string would still take Java through the loop once. This result skips the loop entirely.
 
 ## A question to consider
-Query 3 returns an empty sequence. How would `count()` and `empty()` change if you substituted one empty string?
+
+Consider the group that starts with `try { 1 div 0 } catch * { "Division by zero" }`. If query 3 returned `("")` instead, what would `count` and `exists` report? Can the caller preserve that distinction?

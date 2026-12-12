@@ -33,11 +33,31 @@ function paired(folder, fn) {
   return en.size;
 }
 
+// Check only the site's editorial text. Source excerpts and shared fixtures can repeat.
+const seen = new Map();
+function checkUnique(field, slug, text) {
+  if (!text?.trim()) return;
+  const key = field + '\n' + text.normalize('NFC').trim().replace(/\s+/g, ' ');
+  const previous = seen.get(key);
+  if (previous) issues.push('Repeated ' + field + ' in ' + previous + ' and ' + slug);
+  else seen.set(key, slug);
+}
 let sources = 0;
 const books = paired('reading', (slug, en, zh) => {
   const a = en.data, b = zh.data;
   for (const key of ['category', 'publicDomain', 'sourceUrl']) {
     check(a[key] === b[key], slug + ' mismatched ' + key);
+  }
+  for (const key of ['title', 'description', 'byline', 'signal', 'sourceLabel', 'readBasis', 'authorNote', 'question']) {
+    check(a[key + 'En']?.trim() && b[key]?.trim(), slug + ' needs bilingual ' + key);
+    check(a[key + 'Zh'] === b[key], slug + ' stale Chinese ' + key);
+  }
+  for (const key of ['title', 'authorNote', 'question']) {
+    checkUnique('reading en ' + key, slug, a[key + 'En']);
+    checkUnique('reading zh ' + key, slug, b[key]);
+  }
+  if (/^## (?:故事)?原文(?:节选)?\s*$/m.test(zh.body)) {
+    check(/^## 白话译文\s*\n+\S/m.test(zh.body), slug + ' missing modern Chinese translation');
   }
   check(/^https:\/\//.test(a.sourceUrl) && a.bylineEn?.trim() && b.byline?.trim() &&
     a.readBasisEn?.trim() && b.readBasis?.trim(), slug + ' needs attribution and a source');
@@ -78,7 +98,24 @@ function checkSimilarity(lang, slug, body) {
   compared[lang].push([slug, current]);
 }
 let records = 0;
+function checkClosing(slug, lang, body) {
+  const parts = body.replace(/```[\s\S]*?```/g, '').split(/^##[ \t]+/m);
+  const reflections = lang === 'zh' ? /^读后有感\s*\n+\S/ : /^Reflections?\s*\n+\S/;
+  const question = lang === 'zh' ? /^思考\s*\n+\S/ : /^A question to consider\s*\n+\S/;
+  check(parts.length >= 3 && reflections.test(parts.at(-2)) && question.test(parts.at(-1)),
+    lang + ' ' + slug + ' needs closing reflections followed by a discussion question');
+  checkUnique(lang + ' reflection', slug, parts.at(-2)?.replace(/^[^\n]+/, ''));
+  checkUnique(lang + ' question', slug, parts.at(-1)?.replace(/^[^\n]+/, ''));
+}
 const posts = paired('blog', (slug, en, zh) => {
+  checkUnique('en title', slug, en.data.title);
+  checkUnique('zh title', slug, zh.data.title);
+  checkClosing(slug, 'zh', zh.body);
+  checkClosing(slug, 'en', en.body);
+  check(en.data.summaryZh === zh.data.description, slug + ' stale Chinese summary');
+  for (const key of ['pubDate', 'updatedDate', 'firstPublished']) {
+    check(String(en.data[key]) === String(zh.data[key]), slug + ' inconsistent ' + key);
+  }
   const family = familyOf(slug);
   if (family) {
     const blocks = s => s.match(/```[\s\S]*?```/g) || [];

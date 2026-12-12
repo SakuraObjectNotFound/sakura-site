@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The model has an infinite mean. A budget based on a finite sample mean can hinge on a single large observation.
+
+At 4, the cumulative share reaches 61.7075077%. Of the original population, 23.1997724% lies at or below 0.7. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 0.7 under `LevyDistribution(0, 1)`? Would rounding the observations first change the count?

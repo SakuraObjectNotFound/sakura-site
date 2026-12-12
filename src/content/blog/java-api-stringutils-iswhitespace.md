@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.isWhitespace("
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+As an `if` condition, `StringUtils.isWhitespace("")` takes the branch and `StringUtils.isWhitespace("é")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `StringUtils.isWhitespace` on your own data, which input would need a different downstream action from the case returning `true`?

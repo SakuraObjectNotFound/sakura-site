@@ -1,5 +1,5 @@
 ---
-title: "ONNX LogSoftmax：默认参数 轴"
+title: "ONNX LogSoftmax：使用默认轴"
 description: "在 ONNX 13 号算子集中观察对数概率归一化。固定 test_logsoftmax_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
@@ -40,6 +40,19 @@ changed = 5
 first [1, 2, 0]: -2.464021 -> -1.600484
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_logsoftmax_default_axis", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 5
+first [0, 0, 0]: -1.488776 -> -0.8164438
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_logsoftmax_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_logsoftmax_default_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,11 @@ first [1, 2, 0]: -2.464021 -> -1.600484
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[1, 2, 0]` 设检查点。该位置从 `-2.464021` 变到 `-1.600484`，同一输出共有 5 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `LogSoftmax` 中分别改动 `x` 的展平索引 30 和 0，`y` 各有 5 项变化，最先报告的坐标分别是 `[1, 2, 0]` 和 `[0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
+
+对照 [`test_logsoftmax_axis_2`](/zh/blog/ai-onnx-logsoftmax-axis-2/) 时，我会先核对 `axis`。本例省略了这一项，对照例中为 `2`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`y` 有 55 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_logsoftmax_default_axis` 里，若只记录 `first`，能判断这两组各 5 个位置有多少处重叠吗？还需要保存哪些索引？

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "kernels-0.18.2-cp314-cp314t-win32.whl" "kernels.laye
 
 ## Reflections
 
-I would record whether the caller supplies `device_index` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.layer.layer.kernelize_layer` gained `device_index` with a default in 0.18.2. I would first replay the call used in 0.17.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

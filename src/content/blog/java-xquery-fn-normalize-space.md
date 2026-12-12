@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [ABC]
+  xs:string = [ABC]
 items = 1
-  value = [This text should contains no tabs]
+  xs:string = [This text should contains no tabs]
 items = 1
-  value = [This is a charac]
+  xs:string = [This is a charac]
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
@@ -58,7 +61,9 @@ Preserve whitespace and Unicode spelling when reproducing the input. Browsers an
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The first run returns `["ABC"]` as displayed strings and the second returns `["This text should contains no tabs"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:normalize-space(fn:normalize-space(" ABC"))` returns a string. Its value `ABC` contains 3 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `ABC`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `ABC`? Try the comparison again with an empty string.

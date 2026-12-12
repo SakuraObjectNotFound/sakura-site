@@ -79,3 +79,11 @@ Spring Boot 服务要 RAG、流式、几个只读工具：**Spring AI**。它是
 - [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [用 SSE 流式返回 LLM 响应](/zh/blog/streaming-llm-responses-spring-boot-sse/)
 - [Java 里的 Tool Calling](/zh/blog/spring-ai-tool-calling-java/)
+
+## 读后有感
+
+一段演示代码很难替团队做决定。我会请接手值班的同事分别在两个版本里追一条超时请求。能否找到请求编号、重试次数和工具耗时，直接影响一次故障要查多久。
+
+## 思考
+
+如果只能给两个实现各做一次演练，哪种故障最能考验你们已有的日志和监控？

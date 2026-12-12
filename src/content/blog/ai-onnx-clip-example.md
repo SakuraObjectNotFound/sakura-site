@@ -1,5 +1,5 @@
 ---
-title: "Clip in ONNX — a one-element change (Clip)"
+title: "Clip in ONNX — a one-element change, input shape [3]"
 description: "Trace Clip on fixture test_clip_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-07-27
 firstPublished: 2026-12-12
@@ -43,6 +43,18 @@ changed = 1
 first [1]: 0 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_clip_example", 0)
+```
+
+```text
+x[flat 0]: -2 -> -1
+y: [3] -> [3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_clip_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_clip_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,9 @@ first [1]: 0 -> 1
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Clip` fixture. Perturbing `x` at flat index 1 (`0` to `1`) changes one entry in `y`, compared with 0 at index 0 (`-2` to `-1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_clip_example`, use the same starting value at indices 1 and 0 and repeat both runs. Would the counts follow the values or the positions?

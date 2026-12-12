@@ -41,13 +41,28 @@ changed = 1
 first [1, 2, 0]: 1096955415 -> 1096955414
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_bitwise_xor_ui64_bcast_3v1d", 0)
+```
+
+```text
+x[flat 0]: 1791095845 -> 1791095846
+bitwisexor: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 0 -> 3
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_bitwise_xor_ui64_bcast_3v1d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_bitwise_xor_ui64_bcast_3v1d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-我会先在输出 `bitwisexor` 的 `[1, 2, 0]` 设检查点。该位置从 `1096955415` 变到 `1096955414`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `BitwiseXor` 的两次实验里，`changed` 都是 1。改输入索引 30，输出 `[1, 2, 0]` 从 `1096955415` 变为 `1096955414`。改索引 0，变化移到了 `[0, 0, 0]`，从 `0` 变为 `3`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`bitwisexor` 有 59 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_bitwise_xor_ui64_bcast_3v1d` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 2, 0]` 和 `[0, 0, 0]`？

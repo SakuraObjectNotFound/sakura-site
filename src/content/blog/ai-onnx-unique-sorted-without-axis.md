@@ -49,6 +49,22 @@ changed = 2
 first [2]: 2 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_unique_sorted_without_axis", 0)
+```
+
+```text
+X[flat 0]: 2 -> 3
+Y: [4] -> [3]
+indices: [4] -> [3]
+inverse_indices: [6] -> [6]
+changed = 3
+first [3]: 2 -> 1
+counts: [4] -> [3]
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_without_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_without_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -56,7 +72,9 @@ first [2]: 2 -> 1
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Changing `X` produced no difference above tolerance in `Y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `Unique` fixture. Perturbing `X` at flat index 3 (`3` to `4`) changes one entry in `inverse_indices`, compared with 3 at index 0 (`2` to `3`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 4 values in `Y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_unique_sorted_without_axis`, use the same starting value at indices 3 and 0 and repeat both runs. Would the counts follow the values or the positions?

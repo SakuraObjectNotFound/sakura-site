@@ -36,7 +36,7 @@ Take a working 4.0.5 call to `from_pretrained` and repeat it on 4.0.7 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `subfolder` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pyannote.audio.core.pipeline.Pipeline.from_pretrained` gained `subfolder` with a default in 4.0.7. I would first replay the call used in 4.0.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

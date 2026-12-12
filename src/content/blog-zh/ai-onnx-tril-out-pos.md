@@ -41,6 +41,19 @@ changed = 1
 first [2, 0]: 7 -> 8
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_tril_out_pos", 0)
+```
+
+```text
+x[flat 0]: 5 -> 6
+y: [4, 5] -> [4, 5]
+changed = 1
+first [0, 0]: 5 -> 6
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_tril_out_pos](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tril_out_pos)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,11 @@ first [2, 0]: 7 -> 8
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[2, 0]` 设检查点。该位置从 `7` 变到 `8`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Trilu` 的两次实验里，`changed` 都是 1。改输入索引 10，输出 `[2, 0]` 从 `7` 变为 `8`。改索引 0，变化移到了 `[0, 0]`，从 `5` 变为 `6`。只检查变化数量，坐标写错了也察觉不到。
+
+我还会把 `test_tril_out_pos` 和 [`test_tril_pos`](/zh/blog/ai-onnx-tril-pos/) 的第一次运行并排看。若只留下输出形状和变化数量，能从记录里认出用的是哪一份输入吗？
 
 ## 思考
-`y` 有 19 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_tril_out_pos` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[2, 0]` 和 `[0, 0]`？

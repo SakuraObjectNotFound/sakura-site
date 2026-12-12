@@ -36,7 +36,7 @@ Take a working 1.19.0 call to `run_job` and repeat it on 1.20.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `ssh` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`huggingface_hub.hf_api.HfApi.run_job` gained `ssh` with a default in 1.20.0. I would first replay the call used in 1.19.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

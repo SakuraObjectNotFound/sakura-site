@@ -39,8 +39,8 @@ Find a call to `search_memory` in your tests that worked with 2.3.26. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `run_context` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.tools.mem0.Mem0Tools.search_memory` requires `run_context` in 2.4.0. The name `session_state` from 2.3.26 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `run_context`? What should happen if it reaches `search_memory` without that value?
+Which layer builds the arguments for `agno.tools.mem0.Mem0Tools.search_memory`? What test would tell you whether it still controls `run_context` after the move from 2.3.26 to 2.4.0?

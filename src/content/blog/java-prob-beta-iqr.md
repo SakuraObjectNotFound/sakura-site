@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+Mark the median 0.26445 between 0.1611629 and 0.3894795. The lower half of that interval spans 0.1032871 and the upper half spans 0.1250295. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `BetaDistribution(2, 5)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `BooleanUtils.toBooleanObje
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+I would keep separate assertions for `BooleanUtils.toBooleanObject("")` and `BooleanUtils.toBooleanObject("0")`. They return `null` and `false`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `BooleanUtils.toBooleanObject`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `BooleanUtils.toBooleanObject` on your own data, which input would need a different downstream action from the case returning `true`?

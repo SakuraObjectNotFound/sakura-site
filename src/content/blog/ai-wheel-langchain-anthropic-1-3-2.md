@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain_anthropic-1.3.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for anthropic beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `anthropic 0.75.0` as a boundary case. It satisfies the specifier in `langchain-anthropic 1.3.1` and falls outside the one in 1.3.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `anthropic`? What version would the resolver pick after the upgrade?
+Does the version of `anthropic` used with `langchain-anthropic 1.3.2` meet both `<1.0.0,>=0.75.0` and `<1.0.0,>=0.78.0`? Which constraint could block a rollback?

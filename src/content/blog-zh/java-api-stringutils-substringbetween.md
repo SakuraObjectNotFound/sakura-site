@@ -50,7 +50,9 @@ class Demo {
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-再试一次相邻的两处匹配，并保留原始下标。查找结果用于切片或高亮时，调用方还需要处理匹配失败的返回值。
+
+`StringUtils.substringBetween("abca", "a")` 返回 `"bc"`，长度为 2。再看 `StringUtils.substringBetween("abca", "")`，结果是 `""`，长度为 0。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringUtils.substringBetween` 用在自己的数据里，哪一种输入必须与 `bc` 对应的情况分开处理？

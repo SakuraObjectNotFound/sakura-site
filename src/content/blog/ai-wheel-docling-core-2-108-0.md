@@ -36,8 +36,8 @@ Take a working 2.107.1 call to `save_as_doclang_archive` and repeat it on 2.108.
 
 ## Reflections
 
-I would record whether the caller supplies `allow_local_media` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.DoclingDocument.save_as_doclang_archive` gained `allow_local_media` with a default in 2.108.0. I would first replay the call used in 2.107.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_as_doclang_archive` use when you omit `allow_local_media` in 2.108.0? Which observable result would you compare with 2.107.1?
+Which layer builds the arguments for `docling_core.types.doc.document.DoclingDocument.save_as_doclang_archive`? What test would tell you whether it still controls `allow_local_media` after the move from 2.107.1 to 2.108.0?

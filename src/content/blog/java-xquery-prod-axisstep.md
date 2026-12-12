@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [0]
+  xs:integer = [0]
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [false]
+  xs:boolean = [false]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -58,7 +61,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The first run returns `["0"]` as displayed strings and the second returns `["1"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`count(<a><b/><b/></a>/b[1]/preceding-sibling::b)` and query 3 each yield one item, yet the type changes from `xs:integer` to `xs:boolean`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `0`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:integer`, how should it handle the `xs:boolean` returned by `empty(<e attr=""/>/descendant-or-self::node())`?

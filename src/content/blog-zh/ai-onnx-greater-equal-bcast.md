@@ -1,5 +1,5 @@
 ---
-title: "ONNX GreaterOrEqual：均分 广播"
+title: "ONNX GreaterOrEqual：将长度为 5 的向量广播到三维张量"
 description: "在 ONNX 16 号算子集中观察大于等于比较。固定 test_greater_equal_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
@@ -40,13 +40,29 @@ greater_equal: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_greater_equal_bcast", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+greater_equal: [3, 4, 5] -> [3, 4, 5]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_greater_equal_bcast](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_greater_equal_bcast)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-输入 `x` 的改动在输出 `greater_equal` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+在 `GreaterOrEqual` 中，一次把 `0.1549474` 改成 `1.154947`，另一次把 `1.764052` 改成 `2.764052`，`greater_equal` 都没有出现超出容差的差异。样本只覆盖了索引 30 和 0 的这两次改动。我会先保留改动前后的输入值，再找一个能让输出改变的例子。
+
+还有一组可以对照的输入。本例是 `float32 [3, 4, 5], float32 [5]`，[`test_greater_equal`](/zh/blog/ai-onnx-greater-equal/) 用的是 `float32 [3, 4, 5], float32 [3, 4, 5]`。两边都按展平索引改值，先把索引还原成坐标再比较。
 
 ## 思考
-这次 `greater_equal` 的 60 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+读一遍 `test_greater_equal_bcast` 的输入表。想让 `greater_equal` 至少有一处可见变化，你会先改哪个值？为什么？

@@ -36,7 +36,7 @@ Take a working 1.1.10 call to `task` and repeat it on 1.2.0 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langgraph.func.task` gained `timeout` with a default in 1.2.0. I would first replay the call used in 1.1.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

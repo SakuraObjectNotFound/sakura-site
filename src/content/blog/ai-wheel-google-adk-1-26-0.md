@@ -37,7 +37,7 @@ Find a call to `on_model_error_callback` in your tests that worked with 1.25.1. 
 
 ## Reflections
 
-I would record whether the caller supplies `llm_request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `google.adk.plugins.bigquery_agent_analytics_plugin.BigQueryAgentAnalyticsPlugin.on_model_error_callback` that omits `llm_request`. The 1.25.1 signature did not require it, but 1.26.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

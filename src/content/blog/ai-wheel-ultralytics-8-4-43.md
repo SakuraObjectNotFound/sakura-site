@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `convert_ndjson_to_yolo_if_needed` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 8.4.43 source contains a synchronous definition for `ultralytics.data.utils.convert_ndjson_to_yolo_if_needed`. The scan found none at that path in 8.4.42. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

@@ -42,7 +42,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
+
 Feed 12.01 into the error path as well. Silent truncation would lose part of a record.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Change the fractional part of the first input to .01. Which conversion rejects it, and where would you preserve the row number?

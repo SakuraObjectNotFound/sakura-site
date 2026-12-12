@@ -42,6 +42,19 @@ changed = 1
 first [1, 2, 0]: 0 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_bitwise_xor_i16_3d", 0)
+```
+
+```text
+x[flat 0]: 29733 -> 29734
+bitwisexor: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 0 -> 3
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_bitwise_xor_i16_3d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_bitwise_xor_i16_3d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 2, 0]: 0 -> 1
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `bitwisexor` at `[1, 2, 0]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `BitwiseXor` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `0` to `1`. Editing 0 changes `[0, 0, 0]` from `0` to `3`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `bitwisexor`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_bitwise_xor_i16_3d` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

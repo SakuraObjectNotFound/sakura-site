@@ -37,8 +37,8 @@ For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up 
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.00375 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `google / gemini-3.7-flash`, 100 original requests cost USD 0.9894. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.75042. That is USD 0.23898 less.
 
 ## A question to consider
 
-At these rates, ten full retries per 100 requests add USD 0.09894. Would halving every input cover those retries if output lengths stayed the same? Compare 100 original requests with 110 shorter ones in the calculator.
+For 110 calls to `google / gemini-3.7-flash` with 4,096 input tokens each and a budget of USD 0.9894, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

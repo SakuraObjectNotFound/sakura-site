@@ -36,7 +36,7 @@ Take a working 1.0.24 call to `projection` and repeat it on 1.0.25 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `caution` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.optim.adamp.projection` gained `caution` with a default in 1.0.25. I would first replay the call used in 1.0.24, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -4,6 +4,7 @@ description: "Text may refer to the image immediately following it. Render parts
 pubDate: "2026-10-31"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
 ---
 
 > Series date 2026-10-31. Written and first posted on 12 December 2026.

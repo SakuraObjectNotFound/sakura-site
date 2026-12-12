@@ -36,7 +36,7 @@ Take a working 1.102.0 call to `run_ag_ui` and repeat it on 1.103.0 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `allowed_file_url_force_download` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_ai.ag_ui.run_ag_ui` gained `allowed_file_url_force_download` with a default in 1.103.0. I would first replay the call used in 1.102.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -37,7 +37,7 @@ Take a working 2.24.1 call to `run` and repeat it on 2.25.0 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `user_prompt` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`haystack.components.agents.agent.Agent.run` still accepts `messages` in 2.25.0, but callers can now omit it. I would replay the value used with 2.24.1 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

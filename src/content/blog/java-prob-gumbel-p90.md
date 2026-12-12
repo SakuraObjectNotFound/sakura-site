@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Maxima depend on block length. Minute-level and hourly maxima support different fitted parameters.
+
+Putting the quantile 14.5007347 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 14.5007347 down to a whole number. Would `GumbelDistribution(10, 2)` still cover 90%, and how would you check?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.toFloat("")` t
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `NumberUtils.toFloat("")` supplied `0.0` (`Float`) and `NumberUtils.toFloat("é", 5.0f)` supplied `5.0` (`Float`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0.0`?
+
+When you use `NumberUtils.toFloat` on your own data, which input would need a different downstream action from the case returning `0.0`?

@@ -41,13 +41,28 @@ changed = 1
 first []: -2 -> -3
 ```
 
+## Try a different input position
+
+```python
+probe("test_det_2d", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [] -> []
+changed = 1
+first []: -2 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_det_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_det_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[]`. It moves from `-2` to `-3`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 2 and 0 both reach `[]` in `y`. Its original value of `-2` becomes `-3` and `1` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-All 1 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_det_2d`, change both inputs together. Could you predict the change at `[]` by adding the two separate effects?

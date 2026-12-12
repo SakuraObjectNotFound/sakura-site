@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The exponential waiting time is memoryless. Scheduled bursts give you a reason to revisit that assumption.
+
+Putting the quantile 13.8155106 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 13.8155106 down to a whole number. Would `ExponentialDistribution(6)` still cover 90%, and how would you check?

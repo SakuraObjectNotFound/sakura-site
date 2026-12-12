@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langgraph_prebuilt-1.0.6-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for langgraph-checkpoint beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `langgraph-checkpoint 4.0.0` as a boundary case. It satisfies the specifier in `langgraph-prebuilt 1.0.6` and falls outside the one in 1.0.5. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `langgraph-checkpoint`? What version would the resolver pick after the upgrade?
+Does the version of `langgraph-checkpoint` used with `langgraph-prebuilt 1.0.6` meet both `<4.0.0,>=2.1.0` and `<5.0.0,>=2.1.0`? Which constraint could block a rollback?

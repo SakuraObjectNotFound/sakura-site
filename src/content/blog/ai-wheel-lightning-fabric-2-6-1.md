@@ -36,8 +36,8 @@ Take a working 2.6.0 call to `load` and repeat it on 2.6.1 with the same argumen
 
 ## Reflections
 
-I would record whether the caller supplies `weights_only` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`lightning_fabric.fabric.Fabric.load` gained `weights_only` with a default in lightning-fabric 2.6.1. I would first replay the call used in 2.6.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `load` use when you omit `weights_only` in 2.6.1? Which observable result would you compare with 2.6.0?
+Save model parameters and a training step in a test checkpoint you created. Which fields does `Fabric.load` restore when you pass `weights_only` explicitly and when you omit it?

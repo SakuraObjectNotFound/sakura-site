@@ -40,6 +40,19 @@ y: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_thresholdedrelu", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 0 -> 2.764052
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu)
@@ -49,8 +62,8 @@ changed = 0
 
 ## Reflections
 
-This pair can tell you whether a configuration was applied. Both thresholds, 1 and 2, produce zero for 0.1549474. The new input, 1.154947, sits between them. A runtime that drops the attribute and falls back to the default will now reveal the mistake.
+Each run starts from the original `ThresholdedRelu` fixture. Perturbing `x` at flat index 30 (`0.1549474` to `1.154947`) changes 0 entries in `y`, compared with 1 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
 
-Could a test with an input of 3 still distinguish the default threshold from the configured one?
+In `test_thresholdedrelu`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

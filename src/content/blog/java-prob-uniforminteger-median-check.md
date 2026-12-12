@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 4 covers 42.8571429%, while 5 covers 57.1428571%. This step crosses the 50% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-If several observations land on the median cutoff, how would you split capacity into two equal groups?
+
+Under `UniformIntegerDistribution(2, 8)`, how many extra exceedances per thousand would you expect if the cutoff fell from 5 to 4?

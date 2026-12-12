@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "crewai-1.12.1-py3-none-any.whl" "crewai.memory.unifi
 
 ## Reflections
 
-I would record whether the caller supplies `root_scope` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.memory.unified_memory.Memory.remember` gained `root_scope` with a default in 1.12.1. I would first replay the call used in 1.11.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

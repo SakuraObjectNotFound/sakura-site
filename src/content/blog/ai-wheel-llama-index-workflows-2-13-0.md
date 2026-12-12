@@ -36,8 +36,8 @@ Take a working 2.12.2 call to `ResourceConfig` and repeat it on 2.13.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `label` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.resource.ResourceConfig` gained `label` with a default in 2.13.0. I would first replay the call used in 2.12.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `ResourceConfig` use when you omit `label` in 2.13.0? Which observable result would you compare with 2.12.2?
+Which layer builds the arguments for `workflows.resource.ResourceConfig`? What test would tell you whether it still controls `label` after the move from 2.12.2 to 2.13.0?

@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `set_grad_checkpointing` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.0.32 source contains a synchronous definition for `timm.models.emo.EMO.set_grad_checkpointing`. The scan found none at that path in 1.0.31. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

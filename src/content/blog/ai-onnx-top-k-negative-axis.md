@@ -45,6 +45,21 @@ changed = 2
 first [1, 0]: 3 -> 2
 ```
 
+## Try a different input position
+
+```python
+probe("test_top_k_negative_axis", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+values: [3, 3] -> [3, 3]
+changed = 0
+indices: [3, 3] -> [3, 3]
+changed = 1
+first [0, 2]: 1 -> 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_top_k_negative_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_top_k_negative_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +67,11 @@ first [1, 0]: 3 -> 2
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `values` at `[1, 1]`. It moves from `6` to `7`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `TopK` fixture. Perturbing `x` at flat index 6 (`6` to `7`) changes 2 entries in `indices`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_top_k`](/blog/ai-onnx-top-k/). Start with `axis` (`-1` here, `1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `values`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_top_k_negative_axis`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

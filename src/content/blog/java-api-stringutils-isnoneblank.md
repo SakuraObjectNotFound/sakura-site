@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.isNoneBlank("a
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+As an `if` condition, `StringUtils.isNoneBlank("a", "é")` takes the branch and `StringUtils.isNoneBlank("a", "")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `StringUtils.isNoneBlank` on your own data, which input would need a different downstream action from the case returning `false`?

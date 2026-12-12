@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "langchain-1.4.0-py3-none-any.whl" "langchain.mcp.ada
 
 ## 读后有感
 
-我会先查应用里谁引用了 `list_tools`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 1.4.0 的源码里，`langchain.mcp.adapter.MCPAdapter.list_tools` 是异步定义。1.3.18 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

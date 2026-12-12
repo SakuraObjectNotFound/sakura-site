@@ -36,7 +36,7 @@ Take a working 0.32.0 call to `call` and repeat it on 0.33.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `attention_mask` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras_hub.src.models.gemma4.gemma4_decoder_block.Gemma4TextDecoderBlock.call` gained `attention_mask` with a default in 0.33.0. I would first replay the call used in 0.32.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

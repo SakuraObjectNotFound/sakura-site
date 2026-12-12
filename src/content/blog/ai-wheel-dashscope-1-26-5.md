@@ -36,8 +36,8 @@ Take a working 1.26.4 call to `update_session` and repeat it on 1.26.5 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `input_audio_config` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.audio.qwen_omni.omni_realtime.OmniRealtimeConversation.update_session` gained `input_audio_config` with a default in 1.26.5. I would first replay the call used in 1.26.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `update_session` use when you omit `input_audio_config` in 1.26.5? Which observable result would you compare with 1.26.4?
+Which layer builds the arguments for `dashscope.audio.qwen_omni.omni_realtime.OmniRealtimeConversation.update_session`? What test would tell you whether it still controls `input_audio_config` after the move from 1.26.4 to 1.26.5?

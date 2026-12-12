@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [a text Node]
+  XdmNode = [a text Node]
 items = 1
-  value = [A text Node]
+  XdmNode = [A text Node]
 items = 1
-  value = [text node]
+  XdmNode = [text node]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -57,7 +60,9 @@ items = 1
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-第一组返回 `["a text Node"]`，第二组是 `["A text Node"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`let $var := text {"a text Node"} return fn:root($var)` 的结果仍是节点。取出 `a text Node` 只能看见它的文本，若要沿父子关系继续查询，就得把 `XdmNode` 本身留下来。
 
 ## 思考
-第一个结果打印为 `a text Node`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+在 Java 端对返回的节点再调用一次 `getRoot()`，得到的节点和原节点有什么关系？

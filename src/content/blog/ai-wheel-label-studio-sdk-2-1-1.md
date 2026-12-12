@@ -37,8 +37,8 @@ Find a call to `create` in your tests that worked with 2.1.0. Bind its arguments
 
 ## Reflections
 
-I would record whether the caller supplies `regex_filter` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `label_studio_sdk.export_storage.s3.client.S3Client.create` that omits `project`. The 2.1.0 signature did not require it, but 2.1.1 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `project`? What should happen if it reaches `create` without that value?
+Which layer builds the arguments for `label_studio_sdk.export_storage.s3.client.S3Client.create`? What test would tell you whether it still controls `project` after the move from 2.1.0 to 2.1.1?

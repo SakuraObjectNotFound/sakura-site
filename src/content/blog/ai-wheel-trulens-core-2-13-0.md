@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "trulens_core-2.13.0-py3-none-any.whl" "trulens.core.
 
 ## Reflections
 
-I would record whether the caller supplies `matched_record_ids` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trulens.core.database.base.DB.get_records_and_feedback` gained `matched_record_ids` with a default in 2.13.0. I would first replay the call used in 2.12.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_records_and_feedback` use when you omit `matched_record_ids` in 2.13.0? Which observable result would you compare with 2.12.0?
+Which layer builds the arguments for `trulens.core.database.base.DB.get_records_and_feedback`? What test would tell you whether it still controls `matched_record_ids` after the move from 2.12.0 to 2.13.0?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Timer resolution collapses continuous delays into buckets. Collision rates also depend on the bucket width.
+
+At 6, the cumulative share reaches 66.6666667%. Of the original population, 16.6666667% lies at or below 3. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 3 under `UniformRealDistribution(2, 8)`? Would rounding the observations first change the count?

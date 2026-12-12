@@ -1,5 +1,5 @@
 ---
-title: "ONNX GridSample：反射 填充"
+title: "ONNX GridSample：反射填充"
 description: "在 ONNX 22 号算子集中观察网格采样。固定 test_gridsample_reflection_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-10-25
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 6
 first [0, 0, 0, 0]: 2.5 -> 3
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_gridsample_reflection_padding", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 4] -> [1, 1, 2, 4]
+changed = 3
+first [0, 0, 0, 1]: 0 -> 1
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_gridsample_reflection_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gridsample_reflection_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 2.5 -> 3
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `2.5` 变到 `3`，同一输出共有 6 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `GridSample` 的原始输入。改 `X` 的展平索引 3（`3` 到 `4`），`Y` 有 6 项变化。改索引 0（`0` 到 `1`），变化的有 3 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`Y` 有 2 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_gridsample_reflection_padding` 中，若把索引 3 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

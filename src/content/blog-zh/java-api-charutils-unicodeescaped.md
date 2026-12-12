@@ -49,7 +49,9 @@ class Demo {
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-转义取决于文本下一步要进入的格式。往返测试要用同一种格式的读写器；数据再次进入其他格式之前，还要按新边界处理。
+
+我会为 `CharUtils.unicodeEscaped('L')` 和 `CharUtils.unicodeEscaped(null)` 分别保留断言。前者返回 `"\\u004c"`，后者返回 `null`。如果在记录结果时就把空引用换成默认值，排查时还得重跑一遍才能知道 `CharUtils.unicodeEscaped` 究竟返回了什么。
 
 ## 思考
+
 把 `CharUtils.unicodeEscaped` 用在自己的数据里，哪一种输入必须与 `\u004c` 对应的情况分开处理？

@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 5 covers 88.2151261%, while 6 covers 96.1399157%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `BinomialDistribution(12, 0.3)`, how many extra exceedances per thousand would you expect if the cutoff fell from 6 to 5?

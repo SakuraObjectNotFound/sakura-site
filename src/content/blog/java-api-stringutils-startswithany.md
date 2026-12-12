@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.startsWithAny(
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+As an `if` condition, `StringUtils.startsWithAny("abcxyz", "")` takes the branch and `StringUtils.startsWithAny("", "")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `StringUtils.startsWithAny` on your own data, which input would need a different downstream action from the case returning `false`?

@@ -44,6 +44,25 @@ first [0]: 1 -> 2
 counts: [2] -> [3]
 ```
 
+## Try a different input position
+
+```python
+probe("test_unique_sorted_with_negative_axis", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3, 2] -> [3, 2]
+changed = 1
+first [0, 1]: 1 -> 2
+indices: [2] -> [2]
+changed = 0
+inverse_indices: [3] -> [3]
+changed = 0
+counts: [2] -> [2]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_negative_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_negative_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +70,9 @@ counts: [2] -> [3]
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The shape of `Y` moves from `[3, 2]` to `[3, 3]`. The caller must establish how coordinates correspond before comparing elements.
+
+Each run starts from the original `Unique` fixture. Perturbing `X` at flat index 4 (`0` to `1`) changes 2 entries in `inverse_indices`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `inverse_indices`, 1 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_unique_sorted_with_negative_axis`, use the same starting value at indices 4 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -42,6 +42,19 @@ changed = 119
 first [0, 0, 0, 0]: 0.6302858 -> 0.6311034
 ```
 
+## Try a different input position
+
+```python
+probe("test_rms_normalization_4d_axis0", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 120
+first [0, 0, 0, 0]: 0.6302858 -> 0.9712095
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_rms_normalization_4d_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_rms_normalization_4d_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 0, 0, 0]: 0.6302858 -> 0.6311034
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 0, 0]`. It moves from `0.6302858` to `0.6311034`, with 119 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `RMSNormalization` fixture. Perturbing `X` at flat index 60 (`-0.6724604` to `0.3275396`) changes 119 entries in `Y`, compared with 120 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 1 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_rms_normalization_4d_axis0`, use the same starting value at indices 60 and 0 and repeat both runs. Would the counts follow the values or the positions?

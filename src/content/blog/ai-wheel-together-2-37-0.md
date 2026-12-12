@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "together-2.37.0-py3-none-any.whl" "together.resource
 
 ## Reflections
 
-I would record whether the caller supplies `instance_cluster_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.beta.clusters.storage.StorageResource.create` gained `instance_cluster_id` with a default in 2.37.0. I would first replay the call used in 2.36.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

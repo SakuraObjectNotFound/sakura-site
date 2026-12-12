@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.reverseDelimit
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`StringUtils.reverseDelimited("", '.')` returns `""` of length 0. Compare `StringUtils.reverseDelimited(" ", '.')`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a b c`?
+
+When you use `StringUtils.reverseDelimited` on your own data, which input would need a different downstream action from the case returning `a b c`?

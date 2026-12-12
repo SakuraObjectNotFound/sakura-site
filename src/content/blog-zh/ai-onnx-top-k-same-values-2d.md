@@ -44,6 +44,21 @@ changed = 3
 first [1, 0]: 0 -> 2
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_top_k_same_values_2d", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+values: [3, 3] -> [3, 3]
+changed = 1
+first [0, 0]: 0 -> 1
+indices: [3, 3] -> [3, 3]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_top_k_same_values_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_top_k_same_values_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +66,9 @@ first [1, 0]: 0 -> 2
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-我会先在输出 `values` 的 `[1, 0]` 设检查点。该位置从 `1` 变到 `2`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `TopK` 的原始输入。改 `x` 的展平索引 6（`1` 到 `2`），`indices` 有 3 项变化。改索引 0（`0` 到 `1`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`values` 有 8 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_top_k_same_values_2d` 中，若把索引 6 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

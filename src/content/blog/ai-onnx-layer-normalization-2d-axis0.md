@@ -49,6 +49,25 @@ changed = 1
 first [0, 0]: 1.083743 -> 1.019845
 ```
 
+## Try a different input position
+
+```python
+probe("test_layer_normalization_2d_axis0", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [3, 4] -> [3, 4]
+changed = 12
+first [0, 0]: 3.107588 -> 3.67386
+Mean: [1, 1] -> [1, 1]
+changed = 1
+first [0, 0]: 0.7482124 -> 0.8315458
+InvStdDev: [1, 1] -> [1, 1]
+changed = 1
+first [0, 0]: 1.083743 -> 0.9547122
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_2d_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_2d_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -56,7 +75,9 @@ first [0, 0]: 1.083743 -> 1.019845
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0]`. It moves from `3.107588` to `2.99351`, with 12 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 6 and 0 of `X` in separate `LayerNormalization` runs. Each run changed 12 entries in `Y`. The first reported coordinates were `[0, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-All 12 values in `Y` changed. Can you find an input for which at least one stays the same?
+
+In `test_layer_normalization_2d_axis0`, can `first` tell you how much the two sets of 12 positions overlap? Which indices would you retain?

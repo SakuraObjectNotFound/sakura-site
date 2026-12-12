@@ -44,7 +44,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`NumberUtils.createInteger("+0xF")` returned `15`. When I tried `NumberUtils.createInteger("x")`, it threw `NumberFormatException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `15`?
+
+When you use `NumberUtils.createInteger` on your own data, which input would need a different downstream action from the case returning `15`?

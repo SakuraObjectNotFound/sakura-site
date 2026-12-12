@@ -36,8 +36,8 @@ Take a working 1.0.28 call to `create_loader` and repeat it on 1.0.29 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `input_size_choices` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.data.loader.create_loader` gained `input_size_choices` with a default in 1.0.29. I would first replay the call used in 1.0.28, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `create_loader` use when you omit `input_size_choices` in 1.0.29? Which observable result would you compare with 1.0.28?
+Which layer builds the arguments for `timm.data.loader.create_loader`? What test would tell you whether it still controls `input_size_choices` after the move from 1.0.28 to 1.0.29?

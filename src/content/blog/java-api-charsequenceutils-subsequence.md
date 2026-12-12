@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `CharSequenceUtils.subSeque
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`CharSequenceUtils.subSequence("012", 2)` returned `"2"`. When I tried `CharSequenceUtils.subSequence("", 2)`, it threw `StringIndexOutOfBoundsException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `012`?
+
+When you use `CharSequenceUtils.subSequence` on your own data, which input would need a different downstream action from the case returning `012`?

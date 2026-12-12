@@ -36,7 +36,7 @@ Take a working 2.25.0 call to `serialize_dict_state_data` and repeat it on 2.26.
 
 ## Reflections
 
-I would record whether the caller supplies `encode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.context.state_store.serialize_dict_state_data` gained `encode` with a default in 2.26.0. I would first replay the call used in 2.25.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

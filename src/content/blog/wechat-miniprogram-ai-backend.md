@@ -1,7 +1,7 @@
 ---
 title: "WeChat Mini Program + Spring Boot AI Backend: Architecture Notes"
 description: "What changes when the client is a WeChat mini program: auth, streaming, rate limits, moderation, and the compliance details teams miss."
-summaryZh: "微信小程序接 LLM 的后端架构：code2session、WebSocket 流式、按 openid 限流、内容审核与域名/备案约束。"
+summaryZh: "当客户端是微信小程序：登录、WebSocket 流式、按 openid 限流、内容审核，以及域名/备案这些容易漏的约束。"
 pubDate: 2026-10-28
 updatedDate: "2026-12-12"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
@@ -126,3 +126,11 @@ If you are building this and want a second pair of eyes on the architecture, the
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
 - [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
+
+## Reflections
+
+When a phone switches from Wi-Fi to mobile data, a message can reach the server just as its acknowledgement goes missing. I would reconnect with the last acknowledged sequence number and keep resuming a conversation separate from starting a fresh reply.
+
+## A question to consider
+
+The reader returns to a half-rendered reply that the server has already finished. Where should replay begin?

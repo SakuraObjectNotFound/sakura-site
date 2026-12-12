@@ -37,8 +37,8 @@ Search your call sites for `device`. Trace one value through the wrapper down to
 
 ## Reflections
 
-I would record whether the caller supplies `device_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `scikit-learn 1.9.0`, I would search configuration dictionaries for `device`. The signature of `sklearn.utils.estimator_checks.check_array_api_input` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `device` go when you replay a call to `check_array_api_input` against 1.9.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `sklearn.utils.estimator_checks.check_array_api_input`? What test would tell you whether it still controls `device` after the move from 1.8.0 to 1.9.0?

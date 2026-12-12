@@ -36,7 +36,7 @@ Take a working 1.0.29 call to `get_block_fn` and repeat it on 1.0.30 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `block_idx` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.models.naflexvit.get_block_fn` gained `block_idx` with a default in 1.0.30. I would first replay the call used in 1.0.29, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -56,7 +56,9 @@ changed = 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
+
 I would put the first checkpoint on `X_new` at `[0]`. It moves from `1.025036` to `-0.7246003`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
 
 ## A question to consider
-This input has one position. If you retain the type and shape but choose another valid value, which output would you inspect first?
+
+In `test_adam`, replace the single input value while preserving its type and shape. Which output would you examine first?

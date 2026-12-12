@@ -40,6 +40,19 @@ changed = 1
 first [1, 2]: 15959 -> 16282
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_cast_FLOAT_to_BFLOAT16", 0)
+```
+
+```text
+input[flat 0]: 0.4789255 -> 1.478925
+output: [3, 4] -> [3, 4]
+changed = 1
+first [0, 0]: 16117 -> 16317
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_cast_FLOAT_to_BFLOAT16](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_cast_FLOAT_to_BFLOAT16)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ first [1, 2]: 15959 -> 16282
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-我会先在输出 `output` 的 `[1, 2]` 设检查点。该位置从 `15959` 变到 `16282`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Cast` 的两次实验里，`changed` 都是 1。改输入索引 6，输出 `[1, 2]` 从 `15959` 变为 `16282`。改索引 0，变化移到了 `[0, 0]`，从 `16117` 变为 `16317`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`output` 有 11 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_cast_FLOAT_to_BFLOAT16` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 2]` 和 `[0, 0]`？

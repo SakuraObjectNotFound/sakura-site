@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "txtai-9.13.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for tqdm beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`txtai 9.13.0` lists `tqdm` as a direct dependency. I would check the 9.12.0 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `tqdm`? What version would the resolver pick after the upgrade?
+When moving to `txtai 9.13.0`, which package in your environment sets the tightest constraint on `tqdm`? What version would the resolver pick after the upgrade?

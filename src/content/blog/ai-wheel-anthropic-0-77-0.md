@@ -36,8 +36,8 @@ Take a working 0.76.0 call to `stream` and repeat it on 0.77.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `output_config` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.messages.messages.Messages.stream` gained `output_config` with a default in 0.77.0. I would first replay the call used in 0.76.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `stream` use when you omit `output_config` in 0.77.0? Which observable result would you compare with 0.76.0?
+Which layer builds the arguments for `anthropic.resources.messages.messages.Messages.stream`? What test would tell you whether it still controls `output_config` after the move from 0.76.0 to 0.77.0?

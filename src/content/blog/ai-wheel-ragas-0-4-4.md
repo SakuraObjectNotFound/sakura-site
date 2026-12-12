@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "ragas-0.4.4-py3-none-any.whl" "ragas.llms.base.llm_f
 
 ## Reflections
 
-I would record whether the caller supplies `mode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`ragas.llms.base.llm_factory` gained `mode` with a default in 0.4.4. I would first replay the call used in 0.4.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

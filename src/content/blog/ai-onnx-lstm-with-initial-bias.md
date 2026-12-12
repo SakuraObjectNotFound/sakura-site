@@ -44,6 +44,19 @@ changed = 4
 first [0, 1, 0]: 0.5367278 -> 0.5571486
 ```
 
+## Try a different input position
+
+```python
+probe("test_lstm_with_initial_bias", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y_h: [1, 3, 4] -> [1, 3, 4]
+changed = 4
+first [0, 0, 0]: 0.2560645 -> 0.2957163
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lstm_with_initial_bias](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lstm_with_initial_bias)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +64,9 @@ first [0, 1, 0]: 0.5367278 -> 0.5571486
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `Y_h` at `[0, 1, 0]`. It moves from `0.5367278` to `0.5571486`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 4 and 0 of `X` in separate `LSTM` runs. Each run changed 4 entries in `Y_h`. The first reported coordinates were `[0, 1, 0]` and `[0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y_h`, 8 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_lstm_with_initial_bias`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

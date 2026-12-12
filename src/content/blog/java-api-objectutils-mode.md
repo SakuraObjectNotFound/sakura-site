@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `ObjectUtils.mode("foo", "b
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+I would keep separate assertions for `ObjectUtils.mode("foo", "bar", "baz", "foo")` and `ObjectUtils.mode("", "bar", "baz", "foo")`. They return `"foo"` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `ObjectUtils.mode`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `foo`?
+
+When you use `ObjectUtils.mode` on your own data, which input would need a different downstream action from the case returning `foo`?

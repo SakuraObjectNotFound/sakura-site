@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Ranks start at one. Map unobserved keys explicitly before converting identifiers into ranks.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 14 covers 89.0839498%, while 15 covers 90.1651542%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `ZipfDistribution(30, 1.3)`, how many extra exceedances per thousand would you expect if the cutoff fell from 15 to 14?

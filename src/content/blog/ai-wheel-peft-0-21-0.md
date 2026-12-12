@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "peft-0.21.0-py3-none-any.whl" "peft.tuners.unilora.l
 
 ## Reflections
 
-I would record whether the caller supplies `config` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`peft.tuners.unilora.layer.UniLoraLayer.update_layer` requires `config` in 0.21.0. The name `r` from 0.20.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `config`? What should happen if it reaches `update_layer` without that value?
+Which layer builds the arguments for `peft.tuners.unilora.layer.UniLoraLayer.update_layer`? What test would tell you whether it still controls `config` after the move from 0.20.0 to 0.21.0?

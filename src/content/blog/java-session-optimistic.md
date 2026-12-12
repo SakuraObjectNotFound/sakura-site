@@ -4,6 +4,7 @@ description: "Two tabs read revision seven. Once the first writer advances it, t
 pubDate: "2026-10-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
 ---
 
 > Series date 2026-10-26. Written and first posted on 12 December 2026.

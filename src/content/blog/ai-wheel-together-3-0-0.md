@@ -39,8 +39,8 @@ Find a call to `retrieve` in your tests that worked with 2.42.0. Bind its argume
 
 ## Reflections
 
-I would record whether the caller supplies `id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.endpoints.endpoints.EndpointsResource.retrieve` requires `id` in 3.0.0. The name `endpoint_id` from 2.42.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `id`? What should happen if it reaches `retrieve` without that value?
+Which layer builds the arguments for `together.resources.endpoints.endpoints.EndpointsResource.retrieve`? What test would tell you whether it still controls `id` after the move from 2.42.0 to 3.0.0?

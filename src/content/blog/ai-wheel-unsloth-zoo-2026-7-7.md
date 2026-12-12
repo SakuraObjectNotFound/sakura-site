@@ -36,8 +36,8 @@ Take a working 2026.7.6 call to `iterate_training_batches` and repeat it on 2026
 
 ## Reflections
 
-I would record whether the caller supplies `require_replayable` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.utils.iterate_training_batches` gained `require_replayable` with a default in 2026.7.7. I would first replay the call used in 2026.7.6, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `iterate_training_batches` use when you omit `require_replayable` in 2026.7.7? Which observable result would you compare with 2026.7.6?
+Which layer builds the arguments for `unsloth_zoo.mlx.utils.iterate_training_batches`? What test would tell you whether it still controls `require_replayable` after the move from 2026.7.6 to 2026.7.7?

@@ -42,7 +42,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
+
 A numeric key groups equal amounts while the original scale can still drive invoice display.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Two amounts differ by one trailing zero. If both are normalised and written as map keys, which value remains?

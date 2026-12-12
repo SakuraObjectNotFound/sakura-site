@@ -36,7 +36,7 @@ Take a working 1.3.1 call to `fit_loop` and repeat it on 1.4.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `_routing_method` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`skorch.net.NeuralNet.fit_loop` gained `_routing_method` with a default in 1.4.0. I would first replay the call used in 1.3.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

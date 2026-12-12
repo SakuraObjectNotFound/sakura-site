@@ -4,6 +4,7 @@ description: "A raw dot product favours magnitude. For small finite two-dimensio
 pubDate: "2026-09-12"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "向量长度不同时，原始点积会偏向大数值。以二维有限小数为教学样本，除以两个范数；零向量没有方向，单列为无分数。"
 ---
 
 > Series date 2026-09-12. Written and first posted on 12 December 2026.

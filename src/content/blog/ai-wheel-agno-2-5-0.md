@@ -36,7 +36,7 @@ Take a working 2.4.8 call to `delete_session` and repeat it on 2.5.0 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `user_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.client.os.AgentOSClient.delete_session` gained `user_id` with a default in 2.5.0. I would first replay the call used in 2.4.8, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

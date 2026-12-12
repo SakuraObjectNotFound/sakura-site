@@ -1,7 +1,7 @@
 ---
 title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
 description: "Add Spring AI RAG to a Spring Boot app with pgvector, JWT-verified tenant filtering, ingestion, retrieval, prompt assembly, and a production checklist."
-summaryZh: "在现有 Spring Boot 服务里用 Spring AI + pgvector 加 RAG：分块、入库、按租户检索、提示词组装，以及上线后最容易踩的坑。"
+summaryZh: "在现有 Spring Boot 服务中接入 Spring AI RAG，配置 pgvector、JWT 租户过滤、文档入库、检索和提示词组装。"
 pubDate: 2026-12-01
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
@@ -356,3 +356,11 @@ Use the operational database for order counts and the current status of a transa
 - [Streaming LLM responses with SSE](/blog/streaming-llm-responses-spring-boot-sse/)
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
+
+## Reflections
+
+Give both shops the same return window. A lookup can cross the tenant boundary and still produce the correct number of days. That makes the shared answer a useful test case. Check the shop ID of every candidate first, then check the answer. The two assertions catch different faults.
+
+## A question to consider
+
+Shop A has no returns manual. Shop B has an excellent match. What should the retriever return for A, and what should the customer see?

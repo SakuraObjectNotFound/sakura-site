@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,12 +46,12 @@ class Demo {
 
 ```text
 items = 1
-  value = [1.01]
+  xs:float = [1.01]
 items = 1
-  value = [abc]
+  xs:string = [abc]
 items = 2
-  value = [xyz]
-  value = [b]
+  xs:string = [xyz]
+  xs:string = [b]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -61,7 +64,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The first run returns `["1.01"]` as displayed strings and the second returns `["abc"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `fn:remove ( (xs:string("xyz"), (), (), "a" , "b"), 2)` would keep `xyz`. This run produced 2 items and ended with `b`. An assertion on the first value alone could let 1 missing items go unnoticed.
 
 ## A question to consider
-Query 3 returns 2 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `fn:remove( (xs:float("1.01"), xs:string("a")), 2)`. How would you test all 2 items in result 3 for both omissions and changes in order?

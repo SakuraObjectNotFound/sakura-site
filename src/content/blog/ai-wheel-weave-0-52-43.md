@@ -36,7 +36,7 @@ Search your call sites for `return_type`. Trace one value through the wrapper do
 
 ## Reflections
 
-I would record whether the caller supplies `return_type` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `weave 0.52.43`, I would search configuration dictionaries for `return_type`. The signature of `weave.trace_server.llm_completion.lite_llm_completion` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

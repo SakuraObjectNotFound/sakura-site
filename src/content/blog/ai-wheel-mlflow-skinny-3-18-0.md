@@ -37,7 +37,7 @@ Find a call to `search_mcp_servers` in your tests that worked with 3.17.2. Bind 
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `mlflow.server.mcp_server_api.search_mcp_servers` that omits `request`. The 3.17.2 signature did not require it, but 3.18.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

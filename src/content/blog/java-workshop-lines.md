@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
+
 Counting the final cursor position as a record inflates the import preview.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Replace each line feed with a carriage return and line feed. Does the second example produce a different line count?

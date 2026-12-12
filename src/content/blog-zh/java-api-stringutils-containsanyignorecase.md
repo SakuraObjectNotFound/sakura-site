@@ -50,7 +50,9 @@ class Demo {
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-把规则应用到用户文字之前，增加含重音的字母、全角数字或混合大小写的样本。协议字段与显示名称经常需要不同的字符范围。
+
+把 `StringUtils.containsAnyIgnoreCase` 放进 `if`，`StringUtils.containsAnyIgnoreCase("abc", "d", "abc")` 会进入分支，`StringUtils.containsAnyIgnoreCase("", "d", "abc")` 则会跳过。做回归测试时，我会给两条路径各留一个可观察的结果，以免只测到了条件成立的那一边。
 
 ## 思考
+
 把 `StringUtils.containsAnyIgnoreCase` 用在自己的数据里，哪一种输入必须与 `false` 对应的情况分开处理？

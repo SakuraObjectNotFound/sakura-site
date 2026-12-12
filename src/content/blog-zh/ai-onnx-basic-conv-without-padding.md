@@ -41,6 +41,19 @@ changed = 9
 first [0, 0, 0, 0]: 54 -> 55
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_basic_conv_without_padding", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 3, 3] -> [1, 1, 3, 3]
+changed = 1
+first [0, 0, 0, 0]: 54 -> 55
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_basic_conv_without_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_basic_conv_without_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 54 -> 55
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `54` 变到 `55`，同一输出共有 9 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `Conv` 的原始输入。改 `x` 的展平索引 12（`12` 到 `13`），`y` 有 9 项变化。改索引 0（`0` 到 `1`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `y` 的全部 9 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_basic_conv_without_padding` 中，若把索引 12 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

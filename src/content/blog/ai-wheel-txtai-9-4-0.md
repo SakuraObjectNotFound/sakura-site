@@ -36,8 +36,8 @@ Take a working 9.3.0 call to `tokenize` and repeat it on 9.4.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `whitespace` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`txtai.pipeline.data.tokenizer.Tokenizer.tokenize` gained `whitespace` with a default in 9.4.0. I would first replay the call used in 9.3.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `tokenize` use when you omit `whitespace` in 9.4.0? Which observable result would you compare with 9.3.0?
+Which layer builds the arguments for `txtai.pipeline.data.tokenizer.Tokenizer.tokenize`? What test would tell you whether it still controls `whitespace` after the move from 9.3.0 to 9.4.0?

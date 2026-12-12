@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `WordUtils.abbreviate("0123
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+I compared `"01234"` from `WordUtils.abbreviate("0123456789", 0, 5, "")` with `"0123456789"` from `WordUtils.abbreviate("0123456789", 0, -1, "")`. Counting from one, the first difference is at position 6. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `01234`?
+
+When you use `WordUtils.abbreviate` on your own data, which input would need a different downstream action from the case returning `01234`?

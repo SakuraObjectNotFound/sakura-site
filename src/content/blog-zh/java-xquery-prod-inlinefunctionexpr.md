@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,9 +45,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [3.14159]
+  xs:decimal = [3.14159]
 items = 1
-  value = [3]
+  xs:integer = [3]
 items = 0
 ```
 
@@ -58,7 +61,9 @@ items = 0
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
-第一组返回 `["3.14159"]`，第二组是 `["3"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`let $void := function(){} return $void()` 的结果是空序列。这里的 `items = 0` 很关键。即使一项的值为空字符串，Java 也会进一次循环，这条查询却一次也不进。
 
 ## 思考
-第 3 条查询返回空序列。若给它补上一个空字符串，`count()` 和 `empty()` 的结果分别会怎样变化？
+
+回到 `let $pi := function(){3.14159} return $pi()` 所在的这组查询。第 3 条查询若改为返回 `("")`，`count` 和 `exists` 各会给出什么结果？调用方能保留这两种空值的区别吗？

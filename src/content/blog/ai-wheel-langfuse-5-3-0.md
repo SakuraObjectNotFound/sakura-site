@@ -37,7 +37,7 @@ Find a call to `visit` in your tests that worked with 5.2.0. Bind its arguments 
 
 ## Reflections
 
-I would record whether the caller supplies `decision_model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `langfuse.api.evaluation_commons.types.evaluator_type.EvaluatorType.visit` that omits `decision_model`. The 5.2.0 signature did not require it, but 5.3.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

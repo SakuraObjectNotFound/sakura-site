@@ -36,7 +36,7 @@ Take a working 1.2.10 call to `add_node` and repeat it on 1.2.11 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `trace_policy` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langgraph.graph.state.StateGraph.add_node` gained `trace_policy` with a default in 1.2.11. I would first replay the call used in 1.2.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [2,012]
+  xs:string = [2,012]
 items = 1
-  value = [+05:30]
+  xs:string = [+05:30]
 items = 1
-  value = [+13:00]
+  xs:string = [+13:00]
 ```
 
 Preserve whitespace and Unicode spelling when reproducing the input. Browsers and log viewers may collapse whitespace. The printed brackets expose start and end boundaries.
@@ -58,7 +61,9 @@ Preserve whitespace and Unicode spelling when reproducing the input. Browsers an
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The first run returns `["2,012"]` as displayed strings and the second returns `["+05:30"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`format-date(xs:date('2012-05-18'), '[Y9,999,*]')` returns a string. Its value `2,012` contains 5 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `2,012`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `2,012`? Try the comparison again with an empty string.

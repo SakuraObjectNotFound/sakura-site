@@ -41,6 +41,19 @@ changed = 1
 first [0, 0, 0, 0]: 14.56022 -> 15.19868
 ```
 
+## Try a different input position
+
+```python
+probe("test_lppool_2d_dilations", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 14.56022 -> 14.66288
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lppool_2d_dilations](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lppool_2d_dilations)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 14.56022 -> 15.19868
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `14.56022` to `15.19868`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 8 and 0 both reach `[0, 0, 0, 0]` in `y`. Its original value of `14.56022` becomes `15.19868` and `14.66288` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-In `y`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_lppool_2d_dilations`, change both inputs together. Could you predict the change at `[0, 0, 0, 0]` by adding the two separate effects?

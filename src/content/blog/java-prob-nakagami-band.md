@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Spread represents expected squared amplitude. Document whether a sensor reports amplitude or power.
+
+At 2, the cumulative share reaches 74.5227346%. Of the original population, 14.4304802% lies at or below 1. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 1 under `NakagamiDistribution(2, 3)`? Would rounding the observations first change the count?

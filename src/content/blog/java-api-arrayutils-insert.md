@@ -47,7 +47,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+I would keep separate assertions for `ArrayUtils.insert(0, new int[0], null)` and `ArrayUtils.insert(0, (int[]) null, null)`. They return `[]` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `ArrayUtils.insert`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `[]`?
+
+When you use `ArrayUtils.insert` on your own data, which input would need a different downstream action from the case returning `[]`?

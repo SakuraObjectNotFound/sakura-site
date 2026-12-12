@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "openai-2.44.0-py3-none-any.whl" "openai.lib.bedrock.
 
 ## Reflections
 
-I would record whether the caller supplies `provider` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openai.lib.bedrock.BedrockOpenAI.copy` gained `provider` with a default in 2.44.0. I would first replay the call used in 2.43.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `copy` use when you omit `provider` in 2.44.0? Which observable result would you compare with 2.43.0?
+Which layer builds the arguments for `openai.lib.bedrock.BedrockOpenAI.copy`? What test would tell you whether it still controls `provider` after the move from 2.43.0 to 2.44.0?

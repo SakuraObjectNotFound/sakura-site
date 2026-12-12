@@ -4,6 +4,7 @@ description: "Two retrievers own different collections. Duplicate completion not
 pubDate: "2026-12-06"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
 ---
 
 > Series date 2026-12-06. Written and first posted on 12 December 2026.

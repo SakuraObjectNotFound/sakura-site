@@ -41,13 +41,28 @@ changed = 9
 first [0, 1, 0, 0]: -1.210676 -> -1.482835
 ```
 
+## Try a different input position
+
+```python
+probe("test_mvn", 0)
+```
+
+```text
+X[flat 0]: 0.8439683 -> 1.843968
+Y: [3, 3, 3, 1] -> [3, 3, 3, 1]
+changed = 9
+first [0, 0, 0, 0]: 1.354642 -> 2.493299
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mvn](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mvn)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 1, 0, 0]`. It moves from `-1.210676` to `-1.482835`, with 9 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 13 and 0 of `X` in separate `MeanVarianceNormalization` runs. Each run changed 9 entries in `Y`. The first reported coordinates were `[0, 1, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 18 of 27 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_mvn`, can `first` tell you how much the two sets of 9 positions overlap? Which indices would you retain?

@@ -45,7 +45,9 @@ class Demo {
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+我把 `DurationFormatUtils.formatDurationISO(1L)` 的结果 `"P0Y0M0DT0H0M0.001S"` 和 `DurationFormatUtils.formatDurationISO(10L)` 的结果 `"P0Y0M0DT0H0M0.010S"` 并排写下。两串文本从第 16 个字符起就有区别。核对到这里，就能看出这次输入改动影响了输出的哪一段。
 
 ## 思考
+
 把 `DurationFormatUtils.formatDurationISO` 用在自己的数据里，哪一种输入必须与 `P0Y0M0DT0H0M0.001S` 对应的情况分开处理？

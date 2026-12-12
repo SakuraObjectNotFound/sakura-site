@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "xformers-0.0.35-py39-none-win_amd64.whl"
 
 ## Reflections
 
-I would place the project lock entry for torch beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `torch 2.9` as a boundary case. It satisfies the specifier in `xformers 0.0.33` and falls outside the one in 0.0.35. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?
+Does the version of `torch` used with `xformers 0.0.35` meet both `==2.9.0` and `>=2.10`? Which constraint could block a rollback?

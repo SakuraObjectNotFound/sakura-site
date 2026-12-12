@@ -37,7 +37,7 @@ Find a call to `triton_fp8_blockwise_act_quant_lhs_kernel` in your tests that wo
 
 ## Reflections
 
-I would record whether the caller supplies `FP8_MAX` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `torchao.prototype.blockwise_fp8_training.kernels.triton_fp8_blockwise_act_quant_lhs_kernel` that omits `FP8_MAX`. The 0.16.0 signature did not require it, but 0.17.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

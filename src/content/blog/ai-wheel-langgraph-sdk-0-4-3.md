@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langgraph_sdk-0.4.3-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for websockets beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `websockets 16` as a boundary case. It satisfies the specifier in `langgraph-sdk 0.4.3` and falls outside the one in 0.4.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `websockets`? What version would the resolver pick after the upgrade?
+Does the version of `websockets` used with `langgraph-sdk 0.4.3` meet both `<16,>=14` and `<17,>=14`? Which constraint could block a rollback?

@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.00492448.
 
 ## Reflections
 
-I would test the revised context limit of 1310720 and keep the previous boundary of 1048576 as a regression case.
+At the recorded rates for `cloudflare-workers-ai / @cf/deepseek-ai/deepseek-v4-flash-0731`, 100 original requests cost USD 0.492448. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.3434464. That is USD 0.1490016 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `cloudflare-workers-ai / @cf/deepseek-ai/deepseek-v4-flash-0731` with 4,096 input tokens each and a budget of USD 0.492448, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

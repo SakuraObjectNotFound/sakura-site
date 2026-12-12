@@ -42,7 +42,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
+
 Numeric equality and representation equality support different checks. Distinguish them in the cutoff rule.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Sort 2.0 and 2.00 by value, then deduplicate using object equality. How many prices survive?

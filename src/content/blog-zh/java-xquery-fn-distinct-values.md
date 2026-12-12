@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [65535]
+  xs:unsignedShort = [65535]
 items = 1
-  value = [44633]
+  xs:unsignedShort = [44633]
 items = 1
-  value = [-3.4028235E38]
+  xs:float = [-3.4028235E38]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -57,7 +60,9 @@ items = 1
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-第一组返回 `["65535"]`，第二组是 `["44633"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`fn:distinct-values((xs:unsignedShort("65535")))` 和第 3 条都只返回一项，类型却从 `xs:unsignedShort` 换成了 `xs:float`。我会在调用 `getStringValue()` 前读出类型。等到只剩字符串，就得靠猜了。
 
 ## 思考
-第一个结果打印为 `65535`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+如果调用方只接受 `xs:unsignedShort`，它该怎样处理 `fn:distinct-values((xs:float("-3.4028235E38")))` 给出的 `xs:float`？

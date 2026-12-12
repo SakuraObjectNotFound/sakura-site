@@ -43,6 +43,19 @@ changed = 9
 first [0, 8, 0, 0]: 568.0001 -> 569.0001
 ```
 
+## Try a different input position
+
+```python
+probe("test_stft_with_window", 0)
+```
+
+```text
+signal[flat 0]: 0 -> 1
+output: [1, 15, 9, 2] -> [1, 15, 9, 2]
+changed = 9
+first [0, 0, 0, 0]: 56 -> 57
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_stft_with_window](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_stft_with_window)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 8, 0, 0]: 568.0001 -> 569.0001
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[0, 8, 0, 0]`. It moves from `568.0001` to `569.0001`, with 9 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 64 and 0 of `signal` in separate `STFT` runs. Each run changed 9 entries in `output`. The first reported coordinates were `[0, 8, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `output`, 261 of 270 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_stft_with_window`, can `first` tell you how much the two sets of 9 positions overlap? Which indices would you retain?

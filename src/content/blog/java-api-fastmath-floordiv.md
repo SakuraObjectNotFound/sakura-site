@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `FastMath.floorDiv(+4, +3)`
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`FastMath.floorDiv(+4, +3)` returned `1`. When I tried `FastMath.floorDiv(+4, +0)`, it threw `MathArithmeticException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `FastMath.floorDiv` on your own data, which input would need a different downstream action from the case returning `1`?

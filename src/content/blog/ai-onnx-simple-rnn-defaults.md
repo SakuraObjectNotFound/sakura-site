@@ -43,6 +43,19 @@ changed = 4
 first [0, 1, 0]: 0.6043678 -> 0.6640368
 ```
 
+## Try a different input position
+
+```python
+probe("test_simple_rnn_defaults", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y_h: [1, 3, 4] -> [1, 3, 4]
+changed = 4
+first [0, 0, 0]: 0.2913126 -> 0.379949
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_simple_rnn_defaults](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_simple_rnn_defaults)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 1, 0]: 0.6043678 -> 0.6640368
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `Y_h` at `[0, 1, 0]`. It moves from `0.6043678` to `0.6640368`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `X` in separate `RNN` runs. Each run changed 4 entries in `Y_h`. The first reported coordinates were `[0, 1, 0]` and `[0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y_h`, 8 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_simple_rnn_defaults`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

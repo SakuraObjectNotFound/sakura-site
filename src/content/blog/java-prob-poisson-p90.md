@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-The window length is part of the parameter. A one-minute mean cannot be carried directly into a five-minute backlog.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 6 covers 88.9326022%, while 7 covers 94.8866384%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `PoissonDistribution(4)`, how many extra exceedances per thousand would you expect if the cutoff fell from 7 to 6?

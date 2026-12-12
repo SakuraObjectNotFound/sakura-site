@@ -1,5 +1,5 @@
 ---
-title: "ONNX MaxPool：2 维 默认参数"
+title: "ONNX MaxPool：2 维输入的默认设置"
 description: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_2d_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
@@ -39,6 +39,19 @@ y: [1, 3, 31, 31] -> [1, 3, 31, 31]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_maxpool_2d_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 31, 31] -> [1, 3, 31, 31]
+changed = 1
+first [0, 0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_maxpool_2d_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_maxpool_2d_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -46,7 +59,9 @@ changed = 0
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-输入 `x` 的改动在输出 `y` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+每次都重新加载 `MaxPool` 的原始输入。改 `x` 的展平索引 1536（`-1.61936` 到 `-0.61936`），`y` 没有一项变化。改索引 0（`1.764052` 到 `2.764052`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-这次 `y` 的 2883 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+在 `test_maxpool_2d_default` 中，若把索引 1536 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

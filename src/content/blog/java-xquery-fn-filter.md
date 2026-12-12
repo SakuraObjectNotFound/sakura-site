@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,16 +46,16 @@ class Demo {
 
 ```text
 items = 3
-  value = [12]
-  value = [46]
-  value = [23]
+  xs:integer = [12]
+  xs:integer = [46]
+  xs:integer = [23]
 items = 2
-  value = [4]
-  value = [6]
+  xs:integer = [4]
+  xs:integer = [6]
 items = 3
-  value = [apple]
-  value = [apricot]
-  value = [advocado]
+  xs:string = [apple]
+  xs:string = [apricot]
+  xs:string = [advocado]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -65,7 +68,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The first run returns `["12", "46", "23"]` as displayed strings and the second returns `["4", "6"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `filter((12, 4, 46, 23, -8), function($x){$x gt 10})` would keep `12`. This run produced 3 items and ended with `23`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 1 returns 3 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `filter((12, 4, 46, 23, -8), function($x){$x gt 10})`. How would you test all 3 items in result 1 for both omissions and changes in order?

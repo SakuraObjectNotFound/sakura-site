@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [Tuesday]
+  xs:string = [Tuesday]
 items = 1
-  value = [first]
+  xs:string = [first]
 items = 1
-  value = [$3]
+  xs:string = [$3]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -57,7 +60,9 @@ items = 1
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["Tuesday"]`，第二组是 `["first"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`"Tu" => (map{"Mo": "Monday", "Tu": "Tuesday"})()` 给出一个字符串。把结果 `Tuesday` 按 Unicode 码点逐个数，一共有 7 个。记录时我会把字符数和 `items = 1` 分开，免得把字符串长度当作序列长度。
 
 ## 思考
-第一个结果打印为 `Tuesday`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+对第一项 `Tuesday` 分别做 `string-length` 和 `count`，结果会一样吗？把它替换成空字符串再算一次呢？

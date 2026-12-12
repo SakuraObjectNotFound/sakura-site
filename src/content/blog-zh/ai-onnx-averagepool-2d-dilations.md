@@ -40,6 +40,19 @@ changed = 1
 first [0, 0, 0, 0]: 6 -> 6.25
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_averagepool_2d_dilations", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 6 -> 6.25
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_averagepool_2d_dilations](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_averagepool_2d_dilations)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ first [0, 0, 0, 0]: 6 -> 6.25
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `6` 变到 `6.25`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+分别改动展平索引 8 和 0，两次变化都出现在 `y` 的 `[0, 0, 0, 0]`。这个位置从原来的 `6` 分别变成 `6.25` 和 `6.25`。一个输出位置可以对多处输入作出反应。
 
 ## 思考
-`y` 有 3 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_averagepool_2d_dilations` 里同时改动这两个位置，`[0, 0, 0, 0]` 的变化量能从两次单独实验相加得到吗？

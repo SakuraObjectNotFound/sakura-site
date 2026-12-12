@@ -41,6 +41,19 @@ changed = 1
 first [0, 0, 0]: 3.433497 -> 3.465261
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_reduce_log_sum_default", 0)
+```
+
+```text
+data[flat 0]: 0.5488135 -> 1.548814
+reduced: [1, 1, 1] -> [1, 1, 1]
+changed = 1
+first [0, 0, 0]: 3.433497 -> 3.465261
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_log_sum_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_log_sum_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0]: 3.433497 -> 3.465261
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-我会先在输出 `reduced` 的 `[0, 0, 0]` 设检查点。该位置从 `3.433497` 变到 `3.465261`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+分别改动展平索引 30 和 0，两次变化都出现在 `reduced` 的 `[0, 0, 0]`。这个位置从原来的 `3.433497` 分别变成 `3.465261` 和 `3.465261`。一个输出位置可以对多处输入作出反应。
 
 ## 思考
-这次 `reduced` 的全部 1 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_reduce_log_sum_default` 里同时改动这两个位置，`[0, 0, 0]` 的变化量能从两次单独实验相加得到吗？

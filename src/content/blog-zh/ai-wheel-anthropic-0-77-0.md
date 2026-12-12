@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "anthropic-0.77.0-py3-none-any.whl" "anthropic.resour
 
 ## 读后有感
 
-我会在记录里单列 `output_config` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`anthropic.resources.messages.messages.Messages.stream` 在 0.77.0 新增了 `output_config`，并给它留了默认值。我的第一条测试会沿用 0.76.0 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 0.77.0 调用 `stream` 时，省略 `output_config` 会取什么值？你准备拿哪一项结果和 0.76.0 对照？
+项目中哪一层组装了传给 `anthropic.resources.messages.messages.Messages.stream` 的参数？从 0.76.0 升到 0.77.0 后，怎样用一次测试查明 `output_config` 是否仍由这一层决定？

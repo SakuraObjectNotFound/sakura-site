@@ -36,7 +36,7 @@ Search your call sites for `apply_softmax`. Trace one value through the wrapper 
 
 ## Reflections
 
-I would record whether the caller supplies `apply_softmax` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `sentence-transformers 6.2.0`, I would search configuration dictionaries for `apply_softmax`. The signature of `sentence_transformers.cross_encoder.model.CrossEncoder.rank` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

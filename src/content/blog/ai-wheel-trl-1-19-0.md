@@ -39,8 +39,8 @@ Find a call to `tree_chunk_gated_delta_rule` in your tests that worked with 1.18
 
 ## Reflections
 
-I would record whether the caller supplies `chunk` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.kernels.tree_gated_delta_rule.tree_chunk_gated_delta_rule` requires `chunk` in 1.19.0. The name `q` from 1.18.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `chunk`? What should happen if it reaches `tree_chunk_gated_delta_rule` without that value?
+Which layer builds the arguments for `trl.kernels.tree_gated_delta_rule.tree_chunk_gated_delta_rule`? What test would tell you whether it still controls `chunk` after the move from 1.18.2 to 1.19.0?

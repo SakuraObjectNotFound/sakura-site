@@ -36,8 +36,8 @@ Take a working 2.14.0 call to `retrieve_logs` and repeat it on 2.15.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `revision` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.beta.jig.jig.JigResource.retrieve_logs` gained `revision` with a default in 2.15.0. I would first replay the call used in 2.14.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `retrieve_logs` use when you omit `revision` in 2.15.0? Which observable result would you compare with 2.14.0?
+Which layer builds the arguments for `together.resources.beta.jig.jig.JigResource.retrieve_logs`? What test would tell you whether it still controls `revision` after the move from 2.14.0 to 2.15.0?

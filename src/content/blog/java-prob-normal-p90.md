@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-A symmetric curve can conceal a second population of slow requests. Inspect those requests separately.
+
+Putting the quantile 14.5631031 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 14.5631031 down to a whole number. Would `NormalDistribution(12, 2)` still cover 90%, and how would you check?

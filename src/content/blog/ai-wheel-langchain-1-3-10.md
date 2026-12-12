@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "langchain-1.3.10-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for langgraph beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `langgraph 1.2.4` as a boundary case. It satisfies the specifier in `langchain 1.3.9` and falls outside the one in 1.3.10. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `langgraph`? What version would the resolver pick after the upgrade?
+Does the version of `langgraph` used with `langchain 1.3.10` meet both `<1.3.0,>=1.2.4` and `<1.3.0,>=1.2.5`? Which constraint could block a rollback?

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "datasets-5.2.0-py3-none-any.whl" "datasets.utils.jso
 
 ## Reflections
 
-I would record whether the caller supplies `examples` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.utils.json.get_json_field_path_from_pyarrow_json_error` gained `examples` with a default in 5.2.0. I would first replay the call used in 5.1.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

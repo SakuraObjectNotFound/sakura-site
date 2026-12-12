@@ -36,7 +36,7 @@ Take a working 0.12.12 call to `is_compression_used` and repeat it on 0.12.13 wi
 
 ## Reflections
 
-I would record whether the caller supplies `expected_codec` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`orbax.checkpoint.test_utils.is_compression_used` gained `expected_codec` with a default in 0.12.13. I would first replay the call used in 0.12.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

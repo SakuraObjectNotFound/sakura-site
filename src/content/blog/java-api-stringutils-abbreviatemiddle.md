@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.abbreviateMidd
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I compared `"abc"` from `StringUtils.abbreviateMiddle("abc", ".", 3)` with `"a.d"` from `StringUtils.abbreviateMiddle("abcd", ".", 3)`. Counting from one, the first difference is at position 2. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+When you use `StringUtils.abbreviateMiddle` on your own data, which input would need a different downstream action from the case returning `a`?

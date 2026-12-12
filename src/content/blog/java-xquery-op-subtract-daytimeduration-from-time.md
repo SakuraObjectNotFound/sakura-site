@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [09:57:00]
+  xs:time = [09:57:00]
 items = 1
-  value = [00:00:00Z]
+  xs:time = [00:00:00Z]
 items = 1
-  value = [23:59:59Z]
+  xs:time = [23:59:59Z]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["09:57:00"]` as displayed strings and the second returns `["00:00:00Z"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:time("11:12:00") - xs:dayTimeDuration("P3DT1H15M")` yields `09:57:00` of type `xs:time`. Every query here returns that type, with `23:59:59Z` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `09:57:00`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `xs:time("11:12:00") - xs:dayTimeDuration("P3DT1H15M")`, if you saved only the text of `09:57:00`, how would you recover `xs:time` on readback? Which conversions would still be necessary if you kept the type?

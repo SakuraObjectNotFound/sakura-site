@@ -1,5 +1,5 @@
 ---
-title: "ONNX Einsum：批次 matmul"
+title: "ONNX Einsum：批量矩阵乘法"
 description: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_batch_matmul 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 4
 first [2, 1, 0]: -0.7903074 -> -0.8184896
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_einsum_batch_matmul", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+z: [5, 2, 4] -> [5, 2, 4]
+changed = 4
+first [0, 0, 0]: -0.2449757 -> -0.09002823
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_einsum_batch_matmul](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_einsum_batch_matmul)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [2, 1, 0]: -0.7903074 -> -0.8184896
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 
 ## 读后有感
-我会先在输出 `z` 的 `[2, 1, 0]` 设检查点。该位置从 `-0.7903074` 变到 `-0.8184896`，同一输出共有 4 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Einsum` 中分别改动 `x` 的展平索引 15 和 0，`z` 各有 4 项变化，最先报告的坐标分别是 `[2, 1, 0]` 和 `[0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`z` 有 36 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_einsum_batch_matmul` 里，若只记录 `first`，能判断这两组各 4 个位置有多少处重叠吗？还需要保存哪些索引？

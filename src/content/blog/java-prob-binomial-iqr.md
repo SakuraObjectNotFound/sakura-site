@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+Mark the median 4 between 2 and 5. The lower half of that interval spans 2 and the upper half spans 1. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `BinomialDistribution(12, 0.3)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

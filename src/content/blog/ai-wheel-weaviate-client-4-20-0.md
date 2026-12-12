@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "weaviate_client-4.20.0-py3-none-any.whl" "weaviate.c
 
 ## Reflections
 
-I would record whether the caller supplies `force` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weaviate.connect.v4.ConnectionAsync.connect` gained `force` with a default in 4.20.0. I would first replay the call used in 4.19.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

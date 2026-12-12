@@ -36,7 +36,7 @@ Take a working 2.8.1 call to `get_leaderboard` and repeat it on 2.9.0 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `format` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trulens.core.session.TruSession.get_leaderboard` gained `format` with a default in 2.9.0. I would first replay the call used in 2.8.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

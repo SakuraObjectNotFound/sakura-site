@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "mlflow_skinny-3.15.2-py3-none-any.whl" "mlflow.genai
 
 ## Reflections
 
-I would record whether the caller supplies `version` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlflow.genai.datasets.get_dataset` gained `version` with a default in 3.15.2. I would first replay the call used in 3.15.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

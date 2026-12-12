@@ -42,7 +42,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 Perplexities from different tokenizers have different denominators. Align the definition of a scored token before ranking systems.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+If the loss uses base-two logarithms, how would you recover a perplexity of two for the second case?

@@ -36,7 +36,7 @@ Take a working 3.6.1 call to `from_function_response` and repeat it on 3.7.0 wit
 
 ## Reflections
 
-I would record whether the caller supplies `id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.genai.types.Part.from_function_response` gained `id` with a default in 3.7.0. I would first replay the call used in 3.6.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

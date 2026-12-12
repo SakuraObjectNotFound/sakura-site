@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.replaceEachRep
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I compared `"aba"` from `StringUtils.replaceEachRepeatedly("aba", null, null)` with `"b"` from `StringUtils.replaceEachRepeatedly("aba", new String[]{"a"}, new String[]{""})`. Counting from one, the first difference is at position 1. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `aba`?
+
+When you use `StringUtils.replaceEachRepeatedly` on your own data, which input would need a different downstream action from the case returning `aba`?

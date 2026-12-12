@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.isAllEmpty("",
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+As an `if` condition, `StringUtils.isAllEmpty("", null)` takes the branch and `StringUtils.isAllEmpty(" ", null)` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `true`?
+
+When you use `StringUtils.isAllEmpty` on your own data, which input would need a different downstream action from the case returning `true`?

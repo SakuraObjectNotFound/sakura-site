@@ -45,7 +45,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+I compared `"[-20..-10]"` from `Range.of(-20, -10).toString()` with `"[-10..0]"` from `Range.of(-0, -10).toString()`. Counting from one, the first difference is at position 3. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `[-20..-10]`?
+
+When you use `Range.of` on your own data, which input would need a different downstream action from the case returning `[-20..-10]`?

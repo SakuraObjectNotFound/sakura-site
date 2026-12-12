@@ -36,7 +36,7 @@ Take a working 2.22.2 call to `get_state_store` and repeat it on 2.23.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `namespace` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.plugins.basic.ExternalAsyncioAdapter.get_state_store` gained `namespace` with a default in 2.23.0. I would first replay the call used in 2.22.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

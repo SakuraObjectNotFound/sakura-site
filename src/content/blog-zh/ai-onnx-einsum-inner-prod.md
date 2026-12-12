@@ -1,5 +1,5 @@
 ---
-title: "ONNX Einsum：内 积"
+title: "ONNX Einsum：计算向量内积"
 description: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_inner_prod 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-08-23
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 1
 first []: -0.9564096 -> -1.107767
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_einsum_inner_prod", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+z: [] -> []
+changed = 1
+first []: -0.9564096 -> -1.933687
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_einsum_inner_prod](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_einsum_inner_prod)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first []: -0.9564096 -> -1.107767
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
-我会先在输出 `z` 的 `[]` 设检查点。该位置从 `-0.9564096` 变到 `-1.107767`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+分别改动展平索引 2 和 0，两次变化都出现在 `z` 的 `[]`。这个位置从原来的 `-0.9564096` 分别变成 `-1.107767` 和 `-1.933687`。一个输出位置可以对多处输入作出反应。
 
 ## 思考
-这次 `z` 的全部 1 个值都变了。换一个输入值后，这个结论还成立吗？试着找出一个反例。
+
+在 `test_einsum_inner_prod` 里同时改动这两个位置，`[]` 的变化量能从两次单独实验相加得到吗？

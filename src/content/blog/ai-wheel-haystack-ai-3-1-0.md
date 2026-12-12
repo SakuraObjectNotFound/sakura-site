@@ -36,8 +36,8 @@ Take a working 3.0.0 call to `get_metadata_field_unique_values` and repeat it on
 
 ## Reflections
 
-I would record whether the caller supplies `from_` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`haystack.document_stores.in_memory.document_store.InMemoryDocumentStore.get_metadata_field_unique_values` gained `from_` with a default in 3.1.0. I would first replay the call used in 3.0.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_metadata_field_unique_values` use when you omit `from_` in 3.1.0? Which observable result would you compare with 3.0.0?
+Which layer builds the arguments for `haystack.document_stores.in_memory.document_store.InMemoryDocumentStore.get_metadata_field_unique_values`? What test would tell you whether it still controls `from_` after the move from 3.0.0 to 3.1.0?

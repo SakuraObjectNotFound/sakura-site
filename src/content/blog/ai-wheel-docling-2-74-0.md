@@ -36,8 +36,8 @@ Take a working 2.73.1 call to `load_page` and repeat it on 2.74.0 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `create_words` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling.backend.docling_parse_backend.DoclingParseDocumentBackend.load_page` gained `create_words` with a default in 2.74.0. I would first replay the call used in 2.73.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `load_page` use when you omit `create_words` in 2.74.0? Which observable result would you compare with 2.73.1?
+Which layer builds the arguments for `docling.backend.docling_parse_backend.DoclingParseDocumentBackend.load_page`? What test would tell you whether it still controls `create_words` after the move from 2.73.1 to 2.74.0?

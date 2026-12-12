@@ -36,7 +36,7 @@ Take a working 0.3.11 call to `generate_step` and repeat it on 0.3.12 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `sampler` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_vlm.generate.generate_step` gained `sampler` with a default in 0.3.12. I would first replay the call used in 0.3.11, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

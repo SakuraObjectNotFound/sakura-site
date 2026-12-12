@@ -4,6 +4,7 @@ description: "The same product can legitimately appear twice. Use a unique sourc
 pubDate: "2026-06-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
 ---
 
 > Series date 2026-06-28. Written and first posted on 12 December 2026.

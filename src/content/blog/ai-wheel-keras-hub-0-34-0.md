@@ -36,7 +36,7 @@ Take a working 0.33.0 call to `split_strings_for_bpe` and repeat it on 0.34.0 wi
 
 ## Reflections
 
-I would record whether the caller supplies `split_pattern_1` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras_hub.src.tokenizers.byte_pair_tokenizer.split_strings_for_bpe` gained `split_pattern_1` with a default in 0.34.0. I would first replay the call used in 0.33.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

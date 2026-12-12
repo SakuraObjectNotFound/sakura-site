@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+Each window has a 10.9375% chance of exceeding 0.5. Scaling to 250 windows gives an expected count of 27.34375. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `BetaDistribution(2, 5)`. What is the expected total for the day?

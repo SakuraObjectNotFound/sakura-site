@@ -36,7 +36,7 @@ Take a working 1.107.7 call to `console_table` and repeat it on 2.52.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `ascii_only` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_evals.reporting.EvaluationReport.console_table` gained `ascii_only` with a default in 2.52.0. I would first replay the call used in 1.107.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

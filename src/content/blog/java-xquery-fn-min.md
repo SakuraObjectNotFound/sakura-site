@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-32768]
+  xs:short = [-32768]
 items = 1
-  value = [-3.4028235E38]
+  xs:float = [-3.4028235E38]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Record the numeric input type beside the value. Identical printed digits can originate from integers, decimals or doubles, a distinction that matters to later division and rounding.
@@ -58,7 +61,9 @@ Record the numeric input type beside the value. Identical printed digits can ori
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The first run returns `["-32768"]` as displayed strings and the second returns `["-3.4028235E38"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:min((xs:short("-32768"),xs:short("-32768")))` and query 2 each yield one item, yet the type changes from `xs:short` to `xs:float`. I would read the type before calling `getStringValue()`. Once only the text remains, the caller has to guess.
 
 ## A question to consider
-The first result prints as `-32768`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+If the caller accepts only `xs:short`, how should it handle the `xs:float` returned by `fn:min((xs:float("-3.4028235E38"),xs:float("0")))`?

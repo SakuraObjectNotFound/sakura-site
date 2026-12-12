@@ -36,8 +36,8 @@ Take a working 0.6.7 call to `convert` and repeat it on 0.6.8 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `quant_method` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mlx_vlm.convert.convert` gained `quant_method` with a default in 0.6.8. I would first replay the call used in 0.6.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `convert` use when you omit `quant_method` in 0.6.8? Which observable result would you compare with 0.6.7?
+Which layer builds the arguments for `mlx_vlm.convert.convert`? What test would tell you whether it still controls `quant_method` after the move from 0.6.7 to 0.6.8?

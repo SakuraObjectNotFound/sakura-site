@@ -36,7 +36,7 @@ Take a working 1.12.0 call to `fsdp2_load_full_state_dict` and repeat it on 1.13
 
 ## Reflections
 
-I would record whether the caller supplies `cpu_offload` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`accelerate.utils.fsdp_utils.fsdp2_load_full_state_dict` gained `cpu_offload` with a default in 1.13.0. I would first replay the call used in 1.12.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

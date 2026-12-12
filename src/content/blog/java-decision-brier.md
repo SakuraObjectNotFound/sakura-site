@@ -4,6 +4,7 @@ description: "A binary probability forecast states both direction and confidence
 pubDate: "2026-11-24"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
 ---
 
 > Series date 2026-11-24. Written and first posted on 12 December 2026.

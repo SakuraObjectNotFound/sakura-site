@@ -39,8 +39,8 @@ Find a call to `openai_attach_file_to_vector_store` in your tests that worked wi
 
 ## Reflections
 
-I would record whether the caller supplies `request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`llama_stack.core.routers.vector_io.VectorIORouter.openai_attach_file_to_vector_store` requires `request` in 0.7.3. The name `file_id` from 0.4.7 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `request`? What should happen if it reaches `openai_attach_file_to_vector_store` without that value?
+Which layer builds the arguments for `llama_stack.core.routers.vector_io.VectorIORouter.openai_attach_file_to_vector_store`? What test would tell you whether it still controls `request` after the move from 0.4.7 to 0.7.3?

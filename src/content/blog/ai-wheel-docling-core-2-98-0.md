@@ -36,7 +36,7 @@ Take a working 2.97.2 call to `save_as_markdown` and repeat it on 2.98.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `caption_placement` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.document.DoclingDocument.save_as_markdown` gained `caption_placement` with a default in 2.98.0. I would first replay the call used in 2.97.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

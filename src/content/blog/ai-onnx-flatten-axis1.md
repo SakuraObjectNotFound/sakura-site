@@ -43,6 +43,19 @@ changed = 1
 first [1, 0]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_flatten_axis1", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [2, 60] -> [2, 60]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis1)
@@ -52,8 +65,8 @@ first [1, 0]: 0.1589696 -> 1.15897
 
 ## Reflections
 
-This batch contains two images. Each image has three channels of four rows and five columns. Index 59 is the last pixel in the final channel of image one. Index 60 begins image two. A test with both pixels can catch a preprocessing step that accidentally joins adjacent images into one row.
+Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[1, 0]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
 
 ## A question to consider
 
-Keep the channel count and image size fixed. At which flat index would a third image begin?
+If the two results in `test_flatten_axis1` were swapped, what would a count-only test miss? How would you check both `[1, 0]` and `[0, 0]`?

@@ -40,13 +40,27 @@ y: [1, 1, 1, 1] -> [1, 1, 1, 1]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_globalmaxpool_precomputed", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 1, 1] -> [1, 1, 1, 1]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_globalmaxpool_precomputed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_globalmaxpool_precomputed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+In `GlobalMaxPool`, neither the first edit (`5` to `6`) nor the second (`1` to `2`) changed `y` beyond tolerance. That covers just two changes, at indices 4 and 0. I would keep those input pairs alongside a positive control that does affect the output.
 
 ## A question to consider
-None of the 1 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+Look at the inputs for `test_globalmaxpool_precomputed`. Which value would you change first to make at least one difference visible in `y`, and why?

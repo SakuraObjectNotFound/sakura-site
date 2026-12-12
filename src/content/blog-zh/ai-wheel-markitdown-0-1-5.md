@@ -34,8 +34,8 @@ python inspect_ai_wheel.py "markitdown-0.1.5-py3-none-any.whl"
 
 ## 读后有感
 
-我会把项目锁文件里的 onnxruntime 与这两条声明并排放置。元数据约束描述解析器可以选择的范围；实际装进环境的版本还要看其他依赖和锁文件。
+`markitdown 0.1.5` 不再直接列出 `onnxruntime`。如果应用也在导入这个包，旧环境里一次成功的导入可能会掩盖缺失的声明。我会从干净环境安装一遍再检查。
 
 ## 思考
 
-在你的项目里，哪个包对 `onnxruntime` 的版本限制最严？升级后，解析器会选中哪个版本？
+升级到 `markitdown 0.1.5` 时，哪个包对 `onnxruntime` 的版本限制最严？升级后，解析器会选中哪个版本？

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.isParsable("")
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+As an `if` condition, `NumberUtils.isParsable("0")` takes the branch and `NumberUtils.isParsable("")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `NumberUtils.isParsable` on your own data, which input would need a different downstream action from the case returning `false`?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+The cumulative curve reads 72.365547% at 4. I would mark the upper tail separately as 27.634453% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `BinomialDistribution(12, 0.3)`, what happens to the expected count above 4 and its share when the sample grows from 100 to 1,000?

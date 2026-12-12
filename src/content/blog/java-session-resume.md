@@ -4,6 +4,7 @@ description: "Refreshing the page can race with answer persistence. Inspect dura
 pubDate: "2026-10-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "用户刷新页面后，服务端可能已保存最终答案。先看持久化状态，为已完成轮次回放结果，避免重新付费生成同一条回复。"
 ---
 
 > Series date 2026-10-28. Written and first posted on 12 December 2026.

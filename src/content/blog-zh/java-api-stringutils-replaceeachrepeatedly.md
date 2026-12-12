@@ -50,7 +50,9 @@ class Demo {
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-取第一次返回的文本再运行同一规则，检查第二次是否还会改变内容。这个测试能帮助判断导入任务重试时能否复用已处理的字段。
+
+我把 `StringUtils.replaceEachRepeatedly("aba", null, null)` 的结果 `"aba"` 和 `StringUtils.replaceEachRepeatedly("aba", new String[]{"a"}, new String[]{""})` 的结果 `"b"` 并排写下。两串文本从第 1 个字符起就有区别。核对到这里，就能看出这次输入改动影响了输出的哪一段。
 
 ## 思考
+
 把 `StringUtils.replaceEachRepeatedly` 用在自己的数据里，哪一种输入必须与 `aba` 对应的情况分开处理？

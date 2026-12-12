@@ -41,13 +41,28 @@ changed = 1
 first [0, 1, 16, 0]: -0.9779857 -> -0.6189196
 ```
 
+## Try a different input position
+
+```python
+probe("test_erf", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 32, 32] -> [1, 3, 32, 32]
+changed = 1
+first [0, 0, 0, 0]: 0.9873953 -> 0.9999073
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_erf](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_erf)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 16, 0]`. It moves from `-0.9779857` to `-0.6189196`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Erf` runs report one change. Editing flat index 1536 moves the output at `[0, 1, 16, 0]` from `-0.9779857` to `-0.6189196`. Editing 0 changes `[0, 0, 0, 0]` from `0.9873953` to `0.9999073`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 3071 of 3072 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_erf` were swapped, what would a count-only test miss? How would you check both `[0, 1, 16, 0]` and `[0, 0, 0, 0]`?

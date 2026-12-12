@@ -45,6 +45,21 @@ changed = 3
 first [1, 0]: 0 -> 2
 ```
 
+## Try a different input position
+
+```python
+probe("test_top_k_same_values_2d", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+values: [3, 3] -> [3, 3]
+changed = 1
+first [0, 0]: 0 -> 1
+indices: [3, 3] -> [3, 3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_top_k_same_values_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_top_k_same_values_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -52,7 +67,9 @@ first [1, 0]: 0 -> 2
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `values` at `[1, 0]`. It moves from `1` to `2`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `TopK` fixture. Perturbing `x` at flat index 6 (`1` to `2`) changes 3 entries in `indices`, compared with 0 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `values`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_top_k_same_values_2d`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

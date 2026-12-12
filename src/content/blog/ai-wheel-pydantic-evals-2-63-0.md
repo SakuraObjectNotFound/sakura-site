@@ -36,7 +36,7 @@ Take a working 2.62.0 call to `evaluate` and repeat it on 2.63.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `task_timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_evals.dataset.Dataset.evaluate` gained `task_timeout` with a default in 2.63.0. I would first replay the call used in 2.62.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

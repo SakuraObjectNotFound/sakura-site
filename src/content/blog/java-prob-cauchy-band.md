@@ -39,7 +39,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-The Cauchy mean and variance are undefined. Quantiles remain meaningful reference points.
+
+At 2, the cumulative share reaches 85.2416382%. Of the original population, 25% lies at or below -1. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include -1 under `CauchyDistribution(0, 1)`? Would rounding the observations first change the count?

@@ -49,7 +49,9 @@ output: [9, 8] -> [9, 9]
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
+
 The shape of `output` moves from `[9, 8]` to `[9, 9]`. The caller must establish how coordinates correspond before comparing elements.
 
 ## A question to consider
-This input has one position. If you retain the type and shape but choose another valid value, which output would you inspect first?
+
+In `test_melweightmatrix`, replace the single input value while preserving its type and shape. Which output would you examine first?

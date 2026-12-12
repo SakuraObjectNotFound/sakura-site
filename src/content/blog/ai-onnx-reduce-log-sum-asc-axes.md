@@ -42,6 +42,19 @@ changed = 1
 first [0]: 1.553096 -> 1.745031
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_log_sum_asc_axes", 0)
+```
+
+```text
+data[flat 0]: 0.1589696 -> 1.15897
+reduced: [5] -> [5]
+changed = 1
+first [0]: 1.553096 -> 1.745031
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_log_sum_asc_axes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_log_sum_asc_axes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0]: 1.553096 -> 1.745031
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[0]`. It moves from `1.553096` to `1.745031`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 30 and 0 both reach `[0]` in `reduced`. Its original value of `1.553096` becomes `1.745031` and `1.745031` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-In `reduced`, 4 of 5 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_reduce_log_sum_asc_axes`, change both inputs together. Could you predict the change at `[0]` by adding the two separate effects?

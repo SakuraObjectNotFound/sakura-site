@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Degrees of freedom control tail weight. The same cut has a different meaning in a small sample.
+
+The cumulative curve reads 82.4691669% at 1. I would mark the upper tail separately as 17.5308331% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `TDistribution(7)`, what happens to the expected count above 1 and its share when the sample grows from 100 to 1,000?

@@ -38,8 +38,8 @@ python inspect_ai_wheel.py "trl-1.20.0-py3-none-any.whl" "trl.trainer.utils.comp
 
 ## 读后有感
 
-我会在记录里单列 `model` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`trl.trainer.utils.compute_flops_per_token` 在 1.20.0 要求提供 `model`，而 1.19.0 里的 `config` 已经从具名参数中消失。我会先追查旧值从哪儿来，再确认它能否拿来填新参数。只改名字可能把另一种数据送进函数。
 
 ## 思考
 
-你的调用方从哪里取得 `model`？如果拿不到这个值，调用 `compute_flops_per_token` 的流程应该在哪一步停下来？
+项目中哪一层组装了传给 `trl.trainer.utils.compute_flops_per_token` 的参数？从 1.19.0 升到 1.20.0 后，怎样用一次测试查明 `model` 是否仍由这一层决定？

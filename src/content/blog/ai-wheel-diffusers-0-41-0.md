@@ -36,7 +36,7 @@ Search your call sites for `dduf_entries`. Trace one value through the wrapper d
 
 ## Reflections
 
-I would record whether the caller supplies `dduf_entries` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `diffusers 0.41.0`, I would search configuration dictionaries for `dduf_entries`. The signature of `diffusers.models.model_loading_utils.load_state_dict` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

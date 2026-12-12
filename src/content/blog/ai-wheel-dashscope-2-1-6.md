@@ -36,8 +36,8 @@ Take a working 2.1.5 call to `open_stream` and repeat it on 2.1.6 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `content` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.transport.http.SyncTransport.open_stream` gained `content` with a default in 2.1.6. I would first replay the call used in 2.1.5, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `open_stream` use when you omit `content` in 2.1.6? Which observable result would you compare with 2.1.5?
+Which layer builds the arguments for `dashscope.transport.http.SyncTransport.open_stream`? What test would tell you whether it still controls `content` after the move from 2.1.5 to 2.1.6?

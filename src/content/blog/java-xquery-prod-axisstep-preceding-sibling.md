@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,7 +45,7 @@ class Demo {
 
 ```text
 items = 1
-  value = [0]
+  xs:integer = [0]
 items = 0
 ```
 
@@ -56,7 +59,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["0"]` as displayed strings and the second returns `[]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`<foo a='1' b='2' c='3'> <bar>4</bar> <bar>5</bar> <bar>6</bar> </foo>/@c/preceding-sibling::node()` returns the empty sequence. The crucial line is `items = 0`. An empty string would still take Java through the loop once. This result skips the loop entirely.
 
 ## A question to consider
-Query 2 returns an empty sequence. How would `count()` and `empty()` change if you substituted one empty string?
+
+Consider the group that starts with `let $var := <anElement>Some Content</anElement> return fn:count($var/preceding-sibling::*)`. If query 2 returned `("")` instead, what would `count` and `exists` report? Can the caller preserve that distinction?

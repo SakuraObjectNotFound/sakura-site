@@ -54,7 +54,9 @@ changed = 0
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
+
 I would put the first checkpoint on `Y` at `[0]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
 
 ## A question to consider
-This input has one position. If you retain the type and shape but choose another valid value, which output would you inspect first?
+
+In `test_unique_length_1`, replace the single input value while preserving its type and shape. Which output would you examine first?

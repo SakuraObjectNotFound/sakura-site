@@ -36,7 +36,7 @@ Take a working 2026.11.12 call to `prefill_image_prompt` and repeat it on 2026.1
 
 ## Reflections
 
-I would record whether the caller supplies `progress` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.generate.prefill_image_prompt` gained `progress` with a default in 2026.11.13. I would first replay the call used in 2026.11.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

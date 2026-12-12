@@ -36,8 +36,8 @@ Take a working 1.11.1 call to `stream` and repeat it on 1.12.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `diarize` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.transcriptions.Transcriptions.stream` gained `diarize` with a default in 1.12.0. I would first replay the call used in 1.11.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `stream` use when you omit `diarize` in 1.12.0? Which observable result would you compare with 1.11.1?
+Which layer builds the arguments for `mistralai.transcriptions.Transcriptions.stream`? What test would tell you whether it still controls `diarize` after the move from 1.11.1 to 1.12.0?

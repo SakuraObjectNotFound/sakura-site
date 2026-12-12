@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "anthropic-0.105.0-py3-none-any.whl" "anthropic.resou
 
 ## Reflections
 
-I would record whether the caller supplies `max_file_bytes` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.beta.environments.work.AsyncWork.worker` gained `max_file_bytes` with a default in 0.105.0. I would first replay the call used in 0.104.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

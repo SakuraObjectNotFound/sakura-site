@@ -36,8 +36,8 @@ Take a working 1.39.1 call to `evaluate_eval_set` and repeat it on 2.9.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `artifact_service` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate_eval_set` gained `artifact_service` with a default in 2.9.0. I would first replay the call used in 1.39.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `evaluate_eval_set` use when you omit `artifact_service` in 2.9.0? Which observable result would you compare with 1.39.1?
+Which layer builds the arguments for `google.adk.evaluation.agent_evaluator.AgentEvaluator.evaluate_eval_set`? What test would tell you whether it still controls `artifact_service` after the move from 1.39.1 to 2.9.0?

@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would record whether the caller supplies `messages` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`haystack.components.agents.agent.Agent.run` still accepts `messages` in 2.26.0, but callers can now omit it. I would replay the value used with 2.25.2 before dropping the argument to see what the default actually changes.
 
 ## A question to consider
 

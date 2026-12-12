@@ -36,7 +36,7 @@ Take a working 1.14.7 call to `from_checkpoint` and repeat it on 1.15.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `definition` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.flow.runtime.Flow.from_checkpoint` gained `definition` with a default in 1.15.0. I would first replay the call used in 1.14.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

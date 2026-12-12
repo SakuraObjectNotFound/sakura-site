@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "torchao-0.16.0-py3-none-any.whl" "torchao.prototype.
 
 ## Reflections
 
-I would record whether the caller supplies `mxfp8_dim0_cast_kernel_choice` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`torchao.prototype.mx_formats.mx_linear.mx_mm.forward` requires `mxfp8_dim0_cast_kernel_choice` in 0.16.0. The name `mxfp8_cast_kernel_choice` from 0.15.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `mxfp8_dim0_cast_kernel_choice`? What should happen if it reaches `forward` without that value?
+Which layer builds the arguments for `torchao.prototype.mx_formats.mx_linear.mx_mm.forward`? What test would tell you whether it still controls `mxfp8_dim0_cast_kernel_choice` after the move from 0.15.0 to 0.16.0?

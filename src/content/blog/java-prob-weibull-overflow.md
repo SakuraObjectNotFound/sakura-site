@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+Each window has a 23.9529598% chance of exceeding 10. Scaling to 250 windows gives an expected count of 59.8823995. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `WeibullDistribution(1.6, 8)`. What is the expected total for the day?

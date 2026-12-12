@@ -36,7 +36,7 @@ Take a working 1.10.0 call to `stream` and repeat it on 1.10.1 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `prompt_mode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai_gcp.chat.Chat.stream` gained `prompt_mode` with a default in 1.10.1. I would first replay the call used in 1.10.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

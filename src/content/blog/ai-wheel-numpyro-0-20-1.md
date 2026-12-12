@@ -33,7 +33,7 @@ python inspect_ai_wheel.py "numpyro-0.20.1-py3-none-any.whl" "numpyro.util.progr
 
 ## Reflections
 
-I would record whether the caller supplies `progress_rate` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `numpyro.util.progress_bar_factory` that omits `progress_rate`. The 0.20.0 signature did not require it, but 0.20.1 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

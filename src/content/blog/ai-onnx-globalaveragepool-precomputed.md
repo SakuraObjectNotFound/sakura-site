@@ -41,6 +41,19 @@ changed = 1
 first [0, 0, 0, 0]: 5 -> 5.111111
 ```
 
+## Try a different input position
+
+```python
+probe("test_globalaveragepool_precomputed", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 1, 1, 1] -> [1, 1, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 5 -> 5.111111
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_globalaveragepool_precomputed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_globalaveragepool_precomputed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 5 -> 5.111111
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 0, 0]`. It moves from `5` to `5.111111`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 4 and 0 both reach `[0, 0, 0, 0]` in `y`. Its original value of `5` becomes `5.111111` and `5.111111` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-All 1 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_globalaveragepool_precomputed`, change both inputs together. Could you predict the change at `[0, 0, 0, 0]` by adding the two separate effects?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `RegExUtils.removeAll("any"
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I would keep separate assertions for `RegExUtils.removeAll("any", "")` and `RegExUtils.removeAll(null, "")`. They return `"any"` and `null`, respectively. Substituting a default for a null reference in the log would make it harder to recover the result of `RegExUtils.removeAll`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `any`?
+
+When you use `RegExUtils.removeAll` on your own data, which input would need a different downstream action from the case returning `any`?

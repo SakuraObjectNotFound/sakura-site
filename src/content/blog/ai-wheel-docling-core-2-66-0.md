@@ -36,7 +36,7 @@ Take a working 2.65.2 call to `format` and repeat it on 2.66.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `omit_voice_end` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`docling_core.types.doc.webvtt.WebVTTFile.format` gained `omit_voice_end` with a default in 2.66.0. I would first replay the call used in 2.65.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

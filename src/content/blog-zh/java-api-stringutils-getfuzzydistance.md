@@ -51,7 +51,9 @@ class Demo {
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 
 ## 读后有感
-再试一次相邻的两处匹配，并保留原始下标。查找结果用于切片或高亮时，调用方还需要处理匹配失败的返回值。
+
+给 `show` 加上类型输出后，`StringUtils.getFuzzyDistance("Room", "o", Locale.ENGLISH)` 传进来的是 `Integer` 值 `1`，`StringUtils.getFuzzyDistance(" ", "", Locale.ENGLISH)` 传进来的是 `Integer` 值 `0`。我会在转换成业务字段的类型之前核对一次这两个值。
 
 ## 思考
+
 把 `StringUtils.getFuzzyDistance` 用在自己的数据里，哪一种输入必须与 `0` 对应的情况分开处理？

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.unescape
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.unescapeCsv("foo.bar")` returns `"foo.bar"` of length 7. Compare `StringEscapeUtils.unescapeCsv("")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `foo.bar`?
+
+When you use `StringEscapeUtils.unescapeCsv` on your own data, which input would need a different downstream action from the case returning `foo.bar`?

@@ -4,6 +4,7 @@ description: "Editing an earlier question creates a new branch. Copy the immutab
 pubDate: "2026-10-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
 ---
 
 > Series date 2026-10-30. Written and first posted on 12 December 2026.

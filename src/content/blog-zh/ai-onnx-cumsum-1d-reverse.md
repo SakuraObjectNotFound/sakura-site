@@ -41,6 +41,19 @@ changed = 3
 first [0]: 15 -> 16
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_cumsum_1d_reverse", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [5] -> [5]
+changed = 1
+first [0]: 15 -> 16
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_cumsum_1d_reverse](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_cumsum_1d_reverse)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0]: 15 -> 16
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0]` 设检查点。该位置从 `15` 变到 `16`，同一输出共有 3 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `CumSum` 的原始输入。改 `x` 的展平索引 2（`3` 到 `4`），`y` 有 3 项变化。改索引 0（`1` 到 `2`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`y` 有 2 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_cumsum_1d_reverse` 中，若把索引 2 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

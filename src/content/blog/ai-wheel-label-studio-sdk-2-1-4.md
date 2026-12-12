@@ -36,7 +36,7 @@ Take a working 2.1.3 call to `run_hs_backend` and repeat it on 2.1.4 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `surface` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`label_studio_sdk.converter.hs_backends.run_hs_backend` gained `surface` with a default in 2.1.4. I would first replay the call used in 2.1.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

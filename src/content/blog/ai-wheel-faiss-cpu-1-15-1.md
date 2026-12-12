@@ -39,8 +39,8 @@ Find a call to `symmetric_dis` in your tests that worked with 1.15.0. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `i` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis` requires `i` in 1.15.1. The name `arg2` from 1.15.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `i`? What should happen if it reaches `symmetric_dis` without that value?
+Which layer builds the arguments for `faiss.swigfaiss.RaBitQDistanceComputer.symmetric_dis`? What test would tell you whether it still controls `i` after the move from 1.15.0 to 1.15.1?

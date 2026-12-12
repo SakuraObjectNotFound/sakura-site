@@ -36,7 +36,7 @@ Find a call to `create` in your tests that worked with 2.0.16. Bind its argument
 
 ## Reflections
 
-I would record whether the caller supplies `data` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `label_studio_sdk.tasks.client.TasksClient.create` that omits `data`. The 2.0.16 signature did not require it, but 2.0.17 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

@@ -42,13 +42,30 @@ changed = 30
 first [1, 0, 0, 0]: 2.218635 -> 1.218634
 ```
 
+## Try a different input position
+
+```python
+probe("test_affine_grid_2d_align_corners", 0)
+```
+
+```text
+theta[flat 0]: 1.088944 -> 2.088944
+grid: [2, 5, 6, 2] -> [2, 5, 6, 2]
+changed = 30
+first [0, 0, 0, 0]: 7.199102 -> 6.199102
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_affine_grid_2d_align_corners](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_affine_grid_2d_align_corners)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `grid` at `[1, 0, 0, 0]`. It moves from `2.218635` to `1.218634`, with 30 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 6 and 0 of `theta` in separate `AffineGrid` runs. Each run changed 30 entries in `grid`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_affine_grid_2d`](/blog/ai-onnx-affine-grid-2d/). Start with `align_corners` (`1` here, `0` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `grid`, 90 of 120 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_affine_grid_2d_align_corners`, can `first` tell you how much the two sets of 30 positions overlap? Which indices would you retain?

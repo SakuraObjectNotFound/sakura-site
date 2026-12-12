@@ -36,7 +36,7 @@ Search your call sites for `flush_immediately`. Trace one value through the wrap
 
 ## Reflections
 
-I would record whether the caller supplies `flush_immediately` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `weave 0.52.29`, I would search configuration dictionaries for `flush_immediately`. The signature of `weave.trace_server.clickhouse_trace_server_batched.ClickHouseTraceServer.call_end` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

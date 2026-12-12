@@ -42,7 +42,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
+
 Rounding each line before summing can differ from rounding the total. Specify where the rule applies.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Round two amounts of 2.5 separately and add them. How far is that from rounding their sum?

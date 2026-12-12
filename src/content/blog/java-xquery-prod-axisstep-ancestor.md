@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,15 +46,15 @@ class Demo {
 
 ```text
 items = 2
-  value = [1]
-  value = [1]
+  xs:integer = [1]
+  xs:integer = [1]
 items = 4
-  value = [0]
-  value = [1]
-  value = [2]
-  value = [1]
+  xs:integer = [0]
+  xs:integer = [1]
+  xs:integer = [2]
+  xs:integer = [1]
 items = 1
-  value = [2]
+  xs:integer = [2]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -64,7 +67,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-The first run returns `["1", "1"]` as displayed strings and the second returns `["0", "1", "2", "1"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `1, attribute name {"content"}/ancestor::node(), 1` would keep `1`. This run produced 2 items and ended with `1`. An assertion on the first value alone could let 1 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 4 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `1, attribute name {"content"}/ancestor::node(), 1`. How would you test all 2 items in result 1 for both omissions and changes in order?

@@ -42,6 +42,19 @@ changed = 2
 first [0, 0, 1, 0]: 144 -> 145
 ```
 
+## Try a different input position
+
+```python
+probe("test_conv_with_strides_no_padding", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 3, 2] -> [1, 1, 3, 2]
+changed = 1
+first [0, 0, 0, 0]: 54 -> 55
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_conv_with_strides_no_padding](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_conv_with_strides_no_padding)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [0, 0, 1, 0]: 144 -> 145
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 1, 0]`. It moves from `144` to `145`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Conv` fixture. Perturbing `x` at flat index 17 (`17` to `18`) changes 2 entries in `y`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_conv_with_strides_padding`](/blog/ai-onnx-conv-with-strides-padding/). Start with `pads` (`[0, 0, 0, 0]` here, `[1, 1, 1, 1]` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 4 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_conv_with_strides_no_padding`, use the same starting value at indices 17 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -36,7 +36,7 @@ Take a working 0.28.0 call to `evaluate_detection_batch` and repeat it on 0.29.0
 
 ## Reflections
 
-I would record whether the caller supplies `metric_target` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`supervision.metrics.detection.ConfusionMatrix.evaluate_detection_batch` gained `metric_target` with a default in 0.29.0. I would first replay the call used in 0.28.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

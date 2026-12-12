@@ -36,7 +36,7 @@ Take a working 0.0.39 call to `remap` and repeat it on 0.0.40 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `dst` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`albucore.geometric.remap` gained `dst` with a default in 0.0.40. I would first replay the call used in 0.0.39, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

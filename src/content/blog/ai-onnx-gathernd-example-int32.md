@@ -41,13 +41,28 @@ output: [2] -> [2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_gathernd_example_int32", 0)
+```
+
+```text
+data[flat 0]: 0 -> 1
+output: [2] -> [2]
+changed = 1
+first [0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gathernd_example_int32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gathernd_example_int32)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Changing `data` produced no difference above tolerance in `output`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `GatherND` fixture. Perturbing `data` at flat index 2 (`2` to `3`) changes 0 entries in `output`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 2 values in `output` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_gathernd_example_int32`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

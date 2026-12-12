@@ -36,7 +36,7 @@ Take a working 3.9.0 call to `init` and repeat it on 3.10.0 with the same argume
 
 ## Reflections
 
-I would record whether the caller supplies `worker_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.extra.voice_agents.client.init` gained `worker_name` with a default in 3.10.0. I would first replay the call used in 3.9.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

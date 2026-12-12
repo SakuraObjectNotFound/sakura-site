@@ -36,7 +36,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `list_tools` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.4.0 source contains an async definition for `langchain.mcp.adapter.MCPAdapter.list_tools`. The scan found none at that path in 1.3.18. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

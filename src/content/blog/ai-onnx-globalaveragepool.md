@@ -41,13 +41,28 @@ changed = 1
 first [0, 1, 0, 0]: -0.1940553 -> -0.1540553
 ```
 
+## Try a different input position
+
+```python
+probe("test_globalaveragepool", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 1, 1] -> [1, 3, 1, 1]
+changed = 1
+first [0, 0, 0, 0]: 0.4751739 -> 0.5151739
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_globalaveragepool](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_globalaveragepool)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 0, 0]`. It moves from `-0.1940553` to `-0.1540553`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `GlobalAveragePool` runs report one change. Editing flat index 37 moves the output at `[0, 1, 0, 0]` from `-0.1940553` to `-0.1540553`. Editing 0 changes `[0, 0, 0, 0]` from `0.4751739` to `0.5151739`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_globalaveragepool` were swapped, what would a count-only test miss? How would you check both `[0, 1, 0, 0]` and `[0, 0, 0, 0]`?

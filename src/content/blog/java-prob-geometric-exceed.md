@@ -39,7 +39,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-An immediate success has zero failures. An attempt counter is one higher than a failure counter here.
+
+The cumulative curve reads 68.359375% at 3. I would mark the upper tail separately as 31.640625% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `GeometricDistribution(0.25)`, what happens to the expected count above 3 and its share when the sample grows from 100 to 1,000?

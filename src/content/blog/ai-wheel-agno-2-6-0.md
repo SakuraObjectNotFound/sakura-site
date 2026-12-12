@@ -39,8 +39,8 @@ Find a call to `searchscraper` in your tests that worked with 2.5.17. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `query` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.tools.scrapegraph.ScrapeGraphTools.searchscraper` requires `query` in 2.6.0. The name `user_prompt` from 2.5.17 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `query`? What should happen if it reaches `searchscraper` without that value?
+Which layer builds the arguments for `agno.tools.scrapegraph.ScrapeGraphTools.searchscraper`? What test would tell you whether it still controls `query` after the move from 2.5.17 to 2.6.0?

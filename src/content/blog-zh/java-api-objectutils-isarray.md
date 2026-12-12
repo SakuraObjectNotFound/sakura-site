@@ -50,7 +50,9 @@ class Demo {
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+把 `ObjectUtils.isArray` 放进 `if`，`ObjectUtils.isArray(new int[]{1, 2, 3})` 会进入分支，`ObjectUtils.isArray(" ")` 则会跳过。做回归测试时，我会给两条路径各留一个可观察的结果，以免只测到了条件成立的那一边。
 
 ## 思考
+
 把 `ObjectUtils.isArray` 用在自己的数据里，哪一种输入必须与 `false` 对应的情况分开处理？

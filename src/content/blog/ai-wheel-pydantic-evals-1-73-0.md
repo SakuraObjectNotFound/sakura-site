@@ -36,7 +36,7 @@ Take a working 1.72.0 call to `evaluate` and repeat it on 1.73.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `lifecycle` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_evals.dataset.Dataset.evaluate` gained `lifecycle` with a default in 1.73.0. I would first replay the call used in 1.72.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

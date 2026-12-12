@@ -39,8 +39,8 @@ Find a call to `tokenize_preference_row` in your tests that worked with 2026.8.1
 
 ## Reflections
 
-I would record whether the caller supplies `length_policy` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`unsloth_zoo.mlx.preference.tokenize_preference_row` requires `length_policy` in 2026.8.17. The name `max_seq_length` from 2026.8.16 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `length_policy`? What should happen if it reaches `tokenize_preference_row` without that value?
+Which layer builds the arguments for `unsloth_zoo.mlx.preference.tokenize_preference_row`? What test would tell you whether it still controls `length_policy` after the move from 2026.8.16 to 2026.8.17?

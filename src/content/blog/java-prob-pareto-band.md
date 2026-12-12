@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The lower bound defines the population. Smaller files need their own count in a storage estimate.
+
+At 5, the cumulative share reaches 93.6%. Of the original population, 48.8% lies at or below 2.5. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 2.5 under `ParetoDistribution(2, 3)`? Would rounding the observations first change the count?

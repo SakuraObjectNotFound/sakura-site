@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,16 +46,16 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [3]
+  xs:integer = [3]
 items = 6
-  value = [6]
-  value = [7]
-  value = [8]
-  value = [9]
-  value = [10]
-  value = [11]
+  xs:integer = [6]
+  xs:integer = [7]
+  xs:integer = [8]
+  xs:integer = [9]
+  xs:integer = [10]
+  xs:integer = [11]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -65,7 +68,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["3"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `((1,2,3,4,5,6,7,8,9,10,11)[. gt 1][. gt 5])` would keep `6`. This run produced 6 items and ended with `11`. An assertion on the first value alone could let 5 missing items go unnoticed.
 
 ## A question to consider
-Query 3 returns 6 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `(0, 2, 4, 5)[1][1][1][true()][1][true()][1] eq 0`. How would you test all 6 items in result 3 for both omissions and changes in order?

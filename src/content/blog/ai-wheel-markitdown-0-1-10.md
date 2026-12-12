@@ -36,7 +36,7 @@ Take a working 0.1.9 call to `pre_process_docx` and repeat it on 0.1.10 with the
 
 ## Reflections
 
-I would record whether the caller supplies `archive_limits` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`markitdown.converter_utils.docx.pre_process.pre_process_docx` gained `archive_limits` with a default in 0.1.10. I would first replay the call used in 0.1.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

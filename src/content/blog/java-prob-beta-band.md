@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-This describes uncertainty about the fraction. A future success count also depends on the batch size.
+
+At 0.5, the cumulative share reaches 89.0625%. Of the original population, 34.464% lies at or below 0.2. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 0.2 under `BetaDistribution(2, 5)`? Would rounding the observations first change the count?

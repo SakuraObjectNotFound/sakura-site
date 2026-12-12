@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,17 +46,17 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 3
-  value = [a]
-  value = [b]
-  value = [c]
+  xs:string = [a]
+  xs:string = [b]
+  xs:string = [c]
 items = 5
-  value = [-3]
-  value = [-4]
-  value = [-5]
-  value = [-6]
-  value = [-7]
+  xs:integer = [-3]
+  xs:integer = [-4]
+  xs:integer = [-5]
+  xs:integer = [-6]
+  xs:integer = [-7]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -66,7 +69,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-The first run returns `["true"]` as displayed strings and the second returns `["a", "b", "c"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `fn:subsequence( ("a", (), (), "b", "c"), 1, 3)` would keep `a`. This run produced 3 items and ended with `c`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 3 returns 5 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `count(subsequence((1, 2, 3, "four"), 2, 2)) eq 2`. How would you test all 3 items in result 2 for both omissions and changes in order?

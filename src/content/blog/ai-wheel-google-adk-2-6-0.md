@@ -39,8 +39,8 @@ Find a call to `convert_interaction_event_to_llm_response` in your tests that wo
 
 ## Reflections
 
-I would record whether the caller supplies `state` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.models.interactions_utils.convert_interaction_event_to_llm_response` requires `state` in 2.6.0. The name `aggregated_parts` from 1.36.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `state`? What should happen if it reaches `convert_interaction_event_to_llm_response` without that value?
+Which layer builds the arguments for `google.adk.models.interactions_utils.convert_interaction_event_to_llm_response`? What test would tell you whether it still controls `state` after the move from 1.36.2 to 2.6.0?

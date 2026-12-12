@@ -36,8 +36,8 @@ Take a working 1.15.45 call to `agent_flow` and repeat it on 1.15.46 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `state` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.agent.conversation.agent_flow` gained `state` with a default in 1.15.46. I would first replay the call used in 1.15.45, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `agent_flow` use when you omit `state` in 1.15.46? Which observable result would you compare with 1.15.45?
+Which layer builds the arguments for `crewai.agent.conversation.agent_flow`? What test would tell you whether it still controls `state` after the move from 1.15.45 to 1.15.46?

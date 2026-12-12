@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "weave-0.52.41-py3-none-any.whl" "weave.session.sessi
 
 ## 读后有感
 
-我会在记录里单列 `started_at` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`weave.session.session.log_turn` 在 0.52.41 新增了 `started_at`，并给它留了默认值。我的第一条测试会沿用 0.52.38 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 
-用 0.52.41 调用 `log_turn` 时，省略 `started_at` 会取什么值？你准备拿哪一项结果和 0.52.38 对照？
+项目中哪一层组装了传给 `weave.session.session.log_turn` 的参数？从 0.52.38 升到 0.52.41 后，怎样用一次测试查明 `started_at` 是否仍由这一层决定？

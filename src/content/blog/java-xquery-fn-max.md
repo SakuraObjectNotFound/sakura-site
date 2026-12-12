@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-32768]
+  xs:short = [-32768]
 items = 1
-  value = [-5324]
+  xs:short = [-5324]
 items = 1
-  value = [32767]
+  xs:short = [32767]
 ```
 
 Record the numeric input type beside the value. Identical printed digits can originate from integers, decimals or doubles, a distinction that matters to later division and rounding.
@@ -58,7 +61,9 @@ Record the numeric input type beside the value. Identical printed digits can ori
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The first run returns `["-32768"]` as displayed strings and the second returns `["-5324"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:max((xs:short("-32768"),xs:short("-32768")))` yields `-32768` of type `xs:short`. Every query here returns that type, with `32767` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `-32768`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `fn:max((xs:short("-32768"),xs:short("-32768")))`, if you saved only the text of `-32768`, how would you recover `xs:short` on readback? Which conversions would still be necessary if you kept the type?

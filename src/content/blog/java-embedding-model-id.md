@@ -4,6 +4,7 @@ description: "Matching dimensions do not imply a shared embedding space. Store t
 pubDate: "2026-09-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
 ---
 
 > Series date 2026-09-26. Written and first posted on 12 December 2026.

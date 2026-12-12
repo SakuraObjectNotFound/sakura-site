@@ -36,8 +36,8 @@ Take a working 2.6.17 call to `search` and repeat it on 3.0.1 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `function_chains` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymilvus.milvus_client.milvus_client.MilvusClient.search` gained `function_chains` with a default in 3.0.1. I would first replay the call used in 2.6.17, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `search` use when you omit `function_chains` in 3.0.1? Which observable result would you compare with 2.6.17?
+Which layer builds the arguments for `pymilvus.milvus_client.milvus_client.MilvusClient.search`? What test would tell you whether it still controls `function_chains` after the move from 2.6.17 to 3.0.1?

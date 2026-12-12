@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "datasets-4.7.0-py3-none-any.whl" "datasets.arrow_dat
 
 ## 读后有感
 
-我会在记录里单列 `on_mixed_types` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+`datasets.arrow_dataset.Dataset.from_list` 在 4.7.0 新增了 `on_mixed_types`，并给它留了默认值。我的第一条测试会沿用 4.6.1 的调用，第二条才显式传入这个值。这样能把升级本身的影响和启用新选项的影响分开。
 
 ## 思考
 

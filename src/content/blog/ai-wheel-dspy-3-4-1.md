@@ -36,7 +36,7 @@ Take a working 3.4.0 call to `format_user_message_content` and repeat it on 3.4.
 
 ## Reflections
 
-I would record whether the caller supplies `main_request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dspy.adapters.two_step_adapter.TwoStepAdapter.format_user_message_content` gained `main_request` with a default in 3.4.1. I would first replay the call used in 3.4.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

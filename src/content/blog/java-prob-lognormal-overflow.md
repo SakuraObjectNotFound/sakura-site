@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+Each window has a 27.2532962% chance of exceeding 10. Scaling to 250 windows gives an expected count of 68.1332404. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `LogNormalDistribution(2, 0.5)`. What is the expected total for the day?

@@ -36,8 +36,8 @@ Take a working 0.6.9 call to `update_run` and repeat it on 0.7.0 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `service_key` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langsmith.client.Client.update_run` gained `service_key` with a default in 0.7.0. I would first replay the call used in 0.6.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `update_run` use when you omit `service_key` in 0.7.0? Which observable result would you compare with 0.6.9?
+Which layer builds the arguments for `langsmith.client.Client.update_run`? What test would tell you whether it still controls `service_key` after the move from 0.6.9 to 0.7.0?

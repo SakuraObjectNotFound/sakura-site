@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+Mark the median 2 between 1 and 2. The lower half of that interval spans 1 and the upper half spans 0. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `HypergeometricDistribution(30, 8, 6)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

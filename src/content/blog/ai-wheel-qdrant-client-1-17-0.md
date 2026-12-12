@@ -36,7 +36,7 @@ Take a working 1.16.2 call to `upload_batch` and repeat it on 1.17.0 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `update_mode` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`qdrant_client.uploader.rest_uploader.upload_batch` gained `update_mode` with a default in 1.17.0. I would first replay the call used in 1.16.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

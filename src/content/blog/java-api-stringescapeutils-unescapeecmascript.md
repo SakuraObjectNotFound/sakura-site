@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.unescape
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.unescapeEcmaScript("8lvc1u+6B#-I")` returns `"8lvc1u+6B#-I"` of length 12. Compare `StringEscapeUtils.unescapeEcmaScript("")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `8lvc1u+6B#-I`?
+
+When you use `StringEscapeUtils.unescapeEcmaScript` on your own data, which input would need a different downstream action from the case returning `8lvc1u+6B#-I`?

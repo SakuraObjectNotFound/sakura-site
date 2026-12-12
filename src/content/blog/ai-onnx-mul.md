@@ -1,5 +1,5 @@
 ---
-title: "Mul in ONNX — a one-element change (Mul)"
+title: "Mul in ONNX — a one-element change, input shape [3, 4, 5]"
 description: "Trace Mul on fixture test_mul at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
@@ -42,6 +42,19 @@ changed = 1
 first [1, 2, 0]: -0.06247123 -> -0.4656481
 ```
 
+## Try a different input position
+
+```python
+probe("test_mul", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+z: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: -1.186255 -> -1.858716
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mul](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mul)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 2, 0]: -0.06247123 -> -0.4656481
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[1, 2, 0]`. It moves from `-0.06247123` to `-0.4656481`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Mul` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `-0.06247123` to `-0.4656481`. Editing 0 changes `[0, 0, 0]` from `-1.186255` to `-1.858716`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `z`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_mul` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

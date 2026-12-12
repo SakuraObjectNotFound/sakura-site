@@ -36,8 +36,8 @@ Take a working 0.31.2 call to `save_yolo_annotations` and repeat it on 0.31.3 wi
 
 ## Reflections
 
-I would record whether the caller supplies `ignore_crowd` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`supervision.dataset.formats.yolo.save_yolo_annotations` gained `ignore_crowd` with a default in 0.31.3. I would first replay the call used in 0.31.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `save_yolo_annotations` use when you omit `ignore_crowd` in 0.31.3? Which observable result would you compare with 0.31.2?
+Which layer builds the arguments for `supervision.dataset.formats.yolo.save_yolo_annotations`? What test would tell you whether it still controls `ignore_crowd` after the move from 0.31.2 to 0.31.3?

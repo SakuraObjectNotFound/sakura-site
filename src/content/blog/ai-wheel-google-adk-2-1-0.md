@@ -36,7 +36,7 @@ Take a working 1.34.1 call to `trace_tool_call` and repeat it on 2.1.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `error_type` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.telemetry.tracing.trace_tool_call` gained `error_type` with a default in 2.1.0. I would first replay the call used in 1.34.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

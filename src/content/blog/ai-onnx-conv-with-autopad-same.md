@@ -42,13 +42,28 @@ changed = 1
 first [0, 0, 1, 1]: 108 -> 109
 ```
 
+## Try a different input position
+
+```python
+probe("test_conv_with_autopad_same", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+y: [1, 1, 3, 3] -> [1, 1, 3, 3]
+changed = 1
+first [0, 0, 0, 0]: 12 -> 13
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_conv_with_autopad_same](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_conv_with_autopad_same)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 1, 1]`. It moves from `108` to `109`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Conv` runs report one change. Editing flat index 12 moves the output at `[0, 0, 1, 1]` from `108` to `109`. Editing 0 changes `[0, 0, 0, 0]` from `12` to `13`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_conv_with_autopad_same` were swapped, what would a count-only test miss? How would you check both `[0, 0, 1, 1]` and `[0, 0, 0, 0]`?

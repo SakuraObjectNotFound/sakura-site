@@ -36,7 +36,7 @@ Take a working 1.2.15 call to `create_training_client` and repeat it on 1.2.16 w
 
 ## Reflections
 
-I would record whether the caller supplies `projection_head_dim` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`fireworks.training.sdk.client.FiretitanServiceClient.create_training_client` gained `projection_head_dim` with a default in 1.2.16. I would first replay the call used in 1.2.15, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

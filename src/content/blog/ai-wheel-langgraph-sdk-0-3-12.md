@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `swr` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.3.12 source contains an async definition for `langgraph_sdk.cache.swr`. The scan found none at that path in 0.3.11. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

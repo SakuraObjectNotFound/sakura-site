@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `RegExUtils.replaceAll("", 
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I compared `"zzz"` from `RegExUtils.replaceAll("", "", "zzz")` with `"zzzxzzz"` from `RegExUtils.replaceAll("x", "", "zzz")`. Counting from one, the first difference is at position 4. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `zzz`?
+
+When you use `RegExUtils.replaceAll` on your own data, which input would need a different downstream action from the case returning `zzz`?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+The first cut at 4 retains 71.9012183% of all observations. Just 23.9529598% of the original set clears 10. I would label the denominator of 33.3137051% as observations above 4.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 4 under `WeibullDistribution(1.6, 8)`. How many would you expect to clear 10?

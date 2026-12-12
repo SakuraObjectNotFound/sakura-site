@@ -42,6 +42,19 @@ changed = 1
 first [10, 1, 0]: 1.943621 -> 2.943621
 ```
 
+## Try a different input position
+
+```python
+probe("test_center_crop_pad_pad", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [20, 10, 3] -> [20, 10, 3]
+changed = 1
+first [5, 1, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_center_crop_pad_pad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_center_crop_pad_pad)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [10, 1, 0]: 1.943621 -> 2.943621
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[10, 1, 0]`. It moves from `1.943621` to `2.943621`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `CenterCropPad` runs report one change. Editing flat index 105 moves the output at `[10, 1, 0]` from `1.943621` to `2.943621`. Editing 0 changes `[5, 1, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 599 of 600 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_center_crop_pad_pad` were swapped, what would a count-only test miss? How would you check both `[10, 1, 0]` and `[5, 1, 0]`?

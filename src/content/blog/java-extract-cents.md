@@ -4,6 +4,7 @@ description: "An invoice ledger accepts integer cents in one currency. Start fro
 pubDate: "2026-06-15"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "发票的下游字段只收整数分。用十进制字符串构造金额，再要求精确整数；第三位小数留给复核。示例只处理非负单币种金额。"
 ---
 
 > Series date 2026-06-15. Written and first posted on 12 December 2026.

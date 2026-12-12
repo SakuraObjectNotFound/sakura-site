@@ -36,7 +36,7 @@ Take a working 1.7.0 call to `parse_response` and repeat it on 1.7.1 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `prefix` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trl.chat_template_utils.parse_response` gained `prefix` with a default in 1.7.1. I would first replay the call used in 1.7.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

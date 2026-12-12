@@ -36,8 +36,8 @@ Take a working 1.25.13 call to `call` and repeat it on 1.25.14 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `reference_urls` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.aigc.video_synthesis.VideoSynthesis.call` gained `reference_urls` with a default in 1.25.14. I would first replay the call used in 1.25.13, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `call` use when you omit `reference_urls` in 1.25.14? Which observable result would you compare with 1.25.13?
+Which layer builds the arguments for `dashscope.aigc.video_synthesis.VideoSynthesis.call`? What test would tell you whether it still controls `reference_urls` after the move from 1.25.13 to 1.25.14?

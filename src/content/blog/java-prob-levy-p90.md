@@ -39,7 +39,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The model has an infinite mean. A budget based on a finite sample mean can hinge on a single large observation.
+
+Putting the quantile 63.3281177 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 63.3281177 down to a whole number. Would `LevyDistribution(0, 1)` still cover 90%, and how would you check?

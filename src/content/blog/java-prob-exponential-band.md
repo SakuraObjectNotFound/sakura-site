@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The exponential waiting time is memoryless. Scheduled bursts give you a reason to revisit that assumption.
+
+At 9, the cumulative share reaches 77.686984%. Of the original population, 39.346934% lies at or below 3. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 3 under `ExponentialDistribution(6)`? Would rounding the observations first change the count?

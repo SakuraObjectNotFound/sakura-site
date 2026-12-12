@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [32767-32768]
+  xs:string = [32767-32768]
 items = 1
-  value = [-5324-32768]
+  xs:string = [-5324-32768]
 items = 1
-  value = [-32768-5324]
+  xs:string = [-32768-5324]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -58,7 +61,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-The first run returns `["32767-32768"]` as displayed strings and the second returns `["-5324-32768"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:concat(xs:short("32767"),xs:short("-32768"))` returns a string. Its value `32767-32768` contains 11 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `32767-32768`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `32767-32768`? Try the comparison again with an empty string.

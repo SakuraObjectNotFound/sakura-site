@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,12 +46,12 @@ class Demo {
 
 ```text
 items = 2
-  value = [true]
-  value = [true]
+  xs:boolean = [true]
+  xs:boolean = [true]
 items = 1
-  value = [14]
+  xs:integer = [14]
 items = 1
-  value = [3]
+  xs:integer = [3]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -61,7 +64,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-The first run returns `["true", "true"]` as displayed strings and the second returns `["14"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `(fn:true(),fn:false(),fn:true())[xs:boolean(.)]` would keep `true`. This run produced 2 items and ended with `true`. An assertion on the first value alone could let 1 missing items go unnoticed.
 
 ## A question to consider
-Query 1 returns 2 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `(fn:true(),fn:false(),fn:true())[xs:boolean(.)]`. How would you test all 2 items in result 1 for both omissions and changes in order?

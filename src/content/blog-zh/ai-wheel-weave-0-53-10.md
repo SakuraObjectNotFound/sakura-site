@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "weave-0.53.10-py3-none-any.whl" "weave.trace_server.
 
 ## 读后有感
 
-我会在记录里单列 `conversation_col` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `weave 0.53.10` 时，我会先在配置字典里找 `conversation_col`。`weave.trace_server.query_builder.agent_signal_filters.build_signal_filter_clause` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 

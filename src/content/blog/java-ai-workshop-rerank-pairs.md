@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
+
 Pair count describes work volume. Record pair length as long documents can alter throughput.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+The same document is shortlisted for two questions. Can a cross-encoder reuse its first score?

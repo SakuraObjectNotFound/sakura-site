@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
+
 A code point can still be part of a composite glyph. Visual length needs a separate definition.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Join an e to a combining acute accent. How many letters do you see and how many code points does the program count?

@@ -36,8 +36,8 @@ Take a working 0.52.37 call to `init` and repeat it on 0.52.38 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `postprocess_inputs` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.trace.api.init` gained `postprocess_inputs` with a default in 0.52.38. I would first replay the call used in 0.52.37, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `init` use when you omit `postprocess_inputs` in 0.52.38? Which observable result would you compare with 0.52.37?
+Which layer builds the arguments for `weave.trace.api.init`? What test would tell you whether it still controls `postprocess_inputs` after the move from 0.52.37 to 0.52.38?

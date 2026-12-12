@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "giskard-3.0.1-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for giskard-checks beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `giskard-checks 1.0.2` as a boundary case. It satisfies the specifier in `giskard 3.0.0` and falls outside the one in 3.0.1. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `giskard-checks`? What version would the resolver pick after the upgrade?
+Does the version of `giskard-checks` used with `giskard 3.0.1` meet both `<2,>=1.0.2` and `<2,>=1.0.5`? Which constraint could block a rollback?

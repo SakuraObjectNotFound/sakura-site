@@ -36,7 +36,7 @@ Take a working 0.29.1 call to `call` and repeat it on 0.30.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `return_attention_scores` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras_hub.src.layers.modeling.cached_multi_head_attention.CachedMultiHeadAttention.call` gained `return_attention_scores` with a default in 0.30.0. I would first replay the call used in 0.29.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.escapeHt
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.escapeHtml3("a")` returns `"a"` of length 1. Compare `StringEscapeUtils.escapeHtml3("")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `a`?
+
+When you use `StringEscapeUtils.escapeHtml3` on your own data, which input would need a different downstream action from the case returning `a`?

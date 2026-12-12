@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 2 covers 82.5405246%, while 3 covers 97.0645447%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `HypergeometricDistribution(30, 8, 6)`, how many extra exceedances per thousand would you expect if the cutoff fell from 3 to 2?

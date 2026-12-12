@@ -1,7 +1,7 @@
 ---
 title: "Streaming LLM Responses in Spring Boot with SSE"
 description: "How to stream tokens from Spring AI to a browser without buffering, plus the MVC vs WebFlux trade-off and the proxy settings that break it."
-summaryZh: "用 WebFlux + SSE 把 Spring AI 的 token 流式返回浏览器，并处理 Nginx/Cloudflare 缓冲、超时和取消。"
+summaryZh: "用 WebFlux + SSE 把 Spring AI 的 token 流式送到浏览器，并处理 Nginx、Cloudflare、超时和取消。"
 pubDate: 2026-11-24
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
@@ -203,3 +203,11 @@ The next step is usually tool calling: letting the model query your Spring servi
 - [Add RAG to an existing Spring Boot app](/blog/spring-ai-rag-existing-spring-boot/)
 - [Tool calling in Java](/blog/spring-ai-tool-calling-java/)
 - [Spring AI vs LangChain4j](/blog/spring-ai-vs-langchain4j/)
+
+## Reflections
+
+I would mark three moments on one trace. The server sends a chunk, the browser receives it, and the reader sees the first word. A long wait after receipt points me towards rendering and batching. Check clock alignment before comparing timestamps from different machines.
+
+## A question to consider
+
+Close the page after two chunks. Which server-side observation would show that generation stopped upstream as well?

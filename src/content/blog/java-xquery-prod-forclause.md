@@ -32,7 +32,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -43,16 +46,16 @@ class Demo {
 
 ```text
 items = 3
-  value = [test]
-  value = [test1]
-  value = [test2]
+  xs:string = [test]
+  xs:string = [test1]
+  xs:string = [test2]
 items = 4
-  value = [3]
-  value = [2]
-  value = [1]
-  value = [1]
+  xs:integer = [3]
+  xs:integer = [2]
+  xs:integer = [1]
+  xs:integer = [1]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 ```
 
 Track the current sequence and the action applied to each item. Filtering or expansion can change positions. Inspect the sequence immediately before and after that step.
@@ -65,7 +68,9 @@ Track the current sequence and the action applied to each item. Filtering or exp
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["test", "test1", "test2"]` as displayed strings and the second returns `["3", "2", "1", "1"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+A caller taking only the first item from `for $a in ("test", "test1", "test2") return $a` would keep `test`. This run produced 3 items and ended with `test2`. An assertion on the first value alone could let 2 missing items go unnoticed.
 
 ## A question to consider
-Query 2 returns 4 items. Which test could pass even if the caller kept only the first? How would you detect missing or reordered items?
+
+Consider the group that starts with `for $a in ("test", "test1", "test2") return $a`. How would you test all 3 items in result 1 for both omissions and changes in order?

@@ -36,8 +36,8 @@ Take a working 2.31.0 call to `connect` and repeat it on 2.32.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `on_reconnecting` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openai.resources.responses.responses.Responses.connect` gained `on_reconnecting` with a default in 2.32.0. I would first replay the call used in 2.31.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `connect` use when you omit `on_reconnecting` in 2.32.0? Which observable result would you compare with 2.31.0?
+Which layer builds the arguments for `openai.resources.responses.responses.Responses.connect`? What test would tell you whether it still controls `on_reconnecting` after the move from 2.31.0 to 2.32.0?

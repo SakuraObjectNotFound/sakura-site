@@ -39,8 +39,8 @@ Find a call to `merge` in your tests that worked with 0.12.6. Bind its arguments
 
 ## Reflections
 
-I would record whether the caller supplies `graphdef_or_graphstate` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`flax.nnx.graphlib.merge` requires `graphdef_or_graphstate` in 0.12.7. The name `graphdef` from 0.12.6 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `graphdef_or_graphstate`? What should happen if it reaches `merge` without that value?
+Which layer builds the arguments for `flax.nnx.graphlib.merge`? What test would tell you whether it still controls `graphdef_or_graphstate` after the move from 0.12.6 to 0.12.7?

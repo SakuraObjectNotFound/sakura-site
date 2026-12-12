@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "sentence_transformers-5.5.0-py3-none-any.whl" "sente
 
 ## Reflections
 
-I would record whether the caller supplies `processing_kwargs` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sentence_transformers.base.modules.transformer.Transformer.preprocess` gained `processing_kwargs` with a default in 5.5.0. I would first replay the call used in 5.4.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

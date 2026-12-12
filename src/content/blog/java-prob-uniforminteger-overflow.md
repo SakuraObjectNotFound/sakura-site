@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+Each window has a 28.5714286% chance of exceeding 6. Scaling to 250 windows gives an expected count of 71.4285714. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `UniformIntegerDistribution(2, 8)`. What is the expected total for the day?

@@ -4,6 +4,7 @@ description: "Shards can return duplicate IDs. If their scores share a scale, ke
 pubDate: "2026-09-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 ---
 
 > Series date 2026-09-29. Written and first posted on 12 December 2026.

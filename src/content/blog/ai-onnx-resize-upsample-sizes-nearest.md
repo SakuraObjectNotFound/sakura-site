@@ -42,13 +42,28 @@ changed = 12
 first [0, 0, 4, 0]: 3 -> 4
 ```
 
+## Try a different input position
+
+```python
+probe("test_resize_upsample_sizes_nearest", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [1, 1, 7, 8] -> [1, 1, 7, 8]
+changed = 16
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_resize_upsample_sizes_nearest](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_resize_upsample_sizes_nearest)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 4, 0]`. It moves from `3` to `4`, with 12 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Resize` fixture. Perturbing `X` at flat index 2 (`3` to `4`) changes 12 entries in `Y`, compared with 16 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y`, 44 of 56 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_resize_upsample_sizes_nearest`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `CharSetUtils.delete("hello
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`CharSetUtils.delete("hello", "l")` returns `"heo"` of length 3. Compare `CharSetUtils.delete("", "l")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `hello`?
+
+When you use `CharSetUtils.delete` on your own data, which input would need a different downstream action from the case returning `hello`?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Swapping the two estimates takes the reciprocal and swaps the degrees of freedom. Put their order in the column name.
+
+The first cut at 0.7 retains 63.3962094% of all observations. Just 15.0926079% of the original set clears 2. I would label the denominator of 23.8067986% as observations above 0.7.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 0.7 under `FDistribution(5, 12)`. How many would you expect to clear 2?

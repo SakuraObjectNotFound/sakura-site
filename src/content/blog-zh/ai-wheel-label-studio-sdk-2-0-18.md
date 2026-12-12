@@ -36,8 +36,8 @@ python inspect_ai_wheel.py "label_studio_sdk-2.0.18-py3-none-any.whl" "label_stu
 
 ## 读后有感
 
-我会在记录里单列 `annotation_draft_id` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+升级到 `label-studio-sdk 2.0.18` 时，我会先在配置字典里找 `annotation_draft`。`label_studio_sdk.tasks.client.TasksClient.create_event` 已经不再显式声明它，代码里用 `**options` 转交参数的地方，搜索函数名时很容易漏掉。
 
 ## 思考
 
-在 2.0.18 里重放一次 `create_event` 调用，参数 `annotation_draft` 最终去了哪里？把外层封装也一起查一遍。
+项目中哪一层组装了传给 `label_studio_sdk.tasks.client.TasksClient.create_event` 的参数？从 2.0.17 升到 2.0.18 后，怎样用一次测试查明 `annotation_draft` 是否仍由这一层决定？

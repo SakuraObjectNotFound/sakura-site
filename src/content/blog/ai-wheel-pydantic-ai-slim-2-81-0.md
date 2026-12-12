@@ -36,8 +36,8 @@ Take a working 1.107.12 call to `from_file` and repeat it on 2.81.0 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `capability_namespace` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pydantic_ai.agent.Agent.from_file` gained `capability_namespace` with a default in 2.81.0. I would first replay the call used in 1.107.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `from_file` use when you omit `capability_namespace` in 2.81.0? Which observable result would you compare with 1.107.12?
+Which layer builds the arguments for `pydantic_ai.agent.Agent.from_file`? What test would tell you whether it still controls `capability_namespace` after the move from 1.107.12 to 2.81.0?

@@ -42,6 +42,19 @@ changed = 3
 first [1, 0]: 1.293702 -> 1.606769
 ```
 
+## Try a different input position
+
+```python
+probe("test_matmul_2d", 0)
+```
+
+```text
+a[flat 0]: 1.764052 -> 2.764052
+c: [3, 3] -> [3, 3]
+changed = 3
+first [0, 0]: 3.247133 -> 4.008171
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_matmul_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_matmul_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 0]: 1.293702 -> 1.606769
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `c` at `[1, 0]`. It moves from `1.293702` to `1.606769`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 6 and 0 of `a` in separate `MatMul` runs. Each run changed 3 entries in `c`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `c`, 6 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_matmul_2d`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

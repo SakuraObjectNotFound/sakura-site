@@ -151,3 +151,11 @@ RAG 和工具调用是互补的：先检索制度文档，再查订单事实，�
 - [在现有 Spring Boot 项目里加 RAG](/zh/blog/spring-ai-rag-existing-spring-boot/)
 - [用 SSE 流式返回 LLM 响应](/zh/blog/streaming-llm-responses-spring-boot-sse/)
 - [Spring AI 还是 LangChain4j](/zh/blog/spring-ai-vs-langchain4j/)
+
+## 读后有感
+
+我会把一条预订请求连续交给工具两次。第一次服务已经落库，响应却在途中丢了。顾客只点过一次，后台可能收到两次调用。把预订号和请求标识一起记下来，才能查明第二次到底发生了什么。
+
+## 思考
+
+顾客确实想订两间相同的房间时，怎样区分第二次下单和第一次请求的重试？

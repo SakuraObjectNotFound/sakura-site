@@ -40,7 +40,9 @@ class Demo {
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Each draw changes the remaining inventory. Replacement matters particularly when a large fraction is inspected.
+
+The cumulative curve reads 82.5405246% at 2. I would mark the upper tail separately as 17.4594754% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `HypergeometricDistribution(30, 8, 6)`, what happens to the expected count above 2 and its share when the sample grows from 100 to 1,000?

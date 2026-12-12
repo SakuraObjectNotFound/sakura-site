@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The second argument is a scale. An events-per-second rate belongs in its reciprocal.
+
+The first cut at 4 retains 67.6676416% of all observations. Just 23.8103306% of the original set clears 8. I would label the denominator of 35.1871736% as observations above 4.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 4 under `GammaDistribution(3, 2)`. How many would you expect to clear 8?

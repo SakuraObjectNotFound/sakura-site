@@ -36,7 +36,7 @@ Take a working 1.61.1 call to `stream_messages` and repeat it on 1.62.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `structured_output_model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`strands.event_loop.streaming.stream_messages` gained `structured_output_model` with a default in 1.62.0. I would first replay the call used in 1.61.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

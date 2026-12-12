@@ -43,6 +43,19 @@ changed = 1
 first [1]: 0 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_clip_inbounds", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [3] -> [3]
+changed = 1
+first [0]: -1 -> 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_clip_inbounds](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_clip_inbounds)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,11 @@ first [1]: 0 -> 1
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Clip` runs report one change. Editing flat index 1 moves the output at `[1]` from `0` to `1`. Editing 0 changes `[0]` from `-1` to `0`. A count alone would miss a misplaced value.
+
+Compare the inputs here (`float32 [3], float32 [], float32 []`) with those in [`test_clip_default_inbounds`](/blog/ai-onnx-clip-default-inbounds/) (`float32 [3]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_clip_inbounds` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

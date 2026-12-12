@@ -4,6 +4,7 @@ description: "Only billing and delivery have automatic queues. Map a model choic
 pubDate: "2026-11-10"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
 ---
 
 > Series date 2026-11-10. Written and first posted on 12 December 2026.

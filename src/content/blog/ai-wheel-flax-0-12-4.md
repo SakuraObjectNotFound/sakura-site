@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "flax-0.12.4-py3-none-any.whl" "flax.core.spmd.get_ps
 
 ## Reflections
 
-I would record whether the caller supplies `sharding` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`flax.core.spmd.get_pspec` requires `sharding` in 0.12.4. The name `sharding_names` from 0.12.3 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `sharding`? What should happen if it reaches `get_pspec` without that value?
+Which layer builds the arguments for `flax.core.spmd.get_pspec`? What test would tell you whether it still controls `sharding` after the move from 0.12.3 to 0.12.4?

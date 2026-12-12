@@ -50,7 +50,9 @@ The final line is an additional experiment. Changing `RegExUtils.removeFirst("an
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+I compared `"any"` from `RegExUtils.removeFirst("any", "")` with `"anyx"` from `RegExUtils.removeFirst("anyx", "")`. Counting from one, the first difference is at position 4. That is where I would start examining how the input change affected the text.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `any`?
+
+When you use `RegExUtils.removeFirst` on your own data, which input would need a different downstream action from the case returning `any`?

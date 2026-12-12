@@ -4,6 +4,7 @@ description: "Hand the next node a document key and immutable revision instead o
 pubDate: "2026-12-10"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
 ---
 
 > Series date 2026-12-10. Written and first posted on 12 December 2026.

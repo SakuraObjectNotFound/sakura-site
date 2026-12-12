@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "kernels-0.16.0-py3-none-any.whl" "kernels.utils.inst
 
 ## Reflections
 
-I would record whether the caller supplies `validate_dependencies` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.utils.install_kernel` gained `validate_dependencies` with a default in 0.16.0. I would first replay the call used in 0.15.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

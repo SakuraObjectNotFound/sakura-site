@@ -36,8 +36,8 @@ Take a working 2.12.0 call to `convert_events_to_eval_invocations` and repeat it
 
 ## Reflections
 
-I would record whether the caller supplies `model_durations_per_invocation` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`google.adk.evaluation.evaluation_generator.EvaluationGenerator.convert_events_to_eval_invocations` gained `model_durations_per_invocation` with a default in 2.13.0. I would first replay the call used in 2.12.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `convert_events_to_eval_invocations` use when you omit `model_durations_per_invocation` in 2.13.0? Which observable result would you compare with 2.12.0?
+Which layer builds the arguments for `google.adk.evaluation.evaluation_generator.EvaluationGenerator.convert_events_to_eval_invocations`? What test would tell you whether it still controls `model_durations_per_invocation` after the move from 2.12.0 to 2.13.0?

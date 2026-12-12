@@ -38,8 +38,8 @@ Find a call to `forward` in your tests that worked with 2.2.0. Bind its argument
 
 ## Reflections
 
-I would record whether the caller supplies `block_rows` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`optimum.exporters.openvino.model_patcher.Qwen3DFlashDecoderLayer.forward` requires `block_rows` in 2.3.0. The name `position_ids` from 2.2.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `block_rows`? What should happen if it reaches `forward` without that value?
+Which layer builds the arguments for `optimum.exporters.openvino.model_patcher.Qwen3DFlashDecoderLayer.forward`? What test would tell you whether it still controls `block_rows` after the move from 2.2.0 to 2.3.0?

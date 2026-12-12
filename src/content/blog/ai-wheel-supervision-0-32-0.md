@@ -36,7 +36,7 @@ Take a working 0.31.7 call to `load_coco_annotations` and repeat it on 0.32.0 wi
 
 ## Reflections
 
-I would record whether the caller supplies `mask_rasterizer` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`supervision.dataset.formats.coco.load_coco_annotations` gained `mask_rasterizer` with a default in 0.32.0. I would first replay the call used in 0.31.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

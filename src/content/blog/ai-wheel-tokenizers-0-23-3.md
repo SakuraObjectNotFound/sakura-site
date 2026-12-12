@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "tokenizers-0.23.3-cp310-abi3-win32.whl"
 
 ## Reflections
 
-I would place the project lock entry for huggingface-hub beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `huggingface-hub 2.0` as a boundary case. It satisfies the specifier in `tokenizers 0.23.3` and falls outside the one in 0.23.2. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `huggingface-hub`? What version would the resolver pick after the upgrade?
+Does the version of `huggingface-hub` used with `tokenizers 0.23.3` meet both `<2.0,>=0.16.4` and `<3.0,>=0.16.4`? Which constraint could block a rollback?

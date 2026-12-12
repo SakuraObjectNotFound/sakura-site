@@ -36,8 +36,8 @@ python inspect_ai_wheel.py "comet_ml-3.58.6-py3-none-any.whl" "comet_ml.connecti
 
 ## 读后有感
 
-我会在记录里单列 `multipart_options` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `comet_ml.connection.connection_upload.send_direct_s3_multipart_file` 的测试里保留一次省略 `multipart_options` 的调用。3.58.5 的签名没有要求提供它，3.58.6 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 
-你的调用方从哪里取得 `multipart_options`？如果拿不到这个值，调用 `send_direct_s3_multipart_file` 的流程应该在哪一步停下来？
+项目中哪一层组装了传给 `comet_ml.connection.connection_upload.send_direct_s3_multipart_file` 的参数？从 3.58.5 升到 3.58.6 后，怎样用一次测试查明 `multipart_options` 是否仍由这一层决定？

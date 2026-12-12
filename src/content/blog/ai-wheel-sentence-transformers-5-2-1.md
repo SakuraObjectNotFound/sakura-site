@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "sentence_transformers-5.2.1-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for numpy beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`sentence-transformers 5.2.1` lists `numpy` as a direct dependency. I would check the 5.2.0 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `numpy`? What version would the resolver pick after the upgrade?
+When moving to `sentence-transformers 5.2.1`, which package in your environment sets the tightest constraint on `numpy`? What version would the resolver pick after the upgrade?

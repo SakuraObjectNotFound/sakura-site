@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
+
 Class tokens, cropping and padding can alter sequence length. Account for them separately from image patches.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Increase an exactly divisible image side by one pixel. How do cropping and padding change the patch count?

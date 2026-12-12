@@ -40,7 +40,9 @@ class Demo {
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
+
 Finished hypotheses usually follow a separate path. Distinguish them from the active count.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+One of four beams has finished. With four extensions per active beam, how many new candidates need scoring?

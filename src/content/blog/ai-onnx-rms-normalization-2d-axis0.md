@@ -42,6 +42,19 @@ changed = 12
 first [0, 0]: 1.130097 -> 1.044216
 ```
 
+## Try a different input position
+
+```python
+probe("test_rms_normalization_2d_axis0", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [3, 4] -> [3, 4]
+changed = 12
+first [0, 0]: 1.130097 -> 1.572885
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_rms_normalization_2d_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_rms_normalization_2d_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 0]: 1.130097 -> 1.044216
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0]`. It moves from `1.130097` to `1.044216`, with 12 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 6 and 0 of `X` in separate `RMSNormalization` runs. Each run changed 12 entries in `Y`. The first reported coordinates were `[0, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-All 12 values in `Y` changed. Can you find an input for which at least one stays the same?
+
+In `test_rms_normalization_2d_axis0`, can `first` tell you how much the two sets of 12 positions overlap? Which indices would you retain?

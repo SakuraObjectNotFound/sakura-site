@@ -42,6 +42,18 @@ changed = 1
 first [1]: 2 -> 3
 ```
 
+## Try a different input position
+
+```python
+probe("test_min_int32", 0)
+```
+
+```text
+data_0[flat 0]: 3 -> 4
+result: [3] -> [3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_min_int32](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_min_int32)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,11 @@ first [1]: 2 -> 3
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `result` at `[1]`. It moves from `2` to `3`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Min` fixture. Perturbing `data_0` at flat index 1 (`2` to `3`) changes one entry in `result`, compared with 0 at index 0 (`3` to `4`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare the inputs here (`int32 [3], int32 [3]`) with those in [`test_min_example`](/blog/ai-onnx-min-example/) (`float32 [3], float32 [3], float32 [3]`). Map the flat offsets back to coordinates before comparing the two edits.
 
 ## A question to consider
-In `result`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_min_int32`, use the same starting value at indices 1 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.substring("abc
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+`StringUtils.substring("abc", 2)` returns `"c"` of length 1. Compare `StringUtils.substring("ab", 2)`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `c`?
+
+When you use `StringUtils.substring` on your own data, which input would need a different downstream action from the case returning `c`?

@@ -40,6 +40,18 @@ changed = 1
 first [2]: 0 -> 2.2
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_thresholdedrelu_example", 0)
+```
+
+```text
+x[flat 0]: -1.5 -> -0.5
+y: [5] -> [5]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_example)
@@ -48,8 +60,8 @@ first [2]: 0 -> 2.2
 
 ## 读后有感
 
-这里最容易写错的一步是把超过门槛的部分当成输出。若实现写成 `max(x - 2, 0)`，1.2 时测试会通过，换成 2.2 就只剩 0.2。除了检查变化次数，还要检查该位置保留了原值 2.2。
+每次都重新加载 `ThresholdedRelu` 的原始输入。改 `x` 的展平索引 2（`1.2` 到 `2.2`），`y` 有 1 项变化。改索引 0（`-1.5` 到 `-0.5`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
 
-一个实现用了大于等于号，另一个实现减掉了阈值。用哪两个输入可以区分这两种错误？
+在 `test_thresholdedrelu_example` 中，若把索引 2 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

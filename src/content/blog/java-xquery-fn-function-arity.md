@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,9 +43,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [1]
+  xs:integer = [1]
 items = 1
-  value = [2]
+  xs:integer = [2]
 ```
 
 Check the expression separately from the conversion back to Java. Establish the required ordering and item count at the query level before choosing a scalar, a list or an optional field for the business object.
@@ -55,7 +58,9 @@ Check the expression separately from the conversion back to Java. Establish the 
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-The first run returns `["1"]` as displayed strings and the second returns `["2"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`fn:function-arity( function($node){name($node)} )` yields `1` of type `xs:integer`. Every query here returns that type, with `2` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `1`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `fn:function-arity( function($node){name($node)} )`, if you saved only the text of `1`, how would you recover `xs:integer` on readback? Which conversions would still be necessary if you kept the type?

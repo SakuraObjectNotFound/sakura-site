@@ -36,7 +36,7 @@ Take a working 0.95.0 call to `parse` and repeat it on 0.96.0 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `user_profile_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`anthropic.resources.beta.messages.messages.Messages.parse` gained `user_profile_id` with a default in 0.96.0. I would first replay the call used in 0.95.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

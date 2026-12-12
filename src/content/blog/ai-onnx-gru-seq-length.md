@@ -44,6 +44,19 @@ changed = 1
 first [0, 0, 2]: 0.3930167 -> 0.3926246
 ```
 
+## Try a different input position
+
+```python
+probe("test_gru_seq_length", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y_h: [1, 3, 5] -> [1, 3, 5]
+changed = 5
+first [0, 0, 0]: -0.001306729 -> -0.0002173711
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gru_seq_length](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gru_seq_length)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -51,7 +64,9 @@ first [0, 0, 2]: 0.3930167 -> 0.3926246
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `Y_h` at `[0, 0, 2]`. It moves from `0.3930167` to `0.3926246`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `GRU` fixture. Perturbing `X` at flat index 9 (`10` to `11`) changes one entry in `Y_h`, compared with 5 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `Y_h`, 14 of 15 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gru_seq_length`, use the same starting value at indices 9 and 0 and repeat both runs. Would the counts follow the values or the positions?

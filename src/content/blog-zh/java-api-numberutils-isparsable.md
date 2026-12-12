@@ -50,7 +50,9 @@ class Demo {
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+把 `NumberUtils.isParsable` 放进 `if`，`NumberUtils.isParsable("0")` 会进入分支，`NumberUtils.isParsable("")` 则会跳过。做回归测试时，我会给两条路径各留一个可观察的结果，以免只测到了条件成立的那一边。
 
 ## 思考
+
 把 `NumberUtils.isParsable` 用在自己的数据里，哪一种输入必须与 `false` 对应的情况分开处理？

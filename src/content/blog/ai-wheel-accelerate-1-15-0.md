@@ -36,7 +36,7 @@ Take a working 1.14.0 call to `load_fsdp_model` and repeat it on 1.15.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `use_dcp` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`accelerate.utils.fsdp_utils.load_fsdp_model` gained `use_dcp` with a default in 1.15.0. I would first replay the call used in 1.14.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

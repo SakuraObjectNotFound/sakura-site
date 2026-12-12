@@ -37,8 +37,8 @@ Find a call to `get_model_settings` in your tests that worked with 0.24.0. Bind 
 
 ## Reflections
 
-I would record whether the caller supplies `model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `agents.run_internal.turn_preparation.get_model_settings` that omits `model`. The 0.24.0 signature did not require it, but 0.25.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `model`? What should happen if it reaches `get_model_settings` without that value?
+Which layer builds the arguments for `agents.run_internal.turn_preparation.get_model_settings`? What test would tell you whether it still controls `model` after the move from 0.24.0 to 0.25.0?

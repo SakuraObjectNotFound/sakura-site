@@ -37,8 +37,8 @@ Search your call sites for `r`. Trace one value through the wrapper down to `cre
 
 ## Reflections
 
-I would record whether the caller supplies `r` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `peft 0.22.0`, I would search configuration dictionaries for `r`. The signature of `peft.optimizers.lorafa.create_lorafa_optimizer` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `r` go when you replay a call to `create_lorafa_optimizer` against 0.22.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `peft.optimizers.lorafa.create_lorafa_optimizer`? What test would tell you whether it still controls `r` after the move from 0.21.3 to 0.22.0?

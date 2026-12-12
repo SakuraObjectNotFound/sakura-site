@@ -41,6 +41,19 @@ changed = 1
 first [0, 1, 0]: 0.5680445 -> 1.568045
 ```
 
+## Try a different input position
+
+```python
+probe("test_transpose_all_permutations_4", 0)
+```
+
+```text
+data[flat 0]: 0.5488135 -> 1.548814
+transposed: [4, 2, 3] -> [4, 2, 3]
+changed = 1
+first [0, 0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_transpose_all_permutations_4](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_transpose_all_permutations_4)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 1, 0]: 0.5680445 -> 1.568045
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `transposed` at `[0, 1, 0]`. It moves from `0.5680445` to `1.568045`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Transpose` runs report one change. Editing flat index 12 moves the output at `[0, 1, 0]` from `0.5680445` to `1.568045`. Editing 0 changes `[0, 0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `transposed`, 23 of 24 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_transpose_all_permutations_4` were swapped, what would a count-only test miss? How would you check both `[0, 1, 0]` and `[0, 0, 0]`?

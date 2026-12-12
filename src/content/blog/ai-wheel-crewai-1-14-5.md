@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "crewai-1.14.5-py3-none-any.whl" "crewai.flow.human_f
 
 ## Reflections
 
-I would record whether the caller supplies `learn_strict` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.flow.human_feedback.human_feedback` gained `learn_strict` with a default in 1.14.5. I would first replay the call used in 1.14.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

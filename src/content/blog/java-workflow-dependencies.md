@@ -4,6 +4,7 @@ description: "A briefing waits for retrieval and deduplication. Check prerequisi
 pubDate: "2026-12-05"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
 ---
 
 > Series date 2026-12-05. Written and first posted on 12 December 2026.

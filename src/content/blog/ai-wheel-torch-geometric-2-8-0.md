@@ -36,8 +36,8 @@ Search your call sites for `resume_download`. Trace one value through the wrappe
 
 ## Reflections
 
-I would record whether the caller supplies `resume_download` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `torch-geometric 2.8.0`, I would search configuration dictionaries for `resume_download`. The signature of `torch_geometric.nn.model_hub.PyGModelHubMixin.from_pretrained` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `resume_download` go when you replay a call to `from_pretrained` against 2.8.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `torch_geometric.nn.model_hub.PyGModelHubMixin.from_pretrained`? What test would tell you whether it still controls `resume_download` after the move from 2.7.0 to 2.8.0?

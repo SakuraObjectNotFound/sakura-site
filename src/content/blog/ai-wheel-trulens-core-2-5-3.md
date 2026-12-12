@@ -36,8 +36,8 @@ Take a working 2.5.2 call to `compress_trace_for_feedback` and repeat it on 2.5.
 
 ## Reflections
 
-I would record whether the caller supplies `preserve_plan` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trulens.core.utils.trace_compression.compress_trace_for_feedback` gained `preserve_plan` with a default in 2.5.3. I would first replay the call used in 2.5.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `compress_trace_for_feedback` use when you omit `preserve_plan` in 2.5.3? Which observable result would you compare with 2.5.2?
+Which layer builds the arguments for `trulens.core.utils.trace_compression.compress_trace_for_feedback`? What test would tell you whether it still controls `preserve_plan` after the move from 2.5.2 to 2.5.3?

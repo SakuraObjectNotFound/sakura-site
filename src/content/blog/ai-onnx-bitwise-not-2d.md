@@ -41,13 +41,28 @@ changed = 1
 first [1, 2]: 848975156 -> 848975155
 ```
 
+## Try a different input position
+
+```python
+probe("test_bitwise_not_2d", 0)
+```
+
+```text
+x[flat 0]: -356387803 -> -356387802
+bitwise_not: [3, 4] -> [3, 4]
+changed = 1
+first [0, 0]: 356387802 -> 356387801
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_bitwise_not_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_bitwise_not_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `bitwise_not` at `[1, 2]`. It moves from `848975156` to `848975155`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `BitwiseNot` runs report one change. Editing flat index 6 moves the output at `[1, 2]` from `848975156` to `848975155`. Editing 0 changes `[0, 0]` from `356387802` to `356387801`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `bitwise_not`, 11 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_bitwise_not_2d` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

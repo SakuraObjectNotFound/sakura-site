@@ -36,7 +36,7 @@ Search your call sites for `user_id`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `user_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `together 2.2.0`, I would search configuration dictionaries for `user_id`. The signature of `together.resources.evals.EvalsResource.list` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

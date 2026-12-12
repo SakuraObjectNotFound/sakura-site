@@ -36,8 +36,8 @@ Take a working 2.0.4 call to `stream` and repeat it on 2.1.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `extra_headers` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`dashscope.resources.audio.http_tts.HttpTts.stream` gained `extra_headers` with a default in 2.1.0. I would first replay the call used in 2.0.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `stream` use when you omit `extra_headers` in 2.1.0? Which observable result would you compare with 2.0.4?
+Which layer builds the arguments for `dashscope.resources.audio.http_tts.HttpTts.stream`? What test would tell you whether it still controls `extra_headers` after the move from 2.0.4 to 2.1.0?

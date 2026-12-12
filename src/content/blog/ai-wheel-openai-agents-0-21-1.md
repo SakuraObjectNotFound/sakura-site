@@ -36,7 +36,7 @@ Take a working 0.21.0 call to `stream_response_with_retry` and repeat it on 0.21
 
 ## Reflections
 
-I would record whether the caller supplies `timeout` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.run_internal.model_retry.stream_response_with_retry` gained `timeout` with a default in 0.21.1. I would first replay the call used in 0.21.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

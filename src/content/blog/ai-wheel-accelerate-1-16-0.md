@@ -36,7 +36,7 @@ Search your call sites for `msamp_config`. Trace one value through the wrapper d
 
 ## Reflections
 
-I would record whether the caller supplies `msamp_config` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `accelerate 1.16.0`, I would search configuration dictionaries for `msamp_config`. The signature of `accelerate.commands.estimate.estimate_training_usage` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 

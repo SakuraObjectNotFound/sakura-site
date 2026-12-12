@@ -1,5 +1,5 @@
 ---
-title: "ONNX RMSNormalization：4 维 轴 0"
+title: "ONNX RMSNormalization：沿轴 0 处理 4 维张量"
 description: "在 ONNX 23 号算子集中观察均方根归一化。固定 test_rms_normalization_4d_axis0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 119
 first [0, 0, 0, 0]: 0.6302858 -> 0.6311034
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_rms_normalization_4d_axis0", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [2, 3, 4, 5] -> [2, 3, 4, 5]
+changed = 120
+first [0, 0, 0, 0]: 0.6302858 -> 0.9712095
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_rms_normalization_4d_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_rms_normalization_4d_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 0, 0, 0]: 0.6302858 -> 0.6311034
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[0, 0, 0, 0]` 设检查点。该位置从 `0.6302858` 变到 `0.6311034`，同一输出共有 119 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `RMSNormalization` 的原始输入。改 `X` 的展平索引 60（`-0.6724604` 到 `0.3275396`），`Y` 有 119 项变化。改索引 0（`1.764052` 到 `2.764052`），变化的有 120 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
-`Y` 有 1 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_rms_normalization_4d_axis0` 中，若把索引 60 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

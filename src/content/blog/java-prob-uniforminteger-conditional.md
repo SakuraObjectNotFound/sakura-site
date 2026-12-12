@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+The first cut at 3 retains 71.4285714% of all observations. Just 28.5714286% of the original set clears 6. I would label the denominator of 40% as observations above 3.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 3 under `UniformIntegerDistribution(2, 8)`. How many would you expect to clear 6?

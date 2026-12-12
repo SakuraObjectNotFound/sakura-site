@@ -4,6 +4,7 @@ description: "The runner-up can sit close to a high-scoring winner. Require a te
 pubDate: "2026-11-12"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
+summaryZh: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 ---
 
 > Series date 2026-11-12. Written and first posted on 12 December 2026.

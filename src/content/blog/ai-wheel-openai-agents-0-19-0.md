@@ -36,7 +36,7 @@ Take a working 0.18.3 call to `stream_response_with_retry` and repeat it on 0.19
 
 ## Reflections
 
-I would record whether the caller supplies `replay_unsafe_request` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agents.run_internal.model_retry.stream_response_with_retry` gained `replay_unsafe_request` with a default in 0.19.0. I would first replay the call used in 0.18.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

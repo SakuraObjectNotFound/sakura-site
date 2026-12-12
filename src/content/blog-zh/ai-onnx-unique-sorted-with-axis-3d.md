@@ -1,5 +1,5 @@
 ---
-title: "ONNX Unique：排序 含 轴 3 维"
+title: "ONNX Unique：沿指定轴对三维张量去重并排序"
 description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_axis_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-02-09
 firstPublished: 2026-12-12
@@ -46,6 +46,25 @@ counts: [3] -> [3]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_unique_sorted_with_axis_3d", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 3, 2] -> [2, 3, 2]
+changed = 1
+first [0, 1, 0]: 1 -> 2
+indices: [3] -> [3]
+changed = 0
+inverse_indices: [4] -> [4]
+changed = 0
+counts: [3] -> [3]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_unique_sorted_with_axis_3d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_unique_sorted_with_axis_3d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -53,7 +72,9 @@ changed = 0
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[1, 1, 0]` 设检查点。该位置从 `1` 变到 `2`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Unique` 的两次实验里，`changed` 都是 1。改输入索引 8，输出 `[1, 1, 0]` 从 `1` 变为 `2`。改索引 0，变化移到了 `[0, 1, 0]`，从 `1` 变为 `2`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`Y` 有 11 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_unique_sorted_with_axis_3d` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 1, 0]` 和 `[0, 1, 0]`？

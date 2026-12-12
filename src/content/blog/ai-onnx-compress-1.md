@@ -42,6 +42,18 @@ changed = 1
 first [1, 0]: 4 -> 5
 ```
 
+## Try a different input position
+
+```python
+probe("test_compress_1", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output: [3, 1] -> [3, 1]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_compress_1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_compress_1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,11 @@ first [1, 0]: 4 -> 5
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[1, 0]`. It moves from `4` to `5`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Compress` fixture. Perturbing `input` at flat index 3 (`4` to `5`) changes one entry in `output`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_compress_negative_axis`](/blog/ai-onnx-compress-negative-axis/). Start with `axis` (`1` here, `-1` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `output`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_compress_1`, use the same starting value at indices 3 and 0 and repeat both runs. Would the counts follow the values or the positions?

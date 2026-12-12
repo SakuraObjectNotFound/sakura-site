@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `CharUtils.toChar("A")` to 
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`CharUtils.toChar("A")` returned `'A'`. When I tried `CharUtils.toChar("")`, it threw `IllegalArgumentException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `A`?
+
+When you use `CharUtils.toChar` on your own data, which input would need a different downstream action from the case returning `A`?

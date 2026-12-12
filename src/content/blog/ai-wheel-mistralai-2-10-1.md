@@ -39,8 +39,8 @@ Find a call to `create_pipeline_config` in your tests that worked with 2.10.0. B
 
 ## Reflections
 
-I would record whether the caller supplies `definitions` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`mistralai.client.evaluations.Evaluations.create_pipeline_config` requires `definitions` in 2.10.1. The name `definition` from 2.10.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `definitions`? What should happen if it reaches `create_pipeline_config` without that value?
+Which layer builds the arguments for `mistralai.client.evaluations.Evaluations.create_pipeline_config`? What test would tell you whether it still controls `definitions` after the move from 2.10.0 to 2.10.1?

@@ -42,6 +42,19 @@ changed = 3
 first [0, 1, 0, 0]: -0.8371035 -> -0.06063616
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_instancenorm_example", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [1, 2, 1, 3] -> [1, 2, 1, 3]
+changed = 3
+first [0, 0, 0, 0]: -1.224736 -> -0.7070909
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_instancenorm_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_instancenorm_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 1, 0, 0]: -0.8371035 -> -0.06063616
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-我会先在输出 `y` 的 `[0, 1, 0, 0]` 设检查点。该位置从 `-0.8371035` 变到 `-0.06063616`，同一输出共有 3 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `InstanceNormalization` 中分别改动 `x` 的展平索引 3 和 0，`y` 各有 3 项变化，最先报告的坐标分别是 `[0, 1, 0, 0]` 和 `[0, 0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`y` 有 3 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_instancenorm_example` 里，若只记录 `first`，能判断这两组各 3 个位置有多少处重叠吗？还需要保存哪些索引？

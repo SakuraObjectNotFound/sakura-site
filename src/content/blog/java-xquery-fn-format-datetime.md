@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [15 February 2015 @ 13:00 +01:00]
+  xs:string = [15 February 2015 @ 13:00 +01:00]
 items = 1
-  value = [15 August 2015 @ 14:00 +02:00]
+  xs:string = [15 August 2015 @ 14:00 +02:00]
 items = 1
-  value = [15 August 2015 @ 14:00 CEST]
+  xs:string = [15 August 2015 @ 14:00 CEST]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The first run returns `["15 February 2015 @ 13:00 +01:00"]` as displayed strings and the second returns `["15 August 2015 @ 14:00 +02:00"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`format-dateTime(xs:dateTime('2015-02-15T12:00:00Z'), '[D] [MNn] [Y0001] @ [H01]:[m01] [Z]', 'en', (), 'Europe/Paris')` returns a string. Its value `15 February 2015 @ 13:00 +01:00` contains 31 Unicode code points. I would record that length separately from `items = 1`, which counts items in the sequence.
 
 ## A question to consider
-The first result prints as `15 February 2015 @ 13:00 +01:00`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+Would `string-length` and `count` agree for `15 February 2015 @ 13:00 +01:00`? Try the comparison again with an empty string.

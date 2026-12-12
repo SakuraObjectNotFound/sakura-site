@@ -36,8 +36,8 @@ Take a working 0.1.3 call to `list_models` and repeat it on 0.6.0 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `http_referer` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`openrouter.embeddings.Embeddings.list_models` gained `http_referer` with a default in 0.6.0. I would first replay the call used in 0.1.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `list_models` use when you omit `http_referer` in 0.6.0? Which observable result would you compare with 0.1.3?
+Which layer builds the arguments for `openrouter.embeddings.Embeddings.list_models`? What test would tell you whether it still controls `http_referer` after the move from 0.1.3 to 0.6.0?

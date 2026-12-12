@@ -50,7 +50,9 @@ class Demo {
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+我会为 `StringUtils.firstNonBlank(null, "a")` 和 `StringUtils.firstNonBlank(null, "")` 分别保留断言。前者返回 `"a"`，后者返回 `null`。如果在记录结果时就把空引用换成默认值，排查时还得重跑一遍才能知道 `StringUtils.firstNonBlank` 究竟返回了什么。
 
 ## 思考
+
 把 `StringUtils.firstNonBlank` 用在自己的数据里，哪一种输入必须与 `abc` 对应的情况分开处理？

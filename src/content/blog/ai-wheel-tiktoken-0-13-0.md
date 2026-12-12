@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "tiktoken-0.13.0-cp313-cp313t-win_amd64.whl"
 
 ## Reflections
 
-I would place the project lock entry for regex beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+The previous tiktoken release specified regex >=2022.1.18. The 0.13.0 wheel still lists regex but leaves the version open. Another dependency can still constrain the version in the lockfile.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `regex`? What version would the resolver pick after the upgrade?
+When moving to `tiktoken 0.13.0`, which package in your environment sets the tightest constraint on `regex`? What version would the resolver pick after the upgrade?

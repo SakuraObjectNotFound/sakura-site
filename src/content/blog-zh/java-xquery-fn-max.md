@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [-32768]
+  xs:short = [-32768]
 items = 1
-  value = [-5324]
+  xs:short = [-5324]
 items = 1
-  value = [32767]
+  xs:short = [32767]
 ```
 
 把输入数值类型和输出数值写在一起。显示相同的两个数字可能分别来自整数、十进制数或双精度数，后续的除法与舍入会用到这项区别。
@@ -57,7 +60,9 @@ items = 1
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 
 ## 读后有感
-第一组返回 `["-32768"]`，第二组是 `["-5324"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+从 `fn:max((xs:short("-32768"),xs:short("-32768")))` 得到的 `-32768` 属于 `xs:short`。这组查询的每一次输出都是这个类型，最后一条的值为 `32767`。给 Java 字段选类型时，我会把这两条样例一起拿来试。
 
 ## 思考
-第一个结果打印为 `-32768`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+只把 `fn:max((xs:short("-32768"),xs:short("-32768")))` 的结果 `-32768` 按文本保存，读回时怎样恢复 `xs:short`？如果你保留了原始类型，还需要哪些转换？

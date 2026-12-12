@@ -36,8 +36,8 @@ Take a working 3.10.3 call to `remove_blanks` and repeat it on 3.10.4 with the s
 
 ## Reflections
 
-I would record whether the caller supplies `_depth` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`nltk.toolbox.remove_blanks` gained `_depth` with a default in 3.10.4. I would first replay the call used in 3.10.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `remove_blanks` use when you omit `_depth` in 3.10.4? Which observable result would you compare with 3.10.3?
+Which layer builds the arguments for `nltk.toolbox.remove_blanks`? What test would tell you whether it still controls `_depth` after the move from 3.10.3 to 3.10.4?

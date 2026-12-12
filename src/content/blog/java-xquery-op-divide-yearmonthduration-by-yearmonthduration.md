@@ -30,7 +30,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -41,11 +44,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [0]
+  xs:decimal = [0]
 items = 1
-  value = [-2.5]
+  xs:decimal = [-2.5]
 items = 1
-  value = [12006]
+  xs:decimal = [12006]
 ```
 
 Identify each constructor and any explicit time zone in the expression. Dates, times, month-based durations and second-based durations have different arithmetic. Check a month boundary and a midnight boundary separately.
@@ -58,7 +61,9 @@ Identify each constructor and any explicit time zone in the expression. Dates, t
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The first run returns `["0"]` as displayed strings and the second returns `["-2.5"]`. I would pass both to the Java consumer and check whether taking the first item, joining strings or counting changes the intended meaning.
+
+`xs:yearMonthDuration("P0Y0M") div xs:yearMonthDuration("P0Y1M")` yields `0` of type `xs:decimal`. Every query here returns that type, with `12006` in the last run. I would test both values before choosing a Java representation.
 
 ## A question to consider
-The first result prints as `0`. Would an `xs:string` with the same spelling pass a text comparison? How could `instance of` check the original type?
+
+For `xs:yearMonthDuration("P0Y0M") div xs:yearMonthDuration("P0Y1M")`, if you saved only the text of `0`, how would you recover `xs:decimal` on readback? Which conversions would still be necessary if you kept the type?

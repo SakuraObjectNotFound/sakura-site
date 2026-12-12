@@ -28,7 +28,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -39,9 +42,9 @@ class Demo {
 
 ```text
 items = 1
-  value = [5]
+  xs:integer = [5]
 items = 1
-  value = [4]
+  xs:integer = [4]
 ```
 
 把表达式拆成“当前有哪些条目”和“下一步对每一项做什么”。筛选或展开后，位置编号可能改变；在过滤前后分别记录一次序列最容易看出变化。
@@ -54,7 +57,9 @@ items = 1
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-第一组返回 `["5"]`，第二组是 `["4"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+从 `(4, 5)[position() = 2][last() = 1][last() = 1][last()]` 得到的 `5` 属于 `xs:integer`。这组查询的每一次输出都是这个类型，最后一条的值为 `4`。给 Java 字段选类型时，我会把这两条样例一起拿来试。
 
 ## 思考
-第一个结果打印为 `5`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+只把 `(4, 5)[position() = 2][last() = 1][last() = 1][last()]` 的结果 `5` 按文本保存，读回时怎样恢复 `xs:integer`？如果你保留了原始类型，还需要哪些转换？

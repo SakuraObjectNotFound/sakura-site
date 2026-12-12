@@ -39,8 +39,8 @@ Find a call to `load_sharded_safetensors` in your tests that worked with 0.5.11.
 
 ## Reflections
 
-I would record whether the caller supplies `directory` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sglang.multimodal_gen.tools.wan_repack.load_sharded_safetensors` requires `directory` in 0.5.12. The name `path` from 0.5.11 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `directory`? What should happen if it reaches `load_sharded_safetensors` without that value?
+Which layer builds the arguments for `sglang.multimodal_gen.tools.wan_repack.load_sharded_safetensors`? What test would tell you whether it still controls `directory` after the move from 0.5.11 to 0.5.12?

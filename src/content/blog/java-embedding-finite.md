@@ -4,6 +4,7 @@ description: "One NaN can invalidate a dot product. Inspect coordinates immediat
 pubDate: "2026-09-07"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "一个 NaN 就能让后续的点积失去意义。反序列化后立即检查每个坐标，在日志里记录行号和坐标位置，便于追踪生成批次。"
 ---
 
 > Series date 2026-09-07. Written and first posted on 12 December 2026.

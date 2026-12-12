@@ -36,7 +36,7 @@ Find a call to `image_generation_tool` in your tests that worked with 1.107.0. B
 
 ## Reflections
 
-I would record whether the caller supplies `native_tool` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `pydantic_ai.common_tools.image_generation.image_generation_tool` that omits `native_tool`. The 1.107.0 signature did not require it, but 2.0.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

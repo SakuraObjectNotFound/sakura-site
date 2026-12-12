@@ -46,7 +46,9 @@ class Demo {
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 
 ## 读后有感
-将这些调用放到真正读写该值的边界，连同预期返回值一起保留。升级依赖时用相同输入再跑一次，就能定位是哪一步改变了行为。
+
+我会为 `ArrayUtils.insert(0, new int[0], null)` 和 `ArrayUtils.insert(0, (int[]) null, null)` 分别保留断言。前者返回 `[]`，后者返回 `null`。如果在记录结果时就把空引用换成默认值，排查时还得重跑一遍才能知道 `ArrayUtils.insert` 究竟返回了什么。
 
 ## 思考
+
 把 `ArrayUtils.insert` 用在自己的数据里，哪一种输入必须与 `[]` 对应的情况分开处理？

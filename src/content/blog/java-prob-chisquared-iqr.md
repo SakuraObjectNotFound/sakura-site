@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Correlation breaks the six-degree-of-freedom interpretation. Check how residuals were sampled and standardised.
+
+Mark the median 5.3481206 between 3.4545988 and 7.8408041. The lower half of that interval spans 1.8935218 and the upper half spans 2.4926835. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `ChiSquaredDistribution(6)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "openinference_instrumentation-0.1.51-py3-none-any.wh
 
 ## Reflections
 
-I would place the project lock entry for wrapt beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `wrapt 2` as a boundary case. It satisfies the specifier in `openinference-instrumentation 0.1.51` and falls outside the one in 0.1.50. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `wrapt`? What version would the resolver pick after the upgrade?
+Does the version of `wrapt` used with `openinference-instrumentation 0.1.51` meet both `<2,>=1.14.0` and `<3,>=1.14.0`? Which constraint could block a rollback?

@@ -39,8 +39,8 @@ Find a call to `check_array_api_input` in your tests that worked with 1.9.1. Bin
 
 ## Reflections
 
-I would record whether the caller supplies `X_ns_and_device` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sklearn.utils.estimator_checks.check_array_api_input` requires `X_ns_and_device` in 1.10.0. The name `array_namespace` from 1.9.1 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `X_ns_and_device`? What should happen if it reaches `check_array_api_input` without that value?
+Which layer builds the arguments for `sklearn.utils.estimator_checks.check_array_api_input`? What test would tell you whether it still controls `X_ns_and_device` after the move from 1.9.1 to 1.10.0?

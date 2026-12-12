@@ -36,7 +36,7 @@ Find a call to `update_webhook` in your tests that worked with 2.4.0. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `watched` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `huggingface_hub.hf_api.HfApi.update_webhook` that omits `watched`. The 2.4.0 signature did not require it, but 2.5.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

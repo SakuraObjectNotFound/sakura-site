@@ -37,8 +37,8 @@ For 4,000 uncached input tokens and 1,000 output tokens, the two charges add up 
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.001 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `cloudflare-workers-ai / @cf/qwen/qwq-32b`, 100 original requests cost USD 0.364. With 2,000 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.2552. That is USD 0.1088 less.
 
 ## A question to consider
 
-If input volume rises to 8,000 tokens and output stays fixed, which charge changes?
+For 110 calls to `cloudflare-workers-ai / @cf/qwen/qwq-32b` with 2,000 input tokens each and a budget of USD 0.364, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

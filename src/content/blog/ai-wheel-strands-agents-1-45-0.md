@@ -36,8 +36,8 @@ Take a working 1.44.0 call to `retrieve_offloaded_content` and repeat it on 1.45
 
 ## Reflections
 
-I would record whether the caller supplies `pattern` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`strands.vended_plugins.context_offloader.plugin.ContextOffloader.retrieve_offloaded_content` gained `pattern` with a default in 1.45.0. I would first replay the call used in 1.44.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `retrieve_offloaded_content` use when you omit `pattern` in 1.45.0? Which observable result would you compare with 1.44.0?
+Which layer builds the arguments for `strands.vended_plugins.context_offloader.plugin.ContextOffloader.retrieve_offloaded_content`? What test would tell you whether it still controls `pattern` after the move from 1.44.0 to 1.45.0?

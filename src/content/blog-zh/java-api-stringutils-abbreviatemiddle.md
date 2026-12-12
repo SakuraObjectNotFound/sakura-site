@@ -50,7 +50,9 @@ class Demo {
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-取第一次返回的文本再运行同一规则，检查第二次是否还会改变内容。这个测试能帮助判断导入任务重试时能否复用已处理的字段。
+
+我把 `StringUtils.abbreviateMiddle("abc", ".", 3)` 的结果 `"abc"` 和 `StringUtils.abbreviateMiddle("abcd", ".", 3)` 的结果 `"a.d"` 并排写下。两串文本从第 2 个字符起就有区别。核对到这里，就能看出这次输入改动影响了输出的哪一段。
 
 ## 思考
+
 把 `StringUtils.abbreviateMiddle` 用在自己的数据里，哪一种输入必须与 `a` 对应的情况分开处理？

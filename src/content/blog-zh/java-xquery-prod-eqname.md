@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,15 +45,15 @@ class Demo {
 
 ```text
 items = 5
-  value = [2]
-  value = [4]
-  value = [6]
-  value = [8]
-  value = [10]
+  xs:integer = [2]
+  xs:integer = [4]
+  xs:integer = [6]
+  xs:integer = [8]
+  xs:integer = [10]
 items = 1
-  value = [25]
+  xs:integer = [25]
 items = 1
-  value = [42]
+  xs:integer = [42]
 ```
 
 先看结果属于节点、原子值还是容器，再决定是否序列化。读取字符串值会丢掉一部分结构；若要验证名称、命名空间或子项，应对原结果做断言。
@@ -63,7 +66,9 @@ items = 1
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["2", "4", "6", "8", "10"]`，第二组是 `["25"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `for $Q{}T in 1 to 5 return $Q{  }T + $T` 交给只读首项的调用方，能留下的就只有 `2`。本次查询共返回 5 项，最后一项是 `10`。只断言第一项，少返回 4 项也可能通过。
 
 ## 思考
-第 1 条查询返回 5 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `for $Q{}T in 1 to 5 return $Q{  }T + $T` 所在的这组查询。怎样为第 1 组的 5 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

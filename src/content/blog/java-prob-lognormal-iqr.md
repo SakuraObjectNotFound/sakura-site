@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The parameters live on the log scale. Entering the arithmetic mean of the byte counts would move the entire curve.
+
+Mark the median 7.3890561 between 5.2738209 and 10.3526743. The lower half of that interval spans 2.1152352 and the upper half spans 2.9636182. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `LogNormalDistribution(2, 0.5)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

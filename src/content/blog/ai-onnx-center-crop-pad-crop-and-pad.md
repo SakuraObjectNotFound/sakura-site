@@ -42,6 +42,18 @@ changed = 1
 first [5, 1, 0]: -0.637437 -> 0.362563
 ```
 
+## Try a different input position
+
+```python
+probe("test_center_crop_pad_crop_and_pad", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [10, 10, 3] -> [10, 10, 3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_center_crop_pad_crop_and_pad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_center_crop_pad_crop_and_pad)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +61,11 @@ first [5, 1, 0]: -0.637437 -> 0.362563
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[5, 1, 0]`. It moves from `-0.637437` to `0.362563`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `CenterCropPad` fixture. Perturbing `x` at flat index 240 (`-0.637437` to `0.362563`) changes one entry in `y`, compared with 0 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_center_crop_pad_crop_axes_chw`](/blog/ai-onnx-center-crop-pad-crop-axes-chw/). Start with `axes` (omitted here, `[1, 2]` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 299 of 300 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_center_crop_pad_crop_and_pad`, use the same starting value at indices 240 and 0 and repeat both runs. Would the counts follow the values or the positions?

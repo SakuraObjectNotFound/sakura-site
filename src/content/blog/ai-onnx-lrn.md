@@ -41,13 +41,30 @@ changed = 3
 first [2, 1, 2, 2]: 0.8563649 -> 0.8563828
 ```
 
+## Try a different input position
+
+```python
+probe("test_lrn", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [5, 5, 5, 5] -> [5, 5, 5, 5]
+changed = 2
+first [0, 0, 0, 0]: 1.247265 -> 1.954162
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lrn](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lrn)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[2, 1, 2, 2]`. It moves from `0.8563649` to `0.8563828`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `LRN` fixture. Perturbing `x` at flat index 312 (`-1.126826` to `-0.1268258`) changes 3 entries in `y`, compared with 2 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
+
+Compare this run with [`test_lrn_default`](/blog/ai-onnx-lrn-default/). Start with `alpha` (`0.00019999999494757503` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 622 of 625 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_lrn`, use the same starting value at indices 312 and 0 and repeat both runs. Would the counts follow the values or the positions?

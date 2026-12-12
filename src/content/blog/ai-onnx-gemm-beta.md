@@ -43,13 +43,30 @@ changed = 4
 first [1, 0]: 2.476617 -> 2.547653
 ```
 
+## Try a different input position
+
+```python
+probe("test_gemm_beta", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+y: [2, 4] -> [2, 4]
+changed = 4
+first [0, 0]: 1.837793 -> 1.908829
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_gemm_beta](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_gemm_beta)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 0]`. It moves from `2.476617` to `2.547653`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 7 and 0 of `a` in separate `Gemm` runs. Each run changed 4 entries in `y`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_gemm_alpha`](/blog/ai-onnx-gemm-alpha/). Start with `alpha` (omitted here, `0.5` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 4 of 8 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_gemm_beta`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

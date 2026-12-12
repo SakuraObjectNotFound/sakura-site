@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "outlines-1.3.3-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for jsonpath-ng beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`outlines 1.3.3` omits `jsonpath-ng` from its direct dependencies. If the application imports it too, a successful import in an older environment can hide a missing declaration. I would check again after a clean installation.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `jsonpath-ng`? What version would the resolver pick after the upgrade?
+When moving to `outlines 1.3.3`, which package in your environment sets the tightest constraint on `jsonpath-ng`? What version would the resolver pick after the upgrade?

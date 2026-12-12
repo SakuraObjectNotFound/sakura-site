@@ -41,6 +41,19 @@ changed = 1
 first [1, 2]: 0.4375 -> 1.4375
 ```
 
+## Try a different input position
+
+```python
+probe("test_cast_FLOAT_to_FLOAT16", 0)
+```
+
+```text
+input[flat 0]: 0.5488135 -> 1.548814
+output: [3, 4] -> [3, 4]
+changed = 1
+first [0, 0]: 0.5488281 -> 1.548828
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_cast_FLOAT_to_FLOAT16](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_cast_FLOAT_to_FLOAT16)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1, 2]: 0.4375 -> 1.4375
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[1, 2]`. It moves from `0.4375` to `1.4375`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Cast` runs report one change. Editing flat index 6 moves the output at `[1, 2]` from `0.4375` to `1.4375`. Editing 0 changes `[0, 0]` from `0.5488281` to `1.548828`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `output`, 11 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_cast_FLOAT_to_FLOAT16` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

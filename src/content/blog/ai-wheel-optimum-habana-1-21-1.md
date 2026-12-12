@@ -38,7 +38,7 @@ In two separate environments, follow the import path your application uses to re
 
 ## Reflections
 
-I would look up references to `gaudi_get_cached_module_file` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 1.21.1 source contains a synchronous definition for `optimum.habana.diffusers.security_patches.gaudi_get_cached_module_file`. The scan found none at that path in 1.21.0. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

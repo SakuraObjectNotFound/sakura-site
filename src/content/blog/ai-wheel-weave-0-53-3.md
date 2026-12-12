@@ -36,8 +36,8 @@ Take a working 0.53.2 call to `add_cost` and repeat it on 0.53.3 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `cache_read_input_token_cost` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.trace.weave_client.WeaveClient.add_cost` gained `cache_read_input_token_cost` with a default in 0.53.3. I would first replay the call used in 0.53.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `add_cost` use when you omit `cache_read_input_token_cost` in 0.53.3? Which observable result would you compare with 0.53.2?
+Which layer builds the arguments for `weave.trace.weave_client.WeaveClient.add_cost`? What test would tell you whether it still controls `cache_read_input_token_cost` after the move from 0.53.2 to 0.53.3?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-The model has an infinite mean. A budget based on a finite sample mean can hinge on a single large observation.
+
+Mark the median 2.1981093 between 0.7556844 and 9.8492043. The lower half of that interval spans 1.4424249 and the upper half spans 7.651095. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `LevyDistribution(0, 1)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

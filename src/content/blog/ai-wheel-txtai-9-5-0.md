@@ -37,7 +37,7 @@ Find a call to `prepare` in your tests that worked with 9.4.1. Bind its argument
 
 ## Reflections
 
-I would record whether the caller supplies `merge` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `txtai.pipeline.train.hftrainer.HFTrainer.prepare` that omits `merge`. The 9.4.1 signature did not require it, but 9.5.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

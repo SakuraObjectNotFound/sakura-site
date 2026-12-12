@@ -36,8 +36,8 @@ Take a working 1.0.0 call to `unload_from_model` and repeat it on 1.1.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `max_workers` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`onnx_ir.external_data.unload_from_model` gained `max_workers` with a default in 1.1.0. I would first replay the call used in 1.0.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `unload_from_model` use when you omit `max_workers` in 1.1.0? Which observable result would you compare with 1.0.0?
+Which layer builds the arguments for `onnx_ir.external_data.unload_from_model`? What test would tell you whether it still controls `max_workers` after the move from 1.0.0 to 1.1.0?

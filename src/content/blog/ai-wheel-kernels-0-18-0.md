@@ -37,7 +37,7 @@ Find a call to `get_kernel_with_resolver` in your tests that worked with 0.17.2.
 
 ## Reflections
 
-I would record whether the caller supplies `kernel_validator` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `kernels.load.get_kernel_with_resolver` that omits `kernel_validator`. The 0.17.2 signature did not require it, but 0.18.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

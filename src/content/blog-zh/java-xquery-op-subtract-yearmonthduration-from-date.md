@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [1999-02-28Z]
+  xs:date = [1999-02-28Z]
 items = 1
-  value = [1999-08-30]
+  xs:date = [1999-08-30]
 items = 1
-  value = [1983-11-17Z]
+  xs:date = [1983-11-17Z]
 ```
 
 日期、时刻、按月计的时长和按秒计的时长属于不同类型。先圈出每个构造函数，再标记表达式里出现的显式时区；跨月与跨午夜的边界要分别验收。
@@ -57,7 +60,9 @@ items = 1
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-第一组返回 `["1999-02-28Z"]`，第二组是 `["1999-08-30"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+从 `xs:date("2000-02-29Z") - xs:yearMonthDuration("P1Y")` 得到的 `1999-02-28Z` 属于 `xs:date`。这组查询的每一次输出都是这个类型，最后一条的值为 `1983-11-17Z`。给 Java 字段选类型时，我会把这两条样例一起拿来试。
 
 ## 思考
-第一个结果打印为 `1999-02-28Z`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+只把 `xs:date("2000-02-29Z") - xs:yearMonthDuration("P1Y")` 的结果 `1999-02-28Z` 按文本保存，读回时怎样恢复 `xs:date`？如果你保留了原始类型，还需要哪些转换？

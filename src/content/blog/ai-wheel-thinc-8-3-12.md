@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "thinc-8.3.12-cp313-cp313-macosx_11_0_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for confection beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `confection 0.0.1` as a boundary case. It satisfies the specifier in `thinc 8.3.11` and falls outside the one in 8.3.12. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `confection`? What version would the resolver pick after the upgrade?
+Does the version of `confection` used with `thinc 8.3.12` meet both `<1.1.0,>=0.0.1` and `<2.0.0,>=1.1.0`? Which constraint could block a rollback?

@@ -36,8 +36,8 @@ Search your call sites for `language`. Trace one value through the wrapper down 
 
 ## Reflections
 
-I would record whether the caller supplies `language` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `huggingface-hub 1.4.0`, I would search configuration dictionaries for `language`. The signature of `huggingface_hub.hf_api.HfApi.list_models` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `language` go when you replay a call to `list_models` against 1.4.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `huggingface_hub.hf_api.HfApi.list_models`? What test would tell you whether it still controls `language` after the move from 0.36.1 to 1.4.0?

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.replaceOnce("F
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Pass the first output through the same rule a second time. Check whether another transformation occurs before reusing processed fields in a retried import.
+
+`StringUtils.replaceOnce("FOO", "", "any")` returns `"FOO"` of length 3. Compare `StringUtils.replaceOnce("", "", "any")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `FOO`?
+
+When you use `StringUtils.replaceOnce` on your own data, which input would need a different downstream action from the case returning `FOO`?

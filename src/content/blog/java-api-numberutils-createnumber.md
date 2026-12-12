@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.createNumber("
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+`NumberUtils.createNumber("0")` returned `0`. When I tried `NumberUtils.createNumber("")`, it threw `NumberFormatException`. A guard on the return value would never run in that case. I would keep a separate `assertThrows` test for this input.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `NumberUtils.createNumber` on your own data, which input would need a different downstream action from the case returning `0`?

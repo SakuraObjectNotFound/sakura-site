@@ -36,7 +36,7 @@ Take a working 3.0.1 call to `get_persistent_segment_info_request` and repeat it
 
 ## Reflections
 
-I would record whether the caller supplies `states` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymilvus.client.prepare.Prepare.get_persistent_segment_info_request` gained `states` with a default in 3.0.2. I would first replay the call used in 3.0.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Correlation breaks the six-degree-of-freedom interpretation. Check how residuals were sampled and standardised.
+
+The cumulative curve reads 57.6809919% at 6. I would mark the upper tail separately as 42.3190081% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `ChiSquaredDistribution(6)`, what happens to the expected count above 6 and its share when the sample grows from 100 to 1,000?

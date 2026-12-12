@@ -39,8 +39,8 @@ Find a call to `handle_knowledge_retrieval_completed` in your tests that worked 
 
 ## Reflections
 
-I would record whether the caller supplies `search_query` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`crewai.events.utils.console_formatter.ConsoleFormatter.handle_knowledge_retrieval_completed` requires `search_query` in 1.8.0. The name `agent_branch` from 1.7.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `search_query`? What should happen if it reaches `handle_knowledge_retrieval_completed` without that value?
+Which layer builds the arguments for `crewai.events.utils.console_formatter.ConsoleFormatter.handle_knowledge_retrieval_completed`? What test would tell you whether it still controls `search_query` after the move from 1.7.2 to 1.8.0?

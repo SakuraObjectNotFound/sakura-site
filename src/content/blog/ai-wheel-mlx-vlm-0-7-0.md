@@ -37,8 +37,8 @@ Search your call sites for `fps`. Trace one value through the wrapper down to `l
 
 ## Reflections
 
-I would record whether the caller supplies `sampling` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `mlx-vlm 0.7.0`, I would search configuration dictionaries for `fps`. The signature of `mlx_vlm.utils.load_video` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `fps` go when you replay a call to `load_video` against 0.7.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `mlx_vlm.utils.load_video`? What test would tell you whether it still controls `fps` after the move from 0.6.17 to 0.7.0?

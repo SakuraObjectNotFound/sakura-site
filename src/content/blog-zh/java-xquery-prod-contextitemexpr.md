@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,12 +45,12 @@ class Demo {
 
 ```text
 items = 2
-  value = [true]
-  value = [true]
+  xs:boolean = [true]
+  xs:boolean = [true]
 items = 1
-  value = [14]
+  xs:integer = [14]
 items = 1
-  value = [3]
+  xs:integer = [3]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -60,7 +63,9 @@ items = 1
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-第一组返回 `["true", "true"]`，第二组是 `["14"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `(fn:true(),fn:false(),fn:true())[xs:boolean(.)]` 交给只读首项的调用方，能留下的就只有 `true`。本次查询共返回 2 项，最后一项是 `true`。只断言第一项，少返回 1 项也可能通过。
 
 ## 思考
-第 1 条查询返回 2 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `(fn:true(),fn:false(),fn:true())[xs:boolean(.)]` 所在的这组查询。怎样为第 1 组的 2 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

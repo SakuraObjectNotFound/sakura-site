@@ -37,8 +37,8 @@ Search your call sites for `start`. Trace one value through the wrapper down to 
 
 ## Reflections
 
-I would record whether the caller supplies `start` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `pymilvus 2.6.8`, I would search configuration dictionaries for `start`. The signature of `pymilvus.client.search_result.apply_valid_data` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `start` go when you replay a call to `apply_valid_data` against 2.6.8? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `pymilvus.client.search_result.apply_valid_data`? What test would tell you whether it still controls `start` after the move from 2.6.7 to 2.6.8?

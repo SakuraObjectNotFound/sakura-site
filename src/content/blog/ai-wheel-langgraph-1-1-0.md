@@ -36,7 +36,7 @@ Take a working 1.0.10 call to `stream` and repeat it on 1.1.0 with the same argu
 
 ## Reflections
 
-I would record whether the caller supplies `version` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langgraph.pregel.main.Pregel.stream` gained `version` with a default in 1.1.0. I would first replay the call used in 1.0.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

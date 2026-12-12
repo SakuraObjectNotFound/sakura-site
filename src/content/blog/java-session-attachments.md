@@ -4,6 +4,7 @@ description: "Compute attachment bytes from the manifest before loading images. 
 pubDate: "2026-10-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
+summaryZh: "图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
 ---
 
 > Series date 2026-10-28. Written and first posted on 12 December 2026.

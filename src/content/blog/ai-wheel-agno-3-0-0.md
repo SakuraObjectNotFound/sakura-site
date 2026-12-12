@@ -36,7 +36,7 @@ Take a working 2.9.0 call to `get_eval_run` and repeat it on 3.0.0 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `user_id` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.db.firestore.firestore.FirestoreDb.get_eval_run` gained `user_id` with a default in 3.0.0. I would first replay the call used in 2.9.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

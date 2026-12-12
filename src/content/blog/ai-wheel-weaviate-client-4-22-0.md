@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "weaviate_client-4.22.0-py3-none-any.whl" "weaviate.c
 
 ## Reflections
 
-I would look up references to `blend` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 4.22.0 source contains a synchronous definition for `weaviate.collections.classes.grpc.Boost.blend`. The scan found none at that path in 4.21.3. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

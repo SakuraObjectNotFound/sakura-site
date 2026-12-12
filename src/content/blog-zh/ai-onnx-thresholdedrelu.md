@@ -39,6 +39,19 @@ y: [3, 4, 5] -> [3, 4, 5]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_thresholdedrelu", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 0 -> 2.764052
+```
+
 ## 资料与延伸阅读
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu)
@@ -48,8 +61,8 @@ changed = 0
 
 ## 读后有感
 
-这组数据可以用来检查配置是否生效。单看改动前的 0.1549474，阈值取 1 和取 2 都会输出 0。改动后的 1.154947 正好落在两者之间。若运行时漏读配置而采用默认值，输出就暴露了差异。
+每次都重新加载 `ThresholdedRelu` 的原始输入。改 `x` 的展平索引 30（`0.1549474` 到 `1.154947`），`y` 没有一项变化。改索引 0（`1.764052` 到 `2.764052`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
 
 ## 思考
 
-把输入直接改到 3，还能判断模型采用了默认阈值还是指定阈值吗？
+在 `test_thresholdedrelu` 中，若把索引 30 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

@@ -39,7 +39,9 @@ class Demo {
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-Increasing scale spreads the thresholds. A hit rate measured at a single cut cannot describe that change.
+
+Mark the median 5 between 3.3520816 and 6.6479184. The lower half of that interval spans 1.6479184 and the upper half spans 1.6479184. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `LogisticDistribution(5, 1.5)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

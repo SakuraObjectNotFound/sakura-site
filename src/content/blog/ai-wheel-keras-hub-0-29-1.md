@@ -36,7 +36,7 @@ Take a working 0.29.0 call to `generate` and repeat it on 0.29.1 with the same a
 
 ## Reflections
 
-I would record whether the caller supplies `assistant_model` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras_hub.src.models.gemma4.gemma4_causal_lm.Gemma4CausalLM.generate` gained `assistant_model` with a default in 0.29.1. I would first replay the call used in 0.29.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

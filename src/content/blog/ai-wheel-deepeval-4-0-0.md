@@ -36,8 +36,8 @@ Search your call sites for `trace_metric_collection`. Trace one value through th
 
 ## Reflections
 
-I would record whether the caller supplies `trace_metric_collection` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `deepeval 4.0.0`, I would search configuration dictionaries for `trace_metric_collection`. The signature of `deepeval.integrations.agentcore.otel.instrument_agentcore` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `trace_metric_collection` go when you replay a call to `instrument_agentcore` against 4.0.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `deepeval.integrations.agentcore.otel.instrument_agentcore`? What test would tell you whether it still controls `trace_metric_collection` after the move from 3.9.9 to 4.0.0?

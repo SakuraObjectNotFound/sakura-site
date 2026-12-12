@@ -37,8 +37,8 @@ Search your call sites for `after`. Trace one value through the wrapper down to 
 
 ## Reflections
 
-I would record whether the caller supplies `from_` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `elasticsearch-haystack 6.4.0`, I would search configuration dictionaries for `after`. The signature of `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `after` go when you replay a call to `get_metadata_field_unique_values` against 6.4.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `haystack_integrations.document_stores.elasticsearch.document_store.ElasticsearchDocumentStore.get_metadata_field_unique_values`? What test would tell you whether it still controls `after` after the move from 6.3.0 to 6.4.0?

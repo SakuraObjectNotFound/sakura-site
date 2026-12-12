@@ -36,7 +36,7 @@ Take a working 5.7.0 call to `embed_inputs` and repeat it on 6.0.0 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `encode_fn_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`sentence_transformers.sparse_encoder.evaluation.sparse_triplet.SparseTripletEvaluator.embed_inputs` gained `encode_fn_name` with a default in 6.0.0. I would first replay the call used in 5.7.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

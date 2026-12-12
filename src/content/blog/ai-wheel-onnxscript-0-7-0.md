@@ -39,8 +39,8 @@ Find a call to `torchvision_roi_align` in your tests that worked with 0.6.2. Bin
 
 ## Reflections
 
-I would record whether the caller supplies `rois` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`onnxscript.function_libs.torch_lib.ops.vision.torchvision_roi_align` requires `rois` in 0.7.0. The name `boxes` from 0.6.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `rois`? What should happen if it reaches `torchvision_roi_align` without that value?
+Which layer builds the arguments for `onnxscript.function_libs.torch_lib.ops.vision.torchvision_roi_align`? What test would tell you whether it still controls `rois` after the move from 0.6.2 to 0.7.0?

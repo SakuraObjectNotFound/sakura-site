@@ -36,8 +36,8 @@ Take a working 1.2.10 call to `async_completions_stream` and repeat it on 1.2.11
 
 ## Reflections
 
-I would record whether the caller supplies `prompt_cache_key` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`fireworks.training.sdk.sampling.DeploymentSampler.async_completions_stream` gained `prompt_cache_key` with a default in 1.2.11. I would first replay the call used in 1.2.10, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `async_completions_stream` use when you omit `prompt_cache_key` in 1.2.11? Which observable result would you compare with 1.2.10?
+Which layer builds the arguments for `fireworks.training.sdk.sampling.DeploymentSampler.async_completions_stream`? What test would tell you whether it still controls `prompt_cache_key` after the move from 1.2.10 to 1.2.11?

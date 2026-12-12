@@ -36,7 +36,7 @@ Take a working 0.14.1 call to `load_kernel` and repeat it on 0.15.1 with the sam
 
 ## Reflections
 
-I would record whether the caller supplies `revision` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.utils.load_kernel` gained `revision` with a default in 0.15.1. I would first replay the call used in 0.14.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Both endpoints are valid slots. Include the upper slot in capacity calculations.
+
+The cumulative curve reads 57.1428571% at 5. I would mark the upper tail separately as 42.8571429% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `UniformIntegerDistribution(2, 8)`, what happens to the expected count above 5 and its share when the sample grows from 100 to 1,000?

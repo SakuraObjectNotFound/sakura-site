@@ -43,6 +43,19 @@ changed = 8
 first [1, 0, 0, 0]: 0.6456765 -> 0.6299255
 ```
 
+## Try a different input position
+
+```python
+probe("test_attention_4d_softcap", 0)
+```
+
+```text
+Q[flat 0]: 0.5488135 -> 1.548814
+Y: [2, 3, 4, 8] -> [2, 3, 4, 8]
+changed = 8
+first [0, 0, 0, 0]: 0.503814 -> 0.5052186
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_attention_4d_softcap](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_attention_4d_softcap)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,11 @@ first [1, 0, 0, 0]: 0.6456765 -> 0.6299255
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.6456765` to `0.6299255`, with 8 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 96 and 0 of `Q` in separate `Attention` runs. Each run changed 8 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
+
+Compare this run with [`test_attention_4d`](/blog/ai-onnx-attention-4d/). Start with `softcap` (`2.0` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `Y`, 184 of 192 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_attention_4d_softcap`, can `first` tell you how much the two sets of 8 positions overlap? Which indices would you retain?

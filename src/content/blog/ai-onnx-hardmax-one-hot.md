@@ -41,6 +41,18 @@ changed = 2
 first [0, 0]: 1 -> 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_hardmax_one_hot", 0)
+```
+
+```text
+x[flat 0]: 3 -> 4
+y: [1, 4] -> [1, 4]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_hardmax_one_hot](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_hardmax_one_hot)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ first [0, 0]: 1 -> 0
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0]`. It moves from `1` to `0`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Hardmax` fixture. Perturbing `x` at flat index 2 (`3` to `4`) changes 2 entries in `y`, compared with 0 at index 0 (`3` to `4`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 2 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_hardmax_one_hot`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

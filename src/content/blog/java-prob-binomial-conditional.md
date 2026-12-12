@@ -40,7 +40,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-A shared provider outage can affect the whole batch and break the independent-trials assumption.
+
+The first cut at 2 retains 74.7184652% of all observations. Just 3.8600843% of the original set clears 6. I would label the denominator of 5.1661718% as observations above 2.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 2 under `BinomialDistribution(12, 0.3)`. How many would you expect to clear 6?

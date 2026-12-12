@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.07096.
 
 ## Reflections
 
-I would test the revised output limit of 128000 and keep the previous boundary of 130000 as a regression case.
+At the recorded rates for `openai / gpt-5.5`, 100 original requests cost USD 7.096. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 5.5528. That is USD 1.5432 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `openai / gpt-5.5` with 4,096 input tokens each and a budget of USD 7.096, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

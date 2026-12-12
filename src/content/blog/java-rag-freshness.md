@@ -4,6 +4,7 @@ description: "Today's manual may reveal a future policy. Apply the evaluation cu
 pubDate: "2026-08-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
+summaryZh: "用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
 ---
 
 > Series date 2026-08-29. Written and first posted on 12 December 2026.

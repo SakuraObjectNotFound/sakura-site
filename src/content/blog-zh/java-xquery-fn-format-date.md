@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [2,012]
+  xs:string = [2,012]
 items = 1
-  value = [+05:30]
+  xs:string = [+05:30]
 items = 1
-  value = [+13:00]
+  xs:string = [+13:00]
 ```
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
@@ -57,7 +60,9 @@ items = 1
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 
 ## 读后有感
-第一组返回 `["2,012"]`，第二组是 `["+05:30"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`format-date(xs:date('2012-05-18'), '[Y9,999,*]')` 给出一个字符串。把结果 `2,012` 按 Unicode 码点逐个数，一共有 5 个。记录时我会把字符数和 `items = 1` 分开，免得把字符串长度当作序列长度。
 
 ## 思考
-第一个结果打印为 `2,012`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+对第一项 `2,012` 分别做 `string-length` 和 `count`，结果会一样吗？把它替换成空字符串再算一次呢？

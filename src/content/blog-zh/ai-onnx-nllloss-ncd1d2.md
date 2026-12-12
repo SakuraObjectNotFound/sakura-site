@@ -41,6 +41,18 @@ changed = 1
 first [1, 3, 0]: -0.9774951 -> -1.977495
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_nllloss_NCd1d2", 0)
+```
+
+```text
+input[flat 0]: 0.5488135 -> 1.548814
+loss: [3, 6, 6] -> [3, 6, 6]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_nllloss_NCd1d2](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_nllloss_NCd1d2)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,11 @@ first [1, 3, 0]: -0.9774951 -> -1.977495
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
-我会先在输出 `loss` 的 `[1, 3, 0]` 设检查点。该位置从 `-0.9774951` 变到 `-1.977495`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+每次都重新加载 `NegativeLogLikelihoodLoss` 的原始输入。改 `input` 的展平索引 270（`0.9774951` 到 `1.977495`），`loss` 有 1 项变化。改索引 0（`0.5488135` 到 `1.548814`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+
+对照 [`test_nllloss_NCd1d2_reduction_mean`](/zh/blog/ai-onnx-nllloss-ncd1d2-reduction-mean/) 时，我会先核对 `reduction`。本例中这一项为 `"none"`，对照例中为 `"mean"`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-`loss` 有 107 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_nllloss_NCd1d2` 中，若把索引 270 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？

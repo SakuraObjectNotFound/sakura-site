@@ -1,5 +1,5 @@
 ---
-title: "ONNX TfIdfVectorizer：TensorFlow 一元与二元词组 跳过 5 项"
+title: "ONNX TfIdfVectorizer：统计一元组和二元组词频，最多跳过 5 个词元"
 description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_uniandbigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-07-01
 firstPublished: 2026-12-12
@@ -40,6 +40,19 @@ changed = 1
 first [5]: 3 -> 2
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_tfidfvectorizer_tf_uniandbigrams_skip5", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [7] -> [7]
+changed = 1
+first [0]: 0 -> 1
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_uniandbigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_uniandbigrams_skip5)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ first [5]: 3 -> 2
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[5]` 设检查点。该位置从 `3` 变到 `2`，同一输出共有 1 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `TfIdfVectorizer` 的两次实验里，`changed` 都是 1。改输入索引 6，输出 `[5]` 从 `3` 变为 `2`。改索引 0，变化移到了 `[0]`，从 `0` 变为 `1`。只检查变化数量，坐标写错了也察觉不到。
 
 ## 思考
-`Y` 有 6 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+给 `test_tfidfvectorizer_tf_uniandbigrams_skip5` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[5]` 和 `[0]`？

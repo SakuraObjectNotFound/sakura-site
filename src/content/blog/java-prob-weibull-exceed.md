@@ -39,7 +39,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-A shape above one gives an increasing hazard. Batch replacements change which ages appear in subsequent observations.
+
+The cumulative curve reads 55.4086736% at 7. I would mark the upper tail separately as 44.5913264% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `WeibullDistribution(1.6, 8)`, what happens to the expected count above 7 and its share when the sample grows from 100 to 1,000?

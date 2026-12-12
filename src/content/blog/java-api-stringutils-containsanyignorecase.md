@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.containsAnyIgn
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+As an `if` condition, `StringUtils.containsAnyIgnoreCase("abc", "d", "abc")` takes the branch and `StringUtils.containsAnyIgnoreCase("", "d", "abc")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `StringUtils.containsAnyIgnoreCase` on your own data, which input would need a different downstream action from the case returning `false`?

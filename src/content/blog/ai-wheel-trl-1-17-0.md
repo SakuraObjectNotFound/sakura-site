@@ -37,8 +37,8 @@ Find a call to `backward` in your tests that worked with 1.16.0. Bind its argume
 
 ## Reflections
 
-I would record whether the caller supplies `_grad_sq` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `trl.kernels.chunked_logprob.ChunkedLogProbFunction.backward` that omits `_grad_sq`. The 1.16.0 signature did not require it, but 1.17.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `_grad_sq`? What should happen if it reaches `backward` without that value?
+Which layer builds the arguments for `trl.kernels.chunked_logprob.ChunkedLogProbFunction.backward`? What test would tell you whether it still controls `_grad_sq` after the move from 1.16.0 to 1.17.0?

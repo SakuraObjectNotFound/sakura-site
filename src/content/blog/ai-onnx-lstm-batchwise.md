@@ -46,6 +46,22 @@ changed = 7
 first [1, 0, 0]: 0.6223932 -> 0.6575506
 ```
 
+## Try a different input position
+
+```python
+probe("test_lstm_batchwise", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3, 1, 1, 7] -> [3, 1, 1, 7]
+changed = 7
+first [0, 0, 0, 0]: 0.3336926 -> 0.4344973
+Y_h: [3, 1, 7] -> [3, 1, 7]
+changed = 7
+first [0, 0, 0]: 0.3336926 -> 0.4344973
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lstm_batchwise](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lstm_batchwise)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -53,7 +69,9 @@ first [1, 0, 0]: 0.6223932 -> 0.6575506
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.6223932` to `0.6575506`, with 7 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `X` in separate `LSTM` runs. Each run changed 7 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 14 of 21 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_lstm_batchwise`, can `first` tell you how much the two sets of 7 positions overlap? Which indices would you retain?

@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
+
 Allowed cells in a mask and memory allocated by a runtime are different measurements.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Which pairs become visible when token nine arrives? Mark them on a nine-by-nine grid.

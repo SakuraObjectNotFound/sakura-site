@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.ordinalIndexOf
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+I checked the objects passed to `show`. `StringUtils.ordinalIndexOf("", "", 2)` supplied `0` (`Integer`) and `StringUtils.ordinalIndexOf("", " ", 2)` supplied `-1` (`Integer`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `StringUtils.ordinalIndexOf` on your own data, which input would need a different downstream action from the case returning `0`?

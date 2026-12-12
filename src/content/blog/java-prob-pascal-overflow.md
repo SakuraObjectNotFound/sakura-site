@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+Each window has a 16.7289754% chance of exceeding 7. Scaling to 250 windows gives an expected count of 41.8224384. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `PascalDistribution(3, 0.4)`. What is the expected total for the day?

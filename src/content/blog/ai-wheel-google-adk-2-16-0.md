@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "google_adk-2.16.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for google-genai beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `google-genai 3` as a boundary case. It satisfies the specifier in `google-adk 2.16.0` and falls outside the one in 2.15.1. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `google-genai`? What version would the resolver pick after the upgrade?
+Does the version of `google-genai` used with `google-adk 2.16.0` meet both `<3,>=2.34` and `<4,>=2.34`? Which constraint could block a rollback?

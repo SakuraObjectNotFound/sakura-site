@@ -42,6 +42,19 @@ changed = 2
 first [0, 1, 3, 0]: 0 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_edge_pad", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [1, 3, 6, 7] -> [1, 3, 6, 7]
+changed = 4
+first [0, 0, 0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_edge_pad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_edge_pad)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 1, 3, 0]: 0 -> 1
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 3, 0]`. It moves from `0` to `1`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Pad` fixture. Perturbing `x` at flat index 30 (`0` to `1`) changes 2 entries in `y`, compared with 4 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 124 of 126 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_edge_pad`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -36,7 +36,7 @@ Take a working 0.2.2 call to `load_mcp_tools` and repeat it on 0.3.0 with the sa
 
 ## Reflections
 
-I would record whether the caller supplies `handle_tool_errors` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`langchain_mcp_adapters.tools.load_mcp_tools` gained `handle_tool_errors` with a default in 0.3.0. I would first replay the call used in 0.2.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

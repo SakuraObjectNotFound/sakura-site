@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
+
 This is an integer percentage. Use the raw count for admission and the rounded number for display.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+The prompt fills the context window. Where could you reclaim 512 tokens for a reply while keeping the original question?

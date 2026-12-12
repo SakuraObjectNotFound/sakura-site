@@ -43,6 +43,19 @@ changed = 1
 first [0, 2]: 3 -> 4
 ```
 
+## Try a different input position
+
+```python
+probe("test_scatter_elements_with_reduction_min", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+y: [1, 5] -> [1, 5]
+changed = 1
+first [0, 0]: 1 -> 2
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_scatter_elements_with_reduction_min](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatter_elements_with_reduction_min)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,11 @@ first [0, 2]: 3 -> 4
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 2]`. It moves from `3` to `4`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `ScatterElements` runs report one change. Editing flat index 2 moves the output at `[0, 2]` from `3` to `4`. Editing 0 changes `[0, 0]` from `1` to `2`. A count alone would miss a misplaced value.
+
+Compare this run with [`test_scatter_elements_with_axis`](/blog/ai-onnx-scatter-elements-with-axis/). Start with `reduction` (`"min"` here, omitted there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
-In `y`, 4 of 5 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_scatter_elements_with_reduction_min` were swapped, what would a count-only test miss? How would you check both `[0, 2]` and `[0, 0]`?

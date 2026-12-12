@@ -37,8 +37,8 @@ Search your call sites for `provider`. Trace one value through the wrapper down 
 
 ## Reflections
 
-I would record whether the caller supplies `provider` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `diffusers 0.43.0`, I would search configuration dictionaries for `provider`. The signature of `diffusers.pipelines.pipeline_loading_utils.load_sub_model` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `provider` go when you replay a call to `load_sub_model` against 0.43.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `diffusers.pipelines.pipeline_loading_utils.load_sub_model`? What test would tell you whether it still controls `provider` after the move from 0.42.1 to 0.43.0?

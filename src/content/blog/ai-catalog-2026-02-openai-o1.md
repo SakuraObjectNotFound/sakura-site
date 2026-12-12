@@ -37,8 +37,8 @@ For 8,192 uncached input tokens and 1,000 output tokens, the two charges add up 
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.06 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `openai / o1`, 100 original requests cost USD 18.288. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 13.3584. That is USD 4.9296 less.
 
 ## A question to consider
 
-At these rates, ten full retries per 100 requests add USD 1.8288. Would halving every input cover those retries if output lengths stayed the same? Compare 100 original requests with 110 shorter ones in the calculator.
+For 110 calls to `openai / o1` with 4,096 input tokens each and a budget of USD 18.288, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

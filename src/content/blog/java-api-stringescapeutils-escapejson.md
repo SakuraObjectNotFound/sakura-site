@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `StringEscapeUtils.escapeJs
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Escaping depends on the format that consumes the text next. Pair the writer with a reader for the same format, then handle any later format boundary separately.
+
+`StringEscapeUtils.escapeJson("He didn't say, \"stop!\"")` returns `"He didn't say, \\\"stop!\\\""` of length 24. Compare `StringEscapeUtils.escapeJson(" ")`, which returns `" "` of length 1. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `He didn't say, \"stop!\"`?
+
+When you use `StringEscapeUtils.escapeJson` on your own data, which input would need a different downstream action from the case returning `He didn't say, \"stop!\"`?

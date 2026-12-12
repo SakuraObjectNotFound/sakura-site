@@ -42,6 +42,19 @@ changed = 1
 first [1, 0, 0]: 74 -> 89
 ```
 
+## Try a different input position
+
+```python
+probe("test_reduce_sum_square_keepdims_example", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+reduced: [3, 1, 2] -> [3, 1, 2]
+changed = 1
+first [0, 0, 0]: 10 -> 13
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_reduce_sum_square_keepdims_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_reduce_sum_square_keepdims_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,11 @@ first [1, 0, 0]: 74 -> 89
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `reduced` at `[1, 0, 0]`. It moves from `74` to `89`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `ReduceSumSquare` runs report one change. Editing flat index 6 moves the output at `[1, 0, 0]` from `74` to `89`. Editing 0 changes `[0, 0, 0]` from `10` to `13`. A count alone would miss a misplaced value.
+
+I would compare the first runs of `test_reduce_sum_square_keepdims_example` and [`test_reduce_sum_square_negative_axes_keepdims_example`](/blog/ai-onnx-reduce-sum-square-negative-axes-keepdims-example/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `reduced`, 5 of 6 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_reduce_sum_square_keepdims_example` were swapped, what would a count-only test miss? How would you check both `[1, 0, 0]` and `[0, 0, 0]`?

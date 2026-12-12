@@ -4,6 +4,7 @@ description: "An email can omit renewal altogether. Keep a third state for missi
 pubDate: "2026-06-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
+summaryZh: "表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
 ---
 
 > Series date 2026-06-29. Written and first posted on 12 December 2026.

@@ -36,8 +36,8 @@ Take a working 2.6.15 call to `upload_file_to_volume` and repeat it on 2.6.16 wi
 
 ## Reflections
 
-I would record whether the caller supplies `upload_concurrency` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`pymilvus.bulk_writer.volume_file_manager.VolumeFileManager.upload_file_to_volume` gained `upload_concurrency` with a default in 2.6.16. I would first replay the call used in 2.6.15, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `upload_file_to_volume` use when you omit `upload_concurrency` in 2.6.16? Which observable result would you compare with 2.6.15?
+Which layer builds the arguments for `pymilvus.bulk_writer.volume_file_manager.VolumeFileManager.upload_file_to_volume`? What test would tell you whether it still controls `upload_concurrency` after the move from 2.6.15 to 2.6.16?

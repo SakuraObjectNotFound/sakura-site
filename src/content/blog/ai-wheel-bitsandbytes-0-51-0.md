@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "bitsandbytes-0.51.0-py3-none-macosx_14_0_arm64.whl"
 
 ## Reflections
 
-I would place the project lock entry for torch beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `torch 2.4` as a boundary case. It satisfies the specifier in `bitsandbytes 0.50.2` and falls outside the one in 0.51.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `torch`? What version would the resolver pick after the upgrade?
+Does the version of `torch` used with `bitsandbytes 0.51.0` meet both `<3,>=2.4` and `<3,>=2.6`? Which constraint could block a rollback?

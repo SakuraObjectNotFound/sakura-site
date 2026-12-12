@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The endpoints are hard bounds in this model. A revised maximum delivery time changes the tail estimate.
+
+The cumulative curve reads 53.7037037% at 6. I would mark the upper tail separately as 46.2962963% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `TriangularDistribution(2, 5, 11)`, what happens to the expected count above 6 and its share when the sample grows from 100 to 1,000?

@@ -40,7 +40,11 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The second argument is a scale. An events-per-second rate belongs in its reciprocal.
+
+Putting the quantile 10.6446407 back through the cumulative function gives about 90% coverage. If the service stores only whole numbers, I would repeat that check with the stored cutoff.
+
+The numbers agree with the [chi-square example with six degrees of freedom](/blog/java-prob-chisquared-p90/). A gamma distribution with shape 3 and scale 2 is precisely that chi-square distribution.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Round the cutoff 10.6446407 down to a whole number. Would `GammaDistribution(3, 2)` still cover 90%, and how would you check?

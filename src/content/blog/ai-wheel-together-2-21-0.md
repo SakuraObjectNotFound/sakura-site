@@ -32,8 +32,8 @@ python inspect_ai_wheel.py "together-2.21.0-py3-none-any.whl" "together.resource
 
 ## Reflections
 
-I would record whether the caller supplies `early_stopping_enabled` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`together.resources.fine_tuning.FineTuningResource.create` gained `early_stopping_enabled` with a default in 2.21.0. I would first replay the call used in 2.20.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `create` use when you omit `early_stopping_enabled` in 2.21.0? Which observable result would you compare with 2.20.0?
+Which layer builds the arguments for `together.resources.fine_tuning.FineTuningResource.create`? What test would tell you whether it still controls `early_stopping_enabled` after the move from 2.20.0 to 2.21.0?

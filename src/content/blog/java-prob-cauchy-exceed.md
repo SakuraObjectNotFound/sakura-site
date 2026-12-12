@@ -40,7 +40,9 @@ class Demo {
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-The Cauchy mean and variance are undefined. Quantiles remain meaningful reference points.
+
+The cumulative curve reads 75% at 1. I would mark the upper tail separately as 25% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `CauchyDistribution(0, 1)`, what happens to the expected count above 1 and its share when the sample grows from 100 to 1,000?

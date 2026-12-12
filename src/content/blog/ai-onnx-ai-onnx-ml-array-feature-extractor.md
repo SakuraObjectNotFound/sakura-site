@@ -41,13 +41,28 @@ z: [3, 2] -> [3, 2]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_ai_onnx_ml_array_feature_extractor", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+z: [3, 2] -> [3, 2]
+changed = 1
+first [0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_ai_onnx_ml_array_feature_extractor](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_ai_onnx_ml_array_feature_extractor)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `z`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `ArrayFeatureExtractor` fixture. Perturbing `x` at flat index 6 (`6` to `7`) changes 0 entries in `z`, compared with 1 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 6 values in `z` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_ai_onnx_ml_array_feature_extractor`, use the same starting value at indices 6 and 0 and repeat both runs. Would the counts follow the values or the positions?

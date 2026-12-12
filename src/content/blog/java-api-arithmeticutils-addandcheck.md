@@ -47,7 +47,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+From `1` alone I cannot tell whether the caller ran `ArithmeticUtils.addAndCheck(2L, -1L)` or `ArithmeticUtils.addAndCheck(-1L, 2L)`. To trace where the distinction disappears, I would start with separate test cases just before the call to `ArithmeticUtils.addAndCheck`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `ArithmeticUtils.addAndCheck` on your own data, which input would need a different downstream action from the case returning `1`?

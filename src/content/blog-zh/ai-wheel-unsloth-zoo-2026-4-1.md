@@ -35,7 +35,7 @@ python inspect_ai_wheel.py "unsloth_zoo-2026.4.1-py3-none-any.whl" "unsloth_zoo.
 
 ## 读后有感
 
-我会先查应用里谁引用了 `patch_Gemma4ForConditionalGeneration_causal_mask`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 2026.4.1 的源码里，`unsloth_zoo.temporary_patches.gemma4.patch_Gemma4ForConditionalGeneration_causal_mask` 是同步定义。2026.3.7 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

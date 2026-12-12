@@ -36,7 +36,7 @@ Take a working 4.2.9 call to `generate_samples` and repeat it on 4.3.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `audio` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`deepeval.models.llms.openai_model.OpenAIModel.generate_samples` gained `audio` with a default in 4.3.0. I would first replay the call used in 4.2.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

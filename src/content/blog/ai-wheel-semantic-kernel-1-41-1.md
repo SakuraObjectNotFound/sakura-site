@@ -36,7 +36,7 @@ Take a working 1.41.0 call to `locate_safe_reduction_index` and repeat it on 1.4
 
 ## Reflections
 
-I would record whether the caller supplies `has_system_message` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`semantic_kernel.contents.history_reducer.chat_history_reducer_utils.locate_safe_reduction_index` gained `has_system_message` with a default in 1.41.1. I would first replay the call used in 1.41.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

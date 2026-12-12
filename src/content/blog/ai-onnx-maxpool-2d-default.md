@@ -40,6 +40,19 @@ y: [1, 3, 31, 31] -> [1, 3, 31, 31]
 changed = 0
 ```
 
+## Try a different input position
+
+```python
+probe("test_maxpool_2d_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 31, 31] -> [1, 3, 31, 31]
+changed = 1
+first [0, 0, 0, 0]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_maxpool_2d_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_maxpool_2d_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -47,7 +60,9 @@ changed = 0
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Changing `x` produced no difference above tolerance in `y`. I would move the probe or cross a value boundary before drawing a conclusion about sensitivity.
+
+Each run starts from the original `MaxPool` fixture. Perturbing `x` at flat index 1536 (`-1.61936` to `-0.61936`) changes 0 entries in `y`, compared with 1 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-None of the 2883 values in `y` crossed the tolerance. Which input could distinguish a rounding effect from a change masked by the operator?
+
+In `test_maxpool_2d_default`, use the same starting value at indices 1536 and 0 and repeat both runs. Would the counts follow the values or the positions?

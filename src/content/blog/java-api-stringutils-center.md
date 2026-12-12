@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.center("", 4)`
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Keep these calls and their expected values at the boundary that reads or writes the data. Replaying the same inputs after an upgrade identifies the step whose behaviour changed.
+
+`StringUtils.center("a", 5)` returns `"  a  "` of length 5. Compare `StringUtils.center("", 5)`, which returns `"     "` of length 5. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `"    "`?
+
+When you use `StringUtils.center` on your own data, which input would need a different downstream action from the case returning `"    "`?

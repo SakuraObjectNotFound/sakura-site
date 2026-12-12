@@ -40,7 +40,9 @@ class Demo {
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-The lower bound defines the population. Smaller files need their own count in a storage estimate.
+
+The cumulative curve reads 70.3703704% at 3. I would mark the upper tail separately as 29.6296296% so the alert has an unambiguous direction.
 
 ## A question to consider
-Which comparison should trigger an alert when the threshold itself is a common observation?
+
+With `ParetoDistribution(2, 3)`, what happens to the expected count above 3 and its share when the sample grows from 100 to 1,000?

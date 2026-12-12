@@ -43,6 +43,18 @@ changed = 1
 first [1, 1]: 0 -> 1
 ```
 
+## Try a different input position
+
+```python
+probe("test_scatter_elements_without_axis", 0)
+```
+
+```text
+data[flat 0]: 0 -> 1
+y: [3, 3] -> [3, 3]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_scatter_elements_without_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_scatter_elements_without_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,9 @@ first [1, 1]: 0 -> 1
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1, 1]`. It moves from `0` to `1`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `ScatterElements` fixture. Perturbing `data` at flat index 4 (`0` to `1`) changes one entry in `y`, compared with 0 at index 0 (`0` to `1`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 8 of 9 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_scatter_elements_without_axis`, use the same starting value at indices 4 and 0 and repeat both runs. Would the counts follow the values or the positions?

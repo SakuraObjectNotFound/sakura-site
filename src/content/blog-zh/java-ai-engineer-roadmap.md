@@ -48,3 +48,11 @@ MCP 是应用连接外部工具和资料的协议；Skill 是给智能体使用�
 - [Spring AI 1.0 ChatClient](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html)
 - [MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture)
 - [Agent Skills 规范](https://agentskills.io/specification)
+
+## 读后有感
+
+我会把第一周写下的十个问题一直留到第四周。等程序接上知识库和工具，再把十个问题原样问一遍。以前答错的那一道终于答对了，先去看证据来自哪里。若是换了提示词碰巧猜中，换个问法就能看出来。
+
+## 思考
+
+从这十题里挑一道资料不足的题。怎样才算答对？你希望程序追问、说明缺失的资料，还是把问题交给同事？

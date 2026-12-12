@@ -36,8 +36,8 @@ Take a working 2.16.0 call to `track_all_costs` and repeat it on 2.17.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `with_anthropic` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`trulens.core.feedback.endpoint.Endpoint.track_all_costs` gained `with_anthropic` with a default in 2.17.0. I would first replay the call used in 2.16.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `track_all_costs` use when you omit `with_anthropic` in 2.17.0? Which observable result would you compare with 2.16.0?
+Which layer builds the arguments for `trulens.core.feedback.endpoint.Endpoint.track_all_costs`? What test would tell you whether it still controls `with_anthropic` after the move from 2.16.0 to 2.17.0?

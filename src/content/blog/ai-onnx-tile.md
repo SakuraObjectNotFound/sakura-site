@@ -42,13 +42,28 @@ changed = 336
 first [1, 0, 0, 0]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_tile", 0)
+```
+
+```text
+x[flat 0]: 0.5488135 -> 1.548814
+z: [14, 18, 16, 10] -> [14, 18, 16, 10]
+changed = 336
+first [0, 0, 0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tile](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tile)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[1, 0, 0, 0]`. It moves from `0.1589696` to `1.15897`, with 336 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 60 and 0 of `x` in separate `Tile` runs. Each run changed 336 entries in `z`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `z`, 39984 of 40320 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_tile`, can `first` tell you how much the two sets of 336 positions overlap? Which indices would you retain?

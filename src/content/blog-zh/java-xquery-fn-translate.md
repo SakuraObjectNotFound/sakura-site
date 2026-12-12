@@ -29,7 +29,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -40,11 +43,11 @@ class Demo {
 
 ```text
 items = 1
-  value = [3]
+  xs:integer = [3]
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 1
-  value = [ABC]
+  xs:string = [ABC]
 ```
 
 复算时保留原文本的空白和 Unicode 拼法。拷贝输出到网页或日志后，空白折叠可能遮住差异；代码中的方括号可帮助定位起止边界。
@@ -57,7 +60,9 @@ items = 1
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-第一组返回 `["3"]`，第二组是 `["true"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+`fn:string-length(fn:translate("ABC","ABC","ABC"))` 和第 2 条都只返回一项，类型却从 `xs:integer` 换成了 `xs:boolean`。我会在调用 `getStringValue()` 前读出类型。等到只剩字符串，就得靠猜了。
 
 ## 思考
-第一个结果打印为 `3`。如果调用方只比较文本，同样拼写的 `xs:string` 会通过检查吗？怎样用 `instance of` 核对原始类型？
+
+如果调用方只接受 `xs:integer`，它该怎样处理 `translate("argstr", "", "matrs") eq "argstr"` 给出的 `xs:boolean`？

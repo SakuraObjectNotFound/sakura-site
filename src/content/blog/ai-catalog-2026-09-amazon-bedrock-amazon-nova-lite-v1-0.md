@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.00073152.
 
 ## Reflections
 
-I would test the revised output limit of 10000 and keep the previous boundary of 8192 as a regression case.
+At the recorded rates for `amazon-bedrock / amazon.nova-lite-v1:0`, 100 original requests cost USD 0.073152. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.0534336. That is USD 0.0197184 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `amazon-bedrock / amazon.nova-lite-v1:0` with 4,096 input tokens each and a budget of USD 0.073152, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

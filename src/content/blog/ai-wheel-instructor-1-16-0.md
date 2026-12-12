@@ -36,7 +36,7 @@ Take a working 1.15.4 call to `create` and repeat it on 1.16.0 with the same arg
 
 ## Reflections
 
-I would record whether the caller supplies `token_budget` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`instructor.v2.core.client.Response.create` gained `token_budget` with a default in 1.16.0. I would first replay the call used in 1.15.4, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

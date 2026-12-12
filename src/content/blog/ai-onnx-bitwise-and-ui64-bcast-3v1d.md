@@ -42,6 +42,19 @@ changed = 1
 first [1, 2, 0]: 713146400 -> 713146401
 ```
 
+## Try a different input position
+
+```python
+probe("test_bitwise_and_ui64_bcast_3v1d", 0)
+```
+
+```text
+x[flat 0]: 1791095845 -> 1791095846
+bitwiseand: [3, 4, 5] -> [3, 4, 5]
+changed = 1
+first [0, 0, 0]: 1791095845 -> 1791095844
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_bitwise_and_ui64_bcast_3v1d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_bitwise_and_ui64_bcast_3v1d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 2, 0]: 713146400 -> 713146401
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-I would put the first checkpoint on `bitwiseand` at `[1, 2, 0]`. It moves from `713146400` to `713146401`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `BitwiseAnd` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `713146400` to `713146401`. Editing 0 changes `[0, 0, 0]` from `1791095845` to `1791095844`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `bitwiseand`, 59 of 60 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_bitwise_and_ui64_bcast_3v1d` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?

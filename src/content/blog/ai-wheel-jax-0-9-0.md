@@ -39,8 +39,8 @@ Find a call to `main` in your tests that worked with 0.8.2. Bind its arguments a
 
 ## Reflections
 
-I would record whether the caller supplies `known_args` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`jax.collect_profile.main` requires `known_args` in 0.9.0. The name `args` from 0.8.2 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `known_args`? What should happen if it reaches `main` without that value?
+Which layer builds the arguments for `jax.collect_profile.main`? What test would tell you whether it still controls `known_args` after the move from 0.8.2 to 0.9.0?

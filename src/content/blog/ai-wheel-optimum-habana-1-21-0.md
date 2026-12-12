@@ -37,7 +37,7 @@ Find a call to `speed_metrics` in your tests that worked with 1.20.0. Bind its a
 
 ## Reflections
 
-I would record whether the caller supplies `end_time` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `optimum.habana.utils.misc.speed_metrics` that omits `end_time`. The 1.20.0 signature did not require it, but 1.21.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

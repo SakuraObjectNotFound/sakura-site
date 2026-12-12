@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "semantic_kernel-1.41.2-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for pydantic beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `pydantic 2.12` as a boundary case. It satisfies the specifier in `semantic-kernel 1.41.2` and falls outside the one in 1.41.1. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `pydantic`? What version would the resolver pick after the upgrade?
+Does the version of `pydantic` used with `semantic-kernel 1.41.2` meet both `!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.12,>=2.0` and `!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.13,>=2.0`? Which constraint could block a rollback?

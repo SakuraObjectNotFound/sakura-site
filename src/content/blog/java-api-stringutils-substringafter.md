@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.substringAfter
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+`StringUtils.substringAfter("abc", "")` returns `"abc"` of length 3. Compare `StringUtils.substringAfter("abc", " ")`, which returns `""` of length 0. Printing brackets around each value and checking `length()` makes whitespace easier to spot.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `abc`?
+
+When you use `StringUtils.substringAfter` on your own data, which input would need a different downstream action from the case returning `abc`?

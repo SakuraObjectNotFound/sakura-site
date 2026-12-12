@@ -36,7 +36,7 @@ python inspect_ai_wheel.py "keras_hub-0.28.0-py3-none-any.whl" "keras_hub.src.mo
 
 ## 读后有感
 
-我会在记录里单列 `dispatch_weights` 是否出现在调用处。源码签名只能说明这一层的声明情况；装饰器、包装层与运行时默认值需要应用自己的样例来确认。
+我会在 `keras_hub.src.models.gemma4.gemma4_moe.Gemma4MoEBlock.call` 的测试里保留一次省略 `dispatch_weights` 的调用。0.27.1 的签名没有要求提供它，0.28.0 却把它列为必填项。再补上一个有意义的值，分别观察参数绑定和函数执行。
 
 ## 思考
 

@@ -41,6 +41,19 @@ changed = 1
 first [1, 2]: False -> True
 ```
 
+## Try a different input position
+
+```python
+probe("test_not_2d", 0)
+```
+
+```text
+x[flat 0]: True -> False
+not: [3, 4] -> [3, 4]
+changed = 1
+first [0, 0]: False -> True
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_not_2d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_not_2d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1, 2]: False -> True
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-I would put the first checkpoint on `not` at `[1, 2]`. It moves from `False` to `True`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Not` runs report one change. Editing flat index 6 moves the output at `[1, 2]` from `False` to `True`. Editing 0 changes `[0, 0]` from `False` to `True`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `not`, 11 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_not_2d` were swapped, what would a count-only test miss? How would you check both `[1, 2]` and `[0, 0]`?

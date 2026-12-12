@@ -36,8 +36,8 @@ Take a working 4.6.0 call to `fit` and repeat it on 4.7.0 with the same argument
 
 ## Reflections
 
-I would record whether the caller supplies `eval_X` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`lightgbm.sklearn.LGBMModel.fit` gained `eval_X` with a default in 4.7.0. I would first replay the call used in 4.6.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `fit` use when you omit `eval_X` in 4.7.0? Which observable result would you compare with 4.6.0?
+Which layer builds the arguments for `lightgbm.sklearn.LGBMModel.fit`? What test would tell you whether it still controls `eval_X` after the move from 4.6.0 to 4.7.0?

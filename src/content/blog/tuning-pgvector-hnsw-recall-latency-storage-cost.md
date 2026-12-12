@@ -1,7 +1,7 @@
 ---
 title: "Tuning pgvector HNSW: Recall, Latency, and Storage Cost"
 description: "Build an exact-search baseline, tune HNSW against a fixed query set, measure index size, and turn token usage into a monthly cost model."
-summaryZh: "先建立精确检索基线，再按固定问题集调优 HNSW，并测量索引体积与每月用量成本。"
+summaryZh: "建立精确检索基线，用固定问题集调优 HNSW，测量索引体积，并把 token 用量整理成月度成本模型。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
@@ -109,3 +109,11 @@ An index is a measured trade-off: Recall@k describes retrieved evidence, p95 des
 - [RAG evaluation in Spring AI](/blog/evaluate-rag-retrieval-and-answers/)
 - [RAG with Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/)
 - [Runnable project examples](/projects/)
+
+## Reflections
+
+Two settings can tie on mean recall and miss very different questions. One misses ten paraphrases. The other misses the only shutdown procedure. A separate score for critical queries tells me what I traded for a few milliseconds.
+
+## A question to consider
+
+Which queries deserve an exact search after the approximate one? What signal would trigger that extra work?

@@ -41,13 +41,28 @@ changed = 3
 first [0, 0]: 0.09003057 -> 0.06337893
 ```
 
+## Try a different input position
+
+```python
+probe("test_softmax_example", 0)
+```
+
+```text
+x[flat 0]: -1 -> 0
+y: [1, 3] -> [1, 3]
+changed = 3
+first [0, 0]: 0.09003057 -> 0.2119416
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_softmax_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_softmax_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0]`. It moves from `0.09003057` to `0.06337893`, with 3 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 1 and 0 of `x` in separate `Softmax` runs. Each run changed 3 entries in `y`. The first reported coordinates were `[0, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-All 3 values in `y` changed. Can you find an input for which at least one stays the same?
+
+In `test_softmax_example`, can `first` tell you how much the two sets of 3 positions overlap? Which indices would you retain?

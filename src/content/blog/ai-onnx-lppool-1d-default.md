@@ -41,6 +41,19 @@ changed = 2
 first [0, 1, 15]: 1.671933 -> 0.8884728
 ```
 
+## Try a different input position
+
+```python
+probe("test_lppool_1d_default", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 31] -> [1, 3, 31]
+changed = 1
+first [0, 0, 0]: 1.770889 -> 2.766845
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_lppool_1d_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_lppool_1d_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 1, 15]: 1.671933 -> 0.8884728
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 15]`. It moves from `1.671933` to `0.8884728`, with 2 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+Each run starts from the original `LpPool` fixture. Perturbing `x` at flat index 48 (`-1.613898` to `-0.6138978`) changes 2 entries in `y`, compared with 1 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `y`, 91 of 93 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_lppool_1d_default`, use the same starting value at indices 48 and 0 and repeat both runs. Would the counts follow the values or the positions?

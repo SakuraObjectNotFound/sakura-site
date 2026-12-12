@@ -36,8 +36,8 @@ Take a working 3.1.12 call to `get_session_runs` and repeat it on 3.2.0 with the
 
 ## Reflections
 
-I would record whether the caller supplies `limit` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.client.os.AgentOSClient.get_session_runs` gained `limit` with a default in 3.2.0. I would first replay the call used in 3.1.12, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `get_session_runs` use when you omit `limit` in 3.2.0? Which observable result would you compare with 3.1.12?
+Which layer builds the arguments for `agno.client.os.AgentOSClient.get_session_runs`? What test would tell you whether it still controls `limit` after the move from 3.1.12 to 3.2.0?

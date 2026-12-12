@@ -41,6 +41,18 @@ changed = 1
 first [2]: 0 -> 2.2
 ```
 
+## Try a different input position
+
+```python
+probe("test_thresholdedrelu_example", 0)
+```
+
+```text
+x[flat 0]: -1.5 -> -0.5
+y: [5] -> [5]
+changed = 0
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_example)
@@ -49,8 +61,8 @@ first [2]: 0 -> 2.2
 
 ## Reflections
 
-It is easy to return only the excess above the threshold. The expression `max(x - 2, 0)` passes the check at 1.2, then returns just 0.2 for 2.2. Alongside the change count, test that the output retains the full value of 2.2.
+Each run starts from the original `ThresholdedRelu` fixture. Perturbing `x` at flat index 2 (`1.2` to `2.2`) changes one entry in `y`, compared with 0 at index 0 (`-1.5` to `-0.5`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
 
-One implementation uses an inclusive comparison. Another subtracts the threshold. Which two inputs would distinguish the errors?
+In `test_thresholdedrelu_example`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?

@@ -36,7 +36,7 @@ Take a working 2.14.2 call to `deserialize_state_from_dict` and repeat it on 2.1
 
 ## Reflections
 
-I would record whether the caller supplies `state_type` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.context.state_store.deserialize_state_from_dict` gained `state_type` with a default in 2.15.0. I would first replay the call used in 2.14.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

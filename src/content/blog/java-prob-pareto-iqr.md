@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-The lower bound defines the population. Smaller files need their own count in a storage estimate.
+
+Mark the median 2.5198421 between 2.2012848 and 3.1748021. The lower half of that interval spans 0.3185573 and the upper half spans 0.65496. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `ParetoDistribution(2, 3)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

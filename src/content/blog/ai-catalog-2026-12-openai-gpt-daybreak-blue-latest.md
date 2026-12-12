@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.052768.
 
 ## Reflections
 
-Another 1,000 tokens of output add USD 0.03 at these rates. For summaries I would measure how much output a reader actually needs.
+At the recorded rates for `openai / gpt-daybreak-blue-latest`, 100 original requests cost USD 7.096. With 4,096 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 5.5528. That is USD 1.5432 less.
 
 ## A question to consider
 
-At these rates, ten full retries per 100 requests add USD 0.7096. Would halving every input cover those retries if output lengths stayed the same? Compare 100 original requests with 110 shorter ones in the calculator.
+For 110 calls to `openai / gpt-daybreak-blue-latest` with 4,096 input tokens each and a budget of USD 7.096, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

@@ -38,8 +38,8 @@ Search your call sites for `scope`. Trace one value through the wrapper down to 
 
 ## Reflections
 
-I would record whether the caller supplies `fields` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `langfuse 5.0.1`, I would search configuration dictionaries for `scope`. The signature of `langfuse.batch_evaluation.BatchEvaluationRunner.run_async` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `scope` go when you replay a call to `run_async` against 5.0.1? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `langfuse.batch_evaluation.BatchEvaluationRunner.run_async`? What test would tell you whether it still controls `scope` after the move from 4.18.0 to 5.0.1?

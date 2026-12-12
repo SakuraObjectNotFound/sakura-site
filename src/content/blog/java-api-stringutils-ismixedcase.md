@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.isMixedCase("/
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Before applying the rule to user text, add an accented letter, a full-width digit or a mixed-case sample. Protocol fields and display names often need different character ranges.
+
+As an `if` condition, `StringUtils.isMixedCase("aBc")` takes the branch and `StringUtils.isMixedCase("a")` skips it. I would check an observable effect on each path so the test can catch an accidentally inverted condition.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `false`?
+
+When you use `StringUtils.isMixedCase` on your own data, which input would need a different downstream action from the case returning `false`?

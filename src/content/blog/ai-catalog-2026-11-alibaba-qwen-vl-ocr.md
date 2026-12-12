@@ -39,8 +39,8 @@ At the previous rates, the same request would cost USD 0.00055774.
 
 ## Reflections
 
-I would test the revised context limit of 38192 and keep the previous boundary of 34096 as a regression case.
+At the recorded rates for `alibaba / qwen-vl-ocr`, 100 original requests cost USD 0.055774. With 2,841 input tokens and the same 1,000 output tokens per request, 110 requests including ten full retries cost USD 0.0394757. That is USD 0.0162983 less.
 
 ## A question to consider
 
-Which request in your logs came closest to the revised boundary?
+For 110 calls to `alibaba / qwen-vl-ocr` with 2,841 input tokens each and a budget of USD 0.055774, how many whole output tokens per call can you afford on average? Which limits in the table could reduce that number?

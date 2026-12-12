@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `StringUtils.getJaroWinkler
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
-Add adjacent matches and keep the original positions. A caller that slices or highlights text also needs to handle a missing match explicitly.
+
+I checked the objects passed to `show`. `StringUtils.getJaroWinklerDistance("frog", "fog")` supplied `0.93` (`Double`) and `StringUtils.getJaroWinklerDistance("fly", "")` supplied `0.0` (`Double`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0.0`?
+
+When you use `StringUtils.getJaroWinklerDistance` on your own data, which input would need a different downstream action from the case returning `0.0`?

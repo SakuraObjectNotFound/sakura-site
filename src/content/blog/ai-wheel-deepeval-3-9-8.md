@@ -36,8 +36,8 @@ Search your call sites for `goldens`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `goldens` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `deepeval 3.9.8`, I would search configuration dictionaries for `goldens`. The signature of `deepeval.evaluate.utils.validate_evaluate_inputs` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `goldens` go when you replay a call to `validate_evaluate_inputs` against 3.9.8? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `deepeval.evaluate.utils.validate_evaluate_inputs`? What test would tell you whether it still controls `goldens` after the move from 3.9.7 to 3.9.8?

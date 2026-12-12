@@ -46,6 +46,22 @@ changed = 4
 first [1, 0, 0]: 0.9981779 -> 0.9993293
 ```
 
+## Try a different input position
+
+```python
+probe("test_simple_rnn_batchwise", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [3, 1, 1, 4] -> [3, 1, 1, 4]
+changed = 4
+first [0, 0, 0, 0]: 0.9051482 -> 0.9640276
+Y_h: [3, 1, 4] -> [3, 1, 4]
+changed = 4
+first [0, 0, 0]: 0.9051482 -> 0.9640276
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_simple_rnn_batchwise](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_simple_rnn_batchwise)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -53,7 +69,9 @@ first [1, 0, 0]: 0.9981779 -> 0.9993293
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[1, 0, 0, 0]`. It moves from `0.9981779` to `0.9993293`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 3 and 0 of `X` in separate `RNN` runs. Each run changed 4 entries in `Y`. The first reported coordinates were `[1, 0, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 8 of 12 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_simple_rnn_batchwise`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

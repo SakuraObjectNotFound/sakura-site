@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "jax-0.10.0-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for scipy beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+Try `scipy 1.13` as a boundary case. It satisfies the specifier in `jax 0.9.2` and falls outside the one in 0.10.0. This tests one constraint. Installation also depends on the platform and the rest of the dependency tree.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `scipy`? What version would the resolver pick after the upgrade?
+Does the version of `scipy` used with `jax 0.10.0` meet both `>=1.13` and `>=1.14`? Which constraint could block a rollback?

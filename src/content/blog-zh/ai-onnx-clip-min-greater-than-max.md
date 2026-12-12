@@ -1,5 +1,5 @@
 ---
-title: "ONNX Clip：最小值 大于 比较 最大值"
+title: "ONNX Clip：下界大于上界时怎样裁剪"
 description: "在 ONNX 13 号算子集中观察数值裁剪。固定 test_clip_min_greater_than_max 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
@@ -41,6 +41,18 @@ y: [3] -> [3]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_clip_min_greater_than_max", 0)
+```
+
+```text
+x[flat 0]: -2 -> -1
+y: [3] -> [3]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_clip_min_greater_than_max](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_clip_min_greater_than_max)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +60,9 @@ changed = 0
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感
-输入 `x` 的改动在输出 `y` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+在 `Clip` 中，一次把 `0` 改成 `1`，另一次把 `-2` 改成 `-1`，`y` 都没有出现超出容差的差异。样本只覆盖了索引 1 和 0 的这两次改动。我会先保留改动前后的输入值，再找一个能让输出改变的例子。
 
 ## 思考
-这次 `y` 的 3 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+读一遍 `test_clip_min_greater_than_max` 的输入表。想让 `y` 至少有一处可见变化，你会先改哪个值？为什么？

@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "nltk-3.10.3-py3-none-any.whl" "nltk.internals.java"
 
 ## Reflections
 
-I would record whether the caller supplies `trusted_raw_options` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`nltk.internals.java` gained `trusted_raw_options` with a default in 3.10.3. I would first replay the call used in 3.10.2, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

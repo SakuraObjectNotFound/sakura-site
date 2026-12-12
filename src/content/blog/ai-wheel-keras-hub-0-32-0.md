@@ -36,8 +36,8 @@ Take a working 0.31.1 call to `call` and repeat it on 0.32.0 with the same argum
 
 ## Reflections
 
-I would record whether the caller supplies `self_attention_cache` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras_hub.src.models.t5.t5_transformer_layer.T5TransformerLayer.call` gained `self_attention_cache` with a default in 0.32.0. I would first replay the call used in 0.31.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `call` use when you omit `self_attention_cache` in 0.32.0? Which observable result would you compare with 0.31.1?
+Which layer builds the arguments for `keras_hub.src.models.t5.t5_transformer_layer.T5TransformerLayer.call`? What test would tell you whether it still controls `self_attention_cache` after the move from 0.31.1 to 0.32.0?

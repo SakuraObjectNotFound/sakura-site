@@ -36,7 +36,7 @@ Take a working 3.3.0 call to `patch_log_method_to_kwargs_only` and repeat it on 
 
 ## Reflections
 
-I would record whether the caller supplies `default_exc_info` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`haystack.logging.patch_log_method_to_kwargs_only` gained `default_exc_info` with a default in 3.4.0. I would first replay the call used in 3.3.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

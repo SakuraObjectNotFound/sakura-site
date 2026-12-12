@@ -43,6 +43,19 @@ changed = 1
 first [0, 0, 3, 1]: 7 -> 8
 ```
 
+## Try a different input position
+
+```python
+probe("test_maxunpool_export_with_output_shape", 0)
+```
+
+```text
+xT[flat 0]: 5 -> 6
+y: [1, 1, 5, 5] -> [1, 1, 5, 5]
+changed = 1
+first [0, 0, 1, 1]: 5 -> 6
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_maxunpool_export_with_output_shape](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_maxunpool_export_with_output_shape)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 0, 3, 1]: 7 -> 8
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 0, 3, 1]`. It moves from `7` to `8`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `MaxUnpool` runs report one change. Editing flat index 2 moves the output at `[0, 0, 3, 1]` from `7` to `8`. Editing 0 changes `[0, 0, 1, 1]` from `5` to `6`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 24 of 25 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_maxunpool_export_with_output_shape` were swapped, what would a count-only test miss? How would you check both `[0, 0, 3, 1]` and `[0, 0, 1, 1]`?

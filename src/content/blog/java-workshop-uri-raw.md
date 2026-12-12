@@ -42,7 +42,9 @@ class Demo {
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 
 ## Reflections
+
 Keeping the original spelling beside a decoded path makes key mismatches easier to trace.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Decode before splitting on slashes. How many extra segments appear in the first path?

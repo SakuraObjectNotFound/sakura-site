@@ -33,7 +33,7 @@ python inspect_ai_wheel.py "albucore-0.2.15-py3-none-any.whl" "albucore.remap3d.
 
 ## 读后有感
 
-我会先查应用里谁引用了 `remap3d`，再追到实际的导入路径。源码位置的变化有时由旧入口继续转发，单看文件清单还不足以决定怎样改调用。
+在 0.2.15 的源码里，`albucore.remap3d.remap3d` 是同步定义。0.2.14 的同一路径查不到它。我会用项目原有的导入语句再试一次，看看公开入口有没有把调用转到别处。
 
 ## 思考
 

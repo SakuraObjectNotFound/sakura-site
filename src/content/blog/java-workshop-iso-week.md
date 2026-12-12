@@ -43,7 +43,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
+
 Store the week-based year with the week number. A week number alone repeats every year.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Build a weekly report key from the calendar year and ISO week number. Which report could receive a New Year order by mistake?

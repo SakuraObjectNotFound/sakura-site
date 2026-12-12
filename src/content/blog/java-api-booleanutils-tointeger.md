@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `BooleanUtils.toInteger(tru
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Record a missing field, an empty string and an explicitly supplied value separately at the API boundary. If those states are collapsed early, their original intent cannot be recovered.
+
+From `6` alone I cannot tell whether the caller ran `BooleanUtils.toInteger(true, 6, 7)` or `BooleanUtils.toInteger(true, 6, 0)`. To trace where the distinction disappears, I would start with separate test cases just before the call to `BooleanUtils.toInteger`.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `1`?
+
+When you use `BooleanUtils.toInteger` on your own data, which input would need a different downstream action from the case returning `1`?

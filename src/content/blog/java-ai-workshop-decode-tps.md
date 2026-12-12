@@ -40,7 +40,9 @@ class Demo {
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
+
 The input is milliseconds. Track queueing before the first token separately in the user-facing latency measure.
 
 ## A question to consider
-Which of these three results would you keep first as a regression case? What input would that case still miss?
+
+Two replies each take one second from first token to last. One reader waits five extra seconds for the first word. Where does that delay belong?

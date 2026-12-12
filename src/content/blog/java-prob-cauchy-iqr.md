@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-The Cauchy mean and variance are undefined. Quantiles remain meaningful reference points.
+
+Mark the median 0 between -1 and 1. The lower half of that interval spans 1 and the upper half spans 1. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `CauchyDistribution(0, 1)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

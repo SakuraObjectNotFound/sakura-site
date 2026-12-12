@@ -36,8 +36,8 @@ Search your call sites for `pymodule_file`. Trace one value through the wrapper 
 
 ## Reflections
 
-I would record whether the caller supplies `pymodule_file` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `speechbrain 1.1.0`, I would search configuration dictionaries for `pymodule_file`. The signature of `speechbrain.inference.interfaces.Pretrained.from_hparams` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `pymodule_file` go when you replay a call to `from_hparams` against 1.1.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `speechbrain.inference.interfaces.Pretrained.from_hparams`? What test would tell you whether it still controls `pymodule_file` after the move from 1.0.3 to 1.1.0?

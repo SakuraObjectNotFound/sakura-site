@@ -32,7 +32,7 @@ python inspect_ai_wheel.py "kernels-0.16.1-py3-none-any.whl" "kernels.utils.get_
 
 ## Reflections
 
-I would record whether the caller supplies `check_arch` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`kernels.utils.get_kernel` gained `check_arch` with a default in 0.16.1. I would first replay the call used in 0.16.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

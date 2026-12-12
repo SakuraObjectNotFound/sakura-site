@@ -36,8 +36,8 @@ Take a working 0.52.38 call to `log_turn` and repeat it on 0.52.41 with the same
 
 ## Reflections
 
-I would record whether the caller supplies `started_at` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`weave.session.session.log_turn` gained `started_at` with a default in 0.52.41. I would first replay the call used in 0.52.38, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `log_turn` use when you omit `started_at` in 0.52.41? Which observable result would you compare with 0.52.38?
+Which layer builds the arguments for `weave.session.session.log_turn`? What test would tell you whether it still controls `started_at` after the move from 0.52.38 to 0.52.41?

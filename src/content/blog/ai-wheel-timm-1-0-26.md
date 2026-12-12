@@ -36,7 +36,7 @@ Take a working 1.0.25 call to `forward` and repeat it on 1.0.26 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `is_causal` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`timm.models.vision_transformer.Block.forward` gained `is_causal` with a default in 1.0.26. I would first replay the call used in 1.0.25, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -6,6 +6,7 @@ updatedDate: "2026-12-12"
 tags: ["Java", "LLM", "Concurrency"]
 featured: false
 draft: false
+summaryZh: "用一个可运行的 Java 17 示例观察调用名额的占用、拒绝和释放，再把同一个限制接到模型客户端。"
 ---
 
 Eight replies are already being generated when a ninth reader presses Send. In this example the application returns a busy response immediately and leaves the draft in the input box. That gives us a count of rejected requests and avoids queueing work for readers who have already left.

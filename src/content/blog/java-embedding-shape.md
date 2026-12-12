@@ -4,6 +4,7 @@ description: "A batch mixes outputs from two embedding models. Check the row wid
 pubDate: "2026-09-03"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
+summaryZh: "新导入的数据混用了两套向量模型。检查每行长度，把错误行带上来源行号退回；零维也属于配置错误。"
 ---
 
 > Series date 2026-09-03. Written and first posted on 12 December 2026.

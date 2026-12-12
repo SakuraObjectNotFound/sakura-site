@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,14 +45,14 @@ class Demo {
 
 ```text
 items = 2
-  value = [2004-12-25Z]
-  value = [2004-12-26Z]
+  xs:date = [2004-12-25Z]
+  xs:date = [2004-12-26Z]
 items = 3
-  value = [true]
-  value = [false]
-  value = [true]
+  xs:boolean = [true]
+  xs:boolean = [false]
+  xs:boolean = [true]
 items = 1
-  value = [1972-12-31T00:00:00Z]
+  xs:dateTime = [1972-12-31T00:00:00Z]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -62,7 +65,9 @@ items = 1
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["2004-12-25Z", "2004-12-26Z"]`，第二组是 `["true", "false", "true"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `(xs:date("2004-12-25Z"),xs:date("2004-12-26Z"))` 交给只读首项的调用方，能留下的就只有 `2004-12-25Z`。本次查询共返回 2 项，最后一项是 `2004-12-26Z`。只断言第一项，少返回 1 项也可能通过。
 
 ## 思考
-第 2 条查询返回 3 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `(xs:date("2004-12-25Z"),xs:date("2004-12-26Z"))` 所在的这组查询。怎样为第 1 组的 2 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

@@ -37,8 +37,8 @@ Search your call sites for `x_title`. Trace one value through the wrapper down t
 
 ## Reflections
 
-I would record whether the caller supplies `x_open_router_title` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `openrouter 0.8.0`, I would search configuration dictionaries for `x_title`. The signature of `openrouter.embeddings.Embeddings.list_models` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `x_title` go when you replay a call to `list_models` against 0.8.0? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `openrouter.embeddings.Embeddings.list_models`? What test would tell you whether it still controls `x_title` after the move from 0.7.11 to 0.8.0?

@@ -44,13 +44,30 @@ changed = 1
 first [0, 1, 2, 3]: 0.1549474 -> 1.154947
 ```
 
+## Try a different input position
+
+```python
+probe("test_constant_pad_axes", 0)
+```
+
+```text
+x[flat 0]: 1.764052 -> 2.764052
+y: [1, 3, 4, 12] -> [1, 3, 4, 12]
+changed = 1
+first [0, 0, 0, 3]: 1.764052 -> 2.764052
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_constant_pad_axes](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_constant_pad_axes)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[0, 1, 2, 3]`. It moves from `0.1549474` to `1.154947`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Pad` runs report one change. Editing flat index 30 moves the output at `[0, 1, 2, 3]` from `0.1549474` to `1.154947`. Editing 0 changes `[0, 0, 0, 3]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
+
+I would compare the first runs of `test_constant_pad_axes` and [`test_constant_pad_negative_axes`](/blog/ai-onnx-constant-pad-negative-axes/). If you kept just the output shape and the change count, could you identify which fixture you ran?
 
 ## A question to consider
-In `y`, 143 of 144 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_constant_pad_axes` were swapped, what would a count-only test miss? How would you check both `[0, 1, 2, 3]` and `[0, 0, 0, 3]`?

@@ -1,5 +1,5 @@
 ---
-title: "ONNX Expand：维度 changed"
+title: "ONNX Expand：广播后维度如何变化"
 description: "在 ONNX 13 号算子集中观察广播扩展。固定 test_expand_dim_changed 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 12
 first [0, 1, 0]: 2 -> 3
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_expand_dim_changed", 0)
+```
+
+```text
+data[flat 0]: 1 -> 2
+expanded: [2, 3, 6] -> [2, 3, 6]
+changed = 12
+first [0, 0, 0]: 1 -> 2
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_expand_dim_changed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_expand_dim_changed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [0, 1, 0]: 2 -> 3
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-我会先在输出 `expanded` 的 `[0, 1, 0]` 设检查点。该位置从 `2` 变到 `3`，同一输出共有 12 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `Expand` 中分别改动 `data` 的展平索引 1 和 0，`expanded` 各有 12 项变化，最先报告的坐标分别是 `[0, 1, 0]` 和 `[0, 0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`expanded` 有 24 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_expand_dim_changed` 里，若只记录 `first`，能判断这两组各 12 个位置有多少处重叠吗？还需要保存哪些索引？

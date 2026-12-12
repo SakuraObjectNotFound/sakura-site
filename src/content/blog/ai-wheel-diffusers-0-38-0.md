@@ -36,8 +36,8 @@ Take a working 0.37.1 call to `load_sub_model` and repeat it on 0.38.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `use_flashpack` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`diffusers.pipelines.pipeline_loading_utils.load_sub_model` gained `use_flashpack` with a default in 0.38.0. I would first replay the call used in 0.37.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `load_sub_model` use when you omit `use_flashpack` in 0.38.0? Which observable result would you compare with 0.37.1?
+Which layer builds the arguments for `diffusers.pipelines.pipeline_loading_utils.load_sub_model`? What test would tell you whether it still controls `use_flashpack` after the move from 0.37.1 to 0.38.0?

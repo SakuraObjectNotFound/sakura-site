@@ -42,6 +42,19 @@ changed = 8
 first [0, 2, 0, 0]: False -> True
 ```
 
+## Try a different input position
+
+```python
+probe("test_or_bcast4v4d", 0)
+```
+
+```text
+x[flat 0]: False -> True
+or: [3, 4, 5, 6] -> [3, 4, 5, 6]
+changed = 8
+first [0, 0, 0, 0]: False -> True
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_or_bcast4v4d](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_or_bcast4v4d)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 2, 0, 0]: False -> True
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `or` at `[0, 2, 0, 0]`. It moves from `False` to `True`, with 8 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 12 and 0 of `x` in separate `Or` runs. Each run changed 8 entries in `or`. The first reported coordinates were `[0, 2, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `or`, 352 of 360 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_or_bcast4v4d`, can `first` tell you how much the two sets of 8 positions overlap? Which indices would you retain?

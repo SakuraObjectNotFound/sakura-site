@@ -36,7 +36,7 @@ Take a working 2.23.3 call to `from_dict_auto` and repeat it on 2.24.0 with the 
 
 ## Reflections
 
-I would record whether the caller supplies `serializer` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`workflows.context.context_types.SerializedContext.from_dict_auto` gained `serializer` with a default in 2.24.0. I would first replay the call used in 2.23.3, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

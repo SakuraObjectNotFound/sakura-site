@@ -4,6 +4,7 @@ description: "Collection, drafting and review consume different artefacts. Encod
 pubDate: "2026-12-04"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
+summaryZh: "搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
 ---
 
 > Series date 2026-12-04. Written and first posted on 12 December 2026.

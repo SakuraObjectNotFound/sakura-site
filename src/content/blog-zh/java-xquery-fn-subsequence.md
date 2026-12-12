@@ -31,7 +31,10 @@ class Demo {
             var result = compiler.compile(query).load().evaluate();
             System.out.println("items = " + result.size());
             for (var item : result) {
-                System.out.println("  value = [" + item.getStringValue() + "]");
+                var type = item instanceof net.sf.saxon.s9api.XdmAtomicValue atom
+                        ? "xs:" + atom.getTypeName().getLocalName()
+                        : item.getClass().getSimpleName();
+                System.out.println("  " + type + " = [" + item.getStringValue() + "]");
             }
         }
     }
@@ -42,17 +45,17 @@ class Demo {
 
 ```text
 items = 1
-  value = [true]
+  xs:boolean = [true]
 items = 3
-  value = [a]
-  value = [b]
-  value = [c]
+  xs:string = [a]
+  xs:string = [b]
+  xs:string = [c]
 items = 5
-  value = [-3]
-  value = [-4]
-  value = [-5]
-  value = [-6]
-  value = [-7]
+  xs:integer = [-3]
+  xs:integer = [-4]
+  xs:integer = [-5]
+  xs:integer = [-6]
+  xs:integer = [-7]
 ```
 
 把表达式本身与结果如何送回 Java 分开验证。先在查询层检查所需的顺序和数量，再决定业务对象需要单值、列表还是可空字段。
@@ -65,7 +68,9 @@ items = 5
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 
 ## 读后有感
-第一组返回 `["true"]`，第二组是 `["a", "b", "c"]`。我会把这两种结果分别送到 Java 调用方，检查它是否在取首项、连接文本或计数时改变了原有含义。
+
+我把 `fn:subsequence( ("a", (), (), "b", "c"), 1, 3)` 交给只读首项的调用方，能留下的就只有 `a`。本次查询共返回 3 项，最后一项是 `c`。只断言第一项，少返回 2 项也可能通过。
 
 ## 思考
-第 3 条查询返回 5 项。若调用方只读第一项，哪条断言仍会通过？你会怎样测试遗漏或乱序的条目？
+
+回到 `count(subsequence((1, 2, 3, "four"), 2, 2)) eq 2` 所在的这组查询。怎样为第 2 组的 3 项结果写一个测试，让它既能发现漏项，也能发现顺序变化？

@@ -43,6 +43,19 @@ changed = 1
 first [0, 60]: 0.1589696 -> 1.15897
 ```
 
+## Try a different input position
+
+```python
+probe("test_flatten_axis0", 0)
+```
+
+```text
+a[flat 0]: 0.5488135 -> 1.548814
+b: [1, 120] -> [1, 120]
+changed = 1
+first [0, 0]: 0.5488135 -> 1.548814
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis0)
@@ -52,8 +65,10 @@ first [0, 60]: 0.1589696 -> 1.15897
 
 ## Reflections
 
-Suppose the leading 2 counts two customers in a batch. A downstream model that assigns one score per row now has just one row to score. It has lost the customer boundary even though every value is in order. I would check the row count against the number of customers before calling it.
+Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[0, 60]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+
+Compare this run with [`test_flatten_negative_axis4`](/blog/ai-onnx-flatten-negative-axis4/). Start with `axis` (`0` here, `-4` there). Check shapes separately from values to see where the setting makes a difference.
 
 ## A question to consider
 
-Which axis preserves one row per customer? Locate the last column for the first customer and the first column for the second.
+If the two results in `test_flatten_axis0` were swapped, what would a count-only test miss? How would you check both `[0, 60]` and `[0, 0]`?

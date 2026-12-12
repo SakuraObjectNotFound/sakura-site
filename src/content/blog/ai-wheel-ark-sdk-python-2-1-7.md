@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "ark_sdk_python-2.1.7-py3-none-any.whl"
 
 ## Reflections
 
-I would place the project lock entry for openpyxl beside these declarations. A manifest constrains the resolver; the installed environment also depends on the lock and other dependencies.
+`ark-sdk-python 2.1.7` lists `openpyxl` as a direct dependency. I would check the 2.1.4 lockfile for an existing transitive installation. If it was already there, the resolver still has another requirement to satisfy.
 
 ## A question to consider
 
-Which package in your environment sets the tightest constraint on `openpyxl`? What version would the resolver pick after the upgrade?
+When moving to `ark-sdk-python 2.1.7`, which package in your environment sets the tightest constraint on `openpyxl`? What version would the resolver pick after the upgrade?

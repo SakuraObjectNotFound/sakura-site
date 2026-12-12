@@ -36,7 +36,7 @@ Take a working 7.3.0 call to `get_headers` and repeat it on 7.3.1 with the same 
 
 ## Reflections
 
-I would record whether the caller supplies `include_token` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`cohere.core.client_wrapper.BaseClientWrapper.get_headers` gained `include_token` with a default in 7.3.1. I would first replay the call used in 7.3.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

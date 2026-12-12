@@ -42,13 +42,28 @@ changed = 18
 first [0, 0, 3, 2]: 7 -> 8
 ```
 
+## Try a different input position
+
+```python
+probe("test_convtranspose_pad", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 2, 10, 8] -> [1, 2, 10, 8]
+changed = 18
+first [0, 0, 0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_convtranspose_pad](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_convtranspose_pad)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 3, 2]`. It moves from `7` to `8`, with 18 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 4 and 0 of `X` in separate `ConvTranspose` runs. Each run changed 18 entries in `Y`. The first reported coordinates were `[0, 0, 3, 2]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 142 of 160 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_convtranspose_pad`, can `first` tell you how much the two sets of 18 positions overlap? Which indices would you retain?

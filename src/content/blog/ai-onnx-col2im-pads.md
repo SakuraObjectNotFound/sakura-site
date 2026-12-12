@@ -43,6 +43,18 @@ changed = 1
 first [0, 0, 2, 2]: 114 -> 115
 ```
 
+## Try a different input position
+
+```python
+probe("test_col2im_pads", 0)
+```
+
+```text
+input[flat 0]: 1 -> 2
+output: [1, 1, 5, 5] -> [1, 1, 5, 5]
+changed = 0
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_col2im_pads](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_col2im_pads)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +62,9 @@ first [0, 0, 2, 2]: 114 -> 115
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
-I would put the first checkpoint on `output` at `[0, 0, 2, 2]`. It moves from `114` to `115`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Each run starts from the original `Col2Im` fixture. Perturbing `input` at flat index 37 (`38` to `39`) changes one entry in `output`, compared with 0 at index 0 (`1` to `2`). Both the location and the value at that location can matter. I would isolate them in a third run.
 
 ## A question to consider
-In `output`, 24 of 25 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_col2im_pads`, use the same starting value at indices 37 and 0 and repeat both runs. Would the counts follow the values or the positions?

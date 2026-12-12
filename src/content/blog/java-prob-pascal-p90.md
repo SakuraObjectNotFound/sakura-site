@@ -40,7 +40,9 @@ class Demo {
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-This axis counts failures. Add the three successes when converting it into a workload of attempts.
+
+I would keep two adjacent rows in the acceptance test. The cutoff 8 covers 88.1083187%, while 9 covers 91.6556677%. This step crosses the 90% target. Report the attained coverage alongside the target.
 
 ## A question to consider
-How would raising coverage to 95% change the cutoff and the remaining workload?
+
+Under `PascalDistribution(3, 0.4)`, how many extra exceedances per thousand would you expect if the cutoff fell from 9 to 8?

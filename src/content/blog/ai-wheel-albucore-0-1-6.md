@@ -34,7 +34,7 @@ python inspect_ai_wheel.py "albucore-0.1.6-py3-none-any.whl" "albucore.weighted.
 
 ## Reflections
 
-I would look up references to `multiply_add_numkong` and trace the import used by the application. An older entry point can forward to a new location, so the file comparison alone cannot settle a migration.
+The 0.1.6 source contains a synchronous definition for `albucore.weighted.multiply_add_numkong`. The scan found none at that path in 0.1.5. I would try the import used by the application to check whether the public entry point redirects the call.
 
 ## A question to consider
 

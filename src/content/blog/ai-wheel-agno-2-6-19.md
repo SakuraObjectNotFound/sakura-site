@@ -36,8 +36,8 @@ Take a working 2.6.18 call to `agent_continue_response_streamer` and repeat it o
 
 ## Reflections
 
-I would record whether the caller supplies `input` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`agno.os.routers.agents.router.agent_continue_response_streamer` gained `input` with a default in 2.6.19. I would first replay the call used in 2.6.18, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `agent_continue_response_streamer` use when you omit `input` in 2.6.19? Which observable result would you compare with 2.6.18?
+Which layer builds the arguments for `agno.os.routers.agents.router.agent_continue_response_streamer`? What test would tell you whether it still controls `input` after the move from 2.6.18 to 2.6.19?

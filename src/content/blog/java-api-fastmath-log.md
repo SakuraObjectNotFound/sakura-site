@@ -49,7 +49,9 @@ The final line is an additional experiment. Changing `FastMath.log(2, 4)` to `Fa
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `FastMath.log(2, 4)` supplied `2.0` (`Double`) and `FastMath.log(0, 4)` supplied `-0.0` (`Double`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `2.0`?
+
+When you use `FastMath.log` on your own data, which input would need a different downstream action from the case returning `2.0`?

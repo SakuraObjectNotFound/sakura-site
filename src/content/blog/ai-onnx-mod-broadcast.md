@@ -42,6 +42,19 @@ changed = 1
 first [1, 1, 0]: 1 -> 2
 ```
 
+## Try a different input position
+
+```python
+probe("test_mod_broadcast", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+z: [3, 2, 5] -> [3, 2, 5]
+changed = 1
+first [0, 0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_mod_broadcast](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_mod_broadcast)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 1, 0]: 1 -> 2
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[1, 1, 0]`. It moves from `1` to `2`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Mod` runs report one change. Editing flat index 15 moves the output at `[1, 1, 0]` from `1` to `2`. Editing 0 changes `[0, 0, 0]` from `0` to `1`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `z`, 29 of 30 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_mod_broadcast` were swapped, what would a count-only test miss? How would you check both `[1, 1, 0]` and `[0, 0, 0]`?

@@ -36,7 +36,7 @@ Take a working 4.6.1 call to `from_list` and repeat it on 4.7.0 with the same ar
 
 ## Reflections
 
-I would record whether the caller supplies `on_mixed_types` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`datasets.arrow_dataset.Dataset.from_list` gained `on_mixed_types` with a default in 4.7.0. I would first replay the call used in 4.6.1, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

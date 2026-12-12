@@ -37,7 +37,7 @@ Find a call to `generate_model_card` in your tests that worked with 0.28.0. Bind
 
 ## Reflections
 
-I would record whether the caller supplies `trackio_url` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `trl.trainer.utils.generate_model_card` that omits `trackio_url`. The 0.28.0 signature did not require it, but 0.29.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

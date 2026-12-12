@@ -37,8 +37,8 @@ Search your call sites for `temperature`. Trace one value through the wrapper do
 
 ## Reflections
 
-I would record whether the caller supplies `file_base64` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+For `zai-sdk 0.2.1`, I would search configuration dictionaries for `temperature`. The signature of `zai.api_resource.audio.transcriptions.Transcriptions.create` omits that name. A search for the function alone can miss a caller that forwards `**options`.
 
 ## A question to consider
 
-Where does `temperature` go when you replay a call to `create` against 0.2.1? Check the wrapper as well as the function signature.
+Which layer builds the arguments for `zai.api_resource.audio.transcriptions.Transcriptions.create`? What test would tell you whether it still controls `temperature` after the move from 0.2.0 to 0.2.1?

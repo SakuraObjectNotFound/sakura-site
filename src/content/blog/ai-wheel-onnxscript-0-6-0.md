@@ -36,7 +36,7 @@ Take a working 0.5.7 call to `aten_embedding_bag` and repeat it on 0.6.0 with th
 
 ## Reflections
 
-I would record whether the caller supplies `padding_idx` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`onnxscript.function_libs.torch_lib.ops.core.aten_embedding_bag` gained `padding_idx` with a default in 0.6.0. I would first replay the call used in 0.5.7, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

@@ -51,7 +51,9 @@ The final line is an additional experiment. Changing `NumberUtils.toByte("")` to
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 
 ## Reflections
-Add an input near a representation boundary and distinguish a normal return, rounding and an exception. Capture those branches at the parser or calculation boundary.
+
+I checked the objects passed to `show`. `NumberUtils.toByte("123")` supplied `123` (`Byte`) and `NumberUtils.toByte("é")` supplied `0` (`Byte`). I would verify both values before converting them to the field type used by the application.
 
 ## A question to consider
-In your own data, which input would need a different downstream action from the case returning `0`?
+
+When you use `NumberUtils.toByte` on your own data, which input would need a different downstream action from the case returning `0`?

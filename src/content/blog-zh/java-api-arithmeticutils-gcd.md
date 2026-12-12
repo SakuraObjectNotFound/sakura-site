@@ -49,7 +49,9 @@ class Demo {
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感
-给同一运算再加一个靠近表示边界的值，区分正常返回、舍入和异常。将这些分支记录在解析器或计算器的入口。
+
+`ArithmeticUtils.gcd(60247241209L, 153092023L)` 和 `ArithmeticUtils.gcd(1, 0)` 在屏幕上都写作 `1`。给 `show` 加一行 `value.getClass().getSimpleName()`，就能看到前者传进来的是 `Long`，后者是 `Integer`。只比对日志会漏掉这层区别。
 
 ## 思考
+
 把 `ArithmeticUtils.gcd` 用在自己的数据里，哪一种输入必须与 `0` 对应的情况分开处理？

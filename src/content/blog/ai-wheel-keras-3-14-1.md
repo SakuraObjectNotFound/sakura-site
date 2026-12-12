@@ -39,8 +39,8 @@ Find a call to `save_optimizer_weights_to_hdf5_group` in your tests that worked 
 
 ## Reflections
 
-I would record whether the caller supplies `group` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group` requires `group` in 3.14.1. The name `hdf5_group` from 3.14.0 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `group`? What should happen if it reaches `save_optimizer_weights_to_hdf5_group` without that value?
+Which layer builds the arguments for `keras.src.legacy.saving.legacy_h5_format.save_optimizer_weights_to_hdf5_group`? What test would tell you whether it still controls `group` after the move from 3.14.0 to 3.14.1?

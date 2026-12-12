@@ -37,7 +37,7 @@ Find a call to `create_polling_task` in your tests that worked with 3.9.4. Bind 
 
 ## Reflections
 
-I would record whether the caller supplies `branch` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `deepeval.prompt.prompt.Prompt.create_polling_task` that omits `branch`. The 3.9.4 signature did not require it, but 3.9.5 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 

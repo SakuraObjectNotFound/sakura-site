@@ -35,8 +35,8 @@ python inspect_ai_wheel.py "flax-0.12.6-py3-none-any.whl" "flax.core.spmd.shard_
 
 ## Reflections
 
-I would record whether the caller supplies `out_sharding` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`flax.core.spmd.shard_value` requires `out_sharding` in 0.12.6. The name `sharding` from 0.12.5 is absent from the new parameter list. I would trace what the caller put in the old argument before deciding whether that value belongs in the new one.
 
 ## A question to consider
 
-Where does your caller get `out_sharding`? What should happen if it reaches `shard_value` without that value?
+Which layer builds the arguments for `flax.core.spmd.shard_value`? What test would tell you whether it still controls `out_sharding` after the move from 0.12.5 to 0.12.6?

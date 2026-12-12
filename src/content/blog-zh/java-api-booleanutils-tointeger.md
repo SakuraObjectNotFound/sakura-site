@@ -50,7 +50,9 @@ class Demo {
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 
 ## 读后有感
-在接口测试里分开记录字段缺失、空字符串和明确传入的值。提前合并状态，后续就无法知道调用者当时表达了什么。
+
+只拿到结果 `6`，我分不出调用方传的是 `BooleanUtils.toInteger(true, 6, 7)` 里的参数，还是 `BooleanUtils.toInteger(true, 6, 0)` 里的参数。如果要追查输入在哪一步丢了差异，我会在调用 `BooleanUtils.toInteger` 前就把这两个样例分开。
 
 ## 思考
+
 把 `BooleanUtils.toInteger` 用在自己的数据里，哪一种输入必须与 `1` 对应的情况分开处理？

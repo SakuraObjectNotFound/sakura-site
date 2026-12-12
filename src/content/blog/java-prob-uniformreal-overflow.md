@@ -40,7 +40,9 @@ class Demo {
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 
 ## Reflections
-Timer resolution collapses continuous delays into buckets. Collision rates also depend on the bucket width.
+
+Each window has a 33.3333333% chance of exceeding 6. Scaling to 250 windows gives an expected count of 83.3333333. An expectation may be fractional even though every observed count is an integer.
 
 ## A question to consider
-How would you combine expected counts from a morning shift and an evening shift with different distributions?
+
+For the remaining 750 windows, suppose the exceedance rate is half the estimate from `UniformRealDistribution(2, 8)`. What is the expected total for the day?

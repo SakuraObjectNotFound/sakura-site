@@ -40,7 +40,9 @@ class Demo {
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 
 ## Reflections
-Spread represents expected squared amplitude. Document whether a sensor reports amplitude or power.
+
+The first cut at 1 retains 85.5695198% of all observations. Just 25.4772654% of the original set clears 2. I would label the denominator of 29.7737623% as observations above 1.
 
 ## A question to consider
-As the first cut moves up, how many observations would you need to estimate the smaller denominator?
+
+You have 500 observations above 1 under `NakagamiDistribution(2, 3)`. How many would you expect to clear 2?

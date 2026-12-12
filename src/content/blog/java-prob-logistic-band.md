@@ -40,7 +40,9 @@ class Demo {
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 
 ## Reflections
-Increasing scale spreads the thresholds. A hit rate measured at a single cut cannot describe that change.
+
+At 7, the cumulative share reaches 79.1391473%. Of the original population, 33.9243631% lies at or below 4. Subtracting the two readings isolates the interval.
 
 ## A question to consider
-How should a count-based test change if the report includes the lower endpoint?
+
+What happens when you include 4 under `LogisticDistribution(5, 1.5)`? Would rounding the observations first change the count?

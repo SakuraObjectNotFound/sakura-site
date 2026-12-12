@@ -42,6 +42,19 @@ changed = 9
 first [0, 1, 0, 0]: 9 -> 10
 ```
 
+## Try a different input position
+
+```python
+probe("test_convtranspose_group_2", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 2, 5, 5] -> [1, 2, 5, 5]
+changed = 9
+first [0, 0, 0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_convtranspose_group_2](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_convtranspose_group_2)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [0, 1, 0, 0]: 9 -> 10
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 1, 0, 0]`. It moves from `9` to `10`, with 9 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 9 and 0 of `X` in separate `ConvTranspose` runs. Each run changed 9 entries in `Y`. The first reported coordinates were `[0, 1, 0, 0]` and `[0, 0, 0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `Y`, 41 of 50 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_convtranspose_group_2`, can `first` tell you how much the two sets of 9 positions overlap? Which indices would you retain?

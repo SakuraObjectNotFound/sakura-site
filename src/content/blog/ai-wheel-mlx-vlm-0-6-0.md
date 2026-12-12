@@ -37,8 +37,8 @@ Find a call to `make_mask` in your tests that worked with 0.5.0. Bind its argume
 
 ## Reflections
 
-I would record whether the caller supplies `N` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+I would keep one call to `mlx_vlm.models.cache.BatchQuantizedKVCache.make_mask` that omits `N`. The 0.5.0 signature did not require it, but 0.6.0 does. A second call with a meaningful value helps separate argument binding from what the function actually does.
 
 ## A question to consider
 
-Where does your caller get `N`? What should happen if it reaches `make_mask` without that value?
+Which layer builds the arguments for `mlx_vlm.models.cache.BatchQuantizedKVCache.make_mask`? What test would tell you whether it still controls `N` after the move from 0.5.0 to 0.6.0?

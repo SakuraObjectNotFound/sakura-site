@@ -1,5 +1,5 @@
 ---
-title: "Sqrt in ONNX — a one-element change (Sqrt)"
+title: "Sqrt in ONNX — a one-element change, input shape [3]"
 description: "Trace Sqrt on fixture test_sqrt_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
@@ -41,6 +41,19 @@ changed = 1
 first [1]: 2 -> 2.236068
 ```
 
+## Try a different input position
+
+```python
+probe("test_sqrt_example", 0)
+```
+
+```text
+x[flat 0]: 1 -> 2
+y: [3] -> [3]
+changed = 1
+first [0]: 1 -> 1.414214
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_sqrt_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_sqrt_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -48,7 +61,9 @@ first [1]: 2 -> 2.236068
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections
-I would put the first checkpoint on `y` at `[1]`. It moves from `2` to `2.236068`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Both `Sqrt` runs report one change. Editing flat index 1 moves the output at `[1]` from `2` to `2.236068`. Editing 0 changes `[0]` from `1` to `1.414214`. A count alone would miss a misplaced value.
 
 ## A question to consider
-In `y`, 2 of 3 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+If the two results in `test_sqrt_example` were swapped, what would a count-only test miss? How would you check both `[1]` and `[0]`?

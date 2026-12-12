@@ -36,8 +36,8 @@ Take a working 1.17.0 call to `create_batch_from_messages` and repeat it on 1.18
 
 ## Reflections
 
-I would record whether the caller supplies `custom_ids` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`instructor.batch.processor.BatchProcessor.create_batch_from_messages` gained `custom_ids` with a default in 1.18.0. I would first replay the call used in 1.17.0, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 
-What value does `create_batch_from_messages` use when you omit `custom_ids` in 1.18.0? Which observable result would you compare with 1.17.0?
+Which layer builds the arguments for `instructor.batch.processor.BatchProcessor.create_batch_from_messages`? What test would tell you whether it still controls `custom_ids` after the move from 1.17.0 to 1.18.0?

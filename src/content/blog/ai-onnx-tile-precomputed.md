@@ -42,6 +42,19 @@ changed = 4
 first [1, 0]: 2 -> 3
 ```
 
+## Try a different input position
+
+```python
+probe("test_tile_precomputed", 0)
+```
+
+```text
+x[flat 0]: 0 -> 1
+z: [4, 4] -> [4, 4]
+changed = 4
+first [0, 0]: 0 -> 1
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_tile_precomputed](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tile_precomputed)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -49,7 +62,9 @@ first [1, 0]: 2 -> 3
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `z` at `[1, 0]`. It moves from `2` to `3`, with 4 positions beyond tolerance in this output. Inspecting only the first element can miss that response.
+
+I changed flat indices 2 and 0 of `x` in separate `Tile` runs. Each run changed 4 entries in `z`. The first reported coordinates were `[1, 0]` and `[0, 0]`. I would print both full `positions` arrays and intersect them to find outputs affected by both edits.
 
 ## A question to consider
-In `z`, 12 of 16 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_tile_precomputed`, can `first` tell you how much the two sets of 4 positions overlap? Which indices would you retain?

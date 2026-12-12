@@ -43,6 +43,19 @@ changed = 1
 first [0, 0, 0, 0]: 33.5 -> 34.5
 ```
 
+## Try a different input position
+
+```python
+probe("test_deform_conv_with_multiple_offset_groups", 0)
+```
+
+```text
+X[flat 0]: 0 -> 1
+Y: [1, 1, 2, 2] -> [1, 1, 2, 2]
+changed = 1
+first [0, 0, 0, 0]: 33.5 -> 34
+```
+
 ## Sources and further reading
 - [2025-05-12 · ONNX 1.18.0 · test_deform_conv_with_multiple_offset_groups](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_deform_conv_with_multiple_offset_groups)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -50,7 +63,9 @@ first [0, 0, 0, 0]: 33.5 -> 34.5
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 
 ## Reflections
-I would put the first checkpoint on `Y` at `[0, 0, 0, 0]`. It moves from `33.5` to `34.5`, with just one value outside the tolerance. Inspecting only the first element can miss that response.
+
+Edits at flat indices 9 and 0 both reach `[0, 0, 0, 0]` in `Y`. Its original value of `33.5` becomes `34.5` and `34` in the separate runs. One output position can respond to more than one input.
 
 ## A question to consider
-In `Y`, 3 of 4 positions stayed within tolerance. Compare one of those with a changed position. Which input indices could each depend on?
+
+In `test_deform_conv_with_multiple_offset_groups`, change both inputs together. Could you predict the change at `[0, 0, 0, 0]` by adding the two separate effects?

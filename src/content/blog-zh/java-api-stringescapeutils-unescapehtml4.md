@@ -50,7 +50,9 @@ class Demo {
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感
-转义取决于文本下一步要进入的格式。往返测试要用同一种格式的读写器；数据再次进入其他格式之前，还要按新边界处理。
+
+`StringEscapeUtils.unescapeHtml4("& &amp;")` 返回 `"& &"`，长度为 3。再看 `StringEscapeUtils.unescapeHtml4(" ")`，结果是 `" "`，长度为 1。把结果夹在方括号里打印，再核对 `length()`，空白字符就不容易漏掉了。
 
 ## 思考
+
 把 `StringEscapeUtils.unescapeHtml4` 用在自己的数据里，哪一种输入必须与 `&zzzz;` 对应的情况分开处理？

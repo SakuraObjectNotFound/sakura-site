@@ -1,5 +1,5 @@
 ---
-title: "ONNX LayerNormalization：2 维 轴 1"
+title: "ONNX LayerNormalization：沿轴 1 处理 2 维张量"
 description: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_2d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-05-11
 firstPublished: 2026-12-12
@@ -48,13 +48,34 @@ changed = 1
 first [1, 0]: 0.9269525 -> 0.786832
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_layer_normalization_2d_axis1", 0)
+```
+
+```text
+X[flat 0]: 1.764052 -> 2.764052
+Y: [3, 4] -> [3, 4]
+changed = 4
+first [0, 0]: -0.2196706 -> -0.6515585
+Mean: [3, 1] -> [3, 1]
+changed = 1
+first [0, 0]: 1.34596 -> 1.59596
+InvStdDev: [3, 1] -> [3, 1]
+changed = 1
+first [0, 0]: 1.412399 -> 1.055365
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_layer_normalization_2d_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_layer_normalization_2d_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 
 ## 读后有感
-我会先在输出 `Y` 的 `[1, 0]` 设检查点。该位置从 `-0.7234887` 变到 `-0.4550258`，同一输出共有 4 个位置越过容差。只看张量的第一个值可能漏掉这次变化。
+
+在 `LayerNormalization` 中分别改动 `X` 的展平索引 6 和 0，`Y` 各有 4 项变化，最先报告的坐标分别是 `[1, 0]` 和 `[0, 0]`。我会把脚本里的 `positions` 完整打印出来，求两个索引集合的交集，看看哪些输出同时受这两处输入影响。
 
 ## 思考
-`Y` 有 8 个位置保持在容差内。选其中一个与变化位置作对照，能从索引推断它们各自依赖哪些输入吗？
+
+在 `test_layer_normalization_2d_axis1` 里，若只记录 `first`，能判断这两组各 4 个位置有多少处重叠吗？还需要保存哪些索引？

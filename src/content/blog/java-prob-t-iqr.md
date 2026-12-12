@@ -40,7 +40,9 @@ class Demo {
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 
 ## Reflections
-Degrees of freedom control tail weight. The same cut has a different meaning in a small sample.
+
+Mark the median 0 between -0.7111418 and 0.7111418. The lower half of that interval spans 0.7111418 and the upper half spans 0.7111418. A single width hides where the median falls.
 
 ## A question to consider
-If two batches have the same interquartile range, which location statistic reveals a shift?
+
+For each observation from `TDistribution(7)`, double the value and add one. Where do the quartiles move, and how wide is the interval now?

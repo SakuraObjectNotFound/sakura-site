@@ -36,7 +36,7 @@ Take a working 4.1.9 call to `add_goldens_from_json_file` and repeat it on 4.1.1
 
 ## Reflections
 
-I would record whether the caller supplies `persona_key_name` explicitly. The source signature covers this layer. Decorators, wrappers and runtime defaults need a separate application-level check.
+`deepeval.dataset.dataset.EvaluationDataset.add_goldens_from_json_file` gained `persona_key_name` with a default in 4.1.10. I would first replay the call used in 4.1.9, then supply the new argument. That separates the effect of upgrading from the effect of choosing a value.
 
 ## A question to consider
 

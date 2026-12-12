@@ -1,5 +1,5 @@
 ---
-title: "ONNX TfIdfVectorizer：TensorFlow 批次 仅二元词组 跳过 5 项"
+title: "ONNX TfIdfVectorizer：批量统计二元组词频，最多跳过 5 个词元"
 description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_batch_onlybigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
@@ -39,6 +39,18 @@ Y: [2, 7] -> [2, 7]
 changed = 0
 ```
 
+## 换一个输入位置
+
+```python
+probe("test_tfidfvectorizer_tf_batch_onlybigrams_skip5", 0)
+```
+
+```text
+X[flat 0]: 1 -> 2
+Y: [2, 7] -> [2, 7]
+changed = 0
+```
+
 ## 资料与延伸阅读
 - [2025-05-12 · ONNX 1.18.0 · test_tfidfvectorizer_tf_batch_onlybigrams_skip5](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_tfidfvectorizer_tf_batch_onlybigrams_skip5)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
@@ -46,7 +58,11 @@ changed = 0
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 
 ## 读后有感
-输入 `X` 的改动在输出 `Y` 上没有产生超过容差的差异。我会再换一个位置或跨过一个取值边界，检验这个现象能否重现。
+
+在 `TfIdfVectorizer` 中，一次把 `8` 改成 `9`，另一次把 `1` 改成 `2`，`Y` 都没有出现超出容差的差异。样本只覆盖了索引 6 和 0 的这两次改动。我会先保留改动前后的输入值，再找一个能让输出改变的例子。
+
+对照 [`test_tfidfvectorizer_tf_batch_onlybigrams_skip0`](/zh/blog/ai-onnx-tfidfvectorizer-tf-batch-onlybigrams-skip0/) 时，我会先核对 `max_skip_count`。本例中这一项为 `5`，对照例中为 `0`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
 
 ## 思考
-这次 `Y` 的 14 个值都没有超出容差。怎样用一个新的输入，区分舍入误差和算子本身屏蔽了这次变化？
+
+读一遍 `test_tfidfvectorizer_tf_batch_onlybigrams_skip5` 的输入表。想让 `Y` 至少有一处可见变化，你会先改哪个值？为什么？
