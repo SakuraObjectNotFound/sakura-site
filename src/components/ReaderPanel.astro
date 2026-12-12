@@ -1,0 +1,39 @@
+---
+interface Props { view: 'article' | 'home' | 'account'; lang: 'en' | 'zh'; article?: string; topics?: string[] }
+const {view, lang, article, topics = []} = Astro.props;
+const zh = lang === 'zh';
+const accountHref = (zh ? '/zh' : '') + '/account/';
+---
+<section id={view === 'account' ? 'reader' : undefined} class:list={['reader-panel', 'reader-'+view, {shell:view==='home'}]} data-reader-panel data-view={view} data-lang={lang} data-article={article} data-topics={JSON.stringify(topics)} hidden={view !== 'article'}>
+  {view === 'article' && <a data-reader-login href={accountHref+'?view=login'}>{zh ? '登录后收藏或关注主题' : 'Sign in to save or follow a topic'}</a>}
+  <div data-reader-body></div>
+  <p class="reader-message" role="status" data-reader-message></p>
+</section>
+<script>
+  import { startReader } from '../community/reader-panel';
+  document.querySelectorAll<HTMLElement>('[data-reader-panel]').forEach(startReader);
+</script>
+<style is:global>
+  .reader-panel[hidden], [data-reader-login][hidden], [data-public-feed][hidden] { display: none; }
+  .reader-panel { color: var(--ink); overflow-wrap: anywhere; }
+  .reader-article { margin-block: .4rem 1.6rem; font-size: .9rem; }
+  .reader-home, .reader-account { padding-block: 2rem; border-top: 1px solid var(--line); }
+  .reader-panel h2, .reader-panel h3 { font-family: var(--font-display); margin: .4rem 0 .8rem; }
+  .reader-panel h2 { font-size: clamp(1.6rem,4vw,2.4rem); }
+  .reader-panel h3 { font-size: 1.2rem; }
+  .reader-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; }
+  .reader-panel button { font: inherit; cursor: pointer; background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink); padding: .45rem .8rem; border-radius: .4rem; }
+  .reader-panel button:disabled { opacity: .65; cursor: wait; }
+  .reader-panel button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  .reader-panel button:focus-visible, .reader-panel a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .reader-panel a { color: var(--accent); }
+  .reader-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: .6rem 1.6rem; }
+  .reader-card { padding: .9rem 0; border-bottom: 1px solid var(--line); }
+  .reader-card a { color: var(--ink); font-weight: 600; }
+  .reader-panel small { display: block; color: var(--muted); margin: .35rem 0; }
+  .reader-account section { margin: 1.6rem 0; }
+  .reader-panel ul { list-style: none; padding: 0; }
+  .reader-panel li { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .45rem 1rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .reader-message:empty { display: none; }
+  .reader-message { margin: .5rem 0; }
+</style>

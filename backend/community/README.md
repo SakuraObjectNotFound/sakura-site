@@ -6,6 +6,10 @@ The forum lists topics in five boards. Readers can create a username and passwor
 
 The English and Chinese editions of a given article use the same thread. Drafts stay in the browser until submission or removal. A timeout in the community API leaves static pages available.
 
+The reading profile shares the account session and SQLite database. Install `reader.py` and `reader_topics.json` alongside `server.py` when deploying. Startup creates the reader tables for existing accounts. An account can follow topics and bookmark articles from either language edition. The optional timer sends cumulative checkpoints for a visit so duplicate or out-of-order deliveries count once. Clearing history invalidates outstanding checkpoints and preserves bookmarks and topics.
+
+The signed-in home page ranks the current language's static article index using followed topics, saved articles and recent active reading. Indexes are built with the site. The public home page is served as static HTML while member data loads or when the service is offline.
+
 The service hashes passwords with scrypt and stores session tokens as hashes. Browsers hold the session in a Secure, HttpOnly cookie. Sessions last 30 days, can renew in the final 7 days, and expire at most 90 days after sign-in. Logout revokes the token in SQLite.
 
 Email verification is optional. When SMTP is configured, new registrations require an email address and a six-digit code; codes expire after 10 minutes, allow five attempts, and are rate-limited per visitor and per address. Signed-in members can bind or change an email from the account page. When SMTP is not configured, the registration form stays in username/password mode and `/config` reports `emailRequired: false`.

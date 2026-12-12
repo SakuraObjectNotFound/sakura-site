@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ReaderPanel from './ReaderPanel.astro';
 import CommunityAuth from './CommunityAuth.astro';
 import { communityCopy } from '../community/copy';
 import { forumHref } from '../community/boards';
@@ -19,14 +20,15 @@ const isZh = lang === 'zh';
       <p>{t.accountSummary}</p>
     </header>
 
+    <ReaderPanel view="account" lang={lang} />
     <div class="account-layout">
       <aside class="account-intro">
         <p class="section-kicker">{isZh ? '账号能做什么' : 'What you get'}</p>
         <h2>{isZh ? '发帖、评论，留下名字。' : 'Post, reply, and keep a profile.'}</h2>
         <p>
           {isZh
-            ? '账号用于论坛发帖和文章评论。提交内容会先经过审核，再公开展示。'
-            : 'An account is for forum posts and article comments. Submissions are reviewed before they appear.'}
+            ? '账号可用于收藏文章、关注主题、论坛发帖和评论。提交内容会先经过审核，再公开展示。'
+            : 'You can save articles, follow topics and participate in forum discussions. Submissions are reviewed before they appear.'}
         </p>
         <ul>
           <li>{isZh ? '论坛发帖与文章评论' : 'Forum posts and article comments'}</li>

@@ -41,12 +41,15 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   } catch {
     return json(400, 'invalid');
   }
-  if (!route.test(path)) return json(404, 'missing');
+  const readerRoute = /^reader(?:\/(?:topic|bookmark|tracking|clear|time))?$/.test(path);
+  if (!route.test(path) && !readerRoute) return json(404, 'missing');
+  if (readerRoute && ((path === 'reader') !== (request.method === 'GET'))) return json(405, 'method');
 
   if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
     return json(403, 'forbidden');
   }
   const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
+  if (readerRoute && !session) return json(401, 'login');
   if (path === 'session' && request.method === 'GET' && !session) {
     return Response.json({ name: null }, {
       headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },

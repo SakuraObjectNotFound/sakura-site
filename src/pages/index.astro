@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import ReaderPanel from '../components/ReaderPanel.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
 import { projects } from '../data/projects';
@@ -61,8 +62,10 @@ const jsonLd = {
     </div>
   </section>
 
+  <ReaderPanel view="home" lang="en" />
+
   {featured && (
-    <section class="shell section">
+    <section class="shell section" data-public-feed>
       <div class="section-head">
         <div>
           <h2>Featured note</h2>
@@ -81,7 +84,7 @@ const jsonLd = {
     </section>
   )}
 
-  <section class="shell section">
+  <section class="shell section" data-public-feed>
     <div class="section-head">
       <div>
         <p class="section-kicker">02 — Archive</p>

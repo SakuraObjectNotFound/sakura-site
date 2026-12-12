@@ -9,6 +9,7 @@ import smtplib
 import sqlite3
 import sys
 import time
+import reader
 from contextlib import contextmanager
 from email.message import EmailMessage
 from http.cookies import SimpleCookie
@@ -103,6 +104,7 @@ def initialize():
     with database() as db:
         db.execute("PRAGMA journal_mode=WAL")
         db.executescript(SCHEMA)
+        db.executescript(reader.SCHEMA)
     with database(write=True) as db:
         for table, columns in (
             ("users", {
@@ -285,7 +287,7 @@ def password_matches(password, stored):
 
 def account_info(db, user_id):
     return dict(db.execute(
-        f"SELECT users.username,users.email,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
+        f"SELECT users.id AS member,users.username,users.email,users.moderator,(users.password IS NULL) AS setup,{PUBLIC_AUTHOR} "
         "FROM users WHERE id=?", (user_id,)
     ).fetchone())
 
@@ -376,6 +378,15 @@ class Service(BaseHTTPRequestHandler):
             raise ApiError(400, "invalid") from error
 
         with database() as db:
+            if path == "/reader":
+                db.execute("BEGIN")
+                user = self.current_user(db)
+                if user is None:
+                    raise ApiError(401, "login")
+                article = params.get("article", [None])[0]
+                if article is not None and not reader.ARTICLE.fullmatch(article):
+                    raise ApiError(400, "invalid")
+                return 200, reader.profile(db, user["id"], article), None
             if path == "/health":
                 db.execute("SELECT 1 FROM users LIMIT 1")
                 return 200, {"ok": True}, None
@@ -464,6 +475,8 @@ class Service(BaseHTTPRequestHandler):
                 return 200, {"code": issue_registration_invite(db)}, None
             if user is None:
                 raise ApiError(401, "login")
+            if path.startswith("/reader/"):
+                return 200, reader.update(db, user["id"], path.split("/")[-1], data, ApiError), None
             submission = clean(data, "submission", 36, 36)
             if not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", submission):
                 raise ApiError(400, "invalid")

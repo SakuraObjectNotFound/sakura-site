@@ -1,7 +1,7 @@
 import { communityCopy } from './copy';
 
 export type Member = { name?: string | null; invited?: number; contributions?: number };
-export type Account = Member & { username?: string; email?: string | null; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
+export type Account = Member & { member?: number; username?: string; email?: string | null; moderator?: number; setup?: number; renewable?: boolean; activation?: boolean };
 export type Copy = (typeof communityCopy)[keyof typeof communityCopy];
 
 export class RequestError extends Error {
@@ -69,9 +69,17 @@ let account: Account | null = null;
 let revision = 0;
 let pending: Promise<void> | null = null;
 
-export function updateAccount(value: Account | null) {
+const authEvents = typeof BroadcastChannel === 'function' ? new BroadcastChannel('sakura-account') : null;
+authEvents?.addEventListener('message', () => {
+  updateAccount(null, false);
+  void (pending ?? Promise.resolve()).then(refreshAccount);
+});
+
+export function updateAccount(value: Account | null, notifyTabs = true) {
+  const previousMember = account?.member;
   revision++;
   account = value?.name ? value : null;
+  if (notifyTabs && previousMember !== account?.member) authEvents?.postMessage('session-change');
   change.dispatchEvent(new Event('change'));
 }
 
@@ -85,7 +93,7 @@ export function refreshAccount() {
   const previous = revision;
   pending = api<Account>('session').then((member) => {
     if (revision !== previous) return;
-    updateAccount(member);
+    updateAccount(member, false);
     if (member.renewable) void api('session/renew', {}).catch(() => {});
   }).catch(() => {
     if (revision === previous) updateAccount(null);

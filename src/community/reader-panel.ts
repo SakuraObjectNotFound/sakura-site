@@ -1,0 +1,202 @@
+import { api, element, refreshAccount, watchAccount, RequestError } from './account';
+import { articleHref, recommend, topics, topicName, type ArticleRecord, type Language, type ReaderProfile } from '../data/reader';
+import { startReadingClock } from './reading-clock';
+
+export function startReader(root: HTMLElement) {
+  const view = root.dataset.view!;
+  const lang: Language = root.dataset.lang === 'zh' ? 'zh' : 'en';
+  const tr = (cn: string, en: string) => lang === 'zh' ? cn : en;
+  const accountHref = (lang === 'zh' ? '/zh' : '') + '/account/#reader';
+  const article = root.dataset.article || '';
+  const articleTopics: string[] = JSON.parse(root.dataset.topics || '[]');
+  const body = root.querySelector<HTMLElement>('[data-reader-body]')!;
+  const message = root.querySelector<HTMLElement>('[data-reader-message]')!;
+  const login = root.querySelector<HTMLElement>('[data-reader-login]');
+  const publicFeed = document.querySelectorAll<HTMLElement>('[data-public-feed]');
+  const channel = typeof BroadcastChannel === 'function' ? new BroadcastChannel('sakura-reader') : null;
+  let member = 0;
+  let revision = 0;
+  let profile: ReaderProfile | undefined;
+  let catalog: ArticleRecord[] = [];
+  let catalogPromise: Promise<ArticleRecord[]> | undefined;
+  let index = new Map<string, ArticleRecord>();
+  let stopClock: ((save:boolean) => void) | undefined;
+  let clockEpoch = -1;
+  let mode: 'recommended' | 'latest' = 'recommended';
+  let bookmarkLimit = 12;
+  let historyLimit = 12;
+  let openedLibrary = false;
+  let writing = false;
+
+  const link = (href:string, label:string) => {
+    const a = document.createElement('a'); a.href = href; a.textContent = label; return a;
+  };
+  const button = (label:string, action:() => void, pressed?: boolean) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label;
+    if (pressed !== undefined) b.setAttribute('aria-pressed', String(pressed));
+    b.addEventListener('click', action);
+    return b;
+  };
+  const actions = () => element('div', undefined, 'reader-actions');
+  const duration = (seconds:number) => seconds < 60 ? tr(seconds+' 秒',seconds+' s') : tr(Math.floor(seconds/60)+' 分钟',Math.floor(seconds/60)+' min');
+  function fallback() {
+    body.replaceChildren();
+    if (login) login.hidden = !!member;
+    root.hidden = view !== 'article';
+    if (view === 'home') publicFeed.forEach(s => s.hidden = false);
+  }
+  function resetClock(save:boolean) { stopClock?.(save); stopClock = undefined; clockEpoch = -1; }
+  async function load() {
+    const seq = ++revision;
+    if (!member) return;
+    try {
+      const p = await api<ReaderProfile>('reader' + (article ? '?article='+encodeURIComponent(article) : ''));
+      if (seq !== revision) return;
+      if (p.member !== member) { fallback(); resetClock(false); void refreshAccount(); return; }
+      if (view !== 'article' && !catalog.length) {
+        catalogPromise ??= fetch('/reader-index/'+lang+'.json').then(async r => {
+          if (!r.ok) throw new Error('catalog');
+          return await r.json() as ArticleRecord[];
+        }).catch(error => { catalogPromise=undefined; throw error; });
+        const rows = await catalogPromise;
+        if (seq !== revision) return;
+        catalog = rows; index = new Map(rows.map(row => [row.id,row]));
+      }
+      profile = p;
+      if (article && (p.epoch !== clockEpoch || !p.tracking)) {
+        resetClock(false);
+        if (p.tracking) { clockEpoch=p.epoch; stopClock=startReadingClock(article,p,() => { resetClock(false); void load(); }); }
+      }
+      message.textContent = '';
+      render();
+    } catch (error) {
+      if (seq !== revision) return;
+      profile = undefined; resetClock(false); fallback();
+      if (error instanceof RequestError && error.code === 'login') { void refreshAccount(); return; }
+      root.hidden=false;
+      message.replaceChildren(tr('阅读档案暂未载入。','Your reading profile could not be loaded. '),
+        button(tr('重试','Retry'),() => void load()));
+    }
+  }
+  async function change(action:string, data:object) {
+    if (!profile || writing) return;
+    const actor = member;
+    writing = true;
+    body.querySelectorAll('button').forEach(b => b.disabled = true);
+    try {
+      await api('reader/'+action,{...data,member:actor});
+      if (actor !== member) return;
+      channel?.postMessage({member:actor});
+      await load();
+    } catch (error) {
+      if (actor !== member) return;
+      if (error instanceof RequestError && ['login','account_changed'].includes(error.code)) void refreshAccount();
+      message.textContent = tr('更改尚未确认，请重试。','The change could not be confirmed. Please retry.');
+    } finally {
+      if (actor === member) { writing = false; body.querySelectorAll('button').forEach(b => b.disabled = false); }
+    }
+  }
+  function topicButton(p:ReaderProfile, id:string) {
+    const enabled = p.topics.includes(id);
+    const name = topicName(id,lang);
+    return button(enabled ? tr('已关注 ','Following ')+name : tr('关注 ','Follow ')+name,
+      () => void change('topic',{topic:id,enabled:!enabled}),enabled);
+  }
+  function renderArticle(p:ReaderProfile) {
+    const row = p.items.find(i => i.article===article);
+    const a=actions();
+    a.append(button(row?.saved ? tr('已收藏','Saved') : tr('收藏文章','Save article'),
+      () => void change('bookmark',{article,enabled:!row?.saved}),Boolean(row?.saved)));
+    for (const topic of articleTopics) a.append(topicButton(p,topic));
+    if (!p.tracking) a.append(button(tr('开启前台阅读计时','Enable active reading time'),() => void change('tracking',{enabled:true})));
+    a.append(link(accountHref,tr('我的阅读','My reading')));
+    body.append(a);
+    if (p.tracking) body.append(element('small',tr('已开启前台阅读计时','Active reading timer is on') + (row?.seconds ? ' · '+duration(row.seconds) : '')));
+  }
+  function renderHome(p:ReaderProfile) {
+    const recommended = mode === 'recommended';
+    const matches = recommended ? recommend(catalog,p) : [];
+    const heading = recommended ? tr('为你推荐','For you') : tr('最新文章','Latest articles');
+    body.append(element('h2',heading));
+    const switcher=actions();
+    switcher.append(button(tr('为你推荐','For you'),() => {mode='recommended';render();},recommended),
+      button(tr('按时间','By date'),() => {mode='latest';render();},!recommended),
+      link(accountHref,tr('管理阅读兴趣','Manage interests')));
+    body.append(switcher);
+    if (recommended && !matches.length) {
+      const hasInterests = p.topics.length > 0 || p.items.some(item => item.saved || (p.tracking && item.seconds >= 12));
+      body.append(element('p', hasInterests
+        ? tr('当前没有更多匹配的文章。下面是最近的文章，也可以在个人中心添加关注。','There are no further matches for these interests. Browse the latest articles below or follow another topic.')
+        : tr('先看看最近的文章。关注主题或收藏一篇文章后，这里会显示相关选读。','Start with the latest articles. Follow a topic or save an article to see related reading here.')));
+    }
+    const grid=element('div',undefined,'reader-grid');
+    const rows=matches.length ? matches : catalog.slice(0,6).map(record => ({record,reason:'latest',topic:''}));
+    for (const {record,reason,topic} of rows) {
+      const card=element('article',undefined,'reader-card');
+      const why = reason === 'follow' ? tr('你关注了','You follow') : reason === 'save' ? tr('与你的收藏相关','Related to your saved articles') : tr('根据近期阅读','Based on recent reading');
+      card.append(link(articleHref(record.id,lang),record.title),element('small',reason==='latest' ? record.date : why+' · '+topicName(topic,lang)));
+      grid.append(card);
+    }
+    body.append(grid);
+    publicFeed.forEach(s => s.hidden = true);
+  }
+  function renderAccount(p:ReaderProfile) {
+    body.append(element('h2',tr('我的阅读','My reading')));
+    const followed=element('section');
+    const controls=actions();
+    for (const id of Object.keys(topics)) controls.append(topicButton(p,id));
+    followed.append(element('h3',tr('关注的主题','Followed topics')),controls);
+    const settings=element('section'); const a=actions();
+    a.append(button(p.tracking ? tr('阅读计时已开启','Reading timer on') : tr('开启阅读计时','Enable reading timer'),
+      () => void change('tracking',{enabled:!p.tracking}),p.tracking));
+    if (p.items.some(i => i.seconds>0)) a.append(button(tr('清除阅读记录','Clear reading history'),() => {
+      if (window.confirm(tr('清除每篇文章的累计阅读时长？收藏和关注会保留。','Clear the recorded reading times for all articles? Your bookmarks and followed topics will be kept.'))) void change('clear',{});
+    }));
+    settings.append(element('h3',tr('阅读记录','Reading activity')),
+      element('p',tr('开启后，文章在前台且近期有操作时才计时。首页会参考近期阅读；你可以暂停计时或清除记录。','When enabled, the timer counts time on a focused article while you are recently active. Recent reading helps order your home feed. You can pause the timer or clear your history.')),a);
+    body.append(followed,settings);
+    for (const saved of [true,false]) {
+      const sec=element('section');
+      const rows=p.items.filter(i => saved ? i.saved>0 : i.seconds>0)
+        .sort((a,b) => (saved ? b.saved-a.saved : b.last_read-a.last_read) || a.article.localeCompare(b.article));
+      sec.append(element('h3',(saved ? tr('收藏列表','Saved articles') : tr('最近阅读','Recently read'))+' ('+rows.length+')'));
+      const ul=element('ul');
+      const cap=saved ? bookmarkLimit : historyLimit;
+      for (const item of rows.slice(0,cap)) {
+        const rec=index.get(item.article); const li=element('li'); const details=element('div');
+        details.append(rec ? link(articleHref(rec.id,lang),rec.title) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
+        if (item.seconds) details.append(element('small',tr('累计阅读 ','Active reading · ')+duration(item.seconds)));
+        li.append(details);
+        if (saved) li.append(button(tr('取消收藏','Remove bookmark'),() => void change('bookmark',{article:item.article,enabled:false})));
+        ul.append(li);
+      }
+      sec.append(rows.length ? ul : element('p',saved ? tr('在文章页点「收藏文章」，之后可以在这里接着读。','Choose Save article on any article to find it here later.') : tr('已记录的文章和阅读时长会显示在这里。','Articles and their recorded reading times will appear here.')));
+      if (rows.length>cap) sec.append(button(tr('显示更多','Show more'),() => {if (saved) bookmarkLimit+=12; else historyLimit+=12;render();}));
+      body.append(sec);
+    }
+  }
+  function render() {
+    if (!profile || !member) return;
+    root.hidden=false;
+    body.replaceChildren();
+    if (login) login.hidden=true;
+    if (view==='article') renderArticle(profile);
+    else if (view==='home') renderHome(profile);
+    else {
+      renderAccount(profile);
+      if (!openedLibrary && location.hash === '#reader') root.scrollIntoView({block:'start'});
+      openedLibrary = true;
+    }
+  }
+  watchAccount(account => {
+    const next = account?.member || 0;
+    if (next !== member) {
+      resetClock(false); revision++; member=next; profile=undefined; writing=false;
+      mode='recommended'; bookmarkLimit=12; historyLimit=12; openedLibrary=false; message.textContent=''; fallback();
+    }
+    if (next) void load();
+  });
+  channel?.addEventListener('message',event => { if (member && event.data?.member===member) void load(); });
+  window.addEventListener('focus',() => void refreshAccount());
+}

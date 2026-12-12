@@ -4,6 +4,7 @@ import ReadingLayout from '../../layouts/ReadingLayout.astro';
 import ReadingNeighbours from '../../components/ReadingNeighbours.astro';
 import { readingPaths } from '../../data/reading';
 import ReadingOutline from '../../components/ReadingOutline.astro';
+import ReaderPanel from '../../components/ReaderPanel.astro';
 import CommunityPanel from '../../components/CommunityPanel.astro';
 import { readingTime } from '../../utils';
 
@@ -27,6 +28,7 @@ const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fictio
       <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain work' : 'Original Reading Room article'}</span></div>
       <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
     </header>
+    <ReaderPanel view="article" lang="en" article={"reading:" + entry.id} topics={[data.category]} />
     <div class="reading-body-grid">
       <div class="reading-body-main">
         <ReadingOutline headings={headings} lang="en" placement="mobile" />
