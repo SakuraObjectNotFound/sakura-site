@@ -57,6 +57,7 @@ const t = communityCopy[lang];
   </div>
   {!thread && <details id="moderation" class="community-moderation" data-community-moderation hidden>
     <summary>{t.moderation}</summary>
+    <a href={lang === 'zh' ? '/zh/admin/' : '/admin/'}>{lang === 'zh' ? '打开管理后台 →' : 'Open admin dashboard →'}</a>
     <div class="community-auth">
       <button type="button" data-community-reports aria-pressed="false">{lang === 'zh' ? '只看待处理举报' : 'Open reports only'}</button>
       <button type="button" data-community-queue>{t.refreshQueue}</button>

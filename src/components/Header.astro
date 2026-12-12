@@ -44,6 +44,9 @@ if (isZh) {
           {item.label}
         </a>
       ))}
+      {!sharedSection && <a data-admin-link hidden href={home + 'admin/'}
+        class:list={['nav-link', { active: path === home + 'admin/' }]}
+        aria-current={path === home + 'admin/' ? 'page' : undefined}>{isZh ? '管理' : 'Admin'}</a>}
     </nav>
 
     <div class="header-actions">

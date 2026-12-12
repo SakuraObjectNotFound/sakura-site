@@ -2,7 +2,9 @@
 
 Workers Static Assets serves the site from `dist`. The Worker routes `/api/community/*` through a private VPC Service to the GCP community service, which listens on `127.0.0.1:8791`. Both use the same `COMMUNITY_PROXY_KEY`, stored on GCP in `/etc/sakura-community.env`.
 
-The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count published messages. The site owner has a dedicated badge. Authors can edit or delete their own topics, comments and replies. The site owner can manage all published messages from the forum. Delegated moderators can issue invitation codes.
+The forum lists topics in five boards. Readers can create a username and password, with an optional one-time invite code for the invited-member badge. Contribution levels count published messages. The site owner has a dedicated badge. Authors can edit or delete their own topics, comments and replies. The site owner can manage all published messages from the forum. The [staff dashboard](https://objectnotfound.top/admin/) lists registered members by display name or ID. A site owner can grant or revoke an administrator role. Administrators can suspend or restore ordinary accounts, resolve reports on ordinary posts, remove those posts and issue invitations. Only the site owner can edit another person’s post, change roles or inspect the staff log. Changing access invalidates the affected sessions. Removing a role revokes unused codes issued by that member.
+
+Existing invite-only accounts retain their previous permissions. To delegate management, sign in as the owner, choose Members, find the account, and select Grant admin access. Invitations expire in 24 hours, are single-use and confer a badge only. The API checks the current database role on every request. It never grants rights based on the display name or a browser flag.
 
 The English and Chinese editions of a given article use the same thread. Drafts stay in the browser until submission or removal. A timeout in the community API leaves static pages available.
 
@@ -55,7 +57,7 @@ Messages publish as soon as the server accepts their title and body. The server 
 
 A signed-in author or the site owner can edit or delete a published entry. Edits carry the last known revision. A concurrent change returns HTTP 409. Deletion clears the text. A deleted topic with surviving replies remains readable and closes to new replies. At startup the service applies the text rules to legacy pending entries. Previously hidden entries stay hidden.
 
-Use the forum’s site management panel to page through published messages. The following commands issue a registration invite or grant invite management to a named member.
+Use Posts and reports in the dashboard to open the forum moderation list. The following commands issue a registration invite or grant invite management to a named member.
 
 ```sh
 sudo -u sakura-community sh

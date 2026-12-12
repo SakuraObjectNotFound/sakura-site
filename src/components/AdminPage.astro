@@ -1,0 +1,57 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/admin.css';
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const t = (z:string,e:string) => zh ? z : e;
+const base = zh ? '/zh/' : '/';
+const title = t('站务管理','Administration');
+---
+<BaseLayout title={title} lang={lang} description={t('管理社区成员、注册邀请码与举报。','Manage community members, invitations and reports.')}>
+  <div class="shell staff" data-staff data-lang={lang}>
+    <header>
+      <a href={base + 'account/'}>← {t('个人中心','Account')}</a>
+      <h1>{title}</h1>
+      <p id="staff-role"></p>
+    </header>
+    <p id="staff-message" role="status" aria-live="polite"></p>
+    <div id="staff-locked">
+      <p>{t('此页仅向获得权限的账号开放。','This page requires a staff account.')}</p>
+      <a href={base + 'account/?view=login#account'}>{t('查看登录状态','Check sign-in status')}</a>
+      <button id="staff-refresh">{t('重新检查','Check again')}</button>
+    </div>
+    <div id="staff-tools" hidden>
+      <nav aria-label={title}>
+        <button data-view="users">{t('用户管理','Members')}</button>
+        <button data-view="invites">{t('邀请码','Invites')}</button>
+        <button data-view="log">{t('操作记录','Activity')}</button>
+        <a id="staff-forum" href={base + 'forum/#moderation'}>{t('发言与举报','Posts and reports')} ↗</a>
+      </nav>
+      <div id="staff-search" hidden>
+        <form>
+          <input aria-label={t('昵称或用户编号','Display name or member ID')} type="search" maxlength="64"
+            placeholder={t('按昵称或用户编号查找','Search by name or member ID')} />
+          <button>{t('查找','Search')}</button>
+        </form>
+        <p>{t('停用或变更权限会让该用户退出登录。历史发言会保留。','Changing access signs the member out. Their existing posts stay visible.')}</p>
+      </div>
+      <div id="staff-invite" hidden>
+        <h2>{t('邀请一位新读者','Invite a new reader')}</h2>
+        <p>{t('注册时选填，使用一次后作废，24 小时内有效。受邀用户会获得徽章，不会获得管理权限。','Optional at registration. Each code expires after 24 hours or one use and grants an invited badge only.')}</p>
+        <button id="staff-create" class="primary">{t('生成邀请码','Generate invite')}</button>
+        <div id="staff-result" hidden>
+          <label for="staff-issued"><strong id="staff-ref"></strong> {t('请现在复制，离开后无法再次查看完整邀请码。','Copy this code now. The full value is shown only once.')}</label>
+          <div><input id="staff-issued" readonly autocomplete="off" /><button id="staff-copy">{t('复制','Copy')}</button></div>
+        </div>
+        <h2>{t('仍有效的邀请码','Active invitations')}</h2>
+      </div>
+      <ol id="staff-items"></ol>
+      <button id="staff-more" hidden>{t('加载更多','Load more')}</button>
+    </div>
+  </div>
+</BaseLayout>
+<script>
+  import { startAdmin } from '../community/admin';
+  startAdmin();
+</script>

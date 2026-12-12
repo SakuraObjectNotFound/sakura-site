@@ -131,7 +131,7 @@ const t = communityCopy[lang];
         </div>
         <nav aria-label={t.forum}>
           <a href={forumHref(lang)}>{t.accountBoardLink} →</a>
-          <a href={forumHref(lang) + '#moderation'} data-community-profile-moderation hidden>{t.moderation} →</a>
+          <a href={lang === 'zh' ? '/zh/admin/' : '/admin/'} data-community-profile-moderation hidden>{t.moderation} →</a>
         </nav>
       </footer>
     </div>

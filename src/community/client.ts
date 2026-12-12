@@ -4,7 +4,7 @@ import { entryActions, type Entry } from './entry-actions';
 import { discussions } from './discussions';
 import { boards, forumHref } from './boards';
 
-import { api, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Account } from './account';
+import { api, canManage, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Account } from './account';
 type Listing = { items: Entry[]; before: number | null; topic?: Entry };
 
 export function startCommunity(root: HTMLElement, opened = false) {
@@ -117,7 +117,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   }
 
   function setUser(member: Account | null) {
-    const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator;
+    const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator || member?.delegated !== user?.delegated;
     user = member?.name ? member : null;
     if (identityChanged) restoreDraft();
     if (user) openDiscussion();
@@ -128,13 +128,15 @@ export function startCommunity(root: HTMLElement, opened = false) {
     }
     if (identityChanged) render();
     if (moderation) {
-      find("reports").hidden = user?.moderator !== 2;
-      find("queue").hidden = user?.moderator !== 2;
+      find("reports").hidden = !canManage(user);
+      find("queue").hidden = !canManage(user);
       if (identityChanged) {
+        find("issued").hidden = true;
+        find("issued").querySelector("input")!.value = "";
         find("review-list").replaceChildren();
         find("review-more").hidden = true;
         find("review-status").textContent = "";
-        if (moderation.open && user?.moderator === 2) void refreshManagement?.();
+        if (moderation.open && canManage(user)) void refreshManagement?.();
       }
       moderation.hidden = !user?.moderator;
       if (!moderation.hidden && location.hash === '#moderation' && !moderation.open) {
@@ -176,12 +178,13 @@ export function startCommunity(root: HTMLElement, opened = false) {
 
   function actions(entry: Entry) {
     if (entry.deleted || !user) return [];
-    if (user.member !== entry.author_id && user.moderator !== 2) return [reportTools(entry, lang === 'zh', text)];
+    const removeOnly = user.member !== entry.author_id && user.moderator !== 2;
+    if (removeOnly && (!canManage(user) || entry.moderator)) return [reportTools(entry, lang === 'zh', text)];
     return [entryActions(entry, text, async (removed) => {
       if (removed && parent === entry.id) replyTo();
       await Promise.all([populate(), moderation?.open ? refreshManagement?.() : undefined]);
       void refreshAccount();
-    })];
+    }, removeOnly)];
   }
 
   function render() {
@@ -317,7 +320,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
     let generation = 0;
     async function loadMessages(append = false) {
       const member = user?.member;
-      if (user?.moderator !== 2) return;
+      if (!canManage(user)) return;
       const version = ++generation;
       reviewStatus.textContent = text.loading;
       next.disabled = true;
@@ -326,7 +329,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
         if (reportsOnly) query.set('reports', '1');
         if (append && cursor) query.set('before', String(cursor));
         const page = await api<Listing>('moderation' + (query.size ? '?' + query : ''));
-        if (version !== generation || user?.member !== member) return;
+        if (version !== generation || user?.member !== member || !canManage(user)) return;
         if (!append) reviewList.replaceChildren();
         for (const entry of page.items) {
           const item = element('li', undefined, 'community-entry');
@@ -336,7 +339,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
             : (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/#community';
           source.textContent = entry.title || (section === 'reading' ? (lang === 'zh' ? '阅读室' : 'Reading Room') : (lang === 'zh' ? '文章' : 'Article')) + ' · ' + slug;
           item.append(source, byline(entry), element('p', entry.body, 'community-body'), ...actions(entry));
-          if (entry.reasons) item.append(reviewReport(entry, lang === 'zh', text, () => loadMessages()));
+          if (entry.reasons && (user?.moderator === 2 || !entry.moderator)) item.append(reviewReport(entry, lang === 'zh', text, () => loadMessages()));
           reviewList.append(item);
         }
         cursor = page.before;

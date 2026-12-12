@@ -27,5 +27,5 @@ export function isRecord(slug) {
 export function excludedPage(url) {
   const path = new URL(url, 'https://example.org').pathname.replace(/^\/zh(?=\/)/, '');
   const slug = /^\/blog\/([^/]+)\/?$/.exec(path)?.[1];
-  return (slug && isRecord(slug)) || /^\/(?:account|404)\/?$/.test(path);
+  return (slug && isRecord(slug)) || /^\/(?:account|admin|404)\/?$/.test(path);
 }

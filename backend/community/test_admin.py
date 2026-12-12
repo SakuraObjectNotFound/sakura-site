@@ -1,0 +1,120 @@
+import tempfile
+import time
+import unittest
+from pathlib import Path
+from uuid import uuid4
+from unittest.mock import patch
+
+import server
+
+
+class AdminTest(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        original = server.DB
+        self.addCleanup(setattr, server, "DB", original)
+        server.DB = Path(tmp.name) / "unit.db"
+        server.initialize()
+        with server.database(write=True) as db:
+            for name, role in (("reader", 0), ("helper", 1), ("owner", 2), ("another", 0)):
+                db.execute("INSERT INTO users(name,username,moderator,password,email) VALUES (?,?,?,?,?)",
+                           (name, name, role, "test-only", name+"@example.org"))
+        self.service = object.__new__(server.Service)
+        self.service.session_token = lambda: server.digest("test-session-"+str(self.member))
+        self.as_user(3)
+
+    def as_user(self, member):
+        self.member = member
+        with server.database(write=True) as db:
+            now = int(time.time())
+            db.execute("INSERT OR REPLACE INTO sessions(token,user_id,expires,created) VALUES (?,?,?,?)",
+                       (self.service.session_token(), member, now+600, now))
+
+    def read(self, path, query=""):
+        return self.service.read(path, query)[1]
+
+    def post(self, path, **data):
+        return self.service.write(path, data)[1]
+
+    def access(self, member, action, version=0):
+        return self.post("/admin/access", id=member, action=action, version=version)
+
+    def rejected(self, code, fn, *args, **kwargs):
+        with self.assertRaises(server.ApiError) as error:
+            fn(*args, **kwargs)
+        self.assertEqual(code, error.exception.code)
+
+    def test_permissions_and_sessions(self):
+        self.rejected("forbidden", self.access, 3, "remove")
+        self.rejected("invalid", self.access, True, "grant")
+        self.rejected("invalid", self.access, 1, "owner")
+        self.as_user(2)
+        self.rejected("forbidden", self.read, "/admin/users")
+        self.rejected("forbidden", self.access, 1, "suspend")
+        self.as_user(1)
+        self.rejected("forbidden", self.read, "/admin/invites")
+        self.rejected("forbidden", self.post, "/invite")
+        self.rejected("forbidden", self.access, 1, "grant")
+        self.as_user(3)
+        self.access(2, "grant")
+        self.as_user(2)
+        self.assertEqual(self.read("/session")["delegated"], 1)
+        self.rejected("forbidden", self.read, "/admin/log")
+        self.rejected("forbidden", self.access, 1, "grant")
+        self.rejected("forbidden", self.access, 3, "suspend")
+        self.rejected("forbidden", self.access, 2, "restore")
+        row, = self.read("/admin/users", "q=read")["items"]
+        self.assertEqual(row["id"], 1)
+        for private in ("username", "password", "email", "token"):
+            self.assertNotIn(private, row)
+        self.access(1, "suspend")
+        self.rejected("stale", self.access, 1, "suspend")
+        self.member = 1
+        self.assertIsNone(self.read("/session")["name"])
+        self.service.auth_limit = lambda *a: None
+        with patch.object(server, "password_matches", return_value=True):
+            self.rejected("suspended", self.post, "/login", username="reader", password="example")
+        self.member = 2
+        self.access(1, "restore", 1)
+        self.as_user(3)
+        self.access(2, "remove", 1)
+        self.member = 2
+        self.rejected("forbidden", self.read, "/admin/users")
+        self.member = 3
+        self.assertEqual([r["action"] for r in self.read("/admin/log")["items"]],
+                         ["remove", "restore", "suspend", "grant"])
+
+    def test_invites_registration_and_revoke(self):
+        own = self.post("/invite")["code"]
+        ref = self.read("/admin/invites")["items"][0]["reference"]
+        self.as_user(2)
+        self.assertEqual(self.read("/admin/invites")["items"], [])
+        self.rejected("missing", self.post, "/admin/revoke", reference=ref)
+        other = self.post("/invite")["code"]
+        self.assertNotIn(other, str(self.read("/admin/invites")))
+        self.as_user(3)
+        self.assertEqual(len(self.read("/admin/invites")["items"]), 2)
+        self.post("/admin/revoke", reference=ref)
+        with server.database(write=True) as db:
+            self.rejected("invalid_code", self.service.create_account, db, "newbie", "New", "stored", server.digest(own))
+            _, session, _ = self.service.create_account(db, "newbie", "New", "stored", server.digest(other))
+            self.assertEqual((session["invited"], session["moderator"], session["delegated"]), (1, 0, 0))
+            self.rejected("invalid_code", self.service.create_account, db, "twice", "Twice", "stored", server.digest(other))
+
+    def test_delegation_limits_and_revocation(self):
+        route = "/posts/blog:example"
+        self.post(route, body="Owner", submission=str(uuid4()))
+        self.access(1, "grant")
+        self.as_user(4)
+        self.post(route, body="Reader", submission=str(uuid4()))
+        self.as_user(1)
+        self.post("/invite")
+        reader, owner = self.read("/moderation")["items"]
+        self.rejected("forbidden", self.post, "/entry/delete", id=owner["id"], revision=0)
+        self.rejected("forbidden", self.post, "/entry/edit", id=reader["id"], revision=0, body="Changed")
+        self.post("/entry/delete", id=reader["id"], revision=0)
+        self.assertEqual([r["body"] for r in self.read(route)["items"]], ["Owner"])
+        self.as_user(3)
+        self.access(1, "remove", 1)
+        self.assertEqual(self.read("/admin/invites")["items"], [])

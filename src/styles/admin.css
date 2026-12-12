@@ -1,0 +1,23 @@
+.staff {max-width: 920px; padding-block: clamp(1.6rem,5vw,4rem); min-height:60vh}
+.staff [hidden] {display:none!important}
+.staff header a, .staff nav a {color:var(--accent); font-weight:600}
+.staff h1 {font:700 clamp(2rem,5vw,3rem)/1.2 var(--font-display);margin:.8rem 0}
+.staff h2 {font-size:1.2rem;margin:1.5rem 0 .5rem}
+.staff p {color:var(--muted);font-size:.9rem;margin:.4rem 0;overflow-wrap:anywhere}
+#staff-message {color: var(--accent)}
+.staff nav,.staff form,.staff li,.staff li>div+div,#staff-result>div {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.staff nav{border-block:1px solid var(--line);padding:.8rem 0;margin:1.3rem 0}
+.staff nav a {margin-inline-start:auto}
+.staff input,.staff button {font:inherit;font-size:.92rem;min-height:42px;border-radius:6px;border:1px solid var(--line-strong);padding:.5rem .9rem;background:var(--surface);color:var(--ink)}
+.staff button {cursor:pointer}
+.staff button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+.staff button[aria-pressed=true],.staff .primary {color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.staff button:disabled{opacity:.5;cursor:wait}
+.staff input{flex:1;min-width:8rem}
+.staff ol{list-style:none;padding:0}
+.staff li{padding:1rem 0;border-top:1px solid var(--line);justify-content:space-between;overflow-wrap:anywhere}
+.staff li p{margin:.15rem 0}
+#staff-result{padding:1rem;background:var(--surface-2);margin-top:1rem}
+#staff-result label {display:block;margin-bottom:.6rem}
+#staff-issued{font-family:monospace}
+#staff-locked button {margin-left:.8rem}

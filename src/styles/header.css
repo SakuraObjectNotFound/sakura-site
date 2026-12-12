@@ -86,6 +86,11 @@
   white-space: nowrap;
 }
 
+[data-admin-link][hidden] { display: none !important; }
+@media (min-width:1081px) and (max-width:1260px) {
+  .header-inner:has([data-admin-link]:not([hidden])) .header-actions a[aria-label="RSS"],
+  .header-inner:has([data-admin-link]:not([hidden])) .header-actions a[aria-label="RSS 订阅"] {display:none;}
+}
 .nav-link:hover {
   color: var(--ink);
 }

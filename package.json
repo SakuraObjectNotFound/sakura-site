@@ -14,7 +14,16 @@
   "dependencies": {
     "@astrojs/rss": "^4.0.0",
     "@astrojs/sitemap": "^3.0.0",
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-javascript": "^6.2.5",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
     "astro": "^5.0.0",
-    "js-yaml": "^4.3.3"
+    "codemirror": "^6.0.2",
+    "js-yaml": "^4.3.3",
+    "quickjs-emscripten-core": "^0.32.0",
+    "sucrase": "^3.35.1"
   }
 }

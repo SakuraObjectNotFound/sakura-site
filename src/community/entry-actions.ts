@@ -7,7 +7,7 @@ export type Entry = Member & {
   board?: string; thread?: string; deleted?: number; is_topic?: number;
 };
 
-export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) => Promise<void>) {
+export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) => Promise<void>, removeOnly = false) {
   const controls = element('div', undefined, 'community-entry-actions');
   const edit = document.createElement('button');
   const remove = document.createElement('button');
@@ -16,7 +16,8 @@ export function entryActions(entry: Entry, t: Copy, changed: (removed: boolean) 
   remove.textContent = t.remove;
   const feedback = element('p', undefined, 'community-status');
   feedback.setAttribute('role', 'status');
-  controls.append(edit, remove, feedback);
+  if (!removeOnly) controls.append(edit);
+  controls.append(remove, feedback);
   const version = { id: entry.id, revision: entry.revision };
 
   remove.addEventListener('click', async () => {

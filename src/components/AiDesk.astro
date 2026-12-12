@@ -86,6 +86,12 @@ const latest = highlights[0];
     {!view && <section class="desk-shelves">
       {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]}</a></h2><p>{item.intro[lang]}</p></div>)}
     </section>}
+    {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
+      <span class="lab-symbol" aria-hidden="true">{'</>'}</span>
+      <span><strong>{label('代码实训','Code playground')}</strong>
+      <small>{label('在浏览器中运行 JavaScript 和 TypeScript，练习向量检索、采样与评估。','Run JavaScript and TypeScript in your browser. Try retrieval, sampling and evaluation.')}</small></span>
+      <span>{label('开始编程','Open editor')} →</span>
+    </a>}
     {(view === 'lab' || view === 'roles') && <AiPractice section={view} lang={lang} />}
     {shelf && <section class="desk-shelf-list">
       {shelf.posts.map(post => <article class="desk-item">
@@ -119,6 +125,13 @@ const latest = highlights[0];
 </BaseLayout>
 
 <style>
+  .lab-feature {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--pine);padding:1.3rem;margin:1.5rem 0;text-decoration:none;color:var(--ink)}
+  .lab-feature:hover {border-color:var(--accent)}
+  .lab-feature strong {font:700 1.45rem var(--font-display)}
+  .lab-feature small {display:block;margin-top:.4rem;color:var(--muted);font-size:.94rem}
+  .lab-feature span:nth-child(2){flex:1 1 17rem}
+  .lab-feature span:last-child{color:var(--accent);font-weight:600}
+  .lab-symbol {background:var(--pine);color:var(--paper);padding:.65rem;border-radius:6px;font:bold 1.18rem monospace}
   .ai-desk { padding-block: clamp(1.6rem, 3.5vw, 3rem); overflow-wrap: anywhere; }
   .desk-head h1 { margin: .35rem 0; font: 650 clamp(2rem, 4vw, 3.2rem)/1.12 var(--font-display); }
   .desk-head > p { max-width: 60ch; color: var(--muted); margin-block: .8rem 1.6rem; }

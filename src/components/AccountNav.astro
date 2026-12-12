@@ -18,7 +18,7 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
   </a>
 </div>
 <script>
-  import { refreshAccount, watchAccount } from '../community/account';
+  import { canManage, refreshAccount, watchAccount } from '../community/account';
 
   document.querySelectorAll('[data-account-nav]').forEach((root) => {
     const guest = root.querySelector<HTMLElement>('[data-account-guest]')!;
@@ -26,6 +26,8 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
     const avatar = root.querySelector<HTMLElement>('[data-account-avatar]')!;
     const label = root.querySelector<HTMLElement>('[data-account-label]')!;
     watchAccount((account) => {
+      const admin = document.querySelector<HTMLElement>('[data-admin-link]');
+      if (admin) admin.hidden = !canManage(account);
       guest.hidden = Boolean(account);
       member.hidden = !account;
       if (account?.name) {
@@ -35,7 +37,7 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
     });
   });
   if (document.querySelector('[data-account-nav]')) {
-    void refreshAccount(location.pathname.endsWith('/account/') && location.hash !== '#reader');
+    void refreshAccount(location.pathname.endsWith('/admin/') || (location.pathname.endsWith('/account/') && location.hash !== '#reader'));
     window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(true); });
   }
 </script>

@@ -4,6 +4,36 @@ import { publisherIdentity } from '../src/data/publisher.mjs';
 import { excludedPage, isRecord, comparePosts } from '../src/data/series.mjs';
 import { onRequest } from '../workers/community.js';
 
+test('staff endpoints require the session, allowed method and same-origin writes', async () => {
+  const origin = 'https://example.org';
+  const env = {COMMUNITY_PROXY_KEY: 'test', COMMUNITY_ORIGIN: 'https://community.invalid'};
+  const cookie = '__Host-sakura-community=' + 'x'.repeat(43);
+  for (const path of ['users', 'log', 'invites', 'revoke', 'access']) {
+    const method = ['revoke', 'access'].includes(path) ? 'POST' : 'GET';
+    const send = (method, session = cookie, site = origin) => onRequest({
+      env,
+      request: new Request(origin + '/api/community/admin/' + path, {
+        method, headers: { Cookie: session, Origin:site, 'Content-Type':'application/json' },
+        ...(method === 'POST' ? {body:'{}'} : {}),
+      }),
+      fetchOrigin(url, options) {
+        assert.equal(url.pathname, '/admin/' + path);
+        assert.equal(options.headers.Cookie, cookie);
+        return Response.json({ok:true});
+      },
+    });
+    assert.equal((await send(method, '')).status, 403);
+    assert.equal((await send(method === 'GET' ? 'POST' : 'GET')).status, 405);
+    if (method === 'POST') assert.equal((await send(method, cookie, 'https://other.invalid')).status, 403);
+    const ok = await send(method);
+    assert.equal(ok.status, 200);
+    assert.equal(ok.headers.get('Cache-Control'), 'no-store');
+  }
+  assert.equal((await onRequest({request: new Request(origin+'/api/community/admin/unknown'),env})).status,404);
+  assert.ok(excludedPage('/admin/') && excludedPage('/zh/admin/'));
+  assert.equal(excludedPage('/zh/ai/lab/code/'),false);
+});
+
 test('a blank publisher ID makes no seller claim', () => {
   for (const value of [null, '', '  ', undefined]) assert.equal(publisherIdentity(value), null);
   for (const value of ['ca-', 'pub-1234567890123456', 'pub-0000000000000000',

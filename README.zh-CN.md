@@ -2,7 +2,7 @@
 
 objectnotfound 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
 
-[AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。实训在浏览器内进行，岗位自评保存在读者自己的设备上。
+[AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。[代码实训](https://objectnotfound.top/zh/ai/lab/code/)支持 JavaScript 和 TypeScript 转译、本地代码补全与草稿保存。代码在浏览器中的 QuickJS 独立线程内运行。岗位自评保存在读者自己的设备上。
 
 站点地址：**https://objectnotfound.top** · English: [README.md](README.md)
 
@@ -78,7 +78,7 @@ Cloudflare Workers 提供站点 `objectnotfound.top`，并通过私有 VPC Servi
 
 部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
-论坛、文章评论和阅读档案共用账号与社区 API。发言经过文字检查即时公开，作者和站长可以编辑或删除。部署与权限见 [GCP 社区服务说明](backend/community/README.md)。
+论坛、文章评论和阅读档案共用账号与社区 API。发言经过文字检查即时公开，作者和站长可以编辑或删除。[站务管理](https://objectnotfound.top/zh/admin/)提供用户管理、邀请码和举报入口。只有站长可以任免管理员和查看操作记录。部署与权限见 [GCP 社区服务说明](backend/community/README.md)。
 
 ## AdSense
 

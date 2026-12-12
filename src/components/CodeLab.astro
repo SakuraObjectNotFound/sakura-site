@@ -1,0 +1,63 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/code-lab.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props;
+const zh = lang==='zh';
+const t = (a:string,b:string) => zh?a:b;
+const base = zh?'/zh/ai/lab/':'/ai/lab/';
+const title = t('代码实训','Code playground');
+---
+<BaseLayout lang={lang} title={title} description={t('在浏览器本地编写和运行 JavaScript、TypeScript 练习。','Write and run JavaScript or TypeScript in the browser.')}>
+  <div class="shell code-lab" data-code-lab data-lang={lang}>
+    <a href={base}>← {t('AI 实训室','AI Practice Lab')}</a>
+    <div class="lab-title">
+      <h1>{title}</h1>
+      <span>{t('本机运行 · 无需登录','Runs locally · No sign-in')}</span>
+    </div>
+    <div class="lab-brief">
+      <label>{t('练习','Exercise')}<select id="lab-task"></select></label>
+      <p id="lab-prompt"></p>
+    </div>
+    <div class="lab-work">
+      <div class="lab-pane">
+        <div class="lab-bar">
+          <select id="lab-mode" aria-label={t('代码语言','Language')}><option value="js">JavaScript</option><option value="ts">TypeScript</option></select>
+          <button id="lab-complete" title="Ctrl + Space">{t('补全','Complete')}</button>
+          <button id="lab-run" disabled title="Ctrl / ⌘ + Enter">▶ {t('运行','Run')}</button>
+          <button id="lab-stop" hidden>■ {t('停止','Stop')}</button>
+        </div>
+        <div id="lab-editor"></div>
+        <div class="lab-foot">
+          <button id="lab-save">{t('保存到本机','Save locally')}</button>
+          <button id="lab-reset">{t('重置','Reset')}</button>
+          <span id="lab-saved" role="status"></span>
+        </div>
+      </div>
+      <aside class="lab-out">
+        <div class="lab-bar">
+          <strong>{t('控制台','Console')}</strong>
+          <button id="lab-clear">{t('清空','Clear')}</button>
+        </div>
+        <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
+        <div class="lab-check">
+          <p id="lab-state" role="status"></p>
+          <div id="lab-expected">
+            <small>{t('目标输出','Target output')}</small>
+            <pre id="lab-target"></pre>
+            <details id="lab-help"><summary>{t('查看提示','Show hint')}</summary><p id="lab-hint"></p></details>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl + 空格调出补全。可用 console.log 查看结果。','Ctrl / ⌘ + Enter runs the code. Ctrl + Space shows completions. Use console.log for output.')}</p>
+    <details class="lab-details"><summary>{t('运行环境与隐私','Runtime and privacy')}</summary>
+      <p>{t('QuickJS 在独立线程内执行同步代码。TypeScript 先转为 JavaScript，不做类型检查。没有网页、网络、系统文件或第三方模块访问权限。单次执行限时 2 秒，虚拟机内存上限 16 MiB。','QuickJS runs synchronous code in a worker. TypeScript is transpiled without type checking. No page, network, file or third-party module access is provided. Runs have a two-second execution limit and a 16 MiB VM memory limit.')}</p>
+      <p>{t('代码只在本机处理。选择保存后，同一浏览器的使用者能看到这份草稿。重置会清除当前练习和语言的本地副本。请勿输入密码或密钥。','Code stays on this device. Saved drafts are visible to anyone using this browser profile. Reset deletes the saved copy for this exercise and language. Keep passwords and keys out of the editor.')}</p>
+    </details>
+  </div>
+</BaseLayout>
+<script>
+  import { mountLab } from '../lab/editor';
+  mountLab();
+</script>

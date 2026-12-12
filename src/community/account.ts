@@ -1,6 +1,6 @@
 import { communityCopy } from './copy';
 
-export type Member = { moderator?: number; name?: string | null; invited?: number; contributions?: number };
+export type Member = { moderator?: number; delegated?: number; name?: string | null; invited?: number; contributions?: number };
 export type Account = Member & { member?: number; username?: string; email?: string | null; setup?: number; renewable?: boolean; activation?: boolean };
 export type Copy = (typeof communityCopy)[keyof typeof communityCopy];
 
@@ -23,6 +23,7 @@ export async function api<T>(path: string, data?: object, timeout = 6500): Promi
 export function errorText(error: unknown, text: Copy) {
   if (error instanceof RequestError) {
     switch (error.code) {
+      case 'suspended': return text.suspended;
       case 'stale': return text.stale;
       case 'forbidden': return text.forbidden;
       case 'closed': return text.closed;
@@ -63,11 +64,15 @@ export function contributionLevel(count: number) {
   return count >= 20 ? 4 : count >= 5 ? 3 : count >= 1 ? 2 : 1;
 }
 
+export function canManage(member?: Member | null) {
+  return member?.moderator === 2 || (member?.moderator === 1 && member.delegated === 1);
+}
+
 export function memberBadges(member: Member, text: Copy) {
   const level = contributionLevel(member.contributions || 0);
   const badges = element('span', undefined, 'community-badges');
-  if (member.moderator === 2) {
-    badges.append(element('span', text.superAdmin, 'community-badge community-invited'));
+  if (canManage(member)) {
+    badges.append(element('span', member.moderator === 2 ? text.superAdmin : text.moderator, 'community-badge community-invited'));
     return badges;
   }
   badges.append(element('span', text.level + ' ' + level + ' · ' + text.levels[level - 1], 'community-badge'));

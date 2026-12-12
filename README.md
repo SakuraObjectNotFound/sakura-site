@@ -2,7 +2,7 @@
 
 objectnotfound publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
 
-The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The lab runs in the browser and role checklists are stored on the reader’s device.
+The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The [code playground](https://objectnotfound.top/ai/lab/code/) runs JavaScript and transpiled TypeScript locally in a QuickJS worker. The editor offers local completions and optional browser drafts. Role checklists stay on the reader’s device.
 
 Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
@@ -97,7 +97,7 @@ Run `npm run deploy:workers` to build and publish. GitHub Actions checks the bui
 
 Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
-The forum, article comments and reading profiles share an account and community API. Messages publish after an automated text check. Authors and the site owner can edit and remove them. See the [GCP service guide](backend/community/README.md).
+The forum, article comments and reading profiles share an account and community API. Messages publish after an automated text check. Authors and the site owner can edit and remove them. The [admin dashboard](https://objectnotfound.top/admin/) provides member controls, single-use invitations and a link to reports. Only the owner can grant administrative rights or read the staff log. See the [GCP service guide](backend/community/README.md).
 
 ## AdSense
 

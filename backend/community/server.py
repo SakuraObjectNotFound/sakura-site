@@ -35,7 +35,7 @@ EMAIL_CODE_AGE = 10 * 60
 EMAIL_CODE_ATTEMPTS = 5
 EMAIL_PATTERN = re.compile(r"[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}")
 PUBLIC_AUTHOR = (
-    "users.name,users.invited,users.id AS author_id,users.moderator,"
+    "users.name,users.invited,users.id AS author_id,users.moderator,users.delegated,"
     "(SELECT count(*) FROM posts AS contributions WHERE contributions.author=users.id "
     "AND contributions.approved=1) AS contributions"
 )
@@ -80,6 +80,10 @@ CREATE TABLE IF NOT EXISTS submissions (
 CREATE TABLE IF NOT EXISTS registration_invites (
   token TEXT PRIMARY KEY, expires INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS staff_log (
+  id INTEGER PRIMARY KEY, actor INTEGER NOT NULL REFERENCES users(id), action TEXT NOT NULL,
+  target INTEGER REFERENCES users(id), at INTEGER NOT NULL
+);
 CREATE TABLE IF NOT EXISTS email_codes (
   email TEXT PRIMARY KEY, code TEXT NOT NULL, expires INTEGER NOT NULL,
   attempts INTEGER NOT NULL DEFAULT 0, sent INTEGER NOT NULL
@@ -117,9 +121,12 @@ def initialize():
             ("users", {
                 "username": "TEXT", "password": "TEXT", "invited": "INTEGER NOT NULL DEFAULT 0",
                 "moderator": "INTEGER NOT NULL DEFAULT 0",
+                "delegated": "INTEGER NOT NULL DEFAULT 0", "suspended": "INTEGER NOT NULL DEFAULT 0",
+                "access_version": "INTEGER NOT NULL DEFAULT 0",
                 "activation": "INTEGER NOT NULL DEFAULT 0",
                 "email": "TEXT", "email_verified": "INTEGER NOT NULL DEFAULT 0",
             }),
+            ("registration_invites", {"reference": "TEXT", "issuer": "INTEGER REFERENCES users(id)"}),
             ("posts", {"revision": "INTEGER NOT NULL DEFAULT 0"}),
             ("topics", {"board": "TEXT NOT NULL DEFAULT 'general'"}),
             ("sessions", {"created": "INTEGER NOT NULL DEFAULT 0"}),
@@ -128,6 +135,8 @@ def initialize():
             for column, definition in columns.items():
                 if column not in existing:
                     db.execute(f"ALTER TABLE {table} ADD COLUMN {column} {definition}")
+        db.execute("UPDATE registration_invites SET reference=lower(hex(randomblob(12))) WHERE reference IS NULL")
+        db.execute("CREATE UNIQUE INDEX IF NOT EXISTS registration_reference ON registration_invites(reference)")
         db.execute("CREATE UNIQUE INDEX IF NOT EXISTS users_username ON users(username)")
         db.execute("CREATE INDEX IF NOT EXISTS topics_by_board ON topics(board, root)")
         db.execute("CREATE INDEX IF NOT EXISTS topics_by_root ON topics(root)")
@@ -273,7 +282,7 @@ def handle_report(db, user, data, *, resolve):
     post, revision = data.get("id"), data.get("revision")
     if type(post) is not int or not 0 < post < 2**63 or type(revision) is not int:
         raise ApiError(400, "invalid")
-    if resolve and user["moderator"] != 2:
+    if resolve and not manager(user):
         raise ApiError(403, "forbidden")
     row = db.execute("SELECT author,revision FROM posts WHERE id=? AND approved=1", (post,)).fetchone()
     if row is None:
@@ -281,11 +290,14 @@ def handle_report(db, user, data, *, resolve):
     if revision != row["revision"]:
         raise ApiError(409, "stale")
     if resolve:
+        if user["moderator"] != 2 and db.execute("SELECT moderator FROM users WHERE id=?", (row["author"],)).fetchone()[0]:
+            raise ApiError(403, "forbidden")
         through = data.get("through")
         if type(through) is not int or not 0 < through < 2**63:
             raise ApiError(400, "invalid")
         # Keep reports received since the moderator opened this list.
         db.execute("DELETE FROM reports WHERE post=? AND id<=?", (post, through))
+        staff_log(db, user, "resolve", row["author"])
         return
     reason = data.get("reason")
     if reason not in REPORT_REASONS or user["id"] == row["author"]:
@@ -308,8 +320,13 @@ def change_entry(db, user, action, data):
     ).fetchone()
     if row is None:
         raise ApiError(404, "missing")
-    if row["author"] != user["id"] and user["moderator"] != 2:
-        raise ApiError(403, "forbidden")
+    if row["author"] != user["id"]:
+        if user["moderator"] != 2:
+            if not manager(user) or action != "delete" or db.execute(
+                "SELECT moderator FROM users WHERE id=?", (row["author"],)
+            ).fetchone()[0]:
+                raise ApiError(403, "forbidden")
+        staff_log(db, user, action, row["author"])
     if row["revision"] != revision:
         raise ApiError(409, "stale")
     limit(db, f"user:{user['id']}", "edit_post", 120, 600)
@@ -403,11 +420,98 @@ def require_moderator(user):
         raise ApiError(403, "forbidden")
 
 
-def issue_registration_invite(db):
+def manager(user):
+    return bool(user and (user["moderator"] == 2 or (user["moderator"] == 1 and user["delegated"])))
+
+
+def staff_log(db, user, action, target=None):
+    db.execute("INSERT INTO staff_log(actor,action,target,at) VALUES (?,?,?,?)",
+               (user["id"], action, target, int(time.time())))
+
+
+def staff_read(db, user, path, params, before):
+    require_moderator(user)
+    if path == "/admin/invites":
+        rows = db.execute(
+            "SELECT rowid AS id,reference,expires,issuer FROM registration_invites "
+            "WHERE expires>? AND (?=2 OR issuer=?) AND rowid<? ORDER BY rowid DESC LIMIT ?",
+            (int(time.time()), user["moderator"], user["id"], before, LIMIT+1)
+        )
+        return page(rows.fetchall())
+    if not manager(user):
+        raise ApiError(403, "forbidden")
+    if path == "/admin/log":
+        if user["moderator"] != 2:
+            raise ApiError(403, "forbidden")
+        rows = db.execute("SELECT id,actor,target,action,at FROM staff_log WHERE id<? ORDER BY id DESC LIMIT ?",
+                          (before, LIMIT+1))
+        return page(rows.fetchall())
+    if path != "/admin/users":
+        raise ApiError(404, "missing")
+    search = params.get("q", [""])[0].strip()
+    if len(search) > 64:
+        raise ApiError(400, "invalid")
+    rows = db.execute(
+        "SELECT id,name,moderator,delegated,suspended,access_version AS version,invited,"
+        "(SELECT count(*) FROM posts WHERE author=users.id AND approved=1) AS contributions "
+        "FROM users WHERE activation=0 AND password IS NOT NULL AND id<? "
+        "AND (instr(lower(name),lower(?))>0 OR CAST(id AS TEXT)=?) ORDER BY id DESC LIMIT ?",
+        (before, search, search.lstrip("#"), LIMIT+1)
+    ).fetchall()
+    return page(rows)
+
+
+def staff_write(db, user, path, data):
+    require_moderator(user)
+    if path == "/admin/revoke":
+        ref = clean(data, "reference", 24, 24)
+        removed = db.execute("DELETE FROM registration_invites WHERE reference=? AND (?=2 OR issuer=?)",
+                             (ref, user["moderator"], user["id"]))
+        if not removed.rowcount:
+            raise ApiError(404, "missing")
+        staff_log(db, user, "revoke_invite")
+        return
+    if not manager(user) or path != "/admin/access":
+        raise ApiError(403, "forbidden")
+    member, action, version = data.get("id"), data.get("action"), data.get("version")
+    if (type(member) is not int or not 0 < member < 2**63 or type(version) is not int
+            or action not in ("grant", "remove", "suspend", "restore")):
+        raise ApiError(400, "invalid")
+    target = db.execute(
+        "SELECT id,moderator,suspended,access_version FROM users WHERE id=? AND activation=0 AND password IS NOT NULL",
+        (member,)
+    ).fetchone()
+    if not target:
+        raise ApiError(404, "missing")
+    if member == user["id"] or target["moderator"] == 2:
+        raise ApiError(403, "forbidden")
+    if version != target["access_version"]:
+        raise ApiError(409, "stale")
+    limit(db, f"user:{user['id']}", "access", 60, 3600)
+    if action in ("grant", "remove"):
+        if user["moderator"] != 2 or target["suspended"]:
+            raise ApiError(403, "forbidden")
+        role = int(action == "grant")
+        db.execute("UPDATE users SET moderator=?,delegated=?,access_version=access_version+1 WHERE id=?",
+                   (role, role, member))
+        if not role:
+            db.execute("DELETE FROM registration_invites WHERE issuer=?", (member,))
+    else:
+        # Revoke a privileged role separately before anyone can suspend that account.
+        if target["moderator"]:
+            raise ApiError(403, "forbidden")
+        db.execute("UPDATE users SET suspended=?,access_version=access_version+1 WHERE id=?",
+                   (int(action == "suspend"), member))
+    db.execute("DELETE FROM sessions WHERE user_id=?", (member,))
+    staff_log(db, user, action, member)
+
+
+def issue_registration_invite(db, issuer=None):
     now = int(time.time())
     db.execute("DELETE FROM registration_invites WHERE expires<=?", (now,))
     code = secrets.token_urlsafe(32)
-    db.execute("INSERT INTO registration_invites VALUES (?,?)", (digest(code), now + 86400))
+    db.execute("INSERT INTO registration_invites(token,expires,reference,issuer) VALUES (?,?,?,?)",
+               (digest(code), now + 86400, secrets.token_hex(12), issuer))
     return code
 
 
@@ -457,9 +561,9 @@ class Service(BaseHTTPRequestHandler):
 
     def current_user(self, db):
         return db.execute(
-            "SELECT users.id,users.name,users.password,users.moderator,sessions.expires,sessions.created "
+            "SELECT users.id,users.name,users.password,users.moderator,users.delegated,sessions.expires,sessions.created "
             "FROM sessions JOIN users ON users.id=sessions.user_id "
-            "WHERE sessions.token=? AND sessions.expires>? AND users.activation=0",
+            "WHERE sessions.token=? AND sessions.expires>? AND users.activation=0 AND users.suspended=0",
             (self.session_token(), int(time.time())),
         ).fetchone()
 
@@ -507,9 +611,12 @@ class Service(BaseHTTPRequestHandler):
                     user["expires"] < user["created"] + SESSION_MAX_AGE
                 )
                 return 200, session, None
+            if path.startswith("/admin/"):
+                db.execute("BEGIN")
+                return 200, staff_read(db, self.current_user(db), path, params, before), None
             if path == "/moderation":
                 user = self.current_user(db)
-                if not user or user["moderator"] != 2:
+                if not manager(user):
                     raise ApiError(403, "forbidden")
                 only_reports = params.get("reports", [""])[0] == "1"
                 rows = db.execute(
@@ -582,7 +689,14 @@ class Service(BaseHTTPRequestHandler):
             if path == "/invite":
                 require_moderator(user)
                 limit(db, f"user:{user['id']}", "issue_invite", 12, 3600)
-                return 200, {"code": issue_registration_invite(db)}, None
+                code = issue_registration_invite(db, user["id"])
+                staff_log(db, user, "invite")
+                reference = db.execute("SELECT reference FROM registration_invites WHERE token=?",
+                                       (digest(code),)).fetchone()[0]
+                return 200, {"code": code, "reference": reference}, None
+            if path.startswith("/admin/"):
+                staff_write(db, user, path, data)
+                return 200, {"ok": True}, None
             if user is None:
                 raise ApiError(401, "login")
             if path in ("/entry/report", "/entry/resolve"):
@@ -765,6 +879,8 @@ class Service(BaseHTTPRequestHandler):
             return 200, {"ok": True}, None
 
     def sign_in(self, db, user_id):
+        if db.execute("SELECT suspended FROM users WHERE id=?", (user_id,)).fetchone()[0]:
+            raise ApiError(403, "suspended")
         now = int(time.time())
         db.execute("DELETE FROM sessions WHERE expires<=? OR token=?", (now, self.session_token()))
         token = secrets.token_urlsafe(32)
@@ -932,7 +1048,7 @@ class Service(BaseHTTPRequestHandler):
 def public_entry(row):
     entry = dict(row)
     if entry.get("deleted"):
-        for field in ("author_id", "name", "invited", "moderator", "contributions"):
+        for field in ("author_id", "name", "invited", "moderator", "delegated", "contributions"):
             entry.pop(field, None)
     return entry
 
