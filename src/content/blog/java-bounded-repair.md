@@ -1,0 +1,58 @@
+---
+title: "Stop a structured-output repair loop"
+description: "Allow one repair after validation fails. If the same field and error code return, hand the case to review. Keep that signature small enough to compare across attempts."
+pubDate: "2026-06-28"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Structured Output"]
+---
+
+> Series date 2026-06-28. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+
+## Run the experiment
+
+Save the example as `BoundedRepair.java` and run `java BoundedRepair.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class BoundedRepair {
+  static String next(int repairs, String before, String after) {
+    if (after.isEmpty()) return "accept";
+    return repairs < 1 && !after.equals(before) ? "repair" : "review";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = next(0, "", "amount:type");
+    if (!Objects.equals(actual1, "repair")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = next(1, "amount:type", "amount:type");
+    if (!Objects.equals(actual2, "review")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+repair
+review
+```
+
+The first amount-type error gets a repair. Repeating it with the allowance spent sends the case to review; an empty current signature accepts it.
+
+## Dated sources
+
+- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+
+## Reflection
+
+Feed the validator errors on two different fields. A changed signature may show progress, but a spent repair budget still ends the turn.
+
+## A question to consider
+
+Which failures justify another model call and which merit immediate review?

@@ -1,0 +1,59 @@
+---
+title: "Trim chat history by complete turns"
+description: "A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
+pubDate: "2026-10-24"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Chat Sessions"]
+---
+
+> Series date 2026-10-24. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+
+## Run the experiment
+
+Save the example as `SessionTurnWindow.java` and run `java SessionTurnWindow.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class SessionTurnWindow {
+  static List<String> tail(List<String> turns, int k) {
+    if (k < 0) throw new IllegalArgumentException();
+    return List.copyOf(turns.subList(Math.max(0, turns.size() - k), turns.size()));
+  }
+
+  public static void main(String[] args) {
+    var actual1 = tail(List.of("q1", "q2", "q3"), 2);
+    if (!Objects.equals(actual1, List.of("q2", "q3")))
+      throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = tail(List.of("q1"), 0);
+    if (!Objects.equals(actual2, List.of())) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+[q2, q3]
+[]
+```
+
+The last two of three turns are q2 and q3. A zero budget produces matching slice bounds and an empty window.
+
+## Dated sources
+
+- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+
+## Reflection
+
+Use a turn containing three tool calls. A turn-aware window still needs token accounting when one large turn can exhaust the context.
+
+## A question to consider
+
+What would you do when one complete turn exceeds the context budget?

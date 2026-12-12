@@ -1,0 +1,61 @@
+---
+title: "Plan auditable batches for embedding imports"
+description: "The final import batch is often short. Describe each batch by a half-open row range, check adjacent boundaries, and record how many rows actually succeeded."
+pubDate: "2026-09-27"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Embeddings"]
+---
+
+> Series date 2026-09-27. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+
+## Run the experiment
+
+Save the example as `EmbeddingBatches.java` and run `java EmbeddingBatches.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class EmbeddingBatches {
+  static List<String> batches(int rows, int size) {
+    if (rows < 0 || size < 1) throw new IllegalArgumentException();
+    var out = new ArrayList<String>();
+    for (long i = 0; i < rows; i += size) out.add(i + ".." + Math.min(i + size, rows));
+    return out;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = batches(5, 2);
+    if (!Objects.equals(actual1, List.of("0..2", "2..4", "4..5")))
+      throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = batches(0, 2);
+    if (!Objects.equals(actual2, List.of())) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+[0..2, 2..4, 4..5]
+[]
+```
+
+Ranges exclude their end. The last range contains only index four, and zero rows require no import request.
+
+## Dated sources
+
+- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+
+## Reflection
+
+Simulate failure in batch three and replay only that range. Stable row numbers depend on immutable input, so record a file revision with the retry.
+
+## A question to consider
+
+How would you resume after a partly committed batch?

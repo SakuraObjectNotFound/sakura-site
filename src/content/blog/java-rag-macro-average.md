@@ -1,0 +1,61 @@
+---
+title: "Give small language groups a voice in evaluation"
+description: "One hundred English cases can swamp two Chinese cases. Compute the rate within each language before averaging across languages, and publish group sizes beside it."
+pubDate: "2026-08-20"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "RAG Evaluation"]
+---
+
+> Series date 2026-08-20. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+
+## Run the experiment
+
+Save the example as `RagMacroAverage.java` and run `java RagMacroAverage.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class RagMacroAverage {
+  static double macro(List<List<Boolean>> groups) {
+    return groups.stream()
+        .filter(g -> !g.isEmpty())
+        .mapToDouble(g -> (double) Collections.frequency(g, true) / g.size())
+        .average()
+        .orElseThrow();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = macro(List.of(List.of(true, true, true), List.of(false)));
+    if (!Objects.equals(actual1, 0.5)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = macro(List.of(List.of(true, false)));
+    if (!Objects.equals(actual2, 0.5)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+0.5
+0.5
+```
+
+Pooling three hits and one miss gives 75 percent. Averaging the two group rates gives 50 percent.
+
+## Dated sources
+
+- 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
+
+## Reflection
+
+Add a language represented by a single question. Its macro weight is unchanged. How should the report convey that uncertainty?
+
+## A question to consider
+
+Which language needs more examples before a version comparison is meaningful?

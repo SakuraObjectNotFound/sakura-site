@@ -1,0 +1,57 @@
+---
+title: "Fork a chat from a selected turn"
+description: "Editing an earlier question creates a new branch. Copy the immutable prefix before that question and give subsequent events their own branch identifier."
+pubDate: "2026-10-30"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Chat Sessions"]
+---
+
+> Series date 2026-10-30. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+
+## Run the experiment
+
+Save the example as `SessionBranch.java` and run `java SessionBranch.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class SessionBranch {
+  static List<String> prefix(List<String> turns, int editedIndex) {
+    return List.copyOf(turns.subList(0, editedIndex));
+  }
+
+  public static void main(String[] args) {
+    var actual1 = prefix(List.of("a", "b", "c"), 1);
+    if (!Objects.equals(actual1, List.of("a"))) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = prefix(List.of("a"), 0);
+    if (!Objects.equals(actual2, List.of())) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+[a]
+[]
+```
+
+Editing index one copies only index zero. An immutable list prevents edits through this particular reference.
+
+## Dated sources
+
+- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+
+## Reflection
+
+A fork at the first turn has an empty prefix. Carrying over the edited message calls for a separate action that saves its new content.
+
+## A question to consider
+
+How should deletion inside a branch affect the original conversation?

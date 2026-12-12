@@ -1,0 +1,65 @@
+---
+title: "Pack passages into a fixed context budget"
+description: "After reserving space for the question and answer, pack pre-tokenised passage lengths in rank order. Skip an oversized passage so a later short one still fits."
+pubDate: "2026-08-11"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "RAG Evaluation"]
+---
+
+> Series date 2026-08-11. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+
+## Run the experiment
+
+Save the example as `RagContextPack.java` and run `java RagContextPack.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class RagContextPack {
+  static List<Integer> pack(List<Integer> lengths, int budget) {
+    var selected = new ArrayList<Integer>();
+    for (int i = 0; i < lengths.size(); i++) {
+      int n = lengths.get(i);
+      if (n > 0 && n <= budget) {
+        selected.add(i);
+        budget -= n;
+      }
+    }
+    return selected;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = pack(List.of(8, 3, 2), 5);
+    if (!Objects.equals(actual1, List.of(1, 2))) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = pack(List.of(5, 1), 5);
+    if (!Objects.equals(actual2, List.of(0))) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+[1, 2]
+[0]
+```
+
+Skip eight, then three and two exactly fill the allowance. Returning indexes keeps passage text available by reference.
+
+## Dated sources
+
+- 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
+
+## Reflection
+
+Swap one long passage with two short ones. Greedy packing respects rank order, but a multi-hop answer needs a separate completeness check.
+
+## A question to consider
+
+How would you pack evidence that must travel in pairs?

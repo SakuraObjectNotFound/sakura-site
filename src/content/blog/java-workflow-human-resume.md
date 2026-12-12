@@ -1,0 +1,58 @@
+---
+title: "Resume a workflow after a human review"
+description: "Only a waiting instance consumes a review result. Rejection reopens editing, approval releases the deliverable, and a late duplicate leaves a terminal run alone."
+pubDate: "2026-12-10"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Agent Workflows"]
+---
+
+> Series date 2026-12-10. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI Agent describes workflows and subagents in terms of explicit steps. Model one execution rule using the JDK so known inputs can exercise it deterministically.
+
+## Run the experiment
+
+Save the example as `WorkflowHumanResume.java` and run `java WorkflowHumanResume.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class WorkflowHumanResume {
+  static String reviewed(String state, boolean approved) {
+    if (!state.equals("waiting")) return state;
+    return approved ? "deliver" : "edit";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = reviewed("waiting", false);
+    if (!Objects.equals(actual1, "edit")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = reviewed("done", true);
+    if (!Objects.equals(actual2, "done")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+edit
+done
+```
+
+A rejection while waiting reopens editing. Approval on an already completed run leaves the terminal state intact.
+
+## Dated sources
+
+- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+
+## Reflection
+
+Deliver approval and withdrawal concurrently. A conditional update on the waiting state prevents double delivery.
+
+## A question to consider
+
+How should conflicting approval events be ordered?

@@ -1,0 +1,62 @@
+---
+title: "Budget attachments in a multimodal session"
+description: "Compute attachment bytes from the manifest before loading images. Reject negative lengths or an over-budget entry. Token accounting remains a separate step."
+pubDate: "2026-10-28"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Chat Sessions"]
+---
+
+> Series date 2026-10-28. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI's RC1 announcement discusses message parts and session memory. Test one application-owned session rule in isolation so its behaviour survives a change of store or SDK.
+
+## Run the experiment
+
+Save the example as `SessionAttachments.java` and run `java SessionAttachments.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class SessionAttachments {
+  static boolean fits(List<Long> bytes, long cap) {
+    if (cap < 0) return false;
+    for (long n : bytes) {
+      if (n < 0 || n > cap) return false;
+      cap -= n;
+    }
+    return true;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = fits(List.of(4L, 6L), 10);
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = fits(List.of(8L, 5L), 10);
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+true
+false
+```
+
+Subtracting each length from capacity avoids overflowing a running total. Eight followed by five fails on the second entry.
+
+## Dated sources
+
+- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+
+## Reflection
+
+Give one attachment a negative size. Naive addition increases the apparent allowance. Surface the metadata error before fetching the attachment.
+
+## A question to consider
+
+Which limits need compressed sizes and which need expanded sizes?

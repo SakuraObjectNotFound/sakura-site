@@ -1,0 +1,59 @@
+---
+title: "Escalate high-impact model decisions"
+description: "Refund risk changes with transaction size. Read the amount from the trusted ledger and send large cases for two reviews. Resolve missing amounts before this step."
+pubDate: "2026-11-30"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Decision Models"]
+---
+
+> Series date 2026-11-30. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+
+## Run the experiment
+
+Save the example as `DecisionEscalation.java` and run `java DecisionEscalation.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class DecisionEscalation {
+  static String queue(long cents, boolean uncertain) {
+    if (cents < 0) throw new IllegalArgumentException();
+    if (cents >= 100000) return "two-reviewers";
+    return uncertain ? "review" : "standard";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = queue(100000, false);
+    if (!Objects.equals(actual1, "two-reviewers")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = queue(99999, true);
+    if (!Objects.equals(actual2, "review")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+two-reviewers
+review
+```
+
+Amount takes precedence. An uncertain case below the high-impact boundary goes to ordinary review.
+
+## Dated sources
+
+- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+
+## Reflection
+
+Test one cent on either side of the boundary. Version the currency with the threshold so another currency cannot silently reuse the integer.
+
+## A question to consider
+
+Which factors besides amount should trigger a second review?

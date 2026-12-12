@@ -1,0 +1,61 @@
+---
+title: "Preserve an unknown answer in boolean extraction"
+description: "An email can omit renewal altogether. Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
+pubDate: "2026-06-29"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Structured Output"]
+---
+
+> Series date 2026-06-29. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+
+## Run the experiment
+
+Save the example as `UnknownBoolean.java` and run `java UnknownBoolean.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class UnknownBoolean {
+  static String consent(String s) {
+    return switch (s.strip().toLowerCase(Locale.ROOT)) {
+      case "yes" -> "granted";
+      case "no" -> "declined";
+      default -> "unknown";
+    };
+  }
+
+  public static void main(String[] args) {
+    var actual1 = consent("no");
+    if (!Objects.equals(actual1, "declined")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = consent("");
+    if (!Objects.equals(actual2, "unknown")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+declined
+unknown
+```
+
+A negative answer is explicit. An empty field leaves evidence missing, allowing separate follow-up and opt-out handling.
+
+## Dated sources
+
+- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+
+## Reflection
+
+Put “undecided” and “declined” in the same fixture table. Combining them in a report obscures which customers need a follow-up.
+
+## A question to consider
+
+Which operations require an explicit affirmative response?

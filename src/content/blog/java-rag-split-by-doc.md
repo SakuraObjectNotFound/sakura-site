@@ -1,0 +1,57 @@
+---
+title: "Split retrieval fixtures by document family"
+description: "Neighbouring chunks from the same manual leak information across splits. Assign the document family once so re-chunking leaves its membership intact."
+pubDate: "2026-08-28"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "RAG Evaluation"]
+---
+
+> Series date 2026-08-28. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+
+## Run the experiment
+
+Save the example as `RagSplitByDoc.java` and run `java RagSplitByDoc.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class RagSplitByDoc {
+  static int fold(String family, int count) {
+    return Math.floorMod(family.hashCode(), count);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = fold("A", 5);
+    if (!Objects.equals(actual1, 0)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = fold("B", 5);
+    if (!Objects.equals(actual2, 1)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+0
+1
+```
+
+A stable Java string hash feeds a non-negative remainder. Changing the fold count reshuffles assignments, so record it with the run.
+
+## Dated sources
+
+- 2026-08-26 · [MLCommons · End-to-End RAG Inference Benchmark](https://mlcommons.org/2026/08/endtoend-inference/)
+
+## Reflection
+
+Append a chunk to a document and verify its fold stays fixed. Preserve family renames and merges or the next split will drift.
+
+## A question to consider
+
+Should translations belong to the same document family?

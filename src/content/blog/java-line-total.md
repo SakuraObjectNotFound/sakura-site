@@ -1,0 +1,59 @@
+---
+title: "Cross-check extracted invoice totals"
+description: "Individually valid numbers can still disagree. For a fixture with no tax or discount, sum the line amounts in cents and compare with the printed total."
+pubDate: "2026-06-30"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Structured Output"]
+---
+
+> Series date 2026-06-30. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI 2.0 supports mapping model output to structured types. Start after extraction and test the application rule that determines whether a value can enter storage.
+
+## Run the experiment
+
+Save the example as `LineTotal.java` and run `java LineTotal.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class LineTotal {
+  static boolean balances(List<Integer> lines, long total) {
+    return !lines.isEmpty()
+        && lines.stream().allMatch(n -> n >= 0)
+        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = balances(List.of(125, 275), 400);
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = balances(List.of(125, 275), 399);
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+true
+false
+```
+
+The line amounts total 400 cents. Changing only the printed total isolates the consistency check.
+
+## Dated sources
+
+- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+
+## Reflection
+
+Introduce a discount while keeping the printed total. Failure now reveals a missing accounting term. Calling the model again cannot repair the formula.
+
+## A question to consider
+
+How would you reconcile totals when some lines include tax and others do not?

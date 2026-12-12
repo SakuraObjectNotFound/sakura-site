@@ -1,0 +1,57 @@
+---
+title: "Measure whether a search retrieved any evidence"
+description: "A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
+pubDate: "2026-08-03"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "RAG Evaluation"]
+---
+
+> Series date 2026-08-03. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+
+## Run the experiment
+
+Save the example as `RagUniqueHit.java` and run `java RagUniqueHit.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class RagUniqueHit {
+  static boolean hit(List<String> ranked, Set<String> gold, int k) {
+    return ranked.stream().limit(k).anyMatch(gold::contains);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = hit(List.of("a", "b"), Set.of("b"), 1);
+    if (!Objects.equals(actual1, false)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = hit(List.of("a", "b"), Set.of("b"), 2);
+    if (!Objects.equals(actual2, true)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+false
+true
+```
+
+The same b lies outside rank one but within rank two. A report needs the retrieval depth alongside the hit rate.
+
+## Dated sources
+
+- 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
+
+## Reflection
+
+Move the relevant manual from first to third. Compare k=1 with k=3. The two budgets imply different acceptance criteria.
+
+## A question to consider
+
+Is one relevant hit sufficient for a question requiring two different sources?

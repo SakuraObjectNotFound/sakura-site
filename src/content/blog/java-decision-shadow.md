@@ -1,0 +1,59 @@
+---
+title: "Measure disagreement in a shadow deployment"
+description: "Run a candidate alongside the live router without using its recommendation. Align ticket IDs, count disagreements on paired cases and review those cases blind."
+pubDate: "2026-11-26"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Decision Models"]
+---
+
+> Series date 2026-11-26. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI's DecisionModel offers a typed interface for decisions with a bounded set of outcomes. Once a decision arrives, the application owns thresholds, review and measurement.
+
+## Run the experiment
+
+Save the example as `DecisionShadow.java` and run `java DecisionShadow.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class DecisionShadow {
+  static long disagree(Map<String, String> live, Map<String, String> shadow) {
+    return live.entrySet().stream()
+        .filter(e -> shadow.containsKey(e.getKey()) && !e.getValue().equals(shadow.get(e.getKey())))
+        .count();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = disagree(Map.of("q", "a"), Map.of("q", "b"));
+    if (!Objects.equals(actual1, 1L)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = disagree(Map.of("q", "a"), Map.of());
+    if (!Objects.equals(actual2, 0L)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+1
+0
+```
+
+Two labels on the same q count as one disagreement. An absent candidate answer is unpaired and makes no comparison.
+
+## Dated sources
+
+- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+
+## Reflection
+
+Make the shadow model omit one response. This function counts only paired disagreements, so track missing coverage separately.
+
+## A question to consider
+
+Will disagreement analysis catch two versions making the same mistake?

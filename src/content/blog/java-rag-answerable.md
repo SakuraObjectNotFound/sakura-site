@@ -1,0 +1,58 @@
+---
+title: "Score abstention on unanswerable questions"
+description: "Guessing without evidence and declining an answerable question have different costs. Give each combination its own bucket before inspecting answer quality."
+pubDate: "2026-08-17"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "RAG Evaluation"]
+---
+
+> Series date 2026-08-17. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+A RAG evaluation can cover data preparation, retrieval and generation. Hold the fixture fixed and measure one interpretable property at a time.
+
+## Run the experiment
+
+Save the example as `RagAnswerable.java` and run `java RagAnswerable.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class RagAnswerable {
+  static String bucket(boolean answerable, boolean answered) {
+    if (answerable) return answered ? "check-content" : "missed";
+    return answered ? "unsupported" : "abstained";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = bucket(false, true);
+    if (!Objects.equals(actual1, "unsupported")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = bucket(true, false);
+    if (!Objects.equals(actual2, "missed")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+unsupported
+missed
+```
+
+The first case answered without labelled support. The second failed to answer with evidence available. Their remediation queues differ.
+
+## Dated sources
+
+- 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
+
+## Reflection
+
+Insert an answerable case answered incorrectly. It belongs in content review, illustrating why response coverage and correctness need separate counts.
+
+## A question to consider
+
+What useful next step could a correct abstention give a user?

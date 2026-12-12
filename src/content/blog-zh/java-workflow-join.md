@@ -1,0 +1,57 @@
+---
+title: "为并行子任务设置汇合条件"
+description: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
+pubDate: "2026-12-06"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Agent Workflows"]
+---
+
+> 系列编排日期为 2026-12-06，实际撰写并上线于 2026-12-12。
+
+## 背景与做法
+
+Spring AI Agent 将子代理和工作流组织为显式步骤。这个练习只用 JDK 演示其中一个执行语义，可以直接拿已知输入做回归。
+
+## 运行实验
+
+将示例保存为 `WorkflowJoin.java`，用 JDK 17 执行 `java WorkflowJoin.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+
+```java
+import java.util.*;
+
+public class WorkflowJoin {
+  static boolean joined(Set<String> expected, List<String> signals) {
+    return !expected.isEmpty() && new HashSet<>(signals).containsAll(expected);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = joined(Set.of("a", "b"), List.of("a", "a"));
+    if (!Objects.equals(actual1, false)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = joined(Set.of("a", "b"), List.of("b", "a"));
+    if (!Objects.equals(actual2, true)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## 检查结果
+
+```text
+false
+true
+```
+
+两条 a 通知只代表一个完成任务。通知顺序为 b、a 时两者都已完成，可以汇合。
+
+## 参考资料
+
+- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+
+## 读后有感
+
+把来自另一轮研究的完成消息送进来。真实系统应使用运行 ID 与节点 ID 的组合，避免一条旧通知过早触发合稿。
+
+## 思考
+
+一个子任务永久失败时，是否允许生成带缺项的报告？

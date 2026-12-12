@@ -1,0 +1,57 @@
+---
+title: "Invalidate an embedding cache after a text revision"
+description: "A document ID can survive many edits. Reuse an embedding only when both text revision and model revision match. Track misses separately after either changes."
+pubDate: "2026-09-28"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Embeddings"]
+---
+
+> Series date 2026-09-28. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+
+## Run the experiment
+
+Save the example as `EmbeddingCacheRevision.java` and run `java EmbeddingCacheRevision.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class EmbeddingCacheRevision {
+  static boolean reusable(long textRev, String model, long cachedRev, String cachedModel) {
+    return textRev == cachedRev && model.equals(cachedModel);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = reusable(2, "v1", 1, "v1");
+    if (!Objects.equals(actual1, false)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = reusable(2, "v1", 2, "v1");
+    if (!Objects.equals(actual2, true)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+false
+true
+```
+
+A text-only revision change forces recomputation. Matching both revisions permits reuse in the second case.
+
+## Dated sources
+
+- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+
+## Reflection
+
+The same string can produce different vectors after preprocessing changes. Incorporating that revision in the model key makes a cache hit explainable.
+
+## A question to consider
+
+Should a whitespace edit invalidate the cache?

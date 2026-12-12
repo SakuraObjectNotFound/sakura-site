@@ -1,0 +1,57 @@
+---
+title: "Validate an order key before dispatch"
+description: "The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
+pubDate: "2026-07-05"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Tool Calling"]
+---
+
+> Series date 2026-07-05. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Spring AI puts tool execution in a composable calling pipeline. Isolate one contract as a Java function and exercise it before connecting the real tool.
+
+## Run the experiment
+
+Save the example as `ToolRequiredArgument.java` and run `java ToolRequiredArgument.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class ToolRequiredArgument {
+  static boolean validOrder(String id) {
+    return id != null && id.matches("O[0-9]{6}");
+  }
+
+  public static void main(String[] args) {
+    var actual1 = validOrder("O000017");
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = validOrder("17");
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+true
+false
+```
+
+The full identifier retains its leading zeroes. A bare 17 could mean an identifier, a quantity or a page.
+
+## Dated sources
+
+- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+
+## Reflection
+
+Add leading zeroes, full-width digits and a lowercase prefix. Which should the UI normalise before dispatch?
+
+## A question to consider
+
+Which layer should explain a well-formed order key that does not exist?

@@ -1,0 +1,57 @@
+---
+title: "Keep same-width embeddings from different models apart"
+description: "Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
+pubDate: "2026-09-26"
+updatedDate: "2026-12-12"
+tags: ["Java", "AI", "Embeddings"]
+---
+
+> Series date 2026-09-26. Written and first posted on 12 December 2026.
+
+## Problem and approach
+
+Vector import problems often surface much later during retrieval. Use a tiny Java fixture to connect one acceptance condition to a specific input.
+
+## Run the experiment
+
+Save the example as `EmbeddingModelId.java` and run `java EmbeddingModelId.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.util.*;
+
+public class EmbeddingModelId {
+  static boolean compatible(String model, int width) {
+    return "catalog-v2".equals(model) && width == 3;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = compatible("catalog-v1", 3);
+    if (!Objects.equals(actual1, false)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = compatible("catalog-v2", 3);
+    if (!Objects.equals(actual2, true)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+## Interpret the results
+
+```text
+false
+true
+```
+
+The first row has the right width and the wrong revision. The second passes both checks and can enter scoring.
+
+## Dated sources
+
+- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+
+## Reflection
+
+Keep the model name but change its tokenizer configuration. A meaningful version identifier must capture preprocessing too.
+
+## A question to consider
+
+What identity should change when retraining keeps the model name?
