@@ -24,7 +24,7 @@ publicDomain: true
 
 ## English translation
 
-> A man in the state of Song was plowing his field. A tree stump stood there. A hare ran into it, broke its neck, and died. The man set down his plow and kept watch by the stump, hoping to catch another hare. No other hare came, and people in the state of Song laughed at him. Those who try to govern people of their time with the policies of former kings are like the man who watched the stump.
+A man of Song had a stump in his field. One day a hare came racing across it, struck the stump and broke its neck. Down went the man’s plough. There he stayed by the stump, waiting for another hare. He never got one. The people of Song did get a good laugh out of him. Anyone who would govern the people of today by the ordinances of the kings of old is keeping watch at much the same stump.
 
 ## How the argument is built
 
@@ -37,3 +37,5 @@ The comparison asks readers to examine the evidence behind a rule. One successfu
 The fable stays useful when readers apply the question carefully. A method that worked once deserves a closer look before it becomes a routine. What conditions made it work? Are those conditions present again? What would count as evidence that the method has stopped working?
 
 Choose one habit at work or at home and answer those questions. The exercise turns an old story about a tree stump into a small test of present-day judgment.
+
+[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/966007.htm)

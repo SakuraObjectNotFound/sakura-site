@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "狮子"
-description: "Crowds gather to compare a living lion with familiar embroidered ones."
+description: "进贡的狮子一路引人围观，却与人们见惯的绣画很不一样。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "人们带着绣像去看狮子，也带着看奇观的心情描述它。"
 question: "观众的哪一句话最像亲眼所见？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 161
 ## 原文
 
 暹逻贡狮，每止处，观者如堵。其形状与世传绣画者迥异，毛黑黄色，长数寸。或投以鸡，先以爪抟而吹之；一吹，则毛尽落如扫，亦理之奇也。
+
+## 白话译文
+
+暹罗进贡一头狮子，沿途停在哪里，看客就在哪里围成一堵墙。它和刺绣、画上的狮子差得很远，毛黑里带黄，有几寸长。有人扔给它一只鸡，它先用爪子拢住，朝鸡吹了口气。只这么一吹，羽毛便落了个干净，像扫过一样。也是一件想不通的事。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20124.html)

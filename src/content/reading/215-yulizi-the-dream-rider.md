@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Dream Rider"
 titleZh: "梦骑"
-descriptionEn: "从梦里骑马到真马上路，刍甿一连得出两个笃定的结论。"
-descriptionZh: "A hired horse gives a delighted dreamer his first encounter with real riding."
+descriptionEn: "A hired horse gives a delighted dreamer his first encounter with real riding."
+descriptionZh: "从梦里骑马到真马上路，刍甿一连得出两个笃定的结论。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "One dream makes riding desirable. One fall makes it forbidden for life. His habit of reaching conclusions survives the accident intact."
 authorNoteZh: "做了个好梦就想骑马，摔了一跤就劝人终生别骑，这个人前后下结论一样快。"
 questionEn: "What might the friend who pulled him out add to his advice?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%A4
 weight: 215
 ---
 
-## English retelling
+## English translation
 
-A villager envied a fine rider in the market. One night he dreamed of riding and was delighted. A friend rented him a real horse. At the sight of fresh grass it plunged away, leaving its rider clinging to the saddle and then headfirst in the mud. His friend pulled him free. At home he solemnly told his son the great lesson of life was never to mount a horse.
+A grasscutter went to market and admired the fine figure the townsmen cut on horseback. He could get no horse and came home wearing his disappointment on his face. One night he rode in a dream. Delighted, he told a friend, who took pity and hired him a horse in town to ride out along the field paths. At the sight of green grass it took the bit, neighed and raced away, rearing high, skimming the ground like a wild duck. The grasscutter clung to the saddle and yelled. He swung under the horse’s belly. It leapt over him and his head went a foot and more into the mud. His friend ran up and saved him. At home he told his son, “A man who knows his fate observes one great commandment. Whatever you do, never get on a horse.”
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/mengqi/ens)

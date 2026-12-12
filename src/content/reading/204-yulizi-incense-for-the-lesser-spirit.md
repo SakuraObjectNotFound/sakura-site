@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Incense for the Lesser Spirit"
 titleZh: "规姬献"
-descriptionEn: "从两座祭坛的香火，郁离子谈到一位门庭热闹的官员。"
-descriptionZh: "Two sorts of offerings give a courtier an uncomfortable comparison."
+descriptionEn: "Two sorts of offerings give a courtier an uncomfortable comparison."
+descriptionZh: "从两座祭坛的香火，郁离子谈到一位门庭热闹的官员。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The contents of the offering tables give Ji a disquieting way to recognise himself."
 authorNoteZh: "用祭桌上的东西去认一个人的位置，比直接说他贪心更含蓄。"
 questionEn: "Why does a crowded courtyard sound ominous here?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%A6
 weight: 204
 ---
 
-## English retelling
+## English translation
 
-Yulizi described a shrine. The heavenly immortal had only incense. The lesser spirits at its sides had bells, meat and lamps burning day and night. Turning to Ji Xian, he recalled the noise of gifts crowding his courtyard in every season. What sort of spirit, he wondered, was Ji becoming? Ji died the following year.
+Yulizi said to Ji Xian, “Between the Ru and Si rivers I saw a cluster of shrines. A heavenly immortal stood in the centre, spirit lords on either side. Before the immortal there was incense and little else. At the other shrines bells rang, meat boiled and oil lamps burned all day and all night. Look at your courtyard. Rain or shine, heat or cold, it is a marketplace. Geese, sheep, ducks and chickens make such a din you cannot hear people speak. I fear I know which of those shrines is yours.” The following year Ji Xian was defeated at Paogua and died there.
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/guijixian/ens)

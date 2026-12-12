@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "庞安常耳聩"
-description: "Su Shi and a deaf physician find a way to talk on paper."
+description: "一位听不见的医生与苏轼用笔交谈。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "最妙的是“吾与君”。苏轼把自己也写进了沟通方式的变化里，两个人各换了一个器官。"
 question: "若只写庞先生“以眼为耳”，会失掉什么？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 128
 ## 原文
 
 蕲州庞君安常善医而聩，与人语，须书始能晓。东坡笑曰：“吾与君皆异人也，吾以手为口，君以眼为耳，非异人乎！”
+
+## 白话译文
+
+蕲州的庞安常医术很好，耳朵却听不见。跟他说话，得写下来他才明白。东坡笑说：“你我都是异人哪。我拿手当嘴，你拿眼当耳朵。够不够奇？”
+
+[同一对话参读 · 罗宁译注《游沙湖》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=5&rentId=105712)

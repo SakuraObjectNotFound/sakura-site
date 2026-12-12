@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Chestnuts at the Monkey Dance"
 titleZh: "僰人养猴"
-descriptionEn: "巴童带进宴席的几颗栗子，让猴群的舞蹈变成了另一场戏。"
-descriptionZh: "A spectator brings an unannounced prop to a trained monkey dance."
+descriptionEn: "A spectator brings an unannounced prop to a trained monkey dance."
+descriptionZh: "巴童带进宴席的几颗栗子，让猴群的舞蹈变成了另一场戏。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The spectators keeping time show just how convincing the dance had been before the chestnuts fell."
 authorNoteZh: "观众跟着拍子踏脚的瞬间，说明那支舞本来是真的整齐。"
 questionEn: "What might the trainer have noticed before the chestnuts fell?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%83
 weight: 209
 ---
 
-## English retelling
+## English translation
 
-A trainer dressed his monkeys and taught them to dance in time. A boy from Ba envied their skill and came to a performance with wild chestnuts up his sleeve. The guests were keeping time when he scattered the nuts. The monkeys threw off their clothes and scrambled, overturning cups and tables. The trainer's shouting could do nothing. Yulizi extends the image to an undisciplined company.
+A Bo trainer dressed his monkeys and taught them to dance. They turned in perfect circles and broke at neat angles, every step in time. A boy from Ba watched with envy. Ashamed to be outdone by monkeys, he came to the banquet with wild chestnuts up his sleeve and mischief in mind. Out came the dancers. The guests watched spellbound and people on either side tapped the beat. With a look of perfect innocence the boy shook out the nuts. Off came the costumes. In the scramble jars toppled and tables went over. Their crestfallen trainer could shout himself hoarse. Yulizi said, “Look at those who take undisciplined troops to war. They swarm like ants and all rush together at the sight of something to grab. How do they differ from the monkeys?”
+
+[Companion Chinese translation](https://m.gushiwen.cn/shiwenv_3e2c0097cca1.aspx)

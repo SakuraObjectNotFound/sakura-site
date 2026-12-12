@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Child from Mount Hua"
 titleZh: "龙"
-descriptionEn: "农人从田边抱回的孩子，被一位过路僧认了出来。"
-descriptionZh: "A monk reveals something a farmer never knew about the child he raised."
+descriptionEn: "A monk reveals something a farmer never knew about the child he raised."
+descriptionZh: "农人从田边抱回的孩子，被一位过路僧认了出来。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The monk explains the boy's origins in a sentence. The farmer gets no farewell for the years he raised him."
 authorNoteZh: "僧人一句话就说清了来历，农民养孩子的那几年却没有一句告别可收尾。"
 questionEn: "Would a version told by Wang end with the bowl or with the empty house?"
@@ -24,4 +24,6 @@ weight: 186
 
 ## English translation
 
-Wang, a farmer of Boyi, found a little boy by his field early one morning. Four or five years old, handsome and charming in speech, he grew up as Wang's son and proved extraordinarily quick. Four or five years later a monk visited. The child vanished at the sight of him. He was one of five hundred young dragons from a pool on Mount Hua, the monk explained, and had run away. In a bowl of water he produced, something like a tiny white snake swam about. He slipped it into his sleeve and left.
+Wang Maocai of Boyi was off to the fields early when he found a child of four or five beside a field. The boy was handsome and quick with a word or a laugh. Wang brought him home as his son and found him wonderfully bright. Four or five years later a monk called. One look at him and the child fled in fright, leaving no trace. “He is one of the five hundred young dragons in the pool on Mount Hua,” the monk explained. “He slipped away here.” He took out an alms bowl and poured in water. In it swam what looked just like a little white snake. He tucked the bowl into his sleeve and went away.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20017.html)

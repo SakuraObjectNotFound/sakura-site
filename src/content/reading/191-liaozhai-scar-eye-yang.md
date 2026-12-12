@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Scar-Eye Yang"
 titleZh: "杨疤眼"
-descriptionEn: "猎人先听见朋友间的问候，后来才知道杨疤眼是谁。"
-descriptionZh: "Two small travellers ask after a friend whose identity a hunter later suspects."
+descriptionEn: "Two small travellers ask after a friend whose identity a hunter later suspects."
+descriptionZh: "猎人先听见朋友间的问候，后来才知道杨疤眼是谁。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The little travellers notice their friend's complexion. The hunter sees the scar that identifies his catch."
 authorNoteZh: "两个过路人先关心朋友的气色，最后猎人的眼光只落在一道疤上。"
 questionEn: "How would meeting the fox first affect the conversation in the gully?"
@@ -24,4 +24,6 @@ weight: 191
 
 ## English translation
 
-A hunter hidden in the hills at night saw a figure barely two feet tall walking along a gully. A second of the same height met him. Both were going to see Scar-Eye Yang. His colour had looked poor, said one, a sign of coming trouble. The hunter, sure these were no ordinary men, shouted. Both vanished. That night he caught a fox with a coin-sized scar above its left eye.
+A hunter lay in wait in the mountains at night. A little figure, perhaps two feet tall, walked all alone along the bottom of a gully. Another of the same height came up. They met and asked each other where they were going. “To look in on Scar-eye Yang,” said the first. “He had such a dark look last time. I fear he’s in for trouble.” “Quite right. That brings me here too.” The hunter knew they were no human pair. He gave a great shout and both vanished. That night he took a fox with a scar the size of a coin above its left eye.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20223.html)

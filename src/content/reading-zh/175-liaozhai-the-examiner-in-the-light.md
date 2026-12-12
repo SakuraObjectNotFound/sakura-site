@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "魁星"
-description: "A candidate takes a bright apparition as a promise about his future."
+description: "房中忽然大亮，持笔的身影让读书人以为前程已定。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "“若”字留下了一点距离，张生自己却径直把这支笔认作捷报。"
 question: "末尾的问题是问星神，还是问那个急忙下拜的人？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 175
 ## 原文
 
 郓城张济宇，卧而未寐，忽见光明满室。惊视之，一鬼执笔立，若魁星状。急起拜叩。光亦寻灭。由此自负，以为元魁之先兆也。后竟落拓无成；家亦雕落，骨肉相继死，惟生一人存焉。彼魁星者，何以不为福而为祸也？
+
+## 白话译文
+
+郓城的张济宇躺下还没睡着，忽然满屋放光。睁眼一看，一个鬼神提着笔站在那里，模样像掌管科名的魁星。他连忙起身磕头，那光很快就灭了。从此他颇为自负，以为这是要考头名的先兆。谁知他一世潦倒，家道败落，亲人接连死去，最后只剩他自己。那魁星怎么没带来福分，倒带来了祸呢？
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20149.html)

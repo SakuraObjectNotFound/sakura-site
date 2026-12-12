@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "How to Recognise the Official Boat"
 titleZh: "官舟"
-descriptionEn: "面对成千上百艘船，送行者教客人凭破旧的船篷辨认官舟。"
-descriptionZh: "A traveller at a crowded landing learns the telltale signs of the government boat."
+descriptionEn: "A traveller at a crowded landing learns the telltale signs of the government boat."
+descriptionZh: "面对成千上百艘船，送行者教客人凭破旧的船篷辨认官舟。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "What stays with me is the guide's confidence. Neglect has become a perfectly reliable identifying mark."
 authorNoteZh: "送行者一句轻快的“甚易也”，比坐船人的叹气更让我在意。"
 questionEn: "What everyday experience would make the guide so sure of his answer?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%AE
 weight: 207
 ---
 
-## English retelling
+## English translation
 
-On his way home a traveller was invited to choose a government boat. Thousands of vessels lay at the water's edge. How could he recognise one? Look for a ragged awning and broken fittings, said the man sent to see him across. The directions worked. The traveller sighed at how little care a possession might receive once everyone called it official.
+When Hulizi went home from Wu to Yue, the chief minister sent an escort with orders to let him choose a government boat for the crossing. The escort was late. A thousand boats lay moored and Hulizi could make nothing of them. “How do I choose?” he asked when the man arrived. “Easy. Look for a ragged canopy, broken supports and a battered hull. That’ll be the government boat.” So it proved. Hulizi looked up at the sky and sighed. “Do our rulers think of the people as government people too? Little wonder there are so few to look after them, or that they come to such a pass.”
+
+[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/970362.htm)

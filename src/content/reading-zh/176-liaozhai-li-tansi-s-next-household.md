@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "李檀斯"
-description: "An old woman's extraordinary announcement reaches a cheerful drinking party."
+description: "一场还未结束的酒席，遇上了村中老妇带来的消息。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "席间的热闹和次日清晨的敲门声之间，作者只放了一句话。"
 question: "为什么传话者会记得重量？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 176
 ## 原文
 
 长山李檀斯，国学生也。其村中有媪走无常，谓人曰：“今夜与一人舁檀老投生淄川柏家庄一新门中，身躯重赘，几被压死。”时李方与客欢饮，悉以媪言为妄。至夜，无疾而卒。天明，如所言往问之，则其家夜生女矣。
+
+## 白话译文
+
+长山的李檀斯是国子监学生。村里有个据说替阴间当差的老婆婆。她告诉人：“今夜我同另一个人抬檀老去投胎，送到淄川柏家庄一户装了新门的人家。他身子死沉，我差点给压死。”李檀斯当时正和客人喝得高兴，大家听了都当是胡说。谁知当晚他无病而亡。天亮后有人照她说的地址去问，那家夜里果然生了个女孩。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20419.html)

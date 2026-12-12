@@ -24,8 +24,10 @@ publicDomain: true
 
 ## English translation
 
-On the night of the twelfth day of the tenth month, in the sixth year of Yuanfeng, I was undressing for bed when moonlight came through my door. Delighted, I got up to take a walk. Wishing for someone to enjoy it with, I went to Chengtian Temple to find Zhang Huaimin. He too was still awake, and together we walked in the courtyard.
+On the twelfth night of the tenth month in the sixth year of Yuanfeng, I was loosening my robe for bed when moonlight came in through the door. Glad of it, I got up and went out. Who was there to share the pleasure? I went to Chengtian Temple to find Zhang Huaimin. He was still awake. Together we walked in the courtyard.
 
-The courtyard looked as though a clear pool had gathered there. Water plants crossed and tangled beneath the surface. They were the shadows of bamboo and cypress. What night has no moon? What place has no bamboo or cypress? All too seldom are there two people with leisure like ours.
+The ground lay clear as a pool of standing water. Waterweeds crossed and tangled in it. Shadows, as it turned out, of bamboo and cypress. What night is without a moon? What place without bamboo and cypress? All that is scarce is a pair of idle fellows like us.
 
-Written by Su, deputy commander at Huangzhou.
+Set down by one Su, deputy commissioner of militia at Huangzhou.
+
+[Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/956722.htm)

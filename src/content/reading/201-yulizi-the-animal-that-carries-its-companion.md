@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Animal That Carries Its Companion"
 titleZh: "蛩蛩駏虚"
-descriptionEn: "一只善寻甘草，一只善负重同行，这个比喻说给孙子听。"
-descriptionZh: "Two creatures with complementary abilities give a valued guest a way to read his welcome."
+descriptionEn: "Two creatures with complementary abilities give a valued guest a way to read his welcome."
+descriptionZh: "一只善寻甘草，一只善负重同行，这个比喻说给孙子听。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "I hear gratitude and self-interest in the same arrangement. Each creature has something real to offer."
 authorNoteZh: "故事刻意留下了两种解释：受重视的客人和能找到甜草的伙伴，可以是同一人。"
 questionEn: "How might Sun Bin receive Tian Ji's hospitality after hearing the story?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%9B
 weight: 201
 ---
 
-## English retelling
+## English translation
 
-Tian Ji welcomed Sun Bin with every personal attention, asking after his sleep and sharing his tastes. Zou Shi reminded the visitor of two creatures. One carries the other away from danger; the smaller one digs up sweet grass for its carrier. Remember which of them you are, he told Sun Bin. Sun Bin agreed to take the point.
+When Master Sun came from Wei to Qi, Tian Ji went outside the city to meet him and treated him as a teacher. He lifted the covers from Sun’s dishes himself and called in person to ask how he had slept. Whatever Sun liked, Tian liked. Whatever Sun wanted nothing to do with, neither did Tian. Zou Shi said to Sun, “You know the long-legged beast that carries the little *jue* on its back? The little one can gnaw sweet grass to feed its carrier. Concern that somebody might catch the *jue* has little to do with it. You are the *jue* and Master Tian the beast that gives you a ride. Bear it in mind.” “I shall,” said Sun.
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/qiongqiongjuxu/ens)

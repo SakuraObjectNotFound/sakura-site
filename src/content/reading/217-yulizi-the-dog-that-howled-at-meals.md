@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Dog That Howled at Meals"
 titleZh: "诟食"
-descriptionEn: "馆主没有当面规劝，而是送给爱骂人的客人一条狗。"
-descriptionZh: "An innkeeper chooses an unusual farewell gift for an abusive guest."
+descriptionEn: "An innkeeper chooses an unusual farewell gift for an abusive guest."
+descriptionZh: "馆主没有当面规劝，而是送给爱骂人的客人一条狗。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The servant has no reply at first. A single involuntary laugh becomes the reply the master can finally hear."
 authorNoteZh: "仆人开头不能回嘴，到后来一声忍不住的笑却成了转折。"
 questionEn: "What finally reaches the master, the howling or the servant's laugh?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%A9
 weight: 217
 ---
 
-## English retelling
+## English translation
 
-A traveller abused his servant at every meal, sometimes throwing his chopsticks and breaking dishes. An innkeeper quietly gave him a dog as a parting gift. At the next meal it howled before eating and howled as it ate. This continued, the master shouting above and the dog answering below. One day his servant burst out laughing. Only then did the master hear himself.
+A man of Qi made a practice of abusing his servant at meals. Day after day he broke dishes and flung spoon and chopsticks. The innkeeper was sick of it and held his tongue. At parting he gave the guest a dog. “Good at chasing game. A small present for you.” Twenty li down the road the man stopped to eat and called the dog over for a share. It howled before it ate and howled through the meal. Above the table the master scolded. Below it the dog howled. So it went at every meal until one day the servant burst out laughing and the master understood. Yulizi said, “A man must first demean himself before others demean him.” And again, “One who lives for his belly earns people’s contempt.” He might have had this man in mind.
+
+[Companion Chinese translation at Meiri Shici](https://meirishici.com/poetry/Qwjj)

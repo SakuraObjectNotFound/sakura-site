@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "记子由梦"
-description: "A meal in a dream passes from one brother to another and on to a child."
+description: "弟弟做梦得诗，哥哥把梦中那顿饭记下来送给孩子。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "仙山的缺点竟是没有下酒菜。醒来的人讲给哥哥，哥哥又写给儿子，梦中的一桌饭因此多招待了两代人。"
 question: "为什么在诗后还要记下转述的日期？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 149
 ## 原文
 
 元丰八年正月旦日，子由梦李士宁，草草为具，梦中赠一绝句云：“先生惠然肯见客，旋买鸡豚旋烹炙。人间饮酒未须嫌，归去蓬莱却无吃。”明年闰二月六日为予道之，书以遗过子。
+
+## 白话译文
+
+元丰八年正月初一，子由梦见李士宁，匆匆张罗饭菜，还在梦里赠了他一首绝句：“先生赏脸来会客，鸡肉猪肉现买现烤。人间这杯酒先别嫌弃，回到蓬莱可没得吃。”第二年闰二月初六，他讲给我听，我记下来送给儿子苏过。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

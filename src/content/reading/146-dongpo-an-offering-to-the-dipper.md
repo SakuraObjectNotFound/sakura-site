@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "An Offering to the Dipper"
 titleZh: "记朝斗"
-descriptionEn: "一次北斗祭祀的前后，风雨恰好开出一段晴空。"
-descriptionZh: "An offering takes place in a brief clearing between two spells of rain."
+descriptionEn: "An offering takes place in a brief clearing between two spells of rain."
+descriptionZh: "一次北斗祭祀的前后，风雨恰好开出一段晴空。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A whole ceremony fits into a break in the rain. The account closes as promptly as the sky does."
 authorNoteZh: "雨停、行礼、雨又落，短短一个天气空隙就容下了一场完整的仪式。文字也随撤奠立即收住。"
 questionEn: "How would the note end differently if the rain never returned?"
@@ -24,4 +24,6 @@ weight: 146
 
 ## English translation
 
-On the full moon of the fifth month in the second Shaosheng year, I finished making the ritual wine and asked Deng Shou'an, a Daoist of Luofu, to offer it to the Lord of the Northern Dipper. Rain fell just before the offering. A cool wind rose, the clouds broke and the stars and moon shone clear. When the rite ended, the rain returned. I bow and record the occasion.
+On the fifteenth day of the fifth month, Shaosheng 2, I finished preparing the ritual wine of the True One and invited Deng Shou’an, a Taoist from Mount Luofu, to offer it to the Lord of the Northern Dipper. As the offering was about to begin, rain came. Then a solemn, clear breeze. The clouds broke apart, moon and stars appeared, and the bowl and handle of the Dipper stood out bright. When the offerings were removed the rainy darkness closed in as before. I bow my head to the ground and record it.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

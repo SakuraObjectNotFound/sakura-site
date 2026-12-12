@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "记梦参寥茶诗"
-description: "Two remembered lines about tea prompt a question about a spring."
+description: "梦中的两句茶诗，留下一个关于清明淘井的问题。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "梦里听诗的人竟当场追问一个形容词。淘井这个家常活，给了“新泉”一个比诗意更具体的理由。"
 question: "若只写“泉水清”，这一问一答还有必要吗？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 152
 ## 原文
 
 昨夜梦参寥师携一轴诗见过，觉而记其《饮茶诗》两句云：“寒食清明都过了，石泉槐火一时新。”梦中问：“火固新矣，泉何故新？”答曰：“俗以清明淘井。”当续成诗，以记其事。
+
+## 白话译文
+
+昨夜梦见参寥师带着一卷诗来看我。醒来还记得他《饮茶诗》中的两句：“寒食清明都过了，石泉槐火一时新。”梦里我问他：“火种是新换的，这我懂。可泉水怎么也是新的？”他说：“清明有淘井的风俗呀。”该找个时候把这首诗续完，记下这场梦。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

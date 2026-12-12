@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "瓜异"
-description: "A dated garden report turns on the fruit of a single runner."
+description: "一个县西的菜园里，瓜藤结出了意外的果实。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "碗是这件奇事里最寻常的东西，也是最容易想见的尺度。"
 question: "把“大如碗”换成一个数字，会改变你的阅读体验吗？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 156
 ## 原文
 
 康熙二十六年六月，邑西村民圃中，黄瓜上复生蔓，结西瓜一枚，大如碗。
+
+## 白话译文
+
+康熙二十六年六月，县城西边有个村民，菜园里的黄瓜上又抽出一根藤，藤上竟结了个西瓜，足有饭碗大。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20066.html)

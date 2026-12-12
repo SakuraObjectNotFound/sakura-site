@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Eyeless Dragon"
 titleZh: "龙无目"
-descriptionEn: "大雨中坠落的龙，引来县令、祭礼和八十张席子。"
-descriptionZh: "An entire county must find a way to shelter a stricken dragon."
+descriptionEn: "An entire county must find a way to shelter a stricken dragon."
+descriptionZh: "大雨中坠落的龙，引来县令、祭礼和八十张席子。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Eighty mats give the dragon its size. The dull repeated thud gives it a vulnerable body."
 authorNoteZh: "八十张席子还盖不住一条龙，最后却只听见一声又一声的闷响。"
 questionEn: "How would the creature seem if the story ended before the sound?"
@@ -24,4 +24,6 @@ weight: 158
 
 ## English translation
 
-In heavy rain at Yishui a dragon fell from the sky, both eyes gone, barely breathing. The magistrate laid eighty mats over it. They still left part of it bare. An offering was made in the fields. Its tail kept striking the earth with a hollow thud.
+During heavy rain in Yishui a dragon suddenly fell. Both its eyes were gone, and it scarcely breathed. The magistrate had eighty mats spread over it. Parts of it still lay bare. They set out offerings in the open field. Its tail went on striking the earth, thud after thud.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20079.html)

@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "龁石"
-description: "A stone-eating recluse returns to village life for his mother's sake."
+description: "一个能辨石头滋味的修行人，为照料老母重回村中。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "他能分辨石头的滋味，真正把他带回炊烟里的却是母亲。"
 question: "为什么作者要写他“渐复火食”？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 174
 ## 原文
 
 新城王钦文太翁家，有圉人王姓，幼入劳山学道。久之，不火食。惟啖松子及白石，遍体生毛。既数年，念母老归里，渐复火食，犹啖石如故。向日视之，即知石之甘苦酸咸，如啖芋然。母死，复入山，今又十七八年矣。
+
+## 白话译文
+
+新城王钦文老先生家有个姓王的马夫，小时候进崂山学道。日子一久，他连熟食也戒了，只吃松子和白石头，浑身长了毛。几年后惦记老母，回了家乡，渐渐又吃起熟食来，石头却照吃。拿起来对着太阳一看，便知道是甜是苦、是酸是咸，吃起来像吃芋头。母亲去世后，他又进了山。算到如今，又有十七八年了。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/19981.html)

@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "退之平生多得谤誉"
-description: "A line by Han Yu sets Su Shi comparing their horoscopes."
+description: "苏轼从韩愈的诗里，读到了两人相像的命数。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "把赞与谤一起叫作病，比把仕途归于星宿更有意思。连好名声也让人不得安宁。"
 question: "为什么在“谤”之外还添一个“誉”？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 125
 ## 原文
 
 退之诗云：“我生之辰，月宿南斗。”乃知退之磨蝎为身宫，而仆乃以磨蝎为命，平生多得谤誉，殆是同病也。
+
+## 白话译文
+
+韩愈写过：“我出生的那天，月亮正留在南斗。”这样看，他的身宫落在磨蝎，而我命宫也在磨蝎。我们这一辈子，夸的声音多，骂的声音也多，大概犯的是同一种毛病吧。
+
+[用典参读 · 唐代星命术研究（第 70 页）](https://nagoya.repo.nii.ac.jp/record/31104/files/k13377_thesis.pdf#page=70)

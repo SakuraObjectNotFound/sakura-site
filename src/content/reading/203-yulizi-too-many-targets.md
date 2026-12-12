@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Too Many Targets"
 titleZh: "射道"
-descriptionEn: "云梦的猎场上禽兽齐出，楚王反而迟迟没有作出选择。"
-descriptionZh: "On a royal hunt, the appearance of one more quarry makes aiming harder."
+descriptionEn: "On a royal hunt, the appearance of one more quarry makes aiming harder."
+descriptionZh: "云梦的猎场上禽兽齐出，楚王反而迟迟没有作出选择。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The king is ready to act long before he knows what would count as success."
 authorNoteZh: "楚王的手已经准备好了，迟迟没有准备好的是他对“射中什么”的回答。"
 questionEn: "When in the story would you ask the king to choose?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%B0
 weight: 203
 ---
 
-## English retelling
+## English translation
 
-A student asked a teacher about archery. The king of Chu, the teacher said, went hunting. A deer appeared to one side, an elk to the other, and then a great bird swept past his banner. With an arrow ready he no longer knew which way to turn. A seasoned archer told him that ten shots at one leaf were one thing; put up ten leaves and even he could promise nothing.
+Changyang was learning archery from Master Tulong Zhu. “Would you hear what there is to learn?” his teacher asked. “The king of Chu went hunting at Yunmeng and had the gamekeepers flush the animals. A deer sprang up to his left, an elk crossed to his right. He drew his bow, just as a swan brushed past the royal standard with wings like hanging clouds. Arrow on string, the king had no idea what to aim at. Yangshu stepped forward. ‘Set a single leaf a hundred paces away,’ he said, ‘and I can hit it ten times out of ten. Set up ten leaves and I can no longer promise a hit.’”
+
+[Companion Chinese translation](https://www.cngwzj.com/gushi/MingDai/83739/)

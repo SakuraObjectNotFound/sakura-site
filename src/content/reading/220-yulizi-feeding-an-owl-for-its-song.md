@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Feeding an Owl for Its Song"
 titleZh: "养枭"
-descriptionEn: "太子想让枭吃出凤鸣，说服他的人自己也面对同一道难题。"
-descriptionZh: "A prince hopes to feed an owl until it can sing like a phoenix."
+descriptionEn: "A prince hopes to feed an owl until it can sing like a phoenix."
+descriptionZh: "太子想让枭吃出凤鸣，说服他的人自己也面对同一道难题。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The man who explains the first analogy becomes the listener in the second. His own lesson proves unexpectedly hard to hear."
 authorNoteZh: "这篇把讲道理很在行的人又放回了故事里，让他也当一次听众。"
 questionEn: "What makes the speaker's own comparison difficult for him to apply?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%A4
 weight: 220
 ---
 
-## English retelling
+## English translation
 
-The crown prince of Chu fed an owl the seeds associated with the phoenix, hoping to hear it sing like one. Lord Chunshen pointed out that a change of food could never give the owl that voice. Zhu Ying then asked what his lordship expected from the ruffians he favoured with jewels and honours. Chunshen missed the comparison. In the end none of his followers avenged his death.
+The crown prince of Chu fed an owl seeds from the parasol tree, hoping for the song of a phoenix. “It’s an owl,” said Lord Chunshen. “Its nature is its own from birth. What can dinner have to do with it?” On hearing this, Zhu Ying said to him, “You understand that no diet turns an owl into a phoenix. Look now at the petty thieves and rogues in your household. You heap honours on them, serve them food precious as jade and dress them in pearl-set slippers. In return you expect the loyalty of the finest men in the land. How is that different from feeding an owl parasol seeds and waiting for a phoenix to sing?” Chunshen never took the point. Li Yuan had him killed and not one of his retainers avenged him.
+
+[Companion Chinese translation](https://www.pinshiwen.com/yuexie/yuyan/20190910246187.html)

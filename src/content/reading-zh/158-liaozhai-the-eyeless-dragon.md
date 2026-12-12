@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "龙无目"
-description: "An entire county must find a way to shelter a stricken dragon."
+description: "大雨中坠落的龙，引来县令、祭礼和八十张席子。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "八十张席子还盖不住一条龙，最后却只听见一声又一声的闷响。"
 question: "如果去掉结尾的声音，这条龙给你的印象会变吗？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 158
 ## 原文
 
 沂水大雨，忽堕一龙，双睛俱无，奄有气息。邑令以八十席覆之，未能周身。为设野祭，犹反复以尾击地，其声堛然。
+
+## 白话译文
+
+沂水下大雨，忽然掉下来一条龙，两只眼珠都没了，只剩一口气。县令叫人拿八十张席子盖它，身子还盖不全。人们在野地里摆了祭品，它的尾巴仍一下下砸在地上，砰砰直响。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20079.html)

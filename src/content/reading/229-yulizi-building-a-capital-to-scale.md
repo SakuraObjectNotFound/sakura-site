@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Building a Capital to Scale"
 titleZh: "城莒"
-descriptionEn: "小国仿照大国修城，劝谏者问的是建成后有多少人来守。"
-descriptionZh: "A ruler orders walls on a grand scale and a counsellor counts the defenders."
+descriptionEn: "A ruler orders walls on a grand scale and a counsellor counts the defenders."
+descriptionZh: "小国仿照大国修城，劝谏者问的是建成后有多少人来守。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The counsellor imagines the people standing on the finished walls. It is an unexpectedly practical way to read a grand plan."
 authorNoteZh: "劝谏者先问守城时人站在哪里，提前把一张图纸放进了真实的城里。"
 questionEn: "What does counting defenders reveal that shrinking a drawing might miss?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%9F
 weight: 229
 ---
 
-## English retelling
+## English translation
 
-The ruler of Ju wished to fortify his capital on the scale of mighty Jin. A counsellor asked who would fill the walls when danger came. Even Jin had struggled with the cost. The ruler reduced the plan, drafted young and old alike and still had not finished in five years. When Chu attacked the people scattered. The commentator points to ants, which size a dwelling to the colony that must inhabit it.
+Duke Beili of Ju wanted walls to match Jiang, the capital of Jin. His officer Zhengyu remonstrated. “Jin is a great state. Its people barely stood the three years it took to build Jiang. We have less than a hundredth of its strength. To make one do the work of a hundred is to hitch a lamb to an elephant’s carriage. And who will defend the walls? All Ju has fewer people than one town in Jin. In an emergency we could crowd them into one corner. What about the other three?” The duke cut the plan to a third. Even with the old and young put to work, it was unfinished five years later. Chu attacked and the people scattered before a battle was fought. The gentleman said, “The duke had less sense than ants. They size the nest to their numbers. At an alarm they move, each with its task, the egg carriers bearing their eggs. A ruler who never reckons his strength has little to look forward to but ruin.”
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/chengju/ens)

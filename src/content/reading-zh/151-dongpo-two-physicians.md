@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "医生"
-description: "Two physicians are remembered for both their skill and their manner with patients."
+description: "医术高下之外，苏轼还记下两位医生怎样待人。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "文章先承认前人的本领，才写病人会不会怕他。医者高下因此有了两套不能互相代替的证据。"
 question: "作者有意把哪一种评价留在了最后？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 151
 ## 原文
 
 近世医官仇鼎，疗痈肿为当时第一，鼎死，未有继者。今张君宜所能，殆不减鼎。然鼎性行不甚纯淑，世或畏之。今张君用心平和，专以救人为事，殆过于鼎远矣。元丰七年四月七日。
+
+## 白话译文
+
+前些年有位医官叫仇鼎，治痈肿数当世第一。他去世后，很久没人接得上。如今张君宜的本事，大概赶得上他了。但仇鼎的为人不大厚道，有些人怕他；张君宜待人平和，一心想着救人。论这一点，恐怕比仇鼎高出许多。元丰七年四月初七。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

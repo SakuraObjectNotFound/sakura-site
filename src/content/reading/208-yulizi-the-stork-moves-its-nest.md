@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Stork Moves Its Nest"
 titleZh: "惜鹳智"
-descriptionEn: "一只鹳的迁巢给全城提了醒，却没给自己的巢找够高度。"
-descriptionZh: "A stork forecasts a flood whose full height it fails to foresee."
+descriptionEn: "A stork forecasts a flood whose full height it fails to foresee."
+descriptionZh: "一只鹳的迁巢给全城提了醒，却没给自己的巢找够高度。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The stork chooses a new height. The people choose boats. The continuing rain tests both decisions."
 authorNoteZh: "同一个征兆，鸟用来换地方，人用来备舟，两种准备的区别后来才显出来。"
 questionEn: "Which preparation leaves room for a mistaken forecast?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E6%83
 weight: 208
 ---
 
-## English retelling
+## English translation
 
-A stork moved its nest from a mound to the high post of a tomb gate. An elder took the move as a warning of flood, and Ziyou had the townspeople ready boats. The water rose over the mound and kept on rising until it reached the post. The stork circled its nest, crying, with nowhere to settle. It had foreseen trouble, Ziyou observed, but only part of the way.
+Ziyou was magistrate of Wucheng. A stork moved its nest from a mound at the outer gate to the marker at a tomb gate. The old keeper came to tell him. “Storks know when rain is coming. Would it move so suddenly unless the town was going to flood?” Ziyou took his word and had everyone get boats ready. In a few days a great flood covered the mound. Still it rained. The water was nearly level with the tomb marker. Above it the nest hung precariously, and the stork circled, crying, with nowhere to settle. “Poor thing,” said Ziyou. “It saw what was coming. If only it had seen a little further.”
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/xiguanzhi/ens)

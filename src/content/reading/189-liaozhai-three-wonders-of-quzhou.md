@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Three Wonders of Quzhou"
 titleZh: "衢州三怪"
-descriptionEn: "一座钟楼、一匹布和一声鸭叫，拼成衢州的三则夜话。"
-descriptionZh: "A bell tower, a strip of cloth and a duck call mark three nocturnal dangers."
+descriptionEn: "A bell tower, a strip of cloth and a duck call mark three nocturnal dangers."
+descriptionZh: "一座钟楼、一匹布和一声鸭叫，拼成衢州的三则夜话。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The series gradually strips away what one can see. All that remains of the third marvel is a call."
 authorNoteZh: "三个怪谈逐个拿走可见的线索，最后只留下一声鸭叫。"
 questionEn: "What would you draw for the last of three illustrations?"
@@ -24,4 +24,6 @@ weight: 189
 
 ## English translation
 
-Zhang Wozhong, who served at Quzhou, said people there dared not walk alone by night. A fierce one-horned ghost came down from the bell tower at the sound of footsteps. It left when people fled, though those who saw it often fell ill and died. A length of white cloth stretched beside a pond. Try to pick it up and it rolled you into the water. Then there was a duck ghost. The banks lay perfectly still. Hear a duck call and you fell ill.
+Zhang Wozhong, who served with the troops in Quzhou, said, “Once the town falls quiet nobody dares walk alone. On the bell tower lives a hideous ghost with a single horn. At the sound of footsteps it comes down. When the terrified walker runs, it too goes away. Yet people who see it fall ill, and many die. Then there’s a pond in town. At night a bolt of white cloth comes out and lies on the ground like a strip of silk. Stooping to pick it up, a passer-by is rolled into the water. There’s a duck ghost too. All is quiet and there isn’t a thing on the bank. Hear a duck call then, and you fall ill.”
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20360.html)

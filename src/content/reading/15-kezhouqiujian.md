@@ -24,7 +24,7 @@ publicDomain: true
 
 ## English translation
 
-> A man from Chu was crossing a river by boat when his sword fell into the water. He quickly carved a mark on the boat and said, “This is where my sword fell in.” When the boat reached the other bank, he climbed into the water and searched beneath the mark. The boat had moved on, while the sword had stayed where it fell. To search for the sword this way was surely a mistake.
+A man of Chu was crossing a river when his sword slipped overboard. At once he cut a notch in the boat. “Here,” he said. “This is where my sword fell.” When the boat came to a halt, he went into the water at the notch to look for it. The boat had travelled on. The sword had stayed where it fell. What a place to look for a sword!
 
 ## The mark and the moving boat
 
@@ -37,3 +37,5 @@ The passage appears in *Chajin*, a chapter concerned with observing the present.
 When a workflow fails, ask which assumption it carries. Does a command depend on a particular directory, version, or permission? Does a policy assume a system that has since changed? Listing those conditions can reveal whether the procedure still matches the task.
 
 The story offers a compact check: record the change, then update the search. This applies to technical work and everyday decisions. A useful method links an action to its current result; an earlier mark records a past moment.
+
+[Companion Chinese translation](https://www.shihuapp.com/shici/074bc1c)

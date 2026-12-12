@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "蛤"
-description: "A tiny crab leaves its shell-bound companion on a red tether."
+description: "一条红线，连着贝壳和出门觅食的小蟹。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "红线让一段平常看不见的依存关系变得可见。"
 question: "为什么讲述者一定要提到剪线的人？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 160
 ## 原文
 
 东海有蛤，饥时浮岸边，两壳开张；中有小蟹出，赤线系之，离壳数尺，猎食既饱，乃归，壳始合。或潜断其线，两物皆死。亦物理之奇也。
+
+## 白话译文
+
+东海有种蛤，饿了便浮到岸边，把两扇壳张开。里头爬出一只小蟹，身上系着根红线，在离壳几尺远的地方找吃的。小蟹吃饱回去，蛤才合拢。要是有人偷偷弄断红线，两样都会死。天地间还有这样的怪事。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20320.html)

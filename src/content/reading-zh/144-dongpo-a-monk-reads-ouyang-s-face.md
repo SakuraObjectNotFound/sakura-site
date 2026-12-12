@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "僧相欧阳公"
-description: "Ouyang Xiu recalls a prediction whose evidence is only partly open to inspection."
+description: "欧阳修转述少年时的一次相面，苏轼只敢核实其中一半。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "写到嘴唇，旁观者忽然承认自己不好意思打听。相术读到一半，变成了朋友间的分寸。"
 question: "“不敢问”替两个人各保留了什么？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 144
 ## 原文
 
 欧阳文忠公尝语：“少时有僧相我：‘耳白于面，名满天下；唇不著齿，无事得谤。’其言颇验。”耳白于面，则众所共见，唇不著齿，余亦不敢问公，不知其何如也。
+
+## 白话译文
+
+欧阳修曾告诉我：“我年轻时有位和尚给我看相，说我的耳朵比脸白，会名满天下；嘴唇贴不住牙，会平白挨骂。这两句还真挺灵。”耳朵比脸白，大家都看得见。至于嘴唇到底贴不贴牙，我也没敢请欧阳公张嘴给我看，实情就不知道了。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Doctor's Attendants"
 titleZh: "役鬼"
-descriptionEn: "夜路上来了两个高大的人，只有杨医的朋友吓了一跳。"
-descriptionZh: "A country doctor recognises two alarming figures on the road at night."
+descriptionEn: "A country doctor recognises two alarming figures on the road at night."
+descriptionZh: "夜路上来了两个高大的人，只有杨医的朋友吓了一跳。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Two ordinary nicknames make the alarming figures familiar company for the rest of the walk."
 authorNoteZh: "两个外号一报出来，夜路上的怪物便有了邻居似的面目。"
 questionEn: "At which moment might the doctor's friend finally relax?"
@@ -24,4 +24,6 @@ weight: 185
 
 ## English translation
 
-Doctor Yang of Shanxi practised acupuncture and could also command spirits. Ghosts held his mule and carried his whip whenever he went out. Returning late one night with a friend, he met two unusually tall figures. His friend was terrified. “Who goes there?” Yang asked. “Long-Legs Wang and Big-Head Li, here to welcome our master.” He told them to lead the way. They turned at once and waited whenever his lame mount fell behind, just like household servants.
+A Shanxi doctor named Yang was skilled with acupuncture and moxibustion and was said to command ghosts. Whenever he went out, ghosts held the mule and carried the whip. Returning one night with a friend, he met two extraordinarily tall figures. His friend was terrified. “Who’s there?” Yang asked. “Longlegs Wang and Bighead Li, come to welcome our master.” “Lead the way, then.” They turned on their heels and walked ahead. Whenever the donkey lagged, they stood waiting like servants.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20229.html)

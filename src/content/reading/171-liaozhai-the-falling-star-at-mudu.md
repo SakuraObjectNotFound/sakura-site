@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Falling Star at Mudu"
 titleZh: "化男"
-descriptionEn: "木渎的一颗落星，让一个家庭经历了哀哭和暗喜。"
-descriptionZh: "A falling star changes what one family believes about its only child."
+descriptionEn: "A falling star changes what one family believes about its only child."
+descriptionZh: "木渎的一颗落星，让一个家庭经历了哀哭和暗喜。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The same child wakes up. The parents' extra cause for delight tells us something about the world outside the courtyard."
 authorNoteZh: "同一个孩子醒来，父母的喜悦却多了一层。那层喜悦泄露了这个家庭所处的世道。"
 questionEn: "Who gets to interpret the change, and who gets just one line?"
@@ -24,4 +24,6 @@ weight: 171
 
 ## English translation
 
-In Mudu near Suzhou a girl sat in a courtyard at night. A star struck her on the crown and she fell down dead. Her elderly parents, who had no other child, cried for help. After a while she revived and smiled. “I am a boy now.” They examined the child and found it so. They quietly rejoiced at suddenly having a son. Strange indeed. This too took place in a dinghai year.
+A young woman in Mudu, near Suzhou, was sitting in the courtyard at night when a star fell and struck her head. She dropped as if dead. Her elderly parents had no son and this one daughter. They cried out and rushed to revive her. At length she opened her eyes and smiled. “I’m a man now!” They looked and found it so. The family saw no ill omen in it and privately rejoiced at so suddenly gaining a son. Strange indeed. This too happened in the dinghai year.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20244.html)

@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "蛙曲"
-description: "A compartmented box becomes a street musician's unlikely instrument."
+description: "十二格木盒被搬到街上，听众竟能从蛙鸣中认出曲调。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "这段文字只有一个象声词，却告诉我们听众认得曲子。"
 question: "作者如果给出曲名，十二只蛙会更好想象吗？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 169
 ## 原文
 
 王子巽言：在都时，曾见一人作剧于市，携木盒作格，凡十有二孔，每孔伏蛙。以细杖敲其首，辄哇然作鸣。或与金钱，则乱击蛙顶，如拊云锣之乐，宫商词曲，了了可辨。
+
+## 白话译文
+
+王子巽说，在京城时见过一个人在街上卖艺。那人带一只分成格子的木盒，一共十二个孔，每个孔里都伏着一只青蛙。细棍敲哪只的脑袋，哪只就哇地一声叫。有人给钱，他便一阵快敲，仿佛在打云锣。高低音和曲调，听得清清楚楚。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20098.html)

@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "记朝斗"
-description: "An offering takes place in a brief clearing between two spells of rain."
+description: "一次北斗祭祀的前后，风雨恰好开出一段晴空。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "雨停、行礼、雨又落，短短一个天气空隙就容下了一场完整的仪式。文字也随撤奠立即收住。"
 question: "若雨一直没有回来，这则记录的结尾会有何不同？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 146
 ## 原文
 
 绍圣二年五月望日，敬造真一法酒成，请罗浮道士邓守安拜奠北斗真君。将奠，雨作，已而清风肃然，云气解駮，月星皆见，魁标皆爽。彻奠，阴雨如初。谨拜首稽首而记其事。
+
+## 白话译文
+
+绍圣二年五月十五日，我恭敬酿成了真一法酒，请罗浮山道士邓守安向北斗真君行礼奠酒。正要献酒，雨下起来；过了一会儿，一阵清风，云气散开，月亮和星星都露出来，北斗的星和斗杓看得分明。等撤下供品，天又跟先前一样阴雨沉沉。我俯身叩首，郑重记下这件事。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

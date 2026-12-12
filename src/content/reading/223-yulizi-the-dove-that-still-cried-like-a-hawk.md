@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Dove That Still Cried Like a Hawk"
 titleZh: "鹰化为鸠"
-descriptionEn: "鹰变成鸠以后，旧日的叫声在树林里还管用多久？"
-descriptionZh: "A dove retains the voice of the hawk it once was."
+descriptionEn: "A dove retains the voice of the hawk it once was."
+descriptionZh: "鹰变成鸠以后，旧日的叫声在树林里还管用多久？"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The flock hears a voice; the crow takes a look. That difference rearranges the whole wood."
 authorNoteZh: "第一次群鸟只听声音，第二次乌鸦探头去看，这才改写了林中的秩序。"
 questionEn: "What might the dove believe about itself if the crow never looked?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%B7
 weight: 223
 ---
 
-## English retelling
+## English translation
 
-A hawk turned into a dove, down to its beak and claws. Catching sight of a flock it forgot itself and cried out like a hawk. The other birds cowered. Presently a crow peered out, recognised the dove's plumage and called the others. The frightened dove took cover in the brush with the crows after it. Its old voice had outlasted the power that once went with it.
+Once an eagle of Mount Wen had turned into a dove, feathers, talons and beak were all a dove’s. Flying among the trees, it saw birds flocking together. With a start it forgot what it had become and gave an eagle’s cry. Every bird cowered. After a while a crow stole a look from cover. Those were a dove’s claws, beak and feathers. Out it came, scolding. The dove flustered. Beak and claws were no use in a fight, and it dived into the scrub. The crow called its friends to chase it, and it was hard put to escape. Yulizi said, “The eagle is a fierce bird. Changed into a dove, it had lost what once it could rely on. Yet it brought trouble upon itself with a cry. So a wise person makes peace with what has been allotted and has a great capacity to forbear.”
+
+[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63271.html)

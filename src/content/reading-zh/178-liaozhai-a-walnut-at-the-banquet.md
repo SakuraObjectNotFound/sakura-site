@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "晋人"
-description: "A walnut at the tea table changes the course of an arranged confrontation."
+description: "一桌原有别意的酒席，到上茶果时便分出了结果。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "核桃原本只是待客的果子，碎裂的一声替一场争斗写了结尾。"
 question: "客人知道这场宴席原来的用意吗？你从哪里判断？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 178
 ## 原文
 
 晋人某，有勇力，不屑格拒之术，而搏技家当之尽靡。过中州，有少林弟子受其辱，忿告其师，群谋设席相邀，将以困之。既至，先陈茗果。胡桃连壳，坚不可食。某取就案边，伸食指敲之，应手而碎。寺众大骇，优礼而散。
+
+## 白话译文
+
+山西有个很有力气的人，瞧不上那些格斗招式，练拳的人碰上他却个个落败。他过中州时让一名少林弟子受了辱，那弟子气冲冲地告诉师父。大伙儿商量，请他来吃饭，席间给他个难堪。客人刚到，先上茶果。核桃连壳摆着，坚硬得没法入口。他拈起一个放到桌沿，伸出食指一敲，壳应手而碎。满寺的人看呆了，好好招待一番，各自散去。
+
+[白话参读 · 《黄将军》篇末附记](https://liaozhai.5000yan.com/20237.html)

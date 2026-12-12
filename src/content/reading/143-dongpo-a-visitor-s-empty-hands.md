@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "A Visitor's Empty Hands"
 titleZh: "卓契顺禅话"
-descriptionEn: "千里来客，两手空空，却在告别时做出一个负重的动作。"
-descriptionZh: "A visitor crosses mountains and sea with no visible gift."
+descriptionEn: "A visitor crosses mountains and sea with no visible gift."
+descriptionZh: "千里来客，两手空空，却在告别时做出一个负重的动作。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "One gesture measures the weight of the gift. All those miles of travelling are back on the visitor's shoulders."
 authorNoteZh: "不用让客人开口，一个挑担的动作已经回答了礼物有多重。来路的几千里在这一刻回到了他的肩上。"
 questionEn: "What would an explanatory line from the visitor spoil?"
@@ -24,4 +24,6 @@ weight: 143
 
 ## English translation
 
-Zhuo Qishun, a lay helper at Dinghui Monastery in Suzhou, travelled thousands of li over mountains and sea to see how Dongpo fared. “What local produce have you brought?” Dongpo asked. Qishun spread his hands. “A pity to have come all that way empty-handed.” Qishun mimed shouldering a load and walked off at his ease.
+Zhuo Qishun, a lay attendant at Dinghui Monastery in Suzhou, crossed mountains and sea and thought nothing of the thousands of miles between us, just to ask how I was. “What local delicacy have you brought me?” I asked. He spread his hands. “All that way, and empty-handed. What a pity.” He bent his shoulder as though he bore a heavy load, and sauntered off.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

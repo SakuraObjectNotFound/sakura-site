@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "A Bowl of Bean Leaves"
 titleZh: "羹藿"
-descriptionEn: "逃难时喝过的豆叶汤，回家再煮就没有了原来的滋味。"
-descriptionZh: "A man tries at home to reproduce the meal he loved while fleeing danger."
+descriptionEn: "A man tries at home to reproduce the meal he loved while fleeing danger."
+descriptionZh: "逃难时喝过的豆叶汤，回家再煮就没有了原来的滋味。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "One can cook the leaves again. Recreating the kindness of that first meal is a different undertaking."
 authorNoteZh: "重新煮一碗容易，要重现第一次喝汤时别人的好意就难了。"
 questionEn: "How much of the flavour of a meal you remember belongs to the occasion?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%BE
 weight: 200
 ---
 
-## English retelling
+## English translation
 
-Fleeing danger, Zishu of Zheng ate bean-leaf broth at a countryman's house. It tasted wonderful. Back home he picked the leaves and cooked them again. The flavour had gone. Yulizi asks what has changed, the leaves or the man. He recalls a king who offered a fortune for a lost shoe because it had accompanied him through hardship.
+Fleeing raiders, Zishu of Zheng took refuge in the fields. A countryman made him bean-leaf soup. Delicious! Back home he longed for it, gathered leaves and tried them again. All the savour had gone. Yulizi said, “Did the leaves taste different? Human feeling accounts for it. A man grows rich and casts off his wife, or rises high and forgets his kin. His circumstances have changed his taste for people. King Zhao of Chu once lost a shoe in flight and offered a hundred pieces of gold for its return. ‘I remember,’ he said, ‘that it went with me through trouble.’ When he rewarded service, even those whose turn had yet to come bore him no grudge. No clever management there. They felt his sincerity.”
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/genghuo/ens)

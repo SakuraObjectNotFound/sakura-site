@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Before Huang Became a General"
 titleZh: "黄将军"
-descriptionEn: "两位举人进京的盘缠，改变了同行人的前程。"
-descriptionZh: "Two travelling scholars get their purses back and help a companion enter the army."
+descriptionEn: "Two travelling scholars get their purses back and help a companion enter the army."
+descriptionZh: "两位举人进京的盘缠，改变了同行人的前程。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The scholars' recovered purses become the means for Huang to change his life. That second exchange completes the tale."
 authorNoteZh: "两只失而复得的钱袋，后来又变成他投军的盘缠。"
 questionEn: "At what point does the adventure become a story about all three travellers?"
@@ -24,4 +24,6 @@ weight: 173
 
 ## English translation
 
-In his obscure days Huang Degong travelled to the capital with two examination graduates. Robbers waylaid them. The scholars knelt and handed over their money. Unarmed, Huang lifted a mule and hurled it. Horse and rider fell. Huang fought off the robber and returned the scholars' purses. Impressed, the two helped pay his way into the army. Repeated feats eventually earned him the embroidered robe and jade of high office.
+Before Huang Degong became Marquis Jingnan, he was on his way to the capital with two examination graduates when robbers stopped them. His companions fell to their knees and offered their money. Furious and unarmed, Huang picked up a mule by its legs and threw it. Horse and rider went down together. A blow from Huang broke the robber’s arm. He recovered the purse and gave it back. Impressed, the two graduates supplied him with money and urged him to enlist. Many a distinguished action later, he wore the python robe and jade belt of high office.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20237.html)

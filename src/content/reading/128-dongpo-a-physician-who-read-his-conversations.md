@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "A Physician Who Read His Conversations"
 titleZh: "庞安常耳聩"
-descriptionEn: "一位听不见的医生与苏轼用笔交谈。"
-descriptionZh: "Su Shi and a deaf physician find a way to talk on paper."
+descriptionEn: "Su Shi and a deaf physician find a way to talk on paper."
+descriptionZh: "一位听不见的医生与苏轼用笔交谈。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The joke depends on the pair. Su changes the description of his own body as well as that of the doctor."
 authorNoteZh: "最妙的是“吾与君”。苏轼把自己也写进了沟通方式的变化里，两个人各换了一个器官。"
 questionEn: "What would be lost if only the doctor's eyes were mentioned?"
@@ -24,4 +24,6 @@ weight: 128
 
 ## English translation
 
-Pang Anchang of Qizhou was a skilled physician and deaf. To converse with him one had to write. Dongpo laughed: “We are an extraordinary pair. My hand serves as my mouth and your eyes as your ears. How could anyone call us ordinary?”
+Pang Anchang of Qizhou is a fine physician and deaf. To make yourself understood you write down what you want to say. Dongpo laughed. “What an extraordinary pair we are! I use my hand for a mouth and you use your eyes for ears. Aren’t we extraordinary?”
+
+[The same conversation in Luo Ning’s translation of the Shahu visit](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=5&rentId=105712)

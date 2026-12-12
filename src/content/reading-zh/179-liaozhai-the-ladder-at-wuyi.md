@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "武夷"
-description: "A prefect commissions a ladder to investigate the summit of a sheer cliff."
+description: "几百人搭了三年的梯子，通往武夷石壁顶上的秘密。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "三年工夫写得很慢，木架倒下只用一瞬。这两种时间都在同一座梯子里。"
 question: "山顶那只脚，在你看来是在阻止他还是救他？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 179
 ## 原文
 
 武夷山有削壁千仞，人每于下拾沈香玉块焉。太守闻之，督数百人作云梯，将造顶以觇其异，三年始成。太守登之，将及巅，见大足伸下，一拇指粗于𢭏衣杵，大声曰：“不下，将堕矣！”大惊，疾下。才至地，则架木朽折，崩坠无遗。
+
+## 白话译文
+
+武夷山有一面极高极陡的峭壁，人常在崖下捡到沉香和玉块。太守听说了，督着几百人搭云梯，想上去看个究竟，足足三年才搭好。他快爬到顶，忽见一只大脚伸下来，一个大脚趾就比捣衣杵粗。一声大喝：“还不下去，就要掉下去了！”他吓得赶紧往下爬。脚才着地，搭架的木头便朽折坍塌，一根也没剩下。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20288.html)

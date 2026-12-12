@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Music for Twelve Frogs"
 titleZh: "蛙曲"
-descriptionEn: "十二格木盒被搬到街上，听众竟能从蛙鸣中认出曲调。"
-descriptionZh: "A compartmented box becomes a street musician's unlikely instrument."
+descriptionEn: "A compartmented box becomes a street musician's unlikely instrument."
+descriptionZh: "十二格木盒被搬到街上，听众竟能从蛙鸣中认出曲调。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A single croak stands in for the whole orchestra. The audience supplies the tune it recognises."
 authorNoteZh: "这段文字只有一个象声词，却告诉我们听众认得曲子。"
 questionEn: "Would naming a tune make the twelve frogs easier to hear?"
@@ -24,4 +24,6 @@ weight: 169
 
 ## English translation
 
-Wang Zixun once saw a street performer in the capital carrying a wooden box divided into twelve openings, each with a frog inside. A tap from a slender stick drew a croak. For a coin he played across their heads like a set of little gongs. The notes and melodies of familiar songs could be made out quite clearly.
+Wang Zixun once saw a street performer in the capital carrying a divided wooden box. There were twelve openings and a frog crouched in each. At a tap on the head from a slender stick the frog would croak. Given a coin, the man struck the heads in quick succession, like a player at a rack of small gongs. One could make out the notes and follow the tune perfectly.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20098.html)

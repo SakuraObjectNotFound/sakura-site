@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Peng in the Saddlebag"
 titleZh: "彭二挣"
-descriptionEn: "禹城的两位同行人，中途只剩下一头看似无人的坐骑。"
-descriptionZh: "A rider disappears, leaving his donkey and a cry from an unexpected place."
+descriptionEn: "A rider disappears, leaving his donkey and a cry from an unexpected place."
+descriptionZh: "禹城的两位同行人，中途只剩下一头看似无人的坐骑。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The empty saddle sets a puzzle for the eyes. The cry hands the search over to the ears."
 authorNoteZh: "先见空鞍，再循声找包，旅伴的眼睛和耳朵替读者分了工。"
 questionEn: "How would the ending feel without the remark about the fox?"
@@ -24,4 +24,6 @@ weight: 187
 
 ## English translation
 
-Han Gongfu of Yucheng said he once rode beside Peng Erzheng. He looked round and only Peng's riderless donkey kept pace. A cry for help came from the bedding bag. Looking close he saw a heavy bulge, held fast inside. The mouth was sewn tight. When he cut the stitches Peng lay curled up like a dog. Once out, Peng could no more say how he had got in than Han could. A fox troubled his household, people said, and many such things happened there.
+Han Gongfu of Yucheng told this himself. “Peng Erzheng, a man from my county, was travelling beside me. I looked back and he was gone. His riderless donkey still followed. I heard an urgent cry for help and traced it to the bedding bag. There was a great bulge in it. Though all the weight hung on one side, it hadn’t fallen off. The mouth was sewn so tight I had to cut the thread. There lay Peng, curled up like a dog. Once out, he had no more idea than I how he had got in. A fox spirit plagued his household. They had any number of stories of this sort.”
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20327.html)

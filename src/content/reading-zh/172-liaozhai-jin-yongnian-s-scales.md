@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "金永年"
-description: "A merchant's habit of weighing fairly enters a dream late in life."
+description: "一杆公平的秤，出现在老商人的得子梦里。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "妻子那句直白的反驳，让这个报德故事里多了一个活人的声音。"
 question: "如果由妻子讲这个梦，她会从哪里讲起？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 172
 ## 原文
 
 利津金永年，八十二岁无子，媪亦七十八岁，自分绝望。忽梦神告曰：“本应绝嗣，念汝贸贩平准，赐予一子。”醒以告媪。媪曰：“此真妄想。两人皆将就木，何由生子？”无何，媪腹震动；十月，竟举一男。
+
+## 白话译文
+
+利津人金永年八十二岁，膝下无子。老伴也七十八了，两人原已死了心。一天他梦见神对他说：“你本来命中无后，念你做买卖向来公平，送你一个儿子。”醒来告诉老伴。她说：“你真会胡思乱想。咱俩都是快进棺材的人了，哪还能生儿子？”没过多久，她肚里竟有了动静。十个月后，当真生下个男孩。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20119.html)

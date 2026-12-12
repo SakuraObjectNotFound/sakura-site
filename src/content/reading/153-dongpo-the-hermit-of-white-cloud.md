@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "The Hermit of White Cloud"
 titleZh: "白云居士"
-descriptionEn: "一位父辈故人的诗句，在西湖被重新发现并刻上石头。"
-descriptionZh: "Lines encountered at West Lake call an old family friend to mind."
+descriptionEn: "Lines encountered at West Lake call an old family friend to mind."
+descriptionZh: "一位父辈故人的诗句，在西湖被重新发现并刻上石头。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A chance encounter with a few lines brings a father's friend back to mind. A stone memorial begins with an accident of reading."
 authorNoteZh: "遇见几句诗，先想起的是父亲的朋友，最后才想到刻石。纪念在这里从偶遇开始。"
 questionEn: "Which likeness of the recluse survives in an inscription of his verses?"
@@ -24,4 +24,6 @@ weight: 153
 
 ## English translation
 
-Zhang Yu, a recluse of western Shu and a friend of my late father, lived by White Cloud Brook below Mount Min and took his name from it. He had ambitions for the country but prized his independence and found little he could agree to. He grew old outside official life, without making a show of austerity for fame. At West Lake I came upon lines he had left at Jingxuan. Remembering him with respect, I asked a monk to carve them in stone.
+Zhang Yu, a recluse of western Shu, was a friend of my late father. He lived by White Cloud Brook below the Min Mountains and called himself the Recluse of the White Clouds. He had ambitions for the government of the world. His self-respect made it hard for him to come to terms with others, and he grew old and died in the country. He was far removed from those who starve themselves gaunt and yellow for the name of hermit. At the Quiet Pavilion by West Lake I happened on some lines he had left there. Remembering him with affection and respect, I asked the monks to cut them in stone.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

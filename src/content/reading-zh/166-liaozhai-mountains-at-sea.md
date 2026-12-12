@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "海大鱼"
-description: "A seasonal explanation accounts for mountains that move out to sea."
+description: "海岸忽然多了重叠的山岭，后来又一齐消失。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "海里最陌生的生物，过的却是岸上人最熟悉的节。"
 question: "换一个节日，这种解释还能说服故事里的人吗？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 166
 ## 原文
 
 海滨故无山。一日，忽见峻岭重迭，绵亘数里，众悉骇怪。又一日，山忽他徙，化而乌有。相传海中大鱼，值清明节，则携眷口往拜其墓，故寒食时多见之。
+
+## 白话译文
+
+海边原本没有山。一天，人们忽然看见一重重高岭，接连好几里，都吓了一跳。又过了一天，山居然搬去了别处，眼前什么也没了。传说海里的大鱼每逢清明便带着一家大小去扫墓。难怪寒食前后，人们常会看见这样的“山”。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/19990.html)

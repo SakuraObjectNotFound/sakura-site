@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Rabbits Made of Earth"
 titleZh: "土化兔"
-descriptionEn: "从兰州猎场带回的兔子，有的身上还带着土的形质。"
-descriptionZh: "A hunting report gives a region a new story about the earth."
+descriptionEn: "A hunting report gives a region a new story about the earth."
+descriptionZh: "从兰州猎场带回的兔子，有的身上还带着土的形质。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The report moves from one hunting party to a whole region telling the story. That change of scale caught my eye."
 authorNoteZh: "“争传”两字把猎物与传闻放在了两个不同的地方。"
 questionEn: "What step lies between the hunters' find and the region's explanation?"
@@ -24,4 +24,6 @@ weight: 157
 
 ## English translation
 
-When Marquis Zhang Yong commanded Lanzhou he went hunting and brought back many rabbits. Some still had half a body, or both thighs, made of earth. Word flew through Qin that soil could turn into rabbits. Here was another puzzle in the workings of things.
+When Zhang Yong, Marquis Jingni, held the garrison at Lanzhou, he went hunting and took a great many hares. Half the body of one was still earth. On another, both thighs were earth. Word raced through Guanzhong that earth could turn into hares. Here is another of nature’s workings I cannot account for.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20410.html)

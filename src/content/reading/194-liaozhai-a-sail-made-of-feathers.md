@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "A Sail Made of Feathers"
 titleZh: "外国人"
-descriptionEn: "澳门来了一条船，羽衣里的十一位幸存者说起五年漂流。"
-descriptionZh: "Eleven survivors reach Macao with feather garments and an account of five missing years."
+descriptionEn: "Eleven survivors reach Macao with feather garments and an account of five missing years."
+descriptionZh: "澳门来了一条船，羽衣里的十一位幸存者说起五年漂流。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The feathers first appear as a spectacle. After the five-year account they read as the work of survivors."
 authorNoteZh: "初见时羽衣像一件奇观，听完五年的漂流，它才显出是幸存者的手艺。"
 questionEn: "Why show the feathers before letting the survivors speak?"
@@ -24,4 +24,6 @@ weight: 194
 
 ## English translation
 
-One autumn a great vessel drifted into Lingnan with eleven people splendidly dressed in feathers. They said they were from Luzon. A storm had wrecked their ship. They alone had clung to a timber and reached an island, where for five years they caught birds and insects by day, slept in a cave at night and wove feathers into a sail. Another wreck drifted in without oars or sails. They boarded it for home. A further gale swept them to Macao. The governor petitioned to have them sent back to their country.
+In the autumn of a jisi year a great vessel drifted in from the open sea to Lingnan. Its eleven occupants wore birds’ feathers of dazzling colours. “We’re from Luzon,” they said. “Our boat capsized in a gale. Dozens drowned. The eleven of us held on to a log and reached a large island alive. For five years we caught birds and insects by day, sheltered in a cave at night, and wove feathers into sails. Then another boat drifted in stripped of sculls and sails, another wreck of the wind, we supposed. We boarded her to go home and a gale carried us to Macao.” The governor reported their case to the throne and sent them home.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20384.html)

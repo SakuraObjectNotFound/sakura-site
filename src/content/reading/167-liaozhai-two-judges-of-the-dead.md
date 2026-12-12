@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Two Judges of the Dead"
 titleZh: "阎罗"
-descriptionEn: "两位自称夜里做阎罗的人，核对起昨夜的差事。"
-descriptionZh: "One judge of the dead calls on another to compare the previous night's business."
+descriptionEn: "One judge of the dead calls on another to compare the previous night's business."
+descriptionZh: "两位自称夜里做阎罗的人，核对起昨夜的差事。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "“Nothing much” makes the house-sized blossom sound like the ordinary business of a shift."
 authorNoteZh: "“无他事”后面跟着房子那么大的莲花，像听两个人随口交班。"
 questionEn: "Would the exchange work if Ma mentioned the lotus first?"
@@ -24,4 +24,6 @@ weight: 167
 
 ## English translation
 
-Mr Xu Xing of Yizhou said that by night he served as judge of the dead. A scholar named Ma made the same claim. Xu called on him and asked what business he had handled the previous night. Nothing much, said Ma. He had seen Zuo Luoshi off to heaven. A lotus had fallen from the sky, each blossom the size of a house.
+Xu Xing of Yizhou said he served at night as King of the Dead. A scholar named Ma in the same prefecture said the same. Xu went to his house to ask what business he had dealt with below the night before. “Nothing much,” Ma replied. “I saw Zuo Luoshi off to Heaven. Lotus flowers fell from the sky, each as big as a house.”
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20178.html)

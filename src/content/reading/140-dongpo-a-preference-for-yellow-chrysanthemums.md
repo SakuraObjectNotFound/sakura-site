@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "A Preference for Yellow Chrysanthemums"
 titleZh: "勃逊之"
-descriptionEn: "席间一句论菊花的话，让苏轼记下了说话的人。"
-descriptionZh: "One firm opinion about chrysanthemums leaves a lasting impression."
+descriptionEn: "One firm opinion about chrysanthemums leaves a lasting impression."
+descriptionZh: "席间一句论菊花的话，让苏轼记下了说话的人。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Everyone else is excited about novelty; Xunzhi holds out for yellow. Su leaves us the remark instead of supplying a character sketch."
 authorNoteZh: "别人兴致勃勃谈新品，他只认黄色。苏轼没有替我们总结朋友的性格，留下一句挑花的话就够了。"
 questionEn: "Do you hear stubbornness, taste or both?"
@@ -24,4 +24,6 @@ weight: 140
 
 ## English translation
 
-At a gathering with Zhu Bo, called Xunzhi, in Ying, someone spoke of the people of Luoyang who graft flowers, bringing out new varieties every year, especially chrysanthemums. Xunzhi said, “Yellow is the proper colour for a chrysanthemum. The rest are beneath consideration.” Shuxiang of old knew Zong Mie from a single utterance. So it was with me and Xunzhi.
+I was talking with Zhu Bo, called Xunzhi, at Ying. Someone spoke of the grafting done at Luoyang, fresh varieties every year, chrysanthemums above all. “A chrysanthemum ought properly to be yellow,” said Xunzhi. “I have little time for the rest.” Long ago Shuxiang heard one remark from Zong Mie and knew his man. One remark from Xunzhi did much the same for me.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Examiner in the Light"
 titleZh: "魁星"
-descriptionEn: "房中忽然大亮，持笔的身影让读书人以为前程已定。"
-descriptionZh: "A candidate takes a bright apparition as a promise about his future."
+descriptionEn: "A candidate takes a bright apparition as a promise about his future."
+descriptionZh: "房中忽然大亮，持笔的身影让读书人以为前程已定。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The figure merely resembles Kui Xing. Zhang himself turns a brush into an examination result."
 authorNoteZh: "“若”字留下了一点距离，张生自己却径直把这支笔认作捷报。"
 questionEn: "Who could answer the narrator's final question?"
@@ -24,4 +24,6 @@ weight: 175
 
 ## English translation
 
-Zhang Jiyu lay awake in Yuncheng when light filled the room. A spirit stood with a brush, looking like Kui Xing, patron of examination candidates. Zhang sprang up and bowed. The light soon faded. Convinced it foretold first place, he thought highly of his prospects. He achieved little. His family declined, his kin died one by one and he alone remained. How had Kui Xing brought such grief?
+Zhang Jiyu of Yuncheng lay awake when light suddenly filled his room. A spirit stood there, brush in hand, looking like Kuixing, patron of successful candidates. Zhang jumped up and bowed his head to the floor. The light soon went out. He grew rather pleased with himself. Surely first place in the examinations was in store. Yet he achieved little, his household declined, and his kin died one after another until he alone was left. Why should a visit from Kuixing bring disaster where a blessing was due?
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20149.html)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Daylight at Midnight"
 titleZh: "夜明"
-descriptionEn: "船上人看见海面升起两只眼睛，岸上人只记得夜里天亮过。"
-descriptionZh: "At sea and ashore, two groups recall different parts of the same strange night."
+descriptionEn: "At sea and ashore, two groups recall different parts of the same strange night."
+descriptionZh: "船上人看见海面升起两只眼睛，岸上人只记得夜里天亮过。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The people ashore can testify to the light alone. The two accounts overlap just enough to be intriguing."
 authorNoteZh: "岸上人只能确认那晚确实亮过。两组证词恰好没有完全重合。"
 questionEn: "What part of the other group's account can each group confirm?"
@@ -24,4 +24,6 @@ weight: 183
 
 ## English translation
 
-A merchant vessel in the South Sea lit up like morning in the third watch. The passengers rose. A creature stood half out of the water like a mountain. Its eyes were two rising suns. The sailors could give it no name. They all crouched and watched until it sank and darkness returned. In Fujian people spoke of a night that had brightened and darkened again. The travellers reckoned it was the very night of their encounter.
+A merchant was crossing the Southern Sea. At the third watch the boat grew light as daybreak. He got up to see half of something immense rising out of the water like a mountain. Its eyes were two rising suns and their rays lit the whole earth. Frightened, he asked the sailors. Nobody knew what it was. Together they lay flat and watched. After a while it sank slowly back and darkness closed in. Later, in Fujian, everyone spoke of the strange night that had brightened and gone dark again. They reckoned the date. It was the night of the sighting at sea.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20242.html)

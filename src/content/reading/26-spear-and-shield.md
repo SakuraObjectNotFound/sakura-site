@@ -24,8 +24,10 @@ publicDomain: true
 
 ## English translation
 
-A man of Chu was selling a shield and a spear. Praising the shield, he said, “So strong is my shield that nothing can pierce it.” Then he praised the spear. “So keen is my spear that it will pierce anything.” Someone asked, “What would happen if you drove your spear into your shield?” The man had no answer. A shield that nothing can pierce and a spear that can pierce anything cannot both exist in the same world.
+A man of Chu had shields and spears for sale. “A stout shield, mine. Nothing can pierce it!” Then for the spear. “A keen spear, mine. There’s nothing it won’t pierce!” Someone asked, “And if you put that spear of yours to that shield of yours?” The man had no answer. A shield that nothing can pierce and a spear that can pierce anything cannot both have a place in the same world.
 
 ## Back in the chapter
 
 Each claim reaches beyond the object in the seller's hand. The chapter uses the exchange to ask whether two separate tributes to the rulers Yao and Shun can stand together. Read one tribute alone and it is easy to miss the condition it sets for the other.
+
+[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/957243.htm)

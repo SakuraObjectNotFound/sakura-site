@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Taking Leave of Stone Pagoda"
 titleZh: "别石塔"
-descriptionEn: "叫作石塔的僧人起了身，送别成了一段机锋。"
-descriptionZh: "A monk's name turns a hurried farewell into a lively exchange."
+descriptionEn: "A monk's name turns a hurried farewell into a lively exchange."
+descriptionZh: "叫作石塔的僧人起了身，送别成了一段机锋。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The monk need only stand up to turn a name into a pagoda. By the time the ants arrive, a crack has become a kindness."
 authorNoteZh: "和尚只消一站，人名就成了眼前的塔。最后的小蚂蚁使“有缝”从挑剔的一句话变成容身的好处。"
 questionEn: "Which line changes the meaning of the joints?"
@@ -24,4 +24,6 @@ weight: 138
 
 ## English translation
 
-The monk Stone Pagoda came to bid me farewell. “I have passed so hurriedly,” I said, “that I regret never seeing the stone pagoda.” The monk stood up. “Is this a brick pagoda in the way?” “It has joints,” I said. “If it had no joints, how would it accommodate the ants of the world?” I nodded my agreement.
+The monk Stone Pagoda came to take leave. “Such a hurried visit,” I said. “A pity I never set eyes on Stone Pagoda.” He stood up. “And what have you here, a tower of bricks?” “This one has cracks.” “If there were no cracks, where would the ants and little creatures of this world find room?” I nodded.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

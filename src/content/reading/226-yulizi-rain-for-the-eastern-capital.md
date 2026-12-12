@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Rain for the Eastern Capital"
 titleZh: "东都旱"
-descriptionEn: "旱到池水见底时，有人才提出求雨也可能带来后患。"
-descriptionZh: "At the end of a drought, the elders ask a question about the rain."
+descriptionEn: "At the end of a drought, the elders ask a question about the rain."
+descriptionZh: "旱到池水见底时，有人才提出求雨也可能带来后患。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Today's scorched earth gives the petitioners a reason I can feel. That makes their later regret harder to dismiss."
 authorNoteZh: "“朝不谋夕”给了求雨者一个可以理解的理由，使事后的悔意有了分量。"
 questionEn: "Standing beside the dry lake, what would you ask the elders about the danger ahead?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E6%9D
 weight: 226
 ---
 
-## English retelling
+## English translation
 
-A drought scorched the fields and emptied a lake. A shaman proposed rousing the creature in a mountain pool. The elders warned that even if it brought rain they would have trouble afterward. The people, feeling as if they sat on live coals, could think no further than the evening. The creature rose before the third offering was finished. Rain came for three days, trees came down and four rivers overflowed.
+Late in the reign of Emperor Min of Han, drought scorched the eastern capital. The wild grass shrivelled and Kunming Pool ran dry. A shaman of Luo told the elders, “Something numinous in a deep pool on South Mountain can be roused.” “A flood dragon,” they replied. “Leave it alone. Even if rain comes, trouble will follow.” The people said, “We’re sitting on hot coals. We can hardly see our way from morning to evening. Who has time for what comes later?” They took the shaman to the pool to pray. Before the third libation a dragon wound its way out. Wind went roaring through the valleys. Thunder and rain followed, uprooting trees. For three days it poured. The Yi, Luo, Chan and Jian rivers all overflowed and the eastern capital was in dire straits. Only then did the people wish they had heard the elders out.
+
+[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/dongduhan/ens)

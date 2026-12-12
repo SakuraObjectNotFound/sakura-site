@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "化男"
-description: "A falling star changes what one family believes about its only child."
+description: "木渎的一颗落星，让一个家庭经历了哀哭和暗喜。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "同一个孩子醒来，父母的喜悦却多了一层。那层喜悦泄露了这个家庭所处的世道。"
 question: "谁有机会解释这次变化，谁只说了一句话？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 171
 ## 原文
 
 苏州木渎镇有民女夜坐庭中，忽星陨中颅，仆地而死。其父母老而无子，止此女，哀呼急救。移时始苏，笑曰：“我今为男子矣！”验之，果然。其家不以为妖，而窃喜其暴得丈夫也。奇已。亦丁亥间事。
+
+## 白话译文
+
+苏州木渎镇有个姑娘，夜晚坐在院里，忽然一颗星坠下来打在头上，当场倒地，像是死了。父母上了年纪，没有儿子，只有这一个女儿，哭喊着赶紧救她。过了好一会儿她才醒，笑道：“我如今是个男子了！”一看果然如此。家里人没把它当妖事，倒为家中忽然多了个男丁暗自欢喜。真奇。这也是丁亥年间的事。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20244.html)

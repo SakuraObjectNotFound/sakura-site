@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "黄将军"
-description: "Two travelling scholars get their purses back and help a companion enter the army."
+description: "两位举人进京的盘缠，改变了同行人的前程。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "两只失而复得的钱袋，后来又变成他投军的盘缠。"
 question: "从黄得功的哪一个动作开始，这成了三个人的故事？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 173
 ## 原文
 
 黄靖南得功微时，与二孝廉赴都，途遇响寇。孝廉惧，长跪献资。黄怒甚，手无寸铁，即以两手握骡足，举而投之。寇不及防，马倒人堕。黄拳之臂断，搜橐而归孝廉。孝廉服其勇，资劝从军。后屡建奇勋，遂腰蟒玉。
+
+## 白话译文
+
+后来封靖南侯的黄得功，还没发迹时，同两位举人进京，半路遇上强盗。两个举人吓得跪下交钱。黄得功大怒，手里没兵器，竟提起骡子朝强盗掷过去。强盗猝不及防，人仰马翻，又挨了一拳，胳膊也断了。黄得功搜出钱袋还给两人。两人佩服他的胆力，拿钱资助他，劝他从军。后来他屡立奇功，终于穿上了高官的蟒袍，系上玉带。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20237.html)

@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "红丝石"
-description: "A collector's specimen settles an argument about stone."
+description: "从骰盆到藏石，同一种石头有两种身价。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "骰盆和名藏说的是同一种石，判断的落差可能只来自手里那一块。结尾的“今观”给赞语加上了见证人。"
 question: "怎样的亲眼所见足以改变对一类东西的评价？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 123
 ## 原文
 
 唐彦猷以青州红丝石为甲。或云：“惟堪作骰盆，盖亦不见佳者。”今观雪庵所藏，乃知前人不妄许尔。
+
+## 白话译文
+
+唐彦猷把青州的红丝砚石排在第一。有人说，这种石头做个掷骰子的盘子还行；想来那人没见过上等货色。今天看了雪庵收藏的那块，我才明白，前人夸它，真有他的道理。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

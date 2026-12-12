@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Thunder God in the Courtyard"
 titleZh: "雷公"
-descriptionEn: "小雨天闯进屋里的雷公，在院中等来一场救急的大雨。"
-descriptionZh: "A thunder god stranded in a courtyard waits for the weather to turn."
+descriptionEn: "A thunder god stranded in a courtyard waits for the weather to turn."
+descriptionZh: "小雨天闯进屋里的雷公，在院中等来一场救急的大雨。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "With the clouds down at the eaves, thunder seems to have a short, muddy journey home."
 authorNoteZh: "从房梁到院子，再到压低的云层，雷声获得了一条回家的路线。"
 questionEn: "What do the horse-like voices in the clouds seem to be doing?"
@@ -24,4 +24,6 @@ weight: 188
 
 ## English translation
 
-During a dim shower the mother of Wang Congjian of Bozhou saw the winged thunder god enter her room carrying a hammer. Terrified, she emptied a chamber pot over him. He tried to fly but could only tumble about the yard, bellowing like an ox. Clouds sank to the eaves, answering him with sounds like horses. At last a downpour washed him clean. He departed in a thunderclap.
+Wang Congjian’s mother in Bozhou was sitting indoors in the gloom of a light rain. In flew the Thunder God, wings beating, hammer in hand. Terrified, she flung the contents of a chamber pot over him. He recoiled as if struck with an axe and turned to flee. Beat his wings as he might, he could only stumble about the yard, bellowing like an ox. Clouds sank level with the eaves. A sound like horses whinnying came from them in answer to his cries. Then a downpour washed him clean. With a clap of thunder he was gone.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20174.html)

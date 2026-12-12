@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Two Men Who Heard Predictions"
 titleZh: "刘聪吴中高士二事"
-descriptionEn: "两则听信预言的轶事，分别牵出富贵心与好名心。"
-descriptionZh: "Two predictions reveal what men might value more than life."
+descriptionEn: "Two predictions reveal what men might value more than life."
+descriptionZh: "两则听信预言的轶事，分别牵出富贵心与好名心。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The repeated comparison with life brings a recluse's desire for renown face to face with a ruler's desire for rank."
 authorNoteZh: "两个“甚于生”落在不同欲望上。并排一写，隐士对名声的在意竟和君王对富贵的在意照了面。"
 questionEn: "How does the second anecdote change your reading of the first?"
@@ -24,4 +24,6 @@ weight: 129
 
 ## English translation
 
-When Liu Cong heard he was destined to be king of Xuzhe, he ceased to fear death. Some love rank more than life. When the moon encroached upon the Lesser Subtlety star, a recluse in Wu longed in vain to die. Some love a great name more than life.
+Once Liu Cong heard he was to be king of Xuzhe, death lost its terrors for him. A man can love wealth and rank better than life. When the moon encroached on the star of recluses, a high-minded gentleman of Wu wanted to die and could not manage it. A man can love a reputation better than life, too.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

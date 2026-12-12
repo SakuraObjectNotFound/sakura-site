@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Groom Who Ate Stones"
 titleZh: "龁石"
-descriptionEn: "一个能辨石头滋味的修行人，为照料老母重回村中。"
-descriptionZh: "A stone-eating recluse returns to village life for his mother's sake."
+descriptionEn: "A stone-eating recluse returns to village life for his mother's sake."
+descriptionZh: "一个能辨石头滋味的修行人，为照料老母重回村中。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "He knows the taste of a stone by sight. His mother's age still brings him back to a kitchen."
 authorNoteZh: "他能分辨石头的滋味，真正把他带回炊烟里的却是母亲。"
 questionEn: "What does the gradual return to cooked food tell us?"
@@ -24,4 +24,6 @@ weight: 174
 
 ## English translation
 
-A groom surnamed Wang had gone to Mount Lao in his youth to study the Way. He gave up cooked food and lived on pine nuts and white stones. Hair grew all over him. Years later he returned to look after his ageing mother. He gradually took to cooked food again, though he still ate stones. Held against the sun, a stone gave away its taste to him as readily as a taro root. After his mother died he went back to the mountains. Seventeen or eighteen years have passed since.
+Old Mr Wang Qinwen of Xincheng had a groom, also named Wang, who had gone to Mount Lao as a boy to study the Way. In time he gave up cooked food and lived on pine nuts and white stones. Hair grew all over him. Years later, thinking of his old mother, he came home. Little by little he took to cooked food again, but ate stones as before. Held up to the sun, a stone told him whether it was sweet, bitter, sour or salty. He ate it like a piece of taro. After his mother died he went back to the mountain, seventeen or eighteen years ago now.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/19981.html)

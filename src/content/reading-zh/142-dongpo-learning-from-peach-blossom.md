@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "桃花悟道"
-description: "Peach blossom and a porter's encounter figure in an argument about learning."
+description: "桃花、担夫与草书，被放在同一则关于学艺的随笔里。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "桃花与担夫本来毫无关系，正是换这个例子，读者才看见自己把顿悟的机缘当成了教学用具。"
 question: "模仿一次学习发生的环境，能复制其中的什么？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 142
 ## 原文
 
 世人有见古德见桃花悟道者，争颂桃花，便将桃花作饭，五十年转没交涉。正如张长史见担夫与公主争路而得草书之气，欲学长史书，便日就担夫求之，岂可得哉？
+
+## 白话译文
+
+听说古时候有位高僧见桃花而悟道，世人便争着歌颂桃花。就算顿顿吃桃花饭，吃上五十年，跟那份领悟还是挨不上边。好比张旭看见挑担的人同公主争道，领会了草书的气势。要学张旭的字，难道天天追着挑担的人讨教，就能学到？
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "A Better Gift of Snake"
 titleZh: "蛰父不仕"
-descriptionEn: "辞去官位的人，又收到了一个更高职位的提议。"
-descriptionZh: "A servant answers an improved offer with a tale about hospitality."
+descriptionEn: "A servant answers an improved offer with a tale about hospitality."
+descriptionZh: "辞去官位的人，又收到了一个更高职位的提议。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The servant saves his master a second refusal by letting the envoy recognise his part in another story."
 authorNoteZh: "仆人讲完故事就够了，不用替主人再推辞第二次。"
 questionEn: "Why is the servant such an apt person to answer the envoy?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%9F
 weight: 225
 ---
 
-## English retelling
+## English translation
 
-When Xiong Zhefu declined office, the king of Song proposed a higher title. The man's servant answered with a story. A southerner who lived on snakes offered a generous northern host some choice dried snake. The host fled in disgust. Thinking the present too modest, the visitor ordered an even finer snake. Might the king's second offer be such an improvement? The envoy withdrew abashed.
+The king of Song offered Xiong Zhefu command of the army. Xiong declined. “Too small a post?” the king asked Qi Li. “I could make him chief minister.” Qi Li offered to sound him out. Next day Xiong was away, but Qi Li met his servant on the highway and told him what the king proposed. “How should a servant like me know?” said the man. “I have heard of an islander from the Southern Sea who ate snakes and hunted them for food on his travels north. A host in Qi entertained him splendidly. Delighted, he offered some dried patterned snake. His host stuck out his tongue and fled. The guest supposed his present too modest and told his attendants to find a great viper for him. Does any of this sound a little like the king and your good self?” Qi Li withdrew in embarrassment.
+
+[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63262.html)

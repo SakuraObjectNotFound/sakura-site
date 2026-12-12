@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Can Spring Water Be New?"
 titleZh: "记梦参寥茶诗"
-descriptionEn: "梦中的两句茶诗，留下一个关于清明淘井的问题。"
-descriptionZh: "Two remembered lines about tea prompt a question about a spring."
+descriptionEn: "Two remembered lines about tea prompt a question about a spring."
+descriptionZh: "梦中的两句茶诗，留下一个关于清明淘井的问题。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Even in a dream the listener challenges an adjective. Cleaning a well supplies a wonderfully practical defence of a poetic choice."
 authorNoteZh: "梦里听诗的人竟当场追问一个形容词。淘井这个家常活，给了“新泉”一个比诗意更具体的理由。"
 questionEn: "Would “clear water” have prompted the same conversation?"
@@ -24,4 +24,6 @@ weight: 152
 
 ## English translation
 
-Last night I dreamed that Canliao brought me a scroll of poems. On waking I remembered two lines about tea: “Cold Food and Clear Brightness have gone by; the stone spring and the locust-wood fire are newly fresh together.” In the dream I asked, “The fire is new, certainly, but how is the spring new?” “At Clear Brightness the custom is to clean the wells.” I must finish the poem to remember the occasion.
+Last night I dreamed that the monk Canliao brought me a scroll of his poems. On waking I could still remember two lines on tea. “Cold Food and Clear Brightness both gone by, / spring from the rock and fire from the locust tree, both fresh today.” In the dream I asked, “New fire, certainly. But what makes the spring new?” “People clean out their wells at Clear Brightness.” I must finish the poem and keep the dream that way.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

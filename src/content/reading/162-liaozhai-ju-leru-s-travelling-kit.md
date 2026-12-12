@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Ju Leru's Travelling Kit"
 titleZh: "鞠乐如"
-descriptionEn: "鞠乐如回乡只留一宿，亲族却想把他的行李留住。"
-descriptionZh: "A traveller's relatives try to keep him home by holding on to his kit."
+descriptionEn: "A traveller's relatives try to keep him home by holding on to his kit."
+descriptionZh: "鞠乐如回乡只留一宿，亲族却想把他的行李留住。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The relatives' attempt to keep him home gives his belongings a chance to choose their owner."
 authorNoteZh: "亲戚扣住了行李，读者才得以看见行李自己选择主人。"
 questionEn: "How would a sudden rush of luggage change the farewell?"
@@ -24,4 +24,8 @@ weight: 162
 
 ## English translation
 
-Ju Leru of Qingzhou left home when his wife died. Years later he came back in a Daoist robe with a rush mat over his shoulder. After one night he meant to leave. His relations held on to his clothes and staff. Ju proposed a stroll outside the village. All his belongings rose gently from the room and flew after him.
+After his wife died, Ju Leru of Qingzhou left home. Years later he appeared in a Daoist’s robe with a rush mat on his back. He stayed the night and meant to leave. His relatives kept hold of his clothes and staff. Ju said he would take a stroll. As he reached the edge of the village, his things rose gently from the room and floated out after him.
+
+The companion edition calls him Ju Yaoru. His name here follows the source printed on the Chinese page.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20252.html)

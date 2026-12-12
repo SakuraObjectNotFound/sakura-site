@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Eight Days Apart"
 titleZh: "马梦得同岁"
-descriptionEn: "两位同年同月生的朋友，比谁更配拿穷困的头名。"
-descriptionZh: "Two friends born eight days apart compete for an unusual distinction."
+descriptionEn: "Two friends born eight days apart compete for an unusual distinction."
+descriptionZh: "两位同年同月生的朋友，比谁更配拿穷困的头名。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Poverty gets its own honours list. Yielding first place to a friend is a courtesy only close friends could get away with."
 authorNoteZh: "比穷竟也要排座次。最后把第一让给朋友，既有调侃，也有一种只有熟人才敢用的礼貌。"
 questionEn: "How would claiming first place for himself change the tone?"
@@ -24,4 +24,6 @@ weight: 127
 
 ## English translation
 
-Ma Mengde was born in the same year and month as I, eight days after me. Nobody born that year seems to have grown rich or distinguished. Mengde and I take the honours for poverty. Judging between the two of us, I should have to award him first place.
+Ma Mengde was born in the same year and month as I, eight days after me. Our year produced nobody rich or grand. In poverty, though, Mengde and I are the pick of it. And if the contest is between the two of us, first place must go to Mengde.
+
+[A literary account of Ma Mengde and Su Shi](https://www.chinawriter.com.cn/n1/2025/0729/c442005-40531465.html)

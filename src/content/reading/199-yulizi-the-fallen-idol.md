@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The Fallen Idol"
 titleZh: "巫鬼"
-descriptionEn: "里中长者扶起神像时，恰好被寻找肇事者的鬼撞见。"
-descriptionZh: "A helpful villager arrives at a shrine after the culprit has left."
+descriptionEn: "A helpful villager arrives at a shrine after the culprit has left."
+descriptionZh: "里中长者扶起神像时，恰好被寻找肇事者的鬼撞见。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The fatal mistake is a gap in the chronology. The spirit sees only the person still in the room."
 authorNoteZh: "神像的前后两种姿势都有人见到，独独中间缺了一位证人。"
 questionEn: "What could the spirit reasonably infer from finding the elder there?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%B7
 weight: 199
 ---
 
-## English retelling
+## English translation
 
-A shaman in Jing competed with a spirit and secretly laid its image flat. Unable to identify the culprit, the spirit prowled the village. An elder found the image down, made an offering and set it upright. The spirit saw him there and struck him dead, mistaking the hand that raised the image for the hand that felled it.
+Wangsun Ru asked Yulizi, “Have you heard about the shaman and the spirit in Jing? People there revere spirits and lavish care on their shrines. A shaman competing with a spirit for divine standing secretly laid its image flat. The spirit roamed the district, with no idea who had done it. An elder came to worship, saw the image on its back, poured a libation and stood it up. The spirit saw him. ‘So you’re the one who laid me low!’ It struck him down and he died. The whole world lies on its back today. Can you set it on its feet? Stay in its way and all you’ll gain for your pains is the blame.”
+
+[Companion Chinese translation](https://www.newton.com.tw/wiki/%E5%B7%AB%E9%AC%BC)

@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "梓潼令"
-description: "A visiting card arrives in a dream before an appointment is drawn by lot."
+description: "同一个人两次等候任命，也两次梦见一张名刺。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "第二场梦把一次巧合变成了一个人可以提出的问题。"
 question: "如果第二次抽了别处，第一场梦的意义会变吗？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 164
 ## 原文
 
 常进士大忠，太原人。候选在都。前一夜，梦文昌投刺。拔签，得梓潼令，奇之。后丁艰归，服阕候补，又梦如前。默思岂复任梓潼乎？已而果然。
+
+## 白话译文
+
+太原的常大忠中了进士，在京城等候选官。抽签前一夜，他梦见文昌神递来一张名帖。第二天抽中梓潼县令，他觉得真巧。后来家里有丧事，他回乡守孝。服满再去等缺，竟又做了同一个梦。他暗想，难道还会派我去梓潼？结果果然如此。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20209.html)

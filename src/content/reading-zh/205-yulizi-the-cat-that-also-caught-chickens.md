@@ -2,11 +2,11 @@
 category: "chinese-fables"
 publicDomain: true
 title: "捕鼠"
-description: "A father and son disagree about the cost of keeping a remarkably thorough cat."
+description: "一只猫把老鼠和鸡都捉尽之后，父子为它的去留争了起来。"
 byline: "刘基 ·《郁离子》"
-signal: "寓言原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "父亲把损失一样样数出来。儿子看见的是空鸡窝，两个人都掌握了证据。"
 question: "如果你是儿子，会再记录一个月里的什么？"
 sourceDate: "14 世纪"
@@ -17,3 +17,9 @@ weight: 205
 ## 原文
 
 赵人患鼠，乞猫于中山，中山人予之。猫善捕鼠及鸡，月馀，鼠尽而其鸡亦尽，其子患之，告其父曰：“盍去诸？”其父曰：“是非若所知也，吾之患在鼠，不在乎无鸡。夫有鼠则窃吾食，毁吾衣，穿吾垣墉，坏伤吾器用，吾将饥寒焉。不病于无鸡乎？无鸡者弗食鸡则已耳，去饥寒犹远，若之何而去夫猫也？”
+
+## 白话译文
+
+赵国有个人闹鼠患，到中山讨来一只猫。这猫会捉老鼠，也会捉鸡。一个多月过去，老鼠消灭干净，鸡也一只没剩。儿子发愁：“何不把猫赶走？”父亲说：“这里头你还没想透。我愁的是老鼠。它们偷粮、咬衣、掏墙、损坏家什，要弄得我挨饿受冻，那不比少几只鸡难受吗？没鸡，不过是不吃鸡，离挨饿受冻还远着呢。干吗要赶猫？”
+
+[同篇译文参读](https://m.cidianwang.com/yuwen/wenyanwen/970887.htm)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Red Writing"
 titleZh: "赤字"
-descriptionEn: "冬夜的天空出现一行火红的字，记录者逐字抄下。"
-descriptionZh: "A winter sky bears an inscription nobody explains."
+descriptionEn: "A winter sky bears an inscription nobody explains."
+descriptionZh: "冬夜的天空出现一行火红的字，记录者逐字抄下。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The record preserves ten characters and leaves their arrangement stubbornly unread."
 authorNoteZh: "作者把十个字逐个记下，却把解码的事留给我们。"
 questionEn: "Would you preserve an inscription you could not decipher?"
@@ -24,4 +24,8 @@ weight: 155
 
 ## English translation
 
-One winter night in 1655, red characters burned like fire in the sky. The inscription read “白苕代靖否复议朝冶驰”.
+One winter night in the twelfth year of the Shunzhi reign, letters red as fire appeared in the sky. They read, in the sounds of the Chinese, “Bai shao dai jing fou fu yi chao ye chi.”
+
+The account gives no key to these ten characters.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20203.html)

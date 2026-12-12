@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Ladder at Wuyi"
 titleZh: "武夷"
-descriptionEn: "几百人搭了三年的梯子，通往武夷石壁顶上的秘密。"
-descriptionZh: "A prefect commissions a ladder to investigate the summit of a sheer cliff."
+descriptionEn: "A prefect commissions a ladder to investigate the summit of a sheer cliff."
+descriptionZh: "几百人搭了三年的梯子，通往武夷石壁顶上的秘密。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The ladder takes three years to build and one moment to fall. Its timber has been ageing through both."
 authorNoteZh: "三年工夫写得很慢，木架倒下只用一瞬。这两种时间都在同一座梯子里。"
 questionEn: "Does the foot seem to bar the prefect's way or save his life?"
@@ -24,4 +24,6 @@ weight: 179
 
 ## English translation
 
-Beneath a sheer cliff at Mount Wuyi people found pieces of aloeswood and jade. Hearing this, the prefect put hundreds to work building a ladder to investigate the summit. Three years passed before it was ready. Near the top he saw an immense foot stretch down, a toe thicker than a laundry beater. “Get down or fall!” a voice cried. He hurried down. As he reached the ground the rotting timbers broke and the whole structure collapsed.
+Beneath a sheer cliff of prodigious height on Mount Wuyi, people often found pieces of aloeswood and jade. The prefect put hundreds of men to work building a ladder to see what was up there. It took three years. As he neared the summit, an enormous foot stretched down. Its big toe alone was thicker than a laundry beater. “Get down or you’ll fall!” boomed a voice. Frightened, he scrambled down. His feet had scarcely touched earth when the rotten timbers of the staging snapped and the whole thing came down.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20288.html)

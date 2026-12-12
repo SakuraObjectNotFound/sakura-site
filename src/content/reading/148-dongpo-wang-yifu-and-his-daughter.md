@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Wang Yifu and His Daughter"
 titleZh: "王夷甫"
-descriptionEn: "父亲与女儿各自面对乱世，苏轼把最后的评判交给亲情。"
-descriptionZh: "A father's surrender is reconsidered in light of his daughter's fate."
+descriptionEn: "A father's surrender is reconsidered in light of his daughter's fate."
+descriptionZh: "父亲与女儿各自面对乱世，苏轼把最后的评判交给亲情。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A daughter takes the place normally occupied by a bench of ministers. A family relation becomes the sharpest instrument of historical judgment."
 authorNoteZh: "史评常把公卿当作最后的评判席，这里换成了女儿。一家两种处境，被一句“羞见”拉到同一张桌前。"
 questionEn: "Whose judgment disappears if the last line mentions only the ministers?"
@@ -24,4 +24,6 @@ weight: 148
 
 ## English translation
 
-After surrendering to Shi Le, Wang Yifu argued his innocence and urged his captor to assume an imperial title. His daughter Huifeng was the wife of Crown Prince Minhuai. When Luoyang fell, Liu Yao gave her to his officer Qiao Shu. She took up a sword, denounced him and died. At his death Wang had reason to feel shame before his daughter as well as before the ministers of Jin.
+After surrendering to Shi Le, Wang Yifu argued his own innocence and urged his conqueror to take the imperial title. His daughter Huifeng had been the wife of Crown Prince Minhuai. When Liu Yao took Luoyang he gave her to his officer Qiao Shu. Qiao would have made her his wife. Sword in hand, she cursed him and died defying him. When Yifu himself died he had the ministers of Jin to face. There was someone else before whom he had better blush: his daughter.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

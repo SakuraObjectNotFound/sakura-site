@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Tribute Lion"
 titleZh: "狮子"
-descriptionEn: "进贡的狮子一路引人围观，却与人们见惯的绣画很不一样。"
-descriptionZh: "Crowds gather to compare a living lion with familiar embroidered ones."
+descriptionEn: "Crowds gather to compare a living lion with familiar embroidered ones."
+descriptionZh: "进贡的狮子一路引人围观，却与人们见惯的绣画很不一样。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The embroideries shape what the crowd expects to see. Its description makes a new picture just as strange."
 authorNoteZh: "人们带着绣像去看狮子，也带着看奇观的心情描述它。"
 questionEn: "Which detail sounds most like something a spectator actually saw?"
@@ -24,4 +24,6 @@ weight: 161
 
 ## English translation
 
-Wherever the lion sent as tribute from Siam stopped, people stood like a wall. It looked quite different from the lions in embroidery and paintings. Its black and yellow hair was several inches long. Someone threw it a chicken. It caught the bird in its claws and blew. At one breath the feathers swept clean away. A curious thing indeed.
+Siam sent a lion as tribute. Wherever it stopped, the spectators stood like a wall. It looked quite unlike the lions people knew from paintings and embroidery. Its coat was black and yellow and several inches long. Someone threw it a chicken. The lion gathered it in its paws and blew. At one puff every feather fell, as cleanly as if swept away. Another thing I cannot explain.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20124.html)

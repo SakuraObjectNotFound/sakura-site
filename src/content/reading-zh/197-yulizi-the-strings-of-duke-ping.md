@@ -2,11 +2,11 @@
 category: "chinese-fables"
 publicDomain: true
 title: "琴弦"
-description: "A ruler asks a musician to tune an instrument built to the ruler's own specifications."
+description: "让大小琴弦完全一样，给了乐师一个无从完成的差事。"
 byline: "刘基 ·《郁离子》"
-signal: "寓言原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "师旷整天调不成音，让一条关于分工的道理先变成听得见的失败。"
 question: "怎样向从未听过琴的人演示这张琴的问题？"
 sourceDate: "14 世纪"
@@ -17,3 +17,9 @@ weight: 197
 ## 原文
 
 晋平公作琴，大弦与小弦同，使师旷调之，终日而不能成声，公怪之，师旷曰：“夫琴大弦为君，小弦为臣，大小异能，合而成声，无相夺伦，阴阳乃和。今君同之，失其统矣，夫岂瞽师所能调哉？”
+
+## 白话译文
+
+晋平公做了一张琴，把本该一粗一细的弦做成一样，叫师旷来调。师旷忙了整天也调不出该有的音，平公觉得奇怪。师旷说：“琴上粗弦好比君，细弦好比臣。各有各的用处，合在一起才成乐音。彼此不侵占位置，阴阳就能协调。如今您把弦全弄成一样，琴的章法都乱了，哪里是我这个盲乐师调得好的呢？”
+
+[同篇对读 · 中国哲学书电子化计划](https://ctext.org/yulizi/qinxian)

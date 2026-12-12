@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "A Pearl and a Bubble"
 titleZh: "导引语"
-descriptionEn: "深水里的珠子和水面的泡沫，画出了两种心境。"
-descriptionZh: "A pearl and a bubble supply a vocabulary for states of mind."
+descriptionEn: "A pearl and a bubble supply a vocabulary for states of mind."
+descriptionZh: "深水里的珠子和水面的泡沫，画出了两种心境。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Pearl and bubble share the water and differ in weight and depth. Su finishes with praise for the maker of comparisons."
 authorNoteZh: "珠和泡都在水里，分量和位置却不同。作者最后称赞的是说譬喻的本领，这一笔比处方更值得细读。"
 questionEn: "What would change if the bubble were replaced with floating wood?"
@@ -24,4 +24,6 @@ weight: 130
 
 ## English translation
 
-Teachers of breathing exercises say, “Keep the mind in its field and the hand in its dwelling.” There is much sense in that. They also say, “The adept's mind is a pearl in a deep pool; ordinary minds are bubbles in the water.” They have a gift for comparison.
+The breathing masters say, “Keep the mind in its field and the hand in its dwelling.” There is sense in that. They also say, “The mind of one who has attained the Way is a pearl in the depths. The ordinary mind is a bubble on the water.” Now there is someone who knows how to make a comparison.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Clam and Its Crab"
 titleZh: "蛤"
-descriptionEn: "一条红线，连着贝壳和出门觅食的小蟹。"
-descriptionZh: "A tiny crab leaves its shell-bound companion on a red tether."
+descriptionEn: "A tiny crab leaves its shell-bound companion on a red tether."
+descriptionZh: "一条红线，连着贝壳和出门觅食的小蟹。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The red thread makes a hidden dependence visible, even to the meddler who cuts it."
 authorNoteZh: "红线让一段平常看不见的依存关系变得可见。"
 questionEn: "Why introduce the person who cuts the thread?"
@@ -24,4 +24,6 @@ weight: 160
 
 ## English translation
 
-A clam in the Eastern Sea floats to shore when hungry. Its shells part and a small crab emerges on a red thread. The crab forages a few feet away, eats its fill and returns. Only then do the shells close. Secretly cut the thread and both creatures die. Such are the world's curious workings.
+A clam in the Eastern Sea, when hungry, floats to shore and opens its two shells. Out comes a little crab on a red thread. It ranges a few feet from the shell to find food and comes home when it has eaten its fill. Then the shell closes. If someone secretly cuts the thread, both creatures die. An odd arrangement nature has made.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20320.html)

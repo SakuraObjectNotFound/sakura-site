@@ -24,7 +24,9 @@ publicDomain: true
 
 ## English translation
 
-> An old man who lived near the frontier was skilled at reading omens. One day, for no apparent reason, his horse ran off into the territory of the Hu. Everyone came to console him. “How do you know this will not bring good fortune?” he said. Months later, the horse returned with a fine horse from the Hu. Everyone congratulated him. “How do you know this will not bring misfortune?” he replied. The household now had good horses, and his son loved to ride. The son fell and broke his thigh. Everyone came to console them. “How do you know this will not bring good fortune?” the old man said. A year later, the Hu invaded the frontier. The able-bodied men took up their bows and fought. Nine out of ten people living near the frontier died. The son was spared because of his injury, and father and son stayed together. Good fortune can turn into misfortune, and misfortune into good fortune; the changes have no fixed limit and their depths cannot be measured.
+Near the frontier lived an old man versed in the reading of signs. His horse ran off across the border for no apparent reason. The neighbours came to console him. “What makes you so sure no good will come of it?” Months later the horse came home with a fine horse from beyond the frontier. The neighbours came to congratulate him. “What makes you so sure no harm will come of it?” With fine horses in the stable his son took to riding, fell and broke his thigh. Again the neighbours came to console him. “What makes you so sure no good will come of it?”
+
+A year later an invading force crossed the border. The able-bodied men drew their bows and went to fight. Nine men in ten there died. The son, lame as he was, stayed behind. Father and son both lived. Good fortune turning to ill, ill fortune turning to good: who can follow those changes to their end, or sound their depth?
 
 ## The repeated question
 
@@ -37,3 +39,5 @@ This structure does not require readers to label every outcome as secretly good.
 Try writing two sentences about a difficult event. The first states what happened. The second states what you predict will happen next. Keeping them separate can reduce the urge to treat a forecast as a fact.
 
 The story also points to how circumstance shapes a person's options. A single event may close one path and open another, while the wider context continues to change. Readers can notice both the immediate loss and later consequences while accepting that the full course of events remains unknown.
+
+[Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/956859.htm)

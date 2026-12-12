@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "别姜君"
-description: "Two copied poems serve as a farewell present and a hint of the days ahead."
+description: "姜君要走了，苏轼用两首诗交代离别后的日子。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "送出去的是两首诗，留下来的是饮酒和读书。结尾的“相与”从朋友身上悄悄移到了两件日常事上。"
 question: "为什么亲手抄诗在这里比另作一首更合适？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 150
 ## 原文
 
 元符己卯闰九月，琼士姜君来儋耳，日与予相从，庚辰三月乃归。无以赠行，书柳子厚《饮酒》、《读书》二诗，以见别意。子归，吾无以遣日，独此二事日相与往还耳。二十一日书。
+
+## 白话译文
+
+元符己卯年闰九月，琼州的姜君来儋耳，天天同我作伴，到次年三月才回去。没什么好送他上路，就抄柳宗元的《饮酒》《读书》两首诗作别。你回去以后，我拿什么打发日子呢？也只剩下喝酒、读书这两位，日日来往罢了。二十一日记。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

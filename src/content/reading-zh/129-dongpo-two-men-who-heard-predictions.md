@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "刘聪吴中高士二事"
-description: "Two predictions reveal what men might value more than life."
+description: "两则听信预言的轶事，分别牵出富贵心与好名心。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "两个“甚于生”落在不同欲望上。并排一写，隐士对名声的在意竟和君王对富贵的在意照了面。"
 question: "第二个例子如何改变你对第一个例子的看法？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 129
 ## 原文
 
 刘聪闻当为须遮国王，则不复惧死，人之爱富贵，有甚于生者。月犯少微，吴中高士求死不得，人之好名，有甚于生者。
+
+## 白话译文
+
+刘聪听说死后会到须遮国做国王，便不再怕死了。人爱富贵，有时胜过爱性命。月亮逼近少微星，吴中有位高士一心求死，偏死不了。人爱名声，有时也胜过爱性命。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

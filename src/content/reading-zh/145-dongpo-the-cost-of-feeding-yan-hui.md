@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "戏书颜回事"
-description: "Su Shi draws up an imaginary provisions account for two very different men."
+description: "把颜回与盗跖的粮食放在一张想象的账单上。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "前面的粮账越算越不公平，末句一声“恐”却忽然承认账目之外还有颜回自己的选择。"
 question: "颜回若肯收下，讽刺会落在谁身上？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 145
 ## 原文
 
 颜回箪食瓢饮，其为造物者费亦省矣，然且不免于夭折。使回更吃得两箪食半瓢饮，当更不活得二十九岁？然造物者辄支盗跖两日禄料，足为回七十年粮矣，但恐回不要耳。
+
+## 白话译文
+
+颜回一筐饭、一瓢水就能过日子，造物主养他真省钱，可还是让他早早死了。若是他每天再多吃两筐饭、多喝半瓢水，莫非连二十九岁也活不到？其实从大盗盗跖的伙食钱里拨出两天的，就够颜回吃七十年。只怕颜回还不肯要呢。
+
+[同篇解读 · 颜回的口粮](https://wapbaike.baidu.com/tashuo/browse/content?id=936cd571171f42d061412a2a)

@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "辩真玉"
-description: "A celebrated test for jade comes before an experienced craftsman."
+description: "几种辨别真玉的说法，一路问到了宫里的老玉工。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "我最喜欢结尾那个不肯作保的老玉工。他的迟疑让前面一连串听来精确的鉴定办法都恢复了来历。"
 question: "专家说“不知道”之后，哪部分证据仍然成立？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 141
 ## 原文
 
 今世真玉甚少，虽金铁不可近，须沙碾而后成者，世以为真玉矣，然犹未也，特瑉之精者。真玉须定州磁芒所不能伤者，乃是云。问后苑老玉工，亦莫知其信否。
+
+## 白话译文
+
+如今真正的玉很难见。金属工具碰它不得，得靠砂一点点磨成器，人们就说是真玉了。可还有个说法：这只算极好的似玉之石。听说得连定州那种锋利的瓷芒都划不伤，才算真玉。我特意问过宫苑里一位老玉匠，连他也说不准这话是真是假。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

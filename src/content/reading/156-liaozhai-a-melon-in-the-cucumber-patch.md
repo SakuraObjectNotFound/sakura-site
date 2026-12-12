@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "A Melon in the Cucumber Patch"
 titleZh: "瓜异"
-descriptionEn: "一个县西的菜园里，瓜藤结出了意外的果实。"
-descriptionZh: "A dated garden report turns on the fruit of a single runner."
+descriptionEn: "A dated garden report turns on the fruit of a single runner."
+descriptionZh: "一个县西的菜园里，瓜藤结出了意外的果实。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "I can picture the bowl more easily than the vine. The household measure anchors the whole report."
 authorNoteZh: "碗是这件奇事里最寻常的东西，也是最容易想见的尺度。"
 questionEn: "What would a measurement in inches do to the closing image?"
@@ -24,4 +24,6 @@ weight: 156
 
 ## English translation
 
-In the sixth month of the twenty-sixth year of Kangxi's reign, a cucumber in a villager's garden west of town put out a second runner. On it grew a single watermelon as big as a bowl.
+In the sixth month of the twenty-sixth year of Kangxi, a cucumber in a villager’s garden west of the county town put out another vine. On it grew a watermelon the size of a rice bowl.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20066.html)

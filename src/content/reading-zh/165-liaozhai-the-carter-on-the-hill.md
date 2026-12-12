@@ -2,11 +2,11 @@
 category: "short-fiction"
 publicDomain: true
 title: "车夫"
-description: "A wolf chooses the instant when a carter cannot let go of his load."
+description: "满载的车上坡时，狼挑中了车夫最腾不开手的一刻。"
 byline: "蒲松龄 ·《聊斋志异》"
-signal: "志怪原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "结尾那声笑属于旁观者。推车人有没有余力笑，是另一回事。"
 question: "换成车夫自己讲述，最后一句会是什么？"
 sourceDate: "清代"
@@ -17,3 +17,9 @@ weight: 165
 ## 原文
 
 有车夫载重登坡，方极力时，一狼来啮其臀。欲释手，则货敝身压，忍痛推之。既上，则狼已龁片肉而去。乘其不能为力之际，窃尝一脔，亦黠而可笑也。
+
+## 白话译文
+
+一个车夫推着重车上坡，正在最吃力的地方，一只狼上来咬住他的屁股。一松手，货物就得摔坏，人也得压在车下。他只好忍疼往上推。到了坡顶，狼已咬下一片肉走了。专挑别人腾不出手的工夫，偷偷尝一口肉，这点狡猾也真叫人好笑。
+
+[同篇白话参读 · 五千言](https://liaozhai.5000yan.com/20390.html)

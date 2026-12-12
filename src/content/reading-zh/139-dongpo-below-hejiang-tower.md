@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "合江楼下戏"
-description: "From the tower, floodwater and reflected autumn light occupy the same view."
+description: "楼上望见的秋水，也是楼下人家两度经历的洪水。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "楼上看见的是摇在席上的光，楼下的人记得的是两场洪水。读到“眼中沙”，我倒想听一听住户如何形容这座楼。"
 question: "站在石阶下，开头的景色会怎样变？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 139
 ## 原文
 
 合江楼下，秋碧浮空，光摇几席之上，而有茅店庐屋七八闲，横斜砌下。今岁大水再至，居人散避不暇。岂无寸土可迁，而乃眷眷不去，常为人眼中沙乎？
+
+## 白话译文
+
+合江楼下，秋天的碧色一直浮到天际，水光摇摇晃晃，映上桌案和坐席。偏有七八间茅屋小店，横一间斜一间地挨在台阶下面。今年来了两回大水，住在那里的人连逃都来不及。真就寻不出一寸能搬去的地？怎么还舍不得走，老做别人眼里这点沙子呢？
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

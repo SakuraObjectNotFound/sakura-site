@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "The Cost of Feeding Yan Hui"
 titleZh: "戏书颜回事"
-descriptionEn: "把颜回与盗跖的粮食放在一张想象的账单上。"
-descriptionZh: "Su Shi draws up an imaginary provisions account for two very different men."
+descriptionEn: "Su Shi draws up an imaginary provisions account for two very different men."
+descriptionZh: "把颜回与盗跖的粮食放在一张想象的账单上。"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The arithmetic makes the world look progressively less fair. At the end Yan Hui is allowed something outside the ledger: a choice."
 authorNoteZh: "前面的粮账越算越不公平，末句一声“恐”却忽然承认账目之外还有颜回自己的选择。"
 questionEn: "Where would the satire land if Yan Hui accepted?"
@@ -24,4 +24,6 @@ weight: 145
 
 ## English translation
 
-A basket of rice and a gourd of water for Yan Hui cost the Creator little enough, yet he died young. Had he eaten another couple of baskets and drunk half a gourd more, could he not have lived to twenty-nine? Two days' provisions for Robber Zhi would have fed Hui for seventy years. Only I fear Hui would have declined them.
+A basket of rice and a gourd of water kept Yan Hui going. A cheap enough charge on the Maker, one would think, yet he died young. Had he eaten two baskets more and drunk another half-gourd, would even twenty-nine years have proved too expensive? Two days’ allowance from Robber Zhi’s account would have fed Hui for seventy years. I rather fear Hui would have declined it.
+
+[A Chinese commentary on Yan Hui’s rations](https://wapbaike.baidu.com/tashuo/browse/content?id=936cd571171f42d061412a2a)

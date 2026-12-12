@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Fields at Yunmeng"
 titleZh: "云梦田"
-descriptionEn: "为穷人借田的提议通过后，朝臣才发现双方谈的受益人不同。"
-descriptionZh: "An agreement to lend land proves less settled than either party supposed."
+descriptionEn: "An agreement to lend land proves less settled than either party supposed."
+descriptionZh: "为穷人借田的提议通过后，朝臣才发现双方谈的受益人不同。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The answer “none” reveals how differently the two men had understood an agreement that seemed settled."
 authorNoteZh: "“无之”让一场听起来顺利的谈判突然显露出双方理解的差别。"
 questionEn: "What would each man count as the return on the fields?"
@@ -22,6 +22,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%9B
 weight: 206
 ---
 
-## English retelling
+## English translation
 
-Jing Sui asked that the poor be allowed to cultivate the royal land at Yunmeng. A favourite relayed the request and the king agreed. Later the favourite asked how many people belonged to Jing himself. None, came the answer. Had the land really been handed to strangers, then? Jing went away dismayed at a court that could see advantage and lose sight of its people.
+The king of Chu favoured Lord Anling and put him in charge. Jing Sui asked Jiang Yi to put a proposal to him. “Chu has many poor people. Lend them land in Yunmeng to farm, so they can eat and have somewhere to live.” Anling spoke to the king and obtained his consent. Later he asked Jing how much revenue had come in. “None.” Anling stared. “I put this forward thinking the king would gain by it. You mean you were handing out favours?” Jing’s face changed. Withdrawing, he told his people, “The country is in danger. Once you have eyes only for revenue and forget the people, danger is the road you are on.”
+
+The source printed on the Chinese page has “number of people”. The parallel text reads “amount received”. The latter fits Anling’s next remark about profit to the king and is the reading followed here.
+
+[Chinese translation of the variant reading](https://www.cidianwang.com/yuwen/wenyanwen/971113.htm)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Dragon Draws Water"
 titleZh: "龙取水"
-descriptionEn: "一位夜泊的旅客，先看见亮起的江水，随后等来倾盆大雨。"
-descriptionZh: "A traveller watches a river rise into the sky before the rain begins."
+descriptionEn: "A traveller watches a river rise into the sky before the rain begins."
+descriptionZh: "一位夜泊的旅客，先看见亮起的江水，随后等来倾盆大雨。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The delay between the bright ribbon of water and the downpour lends the sight a sequence I can follow."
 authorNoteZh: "先看见一匹亮绢，后等到雨落下来，这段时间差撑起了奇景。"
 questionEn: "Which instant would you sketch from the boat?"
@@ -24,4 +24,8 @@ weight: 168
 
 ## English translation
 
-On a night journey south, Xu Dongchi moored on a riverbank. A grey-green dragon hung down from the sky. Its tail gathered up the river and waves ran up its body. From a distance the shining water looked broader than a three-foot strip of silk. The tail drew back and the water stopped at once. Rain poured down, filling the channels level.
+Travelling south by night, Xu Dongchi moored by the river. A dark dragon hung down from the sky and gathered the water in its tail. Waves welled up along its body. From a distance the water shone like a length of white silk, broader than a three-foot bolt. After a while the tail drew up. The water fell still at once. A moment later rain poured down, filling the ditches level with their banks.
+
+Editions differ on the width of the water. The three-foot piece of silk follows the text reproduced on the Chinese page.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20086.html)

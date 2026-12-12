@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "王夷甫"
-description: "A father's surrender is reconsidered in light of his daughter's fate."
+description: "父亲与女儿各自面对乱世，苏轼把最后的评判交给亲情。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "史评常把公卿当作最后的评判席，这里换成了女儿。一家两种处境，被一句“羞见”拉到同一张桌前。"
 question: "结尾若只提晋公卿，文章会少掉谁的眼光？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 148
 ## 原文
 
 王夷甫既降石勒，自解无罪，且劝僭号。其女惠风为湣怀太子妃，刘曜陷洛，以惠风赐其将乔属。将妻之，惠风杖剑大骂而死。乃知王夷甫之死，非𤢜惭见晋公卿，乃当羞见其女也。
+
+## 白话译文
+
+王夷甫投降石勒后，极力替自己开脱，还劝石勒称帝。他的女儿惠风是愍怀太子妃。刘曜攻下洛阳，把惠风赏给部将乔属。乔属要强娶她，惠风持剑痛骂，死在这件事上。看来王夷甫死后要面对的，除了晋朝那些老同僚，还有他自己的女儿。见了她，才真该惭愧。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

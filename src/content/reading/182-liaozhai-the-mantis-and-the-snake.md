@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Mantis and the Snake"
 titleZh: "螳螂捕蛇"
-descriptionEn: "循着山崖上的响声走近，巨蛇之外还有另一位主角。"
-descriptionZh: "A traveller climbs toward a violent noise and finds its unlikely cause."
+descriptionEn: "A traveller climbs toward a violent noise and finds its unlikely cause."
+descriptionZh: "循着山崖上的响声走近，巨蛇之外还有另一位主角。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The loudest creature commands our attention. Zhang has to change his distance before he can understand what he sees."
 authorNoteZh: "山谷里最响亮的动静来自蛇，读者要再走近一点才看见真正的缘由。"
 questionEn: "What would the climb achieve if the mantis were named in the first line?"
@@ -24,4 +24,6 @@ weight: 182
 
 ## English translation
 
-In a ravine a traveller named Zhang heard a harsh noise from the cliff. He climbed up and found a snake as thick as a bowl thrashing through bushes and breaking willow branches with its tail. Something seemed to hold it, though he could see nothing. Drawing nearer he saw a mantis fastened to its head. The snake could not shake it off and in time died. The flesh on its brow was torn.
+A man named Zhang was passing through a ravine when a violent noise came from the cliff. He found a path up. A snake as thick as a bowl was thrashing in the trees, snapping willow branches with its tail. It rolled and fell as though something held it down, yet he could see nothing. Puzzled, he edged closer. A praying mantis rode the crown of its head, gripping with its spined forelegs. Nothing would shake it off. In time the snake died. The skin and flesh over the bridge of its nose were found to have split.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20106.html)

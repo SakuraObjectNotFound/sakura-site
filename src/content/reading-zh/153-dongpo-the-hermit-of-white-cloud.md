@@ -2,11 +2,11 @@
 category: "essays"
 publicDomain: true
 title: "白云居士"
-description: "Lines encountered at West Lake call an old family friend to mind."
+description: "一位父辈故人的诗句，在西湖被重新发现并刻上石头。"
 byline: "苏轼 ·《东坡志林》"
-signal: "笔记原文"
+signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
-readBasis: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "遇见几句诗，先想起的是父亲的朋友，最后才想到刻石。纪念在这里从偶遇开始。"
 question: "刻下旧诗，留下的是诗人哪一种面貌？"
 sourceDate: "北宋"
@@ -17,3 +17,9 @@ weight: 153
 ## 原文
 
 张愈，西蜀隐君子也，与予先君游，居岷山下白云溪，自号白云居士。本有经世志，特以自重难合，故老死草野，非槁项黄馘盗名者也。偶至西湖静轩，见其遗句，怀仰其人，命寺僧刻之石。
+
+## 白话译文
+
+张愈是蜀地一位隐士，跟我先父有交情。他住在岷山脚下白云溪边，自称白云居士。本来有治理世事的志向，只因自重，不肯轻易迁就别人，才在乡野终老。他可不是那种把自己熬得面黄肌瘦、好换来隐士名声的人。我偶然来到西湖静轩，看到他留下的诗句，想起他，很是敬仰，就让寺里的和尚把诗刻在石上。
+
+[同书白话译例 · 罗宁译注《东坡志林·怀古》](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,16 +3,16 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "Jin Yongnian's Scales"
 titleZh: "金永年"
-descriptionEn: "一杆公平的秤，出现在老商人的得子梦里。"
-descriptionZh: "A merchant's habit of weighing fairly enters a dream late in life."
+descriptionEn: "A merchant's habit of weighing fairly enters a dream late in life."
+descriptionZh: "一杆公平的秤，出现在老商人的得子梦里。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
-signalEn: "English translation"
-signalZh: "志怪原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Strange Tales from a Chinese Studio. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《聊斋志异》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The wife's brisk objection gives this reward tale a voice with its own idea of the odds."
 authorNoteZh: "妻子那句直白的反驳，让这个报德故事里多了一个活人的声音。"
 questionEn: "Where might the wife begin her account of the dream?"
@@ -24,4 +24,6 @@ weight: 172
 
 ## English translation
 
-Jin Yongnian of Lijin was eighty-two and his wife seventy-eight. They had given up hoping for a child. A spirit came to him in a dream. “Your line was to end, but you have kept honest weights in trade. You shall have a son.” His wife called it wishful thinking. They were both nearly in their graves. Before long she felt movement. Ten months later she bore a boy.
+At eighty-two, Jin Yongnian of Lijin had no son. His wife was seventy-eight and they had given up hope. Then a god told him in a dream, “You were to leave no heir. You have traded fairly, though, and I grant you a son.” His wife heard the dream and said, “What fancies you have! We’ve both got one foot in the grave. How could we have a child?” Before long she felt a stirring in her belly. Ten months later she bore a boy.
+
+[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20119.html)

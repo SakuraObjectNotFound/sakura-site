@@ -3,16 +3,16 @@ category: "essays"
 publicDomain: true
 titleEn: "Comparing Oneself to Zhou Yu"
 titleZh: "李邦直言周瑜"
-descriptionEn: "周瑜二十四岁时做什么，四十岁的李邦直又在做什么？"
-descriptionZh: "Li Bangzhi measures his own middle age against a young commander's achievements."
+descriptionEn: "Li Bangzhi measures his own middle age against a young commander's achievements."
+descriptionZh: "周瑜二十四岁时做什么，四十岁的李邦直又在做什么？"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
-signalEn: "English translation"
-signalZh: "笔记原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Dongpo’s Notebooks. English translation by the Reading Room."
-readBasisZh: "中文据维基文库《东坡志林》底本。英文页由阅读室翻译。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The ages are exact, but the final score resists calculation. A good appetite looks rather different under a measure of happiness."
 authorNoteZh: "年龄被列得很清楚，胜负却突然算不出来了。睡得着、吃得下，换一把尺子也是本事。"
 questionEn: "Under what measure would the ranking reverse?"
@@ -24,4 +24,6 @@ weight: 126
 
 ## English translation
 
-Li Bangzhi said, “At twenty-four Zhou Yu was laying plans for the Central Plains. Here I am at forty, good for sleeping and eating. What a distance between a wise man and a fool!” Yet Shu'an called my son a happy fellow. Who can tell which man has the better of it?
+Li Bangzhi said, “At twenty-four Zhou Yu was laying plans for the Central Plains. Here am I at forty, an excellent sleeper with an excellent appetite. What a distance from a wise man to a fool.” Though if we take Shuan’s point that our friend leads a happy life, I wonder which of the two is wiser.
+
+[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

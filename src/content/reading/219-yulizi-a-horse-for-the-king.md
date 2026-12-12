@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "A Horse for the King"
 titleZh: "献马"
-descriptionEn: "献给周王的一匹好马，在朝臣眼里却成了另外许多匹马的证据。"
-descriptionZh: "One prize horse fuels rumours about what its donor must have kept."
+descriptionEn: "One prize horse fuels rumours about what its donor must have kept."
+descriptionZh: "献给周王的一匹好马，在朝臣眼里却成了另外许多匹马的证据。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
-signalEn: "English retelling"
-signalZh: "寓言原文"
+signalEn: "Literary translation"
+signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "Based on the public-domain Chinese text of Yulizi. The English version retells the narrative and condenses the commentary."
-readBasisZh: "中文据维基文库《郁离子》底本。英文页为故事改写，原篇议论有节略。"
+readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
+readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The single horse becomes a supposition, a demand and finally an accusation. The animal itself never changes."
 authorNoteZh: "一匹马到了宫里，先变成一个猜测，接着成了要求，最后竟成了罪名。"
 questionEn: "At which retelling does the meaning of the gift change?"
@@ -22,6 +22,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%8D
 weight: 219
 ---
 
-## English retelling
+## English translation
 
-Returning from a campaign, the Earl of Rui wished to present a fine horse to the king. His younger kinsman warned him that courtiers would imagine he had more to give. He presented it anyway. When a powerful courtier asked for something and received nothing, he accused the earl of concealing his gains. The king believed him and drove the earl away.
+King Li of Zhou sent the Earl of Rui against the Rong. The earl won a fine horse and meant to offer it to the king. Rui Ji advised him to give it up. “The king is never satisfied and he gives too much credit to what people say. Come back from a campaign with a horse and every courtier will suppose you took more than one. They’ll each want something. When you can’t oblige, they’ll make a noise at court and the king will believe them. You are buying trouble.” The earl presented the horse all the same. Sure enough, Duke Yi of Rong sent a request. Refused, he told the king, “The earl is holding something back.” The king angrily drove the earl out. The gentleman held the earl partly to blame. Knowing the king’s appetite for wealth, he had given it an opening.
+
+[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/972299.htm)
