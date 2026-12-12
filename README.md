@@ -68,6 +68,8 @@ python -I scripts/review_articles.py
 npm run build
 ```
 
+Guest follows, bookmarks and active reading times are stored in IndexedDB on the current origin. The home page ranks articles in the browser. Public messages load on request. Signing in opens a separate account reading profile.
+
 ## Deploy
 
 Cloudflare Workers serves the site at `zhongjiarong.eu.cc`. The Worker routes community requests to GCP through a private VPC Service.

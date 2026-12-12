@@ -9,8 +9,8 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
 ---
 <div class="account-nav" data-account-nav aria-label={t.account}>
   <div class="account-nav-guest" data-account-guest>
-    <a href={href + '?view=login'}>{t.login}</a>
-    <a href={href + '?view=register'}>{t.registerShort}</a>
+    <a href={href + '?view=login#account'}>{t.login}</a>
+    <a href={href + '?view=register#account'}>{t.registerShort}</a>
   </div>
   <a class="account-nav-member" href={href} data-account-member aria-label={t.account} hidden>
     <span class="account-nav-avatar" aria-hidden="true" data-account-avatar></span>
@@ -34,6 +34,6 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
       }
     });
   });
-  void refreshAccount();
-  window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(); });
+  void refreshAccount(location.pathname.endsWith('/account/') && location.hash !== '#reader');
+  window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(true); });
 </script>

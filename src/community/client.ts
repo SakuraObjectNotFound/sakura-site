@@ -6,7 +6,7 @@ import { boards, forumHref } from './boards';
 import { api, element, errorText, memberBadges, RequestError, refreshAccount, updateAccount, watchAccount, type Account } from './account';
 type Listing = { items: Entry[]; before: number | null; topic?: Entry };
 
-export function startCommunity(root: HTMLElement) {
+export function startCommunity(root: HTMLElement, opened = false) {
   const lang = root.dataset.lang === 'zh' ? 'zh' : 'en';
   const text = communityCopy[lang];
   const locale = lang === 'zh' ? 'zh-CN' : 'en';
@@ -32,6 +32,17 @@ export function startCommunity(root: HTMLElement) {
   const feedback = find('feedback');
   const list = find('list');
   const topic = find('topic');
+  const open = find<HTMLButtonElement>('open');
+  const composeBox = root.querySelector<HTMLElement>('.community-compose')!;
+  let requested = false;
+  function openDiscussion() {
+    if (requested) return;
+    requested = true;
+    open.hidden = true;
+    composeBox.hidden = false;
+    void populate();
+  }
+  open.addEventListener('click', openDiscussion);
   const retry = find<HTMLButtonElement>('retry');
   const more = find<HTMLButtonElement>('more');
   const submit = compose.querySelector<HTMLButtonElement>('button[type=submit]')!;
@@ -97,6 +108,12 @@ export function startCommunity(root: HTMLElement) {
   function setUser(member: Account | null) {
     const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator;
     user = member?.name ? member : null;
+    if (user) openDiscussion();
+    if (!requested) {
+      status.textContent = '';
+      open.hidden = false;
+      composeBox.hidden = true;
+    }
     if (identityChanged) render();
     if (moderation) {
       find("queue").hidden = user?.moderator !== 2;
@@ -225,9 +242,12 @@ export function startCommunity(root: HTMLElement) {
     }
   }
 
+  render();
+  if (opened || forumTopic) openDiscussion();
+  document.querySelector<HTMLElement>('[data-view-messages]')?.addEventListener('click', openDiscussion);
   watchAccount(setUser);
   root.addEventListener('community:signed-in', () => {
-    if (!loaded) void populate();
+    openDiscussion();
     body.focus();
   });
 
@@ -322,5 +342,4 @@ export function startCommunity(root: HTMLElement) {
       }
     });
   }
-  void populate();
 }

@@ -80,16 +80,39 @@ let account: Account | null = null;
 let revision = 0;
 let pending: Promise<void> | null = null;
 
+const sessionHint = 'sakura-session-hint-v1';
+let memoryHint: string | null = null;
+function hint() {
+  try { return localStorage.getItem(sessionHint) ?? memoryHint; } catch { return memoryHint; }
+}
+
+// The hint only controls when to check the HttpOnly session.
+export function guestReadingAvailable() {
+  return !account && hint() !== 'member';
+}
+
+function invalidateAccount() {
+  revision++;
+  account = null;
+  change.dispatchEvent(new Event('change'));
+}
+
 const authEvents = typeof BroadcastChannel === 'function' ? new BroadcastChannel('sakura-account') : null;
-authEvents?.addEventListener('message', () => {
-  updateAccount(null, false);
-  void (pending ?? Promise.resolve()).then(refreshAccount);
+function sessionChanged() {
+  invalidateAccount();
+  void (pending ?? Promise.resolve()).then(() => refreshAccount(true));
+}
+authEvents?.addEventListener('message', sessionChanged);
+if (!authEvents) window.addEventListener('storage', event => {
+  if (event.key === sessionHint && (event.oldValue === 'member' || event.newValue === 'member')) sessionChanged();
 });
 
 export function updateAccount(value: Account | null, notifyTabs = true) {
   const previousMember = account?.member;
   revision++;
   account = value?.name ? value : null;
+  memoryHint = account ? 'member' : String(Date.now());
+  try { localStorage.setItem(sessionHint, memoryHint); } catch {}
   if (notifyTabs && previousMember !== account?.member) authEvents?.postMessage('session-change');
   change.dispatchEvent(new Event('change'));
 }
@@ -99,15 +122,17 @@ export function watchAccount(handler: (value: Account | null) => void) {
   handler(account);
 }
 
-export function refreshAccount() {
+export function refreshAccount(force = false) {
   if (pending) return pending;
+  const age = Date.now() - Number(hint());
+  if (!force && !account && age >= 0 && age < 600000) return Promise.resolve();
   const previous = revision;
   pending = api<Account>('session').then((member) => {
     if (revision !== previous) return;
     updateAccount(member, false);
     if (member.renewable) void api('session/renew', {}).catch(() => {});
   }).catch(() => {
-    if (revision === previous) updateAccount(null);
+    if (revision === previous) invalidateAccount();
   }).finally(() => { pending = null; });
   return pending;
 }

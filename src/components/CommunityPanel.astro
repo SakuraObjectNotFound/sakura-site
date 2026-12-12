@@ -17,14 +17,17 @@ const t = communityCopy[lang];
          aria-label={thread ? t.comments : t.forum}>
   {thread && <header class="community-heading"><h2>{t.comments}</h2><a href={forumHref(lang, board)}>{t.accessBoard} →</a></header>}
   <a data-community-home hidden href={forumHref(lang)}>{t.forumHome}</a>
-  <p class="community-status" data-community-status role="status">{t.loading}</p>
+  <p class="community-status" data-community-status role="status"></p>
+  <button class="community-secondary" data-community-open type="button">
+    {thread ? (lang === 'zh' ? '查看公开评论' : 'Show public comments') : (lang === 'zh' ? '查看论坛发言' : 'Show forum messages')}
+  </button>
   <button class="community-secondary" data-community-retry type="button" hidden>{t.retry}</button>
 
   <div data-community-topic hidden></div>
   <ol data-community-list class="community-list"></ol>
   <button class="community-secondary" data-community-more type="button" hidden>{t.more}</button>
 
-  <div class="community-compose" inert>
+  <div class="community-compose" hidden inert>
     <CommunityAuth lang={lang} />
 
     <form data-community-compose method="post">
@@ -63,9 +66,17 @@ const t = communityCopy[lang];
 </section>
 
 <script>
+  import { watchAccount } from '../community/account';
   for (const panel of document.querySelectorAll<HTMLElement>('[data-community]')) {
     const retry = panel.querySelector<HTMLButtonElement>('[data-community-retry]')!;
+    const open = panel.querySelector<HTMLButtonElement>('[data-community-open]')!;
+    let requested = false;
     let loading = false;
+    function onOpen() {
+      requested = true;
+      void mount();
+    }
+    open.addEventListener('click', onOpen);
     async function mount() {
       if (loading) return;
       loading = true;
@@ -75,7 +86,8 @@ const t = communityCopy[lang];
         ]);
         startAccountForms(panel.querySelector<HTMLElement>('[data-community-auth]')!);
         retry.removeEventListener('click', mount);
-        startCommunity(panel);
+        open.removeEventListener('click', onOpen);
+        startCommunity(panel, requested);
         panel.querySelector<HTMLElement>('.community-compose')!.inert = false;
       } catch {
         loading = false;
@@ -85,14 +97,23 @@ const t = communityCopy[lang];
       }
     }
     retry.addEventListener('click', mount);
-    if (panel.dataset.thread && 'IntersectionObserver' in window) {
-      const observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          observer.disconnect();
-          void mount();
-        }
-      }, { rootMargin: '300px' });
-      observer.observe(panel);
+    if (panel.dataset.thread) {
+      let near = !('IntersectionObserver' in window);
+      let signedIn = false;
+      if (!near) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            near = true;
+            observer.disconnect();
+            if (signedIn) void mount();
+          }
+        }, { rootMargin: '300px' });
+        observer.observe(panel);
+      }
+      watchAccount(account => {
+        signedIn = Boolean(account);
+        if (near && signedIn) void mount();
+      });
     } else {
       void mount();
     }

@@ -1,3 +1,4 @@
+import { saveGuestTime } from './guest-reader';
 import type { ReaderProfile } from '../data/reader';
 
 export function startReadingClock(article: string, initial: ReaderProfile, changed: () => void) {
@@ -47,6 +48,14 @@ export function startReadingClock(article: string, initial: ReaderProfile, chang
     lastFlush = performance.now();
     inFlight = true;
     try {
+      if (!member) {
+        const accepted = await saveGuestTime({epoch, started, visit, article, seconds}, leaving);
+        if (!stopped && visit === sentVisit) {
+          if (accepted) acknowledged = Math.max(acknowledged, seconds);
+          else { stop(false); changed(); }
+        }
+        return;
+      }
       const response = await fetch('/api/community/reader/time', {
         method:'POST', headers:{'Content-Type':'application/json'}, cache:'no-store', keepalive:leaving,
         body:JSON.stringify({member, epoch, started, visit, article, seconds}), signal:AbortSignal.timeout(6500),
@@ -69,7 +78,7 @@ export function startReadingClock(article: string, initial: ReaderProfile, chang
   const clockOrigin = performance.now();
   const timer = window.setInterval(() => {
     tick();
-    if (performance.now() - lastFlush >= 30000) void flush();
+    if (performance.now() - lastFlush >= (member ? 30000 : 5000)) void flush();
     const serverNow = initial.now + Math.floor((performance.now() - clockOrigin) / 1000);
     const expired = serverNow - started >= 172800;
     const checkpointed = acknowledged >= Math.floor(elapsed/1000) && serverNow - started >= 43200;

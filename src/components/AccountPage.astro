@@ -39,7 +39,7 @@ const isZh = lang === 'zh';
         <a class="account-forum-link" href={forumHref(lang)}>{isZh ? '先看看论坛' : 'Browse the forum'} →</a>
       </aside>
 
-      <section class="community account-panel" aria-label={t.account}>
+      <section id="account" class="community account-panel" aria-label={t.account}>
         <CommunityAuth lang={lang} accountPage />
       </section>
     </div>
