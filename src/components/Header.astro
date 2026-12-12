@@ -1,13 +1,19 @@
 ---
-import { GITHUB_URL, NAV, NAV_ZH, SITE_TITLE } from '../consts';
+import { GITHUB_URL, sections, SITE_TITLE } from '../consts';
+import '../styles/header.css';
 import AccountNav from './AccountNav.astro';
 
 const path = Astro.url.pathname;
-interface Props { sectionHref?: string }
-const { sectionHref } = Astro.props;
+interface Props { sectionHref?: string; sharedSection?: boolean; alternatePath?: string }
+const { sectionHref, sharedSection = false, alternatePath } = Astro.props;
 const sectionPath = sectionHref ?? path;
-const isZh = path === '/zh' || path.startsWith('/zh/');
-const nav = isZh ? NAV_ZH : NAV;
+const isZh = sharedSection || path === '/zh' || path.startsWith('/zh/');
+const nav = sections.map(item => ({
+  href: isZh ? item.zhHref : item.href,
+  label: isZh ? item.zh : item.en,
+  enHref: sharedSection ? item.href : undefined,
+  enLabel: sharedSection ? item.en : undefined,
+}));
 const home = isZh ? '/zh/' : '/';
 const rss = isZh ? '/zh/rss.xml' : '/rss.xml';
 
@@ -19,9 +25,9 @@ if (isZh) {
 }
 ---
 
-<header class="site-header">
-  <div class="shell header-inner">
-    <a class="brand" href={home} aria-label={SITE_TITLE + (isZh ? ' 首页' : ' home')}>
+<header class="site-header" data-shared-section={sharedSection || undefined}>
+  <div class="header-inner">
+    <a class="brand" href={home} data-en-href={sharedSection ? '/' : undefined} data-en-aria={sharedSection ? SITE_TITLE + ' home' : undefined} aria-label={SITE_TITLE + (isZh ? ' 首页' : ' home')}>
       <span class="brand-mark" aria-hidden="true">桜</span>
       <span class="brand-text">{SITE_TITLE}</span>
     </a>
@@ -30,6 +36,8 @@ if (isZh) {
       {nav.map((item) => (
         <a
           href={item.href}
+          data-en-href={item.enHref}
+          data-en-label={item.enLabel}
           class:list={['nav-link', { active: sectionPath.startsWith(item.href) }]}
           aria-current={path === item.href ? 'page' : sectionPath.startsWith(item.href) ? 'location' : undefined}
         >
@@ -39,13 +47,17 @@ if (isZh) {
     </nav>
 
     <div class="header-actions">
-      <a class="icon-link lang-switch" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
-      <a class="icon-link" href={rss} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
+      <a class="header-home" href={home} aria-current={path === home ? 'page' : undefined}
+         data-en-href={sharedSection ? '/' : undefined} data-en-label={sharedSection ? 'Home' : undefined}>{isZh ? '首页' : 'Home'}</a>
+      {!sharedSection && <a class="icon-link lang-switch" href={alternatePath ?? switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>}
+      <a class="icon-link" href={rss} data-en-href={sharedSection ? '/rss.xml' : undefined} data-en-aria={sharedSection ? 'RSS feed' : undefined} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
       <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换明暗主题' : 'Toggle color theme'}>
         <span aria-hidden="true">◐</span>
       </button>
-      <AccountNav lang={isZh ? 'zh' : 'en'} />
+      {sharedSection
+        ? <a class="header-account" href="/zh/account/" data-en-href="/account/" data-en-label="Account">个人中心</a>
+        : <AccountNav lang={isZh ? 'zh' : 'en'} />}
       <button
         id="nav-toggle"
         class="nav-toggle"
@@ -79,6 +91,23 @@ if (isZh) {
   const siteHeader = document.querySelector('.site-header');
   const navToggle = document.getElementById('nav-toggle');
   const siteNav = document.getElementById('site-nav');
+  if (siteHeader?.hasAttribute('data-shared-section')) {
+    let lang;
+    try { lang = localStorage.getItem('site-language') || sessionStorage.getItem('site-nav-language'); } catch {}
+    if (lang === 'en') {
+      siteHeader.lang = 'en';
+      siteHeader.querySelectorAll('[data-en-href]').forEach(link => {
+        link.href = link.dataset.enHref;
+        if (link.dataset.enLabel) link.textContent = link.dataset.enLabel;
+        if (link.dataset.enAria) link.setAttribute('aria-label', link.dataset.enAria);
+      });
+      siteNav.setAttribute('aria-label', 'Main');
+      toggle.setAttribute('aria-label', 'Toggle color theme');
+      navToggle.dataset.labelOpen = 'Close menu';
+      navToggle.dataset.labelClose = 'Open menu';
+      navToggle.setAttribute('aria-label', 'Open menu');
+    }
+  }
   const setMenu = (open) => {
     if (!siteHeader || !navToggle) return;
     siteHeader.dataset.menuOpen = String(open);

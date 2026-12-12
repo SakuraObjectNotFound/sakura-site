@@ -1,0 +1,24 @@
+---
+import UtilityLayout from '../../../layouts/UtilityLayout.astro';
+---
+<UtilityLayout title="JSON 格式化与校验 · 工具箱" description="在浏览器本地校验、格式化、压缩和排序 JSON。" stylesheet="/tool/assets/site.css">
+  <main id="main" class="page-main" data-tool="json">
+    <a class="back-link" href="../">← 返回工具目录</a>
+    <section class="page-heading"><p class="eyebrow">01 / DATA</p><h1>JSON 工作台</h1><p>校验语法，再选择格式化、压缩或键名排序。文本和本地文件由当前浏览器读取。</p></section>
+    <div class="tool-toolbar">
+      <button class="button button-primary" id="format-json" type="button">格式化</button>
+      <button class="button" id="minify-json" type="button">压缩</button>
+      <button class="button" id="sort-json" type="button">排序并格式化</button>
+      <button class="button button-quiet" id="load-sample" type="button">载入示例</button>
+      <label class="button file-button">读取本地文件<input id="json-file" type="file" accept=".json,application/json"></label>
+      <label class="indent-control" for="indent-size">缩进<select id="indent-size"><option value="2">2 空格</option><option value="4">4 空格</option></select></label>
+    </div>
+    <div class="editor-grid">
+      <section class="editor-panel"><div class="panel-heading"><label for="json-input">输入 JSON</label><button class="text-button" id="clear-json" type="button">清空</button></div><textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"name":"Ada","active":true}' aria-describedby="json-input-help"></textarea><p id="json-input-help" class="field-help">粘贴文本，或读取本机的 .json 文件。</p></section>
+      <section class="editor-panel"><div class="panel-heading"><label for="json-output">结果</label><button class="text-button" id="copy-json" type="button">复制结果</button></div><textarea id="json-output" readonly spellcheck="false" placeholder="格式化结果会显示在这里"></textarea><p id="json-status" class="field-help" role="status" aria-live="polite">等待 JSON 输入。</p></section>
+    </div>
+    <section class="explain-card"><h2>用途与示例</h2><p is:raw>输入 {"service":"api","enabled":true}，点击“格式化”查看缩进结果；“载入示例”会填入一段可直接操作的数据。</p><h2>处理范围</h2><p>工具使用浏览器原生 JSON 解析器校验标准 JSON 语法。排序功能会递归排序对象键名，并保留数组元素顺序。注释和尾随逗号会被解析器标记为语法错误。</p><p>文本和本地文件都由当前浏览器读取；页面脚本不发送网络请求。</p></section>
+  </main>
+  <footer class="site-footer"><span>JSON 处理在当前浏览器完成</span><span><a href="../privacy/">隐私说明</a> · <a href="../">全部工具</a></span></footer>
+  <script is:inline src="../assets/tool.js" defer></script>
+</UtilityLayout>

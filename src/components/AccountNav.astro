@@ -34,6 +34,8 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
       }
     });
   });
-  void refreshAccount(location.pathname.endsWith('/account/') && location.hash !== '#reader');
-  window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(true); });
+  if (document.querySelector('[data-account-nav]')) {
+    void refreshAccount(location.pathname.endsWith('/account/') && location.hash !== '#reader');
+    window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(true); });
+  }
 </script>

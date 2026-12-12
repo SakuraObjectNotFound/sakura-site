@@ -30,14 +30,14 @@ src/content/reading/ 英文阅读选篇（Markdown）
 src/content/reading-zh/ 中文阅读选篇（Markdown）
 src/components/      Header、Footer、卡片、TOC、广告位
 src/layouts/         基础布局、英文/中文文章布局、阅读室布局
-src/pages/           主站路由与 /play/ 游戏页面
+src/pages/           主站、工具箱与游戏厅页面
 src/pages/zh/        中文路由：/zh/、/zh/blog/、/zh/reading/、/zh/projects/、/zh/about/
 src/community/       账号、阅读偏好、讨论与发言管理界面
 workers/             Cloudflare Worker 和社区 API 网关
 backend/community/   GCP 上的 Python 服务、SQLite 数据模型与测试
 src/data/arcade.mjs  游戏目录、分类与玩法说明
-public/tool/         工具箱页面和浏览器工具
-public/play/         游戏脚本、样式和原有两款游戏
+public/tool/         工具脚本、样式和静态资源
+public/play/         游戏脚本、样式和静态资源
 public/              favicon、OG 图、robots.txt、ads.txt
 docs/                GitHub 增长计划
 ```

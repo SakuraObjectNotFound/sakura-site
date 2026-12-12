@@ -7,6 +7,11 @@
         location.replace('/zh/' + location.search + location.hash);
       }
     } catch {}
+    try {
+      if (!/^\/(?:play|tool)\//.test(location.pathname)) {
+        sessionStorage.setItem('site-nav-language', document.documentElement.lang.startsWith('zh') ? 'zh' : 'en');
+      }
+    } catch {}
     document.addEventListener('click', event => {
       const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
       if (!link) return;

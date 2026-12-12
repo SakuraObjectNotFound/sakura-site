@@ -66,9 +66,3 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
-
-@media (max-width: 480px) {
-  .reading-actions {
-    gap: .38rem;
-  }
-}

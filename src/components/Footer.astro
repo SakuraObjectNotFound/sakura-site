@@ -1,10 +1,10 @@
 ---
-import { AUTHOR, GITHUB_URL, NAV, NAV_ZH, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH } from '../consts';
+import { AUTHOR, GITHUB_URL, sections, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH } from '../consts';
 
 const path = Astro.url.pathname;
 const isZh = path === '/zh' || path.startsWith('/zh/');
 const year = new Date().getFullYear();
-const links = isZh ? NAV_ZH : NAV;
+const links = sections.map(item => ({ href: isZh ? item.zhHref : item.href, label: isZh ? item.zh : item.en }));
 ---
 
 <footer class="site-footer">

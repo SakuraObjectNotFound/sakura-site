@@ -1,0 +1,24 @@
+---
+import UtilityLayout from '../../../layouts/UtilityLayout.astro';
+---
+<UtilityLayout title="扫雷 · Sakura 游戏厅" description="在浏览器中玩扫雷，选择初级、中级或高级棋盘。" stylesheet="/play/assets/site.css">
+  <main id="main" class="game-page" data-game="minesweeper">
+    <a class="back-link" href="/play/">← 返回游戏目录</a>
+    <section class="game-title-row"><div><p class="eyebrow">LOGIC · 02</p><h1>扫雷</h1><p>找出棋盘上的地雷，数字表示周围八格中的雷数。</p></div><div class="mine-counter"><span>剩余旗帜</span><strong id="mine-counter">10</strong></div></section>
+    <div class="mine-toolbar">
+      <div class="difficulty" role="group" aria-label="棋盘难度">
+        <button type="button" data-size="9" data-mines="10" class="selected" aria-pressed="true">初级</button>
+        <button type="button" data-size="12" data-mines="22" aria-pressed="false">中级</button>
+        <button type="button" data-size="16" data-mines="40" aria-pressed="false">高级</button>
+      </div>
+      <button class="game-button" id="new-mine-game" type="button">新游戏</button>
+      <button class="game-button flag-mode" id="flag-mode" type="button" aria-pressed="false">旗帜模式：关</button>
+    </div>
+    <p class="mine-hint">选择旗帜模式后点格子标记地雷；第一次打开的格子会安全。</p>
+    <div class="mine-grid size-9" id="mine-grid" role="group" aria-label="扫雷棋盘"></div>
+    <p class="game-status" id="mine-status" role="status" aria-live="polite">选择一个格子开始。</p>
+    <section class="game-help"><h2>数字提示</h2><p>每个数字显示它周围八个格子里的地雷数量。已打开的空白区域会自动展开相邻空格；正确标记所有安全格后完成对局。</p></section>
+  </main>
+  <footer class="site-footer"><span>对局状态留在当前页面</span><span><a href="/play/privacy/">隐私说明</a> · <a href="/play/">选择另一款游戏</a></span></footer>
+  <script is:inline src="/play/assets/games.js" defer></script>
+</UtilityLayout>

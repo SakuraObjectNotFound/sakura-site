@@ -1,0 +1,115 @@
+---
+import UtilityLayout from '../../layouts/UtilityLayout.astro';
+---
+<UtilityLayout title="工具箱 · SakuraObjectNotFound" description="浏览器本地开发工具：JSON、Cron、JWT、编码、时间戳、文本、正则、密码生成和图片压缩。" stylesheet="/tool/assets/site.css">
+  <main id="main" data-tool="directory">
+    <section class="hero">
+      <p class="eyebrow">SAKURA TOOLBOX · 浏览器本地处理</p>
+      <h1>小工具，<br><span>按任务归类。</span></h1>
+      <p class="hero-copy">JSON、Cron、JWT、编码转换、时间戳、文本、正则、密码生成和图片压缩。输入由当前浏览器页面处理。</p>
+      <label class="tool-search" for="tool-search-input">
+        <span aria-hidden="true">⌕</span>
+        <input id="tool-search-input" type="search" placeholder="搜索工具，例如 JSON、Base64、时间戳" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+    </section>
+
+    <section class="tool-directory" aria-label="工具目录">
+      <div class="directory-heading">
+        <div class="tool-filters" role="group" aria-label="按类别筛选">
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-chip" type="button" data-filter="dev" aria-pressed="false">开发</button>
+          <button class="filter-chip" type="button" data-filter="text" aria-pressed="false">文本</button>
+          <button class="filter-chip" type="button" data-filter="convert" aria-pressed="false">转换</button>
+          <button class="filter-chip" type="button" data-filter="time" aria-pressed="false">时间</button>
+          <button class="filter-chip" type="button" data-filter="media" aria-pressed="false">图片</button>
+          <button class="filter-chip" type="button" data-filter="favorites" aria-pressed="false">收藏</button>
+        </div>
+        <p id="tool-count" class="tool-count" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="directory-grid" id="tool-grid">
+        <article class="directory-card" data-tool-card data-id="json" data-category="dev" data-search="json 格式化 校验 压缩 排序 api 数据">
+          <a class="directory-card-link" href="json/">
+            <span class="card-meta"><span class="category-tag">开发</span><span class="card-symbol accent-lime" is:raw>{ }</span></span>
+            <h2>JSON 工作台</h2><p>校验语法、格式化、压缩和递归排序对象键名。</p>
+            <span class="card-action">打开 JSON 工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="json" aria-label="收藏 JSON 工作台" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="cron" data-category="dev time" data-search="cron 计划 任务 定时 执行时间 schedule">
+          <a class="directory-card-link" href="cron/">
+            <span class="card-meta"><span class="category-tag">开发 · 时间</span><span class="card-symbol accent-blue">*/</span></span>
+            <h2>Cron 计划预览</h2><p>解释五段式表达式，列出接下来五次本地触发时间。</p>
+            <span class="card-action">查看运行时间 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="cron" aria-label="收藏 Cron 计划预览" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="jwt" data-category="dev" data-search="jwt token header payload claim exp decode">
+          <a class="directory-card-link" href="jwt/">
+            <span class="card-meta"><span class="category-tag">开发</span><span class="card-symbol accent-orange">JWT</span></span>
+            <h2>JWT 载荷查看</h2><p>解码 header 和 payload，查看常见时间声明。</p>
+            <span class="card-action">打开 JWT 工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="jwt" aria-label="收藏 JWT 载荷查看" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="encoding" data-category="dev convert text" data-search="base64 url sha-256 sha256 编码 解码 unicode encode decode 摘要">
+          <a class="directory-card-link" href="lab/#encoding">
+            <span class="card-meta"><span class="category-tag">转换</span><span class="card-symbol accent-blue">B64</span></span>
+            <h2>编码与 SHA-256</h2><p>转换 Base64、URL 组件编码，或生成 UTF-8 文本摘要。</p>
+            <span class="card-action">打开编码转换 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="encoding" aria-label="收藏 Base64 / URL 编码" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="timestamp" data-category="dev convert time" data-search="timestamp 时间戳 unix 秒 毫秒 日期 date time">
+          <a class="directory-card-link" href="lab/#timestamp">
+            <span class="card-meta"><span class="category-tag">时间</span><span class="card-symbol accent-lime">UTC</span></span>
+            <h2>时间戳转换</h2><p>在 Unix 秒、毫秒、本地时间和 ISO 8601 之间转换。</p>
+            <span class="card-action">打开时间工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="timestamp" aria-label="收藏时间戳转换" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="text" data-category="text" data-search="文本 字符 字节 单词 行去重 排序 大小写">
+          <a class="directory-card-link" href="lab/#text">
+            <span class="card-meta"><span class="category-tag">文本</span><span class="card-symbol accent-orange">Aa</span></span>
+            <h2>文本处理</h2><p>统计字符、单词和字节，清理空行、去重或转换大小写。</p>
+            <span class="card-action">打开文本工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="text" aria-label="收藏文本处理" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="generator" data-category="dev" data-search="uuid v4 密码 password 随机 安全 crypto">
+          <a class="directory-card-link" href="lab/#generator">
+            <span class="card-meta"><span class="category-tag">开发</span><span class="card-symbol accent-lime">#4</span></span>
+            <h2>UUID 与密码生成</h2><p>使用浏览器密码学随机数生成 UUID v4 和自定义密码。</p>
+            <span class="card-action">打开生成器 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="generator" aria-label="收藏 UUID 与密码生成" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="regex" data-category="dev text" data-search="regex regexp 正则表达式 匹配 capture groups test">
+          <a class="directory-card-link" href="lab/#regex">
+            <span class="card-meta"><span class="category-tag">开发 · 文本</span><span class="card-symbol accent-blue">/.*/</span></span>
+            <h2>正则表达式测试</h2><p>查看匹配位置、完整匹配文本和捕获组。</p>
+            <span class="card-action">打开正则工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="regex" aria-label="收藏正则表达式测试" aria-pressed="false">☆</button>
+        </article>
+        <article class="directory-card" data-tool-card data-id="image" data-category="media convert" data-search="图片 图像 压缩 resize png jpeg webp 转换">
+          <a class="directory-card-link" href="lab/#image">
+            <span class="card-meta"><span class="category-tag">图片</span><span class="card-symbol accent-orange">IMG</span></span>
+            <h2>图片缩放与压缩</h2><p>调整像素尺寸或导出 JPEG、PNG、WebP 文件。</p>
+            <span class="card-action">打开图片工具 <span aria-hidden="true">↗</span></span>
+          </a>
+          <button class="favorite-button" type="button" data-favorite-button="image" aria-label="收藏图片缩放与压缩" aria-pressed="false">☆</button>
+        </article>
+      </div>
+      <p id="empty-tools" class="empty-tools" hidden>没有符合筛选条件的工具。</p>
+    </section>
+
+    <section class="privacy-note">
+      <span class="privacy-icon" aria-hidden="true">◎</span>
+      <div><h2>本地处理</h2><p>输入、token、密码和图片由当前浏览器页面处理。收藏状态只保存在此浏览器的本地存储中。</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><span>工具箱 · 浏览器本地处理</span><a href="privacy/">隐私说明</a></footer>
+  <script is:inline src="assets/tool.js" defer></script>
+</UtilityLayout>

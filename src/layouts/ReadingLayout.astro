@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import PagePreferences from '../components/PagePreferences.astro';
 import { AUTHOR } from '../consts';
-import AccountNav from '../components/AccountNav.astro';
+import Header from '../components/Header.astro';
 
 interface Props {
   title: string;
@@ -16,7 +16,7 @@ const isZh = lang === 'zh';
 const site = Astro.site ?? new URL('https://zhongjiarong.eu.cc');
 const canonical = new URL(Astro.url.pathname, site);
 const alternate = new URL(alternatePath, site);
-const switchHref = alternatePath;
+
 ---
 
 <!doctype html>
@@ -45,40 +45,14 @@ const switchHref = alternatePath;
   </head>
   <body class="reading-site">
     <a class="skip-link" href="#main">{isZh ? '跳到正文' : 'Skip to content'}</a>
-    <header class="reading-header">
-      <div class="shell reading-header-inner">
-        <a class="reading-brand" href={isZh ? '/zh/reading/' : '/reading/'}>
-          <span class="reading-brand-mark" aria-hidden="true">読</span>
-          <span>{isZh ? '阅读室' : 'Reading Room'}</span>
-        </a>
-        <nav class="reading-nav" id="reading-nav" aria-label={isZh ? '阅读室导航' : 'Reading Room'}>
-          <a class="reading-menu-home" href={isZh ? '/zh/' : '/'}>{isZh ? '返回主站' : 'Sakura Site home'}</a>
-          <a href={isZh ? '/zh/reading/' : '/reading/'}>{isZh ? '精选阅读' : 'Selections'}</a>
-          <a href={isZh ? '/zh/reading/shelf/technology/' : '/reading/shelf/technology/'}>{isZh ? '技术选读' : 'Technology'}</a>
-          <a href={isZh ? '/zh/reading/shelf/essays/' : '/reading/shelf/essays/'}>{isZh ? '散文' : 'Essays'}</a>
-          <a href={isZh ? '/zh/reading/shelf/short-fiction/' : '/reading/shelf/short-fiction/'}>{isZh ? '短篇小说' : 'Short fiction'}</a>
-          <a href={isZh ? '/zh/reading/shelf/chinese-fables/' : '/reading/shelf/chinese-fables/'}>{isZh ? '中国寓言' : 'Chinese fables'}</a>
-        </nav>
-        <div class="reading-actions">
-          <a class="reading-tech-link" href={isZh ? '/zh/' : '/'}>{isZh ? '主站' : 'Home'}</a>
-          <a class="reading-language" href={switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
-          <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换主题' : 'Toggle color theme'}>◐</button>
-          <AccountNav lang={lang} />
-          <button
-            id="reading-nav-toggle"
-            class="nav-toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="reading-nav"
-            aria-label={isZh ? '打开菜单' : 'Open menu'}
-            data-label-open={isZh ? '关闭菜单' : 'Close menu'}
-            data-label-close={isZh ? '打开菜单' : 'Open menu'}
-          >
-            <span class="nav-toggle-icon" aria-hidden="true"></span>
-          </button>
-        </div>
-      </div>
-    </header>
+    <Header alternatePath={alternatePath} />
+    <nav class="shell reading-shelves" aria-label={isZh ? '阅读室导航' : 'Reading Room'}>
+      <a href={isZh ? '/zh/reading/' : '/reading/'}>{isZh ? '精选阅读' : 'Selections'}</a>
+      <a href={isZh ? '/zh/reading/shelf/technology/' : '/reading/shelf/technology/'}>{isZh ? '技术选读' : 'Technology'}</a>
+      <a href={isZh ? '/zh/reading/shelf/essays/' : '/reading/shelf/essays/'}>{isZh ? '散文' : 'Essays'}</a>
+      <a href={isZh ? '/zh/reading/shelf/short-fiction/' : '/reading/shelf/short-fiction/'}>{isZh ? '短篇小说' : 'Short fiction'}</a>
+      <a href={isZh ? '/zh/reading/shelf/chinese-fables/' : '/reading/shelf/chinese-fables/'}>{isZh ? '中国寓言' : 'Chinese fables'}</a>
+    </nav>
     <main id="main"><slot /></main>
     <footer class="reading-footer">
       <div class="shell reading-footer-inner">
@@ -88,46 +62,3 @@ const switchHref = alternatePath;
     </footer>
   </body>
 </html>
-
-<script is:inline>
-  const toggle = document.getElementById('theme-toggle');
-  toggle?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const current = root.dataset.theme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem('theme', next); } catch {}
-  });
-
-  const readingHeader = document.querySelector('.reading-header');
-  const readingToggle = document.getElementById('reading-nav-toggle');
-  const readingNav = document.getElementById('reading-nav');
-  const setReadingMenu = (open) => {
-    if (!readingHeader || !readingToggle) return;
-    readingHeader.dataset.menuOpen = String(open);
-    readingToggle.setAttribute('aria-expanded', String(open));
-    readingToggle.setAttribute(
-      'aria-label',
-      open ? readingToggle.dataset.labelOpen : readingToggle.dataset.labelClose
-    );
-  };
-
-  readingToggle?.addEventListener('click', () => {
-    setReadingMenu(readingHeader?.dataset.menuOpen !== 'true');
-  });
-  readingNav?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setReadingMenu(false));
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && readingHeader?.dataset.menuOpen === 'true') {
-      setReadingMenu(false);
-      readingToggle?.focus();
-    }
-  });
-  document.addEventListener('click', (event) => {
-    if (readingHeader && !readingHeader.contains(event.target)) setReadingMenu(false);
-  });
-  window.matchMedia('(min-width: 781px)').addEventListener('change', (event) => {
-    if (event.matches) setReadingMenu(false);
-  });
-</script>

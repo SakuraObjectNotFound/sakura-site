@@ -1,0 +1,48 @@
+"""Check the persistent home link on the built site with Python Playwright and Chromium."""
+from functools import partial
+from http.server import ThreadingHTTPServer
+import os
+from pathlib import Path
+from threading import Thread
+import unittest
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+from guest_reading import StaticFiles
+
+
+class SiteNavigation(unittest.TestCase):
+    def test_return_from_tools_and_games(self):
+        dist = Path(__file__).resolve().parents[1] / "dist"
+        self.assertTrue((dist / "tool/json/index.html").is_file(), "Build the site first.")
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(StaticFiles, directory=dist)) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                with sync_playwright() as playwright:
+                    browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+                    base = f"http://127.0.0.1:{server.server_port}"
+                    for width in (320, 1280):
+                        page = browser.new_page(viewport={"width": width, "height": 600}, reduced_motion="reduce")
+                        page.route("**/api/community/session", lambda route: route.fulfill(json={"name": None}))
+                        for home, section in (("/zh/", "/tool/"), ("/", "/play/")):
+                            page.goto(base + home)
+                            if width == 320:
+                                page.locator("#nav-toggle").click()
+                            page.locator(f"#site-nav a[href='{section}']").click()
+                            for path in ([section, "/tool/json/"] if section == "/tool/" else
+                                         [section, "/play/2048/", "/play/light-garden/"]):
+                                page.goto(base + path)
+                                page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+                                link = page.locator(".header-home")
+                                expect(link).to_be_in_viewport()
+                                expect(link).to_have_attribute("href", home)
+                                link.click()
+                                self.assertEqual(urlsplit(page.url).path, home)
+                        page.close()
+                    browser.close()
+            finally:
+                server.shutdown()
+
+
+if __name__ == "__main__":
+    unittest.main()

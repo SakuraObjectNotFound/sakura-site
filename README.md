@@ -30,14 +30,14 @@ src/content/reading/ English reading selections (Markdown)
 src/content/reading-zh/ Chinese reading selections (Markdown)
 src/components/       header, footer, cards, TOC, ad slot
 src/layouts/          base, post, Chinese post, and Reading Room layouts
-src/pages/            Main site routes and /play/ game pages
+src/pages/            Main site, toolbox and arcade routes
 src/pages/zh/         Chinese routes: /zh/, /zh/blog/, /zh/reading/, /zh/projects/, /zh/about/
 src/community/        Account, reading preferences and discussion clients
 workers/              Cloudflare Worker and community API gateway
 backend/community/    Python service, SQLite schema and tests on GCP
 src/data/arcade.mjs   Game catalog and instructions
-public/tool/          Toolbox pages and browser utilities
-public/play/          Game scripts, styles, and the original two game pages
+public/tool/          Toolbox scripts, styles and static assets
+public/play/          Game scripts, styles and static assets
 public/               Favicon, OG image, robots.txt, and ads.txt
 docs/                 GitHub growth plan + review report
 scripts/              review metrics

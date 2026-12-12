@@ -1,0 +1,28 @@
+---
+import Header from '../components/Header.astro';
+import PagePreferences from '../components/PagePreferences.astro';
+
+interface Props { title: string; description: string; stylesheet: string }
+const { title, description, stylesheet } = Astro.props;
+const section = Astro.url.pathname.startsWith('/tool/') ? 'tool' : 'play';
+---
+<!doctype html>
+<html lang="zh-CN" class="utility-page">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3ede1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#12130f" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
+    <link rel="stylesheet" href={stylesheet} />
+    <title>{title}</title>
+    <PagePreferences />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到正文</a>
+    <Header sharedSection />
+    <slot />
+  </body>
+</html>
