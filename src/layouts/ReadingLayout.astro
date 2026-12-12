@@ -52,6 +52,7 @@ const switchHref = alternatePath;
           <span>{isZh ? '阅读室' : 'Reading Room'}</span>
         </a>
         <nav class="reading-nav" id="reading-nav" aria-label={isZh ? '阅读室导航' : 'Reading Room'}>
+          <a class="reading-menu-home" href={isZh ? '/zh/' : '/'}>{isZh ? '返回主站' : 'Sakura Site home'}</a>
           <a href={isZh ? '/zh/reading/' : '/reading/'}>{isZh ? '精选阅读' : 'Selections'}</a>
           <a href={isZh ? '/zh/reading/shelf/technology/' : '/reading/shelf/technology/'}>{isZh ? '技术选读' : 'Technology'}</a>
           <a href={isZh ? '/zh/reading/shelf/essays/' : '/reading/shelf/essays/'}>{isZh ? '散文' : 'Essays'}</a>
