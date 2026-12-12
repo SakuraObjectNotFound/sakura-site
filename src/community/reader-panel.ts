@@ -198,5 +198,12 @@ export function startReader(root: HTMLElement) {
     if (next) void load();
   });
   channel?.addEventListener('message',event => { if (member && event.data?.member===member) void load(); });
+  window.addEventListener('pagehide', () => {
+    revision++;
+    resetClock(true);
+    profile = undefined;
+    message.textContent = '';
+    fallback();
+  });
   window.addEventListener('focus',() => void refreshAccount());
 }
