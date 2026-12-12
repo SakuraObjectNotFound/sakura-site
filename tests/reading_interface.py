@@ -144,6 +144,14 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".lang-switch").click()
         expect(page).to_have_url(self.base + "/zh/")
 
+    def test_lowercase_byline(self):
+        for path in ["/tool/", "/zh/privacy/", "/privacy/"]:
+            with self.subTest(path=path):
+                self.page.goto(self.base + path)
+                expect(self.page.locator('meta[name="author"]')).to_have_attribute("content", "objectnotfound")
+                expect(self.page.locator(".eyebrow").first).to_have_css("text-transform", "none")
+                self.assertIn("objectnotfound", self.page.locator(".eyebrow").first.inner_text())
+
     def test_privacy_choices(self):
         page = self.page
         page.goto(self.base + "/zh/privacy/")

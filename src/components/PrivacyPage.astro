@@ -56,6 +56,7 @@ const title = t('隐私与存储', 'Privacy and storage');
 <script src="../scripts/storage-settings.ts"></script>
 <style>
   .privacy-page { max-width: 48rem; padding: 2.4rem 0 4rem; }
+  .privacy-page .eyebrow { text-transform: none; }
   .privacy-page h1 { font-size: clamp(2rem,5vw,3rem); margin: .4rem 0; }
   .settings { margin-block: 2rem; padding: clamp(1rem,3vw,1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
   .settings h2, .settings h3 { margin: 0; }
@@ -64,6 +65,7 @@ const title = t('隐私与存储', 'Privacy and storage');
   .setting p { color: var(--muted); font-size: .9rem; margin: .3rem 0; }
   .setting button { cursor: pointer; color: var(--accent); background: transparent; font: inherit; font-size: .88rem; border: none; padding: .4rem 0; text-decoration: underline; }
   .setting [data-setting], .setting strong { font-size: .85rem; border: 1px solid var(--line-strong); border-radius: .35rem; text-decoration: none; padding: .42rem .7rem; }
+  .setting [data-setting] { transition: none; }
   .setting [aria-pressed=true] { background: var(--ink); color: var(--paper); }
   .settings [role=status]:empty { margin: 0; }
 </style>

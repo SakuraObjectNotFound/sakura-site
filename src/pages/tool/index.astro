@@ -1,10 +1,11 @@
 ---
+import { AUTHOR } from '../../consts';
 import UtilityLayout from '../../layouts/UtilityLayout.astro';
 ---
-<UtilityLayout title="工具箱 · objectnotfound" description="浏览器本地开发工具：JSON、Cron、JWT、编码、时间戳、文本、正则、密码生成和图片压缩。" stylesheet="/tool/assets/site.css">
+<UtilityLayout title={'工具箱 · ' + AUTHOR} description="浏览器本地开发工具：JSON、Cron、JWT、编码、时间戳、文本、正则、密码生成和图片压缩。" stylesheet="/tool/assets/site.css">
   <main id="main" data-tool="directory">
     <section class="hero">
-      <p class="eyebrow">objectnotfound · TOOLBOX · 浏览器本地处理</p>
+      <p class="eyebrow">{AUTHOR} · TOOLBOX · 浏览器本地处理</p>
       <h1>小工具，<br><span>按任务归类。</span></h1>
       <p class="hero-copy">JSON、Cron、JWT、编码转换、时间戳、文本、正则、密码生成和图片压缩。输入由当前浏览器页面处理。</p>
       <label class="tool-search" for="tool-search-input">
@@ -113,3 +114,6 @@ import UtilityLayout from '../../layouts/UtilityLayout.astro';
   <footer class="site-footer"><span>工具箱 · 浏览器本地处理</span><a href="privacy/">隐私说明</a></footer>
   <script is:inline src="assets/tool.js" defer></script>
 </UtilityLayout>
+<style>
+  .hero .eyebrow { text-transform: none; }
+</style>
