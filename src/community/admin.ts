@@ -138,7 +138,7 @@ export function startAdmin() {
     user = account;
     get('locked').hidden = true;
     get('tools').hidden = false;
-    get('role').textContent = user.name + ' · ' + (owner() ? copy.superAdmin : canManage(user) ? copy.moderator : copy.inviter);
+    get('role').textContent = user.name + ' · ' + (owner() ? t('站长（超级管理员）', 'Site owner (super admin)') : canManage(user) ? copy.moderator : copy.inviter);
     get('forum').hidden = !canManage(user);
     for (const tab of tabs) tab.hidden = (tab.dataset.view === 'users' && !canManage(user)) || (tab.dataset.view === 'log' && !owner());
     select(canManage(user) ? 'users' : 'invites');

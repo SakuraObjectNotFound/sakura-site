@@ -92,7 +92,7 @@ export function startAccountForms(root: HTMLElement) {
     emailSend.textContent = text.sendingCode;
     if (emailStatus) emailStatus.textContent = '';
     try {
-      await api('email/code', { email: emailInput.value.trim() }, 15000);
+      await api('email/code', { email: emailInput.value.trim(), purpose: 'register', lang }, 15000);
       if (emailStatus) emailStatus.textContent = text.codeSent;
       startCountdown();
     } catch (error) {
@@ -137,7 +137,7 @@ export function startAccountForms(root: HTMLElement) {
     accountEmailSend.textContent = text.sendingCode;
     if (accountEmailStatus) accountEmailStatus.textContent = '';
     try {
-      await api('email/code', { email: accountEmailInput.value.trim(), purpose: 'bind' }, 15000);
+      await api('email/code', { email: accountEmailInput.value.trim(), purpose: 'bind', lang }, 15000);
       if (accountEmailStatus) accountEmailStatus.textContent = text.codeSent;
       startAccountCountdown();
     } catch (error) {

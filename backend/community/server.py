@@ -6,6 +6,7 @@ import os
 import re
 import secrets
 import smtplib
+import ssl
 import sqlite3
 import sys
 import time
@@ -13,6 +14,7 @@ import reader
 import unicodedata
 from contextlib import contextmanager
 from email.message import EmailMessage
+from email.utils import formatdate, make_msgid
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -198,27 +200,66 @@ def smtp_settings():
     }
 
 
-def send_email_code(email, code):
+def verification_message(sender, email, code, purpose, lang):
+    if purpose not in ("register", "bind") or lang not in ("zh", "en") or not re.fullmatch(r"[0-9]{6}", code):
+        raise ValueError("Invalid verification message parameters")
+    binding = purpose == "bind"
+    minutes = EMAIL_CODE_AGE // 60
+    if lang == "zh":
+        title = "绑定邮箱验证码" if binding else "注册验证码"
+        instruction = ("请回到个人中心，在绑定邮箱时输入下方验证码。" if binding else
+                       "请回到注册页面，在「邮箱验证码」一栏输入下方数字。")
+        expiry = f"验证码 {minutes} 分钟内有效，仅可使用一次。请勿转发或告诉他人。"
+        help_text = "如果你没有申请绑定邮箱，请忽略这封邮件。" if binding else "如果你没有申请注册，请忽略这封邮件。"
+        link_label = "打开个人中心" if binding else "打开注册页面"
+    else:
+        title = "Code to link your email" if binding else "Registration code"
+        instruction = ("Return to your account settings and enter this code to link your email address." if binding else
+                       "Enter this code in the email verification field on the registration form.")
+        expiry = f"This code expires in {minutes} minutes and works once. Keep it private."
+        help_text = ("If you did not ask to link this address, ignore this email." if binding else
+                     "If you did not try to register, ignore this email.")
+        link_label = "Open account settings" if binding else "Open registration"
+    site = "https://objectnotfound.top"
+    url = site + ("/zh/" if lang == "zh" else "/") + "account/" + ("#account" if binding else "?view=register#account")
+    message = EmailMessage()
+    message["Subject"] = f"objectnotfound · {title}"
+    message["From"] = sender
+    message["To"] = email
+    message["Date"] = formatdate(localtime=False, usegmt=True)
+    message["Message-ID"] = make_msgid(domain="objectnotfound.top")
+    message["Auto-Submitted"] = "auto-generated"
+    message.set_content(f"{instruction}\n\n{code}\n\n{expiry}\n\n{link_label}\n{url}\n\n{help_text}\n",
+                        cte="quoted-printable")
+    # No remote images, tracking links, email addresses or tokens in the account URL.
+    language = "zh-CN" if lang == "zh" else "en"
+    message.add_alternative(f"""<!doctype html>
+<html lang="{language}"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#f5f3ec;color:#1f2629;font:16px/1.65 Arial,sans-serif">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:520px;background:#fffefa;border:1px solid #dedbd1;border-top:4px solid #a33826">
+<tr><td style="padding:26px 22px;text-align:left">
+<strong style="font:700 20px Georgia,serif;color:#a33826">objectnotfound</strong>
+<h1 style="font-size:23px;line-height:1.3;margin:20px 0 12px">{title}</h1>
+<p style="margin:0 0 18px">{instruction}</p>
+<div dir="ltr" style="padding:16px 0;background:#f0f3ed;color:#22463a;text-align:center;font:700 32px/1.3 monospace;letter-spacing:5px">{code}</div>
+<p style="font-size:15px">{expiry}</p>
+<a href="{url}" style="color:#922e1d;text-decoration:underline">{link_label}</a>
+<p style="border-top:1px solid #dedbd1;padding-top:14px;margin:20px 0 0;color:#5b605e;font-size:14px">{help_text}</p>
+</td></tr></table></td></tr></table></body></html>""", subtype="html", cte="quoted-printable")
+    return message
+
+
+def send_email_code(email, code, purpose, lang):
     settings = smtp_settings()
     if settings is None:
         raise ApiError(503, "email_unavailable")
-    message = EmailMessage()
-    message["Subject"] = "objectnotfound verification code"
-    message["From"] = settings["sender"]
-    message["To"] = email
-    message.set_content(
-        "Your objectnotfound verification code is "
-        f"{code}. It expires in 10 minutes.\n\n"
-        "Verify at https://objectnotfound.top/account/\n\n"
-        "If you did not request this code, ignore this email.\n\n"
-        "---\n"
-        f"你的 objectnotfound 验证码是 {code}，10 分钟内有效。\n"
-        "验证地址：https://objectnotfound.top/zh/account/\n"
-        "如果不是你本人操作，请忽略这封邮件。\n"
-    )
+    message = verification_message(settings["sender"], email, code, purpose, lang)
+    context = ssl.create_default_context()
     try:
         if settings["ssl"]:
-            with smtplib.SMTP_SSL(settings["host"], settings["port"], timeout=8) as server:
+            with smtplib.SMTP_SSL(settings["host"], settings["port"], timeout=8, context=context) as server:
                 if settings["user"]:
                     server.login(settings["user"], settings["password"])
                 server.send_message(message)
@@ -226,7 +267,7 @@ def send_email_code(email, code):
             with smtplib.SMTP(settings["host"], settings["port"], timeout=8) as server:
                 server.ehlo()
                 if settings["starttls"]:
-                    server.starttls()
+                    server.starttls(context=context)
                     server.ehlo()
                 if settings["user"]:
                     server.login(settings["user"], settings["password"])
@@ -751,25 +792,27 @@ class Service(BaseHTTPRequestHandler):
             if username:
                 limit(db, f"account:{username}", action, 15, 600)
 
-    def code_digest(self, email, code):
+    def code_digest(self, email, code, bind_to=None):
+        # Keep existing registration codes valid across the rollout. Binding is account-specific.
+        scope = "" if bind_to is None else f"bind:{bind_to}:"
         return hmac.new(
             self.server.proxy_key.encode(),
-            f"{email}:{code}".encode(),
+            f"{scope}{email}:{code}".encode(),
             hashlib.sha256,
         ).hexdigest()
 
-    def check_email_code(self, db, email, code):
+    def check_email_code(self, db, email, code, bind_to=None):
         row = db.execute(
             "SELECT code,expires,attempts FROM email_codes WHERE email=?", (email,)
         ).fetchone()
         if row is None:
             return False
-        if row["expires"] < int(time.time()):
+        if row["expires"] <= int(time.time()):
             db.execute("DELETE FROM email_codes WHERE email=?", (email,))
             return False
         if row["attempts"] >= EMAIL_CODE_ATTEMPTS:
             return False
-        if not hmac.compare_digest(row["code"], self.code_digest(email, code)):
+        if not hmac.compare_digest(row["code"], self.code_digest(email, code, bind_to)):
             db.execute("UPDATE email_codes SET attempts=attempts+1 WHERE email=?", (email,))
             return False
         db.execute("DELETE FROM email_codes WHERE email=?", (email,))
@@ -777,15 +820,21 @@ class Service(BaseHTTPRequestHandler):
 
     def email_code(self, data):
         email = normalize_email(data.get("email"))
-        if data.get("purpose") == "bind":
+        purpose, lang = data.get("purpose", "register"), data.get("lang", "en")
+        if purpose not in ("register", "bind") or lang not in ("zh", "en"):
+            raise ApiError(400, "invalid")
+        bind_to = None
+        if purpose == "bind":
             with database() as db:
                 user = self.current_user(db)
             if user is None:
                 raise ApiError(401, "login")
+            bind_to = user["id"]
             self.auth_limit("email_bind_code", 6)
         else:
             self.auth_limit("email_code", 6)
         code = f"{secrets.randbelow(1000000):06d}"
+        fingerprint = self.code_digest(email, code, bind_to)
         now = int(time.time())
         with database(write=True) as db:
             limit(db, f"email:{email}", "email_code", 3, 600)
@@ -796,13 +845,13 @@ class Service(BaseHTTPRequestHandler):
                 "INSERT INTO email_codes(email,code,expires,attempts,sent) VALUES (?,?,?,0,?) "
                 "ON CONFLICT(email) DO UPDATE SET code=excluded.code,expires=excluded.expires,"
                 "attempts=0,sent=excluded.sent",
-                (email, self.code_digest(email, code), now + EMAIL_CODE_AGE, now),
+                (email, fingerprint, now + EMAIL_CODE_AGE, now),
             )
         try:
-            send_email_code(email, code)
+            send_email_code(email, code, purpose, lang)
         except ApiError:
             with database(write=True) as db:
-                db.execute("DELETE FROM email_codes WHERE email=?", (email,))
+                db.execute("DELETE FROM email_codes WHERE email=? AND code=?", (email, fingerprint))
             raise
         return 200, {"sent": True}, None
 
@@ -823,7 +872,7 @@ class Service(BaseHTTPRequestHandler):
             ).fetchone()
             if taken:
                 raise ApiError(409, "email_taken")
-            if self.check_email_code(db, email, code):
+            if self.check_email_code(db, email, code, bind_to=user["id"]):
                 db.execute(
                     "UPDATE users SET email=?,email_verified=1 WHERE id=?", (email, user["id"])
                 )
