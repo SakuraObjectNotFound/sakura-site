@@ -1,0 +1,31 @@
+---
+category: "chinese-fables"
+weight: 26
+titleEn: "The Spear and the Shield"
+titleZh: "矛与盾"
+descriptionEn: "A passer-by puts two sales pitches to the same test."
+descriptionZh: "一个过路人把摊主的两句吆喝接在了一起。"
+bylineEn: "Han Feizi · Difficult Questions I"
+bylineZh: "《韩非子·难一》"
+signalEn: "Chinese fable · classical excerpt"
+signalZh: "中国寓言 · 古籍节选"
+sourceLabelEn: "Compare the passage in Han Feizi"
+sourceLabelZh: "核对《难一》原文"
+readBasisEn: "A new translation of the spear-and-shield passage."
+readBasisZh: "简体转录矛楯段，保留底本用字“楯”。"
+authorNoteEn: "I like the fact that the passer-by never picks up the spear. Had he tried it, every eye would have been on the shield, looking for a hole. As it is, nothing happens and the seller already has no answer. All the passer-by does is put two sentences together. The storyteller can stop right there."
+authorNoteZh: "我喜欢买主没有伸手去拿那支矛。真拿起来试，所有人都会盯着盾上有没有破洞。如今什么也没发生，摊主已经答不上话了。把两句话接在一起，是这位路人做的全部工作，也是这则故事最省笔墨的地方。"
+questionEn: "If you could change just one of the salesman's two claims, what words would you give him?"
+questionZh: "如果只能改动摊主的一句吆喝，你会替他改哪几个字？"
+sourceUrl: "https://zh.wikisource.org/wiki/韓非子/難一"
+sourceDate: "Warring States period"
+publicDomain: true
+---
+
+## English translation
+
+A man of Chu was selling a shield and a spear. Praising the shield, he said, “So strong is my shield that nothing can pierce it.” Then he praised the spear. “So keen is my spear that it will pierce anything.” Someone asked, “What would happen if you drove your spear into your shield?” The man had no answer. A shield that nothing can pierce and a spear that can pierce anything cannot both exist in the same world.
+
+## Back in the chapter
+
+Each claim reaches beyond the object in the seller's hand. The chapter uses the exchange to ask whether two separate tributes to the rulers Yao and Shun can stand together. Read one tribute alone and it is easy to miss the condition it sets for the other.
