@@ -49,7 +49,7 @@ docs/                GitHub 增长计划
 - 代码块标语言；注明 Spring AI 版本。
 - 草稿用 `draft: true`，不会进入构建和 RSS。
 - 阅读室按四类整理选读，中英文页面独立。正文末尾依次是读后有感和思考。
-- 现代文学条目提供原创导读、作品出处和已核实的节选或试读入口。公版文学附完整原文和英文新译。
+- 现代文学条目提供原创导读、作品出处和出版信息。公版文学附中文底本和英文新译，选段单独标识。阅读室支持四档字号、三档行距、正文进度和来源定位，设置保存在当前浏览器。
 
 首页按 `/` 可搜索技术文章、AI 专栏和阅读室的标题、作者及主题。第一次搜索或生成推荐时，浏览器载入当前语言的索引，两处共用同一份数据。首页选读在 `src/components/HomePage.astro` 维护。
 
@@ -94,7 +94,7 @@ Cloudflare Workers 提供站点 `objectnotfound.top`，并通过私有 VPC Servi
 
 - [spring-boot-rag-pgvector](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) — 配套 RAG demo。
 - [objectnotfound](https://objectnotfound.top) — 线上站点。
-- [浏览器工具箱](https://objectnotfound.top/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
-- [objectnotfound 游戏厅](https://objectnotfound.top/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
+- [浏览器工具箱](https://objectnotfound.top/zh/tool/) — JSON、Cron、JWT、编码与 SHA-256、时间戳、文本、UUID/密码、正则和图片工具。
+- [objectnotfound 游戏厅](https://objectnotfound.top/zh/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
-新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。
+英文入口为 `/tool/` 和 `/play/`，中文入口为 `/zh/tool/` 和 `/zh/play/`。两种语言共用脚本和本地记录。新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。

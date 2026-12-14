@@ -8,31 +8,24 @@ interface Props {
 }
 
 const { headings, lang, placement } = Astro.props;
-const title = lang === 'zh' ? '本页目录' : 'On this page';
-const items = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const isZh = lang === 'zh';
+const title = isZh ? '本页目录' : 'On this page';
+const items = headings
+  .filter(({ depth }) => depth === 2 || depth === 3)
+  .map(({ slug, text, depth }) => ({ slug, text, depth }));
+items.push(
+  { slug: 'reading-sources', text: isZh ? '来源与版本' : 'Source and edition', depth: 2 },
+  { slug: 'reading-reflection', text: isZh ? '读后有感' : 'Reading reflection', depth: 2 },
+  { slug: 'reading-question', text: isZh ? '思考' : 'Think about', depth: 2 },
+);
+const Container = placement === 'desktop' ? 'nav' : 'details';
 ---
 
-{placement === 'desktop' ? (
-  <nav class="reading-outline-desktop" aria-label={title}>
-    <p class="reading-outline-title">{title}</p>
-    <ol class="reading-outline-list">
-      {items.map((heading) => (
-        <li class:list={[`depth-${heading.depth}`]}><a href={`#${heading.slug}`}>{heading.text}</a></li>
-      ))}
-      <li><a href="#reading-reflection">{isZh ? '读后有感' : 'Reading reflection'}</a></li>
-      <li><a href="#reading-question">{isZh ? '思考' : 'Think about'}</a></li>
-    </ol>
-  </nav>
-) : (
-  <details class="reading-outline-mobile">
-    <summary>{title}</summary>
-    <ol class="reading-outline-list">
-      {items.map((heading) => (
-        <li class:list={[`depth-${heading.depth}`]}><a href={`#${heading.slug}`}>{heading.text}</a></li>
-      ))}
-      <li><a href="#reading-reflection">{isZh ? '读后有感' : 'Reading reflection'}</a></li>
-      <li><a href="#reading-question">{isZh ? '思考' : 'Think about'}</a></li>
-    </ol>
-  </details>
-)}
+<Container class:list={['reading-outline', `reading-outline-${placement}`]} aria-label={title}>
+  {placement === 'desktop' ? <p class="reading-outline-title">{title}</p> : <summary>{title}</summary>}
+  <ol class="reading-outline-list">
+    {items.map(({ depth, slug, text }) => (
+      <li class:list={[`depth-${depth}`]}><a href={`#${slug}`}>{text}</a></li>
+    ))}
+  </ol>
+</Container>

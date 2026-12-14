@@ -1,5 +1,7 @@
 import { pick, random, range, shuffle, element } from './core.js';
 
+const zh = document.documentElement.lang.startsWith('zh');
+
 function lines(ctx) {
   const board = Array(9).fill('');
   const patterns = [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8], [0,4,8], [2,4,6]];
@@ -11,12 +13,12 @@ function lines(ctx) {
     render();
     if (end('✿')) return;
     waiting = true;
-    ctx.status('电脑落子中。');
+    ctx.status((zh ? '电脑落子中。' : "Computer is moving…"));
     ctx.delay(computer, 280);
   });
   function end(mark) {
-    if (winner(mark)) { ctx.finish(mark === '✿' ? '花排成三连，你赢了。' : '叶排成三连，电脑获胜。'); return true; }
-    if (board.every(Boolean)) { ctx.finish('棋盘已满，平局。'); return true; }
+    if (winner(mark)) { ctx.finish(mark === '✿' ? (zh ? '花排成三连，你赢了。' : "Three flowers in a row. You win!") : (zh ? '叶排成三连，电脑获胜。' : "Three leaves in a row. Computer wins.")); return true; }
+    if (board.every(Boolean)) { ctx.finish((zh ? '棋盘已满，平局。' : "Board full. It’s a draw.")); return true; }
     return false;
   }
   function computer() {
@@ -31,40 +33,40 @@ function lines(ctx) {
     board[cell] = '❧';
     waiting = false;
     render();
-    if (!end('❧')) ctx.status('轮到你，选择空白格。');
+    if (!end('❧')) ctx.status((zh ? '轮到你，选择空白格。' : "Your turn. Pick an empty square."));
   }
   function render() {
     draw((index) => ({ text: board[index], cls: board[index] === '✿' ? 'on' : board[index] ? 'cool' : '', disabled: Boolean(board[index]) }));
   }
   render();
-  ctx.status('你先落子。');
+  ctx.status((zh ? '你先落子。' : "You go first."));
 }
 
 function stones(ctx) {
   const piles = [2 + random(4), 3 + random(5), 4 + random(5)];
   let selected = -1;
   let waiting = false;
-  let message = '选择一个石堆。';
+  let message = (zh ? '选择一个石堆。' : "Choose a pile.");
   function render() {
     ctx.stage.replaceChildren();
     ctx.status(message);
     const choices = ctx.controls(piles.map((count, index) => [
-      `石堆 ${index + 1} · ${count} 颗`, () => { selected = index; render(); }, index === selected ? 'on' : '',
+      (zh ? `石堆 ${index + 1} · ${count} 颗` : `Pile ${index + 1} · Stones: ${count}`), () => { selected = index; render(); }, index === selected ? 'on' : '',
     ]));
     [...choices.children].forEach((button, index) => { button.disabled = waiting || piles[index] === 0; });
     if (selected < 0 || waiting) return;
-    ctx.controls(range(piles[selected]).map((i) => [`拿 ${i + 1} 颗`, () => take(i + 1)]));
+    ctx.controls(range(piles[selected]).map((i) => [(zh ? `拿 ${i + 1} 颗` : `Take ${i + 1}`), () => take(i + 1)]));
   }
   function take(amount) {
     piles[selected] -= amount;
     selected = -1;
     if (piles.every((value) => !value)) {
       render();
-      ctx.finish('你拿到了最后一颗石子。');
+      ctx.finish((zh ? '你拿到了最后一颗石子。' : "You took the last stone!"));
       return;
     }
     waiting = true;
-    message = '电脑正在选石堆。';
+    message = (zh ? '电脑正在选石堆。' : "Computer is choosing a pile…");
     render();
     ctx.delay(() => {
       const xor = piles.reduce((total, value) => total ^ value, 0);
@@ -78,9 +80,9 @@ function stones(ctx) {
       const removed = piles[index] - remain;
       piles[index] = remain;
       waiting = false;
-      message = `电脑从石堆 ${index + 1} 拿走 ${removed} 颗。轮到你。`;
+      message = (zh ? `电脑从石堆 ${index + 1} 拿走 ${removed} 颗。轮到你。` : `Computer took ${removed} from pile ${index + 1}. Your turn.`);
       render();
-      if (piles.every((value) => !value)) ctx.finish('电脑拿到了最后一颗石子。');
+      if (piles.every((value) => !value)) ctx.finish((zh ? '电脑拿到了最后一颗石子。' : "Computer took the last stone."));
     }, 360);
   }
   render();
@@ -90,22 +92,22 @@ function code(ctx) {
   const secret = shuffle(range(10)).slice(0, 4).join('');
   let attempts = 0;
   const log = element('ol');
-  const input = ctx.input('四个不同的数字', (value) => {
+  const input = ctx.input((zh ? '四个不同的数字' : "Four different digits"), (value) => {
     if (!/^\d{4}$/.test(value) || new Set(value).size !== 4) {
-      ctx.status('输入四个不同的数字。');
+      ctx.status((zh ? '输入四个不同的数字。' : "Enter four different digits."));
       return;
     }
     attempts++;
     const exact = [...value].filter((digit, i) => secret[i] === digit).length;
     const displaced = [...value].filter((digit) => secret.includes(digit)).length - exact;
-    log.append(element('li', `${value} · ${exact} 位位置正确，${displaced} 位数字正确但位置不同`));
+    log.append(element('li', (zh ? `${value} · ${exact} 位位置正确，${displaced} 位数字正确但位置不同` : `${value} · Correct spots: ${exact} · Misplaced digits: ${displaced}`)));
     input.value = '';
-    if (exact === 4) ctx.finish(`解锁灯塔，用了 ${attempts} 次。`);
-    else if (attempts === 10) ctx.finish(`本局密码为 ${secret}。`);
-    else ctx.status(`还有 ${10 - attempts} 次机会。`);
+    if (exact === 4) ctx.finish((zh ? `解锁灯塔，用了 ${attempts} 次。` : `Lighthouse unlocked in ${attempts} tries.`));
+    else if (attempts === 10) ctx.finish((zh ? `本局密码为 ${secret}。` : `The code was ${secret}.`));
+    else ctx.status((zh ? `还有 ${10 - attempts} 次机会。` : `Attempts left: ${10 - attempts}`));
   }, { max: 4 });
   ctx.stage.append(log);
-  ctx.status('猜出四位密码，共有 10 次机会。');
+  ctx.status((zh ? '猜出四位密码，共有 10 次机会。' : "Guess the four-digit code in ten tries."));
 }
 
 function dice(ctx) {
@@ -113,14 +115,14 @@ function dice(ctx) {
   let held = 0;
   let bank = 0;
   const prompt = ctx.text('⚄', 'game-prompt');
-  const buttons = ctx.controls([['掷骰', roll], ['收分', () => advance(true)]]);
+  const buttons = ctx.controls([[(zh ? '掷骰' : "Roll"), roll], [(zh ? '收分' : "Bank points"), () => advance(true)]]);
   function advance(save) {
     if (save) bank += held;
     held = 0;
-    if (bank >= 55) { ctx.finish(`到达山顶 · 总分 ${bank}。`, bank); return; }
+    if (bank >= 55) { ctx.finish((zh ? `到达山顶 · 总分 ${bank}。` : `Summit reached · Score ${bank}`), bank); return; }
     round++;
-    if (round > 5) { ctx.finish(`五轮结束 · 总分 ${bank}。`, bank); return; }
-    render(save ? '已收分。' : '掷到 1，本轮分数清空。');
+    if (round > 5) { ctx.finish((zh ? `五轮结束 · 总分 ${bank}。` : `Five rounds complete · Score ${bank}`), bank); return; }
+    render(save ? (zh ? '已收分。' : "Points banked.") : (zh ? '掷到 1，本轮分数清空。' : "You rolled a 1 and lost this round’s points."));
   }
   function roll() {
     const value = 1 + random(6);
@@ -129,7 +131,7 @@ function dice(ctx) {
     else { held += value; render(); }
   }
   function render(message = '') {
-    ctx.status(`${message} 第 ${round} / 5 轮 · 本轮 ${held} · 已收分 ${bank} / 55`.trim());
+    ctx.status((zh ? `${message} 第 ${round} / 5 轮 · 本轮 ${held} · 已收分 ${bank} / 55` : `${message} Round ${round} / 5 · Held ${held} · Banked ${bank} / 55`).trim());
     buttons.children[1].disabled = held === 0;
   }
   render();
@@ -145,7 +147,7 @@ function arithmetic(ctx) {
   const operations = [['＋', (x,y) => x + y], ['−', (x,y) => x - y], ['×', (x,y) => x * y], ['÷', (x,y) => y && x % y === 0 ? x / y : NaN]];
   function render() {
     ctx.stage.replaceChildren();
-    ctx.text(`目标 ${target}`, 'game-prompt');
+    ctx.text((zh ? `目标 ${target}` : `Target ${target}`), 'game-prompt');
     ctx.controls(values.map(({ number }, index) => [String(number), () => {
       if (selected.includes(index)) selected = selected.filter((entry) => entry !== index);
       else if (selected.length < 2) selected.push(index);
@@ -153,18 +155,18 @@ function arithmetic(ctx) {
       render();
     }, selected.includes(index) ? 'on' : '']));
     if (selected.length === 2) ctx.controls(operations.map(([symbol, operation]) => [symbol, () => compute(symbol, operation)]));
-    if (history.length) ctx.controls([['撤回一步', () => { values = history.pop(); selected = []; render(); }]]);
-    ctx.status(values.length === 1 ? `结果为 ${values[0].number}。可以撤回一步。` : '按顺序选择两个数字，再选择运算符。');
+    if (history.length) ctx.controls([[(zh ? '撤回一步' : "Undo"), () => { values = history.pop(); selected = []; render(); }]]);
+    ctx.status(values.length === 1 ? (zh ? `结果为 ${values[0].number}。可以撤回一步。` : `Result: ${values[0].number}. You can undo the last move.`) : (zh ? '按顺序选择两个数字，再选择运算符。' : "Select two numbers in order, then an operator."));
   }
   function compute(symbol, operation) {
     const [first, second] = selected.map((i) => values[i]);
     const number = operation(first.number, second.number);
-    if (!Number.isFinite(number)) { ctx.status('除法需要非零除数和整数结果。'); return; }
+    if (!Number.isFinite(number)) { ctx.status((zh ? '除法需要非零除数和整数结果。' : "Divide by a nonzero number to get a whole number.")); return; }
     history.push(values);
     values = [...values.filter((_, i) => !selected.includes(i)), { number, label: `(${first.label} ${symbol} ${second.label})` }];
     selected = [];
     render();
-    if (values.length === 1 && number === target) ctx.finish(`算对了！${values[0].label} = ${target}`);
+    if (values.length === 1 && number === target) ctx.finish((zh ? `算对了！${values[0].label} = ${target}` : `Correct! ${values[0].label} = ${target}`));
   }
   render();
 }
@@ -181,7 +183,7 @@ function parcels(ctx) {
   let waiting = false;
   const draw = ctx.grid(size, size, (index) => {
     if (waiting || !edge(index) || lines.has(index)) return;
-    const earned = claim(index, '花');
+    const earned = claim(index, 'player');
     if (finish()) return;
     if (!earned) {
       waiting = true;
@@ -197,19 +199,19 @@ function parcels(ctx) {
     }
     return earned;
   }
-  const ours = () => [...owner.values()].filter((name) => name === '花').length;
+  const ours = () => [...owner.values()].filter((name) => name === 'player').length;
   function finish() {
     if (lines.size !== edges.length) return false;
     render();
     const mine = ours();
     const theirs = owner.size - mine;
-    ctx.finish(`游戏结束 · 你 ${mine} : ${theirs} 电脑`);
+    ctx.finish((zh ? `游戏结束 · 你 ${mine} : ${theirs} 电脑` : `Game over · You ${mine} · Computer ${theirs}`));
     return true;
   }
   function computer() {
     const open = edges.filter((index) => !lines.has(index));
     const capture = open.find((index) => blocks.some((block) => !owner.has(block) && boundaries(block).includes(index) && boundaries(block).filter((item) => lines.has(item)).length === 3));
-    const earned = claim(capture ?? pick(open), '叶');
+    const earned = claim(capture ?? pick(open), 'computer');
     if (finish()) return;
     waiting = Boolean(earned);
     render();
@@ -218,10 +220,16 @@ function parcels(ctx) {
   function render() {
     draw((index) => {
       if (edge(index)) return { text: lines.has(index) ? (index % size % 2 ? '━' : '┃') : '·', cls: lines.has(index) ? 'cool' : '', disabled: lines.has(index) };
-      if (blocks.includes(index)) return { text: owner.get(index) ?? '', cls: owner.get(index) === '花' ? 'on' : owner.has(index) ? 'mark' : '', disabled: true };
+      if (blocks.includes(index)) {
+        const player = owner.get(index);
+        if (!player) return { text: '', disabled: true };
+        return player === 'player'
+          ? { text: zh ? '花' : '✿', cls: 'on', disabled: true }
+          : { text: zh ? '叶' : '❧', cls: 'mark', disabled: true };
+      }
       return { text: '•', disabled: true };
     });
-    ctx.status(`${waiting ? '电脑回合' : '你的回合'} · 你 ${ours()} : ${owner.size - ours()} 电脑`);
+    ctx.status((zh ? `${waiting ? '电脑回合' : '你的回合'} · 你 ${ours()} : ${owner.size - ours()} 电脑` : `${waiting ? 'Computer’s turn' : 'Your turn'} · You ${ours()} · Computer ${owner.size - ours()}`));
   }
   render();
 }

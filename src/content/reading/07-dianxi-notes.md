@@ -13,8 +13,8 @@ sourceLabelEn: "China Writers Network shortlist and book note"
 sourceLabelZh: "中国作家网入围名单与推荐语"
 sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
-readBasisEn: "Editorial book note; this preview follows the source’s account of the author’s fieldwork and ten essays."
-readBasisZh: "依据编辑推荐语；预读重点来自公开材料中的田野经历与十篇构成。"
+readBasisEn: "The editorial recommendation describes the author's fieldwork and the composition of the ten essays."
+readBasisZh: "编辑推荐介绍了作者的田野经历和十篇散文的构成。"
 authorNoteEn: "Four visits in ten years leave a lot of time away. Between arrivals, the people who live there have gone through several seasons of their own. Each time I meet the word “again”, I want to look back for the earlier guide. Who still remembers the visitor?"
 authorNoteZh: "十年里去了四回，算起来，作者大部分日子都在滇西以外。两次抵达之间，当地人已经过完了几个春秋。读到“又”字，我想回头找上一次是谁带路，也想知道这几年谁还记得上回的客人。"
 questionEn: "Two guides give the same place different names. How would you let both names live on a single page of travel writing?"
@@ -31,3 +31,7 @@ Yang Yongkang's *Notes from Western Yunnan* gathers ten essays drawn from four v
 Sketch a short route. When a place name recurs, pause before joining the two journeys. Write down the month, the travelling companion and the person who supplied the name. Leave a space wherever the book gives you no answer.
 
 A path can be quite different in the rainy season. A guide saying that people once went this way would take the route back further still. Such small directions are worth lingering over in a field essay. The contents page orders the ten pieces. A place keeps its own time.
+
+## Returning to a place
+
+A return visit can correct the certainty of a first impression. It can also reveal details a brief stop would miss. When reading the collection, look for signs that the writer's understanding has developed across time, then compare them with what remains constant in the description. That is one way to read fieldwork as both a source of knowledge and a form of relationship.

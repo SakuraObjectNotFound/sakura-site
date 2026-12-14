@@ -15,11 +15,11 @@ const wiki = new URL(source).hostname === 'zh.wikisource.org';
 const scope = publicDomain
   ? (zh ? '中文底本与本站译文' : 'Source text and site translation')
   : category === 'technology' ? (zh ? '技术选读与出处' : 'Technical commentary and source')
-  : (zh ? '依据公开资料的预读' : 'Preview based on published material');
+  : (zh ? '作品导读与出版资料' : 'Reading guide and publication details');
 const contact = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent((zh ? '出处或版权反馈 · ' : 'Source or rights query · ') + title)
   + '&body=' + encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href + '\n\n' + (zh ? '涉及段落、原始出处与权利说明：' : 'Passage, original source and rights information'));
 ---
-<details class="source-note">
+<details id="reading-sources" class="source-note">
   <summary>{scope} · {zh ? '来源与版权' : 'Sources and rights'}</summary>
   <p>{basis}</p>
   <p><a href={source} target="_blank" rel="noopener noreferrer">{label} ↗</a></p>

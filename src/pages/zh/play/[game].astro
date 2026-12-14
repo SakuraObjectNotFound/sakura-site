@@ -1,0 +1,9 @@
+---
+import Page from '../../play/[game].astro';
+import { games } from '../../../data/arcade.mjs';
+
+export function getStaticPaths() {
+  return games.map(game => ({ params: { game: game.id } }));
+}
+---
+<Page />

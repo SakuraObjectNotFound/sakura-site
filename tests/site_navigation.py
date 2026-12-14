@@ -13,7 +13,7 @@ from guest_reading import StaticFiles
 
 class NavigationFiles(StaticFiles):
     def end_headers(self):
-        if self.path.startswith(("/tool/", "/play/")):
+        if self.path.startswith(("/tool/", "/play/", "/zh/tool/", "/zh/play/")):
             self.send_header("Content-Security-Policy", "script-src 'self'; style-src 'self'; connect-src 'none'")
         super().end_headers()
 
@@ -31,13 +31,13 @@ class SiteNavigation(unittest.TestCase):
                     for width in (320, 1280):
                         page = browser.new_page(viewport={"width": width, "height": 600}, reduced_motion="reduce")
                         page.route("**/api/community/session", lambda route: route.fulfill(json={"name": None}))
-                        for home, section in (("/zh/", "/tool/"), ("/", "/play/")):
+                        for home, section in ((home, home + route) for home in ("/", "/zh/") for route in ("tool/", "play/")):
                             page.goto(base + home)
                             if width == 320:
                                 page.locator("#nav-toggle").click()
                             page.locator(f"#site-nav a[href='{section}']").click()
-                            for path in ([section, "/tool/json/"] if section == "/tool/" else
-                                         [section, "/play/2048/", "/play/light-garden/"]):
+                            for path in ([section, section + "json/"] if section.endswith("/tool/") else
+                                         [section, section + "2048/", section + "light-garden/"]):
                                 page.goto(base + path)
                                 page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
                                 link = page.locator(".header-home")

@@ -21,7 +21,7 @@ async function setup(library: HTMLElement) {
     if (library.dataset.shelf) {
       data ??= Promise.resolve(Array.from(shelves.querySelectorAll<HTMLAnchorElement>('li a'), a => ({
         title: a.querySelector('strong')!.textContent!, href: a.href, description: a.querySelector('span')!.textContent!,
-        author: a.querySelector('small')!.textContent!, signal: '', category: library.dataset.shelf as CatalogueEntry['category'],
+        author: a.querySelector('small')!.textContent!, signal: '', action: '', category: library.dataset.shelf as CatalogueEntry['category'],
       })));
     } else {
       data ??= fetch('/reading/catalogue/' + lang + '.json', {signal: AbortSignal.timeout(9000)}).then(async response => {
@@ -38,7 +38,7 @@ async function setup(library: HTMLElement) {
       const li = document.createElement('li');
       const a = document.createElement('a');
       a.href = row.href;
-      for (const [tag, value] of [['strong', row.title], ['span', row.description], ['small', [row.author, row.signal].filter(Boolean).join(' · ')]]) {
+      for (const [tag, value] of [['strong', row.title], ['span', row.description], ['small', [row.author, row.signal, row.action && row.action + ' →'].filter(Boolean).join(' · ')]]) {
         const node = document.createElement(tag); node.textContent = value; a.append(node);
       }
       first ??= a; li.append(a); chunk.append(li);

@@ -1,24 +1,26 @@
 ---
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
+const zh = Astro.url.pathname.startsWith('/zh/');
+const base = zh ? '/zh/play/' : '/play/';
 ---
-<UtilityLayout title="扫雷 · objectnotfound 游戏厅" description="在浏览器中玩扫雷，选择初级、中级或高级棋盘。" stylesheet="/play/assets/site.css">
+<UtilityLayout title={zh ? "扫雷 · objectnotfound 游戏厅" : "Minesweeper · objectnotfound Arcade"} description={zh ? "在浏览器中玩扫雷，选择初级、中级或高级棋盘。" : "Play Minesweeper in your browser on a beginner, intermediate or expert board."} stylesheet="/play/assets/site.css">
   <main id="main" class="game-page" data-game="minesweeper">
-    <a class="back-link" href="/play/">← 返回游戏目录</a>
-    <section class="game-title-row"><div><p class="eyebrow">LOGIC · 02</p><h1>扫雷</h1><p>找出棋盘上的地雷，数字表示周围八格中的雷数。</p></div><div class="mine-counter"><span>剩余旗帜</span><strong id="mine-counter">10</strong></div></section>
+    <a class="back-link" href={base}>{zh ? "← 返回游戏目录" : "← All games"}</a>
+    <section class="game-title-row"><div><p class="eyebrow">LOGIC · 02</p><h1>{zh ? "扫雷" : "Minesweeper"}</h1><p>{zh ? "找出棋盘上的地雷，数字表示周围八格中的雷数。" : "Find the mines. Each number tells you how many of the eight surrounding squares contain a mine."}</p></div><div class="mine-counter"><span>{zh ? "剩余旗帜" : "Flags left"}</span><strong id="mine-counter">10</strong></div></section>
     <div class="mine-toolbar">
-      <div class="difficulty" role="group" aria-label="棋盘难度">
-        <button type="button" data-size="9" data-mines="10" class="selected" aria-pressed="true">初级</button>
-        <button type="button" data-size="12" data-mines="22" aria-pressed="false">中级</button>
-        <button type="button" data-size="16" data-mines="40" aria-pressed="false">高级</button>
+      <div class="difficulty" role="group" aria-label={zh ? "棋盘难度" : "Difficulty"}>
+        <button type="button" data-size="9" data-mines="10" class="selected" aria-pressed="true">{zh ? "初级" : "Beginner"}</button>
+        <button type="button" data-size="12" data-mines="22" aria-pressed="false">{zh ? "中级" : "Intermediate"}</button>
+        <button type="button" data-size="16" data-mines="40" aria-pressed="false">{zh ? "高级" : "Expert"}</button>
       </div>
-      <button class="game-button" id="new-mine-game" type="button">新游戏</button>
-      <button class="game-button flag-mode" id="flag-mode" type="button" aria-pressed="false">旗帜模式：关</button>
+      <button class="game-button" id="new-mine-game" type="button">{zh ? "新游戏" : "New game"}</button>
+      <button class="game-button flag-mode" id="flag-mode" type="button" aria-pressed="false">{zh ? "旗帜模式：关" : "Flag mode off"}</button>
     </div>
-    <p class="mine-hint">选择旗帜模式后点格子标记地雷；第一次打开的格子会安全。</p>
-    <div class="mine-grid size-9" id="mine-grid" role="group" aria-label="扫雷棋盘"></div>
-    <p class="game-status" id="mine-status" role="status" aria-live="polite">选择一个格子开始。</p>
-    <section class="game-help"><h2>数字提示</h2><p>每个数字显示它周围八个格子里的地雷数量。已打开的空白区域会自动展开相邻空格；正确标记所有安全格后完成对局。</p></section>
+    <p class="mine-hint">{zh ? "选择旗帜模式后点格子标记地雷；第一次打开的格子会安全。" : "Turn on flag mode to mark suspected mines. Your first move is safe."}</p>
+    <div class="mine-grid size-9" id="mine-grid" role="group" aria-label={zh ? "扫雷棋盘" : "Minesweeper board"}></div>
+    <p class="game-status" id="mine-status" role="status" aria-live="polite">{zh ? "选择一个格子开始。" : "Choose a square to begin."}</p>
+    <section class="game-help"><h2>{zh ? "数字提示" : "Reading the numbers"}</h2><p>{zh ? "每个数字显示它周围八个格子里的地雷数量。已打开的空白区域会自动展开相邻空格；打开所有安全格后完成对局。" : "Numbers count mines in the eight neighboring squares. Empty spaces open up automatically. Reveal every safe square to win."}</p></section>
   </main>
-  <footer class="site-footer"><span>对局状态留在当前页面</span><span><a href="/play/privacy/">隐私说明</a> · <a href="/play/">选择另一款游戏</a></span></footer>
+  <footer class="site-footer"><span>{zh ? "对局状态留在当前页面" : "Your current game stays on this page"}</span><span><a href={base + 'privacy/'}>{zh ? "隐私说明" : "Privacy"}</a> · <a href={base}>{zh ? "选择另一款游戏" : "Choose another game"}</a></span></footer>
   <script is:inline src="/play/assets/games.js" defer></script>
 </UtilityLayout>

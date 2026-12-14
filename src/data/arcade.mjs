@@ -47,3 +47,52 @@ export const classics = [
   game('2048', '2048', 'puzzle', '2ⁿ', '滑动数字方块，合并相同数字。', ''),
   game('minesweeper', '扫雷', 'puzzle', '⚑', '根据数字标出地雷，打开安全区域。', ''),
 ];
+
+const english = {
+  'light-garden': ["Light Garden", "Switch off every light in the garden.", "Tap a tile to flip it and its neighbors above, below, left and right. Each board has a solution."],
+  'sliding-cargo': ["Sliding Cargo", "Use the empty space to put eight crates in order.", "Tap a number next to the gap. Arrange tiles 1 through 8 from left to right, leaving the bottom right empty."],
+  'ink-maze': ["Ink Maze", "Find a route through a shifting maze.", "Move with the arrow keys or on-screen buttons. Every new maze has different walls and paths."],
+  'color-tide': ["Color Tide", "Flood the entire board with one color.", "Pick a color to repaint the connected area at the start and absorb matching tiles along its edges."],
+  'pixel-clues': ["Pixel Clues", "Uncover a hidden picture using number clues.", "Each number tells you how many consecutive squares to fill. Leave a gap between groups in each row and column."],
+  'crate-courier': ["Crate Courier", "Push both crates onto their targets.", "Use the arrow keys to move. Push one crate at a time. Undo your last move if you get stuck in a corner."],
+  'pair-post': ["Pair Post", "Flip cards to uncover matching symbols.", "Remember the cards you turn over. Find all six pairs to finish."],
+  'echo-lanterns': ["Echo Lanterns", "Repeat the sequence of glowing lanterns.", "Watch the lights and tap the buttons in the same order. Each round adds one light."],
+  'number-pocket': ["Number Pocket", "Recall a number after it disappears.", "Wait for the digits to disappear, then enter them in order. Keep any leading zeros."],
+  'vanished-square': ["Vanishing Square", "Spot the missing light.", "Memorize the lit squares. When the pattern returns, tap the one that went dark."],
+  'trail-map': ["Trail Map", "Retrace a trail from memory.", "The trail can start anywhere. Each step shares an edge with the last. Wait for the trail to fade before retracing it."],
+  'odd-print': ["Odd Print", "Find the odd symbol before time runs out.", "Tap the symbol that differs from the others. The board grows as you advance."],
+  'green-signal': ["Green Signal", "Test your reaction time at the light.", "Tap once to get ready. Tap again when the light turns green. Jump the gun and you’ll need to retry."],
+  'firefly-tap': ["Firefly Tap", "Catch a flickering light as it moves.", "Watch the board and tap the glowing square before it moves again."],
+  'ink-or-word': ["Ink or Word", "Identify the color of the ink.", "Ignore what the word says and tap the name of its ink color. Score as many points as you can in 20 seconds."],
+  'tempo-stop': ["Tempo Stop", "Stop the clock at the target time.", "Check the target, start the timer and count silently. Stop to see how close you came."],
+  'number-sprint': ["Number Sprint", "Race through a series of mental math problems.", "Pick an answer to move on. A wrong answer costs one point. Your score can’t go below zero."],
+  'lane-signal': ["Lane Signal", "Follow a series of faster and faster signals.", "Tap the indicated direction or press the matching arrow key before the light goes out. Each round gives you less time."],
+  'star-drift': ["Star Drift", "Collect stardust while dodging debris.", "Use the arrow keys or drag the ship sideways. Collect 14 pieces of stardust. Each collision costs one shield."],
+  'roof-run': ["Rooftop Run", "Leap over hurdles on the rooftops.", "Tap the screen or press Space to jump. Clear 12 hurdles to reach the finish."],
+  'paddle-post': ["Paddle Post", "Bounce the ball into the delivery zone.", "Drag the paddle or use the left and right arrow keys. Make six deliveries with three spare balls."],
+  'river-steps': ["River Crossing", "Hop across moving platforms to the far bank.", "Move one square at a time with the arrow keys or on-screen buttons. Stay on a platform when crossing water."],
+  'gem-sort': ["Gem Sort", "Catch falling gems in the matching basket.", "Use the left and right arrow keys to change lanes. Tap or press Space to swap baskets. A shape mismatch costs a life."],
+  'orbit-thread': ["Orbit Thread", "Switch orbits to pass through glowing gates.", "Tap or press Space to change orbits. Match the radius of each approaching gate to pass through all 12."],
+  'garden-lines': ["Garden Lines", "Line up three flowers before the computer does.", "You play flowers and the computer plays leaves. Get three in a row horizontally, vertically or diagonally."],
+  'stone-harbor': ["Stone Harbor", "Take turns removing stones from the harbor.", "Take at least one stone from any one pile. The computer plans its move based on the remaining stones."],
+  'code-lantern': ["Lighthouse Code", "Crack a four-digit code using the clues.", "Enter four different digits. The clues count digits in the right spots and digits that belong elsewhere in the code."],
+  'dice-summit': ["Dice Summit", "Weigh each roll against the risk of losing your points.", "Rolling a 1 wipes out the points for this round. Bank points to start the next round. Reach 55 points in five rounds."],
+  'target-sum': ["Target Sum", "Combine numbers to reach the target.", "Choose two numbers and an operator. Use each starting number once at most. You can use intermediate results in later steps."],
+  'edge-parcels': ["Edge Parcels", "Draw edges to claim more squares than the computer.", "Draw the last side of a square to earn a point and another turn. The highest score wins when all edges are drawn."],
+  '2048': ["2048", "Slide tiles and merge equal numbers.", ""],
+  'minesweeper': ["Minesweeper", "Use number clues to flag mines and uncover safe squares.", ""],
+};
+
+function translate(entry) {
+  const [title, description, tip] = english[entry.id];
+  return { ...entry, title, description, tip };
+}
+
+export function arcade(zh) {
+  if (zh) return { categories, games, classics };
+  return {
+    categories: { puzzle: 'Puzzles', memory: 'Memory', reflex: 'Reflexes', arcade: 'Arcade', tabletop: 'Board games' },
+    games: games.map(translate),
+    classics: classics.map(translate),
+  };
+}

@@ -1,24 +1,25 @@
 ---
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
+const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title="JSON 格式化与校验 · 工具箱" description="在浏览器本地校验、格式化、压缩和排序 JSON。" stylesheet="/tool/assets/site.css">
+<UtilityLayout title={zh ? "JSON 格式化与校验 · 工具箱" : "JSON formatter and validator · Toolbox"} description={zh ? "在浏览器本地校验、格式化、压缩和排序 JSON。" : "Validate, format, minify and sort JSON in your browser."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main" data-tool="json">
-    <a class="back-link" href="../">← 返回工具目录</a>
-    <section class="page-heading"><p class="eyebrow">01 / DATA</p><h1>JSON 工作台</h1><p>校验语法，再选择格式化、压缩或键名排序。文本和本地文件由当前浏览器读取。</p></section>
+    <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
+    <section class="page-heading"><p class="eyebrow">01 / DATA</p><h1>{zh ? "JSON 工作台" : "JSON workspace"}</h1><p>{zh ? "校验语法，再选择格式化、压缩或键名排序。文本和本地文件由当前浏览器读取。" : "Check syntax, then format, minify or sort keys. Paste text or open a local file."}</p></section>
     <div class="tool-toolbar">
-      <button class="button button-primary" id="format-json" type="button">格式化</button>
-      <button class="button" id="minify-json" type="button">压缩</button>
-      <button class="button" id="sort-json" type="button">排序并格式化</button>
-      <button class="button button-quiet" id="load-sample" type="button">载入示例</button>
-      <label class="button file-button">读取本地文件<input id="json-file" type="file" accept=".json,application/json"></label>
-      <label class="indent-control" for="indent-size">缩进<select id="indent-size"><option value="2">2 空格</option><option value="4">4 空格</option></select></label>
+      <button class="button button-primary" id="format-json" type="button">{zh ? "格式化" : "Format"}</button>
+      <button class="button" id="minify-json" type="button">{zh ? "压缩" : "Minify"}</button>
+      <button class="button" id="sort-json" type="button">{zh ? "排序并格式化" : "Sort and format"}</button>
+      <button class="button button-quiet" id="load-sample" type="button">{zh ? "载入示例" : "Load example"}</button>
+      <label class="button file-button">{zh ? "读取本地文件" : "Open local file"}<input id="json-file" type="file" accept=".json,application/json"></label>
+      <label class="indent-control" for="indent-size">{zh ? "缩进" : "Indent"}<select id="indent-size"><option value="2">{zh ? "2 空格" : "2 spaces"}</option><option value="4">{zh ? "4 空格" : "4 spaces"}</option></select></label>
     </div>
     <div class="editor-grid">
-      <section class="editor-panel"><div class="panel-heading"><label for="json-input">输入 JSON</label><button class="text-button" id="clear-json" type="button">清空</button></div><textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"name":"Ada","active":true}' aria-describedby="json-input-help"></textarea><p id="json-input-help" class="field-help">粘贴文本，或读取本机的 .json 文件。</p></section>
-      <section class="editor-panel"><div class="panel-heading"><label for="json-output">结果</label><button class="text-button" id="copy-json" type="button">复制结果</button></div><textarea id="json-output" readonly spellcheck="false" placeholder="格式化结果会显示在这里"></textarea><p id="json-status" class="field-help" role="status" aria-live="polite">等待 JSON 输入。</p></section>
+      <section class="editor-panel"><div class="panel-heading"><label for="json-input">{zh ? "输入 JSON" : "JSON input"}</label><button class="text-button" id="clear-json" type="button">{zh ? "清空" : "Clear"}</button></div><textarea id="json-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='{"name":"Ada","active":true}' aria-describedby="json-input-help"></textarea><p id="json-input-help" class="field-help">{zh ? "粘贴文本，或读取本机的 .json 文件。" : "Paste JSON or open a .json file from this device."}</p></section>
+      <section class="editor-panel"><div class="panel-heading"><label for="json-output">{zh ? "结果" : "Output"}</label><button class="text-button" id="copy-json" type="button">{zh ? "复制结果" : "Copy output"}</button></div><textarea id="json-output" readonly spellcheck="false" placeholder={zh ? "格式化结果会显示在这里" : "Formatted JSON will appear here"}></textarea><p id="json-status" class="field-help" role="status" aria-live="polite">{zh ? "等待 JSON 输入。" : "Waiting for JSON input."}</p></section>
     </div>
-    <section class="explain-card"><h2>用途与示例</h2><p is:raw>输入 {"service":"api","enabled":true}，点击“格式化”查看缩进结果；“载入示例”会填入一段可直接操作的数据。</p><h2>处理范围</h2><p>工具使用浏览器原生 JSON 解析器校验标准 JSON 语法。排序功能会递归排序对象键名，并保留数组元素顺序。注释和尾随逗号会被解析器标记为语法错误。</p><p>文本和本地文件都由当前浏览器读取；页面脚本不发送网络请求。</p></section>
+    <section class="explain-card"><h2>{zh ? "用途与示例" : "Try it"}</h2><p>{zh ? "输入 {\"service\":\"api\",\"enabled\":true}，点击“格式化”查看缩进结果；“载入示例”会填入一段可直接操作的数据。" : "Enter {\"service\":\"api\",\"enabled\":true} and select “Format” to see the indentation. You can also load the built-in example."}</p><h2>{zh ? "处理范围" : "How it works"}</h2><p>{zh ? "工具使用浏览器原生 JSON 解析器校验标准 JSON 语法。排序功能会递归排序对象键名，并保留数组元素顺序。注释和尾随逗号会被解析器标记为语法错误。" : "The browser’s JSON parser checks standard JSON syntax. Sorting orders object keys recursively and preserves array order. Comments and trailing commas cause syntax errors."}</p><p>{zh ? "文本和本地文件都由当前浏览器读取；页面脚本不发送网络请求。" : "The browser reads your text and local files. The tool sends no network requests."}</p></section>
   </main>
-  <footer class="site-footer"><span>JSON 处理在当前浏览器完成</span><span><a href="../privacy/">隐私说明</a> · <a href="../">全部工具</a></span></footer>
-  <script is:inline src="../assets/tool.js" defer></script>
+  <footer class="site-footer"><span>{zh ? "JSON 处理在当前浏览器完成" : "JSON is processed in your browser"}</span><span><a href="../privacy/">{zh ? "隐私说明" : "Privacy"}</a> · <a href="../">{zh ? "全部工具" : "All tools"}</a></span></footer>
+  <script is:inline src="/tool/assets/tool.js" defer></script>
 </UtilityLayout>

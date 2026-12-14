@@ -1,0 +1,97 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { render } from 'astro:content';
+import ReadingLayout from './ReadingLayout.astro';
+import ReadingOutline from '../components/ReadingOutline.astro';
+import CommunityPanel from '../components/CommunityPanel.astro';
+import { readingTime, readingTimeZh } from '../utils';
+import '../styles/reading-article.css';
+import type { ReadingLink } from '../data/reading';
+import ReadingCredit from '../components/ReadingCredit.astro';
+import ReadingNeighbours from '../components/ReadingNeighbours.astro';
+import ReadingTools from '../components/ReadingTools.astro';
+import ReaderPanel from '../components/ReaderPanel.astro';
+
+interface Props {
+  entry: CollectionEntry<'reading'> | CollectionEntry<'readingZh'>;
+  previous?: ReadingLink;
+  next?: ReadingLink;
+}
+
+const { entry, previous, next } = Astro.props;
+const isZh = entry.collection === 'readingZh';
+const lang = isZh ? 'zh' : 'en';
+const readingPath = isZh ? '/zh/reading/' : '/reading/';
+const shelf = readingPath + 'shelf/' + entry.data.category + '/';
+const alternatePath = isZh ? '/reading/' : '/zh/reading/';
+const { Content, headings } = await render(entry);
+const { category, publicDomain, sourceUrl, sourceDate } = entry.data;
+const content = entry.collection === 'readingZh'
+  ? entry.data
+  : {
+      title: entry.data.titleEn,
+      description: entry.data.descriptionEn,
+      byline: entry.data.bylineEn,
+      sourceLabel: entry.data.sourceLabelEn,
+      readBasis: entry.data.readBasisEn,
+      authorNote: entry.data.authorNoteEn,
+      question: entry.data.questionEn,
+    };
+const minutes = isZh ? readingTimeZh(entry.body) : readingTime(entry.body);
+const categoryNames = isZh
+  ? { technology: '技术研究', essays: '散文', 'short-fiction': '短篇小说', 'chinese-fables': '中国寓言' }
+  : { technology: 'Technology', essays: 'Essay', 'short-fiction': 'Short fiction', 'chinese-fables': 'Chinese fable' };
+const contentType = publicDomain
+  ? (isZh ? '公版原作' : 'Public-domain original')
+  : category === 'technology'
+    ? (isZh ? '技术选读' : 'Technical commentary')
+    : (isZh ? '作品导读' : 'Reading guide');
+---
+<ReadingLayout lang={lang} title={content.title} description={content.description} alternatePath={alternatePath + entry.id + '/'}>
+  <article class="shell reading-article" lang={isZh ? 'zh-CN' : 'en'} data-reader>
+    <nav class="reading-breadcrumb" aria-label={isZh ? '面包屑' : 'Breadcrumb'}>
+      <a href={readingPath}>{isZh ? '阅读室' : 'Reading Room'}</a>
+      <span aria-hidden="true">/</span>
+      <a href={shelf}>{categoryNames[category]}</a>
+    </nav>
+    <header class="reading-article-header">
+      <h1>{content.title}</h1>
+      <p class="reading-article-lead">{content.description}</p>
+      <div class="reading-meta">
+        <span>{content.byline}</span>
+        <span>{isZh ? `约 ${minutes} 分钟阅读` : `${minutes} min read`}</span>
+        <span>{isZh ? sourceDate.replace('shortlist published', '入围名单公布于') : sourceDate}</span>
+        <span>{contentType}</span>
+      </div>
+      <a class="reading-source-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{content.sourceLabel} <span aria-hidden="true">↗</span></a>
+    </header>
+    <ReaderPanel view="article" lang={lang} article={'reading:' + entry.id} topics={[category]} />
+    <div class="reading-body-grid">
+      <div class="reading-body-main">
+        <ReadingOutline headings={headings} lang={lang} placement="mobile" />
+        <ReadingTools lang={lang} reader />
+        <div class="reading-content prose" id="reading-text" data-reader-text><Content /></div>
+      </div>
+      <aside class="reading-body-aside">
+        <ReadingOutline headings={headings} lang={lang} placement="desktop" />
+      </aside>
+    </div>
+    <div class="reading-endnotes">
+      <ReadingCredit lang={lang} source={sourceUrl} title={content.title} basis={content.readBasis} label={content.sourceLabel} publicDomain={publicDomain} category={category} />
+      <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
+        <h2 id="author-note-title">{isZh ? '读后有感' : 'Reading reflection'}</h2>
+        <p>{content.authorNote}</p>
+      </section>
+      <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">
+        <p class="reading-kicker">{isZh ? '思考' : 'Think about'}</p>
+        <h2 id="reader-question-title">{content.question}</h2>
+      </section>
+      <ReadingNeighbours lang={lang} previous={previous} next={next} />
+      <nav class="reading-returns" aria-label={isZh ? '返回目录' : 'Back to the library'}>
+        <a class="reading-back-link" href={shelf}>← {isZh ? '返回分类' : 'Back to category'}</a>
+        <a class="reading-back-link" href={readingPath}>{isZh ? '返回全部选读' : 'Back to all selections'}</a>
+      </nav>
+    </div>
+  </article>
+  <div class="shell"><CommunityPanel lang={lang} thread={'reading:' + entry.id} board={category} /></div>
+</ReadingLayout>

@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { catalogueEntry, readingShelves, type ReadingLanguage, type Shelf } from '../data/reading';
+import { readingOrder, catalogueEntry, readingShelves, type ReadingLanguage, type Shelf } from '../data/reading';
 import { forumHref } from '../community/boards';
 import '../styles/catalogue.css';
 
@@ -8,7 +8,7 @@ interface Props { entries: CollectionEntry<'reading'>[]; lang?: ReadingLanguage;
 const { entries, lang = 'en', shelf } = Astro.props;
 const zh = lang === 'zh';
 const home = zh ? '/zh/reading/' : '/reading/';
-const rows = [...entries].sort((a, b) => a.data.weight - b.data.weight).map(entry => catalogueEntry(entry, lang));
+const rows = [...entries].sort(readingOrder).map(entry => catalogueEntry(entry, lang));
 const shelves = shelf ? [shelf] : readingShelves;
 ---
 <div class="shell catalogue" data-reading-library data-lang={lang} data-shelf={shelf?.id}>
@@ -16,8 +16,8 @@ const shelves = shelf ? [shelf] : readingShelves;
     {shelf && <a href={home + '#' + shelf.id}>← {zh ? '阅读室' : 'Reading Room'}</a>}
     <h1>{shelf?.[lang] ?? (zh ? '阅读室' : 'Reading Room')}</h1>
     <p>{shelf ? shelf[zh ? 'zhNote' : 'enNote'] : zh
-      ? '从苏轼的一顿便饭，读到一个 Java 方法的设计。选一栏慢慢读，或直接找你记得的那篇。'
-      : 'Read a page from Su Shi’s notebooks or trace the design of a Java method. Browse a shelf or find a piece by name.'}</p>
+      ? '从苏轼的一顿便饭，读到一个 Java 方法的设计。公版作品附中文原文与英文新译，现代作品附导读与出版出处。'
+      : 'Read a page from Su Shi’s notebooks or trace the design of a Java method. Explore Chinese originals with new English translations, or read guides to contemporary books.'}</p>
   </header>
   <div class="catalogue-search" data-search-box hidden>
     <label for="reading-query">{shelf ? (zh ? '搜索本栏' : 'Search this shelf') : (zh ? '搜索全部选读' : 'Search all selections')}</label>
@@ -45,7 +45,7 @@ const shelves = shelf ? [shelf] : readingShelves;
           {(shelf ? group : preview).map(row => <li><a href={row.href}>
             <strong>{row.title}</strong>
             <span>{row.description}</span>
-            <small>{row.author} · {row.signal}</small>
+            <small>{row.author} · {row.signal} · {row.action} →</small>
           </a></li>)}
         </ul>
       </section>;

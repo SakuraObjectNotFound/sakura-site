@@ -1,20 +1,22 @@
 ---
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
+const zh = Astro.url.pathname.startsWith('/zh/');
+const base = zh ? '/zh/play/' : '/play/';
 ---
-<UtilityLayout title="隐私说明 · objectnotfound 游戏厅" description="objectnotfound 游戏厅的本地存储和托管请求说明。" stylesheet="/play/assets/site.css">
+<UtilityLayout title={zh ? "隐私说明 · objectnotfound 游戏厅" : "Privacy · objectnotfound Arcade"} description={zh ? "objectnotfound 游戏厅的本地存储和托管请求说明。" : "Learn how the arcade stores game data and handles requests to the hosting provider."} stylesheet="/play/assets/site.css">
   <main id="main" class="game-page privacy-page">
-    <a class="back-link" href="/play/">← 返回游戏目录</a>
-    <section class="page-heading"><p class="eyebrow">PRIVACY · 2026-12-10</p><h1>隐私说明</h1><p>本文说明游戏状态和浏览器数据的保存方式。</p></section>
+    <a class="back-link" href={base}>{zh ? "← 返回游戏目录" : "← All games"}</a>
+    <section class="page-heading"><p class="eyebrow">PRIVACY · 2026-12-10</p><h1>{zh ? "隐私说明" : "Privacy"}</h1><p>{zh ? "本文说明游戏状态和浏览器数据的保存方式。" : "How games and local browser data are saved."}</p></section>
     <section class="privacy-content">
-      <h2>游戏数据</h2>
-      <p>收藏、最近玩过和支持记分的小游戏的最高分保存在当前网站的浏览器数据中。刷新页面会重置进行中的对局。清除站点数据会移除这些本地记录。</p>
-      <h2>网络请求</h2>
-      <p>游戏脚本使用本地静态资源，不发送对局状态或成绩。访问页面时，托管平台接收返回 HTML、CSS、JavaScript 和图标的请求；平台对请求的处理适用其服务政策。</p>
-      <h2>站点功能</h2>
-      <p>在同一网站地址和浏览器里可以查看本地记录。切换域名或设备会使用另一份记录。</p>
-      <h2>联系</h2>
-      <p>站点维护者：<a href="https://github.com/SakuraObjectNotFound">objectnotfound</a>。</p>
+      <h2>{zh ? "游戏数据" : "Game data"}</h2>
+      <p>{zh ? "收藏、最近玩过和支持记分的小游戏的最高分保存在当前网站的浏览器数据中。刷新页面会重置进行中的对局。清除站点数据会移除这些本地记录。" : "Your browser stores favorites, recent games and supported high scores for this site. Reloading resets the current round. Clearing site data removes saved records."}</p>
+      <h2>{zh ? "网络请求" : "Network requests"}</h2>
+      <p>{zh ? "游戏脚本使用本地静态资源，不发送对局状态或成绩。访问页面时，托管平台接收返回 HTML、CSS、JavaScript 和图标的请求；平台对请求的处理适用其服务政策。" : "Games use local assets. Your moves and scores stay on your device. The hosting provider handles requests for HTML, CSS, scripts and icons under its service policies."}</p>
+      <h2>{zh ? "站点功能" : "Local records"}</h2>
+      <p>{zh ? "在同一网站地址和浏览器里可以查看本地记录。切换域名或设备会使用另一份记录。" : "Records are tied to the browser and website address. Other domains or devices have separate records."}</p>
+      <h2>{zh ? "联系" : "Contact"}</h2>
+      <p>{zh ? "站点维护者：" : "Site maintainer"} <a href="https://github.com/SakuraObjectNotFound">objectnotfound</a>{zh ? '。' : '.'}</p>
     </section>
   </main>
-  <footer class="site-footer"><span>游戏成绩保存在当前设备</span><a href="/play/">游戏目录</a></footer>
+  <footer class="site-footer"><span>{zh ? "游戏成绩保存在当前设备" : "Scores are saved on this device"}</span><a href={base}>{zh ? "游戏目录" : "Game catalog"}</a></footer>
 </UtilityLayout>

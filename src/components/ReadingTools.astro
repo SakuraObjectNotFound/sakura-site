@@ -1,31 +1,76 @@
 ---
-interface Props { lang: 'en' | 'zh' }
+interface Props { lang: 'en' | 'zh'; reader?: boolean }
 const zh = Astro.props.lang === 'zh';
 ---
 <div class="reading-progress" aria-hidden="true"><span></span></div>
-<button type="button" class="type-size" aria-pressed="false" hidden>
-  {zh ? '大字阅读' : 'Large text'}
-</button>
+{Astro.props.reader ? (
+  <div class="reader-toolbar" data-reader-toolbar hidden>
+    <div class="reader-progress-label" aria-hidden="true">
+      <span>{zh ? '正文进度' : 'Reading progress'}</span>
+      <output data-reader-progress-text>0%</output>
+    </div>
+    <button type="button" class="type-size" aria-pressed="false" hidden>
+      {zh ? '大字阅读' : 'Large text'}
+    </button>
+    <details class="reader-settings" data-reader-settings>
+      <summary><span class="reader-settings-glyph" aria-hidden="true">Aa</span>{zh ? '阅读设置' : 'Reading settings'}</summary>
+      <div class="reader-settings-panel">
+        <label for="reader-size">{zh ? '字号' : 'Text size'}</label>
+        <select id="reader-size" data-reader-size>
+          <option value="small">{zh ? '小' : 'Small'}</option>
+          <option value="standard" selected>{zh ? '标准' : 'Standard'}</option>
+          <option value="large">{zh ? '大' : 'Large'}</option>
+          <option value="extra-large">{zh ? '特大' : 'Extra large'}</option>
+        </select>
+        <label for="reader-spacing">{zh ? '行距' : 'Line spacing'}</label>
+        <select id="reader-spacing" data-reader-spacing>
+          <option value="compact">{zh ? '紧凑' : 'Compact'}</option>
+          <option value="standard" selected>{zh ? '标准' : 'Standard'}</option>
+          <option value="relaxed">{zh ? '宽松' : 'Relaxed'}</option>
+        </select>
+      </div>
+    </details>
+    <progress class="reader-progress" data-reader-progress value="0" max="100" aria-label={zh ? '正文阅读进度' : 'Article reading progress'}></progress>
+  </div>
+) : (
+  <button type="button" class="type-size" aria-pressed="false" hidden>
+    {zh ? '大字阅读' : 'Large text'}
+  </button>
+)}
 <script>
   const article = document.querySelector('article.post, article.reading-article')!;
   const text = article.querySelector<HTMLElement>('.prose')!;
   const size = article.querySelector<HTMLButtonElement>('.type-size')!;
   const zh = document.documentElement.lang.startsWith('zh');
   const bar = article.querySelector<HTMLElement>('.reading-progress span')!;
-  const end = article.querySelector('#reading-question') ?? text;
+  const toolbar = article.querySelector<HTMLElement>('[data-reader-toolbar]');
+  const meter = toolbar?.querySelector<HTMLProgressElement>('[data-reader-progress]');
+  const percent = toolbar?.querySelector<HTMLOutputElement>('[data-reader-progress-text]');
+  const header = document.querySelector<HTMLElement>('.site-header');
   const links = [...article.querySelectorAll<HTMLAnchorElement>('.post-aside a, .reading-body-aside a')];
   const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
   let active = -1;
   let pending = false;
   function updateReading() {
     pending = false;
-    const start = text.getBoundingClientRect().top;
-    const bottom = end.getBoundingClientRect().bottom;
-    const ratio = (innerHeight - start) / Math.max(1, bottom - start);
+    const bounds = text.getBoundingClientRect();
+    let ratio = (innerHeight - bounds.top) / Math.max(1, bounds.height);
+    let activeOffset = 125;
+    if (toolbar && meter && percent) {
+      const headerHeight = header?.offsetHeight ?? 0;
+      const offset = headerHeight + toolbar.offsetHeight;
+      article.style.setProperty('--reader-header', headerHeight + 'px');
+      article.style.setProperty('--reader-offset', offset + 'px');
+      activeOffset = offset + 10;
+      const distance = Math.max(1, bounds.height - (innerHeight - offset));
+      ratio = bounds.bottom <= innerHeight ? 1 : (offset - bounds.top) / distance;
+      meter.value = Math.round(100 * Math.max(0, Math.min(1, ratio)));
+      percent.value = meter.value + '%';
+    }
     bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, ratio)) + ')';
     let index = -1;
     for (const [i, heading] of headings.entries()) {
-      if (heading && heading.getBoundingClientRect().top <= 125) index = i;
+      if (heading && heading.getBoundingClientRect().top <= activeOffset) index = i;
     }
     if (active === index) return;
     links[active]?.removeAttribute('aria-current');
@@ -42,13 +87,66 @@ const zh = Astro.props.lang === 'zh';
     size.setAttribute('aria-pressed', String(large));
     schedule();
   }
-  try { resize(localStorage.getItem('sakura-large-type') === '1'); } catch {}
   size.hidden = false;
-  size.addEventListener('click', () => {
-    const large = !article.classList.contains('large-type');
-    resize(large);
-    try { localStorage.setItem('sakura-large-type', large ? '1' : '0'); } catch {}
-  });
+  if (toolbar) {
+    const font = toolbar.querySelector<HTMLSelectElement>('[data-reader-size]')!;
+    const spacing = toolbar.querySelector<HTMLSelectElement>('[data-reader-spacing]')!;
+    const settings = toolbar.querySelector<HTMLDetailsElement>('[data-reader-settings]')!;
+    const key = 'sakura-reading-preferences';
+    try {
+      const saved = JSON.parse(localStorage.getItem(key) ?? '{}');
+      if (localStorage.getItem('sakura-large-type') === '1') font.value = 'large';
+      if ([...font.options].some(option => option.value === saved?.size)) font.value = saved.size;
+      if ([...spacing.options].some(option => option.value === saved?.spacing)) spacing.value = saved.spacing;
+    } catch {}
+    function apply(save: boolean) {
+      article.dataset.textSize = font.value;
+      article.dataset.lineSpacing = spacing.value;
+      const large = font.value === 'large' || font.value === 'extra-large';
+      resize(large);
+      if (save) {
+        try {
+          localStorage.setItem(key, JSON.stringify({ size: font.value, spacing: spacing.value }));
+          localStorage.setItem('sakura-large-type', large ? '1' : '0');
+        } catch {}
+      }
+    }
+    toolbar.hidden = false;
+    apply(false);
+    font.addEventListener('change', () => apply(true));
+    spacing.addEventListener('change', () => apply(true));
+    size.addEventListener('click', () => {
+      font.value = article.classList.contains('large-type') ? 'standard' : 'large';
+      apply(true);
+    });
+    settings.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && settings.open) {
+        settings.open = false;
+        settings.querySelector('summary')?.focus();
+      }
+    });
+    document.addEventListener('pointerdown', event => {
+      if (settings.open && event.target instanceof Node && !settings.contains(event.target)) settings.open = false;
+    });
+    const mobile = article.querySelector<HTMLDetailsElement>('.reading-outline-mobile');
+    const sources = article.querySelector<HTMLDetailsElement>('#reading-sources');
+    article.addEventListener('click', event => {
+      if (!(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>('.reading-outline-list a');
+      if (!link) return;
+      if (mobile?.contains(link)) mobile.open = false;
+      if (sources && link.hash === '#reading-sources') sources.open = true;
+    });
+    if (sources && location.hash === '#reading-sources') sources.open = true;
+    if (header) new ResizeObserver(schedule).observe(header);
+  } else {
+    try { resize(localStorage.getItem('sakura-large-type') === '1'); } catch {}
+    size.addEventListener('click', () => {
+      const large = !article.classList.contains('large-type');
+      resize(large);
+      try { localStorage.setItem('sakura-large-type', large ? '1' : '0'); } catch {}
+    });
+  }
   for (const pre of text.querySelectorAll('pre')) {
     const code = pre.querySelector('code');
     if (!code) continue;

@@ -230,6 +230,91 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".lang-switch").click()
         expect(page).to_have_url(self.base + "/zh/")
 
+    def test_reading_settings_and_integrated_guides(self):
+        page = self.page
+        page.goto(self.base + "/zh/reading/shelf/essays/")
+        titles = page.locator(".catalogue-list li a")
+        expect(titles.filter(has_text="匆匆")).to_contain_text("阅读全文")
+        expect(titles.filter(has_text="卖瓜的人")).to_contain_text("查看导读")
+        page.goto(self.base + "/zh/reading/231-kong-yiji/")
+        expect(page.locator("h1")).to_have_text("孔乙己")
+        page.locator("[data-reader-settings] summary").click()
+        page.locator("#reader-size").select_option("extra-large")
+        page.locator("#reader-spacing").select_option("relaxed")
+        page.keyboard.press("Escape")
+        expect(page.locator("#reader-size")).to_be_hidden()
+        page.locator(".lang-switch").click()
+        expect(page.locator("h1")).to_have_text("Kong Yiji")
+        expect(page.locator("[data-reader]")).to_have_attribute("data-text-size", "extra-large")
+        expect(page.locator("[data-reader]")).to_have_attribute("data-line-spacing", "relaxed")
+        page.locator(".reading-outline-mobile summary").click()
+        page.locator(".reading-outline-mobile a[href='#reading-sources']").click()
+        expect(page.locator("#reading-sources p").first).to_be_visible()
+        expect(page.locator(".reading-outline-mobile ol")).to_be_hidden()
+        expect(page.locator("[data-reader-progress-text]")).to_have_text("100%")
+        self.assertEqual(page.locator(".reading-progress span").evaluate("el => el.style.transform"), "scaleX(1)")
+        page.locator(".reading-returns a").first.click()
+        expect(page).to_have_url(self.base + "/reading/shelf/short-fiction/")
+
+    def test_bilingual_tools_and_regex_worker(self):
+        page = self.page
+        for prefix in ("", "/zh"):
+            zh = bool(prefix)
+            page.goto(self.base + prefix + "/tool/json/")
+            page.locator("#json-input").fill('{"b":2,"a":1}')
+            page.locator("#sort-json").click()
+            expect(page.locator("#json-status")).to_contain_text("JSON")
+            self.assertLess(page.locator("#json-output").input_value().index('"a"'),
+                            page.locator("#json-output").input_value().index('"b"'))
+            page.goto(self.base + prefix + "/tool/cron/")
+            page.locator("#cron-input").fill("61 * * * *")
+            page.locator("#parse-cron").click()
+            expect(page.locator("#cron-error")).to_contain_text("分钟" if zh else "Minute")
+            page.goto(self.base + prefix + "/tool/jwt/")
+            page.locator("#jwt-input").fill("invalid")
+            page.locator("#decode-jwt").click()
+            expect(page.locator("#jwt-status")).to_contain_text("JWT")
+            page.goto(self.base + prefix + "/tool/lab/#regex")
+            page.locator("#regex-pattern").fill("a")
+            page.locator("#regex-flags").fill("g")
+            page.locator("#regex-input").fill("banana")
+            page.locator("#run-regex").click()
+            expect(page.locator("#regex-summary")).to_contain_text("3 个匹配" if zh else "3 matches")
+            page.locator("#regex-pattern").fill("(")
+            page.locator("#run-regex").click()
+            expect(page.locator("#regex-status")).to_contain_text("表达式错误" if zh else "Pattern error")
+            page.locator(".lang-switch").click()
+            expect(page).to_have_url(self.base + ("" if zh else "/zh") + "/tool/lab/#regex")
+            expect(page.locator("#regex-pattern")).to_be_visible()
+            expect(page.locator("#tab-regex")).to_be_in_viewport()
+
+    def test_bilingual_arcade(self):
+        page = self.page
+        for prefix in ("", "/zh"):
+            page.goto(self.base + prefix + "/play/")
+            games = page.locator(".tile-link")
+            expect(games).to_have_count(32)
+            paths = games.evaluate_all("nodes => nodes.map(a => a.pathname)")
+            self.assertEqual(len(set(paths)), 32)
+            for path in paths:
+                with self.subTest(path=path):
+                    self.assertTrue(path.startswith(prefix + "/play/"))
+                    page.goto(self.base + path)
+                    expect(page.locator("html")).to_have_attribute("lang", "zh-CN" if prefix else "en")
+                    if path.endswith("/2048/"):
+                        page.locator("#new-game").click()
+                        expect(page.locator("#game-status")).to_contain_text("棋盘" if prefix else "board")
+                    elif path.endswith("/minesweeper/"):
+                        page.locator("#flag-mode").click()
+                        expect(page.locator("#flag-mode")).to_contain_text("开" if prefix else "on")
+                    else:
+                        page.locator("#game-start").click()
+                        expect(page.locator("#game-stage > *").first).to_be_attached()
+                        expect(page.locator("#game-status")).not_to_contain_text("启动失败" if prefix else "Could not start")
+                    if not prefix:
+                        self.assertNotRegex(page.locator("main").inner_text(), r"[\u3400-\u9fff]")
+                    self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth - innerWidth"), 1)
+
     def test_lowercase_byline(self):
         for path in ["/tool/", "/zh/privacy/", "/privacy/"]:
             with self.subTest(path=path):
@@ -278,7 +363,7 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator('.post-credit a')).to_have_text('objectnotfound')
         page.goto(self.base + "/zh/reading/05-watermelon-seller/")
         page.locator(".source-note summary").click()
-        expect(page.locator(".source-note")).to_contain_text("预读")
+        expect(page.locator(".source-note")).to_contain_text("作品导读")
         expect(page.locator(".source-note")).to_contain_text("objectnotfound")
         expect(page.locator(".source-note a[href^='mailto:']")).to_be_visible()
         self.assertFalse(ads)

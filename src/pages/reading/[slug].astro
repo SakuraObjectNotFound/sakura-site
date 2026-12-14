@@ -1,60 +1,10 @@
 ---
-import { getCollection, render } from 'astro:content';
-import ReadingCredit from '../../components/ReadingCredit.astro';
-import ReadingTools from '../../components/ReadingTools.astro';
-import ReadingLayout from '../../layouts/ReadingLayout.astro';
-import ReadingNeighbours from '../../components/ReadingNeighbours.astro';
+import { getCollection } from 'astro:content';
+import ReadingArticle from '../../layouts/ReadingArticle.astro';
 import { readingPaths } from '../../data/reading';
-import ReadingOutline from '../../components/ReadingOutline.astro';
-import ReaderPanel from '../../components/ReaderPanel.astro';
-import CommunityPanel from '../../components/CommunityPanel.astro';
-import { readingTime } from '../../utils';
 
 export async function getStaticPaths() {
   return readingPaths(await getCollection('reading'), entry => entry.data.titleEn);
 }
-
-const { entry, previous, next } = Astro.props;
-const { Content, headings } = await render(entry);
-const data = entry.data;
-const minutes = readingTime(entry.body);
-const categoryNames = { technology: 'Technology', essays: 'Essay', 'short-fiction': 'Short fiction', 'chinese-fables': 'Chinese fable' };
 ---
-<ReadingLayout title={data.titleEn} description={data.descriptionEn} alternatePath={`/zh/reading/${entry.id}/`}>
-  <article class="shell reading-article">
-    <div class="article-tools">
-      <nav class="reading-breadcrumb" aria-label="Breadcrumb"><a href="/reading/">Reading Room</a><span aria-hidden="true">/</span><a href={`/reading/shelf/${data.category}/`}>{categoryNames[data.category]}</a></nav>
-      <ReadingTools lang="en" />
-    </div>
-    <header class="reading-article-header">
-      <h1>{data.titleEn}</h1>
-      <p class="reading-article-lead">{data.descriptionEn}</p>
-      <div class="reading-meta"><span>{data.bylineEn}</span><span>{minutes} min read</span><span>{data.sourceDate}</span><span>{data.publicDomain ? 'Public-domain original' : data.category === 'technology' ? 'Technical commentary' : 'Preview'}</span></div>
-      <a class="reading-source-link" href={data.sourceUrl} target="_blank" rel="noopener noreferrer">{data.sourceLabelEn} <span aria-hidden="true">↗</span></a>
-      <ReadingCredit lang="en" source={data.sourceUrl} title={data.titleEn} basis={data.readBasisEn} label={data.sourceLabelEn} publicDomain={data.publicDomain} category={data.category} />
-    </header>
-    <ReaderPanel view="article" lang="en" article={"reading:" + entry.id} topics={[data.category]} />
-    <div class="reading-body-grid">
-      <div class="reading-body-main">
-        <ReadingOutline headings={headings} lang="en" placement="mobile" />
-        <div class="reading-content prose"><Content /></div>
-      </div>
-      <aside class="reading-body-aside">
-        <ReadingOutline headings={headings} lang="en" placement="desktop" />
-      </aside>
-    </div>
-    <div class="reading-endnotes">
-      <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
-        <h2 id="author-note-title">Reflections</h2>
-        <p>{data.authorNoteEn}</p>
-      </section>
-      <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">
-        <p class="reading-kicker">Think about</p>
-        <h2 id="reader-question-title">{data.questionEn}</h2>
-      </section>
-      <ReadingNeighbours lang="en" previous={previous} next={next} />
-      <a class="reading-back-link" href="/reading/">← Back to all selections</a>
-    </div>
-  </article>
-  <div class="shell"><CommunityPanel thread={`reading:${entry.id}`} board={data.category} /></div>
-</ReadingLayout>
+<ReadingArticle {...Astro.props} />

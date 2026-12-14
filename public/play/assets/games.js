@@ -1,3 +1,4 @@
+const zh = document.documentElement.lang.startsWith('zh');
 const game = document.querySelector('[data-game]')?.dataset.game;
 
 if (game === '2048') {
@@ -49,13 +50,13 @@ if (game === '2048') {
       const valueClass = value > 2048 ? 'value-large' : 'value-' + value;
       tile.className = value ? 'tile ' + valueClass : 'tile empty';
       tile.setAttribute('role', 'gridcell');
-      tile.setAttribute('aria-label', value ? '第 ' + row + ' 行，第 ' + col + ' 列，' + value : '第 ' + row + ' 行，第 ' + col + ' 列，空格');
+      tile.setAttribute('aria-label', value ? (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，' : ", ") + value : (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，空格' : ", empty"));
       tile.textContent = value ? String(value) : '·';
       boardElement.append(tile);
     });
     scoreElement.textContent = String(score);
     bestElement.textContent = String(best);
-    boardElement.setAttribute('aria-label', '2048 棋盘，当前分数 ' + score);
+    boardElement.setAttribute('aria-label', (zh ? '2048 棋盘，当前分数 ' : "2048 board. Score ") + score);
   }
 
   function move(direction) {
@@ -98,11 +99,11 @@ if (game === '2048') {
     spawnTile();
     if (!won && board.includes(2048)) {
       won = true;
-      statusElement.textContent = '你合成了 2048。棋盘继续开放，可以继续挑战。';
+      statusElement.textContent = (zh ? '你合成了 2048。棋盘继续开放，可以继续挑战。' : "You reached 2048! Keep playing to beat your score.");
     } else if (!hasMoves()) {
-      statusElement.textContent = '棋盘已填满，当前对局结束。新开一局继续玩。';
+      statusElement.textContent = (zh ? '棋盘已填满，当前对局结束。新开一局继续玩。' : "No moves left. Start a new game to play again.");
     } else {
-      statusElement.textContent = gained ? '合并增加 ' + gained + ' 分。' : '方块已移动。';
+      statusElement.textContent = gained ? (zh ? '合并增加 ' : "Merged for ") + gained + (zh ? ' 分。' : " points.") : (zh ? '方块已移动。' : "Tiles moved.");
     }
     render();
   }
@@ -113,7 +114,7 @@ if (game === '2048') {
     won = false;
     spawnTile();
     spawnTile();
-    statusElement.textContent = '新棋盘已准备好。';
+    statusElement.textContent = (zh ? '新棋盘已准备好。' : "New board ready.");
     render();
   }
 
@@ -198,11 +199,11 @@ if (game === 'minesweeper') {
   function labelFor(cell, index) {
     const row = Math.floor(index / size) + 1;
     const col = index % size + 1;
-    if (cell.flagged) return '第 ' + row + ' 行，第 ' + col + ' 列，已标记旗帜';
-    if (!cell.opened) return '第 ' + row + ' 行，第 ' + col + ' 列，未打开';
-    if (cell.mine) return '第 ' + row + ' 行，第 ' + col + ' 列，地雷';
-    if (cell.count) return '第 ' + row + ' 行，第 ' + col + ' 列，周围有 ' + cell.count + ' 个地雷';
-    return '第 ' + row + ' 行，第 ' + col + ' 列，空格';
+    if (cell.flagged) return (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，已标记旗帜' : ", flagged");
+    if (!cell.opened) return (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，未打开' : ", covered");
+    if (cell.mine) return (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，地雷' : ", mine");
+    if (cell.count) return (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ` 列，周围有 ${cell.count} 个地雷` : `, adjacent mines ${cell.count}`);
+    return (zh ? '第 ' : "Row ") + row + (zh ? ' 行，第 ' : ", column ") + col + (zh ? ' 列，空格' : ", empty");
   }
 
   function render() {
@@ -263,9 +264,9 @@ if (game === 'minesweeper') {
     finished = true;
     if (won) {
       cells.forEach((cell) => { if (cell.mine) cell.flagged = true; });
-      status.textContent = '棋盘已清空，完成这一局。';
+      status.textContent = (zh ? '棋盘已清空，完成这一局。' : "Board cleared. You win!");
     } else {
-      status.textContent = '踩到地雷了。选择新游戏再试一次。';
+      status.textContent = (zh ? '踩到地雷了。选择新游戏再试一次。' : "You hit a mine. Start a new game to try again.");
     }
   }
 
@@ -283,7 +284,7 @@ if (game === 'minesweeper') {
     }
     revealEmptyArea(index);
     if (opened === size * size - mineTotal) finishGame(true);
-    else status.textContent = '已打开 ' + opened + ' 个安全格。';
+    else status.textContent = zh ? `已打开 ${opened} 个安全格。` : `Safe squares revealed · ${opened}`;
     render();
   }
 
@@ -294,8 +295,8 @@ if (game === 'minesweeper') {
     opened = 0;
     flagMode = false;
     flagButton.setAttribute('aria-pressed', 'false');
-    flagButton.textContent = '旗帜模式：关';
-    status.textContent = '选择一个格子开始。';
+    flagButton.textContent = (zh ? '旗帜模式：关' : "Flag mode off");
+    status.textContent = (zh ? '选择一个格子开始。' : "Choose a square to begin.");
     render();
   }
 
@@ -316,7 +317,7 @@ if (game === 'minesweeper') {
   flagButton.addEventListener('click', () => {
     flagMode = !flagMode;
     flagButton.setAttribute('aria-pressed', String(flagMode));
-    flagButton.textContent = '旗帜模式：' + (flagMode ? '开' : '关');
+    flagButton.textContent = (zh ? '旗帜模式：' : "Flag mode ") + (flagMode ? (zh ? '开' : "on") : (zh ? '关' : "off"));
   });
   newGame();
 }

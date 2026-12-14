@@ -1,5 +1,7 @@
 import { adjacent, neighbor, directions, pick, random, range, shuffle, element } from './core.js';
 
+const zh = document.documentElement.lang.startsWith('zh');
+
 function lights(ctx) {
   const size = 5;
   const field = range(size ** 2).map(() => false);
@@ -11,10 +13,10 @@ function lights(ctx) {
     toggle(cell);
     moves++;
     render();
-    if (!field.includes(true)) ctx.finish(`成功熄灯，用了 ${moves} 步。`);
+    if (!field.includes(true)) ctx.finish((zh ? `成功熄灯，用了 ${moves} 步。` : `All lights out in ${moves} moves.`));
   });
   function render() {
-    ctx.status(`还亮着 ${field.filter(Boolean).length} 格 · 已走 ${moves} 步`);
+    ctx.status((zh ? `还亮着 ${field.filter(Boolean).length} 格 · 已走 ${moves} 步` : `Lights on: ${field.filter(Boolean).length} · Moves: ${moves}`));
     draw((index) => ({ text: field[index] ? '✦' : '·', cls: field[index] ? 'on' : '' }));
   }
   render();
@@ -38,10 +40,10 @@ function slider(ctx) {
     swap(index);
     moves++;
     render();
-    if (solved()) ctx.finish(`货箱排好了，用了 ${moves} 步。`);
+    if (solved()) ctx.finish((zh ? `货箱排好了，用了 ${moves} 步。` : `Cargo sorted in ${moves} moves.`));
   });
   function render() {
-    ctx.status(`已移动 ${moves} 步`);
+    ctx.status((zh ? `已移动 ${moves} 步` : `Moves: ${moves}`));
     draw((index) => ({ text: board[index] ? String(board[index]) : '', cls: board[index] ? 'cool' : 'void', disabled: !board[index] }));
   }
   render();
@@ -76,18 +78,18 @@ function maze(ctx) {
     position = index;
     moves++;
     render();
-    if (position === exit) ctx.finish(`找到出口，用了 ${moves} 步。`);
+    if (position === exit) ctx.finish((zh ? `找到出口，用了 ${moves} 步。` : `You found the exit in ${moves} moves.`));
   }
   function render() {
-    ctx.status(`已走 ${moves} 步`);
-    draw((index) => ({ text: index === position ? '●' : index === exit ? '旗' : '', cls: !passages[index] ? 'wall' : index === exit ? 'on' : '', disabled: !passages[index] }));
+    ctx.status((zh ? `已走 ${moves} 步` : `Moves: ${moves}`));
+    draw((index) => ({ text: index === position ? '●' : index === exit ? (zh ? '旗' : '⚑') : '', cls: !passages[index] ? 'wall' : index === exit ? 'on' : '', disabled: !passages[index] }));
   }
   ctx.arrows((dx, dy) => enter(neighbor(position, dx, dy, width)));
   render();
 }
 
 const hues = [
-  ['绿', 'on'], ['青', 'cool'], ['橙', 'mark'], ['紫', 'violet'], ['灰', ''],
+  [(zh ? '绿' : "Green"), 'on'], [(zh ? '青' : "Teal"), 'cool'], [(zh ? '橙' : "Orange"), 'mark'], [(zh ? '紫' : "Purple"), 'violet'], [(zh ? '灰' : "Gray"), ''],
 ];
 
 function flood(ctx) {
@@ -123,12 +125,12 @@ function flood(ctx) {
     field = recolor(field, color);
     budget--;
     render();
-    if (area(field).size === field.length) ctx.finish('整座棋盘已连成同一种颜色。');
-    else if (!budget) ctx.finish('步数用完，再试一局。');
+    if (area(field).size === field.length) ctx.finish((zh ? '整座棋盘已连成同一种颜色。' : "The whole board is one color."));
+    else if (!budget) ctx.finish((zh ? '步数用完，再试一局。' : "Out of moves. Try again."));
   }
   function render() {
     const region = area(field);
-    ctx.status(`已连通 ${region.size} / ${field.length} · 剩余 ${budget} 步`);
+    ctx.status((zh ? `已连通 ${region.size} / ${field.length} · 剩余 ${budget} 步` : `Connected ${region.size} / ${field.length} · Moves left: ${budget}`));
     draw((index) => ({ text: hues[field[index]][0], cls: hues[field[index]][1] }));
   }
   render();
@@ -161,7 +163,7 @@ function pixels(ctx) {
       const index = y * width + x;
       const tile = element('button');
       tile.type = 'button';
-      tile.setAttribute('aria-label', `${y + 1} 行 ${x + 1} 列`);
+      tile.setAttribute('aria-label', (zh ? `${y + 1} 行 ${x + 1} 列` : `Row ${y + 1}, column ${x + 1}`));
       tile.setAttribute('aria-pressed', 'false');
       tile.onclick = () => {
         board[index] ^= 1;
@@ -173,16 +175,16 @@ function pixels(ctx) {
     }
   }
   ctx.stage.append(grid);
-  ctx.controls([['检查图案', () => {
+  ctx.controls([[(zh ? '检查图案' : "Check pattern"), () => {
     const rows = rowClues.every((value, y) => clue(board.slice(y * width, (y + 1) * width)) === value);
     const cols = colClues.every((value, x) => clue(range(width).map((y) => board[y * width + x])) === value);
-    if (rows && cols) ctx.finish('图案符合所有行列线索。');
-    else ctx.status('还有行或列与线索不同。检查连续填色的长度。');
-  }], ['清空', () => {
+    if (rows && cols) ctx.finish((zh ? '图案符合所有行列线索。' : "All row and column clues match."));
+    else ctx.status((zh ? '还有行或列与线索不同。检查连续填色的长度。' : "Check the lengths of the filled blocks. Some rows or columns still differ."));
+  }], [(zh ? '清空' : "Clear"), () => {
     board.fill(0);
     tiles.forEach((tile) => { tile.classList.remove('on'); tile.setAttribute('aria-pressed', 'false'); });
   }]]);
-  ctx.status('点击方格填色，再点击检查图案。');
+  ctx.status((zh ? '点击方格填色，再点击检查图案。' : "Fill squares, then select Check pattern."));
 }
 
 function crates(ctx) {
@@ -207,10 +209,10 @@ function crates(ctx) {
     if (pushed) { boxes.delete(next); boxes.add(landing); }
     position = next;
     render();
-    if ([...boxes].every((box) => goals.has(box))) ctx.finish(`全部送达，用了 ${history.length} 步。`);
+    if ([...boxes].every((box) => goals.has(box))) ctx.finish((zh ? `全部送达，用了 ${history.length} 步。` : `Delivered in ${history.length} moves.`));
   }
   function render() {
-    ctx.status(`已走 ${history.length} 步 · ${[...boxes].filter((box) => goals.has(box)).length} / 2 箱送达`);
+    ctx.status((zh ? `已走 ${history.length} 步 · ${[...boxes].filter((box) => goals.has(box)).length} / 2 箱送达` : `Moves: ${history.length} · Crates delivered: ${[...boxes].filter((box) => goals.has(box)).length} / 2`));
     draw((index) => ({
       text: index === position ? '●' : boxes.has(index) ? '□' : goals.has(index) ? '◎' : '',
       cls: map[index] === '#' ? 'wall' : boxes.has(index) ? (goals.has(index) ? 'on' : 'mark') : goals.has(index) ? 'cool' : '',
@@ -218,7 +220,7 @@ function crates(ctx) {
     }));
   }
   ctx.arrows(move);
-  ctx.controls([['撤回一步', () => {
+  ctx.controls([[(zh ? '撤回一步' : "Undo"), () => {
     if (history.length) [position, boxes] = history.pop();
     render();
   }]]);

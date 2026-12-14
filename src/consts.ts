@@ -11,7 +11,7 @@ export const sections = [
   { href: '/ai/', zhHref: '/zh/ai/', en: 'AI Desk', zh: 'AI 专栏' },
   { href: '/reading/', zhHref: '/zh/reading/', en: 'Reading Room', zh: '阅读室' },
   { href: '/forum/', zhHref: '/zh/forum/', en: 'Forum', zh: '论坛' },
-  { href: '/tool/', zhHref: '/tool/', en: 'Toolbox', zh: '工具箱' },
-  { href: '/play/', zhHref: '/play/', en: 'Arcade', zh: '游戏厅' },
+  { href: '/tool/', zhHref: '/zh/tool/', en: 'Toolbox', zh: '工具箱' },
+  { href: '/play/', zhHref: '/zh/play/', en: 'Arcade', zh: '游戏厅' },
   { href: '/about/', zhHref: '/zh/about/', en: 'About', zh: '关于' },
 ] as const;

@@ -15,21 +15,14 @@ const siteHeader = document.querySelector('.site-header');
 const navToggle = document.getElementById('nav-toggle');
 const siteNav = document.getElementById('site-nav');
 if (siteHeader?.hasAttribute('data-shared-section')) {
-  let lang;
-  try { lang = localStorage.getItem('site-language') || sessionStorage.getItem('site-nav-language'); } catch {}
-  if (lang === 'en') {
-    siteHeader.lang = 'en';
-    siteHeader.querySelectorAll('[data-en-href]').forEach(link => {
-      link.href = link.dataset.enHref;
-      if (link.dataset.enLabel) link.textContent = link.dataset.enLabel;
-      if (link.dataset.enAria) link.setAttribute('aria-label', link.dataset.enAria);
-    });
-    siteNav.setAttribute('aria-label', 'Main');
-    toggle.setAttribute('aria-label', 'Toggle color theme');
-    navToggle.dataset.labelOpen = 'Close menu';
-    navToggle.dataset.labelClose = 'Open menu';
-    navToggle.setAttribute('aria-label', 'Open menu');
-  }
+  const link = siteHeader.querySelector('[data-language-switch]');
+  link?.addEventListener('click', () => {
+    const url = new URL(link.href);
+    url.search = location.search;
+    url.hash = location.hash;
+    link.href = url.href;
+    try { localStorage.setItem('site-language', link.dataset.languageTarget); } catch {}
+  });
 }
 const setMenu = (open) => {
   if (!siteHeader || !navToggle) return;

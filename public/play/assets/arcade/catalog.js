@@ -1,5 +1,7 @@
 import { listed, visit, write } from './storage.js';
 
+const zh = document.documentElement.lang.startsWith('zh');
+
 const catalog = document.querySelector('#game-catalog');
 const search = document.querySelector('#game-search');
 const filters = [...document.querySelectorAll('[data-filter]')];
@@ -43,12 +45,12 @@ function update() {
     if (button.getAttribute('aria-pressed') !== String(selected)) {
       button.textContent = selected ? '★' : '☆';
       button.setAttribute('aria-pressed', String(selected));
-      button.setAttribute('aria-label', (selected ? '取消收藏 ' : '收藏 ') + card.querySelector('strong').textContent);
+      button.setAttribute('aria-label', (selected ? (zh ? '取消收藏 ' : "Remove from favorites · ") : (zh ? '收藏 ' : "Add to favorites · ")) + card.querySelector('strong').textContent);
     }
   }
-  count.textContent = `${visible} 款游戏`;
-  empty.textContent = filter === 'favorites' && !query ? '点游戏卡片右上角的星星添加收藏。' :
-    filter === 'recent' && !query ? '打开一款游戏后，这里会显示游玩记录。' : '试试其他名称、分类或玩法。';
+  count.textContent = (zh ? `${visible} 款游戏` : visible === 1 ? '1 game' : `${visible} games`);
+  empty.textContent = filter === 'favorites' && !query ? (zh ? '点游戏卡片右上角的星星添加收藏。' : "Select the star on a game card to save it here.") :
+    filter === 'recent' && !query ? (zh ? '打开一款游戏后，这里会显示游玩记录。' : "Games you open will appear here.") : (zh ? '试试其他名称、分类或玩法。' : "Try a different name, category or style of play.");
   empty.hidden = visible > 0;
 }
 

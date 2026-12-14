@@ -1,17 +1,20 @@
 ---
 import ArcadeLayout from '../../layouts/ArcadeLayout.astro';
-import { categories, games } from '../../data/arcade.mjs';
+import { arcade, games as catalog } from '../../data/arcade.mjs';
 
 export function getStaticPaths() {
-  return games.map((game) => ({ params: { game: game.id }, props: { game } }));
+  return catalog.map((game) => ({ params: { game: game.id } }));
 }
 
-const { game } = Astro.props;
+const zh = Astro.url.pathname.startsWith('/zh/');
+const base = zh ? '/zh/play/' : '/play/';
+const { categories, games } = arcade(zh);
+const game = games.find(entry => entry.id === Astro.params.game)!;
 const related = games.filter((entry) => entry.category === game.category && entry.id !== game.id).slice(0, 3);
 ---
 <ArcadeLayout title={game.title} description={game.description}>
   <section class="player-header">
-    <a class="back" href="/play/#catalog">← 游戏目录</a>
+    <a class="back" href={base + '#catalog'}>{zh ? "← 游戏目录" : "← All games"}</a>
     <span class="player-category">{categories[game.category as keyof typeof categories]}</span>
     <h1>{game.title}</h1>
     <p>{game.description}</p>
@@ -19,18 +22,18 @@ const related = games.filter((entry) => entry.category === game.category && entr
   <section class="player-layout" aria-label={game.title}>
     <div class="game-panel" data-player={game.id}>
       <div class="game-tools">
-        <button type="button" class="solid-button" id="game-start">开始游戏</button>
+        <button type="button" class="solid-button" id="game-start">{zh ? "开始游戏" : "Start game"}</button>
         <span id="game-best" hidden></span>
       </div>
-      <p class="game-status" id="game-status" role="status" aria-atomic="true">点击开始游戏。</p>
+      <p class="game-status" id="game-status" role="status" aria-atomic="true">{zh ? "点击开始游戏。" : "Select Start game to play."}</p>
       <div id="game-stage" class="game-stage"></div>
-      <noscript><p>启用 JavaScript 后可开始游戏。</p></noscript>
+      <noscript><p>{zh ? "启用 JavaScript 后可开始游戏。" : "Enable JavaScript to play."}</p></noscript>
     </div>
     <aside class="player-notes">
-      <h2>怎么玩</h2>
+      <h2>{zh ? "怎么玩" : "How to play"}</h2>
       <p>{game.tip}</p>
-      <h2>同类游戏</h2>
-      <ul>{related.map((entry) => <li><a href={`/play/${entry.id}/`}>{entry.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
+      <h2>{zh ? "同类游戏" : "Similar games"}</h2>
+      <ul>{related.map((entry) => <li><a href={`${base}${entry.id}/`}>{entry.title} <span aria-hidden="true">↗</span></a></li>)}</ul>
     </aside>
   </section>
   <script is:inline type="module" src="/play/assets/arcade/player.js"></script>

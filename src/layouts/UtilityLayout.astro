@@ -5,10 +5,12 @@ import PublisherMeta from '../components/PublisherMeta.astro';
 
 interface Props { title: string; description: string; stylesheet: string }
 const { title, description, stylesheet } = Astro.props;
-const section = Astro.url.pathname.startsWith('/tool/') ? 'tool' : 'play';
+const zh = Astro.url.pathname.startsWith('/zh/');
+const path = zh ? Astro.url.pathname.slice(3) : Astro.url.pathname;
+const section = path.startsWith('/tool/') ? 'tool' : 'play';
 ---
 <!doctype html>
-<html lang="zh-CN" class="utility-page">
+<html lang={zh ? 'zh-CN' : 'en'} class="utility-page">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,13 +20,16 @@ const section = Astro.url.pathname.startsWith('/tool/') ? 'tool' : 'play';
     <PublisherMeta />
     <meta name="description" content={description} />
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(path, Astro.site)} />
+    <link rel="alternate" hreflang="zh-CN" href={new URL('/zh' + path, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
     <link rel="stylesheet" href={stylesheet} />
     <title>{title}</title>
     <script is:inline src="/assets/theme.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main">跳到正文</a>
+    <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <Header sharedSection />
     <slot />
   </body>

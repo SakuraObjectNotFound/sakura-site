@@ -57,7 +57,7 @@ Both languages use `ArticleLayout.astro`. Article pages and the Reading Room sha
 - Code fences with a language; note the Spring AI version.
 - Drafts: `draft: true` (excluded from build and RSS).
 - Reading Room selections have separate English and Chinese pages. Each page ends with a reflection and a question.
-- Modern literary guides link to publication information, excerpts or authorized previews. Public-domain literature includes the complete source text and a fresh English translation.
+- Modern literary guides link to publication information. Public-domain selections pair the Chinese source with a new English translation. Selected passages are labeled. The Reading Room includes four font sizes, three line spacing options, a progress indicator and source links. Preferences stay in the browser.
 
 ## Review
 
@@ -115,5 +115,7 @@ Ad delivery is off. For `objectnotfound.top`, `src/data/publisher.mjs` supplies 
 - [objectnotfound](https://objectnotfound.top) — the live site.
 - [Toolbox](https://objectnotfound.top/tool/) — browser-local developer and media tools.
 - [Browser games](https://objectnotfound.top/play/) — 32 browser games across five categories. Favorites, recent games, and supported scores stay in the browser.
+
+The English pages at `/tool/` and `/play/` share scripts and local data with their Chinese counterparts at `/zh/tool/` and `/zh/play/`.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.

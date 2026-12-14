@@ -7,12 +7,10 @@ const path = Astro.url.pathname;
 interface Props { sectionHref?: string; sharedSection?: boolean; alternatePath?: string }
 const { sectionHref, sharedSection = false, alternatePath } = Astro.props;
 const sectionPath = sectionHref ?? path;
-const isZh = sharedSection || path === '/zh' || path.startsWith('/zh/');
+const isZh = path === '/zh' || path.startsWith('/zh/');
 const nav = sections.map(item => ({
   href: isZh ? item.zhHref : item.href,
   label: isZh ? item.zh : item.en,
-  enHref: sharedSection ? item.href : undefined,
-  enLabel: sharedSection ? item.en : undefined,
 }));
 const home = isZh ? '/zh/' : '/';
 const rss = isZh ? '/zh/rss.xml' : '/rss.xml';
@@ -27,7 +25,7 @@ if (isZh) {
 
 <header class="site-header" data-shared-section={sharedSection || undefined}>
   <div class="header-inner">
-    <a class="brand" href={home} data-en-href={sharedSection ? '/' : undefined} data-en-aria={sharedSection ? SITE_TITLE + ' home' : undefined} aria-label={SITE_TITLE + (isZh ? ' 首页' : ' home')}>
+    <a class="brand" href={home} aria-label={SITE_TITLE + (isZh ? ' 首页' : ' home')}>
       <span class="brand-mark" aria-hidden="true">404</span>
       <span class="brand-text">{SITE_TITLE}</span>
     </a>
@@ -36,8 +34,6 @@ if (isZh) {
       {nav.map((item) => (
         <a
           href={item.href}
-          data-en-href={item.enHref}
-          data-en-label={item.enLabel}
           class:list={['nav-link', { active: sectionPath.startsWith(item.href) }]}
           aria-current={path === item.href ? 'page' : sectionPath.startsWith(item.href) ? 'location' : undefined}
         >
@@ -50,17 +46,16 @@ if (isZh) {
     </nav>
 
     <div class="header-actions">
-      <a class="header-home" href={home} aria-current={path === home ? 'page' : undefined}
-         data-en-href={sharedSection ? '/' : undefined} data-en-label={sharedSection ? 'Home' : undefined}>{isZh ? '首页' : 'Home'}</a>
-      {!sharedSection && <a class="icon-link lang-switch" href={alternatePath ?? switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>}
+      <a class="header-home" href={home} aria-current={path === home ? 'page' : undefined}>{isZh ? '首页' : 'Home'}</a>
+      <a class="icon-link lang-switch" href={alternatePath ?? switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
       {!sharedSection && path !== home && <a class="site-search-link" href={home + '#library-search'} aria-label={isZh ? '搜索全站文章' : 'Search all articles'}><span class="lens" aria-hidden="true"></span></a>}
-      <a class="icon-link" href={rss} data-en-href={sharedSection ? '/rss.xml' : undefined} data-en-aria={sharedSection ? 'RSS feed' : undefined} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
+      <a class="icon-link" href={rss} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
       <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换明暗主题' : 'Toggle color theme'}>
         <span aria-hidden="true">◐</span>
       </button>
       {sharedSection
-        ? <a class="header-account" href="/zh/account/" data-en-href="/account/" data-en-label="Account">个人中心</a>
+        ? <a class="header-account" href={home + 'account/'}>{isZh ? '个人中心' : 'Account'}</a>
         : <AccountNav lang={isZh ? 'zh' : 'en'} />}
       <button
         id="nav-toggle"

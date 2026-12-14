@@ -6,6 +6,8 @@ import { reflex } from './reflex.js';
 import { arcade } from './motion.js';
 import { tabletop } from './tabletop.js';
 
+const zh = document.documentElement.lang.startsWith('zh');
+
 const registry = { ...puzzle, ...memory, ...reflex, ...arcade, ...tabletop };
 const panel = document.querySelector('[data-player]');
 const game = panel.dataset.player;
@@ -18,7 +20,7 @@ let round;
 function showBest() {
   const score = read('best-' + game, null);
   best.hidden = typeof score !== 'number';
-  if (!best.hidden) best.textContent = `本机最高分 ${score}`;
+  if (!best.hidden) best.textContent = (zh ? `本机最高分 ${score}` : `Best on this device: ${score}`);
 }
 
 function finish(score) {
@@ -26,13 +28,13 @@ function finish(score) {
     write('best-' + game, score);
     showBest();
   }
-  start.textContent = '再玩一局';
+  start.textContent = (zh ? '再玩一局' : "Play again");
 }
 
 function run() {
   round?.cancel();
   stage.replaceChildren();
-  start.textContent = '重新开始';
+  start.textContent = (zh ? '重新开始' : "Restart");
   status.textContent = '';
   round = makeRound(stage, (message) => { status.textContent = message; }, finish);
   try {
@@ -40,7 +42,7 @@ function run() {
     visit(game);
     stage.querySelector('canvas, button, input')?.focus({ preventScroll: true });
   } catch (error) {
-    round.finish('游戏启动失败，请刷新页面后重试。');
+    round.finish((zh ? '游戏启动失败，请刷新页面后重试。' : "Could not start this game. Reload the page and try again."));
     console.error(error);
   }
 }

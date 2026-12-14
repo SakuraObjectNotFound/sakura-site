@@ -1,3 +1,4 @@
+const zh = document.documentElement.lang.startsWith('zh');
 export const random = (max) => Math.floor(Math.random() * max);
 export const range = (length) => Array.from({ length }, (_, index) => index);
 export const pick = (items) => items[random(items.length)];
@@ -107,13 +108,13 @@ export function makeRound(stage, setStatus, onFinish) {
         tile.className = cls;
         tile.textContent = text;
         tile.disabled = disabled || !active;
-        tile.setAttribute('aria-label', label ?? `${Math.floor(index / cols) + 1} 行 ${index % cols + 1} 列 ${text}`.trim());
+        tile.setAttribute('aria-label', label ?? (zh ? `${Math.floor(index / cols) + 1} 行 ${index % cols + 1} 列 ${text}` : `Row ${Math.floor(index / cols) + 1}, column ${index % cols + 1}. ${text}`).trim());
       });
     },
     arrows(action) {
       const labels = ['←', '→', '↑', '↓'];
       ctx.controls(Object.entries(arrows).map(([key, vector], index) =>
-        [labels[index], () => action(...vector), 'direction', ['左移', '右移', '上移', '下移'][index]]));
+        [labels[index], () => action(...vector), 'direction', [(zh ? '左移' : "Move left"), (zh ? '右移' : "Move right"), (zh ? '上移' : "Move up"), (zh ? '下移' : "Move down")][index]]));
       ctx.key((key, event) => {
         if (!arrows[key]) return false;
         if (!event.repeat) action(...arrows[key]);
@@ -130,7 +131,7 @@ export function makeRound(stage, setStatus, onFinish) {
       input.autocomplete = 'off';
       input.setAttribute('aria-label', label);
       input.placeholder = label;
-      const button = element('button', '提交');
+      const button = element('button', (zh ? '提交' : "Submit"));
       button.type = 'submit';
       form.append(input, button);
       form.onsubmit = (event) => {
