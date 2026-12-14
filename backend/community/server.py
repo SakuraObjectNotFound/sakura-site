@@ -15,6 +15,7 @@ import unicodedata
 from contextlib import contextmanager
 from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
+from http.client import HTTPConnection, HTTPException
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -30,6 +31,7 @@ KEY = r"(?:blog|reading):[a-z0-9-]{1,100}|forum:[0-9a-f]{32}"
 LIMIT = 24
 BOARDS = ("general", "technology", "essays", "short-fiction", "chinese-fables")
 PASSWORD_WORKERS = BoundedSemaphore(2)
+ASSISTANT_WORKERS = BoundedSemaphore(2)
 USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
 OWNER = "sakuraobjectnotfound"
 SUPER_ADMIN = "objectnotfound"
@@ -124,7 +126,7 @@ def initialize():
                 "username": "TEXT", "password": "TEXT", "invited": "INTEGER NOT NULL DEFAULT 0",
                 "moderator": "INTEGER NOT NULL DEFAULT 0",
                 "delegated": "INTEGER NOT NULL DEFAULT 0", "suspended": "INTEGER NOT NULL DEFAULT 0",
-                "access_version": "INTEGER NOT NULL DEFAULT 0",
+                "access_version": "INTEGER NOT NULL DEFAULT 0", "bound_invite_hash": "TEXT",
                 "activation": "INTEGER NOT NULL DEFAULT 0",
                 "email": "TEXT", "email_verified": "INTEGER NOT NULL DEFAULT 0",
             }),
@@ -456,6 +458,15 @@ def account_info(db, user_id):
     ).fetchone())
 
 
+def response_language(text, fallback):
+    # Short technology names such as "Spring Boot" keep the page language.
+    if re.search(r"[\u3400-\u9fff]", text):
+        return "zh"
+    if len(re.findall(r"\b[a-zA-Z]{2,}\b", text)) >= 3 or re.match(r"^(?:what|how|why|when|who)\b", text, re.I):
+        return "en"
+    return fallback
+
+
 def require_moderator(user):
     if user is None or not user["moderator"]:
         raise ApiError(403, "forbidden")
@@ -494,6 +505,7 @@ def staff_read(db, user, path, params, before):
         raise ApiError(400, "invalid")
     rows = db.execute(
         "SELECT id,name,moderator,delegated,suspended,access_version AS version,invited,"
+        "(bound_invite_hash IS NOT NULL) AS bound_invite,"
         "(SELECT count(*) FROM posts WHERE author=users.id AND approved=1) AS contributions "
         "FROM users WHERE activation=0 AND password IS NOT NULL AND id<? "
         "AND (instr(lower(name),lower(?))>0 OR CAST(id AS TEXT)=?) ORDER BY id DESC LIMIT ?",
@@ -516,10 +528,10 @@ def staff_write(db, user, path, data):
         raise ApiError(403, "forbidden")
     member, action, version = data.get("id"), data.get("action"), data.get("version")
     if (type(member) is not int or not 0 < member < 2**63 or type(version) is not int
-            or action not in ("grant", "remove", "suspend", "restore")):
+            or action not in ("grant", "remove", "suspend", "restore", "bind_invite", "unbind_invite")):
         raise ApiError(400, "invalid")
     target = db.execute(
-        "SELECT id,moderator,suspended,access_version FROM users WHERE id=? AND activation=0 AND password IS NOT NULL",
+        "SELECT id,moderator,suspended,access_version,invited,bound_invite_hash FROM users WHERE id=? AND activation=0 AND password IS NOT NULL",
         (member,)
     ).fetchone()
     if not target:
@@ -529,6 +541,18 @@ def staff_write(db, user, path, data):
     if version != target["access_version"]:
         raise ApiError(409, "stale")
     limit(db, f"user:{user['id']}", "access", 60, 3600)
+    if action in ("bind_invite", "unbind_invite"):
+        if user["moderator"] != 2 or target["suspended"]:
+            raise ApiError(403, "forbidden")
+        bind = action == "bind_invite"
+        if (bind and target["invited"]) or (not bind and not target["bound_invite_hash"]):
+            raise ApiError(409, "stale")
+        # Single-use, immediately consumed. Never add the code to the pool of reusable registrations.
+        token = digest(secrets.token_urlsafe(32)) if bind else None
+        db.execute("UPDATE users SET invited=?,bound_invite_hash=?,access_version=access_version+1 WHERE id=?",
+                   (int(bind), token, member))
+        staff_log(db, user, action, member)
+        return
     if action in ("grant", "remove"):
         if user["moderator"] != 2 or target["suspended"]:
             raise ApiError(403, "forbidden")
@@ -602,11 +626,72 @@ class Service(BaseHTTPRequestHandler):
 
     def current_user(self, db):
         return db.execute(
-            "SELECT users.id,users.name,users.password,users.moderator,users.delegated,sessions.expires,sessions.created "
+            "SELECT users.id,users.name,users.password,users.invited,users.moderator,users.delegated,sessions.expires,sessions.created "
             "FROM sessions JOIN users ON users.id=sessions.user_id "
             "WHERE sessions.token=? AND sessions.expires>? AND users.activation=0 AND users.suspended=0",
             (self.session_token(), int(time.time())),
         ).fetchone()
+
+    def assistant_payload(self, data):
+        # Authenticate on each request, including health checks. Never trust roles from the browser.
+        with database() as db:
+            user = self.current_user(db)
+            if not user or not user["password"] or not (user["invited"] or manager(user)):
+                raise ApiError(403, "forbidden")
+            if data is None:
+                return None
+            mode = data.get("mode", "ask")
+            lang = data.get("lang")
+            if lang not in ("zh", "en") or mode not in ("ask", "review", "reply"):
+                raise ApiError(400, "invalid")
+            visitor = digest("sakura-member-" + str(user["id"]))
+            if mode == "ask":
+                question = clean(data, "question", 2, 100)
+                return {"question": question, "lang": response_language(question, lang), "visitor": visitor}
+            if not manager(user):
+                raise ApiError(403, "forbidden")
+            post_id, revision = data.get("id"), data.get("revision")
+            if type(post_id) is not int or not 0 < post_id < 2**63 or type(revision) is not int:
+                raise ApiError(400, "invalid")
+            row = db.execute(
+                "SELECT posts.body,posts.revision,users.moderator FROM posts "
+                "JOIN users ON users.id=posts.author WHERE posts.id=? AND posts.approved=1",
+                (post_id,),
+            ).fetchone()
+            if not row:
+                raise ApiError(404, "missing")
+            if row["revision"] != revision:
+                raise ApiError(409, "stale")
+            if row["moderator"] and user["moderator"] != 2:
+                raise ApiError(403, "forbidden")
+            # Only the stored public text goes to the model. No profile data, session or moderation tools.
+            if mode == "reply":
+                lang = response_language(row["body"], lang)
+            return {"mode": mode, "comment": row["body"], "lang": lang, "visitor": visitor}
+
+    def assistant(self):
+        post = self.command == "POST"
+        data = self.read_json() if post else None
+        payload = self.assistant_payload(data)
+        body = json.dumps(payload, ensure_ascii=False).encode() if post else None
+        if not ASSISTANT_WORKERS.acquire(blocking=False):
+            return 200, {"available": False}, None
+        conn = HTTPConnection("127.0.0.1", 18087, timeout=20 if post else 1)
+        try:
+            conn.request(self.command, "/ask" if post else "/health", body, {"Content-Type": "application/json"})
+            response = conn.getresponse()
+            if response.status == 200:
+                result = json.loads(response.read(32768))
+                # Reject a late result if the session, permission or reviewed revision changed.
+                if post and self.assistant_payload(data) != payload:
+                    raise ApiError(409, "stale")
+                return 200, result, None
+        except (HTTPException, OSError, ValueError):
+            pass
+        finally:
+            conn.close()
+            ASSISTANT_WORKERS.release()
+        return 200, {"available": False}, None
 
     def route(self):
         supplied = self.headers.get("X-Community-Key", "")
@@ -615,6 +700,8 @@ class Service(BaseHTTPRequestHandler):
 
         request = urlsplit(self.path)
         path = unquote(request.path)
+        if path == "/assistant":
+            return self.assistant()
         if self.command == "GET":
             return self.read(path, request.query)
         return self.write(path, self.read_json())

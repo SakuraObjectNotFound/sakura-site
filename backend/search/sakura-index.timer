@@ -1,0 +1,8 @@
+[Unit]
+Description=Poll Sakura approved public sources
+PartOf=sakura-search.target
+
+[Timer]
+OnActiveSec=2s
+OnUnitInactiveSec=5min
+AccuracySec=10s

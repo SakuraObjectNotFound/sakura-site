@@ -108,6 +108,10 @@ class AdminAndLab(unittest.TestCase):
         if os.environ.get("LAB_PREVIEW"):
             p.screenshot(path=os.environ["LAB_PREVIEW"])
         row = p.locator("#staff-items li").filter(has_text="Member3")
+        row.get_by_role("button",name="补发并绑定邀请码").click()
+        expect(row).to_contain_text("撤销补发邀请")
+        row.get_by_role("button",name="撤销补发邀请").click()
+        expect(row).to_contain_text("补发并绑定邀请码")
         row.get_by_role("button",name="设为管理员").click()
         expect(row).to_contain_text("撤销权限")
         row.get_by_role("button",name="撤销权限").click()
@@ -123,12 +127,13 @@ class AdminAndLab(unittest.TestCase):
         expect(p.locator("#staff-result")).to_be_hidden()
         expect(p.locator("#staff-items li")).to_have_count(0)
         p.locator('[data-view="log"]').click()
-        expect(p.locator("#staff-items li")).to_have_count(6)
+        expect(p.locator("#staff-items li")).to_have_count(8)
         actor = 4
         p.reload()
         expect(p.locator('[data-view="log"]')).to_be_hidden()
         expect(row).to_contain_text("停用账号")
         expect(row).not_to_contain_text("设为管理员")
+        expect(row).not_to_contain_text("补发并绑定邀请码")
         actor = 2
         p.reload()
         expect(p.locator('[data-view="users"]')).to_be_hidden()

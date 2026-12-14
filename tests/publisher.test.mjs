@@ -84,3 +84,34 @@ test('reports use the community proxy and require a matching browser origin', as
     assert.equal((await onRequest({request: request(origin), env: {}})).status, 503);
   }
 });
+
+test('Sakura requires a session, forwards only the session cookie and ignores query strings', async () => {
+  const origin = 'https://example.org';
+  const env = {COMMUNITY_PROXY_KEY: 'test', COMMUNITY_ORIGIN: 'https://community.invalid'};
+  const request = (site = origin) => new Request(origin + '/api/community/assistant?discard=yes', {
+    method: 'POST', body: '{"question":"RAG","lang":"zh"}',
+    headers: {Origin: site, 'Content-Type':'application/json', Cookie: '__Host-sakura-community=' + 'x'.repeat(43)},
+  });
+  let calls = 0;
+  const fetchOrigin = async (url, {headers}) => {
+    calls++;
+    assert.equal(url.href, 'https://community.invalid/assistant');
+    assert.equal(headers.Cookie, '__Host-sakura-community=' + 'x'.repeat(43));
+    assert.equal(headers['X-Community-Visitor'], undefined);
+    return Response.json({available:true}, {headers:{'Set-Cookie':'unwanted=1'}});
+  };
+  assert.equal((await onRequest({request:request('https://other.invalid'), env, fetchOrigin})).status, 403);
+  const guest = request();
+  guest.headers.delete('Cookie');
+  assert.equal((await onRequest({request:guest,env,fetchOrigin})).status, 403);
+  assert.deepEqual(await (await onRequest({request:new Request(guest.url),env,fetchOrigin})).json(), {available:false});
+  const off = await onRequest({request:request(), env:{...env,SEARCH_AI:'off'}, fetchOrigin});
+  assert.deepEqual(await off.json(), {available:false});
+  assert.equal(calls, 0);
+  const ok = await onRequest({request:request(), env, fetchOrigin});
+  assert.equal(ok.headers.has('Set-Cookie'), false);
+  assert.deepEqual(await ok.json(), {available:true});
+  const down = await onRequest({request:request(), env, fetchOrigin:async () => {throw Error();}});
+  assert.deepEqual(await down.json(), {available:false});
+  assert.equal(down.headers.get('Cache-Control'), 'no-store');
+});

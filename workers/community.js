@@ -3,7 +3,7 @@ const json = (status, error) => Response.json({ error }, {
   headers: { 'Cache-Control': 'no-store' },
 });
 
-const route = /^(?:health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|entry\/(?:edit|delete|report|resolve)|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
+const route = /^(?:assistant|health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|entry\/(?:edit|delete|report|resolve)|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
 
 async function readBody(request) {
   const reader = request.body?.getReader();
@@ -41,6 +41,9 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   } catch {
     return json(400, 'invalid');
   }
+  const assistant = path === 'assistant';
+  const offline = () => Response.json({ available: false }, { headers: { 'Cache-Control': 'no-store' } });
+  if (assistant && env.SEARCH_AI === 'off') return offline();
   const adminRead = /^admin\/(?:users|invites|log)$/.test(path);
   const adminWrite = /^admin\/(?:access|revoke)$/.test(path);
   if ((adminRead && request.method !== 'GET') || (adminWrite && request.method !== 'POST')) return json(405, 'method');
@@ -52,6 +55,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
     return json(403, 'forbidden');
   }
   const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
+  if (assistant && !session) return request.method === 'GET' ? offline() : json(403, 'forbidden');
   if ((adminRead || adminWrite || path === 'invite') && !session) return json(403, 'forbidden');
   if (readerRoute && !session) return json(401, 'login');
   if (path === 'session' && request.method === 'GET' && !session) {
@@ -59,7 +63,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
     });
   }
-  if (!env.COMMUNITY_PROXY_KEY || !env.COMMUNITY_ORIGIN) return json(503, 'unavailable');
+  if (!env.COMMUNITY_PROXY_KEY || !env.COMMUNITY_ORIGIN) return assistant ? offline() : json(503, 'unavailable');
 
   try {
     const origin = new URL(env.COMMUNITY_ORIGIN);
@@ -82,24 +86,24 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       headers['X-Community-Visitor'] = Array.from(new Uint8Array(hash), (byte) => byte.toString(16).padStart(2, '0')).join('');
     }
 
-    const upstream = await fetchOrigin(new URL('/' + path + url.search, origin), {
+    const upstream = await fetchOrigin(new URL('/' + path + (assistant ? '' : url.search), origin), {
       method: request.method,
       headers,
       body,
       redirect: 'manual',
-      signal: AbortSignal.timeout(path === 'email/code' ? 15000 : 4000),
+      signal: AbortSignal.timeout(assistant ? (request.method === 'GET' ? 1800 : 22000) : path === 'email/code' ? 15000 : 4000),
     });
     if (upstream.status >= 500 || !upstream.headers.get('Content-Type')?.startsWith('application/json')) {
-      return json(503, 'unavailable');
+      return assistant ? offline() : json(503, 'unavailable');
     }
     const response = Response.json(await upstream.json(), {
       status: upstream.status,
       headers: { 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' },
     });
     const cookie = upstream.headers.get('Set-Cookie');
-    if (cookie) response.headers.set('Set-Cookie', cookie);
+    if (cookie && !assistant) response.headers.set('Set-Cookie', cookie);
     return response;
   } catch {
-    return json(503, 'unavailable');
+    return assistant ? offline() : json(503, 'unavailable');
   }
 }

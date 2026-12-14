@@ -1,3 +1,4 @@
+import { attachAssistant } from './library-assistant';
 import { articleHref, loadLibrary, topicName, type ArticleRecord } from '../data/reader';
 
 const search = document.querySelector<HTMLInputElement>('#library-search')!;
@@ -7,6 +8,7 @@ const list = results.querySelector('ul')!;
 const more = results.querySelector<HTMLButtonElement>('[data-more-results]')!;
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const zh = lang === 'zh';
+const updateAssistant = attachAssistant(search, lang);
 const batch = 8;
 let limit = batch;
 let revision = 0;
@@ -54,6 +56,7 @@ async function update() {
   else url.searchParams.delete('q');
   if (url.href !== location.href) history.replaceState(history.state, '', url);
   results.hidden = !query;
+  updateAssistant();
   more.hidden = true;
   list.replaceChildren();
   if (!query) return;

@@ -3,7 +3,7 @@ import { communityCopy } from './copy';
 
 type Row = {
   id: number; name: string; moderator: number; delegated: number; suspended: number; version: number;
-  contributions: number; invited: number; reference: string; expires: number; issuer?: number;
+  contributions: number; invited: number; bound_invite?: number; reference: string; expires: number; issuer?: number;
   actor: number; target?: number; action: string; at: number;
 };
 type Batch = { items: Row[]; before?: number };
@@ -18,6 +18,7 @@ export function startAdmin() {
   const search = get('search').querySelector('input')!, issued = get<HTMLInputElement>('issued');
   const generate = get<HTMLButtonElement>('create');
   const actions: Record<string,string> = {
+    bind_invite:t('补发并绑定邀请码','Bind invitation'), unbind_invite:t('撤销补发邀请','Remove bound invitation'),
     grant:t('设为管理员','Grant admin access'), remove:t('撤销权限','Revoke role'),
     suspend:t('停用账号','Suspend'), restore:t('恢复账号','Restore'),
     invite:t('生成邀请码','Issue invite'), revoke_invite:t('撤销邀请码','Revoke invite'),
@@ -71,13 +72,19 @@ export function startAdmin() {
         element('p', [role, row.suspended ? t('已停用','Suspended') : t('正常','Active'), row.contributions + t(' 条发言',' posts'),
           row.invited ? copy.invited : ''].filter(Boolean).join(' · ')));
       const add = (key:string) => {
-        const note = key === 'grant' ? t('可管理普通用户、处理举报、删除普通用户发言和发码。','Allows member management, report handling, removal of reader posts and issuing codes.') :
+        const note = key === 'bind_invite' ? t('系统生成一次性邀请码并立即绑定。用户刷新首页后即可使用 Sakura，不增加管理权限。','A random single-use code is applied immediately. The reader can use Sakura after reloading, without admin privileges.') :
+          key === 'unbind_invite' ? t('移除补发的邀请身份。管理员仍有 Sakura 使用权。','Remove the assigned invitation. Administrators keep access to Sakura.') :
+          key === 'grant' ? t('可管理普通用户、处理举报、删除普通用户发言和发码。','Allows member management, report handling, removal of reader posts and issuing codes.') :
           key === 'remove' ? t('此账号发放的未使用注册码会同时作废。','Unused registration codes issued by this member will also expire.') : '';
         action(actions[key], actions[key] + ' · ' + row.name + ' (#' + row.id + ')?\n' + note,
           'access', { id:row.id, action:key, version:row.version });
       };
       if (row.id !== user?.member && row.moderator !== 2) {
-        if (owner() && !row.suspended && !row.delegated) add('grant');
+        if (owner() && !row.suspended) {
+          if (!row.invited) add('bind_invite');
+          else if (row.bound_invite) add('unbind_invite');
+          if (!row.delegated) add('grant');
+        }
         if (owner() && row.moderator) add('remove');
         if (!row.moderator) add(row.suspended ? 'restore' : 'suspend');
       }

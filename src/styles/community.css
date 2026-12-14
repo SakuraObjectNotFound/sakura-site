@@ -65,6 +65,12 @@
   overflow-wrap: anywhere;
 }
 
+.sakura-staff { margin-top: .8rem; padding-left: .8rem; border-left: 2px solid var(--accent); }
+.sakura-staff summary { color: var(--accent); cursor: pointer; font-size: .9rem; }
+.sakura-staff button { margin: .5rem .6rem 0 0; }
+.sakura-staff > p { font-size: .85rem; color: var(--muted); }
+.sakura-staff p:empty { display: none; }
+.sakura-staff textarea { width: 100%; box-sizing: border-box; font: inherit; resize: vertical; }
 .community-heading, .community-review-actions {
   display: flex;
   flex-wrap: wrap;

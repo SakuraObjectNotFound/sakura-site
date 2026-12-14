@@ -1,3 +1,4 @@
+import { staffAssistant } from './staff-assistant';
 import { reportTools, reviewReport } from './reports';
 import { communityCopy } from './copy';
 import { entryActions, type Entry } from './entry-actions';
@@ -56,6 +57,19 @@ export function startCommunity(root: HTMLElement, opened = false) {
   let activeTopic: Entry | undefined;
   let refreshManagement: (() => Promise<void>) | undefined;
   let loaded = false;
+  let assistantReady = false;
+  let assistantEpoch = 0;
+  async function checkAssistant() {
+    const version = ++assistantEpoch;
+    assistantReady = false;
+    if (!canManage(user)) return;
+    try {
+      const health = await api<{ available: boolean }>('assistant', undefined, 3000);
+      if (!health.available || version !== assistantEpoch || !canManage(user)) return;
+      assistantReady = true;
+      root.querySelectorAll<HTMLElement>('[data-sakura-entry]').forEach(slot => { slot.hidden = false; });
+    } catch { /* Moderation and posting work without the optional model. */ }
+  }
   let sending = false;
 
   const home = find<HTMLAnchorElement>('home');
@@ -119,7 +133,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   function setUser(member: Account | null) {
     const identityChanged = member?.member !== user?.member || member?.moderator !== user?.moderator || member?.delegated !== user?.delegated;
     user = member?.name ? member : null;
-    if (identityChanged) restoreDraft();
+    if (identityChanged) { restoreDraft(); void checkAssistant(); }
     if (user) openDiscussion();
     if (!requested) {
       status.textContent = '';
@@ -176,15 +190,29 @@ export function startCommunity(root: HTMLElement, opened = false) {
     return line;
   }
 
-  function actions(entry: Entry) {
+  function actions(entry: Entry, queue = false) {
     if (entry.deleted || !user) return [];
     const removeOnly = user.member !== entry.author_id && user.moderator !== 2;
     if (removeOnly && (!canManage(user) || entry.moderator)) return [reportTools(entry, lang === 'zh', text)];
-    return [entryActions(entry, text, async (removed) => {
+    const controls = entryActions(entry, text, async (removed) => {
       if (removed && parent === entry.id) replyTo();
       await Promise.all([populate(), moderation?.open ? refreshManagement?.() : undefined]);
       void refreshAccount();
-    }, removeOnly)];
+    }, removeOnly);
+    if (!canManage(user) || (entry.moderator && user.moderator !== 2)) return [controls];
+    const slot = element('div');
+    slot.dataset.sakuraEntry = String(entry.id);
+    slot.hidden = !assistantReady;
+    const fill = queue || activeTopic?.deleted ? undefined : (draft: string) => {
+      if (!canManage(user) || !slot.isConnected || sending) return;
+      if (body.value.trim() && !confirm(lang === 'zh' ? '替换现有回复草稿？' : 'Replace the current draft?')) return;
+      replyTo(entry.is_topic || entry === activeTopic ? undefined : entry);
+      body.value = draft;
+      saveDraft();
+      body.focus();
+    };
+    slot.append(staffAssistant(entry, lang, fill));
+    return [controls, slot];
   }
 
   function render() {
@@ -338,7 +366,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
           source.href = section === 'forum' ? forumHref(lang, entry.board) + '&topic=' + slug + '#community'
             : (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/#community';
           source.textContent = entry.title || (section === 'reading' ? (lang === 'zh' ? '阅读室' : 'Reading Room') : (lang === 'zh' ? '文章' : 'Article')) + ' · ' + slug;
-          item.append(source, byline(entry), element('p', entry.body, 'community-body'), ...actions(entry));
+          item.append(source, byline(entry), element('p', entry.body, 'community-body'), ...actions(entry, true));
           if (entry.reasons && (user?.moderator === 2 || !entry.moderator)) item.append(reviewReport(entry, lang === 'zh', text, () => loadMessages()));
           reviewList.append(item);
         }

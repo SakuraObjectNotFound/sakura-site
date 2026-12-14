@@ -16,6 +16,12 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
     <output for="library-search" aria-live="polite"></output>
     <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
   </div>
+  <aside data-assistant hidden aria-label={zh ? 'Sakura 资料问答' : 'Sakura assistant'}>
+    <button type="button" aria-controls="library-answer">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
+    <span>{zh ? '站内文章与技术订阅 · AI 回答请核对原文' : 'Articles and tech feeds · Verify AI answers at the source'}</span>
+    <p id="library-answer" role="status"></p>
+    <div></div>
+  </aside>
   <ul></ul>
   <button type="button" class="button" data-more-results hidden></button>
 </section>

@@ -1,0 +1,25 @@
+[Unit]
+Description=Sakura private retrieval and answer API
+After=sakura-model.service
+PartOf=sakura-search.target
+
+[Service]
+ExecStart=/usr/bin/python3 -B -u answer.py
+StateDirectory=sakura-search
+Restart=on-failure
+RestartSec=10
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+User=sakura-search
+WorkingDirectory=/opt/sakura-search
+NoNewPrivileges=yes
+PrivateDevices=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+CapabilityBoundingSet=
+LimitCORE=0
+Nice=10
+MemoryMax=384M
+CPUQuota=90%

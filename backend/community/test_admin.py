@@ -45,6 +45,83 @@ class AdminTest(unittest.TestCase):
             fn(*args, **kwargs)
         self.assertEqual(code, error.exception.code)
 
+    def test_bound_invite_is_consumed_and_revocable_only_by_owner(self):
+        self.as_user(1)
+        query = {"question": "RAG", "lang": "zh"}
+        self.rejected("forbidden", self.service.assistant_payload, None)
+        self.rejected("forbidden", self.service.assistant_payload, dict(query, invited=1, moderator=2))
+        self.as_user(3)
+        self.assertIsNone(self.service.assistant_payload(None))
+        self.access(1, "bind_invite")
+        self.rejected("stale", self.access, 1, "bind_invite", 0)
+        self.rejected("stale", self.access, 1, "bind_invite", 1)
+        self.assertFalse(self.read("/admin/invites")["items"])
+        with server.database() as db:
+            token = db.execute("SELECT bound_invite_hash FROM users WHERE id=1").fetchone()[0]
+            self.assertRegex(token, "^[0-9a-f]{64}$")
+            self.assertIsNone(db.execute("SELECT 1 FROM registration_invites WHERE token=?", (token,)).fetchone())
+        row, = self.read("/admin/users", "q=reader")["items"]
+        self.assertEqual((row["invited"], row["bound_invite"], row["moderator"]), (1, 1, 0))
+        self.assertNotIn(token, str(row))
+        self.member = 1
+        self.assertNotIn(token, str(self.read("/session")))
+        self.assertEqual(self.service.assistant_payload(query)["question"], "RAG")
+        self.rejected("forbidden", self.service.assistant_payload, {"mode": "review", "lang": "zh"})
+        self.member = 3
+        self.access(1, "unbind_invite", 1)
+        self.member = 1
+        self.rejected("forbidden", self.service.assistant_payload, query)
+        self.member = 3
+        self.access(2, "grant")
+        self.as_user(2)
+        self.assertEqual(self.service.assistant_payload(query)["question"], "RAG")
+        self.rejected("forbidden", self.access, 1, "bind_invite", 2)
+        self.member = 3
+        self.access(2, "remove", 1)
+        self.member = 2
+        self.rejected("forbidden", self.service.assistant_payload, query)
+        self.member = 3
+        self.access(4, "suspend")
+        self.rejected("forbidden", self.access, 4, "bind_invite", 1)
+        with server.database(write=True) as db:
+            db.execute("UPDATE users SET invited=1 WHERE id=1")
+        self.rejected("stale", self.access, 1, "unbind_invite", 2)
+
+    def test_review_uses_current_published_revision_and_no_credentials(self):
+        self.as_user(1)
+        path = "/posts/blog:example"
+        self.post(path, body="Comment about Java", submission=str(uuid4()))
+        item, = self.read(path)["items"]
+        request = {"id": item["id"], "revision": 0, "mode": "reply", "lang": "en", "comment": "forged"}
+        self.rejected("forbidden", self.service.assistant_payload, request)
+        self.as_user(3)
+        payload = self.service.assistant_payload(request)
+        self.assertEqual(set(payload), {"mode", "lang", "comment", "visitor"})
+        self.assertEqual(payload["comment"], "Comment about Java")
+        self.rejected("invalid", self.service.assistant_payload, dict(request, mode="delete"))
+        self.rejected("stale", self.service.assistant_payload, dict(request, revision=1))
+        self.access(2, "grant")
+        self.as_user(2)
+        self.assertEqual(self.service.assistant_payload(dict(request, mode="review"))["mode"], "review")
+        self.assertEqual(self.read(path)["items"], [item])
+        self.post("/entry/delete", id=item["id"], revision=0)
+        self.rejected("missing", self.service.assistant_payload, request)
+
+    def test_sakura_language_and_unauthorized_requests_never_reach_model(self):
+        self.assertEqual(server.response_language("What is RAG?", "zh"), "en")
+        self.assertEqual(server.response_language("什么是 RAG", "en"), "zh")
+        self.assertEqual(server.response_language("Spring Boot", "zh"), "zh")
+        self.service.command = "GET"
+        with patch.object(server, "HTTPConnection") as connect:
+            self.as_user(1)
+            self.rejected("forbidden", self.service.assistant)
+            self.as_user(2)  # Invite issuer only, without delegated admin rights.
+            self.rejected("forbidden", self.service.assistant)
+            connect.assert_not_called()
+            self.as_user(3)
+            connect.return_value.request.side_effect = ConnectionRefusedError
+            self.assertEqual(self.service.assistant(), (200, {"available":False}, None))
+
     def test_permissions_and_sessions(self):
         self.rejected("forbidden", self.access, 3, "remove")
         self.rejected("invalid", self.access, True, "grant")

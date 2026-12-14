@@ -80,6 +80,92 @@ class ReadingInterface(unittest.TestCase):
         expect(field).to_have_value("ＭＣＰ")
         expect(results.first).to_be_visible()
 
+    def test_sakura_is_hidden_for_guests_and_ordinary_accounts(self):
+        page = self.page
+        seen = []
+        page.route("**/api/community/assistant", lambda r: (seen.append(r.request.method), r.fulfill(json={"available":True})))
+        page.goto(self.base + "/zh/?q=Java")
+        expect(page.locator("#library-results ul a").first).to_be_visible()
+        expect(page.locator("[data-assistant]")).to_be_hidden()
+        page.route("**/api/community/session", lambda r: r.fulfill(json={"member": 1, "name":"Reader", "invited":0}))
+        page.evaluate("localStorage.setItem('sakura-session-hint-v1','member')")
+        page.reload()
+        expect(page.locator("#library-results ul a").first).to_be_visible()
+        expect(page.locator("[data-assistant]")).to_be_hidden()
+        self.assertEqual(seen, [])
+
+    def test_sakura_admin_draft_never_sends_itself(self):
+        page, writes = self.page, []
+        def respond(r):
+            path = r.request.url.split("/api/community/")[1]
+            if path == "session":
+                return r.fulfill(json={"member":1,"name":"Admin","moderator":1,"delegated":1})
+            if path == "assistant":
+                if r.request.method == "GET":
+                    return r.fulfill(json={"available":True})
+                data = r.request.post_data_json
+                self.assertEqual(set(data), {"id","revision","mode","lang"})
+                self.assertEqual(data["id"], 123)
+                return r.fulfill(json={"available":True, "suggestion":"检查广告" if data["mode"]=="review" else "请说明版本。"})
+            if r.request.method == "POST":
+                writes.append(path)
+            return r.fulfill(json={"items":[{"id":123,"revision":1,"body":"请帮忙","created":1,"author_id":9,
+                                                   "name":"Reader","moderator":0}]})
+        page.route("**/api/community/**", respond)
+        page.goto(self.base + "/zh/blog/field-notes-java-api/#community")
+        panel = page.locator(".sakura-staff").first
+        panel.locator("summary").click()
+        panel.get_by_text("审核建议").click()
+        expect(panel).to_contain_text("检查广告")
+        panel.get_by_text("拟写回复").click()
+        expect(panel.locator("textarea")).to_have_value("请说明版本。")
+        panel.locator("textarea").fill("可否提供浏览器版本？")
+        panel.get_by_text("填入回复框").click()
+        expect(page.locator('[data-community-compose] textarea')).to_have_value("可否提供浏览器版本？")
+        self.assertFalse([s for s in writes if s.startswith(("posts/", "entry/"))])
+
+    def test_optional_answers(self):
+        page = self.page
+        sent = []
+        available = [True]
+
+        def api(route):
+            if not available[0]:
+                return route.abort()
+            if route.request.method == "GET":
+                self.assertNotIn("?", route.request.url)
+                self.assertNotIn("referer", route.request.headers)
+                return route.fulfill(json={"available": True})
+            sent.append(route.request.post_data_json)
+            route.fulfill(json={"available": True, "answer": "朱自清。<b>原文</b>", "sources": [
+                {"title": "背影", "url": "https://objectnotfound.top/zh/reading/20-fathers-back/",
+                 "publisher": "Sakura", "date": ""},
+                {"title": "bad", "url": "javascript:alert(1)", "publisher": "invalid", "date": ""}]})
+
+        page.route("**/api/community/session", lambda r: r.fulfill(json={"member":1, "name":"Invited", "invited":1}))
+        page.route("**/api/community/assistant", api)
+        page.goto(self.base + "/zh/")
+        field = page.locator("#library-search")
+        box = page.locator("[data-assistant]")
+        expect(box).to_be_hidden()
+        field.fill("背影的作者是谁")
+        expect(box).to_be_visible()
+        self.assertEqual(sent, [])
+        box.locator("button").click()
+        expect(box.locator("p")).to_have_text("朱自清。<b>原文</b>")
+        expect(box.locator("b")).to_have_count(0)
+        expect(box.locator("a")).to_have_count(1)
+        self.assertEqual(sent, [{"lang": "zh", "question": "背影的作者是谁"}])
+        field.fill("Java")
+        expect(box.locator("a")).to_have_count(0)
+        available[0] = False
+        box.locator("button").click()
+        expect(box).to_be_hidden()
+        expect(page.locator("#library-results ul a").first).to_be_visible()
+        page.reload()
+        expect(page.locator("#library-results ul a").first).to_be_visible()
+        expect(box).to_be_hidden()
+
     def test_reader(self):
         page = self.page
         slug = "/blog/java-mcp-skills-introduction/"

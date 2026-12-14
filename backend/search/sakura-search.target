@@ -1,0 +1,6 @@
+[Unit]
+Description=Sakura optional search and local answers
+Wants=sakura-model.service sakura-answer.service sakura-index.timer
+
+[Install]
+WantedBy=multi-user.target

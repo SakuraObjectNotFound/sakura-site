@@ -26,6 +26,8 @@ The site owner can open `/zh/forum/#moderation` and filter pending reports. GET 
 
 ## GCP service
 
+Sakura uses the optional [local answer service](../search/README.md). The Worker forwards the session cookie only to this community gateway. The gateway checks current invitations and manager roles, reads the approved post revision itself and sends no cookies to the model. Only the site owner can bind an immediately consumed invitation or revoke a manually bound one. Members who signed up with a code keep that original status. Suggestions cannot change a post or send a reply.
+
 Use Python 3.10 or later with SQLite support. Create a system user and group named `sakura-community`. Install `server.py` in `/opt/sakura-community` and `sakura-community.service` under `/etc/systemd/system`. Create `/etc/sakura-community.env` with mode `0600`, containing `COMMUNITY_PROXY_KEY` set to a random secret of at least 32 characters. Run `systemctl daemon-reload` and `systemctl enable --now sakura-community`. Systemd sets up the state directory at `/var/lib/sakura-community`.
 
 To enable email verification, add these variables to the same environment file and restart the service:
