@@ -86,3 +86,8 @@
   .front h2 { font-size: 1.35rem; }
   .front h2 a { padding: .85rem 0 .25rem; }
 }
+
+[data-sakura-composer] { margin: .8rem 0; }
+[data-sakura-composer] label { font-weight: 650; }
+[data-sakura-composer] textarea { display:block; width:100%; resize:vertical; margin:.55rem 0; padding:.8rem; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:.5rem; }
+[data-sakura-composer] button { color:var(--accent); font:inherit; font-size:.85rem; cursor:pointer; background:none; border:0; padding:0; }

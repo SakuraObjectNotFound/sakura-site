@@ -94,6 +94,37 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-assistant]")).to_be_hidden()
         self.assertEqual(seen, [])
 
+    def test_general_asks_keep_code_out_of_url_and_render_untrusted_text_safely(self):
+        page = self.page
+        sent = []
+        def reply(route):
+            if route.request.method == "GET":
+                return route.fulfill(json={"available":True})
+            sent.append(route.request.post_data_json)
+            return route.fulfill(json={"available":True, "provider":"local", "kind":"general",
+                                       "answer":"Hello, world! if (x < 3) <b>text</b>", "sources":[]})
+
+        page.route("**/api/community/session", lambda r:r.fulfill(json={"member":8,"name":"Invited","invited":1}))
+        page.route("**/api/community/assistant", reply)
+        page.goto(self.base + "/zh/")
+        page.locator("[data-sakura-intro] button").click()
+        field = page.locator("#sakura-question")
+        expect(field).to_be_focused()
+        query = "请翻译这段文字并保留代码换行\n" + "Hello, world! " * 20
+        field.fill(query)
+        self.assertNotIn("?", page.url)
+        field.press("Control+Enter")
+        expect(page.locator("#library-answer")).to_contain_text("if (x < 3) <b>text</b>")
+        expect(page.locator("#library-answer b")).to_have_count(0)
+        expect(page.locator("[data-assistant]")).to_contain_text("通用回答")
+        self.assertEqual(sent,[{"question":query.strip(),"lang":"zh"}])
+        self.assertNotIn("?", page.url)
+        page.locator("[data-sakura-composer] button").click()
+        expect(field).to_be_hidden()
+        expect(field).to_have_value("")
+        expect(page.locator("[data-assistant]")).to_be_hidden()
+        self.assertLessEqual(page.evaluate("document.body.scrollWidth"),390)
+
     def test_owner_can_choose_and_test_zai(self):
         page = self.page
         status = {"mode":"auto", "version":0, "local":True, "locked":False, "reserved":0, "metrics":{},
@@ -109,7 +140,7 @@ class ReadingInterface(unittest.TestCase):
                     status.update(mode="zai", version=1)
                 return route.fulfill(json=status)
             if path == "assistant":
-                self.assertEqual(route.request.post_data_json, {"lang":"zh","question":"孔乙己是谁写的？"})
+                self.assertEqual(route.request.post_data_json, {"lang":"zh","question":"孔乙己是谁写的？","testProvider":"zai"})
                 status["usage"]["zai"] = 1
                 return route.fulfill(json={"available":True, "provider":"zai", "answer":"鲁迅。[1]"})
             return route.fulfill(json={"items":[]})
@@ -121,6 +152,8 @@ class ReadingInterface(unittest.TestCase):
         page.locator("#sakura-mode").select_option("zai")
         page.locator("#sakura-save").click()
         expect(page.locator("#sakura-health")).to_contain_text("Z.ai")
+        expect(page.locator("#sakura-models")).to_contain_text("SAKURA_ZHIPU_FREE_KEY")
+        page.locator("#sakura-probe").select_option("zai")
         page.locator("#sakura-test input").fill("孔乙己是谁写的？")
         page.locator("#sakura-test button").click()
         expect(page.locator("#sakura-result")).to_contain_text("Z.ai · GLM-4.7-Flash · 鲁迅。")

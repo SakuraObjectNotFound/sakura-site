@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { onRequest } from '../workers/community.js';
 import { SakuraBudget, limits, transition } from '../workers/sakura-budget.js';
 import { generate, providers, prompt, output, maxInputBytes } from '../workers/sakura-models.js';
+import { directAnswer } from '../workers/sakura-tools.js';
 import { rank, needsFeeds } from '../workers/sakura-search.js';
 
 const site = 'https://example.org';
@@ -24,7 +25,7 @@ function fixture(account = owner) {
     COMMUNITY_ORIGIN:'https://server.invalid', COMMUNITY_PROXY_KEY:'test-secret',
     AI:{run:async (id, args) => {
       calls.push({id,args});
-      const content = JSON.parse(args.messages[1].content).comment ? '建议检查广告内容。' : '作者是鲁迅。[1]';
+      const content = args.messages[1].content.startsWith('{"comment":') ? '建议检查广告内容。' : '作者是鲁迅。[1]';
       return {choices:[{message:{content},finish_reason:'stop'}]};
     }},
     ASSETS:{fetch:async url => Response.json(url.endsWith('catalog.json')
@@ -268,6 +269,111 @@ test('source selection, byte limit, unsafe outputs, fresh feeds and no-match fal
   for(const response of ['bad','<img>', '看[2]','链接 https://example.org']) assert.equal(output({response},'zh',1),'');
   const f=fixture();
   assert.equal((await f.run({...question,question:'最近的新闻'})).provider,'local');
-  assert.equal((await f.run({...question,question:'zzzzzzzzz'})).provider,'local');
   assert.equal(f.calls.length,0);
+  assert.equal((await f.run({...question,question:'为什么树叶通常是绿色的？'})).kind,'general');
+  assert.equal(f.calls.length,1);
+});
+
+test('general questions allow translation, coding and uncited answers, with the same authorization and quota',async()=>{
+  const f=fixture(member);
+  let sent;
+  f.env.AI.run=async (_,args)=>{sent=args;return {response:'Hello world'};};
+  const a=await f.run({...question,question:'把你好世界翻译成英文'});
+  assert.equal(a.kind,'general');
+  assert.equal(a.answer,'Hello world');
+  assert.equal(a.sources.length,0);
+  assert.ok(!f.origins.includes('/assistant/context'));
+  assert.equal(sent.messages[1].content,'把你好世界翻译成英文');
+  assert.equal(f.state().usage.cloudflare,1);
+  f.env.AI.run=async()=>({response:'if (x < 3) return x;'});
+  assert.equal((await f.run({...question,question:'写代码'+'x'.repeat(980)})).answer,'if (x < 3) return x;');
+  assert.equal((await f.run({...question,question:'x'.repeat(1001)})).code,400);
+  assert.equal((await f.run({...question,testProvider:'glm'})).code,403);
+});
+
+test('site profile, weather and date answers require authorization, skip AI and obey the off switch',async()=>{
+  const f=fixture();
+  for(const [q,tag] of [['本网站作者是谁','site'],['Who owns this website?','site'],['今天天气怎么样','notice'],['今天几号','clock']]) {
+    const reply=await f.run({...question,question:q});
+    assert.equal(reply.provider,tag);
+    if(tag==='site') {
+      assert.match(reply.answer,/SakuraObjectNotFound/);
+      assert.match(reply.sources[0].url,/about\/$/);
+    }
+    if(tag==='notice') assert.match(reply.answer,/城市/);
+  }
+  assert.equal(f.calls.length,0);
+  assert.equal(f.state().today,4);
+  assert.deepEqual(f.state().usage,{});
+  await f.run({mode:'off',version:0},true);
+  assert.equal((await f.run({...question,question:'深圳天气'})).available,false);
+  assert.equal((await directAnswer({...question,question:'把今天天气怎么样翻译成英文'})),undefined);
+});
+
+test('weather uses only city and coordinates, rejects stale forecasts and never guesses',async()=>{
+  const calls=[];
+  const now=new Date().toISOString().slice(0,16);
+  const weather={utc_offset_seconds:0,current:{time:now,temperature_2m:20,apparent_temperature:19,weather_code:0},
+    daily:{time:[now.slice(0,10),'tomorrow'],temperature_2m_min:[17,16],temperature_2m_max:[23,22],
+      precipitation_probability_max:[5,75],weather_code:[0,61]}};
+  const send=async(url,init)=>{
+    calls.push(new URL(url));
+    assert.equal(init.headers,undefined);
+    assert.equal(init.redirect,'error');
+    return Response.json(calls.at(-1).hostname.startsWith('geocoding-') ?
+      {results:[{name:'深圳',latitude:22.5,longitude:114.1,country:'中国'}]}:weather);
+  };
+  const run=q=>directAnswer({...question,question:q},send);
+  assert.equal((await run('今天天气怎么样')).provider,'notice');
+  assert.equal(calls.length,0);
+  assert.match((await run('深圳今天天气怎么样')).answer,/20°C/);
+  assert.equal(calls[0].searchParams.get('name'),'深圳');
+  assert.equal(calls[1].hostname,'api.open-meteo.com');
+  assert.equal(calls[1].searchParams.get('name'),null);
+  assert.match((await run('明天深圳会下雨吗')).answer,/75%/);
+  assert.match((await directAnswer({lang:'en',question:'Weather in Tokyo today?'},send)).answer,/20°C/);
+  assert.equal(calls[4].searchParams.get('name'),'Tokyo');
+  weather.current.time='2000-01-01T12:00';
+  assert.equal((await run('深圳天气')).provider,'notice');
+});
+
+test('operator sees only binding status, targeted probe uses the selected provider without silent fallback',async t=>{
+  const f=fixture();
+  f.env.CF_VERSION_METADATA={id:'abcd1234-5678'};
+  const initial=await f.run(undefined,true);
+  assert.equal(initial.issues.zai,'missing');
+  assert.equal(initial.deployment,'abcd1234');
+  f.env.SAKURA_ZAI_FREE_KEY='example-test-key';
+  f.env.SAKURA_ZHIPU_FREE_KEY='other-example-key';
+  const bound=await f.run(undefined,true);
+  assert.equal(bound.issues.zai,null);
+  assert.equal(bound.issues.zhipu,null);
+  assert.doesNotMatch(JSON.stringify(bound),/example-test-key|other-example-key/);
+  t.mock.method(globalThis,'fetch',async ()=>Response.json({error:'secret details'}, {status:401}));
+  const result=await f.run({...question,testProvider:'zai'});
+  assert.equal(result.issue,'HTTP 401');
+  assert.equal(f.calls.length,0);
+  assert.equal(f.state().mode,'auto');
+  assert.equal(f.state().usage.zai,1);
+  assert.equal(f.state().metrics.zai.lastError,'HTTP 401');
+  assert.doesNotMatch(JSON.stringify(result),/secret details/);
+  await f.run({mode:'local',version:0},true);
+  assert.equal((await f.run({...question,testProvider:'zhipu'})).code,403);
+  assert.equal((await f.run({...question,testProvider:'local'})).provider,'local');
+  assert.equal((await f.run({...question,testProvider:'paid'})).code,400);
+});
+
+test('health sends only Worker binding flags to the authenticated backend',async()=>{
+  const f=fixture();
+  f.env.SAKURA_ZAI_FREE_KEY='example-test-key';
+  const request=new Request(site+'/api/community/health',{headers:{'X-Sakura-Bindings':'111'}});
+  let sent;
+  const res=await onRequest({request,env:f.env,fetchOrigin:async (url,init)=>{
+    sent=init.headers;
+    return Response.json({ok:true});
+  }});
+  assert.equal(sent['X-Sakura-Bindings'],'110');
+  assert.doesNotMatch(JSON.stringify(sent),/example-test-key/);
+  assert.equal(res.headers.get('X-Sakura-Bindings'),null);
+  assert.deepEqual(await res.json(),{ok:true});
 });

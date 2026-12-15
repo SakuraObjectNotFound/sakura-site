@@ -24,6 +24,25 @@ class AdminTest(unittest.TestCase):
         self.service.session_token = lambda: server.digest("test-session-"+str(self.member))
         self.as_user(3)
 
+    def test_private_binding_diagnostics_are_authenticated_and_never_echoed(self):
+        from types import SimpleNamespace
+        svc = self.service
+        svc.server = SimpleNamespace(proxy_key="test-secret")
+        svc.path, svc.command = "/health", "GET"
+        svc.headers = {"X-Sakura-Bindings":"111"}
+        with patch("builtins.print") as write:
+            with self.assertRaises(server.ApiError):
+                svc.route()
+            svc.headers["X-Community-Key"] = "test-secret"
+            svc.headers["X-Sakura-Bindings"] = "ignored"
+            self.assertEqual(svc.route()[1], {"ok":True})
+            write.assert_not_called()
+            svc.headers["X-Sakura-Bindings"] = "110"
+            self.assertEqual(svc.route()[1], {"ok":True})
+            svc.route()
+            write.assert_called_once()
+            self.assertEqual(write.call_args.args[0], "Sakura bindings cf=1 zai=1 zhipu=0")
+
     def as_user(self, member):
         self.member = member
         with server.database(write=True) as db:

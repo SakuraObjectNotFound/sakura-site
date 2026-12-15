@@ -39,6 +39,27 @@ class SearchTests(unittest.TestCase):
         self.assertLessEqual(len(hits[0]["text"]), 1100)
         generate.assert_not_called()
 
+    def test_general_translation_code_and_empty_search(self):
+        mock = {"choices":[{"message":{"content":"Hello world"}, "finish_reason":"stop"}]}
+        with patch.object(answer, "index", side_effect=AssertionError), patch.object(answer, "model", return_value=mock):
+            result = answer.answer("把今天的你好世界翻译成英文", "zh")
+            self.assertEqual(result, {"answer":"Hello world","kind":"general","sources":[]})
+            mock["choices"][0]["message"]["content"] = "if (x < 2) return;"
+            self.assertIn("<", answer.answer("Write a short conditional", "en")["answer"])
+        with patch.object(answer, "index", return_value=self.db), patch.object(answer, "model", return_value=mock):
+            self.assertEqual(answer.answer("Why do leaves look green?", "en")["kind"], "general")
+
+    def test_about_and_current_questions_do_not_hallucinate(self):
+        with patch.object(answer, "model", side_effect=AssertionError):
+            for lang, q in [("zh","本网站作者是谁"),("en","Who owns this site?")]:
+                result = answer.answer(q, lang)
+                self.assertIn("SakuraObjectNotFound", result["answer"])
+                self.assertTrue(result["sources"][0]["url"].endswith("/about/"))
+            self.assertIsNone(answer.site_answer("本站《背影》的作者是谁", "zh"))
+            self.assertEqual(answer.answer("今天天气怎么样", "zh")["kind"], "notice")
+            with patch.object(answer, "index", return_value=self.db):
+                self.assertEqual(answer.answer("今天的汇率", "zh")["kind"], "notice")
+
     def test_fetch_preserves_previous_index(self):
         with self.assertRaises(ValueError):
             corpus.ingest(self.db, "zh", b"[]")

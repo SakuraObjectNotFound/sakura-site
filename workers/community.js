@@ -1,3 +1,4 @@
+import { providers } from './sakura-models.js';
 import { sakura } from './sakura.js';
 
 const json = (status, error) => Response.json({ error }, {
@@ -75,6 +76,11 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
     }
     const headers = { 'X-Community-Key': env.COMMUNITY_PROXY_KEY };
     if (session) headers.Cookie = session[1];
+    if (path === 'health' && request.method === 'GET') {
+      // Private diagnostics only. Ignore client-supplied headers, send three flags, never keys.
+      const configured = providers(env);
+      headers['X-Sakura-Bindings'] = ['glm','zai','zhipu'].map(id => configured[id] ? '1' : '0').join('');
+    }
 
     let body;
     if (request.method === 'POST') {
@@ -98,7 +104,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       headers,
       body,
       redirect: 'manual',
-      signal: AbortSignal.timeout(assistant ? (request.method === 'GET' ? 1800 : 22000) : path === 'email/code' ? 15000 : 4000),
+      signal: AbortSignal.timeout(assistant ? (request.method === 'GET' ? 1800 : 38500) : path === 'email/code' ? 15000 : 4000),
     });
     if (upstream.status >= 500 || !upstream.headers.get('Content-Type')?.startsWith('application/json')) {
       return assistant ? offline() : json(503, 'unavailable');

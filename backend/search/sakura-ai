@@ -11,7 +11,7 @@ from contextlib import closing
 
 
 def call(question="", lang="zh"):
-    with closing(http.client.HTTPConnection("127.0.0.1", 18087, timeout=23 if question else 2)) as conn:
+    with closing(http.client.HTTPConnection("127.0.0.1", 18087, timeout=40 if question else 2)) as conn:
         if question:
             body = {"question": question, "visitor": "local-cli", "lang": lang}
             conn.request("POST", "/ask", json.dumps(body), {"Content-Type": "application/json"})
@@ -35,9 +35,9 @@ def main():
     args = parser.parse_args()
     target = "sakura-search.target"
     if args.action == "ask":
-        question = (args.question or sys.stdin.readline(256)).strip()
-        if not 2 <= len(question) <= 100:
-            parser.error("请输入 2 到 100 个字符的问题")
+        question = (args.question or sys.stdin.readline(1002)).strip()
+        if not 2 <= len(question) <= 1000:
+            parser.error("请输入 2 到 1000 个字符的问题")
         try:
             result = call(question, args.lang)
         except (OSError, http.client.HTTPException, ValueError):

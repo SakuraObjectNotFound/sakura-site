@@ -646,7 +646,7 @@ class Service(BaseHTTPRequestHandler):
                 raise ApiError(400, "invalid")
             visitor = digest("sakura-member-" + str(user["id"]))
             if mode == "ask":
-                question = clean(data, "question", 2, 100)
+                question = clean(data, "question", 2, 1000)
                 return {"question": question, "lang": response_language(question, lang), "visitor": visitor}
             if not manager(user):
                 raise ApiError(403, "forbidden")
@@ -681,7 +681,7 @@ class Service(BaseHTTPRequestHandler):
         body = json.dumps(payload, ensure_ascii=False).encode() if post else None
         if not ASSISTANT_WORKERS.acquire(blocking=False):
             return 200, {"available": False}, None
-        conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if context else 20 if post else 1)
+        conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if context else 37 if post else 1)
         try:
             endpoint = "/context" if context else "/ask" if post else "/health"
             conn.request(self.command, endpoint, body, {"Content-Type": "application/json"})
@@ -706,6 +706,12 @@ class Service(BaseHTTPRequestHandler):
 
         request = urlsplit(self.path)
         path = unquote(request.path)
+        if path == "/health" and self.command == "GET":
+            # Only a trusted Worker may report these three availability flags.
+            flags = self.headers.get("X-Sakura-Bindings", "")
+            if re.fullmatch(r"[01]{3}", flags) and flags != getattr(self.server, "last_bindings", None):
+                self.server.last_bindings = flags
+                print("Sakura bindings cf=%s zai=%s zhipu=%s" % tuple(flags), file=sys.stderr, flush=True)
         if path == "/assistant":
             return self.assistant()
         if path == "/assistant/context":

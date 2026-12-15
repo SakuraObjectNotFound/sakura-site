@@ -1,5 +1,6 @@
 import { budget } from './sakura-budget.js';
-import { providers, generate, prompt, output } from './sakura-models.js';
+import { directAnswer, intent } from './sakura-tools.js';
+import { providers, generate, prompt, output, providerIssues } from './sakura-models.js';
 import { findSources } from './sakura-search.js';
 
 function json(body, status = 200) {
@@ -26,7 +27,7 @@ function task(input) {
   if (mode === 'ask') {
     if (typeof input.question !== 'string') return null;
     const question = input.question.trim();
-    if (question.length < 2 || question.length > 100) return null;
+    if (question.length < 2 || question.length > 1000) return null;
     const english = /\b(what|how|why|when|who|which|explain|where|describe)\b/i;
     return {mode,question,lang:/[\u3400-\u9fff]/.test(question) ? 'zh' : english.test(question) ? 'en' : lang};
   }
@@ -39,7 +40,7 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
   const post = request.method === 'POST';
   const country = request.cf?.country;
   const start = Date.now();
-  const left = () => 30000 - (Date.now() - start);
+  const left = () => 43500 - (Date.now() - start);
   async function backend(path, data, timeout = 3500) {
     const res = await fetchOrigin(new URL(path,origin), {
       method: data ? 'POST' : 'GET', redirect:'manual', signal:AbortSignal.timeout(timeout),
@@ -63,7 +64,7 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     const state = await budget(env,post ? {op:'mode',mode:input.mode,version:input.version} : {op:'status'});
     if (state.error) return json(state,409);
     const local = await backend('/assistant').catch(() => null);
-    return json({...state,models,local:local?.available === true,locked:env.SEARCH_AI === 'off'});
+    return json({...state,models,issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8),local:local?.available === true,locked:env.SEARCH_AI === 'off'});
   }
   if (!post) {
     const {mode} = await budget(env,{op:'status'});
@@ -71,27 +72,41 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     if (mode !== 'local' && Object.keys(providers(env,country)).length) return json({available:true});
     return json({available:(await backend('/assistant')).available === true});
   }
-  const data = task(parse(body));
+  const input = parse(body);
+  const data = task(input);
   if (!data) return json({error:'invalid'},400);
   const isStaffTask = data.mode !== 'ask';
   if (isStaffTask && !staff(account)) return denied();
+  const probe = input.testProvider;
+  if (probe !== undefined) {
+    if (!owner || isStaffTask) return denied();
+    if (typeof probe !== 'string' || (probe !== 'local' && !Object.hasOwn(providers(env,country),probe))) return json({error:'invalid'},400);
+  }
 
   const permit = await budget(env,{op:'start',owner,user:await memberHash(env.COMMUNITY_PROXY_KEY,account.member)});
   if (!permit.ok) return permit.reason === 'off' ? unavailable() : json({available:true,busy:true,limited:true});
   async function local() {
     if (left() < 1400) return {available:false};
     try {
-      const result = await backend('/assistant',data,Math.min(21000,left()));
+      const result = await backend('/assistant',data,Math.min(37500,left()));
       return {...result,provider:'local'};
     } catch { return {available:false}; }
   }
-  if (permit.mode === 'local') return json(await local());
+  if (probe && probe !== 'local' && permit.mode === 'local') return denied();
+  // Exact site facts and live tools do not consume model reservations. A targeted
+  // owner test intentionally skips these shortcuts and never changes the global mode.
+  if (!isStaffTask && !probe) {
+    const direct = await directAnswer(data);
+    if (direct) return json(direct);
+  }
+  if (permit.mode === 'local' || probe === 'local') return json(await local());
 
   // Look up the exact stored public revision. Never accept browser-supplied comment text.
   async function context() {
     return backend('/assistant/context',data).catch(() => null);
   }
-  const evidence = await context();
+  const goal = isStaffTask ? 'staff' : intent(data.question);
+  const evidence = goal === 'general' ? null : await context();
   let comment, sources = [];
   if (isStaffTask) {
     if (!evidence?.comment) return json({error:'stale'},409);
@@ -99,15 +114,19 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     data.lang = evidence.lang;
   } else {
     sources = evidence?.sources || [];
-    if (!sources.length) sources = await findSources(env.ASSETS,data.lang,data.question).catch(() => []);
-    if (!sources.length) return json(await local());
+    if (!sources.length && goal !== 'general') sources = await findSources(env.ASSETS,data.lang,data.question).catch(() => []);
+    if (!sources.length && (goal === 'site' || goal === 'live')) {
+      if (probe) return json({available:true,issue:'evidence'});
+      return json(await local());
+    }
   }
   const safeSources = sources.map(({text,...source}) => source);
   const models = providers(env,country,isStaffTask);
   const messages = prompt(data,sources,comment);
-  const order = Object.keys(models);
-  if (models[permit.mode]) order.unshift(...order.splice(order.indexOf(permit.mode),1));
-  let attempts = 0;
+  const general = !isStaffTask && !sources.length;
+  const order = probe ? [probe] : Object.keys(models);
+  if (!probe && models[permit.mode]) order.unshift(...order.splice(order.indexOf(permit.mode),1));
+  let attempts = 0, issue = 'budget';
   for (const id of order) {
     if (!messages || attempts >= 2 || left() < 7000) break;
     const slot = await budget(env,{op:'reserve',id,version:permit.version});
@@ -120,9 +139,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     let answer = '';
     try {
       const raw = await generate(env,id,models[id],messages,Math.min(9500,left()-4000));
-      answer = output(raw,data.lang,sources.length);
-    } catch { /* No model responses or secrets in logs. The reservation remains charged. */ }
-    await budget(env,{op:'finish',day:slot.day,id,success:!!answer,latency:Date.now()-began});
+      answer = output(raw,data.lang,sources.length,general);
+      issue = answer ? '' : 'output';
+    } catch (error) {
+      issue = [400,401,402,403,404,429].includes(error?.status) ? 'HTTP '+error.status :
+        error?.name === 'TimeoutError' || error?.message === 'timeout' ? 'timeout' : 'request';
+    }
+    await budget(env,{op:'finish',day:slot.day,id,success:!!answer,reason:issue,latency:Date.now()-began});
     if (!answer) continue;
     const current = await backend('/session');
     if (!allowed(current) || current.member !== account.member) return denied();
@@ -131,12 +154,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
       if ((await context())?.comment !== comment) return json({error:'stale'},409);
     }
     if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
-    const result = isStaffTask ? {suggestion:answer,excerpt:comment.length > 1100} : {answer,sources:safeSources};
+    const result = isStaffTask ? {suggestion:answer,excerpt:comment.length > 1100} : {answer,sources:safeSources,kind:general?'general':'sources'};
     return json({available:true,provider:id,...result});
   }
   if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
+  if (probe) return json({available:true,provider:probe,issue});
   const fallback = await local();
-  if (!isStaffTask && !fallback.answer && !fallback.busy) {
+  if (!isStaffTask && sources.length && !fallback.answer && !fallback.busy) {
     return json({available:true,answer:'',sources:safeSources,provider:'sources'});
   }
   return json(fallback);

@@ -12,20 +12,26 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
   <a href={(zh ? '/zh' : '') + '/account/#reader'}>{zh ? '我的收藏' : 'Saved articles'} <span aria-hidden="true">↗</span></a>
 </div>
 <div data-sakura-intro hidden>
-  <button type="button" aria-controls="library-search">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
-  <span>{zh ? '在上方输入至少两个字，再点击提问。' : 'Enter at least two characters above, then ask.'}</span>
+  <button type="button" aria-controls="sakura-question">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
+  <span>{zh ? '查本站、翻译、写代码，或问「深圳今天天气怎么样」。' : 'Search the site, translate, write code or ask about city weather.'}</span>
 </div>
+<div data-sakura-composer hidden>
+  <label for="sakura-question">{zh ? '向 Sakura 提问' : 'Ask Sakura'}</label>
+  <textarea id="sakura-question" rows="4" maxlength="1000" minlength="2" autocomplete="off"
+    placeholder={zh ? '输入问题或粘贴文本，最多 1,000 个字符。Ctrl / ⌘ + Enter 发送。' : 'Write or paste up to 1,000 characters. Ctrl / ⌘ + Enter to send.'}></textarea>
+  <button type="button">{zh ? '收起并清空' : 'Close and clear'}</button>
+</div>
+  <aside data-assistant hidden aria-label={zh ? 'Sakura 问答' : 'Sakura assistant'}>
+    <button type="button" aria-controls="library-answer">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
+    <span>{zh ? '可使用云端模型，请勿输入隐私信息。查天气会向 Open-Meteo 提交城市名和城市坐标。' : 'May use cloud AI. Omit private details. Weather queries send the city name and city coordinates to Open-Meteo.'}</span>
+    <p id="library-answer" role="status"></p>
+    <div></div>
+  </aside>
 <section id="library-results" hidden aria-label={zh ? '搜索结果' : 'Search results'}>
   <div class="result-summary">
     <output for="library-search" aria-live="polite"></output>
     <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
   </div>
-  <aside data-assistant hidden aria-label={zh ? 'Sakura 资料问答' : 'Sakura assistant'}>
-    <button type="button" aria-controls="library-answer">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
-    <span>{zh ? '可使用云端模型 · 请勿输入隐私信息，请核对来源' : 'May use cloud AI. Omit private information and verify sources.'}</span>
-    <p id="library-answer" role="status"></p>
-    <div></div>
-  </aside>
   <ul></ul>
   <button type="button" class="button" data-more-results hidden></button>
 </section>

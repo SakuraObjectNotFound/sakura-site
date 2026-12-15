@@ -43,6 +43,7 @@ export function transition(previous, input, now) {
   if (op === 'finish') {
     if (input.day !== day || !state.metrics[id]) return deny('expired');
     m.latency = input.latency;
+    m.lastError = input.success ? '' : input.reason || 'request';
     if (!input.success) {
       m.failures++;
       m.cooldown = now + 120000;

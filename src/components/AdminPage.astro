@@ -37,12 +37,15 @@ const title = t('站务管理','Administration');
           <button type="button" id="sakura-save" disabled>{t('保存','Save')}</button>
           <button type="button" id="sakura-refresh">{t('刷新状态','Refresh')}</button>
         </div>
-        <p>{t('自动模式优先使用 GLM。云端不可用时会尝试备用服务，每次提问最多尝试两次云端推理。选择“仅本地”可停用所有云端推理。','Auto prefers GLM and allows up to two cloud attempts per request before local fallback. Local only disables all cloud inference.')}</p>
+        <p>{t('自动模式优先使用 Cloudflare 托管的 GLM。Z.ai 国际站与智谱国内站使用各自的密钥和额度。云端不可用时会尝试备用服务，每次提问最多尝试两次云端推理。选择“仅本地”可停用所有云端推理。','Auto prefers Cloudflare-hosted GLM. Z.ai and Zhipu each use separate keys and quotas. Auto allows up to two cloud attempts per request before local fallback. Local only disables all cloud inference.')}</p>
         <p id="sakura-usage"></p>
         <div id="sakura-models"></div>
         <p>{t('用量按尝试次数预留，并非 Cloudflare 账单。每天北京时间 08:00 重置。普通授权用户每天 20 次，站长 60 次，每人每分钟 5 次。','Reservations count attempts and may differ from the Cloudflare bill. Resets at 00:00 UTC. Daily limits are 20 per authorized member and 60 for the site owner, with 5 per minute.')}</p>
+        <p>{t('指定通道测试只调用该模型，不改变全站首选服务。建议用「把你好翻译成英文」测试。','A targeted test uses only that model and keeps your site preference unchanged. Try “Translate hello into Chinese”.')}</p>
+        <label for="sakura-probe">{t('测试通道','Test provider')}</label>
+        <select id="sakura-probe" disabled></select>
         <form id="sakura-test">
-          <input maxlength="100" minlength="2" required aria-label={t('测试问题','Test question')} placeholder={t('例如，孔乙己是谁写的？','Who wrote Kong Yiji?')} />
+          <input maxlength="1000" minlength="2" required aria-label={t('测试问题','Test question')} placeholder={t('例如，孔乙己是谁写的？','Who wrote Kong Yiji?')} />
           <button>{t('测试问答（计入额度）','Test (uses quota)')}</button>
         </form>
         <p id="sakura-result" role="status"></p>

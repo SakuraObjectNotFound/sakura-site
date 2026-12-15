@@ -35,7 +35,7 @@ def permit(visitor):
 
 
 def model(payload=None):
-    with closing(HTTPConnection("127.0.0.1", 18086, timeout=18 if payload else 0.7)) as conn:
+    with closing(HTTPConnection("127.0.0.1", 18086, timeout=34 if payload else 0.7)) as conn:
         if payload:
             conn.request("POST", "/v1/chat/completions", json.dumps(payload), {"Content-Type": "application/json"})
         else:
@@ -115,11 +115,69 @@ def context(q, lang):
     return hits
 
 
+# These requests do not require a passage. Keep the model behind the existing
+# session, rate and concurrency controls, with no network or execution tools.
+WRITING = re.compile(
+    r"翻译|译成|翻成|润色|改写|写一|写个|创作|造句|总结以下|帮我写|帮我编|写代码|解释这段|"
+    r"\b(translate|rewrite|compose|paraphrase|proofread|summari[sz]e|write|draft)\b", re.I)
+SITE = re.compile(r"本站|本网站|这个网站|站内|本博客|这个站|贵站|本篇|阅读室|这篇文章|"
+                  r"\b(?:this (?:site|website|blog|article)|your website|on the site|reading room)\b", re.I)
+LIVE = re.compile(r"最新|目前|当前|今天|今日|实时|刚刚|明天|昨天|新闻|行情|股价|汇率|比分|"
+                  r"\b(today|now|current|currently|latest|tomorrow|news|yesterday|live|stock price|exchange rate)\b", re.I)
+
+
+def site_answer(q, lang):
+    if not (SITE.search(q) or re.search(r"站长|博主|objectnotfound|site owner|webmaster", q, re.I)):
+        return
+    if not re.search(r"作者|站长|博主|谁|开发者|创办人|github|author|who|owner|webmaster", q, re.I):
+        return
+    if re.search(r"《|文章|作品|小说|散文|章节|article|book|story|poem", q, re.I):
+        return
+    zh = lang == "zh"
+    return {"kind":"site", "answer": ("本站作者署名为 objectnotfound，GitHub 用户名是 SakuraObjectNotFound。"
+            if zh else "The site author writes as objectnotfound and uses SakuraObjectNotFound on GitHub."),
+            "sources":[{"title":"关于本站" if zh else "About this site", "publisher":"objectnotfound",
+                        "url":"https://objectnotfound.top/" + ("zh/" if zh else "") + "about/", "date":"", "checked":""}]}
+
+
+def general(q, lang):
+    instruction = ("你是 Sakura。简洁地直接完成用户的请求。默认使用简体中文，翻译或指定语言时遵循要求。"
+                   "可以聊天、写作、解题、翻译、分析和解释代码。不编造出处、实时信息或本站资料。你不能联网、执行代码或操作账号。"
+                   "控制在120字以内，不要输出思考过程。" if lang == "zh" else
+                   "You are Sakura. Complete the task concisely, in English unless asked otherwise. "
+                   "Help with conversation, writing, translation, reasoning and code. No live data, browsing, "
+                   "code execution or account access. Never invent sources or site information. Up to 75 words.")
+    out = model({"model":"sakura", "temperature":0.25, "max_tokens":256,
+                 "chat_template_kwargs":{"enable_thinking":False},
+                 "messages":[{"role":"system","content":instruction},{"role":"user","content":q}]})["choices"][0]
+    text = (out["message"].get("content") or "").strip()
+    if out.get("finish_reason") not in ("stop", "length") or re.search(r"</?think>|^\s*UNKNOWN\b", text, re.I):
+        text = ""
+    if text and out.get("finish_reason") == "length":
+        text += "\n（回答达到长度上限）" if lang == "zh" else "\n(Output limit reached.)"
+    return {"answer":text, "sources":[], "kind":"general"}
+
+
 def answer(q, lang):
+    if WRITING.search(q):
+        return general(q, lang)
+    site = site_answer(q, lang)
+    if site:
+        return site
+    if re.search(r"天气|气温|下雨|下雪|\bweather\b", q, re.I):
+        return {"kind":"notice", "sources":[], "answer":(
+            "请在网站上输入城市和天气，例如「深圳今天天气怎么样」。本地模型无法直接联网查询。"
+            if lang == "zh" else "Ask on the website with a city, e.g. 'Weather in Tokyo today'. The local model is offline.")}
+    if len(q) > 100 and not (SITE.search(q) or LIVE.search(q)):
+        return general(q, lang)
     with closing(index()) as db:
         hits = retrieve(db, q, lang)
     if not hits:
-        return {"sources": [], "answer": ""}
+        if SITE.search(q) or LIVE.search(q) or RECENT.search(q.lower()):
+            return {"kind":"notice", "sources":[], "answer":(
+                "当前站内资料和订阅没有可核实的结果。可以换个关键词，或贴出要分析的内容。"
+                if lang == "zh" else "No verified match in the library or feeds. Try another keyword or paste the text.")}
+        return general(q, lang)
     if re.search(r"作品|文章|书目", q) and "/reading/" in hits[0]["url"]:
         listings = [h["title"] for h in hits if "/reading/" in h["url"]]
         return {"answer": "、".join(listings), "sources": [
@@ -226,14 +284,20 @@ class Service(BaseHTTPRequestHandler):
             if mode not in ("ask", "review", "reply") or lang not in ("en", "zh") or not isinstance(visitor, str):
                 return self.send(available=False)
             q = body["question" if mode == "ask" else "comment"]
-            if not isinstance(q, str) or not (2 <= len(q.strip()) <= 100 if mode == "ask" else 1 <= len(q) <= 3000):
+            if not isinstance(q, str) or not (2 <= len(q.strip()) <= 1000 if mode == "ask" else 1 <= len(q) <= 3000):
                 return self.send(available=False)
             if self.path == "/context" and mode == "ask":
                 return self.send(available=True, sources=context(q.strip(), lang))
             if not permit(visitor) or not SLOT.acquire(blocking=False):
                 return self.send(available=True, busy=True)
             try:
-                result = answer(q.strip(), lang) if mode == "ask" else staff_suggestion(mode, q, lang)
+                if mode == "ask":
+                    try:
+                        result = answer(q.strip(), lang)
+                    except ERRORS:
+                        return self.send(available=True, busy=True)
+                else:
+                    result = staff_suggestion(mode, q, lang)
             finally:
                 SLOT.release()
         except ERRORS:
