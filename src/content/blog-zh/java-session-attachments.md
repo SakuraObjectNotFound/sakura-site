@@ -2,7 +2,7 @@
 title: "控制多模态会话中的附件预算"
 description: "聊天没几句，附件已经带着全套行李来了。图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
 pubDate: "2026-10-28"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Chat Sessions"]
 ---
 
@@ -47,8 +47,37 @@ false
 
 从容量中逐笔扣减，比累加全部长度更容易防止溢出。8 加 5 在容量 10 时会在第二笔失败。
 
+## 压缩包能上传，展开后装得下吗
+
+两张会话附件传输时各占四个单位，解码后各占九个。网关允许十个单位，处理器只留十六个。再加一个接近整数上界的组合，看看先求和再比较有什么隐患。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var wire = List.of(4L, 4L);
+var decoded = List.of(9L, 9L);
+System.out.println(fits(wire, 10));
+System.out.println(fits(decoded, 16));
+var huge = List.of(Long.MAX_VALUE, 1L);
+long total = huge.get(0) + huge.get(1);
+System.out.println((total <= 16) + " " + fits(huge, 16));
+```
+
+**新增输出**
+
+```text
+true
+false
+true false
+```
+
+上传总量八符合限制，解码后的十八超过预算。最后两个数相加超出长整数范围，回绕成负数，直接和十六比较竟然能过。原函数每次只从剩余额度中扣掉已经确认放得下的量。
+
+实际处理时分开限制传输字节、解码后的像素或字节，以及同时处理的附件数。若解码后大小事先未知，边读取边累计并在超过限制时停止。
+
 ## 参考资料
 
+- [按完整轮次裁剪聊天窗口](/zh/blog/java-session-turn-window/)
 - 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感

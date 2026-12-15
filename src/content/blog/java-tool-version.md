@@ -2,7 +2,7 @@
 title: "Route a tool request by contract version"
 description: "Two handlers volunteer. Check which contract each one signed. After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
 pubDate: "2026-07-08"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "两个版本都举手说能处理，先核对工具契约。报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
 ---
@@ -44,8 +44,38 @@ unsupported
 
 Version one resolves to the legacy handler. An unregistered third version must not fall through to an old pricing algorithm.
 
+## No live calls, one old job still waiting
+
+Live quote traffic has moved to version two and the team is ready to retire version one. A delayed request created yesterday is still waiting. Pass both live and pending work through the same routing table.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var live = List.of(2,2,2);
+var delayed = List.of(1,2,3);
+for (var queue : List.of(live, delayed)) {
+    var counts = new TreeMap<String,Integer>();
+    for (int v : queue) counts.merge(handler("quote", v), 1, Integer::sum);
+    System.out.println(counts);
+}
+System.out.println(handler("quote", 1).equals(handler("quote", 2)));
+```
+
+**Additional output**
+
+```text
+{current=3}
+{current=1, legacy=1, unsupported=1}
+false
+```
+
+Only the current handler appears in live traffic. Pending work still needs the legacy handler and includes an unknown version. The final comparison confirms distinct entry points. Redirecting an old job blindly could change units, defaults or required fields.
+
+Check retention for delayed jobs, retries and historical replay before retirement. Test migrated inputs and responses with saved old requests, and define an explicit error path for unknown versions before scheduling removal.
+
 ## Dated sources
 
+- [Give a ticket classifier a closed vocabulary](/blog/java-ticket-label/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection

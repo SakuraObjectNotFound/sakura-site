@@ -2,7 +2,7 @@
 title: "Compare two retrieval runs question by question"
 description: "A tie on the scoreboard can hide two very different sets of misses. Two releases can have identical aggregate scores and entirely different misses. Align by question ID and inspect cases where a previous hit became a miss."
 pubDate: "2026-08-31"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "RAG Evaluation"]
 summaryZh: "总分打平，两版检索器却可能各错一半。平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
 ---
@@ -43,8 +43,37 @@ public class RagPairedDelta {
 
 Subtracting new hits from old leaves lost q1. Reversing the comparison recovers gained q3.
 
+## A net gain hides a whole category lost
+
+The old version finds two refund answers and one delivery answer. The new version adds three delivery hits and loses both refund hits. On a fixed six-question set, can the net gain tell you which team needs a review?
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var oldSet = Set.of("refund/1","refund/2","ship/1");
+var newSet = Set.of("ship/1","ship/2","ship/3","ship/4");
+var lost = losses(oldSet, newSet);
+var gained = losses(newSet, oldSet);
+System.out.println(gained.size() - lost.size());
+System.out.println(lost);
+System.out.println(gained);
+```
+
+**Additional output**
+
+```text
+1
+[refund/1, refund/2]
+[ship/2, ship/3, ship/4]
+```
+
+Swapping the set arguments recovers both regressions and gains. Three additions minus two losses produce a net gain of one. Refund coverage falls from two out of two to zero. The retained IDs make both failures directly replayable.
+
+Verify identical query coverage and separate skipped runs from timeouts. For each regression find the first divergence in retrieval, reranking or evidence trimming so the right stage gets investigated.
+
 ## Dated sources
 
+- [Measure disagreement in a shadow deployment](/blog/java-decision-shadow/)
 - 2026-08-26 · [MLCommons · End-to-End RAG Inference Benchmark](https://mlcommons.org/2026/08/endtoend-inference/)
 
 ## Reflection

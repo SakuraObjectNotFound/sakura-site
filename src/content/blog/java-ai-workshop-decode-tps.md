@@ -3,7 +3,7 @@ title: "Measuring inter-token decoding throughput"
 description: "Twenty-one tokens and twenty gaps. The fence-post puzzle has found a new job. A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -34,7 +34,36 @@ class Demo {
 40
 ```
 
+## Equal decode rates, five extra seconds of waiting
+
+I measure milliseconds from dispatch. Two responses contain twenty-one tokens spaced over one second from first to last. A third returns just one. Which part of the wait disappears from a single speed metric?
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
+    int gaps = r[2] - 1;
+    String rate = r[1] > r[0] && gaps > 0
+        ? Double.toString(1000.0 * gaps / (r[1] - r[0])) : "n/a";
+    System.out.println(r[0] + " " + rate + " " + r[1]);
+}
+```
+
+**Additional output**
+
+```text
+100 20.0 1100
+5100 20.0 6100
+300 n/a 300
+```
+
+After the first token there are twenty gaps. Counting twenty-one overstates speed by five percent. All five extra seconds in row two precede the first token. Row three has no observable interval, so entering zero would distort the average.
+
+I report time to first output, completion time and the count of usable rate samples. If several tokens arrive together, label timestamps as network chunks or model emissions before comparing intervals.
+
 ## Sources and further reading
+
+- [Why a ninefold drop in p95 can hide two missing answers](/blog/java-rag-tail-latency/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Computing the next chunk start with overlap](/blog/java-ai-workshop-overlap-stride/)
 - [2026-07 tutorial archive](/blog/month/2026-07/)

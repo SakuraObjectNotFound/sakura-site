@@ -2,7 +2,7 @@
 title: "Use a score margin to identify ambiguous cases"
 description: "A photo finish may deserve a second look. The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
 pubDate: "2026-11-12"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "冠军只赢了半个鼻尖，值得直接宣布结果吗？第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 ---
@@ -43,8 +43,36 @@ true
 
 Ninety minus eighty-one misses the margin by one. The exact ten-point boundary distinguishes inclusive and exclusive thresholds.
 
+## A ten-point lead with a score of twelve
+
+Two classifiers share a router. One often scores in the nineties, while the other rarely reaches twenty. Both winners lead by ten. Try adding an experimental score floor before trusting both decisions.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+for (int[] pair : new int[][]{{90,80}, {12,2}, {80,90}, {101,70}}) {
+    boolean margin = clear(pair[0], pair[1]);
+    boolean release = margin && pair[0] >= 60;
+    System.out.println(margin + " " + release);
+}
+```
+
+**Additional output**
+
+```text
+true true
+true false
+false false
+false false
+```
+
+The first two gaps match. The floor holds back the second. The remaining pairs violate ordering and range, and the original method returns false for both. Treating every false result as uncertainty would hide a reversed ranking inside the normal review queue.
+
+Count malformed inputs separately. Group valid examples by model version, top score and gap, then measure human acceptance in each group. Choose a floor on labeled examples for each model.
+
 ## Dated sources
 
+- [Score binary probability forecasts with the Brier rule](/blog/java-decision-brier/)
 - 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## Reflection

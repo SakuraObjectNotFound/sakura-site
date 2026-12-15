@@ -2,7 +2,7 @@
 title: "Reassemble out-of-order tool results"
 description: "Tool three handed in first. Which box gets its answer? Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
 pubDate: "2026-07-11"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "第三个工具抢先交卷，答案该放哪一格？同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
 ---
@@ -44,8 +44,37 @@ public class ToolCorrelate {
 
 The request places b before a, so y comes first. An absent c leaves a pending marker instead of borrowing another reply.
 
+## Two replies claim the same call ID
+
+Request price and stock concurrently. Stock arrives first. Price is followed by an identical repeat and then a conflicting value. A simple map would keep the final write. Detect the conflict before overwriting anything.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var ids = List.of("price","stock","eta");
+var replies = new HashMap<String,String>();
+var conflicts = new TreeSet<String>();
+for (String[] e : new String[][]{{"stock","3"},{"price","10"},{"price","10"},{"price","12"}}) {
+    String prior = replies.putIfAbsent(e[0], e[1]);
+    if (prior != null && !prior.equals(e[1])) conflicts.add(e[0]);
+}
+for (String id : conflicts) replies.put(id, "CONFLICT");
+System.out.println(ordered(ids, replies));
+```
+
+**Additional output**
+
+```text
+[CONFLICT, 3, PENDING]
+```
+
+The identical price repeat changes nothing. Ten and twelve together produce a conflict marker in the price slot. Stock remains second and the missing arrival estimate keeps its place. Readers can distinguish a pending result from one needing investigation.
+
+Give each invocation its own ID and accept replies only for the current turn. Store status separately from the business value so that an item literally named `PENDING` remains unambiguous.
+
 ## Dated sources
 
+- [Find a gap in a session replay](/blog/java-session-sequence/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection

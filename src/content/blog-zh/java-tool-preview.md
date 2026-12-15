@@ -2,7 +2,7 @@
 title: "先预览模型建议的清单变更"
 description: "助手说只改了一点点。把前后两张清单摊开看。用户想去掉一份牛奶。预览应复制原清单、只删除一次，再把差异交给用户，避免确认按钮出现前就改动购物车。"
 pubDate: "2026-07-23"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 ---
 
@@ -44,8 +44,37 @@ public class ToolPreview {
 
 remove 以对象值为参数时只删第一次匹配。第二个例子找不到 milk，因此副本与输入内容相同。
 
+## 清单里有两个同名商品，预览删掉了谁
+
+购物清单里有两杯茶，一杯原味，一杯加糖，界面简写成相同名称。用户想删第二杯。先对名称列表做预览，再给每一行分配编号，比较两种确认画面。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var names = List.of("tea","cake","tea");
+var lines = List.of("tea#1","cake#2","tea#3");
+System.out.println(preview(names, "tea"));
+System.out.println(preview(lines, "tea#3"));
+System.out.println(preview(lines, "tea#9").equals(lines));
+System.out.println(lines);
+```
+
+**新增输出**
+
+```text
+[cake, tea]
+[tea#1, cake#2]
+true
+[tea#1, cake#2, tea#3]
+```
+
+按名称删除会移走第一个匹配项，蛋糕跑到了最前面。使用行编号后，第一杯原味茶仍在。第三行说明不存在的目标会产生一份看起来正常的原样清单。末行验证预览过程一直没有写回原列表。
+
+确认界面列出被移除的行、选项和数量，并单独提示目标已经不存在。提交时核对生成预览时的清单版本，内容变动就重新给用户看差异。
+
 ## 参考资料
 
+- [让工具确认绑定到具体参数](/zh/blog/java-session-approval/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感

@@ -2,7 +2,7 @@
 title: "Expose a stage-specific tool catalogue"
 description: "The ticket is still a draft. Which tools should stay in the drawer? A draft order needs stock lookup. Offer reservation only after confirmation, and check the actual session's authority again at execution time."
 pubDate: "2026-07-02"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "工单还在起草，先把提交按钮收进抽屉。草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
 ---
@@ -44,8 +44,37 @@ public class ToolCatalog {
 
 Stock lookup is present in both catalogues. The reservation action appears only in the confirmed stage.
 
+## Consent changes after the tool list is sent
+
+The user confirms a reservation and the model receives two tools. Before the queued request runs, the user cancels. Keep the old catalog and compare it with live state for both stock lookup and reservation.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var offered = tools(true);
+var current = tools(false);
+for (String request : List.of("stock","reserve","ship")) {
+    boolean listed = offered.contains(request);
+    boolean eligible = listed && current.contains(request);
+    System.out.println(request + " " + listed + " " + eligible);
+}
+```
+
+**Additional output**
+
+```text
+stock true true
+reserve true false
+ship false false
+```
+
+Stock lookup appears at both stages. Reservation was offered but has since disappeared. Shipping was never offered. Checking only the generation-time catalog misses revocation, and a tool's existence alone says nothing about this ticket's current stage.
+
+Recheck ticket revision, confirmed arguments and actor at execution. If state can still change concurrently, condition the update on that revision and return a fresh preview when it fails.
+
 ## Dated sources
 
+- [Bind tool approval to the proposed arguments](/blog/java-session-approval/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection

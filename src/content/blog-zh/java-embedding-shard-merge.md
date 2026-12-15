@@ -2,7 +2,7 @@
 title: "合并多个分片的候选文档"
 description: "每个分片都选出了冠军，总榜还得再排一次。各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 pubDate: "2026-09-29"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Embeddings"]
 ---
 
@@ -44,8 +44,40 @@ public class EmbeddingShardMerge {
 
 两个分片同时返回 x 时保存 4。遇到一个全新 ID 时直接写入，所以同一逻辑覆盖重复与首次出现。
 
+## 两个分片各取冠军，能拼出全局前二吗
+
+甲分片的前两名得 99、98 分，乙分片的冠军得 70 分。为了省传输，每个分片先只发冠军。再让甲多发一条，同时模拟乙也有甲的同名副本，看看结果如何变化。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var top = Map.of("a",99);
+var two = Map.of("a",99, "b",98);
+var other = Map.of("c",70);
+for (var pool : List.of(merge(top, other), merge(two, other),
+                        merge(two, Map.of("a",95, "c",70)))) {
+    var ids = pool.keySet().stream()
+        .sorted(Comparator.<String>comparingInt(pool::get).reversed())
+        .limit(2).toList();
+    System.out.println(ids + " " + pool.get("a"));
+}
+```
+
+**新增输出**
+
+```text
+[a, c] 99
+[a, b] 99
+[a, b] 99
+```
+
+第一轮合并器压根没见到 b，再聪明的排序也恢复不了 98 分。第二轮全局前二都来自甲。第三轮 a 的副本只保留较高的 99 分，免去同一篇文档占两个位置的问题。实验假定两个分片分数可直接比较。
+
+精确排序且分片内主键唯一时，取全局前 k 通常要允许每片提供前 k，并统一打平规则。合并后还有权限或版本过滤时，预留补取下一页的能力。
+
 ## 参考资料
 
+- [为同分检索结果指定稳定顺序](/zh/blog/java-embedding-tie-order/)
 - 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感

@@ -3,7 +3,7 @@ title: "多行备注末尾有几个空行"
 description: "备注最后敲了几次回车，肉眼说了可不算。编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -33,7 +33,38 @@ class Demo {
 0
 ```
 
+## 最后一次按回车，会多存一条备注吗
+
+一位编辑说文本框里有三行，预览却只显示两行。我用空方括号标出没有内容的位置，分别数逻辑行和分隔符切出的槽位。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+for (String s : new String[]{"x\r\n", "x\r\n\r\n", "", "\n"}) {
+    String marked = s.lines().map(x -> "[" + x + "]")
+        .collect(java.util.stream.Collectors.joining());
+    System.out.println(s.lines().count() + "/" + s.split("\\R", -1).length
+        + " <" + marked + ">");
+}
+```
+
+**新增输出**
+
+```text
+1/2 <[x]>
+2/3 <[x][]>
+0/1 <>
+1/2 <[]>
+```
+
+第二个回车换行对结束了一条空行。末尾那处可继续输入的光标位置却没有再贡献一条逻辑行。空字符串更能看出区别，行流没有元素，保留尾部空值的分割结果仍有一个槽。
+
+我让预览器按行展示，同时把原始换行保留给导出。若产品还接收 Unicode 行分隔符，另加一组样本，正则 `\\R` 所识别的换行范围更广。
+
 ## 资料与延伸阅读
+
+- [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+- [保留导入行末尾的空列](/zh/blog/java-workshop-csv-tail/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [用固定地区生成协议键](/zh/blog/java-workshop-locale-key/)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)

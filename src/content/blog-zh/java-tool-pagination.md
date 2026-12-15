@@ -2,7 +2,7 @@
 title: "给列表工具生成下一页游标"
 description: "翻到下一页前，给最后一条记录夹张书签。让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 pubDate: "2026-07-17"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 ---
 
@@ -44,8 +44,37 @@ public class ToolPagination {
 
 五条记录以每页三条读取，第一页后从偏移 3 继续。第二页结束后返回终止标记。
 
+## 第一页读完，列表少了一条
+
+列表按编号升序排列，每页两条。读完 A、B 后，A 被移出列表。第二次请求仍然从偏移量二开始，C 还会露脸吗？把固定偏移和从最后一个编号继续的结果摆在一起。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var original = List.of("A","B","C","D","E");
+int offset = nextOffset(0, 2, original.size());
+var changed = List.of("B","C","D","E");
+String last = original.get(offset - 1);
+System.out.println(changed.stream().skip(offset).limit(2).toList());
+System.out.println(changed.stream().filter(id -> id.compareTo(last) > 0).limit(2).toList());
+System.out.println(nextOffset(offset, 2, changed.size()));
+```
+
+**新增输出**
+
+```text
+[D, E]
+[C, D]
+-1
+```
+
+删除 A 后，C 已经从第三个位置前移到第二个。偏移量二让客户端跳过 B 和 C，随后还收到结束标记。按编号从 B 之后继续，C 仍能出现。这里依赖编号唯一且顺序稳定。
+
+静态导出可以固定快照后使用偏移量。动态列表使用续页标记时，还要绑定原查询的筛选条件和排序方式。读者切换筛选条件就从第一页重新开始。
+
 ## 参考资料
 
+- [为同分检索结果指定稳定顺序](/zh/blog/java-embedding-tie-order/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感

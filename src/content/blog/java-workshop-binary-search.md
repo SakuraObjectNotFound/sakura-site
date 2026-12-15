@@ -3,7 +3,7 @@ title: "Decoding an insertion point from binary search"
 description: "A negative search result comes with surprisingly good parking directions. A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -36,7 +36,41 @@ class Demo {
 -4
 ```
 
+## Which duplicate does a cursor skip?
+
+A cursor stops at timestamp 5. If the next page starts one slot after a search hit, which page owns the other fives? I wrote a lower-bound search and ran it beside the library call.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+int[] a = {2, 5, 5, 5, 8};
+for (int key : new int[]{4, 5, 9}) {
+    int lo = 0, hi = a.length;
+    while (lo < hi) {
+        int m = lo + (hi - lo) / 2;
+        if (a[m] < key) lo = m + 1;
+        else hi = m;
+    }
+    System.out.println(key + " " + java.util.Arrays.binarySearch(a,key) + " " + lo);
+}
+```
+
+**Additional output**
+
+```text
+4 -2 1
+5 2 1
+9 -6 5
+```
+
+The middle row reports index two on this run. Any matching index satisfies the library contract. My loop maintains two discarded regions. Every value on the left is smaller than the key, and every value on the right is at least the key. Where the regions meet, the first five begins.
+
+Change the comparison to include equality and the boundary moves to index four. Subtraction counts three copies. For pages that split a second I add a record ID to the sort order and carry both values in the cursor.
+
 ## Sources and further reading
+
+- [Java SE 17 · Arrays](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
+- [Looking up the configuration effective at a timestamp](/blog/java-workshop-tree-floor/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Reading the minute field from a duration](/blog/java-workshop-duration-part/)
 - [2026-10 tutorial archive](/blog/month/2026-10/)

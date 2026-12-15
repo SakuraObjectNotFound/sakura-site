@@ -3,7 +3,7 @@ title: "Measuring prompt occupancy against a context window"
 description: "The prompt arrived early and saved a few seats. How many are left? A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -34,7 +34,39 @@ class Demo {
 100
 ```
 
+## How much evidence fits after reserving an answer?
+
+A 4096-token window has 320 tokens of instructions and formatting, 164 of user input, 1500 of history and a 512-token answer reservation. Retrieval returns three passages in relevance order. Must we discard the last one?
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+int remaining = 4096 - 320 - 164 - 1500 - 512;
+for (int cost : new int[]{900, 750, 600}) {
+    if (cost > remaining) {
+        System.out.println("skip " + cost);
+        continue;
+    }
+    remaining -= cost;
+    System.out.println("left " + remaining);
+}
+```
+
+**Additional output**
+
+```text
+left 700
+skip 750
+left 100
+```
+
+Fixed costs leave 1600. After the first passage the second misses by only 50. Continuing the scan recovers another 600 tokens from the third. If the second passage contains the sole supporting evidence, trimming 50 tokens of older history would admit the first two.
+
+Mark indispensable facts and the original question before trimming history. Recount the assembled request with the target tokenizer, including passage titles, citation numbers and separators.
+
 ## Sources and further reading
+
+- [Pack passages into a fixed context budget](/blog/java-rag-context-pack/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Counting complete frames in unpadded audio](/blog/java-ai-workshop-audio-frames/)
 - [2026-09 tutorial archive](/blog/month/2026-09/)

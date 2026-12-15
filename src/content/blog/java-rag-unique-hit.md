@@ -2,7 +2,7 @@
 title: "Measure whether a search retrieved any evidence"
 description: "Ten documents came back. Can any of them testify? A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
 pubDate: "2026-08-03"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "RAG Evaluation"]
 summaryZh: "检索带回十份材料，里面有一份能作证吗？工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
 ---
@@ -43,8 +43,37 @@ true
 
 The same b lies outside rank one but within rank two. A report needs the retrieval depth alongside the hit rate.
 
+## Three hits and a missing piece of evidence
+
+An expense question requires a limit in A and eligible departments in B. The first three hits point to A and the fourth finally brings B. Measure any hit and complete coverage in the same pass.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var ranked = List.of("A","A","A","B");
+var gold = Set.of("A","B");
+for (int k : new int[]{1, 3, 4}) {
+    var found = new HashSet<>(ranked.subList(0, k));
+    found.retainAll(gold);
+    System.out.println(hit(ranked, gold, k) + " " + found.size() + " " + found.equals(gold));
+}
+```
+
+**Additional output**
+
+```text
+true 1 false
+true 1 false
+true 2 true
+```
+
+The first column stays true. The middle one counts distinct required items and remains at one through rank three. Only rank four covers both conditions. A three-item interface should keep that cutoff in offline evaluation.
+
+Specify the relationship between sources during labeling. Interchangeable guides need one hit, while complementary conditions each need support. Route empty labels to review before scoring.
+
 ## Dated sources
 
+- [Locate the first useful passage in a ranking](/blog/java-rag-first-rank/)
 - 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
 
 ## Reflection

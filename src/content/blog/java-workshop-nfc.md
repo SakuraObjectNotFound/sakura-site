@@ -3,7 +3,7 @@ title: "Normalising accents before indexing a search term"
 description: "An accent sometimes takes a seat of its own. Will search recognize the word? A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -36,7 +36,36 @@ true
 false
 ```
 
+## The search hit loses its accent
+
+I built an accented e from two code points and added an exclamation mark. The index stores NFC while the viewer highlights the original. A correct match and a correct highlight require separate checks.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+String raw = "e\u0301!";
+String key = Normalizer.normalize(raw, Normalizer.Form.NFC);
+System.out.println(raw.indexOf('!') + " " + key.indexOf('!'));
+System.out.println((int) raw.charAt(key.indexOf('!')));
+System.out.println(key.startsWith("e") + " " + key.startsWith("é"));
+```
+
+**Additional output**
+
+```text
+2 1
+769
+false true
+```
+
+Offset one locates the exclamation mark in the index. Reuse it on the original and the value is 769, the combining accent U+0301. The third line shows that the composed form retains the accent. Accent-insensitive search requires a separate policy.
+
+For short titles I can search and render the same normalized string. For verbatim editions I store source spans with the indexed segments and test hits on both sides of a combining mark.
+
 ## Sources and further reading
+
+- [Java SE 17 · Normalizer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/Normalizer.html)
+- [Counting supplementary characters in Java](/blog/java-workshop-codepoints/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 

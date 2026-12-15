@@ -2,7 +2,7 @@
 title: "按错误成本比较两种审批阈值"
 description: "放错一个和拦错一个，代价可能差好几个零。错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
 pubDate: "2026-11-18"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Decision Models"]
 ---
 
@@ -43,8 +43,37 @@ public class DecisionCost {
 
 一次误放加两次误拒的成本为 7。五次误拒总成本为 5，即使原始错误数量更大。
 
+## 多拦下六个好请求，能换回多少损失
+
+同一份人工标注上，宽松策略错放 3 次、错拒 2 次，严格策略错放 1 次、错拒 8 次。产品同学说严格策略总共错得更多。我们能算出在哪个价位该换策略吗？
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+System.out.println(cost(3, 2) + " " + cost(1, 8));
+for (long price : new long[]{2, 3, 4}) {
+    long loose = 3 * price + 2;
+    long strict = price + 8;
+    System.out.println(price + " " + (loose - strict));
+}
+```
+
+**新增输出**
+
+```text
+17 13
+2 -2
+3 0
+4 2
+```
+
+把错拒一次的代价定为一个单位。变严格能省两次错放，却多付六次错拒。差额等于两倍错放单价减六，单价为三时正好抵消。原函数采用五倍，严格策略因此省四个单位。
+
+先让各业务组分别填出能接受的成本区间，再在同一批样本上重放。区间跨过三时，把两边的错误单列给决策人看，一张总分表会遮住这次翻转。
+
 ## 参考资料
 
+- [衡量自动放行结果的精确率](/zh/blog/java-decision-precision/)
 - 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## 读后有感

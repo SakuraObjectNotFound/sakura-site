@@ -2,7 +2,7 @@
 title: "为一次用户请求分配工具次数"
 description: "查一次订单，助手到底可以敲几次门？搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
 pubDate: "2026-07-20"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Tool Calling"]
 ---
 
@@ -43,8 +43,40 @@ false
 
 原子更新返回修改前的值。因此最后一个名额可由一位调用者取得，后来的调用者看到零。
 
+## 第一次超时，第二次重试还算次数吗
+
+一次回答最多尝试两次外部查询。模型先给了格式不完整的请求，修好后发出一次查询却超时，接着重试成功，最后还想补查详情。把扣减动作放在哪一行会改变结局？
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var left = new AtomicInteger(2);
+for (String step : List.of("invalid","timeout","retry","details")) {
+    if (step.equals("invalid")) {
+        System.out.println("local " + left.get());
+        continue;
+    }
+    boolean allowed = reserve(left);
+    System.out.println(step + " " + allowed + " " + left.get());
+}
+```
+
+**新增输出**
+
+```text
+local 2
+timeout true 1
+retry true 0
+details false 0
+```
+
+本地校验拦下第一项，两个名额都在。已经发送的超时请求可能仍在上游执行，因此保留扣减。第二次尝试用完剩余名额，额外详情没有发出。若每次超时都退款，持续超时就能让循环一直跑下去。
+
+这里限制的是外部尝试次数。还应给模型改参数的循环设步数上限，并给整轮设置截止时间。并行调用共用同一个请求预算，分别记下请求结果。
+
 ## 参考资料
 
+- [把查询为空与服务超时分开回传](/zh/blog/java-tool-outcomes/)
 - 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感

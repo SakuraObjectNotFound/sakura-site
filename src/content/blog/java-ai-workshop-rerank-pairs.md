@@ -3,7 +3,7 @@ title: "Counting query-document pairs for a cross-encoder"
 description: "How many one-on-one interviews are on the reranker’s calendar? A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -34,7 +34,38 @@ class Demo {
 384
 ```
 
+## Counting repeated hits across questions
+
+Two searches ask how to cancel a ticket and when the refund arrives. Both retrieval channels return policy A for the first question. The second question also returns A. How many scoring jobs can we safely keep after deduplication?
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+record Pair(String query, String doc) {}
+var pairs = new java.util.LinkedHashSet<Pair>();
+String[][] hits = {{"A","A","B"}, {"A","C"}};
+for (int q = 0; q < hits.length; q++) {
+    for (String doc : hits[q]) pairs.add(new Pair("q" + q, doc));
+}
+for (Pair p : pairs) System.out.println(p.query() + "/" + p.doc());
+```
+
+**Additional output**
+
+```text
+q0/A
+q0/B
+q1/A
+q1/C
+```
+
+Five hits contain four distinct scoring jobs. A document-only key leaves three and loses the second question's score for A. A cross-encoder reads both inputs together. The same text can be highly relevant to cancellation steps and barely relevant to refund timing.
+
+Question numbers are local to this request. For reuse across requests include question content, the exact passage revision and the reranker version. Keep the source channels alongside each merged hit for later diagnosis.
+
 ## Sources and further reading
+
+- [Merge candidate IDs from separate vector shards](/blog/java-embedding-shard-merge/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Counting padding waste in a variable-length batch](/blog/java-ai-workshop-pad-waste/)
 - [2026-06 tutorial archive](/blog/month/2026-06/)

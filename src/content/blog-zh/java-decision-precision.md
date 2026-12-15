@@ -2,7 +2,7 @@
 title: "衡量自动放行结果的精确率"
 description: "今天一单都没放行，精确率该给自己打几分？运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
 pubDate: "2026-11-21"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Decision Models"]
 ---
 
@@ -45,8 +45,36 @@ OptionalDouble.empty
 
 三次正确放行、一次错误放行得到 0.75。没有任何放行时返回空值，防止报表误算为百分之零。
 
+## 各抽十单，为什么九成准确还会低估
+
+自动放行的一千单里，九百单来自常规队列，一百单来自特殊队列。每组随机抽十单，分别发现零次和两次错放。把两组直接相加得到九成，这个数适合写进全站报告吗？
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+double routine = precision(10, 0).orElseThrow();
+double special = precision(8, 2).orElseThrow();
+double estimate = (900 * routine + 100 * special) / 1000;
+System.out.println(precision(18, 2).orElseThrow());
+System.out.println(estimate);
+System.out.println(precision(0, 0).isPresent());
+```
+
+**新增输出**
+
+```text
+0.9
+0.98
+false
+```
+
+抽样表里特殊单占一半，实际放行中只占一成。按队列规模还原，预计常规单有 900 单正确，特殊单有 80 单正确。98% 是按样本推算的点估计，十单全对仍可能来自有错误的队列。
+
+同时报告每层的放行量、抽样量和错放数。某层一单没审时，保留缺失状态并追加样本，别把它填成满分。被拒绝的单子要另抽，才能研究漏放。
+
 ## 参考资料
 
+- [按模型结论分层抽取审查样本](/zh/blog/java-decision-stratify/)
 - 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## 读后有感

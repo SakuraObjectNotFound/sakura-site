@@ -2,7 +2,7 @@
 title: "在切换向量索引前核对主键覆盖"
 description: "文档总数刚好相等，也可能一份重复、一份走失。两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
 pubDate: "2026-09-30"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "Embeddings"]
 ---
 
@@ -44,8 +44,39 @@ public class EmbeddingIndexCutover {
 
 用候选集从清单做差，额外的 c 不能抵消缺失的 b。要报告额外项，可以把比较方向调换。
 
+## 主键一个没少，为什么旧文章又出现了
+
+待切换的索引应该有 A 的第二版和 B 的第一版。新索引里 A 仍是第一版，还多出一篇已经撤下的 C。先用原来的单向差集验收，再从反方向和版本维度各查一遍。
+
+把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var plan = Map.of("A",2, "B",1);
+var ready = Map.of("A",1, "B",1, "C",3);
+System.out.println(absent(plan.keySet(), ready.keySet()));
+System.out.println(absent(ready.keySet(), plan.keySet()));
+for (String id : new TreeSet<>(plan.keySet())) {
+    if (ready.containsKey(id) && !plan.get(id).equals(ready.get(id))) {
+        System.out.println(id + " " + ready.get(id) + " -> " + plan.get(id));
+    }
+}
+```
+
+**新增输出**
+
+```text
+[]
+[C]
+A 1 -> 2
+```
+
+第一行空集合只证明计划中的主键在场。交换实参后，多余的 C 现了形。两侧共有的 A 需要再比一次修订号。三种差异分别对应补写、清理和更新，混成一个总数就很难安排重试。
+
+验收时给两份清单固定同一截止点，再单独回放截止点后的增量。若版本号可能被复用，就比较实际参与向量化的文本摘要，并保留差异明细。
+
 ## 参考资料
 
+- [在文本改版后失效向量缓存](/zh/blog/java-embedding-cache-revision/)
 - 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感

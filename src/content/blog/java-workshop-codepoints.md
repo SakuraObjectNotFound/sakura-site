@@ -3,7 +3,7 @@ title: "Counting supplementary characters in Java"
 description: "How many characters in a single emoji? Ask Java which ruler it brought. A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: 2026-12-15
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -34,7 +34,38 @@ class Demo {
 2
 ```
 
+## How many times should Backspace fire?
+
+I put a cup, an accented letter and a hand with a skin tone into a search box. A one-code-point avatar would lose part of the last two. These inputs let me measure three different lengths at once.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var cluster = java.util.regex.Pattern.compile("\\X");
+for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
+    int points = s.codePointCount(0, s.length());
+    long groups = cluster.matcher(s).results().count();
+    System.out.println(s.length() + " " + points + " " + groups);
+}
+```
+
+**Additional output**
+
+```text
+2 1 1
+2 2 1
+4 2 1
+2 2 2
+```
+
+The columns count UTF-16 units, code points and extended grapheme clusters. The accent attaches to a letter and the skin tone modifies a gesture. Both examples have two code points but each matches one cluster. Two ordinary letters provide the control.
+
+For the avatar I cut at the end of the first match and check encoded bytes separately at upload. A grapheme boundary is a useful editing convention. Pixel width still depends on layout in the chosen font.
+
 ## Sources and further reading
+
+- [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+- [Trim a tool summary at a Unicode code-point boundary](/blog/java-tool-truncate/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Trailing zeros in monetary map keys](/blog/java-workshop-money-key/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)

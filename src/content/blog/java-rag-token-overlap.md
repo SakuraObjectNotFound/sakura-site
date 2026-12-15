@@ -2,7 +2,7 @@
 title: "Screen duplicate evaluation questions with token overlap"
 description: "These questions look related. Compare their vocabularies first. Near duplicates give one intent extra weight in an evaluation set. Use Jaccard overlap on token sets to nominate pairs for human review of meaning and negation."
 pubDate: "2026-08-14"
-updatedDate: "2026-12-12"
+updatedDate: 2026-12-15
 tags: ["Java", "AI", "RAG Evaluation"]
 summaryZh: "两个问题像双胞胎，先把用词摊开比一比。评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
 ---
@@ -47,8 +47,35 @@ public class RagTokenOverlap {
 
 One shared token divided by two distinct tokens gives one half. The empty-versus-empty case is explicitly defined as zero.
 
+## Swapping sender and recipient leaves the same tokens
+
+Compare “A sends to B” with “B sends to A” and a paraphrase using “ships to”. Run token overlap as a candidate filter, then compare the ordered sender and recipient.
+
+Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+
+```java
+var base = List.of("A","sends","B");
+for (var row : List.of(List.of("B","sends","A"), List.of("A","ships","B"))) {
+    double similarity = overlap(new HashSet<>(base), new HashSet<>(row));
+    boolean roles = base.get(0).equals(row.get(0)) && base.get(2).equals(row.get(2));
+    System.out.println(similarity + " " + roles);
+}
+```
+
+**Additional output**
+
+```text
+1.0 false
+0.5 true
+```
+
+The reversal receives a perfect score despite swapping roles. The paraphrase preserves direction but shares two of four distinct words and scores half. Merging directly at a threshold of 0.8 would make the wrong call on both examples.
+
+Use high overlap to queue checks of roles, negation and quantities. Fixed positions work for these triples alone. Preserve both original questions when direction is ambiguous in natural sentences.
+
 ## Dated sources
 
+- [Split retrieval fixtures by document family](/blog/java-rag-split-by-doc/)
 - 2026-08-01 · [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
 
 ## Reflection
