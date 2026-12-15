@@ -25,7 +25,7 @@ const articles = new Map(posts.map(post => [postSlug(post), post]));
 const lead = articles.get('java-mcp-skills-introduction') ?? posts.find(post => post.data.featured) ?? posts[0];
 const columns = [
   { label: zh ? '技术文章' : 'Tech articles', path: '/blog/', entries: [
-    'spring-ai-rag-existing-spring-boot', 'streaming-llm-responses-spring-boot-sse', 'field-notes-java-api',
+    'bandwidth-and-latency', 'java-bounded-queue', 'spring-ai-rag-existing-spring-boot',
   ] },
   { label: zh ? 'AI 专栏' : 'AI Desk', path: '/ai/', entries: [
     'ai-guide-prompt-brief', 'ai-glossary-what-is-an-embedding', 'field-notes-ai-onnx',

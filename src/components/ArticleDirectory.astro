@@ -9,13 +9,13 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
 const title = zh ? '技术文章' : 'Tech articles';
-const description = zh ? 'Java 又报错了，还是模型又答得太有把握？从 Spring Boot、检索和模型测试里找一篇对症的教程。' : 'Java throwing exceptions or a model sounding suspiciously certain? Find a Spring Boot, retrieval or model testing guide for the occasion.';
+const description = zh ? '一边拆开手机定位和视频里的倒转车轮，一边动手试 Java、数据库、检索与 AI。选篇科普，或带着能跑的例子读一篇技术长文。' : 'Explore the science behind GPS and backwards wheels, or run an engineering deep dive into Java, databases, retrieval and AI.';
 const posts = (await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !data.ai)).sort(
   comparePosts
 );
 const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b));
-const priority = ['Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
+const priority = [zh ? '科普' : 'Explainers', zh ? '技术长文' : 'Deep dives', 'Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
 const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ...topics])];
 ---
 <BaseLayout title={title} description={description} lang={lang} rss={prefix + '/rss.xml'}>
@@ -31,7 +31,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
     <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
-      {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false" hidden={i >= 7}>{topic}</button>)}
+      {ordered.map((topic, i) => <button type="button" class="article-topic" data-article-topic={topic} aria-pressed="false" hidden={i >= priority.length}>{topic}</button>)}
       {ordered.length > 7 && <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">{zh ? '更多主题 +' : 'More topics +'}</button>}
     </div>
     <div class="article-filter-row">

@@ -1,0 +1,114 @@
+---
+interface Props { lang:'zh'|'en'; slug:string }
+const { lang, slug } = Astro.props;
+const t = (zh:string, en:string) => lang === 'zh' ? zh : en;
+type Control = [string, number, number, number, string];
+const labs: Record<string, [string, Control[], string]> = {
+  'bandwidth-and-latency': [
+    t('一帧画面要等多久？','How long does one frame wait?'),
+    [[t('上行速率','Uplink'), 1, 100, 20, 'Mb/s'], [t('前方已排队','Already queued'), 0, 1000, 500, 'KB']],
+    t('一帧 100 KB，按十进制计算。假设先到先服务，只算这条上行链路。','One 100 KB frame, decimal units. A single first-in, first-out uplink.')
+  ],
+  'pixels-and-photo-size': [
+    t('照片展开会占多大？','How much room for the unpacked picture?'),
+    [[t('宽与高各保留','Width and height retained'), 1, 100, 100, '%'], [t('每像素字节数','Bytes per pixel'), 3, 4, 3, 'B']],
+    t('原图 4000 × 3000。这里只算像素缓冲，不含压缩和编辑开销。','Original size 4000 × 3000. Pixel buffer only, excluding compression and editing overhead.')
+  ],
+  'gps-four-satellites': [
+    t('站在街上的哪个位置？','Where are you on the street?'),
+    [[t('两边共同多算','Shared excess per side'), 0, 200, 100, 'm'], [t('右侧额外绕行','Extra path on the right'), 0, 160, 0, 'm']],
+    t('街长 1,000 米，真实位置离左端 300 米。接收机假设两侧的误差相同。','A 1,000 m street. True distance from the left is 300 m. The receiver assumes identical errors.')
+  ],
+  'why-wheels-turn-backwards': [
+    t('白点看起来往哪边转？','Which way does the dot appear to turn?'),
+    [[t('真实正转圈数／秒','Forward turns per second'), 0, 60, 23, ''], [t('拍摄帧率','Frame rate'), 10, 120, 24, 'fps']],
+    t('单个标记，按相邻两帧间最短的路径推断，忽略运动模糊。','One mark. Choose the shortest path between frames and ignore motion blur.')
+  ],
+  'qr-error-correction': [
+    t('给二维码分配像素','Budget the pixels of a QR code'),
+    [[t('二维码版本','QR version'), 1, 40, 3, ''], [t('图片边长','Image width'), 100, 900, 148, 'px']],
+    t('普通 QR 码，四周各留四格静区。整数倍宽度只解决像素对齐问题。','Standard QR symbol with a four-module margin. Whole multiples address pixel alignment only.')
+  ],
+  'rare-events-false-alarms': [
+    t('管理员会收到多少误报？','How many false alarms reach a moderator?'),
+    [[t('十万条里的广告数','Spam per 100,000'), 1, 10000, 100, ''], [t('每千条正常留言中的误报','False alarms per 1,000 genuine'), 0, 50, 10, '']],
+    t('广告召回率固定为 99%。下方为期望值，数量分别四舍五入。','Spam recall stays at 99%. Counts are rounded expected values.')
+  ],
+};
+const lab = labs[slug];
+---
+{lab && <aside class="science-lab" data-lab={slug} data-locale={lang} hidden aria-label={lab[0]}>
+  <div class="lab-top"><strong>{lab[0]}</strong><button type="button">{t('恢复示例','Reset')}</button></div>
+  {lab[1].map(([label, min, max, value, unit]) =>
+    <label><span>{label}</span><b>{value} {unit}</b><input type="range" min={min} max={max} value={value} data-unit={unit} aria-label={label} /></label>)}
+  <output aria-live="polite"></output>
+  <small>{lab[2]}</small>
+</aside>}
+<script>
+  for (const lab of document.querySelectorAll<HTMLElement>('.science-lab')) {
+    const inputs = [...lab.querySelectorAll('input')];
+    const zh = lab.dataset.locale === 'zh';
+    const t = (cn:string, en:string) => zh ? cn : en;
+    function update() {
+      const [a,b] = inputs.map(input => {
+        const label = input.value + (input.dataset.unit ? ' ' + input.dataset.unit : '');
+        input.setAttribute('aria-valuetext', label);
+        input.parentElement!.querySelector('b')!.textContent = label;
+        return input.valueAsNumber;
+      });
+      let message = '';
+      switch (lab.dataset.lab) {
+        case 'bandwidth-and-latency': {
+          const delay = (kb:number) => (kb * 8 / a).toFixed(1);
+          message = t('排队 ', 'Queue ') + delay(b) + ' ms + ' + t('发送 ', 'send ') + delay(100) + ' ms ≈ ' + delay(100+b) + ' ms';
+          break;
+        }
+        case 'pixels-and-photo-size':
+          message = (40*a) + ' × ' + (30*a) + ' px · ' + (1200*a*a*b/1048576).toFixed(3) + ' MiB';
+          break;
+        case 'gps-four-satellites': {
+          const left = 300 + a, right = 700 + a + b;
+          message = t('测得 ', 'Measured ') + left + ' m / ' + right + ' m · ' + t('估计离左端 ', 'Estimate from left ') + ((1000+left-right)/2) + ' m';
+          break;
+        }
+        case 'why-wheels-turn-backwards': {
+          const step = a % b;
+          message = 2*step === b ? t('每帧半圈，方向不确定','Half a turn per frame. Direction ambiguous.')
+            : step === 0 ? t('看起来静止','Apparently stationary')
+            : (2*step < b ? t('正转 ','Forwards ') : t('倒转 ','Backwards ')) + Math.min(step,b-step) + t(' 圈／秒',' turns/s');
+          break;
+        }
+        case 'qr-error-correction': {
+          const count = 17 + 4*a + 8;
+          const width = Math.ceil(b/count)*count;
+          message = count + t(' 格 · 每格约 ',' modules · about ') + (b/count).toFixed(2) + t(' px · 向上对齐到 ',' px each · round up to ') + width + ' px';
+          break;
+        }
+        case 'rare-events-false-alarms': {
+          const caught = a * 0.99, errors = (100000-a) * b / 1000;
+          message = t('真广告 ', 'Spam ') + Math.round(caught) + t(' 条 · 误报 ', ' · false alarms ') + Math.round(errors) +
+            t(' 条 · 警报命中率 ', ' · precision ') + (100*caught/(caught+errors)).toFixed(2) + '%';
+          break;
+        }
+      }
+      lab.querySelector('output')!.textContent = message;
+    }
+    lab.addEventListener('input', update);
+    lab.querySelector('button')!.addEventListener('click', () => {
+      inputs.forEach(input => input.value = input.defaultValue);
+      update();
+    });
+    update();
+    lab.hidden = false;
+  }
+</script>
+<style>
+  .science-lab { margin: 1.5rem 0; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; font-family: var(--font-sans); }
+  .lab-top, label { display: flex; align-items: center; justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; }
+  button { font: inherit; font-size: .86rem; color: var(--accent); cursor: pointer; background: none; padding: .4rem .1rem; border: 0; text-decoration: underline; text-underline-offset: .24em; }
+  label { margin-top: .8rem; font-size: .92rem; }
+  input { width: 100%; min-width: 0; height: 1.6rem; margin: 0; accent-color: var(--accent); }
+  b, output { color: var(--accent); font-variant-numeric: tabular-nums; }
+  output { display: block; border-top: 1px solid var(--line); padding: .85rem 0 .4rem; font-weight: 700; }
+  small { display:block; color: var(--muted); line-height: 1.6; }
+</style>

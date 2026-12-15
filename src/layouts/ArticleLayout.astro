@@ -4,6 +4,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import { familyOf } from '../data/series.mjs';
 import CasePanel from '../components/CasePanel.astro';
+import ScienceLab from '../components/ScienceLab.astro';
 import TOC from '../components/TOC.astro';
 import ReaderPanel from '../components/ReaderPanel.astro';
 import ReadingTools from '../components/ReadingTools.astro';
@@ -69,6 +70,7 @@ const jsonLd = {
           <TOC headings={headings} lang={lang} compact />
         </details>}
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
+        {tags.includes(zh ? '科普' : 'Explainers') && <ScienceLab lang={lang} slug={slug} />}
         <div class="prose"><slot /></div>
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>

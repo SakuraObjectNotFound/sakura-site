@@ -263,6 +263,46 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".front-search a").click()
         expect(page.locator(".reader-account li a").first).to_have_attribute("href", slug)
 
+    def test_explainer_labs(self):
+        page = self.page
+        # Each fixture exercises a change, then verifies that Reset restores the worked example.
+        cases = [
+            ("bandwidth-and-latency", 0, 100, "240.0 ms", "48.0 ms"),
+            ("pixels-and-photo-size", 0, 50, "4000 × 3000", "2000 × 1500"),
+            ("gps-four-satellites", 1, 40, "300 m", "280 m"),
+            ("why-wheels-turn-backwards", 1, 60, "1", "23"),
+            ("qr-error-correction", 0, 6, "148 px", "196 px"),
+            ("rare-events-false-alarms", 0, 10000, "9.02%", "91.67%"),
+        ]
+        for prefix in ("/zh", ""):
+            for slug, index, value, start, end in cases:
+                with self.subTest(slug=slug, prefix=prefix):
+                    page.goto(f"{self.base}{prefix}/blog/{slug}/")
+                    panel = page.locator("[data-lab]")
+                    expect(panel).to_be_visible()
+                    result = panel.locator("output")
+                    expect(result).to_contain_text(start)
+                    control = panel.locator("input").nth(index)
+                    control.fill(str(value))
+                    expect(result).to_contain_text(end)
+                    panel.get_by_role("button").click()
+                    expect(result).to_contain_text(start)
+                    if slug == "why-wheels-turn-backwards":
+                        control.fill("46")
+                        expect(result).to_contain_text("半圈" if prefix else "Half a turn")
+                    self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_long_read_topics(self):
+        for prefix, topics in [("/zh", ("科普", "技术长文")), ("", ("Explainers", "Deep dives"))]:
+            self.page.goto(f"{self.base}{prefix}/blog/")
+            for topic, slug in zip(topics, ("gps-four-satellites", "sqlite-seek-pagination")):
+                button = self.page.locator(f'[data-article-topic="{topic}"]')
+                expect(button).to_be_visible()
+                button.click()
+                self.page.reload()
+                expect(button).to_have_attribute("aria-pressed", "true")
+                expect(self.page.locator(f'[data-article-grid] a[href$="/{slug}/"]')).to_be_visible()
+
     def test_directory(self):
         page = self.page
         page.goto(self.base + "/zh/blog/")

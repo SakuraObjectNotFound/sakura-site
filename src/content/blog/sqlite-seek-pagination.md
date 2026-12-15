@@ -1,0 +1,95 @@
+---
+title: "SQLite pagination under inserts, tested on 100,000 rows"
+description: "Two indexed queries agree on the next three posts until a writer publishes one more. Reproduce the duplicate in SQLite, then count the work saved by a cursor."
+pubDate: "2026-12-15"
+tags: ["Deep dives","SQLite","SQL","Pagination"]
+summaryZh: "一张十万行的文章表，两种查询都命中索引。先数数据库走了多少步，再趁读者翻页时偷偷发一篇新稿，看看哪种分页把旧文章又端了上来。"
+featured: false
+draft: false
+---
+
+The last post on a page has ID 10001. A reader taps Next and meets 10001 again. I love a reader who revisits a good article, but this feels a little desperate.
+
+I reduced the problem to a SQLite table with 100,000 rows. With no writes, two pagination queries return the same three posts. Insert one row and their answers diverge. The experiment also shows why two queries that both use an index can do very different amounts of work deep in a feed.
+
+## Give posts in the same second a definite order
+
+The table has a synthetic publication time called `ts` and a unique integer `id`. Integer division by three deliberately puts several articles at the same time. This is a more revealing fixture than spacing every article one second apart.
+
+Order by time descending, then ID descending. Keep both values from the last row shown. The next row must have an earlier time, or the same time with a smaller ID. SQLite row values express this in one comparison. The left column decides first and the right breaks ties.
+
+IDs 10001, 10000 and 9999 all have timestamp 3333. End a page at 10001 and a cursor asking for a time below 3333 skips the next two articles. Allow equality and the first article can come back. Including the unique ID in both the order and the comparison tells us exactly where the reader stopped.
+
+## Have SQLite count some of the work
+
+Save the following program as `pages.py` and run `python3 pages.py`. It uses only the Python 3.12 standard library. I ran Python 3.12.3 linked to SQLite 3.45.1. The database lives in memory and the question marks bind parameters.
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE post(id INTEGER PRIMARY KEY, ts INTEGER NOT NULL)")
+db.executemany("INSERT INTO post VALUES (?, ?)",
+               [(i, i // 3) for i in range(1, 100001)])
+db.execute("CREATE INDEX feed ON post(ts DESC, id DESC)")
+offset = "SELECT ts,id FROM post ORDER BY ts DESC,id DESC LIMIT 3 OFFSET ?"
+seek = ("SELECT ts,id FROM post WHERE (ts,id) < (?,?) "
+        "ORDER BY ts DESC,id DESC LIMIT 3")
+
+def measure(sql, args):
+    ticks = []
+    db.set_progress_handler(lambda: ticks.append(1), 100)
+    try:
+        rows = db.execute(sql, args).fetchall()
+    finally:
+        db.set_progress_handler(None, 0)
+    return [row[1] for row in rows], len(ticks)
+
+last = db.execute(offset, (89997,)).fetchall()[-1]
+print(sqlite3.sqlite_version)
+print(measure(offset, (90000,)))
+print(measure(seek, last))
+db.execute("INSERT INTO post VALUES (100001, 99999)")
+print(measure(offset, (90000,))[0])
+print(measure(seek, last)[0])
+```
+
+The previous page starts at offset 89997 and contains three rows. I use an offset once to simulate a point the reader has already reached. Measurement starts with the next request. In a scrolling interface the client would return the previous boundary.
+
+```text
+3.45.1
+([10000, 9999, 9998], 1800)
+([10000, 9999, 9998], 0)
+[10001, 10000, 9999]
+[10000, 9999, 9998]
+```
+
+## Zero callbacks still represents work
+
+The progress handler fires approximately every hundred virtual machine instructions. The 1800 counts callbacks. It tells us neither elapsed milliseconds nor a precise number of rows or disk reads. The second query did too little work to trigger even one callback in this run. A different version or plan can move those counts.
+
+Both queries can exploit the existing order. The offset query still has to advance past 90,000 entries before delivering anything. The cursor supplies a boundary the index can seek to. This index also covers the selected columns. No large article bodies have to be fetched. With summaries, permissions and categories in play, inspect `EXPLAIN QUERY PLAN` for the real filters and watch for temporary sorting structures.
+
+For a feed filtered by equality on a category, try putting the category first in the composite index. Measure the category feed and the global feed separately. An order perfect for one category can make the global chronological feed awkward.
+
+## Two promises when a new article arrives
+
+The inserted row is newer than every existing row. Position 90,001 now belongs to the last article on the preceding page, so the offset returns it again. The saved boundary still leads to 10000. Delete an article near the front instead and a fixed offset can skip a post.
+
+An editor can still move a previously read article behind the cursor by changing its publication time. For a reproducible export I would use a consistent read snapshot or save the matching IDs and revisions. Holding a database read transaction for days while a phone user takes breaks is an expensive bargain.
+
+I would bind the filters, sort version and boundary together in the interface. Reset on a category change and recheck access on every request. To indicate another page, fetch one extra row. Build the next cursor from the last row actually displayed. Using the lookahead row silently drops it.
+
+## Sources and further reading
+
+[SQLite row values](https://www.sqlite.org/rowvalue.html) · [Query planning](https://www.sqlite.org/queryplanner.html) · [Reading plans](https://www.sqlite.org/eqp.html)
+
+[Retries after a commit](/blog/idempotent-retries-sqlite/) · [Passing a cursor to a tool](/blog/java-tool-pagination/)
+
+## Reflections
+
+The most valuable test data here was three equal timestamps. Make the group straddle a page boundary, then insert a new post. Leave either step out and it becomes remarkably easy to produce a reassuring test report.
+
+## A question to consider
+
+If the next feature is a ranking by changing like counts, should readers see live positions or a stable browsing session? Would the same two cursor fields suffice?

@@ -1,0 +1,99 @@
+---
+title: "When combining two search rankings makes one answer worse"
+description: "Run a four-query experiment with keyword and semantic rankings. A better result for ETag hides a worse result for photos, even though the final scores are tied."
+pubDate: "2026-12-15"
+tags: ["Deep dives","Search","RAG","Python"]
+summaryZh: "读者搜“鼠标拖不动”，文章写的却是“网络延迟”。拿本站四个真实选题编一套小考卷，亲手让融合排序救回一道题，再看它怎样丢掉另一道。"
+featured: false
+draft: false
+---
+
+One reader asks why dragging a remote window feels like pulling a rubber band. The headline mentions gigabit broadband. Another reader types four characters, ETag. The first would like a search engine that understands a metaphor. The second would appreciate some respect for those four characters.
+
+The search backend here uses SQLite FTS5 to find terms in articles. Before adding semantic search, there is a cheap experiment I like. Prepare questions with clear answers and make two rankings disagree on purpose. It becomes much easier to say which readers benefit from another service.
+
+## Reduce the library to four cards
+
+Take four subjects from this collection. A covers HTTP cache validation, B covers photo dimensions and file size, C covers thread pool queues and D covers remote desktop latency. Group the English and Chinese versions under a common article ID. Choose the displayed language later.
+
+I constructed both rankings below as test inputs. No vector model produced them, and they say nothing about live rankings. The subjects are real articles. Prescribing the order makes the same disagreement reproducible on a different machine. The code uses short query labels.
+
+| Question | Desired first result | Term ranking | Semantic ranking |
+|---|---|---|---|
+| What does ETag do? | A | A, D | C, A |
+| Why are the photo sizes so different? | B | C, D | B, C |
+| What happens when a pool queue fills? | C | D, C | C, B |
+| Why does my remote mouse lag? | D | None | D, C |
+
+## Give each list a vote
+
+Raw retrieval scores live on different scales. A score of 0.8 from one system and 12 from another tell us little about their relative confidence. Reciprocal rank fusion gives an article at rank r a contribution of `1 / (k + r)`. Sum its contributions and give it nothing for an absent list.
+
+Start ranks at one and set the constant to 60. First place earns about 0.01639 and second earns 0.01613. That small gap rewards an article mentioned by both lists. This is the rule about to get us into trouble.
+
+Save the program as `rank.py` and run `python3 rank.py` with Python 3.12. Each list keeps the first occurrence of a document, then assigns consecutive ranks to the survivors. Equal scores break by ID for repeatability.
+
+```python
+from collections import defaultdict
+
+def fuse(*lists, k=60):
+    scores = defaultdict(float)
+    for results in lists:
+        for rank, doc in enumerate(dict.fromkeys(results), 1):
+            scores[doc] += 1 / (k + rank)
+    return sorted(scores, key=lambda doc: (-scores[doc], doc))
+
+cases = [
+    ("ETag", "A", ["A", "D"], ["C", "A"]),
+    ("photo size", "B", ["C", "D"], ["B", "C"]),
+    ("queue full", "C", ["D", "C"], ["C", "B"]),
+    ("mouse lag", "D", [], ["D", "C"]),
+]
+
+for mode in ("words", "meaning", "both"):
+    hits = 0
+    for query, gold, words, meaning in cases:
+        ranked = {"words": words, "meaning": meaning,
+                  "both": fuse(words, meaning)}[mode]
+        hits += gold in ranked[:1]
+        print(query, ranked[:2])
+    print(mode, hits, "/", len(cases))
+```
+
+## Three correct answers, a different loser
+
+On Python 3.12.3 the term list alone gets one of four first positions right. The semantic list gets three. Fusion also gets three. Here are its top two results per query.
+
+```text
+ETag ['A', 'C']
+photo size ['C', 'B']
+queue full ['C', 'D']
+mouse lag ['D', 'C']
+both 3 / 4
+```
+
+On the first question, A appears in both lists and wins back the top spot from C. The second produces a wonderfully symmetrical failure. The thread pool article C takes first in terms and second in meaning, about 0.03252 in total. The actual photo article B gets one first-place vote worth 0.01639. The algorithm is delighted. The reader is puzzled.
+
+Reducing the constant alone cannot rescue B here. For any nonnegative k, C already has a first-place vote identical to B’s, plus a second-place vote. Change candidate quality, change the relative weights or ask a reranker to read the question and passages again. Ruling out one ineffective tuning knob is the first saving from the exercise.
+
+## A quiet source of duplicates in a bilingual library
+
+An English page, its Chinese edition, the summary and two adjacent passages might all occupy separate results. For article recommendations I would group by stable article ID within each list before fusion. For evidence in an answer I also need the exact language, passage location and source revision. Losing the best paragraph during grouping can still leave the assistant with little to say.
+
+For a real evaluation I would gather colloquial Chinese, English questions, exact identifiers and cross-language queries. Reserve unseen questions in each group. Label a set of acceptable articles per query and keep some genuinely unanswerable questions. First ask whether evidence appears anywhere in the top ten. Then check whether the first hit helps. A reranker cannot read a document that never made the list.
+
+Finally record waiting time and which routes succeeded per question. If semantics times out, keep the keyword results and record a degraded run. Quietly dropping slow queries can win the next release a suspiciously cooperative test set.
+
+## Sources and further reading
+
+[SQLite FTS5](https://sqlite.org/fts5.html) · [Elastic on reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
+
+[Working out rank contributions](/blog/java-ai-workshop-rffusion/) · [Evaluating retrieval and answers](/blog/evaluate-rag-retrieval-and-answers/)
+
+## Reflections
+
+The three-all score could have ended the experiment. Looking at the changed mistakes showed me that a reader looking for photos paid for an improvement to someone else’s ETag search. That exchange belongs in the release notes.
+
+## A question to consider
+
+How much priority would you give an exact exception class pasted into search? Which counterexample would keep the exact match from burying an article that explains the cause?

@@ -17,7 +17,8 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? '';
   kind.hidden = false;
   search.value = params.get('q') ?? '';
-  let expanded = topics.slice(8).some(b => b.dataset.articleTopic === topic);
+  const visibleTopics = topics.filter(button => !button.hidden).length;
+  let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
   let limit = pageSize;
   let catalogue: Promise<Article[]> | undefined;
   let revision = 0;
@@ -45,7 +46,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   function markTopics() {
     topics.forEach((button, index) => {
       const active = button.dataset.articleTopic === topic;
-      button.hidden = index >= 8 && !expanded && !active;
+      button.hidden = index >= visibleTopics && !expanded && !active;
       button.classList.toggle('active', active);
       button.setAttribute('aria-pressed', String(active));
     });
