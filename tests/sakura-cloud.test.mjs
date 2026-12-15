@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { onRequest } from '../workers/community.js';
 import { SakuraBudget, limits, transition } from '../workers/sakura-budget.js';
@@ -310,6 +311,14 @@ test('site profile, weather and date answers require authorization, skip AI and 
   assert.equal((await directAnswer({...question,question:'把今天天气怎么样翻译成英文'})),undefined);
 });
 
+test('production Workers support redirect error for both weather and direct model requests',()=>{
+  // Node fetch accepts this option even when workerd would reject before sending.
+  const config = JSON.parse(readFileSync(new URL('../wrangler.workers.jsonc',import.meta.url),'utf8'));
+  const flags = config.compatibility_flags ?? [];
+  assert.ok(!flags.includes('no_fetch_redirect_error'));
+  assert.ok(config.compatibility_date >= '2026-12-22' || flags.includes('fetch_redirect_error'));
+});
+
 test('weather uses only city and coordinates, rejects stale forecasts and never guesses',async()=>{
   const calls=[];
   const now=new Date().toISOString().slice(0,16);
@@ -320,6 +329,8 @@ test('weather uses only city and coordinates, rejects stale forecasts and never 
     calls.push(new URL(url));
     assert.equal(init.headers,undefined);
     assert.equal(init.redirect,'error');
+    assert.equal(init.cf.cacheTtlByStatus['300-599'],-1);
+    assert.equal(init.cf.cacheTtlByStatus['200'], calls.at(-1).hostname.startsWith('geocoding-') ? 86400 : 600);
     return Response.json(calls.at(-1).hostname.startsWith('geocoding-') ?
       {results:[{name:'深圳',latitude:22.5,longitude:114.1,country:'中国'}]}:weather);
   };
@@ -333,6 +344,8 @@ test('weather uses only city and coordinates, rejects stale forecasts and never 
   assert.match((await run('明天深圳会下雨吗')).answer,/75%/);
   assert.match((await directAnswer({lang:'en',question:'Weather in Tokyo today?'},send)).answer,/20°C/);
   assert.equal(calls[4].searchParams.get('name'),'Tokyo');
+  assert.match((await run('深圳天气怎么样？')).answer,/深圳.*\n.*20°C/);
+  assert.equal(calls[6].searchParams.get('name'),'深圳');
   weather.current.time='2000-01-01T12:00';
   assert.equal((await run('深圳天气')).provider,'notice');
 });

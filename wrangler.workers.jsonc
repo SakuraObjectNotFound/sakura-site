@@ -3,6 +3,7 @@
   "account_id": "c4fd9389c3eeb5863b0888854c9d8754",
   "main": "workers/index.js",
   "compatibility_date": "2026-12-10",
+  "compatibility_flags": ["fetch_redirect_error"],
   "workers_dev": true,
   "preview_urls": false,
   "keep_vars": true,

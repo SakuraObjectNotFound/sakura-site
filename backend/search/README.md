@@ -56,6 +56,8 @@ sakura-ai ask '背影的作者是谁？'
 
 ## 天气与时间
 
+天气和模型直连请求均禁用自动重定向。兼容日期早于 2026-12-22 时，保留 Wrangler 的 [`fetch_redirect_error` 开关](https://developers.cloudflare.com/workers/configuration/compatibility-flags/)。缺少该开关时，Workers 会在发出请求前拒绝 `redirect: "error"`，Node 测试仍可能通过。调整部署配置时应在 workerd 中复测“深圳天气怎么样？”和模型直连请求。城市查询与天气预报只缓存成功结果，分别缓存 24 小时和 10 分钟。
+
 网站可直接查询城市天气，例如“深圳今天天气怎么样”“明天北京会下雨吗”或 “Weather in Tokyo today”。未给城市会提示补全问题，不读取 GPS 或 IP 定位。站内工具通过 Worker 访问固定的 [Open-Meteo 城市查询](https://open-meteo.com/en/docs/geocoding-api)和[天气预报](https://open-meteo.com/en/docs)，按最匹配的城市展示地点和当地日期，支持今天至后天。天气数据为模型估计，天气与站点信息计入用户提问次数，不消耗推理预留。仅本地模式限制的是模型推理，天气仍需联网。GCP 的命令行问答服务维持仅本机网络权限。天气免费接口适用于[无广告、无订阅的非商业站点](https://open-meteo.com/en/terms)，若增加广告或开始商业运营，请先调整天气服务。
 
 ## 云端通道

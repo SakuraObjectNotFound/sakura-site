@@ -35,7 +35,9 @@ function weatherQuery(q) {
 
 async function readAPI(url,send) {
   const response = await send(url.toString(),{redirect:'error',signal:AbortSignal.timeout(4200),
-    cf:{cacheTtl: url.hostname.startsWith('geocoding-') ? 86400 : 600, cacheEverything:true}});
+    cf:{cacheEverything:true, cacheTtlByStatus:{
+      '200':url.hostname.startsWith('geocoding-') ? 86400 : 600, '300-599':-1,
+    }}});
   if (!response.ok) throw Error('weather');
   return response.json();
 }
