@@ -35,17 +35,17 @@ const title = t('站务管理','Administration');
           <label for="sakura-mode">{t('全站设置','Site preference')}</label>
           <select id="sakura-mode" disabled></select>
         </div>
-        <p>{t('自动路由由 GCP 上的 Gemma 识别任务，忙碌或超时会改用快速规则。也可以直接使用快速规则，或为全站指定一个优先模型。','Auto routing uses Gemma on GCP to identify the task. If it is busy or times out, rules take over. You can also use rules alone or pick a site-wide preference.')}</p>
+        <p>{t('自动路由先按规则分工。意图不明确时，Qwen3-8B 可根据问题片段判断任务。快速规则会跳过这一步。也可以指定全站优先使用的文本模型。','Auto mode uses rules first. Qwen3-8B can classify an excerpt of an ambiguous question. Rules mode skips classification. You can also choose a preferred text model for the site.')}</p>
         <fieldset id="sakura-routing" hidden>
           <legend>{t('模型分工','Model assignments')}</legend>
-          <p>{t('保留“自动选择”即可。也可指定每类任务的优先模型，选“仅本地”后该类任务不再调用云端。箭头按当前地区、额度和冷却状态显示首选和备用。评论仅由 Cloudflare 或本地处理。','Leave each task on Automatic or pick a preferred model. Local only disables cloud calls for that task. Arrows show the first choice and backup for your region, quota and cooldowns. Comments stay on Cloudflare or GCP.')}</p>
+          <p>{t('可以为每类任务指定首选模型。箭头显示目前可用的首选和备用。选择“仅检索”后，该类任务停止生成，评论建议也会停用。评论仅由 Cloudflare 分析。','Pick a preferred model for each task. Arrows show available choices in order. Search only disables generation for that task, including comment suggestions. Only Cloudflare analyzes comments.')}</p>
           <div id="sakura-routes"></div>
         </fieldset>
         <div class="sakura-mode">
           <button type="button" id="sakura-save" disabled>{t('保存','Save')}</button>
           <button type="button" id="sakura-refresh">{t('刷新状态','Refresh')}</button>
         </div>
-        <p>{t('硅基流动的六款模型共用一个密钥，各自按最近 60 秒的请求量和预留 token 限流，不设每日上限。标签表示推荐用途。每题最多尝试两个云端通道。','Six SiliconFlow models share a key. Each has a rolling 60-second request and token budget with no daily cap. Tags suggest uses. At most two cloud calls per question.')}</p>
+        <p>{t('硅基流动共用一个密钥，各模型独立按分钟限流。检索排序、识字、看图、转写和绘图按需调用。绘图最多每分钟 2 张、滚动 24 小时 400 张。每次提问最多调用两次云模型，包含分类和排序。全站“仅检索”会停用所有云模型和上传。','SiliconFlow models share a key with separate minute limits. Ranking, OCR, image Q&A, transcription and drawing run on demand. Images are limited to 2 per minute and 400 per rolling 24 hours. Each question allows two calls including classification and ranking. Site-wide Search only disables all cloud models and uploads.')}</p>
         <p id="sakura-usage"></p>
         <div id="sakura-models"></div>
         <p>{t('每人每分钟最多 5 次，全站 15 次。仅使用硅基流动的提问不扣日额度。其他服务和工具每天每人 20 次、站长 60 次、全站 400 次，北京时间 08:00 重置。预留量为本站估算，实际限流及计费以服务商为准。','Up to 5 questions per minute per member and 15 site-wide. SiliconFlow-only requests use no daily slots. Other services and tools allow 20 per member, 60 for the owner and 400 total per day. Resets at 00:00 UTC. Reservations are estimates. Provider limits and prices apply.')}</p>

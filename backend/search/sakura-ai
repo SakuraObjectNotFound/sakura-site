@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Operator CLI for sakura-search, intended for use on the model host."""
+"""Operator CLI for sakura-search, intended for use on the search host."""
 import argparse
 import http.client
 import json
@@ -11,7 +11,7 @@ from contextlib import closing
 
 
 def call(question="", lang="zh"):
-    with closing(http.client.HTTPConnection("127.0.0.1", 18087, timeout=40 if question else 2)) as conn:
+    with closing(http.client.HTTPConnection("127.0.0.1", 18087, timeout=3)) as conn:
         if question:
             body = {"question": question, "visitor": "local-cli", "lang": lang}
             conn.request("POST", "/ask", json.dumps(body), {"Content-Type": "application/json"})
@@ -28,7 +28,7 @@ def ready():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="管理本站资料问答")
+    parser = argparse.ArgumentParser(description="管理本站资料检索")
     parser.add_argument("action", choices=["on", "off", "status", "ask", "refresh"])
     parser.add_argument("question", nargs="?")
     parser.add_argument("--lang", choices=["zh", "en"], default="zh")
@@ -41,12 +41,13 @@ def main():
         try:
             result = call(question, args.lang)
         except (OSError, http.client.HTTPException, ValueError):
-            sys.exit("问答服务未就绪")
+            sys.exit("检索服务未就绪")
         if result.get("busy"):
-            sys.exit("问答正忙，请稍后重试")
+            sys.exit("检索正忙，请稍后重试")
         if not result.get("available"):
-            sys.exit("问答服务未就绪")
-        print(result.get("answer") or "资料不足，暂时无法确认答案。")
+            sys.exit("检索服务未就绪")
+        if result.get("answer"):
+            print(result["answer"])
         for source in result["sources"]:
             print(source["date"], source["title"], source["url"])
         return
@@ -63,13 +64,13 @@ def main():
     if args.action == "off":
         subprocess.run(["systemctl", "disable", "--now", target], check=True)
         subprocess.run(["systemctl", "stop", "sakura-index.timer", "sakura-index.service",
-                        "sakura-answer.service", "sakura-model.service"], check=True)
+                        "sakura-answer.service"], check=True)
     if args.action == "refresh":
         if subprocess.call(["systemctl", "is-active", "--quiet", target]):
-            sys.exit("资料问答已关闭")
+            sys.exit("资料检索已关闭")
         subprocess.run(["systemctl", "start", "sakura-index.service"], check=True)
-    print("问答就绪" if ready() else "问答已关闭或未就绪")
-    subprocess.run(["systemctl", "show", "-p", "Id,ActiveState", target, "sakura-model.service",
+    print("检索就绪" if ready() else "检索已关闭或未就绪")
+    subprocess.run(["systemctl", "show", "-p", "Id,ActiveState", target,
                     "sakura-answer.service", "sakura-index.timer"], check=True)
 
 

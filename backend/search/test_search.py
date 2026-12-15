@@ -19,21 +19,14 @@ class SearchTests(unittest.TestCase):
         ]
         corpus.ingest(self.db, "zh", json.dumps(rows).encode())
 
-    def test_local_router_is_bounded_and_returns_only_known_roles(self):
-        mock = {"choices":[{"message":{"content":"D"}}]}
-        with patch.object(answer, "CACHE", {}), patch.object(answer, "model", return_value=mock) as generate:
-            q = "Debug " + "x" * 800 + " here"
-            self.assertEqual(answer.classify(q), "code")
-            payload = generate.call_args.args[0]
-            self.assertEqual(payload["max_tokens"], 1)
-            self.assertLess(len(payload["messages"][1]["content"]), 250)
-            self.assertEqual(payload["grammar"], "root ::= [ABCDEF]")
-            self.assertEqual(answer.classify(q), "code")
-            generate.assert_called_once()
-            self.assertNotIn("Debug", str(answer.CACHE))
-            for result in ["review", "zai", "A or B", "", "ABC", "https://example.com"]:
-                mock["choices"][0]["message"]["content"] = result
-                self.assertIsNone(answer.classify("different request"))
+    def test_health_requires_only_index(self):
+        db = sqlite3.connect(":memory:")
+        self.db.commit()
+        self.db.backup(db)
+        with patch.object(answer, "index", return_value=db):
+            self.assertTrue(answer.ready())
+        self.assertFalse(hasattr(answer, "model"))
+        self.assertFalse(hasattr(answer, "classify"))
 
     def test_chinese_author_and_latin(self):
         q = "《背影》的作者是谁？"
@@ -48,33 +41,24 @@ class SearchTests(unittest.TestCase):
         db = sqlite3.connect(":memory:")
         self.db.commit()
         self.db.backup(db)
-        with patch.object(answer, "index", return_value=db), patch.object(answer, "model") as generate:
+        with patch.object(answer, "index", return_value=db):
             hits = answer.context("背影的作者是谁", "zh")
         self.assertEqual(hits[0]["title"], "背影")
         self.assertIn("朱自清", hits[0]["text"])
         self.assertLessEqual(len(hits[0]["text"]), 1100)
-        generate.assert_not_called()
 
-    def test_general_translation_code_and_empty_search(self):
-        mock = {"choices":[{"message":{"content":"Hello world"}, "finish_reason":"stop"}]}
-        with patch.object(answer, "index", side_effect=AssertionError), patch.object(answer, "model", return_value=mock):
-            result = answer.answer("把今天的你好世界翻译成英文", "zh")
-            self.assertEqual(result, {"answer":"Hello world","kind":"general","sources":[]})
-            mock["choices"][0]["message"]["content"] = "if (x < 2) return;"
-            self.assertIn("<", answer.answer("Write a short conditional", "en")["answer"])
-        with patch.object(answer, "index", return_value=self.db), patch.object(answer, "model", return_value=mock):
-            self.assertEqual(answer.answer("Why do leaves look green?", "en")["kind"], "general")
+    def test_public_results_hide_raw_text_and_empty_search_is_honest(self):
+        with patch.object(answer, "index", return_value=self.db):
+            result = answer.answer("背影的作者是谁", "zh")
+        self.assertEqual(result["answer"], "《背影》的作者是朱自清。")
+        self.assertNotIn("text", result["sources"][0])
+        for lang, q in [("zh", "本网站作者是谁"), ("en", "Who owns this site?")]:
+            self.assertIn("SakuraObjectNotFound", answer.answer(q, lang)["answer"])
+        self.assertIsNone(answer.site_answer("本站《背影》的作者是谁", "zh"))
 
-    def test_about_and_current_questions_do_not_hallucinate(self):
-        with patch.object(answer, "model", side_effect=AssertionError):
-            for lang, q in [("zh","本网站作者是谁"),("en","Who owns this site?")]:
-                result = answer.answer(q, lang)
-                self.assertIn("SakuraObjectNotFound", result["answer"])
-                self.assertTrue(result["sources"][0]["url"].endswith("/about/"))
-            self.assertIsNone(answer.site_answer("本站《背影》的作者是谁", "zh"))
-            self.assertEqual(answer.answer("今天天气怎么样", "zh")["kind"], "notice")
-            with patch.object(answer, "index", return_value=self.db):
-                self.assertEqual(answer.answer("今天的汇率", "zh")["kind"], "notice")
+    def test_current_questions_do_not_hallucinate(self):
+        with patch.object(answer, "index", return_value=self.db):
+            self.assertEqual(answer.answer("今天的汇率", "zh")["kind"], "notice")
 
     def test_fetch_preserves_previous_index(self):
         with self.assertRaises(ValueError):
@@ -126,28 +110,18 @@ class SearchTests(unittest.TestCase):
         corpus.ingest(self.db, "zh", json.dumps(rows).encode())
         hits = retrieve(self.db, "MCP 是什么", "zh")
         self.assertIn("guide", hits[0]["url"])
-        with patch.object(answer, "model") as generate:
-            for hit in hits:
-                self.assertEqual(answer.summarize("MCP 是什么", "zh", hit), "")
-            generate.assert_not_called()
+        for hit in hits:
+            self.assertEqual(answer.summarize("MCP 是什么", "zh", hit), "")
 
-    def test_review_suggestion_filters_contacts_and_links(self):
-        mock = {"choices":[{"message":{"content":"Please check the wording."}, "finish_reason":"stop"}]}
-        with patch.object(answer, "model", return_value=mock) as generate:
-            out = answer.staff_suggestion("review", "Email person@example.org " + "x"*400, "en")
-            self.assertTrue(out["excerpt"])
-            self.assertEqual(out["suggestion"], "Please check the wording.")
-            self.assertNotIn("person@example.org", str(generate.call_args))
-            mock["choices"][0]["message"]["content"] = "Visit https://example.org"
-            self.assertEqual(answer.staff_suggestion("reply", "test", "zh")["suggestion"], "")
+    def test_semantic_candidates_and_public_limit(self):
+        rows = [dict(title=f"天气变化 {i}", text="天气变化", href=f"/zh/blog/example-{i}/", date="")
+                for i in range(9)]
+        corpus.ingest(self.db, "zh", json.dumps(rows).encode())
+        q = "本站语义搜索天气变化相关文章"
+        self.assertEqual(len(retrieve(self.db, q, "zh")), 3)
+        self.assertEqual(len(retrieve(self.db, q, "zh", limit=6)), 6)
 
-    def test_output_and_rate_limit(self):
-        top = retrieve(self.db, "RAG", "zh")[0]
-        top["text"] = "RAG 是一种根据材料回答问题的方法。"
-        for bad in ("<think>thinking", "请访问 https://example.org", "回答 998877", "UNKNOWN"):
-            result = {"choices": [{"message": {"content": bad}, "finish_reason": "stop"}]}
-            with patch.object(answer, "model", return_value=result):
-                self.assertFalse(answer.summarize("RAG", "zh", top))
+    def test_rate_limit(self):
         with patch("answer.time.monotonic", return_value=100):
             self.assertEqual([answer.permit("test") for _ in range(6)], [True]*5 + [False])
 

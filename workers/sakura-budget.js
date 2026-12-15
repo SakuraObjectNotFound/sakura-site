@@ -1,4 +1,4 @@
-import { siliconModels, isSilicon, tokenReserve } from './sakura-models.js';
+import { siliconModels, tools, activeTool, isSilicon, tokenReserve } from './sakura-models.js';
 
 // One object for the whole production Worker, including all languages and both model tasks.
 // Charge before dispatch. A timeout may still consume the provider's quota, so never refund attempts.
@@ -8,7 +8,10 @@ export const group = id => id === 'glm' || id === 'gemma' ? 'cloudflare' : isSil
 const modes = ['auto', 'rules', 'glm', 'gemma', 'zai', 'zhipu', ...Object.keys(siliconModels), 'google', 'local', 'off'];
 
 // Site limits, not an estimate of the account's remaining provider quota.
-const rpm = 15, tpm = 48000;
+const tpm = 48000;
+const capacity = id => id === 'sfDraw' ? 2 : 15;
+// Retain a rolling day for images across UTC resets. Never refund a timed-out generation.
+const images = (state,now) => (state.images || []).filter(t => t > now - 86400000);
 function activity(state,id,now) {
   const calls = (state.windows?.[id] ?? []).filter(([at]) => at > now - 60000);
   const tokens = calls.reduce((sum,[,cost]) => sum + cost,0);
@@ -17,20 +20,23 @@ function activity(state,id,now) {
 
 function snapshot(state,id,now) {
   const {calls,tokens} = activity(state,id,now);
+  const rpm = capacity(id);
+  const count = id === 'sfDraw' ? images(state,now).length : 0;
   return {rpm,tpm,requests:calls.length,tokens,
-    ready:calls.length < rpm && tokens + tokenReserve(id,[]) <= tpm};
+    ...(id === 'sfDraw' ? {images:count,ipd:400} : {}),
+    ready:count < 400 && calls.length < rpm && tokens + tokenReserve(id,[]) <= tpm};
 }
 
 export function transition(previous, input, now) {
   const day = Math.floor(now / 86400000);
   const minute = Math.floor(now / 60000);
   const state = previous?.day === day ? previous : {
-    day, windows:previous?.windows ?? {}, mode:previous?.mode ?? 'auto', preferences:previous?.preferences ?? {}, users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
+    day, images:previous?.images ?? [], windows:previous?.windows ?? {}, mode:previous?.mode ?? 'auto', preferences:previous?.preferences ?? {}, users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
   };
   const {op, id} = input;
   const status = () => ({
     mode:state.mode, version:state.version, preferences:state.preferences ?? {}, usage:state.usage, metrics:state.metrics, limits,
-    silicon:Object.fromEntries(Object.keys(siliconModels).map(key => [key,snapshot(state,key,now)])),
+    silicon:Object.fromEntries([...Object.keys(siliconModels),...Object.keys(tools).filter(k => activeTool(k,now))].map(key => [key,snapshot(state,key,now)])),
     resetAt:(day + 1) * 86400000, reserved:(state.usage.cloudflare || 0) * 80,
   });
   const done = (result, write = true) => ({ result, state, write });
@@ -87,7 +93,13 @@ export function transition(previous, input, now) {
     const cost = input.tokens;
     if (!Number.isSafeInteger(cost) || cost < tokenReserve(id,[])) return deny('invalid');
     const {calls,tokens} = activity(state,id,now);
-    if (calls.length >= rpm || tokens + cost > tpm) return deny('skip');
+    if (Object.hasOwn(tools,id) && !activeTool(id,now)) return deny('skip');
+    if (calls.length >= capacity(id) || tokens + cost > tpm) return deny('skip');
+    if (id === 'sfDraw') {
+      const previous = images(state,now);
+      if (previous.length >= 400) return deny('skip');
+      state.images = [...previous,now];
+    }
     (state.windows ??= {})[id] = [...calls,[now,cost]];
   } else if ((state.usage[bucket] || 0) >= limits[bucket]) return deny('skip');
   // Deduct the daily question only when an eligible non-SiliconFlow call can be made.

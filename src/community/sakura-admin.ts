@@ -5,8 +5,9 @@ type Overview = {
   preferences?: Record<string,string>;
   routes?: Record<string,{choices:string[];next:string[]}>;
   version: number; mode: string; local: boolean; locked: boolean;
-  silicon?: Record<string,{requests:number;rpm:number;tokens:number;tpm:number}>;
+  silicon?: Record<string,{requests:number;rpm:number;tokens:number;tpm:number;images?:number;ipd?:number}>;
   limits: Record<string,number>; usage: Record<string,number>; reserved: number;
+  tools?: Record<string,string>;
   models: Record<string,string>; deployment?:string; issues?:Record<string,string | null>;
   metrics: Record<string,{attempts:number; failures:number; latency:number; cooldown:number; lastError?:string}>;
 };
@@ -24,7 +25,7 @@ export function setupSakuraAdmin(zh:boolean) {
   const routes = el('routes');
   const {roles,name,describe,tags,routing:routeNames} = sakuraLabels(zh);
   const byTask = () => ['auto','rules'].includes(mode.value);
-  const preference = (key:string,model?:string) => key === 'local' ? t('仅本地','Local only') : name(key,model);
+  const preference = (key:string,model?:string) => key === 'local' ? t('仅检索','Search only') : name(key,model);
   const changes:Record<string,string> = {};
   mode.onchange = () => { routing.disabled = !byTask(); };
   const keys:Record<string,string> = {zai:'SAKURA_ZAI_FREE_KEY', zhipu:'SAKURA_ZHIPU_FREE_KEY',
@@ -43,11 +44,12 @@ export function setupSakuraAdmin(zh:boolean) {
   function display(s:Overview) {
     version = s.version;
     for (const key of Object.keys(changes)) delete changes[key];
-    const channel = (id:string) => name(id,s.models[id]);
+    const catalog = {...s.models,...s.tools};
+    const channel = (id:string) => name(id,catalog[id]);
     const label = (id:string) => preference(id,s.models[id]);
     const optionLabel = (id:string) => [label(id),...(tags[id] ?? [])].join(' · ');
     el('health').textContent = s.locked ? t('已由服务器强制关闭','Disabled by server') :
-      t('当前设置 · ','Current setting · ') + label(s.mode) + '　GCP ' + (s.local ? t('在线','online') : t('未就绪','unavailable'));
+      t('当前设置 · ','Current setting · ') + label(s.mode) + t('　GCP 检索','　GCP search ') + (s.local ? t('在线','online') : t('未就绪','unavailable'));
     if (s.deployment) el('health').textContent += ' · Worker ' + s.deployment;
     const previous = probe.value;
     probe.replaceChildren(new Option(t('按当前设置','Use current setting'),''));
@@ -95,7 +97,7 @@ export function setupSakuraAdmin(zh:boolean) {
     el('usage').textContent = t('Cloudflare 今日已预留 ','Cloudflare reserved today · ') + s.reserved + ' / 7,200 Neurons';
     const rows = el('models');
     rows.replaceChildren();
-    const silicon = Object.keys(s.models).filter(id => id === 'silicon' || id.startsWith('sf'));
+    const silicon = Object.keys(catalog).filter(id => id === 'silicon' || id.startsWith('sf'));
     const keysToShow = ['local','glm','gemma','zai','zhipu',...(s.models.silicon ? silicon : ['silicon']),'google'];
     for (const key of keysToShow) {
       const row = document.createElement('div');
@@ -107,14 +109,15 @@ export function setupSakuraAdmin(zh:boolean) {
       const reason = s.issues?.[key] || (keys[key] ? 'missing' : 'binding');
       if (key === 'local') {
         status.textContent = s.local ? t('在线 · 不占用云端额度','Online · No cloud quota') : t('未就绪','Unavailable');
-      } else if (!s.models[key]) {
+      } else if (!catalog[key]) {
         status.textContent = explain(reason) + (['missing','empty','legacy'].includes(reason) ? ' · ' + keys[key] : '');
       } else {
         const bound = group === 'cloudflare' ? t('共享 ','Shared ') : t('已读到密钥 · ','Key present · ');
         const minute = s.silicon?.[key];
         const usage = group === 'silicon'
           ? (minute ? t('近 60 秒 ','Last 60s ') + minute.requests + ' / ' + minute.rpm
-            + t(' 次 · 预留 ',' calls · Reserved ') + minute.tokens.toLocaleString() + ' / ' + minute.tpm.toLocaleString() + ' tokens'
+            + (minute.ipd ? t(' 张 · 近 24 小时 ',' images · Last 24h ') + minute.images + ' / ' + minute.ipd
+              : t(' 次 · 预留 ',' calls · Reserved ') + minute.tokens.toLocaleString() + ' / ' + minute.tpm.toLocaleString() + ' tokens')
             : t('按分钟限流','Minute limits'))
           : bound + (s.usage[group] || 0) + ' / ' + s.limits[group];
         status.textContent = usage
@@ -124,7 +127,7 @@ export function setupSakuraAdmin(zh:boolean) {
       }
       const identity = document.createElement('div');
       identity.append(label);
-      if (s.models[key] || key === 'local') for (const tag of tags[key] ?? []) {
+      if (catalog[key] || key === 'local') for (const tag of tags[key] ?? []) {
         const chip = document.createElement('span');
         chip.className = 'sakura-tag';
         chip.textContent = tag;
@@ -159,12 +162,23 @@ export function setupSakuraAdmin(zh:boolean) {
     const out = el('result');
     out.textContent = t('正在测试…','Testing…');
     try {
-      const a = await api<SakuraRoute & {answer?:string;available:boolean;busy?:boolean;issue?:string}>('assistant',
+      const a = await api<SakuraRoute & {answer?:string;available:boolean;busy?:boolean;issue?:string;image?:string}>('assistant',
         {lang:zh ? 'zh' : 'en', question:input.value.trim(), ...(probe.value ? {testProvider:probe.value} : {})},49000);
       if (seq !== epoch) return;
       const decision = routeNames[a.routing ?? ''];
       out.textContent = (decision ? decision + ' · ' : '') + (a.provider ? describe(a) + ' · ' : '') + (a.issue ? explain(a.issue) : a.answer || (a.busy ? t('忙碌或已达限额','Busy or limited') :
         a.available ? t('未找到足够资料','Insufficient evidence') : t('服务未就绪','Unavailable')));
+      if (a.provider === 'sfDraw' && a.image) {
+        const url = new URL(a.image);
+        if (url.protocol === 'https:' && !url.username && !url.password) {
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = t('打开原图 ↗','Open full image ↗');
+          out.append(' ',link);
+        }
+      }
       if (!Object.keys(changes).length && mode.value === savedMode) void load();
     } catch {
       if (seq === epoch) out.textContent = t('测试失败，请稍后重试。','Test failed. Try again later.');

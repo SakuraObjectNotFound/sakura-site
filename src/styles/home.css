@@ -91,3 +91,10 @@
 [data-sakura-composer] label { font-weight: 650; }
 [data-sakura-composer] textarea { display:block; width:100%; resize:vertical; margin:.55rem 0; padding:.8rem; font:inherit; color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:.5rem; }
 [data-sakura-composer] button { color:var(--accent); font:inherit; font-size:.85rem; cursor:pointer; background:none; border:0; padding:0; }
+
+.sakura-attachments { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.sakura-attachments select, .sakura-attachments input { max-width:100%; min-width:0; color:var(--ink); font:inherit; font-size:.9rem; }
+.sakura-attachments select, .sakura-attachments input::file-selector-button { color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:.45rem; padding:.45rem .65rem; cursor:pointer; }
+.sakura-attachments input::file-selector-button { margin-right:.6rem; }
+[data-sakura-media] p { margin:.5rem 0; color:var(--muted); font-size:.83rem; line-height:1.6; }
+[data-assistant] a img { display:block; width:min(100%,24rem); height:auto; border-radius:.45rem; margin:.45rem 0; }

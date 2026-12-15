@@ -120,11 +120,56 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-assistant]")).to_contain_text("翻译 · SiliconFlow · Qwen/Qwen3-8B")
         self.assertEqual(sent,[{"question":query.strip(),"lang":"zh"}])
         self.assertNotIn("?", page.url)
-        page.locator("[data-sakura-composer] button").click()
+        page.locator("[data-close-sakura]").click()
         expect(field).to_be_hidden()
         expect(field).to_have_value("")
         expect(page.locator("[data-assistant]")).to_be_hidden()
         self.assertLessEqual(page.evaluate("document.body.scrollWidth"),390)
+
+    def test_sakura_dispatches_upload_only_on_send_and_shows_safe_results(self):
+        page = self.page
+        sent = []
+
+        def reply(route):
+            if route.request.method == "GET":
+                return route.fulfill(json={"available": True, "media": True})
+            sent.append(route.request.post_data_json)
+            if "attachment" in sent[-1]:
+                self.assertEqual(route.request.headers["x-sakura-media"], "1")
+                return route.fulfill(json={"available": True, "role": "ocr", "provider": "sfOCR",
+                                           "model": "PaddlePaddle/PaddleOCR-VL-1.5", "answer": "<b>text</b>"})
+            return route.fulfill(json={"available": True, "role": "draw", "provider": "sfDraw",
+                                       "model": "Kwai-Kolors/Kolors", "answer": "Ready",
+                                       "image": "https://cdn.example.org/picture.png"})
+
+        page.route("**/api/community/session", lambda r: r.fulfill(json={"member": 8, "name": "Invited", "invited": 1}))
+        page.route("**/api/community/assistant", reply)
+        page.route("https://cdn.example.org/**", lambda r: r.abort())
+        page.goto(self.base + "/zh/")
+        page.locator("[data-sakura-intro] button").click()
+        tool = page.locator("[data-sakura-media] select")
+        expect(tool).to_be_visible()
+        file = page.locator("[data-sakura-media] input")
+        file.set_input_files({"name":"secret.png", "mimeType":"image/png", "buffer":b"\x89PNG\r\n\x1a\n"+b"x"*19000})
+        expect(page.locator("[data-remove-file]")).to_be_visible()
+        self.assertEqual(sent, [])
+        self.assertLessEqual(page.evaluate("document.body.scrollWidth"), 390)
+        page.locator("[data-assistant] button").click()
+        expect(page.locator("#library-answer")).to_have_text("<b>text</b>")
+        expect(page.locator("#library-answer b")).to_have_count(0)
+        self.assertNotIn("secret.png", str(sent))
+        self.assertEqual(sent[0]["question"], "")
+        self.assertEqual(sent[0]["attachment"]["type"], "image/png")
+        expect(page.locator("[data-remove-file]")).to_be_hidden()
+        tool.select_option("draw")
+        expect(file).to_be_hidden()
+        page.locator("#sakura-question").fill("海边的樱花")
+        page.locator("[data-assistant] button").click()
+        expect(page.locator("[data-assistant] a img")).to_have_attribute("referrerpolicy", "no-referrer")
+        self.assertEqual(sent[1], {"question":"海边的樱花", "lang":"zh", "action":"draw"})
+        self.assertNotIn("?", page.url)
+        page.locator("[data-close-sakura]").click()
+        expect(page.locator("[data-assistant] img")).to_have_count(0)
 
     def test_owner_can_choose_and_test_zai(self):
         page = self.page
@@ -132,7 +177,8 @@ class ReadingInterface(unittest.TestCase):
                   "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
                                               "review":{"choices":["glm"],"next":["glm","local"]}},
                   "models":{"glm":"GLM", "zai":"glm-4.7-flash", "silicon":"Qwen/Qwen3-8B","sfZ1":"THUDM/GLM-Z1-9B-0414"},
-                  "silicon":{"sfZ1":{"requests":2,"rpm":15,"tokens":1234,"tpm":48000}},
+                  "tools":{"sfDraw":"Kwai-Kolors/Kolors","sfRank":"BAAI/bge-reranker-v2-m3"},
+                  "silicon":{"sfDraw":{"requests":1,"rpm":2,"images":9,"ipd":400},"sfZ1":{"requests":2,"rpm":15,"tokens":1234,"tpm":48000}},
                   "usage":{}, "limits":{"zai":30, "cloudflare":90}}
 
         def respond(route):
@@ -161,11 +207,14 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("#sakura-usage")).to_contain_text("7,200")
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
-        expect(page.locator("#sakura-models")).to_contain_text("本地路由")
+        expect(page.locator("#sakura-models")).to_contain_text("站内检索")
         expect(page.locator("#sakura-models")).not_to_contain_text("FREE_MODEL")
         expect(page.locator("#sakura-models")).to_contain_text("近 60 秒 2 / 15")
         expect(page.locator("#sakura-models")).not_to_contain_text("undefined")
         expect(page.locator("#sakura-models")).to_contain_text("逻辑推理")
+        expect(page.locator("#sakura-models")).to_contain_text("近 24 小时 9 / 400")
+        expect(page.locator("#sakura-models")).to_contain_text("资料重排")
+        expect(page.locator("#sakura-mode option[value=sfDraw]")).to_have_count(0)
         expect(page.locator("#sakura-mode option[value=sfZ1]")).to_contain_text("GLM-Z1-9B-0414")
         expect(page.locator("#sakura-mode option[value=auto]")).to_contain_text("自动路由")
         expect(page.locator("#sakura-route-chat option[value=zai]")).to_contain_text("推理")

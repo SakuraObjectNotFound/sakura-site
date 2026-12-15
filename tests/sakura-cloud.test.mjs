@@ -6,6 +6,8 @@ import { SakuraBudget, limits, transition } from '../workers/sakura-budget.js';
 import { generate, providers, prompt, output, maxInputBytes, tokenReserve, siliconModels } from '../workers/sakura-models.js';
 import { classify } from '../workers/sakura-routing.js';
 import { directAnswer } from '../workers/sakura-tools.js';
+import { activeTool, toolCatalog, tools } from '../workers/sakura-models.js';
+import { mediaTask, readAttachment } from '../workers/sakura-specialists.js';
 import { rank, needsFeeds } from '../workers/sakura-search.js';
 
 const site = 'https://example.org';
@@ -39,17 +41,10 @@ function fixture(account = owner) {
     assert.match(init.headers.Cookie,/^__Host-sakura-community=/);
     origins.push(url.pathname);
     if (url.pathname === '/session') return Response.json(f.account);
-    if (url.pathname === '/assistant/route') {
-      const query=JSON.parse(init.body);
-      assert.deepEqual(Object.keys(query).sort(),['lang','question']);
-      assert.ok(query.question.length<=240);
-      f.routed=query.question;
-      if (f.route === 'error') throw Error('offline');
-      return Response.json({available:!!f.route,role:f.route});
-    }
+    assert.notEqual(url.pathname,'/assistant/route');
     if (url.pathname === '/assistant/context') {
       const body = JSON.parse(init.body);
-      if (body.mode === 'ask') return Response.json({sources:[]});
+      if (body.mode === 'ask') return Response.json({sources:f.sources || []});
       assert.equal(body.id,42);
       return body.revision === f.entry.revision ? Response.json({comment:f.entry.body,lang:'zh'}) : Response.json({}, {status:409});
     }
@@ -60,7 +55,7 @@ function fixture(account = owner) {
   f.run = async (data, admin = false, origin = site) => {
     const request = new Request(site + '/api/community/' + (admin ? 'admin/sakura':'assistant'),{
       method:data ? 'POST':'GET', headers:{Cookie:'__Host-sakura-community=' + 'x'.repeat(43),
-        Origin:origin,'Content-Type':'application/json'},body:data ? JSON.stringify(data) : undefined,
+        Origin:origin,'Content-Type':'application/json',...(data?.attachment ? {'X-Sakura-Media':'1'} : {})},body:data ? JSON.stringify(data) : undefined,
     });
     const res = await onRequest({request,env,fetchOrigin});
     return {code:res.status,...await res.json()};
@@ -122,9 +117,12 @@ test('admin control is versioned, switchable, and cannot dispatch unauthorized p
 test('failed calls remain charged, cooldown skips bad providers, fail closed on budget loss',async()=>{
   const f=fixture();
   f.env.AI.run=async()=>{throw Error('offline')};
-  assert.equal((await f.run(question)).provider,'local');
+  const fallback=await f.run(question);
+  assert.equal(fallback.provider,'sources');
+  assert.equal(fallback.sources[0].title,article.title);
+  assert.equal(fallback.sources[0].text,undefined);
   assert.equal(f.state().usage.cloudflare,2);
-  assert.equal((await f.run(question)).provider,'local');
+  assert.equal((await f.run(question)).provider,'sources');
   assert.equal(f.state().usage.cloudflare,2);
   f.env.SAKURA_BUDGET.get=()=>{throw Error('offline')};
   assert.equal((await f.run(question)).available,false);
@@ -526,7 +524,7 @@ test('failed primary cools down, two attempts maximum, targeted tests never fall
   assert.equal(external,2);
   assert.deepEqual(f.state().usage,{silicon:1,cloudflare:limits.cloudflare,zhipu:1});
   const data={id:42,lang:'zh',revision:3};
-  assert.equal((await f.run({...data,mode:'reply'})).provider,'local');
+  assert.equal((await f.run({...data,mode:'reply'})).available,false);
   assert.equal(external,2);
   f.env.SEARCH_AI='off';
   assert.deepEqual((await f.run(undefined,true)).routes.chat.next,[]);
@@ -541,37 +539,48 @@ test('an unconfigured or empty SiliconFlow channel cannot become primary',async(
   await assert.rejects(generate({SAKURA_SILICONFLOW_KEY:'test'},'silicon','paid',[],500,()=>assert.fail()),/provider unavailable/);
 });
 
-test('local Gemma resolves ambiguous tasks with a short masked excerpt, no model or role from the client',async()=>{
+test('ambiguous tasks use Qwen with a short masked excerpt, never taking a model or role from the client',async t=>{
   const f=fixture(member);
-  f.route='write';
-  const q={lang:'en',question:'Make this sound friendlier: user@example.org ' + 'Hello '.repeat(90)};
+  allChannels(f);
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    const body=JSON.parse(init.body);
+    sent.push(body);
+    return Response.json({choices:[{message:{content:body.max_tokens===4?'C':'Here you go'}}]});
+  });
+  const q={lang:'en',question:'Make this sound nicer for user@example.org ' + 'Hello '.repeat(90)};
   const reply=await f.run({...q,role:'review',provider:'zai',routing:'manual'});
-  assert.deepEqual([reply.role,reply.routing,reply.provider],['write','gemma','gemma']);
-  assert.equal(f.calls.length,1);
-  assert.equal(f.state().today,1);
-  assert.equal(f.state().usage.cloudflare,1);
-  assert.match(f.routed,/Make this/);
-  assert.doesNotMatch(f.routed,/user@example/);
-  assert.equal(f.routed.length,240);
+  assert.deepEqual([reply.role,reply.routing,reply.provider],['write','qwen','sfGlm']);
+  assert.equal(f.calls.length,0);
+  assert.equal(f.state().usage.silicon,2);
+  assert.equal(sent.length,2);
+  assert.equal(sent[0].model,siliconModels.silicon);
+  assert.equal(sent[0].enable_thinking,false);
+  assert.equal(sent[0].messages[1].content.length,240);
+  assert.match(sent[0].messages[1].content,/Make this/);
+  assert.doesNotMatch(JSON.stringify(sent),/user@example/);
   assert.equal((await f.run({lang:'en',question:'Translate the code comments into Chinese'})).role,'translate');
-  assert.equal(f.origins.filter(p=>p==='/assistant/route').length,1);
-  f.route='code';
-  const result=await f.run(question);
-  assert.equal(result.role,'research');
-  assert.equal(result.sources.length,1);
+  assert.equal((await f.run(question)).role,'research');
+  assert.equal(sent.length,4);
   assert.equal((await f.run({lang:'zh',question:'最新的本站新闻'})).provider,'local');
-  assert.equal(f.origins.filter(p=>p==='/assistant/route').length,2);
+  assert.equal(sent.length,4);
 });
 
-test('only allow public question roles, skip router on privileged tasks, lookups, probes and manual modes',async()=>{
-  for(const badRole of ['review','reply','glm','constructor','error',undefined]) {
+test('reject invalid classification, do not dispatch privileged tasks and spend at most two attempts',async t=>{
+  let response;
+  t.mock.method(globalThis,'fetch',async()=>Response.json({choices:[{message:{content:response}}]}));
+  for (response of ['review','reply','glm','constructor','A or B','https://bad.test','']) {
     const f=fixture();
-    f.route=badRole;
-    const result=await f.run({...question,question:'debug a Python script'});
-    assert.deepEqual([result.role,result.provider,result.routing],['code','glm','fallback']);
+    allChannels(f);
+    const result=await f.run({lang:'en',question:'I wonder how sunsets work'});
+    assert.deepEqual([result.role,result.provider,result.routing],['chat','glm','fallback']);
+    assert.deepEqual(f.state().usage,{silicon:1,cloudflare:1});
   }
+});
+
+test('skip router on privileged tasks, lookups, probes and manual modes',async()=>{
   const f=fixture();
-  f.route='code';
+  allChannels(f);
   const q={lang:'en',question:'hello'};
   await f.run({lang:'en',question:'Who owns this site?'});
   await f.run({lang:'zh',id:42,revision:3,mode:'review'});
@@ -580,6 +589,7 @@ test('only allow public question roles, skip router on privileged tasks, lookups
   assert.equal((await f.run(q)).provider,'gemma');
   await f.run({mode:'glm',version:1},true);
   assert.equal((await f.run(q)).provider,'glm');
+  assert.equal(f.state().usage.silicon,undefined);
   assert.ok(!f.origins.includes('/assistant/route'));
   const g=fixture();
   await g.run({mode:'local',version:0},true);
@@ -591,12 +601,11 @@ test('only allow public question roles, skip router on privileged tasks, lookups
 test('local-only task overrides never spend cloud quota, including on local service failure',async()=>{
   const f=fixture();
   allChannels(f);
-  f.route='reason';
   const q={lang:'en',question:'2x+3=17'};
   const state=await f.run({mode:'auto',version:0,changes:{reason:'local',review:'local'}},true);
   assert.deepEqual(state.routes.reason.next,['local']);
   assert.equal((await f.run(q)).provider,'local');
-  assert.equal((await f.run({mode:'review',id:42,revision:3,lang:'zh'})).provider,'local');
+  assert.equal((await f.run({mode:'review',id:42,revision:3,lang:'zh'})).available,false);
   f.localOffline=true;
   assert.equal((await f.run(q)).available,false);
   assert.equal(f.calls.length,0);
@@ -613,7 +622,6 @@ test('SiliconFlow uses one key and ignores legacy daily usage, with separate rol
     sent.push(JSON.parse(init.body).model);
     return Response.json({response:'回答'});
   });
-  f.route='write';
   for(const [version,id] of ['sfQwen','sfGlm','silicon'].entries()) {
     const state=await f.run({mode:'auto',version,changes:{write:id}},true);
     assert.equal(state.routes.write.next[0],id);
@@ -695,7 +703,6 @@ test('SiliconFlow-only requests can pass 20, 60 and 400 without bypassing minute
 test('truncated reasoning and private reasoning never reach users, only actual backup costs one daily slot',async t=>{
   const f=fixture();
   allChannels(f);
-  f.route='reason';
   t.mock.method(globalThis,'fetch',async url=>{
     if(url.includes('siliconflow')) return Response.json({choices:[{finish_reason:'length',message:{content:'unfinished',reasoning_content:'private'}}]});
     assert.match(url,/api.z.ai/);
@@ -712,7 +719,6 @@ test('truncated reasoning and private reasoning never reach users, only actual b
 test('exhausted non-SiliconFlow budgets skip that backup while preserving SiliconFlow access',async t=>{
   const f=fixture(member);
   allChannels(f);
-  f.route='reason';
   const q={lang:'en',question:'solve the equation'};
   t.mock.method(globalThis,'fetch',async url=>{
     assert.match(url,/siliconflow/);
@@ -726,4 +732,172 @@ test('exhausted non-SiliconFlow budgets skip that backup while preserving Silico
   assert.equal(f.state().today,400);
   assert.deepEqual(f.state().usage,{silicon:2});
   assert.equal(f.calls.length,0);
+});
+
+const png = {type:'image/png',content: btoa('\x89PNG\r\n\x1a\n'+'x'.repeat(18000))};
+const wav = {type:'audio/wav',content: btoa('RIFF1234WAVEdata')};
+
+test('task-only catalog has expiry, one key, and cannot be used for chat, probes or moderation',async()=>{
+  const f=fixture();
+  assert.deepEqual((await f.run(undefined,true)).tools,{});
+  allChannels(f);
+  const s=await f.run(undefined,true);
+  assert.deepEqual(s.tools,toolCatalog(f.env));
+  const deadline=Date.parse('2026-12-24T16:00:00Z');
+  assert.equal(activeTool('sfGsr',deadline-1),true);
+  assert.equal(activeTool('sfGsr',deadline),false);
+  assert.equal(toolCatalog(f.env,deadline).sfGsr,undefined);
+  assert.equal(transition(null,{op:'reserve',id:'sfGsr',version:0,tokens:2000},deadline).result.reason,'skip');
+  assert.equal((await f.run({mode:'sfDraw',version:0},true)).code,400);
+  assert.equal((await f.run({mode:'auto',changes:{review:'sfOCR'},version:0},true)).code,400);
+  assert.equal((await f.run({...question,testProvider:'sfDraw'})).code,400);
+  assert.equal(s.models.sfDraw,undefined);
+  assert.doesNotMatch(JSON.stringify(s),/DeepSeek-OCR|Hunyuan-MT|Xing4\.1|Pro\//);
+});
+
+test('only deliberate media actions trigger tools, no weather lookup inside translation',async()=>{
+  for (const q of ['介绍一下生成图片的模型','如何画一张海报','什么是 OCR','解释语音转文字','Explain image generation','用 Python 画一张图','把画一幅画翻译成英语','Draw a diagram using code'])
+    assert.equal(mediaTask(q,'auto'),'',q);
+  for (const q of ['帮我画一只猫','请画一幅山水画','生成一张图，内容是夏天','生成一张樱花壁纸','Please draw a cat','Create an image of a forest'])
+    assert.equal(mediaTask(q,'auto'),'draw',q);
+  for (const q of ['把“深圳今天天气怎么样”用英文说一遍','Find the guide about Docker in this blog']) {
+    assert.equal(await directAnswer({question:q,lang:'zh'},()=>assert.fail()),undefined);
+  }
+  assert.equal(mediaTask('帮我提取表格并分析','auto',{url:'ok'}),'vision');
+  assert.equal(classify({mode:'ask',question:'什么是机器翻译？'}).role,'chat');
+  assert.equal(classify({mode:'ask',question:'写一篇关于程序员的短篇小说'}).role,'write');
+  assert.equal(classify({mode:'ask',question:'Why does this print false in JavaScript: 0.1 + 0.2 === 0.3?'}).role,'code');
+});
+
+test('large media requires invitation, enabled cloud, known file content and matching task',async t=>{
+  const f=fixture(member);
+  allChannels(f);
+  t.mock.method(globalThis,'fetch',async()=>{throw Error('unexpected')});
+  const data={lang:'zh',question:'',attachment:png};
+  assert.equal((await f.run()).media,true);
+  assert.equal((await f.run({...data,action:'transcribe'})).code,400);
+  assert.equal((await f.run({...data,action:'draw'})).code,400);
+  assert.equal((await f.run({...data,action:'other'})).code,400);
+  assert.equal((await f.run({...data,mode:'review',id:42,revision:3})).code,403);
+  assert.equal((await f.run({...data,attachment:{type:'image/png',content:'https://evil.test'}})).code,400);
+  assert.equal((await f.run({...data,attachment:{type:'image/svg+xml',content:png.content}})).code,400);
+  assert.equal(readAttachment({...png,content:'A'.repeat(2796208)}),null);
+  assert.equal((await f.run({...data,attachment:{...png,content:'A'.repeat(2850000)}})).code,400);
+  assert.equal((await f.run({lang:'zh',question:'帮我提取图片文字'})).provider,'notice');
+  f.account={...member,invited:0};
+  assert.equal((await f.run(data)).code,403);
+  f.account=owner;
+  await f.run({mode:'local',version:0},true);
+  assert.ok(!(await f.run()).media);
+  assert.equal((await f.run(data)).provider,'notice');
+  assert.equal((await f.run({lang:'zh',question:'画一只猫'})).provider,'notice');
+  await f.run({mode:'off',version:1},true);
+  assert.equal((await f.run(data)).available,false);
+  assert.equal(globalThis.fetch.mock.callCount(),0);
+});
+
+test('OCR, image questions, transcription and drawing send only allowed payloads, never file names or sessions',async t=>{
+  const f=fixture(member);
+  allChannels(f);
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    const body=init.body instanceof FormData ? Object.fromEntries(init.body) : JSON.parse(init.body);
+    sent.push({url,body,headers:init.headers});
+    if(url.endsWith('transcriptions')) return Response.json({text:'a clean transcript'});
+    if(url.endsWith('generations')) return Response.json({images:[{url:'https://cdn.example.org/signed.png'}]});
+    return Response.json({choices:[{message:{content:'<b>plain text</b>'}}]});
+  });
+  const ask=(q,file)=>f.run({lang:'zh',question:q,attachment:file,model:'paid',url:'https://bad.test'});
+  assert.equal((await ask('',png)).provider,'sfOCR');
+  assert.equal((await ask('提取表格',png)).provider,'sfOCR');
+  assert.equal((await ask('画面里有几只小猫？',png)).provider,'sfQwen35');
+  assert.equal((await ask('',{...wav,name:'secret.wav'})).answer,'a clean transcript');
+  const draw=await ask('帮我画一只猫');
+  assert.equal(draw.image,'https://cdn.example.org/signed.png');
+  assert.deepEqual(sent.map(v=>v.body.model),[tools.sfOCR,tools.sfOCR,siliconModels.sfQwen35,tools.sfSpeech,tools.sfDraw]);
+  assert.equal(sent[0].body.messages[0].content[1].text,'OCR:');
+  assert.equal(sent[1].body.messages[0].content[1].text,'Table Recognition:');
+  assert.ok(sent[2].body.messages[0].content[0].image_url.url.startsWith('data:image/png;base64,'));
+  assert.equal(sent[3].body.file.name,'clip.wav');
+  assert.equal(sent[4].body.batch_size,undefined);
+  assert.equal(sent[4].body.image_size,'1024x1024');
+  for (const item of sent) {
+    assert.ok(item.url.startsWith('https://api.siliconflow.cn/v1/'));
+    assert.equal(item.headers.Authorization,'Bearer silicon-test');
+    assert.doesNotMatch(JSON.stringify(item),/secret.wav|Cookie|paid|bad.test|test-secret/);
+  }
+  assert.ok(f.origins.every(x=>x==='/session'));
+  assert.equal(f.state().today,undefined);
+  assert.equal(f.state().usage.silicon,5);
+  assert.doesNotMatch(JSON.stringify(f.state()),/iVBOR|WAVE|signed|plain text/);
+});
+
+test('recheck user before releasing media and reject arbitrary output protocols',async t=>{
+  const f=fixture(member);
+  allChannels(f);
+  let output='javascript:alert(1)';
+  t.mock.method(globalThis,'fetch',async()=>{
+    if(output.startsWith('https:')) f.account=owner;
+    return Response.json({images:[{url:output}]});
+  });
+  const q={lang:'en',question:'Draw a forest'};
+  assert.equal((await f.run(q)).provider,'notice');
+  f.state().metrics.sfDraw.cooldown=0;
+  output='https://cdn.example.org/secret';
+  const res=await f.run(q);
+  assert.equal(res.code,403);
+  assert.doesNotMatch(JSON.stringify(res),/cdn.example/);
+});
+
+test('Kolors reserves two images per minute and 400 per rolling day across resets',()=>{
+  let state;
+  const reserve=at=>{
+    const next=transition(state,{op:'reserve',id:'sfDraw',version:0,tokens:4096},at);
+    if (next.write) state=next.state;
+    return next.result;
+  };
+  const start=86400000-20000;
+  for(let i=0;i<200;i++) {
+    const t=start+i*60000;
+    assert.ok(reserve(t).ok);
+    assert.ok(reserve(t).ok);
+    assert.equal(reserve(t+59999).reason,'skip');
+  }
+  assert.equal(reserve(start+200*60000).reason,'skip');
+  assert.equal(reserve(start+86400000-1).reason,'skip');
+  assert.ok(reserve(start+86400000).ok);
+});
+
+test('only reorder retrieved sources, select one bilingual specialist and cite the resulting three',async t=>{
+  let invalid=false;
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    const body=JSON.parse(init.body);
+    sent.push(body.model);
+    if (url.endsWith('/rerank')) return Response.json({results:[{index:invalid?50:3},{index:1},{index:2}]});
+    if (url.endsWith('/embeddings')) return Response.json({data:body.input.map((_,index)=>({
+      index,embedding:[index===0||index===4 ? 5:0,1]})).reverse()});
+    return Response.json({response:'找到资料。[1]'});
+  });
+  for (const [q,id] of [['本站有哪些文章','sfRank'],['本站语义搜索相似文章','sfZh'],
+    ['Find similar articles on this site','sfEn'],['本站关于 Java 的文章','sfMulti'],['本站相关文章列表','sfZh']]) {
+    const f=fixture(member);
+    allChannels(f);
+    f.sources=[0,1,2,3].map(i=>({...article,title:'结果'+i,url:site+'/'+i}));
+    const response=await f.run({lang:'zh',question:q});
+    assert.equal(response.helper,tools[id]);
+    assert.equal(response.sources.length,3);
+    assert.equal(response.sources[0].url,site+'/3');
+    assert.equal(response.sources[0].text,undefined);
+    assert.deepEqual(sent.splice(0),[tools[id],siliconModels.sfQwen35]);
+    assert.equal(f.state().usage.silicon,2);
+  }
+  invalid=true;
+  const f=fixture(member);
+  allChannels(f);
+  f.sources=[0,1,2,3].map(i=>({...article,title:'结果'+i,url:site+'/'+i}));
+  const fallback=await f.run({lang:'zh',question:'本站有哪些文章'});
+  assert.equal(fallback.helper,undefined);
+  assert.equal(fallback.sources[0].url,site+'/0');
+  assert.equal(f.state().usage.silicon,2);
 });

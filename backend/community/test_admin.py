@@ -130,24 +130,24 @@ class AdminTest(unittest.TestCase):
         self.post("/entry/delete", id=item["id"], revision=0)
         self.rejected("missing", self.service.assistant_payload, request)
 
-    def test_private_routing_checks_account_and_sends_only_question(self):
+    def test_private_search_checks_account_and_sends_only_question(self):
         self.service.command = "POST"
         data = {"lang":"en", "question":"Explain a sunset", "model":"forged", "role":"review"}
         with patch.object(self.service, "read_json", return_value=data), patch.object(server, "HTTPConnection") as connect:
             self.as_user(1)
-            self.rejected("forbidden", self.service.assistant, False, True)
+            self.rejected("forbidden", self.service.assistant, True)
             connect.assert_not_called()
             self.as_user(3)
             response = connect.return_value.getresponse.return_value
             response.status = 200
-            response.read.return_value = b'{"available":true,"role":"chat"}'
-            self.assertEqual(self.service.assistant(routing=True)[1]["role"], "chat")
+            response.read.return_value = b'{"available":true,"sources":[]}'
+            self.assertEqual(self.service.assistant(context=True)[1]["sources"], [])
             method, path, body, _ = connect.return_value.request.call_args.args
-            self.assertEqual((method, path), ("POST", "/route"))
+            self.assertEqual((method, path), ("POST", "/context"))
             self.assertNotIn(b"forged", body)
             self.assertNotIn(b"review", body)
             self.service.command = "GET"
-            self.rejected("method", self.service.assistant, False, True)
+            self.rejected("method", self.service.assistant, True)
 
     def test_private_context_checks_role_and_revision(self):
         self.service.command = "POST"

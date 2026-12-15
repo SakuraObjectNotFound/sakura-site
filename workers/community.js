@@ -8,7 +8,7 @@ const json = (status, error) => Response.json({ error }, {
 
 const route = /^(?:assistant|health|config|session(?:\/renew)?|login|register|activate|logout|topics|moderation|entry\/(?:edit|delete|report|resolve)|invite|email\/(?:code|bind)|account\/(?:name|password)|posts\/(?:forum:[0-9a-f]{32}|(?:blog|reading):[a-z0-9-]{1,100}))$/;
 
-async function readBody(request) {
+async function readBody(request, limit = 16384) {
   const reader = request.body?.getReader();
   if (!reader) return null;
   const chunks = [];
@@ -18,7 +18,7 @@ async function readBody(request) {
     const { value, done } = await reader.read();
     if (done) break;
     size += value.byteLength;
-    if (size > 16384) {
+    if (size > limit) {
       await reader.cancel();
       return null;
     }
@@ -85,8 +85,14 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
     let body;
     if (request.method === 'POST') {
       if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') return json(400, 'invalid');
-      body = await readBody(request);
-      if (!body) return json(400, 'invalid');
+      // Read large uploads only after the member check. Never pass one to the GCP proxy.
+      if (assistant && request.headers.get('X-Sakura-Media') === '1') {
+        if (!env.SAKURA_BUDGET) return offline();
+        body = () => readBody(request, 2800000 + 16384);
+      } else {
+        body = await readBody(request);
+        if (!body) return json(400, 'invalid');
+      }
       headers['Content-Type'] = 'application/json';
     }
     if (assistantAdmin || (assistant && env.SAKURA_BUDGET)) {

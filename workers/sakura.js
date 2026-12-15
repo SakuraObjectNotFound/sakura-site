@@ -1,7 +1,8 @@
 import { budget } from './sakura-budget.js';
 import { directAnswer } from './sakura-tools.js';
 import { byTask, planQuestion, orderFor, routeSummary, validChanges } from './sakura-routing.js';
-import { providers, generate, prompt, output, providerIssues, isSilicon, reasoning, tokenReserve } from './sakura-models.js';
+import { toolCatalog, siliconModels, providers, generate, prompt, output, providerIssues, isSilicon, reasoning, tokenReserve } from './sakura-models.js';
+import { readAttachment, mediaTask, mediaOrder, mediaResult, classifyText, ranker, reorder } from './sakura-specialists.js';
 import { findSources } from './sakura-search.js';
 
 function json(body, status = 200) {
@@ -28,7 +29,7 @@ function task(input) {
   if (mode === 'ask') {
     if (typeof input.question !== 'string') return null;
     const question = input.question.trim();
-    if (question.length < 2 || question.length > 1000) return null;
+    if ((question.length < 2 && !input.attachment && (!input.action || input.action === 'auto')) || question.length > 1000) return null;
     const english = /\b(what|how|why|when|who|which|explain|where|describe)\b/i;
     return {mode,question,lang:/[\u3400-\u9fff]/.test(question) ? 'zh' : english.test(question) ? 'en' : lang};
   }
@@ -67,16 +68,17 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     if (state.error) return json(state,409);
     const local = (await backend('/assistant').catch(() => null))?.available === true;
     const locked = env.SEARCH_AI === 'off';
-    return json({...state,models,local,locked,routes:routeSummary(models,state,local,locked),
+    return json({...state,models,tools:toolCatalog(env),local,locked,routes:routeSummary(models,state,local,locked),
       issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8)});
   }
   if (!post) {
     const {mode} = await budget(env,{op:'status'});
     if (mode === 'off') return unavailable();
-    if (mode !== 'local' && Object.keys(providers(env,country)).length) return json({available:true});
+    if (mode !== 'local' && Object.keys(providers(env,country)).length)
+      return json({available:true,media:!!env.SAKURA_SILICONFLOW_KEY?.trim()});
     return json({available:(await backend('/assistant')).available === true});
   }
-  const input = parse(body);
+  const input = parse(typeof body === 'function' ? await body() : body);
   const data = task(input);
   if (!data) return json({error:'invalid'},400);
   const isStaffTask = data.mode !== 'ask';
@@ -87,6 +89,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     if (typeof probe !== 'string' || (probe !== 'local' && !Object.hasOwn(providers(env,country),probe))) return json({error:'invalid'},400);
   }
 
+  const action = input.action ?? 'auto';
+  const attachment = input.attachment === undefined ? null : readAttachment(input.attachment);
+  if (!['auto','draw','ocr','vision','transcribe'].includes(action) ||
+      (input.attachment !== undefined && !attachment) || ((probe || isStaffTask) && (attachment || action !== 'auto')))
+    return json({error:'invalid'},400);
+  const media = !probe && !isStaffTask && mediaTask(data.question,action,attachment);
+  if (attachment && (media === 'draw' || (media === 'transcribe') !== !!attachment.audio)) return json({error:'invalid'},400);
   const accountQuota = {owner,user:await memberHash(env.COMMUNITY_PROXY_KEY,account.member)};
   const silicon = !isStaffTask && !!env.SAKURA_SILICONFLOW_KEY?.trim() && (!probe || isSilicon(probe));
   const permit = await budget(env,{op:'start',...accountQuota,silicon});
@@ -100,18 +109,70 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     return ok;
   }
   if (probe && probe !== 'local' && permit.mode === 'local') return denied();
+  let attempts = 0, issue = 'budget';
+  const tools = toolCatalog(env);
+  const allowTools = silicon && !probe && permit.mode !== 'local';
+  const stillAllowed = async () => {
+    const user = await backend('/session');
+    return allowed(user) && user.member === account.member &&
+      (await budget(env,{op:'status'})).version === permit.version;
+  };
+
+  // Classification, ranking, uploads and answers share the same two-attempt ceiling.
+  async function invoke(id,cost,run) {
+    if (attempts >= 2 || left() < 5000) return null;
+    const slot = await budget(env,{op:'reserve',id,version:permit.version,
+      ...(isSilicon(id) ? {tokens:cost} : {daily})});
+    if (!slot.ok) {
+      if (slot.reason !== 'skip') throw Error('settings changed');
+      return null;
+    }
+    if (!isSilicon(id)) daily = undefined;
+    const began = Date.now();
+    attempts++;
+    let result;
+    try {
+      result = await run();
+      issue = result ? '' : 'output';
+    } catch (error) {
+      issue = [400,401,402,403,404,429].includes(error?.status) ? 'HTTP '+error.status :
+        error?.name === 'TimeoutError' || error?.message === 'timeout' ? 'timeout' : 'request';
+    }
+    await budget(env,{op:'finish',day:slot.day,id,success:!!result,reason:issue,latency:Date.now()-began});
+    return result;
+  }
+  if (media) {
+    const note = (zh,en) => json({available:true,provider:'notice',answer:data.lang === 'zh' ? zh : en});
+    if (!allowTools) return note('当前设置未开启图片和语音工具。','Media tools are disabled.');
+    if (media === 'draw' && !data.question) return note('请描述想画的内容。','Describe what to draw.');
+    if (media !== 'draw' && !attachment) return media === 'transcribe'
+      ? note('请在独立提问框上传 MP3 或 WAV，再发送。','Attach an MP3 or WAV in Ask Sakura and send.')
+      : note('请在独立提问框上传 JPG 或 PNG，再发送。','Attach a JPG or PNG in Ask Sakura and send.');
+    for (const id of mediaOrder(media,data.question)) {
+      const model = tools[id] || siliconModels[id];
+      if (!model) continue;
+      const result = await invoke(id,attachment?.url ? 16000 : 4096,() =>
+        mediaResult(env,id,media,data,attachment,Math.min(media === 'draw' ? 34000 : 18000,left()-4000)));
+      if (!result) continue;
+      if (!await stillAllowed()) return denied();
+      return json({available:true,role:media,provider:id,model,routing:'fixed',...result});
+    }
+    return attempts ? note('处理失败，请检查文件或稍后重试。','Processing failed. Check the file or try again later.') : json(limited);
+  }
   if (!isStaffTask && !probe) {
     const direct = await directAnswer(data);
     if (direct) return json(await chargeDaily() ? direct : limited);
   }
-  const plan = await planQuestion(data,permit,probe,backend);
+  const plan = await planQuestion(data,permit,probe,allowTools
+    ? question => invoke('silicon',2300,()=>classifyText(env,question)) : null);
   const {goal,routing} = plan;
   let role = plan.role;
   async function local() {
+    if (isStaffTask) return {available:false};
     if (left() < 1400) return {available:false};
     if (!await chargeDaily()) return limited;
     try {
-      const result = await backend('/assistant',data,Math.min(37500,left()));
+      const result = await backend('/assistant',data,Math.min(3500,left()));
       return {...result,provider:'local',role,routing};
     } catch { return {available:false}; }
   }
@@ -135,35 +196,27 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
       return json(await local());
     }
   }
-  const safeSources = sources.map(({text,...source}) => source);
   const models = providers(env,country,isStaffTask);
   if (sources.length) role = 'research';
   if (!probe && byTask(permit.mode) && permit.preferences?.[role] === 'local') return json(await local());
+  let helper;
+  if (allowTools && byTask(permit.mode) && !attempts && sources.length > 1 &&
+      goal !== 'live' && !/最新|最近|最新发布|latest|newest|recent/i.test(data.question)) {
+    const id = ranker(data.question);
+    const matches = await invoke(id,9000,()=>reorder(env,id,data.question,sources.slice(0,6)));
+    if (matches) { sources = matches; helper = tools[id]; }
+  }
+  sources = sources.slice(0,3);
+  const safeSources = sources.map(({text,...source}) => source);
   const messages = prompt(data,sources,comment,role);
   const general = !isStaffTask && !sources.length;
   const order = probe ? [probe] : orderFor(role,models,permit);
-  let attempts = 0, issue = 'budget';
   for (const id of order) {
     if (!messages || attempts >= 2 || left() < 7000) break;
-    const slot = await budget(env,{op:'reserve',id,version:permit.version,
-      ...(isSilicon(id) ? {tokens:tokenReserve(id,messages)} : {daily})});
-    if (!slot.ok) {
-      if (slot.reason === 'skip') continue;
-      return unavailable();
-    }
-    if (!isSilicon(id)) daily = undefined;
-    const began = Date.now();
-    attempts++;
-    let answer = '';
-    try {
+    const answer = await invoke(id,tokenReserve(id,messages),async () => {
       const raw = await generate(env,id,models[id],messages,Math.min(reasoning(id) ? 18000 : 9500,left()-4000));
-      answer = output(raw,data.lang,sources.length,general);
-      issue = answer ? '' : 'output';
-    } catch (error) {
-      issue = [400,401,402,403,404,429].includes(error?.status) ? 'HTTP '+error.status :
-        error?.name === 'TimeoutError' || error?.message === 'timeout' ? 'timeout' : 'request';
-    }
-    await budget(env,{op:'finish',day:slot.day,id,success:!!answer,reason:issue,latency:Date.now()-began});
+      return output(raw,data.lang,sources.length,general);
+    });
     if (!answer) continue;
     const current = await backend('/session');
     if (!allowed(current) || current.member !== account.member) return denied();
@@ -173,13 +226,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     }
     if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
     const result = isStaffTask ? {suggestion:answer,excerpt:comment.length > 1100} : {answer,sources:safeSources,kind:general?'general':'sources'};
-    return json({available:true,role,routing,provider:id,model:models[id],...result});
+    return json({available:true,role,routing,provider:id,model:models[id],helper,...result});
   }
   if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
   if (probe) return json({available:true,provider:probe,model:models[probe],role,routing,issue});
-  const fallback = await local();
-  if (!isStaffTask && sources.length && !fallback.answer && !fallback.busy) {
-    return json({available:true,answer:'',sources:safeSources,provider:'sources',role,routing});
+  if (!isStaffTask && sources.length) {
+    if (!await stillAllowed()) return denied();
+    return json({available:true,answer:'',sources:safeSources,provider:'sources',role,routing,helper});
   }
-  return json(fallback);
+  return json(await local());
 }

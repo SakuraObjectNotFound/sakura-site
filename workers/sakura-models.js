@@ -11,11 +11,24 @@ export const siliconModels = Object.freeze({
   sfR1: 'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B',
   sfQwen35: 'Qwen/Qwen3.5-4B',
 });
+// Separate from text providers so tools can never be selected as chat or moderation models.
+export const tools = Object.freeze({
+  sfZh: 'BAAI/bge-large-zh-v1.5', sfEn: 'BAAI/bge-large-en-v1.5',
+  sfMulti: 'BAAI/bge-m3', sfRank: 'BAAI/bge-reranker-v2-m3',
+  sfOCR: 'PaddlePaddle/PaddleOCR-VL-1.5', sfDraw: 'Kwai-Kolors/Kolors',
+  sfSpeech: 'FunAudioLLM/SenseVoiceSmall', sfGsr: 'XingChenAGI/XingChenGSR-V1.0',
+});
+export const activeTool = (id,now = Date.now()) => Object.hasOwn(tools,id) &&
+  (id !== 'sfGsr' || now < Date.parse('2026-12-25T00:00:00+08:00'));
+export function toolCatalog(env,now = Date.now()) {
+  if (!env.SAKURA_SILICONFLOW_KEY?.trim()) return {};
+  return Object.fromEntries(Object.entries(tools).filter(([id]) => activeTool(id,now)));
+}
 const GEMINI_COUNTRIES = new Set(['US', 'JP', 'KR', 'TW', 'SG']);
 const encoder = new TextEncoder();
 export const maxOutput = 512;
 export const maxInputBytes = 5400;
-export const isSilicon = id => Object.hasOwn(siliconModels,id);
+export const isSilicon = id => Object.hasOwn(siliconModels,id) || Object.hasOwn(tools,id);
 export const reasoning = id => id === 'sfZ1' || id === 'sfR1';
 const thinkingBudget = 1024;
 const maxTokens = id => reasoning(id) ? 2048 : maxOutput;
@@ -154,7 +167,7 @@ export async function generate(env, provider, model, messages, ms, send = fetch)
     google: ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', env.SAKURA_GEMINI_KEY, {}],
   };
   const silicon = isSilicon(provider);
-  if (silicon && siliconModels[provider] !== model) throw Error('provider unavailable');
+  if (silicon && (!Object.hasOwn(siliconModels,provider) || siliconModels[provider] !== model)) throw Error('provider unavailable');
   const [url, key, options] = config[silicon ? 'silicon' : provider];
   if (!key || ((provider === 'zhipu' || provider === 'zai') && model !== FLASH)) throw Error('provider unavailable');
   const res = await send(url, {

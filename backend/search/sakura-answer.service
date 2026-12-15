@@ -1,6 +1,5 @@
 [Unit]
-Description=Sakura private retrieval and answer API
-After=sakura-model.service
+Description=Sakura private retrieval API
 PartOf=sakura-search.target
 
 [Service]

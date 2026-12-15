@@ -1,5 +1,5 @@
 // Fixed public lookups only. Never send cookies, request headers, or the full question.
-const writing = /翻译|译成|翻成|中译英|英译中|英翻中|中翻英|用(?:英|中|日)文怎么说|润色|改写|写一|写个|创作|造句|总结以下|帮我写|帮我编|写代码|解释这段|\b(translate|rewrite|compose|paraphrase|proofread|summari[sz]e|write|draft)\b/i;
+const writing = /翻译|译成|翻成|中译英|英译中|英翻中|中翻英|用(?:英|中|日|法|德)(?:语|文)(?:怎么说|说|表达)|润色|改写|写一|写个|创作|造句|总结以下|帮我写|帮我编|写代码|解释这段|\b(translate|rewrite|compose|paraphrase|proofread|summari[sz]e|write|draft)\b/i;
 const site = /本站|本网站|这个网站|站内|本博客|这个站|贵站|本篇|阅读室|这篇文章|站长|博主|objectnotfound|\b(?:this (?:site|website|blog|article)|your website|on the site|reading room|site owner|webmaster)\b/i;
 const current = /最新|最近|近期|目前|当前|今天|今日|实时|刚刚|明天|昨天|新闻|行情|股价|汇率|比分|\b(today|now|current|currently|latest|tomorrow|news|yesterday|live|stock price|exchange rate)\b/i;
 
@@ -10,7 +10,7 @@ export function intent(q) {
     if (current.test(q)) return 'live';
   }
   if (writing.test(q)) return 'general';
-  if (site.test(q)) return 'site';
+  if (site.test(q) || /语义(?:搜索|检索)|相似文章|类似文章|相关文章|\b(?:semantic search|similar articles|related articles)\b/i.test(q)) return 'site';
   if (current.test(q)) return 'live';
   return q.length > 100 || /^(?:你好|嗨|谢谢|早上好|hello|hi|hey)\b[!.? ]*$/i.test(q) ? 'general' : 'search';
 }
@@ -91,7 +91,7 @@ export async function directAnswer({question:q,lang},send=fetch) {
   if (writing.test(q) || /总结|概括|汇总|梳理|recap/i.test(q)) return;
   const about = () => ({title:zh?'关于本站':'About this site',publisher:'objectnotfound',
     url:'https://objectnotfound.top/'+(zh?'zh/':'')+'about/',date:'',checked:''});
-  if (site.test(q) && !/《|文章|作品|小说|散文|章节|article|book|story|poem/i.test(q)) {
+  if (site.test(q) && !/《|文章|作品|小说|散文|章节|搜索|找找|article|book|story|poem|guide|tutorial|find|search|posts?\b/i.test(q)) {
     if (/作者|站长|博主|谁|开发者|创办人|github|author|who|owner|webmaster/i.test(q))
       return result(zh?'本站作者署名为 objectnotfound，GitHub 用户名是 SakuraObjectNotFound。':
         'The site author writes as objectnotfound and uses SakuraObjectNotFound on GitHub.','site',about());
@@ -100,8 +100,8 @@ export async function directAnswer({question:q,lang},send=fetch) {
         'This is objectnotfound’s site for Java and AI articles, bilingual reading, tools, games and a forum.','site',about());
   }
   if (/^(?:你是谁|你能做什么|你会什么|who are you|what can you do)[?？。!！]*$/i.test(q))
-    return result(zh?'我是 Sakura，可以检索本站、解释问题、写作、翻译、分析代码，也能按城市查天气。':
-      'I’m Sakura. I can search this site, explain concepts, write, translate, help with code and check city weather.','site');
+    return result(zh?'我是 Sakura，可以检索本站、解释问题、写作、翻译、分析代码，也能查天气。启用工具后可上传图片识字或提问、转写音频，或让我画图。':
+      'I’m Sakura. I can search this site, explain concepts, write, translate, help with code and check city weather. With tools enabled I can read images, transcribe audio and generate pictures.','site');
   if (/^(?:今天(?:是)?(?:几号|多少号|星期几|周几|什么日期|几月几号)|现在几点|what (?:time|day|date) is it(?: today)?)[?？。!！]*$/i.test(q))
     return result(new Intl.DateTimeFormat(zh?'zh-CN':'en-GB',{timeZone:'Asia/Shanghai',dateStyle:'full',timeStyle:'short'}).format(new Date())+(zh?'（北京时间）':' (China Standard Time)'),'clock');
   const weather=weatherQuery(q);

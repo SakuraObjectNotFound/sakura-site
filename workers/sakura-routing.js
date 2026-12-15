@@ -14,11 +14,11 @@ const defaults = {
   reply:     ['gemma', 'glm'],
 };
 
-const translation = /翻译|译成|翻成|中译英|英译中|英翻中|中翻英|用(?:英|中|日)文怎么说|\b(?:translate|translation|into (?:chinese|english|japanese))\b/i;
-const editing = /润色|改写|校对|改成.{0,8}(语气|风格)|总结(?:以下|下面|这段)|扩写|缩写|压缩成|\b(?:rewrite|edit|paraphrase|proofread|summari[sz]e)\b/i;
-const coding = /代码|编程|编译|报错|异常栈|堆栈|空指针|死锁|调试|排查|单元测试|正则|脚本|函数|慢查询|(?:写|实现|优化|修复).{0,14}(?:接口|算法|程序|组件)|\x60{3}|\b(?:code|coding|debug|debugging|traceback|stack trace|exception|regex|sql|function|script|unit tests?|refactor|implement|compile|syntaxerror|typeerror)\b|(?:写|实现|示例|示范|用|优化|\bwrite\b|\busing\b).{0,28}(?:java|python|golang|rust|typescript|c\+\+|shell|spring boot)/i;
+const translation = /翻译|译成|翻成|中译英|英译中|英翻中|中翻英|用(?:英|中|日|法|德)(?:语|文)(?:怎么说|说|表达)|\b(?:how|what).{0,35}\bsay\b.{0,80}\bin \w+|give me the \w+ for |\b(?:translate|translation|into (?:chinese|english|japanese))\b/i;
+const editing = /改得|起.{0,6}标题|\b(?:haiku|poem|friendlier|headline|announcement)\b|润色|改写|校对|改成.{0,8}(语气|风格)|总结(?:以下|下面|这段)|扩写|缩写|压缩成|\b(?:rewrite|edit|paraphrase|proofread|summari[sz]e)\b/i;
+const coding = /怎么修|写.{0,8}方法|代码|编程|编译|报错|异常栈|堆栈|空指针|死锁|调试|排查|单元测试|正则|脚本|函数|慢查询|(?:写|实现|优化|修复).{0,14}(?:接口|算法|程序(?!员)|组件)|\x60{3}|\b(?:code|coding|debug|debugging|traceback|stack trace|exception|regex|sql|function|script|unit tests?|refactor|implement|compile|syntaxerror|typeerror|javascript|python|null pointer|this print)\b|(?:写|实现|示例|示范|用|优化|\bwrite\b|\busing\b).{0,28}(?:java|python|golang|rust|typescript|c\+\+|shell|spring boot)/i;
 const composing = /(?:写|拟|起草|创作|编).{0,12}(?:文章|信|诗|故事|文案|邮件|介绍|稿|段|篇|简历|标题|小说|通知|评论|回复|总结|大纲|祝福)|造句|\b(?:write|compose|draft)\b/i;
-const analysis = /对比|比较|区别|权衡|优缺点|推理|推导|计算|解方程|证明|利弊|取舍|方案设计|分析.{0,12}(?:原因|方案|影响)|\b(?:compare|comparison|versus|vs|trade-?offs?|pros and cons|derive|prove|calculate|solve|analy[sz]e|difference between)\b/i;
+const analysis = /算一算|求[ ]?[xyz]|\d\s*[x-z]?\s*[+\-*\/]\s*\d|\b(?:cheaper|costs less)\b|对比|比较|区别|权衡|优缺点|推理|推导|计算|解方程|证明|利弊|取舍|方案设计|分析.{0,12}(?:原因|方案|影响)|\b(?:compare|comparison|versus|vs|trade-?offs?|pros and cons|derive|prove|calculate|solve|analy[sz]e|difference between)\b/i;
 
 // No model call for classification. Only the authenticated task mode can route a stored comment.
 export function classify(data) {
@@ -26,6 +26,9 @@ export function classify(data) {
   const q = data.question.normalize('NFKC');
   const goal = intent(q);
   if (goal === 'site' || goal === 'live') return {role:'research',goal};
+  if (/^(?:什么是|什么叫|what (?:is|does)|explain\b|为什么|能.*讲讲|why\b)/i.test(q) &&
+      !/具体|程序|报错|报异常|这段|怎么修|对比|区别|比较|this (?:print|code|function|error)|javascript|python|java\b|difference|(?:the )?latest|most recent|本站/i.test(q))
+    return {role:'chat',goal:goal === 'general' ? 'search' : goal};
   if (translation.test(q)) return {role:'translate',goal:'general'};
   if (editing.test(q)) return {role:'write',goal:'general'};
   if (coding.test(q)) return {role:'code',goal:'general'};
@@ -37,25 +40,20 @@ export function classify(data) {
 
 export const byTask = mode => mode === 'auto' || mode === 'rules';
 
-// The private model may suggest a task, never a provider, permission or action.
-// Keep explicit translations, evidence gates and moderation on deterministic paths.
-export async function planQuestion(data, permit, probe, backend) {
+// A masked excerpt can select a public task only. Respect saved opt-outs before classification.
+export async function planQuestion(data, permit, probe, classifyText) {
   const plan = classify(data);
   if (probe || !byTask(permit.mode)) return {...plan,routing:'manual'};
   if (plan.goal === 'staff' || plan.role === 'research' || plan.role === 'translate') return {...plan,routing:'fixed'};
-  if (permit.mode === 'rules') return {...plan,routing:'rules'};
-  try {
-    const text = redact(data.question);
-    const question = text.length <= 240 ? text : text.slice(0,180) + ' … ' + text.slice(-57);
-    const result = await backend('/assistant/route', {lang:data.lang,question}, 3200);
-    const role = result?.role;
-    if (result?.available === true && ['chat','write','translate','code','reason','research'].includes(role)) {
-      // Preserve the article lookup for short factual questions, even on misclassification.
-      const goal = role === 'research' ? 'search' : plan.goal;
-      return {role,goal,routing:'gemma'};
-    }
-  } catch { /* The local model can be switched off independently. */ }
-  return {...plan,routing:'fallback'};
+  if (permit.mode === 'rules' || plan.role !== 'chat' || !classifyText ||
+      Object.values(permit.preferences ?? {}).includes('local') ||
+      /^(?:你好|谢谢|嗨|早上好|什么是|为什么|什么叫|请解释|介绍一下|推荐|hello\b|hi\b|hey\b|what (?:is|does)|why\b|explain\b|how (?:does|do) )|是谁写的|谁写的|作者是谁|《/i.test(data.question))
+    return {...plan,routing:'rules'};
+  const text = redact(data.question);
+  const question = text.length <= 240 ? text : text.slice(0,180) + ' … ' + text.slice(-57);
+  const role = await classifyText(question);
+  if (!role) return {...plan,routing:'fallback'};
+  return {role,goal:role === 'research' ? 'search' : plan.goal,routing:'qwen'};
 }
 
 export function validChanges(changes, models) {
@@ -82,7 +80,8 @@ export function routeSummary(models, state, local, locked, now = Date.now()) {
       !(state.metrics[id]?.cooldown > now) && (isSilicon(id) ? state.silicon[id].ready :
         (state.usage[group(id)] || 0) < state.limits[group(id)])
     ).slice(0,2);
-    if (!locked && state.mode !== 'off' && local && next.length < 2) next.push('local');
+    if (!locked && state.mode !== 'off' && local && !['review','reply'].includes(role) && next.length < 2)
+      next.push('local');
     return [role,{choices,next}];
   }));
 }

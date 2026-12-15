@@ -13,13 +13,27 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
 </div>
 <div data-sakura-intro hidden>
   <button type="button" aria-controls="sakura-question">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
-  <span>{zh ? '查本站、翻译、写代码，或问「深圳今天天气怎么样」。' : 'Search the site, translate, write code or ask about city weather.'}</span>
+  <span>{zh ? '查文章、翻译、写代码，或问「深圳今天天气怎么样」。' : 'Search the site, translate, write code or ask about city weather.'}</span>
 </div>
 <div data-sakura-composer hidden>
   <label for="sakura-question">{zh ? '向 Sakura 提问' : 'Ask Sakura'}</label>
   <textarea id="sakura-question" rows="4" maxlength="1000" minlength="2" autocomplete="off"
     placeholder={zh ? '输入问题或粘贴文本，最多 1,000 个字符。Ctrl / ⌘ + Enter 发送。' : 'Write or paste up to 1,000 characters. Ctrl / ⌘ + Enter to send.'}></textarea>
-  <button type="button">{zh ? '收起并清空' : 'Close and clear'}</button>
+  <div data-sakura-media hidden>
+    <div class="sakura-attachments">
+      <select aria-label={zh ? '选择任务' : 'Select task'}>
+        <option value="auto">{zh ? '自动识别' : 'Automatic'}</option>
+        <option value="ocr">{zh ? '图片转文字' : 'Read text'}</option>
+        <option value="vision">{zh ? '看图提问' : 'Ask about an image'}</option>
+        <option value="transcribe">{zh ? '语音转文字' : 'Transcribe audio'}</option>
+        <option value="draw">{zh ? '生成图片' : 'Generate image'}</option>
+      </select>
+      <input type="file" aria-label={zh ? '添加图片或音频' : 'Attach an image or audio file'} accept=".jpg,.jpeg,.png,.mp3,.wav" />
+      <button type="button" data-remove-file hidden>{zh ? '移除附件' : 'Remove file'}</button>
+    </div>
+    <p>{zh ? '可附一份 JPG、PNG、MP3 或 WAV，最大 2 MiB。发送后附件会交给硅基流动，请先移除隐私信息。' : 'One JPG, PNG, MP3 or WAV up to 2 MiB. Files go to SiliconFlow when you send. Remove private information first.'}</p>
+  </div>
+  <button type="button" data-close-sakura>{zh ? '收起并清空' : 'Close and clear'}</button>
 </div>
   <aside data-assistant hidden aria-label={zh ? 'Sakura 问答' : 'Sakura assistant'}>
     <button type="button" aria-controls="library-answer">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
