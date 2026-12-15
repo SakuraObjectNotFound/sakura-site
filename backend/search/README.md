@@ -69,29 +69,33 @@ sakura-ai ask '背影的作者是谁？'
 | 任务 | 默认首选 | 第二顺位 |
 | --- | --- | --- |
 | 日常问答 | 硅基流动 Qwen3-8B | Cloudflare GLM |
-| 翻译 | Cloudflare Gemma | 硅基流动 Qwen2.5-7B-Instruct |
-| 写作润色 | Cloudflare Gemma | 硅基流动 GLM-4-9B-0414 |
-| 编程排错 | 智谱 GLM | Cloudflare GLM |
-| 分析推理 | Z.ai GLM | Cloudflare GLM |
-| 资料检索 | Cloudflare GLM | Cloudflare Gemma |
+| 翻译 | 硅基流动 Qwen2.5-7B-Instruct | Cloudflare Gemma |
+| 写作润色 | 硅基流动 GLM-4-9B-0414 | Cloudflare Gemma |
+| 编程排错 | 硅基流动 DeepSeek-R1-0528-Qwen3-8B | 智谱 GLM |
+| 分析推理 | 硅基流动 GLM-Z1-9B-0414 | Z.ai GLM |
+| 资料检索 | 硅基流动 Qwen3.5-4B | Cloudflare GLM |
 | 评论审核 | Cloudflare GLM | Cloudflare Gemma |
 | 回复草稿 | Cloudflare Gemma | Cloudflare GLM |
 
 明确的翻译指令、本站或实时资料查询、审核和回复走固定任务。短事实问题命中文章后按资料检索处理。明确要求站内或时效信息时，找不到资料就交回本地检索。时间、作者、天气等工具仍直接回答。后台标签为推荐用途，混合任务可能分错类。单题只按顺序调用模型。切换设置不清空用量，跨日不重置已保存的偏好。
 
-后台箭头显示当前请求地区预计会用的前两个可选通道。未配置、地区不适用、额度用尽或冷却中的通道会跳过。并发请求可能改变可用额度，以发送时的原子预留为准。每次最多尝试两次云端调用，失败后尝试本地服务或展示原文。云端请求失败后该通道暂停 120 秒。下表为本网站自行设定的每日调用上限，供应商的可用额度可能更低。
+后台箭头显示当前请求地区预计会用的前两个可选通道。未配置、地区不适用、额度用尽或冷却中的通道会跳过。并发请求可能改变可用额度，以发送时的原子预留为准。每次最多尝试两次云端调用，失败后尝试本地服务或展示原文。云端请求失败后该通道暂停 120 秒。下表为本站自行设定的调用上限，供应商的实际可用额度可能更低。
 
-| 服务 | Worker 设置 | 每日尝试次数 |
+硅基流动的六款主力共用一个运行时密钥。各模型分别记录最近 60 秒的请求时间与预留 token 数，跨越北京时间 08:00 时保留仍在窗口内的记录。一次请求按消息 JSON 的 UTF-8 字节数、256 个模板 token、最大输出量以及推理预留量保守估算。额度不足时跳过该模型，超时不退还预留。限流以发送时的原子检查为准。面板的“今日尝试”用于排障，不会触发日限。参见[硅基流动限流规则](https://docs.siliconflow.cn/docs/userguide/faqs/rate-limit-and-upgradation)。
+
+Qwen3-8B 和 Qwen3.5-4B 使用非思考模式。GLM-Z1 和 DeepSeek-R1 的思考预算为 1024 tokens，输出上限参数为 2048，单次最多等待 18 秒。只显示完整的最终答案，推理字段、空答案和截断输出不会交给读者。其余通道使用原有的 512 tokens 和 9.5 秒上限。
+
+| 服务 | Worker 设置 | 本站限额 |
 | --- | --- | ---: |
-| Cloudflare Workers AI 的 GLM-4.7-Flash 和 Gemma 4 26B | 仓库内的 `AI` 绑定 | 共 90 |
-| Z.ai 国际站 GLM-4.7-Flash | `SAKURA_ZAI_FREE_KEY` | 30 |
-| 智谱国内站 GLM-4.7-Flash | `SAKURA_ZHIPU_FREE_KEY` | 30 |
-| 硅基流动 | 仅需 `SAKURA_SILICONFLOW_KEY` | 三款共享 20 |
-| Google Gemini 3.1 Flash-Lite | `SAKURA_GEMINI_KEY` 和 `SAKURA_GEMINI_FREE=1` | 5 |
+| Cloudflare Workers AI 的 GLM-4.7-Flash 和 Gemma 4 26B | 仓库内的 `AI` 绑定 | 每日共 90 次 |
+| Z.ai 国际站 GLM-4.7-Flash | `SAKURA_ZAI_FREE_KEY` | 每日 30 次 |
+| 智谱国内站 GLM-4.7-Flash | `SAKURA_ZHIPU_FREE_KEY` | 每日 30 次 |
+| 硅基流动 | 仅需 `SAKURA_SILICONFLOW_KEY` | 各模型每 60 秒 15 次、预留 48,000 tokens，无日限 |
+| Google Gemini 3.1 Flash-Lite | `SAKURA_GEMINI_KEY` 和 `SAKURA_GEMINI_FREE=1` | 每日 5 次 |
 
-在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动的固定清单包括 `Qwen/Qwen3-8B`、`Qwen/Qwen2.5-7B-Instruct` 和 `THUDM/GLM-4-9B-0414`。排除 Pro 和限时免费模型。旧型号变量已忽略。站点不实时同步[硅基流动价格](https://www.siliconflow.cn/pricing)，如免费资格发生变化，应移除密钥或调整清单。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
+在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `workers/sakura-models.js` 中 `siliconModels` 的六个完整 ID。上线前在价格页逐个核对输入、输出、缓存等实际计价项和活动时间，排除 Pro、限免和只适用于 OCR、向量或重排的型号。模型目录中的默认价格字段可能为零，仍需检查实际计价项。旧型号变量已忽略。站点不实时同步[硅基流动价格](https://www.siliconflow.cn/pricing)，如免费资格发生变化，应移除密钥或调整清单。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
 
-`SAKURA_BUDGET` 绑定到全站共享的 SQLite Durable Object，按 UTC 零点（北京时间 08:00）重置每日计数。每个账号每分钟 5 次，站长每天 60 次，其他授权账号每天 20 次。全站每分钟 15 次，每天 400 次。云端发送前扣减次数，失败和超时不退回。计数器只保存全站设置、分工偏好、账号摘要和用量统计。每次云端请求的消息 JSON 最多 5400 个 UTF-8 字节，最多输出 512 tokens。Cloudflare 每次按 80 Neurons 预留，每天合计最多预留 7200。预留值是估算，无法读取同一账号其他项目的用量。以 [Cloudflare 价格和实际账单](https://developers.cloudflare.com/workers-ai/platform/pricing/) 为准。如需杜绝云端推理费用，选择“仅本地”。
+`SAKURA_BUDGET` 绑定到全站共享的 SQLite Durable Object，按 UTC 零点（北京时间 08:00）重置每日计数。所有请求均受每个账号每分钟 5 次、全站每分钟 15 次的保护。仅由硅基流动回答时不扣日额度，本地路由分类也不扣。使用其他服务、工具或本地回答时，每个问题最多扣一次日额度，站长每日 60 次，其他授权账号每日 20 次，全站每日 400 次。日额度用尽后仍可使用硅基流动。云端发送前扣减次数，失败和超时不退回。计数器只保存全站设置、分工偏好、账号摘要和用量统计。每次云端请求的消息 JSON 最多 5400 个 UTF-8 字节。Cloudflare 每次按 80 Neurons 预留，每天合计最多预留 7200。预留值是估算，无法读取同一账号其他项目的用量。以 [Cloudflare 价格和实际账单](https://developers.cloudflare.com/workers-ai/platform/pricing/) 为准。如需杜绝云端推理费用，选择“仅本地”。
 
 ### 如何核对密钥与直连
 

@@ -7,11 +7,24 @@ export const siliconModels = Object.freeze({
   silicon: 'Qwen/Qwen3-8B',
   sfQwen: 'Qwen/Qwen2.5-7B-Instruct',
   sfGlm: 'THUDM/GLM-4-9B-0414',
+  sfZ1: 'THUDM/GLM-Z1-9B-0414',
+  sfR1: 'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B',
+  sfQwen35: 'Qwen/Qwen3.5-4B',
 });
 const GEMINI_COUNTRIES = new Set(['US', 'JP', 'KR', 'TW', 'SG']);
 const encoder = new TextEncoder();
 export const maxOutput = 512;
 export const maxInputBytes = 5400;
+export const isSilicon = id => Object.hasOwn(siliconModels,id);
+export const reasoning = id => id === 'sfZ1' || id === 'sfR1';
+const thinkingBudget = 1024;
+const maxTokens = id => reasoning(id) ? 2048 : maxOutput;
+
+// UTF-8 bytes overestimate typical text tokens. Include chat template and reasoning headroom.
+export function tokenReserve(id, messages) {
+  return encoder.encode(JSON.stringify(messages)).length + 256 + maxTokens(id)
+    + (reasoning(id) ? thinkingBudget : 0);
+}
 
 // The dedicated free-model key is opt-in. A legacy general key still needs its opt-in flag.
 function zhipuKey(env) {
@@ -121,7 +134,7 @@ export function output(result, lang, count, general = false) {
 
 export async function generate(env, provider, model, messages, ms, send = fetch) {
   if (!messages || encoder.encode(JSON.stringify(messages)).length > maxInputBytes) throw Error('size');
-  const core = { messages, temperature: 0.2 };
+  const core = { messages, temperature: reasoning(provider) ? 0.6 : 0.2 };
   if (provider === 'glm' || provider === 'gemma') {
     let timer;
     try {
@@ -136,17 +149,18 @@ export async function generate(env, provider, model, messages, ms, send = fetch)
     zai: ['https://api.z.ai/api/paas/v4/chat/completions', env.SAKURA_ZAI_FREE_KEY?.trim(), {thinking:{type:'disabled'}}],
     zhipu: ['https://open.bigmodel.cn/api/paas/v4/chat/completions', zhipuKey(env), {thinking:{type:'disabled'}}],
     silicon: ['https://api.siliconflow.cn/v1/chat/completions', env.SAKURA_SILICONFLOW_KEY?.trim(),
-      model === 'Qwen/Qwen3-8B' ? {enable_thinking:false} : {}],
+      provider === 'silicon' || provider === 'sfQwen35' ? {enable_thinking:false} :
+        reasoning(provider) ? {thinking_budget:thinkingBudget} : {}],
     google: ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', env.SAKURA_GEMINI_KEY, {}],
   };
-  const silicon = Object.hasOwn(siliconModels,provider);
+  const silicon = isSilicon(provider);
   if (silicon && siliconModels[provider] !== model) throw Error('provider unavailable');
   const [url, key, options] = config[silicon ? 'silicon' : provider];
   if (!key || ((provider === 'zhipu' || provider === 'zai') && model !== FLASH)) throw Error('provider unavailable');
   const res = await send(url, {
     method:'POST', redirect:'error', signal: AbortSignal.timeout(ms),
     headers:{Authorization:'Bearer ' + key, 'Content-Type':'application/json'},
-    body:JSON.stringify({...core, model, max_tokens:maxOutput, ...options}),
+    body:JSON.stringify({...core, model, max_tokens:maxTokens(provider), ...options}),
   });
   if (!res.ok) throw Object.assign(Error('provider unavailable'), {status:res.status});
   return res.json();

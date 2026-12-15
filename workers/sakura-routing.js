@@ -1,15 +1,15 @@
 import { intent } from './sakura-tools.js';
-import { redact } from './sakura-models.js';
+import { redact, isSilicon } from './sakura-models.js';
 import { group } from './sakura-budget.js';
 
 // Preferences only reorder these lists. Staff tasks have a separate allowlist in providers() too.
 const defaults = {
-  chat:      ['silicon', 'glm', 'gemma', 'zhipu', 'zai', 'sfGlm', 'sfQwen', 'google'],
-  translate: ['gemma', 'sfQwen', 'silicon', 'glm', 'google', 'zai', 'zhipu', 'sfGlm'],
-  write:     ['gemma', 'sfGlm', 'glm', 'silicon', 'sfQwen', 'zhipu', 'zai', 'google'],
-  code:      ['zhipu', 'glm', 'zai', 'gemma', 'silicon', 'google', 'sfQwen', 'sfGlm'],
-  reason:    ['zai', 'glm', 'zhipu', 'gemma', 'google', 'silicon', 'sfGlm', 'sfQwen'],
-  research:  ['glm', 'gemma', 'zhipu', 'zai', 'silicon', 'google', 'sfGlm', 'sfQwen'],
+  chat:      ['silicon', 'glm', 'gemma', 'zhipu', 'zai', 'sfGlm', 'sfQwen35', 'sfQwen', 'google', 'sfZ1', 'sfR1'],
+  translate: ['sfQwen', 'gemma', 'silicon', 'sfQwen35', 'glm', 'google', 'zai', 'zhipu', 'sfGlm', 'sfZ1', 'sfR1'],
+  write:     ['sfGlm', 'gemma', 'glm', 'silicon', 'sfQwen', 'sfQwen35', 'zhipu', 'zai', 'google', 'sfZ1', 'sfR1'],
+  code:      ['sfR1', 'zhipu', 'glm', 'zai', 'sfGlm', 'gemma', 'silicon', 'sfZ1', 'google', 'sfQwen', 'sfQwen35'],
+  reason:    ['sfZ1', 'zai', 'sfR1', 'glm', 'zhipu', 'gemma', 'google', 'silicon', 'sfGlm', 'sfQwen', 'sfQwen35'],
+  research:  ['sfQwen35', 'glm', 'gemma', 'zhipu', 'zai', 'silicon', 'google', 'sfGlm', 'sfQwen', 'sfZ1', 'sfR1'],
   review:    ['glm', 'gemma'],
   reply:     ['gemma', 'glm'],
 };
@@ -79,7 +79,8 @@ export function routeSummary(models, state, local, locked, now = Date.now()) {
     const choices = ids.filter(id => Object.hasOwn(models,id));
     if (local) choices.push('local');
     const next = locked ? [] : orderFor(role,models,state).filter(id =>
-      !(state.metrics[id]?.cooldown > now) && (state.usage[group(id)] || 0) < state.limits[group(id)]
+      !(state.metrics[id]?.cooldown > now) && (isSilicon(id) ? state.silicon[id].ready :
+        (state.usage[group(id)] || 0) < state.limits[group(id)])
     ).slice(0,2);
     if (!locked && state.mode !== 'off' && local && next.length < 2) next.push('local');
     return [role,{choices,next}];

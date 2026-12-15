@@ -1,21 +1,36 @@
-import { siliconModels } from './sakura-models.js';
+import { siliconModels, isSilicon, tokenReserve } from './sakura-models.js';
 
 // One object for the whole production Worker, including all languages and both model tasks.
 // Charge before dispatch. A timeout may still consume the provider's quota, so never refund attempts.
-// <=5400 UTF-8 bytes plus template overhead, <=512 output tokens. Reserve 80 Neurons per CF call.
-export const limits = Object.freeze({ cloudflare: 90, zai: 30, zhipu: 30, silicon: 20, google: 5 });
-export const group = id => id === 'glm' || id === 'gemma' ? 'cloudflare' : Object.hasOwn(siliconModels,id) ? 'silicon' : id;
+// Cloudflare calls reserve 80 Neurons. SiliconFlow has a separate rolling window per model.
+export const limits = Object.freeze({ cloudflare: 90, zai: 30, zhipu: 30, google: 5 });
+export const group = id => id === 'glm' || id === 'gemma' ? 'cloudflare' : isSilicon(id) ? 'silicon' : id;
 const modes = ['auto', 'rules', 'glm', 'gemma', 'zai', 'zhipu', ...Object.keys(siliconModels), 'google', 'local', 'off'];
+
+// Site limits, not an estimate of the account's remaining provider quota.
+const rpm = 15, tpm = 48000;
+function activity(state,id,now) {
+  const calls = (state.windows?.[id] ?? []).filter(([at]) => at > now - 60000);
+  const tokens = calls.reduce((sum,[,cost]) => sum + cost,0);
+  return {calls, tokens};
+}
+
+function snapshot(state,id,now) {
+  const {calls,tokens} = activity(state,id,now);
+  return {rpm,tpm,requests:calls.length,tokens,
+    ready:calls.length < rpm && tokens + tokenReserve(id,[]) <= tpm};
+}
 
 export function transition(previous, input, now) {
   const day = Math.floor(now / 86400000);
   const minute = Math.floor(now / 60000);
   const state = previous?.day === day ? previous : {
-    day, mode:previous?.mode ?? 'auto', preferences:previous?.preferences ?? {}, users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
+    day, windows:previous?.windows ?? {}, mode:previous?.mode ?? 'auto', preferences:previous?.preferences ?? {}, users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
   };
   const {op, id} = input;
   const status = () => ({
     mode:state.mode, version:state.version, preferences:state.preferences ?? {}, usage:state.usage, metrics:state.metrics, limits,
+    silicon:Object.fromEntries(Object.keys(siliconModels).map(key => [key,snapshot(state,key,now)])),
     resetAt:(day + 1) * 86400000, reserved:(state.usage.cloudflare || 0) * 80,
   });
   const done = (result, write = true) => ({ result, state, write });
@@ -32,20 +47,29 @@ export function transition(previous, input, now) {
     return done(status());
   }
   const deny = reason => done({ok:false, reason}, false);
-  if (op === 'start') {
+  if (op === 'start' || op === 'daily') {
     if (state.mode === 'off') return deny('off');
-    const key = input.user;
-    const user = state.users[key] ?? {today:0};
-    if (user.minute !== minute) Object.assign(user, {minute, recent:0});
-    if (user.recent >= 5 || user.today >= (input.owner ? 60 : 20)) return deny('limit');
-    if (state.minute !== minute) Object.assign(state, {minute, recent:0});
-    if (state.recent >= 15 || (state.today || 0) >= 400) return deny('limit');
-    user.today++; user.recent++; state.users[key] = user;
-    state.recent++; state.today = (state.today || 0) + 1;
-    return done({ok:true, mode:state.mode, version:state.version, preferences:state.preferences ?? {}});
+    const user = state.users[input.user] ?? {today:0};
+    if (op === 'start') {
+      if (user.minute !== minute) Object.assign(user, {minute, recent:0});
+      if (state.minute !== minute) Object.assign(state, {minute, recent:0});
+      if (user.recent >= 5 || state.recent >= 15) return deny('limit');
+      user.recent++;
+      state.recent++;
+    } else if (state.version !== input.version) return deny('changed');
+    // A question served entirely by SiliconFlow costs no daily slot. Charge once
+    // if a different service is needed, even if the first attempt failed.
+    const defer = op === 'start' && input.silicon === true && state.mode !== 'local';
+    if (!defer) {
+      if (user.today >= (input.owner ? 60 : 20) || (state.today || 0) >= 400) return deny('limit');
+      user.today++;
+      state.today = (state.today || 0) + 1;
+    }
+    state.users[input.user] = user;
+    return done({ok:true, mode:state.mode, version:state.version, preferences:state.preferences ?? {},defer});
   }
   const bucket = group(id);
-  if (!Object.hasOwn(limits, bucket)) return deny('unknown');
+  if (!isSilicon(id) && !Object.hasOwn(limits, bucket)) return deny('unknown');
   const m = state.metrics[id] ?? {attempts:0, failures:0, cooldown:0, latency:0};
   if (op === 'finish') {
     if (input.day !== day || !state.metrics[id]) return deny('expired');
@@ -58,7 +82,19 @@ export function transition(previous, input, now) {
     return done({ok:true});
   }
   if (op !== 'reserve' || input.version !== state.version || ['off','local'].includes(state.mode)) return deny('changed');
-  if (m.cooldown > now || (state.usage[bucket] || 0) >= limits[bucket]) return deny('skip');
+  if (m.cooldown > now) return deny('skip');
+  if (isSilicon(id)) {
+    const cost = input.tokens;
+    if (!Number.isSafeInteger(cost) || cost < tokenReserve(id,[])) return deny('invalid');
+    const {calls,tokens} = activity(state,id,now);
+    if (calls.length >= rpm || tokens + cost > tpm) return deny('skip');
+    (state.windows ??= {})[id] = [...calls,[now,cost]];
+  } else if ((state.usage[bucket] || 0) >= limits[bucket]) return deny('skip');
+  // Deduct the daily question only when an eligible non-SiliconFlow call can be made.
+  if (input.daily && !isSilicon(id)) {
+    const charged = transition(state,{op:'daily',version:input.version,...input.daily},now);
+    if (!charged.result.ok) return deny('skip');
+  }
   m.attempts++;
   state.metrics[id] = m;
   state.usage[bucket] = (state.usage[bucket] || 0) + 1;

@@ -131,7 +131,9 @@ class ReadingInterface(unittest.TestCase):
         status = {"mode":"auto", "version":0, "local":True, "locked":False, "reserved":0, "metrics":{},
                   "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
                                               "review":{"choices":["glm"],"next":["glm","local"]}},
-                  "models":{"glm":"GLM", "zai":"glm-4.7-flash"}, "usage":{}, "limits":{"zai":30, "cloudflare":90}}
+                  "models":{"glm":"GLM", "zai":"glm-4.7-flash", "silicon":"Qwen/Qwen3-8B","sfZ1":"THUDM/GLM-Z1-9B-0414"},
+                  "silicon":{"sfZ1":{"requests":2,"rpm":15,"tokens":1234,"tpm":48000}},
+                  "usage":{}, "limits":{"zai":30, "cloudflare":90}}
 
         def respond(route):
             path = route.request.url.split("/api/community/")[1]
@@ -161,6 +163,10 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
         expect(page.locator("#sakura-models")).to_contain_text("本地路由")
         expect(page.locator("#sakura-models")).not_to_contain_text("FREE_MODEL")
+        expect(page.locator("#sakura-models")).to_contain_text("近 60 秒 2 / 15")
+        expect(page.locator("#sakura-models")).not_to_contain_text("undefined")
+        expect(page.locator("#sakura-models")).to_contain_text("逻辑推理")
+        expect(page.locator("#sakura-mode option[value=sfZ1]")).to_contain_text("GLM-Z1-9B-0414")
         expect(page.locator("#sakura-mode option[value=auto]")).to_contain_text("自动路由")
         expect(page.locator("#sakura-route-chat option[value=zai]")).to_contain_text("推理")
         page.locator("#sakura-mode").select_option("rules")

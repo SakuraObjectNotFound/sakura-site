@@ -45,10 +45,10 @@ const title = t('站务管理','Administration');
           <button type="button" id="sakura-save" disabled>{t('保存','Save')}</button>
           <button type="button" id="sakura-refresh">{t('刷新状态','Refresh')}</button>
         </div>
-        <p>{t('标签是推荐用途。一次提问最多尝试两个云端通道。硅基流动的三个模型共用一个密钥和每日额度。','Tags suggest uses. Each request allows up to two cloud attempts. The three SiliconFlow models share a key and daily limit.')}</p>
+        <p>{t('硅基流动的六款模型共用一个密钥，各自按最近 60 秒的请求量和预留 token 限流，不设每日上限。标签表示推荐用途。每题最多尝试两个云端通道。','Six SiliconFlow models share a key. Each has a rolling 60-second request and token budget with no daily cap. Tags suggest uses. At most two cloud calls per question.')}</p>
         <p id="sakura-usage"></p>
         <div id="sakura-models"></div>
-        <p>{t('用量按尝试次数预留，并非 Cloudflare 账单。每天北京时间 08:00 重置。普通授权用户每天 20 次，站长 60 次，每人每分钟 5 次。','Reservations count attempts and may differ from the Cloudflare bill. Resets at 00:00 UTC. Daily limits are 20 per authorized member and 60 for the site owner, with 5 per minute.')}</p>
+        <p>{t('每人每分钟最多 5 次，全站 15 次。仅使用硅基流动的提问不扣日额度。其他服务和工具每天每人 20 次、站长 60 次、全站 400 次，北京时间 08:00 重置。预留量为本站估算，实际限流及计费以服务商为准。','Up to 5 questions per minute per member and 15 site-wide. SiliconFlow-only requests use no daily slots. Other services and tools allow 20 per member, 60 for the owner and 400 total per day. Resets at 00:00 UTC. Reservations are estimates. Provider limits and prices apply.')}</p>
         <p>{t('指定通道测试只调用该模型，不改变全站首选服务。建议用「把你好翻译成英文」测试。','A targeted test uses only that model and keeps your site preference unchanged. Try “Translate hello into Chinese”.')}</p>
         <label for="sakura-probe">{t('测试通道','Test provider')}</label>
         <select id="sakura-probe" disabled></select>

@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { onRequest } from '../workers/community.js';
 import { SakuraBudget, limits, transition } from '../workers/sakura-budget.js';
-import { generate, providers, prompt, output, maxInputBytes } from '../workers/sakura-models.js';
+import { generate, providers, prompt, output, maxInputBytes, tokenReserve, siliconModels } from '../workers/sakura-models.js';
 import { classify } from '../workers/sakura-routing.js';
 import { directAnswer } from '../workers/sakura-tools.js';
 import { rank, needsFeeds } from '../workers/sakura-search.js';
@@ -180,7 +180,8 @@ test('moderation uses the actual public revision and rechecks account and revisi
 
 test('external APIs require explicit configuration, never handle comments, Google restricted by country',async()=>{
   const env={SAKURA_ZHIPU_KEY:'z',SAKURA_SILICONFLOW_KEY:'s',SAKURA_GEMINI_KEY:'g'};
-  const catalog = {silicon:'Qwen/Qwen3-8B',sfQwen:'Qwen/Qwen2.5-7B-Instruct',sfGlm:'THUDM/GLM-4-9B-0414'};
+  const catalog = {silicon:'Qwen/Qwen3-8B',sfQwen:'Qwen/Qwen2.5-7B-Instruct',sfGlm:'THUDM/GLM-4-9B-0414',
+    sfZ1:'THUDM/GLM-Z1-9B-0414',sfR1:'deepseek-ai/DeepSeek-R1-0528-Qwen3-8B',sfQwen35:'Qwen/Qwen3.5-4B'};
   assert.deepEqual(providers(env,'US'),catalog);
   Object.assign(env,{SAKURA_ZAI_FREE_KEY:'international',SAKURA_ZHIPU_FREE:'1',SAKURA_GEMINI_FREE:'1',SAKURA_SILICONFLOW_FREE_MODEL:'paid'});
   assert.deepEqual(providers(env,'CN'),{zai:'glm-4.7-flash',zhipu:'glm-4.7-flash',...catalog});
@@ -449,8 +450,8 @@ test('automatic routing uses one specialized channel at a time and shares status
   assert.deepEqual(status.routes.reply.choices,['gemma','glm','local']);
   assert.doesNotMatch(JSON.stringify(status),/silicon-test|intl-test|cn-test/);
   for(const [q,role,id] of [
-    ['你好世界','chat','silicon'],['debug a Python error','code','zhipu'],
-    ['比较两种方案','reason','zai'],['帮我润色这段话','write','gemma'],
+    ['你好世界','chat','silicon'],['debug a Python error','code','sfR1'],
+    ['比较两种方案','reason','sfZ1'],['帮我润色这段话','write','sfGlm'],
   ]) {
     const r=await f.run({...question,question:q});
     assert.deepEqual([r.role,r.provider,r.model],[role,id,status.models[id]]);
@@ -458,12 +459,23 @@ test('automatic routing uses one specialized channel at a time and shares status
   assert.equal(sent[0].auth,'Bearer silicon-test');
   assert.equal(sent[0].body.model,'Qwen/Qwen3-8B');
   assert.equal(sent[0].body.enable_thinking,false);
-  assert.match(sent[1].url,/open.bigmodel.cn/);
-  assert.match(sent[2].url,/api.z.ai/);
-  assert.deepEqual(f.state().usage,{silicon:1,zhipu:1,zai:1,cloudflare:1});
-  assert.equal(sent.length,3);
-  assert.equal(f.calls.length,1);
+  assert.ok(sent.every(s => s.url === 'https://api.siliconflow.cn/v1/chat/completions'));
+  for (const {body} of sent.slice(1,3)) {
+    assert.equal(body.max_tokens,2048);
+    assert.equal(body.thinking_budget,1024);
+    assert.equal(body.enable_thinking,undefined);
+  }
+  assert.deepEqual(f.state().usage,{silicon:4});
+  assert.equal(sent.length,4);
+  assert.equal(f.calls.length,0);
+  assert.equal(f.state().today,undefined);
   assert.doesNotMatch(JSON.stringify(f.state()),/世界|方案|润色|debug/);
+  const second=fixture();
+  allChannels(second);
+  assert.equal((await second.run({...question,question:'请翻译成英文：你好'})).provider,'sfQwen');
+  assert.equal((await second.run(question)).provider,'sfQwen35');
+  assert.equal(sent[5].body.enable_thinking,false);
+  assert.deepEqual(new Set(sent.map(x=>x.body.model)),new Set(Object.values(siliconModels)));
 });
 
 test('owner changes apply only to eligible roles and survive mode switches and UTC reset',async()=>{
@@ -591,7 +603,7 @@ test('local-only task overrides never spend cloud quota, including on local serv
   assert.deepEqual(f.state().usage,{});
 });
 
-test('each SiliconFlow model can be picked with one key, with a single unchanged cap',async t=>{
+test('SiliconFlow uses one key and ignores legacy daily usage, with separate rolling budgets',async t=>{
   const f=fixture();
   f.env.SAKURA_SILICONFLOW_KEY='silicon-test';
   const sent=[];
@@ -609,10 +621,10 @@ test('each SiliconFlow model can be picked with one key, with a single unchanged
   }
   assert.deepEqual(sent,['Qwen/Qwen2.5-7B-Instruct','THUDM/GLM-4-9B-0414','Qwen/Qwen3-8B']);
   assert.deepEqual(f.state().usage,{silicon:3});
-  f.state().usage.silicon=limits.silicon;
-  assert.deepEqual((await f.run(undefined,true)).routes.write.next,['gemma','glm']);
-  assert.equal((await f.run({lang:'zh',question:'帮我写个祝福'})).provider,'gemma');
-  assert.equal(sent.length,3);
+  f.state().usage.silicon=5000;
+  assert.deepEqual((await f.run(undefined,true)).routes.write.next,['silicon','sfGlm']);
+  assert.equal((await f.run({lang:'zh',question:'帮我写个祝福'})).provider,'silicon');
+  assert.equal(sent.length,4);
   await assert.rejects(generate(f.env,'sfQwen','Pro/Qwen/Qwen2.5-7B-Instruct',[],500,()=>assert.fail()),/provider unavailable/);
 });
 
@@ -621,4 +633,97 @@ test('local router is never exposed by the public proxy',async()=>{
   const request=new Request(site+'/api/community/assistant/route',{method:'POST',headers:{Origin:site}});
   const r=await onRequest({request,env:f.env,fetchOrigin:()=>assert.fail('private')});
   assert.equal(r.status,404);
+});
+
+test('rolling limits are per model, atomic across midnight and independent of daily counters',()=>{
+  let state;
+  const run=(data,now)=>{
+    const next=transition(structuredClone(state),data,now);
+    if(next.write) state=next.state;
+    return next.result;
+  };
+  const reserve=(id,tokens,now)=>run({op:'reserve',id,tokens,version:0},now);
+  const start=86400000-30000;
+  for(let i=0;i<15;i++) assert.equal(reserve('silicon',1200,start).ok,true);
+  assert.equal(reserve('silicon',1200,start+59999).reason,'skip');
+  assert.equal(reserve('sfR1',8000,start+40000).ok,true);
+  for(let i=0;i<5;i++) assert.ok(reserve('sfR1',8000,start+40000).ok);
+  const s=run({op:'status'},start+40000);
+  assert.equal(s.silicon.sfR1.tokens,48000);
+  assert.equal(s.silicon.sfR1.ready,false);
+  assert.equal(s.silicon.silicon.requests,15);
+  assert.equal(s.silicon.sfZ1.ready,true);
+  assert.equal(s.limits.silicon,undefined);
+  assert.equal(reserve('sfR1',4200,start+50000).reason,'skip');
+  assert.equal(reserve('silicon',1200,start+60000).ok,true);
+  assert.ok(reserve('sfR1',4200,start+100000).ok);
+  for(const tokens of [undefined,0,-1,1.1]) assert.equal(reserve('sfGlm',tokens,start+100000).ok,false);
+  assert.ok(tokenReserve('sfZ1',[]) > tokenReserve('silicon',[]));
+});
+
+test('SiliconFlow-only requests can pass 20, 60 and 400 without bypassing minute limits or billing fallbacks twice',()=>{
+  let state;
+  const run=(data,now)=>{
+    const next=transition(structuredClone(state),data,now);
+    if(next.write) state=next.state;
+    return next.result;
+  };
+  const start={op:'start',user:'x',owner:false,silicon:true};
+  for(let i=0;i<410;i++){
+    const now=Math.floor(i/5)*61000;
+    assert.ok(run(start,now).ok);
+    assert.ok(run({op:'reserve',version:0,id:'sfQwen',tokens:1200},now).ok);
+    if(i%5===4) assert.equal(run(start,now).reason,'limit');
+  }
+  assert.equal(state.usage.silicon,410);
+  assert.equal(state.users.x.today,0);
+  assert.equal(state.today,undefined);
+  const now=5100000;
+  const daily={user:'x',owner:false};
+  assert.ok(run({op:'reserve',id:'glm',version:0,daily},now).ok);
+  assert.equal(state.users.x.today,1);
+  state.today=400;
+  state.users.x.today=20;
+  assert.equal(run({op:'reserve',id:'glm',version:0,daily},now).ok,false);
+  assert.equal(state.usage.cloudflare,1);
+  assert.ok(run(start,now).ok);
+  assert.ok(run({op:'reserve',version:0,id:'sfR1',tokens:4000},now).ok);
+  assert.equal(run({op:'daily',version:0,...daily},now).reason,'limit');
+  assert.equal(run({...start,silicon:false},now).reason,'limit');
+});
+
+test('truncated reasoning and private reasoning never reach users, only actual backup costs one daily slot',async t=>{
+  const f=fixture();
+  allChannels(f);
+  f.route='reason';
+  t.mock.method(globalThis,'fetch',async url=>{
+    if(url.includes('siliconflow')) return Response.json({choices:[{finish_reason:'length',message:{content:'unfinished',reasoning_content:'private'}}]});
+    assert.match(url,/api.z.ai/);
+    return Response.json({choices:[{finish_reason:'stop',message:{content:'42',reasoning_content:'private'}}]});
+  });
+  const reply=await f.run({lang:'en',question:'solve the equation'});
+  assert.equal(reply.provider,'zai');
+  assert.equal(reply.answer,'42');
+  assert.equal(f.state().today,1);
+  assert.deepEqual(f.state().usage,{silicon:1,zai:1});
+  assert.doesNotMatch(JSON.stringify([reply,f.state()]),/private|unfinished/);
+});
+
+test('exhausted non-SiliconFlow budgets skip that backup while preserving SiliconFlow access',async t=>{
+  const f=fixture(member);
+  allChannels(f);
+  f.route='reason';
+  const q={lang:'en',question:'solve the equation'};
+  t.mock.method(globalThis,'fetch',async url=>{
+    assert.match(url,/siliconflow/);
+    return Response.json({response:'42'});
+  });
+  assert.equal((await f.run(q)).provider,'sfZ1');
+  f.state().today=400;
+  Object.values(f.state().users)[0].today=20;
+  f.state().metrics.sfZ1.cooldown=Date.now()+60000;
+  assert.equal((await f.run(q)).provider,'sfR1');
+  assert.equal(f.state().today,400);
+  assert.deepEqual(f.state().usage,{silicon:2});
+  assert.equal(f.calls.length,0);
 });

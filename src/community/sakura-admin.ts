@@ -5,6 +5,7 @@ type Overview = {
   preferences?: Record<string,string>;
   routes?: Record<string,{choices:string[];next:string[]}>;
   version: number; mode: string; local: boolean; locked: boolean;
+  silicon?: Record<string,{requests:number;rpm:number;tokens:number;tpm:number}>;
   limits: Record<string,number>; usage: Record<string,number>; reserved: number;
   models: Record<string,string>; deployment?:string; issues?:Record<string,string | null>;
   metrics: Record<string,{attempts:number; failures:number; latency:number; cooldown:number; lastError?:string}>;
@@ -94,7 +95,7 @@ export function setupSakuraAdmin(zh:boolean) {
     el('usage').textContent = t('Cloudflare 今日已预留 ','Cloudflare reserved today · ') + s.reserved + ' / 7,200 Neurons';
     const rows = el('models');
     rows.replaceChildren();
-    const silicon = ['silicon','sfQwen','sfGlm'];
+    const silicon = Object.keys(s.models).filter(id => id === 'silicon' || id.startsWith('sf'));
     const keysToShow = ['local','glm','gemma','zai','zhipu',...(s.models.silicon ? silicon : ['silicon']),'google'];
     for (const key of keysToShow) {
       const row = document.createElement('div');
@@ -109,9 +110,15 @@ export function setupSakuraAdmin(zh:boolean) {
       } else if (!s.models[key]) {
         status.textContent = explain(reason) + (['missing','empty','legacy'].includes(reason) ? ' · ' + keys[key] : '');
       } else {
-        const bound = group === 'cloudflare' || group === 'silicon' ? t('共享 ','Shared ') : t('已读到密钥 · ','Key present · ');
-        status.textContent = bound + (s.usage[group] || 0) + ' / ' + s.limits[group]
-          + (m ? t(' · 本通道 ',' · Attempts ') + m.attempts + ' · ' + m.latency + ' ms · ' + t('失败 ','Failures ') + m.failures
+        const bound = group === 'cloudflare' ? t('共享 ','Shared ') : t('已读到密钥 · ','Key present · ');
+        const minute = s.silicon?.[key];
+        const usage = group === 'silicon'
+          ? (minute ? t('近 60 秒 ','Last 60s ') + minute.requests + ' / ' + minute.rpm
+            + t(' 次 · 预留 ',' calls · Reserved ') + minute.tokens.toLocaleString() + ' / ' + minute.tpm.toLocaleString() + ' tokens'
+            : t('按分钟限流','Minute limits'))
+          : bound + (s.usage[group] || 0) + ' / ' + s.limits[group];
+        status.textContent = usage
+          + (m ? t(' · 今日尝试 ',' · Attempts today ') + m.attempts + ' · ' + m.latency + ' ms · ' + t('失败 ','Failures ') + m.failures
             + (m.lastError ? ' · ' + explain(m.lastError) : '') + (m.cooldown > Date.now() ? t(' · 冷却中',' · Cooling down') : '')
             : t(' · 今日未调用',' · No calls today'));
       }

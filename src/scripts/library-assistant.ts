@@ -125,7 +125,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
       if (!result.available) throw Error();
       const sources = result.sources ?? [];
       if (result.limited) {
-        message.textContent = zh ? '提问已达频率或当日上限。下方站内搜索仍可使用。' : 'Request limit reached. Library search is still available below.';
+        message.textContent = zh ? '已达到提问频率或当前服务的额度上限。下方站内搜索仍可使用。' : 'Request limit reached. Library search is still available below.';
       } else if (result.busy) {
         message.textContent = zh ? '稍后再试，也可以先看下方搜索结果。' : 'Please try again shortly.';
       } else if (!sources.length && !result.answer) {

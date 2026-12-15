@@ -1,7 +1,7 @@
 import { budget } from './sakura-budget.js';
 import { directAnswer } from './sakura-tools.js';
 import { byTask, planQuestion, orderFor, routeSummary, validChanges } from './sakura-routing.js';
-import { providers, generate, prompt, output, providerIssues } from './sakura-models.js';
+import { providers, generate, prompt, output, providerIssues, isSilicon, reasoning, tokenReserve } from './sakura-models.js';
 import { findSources } from './sakura-search.js';
 
 function json(body, status = 200) {
@@ -87,18 +87,29 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     if (typeof probe !== 'string' || (probe !== 'local' && !Object.hasOwn(providers(env,country),probe))) return json({error:'invalid'},400);
   }
 
-  const permit = await budget(env,{op:'start',owner,user:await memberHash(env.COMMUNITY_PROXY_KEY,account.member)});
+  const accountQuota = {owner,user:await memberHash(env.COMMUNITY_PROXY_KEY,account.member)};
+  const silicon = !isStaffTask && !!env.SAKURA_SILICONFLOW_KEY?.trim() && (!probe || isSilicon(probe));
+  const permit = await budget(env,{op:'start',...accountQuota,silicon});
   if (!permit.ok) return permit.reason === 'off' ? unavailable() : json({available:true,busy:true,limited:true});
+  let daily = permit.defer ? accountQuota : undefined;
+  const limited = {available:true,busy:true,limited:true};
+  async function chargeDaily() {
+    if (!daily) return true;
+    const ok = (await budget(env,{op:'daily',version:permit.version,...daily})).ok;
+    if (ok) daily = undefined;
+    return ok;
+  }
   if (probe && probe !== 'local' && permit.mode === 'local') return denied();
   if (!isStaffTask && !probe) {
     const direct = await directAnswer(data);
-    if (direct) return json(direct);
+    if (direct) return json(await chargeDaily() ? direct : limited);
   }
   const plan = await planQuestion(data,permit,probe,backend);
   const {goal,routing} = plan;
   let role = plan.role;
   async function local() {
     if (left() < 1400) return {available:false};
+    if (!await chargeDaily()) return limited;
     try {
       const result = await backend('/assistant',data,Math.min(37500,left()));
       return {...result,provider:'local',role,routing};
@@ -134,16 +145,18 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
   let attempts = 0, issue = 'budget';
   for (const id of order) {
     if (!messages || attempts >= 2 || left() < 7000) break;
-    const slot = await budget(env,{op:'reserve',id,version:permit.version});
+    const slot = await budget(env,{op:'reserve',id,version:permit.version,
+      ...(isSilicon(id) ? {tokens:tokenReserve(id,messages)} : {daily})});
     if (!slot.ok) {
       if (slot.reason === 'skip') continue;
       return unavailable();
     }
+    if (!isSilicon(id)) daily = undefined;
     const began = Date.now();
     attempts++;
     let answer = '';
     try {
-      const raw = await generate(env,id,models[id],messages,Math.min(9500,left()-4000));
+      const raw = await generate(env,id,models[id],messages,Math.min(reasoning(id) ? 18000 : 9500,left()-4000));
       answer = output(raw,data.lang,sources.length,general);
       issue = answer ? '' : 'output';
     } catch (error) {
