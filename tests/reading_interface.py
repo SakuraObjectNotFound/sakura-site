@@ -94,6 +94,39 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-assistant]")).to_be_hidden()
         self.assertEqual(seen, [])
 
+    def test_owner_can_choose_and_test_zai(self):
+        page = self.page
+        status = {"mode":"auto", "version":0, "local":True, "locked":False, "reserved":0, "metrics":{},
+                  "models":{"glm":"GLM", "zai":"glm-4.7-flash"}, "usage":{}, "limits":{"zai":30, "cloudflare":90}}
+
+        def respond(route):
+            path = route.request.url.split("/api/community/")[1]
+            if path == "session":
+                return route.fulfill(json={"member":9, "name":"Owner", "moderator":2, "invited":0, "setup":0})
+            if path == "admin/sakura":
+                if route.request.method == "POST":
+                    self.assertEqual(route.request.post_data_json, {"mode":"zai","version":0})
+                    status.update(mode="zai", version=1)
+                return route.fulfill(json=status)
+            if path == "assistant":
+                self.assertEqual(route.request.post_data_json, {"lang":"zh","question":"孔乙己是谁写的？"})
+                status["usage"]["zai"] = 1
+                return route.fulfill(json={"available":True, "provider":"zai", "answer":"鲁迅。[1]"})
+            return route.fulfill(json={"items":[]})
+
+        page.route("**/api/community/**", respond)
+        page.goto(self.base + "/zh/admin/#staff-sakura")
+        expect(page.locator("#sakura-usage")).to_contain_text("7,200")
+        expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
+        page.locator("#sakura-mode").select_option("zai")
+        page.locator("#sakura-save").click()
+        expect(page.locator("#sakura-health")).to_contain_text("Z.ai")
+        page.locator("#sakura-test input").fill("孔乙己是谁写的？")
+        page.locator("#sakura-test button").click()
+        expect(page.locator("#sakura-result")).to_contain_text("Z.ai · GLM-4.7-Flash · 鲁迅。")
+        expect(page.locator("#sakura-models")).to_contain_text("1 / 30")
+        self.assertLessEqual(page.evaluate("document.body.scrollWidth"), 390)
+
     def test_sakura_admin_draft_never_sends_itself(self):
         page, writes = self.page, []
         def respond(r):
@@ -148,7 +181,9 @@ class ReadingInterface(unittest.TestCase):
         field = page.locator("#library-search")
         box = page.locator("[data-assistant]")
         expect(box).to_be_hidden()
+        expect(page.locator("[data-sakura-intro]")).to_be_visible()
         field.fill("背影的作者是谁")
+        expect(page.locator("[data-sakura-intro]")).to_be_hidden()
         expect(box).to_be_visible()
         self.assertEqual(sent, [])
         box.locator("button").click()

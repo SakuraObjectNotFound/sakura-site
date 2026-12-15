@@ -669,16 +669,22 @@ class Service(BaseHTTPRequestHandler):
                 lang = response_language(row["body"], lang)
             return {"mode": mode, "comment": row["body"], "lang": lang, "visitor": visitor}
 
-    def assistant(self):
+    def assistant(self, context=False):
         post = self.command == "POST"
+        if context and not post:
+            raise ApiError(405, "method")
         data = self.read_json() if post else None
         payload = self.assistant_payload(data)
+        if context and payload.get("mode") in ("review", "reply"):
+            # Private Worker request, reusing the same role, publication and revision checks.
+            return 200, {"comment": payload["comment"], "lang": payload["lang"]}, None
         body = json.dumps(payload, ensure_ascii=False).encode() if post else None
         if not ASSISTANT_WORKERS.acquire(blocking=False):
             return 200, {"available": False}, None
-        conn = HTTPConnection("127.0.0.1", 18087, timeout=20 if post else 1)
+        conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if context else 20 if post else 1)
         try:
-            conn.request(self.command, "/ask" if post else "/health", body, {"Content-Type": "application/json"})
+            endpoint = "/context" if context else "/ask" if post else "/health"
+            conn.request(self.command, endpoint, body, {"Content-Type": "application/json"})
             response = conn.getresponse()
             if response.status == 200:
                 result = json.loads(response.read(32768))
@@ -702,6 +708,9 @@ class Service(BaseHTTPRequestHandler):
         path = unquote(request.path)
         if path == "/assistant":
             return self.assistant()
+        if path == "/assistant/context":
+            # Never forward this route through the public community proxy.
+            return self.assistant(context=True)
         if self.command == "GET":
             return self.read(path, request.query)
         return self.write(path, self.read_json())

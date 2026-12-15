@@ -28,6 +28,25 @@ const title = t('站务管理','Administration');
         <button data-view="log">{t('操作记录','Activity')}</button>
         <a id="staff-forum" href={base + 'forum/#moderation'}>{t('发言与举报','Posts and reports')} ↗</a>
       </nav>
+      <details id="staff-sakura" hidden>
+        <summary>{t('Sakura 管理中心','Sakura controls')}</summary>
+        <p id="sakura-health" role="status"></p>
+        <div class="sakura-mode">
+          <label for="sakura-mode">{t('首选服务','Preferred service')}</label>
+          <select id="sakura-mode" disabled></select>
+          <button type="button" id="sakura-save" disabled>{t('保存','Save')}</button>
+          <button type="button" id="sakura-refresh">{t('刷新状态','Refresh')}</button>
+        </div>
+        <p>{t('自动模式优先使用 GLM。云端不可用时会尝试备用服务，每次提问最多尝试两次云端推理。选择“仅本地”可停用所有云端推理。','Auto prefers GLM and allows up to two cloud attempts per request before local fallback. Local only disables all cloud inference.')}</p>
+        <p id="sakura-usage"></p>
+        <div id="sakura-models"></div>
+        <p>{t('用量按尝试次数预留，并非 Cloudflare 账单。每天北京时间 08:00 重置。普通授权用户每天 20 次，站长 60 次，每人每分钟 5 次。','Reservations count attempts and may differ from the Cloudflare bill. Resets at 00:00 UTC. Daily limits are 20 per authorized member and 60 for the site owner, with 5 per minute.')}</p>
+        <form id="sakura-test">
+          <input maxlength="100" minlength="2" required aria-label={t('测试问题','Test question')} placeholder={t('例如，孔乙己是谁写的？','Who wrote Kong Yiji?')} />
+          <button>{t('测试问答（计入额度）','Test (uses quota)')}</button>
+        </form>
+        <p id="sakura-result" role="status"></p>
+      </details>
       <div id="staff-search" hidden>
         <form>
           <input aria-label={t('昵称或用户编号','Display name or member ID')} type="search" maxlength="64"

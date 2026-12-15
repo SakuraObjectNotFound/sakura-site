@@ -103,6 +103,18 @@ def summarize(q, lang, hit):
     return answer
 
 
+def context(q, lang):
+    """Return bounded evidence for the authenticated Worker without using the model."""
+    with closing(index()) as db:
+        hits = retrieve(db, q, lang)
+    for hit in hits:
+        excerpt = passage(hit, q).split("\n", 1)[-1]
+        text = hit["text"]
+        start = max(0, text.find(excerpt) - 100)
+        hit["text"] = text[:1100] if start < 160 else text[:120] + " … " + text[start:start + 960]
+    return hits
+
+
 def answer(q, lang):
     with closing(index()) as db:
         hits = retrieve(db, q, lang)
@@ -205,7 +217,7 @@ class Service(BaseHTTPRequestHandler):
         self.connection.settimeout(3)
         try:
             size = int(self.headers.get("Content-Length", "0"))
-            if self.path != "/ask" or not 0 < size <= 16384:
+            if self.path not in ("/ask", "/context") or not 0 < size <= 16384:
                 return self.send(available=False)
             body = json.loads(self.rfile.read(size))
             if not isinstance(body, dict):
@@ -216,6 +228,8 @@ class Service(BaseHTTPRequestHandler):
             q = body["question" if mode == "ask" else "comment"]
             if not isinstance(q, str) or not (2 <= len(q.strip()) <= 100 if mode == "ask" else 1 <= len(q) <= 3000):
                 return self.send(available=False)
+            if self.path == "/context" and mode == "ask":
+                return self.send(available=True, sources=context(q.strip(), lang))
             if not permit(visitor) or not SLOT.acquire(blocking=False):
                 return self.send(available=True, busy=True)
             try:

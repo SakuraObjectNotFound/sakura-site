@@ -21,3 +21,12 @@
 #staff-result label {display:block;margin-bottom:.6rem}
 #staff-issued{font-family:monospace}
 #staff-locked button {margin-left:.8rem}
+
+#staff-sakura {padding:1rem;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;margin-bottom:1.3rem}
+#staff-sakura summary {cursor:pointer;color:var(--accent);font-weight:650}
+.sakura-mode,#sakura-models>div {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;padding:.6rem 0}
+.sakura-mode select {max-width:100%;padding:.55rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink);font:inherit}
+#sakura-models>div {justify-content:space-between;border-top:1px solid var(--line);font-size:.88rem;overflow-wrap:anywhere}
+#sakura-models span {color:var(--muted)}
+#sakura-test {margin-top:1rem}
+#sakura-result {white-space:pre-line}

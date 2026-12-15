@@ -28,6 +28,17 @@ class SearchTests(unittest.TestCase):
         self.assertFalse(retrieve(self.db, "ObjectZyxx 资料", "zh"))
         self.assertFalse(retrieve(self.db, "最新 RAG", "zh"))
 
+    def test_worker_context_is_bounded_and_does_not_generate(self):
+        db = sqlite3.connect(":memory:")
+        self.db.commit()
+        self.db.backup(db)
+        with patch.object(answer, "index", return_value=db), patch.object(answer, "model") as generate:
+            hits = answer.context("背影的作者是谁", "zh")
+        self.assertEqual(hits[0]["title"], "背影")
+        self.assertIn("朱自清", hits[0]["text"])
+        self.assertLessEqual(len(hits[0]["text"]), 1100)
+        generate.assert_not_called()
+
     def test_fetch_preserves_previous_index(self):
         with self.assertRaises(ValueError):
             corpus.ingest(self.db, "zh", b"[]")

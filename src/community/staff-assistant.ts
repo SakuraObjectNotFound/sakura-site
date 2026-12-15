@@ -2,7 +2,7 @@ import { api, element, errorText, RequestError, refreshAccount } from './account
 import type { Entry } from './entry-actions';
 import { communityCopy } from './copy';
 
-type Suggestion = { available: boolean; busy?: boolean; suggestion?: string; excerpt?: boolean };
+type Suggestion = { available: boolean; busy?: boolean; limited?: boolean; suggestion?: string; excerpt?: boolean };
 
 export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draft: string) => void) {
   const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
@@ -21,11 +21,11 @@ export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draf
       result.replaceChildren();
       status.textContent = t('Sakura 正在阅读评论…', 'Sakura is reading the comment…');
       try {
-        const answer = await api<Suggestion>('assistant', { mode, lang, id: entry.id, revision: entry.revision }, 24000);
+        const answer = await api<Suggestion>('assistant', { mode, lang, id: entry.id, revision: entry.revision }, 36000);
         if (!panel.isConnected) return;
         if (!answer.available) { panel.remove(); return; }
         if (!answer.suggestion) {
-          status.textContent = answer.busy ? t('暂时忙碌，请稍后再试。', 'Busy. Try again shortly.')
+          status.textContent = answer.limited ? t('已达到提问上限，请稍后再试。', 'Request limit reached. Try again later.') : answer.busy ? t('暂时忙碌，请稍后再试。', 'Busy. Try again shortly.')
             : t('无法生成可靠建议，请人工核对。', 'Please check this comment manually.');
           return;
         }
@@ -65,6 +65,6 @@ export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draf
     };
     return button;
   });
-  panel.append(...buttons, status, result);
+  panel.append(element('p', t('仅在点击后分析公开评论，可能使用云端模型。', 'Only submitted public comments are analyzed. Cloud AI may be used.')), ...buttons, status, result);
   return panel;
 }

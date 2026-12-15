@@ -11,7 +11,7 @@ const title = t('隐私与存储', 'Privacy and storage');
 <BaseLayout title={title} description={t('管理本机阅读记录、草稿和登录 Cookie，了解数据用途与广告状态。', 'Manage reading history and drafts. Learn how sign-in cookies, account data and advertising work.')} lang={lang} rss={base + '/rss.xml'}>
   <div class="shell privacy-page">
     <header>
-      <p class="eyebrow">{AUTHOR} · <time datetime="2026-12-12">2026-12-12</time></p>
+      <p class="eyebrow">{AUTHOR} · <time datetime="2026-12-15">2026-12-15</time></p>
       <h1>{title}</h1>
       <p>{t('阅读公开文章无需登录。下面的设置只影响当前浏览器和域名。', 'Public articles are open to visitors. These controls apply to this browser and domain.')}</p>
     </header>
@@ -40,7 +40,8 @@ const title = t('隐私与存储', 'Privacy and storage');
       <p>{t('代码实训在浏览器本机运行。点击保存后，草稿留在当前浏览器中，重置当前练习可清除该语言的草稿。','The code playground runs in your browser. Saved drafts stay in this browser. Reset an exercise to clear its draft for the selected language.')}</p>
       <p>{t('清除浏览器中的站点数据会移除本机记录并退出登录。清除本机数据后，服务器上的账号资料仍然保留。','Clearing site data removes local records and signs you out. Your account data remains on the server.')}</p>
       <h2>{t('Sakura 资料问答','Sakura assistant')}</h2>
-      <p>{t('首页搜索词会出现在地址栏。受邀用户和管理员点击“问 Sakura”后，本站验证登录身份，再把问题交给自托管模型。模型不会收到账号 Cookie。站点使用账号哈希值限流，回答最多缓存五分钟。管理员可请 Sakura 分析公开评论和拟写回复。请勿输入隐私信息。','Home search terms appear in the address bar. For invited readers and admins, “Ask Sakura” verifies your session before submitting the question to a self-hosted model without account cookies. We use a hashed member ID for rate limits and cache answers for up to five minutes. Admins can request reviews of public comments and draft replies. Leave out private information.')}</p>
+      <p>{t('首页搜索词会出现在地址栏。只有受邀读者和管理员点击提问后，本站才会将问题和相关公开资料交给 Sakura。它可使用 Cloudflare Workers AI、已启用的备用服务（Z.ai 国际站、智谱国内站、硅基流动或 Google Gemini）或 GCP 自托管模型。各云服务按其条款处理输入与输出。请勿提交隐私信息。','Home search terms appear in the URL. Only when an invited reader or admin asks Sakura do we send the question and relevant public sources to an AI service. We may use Cloudflare Workers AI, enabled backups (Z.ai, Zhipu, SiliconFlow or Google Gemini), or our GCP model. Cloud services process content under their own terms. Omit private information.')}</p>
+      <p>{t('管理员可主动请求审核建议与回复草稿。公开评论只交给 Cloudflare 或自托管模型分析。模型不会收到账号 Cookie。本站按天记录经散列的会员标识和用量，本地回答最多缓存五分钟。','Admins can request reviews and reply drafts. Public comments are processed only by Cloudflare or our own model. The models receive no account cookies. Daily counters use hashed member IDs. Local answers may be cached for up to five minutes.')}</p>
       <h2>{t('会话 Cookie 与账号','Session cookie and account')}</h2>
       <p>{t('登录后，浏览器通过仅限 HTTPS 的 HttpOnly Cookie 发送会话标识。有效期 30 天，最后 7 天内可续期，单次登录最长 90 天。退出后服务端会撤销该会话。','After sign-in, an HTTPS-only HttpOnly cookie carries a session identifier. A session lasts 30 days and can renew in its final seven days, up to 90 days from sign-in. Signing out revokes that session.')}</p>
       <p>{t('GCP 上的社区服务保存用户名、昵称、加盐密码哈希和绑定的邮箱，验证邮件由邮件服务商投递。别人能看到你的昵称、徽章和公开发言。举报记录包括发言编号、版本、类别、举报账号和时间，站长和获授权的管理员可查看被举报内容和原因，处理结束或删除发言时移除相应举报。','The community service on GCP stores your username, display name, salted password hash and linked email. A mail provider delivers verification codes. Your display name, badges and posted messages are public. Reports store the post ID, revision, category, reporting account and time. The site owner and designated administrators can see the reported post and reasons. Resolving reports or deleting the post clears the corresponding reports.')}</p>

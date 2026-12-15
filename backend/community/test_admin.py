@@ -107,6 +107,16 @@ class AdminTest(unittest.TestCase):
         self.post("/entry/delete", id=item["id"], revision=0)
         self.rejected("missing", self.service.assistant_payload, request)
 
+    def test_private_context_checks_role_and_revision(self):
+        self.service.command = "POST"
+        data = {"mode":"review", "id":123, "revision":0, "lang":"zh"}
+        with patch.object(self.service, "read_json", return_value=data), patch.object(server, "HTTPConnection") as connect:
+            self.as_user(1)
+            self.rejected("forbidden", self.service.assistant, True)
+            self.as_user(3)
+            self.rejected("missing", self.service.assistant, True)
+            connect.assert_not_called()
+
     def test_sakura_language_and_unauthorized_requests_never_reach_model(self):
         self.assertEqual(server.response_language("What is RAG?", "zh"), "en")
         self.assertEqual(server.response_language("什么是 RAG", "en"), "zh")

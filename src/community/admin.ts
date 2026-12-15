@@ -1,3 +1,4 @@
+import { setupSakuraAdmin } from './sakura-admin';
 import { api, canManage, element, errorText, refreshAccount, RequestError, watchAccount, type Account } from './account';
 import { communityCopy } from './copy';
 
@@ -27,6 +28,7 @@ export function startAdmin() {
   let user: Account | null = null;
   let view = '', term = '', generation = 0, cursor: number | undefined;
   const date = (n:number) => new Date(n * 1000).toLocaleString(lang === 'zh' ? 'zh-CN' : 'en');
+  const showSakura = setupSakuraAdmin(lang === 'zh');
   const owner = () => user?.moderator === 2;
   function clearSecret() {
     issued.value = '';
@@ -139,10 +141,12 @@ export function startAdmin() {
     get('locked').hidden = false;
     term = search.value = '';
     user = null;
+    showSakura(false);
   }
   watchAccount(account => {
     if (!account?.moderator) { msg.textContent = ''; lock(); return; }
     user = account;
+    showSakura(owner());
     get('locked').hidden = true;
     get('tools').hidden = false;
     get('role').textContent = user.name + ' · ' + (owner() ? t('站长（超级管理员）', 'Site owner (super admin)') : canManage(user) ? copy.moderator : copy.inviter);

@@ -36,12 +36,13 @@
 .result-summary button { background: transparent; border: 0; padding: .5rem 0; cursor: pointer; }
 #library-results ul { margin-bottom: 1rem; }
 [data-assistant] { margin: .45rem 0 1rem; padding: .3rem 0 .3rem 1rem; border-left: 2px solid var(--accent); }
-[data-assistant] button {
+[data-sakura-intro] { margin: -.35rem 0 1.3rem; font-size: .85rem; color: var(--muted); }
+[data-sakura-intro] button, [data-assistant] button {
   color: var(--accent); background: transparent; border: 1px solid currentColor; font: inherit;
   padding: .4rem .7rem; margin-right: .6rem; border-radius: .45rem; cursor: pointer;
 }
 [data-assistant] button:disabled { opacity: .6; cursor: wait; }
-[data-assistant] p { line-height: 1.7; margin: .7rem 0 .2rem; }
+[data-assistant] p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.7; margin: .7rem 0 .2rem; }
 [data-assistant] p:empty { display: none; }
 [data-assistant] a { display: block; color: var(--accent); font-size: .92rem; padding-block: .35rem; }
 [data-assistant] span { display: inline-block; margin-right: .6rem; color: var(--muted); font-size: .8rem; }

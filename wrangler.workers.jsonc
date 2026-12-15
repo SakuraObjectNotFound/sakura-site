@@ -14,11 +14,16 @@
       "service_id": "01a25ff4-6210-7433-9663-0fec20db415e"
     }
   ],
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "SAKURA_BUDGET", "class_name": "SakuraBudget" }]
+  },
+  "migrations": [{ "tag": "sakura-budget-v1", "new_sqlite_classes": ["SakuraBudget"] }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/community/*"]
+    "run_worker_first": ["/api/community/*", "/sakura-data/*"]
   }
 }

@@ -1,3 +1,5 @@
+import { sakura } from './sakura.js';
+
 const json = (status, error) => Response.json({ error }, {
   status,
   headers: { 'Cache-Control': 'no-store' },
@@ -41,6 +43,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   } catch {
     return json(400, 'invalid');
   }
+  const assistantAdmin = path === 'admin/sakura';
   const assistant = path === 'assistant';
   const offline = () => Response.json({ available: false }, { headers: { 'Cache-Control': 'no-store' } });
   if (assistant && env.SEARCH_AI === 'off') return offline();
@@ -48,7 +51,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   const adminWrite = /^admin\/(?:access|revoke)$/.test(path);
   if ((adminRead && request.method !== 'GET') || (adminWrite && request.method !== 'POST')) return json(405, 'method');
   const readerRoute = /^reader(?:\/(?:topic|bookmark|tracking|clear|time))?$/.test(path);
-  if (!route.test(path) && !readerRoute && !adminRead && !adminWrite) return json(404, 'missing');
+  if (!assistantAdmin && !route.test(path) && !readerRoute && !adminRead && !adminWrite) return json(404, 'missing');
   if (readerRoute && ((path === 'reader') !== (request.method === 'GET'))) return json(405, 'method');
 
   if (request.method === 'POST' && request.headers.get('Origin') !== url.origin) {
@@ -56,7 +59,7 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   }
   const session = request.headers.get('Cookie')?.match(/(?:^|;\s*)(__Host-sakura-community=[A-Za-z0-9_-]{43})(?:;|$)/);
   if (assistant && !session) return request.method === 'GET' ? offline() : json(403, 'forbidden');
-  if ((adminRead || adminWrite || path === 'invite') && !session) return json(403, 'forbidden');
+  if ((assistantAdmin || adminRead || adminWrite || path === 'invite') && !session) return json(403, 'forbidden');
   if (readerRoute && !session) return json(401, 'login');
   if (path === 'session' && request.method === 'GET' && !session) {
     return Response.json({ name: null }, {
@@ -79,6 +82,10 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
       body = await readBody(request);
       if (!body) return json(400, 'invalid');
       headers['Content-Type'] = 'application/json';
+    }
+    if (assistantAdmin || (assistant && env.SAKURA_BUDGET)) {
+      if (!env.SAKURA_BUDGET) return json(503, 'unavailable');
+      return await sakura({request, env, origin, headers, fetchOrigin, body, admin: assistantAdmin});
     }
     if (path === 'login' || path === 'register' || path === 'activate' || path === 'email/code') {
       const client = request.headers.get('CF-Connecting-IP') || 'unknown';
