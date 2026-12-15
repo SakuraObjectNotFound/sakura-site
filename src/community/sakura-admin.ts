@@ -2,6 +2,11 @@ import { api } from './account';
 import { sakuraLabels, type SakuraRoute } from './sakura-labels';
 
 type Overview = {
+  daily?: {day?:string;status?:string;started?:number;last?:{
+    date:string;total:number;checkedAt:number;zero:string[];promo:string[];review:string[];
+    comparedWith?:string;added:string[];removed:string[];risks:Array<{name:string;status:string}>;
+    notes:string[];summary:string;summaryState:string;
+  }};
   preferences?: Record<string,string>;
   routes?: Record<string,{choices:string[];next:string[]}>;
   version: number; mode: string; local: boolean; locked: boolean;
@@ -41,7 +46,50 @@ export function setupSakuraAdmin(zh:boolean) {
   };
   const explain = (s:string) => issues[s] || s;
   let version = 0, epoch = 0, savedMode = '';
+  function displayDaily(state:Overview['daily']) {
+    const out=el('daily');
+    out.replaceChildren();
+    function line(text:string) {
+      const p=document.createElement('p');
+      p.textContent=text;
+      out.append(p);
+    }
+    const last=state?.last;
+    if (!state?.day) {
+      line(t('首次核对已安排，请稍后刷新状态。','First check requested. Refresh shortly.'));
+      return;
+    }
+    if (state.status==='failed' || (state.status==='pending' && Date.now()-(state.started||0)>180000)) {
+      line(state.day+t(' 核对未完成。下方如有记录，为上次成功结果。',' Check incomplete. Showing the last successful report if available.'));
+    } else if (state.status==='pending') line(t('正在核对公开价格，请稍后刷新。','Checking public prices. Refresh shortly.'));
+    if (!last) return;
+    line(last.date+' · '+last.total+t(' 款已核对 · ',' checked · ')+last.zero.length+t(' 款零价 · ',' zero-price · ')+
+      last.promo.length+t(' 款限时优惠',' promotional'));
+    if (Date.now()-last.checkedAt>36*3600000) line(t('价格记录已超过 36 小时，请手动复核。','Snapshot over 36 hours old. Verify current prices.'));
+    if (last.risks.length) line(t('优先复核已接入型号 · ','Review configured models · ')+last.risks.map(r=>r.name+' ('+r.status+')').join(', '));
+    if (last.summary) line('Qwen3-8B · '+last.summary);
+    else line(t('仅展示价格核对结果，未取得模型摘要。','Price check only. No AI summary available.'));
+    if (last.comparedWith) {
+      line(t('相比 ','Compared with ')+last.comparedWith+t(' · 新增 ',' · Added ')+(last.added.join(', ')||'—')+
+        t(' · 移出零价清单 ',' · Removed ')+(last.removed.join(', ')||'—'));
+    } else line(t('首次记录，下一次核对开始显示变化。','Baseline recorded. Changes appear after the next check.'));
+    const more=document.createElement('details');
+    const title=document.createElement('summary');
+    title.textContent=t('型号明细与公告摘要','Models and announcements');
+    more.append(title);
+    const rows=[
+      [t('零价','Zero-price'),last.zero],[t('限时优惠','Promotional'),last.promo],
+      [t('待核实','Needs review'),last.review],[t('近期公告','Announcements'),last.notes],
+    ] as const;
+    for (const [label,items] of rows) {
+      const p=document.createElement('p');
+      p.textContent=label+' · '+(items.join(' · ') || '—');
+      more.append(p);
+    }
+    out.append(more);
+  }
   function display(s:Overview) {
+    displayDaily(s.daily);
     version = s.version;
     for (const key of Object.keys(changes)) delete changes[key];
     const catalog = {...s.models,...s.tools};
@@ -108,7 +156,7 @@ export function setupSakuraAdmin(zh:boolean) {
       const m = s.metrics[key];
       const reason = s.issues?.[key] || (keys[key] ? 'missing' : 'binding');
       if (key === 'local') {
-        status.textContent = s.local ? t('在线 · 不占用云端额度','Online · No cloud quota') : t('未就绪','Unavailable');
+        status.textContent = s.local ? t('在线 · SQLite 全文检索，不运行本地模型','Online · SQLite full-text search, no local model') : t('未就绪','Unavailable');
       } else if (!catalog[key]) {
         status.textContent = explain(reason) + (['missing','empty','legacy'].includes(reason) ? ' · ' + keys[key] : '');
       } else {
@@ -191,7 +239,7 @@ export function setupSakuraAdmin(zh:boolean) {
       epoch++;
       panel.open = false;
       input.value = '';
-      for (const id of ['health','models','routes','result','usage','mode','probe']) el(id).replaceChildren();
+      for (const id of ['health','models','routes','result','usage','mode','probe','daily']) el(id).replaceChildren();
     }
   };
 }

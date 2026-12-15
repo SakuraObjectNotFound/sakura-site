@@ -1,10 +1,14 @@
 export { SakuraBudget } from './sakura-budget.js';
 import { onRequest } from './community.js';
+import { runDaily } from './sakura-daily.js';
 
 const communityPrefix = '/api/community/';
 
 export default {
-  async fetch(request, env) {
+  async scheduled(_controller, env) {
+    await runDaily(env);
+  },
+  async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path.startsWith('/sakura-data/')) return new Response(null,{status:404});
     if (!path.startsWith(communityPrefix)) return env.ASSETS.fetch(request);
@@ -15,6 +19,12 @@ export default {
       env,
       fetchOrigin: backend ? backend.fetch.bind(backend) : fetch,
     });
+    // First owner visit after a new installation can seed the report before the first cron.
+    if (ctx?.waitUntil && request.method==='GET' && path===communityPrefix+'admin/sakura' &&
+        response.ok && env.SAKURA_BUDGET) {
+      const state=await response.clone().json();
+      if (!state.daily?.day) ctx.waitUntil(runDaily(env));
+    }
     if (path === communityPrefix + 'health') {
       response.headers.set('X-Sakura-Runtime', 'workers');
     }

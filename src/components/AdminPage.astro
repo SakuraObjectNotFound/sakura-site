@@ -31,6 +31,11 @@ const title = t('站务管理','Administration');
       <details id="staff-sakura" hidden>
         <summary>{t('Sakura 管理中心','Sakura controls')}</summary>
         <p id="sakura-health" role="status"></p>
+        <section class="sakura-daily" aria-labelledby="sakura-daily-title">
+          <h3 id="sakura-daily-title">{t('硅基流动免费模型日报','SiliconFlow daily price check')}</h3>
+          <p>{t('每天北京时间 08:15 核对','Checked daily at 08:15 China time against the ')}<a href="https://www.siliconflow.cn/pricing" target="_blank" rel="noreferrer">{t('官方价格','price list')}</a>{t('和',' and ')}<a href="https://docs.siliconflow.cn/docs/release-notes/overview" target="_blank" rel="noreferrer">{t('更新公告','release notes')}</a>{t('。日报仅供复核，不自动更改网站路由。','. Reports do not change site routing.')}</p>
+          <div id="sakura-daily" role="status"></div>
+        </section>
         <div class="sakura-mode">
           <label for="sakura-mode">{t('全站设置','Site preference')}</label>
           <select id="sakura-mode" disabled></select>

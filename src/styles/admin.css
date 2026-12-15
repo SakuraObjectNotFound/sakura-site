@@ -44,3 +44,8 @@
 #sakura-probe {margin:.25rem 0;display:block}
 #sakura-test input {max-width:100%;min-width:0}
 #sakura-models span {max-width:100%}
+.sakura-daily { margin:1rem 0; padding:.8rem 1rem; border:1px solid var(--line); border-radius:.65rem; overflow-wrap:anywhere; }
+.sakura-daily h3 { margin:0; font-size:1rem; }
+.sakura-daily p { font-size:.87rem; margin:.5rem 0; line-height:1.65; }
+.sakura-daily a, .sakura-daily summary { color:var(--accent); cursor:pointer; }
+.sakura-daily details { font-size:.87rem; }

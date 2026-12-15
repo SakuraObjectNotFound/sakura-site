@@ -177,6 +177,10 @@ class ReadingInterface(unittest.TestCase):
                   "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
                                               "review":{"choices":["glm"],"next":["glm","local"]}},
                   "models":{"glm":"GLM", "zai":"glm-4.7-flash", "silicon":"Qwen/Qwen3-8B","sfZ1":"THUDM/GLM-Z1-9B-0414"},
+                  "daily":{"day":"2026-12-15","status":"done","last":{
+                      "date":"2026-12-15","total":85,"checkedAt":1797320918417,"zero":["Qwen/Qwen3-8B"],
+                      "promo":[],"review":[],"comparedWith":"2026-12-14","added":[],"removed":["A/B"],
+                      "risks":[],"notes":[],"summaryState":"ok","summary":"已核对价格 <b>仅供参考</b>"}},
                   "tools":{"sfDraw":"Kwai-Kolors/Kolors","sfRank":"BAAI/bge-reranker-v2-m3"},
                   "silicon":{"sfDraw":{"requests":1,"rpm":2,"images":9,"ipd":400},"sfZ1":{"requests":2,"rpm":15,"tokens":1234,"tpm":48000}},
                   "usage":{}, "limits":{"zai":30, "cloudflare":90}}
@@ -208,6 +212,12 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
         expect(page.locator("#sakura-models")).to_contain_text("站内检索")
+        expect(page.locator("#sakura-models")).to_contain_text("SQLite 全文检索")
+        expect(page.locator("#sakura-daily")).to_contain_text("已核对价格")
+        expect(page.locator("#sakura-daily b")).to_have_count(0)
+        expect(page.locator("#sakura-daily")).to_contain_text("移出零价清单 A/B")
+        page.locator("#sakura-daily summary").click()
+        expect(page.locator("#sakura-daily details")).to_contain_text("Qwen/Qwen3-8B")
         expect(page.locator("#sakura-models")).not_to_contain_text("FREE_MODEL")
         expect(page.locator("#sakura-models")).to_contain_text("近 60 秒 2 / 15")
         expect(page.locator("#sakura-models")).not_to_contain_text("undefined")

@@ -113,12 +113,28 @@ export function transition(previous, input, now) {
   return done({ok:true, day});
 }
 
-// Only reachable through the internal Durable Object binding. No text, cookies or credentials stored.
+// Internal binding. Only counts, settings and a public catalog report, never member text or credentials.
 export class SakuraBudget {
   constructor(ctx) { this.storage = ctx.storage; }
   async fetch(request) {
     const input = await request.json();
     const result = await this.storage.transaction(async txn => {
+      if (input.op === 'priceRead' || input.op === 'priceClaim' || input.op === 'priceSave') {
+        const key = 'public-prices-v1';
+        const state = (await txn.get(key)) || {};
+        if (input.op === 'priceRead') return state;
+        if (input.op === 'priceClaim') {
+          // A model call may have completed even if the Worker died. Claim once per China day.
+          if (state.day && state.day >= input.day) return {ok:false};
+          await txn.put(key,{...state,day:input.day,status:'pending',started:Date.now()});
+          return {ok:true,previous:state.last};
+        }
+        if (input.day !== state.day || state.status !== 'pending') return {ok:false};
+        if (input.report) state.last = input.report;
+        state.status = input.report ? 'done' : 'failed';
+        await txn.put(key,state);
+        return {ok:true};
+      }
       const {state, result, write} = transition(await txn.get('budget'), input, Date.now());
       if (write) await txn.put('budget', state);
       return result;

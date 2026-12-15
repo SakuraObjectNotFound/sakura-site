@@ -125,3 +125,13 @@ python3 -m unittest discover -s backend/search
 ```
 
 站点种子位于 `dist/search-corpus`。
+
+## 硅基流动免费模型日报
+
+站长在 Sakura 管理中心可以查看上次核对时间、零价候选、限免条目、变化、已接入型号风险和近期官方公告。GCP 一栏描述的是 SQLite FTS5 站内检索与订阅，即使没有本地模型也可以在线。任务识别和每日计划都由 Cloudflare Worker 负责。
+
+Worker 每天北京时间 08:15 执行一次，对应 UTC 的 `15 0 * * *`。首次打开站长面板时如果尚无记录，后台也会启动第一次核对，稍后点“刷新状态”。同一北京时间日期由 Durable Object 先登记，当天不会重复调用。只抓取[公开价格表](https://www.siliconflow.cn/pricing)和[更新公告](https://docs.siliconflow.cn/docs/release-notes/overview)。逐一核对计价项，限免、限时优惠、缺项和不支持的类型单独处理。每天最多额外调用一次 Qwen3-8B 归纳公开信息，沿用模型的滚动预算，不传会员资料或问题。
+
+“仅检索”、关闭 Sakura、未配置硅基流动、模型不再符合零价条件、额度不足等情况下，仅处理公开数据。价格页不可用时展示失败状态和上次成功结果，不用旧数据冒充今天。公告解析失败时保留价格结果。网站日报只提示变化，站长在修改允许名单前应复核原始来源及使用资格。供应商计价、实际额度和价格页结构都有可能变化。
+
+验证时可以运行 `node --test tests/sakura-daily.test.mjs`。在 Cloudflare 的定时触发器记录查看 scheduled 的执行状态，Cron 配置变更有传播时间，参见[官方说明](https://developers.cloudflare.com/workers/configuration/cron-triggers/)。

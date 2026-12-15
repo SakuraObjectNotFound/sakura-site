@@ -66,9 +66,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     }
     const state = await budget(env,post ? {op:'mode',mode:input.mode,version:input.version,changes:input.changes} : {op:'status'});
     if (state.error) return json(state,409);
-    const local = (await backend('/assistant').catch(() => null))?.available === true;
+    const [service,report]=await Promise.all([
+      backend('/assistant').catch(()=>null),budget(env,{op:'priceRead'}).catch(()=>null)
+    ]);
+    const local=service?.available === true;
+    const daily=report?.day && typeof report.day==='string' ? report : {};
     const locked = env.SEARCH_AI === 'off';
-    return json({...state,models,tools:toolCatalog(env),local,locked,routes:routeSummary(models,state,local,locked),
+    return json({...state,daily,models,tools:toolCatalog(env),local,locked,routes:routeSummary(models,state,local,locked),
       issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8)});
   }
   if (!post) {
