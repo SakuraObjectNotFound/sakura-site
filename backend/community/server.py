@@ -669,21 +669,23 @@ class Service(BaseHTTPRequestHandler):
                 lang = response_language(row["body"], lang)
             return {"mode": mode, "comment": row["body"], "lang": lang, "visitor": visitor}
 
-    def assistant(self, context=False):
+    def assistant(self, context=False, routing=False):
         post = self.command == "POST"
-        if context and not post:
+        if (context or routing) and not post:
             raise ApiError(405, "method")
         data = self.read_json() if post else None
         payload = self.assistant_payload(data)
+        if routing and payload.get("mode", "ask") != "ask":
+            raise ApiError(400, "invalid")
         if context and payload.get("mode") in ("review", "reply"):
             # Private Worker request, reusing the same role, publication and revision checks.
             return 200, {"comment": payload["comment"], "lang": payload["lang"]}, None
         body = json.dumps(payload, ensure_ascii=False).encode() if post else None
         if not ASSISTANT_WORKERS.acquire(blocking=False):
             return 200, {"available": False}, None
-        conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if context else 37 if post else 1)
+        conn = HTTPConnection("127.0.0.1", 18087, timeout=2.7 if routing else 2 if context else 37 if post else 1)
         try:
-            endpoint = "/context" if context else "/ask" if post else "/health"
+            endpoint = "/route" if routing else "/context" if context else "/ask" if post else "/health"
             conn.request(self.command, endpoint, body, {"Content-Type": "application/json"})
             response = conn.getresponse()
             if response.status == 200:
@@ -707,13 +709,16 @@ class Service(BaseHTTPRequestHandler):
         request = urlsplit(self.path)
         path = unquote(request.path)
         if path == "/health" and self.command == "GET":
-            # Only a trusted Worker may report these three availability flags.
+            # Only the authenticated Worker may report provider availability, never secrets.
             flags = self.headers.get("X-Sakura-Bindings", "")
-            if re.fullmatch(r"[01]{3}", flags) and flags != getattr(self.server, "last_bindings", None):
+            if re.fullmatch(r"[01]{3,4}", flags) and flags != getattr(self.server, "last_bindings", None):
                 self.server.last_bindings = flags
-                print("Sakura bindings cf=%s zai=%s zhipu=%s" % tuple(flags), file=sys.stderr, flush=True)
+                status = "Sakura bindings cf=%s zai=%s zhipu=%s" % tuple(flags[:3])
+                print(status + (" silicon=" + flags[3] if len(flags) == 4 else ""), file=sys.stderr, flush=True)
         if path == "/assistant":
             return self.assistant()
+        if path == "/assistant/route":
+            return self.assistant(routing=True)
         if path == "/assistant/context":
             # Never forward this route through the public community proxy.
             return self.assistant(context=True)

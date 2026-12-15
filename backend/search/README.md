@@ -21,7 +21,7 @@
 ## GCP 本地服务与限制
 
 - `sakura-search.target` 管理 `sakura-model.service`、`sakura-answer.service` 和 `sakura-index.timer`。关闭时停止模型、问答和索引任务，保留模型文件及索引。仅关闭模型不会停止原有社区等业务，也不会停止云主机计费。
-- llama.cpp 和 Gemma 4 E2B IT Q4_K_M 使用 CPU，推理监听 127.0.0.1 的 18086 端口，问答监听 18087。后者提供 GET /health、POST /ask 和仅返回检索材料的 POST /context。两个端口仅供本机调用，不要把推理端口映射到公网。
+- llama.cpp 和 Gemma 4 E2B IT Q4_K_M 使用 CPU，推理监听 127.0.0.1 的 18086 端口，问答监听 18087。后者提供 GET /health、POST /ask、只返回任务类别的 POST /route 和仅返回检索材料的 POST /context。两个端口仅供本机调用，不要把推理端口映射到公网。
 - 约每 5 分钟检查中英文 reader-index 以及 OpenAI、Hugging Face、Spring 博客、Spring AI 和 Spring Boot 发布订阅。每个订阅保留至多 80 条。每种语言每轮最多补抓 5 篇新增或标题、发布日期、署名有变的文章。纯正文变动不一定会触发同步。失败保留上次成功的数据。需要全量重建时，用最新站点构建种子，在停机状态备份旧索引目录，再以空状态目录重启。
 - 原文检索使用标题和正文前约 2400 个字符，英文词和中文双字切分，用 SQLite FTS5 排序。默认在当前语言站内及有限订阅中查找。询问“本站最新文章”只看站内。询问“最新”时只使用最近半小时同步过、发布日期在近 90 天的材料，日期按 UTC 处理。
 - 资料问答附原文，站点介绍使用公开的关于页，作品署名与版本优先读取对应记录。翻译、写作、代码任务及未命中资料的普通知识问题可直接由模型回答，界面标注通用回答。站内专属问题和时效性问题缺少依据时会提示无法核实。没有任意网址抓取、执行命令或访问账号的功能。
@@ -48,9 +48,9 @@ sakura-ai ask '背影的作者是谁？'
 
 ## 网站接入与开关
 
-先在 GCP 部署同一版本的 `backend/community/server.py` 和 `backend/search/answer.py`，再由 GitHub 触发 Cloudflare Workers Builds。保留 `COMMUNITY_BACKEND` 私有连接和 `COMMUNITY_PROXY_KEY`。更换主机时更新私有连接。Worker 通过社区服务校验会话并读取私有 `/assistant/context`，浏览器不能直接读取。默认构建在 `sakura-data` 下生成公开文章摘录，供 Worker 在站内检索缺失时使用。外部访问该目录返回 404。时效类问题依赖订阅更新。
+先在 GCP 部署同一版本的 `backend/community/server.py` 和 `backend/search/answer.py`，再由 GitHub 触发 Cloudflare Workers Builds。保留 `COMMUNITY_BACKEND` 私有连接和 `COMMUNITY_PROXY_KEY`。更换主机时更新私有连接。Worker 通过社区服务校验会话并调用私有 `/assistant/context` 和 `/assistant/route`，浏览器不能直接读取。默认构建在 `sakura-data` 下生成公开文章摘录，供 Worker 在站内检索缺失时使用。外部访问该目录返回 404。时效类问题依赖订阅更新。
 
-登录站长账号后，在 [Sakura 管理中心](https://objectnotfound.top/zh/admin/#staff-sakura) 查看通道、今日用量和最近一次延迟。选择首选服务并保存，更改会对全站生效。选择“仅本地”可停用所有云端推理，选择“关闭 Sakura”会关闭网站问答和审核辅助。也可以用 Worker 的 `SEARCH_AI=off` 强制关闭。恢复时移除该设置，再选“自动分工”。`sakura-ai off` 只关 GCP 本地检索、订阅和模型，云端仍可用站内摘录。整台 GCP 关机将影响社区登录和授权校验，网站助手随之不可用，普通目录搜索独立运行。
+登录站长账号后，在 [Sakura 管理中心](https://objectnotfound.top/zh/admin/#staff-sakura) 查看通道、今日用量和最近一次延迟。选择首选服务并保存，更改会对全站生效。选择“仅本地”可停用所有云端推理，选择“关闭 Sakura”会关闭网站问答和审核辅助。也可以用 Worker 的 `SEARCH_AI=off` 强制关闭。恢复时移除该设置，再选“自动路由”。`sakura-ai off` 只关 GCP 本地检索、订阅和模型，云端仍可用站内摘录。整台 GCP 关机将影响社区登录和授权校验，网站助手随之不可用，普通目录搜索独立运行。
 
 只有完成账号设置且有邀请身份、受委派的管理员和站长可使用。普通注册用户看不到入口。站长可在用户列表补发邀请。首页输入至少两个字符并点击“问 Sakura”才调用问答，后台测试同样计入额度。系统会尝试遮盖邮箱、常见密钥和长数字，但请勿输入隐私信息。管理员可针对公开评论获取审核建议或草稿，系统只用 Cloudflare 或 GCP 处理这类任务，不会自动发出回复或执行审核操作。
 
@@ -62,20 +62,22 @@ sakura-ai ask '背影的作者是谁？'
 
 ## 云端通道
 
-“自动分工”由 Worker 根据中英文任务特征、站内检索结果和管理员操作选择角色。分类不调用模型。每个角色有相应的指令、可用通道及默认优先级。一次只发给一个模型。下表列出默认首选和第二顺位。
+默认“自动路由”使用 GCP 上的 Gemma 4 E2B 为普通问题分类。Worker 先遮盖常见敏感信息，取问题首尾共最多 240 个字符。模型只生成一个受限字母，不能提供模型名称、网址、用户身份或操作指令。分类结果按问题哈希在内存保留至多五分钟。分类与本地回答共享一个推理槽位，独立限流。模型忙碌、停用、超时或输出无效时自动使用 Worker 规则。单次分类等待上限 3.2 秒，不消耗云端推理额度。
+
+“快速规则”会跳过本地分类。两种模式均可保留每类任务的偏好。默认用“自动选择”即可，选择“仅本地”则该类任务只用 GCP，即使服务离线也不会将其转给云端。系统按最终识别的类别应用偏好，敏感问题请使用全站“仅本地”。指定全站首选模型会暂时覆盖分工偏好，切回自动路由或快速规则即可恢复。以下是各任务默认的前两个候选。
 
 | 任务 | 默认首选 | 第二顺位 |
 | --- | --- | --- |
-| 日常问答 | 硅基流动当前选定的模型，推荐 Qwen3-8B | Cloudflare GLM |
-| 翻译 | Cloudflare Gemma | 硅基流动 |
-| 写作润色 | Cloudflare Gemma | Cloudflare GLM |
+| 日常问答 | 硅基流动 Qwen3-8B | Cloudflare GLM |
+| 翻译 | Cloudflare Gemma | 硅基流动 Qwen2.5-7B-Instruct |
+| 写作润色 | Cloudflare Gemma | 硅基流动 GLM-4-9B-0414 |
 | 编程排错 | 智谱 GLM | Cloudflare GLM |
 | 分析推理 | Z.ai GLM | Cloudflare GLM |
 | 资料检索 | Cloudflare GLM | Cloudflare Gemma |
 | 评论审核 | Cloudflare GLM | Cloudflare Gemma |
 | 回复草稿 | Cloudflare Gemma | Cloudflare GLM |
 
-短问题会先找相关资料，匹配文章后按资料检索处理。明确询问本站或时效信息时，找不到证据就交回本地检索。时间、作者、天气等直接查询不进入模型队列。分类基于规则，混合问题有可能分错。回答下方显示任务和实际通道。站长在“自动分工”中可以逐项选择首选通道并保存，选择“按默认分工”可恢复该项默认值。全站指定首选服务时暂停逐项偏好，切回自动分工可恢复之前保存的偏好。切换设置和跨日均保留分工，切换设置不会重置计数。
+明确的翻译指令、本站或实时资料查询、审核和回复走固定任务。短事实问题命中文章后按资料检索处理。明确要求站内或时效信息时，找不到资料就交回本地检索。时间、作者、天气等工具仍直接回答。后台标签为推荐用途，混合任务可能分错类。单题只按顺序调用模型。切换设置不清空用量，跨日不重置已保存的偏好。
 
 后台箭头显示当前请求地区预计会用的前两个可选通道。未配置、地区不适用、额度用尽或冷却中的通道会跳过。并发请求可能改变可用额度，以发送时的原子预留为准。每次最多尝试两次云端调用，失败后尝试本地服务或展示原文。云端请求失败后该通道暂停 120 秒。下表为本网站自行设定的每日调用上限，供应商的可用额度可能更低。
 
@@ -84,18 +86,18 @@ sakura-ai ask '背影的作者是谁？'
 | Cloudflare Workers AI 的 GLM-4.7-Flash 和 Gemma 4 26B | 仓库内的 `AI` 绑定 | 共 90 |
 | Z.ai 国际站 GLM-4.7-Flash | `SAKURA_ZAI_FREE_KEY` | 30 |
 | 智谱国内站 GLM-4.7-Flash | `SAKURA_ZHIPU_FREE_KEY` | 30 |
-| 硅基流动 | `SAKURA_SILICONFLOW_KEY` 和 `SAKURA_SILICONFLOW_FREE_MODEL` | 20 |
+| 硅基流动 | 仅需 `SAKURA_SILICONFLOW_KEY` | 三款共享 20 |
 | Google Gemini 3.1 Flash-Lite | `SAKURA_GEMINI_KEY` 和 `SAKURA_GEMINI_FREE=1` | 5 |
 
-在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `Qwen/Qwen3-8B` 或 `Qwen/Qwen2.5-7B-Instruct`，如无免费型号则不设置。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
+在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动的固定清单包括 `Qwen/Qwen3-8B`、`Qwen/Qwen2.5-7B-Instruct` 和 `THUDM/GLM-4-9B-0414`。排除 Pro 和限时免费模型。旧型号变量已忽略。站点不实时同步[硅基流动价格](https://www.siliconflow.cn/pricing)，如免费资格发生变化，应移除密钥或调整清单。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
 
 `SAKURA_BUDGET` 绑定到全站共享的 SQLite Durable Object，按 UTC 零点（北京时间 08:00）重置每日计数。每个账号每分钟 5 次，站长每天 60 次，其他授权账号每天 20 次。全站每分钟 15 次，每天 400 次。云端发送前扣减次数，失败和超时不退回。计数器只保存全站设置、分工偏好、账号摘要和用量统计。每次云端请求的消息 JSON 最多 5400 个 UTF-8 字节，最多输出 512 tokens。Cloudflare 每次按 80 Neurons 预留，每天合计最多预留 7200。预留值是估算，无法读取同一账号其他项目的用量。以 [Cloudflare 价格和实际账单](https://developers.cloudflare.com/workers-ai/platform/pricing/) 为准。如需杜绝云端推理费用，选择“仅本地”。
 
 ### 如何核对密钥与直连
 
-在生产 Worker 的 Settings → Variables and Secrets 设置运行时密钥。Build 下的变量只影响构建过程。超管面板会显示当前 Worker 版本 ID 前八位，可与 Deployments 的活动版本比对。密钥状态只表示已读取配置，不代表通过鉴权。当前版本无法读取密钥时，先确认 Worker 名称、生产环境和已部署的版本。密钥值不会显示在面板、日志和模型输入中。健康检查会向私有社区服务报告 Cloudflare、Z.ai 和智谱通道的配置状态。状态变化时 GCP 系统日志仅记录这三个开关，1 表示运行时配置已就绪，不能据此推断服务商鉴权成功。公开健康检查只返回服务是否正常。
+在生产 Worker 的 Settings → Variables and Secrets 设置运行时密钥。Build 下的变量只影响构建过程。超管面板会显示当前 Worker 版本 ID 前八位，可与 Deployments 的活动版本比对。密钥状态只表示已读取配置，不代表通过鉴权。当前版本无法读取密钥时，先确认 Worker 名称、生产环境和已部署的版本。密钥值不会显示在面板、日志和模型输入中。健康检查会向私有社区服务报告 Cloudflare、Z.ai、智谱和硅基流动通道的配置状态。状态变化时 GCP 系统日志仅记录这四个开关，1 表示运行时配置已就绪，不能据此推断服务商鉴权成功。公开健康检查只返回服务是否正常。
 
-无需切换全站首选服务。在“测试通道”选择要核验的模型，输入“把你好翻译成英文”并提交。指定模型失败时不会改用其他模型。HTTP 401 或 403 表示需要核对身份或访问权限，HTTP 429 可能是上游频率或额度限制。测试遵循每日额度、冷却时间和站点开关。选择“按当前设置”可验证正常的自动回退和天气查询。可分别试“你好，推荐一顿晚饭”“把你好翻译成英文”“Java 里的空指针异常怎么排查？”和“比较两种部署方案的利弊”。硅基流动需同时设置运行时密钥 `SAKURA_SILICONFLOW_KEY` 和 `SAKURA_SILICONFLOW_FREE_MODEL=Qwen/Qwen3-8B` 才会按该配置参与分工。
+无需切换全站首选服务。在“测试通道”选择要核验的模型，输入“把你好翻译成英文”并提交。指定模型失败时不会改用其他模型。HTTP 401 或 403 表示需要核对身份或访问权限，HTTP 429 可能是上游频率或额度限制。测试遵循每日额度、冷却时间和站点开关。选择“按当前设置”可验证正常的自动回退和天气查询。可分别试“你好，推荐一顿晚饭”“把你好翻译成英文”“Java 里的空指针异常怎么排查？”和“比较两种部署方案的利弊”。测试结果会显示本地 Gemma 分流、固定任务、快速规则、手动指定或回退状态及实际回答通道。
 
 ## 私有索引种子
 

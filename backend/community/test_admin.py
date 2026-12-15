@@ -43,6 +43,10 @@ class AdminTest(unittest.TestCase):
             write.assert_called_once()
             self.assertEqual(write.call_args.args[0], "Sakura bindings cf=1 zai=1 zhipu=0")
 
+            svc.headers["X-Sakura-Bindings"] = "1101"
+            self.assertEqual(svc.route()[1], {"ok":True})
+            self.assertEqual(write.call_args.args[0], "Sakura bindings cf=1 zai=1 zhipu=0 silicon=1")
+
     def as_user(self, member):
         self.member = member
         with server.database(write=True) as db:
@@ -125,6 +129,25 @@ class AdminTest(unittest.TestCase):
         self.assertEqual(self.read(path)["items"], [item])
         self.post("/entry/delete", id=item["id"], revision=0)
         self.rejected("missing", self.service.assistant_payload, request)
+
+    def test_private_routing_checks_account_and_sends_only_question(self):
+        self.service.command = "POST"
+        data = {"lang":"en", "question":"Explain a sunset", "model":"forged", "role":"review"}
+        with patch.object(self.service, "read_json", return_value=data), patch.object(server, "HTTPConnection") as connect:
+            self.as_user(1)
+            self.rejected("forbidden", self.service.assistant, False, True)
+            connect.assert_not_called()
+            self.as_user(3)
+            response = connect.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = b'{"available":true,"role":"chat"}'
+            self.assertEqual(self.service.assistant(routing=True)[1]["role"], "chat")
+            method, path, body, _ = connect.return_value.request.call_args.args
+            self.assertEqual((method, path), ("POST", "/route"))
+            self.assertNotIn(b"forged", body)
+            self.assertNotIn(b"review", body)
+            self.service.command = "GET"
+            self.rejected("method", self.service.assistant, False, True)
 
     def test_private_context_checks_role_and_revision(self):
         self.service.command = "POST"

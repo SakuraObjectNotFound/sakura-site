@@ -35,16 +35,17 @@ const title = t('站务管理','Administration');
           <label for="sakura-mode">{t('全站设置','Site preference')}</label>
           <select id="sakura-mode" disabled></select>
         </div>
-        <p>{t('自动分工会按问题选择模型。下方可单独调整每类任务。指定全站首选服务后，它会优先处理允许的任务。每次最多尝试两个云端通道，再尝试本地服务。','Route by task selects a model for each request. Change individual preferences below or choose a site preference for eligible tasks. Sakura tries at most two cloud calls before the local service.')}</p>
+        <p>{t('自动路由由 GCP 上的 Gemma 识别任务，忙碌或超时会改用快速规则。也可以直接使用快速规则，或为全站指定一个优先模型。','Auto routing uses Gemma on GCP to identify the task. If it is busy or times out, rules take over. You can also use rules alone or pick a site-wide preference.')}</p>
         <fieldset id="sakura-routing" hidden>
           <legend>{t('模型分工','Model assignments')}</legend>
-          <p>{t('箭头表示当前首选和备用，按你所在地区、剩余额度和冷却状态估算。审核和回复草稿仅用 Cloudflare 或本地服务。天气、时间等工具直接返回结果。','Arrows show the current first choice and backup for your region, quota and cooldowns. Comment tasks stay on Cloudflare or the local service. Tools such as weather and time answer directly.')}</p>
+          <p>{t('保留“自动选择”即可。也可指定每类任务的优先模型，选“仅本地”后该类任务不再调用云端。箭头按当前地区、额度和冷却状态显示首选和备用。评论仅由 Cloudflare 或本地处理。','Leave each task on Automatic or pick a preferred model. Local only disables cloud calls for that task. Arrows show the first choice and backup for your region, quota and cooldowns. Comments stay on Cloudflare or GCP.')}</p>
           <div id="sakura-routes"></div>
         </fieldset>
         <div class="sakura-mode">
           <button type="button" id="sakura-save" disabled>{t('保存','Save')}</button>
           <button type="button" id="sakura-refresh">{t('刷新状态','Refresh')}</button>
         </div>
+        <p>{t('标签是推荐用途。一次提问最多尝试两个云端通道。硅基流动的三个模型共用一个密钥和每日额度。','Tags suggest uses. Each request allows up to two cloud attempts. The three SiliconFlow models share a key and daily limit.')}</p>
         <p id="sakura-usage"></p>
         <div id="sakura-models"></div>
         <p>{t('用量按尝试次数预留，并非 Cloudflare 账单。每天北京时间 08:00 重置。普通授权用户每天 20 次，站长 60 次，每人每分钟 5 次。','Reservations count attempts and may differ from the Cloudflare bill. Resets at 00:00 UTC. Daily limits are 20 per authorized member and 60 for the site owner, with 5 per minute.')}</p>

@@ -39,6 +39,14 @@ function fixture(account = owner) {
     assert.match(init.headers.Cookie,/^__Host-sakura-community=/);
     origins.push(url.pathname);
     if (url.pathname === '/session') return Response.json(f.account);
+    if (url.pathname === '/assistant/route') {
+      const query=JSON.parse(init.body);
+      assert.deepEqual(Object.keys(query).sort(),['lang','question']);
+      assert.ok(query.question.length<=240);
+      f.routed=query.question;
+      if (f.route === 'error') throw Error('offline');
+      return Response.json({available:!!f.route,role:f.route});
+    }
     if (url.pathname === '/assistant/context') {
       const body = JSON.parse(init.body);
       if (body.mode === 'ask') return Response.json({sources:[]});
@@ -46,6 +54,7 @@ function fixture(account = owner) {
       return body.revision === f.entry.revision ? Response.json({comment:f.entry.body,lang:'zh'}) : Response.json({}, {status:409});
     }
     assert.equal(url.pathname,'/assistant');
+    if (f.localOffline) throw Error('offline');
     return Response.json({available:true,answer:'本地',sources:[]});
   }
   f.run = async (data, admin = false, origin = site) => {
@@ -171,10 +180,10 @@ test('moderation uses the actual public revision and rechecks account and revisi
 
 test('external APIs require explicit configuration, never handle comments, Google restricted by country',async()=>{
   const env={SAKURA_ZHIPU_KEY:'z',SAKURA_SILICONFLOW_KEY:'s',SAKURA_GEMINI_KEY:'g'};
-  assert.deepEqual(providers(env,'US'),{});
+  const catalog = {silicon:'Qwen/Qwen3-8B',sfQwen:'Qwen/Qwen2.5-7B-Instruct',sfGlm:'THUDM/GLM-4-9B-0414'};
+  assert.deepEqual(providers(env,'US'),catalog);
   Object.assign(env,{SAKURA_ZAI_FREE_KEY:'international',SAKURA_ZHIPU_FREE:'1',SAKURA_GEMINI_FREE:'1',SAKURA_SILICONFLOW_FREE_MODEL:'paid'});
-  assert.deepEqual(providers(env,'CN'),{zai:'glm-4.7-flash',zhipu:'glm-4.7-flash'});
-  env.SAKURA_SILICONFLOW_FREE_MODEL='Qwen/Qwen3-8B';
+  assert.deepEqual(providers(env,'CN'),{zai:'glm-4.7-flash',zhipu:'glm-4.7-flash',...catalog});
   assert.deepEqual(providers(env,'US',true),{});
   assert.equal(providers(env,undefined).google,undefined);
   for(const [key,model] of Object.entries(providers(env,'US'))) {
@@ -386,7 +395,7 @@ test('health sends only Worker binding flags to the authenticated backend',async
     sent=init.headers;
     return Response.json({ok:true});
   }});
-  assert.equal(sent['X-Sakura-Bindings'],'110');
+  assert.equal(sent['X-Sakura-Bindings'],'1100');
   assert.doesNotMatch(JSON.stringify(sent),/example-test-key/);
   assert.equal(res.headers.get('X-Sakura-Bindings'),null);
   assert.deepEqual(await res.json(),{ok:true});
@@ -422,7 +431,7 @@ test('bilingual routing distinguishes translation, code, reasoning, writing, and
 });
 
 function allChannels(f) {
-  Object.assign(f.env,{SAKURA_SILICONFLOW_KEY:' silicon-test ',SAKURA_SILICONFLOW_FREE_MODEL:'Qwen/Qwen3-8B',
+  Object.assign(f.env,{SAKURA_SILICONFLOW_KEY:' silicon-test ',
     SAKURA_ZHIPU_FREE_KEY:'cn-test',SAKURA_ZAI_FREE_KEY:'intl-test'});
 }
 
@@ -436,8 +445,8 @@ test('automatic routing uses one specialized channel at a time and shares status
   });
   const status=await f.run(undefined,true);
   assert.deepEqual(status.routes.chat.next,['silicon','glm']);
-  assert.deepEqual(status.routes.review.choices,['glm','gemma']);
-  assert.deepEqual(status.routes.reply.choices,['gemma','glm']);
+  assert.deepEqual(status.routes.review.choices,['glm','gemma','local']);
+  assert.deepEqual(status.routes.reply.choices,['gemma','glm','local']);
   assert.doesNotMatch(JSON.stringify(status),/silicon-test|intl-test|cn-test/);
   for(const [q,role,id] of [
     ['你好世界','chat','silicon'],['debug a Python error','code','zhipu'],
@@ -518,4 +527,98 @@ test('an unconfigured or empty SiliconFlow channel cannot become primary',async(
   assert.equal((await f.run(undefined,true)).issues.silicon,'empty');
   assert.equal((await f.run({...question,question:'hello'})).provider,'glm');
   await assert.rejects(generate({SAKURA_SILICONFLOW_KEY:'test'},'silicon','paid',[],500,()=>assert.fail()),/provider unavailable/);
+});
+
+test('local Gemma resolves ambiguous tasks with a short masked excerpt, no model or role from the client',async()=>{
+  const f=fixture(member);
+  f.route='write';
+  const q={lang:'en',question:'Make this sound friendlier: user@example.org ' + 'Hello '.repeat(90)};
+  const reply=await f.run({...q,role:'review',provider:'zai',routing:'manual'});
+  assert.deepEqual([reply.role,reply.routing,reply.provider],['write','gemma','gemma']);
+  assert.equal(f.calls.length,1);
+  assert.equal(f.state().today,1);
+  assert.equal(f.state().usage.cloudflare,1);
+  assert.match(f.routed,/Make this/);
+  assert.doesNotMatch(f.routed,/user@example/);
+  assert.equal(f.routed.length,240);
+  assert.equal((await f.run({lang:'en',question:'Translate the code comments into Chinese'})).role,'translate');
+  assert.equal(f.origins.filter(p=>p==='/assistant/route').length,1);
+  f.route='code';
+  const result=await f.run(question);
+  assert.equal(result.role,'research');
+  assert.equal(result.sources.length,1);
+  assert.equal((await f.run({lang:'zh',question:'最新的本站新闻'})).provider,'local');
+  assert.equal(f.origins.filter(p=>p==='/assistant/route').length,2);
+});
+
+test('only allow public question roles, skip router on privileged tasks, lookups, probes and manual modes',async()=>{
+  for(const badRole of ['review','reply','glm','constructor','error',undefined]) {
+    const f=fixture();
+    f.route=badRole;
+    const result=await f.run({...question,question:'debug a Python script'});
+    assert.deepEqual([result.role,result.provider,result.routing],['code','glm','fallback']);
+  }
+  const f=fixture();
+  f.route='code';
+  const q={lang:'en',question:'hello'};
+  await f.run({lang:'en',question:'Who owns this site?'});
+  await f.run({lang:'zh',id:42,revision:3,mode:'review'});
+  await f.run({...q,testProvider:'gemma'});
+  await f.run({mode:'rules',version:0,changes:{chat:'gemma'}},true);
+  assert.equal((await f.run(q)).provider,'gemma');
+  await f.run({mode:'glm',version:1},true);
+  assert.equal((await f.run(q)).provider,'glm');
+  assert.ok(!f.origins.includes('/assistant/route'));
+  const g=fixture();
+  await g.run({mode:'local',version:0},true);
+  await g.run(q);
+  assert.ok(!g.origins.includes('/assistant/route'));
+  assert.equal(g.calls.length,0);
+});
+
+test('local-only task overrides never spend cloud quota, including on local service failure',async()=>{
+  const f=fixture();
+  allChannels(f);
+  f.route='reason';
+  const q={lang:'en',question:'2x+3=17'};
+  const state=await f.run({mode:'auto',version:0,changes:{reason:'local',review:'local'}},true);
+  assert.deepEqual(state.routes.reason.next,['local']);
+  assert.equal((await f.run(q)).provider,'local');
+  assert.equal((await f.run({mode:'review',id:42,revision:3,lang:'zh'})).provider,'local');
+  f.localOffline=true;
+  assert.equal((await f.run(q)).available,false);
+  assert.equal(f.calls.length,0);
+  assert.deepEqual(f.state().usage,{});
+});
+
+test('each SiliconFlow model can be picked with one key, with a single unchanged cap',async t=>{
+  const f=fixture();
+  f.env.SAKURA_SILICONFLOW_KEY='silicon-test';
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    assert.equal(url,'https://api.siliconflow.cn/v1/chat/completions');
+    assert.equal(init.headers.Authorization,'Bearer silicon-test');
+    sent.push(JSON.parse(init.body).model);
+    return Response.json({response:'回答'});
+  });
+  f.route='write';
+  for(const [version,id] of ['sfQwen','sfGlm','silicon'].entries()) {
+    const state=await f.run({mode:'auto',version,changes:{write:id}},true);
+    assert.equal(state.routes.write.next[0],id);
+    assert.equal((await f.run({lang:'zh',question:'帮我写个祝福'})).provider,id);
+  }
+  assert.deepEqual(sent,['Qwen/Qwen2.5-7B-Instruct','THUDM/GLM-4-9B-0414','Qwen/Qwen3-8B']);
+  assert.deepEqual(f.state().usage,{silicon:3});
+  f.state().usage.silicon=limits.silicon;
+  assert.deepEqual((await f.run(undefined,true)).routes.write.next,['gemma','glm']);
+  assert.equal((await f.run({lang:'zh',question:'帮我写个祝福'})).provider,'gemma');
+  assert.equal(sent.length,3);
+  await assert.rejects(generate(f.env,'sfQwen','Pro/Qwen/Qwen2.5-7B-Instruct',[],500,()=>assert.fail()),/provider unavailable/);
+});
+
+test('local router is never exposed by the public proxy',async()=>{
+  const f=fixture();
+  const request=new Request(site+'/api/community/assistant/route',{method:'POST',headers:{Origin:site}});
+  const r=await onRequest({request,env:f.env,fetchOrigin:()=>assert.fail('private')});
+  assert.equal(r.status,404);
 });

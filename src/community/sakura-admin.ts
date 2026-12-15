@@ -21,17 +21,18 @@ export function setupSakuraAdmin(zh:boolean) {
   const input = form.querySelector('input')!;
   const routing = el<HTMLFieldSetElement>('routing');
   const routes = el('routes');
-  const {roles,name,describe} = sakuraLabels(zh);
+  const {roles,name,describe,tags,routing:routeNames} = sakuraLabels(zh);
+  const byTask = () => ['auto','rules'].includes(mode.value);
   const preference = (key:string,model?:string) => key === 'local' ? t('仅本地','Local only') : name(key,model);
   const changes:Record<string,string> = {};
-  mode.onchange = () => { routing.disabled = mode.value !== 'auto'; };
+  mode.onchange = () => { routing.disabled = !byTask(); };
   const keys:Record<string,string> = {zai:'SAKURA_ZAI_FREE_KEY', zhipu:'SAKURA_ZHIPU_FREE_KEY',
     silicon:'SAKURA_SILICONFLOW_KEY',google:'SAKURA_GEMINI_KEY'};
   const issues:Record<string,string> = {
     binding:t('缺少 Workers AI 绑定','Workers AI binding missing'), missing:t('运行版本未读到','Not bound in this version'),
     empty:t('密钥为空','Empty key'), disabled:t('配置开关已关闭','Disabled by configuration'),
     legacy:t('旧密钥缺少启用开关','Legacy key missing opt-in'), region:t('当前地区未开放','Region unavailable'),
-    model:t('未指定允许的免费模型','Free model not selected'), output:t('回答不完整或未通过检查','Incomplete or rejected output'),
+    output:t('回答不完整或未通过检查','Incomplete or rejected output'),
     timeout:t('请求超时','Request timed out'), request:t('请求失败','Request failed'),
     evidence:t('请用通用问题测试，例如翻译一句话。','Try testing with a translation.'),
     budget:t('已达限额或正在冷却','Limit reached or cooling down'),
@@ -43,25 +44,26 @@ export function setupSakuraAdmin(zh:boolean) {
     for (const key of Object.keys(changes)) delete changes[key];
     const channel = (id:string) => name(id,s.models[id]);
     const label = (id:string) => preference(id,s.models[id]);
+    const optionLabel = (id:string) => [label(id),...(tags[id] ?? [])].join(' · ');
     el('health').textContent = s.locked ? t('已由服务器强制关闭','Disabled by server') :
       t('当前设置 · ','Current setting · ') + label(s.mode) + '　GCP ' + (s.local ? t('在线','online') : t('未就绪','unavailable'));
     if (s.deployment) el('health').textContent += ' · Worker ' + s.deployment;
     const previous = probe.value;
     probe.replaceChildren(new Option(t('按当前设置','Use current setting'),''));
     const enabled = !s.locked && s.mode !== 'off';
-    if (enabled && s.mode !== 'local') for (const id of Object.keys(s.models)) probe.add(new Option(channel(id),id));
-    if (enabled && s.local) probe.add(new Option(channel('local'),'local'));
+    if (enabled && s.mode !== 'local') for (const id of Object.keys(s.models)) probe.add(new Option(optionLabel(id),id));
+    if (enabled && s.local) probe.add(new Option(optionLabel('local'),'local'));
     if (Array.from(probe.options).some(o=>o.value===previous)) probe.value = previous;
     probe.disabled = form.querySelector('button')!.disabled = !enabled;
     mode.replaceChildren();
-    for (const key of ['auto', ...Object.keys(s.models), 'local','off']) mode.add(new Option(label(key),key));
+    for (const key of ['auto','rules', ...Object.keys(s.models), 'local','off']) mode.add(new Option(optionLabel(key),key));
     if (!Array.from(mode.options).some(opt => opt.value === s.mode)) {
       mode.add(new Option(label(s.mode) + t('（暂不可用）',' (unavailable)'),s.mode));
       mode.options[mode.length - 1].disabled = true;
     }
     mode.value = savedMode = s.mode;
     mode.disabled = save.disabled = s.locked;
-    routing.disabled = s.locked || s.mode !== 'auto';
+    routing.disabled = s.locked || !byTask();
     routing.hidden = !s.routes;
     routes.replaceChildren();
     for (const [role,route] of Object.entries(s.routes ?? {})) {
@@ -70,8 +72,8 @@ export function setupSakuraAdmin(zh:boolean) {
       const select = document.createElement('select');
       task.textContent = roles[role];
       task.htmlFor = select.id = 'sakura-route-' + role;
-      select.add(new Option(t('按默认分工','Default for task'),''));
-      for (const key of route.choices) select.add(new Option(channel(key),key));
+      select.add(new Option(t('自动选择','Automatic'),''));
+      for (const key of route.choices) select.add(new Option(optionLabel(key),key));
       const preferred = s.preferences?.[role] ?? '';
       if (preferred && !route.choices.includes(preferred)) {
         const option = new Option(channel(preferred) + t('（暂不可用）',' (unavailable)'),preferred);
@@ -92,25 +94,36 @@ export function setupSakuraAdmin(zh:boolean) {
     el('usage').textContent = t('Cloudflare 今日已预留 ','Cloudflare reserved today · ') + s.reserved + ' / 7,200 Neurons';
     const rows = el('models');
     rows.replaceChildren();
-    for (const key of ['glm','gemma','zai','zhipu','silicon','google']) {
+    const silicon = ['silicon','sfQwen','sfGlm'];
+    const keysToShow = ['local','glm','gemma','zai','zhipu',...(s.models.silicon ? silicon : ['silicon']),'google'];
+    for (const key of keysToShow) {
       const row = document.createElement('div');
       const label = document.createElement('strong');
       label.textContent = channel(key);
       const status = document.createElement('span');
-      const group = ['glm','gemma'].includes(key) ? 'cloudflare' : key;
+      const group = ['glm','gemma'].includes(key) ? 'cloudflare' : silicon.includes(key) ? 'silicon' : key;
       const m = s.metrics[key];
       const reason = s.issues?.[key] || (keys[key] ? 'missing' : 'binding');
-      if (!s.models[key]) {
+      if (key === 'local') {
+        status.textContent = s.local ? t('在线 · 不占用云端额度','Online · No cloud quota') : t('未就绪','Unavailable');
+      } else if (!s.models[key]) {
         status.textContent = explain(reason) + (['missing','empty','legacy'].includes(reason) ? ' · ' + keys[key] : '');
-        if (key === 'silicon') status.textContent += ' · SAKURA_SILICONFLOW_FREE_MODEL=Qwen/Qwen3-8B';
       } else {
-        const bound = group === 'cloudflare' ? t('共享 ','Shared ') : t('已读到密钥 · ','Key present · ');
+        const bound = group === 'cloudflare' || group === 'silicon' ? t('共享 ','Shared ') : t('已读到密钥 · ','Key present · ');
         status.textContent = bound + (s.usage[group] || 0) + ' / ' + s.limits[group]
           + (m ? t(' · 本通道 ',' · Attempts ') + m.attempts + ' · ' + m.latency + ' ms · ' + t('失败 ','Failures ') + m.failures
             + (m.lastError ? ' · ' + explain(m.lastError) : '') + (m.cooldown > Date.now() ? t(' · 冷却中',' · Cooling down') : '')
             : t(' · 今日未调用',' · No calls today'));
       }
-      row.append(label,status);
+      const identity = document.createElement('div');
+      identity.append(label);
+      if (s.models[key] || key === 'local') for (const tag of tags[key] ?? []) {
+        const chip = document.createElement('span');
+        chip.className = 'sakura-tag';
+        chip.textContent = tag;
+        identity.append(chip);
+      }
+      row.append(identity,status);
       rows.append(row);
     }
   }
@@ -120,7 +133,7 @@ export function setupSakuraAdmin(zh:boolean) {
     save.disabled = true;
     el('health').textContent = t('正在检查…','Checking…');
     try {
-      const custom = mode.value === 'auto' && Object.keys(changes).length ? {changes:{...changes}} : {};
+      const custom = byTask() && Object.keys(changes).length ? {changes:{...changes}} : {};
       const s = await api<Overview>('admin/sakura',change ? {mode:mode.value,version,...custom} : undefined,10000);
       if (seq === epoch) display(s);
     } catch {
@@ -142,7 +155,8 @@ export function setupSakuraAdmin(zh:boolean) {
       const a = await api<SakuraRoute & {answer?:string;available:boolean;busy?:boolean;issue?:string}>('assistant',
         {lang:zh ? 'zh' : 'en', question:input.value.trim(), ...(probe.value ? {testProvider:probe.value} : {})},49000);
       if (seq !== epoch) return;
-      out.textContent = (a.provider ? describe(a) + ' · ' : '') + (a.issue ? explain(a.issue) : a.answer || (a.busy ? t('忙碌或已达限额','Busy or limited') :
+      const decision = routeNames[a.routing ?? ''];
+      out.textContent = (decision ? decision + ' · ' : '') + (a.provider ? describe(a) + ' · ' : '') + (a.issue ? explain(a.issue) : a.answer || (a.busy ? t('忙碌或已达限额','Busy or limited') :
         a.available ? t('未找到足够资料','Insufficient evidence') : t('服务未就绪','Unavailable')));
       if (!Object.keys(changes).length && mode.value === savedMode) void load();
     } catch {

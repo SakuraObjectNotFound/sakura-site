@@ -151,7 +151,7 @@ class ReadingInterface(unittest.TestCase):
             if path == "assistant":
                 self.assertEqual(route.request.post_data_json, {"lang":"zh","question":"孔乙己是谁写的？","testProvider":"zai"})
                 status["usage"]["zai"] = 1
-                return route.fulfill(json={"available":True, "provider":"zai", "role":"research", "answer":"鲁迅。[1]"})
+                return route.fulfill(json={"available":True, "provider":"zai", "role":"research", "routing":"manual", "answer":"鲁迅。[1]"})
             return route.fulfill(json={"items":[]})
 
         page.route("**/api/community/**", respond)
@@ -159,6 +159,13 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("#sakura-usage")).to_contain_text("7,200")
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
+        expect(page.locator("#sakura-models")).to_contain_text("本地路由")
+        expect(page.locator("#sakura-models")).not_to_contain_text("FREE_MODEL")
+        expect(page.locator("#sakura-mode option[value=auto]")).to_contain_text("自动路由")
+        expect(page.locator("#sakura-route-chat option[value=zai]")).to_contain_text("推理")
+        page.locator("#sakura-mode").select_option("rules")
+        expect(page.locator("#sakura-route-chat")).to_be_enabled()
+        page.locator("#sakura-mode").select_option("auto")
         expect(page.locator("#sakura-route-review option[value=zai]")).to_have_count(0)
         page.locator("#sakura-route-chat").select_option("zai")
         page.locator("#sakura-save").click()
@@ -172,7 +179,7 @@ class ReadingInterface(unittest.TestCase):
         page.locator("#sakura-probe").select_option("zai")
         page.locator("#sakura-test input").fill("孔乙己是谁写的？")
         page.locator("#sakura-test button").click()
-        expect(page.locator("#sakura-result")).to_contain_text("资料检索 · Z.ai · GLM-4.7-Flash · 鲁迅。")
+        expect(page.locator("#sakura-result")).to_contain_text("手动指定 · 资料检索 · Z.ai · GLM-4.7-Flash · 鲁迅。")
         expect(page.locator("#sakura-models")).to_contain_text("1 / 30")
         self.assertLessEqual(page.evaluate("document.body.scrollWidth"), 390)
 

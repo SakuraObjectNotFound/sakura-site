@@ -19,6 +19,22 @@ class SearchTests(unittest.TestCase):
         ]
         corpus.ingest(self.db, "zh", json.dumps(rows).encode())
 
+    def test_local_router_is_bounded_and_returns_only_known_roles(self):
+        mock = {"choices":[{"message":{"content":"D"}}]}
+        with patch.object(answer, "CACHE", {}), patch.object(answer, "model", return_value=mock) as generate:
+            q = "Debug " + "x" * 800 + " here"
+            self.assertEqual(answer.classify(q), "code")
+            payload = generate.call_args.args[0]
+            self.assertEqual(payload["max_tokens"], 1)
+            self.assertLess(len(payload["messages"][1]["content"]), 250)
+            self.assertEqual(payload["grammar"], "root ::= [ABCDEF]")
+            self.assertEqual(answer.classify(q), "code")
+            generate.assert_called_once()
+            self.assertNotIn("Debug", str(answer.CACHE))
+            for result in ["review", "zai", "A or B", "", "ABC", "https://example.com"]:
+                mock["choices"][0]["message"]["content"] = result
+                self.assertIsNone(answer.classify("different request"))
+
     def test_chinese_author_and_latin(self):
         q = "《背影》的作者是谁？"
         top = retrieve(self.db, q, "zh")[0]

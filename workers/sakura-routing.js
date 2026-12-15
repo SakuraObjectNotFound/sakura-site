@@ -1,14 +1,15 @@
 import { intent } from './sakura-tools.js';
+import { redact } from './sakura-models.js';
 import { group } from './sakura-budget.js';
 
 // Preferences only reorder these lists. Staff tasks have a separate allowlist in providers() too.
 const defaults = {
-  chat:      ['silicon', 'glm', 'gemma', 'zhipu', 'zai', 'google'],
-  translate: ['gemma', 'silicon', 'glm', 'google', 'zai', 'zhipu'],
-  write:     ['gemma', 'glm', 'silicon', 'zhipu', 'zai', 'google'],
-  code:      ['zhipu', 'glm', 'zai', 'gemma', 'silicon', 'google'],
-  reason:    ['zai', 'glm', 'zhipu', 'gemma', 'google', 'silicon'],
-  research:  ['glm', 'gemma', 'zhipu', 'zai', 'silicon', 'google'],
+  chat:      ['silicon', 'glm', 'gemma', 'zhipu', 'zai', 'sfGlm', 'sfQwen', 'google'],
+  translate: ['gemma', 'sfQwen', 'silicon', 'glm', 'google', 'zai', 'zhipu', 'sfGlm'],
+  write:     ['gemma', 'sfGlm', 'glm', 'silicon', 'sfQwen', 'zhipu', 'zai', 'google'],
+  code:      ['zhipu', 'glm', 'zai', 'gemma', 'silicon', 'google', 'sfQwen', 'sfGlm'],
+  reason:    ['zai', 'glm', 'zhipu', 'gemma', 'google', 'silicon', 'sfGlm', 'sfQwen'],
+  research:  ['glm', 'gemma', 'zhipu', 'zai', 'silicon', 'google', 'sfGlm', 'sfQwen'],
   review:    ['glm', 'gemma'],
   reply:     ['gemma', 'glm'],
 };
@@ -34,16 +35,40 @@ export function classify(data) {
   return {role:'chat',goal};
 }
 
+export const byTask = mode => mode === 'auto' || mode === 'rules';
+
+// The private model may suggest a task, never a provider, permission or action.
+// Keep explicit translations, evidence gates and moderation on deterministic paths.
+export async function planQuestion(data, permit, probe, backend) {
+  const plan = classify(data);
+  if (probe || !byTask(permit.mode)) return {...plan,routing:'manual'};
+  if (plan.goal === 'staff' || plan.role === 'research' || plan.role === 'translate') return {...plan,routing:'fixed'};
+  if (permit.mode === 'rules') return {...plan,routing:'rules'};
+  try {
+    const text = redact(data.question);
+    const question = text.length <= 240 ? text : text.slice(0,180) + ' … ' + text.slice(-57);
+    const result = await backend('/assistant/route', {lang:data.lang,question}, 3200);
+    const role = result?.role;
+    if (result?.available === true && ['chat','write','translate','code','reason','research'].includes(role)) {
+      // Preserve the article lookup for short factual questions, even on misclassification.
+      const goal = role === 'research' ? 'search' : plan.goal;
+      return {role,goal,routing:'gemma'};
+    }
+  } catch { /* The local model can be switched off independently. */ }
+  return {...plan,routing:'fallback'};
+}
+
 export function validChanges(changes, models) {
   return changes === undefined || (changes && typeof changes === 'object' && !Array.isArray(changes)
     && Object.entries(changes).every(([role,id]) => Object.hasOwn(defaults,role) &&
-      (id === '' || (defaults[role].includes(id) && Object.hasOwn(models,id)))));
+      (id === '' || id === 'local' || (defaults[role].includes(id) && Object.hasOwn(models,id)))));
 }
 
 export function orderFor(role, models, {mode, preferences}) {
   if (mode === 'off' || mode === 'local') return [];
   const order = defaults[role].filter(id => Object.hasOwn(models,id));
-  const preferred = mode === 'auto' ? preferences?.[role] : mode;
+  const preferred = byTask(mode) ? preferences?.[role] : mode;
+  if (preferred === 'local') return [];
   if (order.includes(preferred)) order.unshift(...order.splice(order.indexOf(preferred),1));
   return order;
 }
@@ -52,6 +77,7 @@ export function orderFor(role, models, {mode, preferences}) {
 export function routeSummary(models, state, local, locked, now = Date.now()) {
   return Object.fromEntries(Object.entries(defaults).map(([role,ids]) => {
     const choices = ids.filter(id => Object.hasOwn(models,id));
+    if (local) choices.push('local');
     const next = locked ? [] : orderFor(role,models,state).filter(id =>
       !(state.metrics[id]?.cooldown > now) && (state.usage[group(id)] || 0) < state.limits[group(id)]
     ).slice(0,2);

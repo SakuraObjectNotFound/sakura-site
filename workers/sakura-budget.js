@@ -1,9 +1,11 @@
+import { siliconModels } from './sakura-models.js';
+
 // One object for the whole production Worker, including all languages and both model tasks.
 // Charge before dispatch. A timeout may still consume the provider's quota, so never refund attempts.
 // <=5400 UTF-8 bytes plus template overhead, <=512 output tokens. Reserve 80 Neurons per CF call.
 export const limits = Object.freeze({ cloudflare: 90, zai: 30, zhipu: 30, silicon: 20, google: 5 });
-export const group = id => id === 'glm' || id === 'gemma' ? 'cloudflare' : id;
-const modes = ['auto', 'glm', 'gemma', 'zai', 'zhipu', 'silicon', 'google', 'local', 'off'];
+export const group = id => id === 'glm' || id === 'gemma' ? 'cloudflare' : Object.hasOwn(siliconModels,id) ? 'silicon' : id;
+const modes = ['auto', 'rules', 'glm', 'gemma', 'zai', 'zhipu', ...Object.keys(siliconModels), 'google', 'local', 'off'];
 
 export function transition(previous, input, now) {
   const day = Math.floor(now / 86400000);

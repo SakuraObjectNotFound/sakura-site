@@ -2,7 +2,12 @@
 const GLM = '@cf/zai-org/glm-4.7-flash';
 const GEMMA = '@cf/google/gemma-4-26b-a4b-it';
 const FLASH = 'glm-4.7-flash';
-const SILICON = new Set(['Qwen/Qwen3-8B', 'Qwen/Qwen2.5-7B-Instruct']);
+// Only reviewed, non-Pro chat endpoints. A single opt-in key activates the catalog.
+export const siliconModels = Object.freeze({
+  silicon: 'Qwen/Qwen3-8B',
+  sfQwen: 'Qwen/Qwen2.5-7B-Instruct',
+  sfGlm: 'THUDM/GLM-4-9B-0414',
+});
 const GEMINI_COUNTRIES = new Set(['US', 'JP', 'KR', 'TW', 'SG']);
 const encoder = new TextEncoder();
 export const maxOutput = 512;
@@ -24,8 +29,7 @@ export function providers(env, country, staffTask = false) {
   if (staffTask) return result;
   if (env.SAKURA_ZAI_FREE_KEY?.trim()) result.zai = FLASH;
   if (zhipuKey(env)) result.zhipu = FLASH;
-  if (env.SAKURA_SILICONFLOW_KEY?.trim() && SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL))
-    result.silicon = env.SAKURA_SILICONFLOW_FREE_MODEL;
+  if (env.SAKURA_SILICONFLOW_KEY?.trim()) Object.assign(result,siliconModels);
   // Only opt in for an eligible site, user region and dedicated, unbilled AI Studio project.
   if (env.SAKURA_GEMINI_KEY && env.SAKURA_GEMINI_FREE === '1' && GEMINI_COUNTRIES.has(country))
     result.google = 'gemini-3.1-flash-lite';
@@ -40,7 +44,7 @@ export function providerIssues(env,country) {
     zai: env.SAKURA_ZAI_FREE_KEY?.trim() ? null : missing('SAKURA_ZAI_FREE_KEY'),
     zhipu: zhipuKey(env) ? null : env.SAKURA_ZHIPU_FREE != null && env.SAKURA_ZHIPU_FREE !== '1' ? 'disabled' :
       env.SAKURA_ZHIPU_KEY ? 'legacy' : missing('SAKURA_ZHIPU_FREE_KEY'),
-    silicon: !env.SAKURA_SILICONFLOW_KEY?.trim() ? missing('SAKURA_SILICONFLOW_KEY') : !SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL) ? 'model' : null,
+    silicon: env.SAKURA_SILICONFLOW_KEY?.trim() ? null : missing('SAKURA_SILICONFLOW_KEY'),
     google: !env.SAKURA_GEMINI_KEY ? 'missing' : env.SAKURA_GEMINI_FREE !== '1' ? 'disabled' :
       !GEMINI_COUNTRIES.has(country) ? 'region' : null,
   };
@@ -135,8 +139,9 @@ export async function generate(env, provider, model, messages, ms, send = fetch)
       model === 'Qwen/Qwen3-8B' ? {enable_thinking:false} : {}],
     google: ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', env.SAKURA_GEMINI_KEY, {}],
   };
-  const [url, key, options] = config[provider];
-  if (provider === 'silicon' && !SILICON.has(model)) throw Error('provider unavailable');
+  const silicon = Object.hasOwn(siliconModels,provider);
+  if (silicon && siliconModels[provider] !== model) throw Error('provider unavailable');
+  const [url, key, options] = config[silicon ? 'silicon' : provider];
   if (!key || ((provider === 'zhipu' || provider === 'zai') && model !== FLASH)) throw Error('provider unavailable');
   const res = await send(url, {
     method:'POST', redirect:'error', signal: AbortSignal.timeout(ms),

@@ -77,9 +77,9 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
     const headers = { 'X-Community-Key': env.COMMUNITY_PROXY_KEY };
     if (session) headers.Cookie = session[1];
     if (path === 'health' && request.method === 'GET') {
-      // Private diagnostics only. Ignore client-supplied headers, send three flags, never keys.
+      // Private diagnostics only. Ignore client-supplied headers, send four flags, never keys.
       const configured = providers(env);
-      headers['X-Sakura-Bindings'] = ['glm','zai','zhipu'].map(id => configured[id] ? '1' : '0').join('');
+      headers['X-Sakura-Bindings'] = ['glm','zai','zhipu','silicon'].map(id => configured[id] ? '1' : '0').join('');
     }
 
     let body;
