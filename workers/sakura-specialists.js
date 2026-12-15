@@ -96,15 +96,35 @@ export function readAttachment(file) {
 }
 
 const extract = /识字|识别.{0,10}(?:文字|表格|图中|图片|公式)|提取.{0,10}(?:字|表格|公式)|图片转文字|图中.{0,6}写|\bocr\b|(?:extract|read|recognize).{0,18}(?:text|words|table|formula)/i;
-const makePicture = /^(?:(?:请|麻烦|能不能|能否|可以|帮我|给我|想请你|再|来)\s*)*(?:画(?!面|质|家|图软件|画的|法|笔)|绘制|生成|创作|制作|做)[^。？！\n]{0,64}(?:图像|图片|插图|插画|壁纸|头像|海报|照片|风景画|封面|配图|漫画|图画|张图|幅图|个图|的图)/;
-const draw = /^(?:(?:请|麻烦|可以|帮我|给我|能否|能不能|再)\s*)*画(?:一?[幅张只个棵条座朵辆]|出|下)|^(?:(?:can|could|would) you |please )*(?:draw\b|paint\b|(?:generate|create|make)\b.{0,45}\b(?:image|picture|photo|illustration|wallpaper|poster|portrait|avatar|artwork)\b)/i;
+// Detect only the request. Keep the full style reference and scene in the provider prompt.
+const pictureRequest = /^(?:画(?!面|质|家|图软件|画的|法|笔|风|作)|绘制|生成|创作|制作|设计|做)[^。!?\n]{0,160}(?:图像|图片|插图|插画|壁纸|头像|海报|照片|风景画|封面|配图|漫画|图画|张图|幅图|个图|的图)/;
+const directDrawing = /^画(?:一?[幅张只个棵条座朵辆]|出|下)|^(?:draw\b|paint\b|(?:generate|create|make|design)\b.{0,120}\b(?:image|picture|photo|illustration|wallpaper|poster|portrait|avatar|artwork)\b)/i;
+const polite = /^(?:(?:请|麻烦|可以|帮我|给我|能否|能不能|想请你|再|来)\s*|(?:please|(?:can|could|would) you)\s+)*/i;
+const referenceLead = /^(?:参考|参照|根据|按照|仿照|借鉴|基于|结合|模仿|照着|以|用|按|based on\b|in the style of\b|using\b|use\b|inspired by\b)/i;
+const textOnly = /代码|函数|脚本|流程图|示意图|架构图|怎么|如何|原理|提示词|提示语|教程|翻译|mermaid|\b(?:code|function|diagram|prompts?|script|python|svg|tutorial|translate|how to|do not|don't)\b/i;
+const aboutDrawing = /(?:图片|图像|海报|插画|头像|壁纸|张图|幅图)(?:的)?(?:模型|工具|软件|网站|接口|步骤|方法|描述|文案|费用|价格|要多久|需要|要多少|失败)|\b(?:cost|pricing)\b/i;
+
+function wantsPicture(raw) {
+  const q = raw.normalize('NFKC').trim().replace(polite,'');
+  if (textOnly.test(q) || aboutDrawing.test(q)) return false;
+  if (pictureRequest.test(q) || directDrawing.test(q)) return true;
+  // An image verb can follow a reference. Do not search arbitrary prose or quoted examples.
+  if (!referenceLead.test(q)) return false;
+  const clause = q.split(/[。!?]/,1)[0];
+  const start = clause.search(/生成|绘制|创作|制作|设计|画(?=一?[幅张只个棵条座朵辆]|出|下)|做(?=一?[幅张个])|\b(?:draw|paint|generate|create|make|design)\b/i);
+  if (start < 0) return false;
+  const source = clause.slice(0,start);
+  if (/介绍|讨论|解释|分析|为什么|什么工具|什么软件|哪个模型|有没有|是否|写一|不要|不用|无需|请勿|禁止|不必|别再|别\s*$|[“「『"']\s*$|\b(?:explain|describe|discuss|whether|why|without|never)\b/i.test(source)) return false;
+  const command = clause.slice(start);
+  return pictureRequest.test(command) || directDrawing.test(command);
+}
+
 export function mediaTask(q,action,file) {
   if (action !== 'auto') return action;
   if (file?.audio) return 'transcribe';
   if (file?.url && /翻译|解释|总结|分析|哪个|哪里|为什么|translate|explain|summari[sz]e|which|why|analy[sz]e/i.test(q)) return 'vision';
   if (file?.url) return !q || extract.test(q) || /^(?:表格|公式|文字)$/.test(q) ? 'ocr' : 'vision';
-  if ((makePicture.test(q) || draw.test(q)) &&
-      !/代码|函数|脚本|流程图|示意图|架构图|怎么|如何|原理|提示词|教程|翻译|mermaid|\b(?:code|function|diagram|prompt|script|python|svg)\b/i.test(q)) return 'draw';
+  if (wantsPicture(q)) return 'draw';
   if (/^(?:请|可以|帮我|给我|麻烦|能否|能不能|please |can you )*(?:语音转文字|音频转文字|转写|转录|把.{0,8}(?:音频|录音|语音)转|transcribe\b)/i.test(q)) return 'transcribe';
   if (/^(?:请|可以|帮我|给我|麻烦|能否|能不能|please |can you )*(?:看图|描述这张图|describe (?:this|the) (?:picture|image))/i.test(q)) return 'vision';
   if (extract.test(q) && /^(?:请|帮我|提取|识别|图片转文字|OCR[。！! ]*$|extract |read )/i.test(q)) return 'ocr';

@@ -769,6 +769,47 @@ test('only deliberate media actions trigger tools, no weather lookup inside tran
   assert.equal(classify({mode:'ask',question:'Why does this print false in JavaScript: 0.1 + 0.2 === 0.3?'}).role,'code');
 });
 
+test('reference-led drawing requests go to the image endpoint before text classification',async t=>{
+  const f=fixture(member);
+  allChannels(f);
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    sent.push({url,body:JSON.parse(init.body)});
+    return Response.json({images:[{url:'https://cdn.example.org/art.png'}]});
+  });
+  const question='帮我参考《星河》的小雪生成一张红发少女的图片，场景是春日花园，头顶黄色小鸭';
+  const result=await f.run({lang:'zh',question});
+  assert.equal(result.role,'draw');
+  assert.equal(result.provider,'sfDraw');
+  assert.equal(result.image,'https://cdn.example.org/art.png');
+  assert.deepEqual(sent,[{url:'https://api.siliconflow.cn/v1/images/generations',
+    body:{prompt:question,image_size:'1024x1024',model:tools.sfDraw}}]);
+  assert.equal(f.calls.length,0);
+  assert.deepEqual(Object.keys(f.state().metrics),['sfDraw']);
+});
+
+test('style references preserve text requests, manual actions and attached image priority',()=>{
+  for (const q of [
+    '请根据下面的文字，帮我画一只蓝色狐狸','参考油画风格，生成一张海边日落的海报',
+    '按照水墨的风格绘制一幅江南插画','帮我参考这段文字\n画一张猫的头像',
+    '以春天为主题，设计一张活动海报','请参照这幅图生成一张'+ '树林和湖水'.repeat(18)+'的图片',
+    'Based on the story, draw a fox','Please use the sea as inspiration and create a wallpaper',
+  ]) assert.equal(mediaTask(q,'auto'),'draw',q);
+  for (const q of [
+    '参考插画风格生成一张图片的提示词','参考这个例子解释生成图片的原理',
+    '根据描述生成图片需要多少时间','参考官网介绍生成图片的模型',
+    '参考这个故事，不要画一张图，只写描述','请参考这段话翻译“生成一张图”',
+    '用什么软件生成一张海报？','帮我写一篇关于生成图片的文章','根据需求生成流程图',
+    'Based on this scene, write a prompt to draw a fox','Using Python, generate a picture of a dog',
+    'Based on this text, do not draw a poster','Using this example, explain how to create an image',
+  ]) assert.equal(mediaTask(q,'auto'),'',q);
+  const q='请参考油画风格画一张海报';
+  assert.equal(mediaTask(q,'auto',{url:'image'}),'vision');
+  assert.equal(mediaTask(q,'auto',{audio:{}}),'transcribe');
+  assert.equal(mediaTask(q,'ocr'),'ocr');
+  assert.equal(mediaTask('原理示意图','draw'),'draw');
+});
+
 test('large media requires invitation, enabled cloud, known file content and matching task',async t=>{
   const f=fixture(member);
   allChannels(f);
