@@ -1,3 +1,4 @@
+import { commandText, composing, programRequest, translationRequest } from './sakura-tools.js';
 import { tools, siliconModels, activeTool, redact } from './sakura-models.js';
 
 // These endpoints are internal. The browser may choose a task, never an endpoint or model.
@@ -95,20 +96,20 @@ export function readAttachment(file) {
     name:mp3?'clip.mp3':'clip.wav'};
 }
 
-const extract = /识字|识别.{0,10}(?:文字|表格|图中|图片|公式)|提取.{0,10}(?:字|表格|公式)|图片转文字|图中.{0,6}写|\bocr\b|(?:extract|read|recognize).{0,18}(?:text|words|table|formula)/i;
+const extract = /识字|识别.{0,14}(?:字|表格|图中|图片|公式)|提取.{0,14}(?:字|表格|公式)|(?:图|图片|照片|截图|图像).{0,14}(?:转成?文字|转为文本|提取|抄下|读出|写了什么)|图中.{0,6}写|\bocr\b|(?:extract|read|recognize).{0,18}(?:text|words|table|formula)/i;
 // Detect only the request. Keep the full style reference and scene in the provider prompt.
-const pictureRequest = /^(?:画(?!面|质|家|图软件|画的|法|笔|风|作)|绘制|生成|创作|制作|设计|做)[^。!?\n]{0,160}(?:图像|图片|插图|插画|壁纸|头像|海报|照片|风景画|封面|配图|漫画|图画|张图|幅图|个图|的图)/;
+const pictureRequest = /^(?:画(?!面|质|家|图软件|画的|法|笔|风|作)|绘制|生成|创作|制作|设计|做)[^。!?\n]{0,160}(?:图像|图片|插图|插画|壁纸|头像|海报|照片|风景画|风景图|封面|配图|漫画|图画|张图|幅图|个图|的图)/;
 const directDrawing = /^画(?:一?[幅张只个棵条座朵辆]|出|下)|^(?:draw\b|paint\b|(?:generate|create|make|design)\b.{0,120}\b(?:image|picture|photo|illustration|wallpaper|poster|portrait|avatar|artwork)\b)/i;
-const polite = /^(?:(?:请|麻烦|可以|帮我|给我|能否|能不能|想请你|再|来)\s*|(?:please|(?:can|could|would) you)\s+)*/i;
 const referenceLead = /^(?:参考|参照|根据|按照|仿照|借鉴|基于|结合|模仿|照着|以|用|按|based on\b|in the style of\b|using\b|use\b|inspired by\b)/i;
 const textOnly = /代码|函数|脚本|流程图|示意图|架构图|怎么|如何|原理|提示词|提示语|教程|翻译|mermaid|\b(?:code|function|diagram|prompts?|script|python|svg|tutorial|translate|how to|do not|don't)\b/i;
-const aboutDrawing = /(?:图片|图像|海报|插画|头像|壁纸|张图|幅图)(?:的)?(?:模型|工具|软件|网站|接口|步骤|方法|描述|文案|费用|价格|要多久|需要|要多少|失败)|\b(?:cost|pricing)\b/i;
+const aboutDrawing = /区别|对比|比较|费用|收费|多少钱|要多久|(?:图片|图像|海报|插画|头像|壁纸|张图|幅图)(?:的)?(?:模型|工具|软件|网站|接口|步骤|方法|描述|文案|费用|价格|要多久|需要|要多少|失败)|\b(?:cost|pricing)\b/i;
 
-function wantsPicture(raw) {
-  const q = raw.normalize('NFKC').trim().replace(polite,'');
+function wantsPicture(request) {
+  const q = request.replace(/^(?:再|来)\s*/,'');
   if (textOnly.test(q) || aboutDrawing.test(q)) return false;
   if (pictureRequest.test(q) || directDrawing.test(q)) return true;
   // An image verb can follow a reference. Do not search arbitrary prose or quoted examples.
+  if (/^(?:我)?想要.{1,120}(?:图片|插画|海报|壁纸|头像|照片)[, ]+(?:请|帮我|给我)*(?:生成|画出来)[。!?]*$/.test(q)) return true;
   if (!referenceLead.test(q)) return false;
   const clause = q.split(/[。!?]/,1)[0];
   const start = clause.search(/生成|绘制|创作|制作|设计|画(?=一?[幅张只个棵条座朵辆]|出|下)|做(?=一?[幅张个])|\b(?:draw|paint|generate|create|make|design)\b/i);
@@ -124,10 +125,16 @@ export function mediaTask(q,action,file) {
   if (file?.audio) return 'transcribe';
   if (file?.url && /翻译|解释|总结|分析|哪个|哪里|为什么|translate|explain|summari[sz]e|which|why|analy[sz]e/i.test(q)) return 'vision';
   if (file?.url) return !q || extract.test(q) || /^(?:表格|公式|文字)$/.test(q) ? 'ocr' : 'vision';
-  if (wantsPicture(q)) return 'draw';
-  if (/^(?:请|可以|帮我|给我|麻烦|能否|能不能|please |can you )*(?:语音转文字|音频转文字|转写|转录|把.{0,8}(?:音频|录音|语音)转|transcribe\b)/i.test(q)) return 'transcribe';
-  if (/^(?:请|可以|帮我|给我|麻烦|能否|能不能|please |can you )*(?:看图|描述这张图|describe (?:this|the) (?:picture|image))/i.test(q)) return 'vision';
-  if (extract.test(q) && /^(?:请|帮我|提取|识别|图片转文字|OCR[。！! ]*$|extract |read )/i.test(q)) return 'ocr';
+  const request=commandText(q);
+  if (composing.test(request) || programRequest.test(request) || translationRequest.test(request)) return '';
+  if (wantsPicture(request)) return 'draw';
+  // A missing-file prompt should never interrupt a tutorial or a site search.
+  if (textOnly.test(request) || /关系|区别|对比|比较|收费|价格|费用|好用吗|是什么意思|工具|模型|本站|站内|文章|不要|请勿|不用|为什么|接口|\b(?:meaning|difference|compare|explain|articles?|software|api)\b/i.test(request)) return '';
+  if (/^(?:这|那)?(?:张|幅)?(?:图片?|照片|截图)(?:上|里|中).{0,8}是什么/.test(request)) return 'vision';
+  if (/是什么/.test(request)) return '';
+  if (/^(?:转写|转录|transcribe\b|(?:把我?|将|我有|整理)?(?:这|那|一)?(?:段|份|个|条)?(?:音频|录音|语音).{0,22}(?:转写|转录|转换?成?文字|转为文本|整理成文字|成文字)|convert\b.{0,36}\b(?:audio|speech|recording)\b.{0,16}\btext\b)/i.test(request)) return 'transcribe';
+  if (extract.test(request) && /^(?:提取|识别|读出|图片|图中|截图|(?:把|将|从|对)?(?:这|那|一)?(?:张|幅)?(?:图|照片|截图)|OCR\b|extract\b|recognize\b|read\b)/i.test(request)) return 'ocr';
+  if (/^(?:看图|(?:看看|看一下|描述|分析|解读).{0,10}(?:图|照片|相片)|(?:这|那)(?:张|幅)?(?:图|图片|照片|截图).{0,12}(?:什么|几|多少)|describe (?:this|the) (?:picture|image|photo)|what(?:'s| is) in (?:this|the) (?:picture|image|photo))/i.test(request)) return 'vision';
   return '';
 }
 
