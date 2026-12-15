@@ -17,7 +17,7 @@ export function sakuraLabels(zh:boolean) {
     clock:t('日期和时间','Date and time'), weather:'Open-Meteo', notice:t('提示','Note'),
     local:t('GCP · 站内检索','GCP · Library search'), off:t('关闭 Sakura','Turn off Sakura'), sources:t('仅展示资料','Sources only'),
   };
-  const name = (id:string,model?:string) => (names[id] === 'SiliconFlow' || id.startsWith('sf')) && model ? 'SiliconFlow · ' + model : names[id] || 'Sakura';
+  const name = (id:string,model?:string) => id==='deepseek' ? 'DeepSeek · '+model : (names[id] === 'SiliconFlow' || id.startsWith('sf')) && model ? 'SiliconFlow · ' + model : names[id] || 'Sakura';
   const describe = (a:SakuraRoute) => [roles[a.role || ''], a.provider && name(a.provider,a.model), a.helper].filter(Boolean).join(' · ');
   const tags:Record<string,string[]> = {
     glm:[t('资料引用','Sources'),t('审核','Review')], gemma:[t('写作','Writing'),t('翻译','Translation'),t('回复','Replies')],

@@ -1,6 +1,6 @@
 import { siliconModels, tools, activeTool, isSilicon, tokenReserve } from './sakura-models.js';
 
-// One object for the whole production Worker, including all languages and both model tasks.
+// The site object controls traffic and shared usage. Per-member objects isolate personal calls.
 // Charge before dispatch. A timeout may still consume the provider's quota, so never refund attempts.
 // Cloudflare calls reserve 80 Neurons. SiliconFlow has a separate rolling window per model.
 export const limits = Object.freeze({ cloudflare: 90, zai: 30, zhipu: 30, google: 5 });
@@ -54,7 +54,7 @@ export function transition(previous, input, now) {
   }
   const deny = reason => done({ok:false, reason}, false);
   if (op === 'start' || op === 'daily') {
-    if (state.mode === 'off') return deny('off');
+    if (state.mode === 'off' || (input.personal && state.mode === 'local')) return deny('off');
     const user = state.users[input.user] ?? {today:0};
     if (op === 'start') {
       if (user.minute !== minute) Object.assign(user, {minute, recent:0});
@@ -119,6 +119,19 @@ export class SakuraBudget {
   async fetch(request) {
     const input = await request.json();
     const result = await this.storage.transaction(async txn => {
+      if (input.op === 'approveOnce' || input.op === 'consumeOnce') {
+        // One live confirmation per member. Only store an opaque challenge and a keyed digest.
+        const key='confirmation-v1';
+        if (input.op==='approveOnce') {
+          const ticket=crypto.randomUUID(), expires=Date.now()+120000;
+          await txn.put(key,{ticket,expires,digest:input.digest});
+          return {ticket,expires};
+        }
+        const saved=await txn.get(key);
+        if (!saved || saved.expires<=Date.now() || saved.ticket!==input.ticket) return {ok:false};
+        await txn.delete(key);
+        return {ok:true,digest:saved.digest,expires:saved.expires};
+      }
       if (input.op === 'priceRead' || input.op === 'priceClaim' || input.op === 'priceSave') {
         const key = 'public-prices-v1';
         const state = (await txn.get(key)) || {};
@@ -143,9 +156,9 @@ export class SakuraBudget {
   }
 }
 
-export async function budget(env, input) {
+export async function budget(env, input, personal) {
   const ns = env.SAKURA_BUDGET;
-  const stub = ns.get(ns.idFromName('sakura-v1'));
+  const stub = ns.get(ns.idFromName(personal ? 'sakura-personal-v1:'+personal : 'sakura-v1'));
   const response = await stub.fetch('https://budget.internal/', {method:'POST',body:JSON.stringify(input)});
   if (!response.ok) throw Error('budget unavailable');
   return response.json();

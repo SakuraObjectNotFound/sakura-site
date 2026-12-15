@@ -105,7 +105,7 @@ Qwen3-8B 和 Qwen3.5-4B 使用非思考模式。GLM-Z1 和 DeepSeek-R1 的思考
 | 硅基流动 | 仅需 `SAKURA_SILICONFLOW_KEY` | 各模型每 60 秒 15 次、预留 48,000 tokens。绘图另限每分钟 2 张、滚动 24 小时 400 张 |
 | Google Gemini 3.1 Flash-Lite | `SAKURA_GEMINI_KEY` 和 `SAKURA_GEMINI_FREE=1` | 每日 5 次 |
 
-在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `workers/sakura-models.js` 中 `siliconModels` 和 `tools` 中的完整 ID。上线前在价格页逐个核对输入、输出、缓存等实际计价项和活动时间，排除 Pro、限免和限时折扣型号。模型目录中的默认价格字段可能为零，仍需检查实际计价项。旧型号变量已忽略。站点不实时同步[硅基流动价格](https://www.siliconflow.cn/pricing)，如免费资格发生变化，应移除密钥或调整清单。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
+在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `workers/sakura-models.js` 中 `siliconModels` 和 `tools` 中的完整 ID。上线前在价格页逐个核对输入、输出、缓存等实际计价项和活动时间，排除 Pro、限免和限时折扣型号。模型目录中的默认价格字段可能为零，仍需检查实际计价项。旧型号变量已忽略。网站默认通道不实时同步[硅基流动价格](https://www.siliconflow.cn/pricing)，如免费资格发生变化，应移除密钥或调整清单。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
 
 `SAKURA_BUDGET` 绑定到全站共享的 SQLite Durable Object，按 UTC 零点（北京时间 08:00）重置每日计数。所有请求均受每个账号每分钟 5 次、全站每分钟 15 次的保护。仅使用硅基流动时不扣每日提问额度。使用其他服务、天气或本地检索回退时，每个问题最多扣一次日额度，站长每日 60 次，其他授权账号每日 20 次，全站每日 400 次。日额度用尽后仍可使用硅基流动。云端发送前扣减次数，失败和超时不退回。计数器只保存全站设置、分工偏好、账号摘要和用量统计。每次普通文本问答的消息 JSON 最多 5400 个 UTF-8 字节。Cloudflare 每次按 80 Neurons 预留，每天合计最多预留 7200。预留值是估算，无法读取同一账号其他项目的用量。以 [Cloudflare 价格和实际账单](https://developers.cloudflare.com/workers-ai/platform/pricing/) 为准。如需杜绝云端推理费用，选择“仅检索”。
 
@@ -114,6 +114,19 @@ Qwen3-8B 和 Qwen3.5-4B 使用非思考模式。GLM-Z1 和 DeepSeek-R1 的思考
 在生产 Worker 的 Settings → Variables and Secrets 设置运行时密钥。Build 下的变量只影响构建过程。超管面板会显示当前 Worker 版本 ID 前八位，可与 Deployments 的活动版本比对。密钥状态只表示已读取配置，不代表通过鉴权。当前版本无法读取密钥时，先确认 Worker 名称、生产环境和已部署的版本。密钥值不会显示在面板、日志和模型输入中。健康检查会向私有社区服务报告 Cloudflare、Z.ai、智谱和硅基流动通道的配置状态。状态变化时 GCP 系统日志仅记录这四个开关，1 表示运行时配置已就绪，不能据此推断服务商鉴权成功。公开健康检查只返回服务是否正常。
 
 无需切换全站首选服务。在“测试通道”选择要核验的模型，输入“把你好翻译成英文”并提交。指定模型失败时不会改用其他模型。HTTP 401 或 403 表示需要核对身份或访问权限，HTTP 429 可能是上游频率或额度限制。测试遵循每日额度、冷却时间和站点开关。选择“按当前设置”可验证正常的自动回退和天气查询。可分别试“你好，推荐一顿晚饭”“把你好翻译成英文”“Java 里的空指针异常怎么排查？”和“比较两种部署方案的利弊”。测试结果会显示Qwen 分流、固定任务、快速规则、手动指定或回退状态及实际回答通道。
+
+## 个人 API Key（默认关闭）
+
+此功能由 Worker 运行时变量 `SAKURA_PERSONAL_KEYS=1` 控制。未设置或移除时，入口隐藏，个人请求被拒绝。需要已有的 `SAKURA_BUDGET` 绑定、有效的社区会话，以及邀请用户或有权限的管理员身份。全局关闭和仅检索设置仍优先。请勿将用户的个人 Key 写入 Worker 环境变量。
+
+1. 在首页点“问 Sakura”，展开“模型与个人 Key”。选择“我的硅基流动”或“我的 DeepSeek 官方账号”，在当前提问框填写自己为这个用途创建的专用 Key。收起提问框、切换调用账号、刷新、退出或手动清除都会清空输入。搜索栏、审核与回复建议、服务测试和每日价格检查继续使用网站原有设置。
+2. 硅基流动默认走免费自动路由，按任务在现有审核清单中选择模型和工具。个人请求只允许[官方价目表](https://www.siliconflow.cn/pricing)里所有计费项均为零且通过状态检查的型号。公开价格结果最多缓存 3 分钟。无法核价时停止调用。公开价格有更新延迟，不能代表个人资格与可用余额，建议在服务商侧限制 Key 的可用模型、消费上限与有效期。
+3. 付费仅支持单次文字问答，需勾选并指定厂商模型。硅基流动仅列出白名单中可确认单一人民币费率的聊天模型，确认时重新核价。[DeepSeek 官方接口](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)展示带日期的高峰参考价，需在启用前复核并维护 `workers/sakura-personal.js` 中的单价。实际费用由 Key 所属账号与厂商结算。用户确认前不调用付费模型，能直接回答的时间、天气等问题不调用付费模型。
+4. 付费确认有效期为两分钟，每位成员只能有一张有效凭证。服务端将凭证与会话、用户、Key、模型、价格、问题、实际提示词及输出上限绑定。重放、过期、提问或引用资料变更会中止付费请求。付费模型只发送一次，超时仍可能计费，重试前先看厂商账单。个人请求不使用网站或其他用户的密钥兜底。
+
+Worker 通过 HTTPS 处理 Authorization 请求头，不记录、持久化或向 GCP 转发用户 Key。GCP 可收到资料检索问题。不要开启包含请求头或完整请求的调试日志。个人模型的调用计数和冷却按成员隔离，站点每分钟的流量保护仍生效。Durable Object 只保存限流状态、短期凭证与不可逆校验摘要。任何后台都不提供查看个人 Key 或个人模型选择的接口。
+
+可用 `node --test tests/sakura-personal.test.mjs` 运行模拟调用测试。浏览器测试见 `tests/reading_interface.py`，覆盖两种语言、免费直发、付费取消与确认、关闭时清除凭证。
 
 ## 私有索引种子
 

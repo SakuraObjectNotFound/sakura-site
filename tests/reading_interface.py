@@ -5,6 +5,7 @@ from pathlib import Path
 from threading import Thread
 import os
 import re
+import time
 import unittest
 
 from playwright.sync_api import expect, sync_playwright
@@ -125,6 +126,85 @@ class ReadingInterface(unittest.TestCase):
         expect(field).to_have_value("")
         expect(page.locator("[data-assistant]")).to_be_hidden()
         self.assertLessEqual(page.evaluate("document.body.scrollWidth"),390)
+
+    def test_personal_keys_are_ephemeral_and_paid_calls_require_a_new_confirmation(self):
+        page = self.page
+        calls = []
+        key = "browser-test-only-8241"
+
+        def reply(route):
+            req = route.request
+            if req.method == "GET":
+                self.assertNotIn("authorization", req.headers)
+                if "?personal=" in req.url:
+                    return route.fulfill(json={"member": 8, "models": ["deepseek-flash"]})
+                return route.fulfill(json={"available": True, "personal": True, "media": True})
+            self.assertEqual(req.headers.get("authorization"), "Bearer " + key)
+            self.assertNotIn(key, req.url + req.post_data)
+            data = req.post_data_json
+            calls.append(data["personal"])
+            if calls[-1]["mode"] == "paid" and "ticket" not in calls[-1]:
+                return route.fulfill(json={"available": True, "quote": {
+                    "vendor": "deepseek", "model": "deepseek-flash", "input": 2, "output": 8,
+                    "asOf": "2026-12-15", "sources": 0, "maxOutput": 512, "expires": int(time.time() * 1000) + 120000,
+                    "ticket": "test-approval"}})
+            return route.fulfill(json={"available": True, "answer": "OK", "provider": "deepseek"
+                                       if "ticket" in calls[-1] else "silicon", "model": "Test"})
+
+        page.route("**/api/community/session", lambda r: r.fulfill(json={"member": 8, "name": "Reader", "invited": 1}))
+        page.route("**/api/community/assistant*", reply)
+        for path in ("/zh/", "/"):
+            page.goto(self.base + path)
+            calls.clear()
+            page.locator("[data-sakura-intro] button").click()
+            page.locator("[data-sakura-personal] summary").click()
+            vendor = page.locator("[data-key-vendor]")
+            credential = page.locator("[data-key-input]")
+            paid = page.locator("[data-key-paid]")
+            model = page.locator("[data-key-model]")
+            dialog = page.locator("[data-key-confirm]")
+            ask = page.locator("[data-assistant] button")
+            expect(vendor).to_have_value("site")
+            vendor.select_option("silicon")
+            credential.fill(key)
+            expect(paid).not_to_be_checked()
+            expect(model).to_be_hidden()
+            page.locator("#sakura-question").fill("Please explain <b>Bluetooth</b>")
+            ask.click()
+            expect(page.locator("#library-answer")).to_have_text("OK")
+            self.assertEqual(calls, [{"mode": "free", "vendor": "silicon", "member": 8}])
+            expect(dialog).to_be_hidden()
+            vendor.select_option("deepseek")
+            expect(credential).to_have_value("")
+            credential.fill(key)
+            ask.click()
+            expect(page.locator("#library-answer")).to_contain_text("DeepSeek")
+            self.assertEqual(len(calls), 1)
+            for confirm in (False, True):
+                paid.check()
+                model.select_option("deepseek-flash")
+                ask.click()
+                expect(dialog).to_be_visible()
+                expect(dialog).to_contain_text("8241")
+                expect(dialog).to_contain_text("512")
+                expect(dialog).to_contain_text("¥8")
+                expect(dialog.locator("b")).to_have_count(0)
+                expect(page.locator("[data-key-cancel]")).to_be_focused()
+                self.assertLessEqual(page.evaluate("document.body.scrollWidth"), 390)
+                if confirm:
+                    page.locator("[data-key-approve]").click()
+                    expect(page.locator("#library-answer")).to_have_text("OK")
+                    self.assertEqual(calls[-1]["ticket"], "test-approval")
+                else:
+                    page.keyboard.press("Escape")
+                    expect(dialog).to_be_hidden()
+                    self.assertEqual(len(calls), 2)
+                expect(paid).not_to_be_checked()
+            self.assertEqual(len(calls), 4)
+            self.assertNotIn(key, page.evaluate("JSON.stringify([localStorage,sessionStorage,location.href,document.body.innerHTML])"))
+            page.locator("[data-close-sakura]").click()
+            expect(credential).to_have_value("")
+            expect(vendor).to_have_value("site")
 
     def test_sakura_dispatches_upload_only_on_send_and_shows_safe_results(self):
         page = self.page

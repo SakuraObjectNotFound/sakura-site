@@ -1,8 +1,9 @@
+import { personalSettings } from './sakura-personal';
 import { sakuraLabels, type SakuraRoute } from '../community/sakura-labels';
 import { canManage, watchAccount } from '../community/account';
 
 type Source = { title: string; url: string; publisher: string; date: string; checked: string };
-type Result = SakuraRoute & { available: boolean; media?: boolean; image?: string; busy?: boolean; limited?: boolean; kind?: string; answer?: string; sources?: Source[] };
+type Result = SakuraRoute & { available: boolean; personal?: boolean; media?: boolean; image?: string; busy?: boolean; limited?: boolean; kind?: string; answer?: string; sources?: Source[] };
 
 export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
   const box = document.querySelector<HTMLElement>('[data-assistant]')!;
@@ -19,6 +20,8 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
     remove.hidden = true;
   }
   function closeComposer() {
+    personal.clear();
+    media.hidden=!siteMedia;
     action.value = 'auto';
     upload.accept = '.jpg,.jpeg,.png,.mp3,.wav';
     clearFile();
@@ -77,6 +80,14 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
   let onlineAtLastCheck = false;
   let probing = false;
   let active: AbortController | undefined;
+  let siteMedia=false;
+  const personal=personalSettings(zh,()=>member,()=>{
+    media.hidden=!personal.media(siteMedia);
+    if (media.hidden) { action.value='auto'; clearFile(); }
+    updateDraft();
+  });
+  window.addEventListener('pagehide',()=>{reset(); closeComposer(); intro.hidden=box.hidden=true; checkedAt=0;});
+  window.addEventListener('pageshow',event=>{if (event.persisted) void probe();});
 
   function selected() {
     return composer.hidden || media.hidden ? undefined : upload.files?.[0];
@@ -99,6 +110,11 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
       let binary = '';
       for (let i=0; i<bytes.length; i+=16384) binary += String.fromCharCode(...bytes.subarray(i,i+16384));
       attachment = {type,content:btoa(binary)};
+    }
+    if (signal.aborted) throw Error();
+    if (question!==undefined && !composer.hidden && personal.personal()) {
+      const payload={question,lang,...(role!=='auto' ? {action:role} : {}),attachment};
+      return personal.send(payload,signal);
     }
     const response = await fetch('/api/community/assistant', {
       method: post ? 'POST' : 'GET', credentials: 'same-origin', referrerPolicy: 'no-referrer',
@@ -123,16 +139,21 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
     if (!member || document.hidden || probing || active || Date.now() - checkedAt < 15000) return;
     probing = true;
     const version = epoch;
-    let online = false, tools = false;
+    let online = false, tools = false, keys = false;
     try {
       const status = await request(AbortSignal.timeout(6000));
       online = status.available === true;
       tools = status.media === true;
+      keys = status.personal === true;
     } catch { /* The library always works independently. */ }
     probing = false;
     if (version !== epoch) { void probe(); return; }
-    media.hidden = !tools;
-    if (!tools) { action.value = 'auto'; clearFile(); }
+    if (active) return;
+    if (personal.personal() && !keys) online=false;
+    personal.enable(keys && online);
+    siteMedia=tools;
+    media.hidden=!personal.media(siteMedia);
+    if (media.hidden) { action.value = 'auto'; clearFile(); }
     onlineAtLastCheck = online;
     checkedAt = Date.now();
     if (!online) { closeComposer(); current = input.value.trim(); }
@@ -167,7 +188,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
         (!selected() && current.length < (action.value === 'draw' ? 1 : 2))) return;
     reset();
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 49000);
+    const timeout = window.setTimeout(() => controller.abort(), personal.paid() ? 215000 : 49000);
     active = controller;
     ask.disabled = true;
     message.textContent = zh ? 'Sakura 正在处理你的问题…' : 'Sakura is working on your question…';
@@ -222,6 +243,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
       window.clearTimeout(timeout);
       if (active === controller) {
         active = undefined;
+        media.hidden=!personal.media(siteMedia);
         if (selected() && message.textContent) clearFile();
         ask.disabled = current.length < (action.value === 'draw' ? 1 : 2);
       }
@@ -232,6 +254,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
     const next = account && !account.setup && (account.invited === 1 || canManage(account)) ? account.member : undefined;
     if (member === next) return;
     member = next;
+    personal.enable(false);
     closeComposer();
     current = input.value.trim();
     epoch++;

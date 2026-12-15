@@ -48,6 +48,10 @@ export async function onRequest({ request, env, fetchOrigin = fetch }) {
   const assistant = path === 'assistant';
   const offline = () => Response.json({ available: false }, { headers: { 'Cache-Control': 'no-store' } });
   if (assistant && env.SEARCH_AI === 'off') return offline();
+  // Never forward a personal request to the legacy origin when the Worker is disabled.
+  const personal = url.searchParams.has('personal') || request.headers.has('Authorization');
+  if (personal && (assistantAdmin || (assistant && (!env.SAKURA_BUDGET || env.SAKURA_PERSONAL_KEYS!=='1'))))
+    return json(403,'forbidden');
   const adminRead = /^admin\/(?:users|invites|log)$/.test(path);
   const adminWrite = /^admin\/(?:access|revoke)$/.test(path);
   if ((adminRead && request.method !== 'GET') || (adminWrite && request.method !== 'POST')) return json(405, 'method');

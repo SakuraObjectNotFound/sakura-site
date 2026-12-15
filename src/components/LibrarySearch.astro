@@ -19,6 +19,30 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
   <label for="sakura-question">{zh ? '向 Sakura 提问' : 'Ask Sakura'}</label>
   <textarea id="sakura-question" rows="4" maxlength="1000" minlength="2" autocomplete="off"
     placeholder={zh ? '输入问题或粘贴文本，最多 1,000 个字符。Ctrl / ⌘ + Enter 发送。' : 'Write or paste up to 1,000 characters. Ctrl / ⌘ + Enter to send.'}></textarea>
+  <details data-sakura-personal hidden>
+    <summary>{zh ? '模型与个人 Key' : 'Models and personal key'} · <span data-key-status></span></summary>
+    <label>{zh ? '调用账号' : 'Account'}
+      <select data-key-vendor autocomplete="off">
+        <option value="site">{zh ? '网站默认服务' : 'Site default'}</option>
+        <option value="silicon">{zh ? '我的硅基流动' : 'My SiliconFlow'}</option>
+        <option value="deepseek">{zh ? '我的 DeepSeek 官方账号' : 'My DeepSeek account'}</option>
+      </select>
+    </label>
+    <div data-key-options hidden>
+      <p>{zh ? '只填自己的专用 Key。当前提问框临时使用，经网站 Worker 发送到所选厂商。收起提问框、刷新或退出会清空。' : 'Use a dedicated key of your own. The site Worker relays it to your provider. Closing the composer, reloading or signing out clears it.'}</p>
+      <label>API Key
+        <input type="password" data-key-input maxlength="256" autocomplete="off" spellcheck="false" autocapitalize="none" />
+      </label>
+      <p data-key-free>{zh ? '默认在硅基流动已核价的免费组内自动选择，无需确认。建议把 Key 的可用范围限制到免费模型。' : 'Automatic routing uses verified zero-price SiliconFlow models without confirmation. Restrict your key to free models when possible.'}</p>
+      <p data-key-paid-only hidden>{zh ? 'DeepSeek 官方仅提供自选付费模型。' : 'Direct DeepSeek access is paid only.'}</p>
+      <label><input type="checkbox" autocomplete="off" data-key-paid /> {zh ? '本次使用付费模型（仅文字）' : 'Use a paid model once (text only)'}</label>
+      <label data-key-model-row hidden>{zh ? '选择模型' : 'Choose model'}
+        <select data-key-model autocomplete="off"></select>
+      </label>
+      <p data-key-note role="status"></p>
+      <button type="button" data-key-clear>{zh ? '清除个人 Key 并切回网站服务' : 'Clear key and return to site default'}</button>
+    </div>
+  </details>
   <div data-sakura-media hidden>
     <div class="sakura-attachments">
       <select aria-label={zh ? '选择任务' : 'Select task'}>
@@ -41,6 +65,18 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
     <p id="library-answer" role="status"></p>
     <div></div>
   </aside>
+<dialog data-key-confirm aria-labelledby="sakura-billing">
+  <h2 id="sakura-billing">{zh ? '确认本次付费调用' : 'Confirm one paid request'}</h2>
+  <strong></strong>
+  <blockquote></blockquote>
+  <p data-key-rate></p>
+  <p>{zh ? '费用由此 Key 所属账号承担，以厂商实际结算为准。网站不代付。请求超时也可能计费，网站不会自动重试。' : 'The provider bills the account that owns this key at its actual rates. The site does not pay. Timeouts may still incur charges. There is no automatic retry.'}</p>
+  <a target="_blank" rel="noopener noreferrer">{zh ? '查看厂商价格 ↗' : 'View provider pricing ↗'}</a>
+  <div>
+    <button type="button" data-key-cancel autofocus>{zh ? '取消' : 'Cancel'}</button>
+    <button type="button" data-key-approve>{zh ? '确认并调用一次' : 'Confirm one call'}</button>
+  </div>
+</dialog>
 <section id="library-results" hidden aria-label={zh ? '搜索结果' : 'Search results'}>
   <div class="result-summary">
     <output for="library-search" aria-live="polite"></output>

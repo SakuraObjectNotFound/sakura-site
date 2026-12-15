@@ -1,4 +1,4 @@
-// Only these server-side deployments are eligible. Never accept a model, URL or key from a browser.
+// Shared deployments and reviewed free models. Personal paid calls have a separate allowlist.
 const GLM = '@cf/zai-org/glm-4.7-flash';
 const GEMMA = '@cf/google/gemma-4-26b-a4b-it';
 const FLASH = 'glm-4.7-flash';

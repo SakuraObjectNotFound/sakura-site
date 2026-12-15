@@ -28,7 +28,7 @@ function arrayAt(src,key) {
   throw Error('schema');
 }
 
-export function parsePrices(html) {
+export function parsePrices(html, paid) {
   const parts=[];
   for (const match of html.matchAll(/self\.__next_f\.push\((\[1,[\s\S]*?\])\)\s*<\/script>/g)) {
     const pair=JSON.parse(match[1]);
@@ -62,6 +62,17 @@ export function parsePrices(html) {
       promo ? 'promo' : !complete || !Array.isArray(m.operationLabel) || m.currency!=='¥' ||
       /^Pro\//i.test(name) ? 'review' : 'zero';
     rows[name]=status;
+    // Only quote unambiguous, single-tier RMB chat rates. Convert K tokens to 1M.
+    if (paid && status==='paid' && !promo && complete && m.currency==='¥' &&
+        Array.isArray(m.operationLabel) && m.subType==='chat' && new Set(fields).size===items.length &&
+        items.every(r=>['input-tokens','output-tokens','cached-input-tokens'].includes(r.componentCode) &&
+          r.unitZhCnName==='K tokens' && !r.coordinateDesc)) {
+      const rate = code => Number((Number(items.find(r=>r.componentCode===code)?.realTimePriceCnyUnit)*1000).toFixed(6));
+      const input=rate('input-tokens'), output=rate('output-tokens');
+      const cached=fields.includes('cached-input-tokens') ? rate('cached-input-tokens') : input;
+      if (input>0 && output>0 && Math.max(input,output)<10000 && cached<=input)
+        paid[name]={input,output};
+    }
   }
   if (Object.keys(rows).length<models.length*.7 || Object.values(rows).every(v=>v==='unknown'))
     throw Error('schema');
@@ -83,6 +94,11 @@ async function page(url,send) {
   const html=await res.text();
   if (!html || html.length>4000000) throw Error('size');
   return html;
+}
+
+export async function siliconRates(send=fetch) {
+  const paid={};
+  return {rows:parsePrices(await page(pricePage,send),paid),paid};
 }
 
 export async function collectPrices({previous,now=Date.now(),send=fetch}={}) {
