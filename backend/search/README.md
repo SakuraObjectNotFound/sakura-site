@@ -59,11 +59,11 @@ sakura-ai ask '背影的作者是谁？'
 | --- | --- | ---: |
 | Cloudflare Workers AI 的 GLM-4.7-Flash 和 Gemma 4 26B | 仓库内的 `AI` 绑定 | 共 90 |
 | Z.ai 国际站 GLM-4.7-Flash | `SAKURA_ZAI_FREE_KEY` | 30 |
-| 智谱国内站 GLM-4.7-Flash | `SAKURA_ZHIPU_KEY` 和 `SAKURA_ZHIPU_FREE=1` | 30 |
+| 智谱国内站 GLM-4.7-Flash | `SAKURA_ZHIPU_FREE_KEY` | 30 |
 | 硅基流动 | `SAKURA_SILICONFLOW_KEY` 和 `SAKURA_SILICONFLOW_FREE_MODEL` | 20 |
 | Google Gemini 3.1 Flash-Lite | `SAKURA_GEMINI_KEY` 和 `SAKURA_GEMINI_FREE=1` | 5 |
 
-在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `Qwen/Qwen3-8B` 或 `Qwen/Qwen2.5-7B-Instruct`，如无免费型号则不设置。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
+在 [Cloudflare 控制台](https://dash.cloudflare.com/) 的 Workers & Pages → sakura-site → Settings → Variables and Secrets 中把可选设置保存为 Secret 并部署。不要把密钥提交到版本库。移除对应密钥即可禁用外部通道。Z.ai 使用[国际站独立密钥](https://z.ai/manage-apikey/apikey-list)，只请求 [GLM-4.7-Flash](https://docs.z.ai/guides/overview/pricing)。智谱国内站使用[模型标准 API 密钥](https://bigmodel.cn/usercenter/proj-mgmt/apikeys)，单独设置 `SAKURA_ZHIPU_FREE_KEY` 即可。旧配置 `SAKURA_ZHIPU_KEY` 配合 `SAKURA_ZHIPU_FREE=1` 仍然有效。两种配置同时存在时优先使用新密钥，显式设置 `SAKURA_ZHIPU_FREE=0` 可停用两者。智谱和硅基流动需确认账号、模型和地区的当前免费资格。硅基流动只接受 `Qwen/Qwen3-8B` 或 `Qwen/Qwen2.5-7B-Instruct`，如无免费型号则不设置。Google 只建议使用独立、未开通计费且符合[使用条款](https://ai.google.dev/gemini-api/terms)的项目。站点只为来自美国、日本、韩国、台湾和新加坡的请求开放该备选项，实际还要符合[服务地区](https://ai.google.dev/gemini-api/docs/available-regions)及用户条件。
 
 `SAKURA_BUDGET` 绑定到全站共享的 SQLite Durable Object，按 UTC 零点（北京时间 08:00）重置每日计数。每个账号每分钟 5 次，站长每天 60 次，其他授权账号每天 20 次。全站每分钟 15 次，每天 400 次。云端发送前扣减次数，失败和超时不退回。计数器只保存设置、账号摘要和用量统计。每次云端请求的消息 JSON 最多 5400 个 UTF-8 字节，最多输出 512 tokens。Cloudflare 每次按 80 Neurons 预留，每天合计最多预留 7200。预留值是估算，无法读取同一账号其他项目的用量。以 [Cloudflare 价格和实际账单](https://developers.cloudflare.com/workers-ai/platform/pricing/) 为准。如需杜绝云端推理费用，选择“仅本地”。
 

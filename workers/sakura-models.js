@@ -1,11 +1,19 @@
 // Only these server-side deployments are eligible. Never accept a model, URL or key from a browser.
 const GLM = '@cf/zai-org/glm-4.7-flash';
 const GEMMA = '@cf/google/gemma-4-26b-a4b-it';
+const FLASH = 'glm-4.7-flash';
 const SILICON = new Set(['Qwen/Qwen3-8B', 'Qwen/Qwen2.5-7B-Instruct']);
 const GEMINI_COUNTRIES = new Set(['US', 'JP', 'KR', 'TW', 'SG']);
 const encoder = new TextEncoder();
 export const maxOutput = 512;
 export const maxInputBytes = 5400;
+
+// The dedicated free-model key is opt-in. A legacy general key still needs its opt-in flag.
+function zhipuKey(env) {
+  const flag = env.SAKURA_ZHIPU_FREE;
+  if (flag !== undefined && flag !== '1') return '';
+  return env.SAKURA_ZHIPU_FREE_KEY?.trim() || (flag === '1' ? env.SAKURA_ZHIPU_KEY?.trim() : '');
+}
 
 export function providers(env, country, staffTask = false) {
   const result = {};
@@ -14,8 +22,8 @@ export function providers(env, country, staffTask = false) {
     result.gemma = GEMMA;
   }
   if (staffTask) return result;
-  if (env.SAKURA_ZAI_FREE_KEY) result.zai = 'glm-4.7-flash';
-  if (env.SAKURA_ZHIPU_KEY && env.SAKURA_ZHIPU_FREE === '1') result.zhipu = 'glm-4.7-flash';
+  if (env.SAKURA_ZAI_FREE_KEY?.trim()) result.zai = FLASH;
+  if (zhipuKey(env)) result.zhipu = FLASH;
   if (env.SAKURA_SILICONFLOW_KEY && SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL))
     result.silicon = env.SAKURA_SILICONFLOW_FREE_MODEL;
   // Only opt in for an eligible site, user region and dedicated, unbilled AI Studio project.
@@ -89,13 +97,14 @@ export async function generate(env, provider, model, messages, ms, send = fetch)
     } finally { clearTimeout(timer); }
   }
   const config = {
-    zai: ['https://api.z.ai/api/paas/v4/chat/completions', env.SAKURA_ZAI_FREE_KEY, {thinking:{type:'disabled'}}],
-    zhipu: ['https://open.bigmodel.cn/api/paas/v4/chat/completions', env.SAKURA_ZHIPU_KEY, {thinking:{type:'disabled'}}],
+    zai: ['https://api.z.ai/api/paas/v4/chat/completions', env.SAKURA_ZAI_FREE_KEY?.trim(), {thinking:{type:'disabled'}}],
+    zhipu: ['https://open.bigmodel.cn/api/paas/v4/chat/completions', zhipuKey(env), {thinking:{type:'disabled'}}],
     silicon: ['https://api.siliconflow.cn/v1/chat/completions', env.SAKURA_SILICONFLOW_KEY,
       model === 'Qwen/Qwen3-8B' ? {enable_thinking:false} : {}],
     google: ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', env.SAKURA_GEMINI_KEY, {}],
   };
   const [url, key, options] = config[provider];
+  if (!key || ((provider === 'zhipu' || provider === 'zai') && model !== FLASH)) throw Error('provider unavailable');
   const res = await send(url, {
     method:'POST', redirect:'error', signal: AbortSignal.timeout(ms),
     headers:{Authorization:'Bearer ' + key, 'Content-Type':'application/json'},

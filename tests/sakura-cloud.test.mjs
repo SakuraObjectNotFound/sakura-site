@@ -190,6 +190,49 @@ test('external APIs require explicit configuration, never handle comments, Googl
   }
 });
 
+test('dedicated Zhipu and Z.ai keys use separate endpoints and budgets without extra flags', async t => {
+  const f = fixture();
+  Object.assign(f.env, {SAKURA_ZHIPU_FREE_KEY:'domestic-test', SAKURA_ZAI_FREE_KEY:'international-test'});
+  const requests = [];
+  t.mock.method(globalThis,'fetch',async (url,init) => {
+    requests.push([url,init.headers.Authorization,JSON.parse(init.body).model]);
+    return Response.json({choices:[{message:{content:'鲁迅。[1]'},finish_reason:'stop'}]});
+  });
+  const overview = await f.run(undefined,true);
+  assert.equal(overview.models.zhipu,'glm-4.7-flash');
+  assert.equal(overview.models.zai,'glm-4.7-flash');
+  assert.doesNotMatch(JSON.stringify(overview),/domestic-test|international-test/);
+  assert.deepEqual(providers(f.env,'CN',true),providers({AI:f.env.AI},'CN',true));
+  for (const [version,mode] of ['zhipu','zai'].entries()) {
+    assert.equal((await f.run({mode,version},true)).mode,mode);
+    assert.equal((await f.run(question)).provider,mode);
+  }
+  assert.deepEqual(requests,[
+    ['https://open.bigmodel.cn/api/paas/v4/chat/completions','Bearer domestic-test','glm-4.7-flash'],
+    ['https://api.z.ai/api/paas/v4/chat/completions','Bearer international-test','glm-4.7-flash'],
+  ]);
+  assert.deepEqual(f.state().usage,{zhipu:1,zai:1});
+});
+
+test('Zhipu respects explicit disable, empty values, legacy opt-in and free-model key precedence', async () => {
+  const legacy = {SAKURA_ZHIPU_KEY:'old-test'};
+  const dedicated = {SAKURA_ZHIPU_FREE_KEY:' new-test '};
+  for (const env of [legacy,{SAKURA_ZHIPU_FREE_KEY:'  '},{...dedicated,SAKURA_ZHIPU_FREE:'0'}]) {
+    assert.equal(providers(env,'CN').zhipu,undefined);
+    await assert.rejects(generate(env,'zhipu','glm-4.7-flash',[],1000,async()=>assert.fail('disabled')),/provider unavailable/);
+  }
+  for (const [keys,expected] of [[legacy,'old-test'],[{...legacy,...dedicated},'new-test']]) {
+    const env = {...keys,SAKURA_ZHIPU_FREE:'1'};
+    const model = providers(env,'CN').zhipu;
+    assert.equal(model,'glm-4.7-flash');
+    await generate(env,'zhipu',model,[],1000,async (url,init) => {
+      assert.equal(init.headers.Authorization,'Bearer '+expected);
+      return Response.json({});
+    });
+  }
+  await assert.rejects(generate(dedicated,'zhipu','glm-4.7-flashx',[],1000,async()=>assert.fail('paid')),/provider unavailable/);
+});
+
 test('Z.ai has its own key, preferred route and daily pool, with fallback to Cloudflare', async t => {
   const f = fixture();
   assert.equal((await f.run({mode:'zai',version:0},true)).code,400);
