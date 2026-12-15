@@ -1,5 +1,6 @@
 import { budget } from './sakura-budget.js';
-import { directAnswer, intent } from './sakura-tools.js';
+import { directAnswer } from './sakura-tools.js';
+import { classify, orderFor, routeSummary, validChanges } from './sakura-routing.js';
 import { providers, generate, prompt, output, providerIssues } from './sakura-models.js';
 import { findSources } from './sakura-search.js';
 
@@ -58,13 +59,16 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     if (!owner) return denied();
     const models = providers(env,country);
     const input = parse(body);
-    if (post && (!input || !['auto','local','off',...Object.keys(models)].includes(input.mode))) {
+    if (post && (!input || !['auto','local','off',...Object.keys(models)].includes(input.mode) ||
+        !validChanges(input.changes,models) || (input.changes !== undefined && input.mode !== 'auto'))) {
       return json({error:'invalid'},400);
     }
-    const state = await budget(env,post ? {op:'mode',mode:input.mode,version:input.version} : {op:'status'});
+    const state = await budget(env,post ? {op:'mode',mode:input.mode,version:input.version,changes:input.changes} : {op:'status'});
     if (state.error) return json(state,409);
-    const local = await backend('/assistant').catch(() => null);
-    return json({...state,models,issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8),local:local?.available === true,locked:env.SEARCH_AI === 'off'});
+    const local = (await backend('/assistant').catch(() => null))?.available === true;
+    const locked = env.SEARCH_AI === 'off';
+    return json({...state,models,local,locked,routes:routeSummary(models,state,local,locked),
+      issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8)});
   }
   if (!post) {
     const {mode} = await budget(env,{op:'status'});
@@ -85,11 +89,14 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
 
   const permit = await budget(env,{op:'start',owner,user:await memberHash(env.COMMUNITY_PROXY_KEY,account.member)});
   if (!permit.ok) return permit.reason === 'off' ? unavailable() : json({available:true,busy:true,limited:true});
+  const plan = classify(data);
+  const {goal} = plan;
+  let role = plan.role;
   async function local() {
     if (left() < 1400) return {available:false};
     try {
       const result = await backend('/assistant',data,Math.min(37500,left()));
-      return {...result,provider:'local'};
+      return {...result,provider:'local',role};
     } catch { return {available:false}; }
   }
   if (probe && probe !== 'local' && permit.mode === 'local') return denied();
@@ -105,7 +112,6 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
   async function context() {
     return backend('/assistant/context',data).catch(() => null);
   }
-  const goal = isStaffTask ? 'staff' : intent(data.question);
   const evidence = goal === 'general' ? null : await context();
   let comment, sources = [];
   if (isStaffTask) {
@@ -122,10 +128,10 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
   }
   const safeSources = sources.map(({text,...source}) => source);
   const models = providers(env,country,isStaffTask);
-  const messages = prompt(data,sources,comment);
+  if (sources.length) role = 'research';
+  const messages = prompt(data,sources,comment,role);
   const general = !isStaffTask && !sources.length;
-  const order = probe ? [probe] : Object.keys(models);
-  if (!probe && models[permit.mode]) order.unshift(...order.splice(order.indexOf(permit.mode),1));
+  const order = probe ? [probe] : orderFor(role,models,permit);
   let attempts = 0, issue = 'budget';
   for (const id of order) {
     if (!messages || attempts >= 2 || left() < 7000) break;
@@ -155,13 +161,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     }
     if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
     const result = isStaffTask ? {suggestion:answer,excerpt:comment.length > 1100} : {answer,sources:safeSources,kind:general?'general':'sources'};
-    return json({available:true,provider:id,...result});
+    return json({available:true,role,provider:id,model:models[id],...result});
   }
   if ((await budget(env,{op:'status'})).version !== permit.version) return unavailable();
-  if (probe) return json({available:true,provider:probe,issue});
+  if (probe) return json({available:true,provider:probe,model:models[probe],role,issue});
   const fallback = await local();
   if (!isStaffTask && sources.length && !fallback.answer && !fallback.busy) {
-    return json({available:true,answer:'',sources:safeSources,provider:'sources'});
+    return json({available:true,answer:'',sources:safeSources,provider:'sources',role});
   }
   return json(fallback);
 }

@@ -1,9 +1,14 @@
 // Fixed public lookups only. Never send cookies, request headers, or the full question.
-const writing = /翻译|译成|翻成|润色|改写|写一|写个|创作|造句|总结以下|帮我写|帮我编|写代码|解释这段|\b(translate|rewrite|compose|paraphrase|proofread|summari[sz]e|write|draft)\b/i;
+const writing = /翻译|译成|翻成|中译英|英译中|英翻中|中翻英|用(?:英|中|日)文怎么说|润色|改写|写一|写个|创作|造句|总结以下|帮我写|帮我编|写代码|解释这段|\b(translate|rewrite|compose|paraphrase|proofread|summari[sz]e|write|draft)\b/i;
 const site = /本站|本网站|这个网站|站内|本博客|这个站|贵站|本篇|阅读室|这篇文章|站长|博主|objectnotfound|\b(?:this (?:site|website|blog|article)|your website|on the site|reading room|site owner|webmaster)\b/i;
 const current = /最新|最近|近期|目前|当前|今天|今日|实时|刚刚|明天|昨天|新闻|行情|股价|汇率|比分|\b(today|now|current|currently|latest|tomorrow|news|yesterday|live|stock price|exchange rate)\b/i;
 
 export function intent(q) {
+  // A request for an article or news summary still needs sources.
+  if (/(?:总结|概括|汇总|梳理|summari[sz]e|recap)/i.test(q) && !/以下|下面|the following/i.test(q)) {
+    if (site.test(q)) return 'site';
+    if (current.test(q)) return 'live';
+  }
   if (writing.test(q)) return 'general';
   if (site.test(q)) return 'site';
   if (current.test(q)) return 'live';
@@ -83,7 +88,7 @@ async function forecast({city,day,unsupported},zh,send) {
 
 export async function directAnswer({question:q,lang},send=fetch) {
   const zh=lang==='zh';
-  if (writing.test(q)) return;
+  if (writing.test(q) || /总结|概括|汇总|梳理|recap/i.test(q)) return;
   const about = () => ({title:zh?'关于本站':'About this site',publisher:'objectnotfound',
     url:'https://objectnotfound.top/'+(zh?'zh/':'')+'about/',date:'',checked:''});
   if (site.test(q) && !/《|文章|作品|小说|散文|章节|article|book|story|poem/i.test(q)) {

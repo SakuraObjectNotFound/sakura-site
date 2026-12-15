@@ -25,9 +25,17 @@
 #staff-sakura {padding:1rem;border:1px solid var(--line);background:var(--surface);border-radius:.55rem;margin-bottom:1.3rem}
 #staff-sakura summary {cursor:pointer;color:var(--accent);font-weight:650}
 .sakura-mode,#sakura-models>div {display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;padding:.6rem 0}
-.sakura-mode select,#sakura-probe {max-width:100%;padding:.55rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink);font:inherit}
+.sakura-mode select,#sakura-probe,#sakura-routes select {max-width:100%;padding:.55rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink);font:inherit}
 #sakura-models>div {justify-content:space-between;border-top:1px solid var(--line);font-size:.88rem;overflow-wrap:anywhere}
 #sakura-models span {color:var(--muted)}
+#sakura-routing {min-inline-size:0;margin:1rem 0 .25rem;padding:.6rem .9rem;border:1px solid var(--line);border-radius:.4rem}
+#sakura-routing legend {font-weight:650;padding:0 .35rem}
+#sakura-routing p,#sakura-routes span {color:var(--muted);font-size:.85rem;line-height:1.5}
+#sakura-routes>div {display:grid;grid-template-columns:minmax(6rem,1fr) minmax(10rem,1.7fr) minmax(0,2fr);gap:.6rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--line)}
+#sakura-routes label {font-size:.9rem;font-weight:600}
+#sakura-routes span {overflow-wrap:anywhere}
+#sakura-routes select {width:100%;min-width:0;font-size:.88rem}
+@media(max-width:50rem) {#sakura-routes>div {grid-template-columns:minmax(0,1fr);gap:.3rem}}
 #sakura-test {margin-top:1rem}
 #sakura-result {white-space:pre-line;overflow-wrap:anywhere}
 #sakura-probe {margin:.25rem 0;display:block}

@@ -24,7 +24,7 @@ export function providers(env, country, staffTask = false) {
   if (staffTask) return result;
   if (env.SAKURA_ZAI_FREE_KEY?.trim()) result.zai = FLASH;
   if (zhipuKey(env)) result.zhipu = FLASH;
-  if (env.SAKURA_SILICONFLOW_KEY && SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL))
+  if (env.SAKURA_SILICONFLOW_KEY?.trim() && SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL))
     result.silicon = env.SAKURA_SILICONFLOW_FREE_MODEL;
   // Only opt in for an eligible site, user region and dedicated, unbilled AI Studio project.
   if (env.SAKURA_GEMINI_KEY && env.SAKURA_GEMINI_FREE === '1' && GEMINI_COUNTRIES.has(country))
@@ -40,7 +40,7 @@ export function providerIssues(env,country) {
     zai: env.SAKURA_ZAI_FREE_KEY?.trim() ? null : missing('SAKURA_ZAI_FREE_KEY'),
     zhipu: zhipuKey(env) ? null : env.SAKURA_ZHIPU_FREE != null && env.SAKURA_ZHIPU_FREE !== '1' ? 'disabled' :
       env.SAKURA_ZHIPU_KEY ? 'legacy' : missing('SAKURA_ZHIPU_FREE_KEY'),
-    silicon: !env.SAKURA_SILICONFLOW_KEY ? 'missing' : !SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL) ? 'model' : null,
+    silicon: !env.SAKURA_SILICONFLOW_KEY?.trim() ? missing('SAKURA_SILICONFLOW_KEY') : !SILICON.has(env.SAKURA_SILICONFLOW_FREE_MODEL) ? 'model' : null,
     google: !env.SAKURA_GEMINI_KEY ? 'missing' : env.SAKURA_GEMINI_FREE !== '1' ? 'disabled' :
       !GEMINI_COUNTRIES.has(country) ? 'region' : null,
   };
@@ -50,13 +50,22 @@ export function redact(text) {
   return text.replace(/https?:\/\/\S+|[\w.+-]+@[\w.-]+\.\w+|\b(?:sk-|AIza|ghp_|github_pat_)[\w-]{8,}|(?:\+?\d[ -]?){7,}/gi, '[…]');
 }
 
-export function prompt(data, sources, comment) {
+const specialists = {
+  chat: ['用通俗语言解释，先回答核心问题，必要时举一个生活中的例子。', 'Answer the core question in plain language. Give an everyday example when useful.'],
+  translate: ['按要求的目标语言翻译，保留原意、语气、专名和代码格式，默认只给译文。','Translate into the requested language. Preserve meaning, tone, proper nouns and code formatting. Return the translation alone by default.'],
+  write: ['直接交付符合受众、体裁和语气要求的成稿，保留已给事实，不虚构经历。','Deliver the requested text in the appropriate voice and format. Keep supplied facts intact and avoid invented experiences.'],
+  code: ['编程问题给出最小可用示例。排查故障时区分现象和推测，说明验证方法，不声称已实测。','Give a minimal working example for coding requests. For debugging, separate symptoms from hypotheses and suggest a verification step. Never claim to have run code.'],
+  reason: ['说明必要条件与假设，按同一标准比较方案。计算时核对单位，用简短依据支持结论。','State key assumptions. Use consistent criteria for comparisons. Check units and give concise support for your conclusion.'],
+};
+
+export function prompt(data, sources, comment, role = 'chat') {
   const zh = data.lang === 'zh';
   if (!sources.length && comment == null) {
     const instruction = zh
       ? '你是 Sakura。默认用简体中文，按要求翻译或切换语言。直接完成写作、编程、分析、翻译或聊天任务，必要时举例。无联网、执行代码或操作账号的权限。不要捏造实时信息、站内资料或来源，不索取或复述隐私和密钥。不确定时说明。尽量在300字内完整回答。'
       : 'You are Sakura. Answer in English unless asked otherwise. Help with conversation, writing, translation, reasoning and code. You cannot browse, run code or operate accounts. Do not invent citations, site facts or live data. Respect privacy and uncertainty. Finish in 180 words or fewer.';
-    const messages = [{role:'system',content:instruction},{role:'user',content:redact(data.question)}];
+    const guidance = (specialists[role] || specialists.chat)[zh ? 0 : 1];
+    const messages = [{role:'system',content:instruction + ' ' + guidance},{role:'user',content:redact(data.question)}];
     return encoder.encode(JSON.stringify(messages)).length <= maxInputBytes ? messages : null;
   }
   const base = zh
@@ -122,11 +131,12 @@ export async function generate(env, provider, model, messages, ms, send = fetch)
   const config = {
     zai: ['https://api.z.ai/api/paas/v4/chat/completions', env.SAKURA_ZAI_FREE_KEY?.trim(), {thinking:{type:'disabled'}}],
     zhipu: ['https://open.bigmodel.cn/api/paas/v4/chat/completions', zhipuKey(env), {thinking:{type:'disabled'}}],
-    silicon: ['https://api.siliconflow.cn/v1/chat/completions', env.SAKURA_SILICONFLOW_KEY,
+    silicon: ['https://api.siliconflow.cn/v1/chat/completions', env.SAKURA_SILICONFLOW_KEY?.trim(),
       model === 'Qwen/Qwen3-8B' ? {enable_thinking:false} : {}],
     google: ['https://generativelanguage.googleapis.com/v1beta/openai/chat/completions', env.SAKURA_GEMINI_KEY, {}],
   };
   const [url, key, options] = config[provider];
+  if (provider === 'silicon' && !SILICON.has(model)) throw Error('provider unavailable');
   if (!key || ((provider === 'zhipu' || provider === 'zai') && model !== FLASH)) throw Error('provider unavailable');
   const res = await send(url, {
     method:'POST', redirect:'error', signal: AbortSignal.timeout(ms),

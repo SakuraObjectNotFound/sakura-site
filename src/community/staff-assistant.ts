@@ -1,8 +1,9 @@
 import { api, element, errorText, RequestError, refreshAccount } from './account';
 import type { Entry } from './entry-actions';
+import { sakuraLabels, type SakuraRoute } from './sakura-labels';
 import { communityCopy } from './copy';
 
-type Suggestion = { available: boolean; busy?: boolean; limited?: boolean; suggestion?: string; excerpt?: boolean };
+type Suggestion = SakuraRoute & { available: boolean; busy?: boolean; limited?: boolean; suggestion?: string; excerpt?: boolean };
 
 export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draft: string) => void) {
   const t = (zh: string, en: string) => lang === 'zh' ? zh : en;
@@ -21,7 +22,7 @@ export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draf
       result.replaceChildren();
       status.textContent = t('Sakura 正在阅读评论…', 'Sakura is reading the comment…');
       try {
-        const answer = await api<Suggestion>('assistant', { mode, lang, id: entry.id, revision: entry.revision }, 36000);
+        const answer = await api<Suggestion>('assistant', { mode, lang, id: entry.id, revision: entry.revision }, 49000);
         if (!panel.isConnected) return;
         if (!answer.available) { panel.remove(); return; }
         if (!answer.suggestion) {
@@ -29,7 +30,8 @@ export function staffAssistant(entry: Entry, lang: 'zh' | 'en', useDraft?: (draf
             : t('无法生成可靠建议，请人工核对。', 'Please check this comment manually.');
           return;
         }
-        status.textContent = (answer.excerpt ? t('仅分析了评论首尾。', 'Only the beginning and end were used. ') : '')
+        const route = sakuraLabels(lang === 'zh').describe(answer);
+        status.textContent = (route ? route + ' · ' : '') + (answer.excerpt ? t('仅分析了评论首尾。', 'Only the beginning and end were used. ') : '')
           + t('仅供参考，未执行任何操作。', 'For review only. No action taken.');
         if (mode === 'review') {
           result.append(element('p', answer.suggestion));

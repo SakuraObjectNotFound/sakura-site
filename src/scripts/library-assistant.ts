@@ -1,7 +1,8 @@
+import { sakuraLabels, type SakuraRoute } from '../community/sakura-labels';
 import { canManage, watchAccount } from '../community/account';
 
 type Source = { title: string; url: string; publisher: string; date: string; checked: string };
-type Result = { available: boolean; busy?: boolean; limited?: boolean; provider?: string; kind?: string; answer?: string; sources?: Source[] };
+type Result = SakuraRoute & { available: boolean; busy?: boolean; limited?: boolean; kind?: string; answer?: string; sources?: Source[] };
 
 export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
   const box = document.querySelector<HTMLElement>('[data-assistant]')!;
@@ -44,6 +45,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
   const message = box.querySelector('p')!;
   const references = box.querySelector('div')!;
   const zh = lang === 'zh';
+  const {describe} = sakuraLabels(zh);
   let current = '';
   let member: number | undefined;
   let epoch = 0;
@@ -132,12 +134,7 @@ export function attachAssistant(input: HTMLInputElement, lang: 'zh' | 'en') {
         message.textContent = result.answer || (zh ? '找到相关原文，暂时无法确认答案。' : 'Check the sources below for details.');
         if (result.provider) {
           const badge = document.createElement('span');
-          const names: Record<string,string> = {glm:'Cloudflare · GLM-4.7-Flash', gemma:'Cloudflare · Gemma 4 26B',
-            zai:'Z.ai · GLM-4.7-Flash', zhipu:zh ? '智谱 · GLM-4.7-Flash' : 'Zhipu · GLM-4.7-Flash', silicon:'SiliconFlow', google:'Gemini 3.1 Flash-Lite',
-            site:zh ? '本站信息' : 'Site information', clock:zh ? '日期和时间' : 'Date and time',
-            weather:'Open-Meteo', notice:zh ? '提示' : 'Note',
-            local:zh ? 'GCP 本地服务' : 'GCP local service', sources:zh ? '仅展示资料' : 'Sources only'};
-          badge.textContent = (names[result.provider] ?? 'Sakura') + (result.kind === 'general'
+          badge.textContent = describe(result) + (result.kind === 'general'
             ? (zh ? ' · 通用回答，未引用站内资料' : ' · General answer without site sources') : '');
           references.append(badge);
         }

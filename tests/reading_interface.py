@@ -101,7 +101,7 @@ class ReadingInterface(unittest.TestCase):
             if route.request.method == "GET":
                 return route.fulfill(json={"available":True})
             sent.append(route.request.post_data_json)
-            return route.fulfill(json={"available":True, "provider":"local", "kind":"general",
+            return route.fulfill(json={"available":True, "provider":"silicon", "model":"Qwen/Qwen3-8B", "role":"translate", "kind":"general",
                                        "answer":"Hello, world! if (x < 3) <b>text</b>", "sources":[]})
 
         page.route("**/api/community/session", lambda r:r.fulfill(json={"member":8,"name":"Invited","invited":1}))
@@ -117,6 +117,7 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("#library-answer")).to_contain_text("if (x < 3) <b>text</b>")
         expect(page.locator("#library-answer b")).to_have_count(0)
         expect(page.locator("[data-assistant]")).to_contain_text("通用回答")
+        expect(page.locator("[data-assistant]")).to_contain_text("翻译 · SiliconFlow · Qwen/Qwen3-8B")
         self.assertEqual(sent,[{"question":query.strip(),"lang":"zh"}])
         self.assertNotIn("?", page.url)
         page.locator("[data-sakura-composer] button").click()
@@ -128,6 +129,8 @@ class ReadingInterface(unittest.TestCase):
     def test_owner_can_choose_and_test_zai(self):
         page = self.page
         status = {"mode":"auto", "version":0, "local":True, "locked":False, "reserved":0, "metrics":{},
+                  "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
+                                              "review":{"choices":["glm"],"next":["glm","local"]}},
                   "models":{"glm":"GLM", "zai":"glm-4.7-flash"}, "usage":{}, "limits":{"zai":30, "cloudflare":90}}
 
         def respond(route):
@@ -136,27 +139,40 @@ class ReadingInterface(unittest.TestCase):
                 return route.fulfill(json={"member":9, "name":"Owner", "moderator":2, "invited":0, "setup":0})
             if path == "admin/sakura":
                 if route.request.method == "POST":
-                    self.assertEqual(route.request.post_data_json, {"mode":"zai","version":0})
-                    status.update(mode="zai", version=1)
+                    if not status["version"]:
+                        self.assertEqual(route.request.post_data_json, {"mode":"auto","version":0,"changes":{"chat":"zai"}})
+                        status["preferences"]["chat"] = "zai"
+                        status["routes"]["chat"]["next"] = ["zai","glm"]
+                        status.update(version=1)
+                    else:
+                        self.assertEqual(route.request.post_data_json, {"mode":"zai","version":1})
+                        status.update(mode="zai", version=2)
                 return route.fulfill(json=status)
             if path == "assistant":
                 self.assertEqual(route.request.post_data_json, {"lang":"zh","question":"孔乙己是谁写的？","testProvider":"zai"})
                 status["usage"]["zai"] = 1
-                return route.fulfill(json={"available":True, "provider":"zai", "answer":"鲁迅。[1]"})
+                return route.fulfill(json={"available":True, "provider":"zai", "role":"research", "answer":"鲁迅。[1]"})
             return route.fulfill(json={"items":[]})
 
         page.route("**/api/community/**", respond)
         page.goto(self.base + "/zh/admin/#staff-sakura")
         expect(page.locator("#sakura-usage")).to_contain_text("7,200")
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
+        expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
+        expect(page.locator("#sakura-route-review option[value=zai]")).to_have_count(0)
+        page.locator("#sakura-route-chat").select_option("zai")
+        page.locator("#sakura-save").click()
+        expect(page.locator("#sakura-routes")).to_contain_text("Z.ai · GLM-4.7-Flash → Cloudflare")
+        expect(page.locator("#sakura-route-chat")).to_have_value("zai")
         page.locator("#sakura-mode").select_option("zai")
+        expect(page.locator("#sakura-route-chat")).to_be_disabled()
         page.locator("#sakura-save").click()
         expect(page.locator("#sakura-health")).to_contain_text("Z.ai")
         expect(page.locator("#sakura-models")).to_contain_text("SAKURA_ZHIPU_FREE_KEY")
         page.locator("#sakura-probe").select_option("zai")
         page.locator("#sakura-test input").fill("孔乙己是谁写的？")
         page.locator("#sakura-test button").click()
-        expect(page.locator("#sakura-result")).to_contain_text("Z.ai · GLM-4.7-Flash · 鲁迅。")
+        expect(page.locator("#sakura-result")).to_contain_text("资料检索 · Z.ai · GLM-4.7-Flash · 鲁迅。")
         expect(page.locator("#sakura-models")).to_contain_text("1 / 30")
         self.assertLessEqual(page.evaluate("document.body.scrollWidth"), 390)
 
@@ -172,7 +188,7 @@ class ReadingInterface(unittest.TestCase):
                 data = r.request.post_data_json
                 self.assertEqual(set(data), {"id","revision","mode","lang"})
                 self.assertEqual(data["id"], 123)
-                return r.fulfill(json={"available":True, "suggestion":"检查广告" if data["mode"]=="review" else "请说明版本。"})
+                return r.fulfill(json={"available":True, "provider":"gemma", "role":data["mode"], "suggestion":"检查广告" if data["mode"]=="review" else "请说明版本。"})
             if r.request.method == "POST":
                 writes.append(path)
             return r.fulfill(json={"items":[{"id":123,"revision":1,"body":"请帮忙","created":1,"author_id":9,
@@ -185,6 +201,7 @@ class ReadingInterface(unittest.TestCase):
         expect(panel).to_contain_text("检查广告")
         panel.get_by_text("拟写回复").click()
         expect(panel.locator("textarea")).to_have_value("请说明版本。")
+        expect(panel).to_contain_text("回复草稿 · Cloudflare · Gemma 4 26B")
         panel.locator("textarea").fill("可否提供浏览器版本？")
         panel.get_by_text("填入回复框").click()
         expect(page.locator('[data-community-compose] textarea')).to_have_value("可否提供浏览器版本？")

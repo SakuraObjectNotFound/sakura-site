@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { onRequest } from '../workers/community.js';
 import { SakuraBudget, limits, transition } from '../workers/sakura-budget.js';
 import { generate, providers, prompt, output, maxInputBytes } from '../workers/sakura-models.js';
+import { classify } from '../workers/sakura-routing.js';
 import { directAnswer } from '../workers/sakura-tools.js';
 import { rank, needsFeeds } from '../workers/sakura-search.js';
 
@@ -389,4 +390,132 @@ test('health sends only Worker binding flags to the authenticated backend',async
   assert.doesNotMatch(JSON.stringify(sent),/example-test-key/);
   assert.equal(res.headers.get('X-Sakura-Bindings'),null);
   assert.deepEqual(await res.json(),{ok:true});
+});
+
+test('bilingual routing distinguishes translation, code, reasoning, writing, and evidence requests',async()=>{
+  for(const [q,role] of [
+    ['你好，推荐一顿晚饭','chat'],['How do tides work?','chat'],
+    ['请把这段代码的注释翻译成英文','translate'],['Translate today’s weather report into Chinese','translate'],
+    ['帮我写一封请假邮件','write'],['Rewrite my email in a warmer tone','write'],
+    ['Java 里的空指针异常怎么排查？','code'],['Write a Python function to remove duplicates','code'],
+    ['比较两种部署方案的利弊','reason'],['Compare SQLite and Postgres','reason'],
+    ['总结本站关于 Java 的文章','research'],['Summarize the latest news','research'],
+  ]) {
+    assert.equal(classify({mode:'ask',question:q}).role,role,q);
+  }
+  assert.equal(classify({mode:'ask',question:'总结今天的新闻'}).goal,'live');
+  const f=fixture();
+  const a=await f.run({...question,question:'翻译这段脚本',role:'review',provider:'glm'});
+  assert.equal(a.role,'translate');
+  assert.equal(a.provider,'gemma');
+  assert.match(f.calls[0].args.messages[0].content,/目标语言/);
+  const b=await f.run({...question,question:'写一个 Java 函数',role:'chat'});
+  assert.equal(b.role,'code');
+  assert.match(f.calls[1].args.messages[0].content,/验证方法/);
+  assert.equal(f.calls.length,2);
+  assert.equal(f.origins.includes('/assistant/context'),false);
+  const c=await f.run(question);
+  assert.equal(c.role,'research');
+  assert.match(f.calls[2].args.messages[0].content,/仅依据/);
+  assert.equal((await f.run({...question,question:'总结最新的新闻'})).provider,'local');
+  assert.equal(f.calls.length,3);
+});
+
+function allChannels(f) {
+  Object.assign(f.env,{SAKURA_SILICONFLOW_KEY:' silicon-test ',SAKURA_SILICONFLOW_FREE_MODEL:'Qwen/Qwen3-8B',
+    SAKURA_ZHIPU_FREE_KEY:'cn-test',SAKURA_ZAI_FREE_KEY:'intl-test'});
+}
+
+test('automatic routing uses one specialized channel at a time and shares status with the owner',async t=>{
+  const f=fixture();
+  allChannels(f);
+  const sent=[];
+  t.mock.method(globalThis,'fetch',async(url,init)=>{
+    sent.push({url,body:JSON.parse(init.body),auth:init.headers.Authorization});
+    return Response.json({response:'测试结果'});
+  });
+  const status=await f.run(undefined,true);
+  assert.deepEqual(status.routes.chat.next,['silicon','glm']);
+  assert.deepEqual(status.routes.review.choices,['glm','gemma']);
+  assert.deepEqual(status.routes.reply.choices,['gemma','glm']);
+  assert.doesNotMatch(JSON.stringify(status),/silicon-test|intl-test|cn-test/);
+  for(const [q,role,id] of [
+    ['你好世界','chat','silicon'],['debug a Python error','code','zhipu'],
+    ['比较两种方案','reason','zai'],['帮我润色这段话','write','gemma'],
+  ]) {
+    const r=await f.run({...question,question:q});
+    assert.deepEqual([r.role,r.provider,r.model],[role,id,status.models[id]]);
+  }
+  assert.equal(sent[0].auth,'Bearer silicon-test');
+  assert.equal(sent[0].body.model,'Qwen/Qwen3-8B');
+  assert.equal(sent[0].body.enable_thinking,false);
+  assert.match(sent[1].url,/open.bigmodel.cn/);
+  assert.match(sent[2].url,/api.z.ai/);
+  assert.deepEqual(f.state().usage,{silicon:1,zhipu:1,zai:1,cloudflare:1});
+  assert.equal(sent.length,3);
+  assert.equal(f.calls.length,1);
+  assert.doesNotMatch(JSON.stringify(f.state()),/世界|方案|润色|debug/);
+});
+
+test('owner changes apply only to eligible roles and survive mode switches and UTC reset',async()=>{
+  const f=fixture();
+  allChannels(f);
+  const set=(changes,version=0,mode='auto')=>f.run({changes,mode,version},true);
+  for (const changes of [null,[],{review:'zai'},{reply:'silicon'},{chat:'google'},{bad:'glm'},{code:'paid'},{constructor:'glm'}]) {
+    assert.equal((await set(changes)).code,400);
+  }
+  assert.equal((await set({chat:'glm'},0,'off')).code,400);
+  const update=await set({chat:'gemma',reply:'glm'});
+  assert.deepEqual(update.routes.chat.next,['gemma','silicon']);
+  assert.deepEqual(update.routes.reply.next,['glm','gemma']);
+  assert.equal((await set({chat:''})).code,409);
+  const chat={...question,question:'你好世界'};
+  assert.equal((await f.run(chat)).provider,'gemma');
+  assert.equal((await f.run({mode:'reply',id:42,lang:'zh',revision:3})).provider,'glm');
+  assert.equal((await set(undefined,1,'glm')).routes.chat.next[0],'glm');
+  assert.equal((await f.run(chat)).provider,'glm');
+  assert.equal((await set(undefined,2)).routes.chat.next[0],'gemma');
+  const tomorrow=transition(f.state(),{op:'status'},(f.state().day+1)*86400000);
+  assert.deepEqual(tomorrow.result.preferences,{chat:'gemma',reply:'glm'});
+  assert.deepEqual(tomorrow.result.usage,{});
+  const reset=await set({chat:''},3);
+  assert.deepEqual(reset.preferences,{reply:'glm'});
+  assert.equal(reset.routes.chat.next[0],'silicon');
+  delete f.env.SAKURA_SILICONFLOW_KEY;
+  assert.deepEqual((await f.run(undefined,true)).routes.chat.next,['glm','gemma']);
+  assert.deepEqual((await set(undefined,4,'local')).routes.chat.next,['local']);
+  assert.deepEqual((await set(undefined,5,'off')).routes.chat.next,[]);
+});
+
+test('failed primary cools down, two attempts maximum, targeted tests never fall through',async t=>{
+  const f=fixture();
+  allChannels(f);
+  const chat={...question,question:'hello'};
+  let external=0;
+  t.mock.method(globalThis,'fetch',async()=>{ external++; return new Response(null,{status:429}); });
+  f.env.AI.run=async()=>{throw Error('unavailable')};
+  assert.equal((await f.run(chat)).provider,'local');
+  assert.deepEqual(f.state().usage,{silicon:1,cloudflare:1});
+  assert.deepEqual((await f.run(undefined,true)).routes.chat.next,['gemma','zhipu']);
+  f.state().usage.cloudflare=limits.cloudflare;
+  assert.deepEqual((await f.run(undefined,true)).routes.chat.next,['zhipu','zai']);
+  const probe=await f.run({...chat,testProvider:'zhipu'});
+  assert.equal(probe.provider,'zhipu');
+  assert.equal(probe.issue,'HTTP 429');
+  assert.equal(external,2);
+  assert.deepEqual(f.state().usage,{silicon:1,cloudflare:limits.cloudflare,zhipu:1});
+  const data={id:42,lang:'zh',revision:3};
+  assert.equal((await f.run({...data,mode:'reply'})).provider,'local');
+  assert.equal(external,2);
+  f.env.SEARCH_AI='off';
+  assert.deepEqual((await f.run(undefined,true)).routes.chat.next,[]);
+});
+
+test('an unconfigured or empty SiliconFlow channel cannot become primary',async()=>{
+  const f=fixture();
+  allChannels(f);
+  f.env.SAKURA_SILICONFLOW_KEY='    ';
+  assert.equal((await f.run(undefined,true)).issues.silicon,'empty');
+  assert.equal((await f.run({...question,question:'hello'})).provider,'glm');
+  await assert.rejects(generate({SAKURA_SILICONFLOW_KEY:'test'},'silicon','paid',[],500,()=>assert.fail()),/provider unavailable/);
 });

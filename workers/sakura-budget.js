@@ -9,11 +9,11 @@ export function transition(previous, input, now) {
   const day = Math.floor(now / 86400000);
   const minute = Math.floor(now / 60000);
   const state = previous?.day === day ? previous : {
-    day, mode:previous?.mode ?? 'auto', users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
+    day, mode:previous?.mode ?? 'auto', preferences:previous?.preferences ?? {}, users:{}, usage:{}, metrics:{}, version:previous?.version || 0,
   };
   const {op, id} = input;
   const status = () => ({
-    mode:state.mode, version:state.version, usage:state.usage, metrics:state.metrics, limits,
+    mode:state.mode, version:state.version, preferences:state.preferences ?? {}, usage:state.usage, metrics:state.metrics, limits,
     resetAt:(day + 1) * 86400000, reserved:(state.usage.cloudflare || 0) * 80,
   });
   const done = (result, write = true) => ({ result, state, write });
@@ -21,6 +21,11 @@ export function transition(previous, input, now) {
   if (op === 'mode') {
     if (!modes.includes(input.mode) || input.version !== state.version) return done({error:'stale'}, false);
     state.mode = input.mode;
+    state.preferences ??= {};
+    for (const [role,preferred] of Object.entries(input.changes ?? {})) {
+      if (preferred) state.preferences[role] = preferred;
+      else delete state.preferences[role];
+    }
     state.version++;
     return done(status());
   }
@@ -35,7 +40,7 @@ export function transition(previous, input, now) {
     if (state.recent >= 15 || (state.today || 0) >= 400) return deny('limit');
     user.today++; user.recent++; state.users[key] = user;
     state.recent++; state.today = (state.today || 0) + 1;
-    return done({ok:true, mode:state.mode, version:state.version});
+    return done({ok:true, mode:state.mode, version:state.version, preferences:state.preferences ?? {}});
   }
   const bucket = group(id);
   if (!Object.hasOwn(limits, bucket)) return deny('unknown');
