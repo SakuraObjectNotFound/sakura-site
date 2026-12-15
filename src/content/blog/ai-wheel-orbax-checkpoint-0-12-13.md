@@ -1,13 +1,13 @@
 ---
 title: "orbax-checkpoint 0.12.13 · test_utils.is_compression_used adds the named parameter expected_codec"
-description: "Comparing the 0.12.12 and 0.12.13 Python distributions reveals a change to test_utils.is_compression_used. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? Compare test_utils.is_compression_used in orbax-checkpoint 0.12.12 and 0.12.13. The newer signature names expected_codec explicitly."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/orbax-checkpoint/0.12.13/#files", "publisher": "orbax-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 orbax-checkpoint 的 0.12.12 和 0.12.13 两份 Python 发行文件，test_utils.is_compression_used 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？从 orbax-checkpoint 0.12.12 升到 0.12.13，expected_codec 出现在 test_utils.is_compression_used 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

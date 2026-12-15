@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "蛩蛩駏虚"
-description: "一只善寻甘草，一只善负重同行，这个比喻说给孙子听。"
+description: "一个找得到甘草，一个背得动同伴。讲给孙子听的这堂课，得两位老师一起上。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

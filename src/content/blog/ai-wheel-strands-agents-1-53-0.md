@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.53.0 · streaming.stream_messages adds the named parameter dynamic_trailing_blocks"
-description: "Comparing the 1.52.0 and 1.53.0 Python distributions reveals a change to streaming.stream_messages. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. strands-agents 1.53.0 adds dynamic_trailing_blocks to the named parameters of streaming.stream_messages compared with 1.52.0."
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/strands-agents/1.53.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.52.0 和 1.53.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。strands-agents 1.52.0 → 1.53.0，streaming.stream_messages 新增显式参数 dynamic_trailing_blocks。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.33 · InternalInstructor.to_pydantic_with_completion appears in the wheel"
-description: "A comparison of crewai 1.15.32 and 1.15.33 locates a change at InternalInstructor.to_pydantic_with_completion. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. crewai 1.15.33 defines InternalInstructor.to_pydantic_with_completion. The same path in 1.15.32 has no matching definition."
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/crewai/1.15.33/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 crewai 1.15.32 与 1.15.33 的 Python 源文件，本次记录定位到 InternalInstructor.to_pydantic_with_completion。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。crewai 1.15.32 → 1.15.33，新版源码里找到了 InternalInstructor.to_pydantic_with_completion，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

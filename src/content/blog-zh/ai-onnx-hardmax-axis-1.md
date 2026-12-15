@@ -1,6 +1,6 @@
 ---
 title: "ONNX Hardmax：轴 1"
-description: "在 ONNX 13 号算子集中观察最大项独热掩码。固定 test_hardmax_axis_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Hardmax（opset 13，test_hardmax_axis_1）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。找不同有点费眼睛，这一轮输出共变了 2 处。"
 pubDate: 2026-03-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

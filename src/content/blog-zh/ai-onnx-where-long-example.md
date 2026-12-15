@@ -1,6 +1,6 @@
 ---
 title: "ONNX Where：长整型"
-description: "在 ONNX 16 号算子集中观察按条件选择分支。固定 test_where_long_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？ONNX Where（opset 16，test_where_long_example）中，condition 展平后下标 2 处的值从 True 改为 False。"
 pubDate: 2026-07-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

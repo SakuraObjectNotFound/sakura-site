@@ -1,6 +1,6 @@
 ---
 title: "How retrieval-augmented generation can cite an obsolete policy"
-description: "Inspect retrieval and answering separately. Two versions of one short policy are enough to locate an error."
+description: "Right file, expired clause. Two nearly identical documents help you catch the moment a RAG answer slips into the past."
 pubDate: 2026-09-24
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "AI foundations"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "把查资料与写回答拆开各看一次。两份只有一个条款不同的文件，就能演示错误是在哪一步发生的。"
+summaryZh: "文件找到了，条款却过期了。拿两份只差一条的文件，看看 RAG 是在哪一步翻到了老黄历。"
 ---
 
 ## Prepare the exercise

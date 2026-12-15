@@ -1,6 +1,6 @@
 ---
 title: "haystack-ai 3.5.0 · LLM.run 移除显式参数 system_prompt"
-description: "对照 haystack-ai 的 2.31.1 和 3.5.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名划掉一个名字，包装层收到消息了吗？haystack-ai 2.31.1 → 3.5.0，LLM.run 不再显式列出 system_prompt。"
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-10", "source": "https://pypi.org/project/haystack-ai/3.5.0/#files", "publisher": "haystack-ai · PyPI"}

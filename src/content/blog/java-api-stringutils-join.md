@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.join with contrasting Java inputs"
-description: "Trace StringUtils.join in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Here comes null. Which side of the call gets it? In Apache Commons Lang 3.17.0, StringUtils.join(null, \"\", \"a\") returns a and StringUtils.join(\"a\", \"b\", \"c\") returns abc."
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.join 组合多个字段为单个文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "轮到 null 露面，先看看哪边接住了它。用 Apache Commons Lang 3.17.0 试一次，StringUtils.join(null, \"\", \"a\") 得到 a，StringUtils.join(\"a\", \"b\", \"c\") 得到 abc。"
 ---
 
 `StringUtils.join(null, "", "a")` yields `a` and `StringUtils.join("a", "b", "c")` yields `abc`. Run both calls again after upgrading the library and check the results against this pair.

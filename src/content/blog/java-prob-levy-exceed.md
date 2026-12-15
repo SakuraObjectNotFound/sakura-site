@@ -1,13 +1,13 @@
 ---
 title: "Levy distribution — Sizing the share above a cutoff"
-description: "A one-sided heavy-tail waiting model with location zero and scale one. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A one-sided heavy-tail waiting model with location zero and scale one (threshold 2). Take attendance in the right tail. About 52.049988% lies beyond the cutoff."
 pubDate: 2026-06-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "起点 0、尺度 1 的单侧重尾等待模型，阈值为 2。给分布的右尾点名，超过门槛的概率约 52.049988%。"
 ---
 
 Probability above the cutoff ≈ **52.049988%**.

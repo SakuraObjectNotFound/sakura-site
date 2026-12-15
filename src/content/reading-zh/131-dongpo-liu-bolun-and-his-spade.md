@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "刘伯伦"
-description: "苏轼追问随身带锸的刘伶，身后究竟还有什么可安排。"
+description: "刘伶连身后的锸都备好了。苏轼偏要问一句，这事还归你管吗？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

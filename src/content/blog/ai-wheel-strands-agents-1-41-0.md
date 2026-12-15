@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.41.0 · Graph.add_hook appears in the wheel"
-description: "A comparison of strands-agents 1.40.0 and 1.41.0 locates a change at Graph.add_hook. Both original wheels are available to inspect the definition and its arguments."
+description: "strands-agents 1.41.0 defines Graph.add_hook. The same path in 1.40.0 has no matching definition. Still searching the old wheel? Try the other release."
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-21", "source": "https://pypi.org/project/strands-agents/1.41.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 strands-agents 1.40.0 与 1.41.0 的 Python 源文件，本次记录定位到 Graph.add_hook。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "strands-agents 1.40.0 → 1.41.0，新版源码里找到了 Graph.add_hook，旧包同一路径没有对应定义。对着旧包找半天？换一份发行文件再试试。"
 updatedDate: 2026-12-12
 ---
 

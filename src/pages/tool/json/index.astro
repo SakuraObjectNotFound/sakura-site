@@ -2,10 +2,10 @@
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title={zh ? "JSON 格式化与校验 · 工具箱" : "JSON formatter and validator · Toolbox"} description={zh ? "在浏览器本地校验、格式化、压缩和排序 JSON。" : "Validate, format, minify and sort JSON in your browser."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={zh ? "JSON 格式化与校验 · 工具箱" : "JSON formatter and validator · Toolbox"} description={zh ? "一行 JSON 长得望不到头？在本地校验、格式化、压缩或按键名排序。" : "JSON all the way to the horizon? Validate, format, minify or sort it locally."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main" data-tool="json">
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
-    <section class="page-heading"><p class="eyebrow">01 / DATA</p><h1>{zh ? "JSON 工作台" : "JSON workspace"}</h1><p>{zh ? "校验语法，再选择格式化、压缩或键名排序。文本和本地文件由当前浏览器读取。" : "Check syntax, then format, minify or sort keys. Paste text or open a local file."}</p></section>
+    <section class="page-heading"><p class="eyebrow">01 / DATA</p><h1>{zh ? "JSON 工作台" : "JSON workspace"}</h1><p>{zh ? "一行 JSON 长得望不到头？在本地校验、格式化、压缩或按键名排序。 文本和本地文件由当前浏览器读取。" : "JSON all the way to the horizon? Validate, format, minify or sort it locally. This browser reads the text and local files."}</p></section>
     <div class="tool-toolbar">
       <button class="button button-primary" id="format-json" type="button">{zh ? "格式化" : "Format"}</button>
       <button class="button" id="minify-json" type="button">{zh ? "压缩" : "Minify"}</button>

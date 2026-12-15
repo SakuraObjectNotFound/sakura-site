@@ -1,6 +1,6 @@
 ---
 title: "langgraph-checkpoint-sqlite 3.0.2 · langgraph-checkpoint 的依赖声明有变化"
-description: "对照 langgraph-checkpoint-sqlite 3.0.1 与 3.0.2 的发行元数据，检查 langgraph-checkpoint 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "谁把它带进环境的？先翻发行包的直接依赖。langgraph-checkpoint-sqlite 3.0.1 → 3.0.2，langgraph-checkpoint 的声明从「<4.0.0,>=3」变为「<5.0.0,>=3」。"
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/project/langgraph-checkpoint-sqlite/3.0.2/#files", "publisher": "langgraph-checkpoint-sqlite · PyPI"}

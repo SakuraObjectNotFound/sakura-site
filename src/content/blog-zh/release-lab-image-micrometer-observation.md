@@ -1,6 +1,6 @@
 ---
 title: "让图片请求在 Spring AI 指标中留下可检查的一笔"
-description: "Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。"
+description: "图片到了，监控里却没这笔生意。Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

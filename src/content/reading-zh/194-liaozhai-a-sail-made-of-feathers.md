@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "外国人"
-description: "澳门来了一条船，羽衣里的十一位幸存者说起五年漂流。"
+description: "船抵澳门，十一位穿着羽衣的幸存者，慢慢讲起海上的五年。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

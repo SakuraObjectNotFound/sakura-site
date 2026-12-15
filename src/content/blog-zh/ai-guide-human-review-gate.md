@@ -1,6 +1,6 @@
 ---
 title: "把助手接进审批流程：草稿、预览和提交由谁负责"
-description: "以调换会议时间为例，设计从只读查询到人工确认的流程。整套练习使用虚构日历和本地台账。"
+description: "助手提议换个开会时间，全组的日历先别急着动。用虚构日程演练查询、预览、确认和提交。"
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}

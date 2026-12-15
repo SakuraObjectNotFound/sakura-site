@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.5.0 · HFTrainer.prepare adds the named parameter merge"
-description: "Comparing the 9.4.1 and 9.5.0 Python distributions reveals a change to HFTrainer.prepare. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. HFTrainer.prepare names merge explicitly in txtai 9.5.0. The 9.4.1 signature leaves it off the list."
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-12", "source": "https://pypi.org/project/txtai/9.5.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 txtai 的 9.4.1 和 9.5.0 两份 Python 发行文件，HFTrainer.prepare 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。HFTrainer.prepare 在 txtai 9.5.0 明列了 merge，9.4.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

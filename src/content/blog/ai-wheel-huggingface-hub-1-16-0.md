@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.16.0 · HfApi.fetch_job_logs adds the named parameter tail"
-description: "Comparing the 1.15.0 and 1.16.0 Python distributions reveals a change to HfApi.fetch_job_logs. The source definitions identify the named parameters and which ones have no default."
+description: "Compare HfApi.fetch_job_logs in huggingface-hub 1.15.0 and 1.16.0. The newer signature names tail explicitly. Another named slot. Does your call actually need to fill it?"
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-21", "source": "https://pypi.org/project/huggingface-hub/1.16.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.15.0 和 1.16.0 两份 Python 发行文件，HfApi.fetch_job_logs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 huggingface-hub 1.15.0 升到 1.16.0，tail 出现在 HfApi.fetch_job_logs 的显式形参里。签名变长了一点，调用时要不要多写一项？"
 updatedDate: 2026-12-12
 ---
 

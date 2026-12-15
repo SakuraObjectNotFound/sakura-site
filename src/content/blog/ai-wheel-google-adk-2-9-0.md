@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.9.0 · AgentEvaluator.evaluate_eval_set adds the named parameter artifact_service"
-description: "Comparing the 1.39.1 and 2.9.0 Python distributions reveals a change to AgentEvaluator.evaluate_eval_set. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? AgentEvaluator.evaluate_eval_set names artifact_service explicitly in google-adk 2.9.0. The 1.39.1 signature leaves it off the list."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://pypi.org/project/google-adk/2.9.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 1.39.1 和 2.9.0 两份 Python 发行文件，AgentEvaluator.evaluate_eval_set 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？AgentEvaluator.evaluate_eval_set 在 google-adk 2.9.0 明列了 artifact_service，1.39.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

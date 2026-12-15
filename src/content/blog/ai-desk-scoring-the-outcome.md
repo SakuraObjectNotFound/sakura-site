@@ -1,13 +1,13 @@
 ---
 title: "Which part of an agent run should earn the score?"
-description: "Anthropic published a guide to evaluating agents that distinguishes a task, an individual trial and the grader. For an assistant that uses tools, the resulting state of the work can be graded directly."
+description: "The agent says “done.” Where would you look for proof? Separate the task, trials and graders in Anthropic’s guide, then check what actually changed."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
 tags: ["AI News", "Anthropic"]
 featured: false
 draft: false
-summaryZh: "Anthropic 发布了智能体评测指南，区分了测试任务、重复试跑和评分器。对于能操作工具的助手，最终留下的工作结果也可以成为评分对象。"
+summaryZh: "智能体说「办好了」，验收的人应该去哪里看？按 Anthropic 的指南拆开任务、重复试跑和评分器，查查最后的状态。"
 ---
 
 Event date 2026-01-09. First published here on 2026-12-12.

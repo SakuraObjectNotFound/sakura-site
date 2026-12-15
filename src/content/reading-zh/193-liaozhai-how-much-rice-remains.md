@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "禄数"
-description: "一个官员拿命里剩下的米面，给自己算了个宽心的年限。"
+description: "剩下的口粮除以每天的饭量，就能算出余生吗？这位官员算完倒是放心了。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

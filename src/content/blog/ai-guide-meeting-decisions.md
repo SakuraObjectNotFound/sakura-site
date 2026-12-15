@@ -1,6 +1,6 @@
 ---
 title: "Did anyone actually agree to a Friday switch?"
-description: "Use three remarks to separate a decision, an assigned action and a date still under discussion. Keep a reference to the speaker alongside every claim."
+description: "Someone mentioned Friday and a deadline appeared. Revisit three meeting turns to see who agreed, who owns the work and what is still open."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "从三段发言里找出决议、负责人和待定日期。给每条纪要附上发言编号，方便同事复核。"
+summaryZh: "会议里有人说了「周五」，日历上就多个截止日？翻三段发言，把决议、负责人和还没定的日期一一认领。"
 ---
 
 On Monday morning a message arrives. “As agreed last week, we’ll switch on Friday.” You open the meeting notes and find three remarks.

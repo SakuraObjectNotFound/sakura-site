@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.3.12 · generate.generate_step 增加显式参数 sampler"
-description: "对照 mlx-vlm 的 0.3.11 和 0.3.12 两份 Python 发行文件，generate.generate_step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。generate.generate_step 在 mlx-vlm 0.3.12 明列了 sampler，0.3.11 的签名没列这一项。"
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-16", "source": "https://pypi.org/project/mlx-vlm/0.3.12/#files", "publisher": "mlx-vlm · PyPI"}

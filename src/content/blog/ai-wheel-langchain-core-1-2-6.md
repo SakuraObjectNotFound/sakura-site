@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.2.6 · convert.tool adds the named parameter extras"
-description: "Comparing the 0.3.81 and 1.2.6 Python distributions reveals a change to convert.tool. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? convert.tool names extras explicitly in langchain-core 1.2.6. The 0.3.81 signature leaves it off the list."
 pubDate: 2026-01-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-02", "source": "https://pypi.org/project/langchain-core/1.2.6/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 的 0.3.81 和 1.2.6 两份 Python 发行文件，convert.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？convert.tool 在 langchain-core 1.2.6 明列了 extras，0.3.81 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Sub in ONNX — a one-element change"
-description: "Trace Sub on fixture test_sub_example at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. Hold the other inputs fixed in test_sub_example (opset 14) while flat index 1 of x goes from 2 to 3."
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察广播减法。固定 test_sub_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。在 ONNX Sub 的 test_sub_example 样例里，x 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 ---
 
 The order of the operands controls the sign of a residual.

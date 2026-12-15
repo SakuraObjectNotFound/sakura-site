@@ -1,13 +1,13 @@
 ---
 title: "IsNaN in ONNX — a one-element change"
-description: "Trace IsNaN on fixture test_isnan at opset 20. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_isnan (opset 20), flat index 3 of x goes from 2.8 to 3.8. We marked the input. No trace exceeds tolerance at the output."
 pubDate: 2026-06-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 20 号算子集中观察非数值识别。固定 test_isnan 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX IsNaN（opset 20，test_isnan）中，x 展平后下标 3 处的值从 2.8 改为 3.8。给输入留个记号，输出端却找不到超出容差的痕迹。"
 ---
 
 A finite perturbation can leave a NaN mask unchanged throughout the tensor.

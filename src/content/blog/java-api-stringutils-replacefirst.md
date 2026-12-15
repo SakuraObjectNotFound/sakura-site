@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.replaceFirst with contrasting Java inputs"
-description: "Trace StringUtils.replaceFirst in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.replaceFirst(\"\", \"\", \"zzz\") returns zzz and StringUtils.replaceFirst(\"any\", \"\", null) returns any. Today’s special guest goes by the name of null."
 pubDate: 2026-11-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.replaceFirst 仅替换第一处正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.replaceFirst(\"\", \"\", \"zzz\") 得到 zzz，StringUtils.replaceFirst(\"any\", \"\", null) 得到 any。这组调用有位特殊嘉宾，名字就叫 null。"
 ---
 
 `StringUtils.replaceFirst("", "", "zzz")` yields `zzz` and `StringUtils.replaceFirst("any", "", null)` yields `any`. Run both calls again after upgrading the library and check the results against this pair.

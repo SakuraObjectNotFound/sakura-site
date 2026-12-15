@@ -1,6 +1,6 @@
 ---
 title: "sglang 0.5.10 · bench_one_batch.latency_test_run_once 增加显式参数 profile_start_step"
-description: "对照 sglang 的 0.5.9 和 0.5.10 两份 Python 发行文件，bench_one_batch.latency_test_run_once 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？sglang 0.5.9 → 0.5.10，bench_one_batch.latency_test_run_once 新增显式参数 profile_start_step。"
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-05", "source": "https://pypi.org/project/sglang/0.5.10/#files", "publisher": "sglang · PyPI"}

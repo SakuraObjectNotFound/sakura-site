@@ -1,6 +1,6 @@
 ---
 title: "作二的幂次缩放（FastMath.scalb）"
-description: "用 Apache Commons Math 3.6.1 的 FastMath.scalb 作二的幂次缩放。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给旧代码留张合影，升级后照着认人。用 Apache Commons Math 3.6.1 试一次，FastMath.scalb(-1.1e-7f,         151) 得到 -3.139945E38，FastMath.scalb(1.1754944e-38f,    -1) 得到 5.877472E-39。"
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

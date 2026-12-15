@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.8.17 · preference.tokenize_preference_row 增加显式参数 length_policy"
-description: "对照 unsloth-zoo 的 2026.8.16 和 2026.8.17 两份 Python 发行文件，preference.tokenize_preference_row 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。preference.tokenize_preference_row 在 unsloth-zoo 2026.8.17 明列了 length_policy，2026.8.16 的签名没列这一项。"
 pubDate: 2026-09-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/project/unsloth-zoo/2026.8.17/#files", "publisher": "unsloth-zoo · PyPI"}

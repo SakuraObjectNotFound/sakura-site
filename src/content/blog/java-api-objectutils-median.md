@@ -1,13 +1,13 @@
 ---
 title: "Testing ObjectUtils.median with contrasting Java inputs"
-description: "Trace ObjectUtils.median in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One method, a revolving cast of arguments. In Apache Commons Lang 3.17.0, ObjectUtils.median(\"foo\") returns foo and ObjectUtils.median(\"foo\", \"bar\") returns bar."
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.median 从可排序输入取中间值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.median(\"foo\") 得到 foo，ObjectUtils.median(\"foo\", \"bar\") 得到 bar。"
 ---
 
 `ObjectUtils.median("foo")` yields `foo` and `ObjectUtils.median("foo", "bar")` yields `bar`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "ONNX SpaceToDepth：空间位置转为通道的单点扰动"
-description: "在 ONNX 13 号算子集中观察空间位置转为通道。固定 test_spacetodepth_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX SpaceToDepth 的 test_spacetodepth_example 样例里，x 展平后下标 12 处的值从 3 改为 4，其余输入不动。"
 pubDate: 2026-03-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

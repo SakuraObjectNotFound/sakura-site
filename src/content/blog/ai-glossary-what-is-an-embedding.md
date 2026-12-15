@@ -1,6 +1,6 @@
 ---
 title: "How does “send it back” find a returns policy?"
-description: "Try a search across three shop policies to see how embeddings help match a customer’s words to a policy and where eligibility checks come in."
+description: "The customer never said “return.” Three store questions show how embeddings still find the policy and why the shop must check eligibility."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
@@ -8,7 +8,7 @@ tags: ["AI Glossary", "AI"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "用三条店铺问答理解文本嵌入。看看向量相似度能帮你找到什么，又有哪些条件需要业务系统核对。"
+summaryZh: "顾客连「退货」两个字都没说，向量却找到了退货政策。用三条问答看懂嵌入，再看看谁有权点头退款。"
 ---
 
 “Can I send these shoes back?” The page that answers the customer’s question is called *Returns window for footwear*. An exact search for “send back” could miss it entirely.

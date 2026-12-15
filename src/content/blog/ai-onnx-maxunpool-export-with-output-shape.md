@@ -1,13 +1,13 @@
 ---
 title: "MaxUnpool in ONNX — export with output shape"
-description: "Trace MaxUnpool on fixture test_maxunpool_export_with_output_shape at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. Hold the other inputs fixed in test_maxunpool_export_with_output_shape (opset 22) while flat index 2 of xT goes from 7 to 8."
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察按池化索引还原位置。固定 test_maxunpool_export_with_output_shape 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX MaxUnpool 的 test_maxunpool_export_with_output_shape 样例里，xT 展平后下标 2 处的值从 7 改为 8，其余输入不动。"
 ---
 
 Saved indices control where values reappear in the enlarged tensor.

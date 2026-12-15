@@ -1,13 +1,13 @@
 ---
 title: "sentence-transformers 5.6.0 · environment.is_dist_initialized appears in the wheel"
-description: "A comparison of sentence-transformers 5.5.1 and 5.6.0 locates a change at environment.is_dist_initialized. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. sentence-transformers 5.6.0 defines environment.is_dist_initialized. The same path in 5.5.1 has no matching definition."
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-16", "source": "https://pypi.org/project/sentence-transformers/5.6.0/#files", "publisher": "sentence-transformers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 sentence-transformers 5.5.1 与 5.6.0 的 Python 源文件，本次记录定位到 environment.is_dist_initialized。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。sentence-transformers 5.5.1 → 5.6.0，新版源码里找到了 environment.is_dist_initialized，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

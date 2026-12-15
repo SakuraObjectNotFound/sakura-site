@@ -1,13 +1,13 @@
 ---
 title: "langchain 1.6.0 · ToolSearchMiddleware.prepare_request appears in the wheel"
-description: "A comparison of langchain 1.5.3 and 1.6.0 locates a change at ToolSearchMiddleware.prepare_request. Both original wheels are available to inspect the definition and its arguments."
+description: "Two roll calls at the same path. Only the new release answers. langchain 1.6.0 defines ToolSearchMiddleware.prepare_request. The same path in 1.5.3 has no matching definition."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/langchain/1.6.0/#files", "publisher": "langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langchain 1.5.3 与 1.6.0 的 Python 源文件，本次记录定位到 ToolSearchMiddleware.prepare_request。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一路径两次点名，只有新版答了到。langchain 1.5.3 → 1.6.0，新版源码里找到了 ToolSearchMiddleware.prepare_request，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

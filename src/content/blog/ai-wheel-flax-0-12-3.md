@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.3 · graph.vars_as adds the named parameter hijax"
-description: "Comparing the 0.12.2 and 0.12.3 Python distributions reveals a change to graph.vars_as. The source definitions identify the named parameters and which ones have no default."
+description: "flax 0.12.3 adds hijax to the named parameters of graph.vars_as compared with 0.12.2. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-27", "source": "https://pypi.org/project/flax/0.12.3/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.2 和 0.12.3 两份 Python 发行文件，graph.vars_as 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "flax 0.12.2 → 0.12.3，graph.vars_as 新增显式参数 hijax。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

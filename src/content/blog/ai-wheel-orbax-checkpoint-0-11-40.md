@@ -1,13 +1,13 @@
 ---
 title: "orbax-checkpoint 0.11.40 · the Python installation requirement"
-description: "Compare the orbax-checkpoint manifests for 0.11.39 and 0.11.40 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask both machines for a version number. Who gets an admission ticket? In orbax-checkpoint, Requires-Python went from “>=3.10” in 0.11.39 to “>=3.11” in 0.11.40."
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-19", "source": "https://pypi.org/project/orbax-checkpoint/0.11.40/#files", "publisher": "orbax-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 orbax-checkpoint 0.11.39 与 0.11.40 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "电脑和服务器各报一个数，看看谁能拿到安装入场券。orbax-checkpoint 0.11.39 → 0.11.40，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

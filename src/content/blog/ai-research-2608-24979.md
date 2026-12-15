@@ -1,6 +1,6 @@
 ---
 title: "FrontierChallenge scores what a research workflow delivers"
-description: "FrontierChallenge specifies inputs and bundles of deliverables for research workflows. It suggests a question relevant to everyday projects: can a second person inspect what was handed over?"
+description: "The research report reads beautifully. Where are the promised attachments? FrontierChallenge puts deliverables on the scorecard."
 pubDate: 2026-08-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-25", "source": "https://arxiv.org/abs/2608.24979v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "FrontierChallenge 为研究工作流指定输入和一组交付物。它提出一个适合一般项目验收的问题：结果数字正确之外，另一个人能否接手检查产物。"
+summaryZh: "研究报告写得很漂亮，约好的附件呢？看看 FrontierChallenge 如何把实际交付物放进评分表。"
 ---
 
 ## Hand the result to a colleague

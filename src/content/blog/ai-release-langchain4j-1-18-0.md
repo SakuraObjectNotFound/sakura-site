@@ -1,6 +1,6 @@
 ---
 title: "Resuming an approval workflow after a restart"
-description: "LangChain4j 1.18.0 added crash-resilient suspension and resumption for human-in-the-loop agents on July 17. A useful test connects the waiting state, the approval decision and the subsequent action."
+description: "The approver stepped out for coffee and the process restarted. See what LangChain4j 1.18.0 remembers when they get back."
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-07-17", "source": "https://github.com/la
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "7 月 17 日发布的 LangChain4j 1.18.0 加入了可在崩溃后恢复的人工审批暂停及续跑。最值得观察的是等待状态、审批决定和后续动作能否一一对应。"
+summaryZh: "审批人去喝杯水，进程先重启了。用 LangChain4j 1.18.0 看看回来后谁还记得要批什么。"
 ---
 
 Archive date 2026-07-18. First published on 2026-12-12.

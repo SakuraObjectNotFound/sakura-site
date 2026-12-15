@@ -1,13 +1,13 @@
 ---
 title: "langgraph-checkpoint-sqlite 3.2.0 · the Python installation requirement"
-description: "Compare the langgraph-checkpoint-sqlite manifests for 3.1.3 and 3.2.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Will yesterday’s container pass today’s ID check? In langgraph-checkpoint-sqlite, Requires-Python went from “>=3.10” in 3.1.3 to “>=3.11” in 3.2.0."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/langgraph-checkpoint-sqlite/3.2.0/#files", "publisher": "langgraph-checkpoint-sqlite · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph-checkpoint-sqlite 3.1.3 与 3.2.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "旧镜像拿着昨天的通行证，今天还能进吗？langgraph-checkpoint-sqlite 3.1.3 → 3.2.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

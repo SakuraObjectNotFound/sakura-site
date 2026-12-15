@@ -1,6 +1,6 @@
 ---
 title: "AI 到底给周报省了多少时间？把复核和返工也算进去"
-description: "做一个自己可以复算的小实验，比较同类周报从拿到材料到被接受的总用时，并保留错误记录。"
+description: "AI 花一分钟写完周报，你又改了多久？把审稿和返工也按下秒表，算到同事真正点头为止。"
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}

@@ -1,6 +1,6 @@
 ---
 title: "拼接两个数组（ArrayUtils.addAll）"
-description: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.addAll 拼接两个数组。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.addAll(new int[] { 1, 1000 }, null) 得到 [1, 1000]，ArrayUtils.addAll(new long[] { 1L, -1L }, null) 得到 [1, -1]。"
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

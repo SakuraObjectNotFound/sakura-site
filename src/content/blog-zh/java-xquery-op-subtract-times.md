@@ -1,6 +1,6 @@
 ---
 title: "时刻求差：Java 查询实验 subtract-times"
-description: "在 Java 17 中用 Saxon-HE 12.5 时刻求差。本例并排记录每次查询返回的条目数量和内容，跟踪 subtract-times 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 (xs:time(\"13:00:00Z\") - xs:time(\"17:00:00Z\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"-PT4H\" → \"PT8H3M35S\" → \"-PT8H3M35S\"。"
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

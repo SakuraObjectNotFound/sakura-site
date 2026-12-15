@@ -1,13 +1,13 @@
 ---
 title: "Finding index 60 after ONNX Flatten (axis = 3)"
-description: "Arrange 120 values in a 24 × 5 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+description: "The matrix has reshuffled. Time to take attendance. With axis = 3, arrange 120 values in a 24 × 5 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "把 120 个值排成 24 行、5 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "矩阵换了队形，点名还得点到同一个数。axis = 3 时，把 120 个值排成 24 行、5 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
 ---
 
 Combine the first three dimensions into 2 × 3 × 4 = 24 rows. Each run of five values along the last dimension fills one row.

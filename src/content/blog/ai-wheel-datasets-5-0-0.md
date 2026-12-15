@@ -1,13 +1,13 @@
 ---
 title: "datasets 5.0.0 · json.parse_traces_info adds the named parameter trace_events"
-description: "Comparing the 4.8.5 and 5.0.0 Python distributions reveals a change to json.parse_traces_info. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. Compare json.parse_traces_info in datasets 4.8.5 and 5.0.0. The newer signature names trace_events explicitly."
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-05", "source": "https://pypi.org/project/datasets/5.0.0/#files", "publisher": "datasets · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 datasets 的 4.8.5 和 5.0.0 两份 Python 发行文件，json.parse_traces_info 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。从 datasets 4.8.5 升到 5.0.0，trace_events 出现在 json.parse_traces_info 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

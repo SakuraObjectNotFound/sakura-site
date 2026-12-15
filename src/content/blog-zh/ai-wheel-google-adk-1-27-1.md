@@ -1,6 +1,6 @@
 ---
 title: "google-adk 1.27.1 · tracing.trace_tool_call 增加显式参数 error"
-description: "对照 google-adk 的 1.26.0 和 1.27.1 两份 Python 发行文件，tracing.trace_tool_call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "google-adk 1.26.0 → 1.27.1，tracing.trace_tool_call 新增显式参数 error。这次找不同，从括号里开始。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/google-adk/1.27.1/#files", "publisher": "google-adk · PyPI"}

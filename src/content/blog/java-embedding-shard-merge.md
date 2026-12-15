@@ -1,10 +1,10 @@
 ---
 title: "Merge candidate IDs from separate vector shards"
-description: "Shards can return duplicate IDs. If their scores share a scale, keep the maximum per ID before global ranking. Calibrate incompatible scales separately."
+description: "Every shard has a winner. Now settle the overall standings. Shards can return duplicate IDs. If their scores share a scale, keep the maximum per ID before global ranking. Calibrate incompatible scales separately."
 pubDate: "2026-09-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
+summaryZh: "每个分片都选出了冠军，总榜还得再排一次。各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 ---
 
 > Series date 2026-09-29. Written and first posted on 12 December 2026.

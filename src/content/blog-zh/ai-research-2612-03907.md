@@ -1,6 +1,6 @@
 ---
 title: "Recurloop 如何在层与 token 之间重用计算"
-description: "Recurloop 研究两种权重复用方向：在处理一个 token 时重复经过共享层，以及把状态传到后续位置。参数量之外，比较时还需要写出推理做了多少计算。"
+description: "一套权重怎么打两份工？跟 Recurloop 走一遍共享层，再沿着不同 token 看计算怎样复用。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://arxiv.org/abs/2612.03907v1", "publisher": "arXiv"}

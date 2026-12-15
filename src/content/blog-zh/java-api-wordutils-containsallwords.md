@@ -1,6 +1,6 @@
 ---
 title: "检查多个完整单词（WordUtils.containsAllWords）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.containsAllWords 检查多个完整单词。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，WordUtils.containsAllWords(\"\", \"\") 得到 false，WordUtils.containsAllWords(\"ab x\", \"ab\", \"x\") 得到 true。别把那对空引号当成排版失误。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

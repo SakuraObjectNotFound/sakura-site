@@ -1,13 +1,13 @@
 ---
 title: "openai 3.60.0 · Responses.compact adds the named parameter safety_identifier"
-description: "Comparing the 3.59.0 and 3.60.0 Python distributions reveals a change to Responses.compact. The source definitions identify the named parameters and which ones have no default."
+description: "openai 3.60.0 adds safety_identifier to the named parameters of Responses.compact compared with 3.59.0. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/openai/3.60.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 3.59.0 和 3.60.0 两份 Python 发行文件，Responses.compact 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "openai 3.59.0 → 3.60.0，Responses.compact 新增显式参数 safety_identifier。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

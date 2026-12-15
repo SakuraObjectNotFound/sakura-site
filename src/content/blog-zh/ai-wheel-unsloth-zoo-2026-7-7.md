@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.7.7 · utils.iterate_training_batches 增加显式参数 require_replayable"
-description: "对照 unsloth-zoo 的 2026.7.6 和 2026.7.7 两份 Python 发行文件，utils.iterate_training_batches 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。utils.iterate_training_batches 在 unsloth-zoo 2026.7.7 明列了 require_replayable，2026.7.6 的签名没列这一项。"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/unsloth-zoo/2026.7.7/#files", "publisher": "unsloth-zoo · PyPI"}

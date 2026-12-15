@@ -1,13 +1,13 @@
 ---
 title: "orbax-checkpoint 0.11.34 · checkpoint_utils.construct_restore_args adds the named parameter strict"
-description: "Comparing the 0.11.33 and 0.11.34 Python distributions reveals a change to checkpoint_utils.construct_restore_args. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. orbax-checkpoint 0.11.34 adds strict to the named parameters of checkpoint_utils.construct_restore_args compared with 0.11.33."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/orbax-checkpoint/0.11.34/#files", "publisher": "orbax-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 orbax-checkpoint 的 0.11.33 和 0.11.34 两份 Python 发行文件，checkpoint_utils.construct_restore_args 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。orbax-checkpoint 0.11.33 → 0.11.34，checkpoint_utils.construct_restore_args 新增显式参数 strict。"
 updatedDate: 2026-12-12
 ---
 

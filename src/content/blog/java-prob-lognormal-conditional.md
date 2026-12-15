@@ -1,13 +1,13 @@
 ---
 title: "LogNormal distribution — Estimating a tail after the first cutoff"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale (thresholds 6 → 10). Move the starting line up one gate. The conditional chance of clearing the next is about 41.201045%."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5，两道门槛为 6 → 10。起跑线往前挪一道，越过下一关的条件概率约为 41.201045%。"
 ---
 
 Conditional probability ≈ **41.201045%**.

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Concat：沿轴 0 处理 2 维张量"
-description: "在 ONNX 13 号算子集中观察沿指定轴拼接。固定 test_concat_2d_axis_0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Concat 的 test_concat_2d_axis_0 样例里，value0 展平后下标 2 处的值从 3 改为 4，其余输入不动。先猜变化会传多远。揭晓答案，输出只动了一处。"
 pubDate: 2026-04-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Range：浮点 类型 正值 增量"
-description: "在 ONNX 11 号算子集中观察创建等步长序列。固定 test_range_float_type_positive_delta 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入只动一格，输出却有 2 处跟着起身。ONNX Range（opset 11，test_range_float_type_positive_delta）中，start 展平后下标 0 处的值从 1 改为 2。"
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

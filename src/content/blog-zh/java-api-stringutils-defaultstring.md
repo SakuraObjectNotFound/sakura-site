@@ -1,6 +1,6 @@
 ---
 title: "为空文本引用提供默认值（StringUtils.defaultString）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.defaultString 为空文本引用提供默认值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "看到 null 就绕道？工具类倒可以先试两次。用 Apache Commons Lang 3.17.0 试一次，StringUtils.defaultString(\"abc\") 得到 abc，StringUtils.defaultString(null, \"NULL\") 得到 NULL。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

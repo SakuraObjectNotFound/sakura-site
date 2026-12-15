@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.6.0 · interactions_utils.convert_interaction_event_to_llm_response adds the named parameter state"
-description: "Comparing the 1.36.2 and 2.6.0 Python distributions reveals a change to interactions_utils.convert_interaction_event_to_llm_response. The source definitions identify the named parameters and which ones have no default."
+description: "interactions_utils.convert_interaction_event_to_llm_response names state explicitly in google-adk 2.6.0. The 1.36.2 signature leaves it off the list. Pairing old code with new docs? Circle this name."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/google-adk/2.6.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 1.36.2 和 2.6.0 两份 Python 发行文件，interactions_utils.convert_interaction_event_to_llm_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "interactions_utils.convert_interaction_event_to_llm_response 在 google-adk 2.6.0 明列了 state，1.36.2 的签名没列这一项。老版本和新文档同桌时，这个名字值得圈出来。"
 updatedDate: 2026-12-12
 ---
 

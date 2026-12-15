@@ -1,10 +1,10 @@
 ---
 title: "Detect a workflow repeatedly revisiting one step"
-description: "A model may revisit retrieval to fill a gap. Count visits per node and flag a third revisit for inspection, retaining the earlier queries as evidence."
+description: "The assistant has passed this signpost three times now. A model may revisit retrieval to fill a gap. Count visits per node and flag a third revisit for inspection, retaining the earlier queries as evidence."
 pubDate: "2026-12-11"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "模型可以合法地回到检索节点补资料。按节点统计访问次数，让第三次回访触发人工检查，并保留此前的查询词方便诊断。"
+summaryZh: "助手第三次回到原点，这回认得路标了吗？模型可以合法地回到检索节点补资料。按节点统计访问次数，让第三次回访触发人工检查，并保留此前的查询词方便诊断。"
 ---
 
 > Series date 2026-12-11. Written and first posted on 12 December 2026.

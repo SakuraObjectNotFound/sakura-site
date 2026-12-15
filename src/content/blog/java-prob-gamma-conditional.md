@@ -1,13 +1,13 @@
 ---
 title: "Gamma distribution — Estimating a tail after the first cutoff"
-description: "Time spent in three independent exponential stages, each averaging two seconds. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "Time spent in three independent exponential stages, each averaging two seconds (thresholds 4 → 8). Poll only those above the lower threshold. About 35.187174% also clear the higher one."
 pubDate: 2026-11-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒，两道门槛为 4 → 8。只让已越过低门槛的样本投票，约 35.187174% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **35.187174%**.

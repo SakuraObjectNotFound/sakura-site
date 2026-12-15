@@ -1,6 +1,6 @@
 ---
 title: "instructor 1.18.0 · BatchProcessor.create_batch_from_messages 增加显式参数 custom_ids"
-description: "对照 instructor 的 1.17.0 和 1.18.0 两份 Python 发行文件，BatchProcessor.create_batch_from_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。从 instructor 1.17.0 升到 1.18.0，custom_ids 出现在 BatchProcessor.create_batch_from_messages 的显式形参里。"
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/instructor/1.18.0/#files", "publisher": "instructor · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "jax 0.11.0 · 安装所需的 Python 版本"
-description: "对照 jax 0.10.2 与 0.11.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "这个版本号值得在构建镜像里再念一遍。jax 0.10.2 → 0.11.0，Requires-Python 的声明从「>=3.11」变为「>=3.12」。"
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://pypi.org/project/jax/0.11.0/#files", "publisher": "jax · PyPI"}

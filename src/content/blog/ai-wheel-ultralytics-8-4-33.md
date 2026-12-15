@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.33 · tuner.run_ray_tune adds the named parameter iterations"
-description: "Comparing the 8.4.32 and 8.4.33 Python distributions reveals a change to tuner.run_ray_tune. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. tuner.run_ray_tune names iterations explicitly in ultralytics 8.4.33. The 8.4.32 signature leaves it off the list."
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/ultralytics/8.4.33/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 ultralytics 的 8.4.32 和 8.4.33 两份 Python 发行文件，tuner.run_ray_tune 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。tuner.run_ray_tune 在 ultralytics 8.4.33 明列了 iterations，8.4.32 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

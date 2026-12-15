@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "窃糟"
-description: "鲁人带回中山酒糟，想在自己家中重造名酒。"
+description: "把酒糟带回家，就能把中山的好酒也搬回来吗？开坛时见分晓。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

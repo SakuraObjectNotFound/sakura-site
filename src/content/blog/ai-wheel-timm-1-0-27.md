@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.27 · naflexvit.batch_patchify adds the named parameter channels_last"
-description: "Comparing the 1.0.26 and 1.0.27 Python distributions reveals a change to naflexvit.batch_patchify. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. timm 1.0.27 adds channels_last to the named parameters of naflexvit.batch_patchify compared with 1.0.26."
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://pypi.org/project/timm/1.0.27/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.26 和 1.0.27 两份 Python 发行文件，naflexvit.batch_patchify 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。timm 1.0.26 → 1.0.27，naflexvit.batch_patchify 新增显式参数 channels_last。"
 updatedDate: 2026-12-12
 ---
 

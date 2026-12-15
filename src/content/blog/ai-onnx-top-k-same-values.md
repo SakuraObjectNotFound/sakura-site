@@ -1,13 +1,13 @@
 ---
 title: "TopK in ONNX — same values"
-description: "Trace TopK on fixture test_top_k_same_values at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_top_k_same_values (opset 11) while flat index 2 of x goes from 0 to 1. One edit in the log, 4 changed output values on the tally."
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k_same_values 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX TopK 的 test_top_k_same_values 样例里，x 展平后下标 2 处的值从 0 改为 1，其余输入不动。输入端只改一笔，输出端的清单却有 4 行变化要记。"
 ---
 
 Inspect the values and indices together, especially when scores tie.

@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.33.0 · Detections.with_soft_nms 增加显式参数 overlap_metric"
-description: "对照 supervision 的 0.32.3 和 0.33.0 两份 Python 发行文件，Detections.with_soft_nms 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "两份 wheel 摊在桌上，多出来的座位留给了谁？Detections.with_soft_nms 在 supervision 0.33.0 明列了 overlap_metric，0.32.3 的签名没列这一项。"
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-06", "source": "https://pypi.org/project/supervision/0.33.0/#files", "publisher": "supervision · PyPI"}

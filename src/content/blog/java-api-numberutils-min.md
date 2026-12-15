@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.min with contrasting Java inputs"
-description: "Trace NumberUtils.min in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An open-book quiz with the answer beside each call. In Apache Commons Lang 3.17.0, NumberUtils.min(5) returns 5 and NumberUtils.min(5.12) returns 5.12."
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.min 选出一组数的最小值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "这道题允许开卷，答案就在调用旁边。用 Apache Commons Lang 3.17.0 试一次，NumberUtils.min(5) 得到 5，NumberUtils.min(5.12) 得到 5.12。"
 ---
 
 `NumberUtils.min(5)` yields `5` and `NumberUtils.min(5.12)` yields `5.12`. Run both calls again after upgrading the library and check the results against this pair.

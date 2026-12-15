@@ -1,13 +1,13 @@
 ---
 title: "weave 0.52.43 · llm_completion.lite_llm_completion drops the named parameter return_type"
-description: "Comparing the 0.52.42 and 0.52.43 Python distributions reveals a change to llm_completion.lite_llm_completion. The source definitions identify the named parameters and which ones have no default."
+description: "Pause before pasting that example. One old friend has moved out of the parentheses. From weave 0.52.42 to 0.52.43, llm_completion.lite_llm_completion drops return_type from its explicit parameter list."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/weave/0.52.43/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.52.42 和 0.52.43 两份 Python 发行文件，llm_completion.lite_llm_completion 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "旧示例先别一键复制，括号里有位老朋友搬走了。weave 0.52.42 → 0.52.43，llm_completion.lite_llm_completion 不再显式列出 return_type。"
 updatedDate: 2026-12-12
 ---
 

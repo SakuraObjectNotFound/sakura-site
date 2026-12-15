@@ -1,13 +1,13 @@
 ---
 title: "And in ONNX — 3d"
-description: "Trace And on fixture test_and3d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Yes, the edit went through. Every output difference is within tolerance. Hold the other inputs fixed in test_and3d (opset 7) while flat index 30 of x goes from False to True."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑与。固定 test_and3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别怀疑没按保存，差异确实全在容差以内。在 ONNX And 的 test_and3d 样例里，x 展平后下标 30 处的值从 False 改为 True，其余输入不动。"
 ---
 
 The other input masks a change wherever its value is false.

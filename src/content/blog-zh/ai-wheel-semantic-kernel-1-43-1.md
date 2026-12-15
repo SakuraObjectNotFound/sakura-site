@@ -1,6 +1,6 @@
 ---
 title: "semantic-kernel 1.43.1 · AgentThreadActions.invoke_stream 增加显式参数 function_choice_behavior"
-description: "对照 semantic-kernel 的 1.43.0 和 1.43.1 两份 Python 发行文件，AgentThreadActions.invoke_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。从 semantic-kernel 1.43.0 升到 1.43.1，function_choice_behavior 出现在 AgentThreadActions.invoke_stream 的显式形参里。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/semantic-kernel/1.43.1/#files", "publisher": "semantic-kernel · PyPI"}

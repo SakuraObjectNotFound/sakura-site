@@ -1,12 +1,12 @@
 ---
 title: "Limit Concurrent Model Calls in Java"
-description: "Build a per-instance admission limit for a model client and test saturation and recovery with a deterministic Java 17 example."
+description: "A queue of model calls and a finite number of chairs. Watch a Java 17 service grant, refuse and release permits."
 pubDate: 2026-12-12
 updatedDate: "2026-12-12"
 tags: ["Java", "LLM", "Concurrency"]
 featured: false
 draft: false
-summaryZh: "用一个可运行的 Java 17 示例观察调用名额的占用、拒绝和释放，再把同一个限制接到模型客户端。"
+summaryZh: "模型请求排起长队，Java 这边到底有几把椅子？用 Java 17 看名额怎样占用、拒绝和归还。"
 ---
 
 Eight replies are already being generated when a ninth reader presses Send. In this example the application returns a busy response immediately and leaves the draft in the input box. That gives us a count of rejected requests and avoids queueing work for readers who have already left.

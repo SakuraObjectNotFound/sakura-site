@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.15.1 · Client.evaluate adds the named parameter upload_runs"
-description: "Comparing the 0.15.0 and 0.15.1 Python distributions reveals a change to Client.evaluate. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. langsmith 0.15.1 adds upload_runs to the named parameters of Client.evaluate compared with 0.15.0."
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/langsmith/0.15.1/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.15.0 和 0.15.1 两份 Python 发行文件，Client.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。langsmith 0.15.0 → 0.15.1，Client.evaluate 新增显式参数 upload_runs。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.2.6 · langchain-core in the dependency manifest"
-description: "Compare the langchain-google-genai manifests for 4.2.5 and 4.2.6 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Check the shopping list before the installer starts swapping ingredients. In langchain-google-genai, langchain-core went from “<2.0.0,>=1.3.2” in 4.2.5 to “<2.0.0,>=1.4.7” in 4.2.6."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/langchain-google-genai/4.2.6/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.2.5 与 4.2.6 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "升级前对一遍采购单，免得安装时现场换菜。langchain-google-genai 4.2.5 → 4.2.6，langchain-core 的声明从「<2.0.0,>=1.3.2」变为「<2.0.0,>=1.4.7」。"
 updatedDate: 2026-12-12
 ---
 

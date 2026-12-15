@@ -1,6 +1,6 @@
 ---
 title: "折叠集合中连续重复的字符（CharSetUtils.squeeze）"
-description: "用 Apache Commons Lang 3.17.0 的 CharSetUtils.squeeze 折叠集合中连续重复的字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，CharSetUtils.squeeze(\"hello\") 得到 hello，CharSetUtils.squeeze(\"hello\", \"el\") 得到 helo。"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

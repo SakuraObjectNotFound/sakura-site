@@ -1,13 +1,13 @@
 ---
 title: "llama-stack 0.7.3 · VectorIORouter.openai_attach_file_to_vector_store adds the named parameter request"
-description: "Comparing the 0.4.7 and 0.7.3 Python distributions reveals a change to VectorIORouter.openai_attach_file_to_vector_store. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. VectorIORouter.openai_attach_file_to_vector_store names request explicitly in llama-stack 0.7.3. The 0.4.7 signature leaves it off the list."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/llama-stack/0.7.3/#files", "publisher": "llama-stack · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-stack 的 0.4.7 和 0.7.3 两份 Python 发行文件，VectorIORouter.openai_attach_file_to_vector_store 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。VectorIORouter.openai_attach_file_to_vector_store 在 llama-stack 0.7.3 明列了 request，0.4.7 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

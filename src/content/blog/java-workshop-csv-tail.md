@@ -1,13 +1,13 @@
 ---
 title: "Preserving the final empty field in a delimited row"
-description: "A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes."
+description: "The last column is empty and still expects to be counted. A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
+summaryZh: "最后一列什么也没填，可它也占一个名额。设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
 ---
 
 Archive date 2026-05-02. First published on 2026-12-12.

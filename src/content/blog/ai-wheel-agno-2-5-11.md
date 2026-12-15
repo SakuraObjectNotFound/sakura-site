@@ -1,13 +1,13 @@
 ---
 title: "agno 2.5.11 · GoogleDriveTools.list_files adds the named parameter page_token"
-description: "Comparing the 2.5.10 and 2.5.11 Python distributions reveals a change to GoogleDriveTools.list_files. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. GoogleDriveTools.list_files names page_token explicitly in agno 2.5.11. The 2.5.10 signature leaves it off the list."
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-26", "source": "https://pypi.org/project/agno/2.5.11/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.5.10 和 2.5.11 两份 Python 发行文件，GoogleDriveTools.list_files 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。GoogleDriveTools.list_files 在 agno 2.5.11 明列了 page_token，2.5.10 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

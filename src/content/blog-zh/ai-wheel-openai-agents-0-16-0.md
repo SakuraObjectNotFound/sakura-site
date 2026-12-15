@@ -1,6 +1,6 @@
 ---
 title: "openai-agents 0.16.0 · tar_utils.validate_tarfile 增加显式参数 allow_external_symlink_targets"
-description: "对照 openai-agents 的 0.15.3 和 0.16.0 两份 Python 发行文件，tar_utils.validate_tarfile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。从 openai-agents 0.15.3 升到 0.16.0，allow_external_symlink_targets 出现在 tar_utils.validate_tarfile 的显式形参里。"
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/openai-agents/0.16.0/#files", "publisher": "openai-agents · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Zipf distribution — Estimating a tail after the first cutoff"
-description: "A lookup workload over thirty ranked keys with exponent 1.3. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A lookup workload over thirty ranked keys with exponent 1.3 (thresholds 2 → 7). Poll only those above the lower threshold. About 46.991685% also clear the higher one."
 pubDate: 2026-06-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载，两道门槛为 2 → 7。只让已越过低门槛的样本投票，约 46.991685% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **46.991685%**.

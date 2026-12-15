@@ -1,6 +1,6 @@
 ---
 title: "检验十六进制二进制值的相等性：Java 查询实验 hexBinary-equal"
-description: "在 Java 17 中用 Saxon-HE 12.5 检验十六进制二进制值的相等性。本例并排记录每次查询返回的条目数量和内容，跟踪 hexBinary-equal 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 not(xs:hexBinary(\"FF\") eq xs:hexBinary(\"aa\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 pubDate: 2026-01-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

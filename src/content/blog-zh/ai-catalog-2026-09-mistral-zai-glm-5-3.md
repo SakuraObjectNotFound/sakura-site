@@ -1,6 +1,6 @@
 ---
 title: "zai-glm-5-3 在 mistral 的输出单价记录"
-description: "2026-09-18 的 Models.dev 记录列出了 zai-glm-5-3 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0158688 美元。"
+description: "把长串的零排整齐，就知道一次调用值多少。2026-09-18 的 Models.dev 给 mistral 上的 zai-glm-5-3 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0158688 美元。"
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/anomalyco/models.dev/blob/c314cc4074d459d56b499d91bec094ecb9847c1a/providers/mistral/models/zai-glm-5-3.toml", "publisher": "Models.dev"}

@@ -1,6 +1,6 @@
 ---
 title: "用四个输入检查 WebGPU 的 NaN 掩码"
-description: "ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两者都返回布尔值，但正无穷和 NaN 应落在不同的位置。"
+description: "让 NaN 和无穷大混进四个输入里，看看谁会被圈出来。ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两者都返回布尔值，但正无穷和 NaN 应落在不同的位置。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

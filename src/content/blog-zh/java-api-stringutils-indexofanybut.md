@@ -1,6 +1,6 @@
 ---
 title: "定位首个超出字符集的位置（StringUtils.indexOfAnyBut）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.indexOfAnyBut 定位首个超出字符集的位置。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，StringUtils.indexOfAnyBut(\"\") 得到 -1，StringUtils.indexOfAnyBut(\"ab\", \"z\") 得到 0。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

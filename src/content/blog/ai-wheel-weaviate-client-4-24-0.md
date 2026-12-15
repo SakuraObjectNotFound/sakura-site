@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.24.0 · Permissions.backup adds the named parameter read"
-description: "Comparing the 4.23.1 and 4.24.0 Python distributions reveals a change to Permissions.backup. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. weaviate-client 4.24.0 adds read to the named parameters of Permissions.backup compared with 4.23.1."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/weaviate-client/4.24.0/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 的 4.23.1 和 4.24.0 两份 Python 发行文件，Permissions.backup 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。weaviate-client 4.23.1 → 4.24.0，Permissions.backup 新增显式参数 read。"
 updatedDate: 2026-12-12
 ---
 

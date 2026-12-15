@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation-anthropic 3.3.8 · openinference-instrumentation 的依赖声明有变化"
-description: "对照 openinference-instrumentation-anthropic 3.3.7 与 3.3.8 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "先在锁文件里找座位，再看新版的名单。openinference-instrumentation-anthropic 3.3.7 → 3.3.8，openinference-instrumentation 的声明从「>=0.1.79」变为「>=0.1.81」。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/openinference-instrumentation-anthropic/3.3.8/#files", "publisher": "openinference-instrumentation-anthropic · PyPI"}

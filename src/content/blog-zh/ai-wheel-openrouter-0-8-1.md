@@ -1,6 +1,6 @@
 ---
 title: "openrouter 0.8.1 · Credits.create_coinbase_charge 移除显式参数 security"
-description: "对照 openrouter 的 0.8.0 和 0.8.1 两份 Python 发行文件，Credits.create_coinbase_charge 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表上空了个座，往调用处找找线索。openrouter 0.8.0 → 0.8.1，Credits.create_coinbase_charge 不再显式列出 security。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/openrouter/0.8.1/#files", "publisher": "openrouter · PyPI"}

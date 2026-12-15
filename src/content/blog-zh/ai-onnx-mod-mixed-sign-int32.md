@@ -1,6 +1,6 @@
 ---
 title: "ONNX Mod：混合 符号 int32"
-description: "在 ONNX 13 号算子集中观察张量求余。固定 test_mod_mixed_sign_int32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在输出里玩找不同，这局只需圈一处。ONNX Mod（opset 13，test_mod_mixed_sign_int32）中，x 展平后下标 3 处的值从 4 改为 5。"
 pubDate: 2026-10-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

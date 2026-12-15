@@ -1,13 +1,13 @@
 ---
 title: "Testing ArithmeticUtils.gcd with contrasting Java inputs"
-description: "Trace ArithmeticUtils.gcd in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Eyes on the arguments. No peeking at the answers yet. In Apache Commons Math 3.6.1, ArithmeticUtils.gcd(0, 0) returns 0 and ArithmeticUtils.gcd(60247241209L, 153092023L) returns 1."
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.gcd 计算两个整数的最大公约数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "看一眼输入，先别偷看答案。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.gcd(0, 0) 得到 0，ArithmeticUtils.gcd(60247241209L, 153092023L) 得到 1。"
 ---
 
 `ArithmeticUtils.gcd(0, 0)` yields `0` and `ArithmeticUtils.gcd(60247241209L, 153092023L)` yields `1`. Run both calls again after upgrading the library and check the results against this pair.

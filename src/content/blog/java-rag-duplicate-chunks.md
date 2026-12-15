@@ -1,10 +1,10 @@
 ---
 title: "Deduplicate overlapping retrieval results"
-description: "Sliding windows may return the same passage more than once. Preserve its first rank, deduplicate by stable passage ID and only then apply the limit."
+description: "One sentence joins the queue wearing three different chunk IDs. Sliding windows may return the same passage more than once. Preserve its first rank, deduplicate by stable passage ID and only then apply the limit."
 pubDate: "2026-08-08"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "滑窗索引可能重复返回同一个段落。按稳定段落 ID 保留最靠前的出现，再截取预算，观察多出来的位置能否装入另一份证据。"
+summaryZh: "同一句话戴着三个切片编号来排队了。滑窗索引可能重复返回同一个段落。按稳定段落 ID 保留最靠前的出现，再截取预算，观察多出来的位置能否装入另一份证据。"
 ---
 
 > Series date 2026-08-08. Written and first posted on 12 December 2026.

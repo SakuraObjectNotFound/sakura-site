@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.1.0 · PromptsClient.compatible_projects adds the named parameter archived"
-description: "Comparing the 2.0.23 and 2.1.0 Python distributions reveals a change to PromptsClient.compatible_projects. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. label-studio-sdk 2.1.0 adds archived to the named parameters of PromptsClient.compatible_projects compared with 2.0.23."
 pubDate: 2026-07-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-15", "source": "https://pypi.org/project/label-studio-sdk/2.1.0/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.0.23 和 2.1.0 两份 Python 发行文件，PromptsClient.compatible_projects 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。label-studio-sdk 2.0.23 → 2.1.0，PromptsClient.compatible_projects 新增显式参数 archived。"
 updatedDate: 2026-12-12
 ---
 

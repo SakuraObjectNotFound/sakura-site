@@ -1,6 +1,6 @@
 ---
 title: "格式化日期时间：Java 查询实验 format-dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 格式化日期时间。本例并排记录每次查询返回的条目数量和内容，跟踪 format-dateTime 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 format-dateTime 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、1 项。"
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

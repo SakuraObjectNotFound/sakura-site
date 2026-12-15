@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.21.0 · Configure.inverted_index adds the named parameter stopword_presets"
-description: "Comparing the 4.20.5 and 4.21.0 Python distributions reveals a change to Configure.inverted_index. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. weaviate-client 4.21.0 adds stopword_presets to the named parameters of Configure.inverted_index compared with 4.20.5."
 pubDate: 2026-04-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-23", "source": "https://pypi.org/project/weaviate-client/4.21.0/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 的 4.20.5 和 4.21.0 两份 Python 发行文件，Configure.inverted_index 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。weaviate-client 4.20.5 → 4.21.0，Configure.inverted_index 新增显式参数 stopword_presets。"
 updatedDate: 2026-12-12
 ---
 

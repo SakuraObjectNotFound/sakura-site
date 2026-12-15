@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.createBigInteger with contrasting Java inputs"
-description: "Trace NumberUtils.createBigInteger in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, NumberUtils.createBigInteger(\"0\") returns 0 and NumberUtils.createBigInteger(\"#ff\") returns 255. Two rounds for the same helper. How long does intuition hold up?"
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.createBigInteger 解析任意精度整数文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.createBigInteger(\"0\") 得到 0，NumberUtils.createBigInteger(\"#ff\") 得到 255。两个例子轮番上阵，看看直觉能守住几轮。"
 ---
 
 `NumberUtils.createBigInteger("0")` yields `0` and `NumberUtils.createBigInteger("#ff")` yields `255`. Run both calls again after upgrading the library and check the results against this pair.

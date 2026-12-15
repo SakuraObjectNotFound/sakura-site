@@ -1,6 +1,6 @@
 ---
 title: "ONNX GroupNormalization：分组归一化的单点扰动"
-description: "在 ONNX 21 号算子集中观察分组归一化。固定 test_group_normalization_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 8 行变化要记。在 ONNX GroupNormalization 的 test_group_normalization_example 样例里，x 展平后下标 24 处的值从 2.269755 改为 3.269755，其余输入不动。"
 pubDate: 2026-08-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

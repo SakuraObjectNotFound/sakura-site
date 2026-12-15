@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.28 · Gemma4VitEncoder.forward_intermediates 增加显式参数 output_dict"
-description: "对照 timm 的 1.0.27 和 1.0.28 两份 Python 发行文件，Gemma4VitEncoder.forward_intermediates 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "timm 1.0.27 → 1.0.28，Gemma4VitEncoder.forward_intermediates 新增显式参数 output_dict。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-07-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-11", "source": "https://pypi.org/project/timm/1.0.28/#files", "publisher": "timm · PyPI"}

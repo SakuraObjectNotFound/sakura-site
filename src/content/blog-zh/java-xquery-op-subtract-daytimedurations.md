@@ -1,6 +1,6 @@
 ---
 title: "日时分秒时长求差：Java 查询实验 subtract-dayTimeDurations"
-description: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长求差。本例并排记录每次查询返回的条目数量和内容，跟踪 subtract-dayTimeDurations 在不同输入上的结果。"
+description: "从 xs:dayTimeDuration(\"P2DT12H\") - xs:dayTimeDuration(\"P1DT10H30M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"P1DT1H30M\" → \"PT0S\" → \"-P1DT1H1M\"。计数器给了同一个答案，换个问题考考它。"
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.77.0 · BaseMeta.has_content appears in the wheel"
-description: "A comparison of docling-core 2.76.0 and 2.77.0 locates a change at BaseMeta.has_content. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. docling-core 2.77.0 defines BaseMeta.has_content. The same path in 2.76.0 has no matching definition."
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-19", "source": "https://pypi.org/project/docling-core/2.77.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "逐项比对 docling-core 2.76.0 与 2.77.0 的 Python 源文件，本次记录定位到 BaseMeta.has_content。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。docling-core 2.76.0 → 2.77.0，新版源码里找到了 BaseMeta.has_content，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

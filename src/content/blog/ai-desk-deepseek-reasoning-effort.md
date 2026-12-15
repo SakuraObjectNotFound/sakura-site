@@ -1,13 +1,13 @@
 ---
 title: "Choosing a reasoning setting after the DeepSeek V4-Pro release"
-description: "DeepSeek announced general availability of V4-Pro and described reasoning-effort settings for V4-Pro and V4-Flash. Teams comparing settings can record response quality and waiting time for each task."
+description: "A hard problem deserves a think. A greeting can probably skip it. Use a sample of your own tasks to choose a reasoning level for DeepSeek V4-Pro and V4-Flash."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}
 tags: ["AI News", "DeepSeek"]
 featured: false
 draft: false
-summaryZh: "DeepSeek 公布 V4-Pro 正式版，并列出 V4-Pro 和 V4-Flash 的不同推理强度。已有候选设置的团队，可以按任务收集质量和等待时间两项证据。"
+summaryZh: "难题值得多想两分钟，打招呼倒不必。拿一组真实任务试试 DeepSeek V4-Pro 和 V4-Flash 的推理强度该怎么选。"
 ---
 
 Event date 2026-08-13. First published here on 2026-12-12.

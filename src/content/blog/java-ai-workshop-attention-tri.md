@@ -1,13 +1,13 @@
 ---
 title: "Counting visible pairs in causal attention"
-description: "Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask."
+description: "The first token has a very exclusive view of itself. Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
+summaryZh: "坐在第一排的词元只能看自己，最后一排倒是全看见了。长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
 ---
 
 Archive date 2026-11-11. First published on 2026-12-12.

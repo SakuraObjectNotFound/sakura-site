@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.68.0 · Model.stream adds the named parameter model_state"
-description: "Comparing the 1.67.0 and 1.68.0 Python distributions reveals a change to Model.stream. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Model.stream in strands-agents 1.67.0 and 1.68.0. The newer signature names model_state explicitly. Another named slot. Does your call actually need to fill it?"
 pubDate: 2026-11-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-27", "source": "https://pypi.org/project/strands-agents/1.68.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.67.0 和 1.68.0 两份 Python 发行文件，Model.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 strands-agents 1.67.0 升到 1.68.0，model_state 出现在 Model.stream 的显式形参里。签名变长了一点，调用时要不要多写一项？"
 updatedDate: 2026-12-12
 ---
 

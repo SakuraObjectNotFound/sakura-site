@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.11.1 · pyfunc.log_model adds the named parameter uv_project_path"
-description: "Comparing the 3.10.1 and 3.11.1 Python distributions reveals a change to pyfunc.log_model. The source definitions identify the named parameters and which ones have no default."
+description: "pyfunc.log_model names uv_project_path explicitly in mlflow-skinny 3.11.1. The 3.10.1 signature leaves it off the list. Take a before-and-after photo of the parameter list. This name stands out."
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://pypi.org/project/mlflow-skinny/3.11.1/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.10.1 和 3.11.1 两份 Python 发行文件，pyfunc.log_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "pyfunc.log_model 在 mlflow-skinny 3.11.1 明列了 uv_project_path，3.10.1 的签名没列这一项。给参数表拍张前后对比照，这个名字很抢镜。"
 updatedDate: 2026-12-12
 ---
 

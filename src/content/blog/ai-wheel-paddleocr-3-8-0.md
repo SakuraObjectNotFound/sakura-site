@@ -1,13 +1,13 @@
 ---
 title: "paddleocr 3.8.0 · the Python installation requirement"
-description: "Compare the paddleocr manifests for 3.7.0 and 3.8.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In paddleocr, Requires-Python went from “>=3.8” in 3.7.0 to “>=3.9” in 3.8.0. Read the fine print once more from inside the build image."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/paddleocr/3.8.0/#files", "publisher": "paddleocr · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 paddleocr 3.7.0 与 3.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "paddleocr 3.7.0 → 3.8.0，Requires-Python 的声明从「>=3.8」变为「>=3.9」。这个版本号值得在构建镜像里再念一遍。"
 updatedDate: 2026-12-12
 ---
 

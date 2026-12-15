@@ -1,13 +1,13 @@
 ---
 title: "Col2Im in ONNX — pads"
-description: "Trace Col2Im on fixture test_col2im_pads at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. In test_col2im_pads (opset 18), flat index 37 of input goes from 38 to 39."
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察将列块还原到图像。固定 test_col2im_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX Col2Im（opset 18，test_col2im_pads）中，input 展平后下标 37 处的值从 38 改为 39。"
 ---
 
 Overlapping blocks can contribute to the same output pixel.

@@ -1,13 +1,13 @@
 ---
 title: "weave 0.52.41 · session.log_turn adds the named parameter started_at"
-description: "Comparing the 0.52.38 and 0.52.41 Python distributions reveals a change to session.log_turn. The source definitions identify the named parameters and which ones have no default."
+description: "weave 0.52.41 adds started_at to the named parameters of session.log_turn compared with 0.52.38. This name now answers roll call in the signature."
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-19", "source": "https://pypi.org/project/weave/0.52.41/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.52.38 和 0.52.41 两份 Python 发行文件，session.log_turn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "weave 0.52.38 → 0.52.41，session.log_turn 新增显式参数 started_at。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

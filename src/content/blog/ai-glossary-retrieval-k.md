@@ -1,13 +1,13 @@
 ---
 title: "What k counts in a retrieval result"
-description: "Two passages in a knowledge base answer your question. Expanding the result list from two to four changes both the evidence you recover and the material the model must read."
+description: "Two useful passages showed up. Turn k from 2 to 4 and meet the extra guests in the model’s context."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "知识库里有两段真正回答问题的文字。你把检索条数从二调到四，召回的证据与交给模型的噪声会一起变化。"
+summaryZh: "两段证据已经到场，k 从 2 调到 4 又请来了谁？看看多出来的上下文里，有几位只是来凑热闹。"
 ---
 
 ## Worked example

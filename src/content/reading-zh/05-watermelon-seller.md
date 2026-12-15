@@ -2,7 +2,7 @@
 category: "essays"
 weight: 5
 title: "卖瓜的人"
-description: "洪倪 2026 年散文集以彰化海线、家庭记忆、离乡生活与个人写作的隐私边界为线索。"
+description: "离乡以后，家里的事能写到哪一页？洪倪从彰化海线写到记忆里那条看不见的界线。"
 byline: "洪倪 · 散文集"
 signal: "读者榜单线索 · 入选 Readmoo 2026 年度文学人气名单"
 sourceLabel: "中央社出版信息与书介"

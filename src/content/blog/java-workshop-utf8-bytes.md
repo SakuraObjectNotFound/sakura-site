@@ -1,13 +1,13 @@
 ---
 title: "Budgeting UTF-8 messages in bytes"
-description: "The queue enforces a byte limit while the editor counts each Chinese character as one unit."
+description: "The message passed the character count and failed the UTF-8 weigh-in. The queue enforces a byte limit while the editor counts each Chinese character as one unit."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
+summaryZh: "字符数刚刚好，UTF-8 称重时却超标了。消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 ---
 
 Archive date 2026-10-11. First published on 2026-12-12.

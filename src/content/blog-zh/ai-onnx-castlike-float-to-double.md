@@ -1,6 +1,6 @@
 ---
 title: "ONNX CastLike：浮点 转 DOUBLE"
-description: "在 ONNX 23 号算子集中观察对齐目标类型。固定 test_castlike_FLOAT_to_DOUBLE 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX CastLike（opset 23，test_castlike_FLOAT_to_DOUBLE）中，input 展平后下标 6 处的值从 0.7781568 改为 1.778157。把两份输出叠起来，容差之外只亮一个点。"
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

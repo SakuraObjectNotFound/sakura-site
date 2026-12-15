@@ -1,6 +1,6 @@
 ---
 title: "为序列定义排序：Java 查询实验 OrderByClause"
-description: "在 Java 17 中用 Saxon-HE 12.5 为序列定义排序。本例并排记录每次查询返回的条目数量和内容，跟踪 OrderByClause 在不同输入上的结果。"
+description: "从 for $i in (1, 3, 2) order by $i return ($i, 2) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 6、3、3 项。只拿第一项就走，哪一轮会落下东西？"
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

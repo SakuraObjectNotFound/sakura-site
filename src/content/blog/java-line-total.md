@@ -1,10 +1,10 @@
 ---
 title: "Cross-check extracted invoice totals"
-description: "Individually valid numbers can still disagree. For a fixture with no tax or discount, sum the line amounts in cents and compare with the printed total."
+description: "Let the line items and the invoice total meet at the bottom. Individually valid numbers can still disagree. For a fixture with no tax or discount, sum the line amounts in cents and compare with the printed total."
 pubDate: "2026-06-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
+summaryZh: "总金额和明细分开算，请它们在最后一行碰头。三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
 ---
 
 > Series date 2026-06-30. Written and first posted on 12 December 2026.

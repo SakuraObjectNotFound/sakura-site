@@ -1,6 +1,6 @@
 ---
 title: "jax 0.9.1 · collect_profile.collect_profile 增加显式参数 xprof_options"
-description: "对照 jax 的 0.8.3 和 0.9.1 两份 Python 发行文件，collect_profile.collect_profile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "collect_profile.collect_profile 在 jax 0.9.1 明列了 xprof_options，0.8.3 的签名没列这一项。升级前先认认这位新同事，它有默认值吗？"
 pubDate: 2026-03-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-02", "source": "https://pypi.org/project/jax/0.9.1/#files", "publisher": "jax · PyPI"}

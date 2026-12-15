@@ -1,6 +1,6 @@
 ---
 title: "google-genai 1.64.0 · aiohttp 的依赖声明有变化"
-description: "对照 google-genai 1.63.0 与 1.64.0 的发行元数据，检查 aiohttp 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "这趟升级带谁同行，发行包和锁文件得分开问。google-genai 1.63.0 → 1.64.0，aiohttp 的声明从「未列入直接依赖」变为「>=3.10.11」。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/google-genai/1.64.0/#files", "publisher": "google-genai · PyPI"}

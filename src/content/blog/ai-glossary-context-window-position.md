@@ -1,13 +1,13 @@
 ---
 title: "A context window has both a size and a reading order"
-description: "A context window sets a limit on tokens in a request. In document questions, the position of an answer-bearing passage also matters."
+description: "It all fits. Now where did the crucial sentence sit? Move one clue around the context window and see whether the seating plan matters."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "上下文窗口描述一次请求能容纳的 token 数。长文档问答还取决于答案线索落在输入的什么位置。"
+summaryZh: "资料全塞进去了，关键一句坐在第几排？把同一条线索换几个位置，试试上下文窗口里的座次有多重要。"
 ---
 
 ## Worked example

@@ -1,13 +1,13 @@
 ---
 title: "Finding index 60 after ONNX Flatten (axis = 1)"
-description: "Arrange 120 values in a 2 × 60 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+description: "Same values, new seating plan. Can you find the old seat? With axis = 1, arrange 120 values in a 2 × 60 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "把 120 个值排成 2 行、60 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "数字重新排队，原来的座位号还认得吗？axis = 1 时，把 120 个值排成 2 行、60 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
 ---
 
 Keep the first dimension as the row count. The other three give 3 × 4 × 5 = 60 columns. Each row holds one sample.

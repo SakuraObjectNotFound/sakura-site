@@ -1,13 +1,13 @@
 ---
 title: "accelerate 1.14.0 · TensorBoardTracker.log_images makes this parameter optional: step"
-description: "Comparing the 1.13.0 and 1.14.0 Python distributions reveals a change to TensorBoardTracker.log_images. The source definitions identify the named parameters and which ones have no default."
+description: "One fewer required field. Who gets a breather? With accelerate 1.13.0 → 1.14.0, TensorBoardTracker.log_images lets you omit step."
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://pypi.org/project/accelerate/1.14.0/#files", "publisher": "accelerate · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 accelerate 的 1.13.0 和 1.14.0 两份 Python 发行文件，TensorBoardTracker.log_images 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "必填栏少了一项，谁松了口气？accelerate 1.13.0 → 1.14.0，TensorBoardTracker.log_images 的 step 可以省略了。"
 updatedDate: 2026-12-12
 ---
 

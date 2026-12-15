@@ -1,6 +1,6 @@
 ---
 title: "用分隔符连接文本：Java 查询实验 string-join"
-description: "在 Java 17 中用 Saxon-HE 12.5 用分隔符连接文本。本例并排记录每次查询返回的条目数量和内容，跟踪 string-join 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 fn:string-join(string-to-codepoints('abc'), '-') 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:integer → xs:boolean。"
 pubDate: 2026-08-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "diffusers 0.41.0 · model_loading_utils.load_state_dict 移除显式参数 dduf_entries"
-description: "对照 diffusers 的 0.40.0 和 0.41.0 两份 Python 发行文件，model_loading_utils.load_state_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名划掉一个名字，包装层收到消息了吗？diffusers 0.40.0 → 0.41.0，model_loading_utils.load_state_dict 不再显式列出 dduf_entries。"
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/diffusers/0.41.0/#files", "publisher": "diffusers · PyPI"}

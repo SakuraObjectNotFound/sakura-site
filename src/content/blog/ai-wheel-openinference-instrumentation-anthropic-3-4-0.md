@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-anthropic 3.4.0 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-anthropic manifests for 3.3.9 and 3.4.0 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In openinference-instrumentation-anthropic, openinference-instrumentation went from “>=0.1.82” in 3.3.9 to “>=0.1.83” in 3.4.0."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/openinference-instrumentation-anthropic/3.4.0/#files", "publisher": "openinference-instrumentation-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-anthropic 3.3.9 与 3.4.0 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。openinference-instrumentation-anthropic 3.3.9 → 3.4.0，openinference-instrumentation 的声明从「>=0.1.82」变为「>=0.1.83」。"
 updatedDate: 2026-12-12
 ---
 

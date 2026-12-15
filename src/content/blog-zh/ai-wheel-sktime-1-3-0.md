@@ -1,6 +1,6 @@
 ---
 title: "sktime 1.3.0 · 安装所需的 Python 版本"
-description: "对照 sktime 1.2.0 与 1.3.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "轮子到了，先看看车轴配不配。sktime 1.2.0 → 1.3.0，Requires-Python 的声明从「<3.15,>=3.10」变为「<3.16,>=3.11」。"
 pubDate: 2026-11-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-08", "source": "https://pypi.org/project/sktime/1.3.0/#files", "publisher": "sktime · PyPI"}

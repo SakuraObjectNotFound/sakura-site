@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.copySign with contrasting Java inputs"
-description: "Trace FastMath.copySign in Apache Commons Math 3.6.1 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Put the calls side by side and give the signature flashcards a rest. In Apache Commons Math 3.6.1, FastMath.copySign(1d, 2.0) returns 1.0 and FastMath.copySign(1d, -2.0) returns -1.0."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.copySign 将符号复制到另一数值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两个调用放到一起，比背签名管用。用 Apache Commons Math 3.6.1 试一次，FastMath.copySign(1d, 2.0) 得到 1.0，FastMath.copySign(1d, -2.0) 得到 -1.0。"
 ---
 
 `FastMath.copySign(1d, 2.0)` yields `1.0` and `FastMath.copySign(1d, -2.0)` yields `-1.0`. Run both calls again after upgrading the library and check the results against this pair.

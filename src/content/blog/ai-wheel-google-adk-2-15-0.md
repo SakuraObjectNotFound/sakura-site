@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.15.0 · interactions_utils.generate_content_via_interactions adds the named parameter exclude_runtime_tag"
-description: "Comparing the 2.14.1 and 2.15.0 Python distributions reveals a change to interactions_utils.generate_content_via_interactions. The source definitions identify the named parameters and which ones have no default."
+description: "Compare interactions_utils.generate_content_via_interactions in google-adk 2.14.1 and 2.15.0. The newer signature names exclude_runtime_tag explicitly. A quick code review puzzle. Which entry just got a name tag?"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/google-adk/2.15.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 2.14.1 和 2.15.0 两份 Python 发行文件，interactions_utils.generate_content_via_interactions 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 google-adk 2.14.1 升到 2.15.0，exclude_runtime_tag 出现在 interactions_utils.generate_content_via_interactions 的显式形参里。代码评审里的一道眼力题，哪一项刚有了名牌？"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.7.11 · app.get_cached_model adds the named parameter revision"
-description: "Comparing the 0.7.10 and 0.7.11 Python distributions reveals a change to app.get_cached_model. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. app.get_cached_model names revision explicitly in mlx-vlm 0.7.11. The 0.7.10 signature leaves it off the list."
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/mlx-vlm/0.7.11/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.7.10 和 0.7.11 两份 Python 发行文件，app.get_cached_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。app.get_cached_model 在 mlx-vlm 0.7.11 明列了 revision，0.7.10 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

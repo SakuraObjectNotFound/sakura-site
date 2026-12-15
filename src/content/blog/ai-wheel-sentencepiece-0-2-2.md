@@ -1,13 +1,13 @@
 ---
 title: "sentencepiece 0.2.2 · SentencePieceProcessor.SampleEncodeAndScore adds the named parameter return_type"
-description: "Comparing the 0.2.1 and 0.2.2 Python distributions reveals a change to SentencePieceProcessor.SampleEncodeAndScore. The source definitions identify the named parameters and which ones have no default."
+description: "SentencePieceProcessor.SampleEncodeAndScore names return_type explicitly in sentencepiece 0.2.2. The 0.2.1 signature leaves it off the list. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-07-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-12", "source": "https://pypi.org/project/sentencepiece/0.2.2/#files", "publisher": "sentencepiece · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 sentencepiece 的 0.2.1 和 0.2.2 两份 Python 发行文件，SentencePieceProcessor.SampleEncodeAndScore 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "SentencePieceProcessor.SampleEncodeAndScore 在 sentencepiece 0.2.2 明列了 return_type，0.2.1 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

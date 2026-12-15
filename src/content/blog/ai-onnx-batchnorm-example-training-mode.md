@@ -1,13 +1,13 @@
 ---
 title: "BatchNormalization in ONNX — training mode"
-description: "Trace BatchNormalization on fixture test_batchnorm_example_training_mode at opset 15. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_batchnorm_example_training_mode (opset 15), flat index 60 of x goes from -0.6724604 to 0.3275396. Spot the difference gets busy with 42 changed output values."
 pubDate: 2026-11-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 15 号算子集中观察按通道归一化。固定 test_batchnorm_example_training_mode 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX BatchNormalization（opset 15，test_batchnorm_example_training_mode）中，x 展平后下标 60 处的值从 -0.6724604 改为 0.3275396。找不同有点费眼睛，这一轮输出共变了 42 处。"
 ---
 
 The channel statistics, scale and bias each affect the observed output.

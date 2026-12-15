@@ -1,13 +1,13 @@
 ---
 title: "Evaluating base64Binary on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine base64Binary. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with xs:base64Binary(xs:hexBinary(\"01020304\")). Saxon-HE 12.5 returns one item per query with these types in order — xs:base64Binary → xs:hexBinary → xs:base64Binary. Same number of seats filled. Check the names each round."
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 在 Java 中转换Base64 二进制值。本例并排记录每次查询返回的条目数量和内容，跟踪 base64Binary 在不同输入上的结果。"
+summaryZh: "从 xs:base64Binary(xs:hexBinary(\"01020304\")) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:base64Binary → xs:hexBinary → xs:base64Binary。座位都坐满了，看看每轮坐的是谁。"
 ---
 
 The first query is `xs:base64Binary(xs:hexBinary("01020304"))`.

@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.30 · naflexvit.get_block_fn adds the named parameter block_idx"
-description: "Comparing the 1.0.29 and 1.0.30 Python distributions reveals a change to naflexvit.get_block_fn. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? timm 1.0.30 adds block_idx to the named parameters of naflexvit.get_block_fn compared with 1.0.29."
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://pypi.org/project/timm/1.0.30/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.29 和 1.0.30 两份 Python 发行文件，naflexvit.get_block_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？timm 1.0.29 → 1.0.30，naflexvit.get_block_fn 新增显式参数 block_idx。"
 updatedDate: 2026-12-12
 ---
 

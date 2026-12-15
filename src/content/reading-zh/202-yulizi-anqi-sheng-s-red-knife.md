@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "安期生"
-description: "黄公只带走了安期生手里的刀，便以为自己也能驭虎。"
+description: "刀已经从安期生手里借来了，老虎会认这把刀，还是认拿刀的人？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

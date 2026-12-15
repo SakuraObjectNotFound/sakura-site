@@ -1,13 +1,13 @@
 ---
 title: "agno 3.2.0 · AgentOSClient.get_session_runs adds the named parameter limit"
-description: "Comparing the 3.1.12 and 3.2.0 Python distributions reveals a change to AgentOSClient.get_session_runs. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. agno 3.2.0 adds limit to the named parameters of AgentOSClient.get_session_runs compared with 3.1.12."
 pubDate: 2026-11-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-12", "source": "https://pypi.org/project/agno/3.2.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 3.1.12 和 3.2.0 两份 Python 发行文件，AgentOSClient.get_session_runs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。agno 3.1.12 → 3.2.0，AgentOSClient.get_session_runs 新增显式参数 limit。"
 updatedDate: 2026-12-12
 ---
 

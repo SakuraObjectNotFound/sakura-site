@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Estimating a tail after the first cutoff"
-description: "A scheduler allocating uniformly across integer slots two through eight. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A scheduler allocating uniformly across integer slots two through eight (thresholds 3 → 6). Past the first gate, the chance of clearing the higher one is about 40%. Count the survivors again."
 pubDate: 2026-09-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配，两道门槛为 3 → 6。过了第一关，再过高门槛的把握约有 40%。分母得重新点名。"
 ---
 
 Conditional probability ≈ **40%**.

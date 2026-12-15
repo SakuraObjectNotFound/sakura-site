@@ -1,13 +1,13 @@
 ---
 title: "lm-eval 0.4.12 · utils.chunks adds the named parameter _iter"
-description: "Comparing the 0.4.11 and 0.4.12 Python distributions reveals a change to utils.chunks. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. Compare utils.chunks in lm-eval 0.4.11 and 0.4.12. The newer signature names _iter explicitly."
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/lm-eval/0.4.12/#files", "publisher": "lm-eval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 lm-eval 的 0.4.11 和 0.4.12 两份 Python 发行文件，utils.chunks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。从 lm-eval 0.4.11 升到 0.4.12，_iter 出现在 utils.chunks 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.109.0 · HuggingFaceTokenizer.from_pretrained 增加显式参数 artifacts_path"
-description: "对照 docling-core 的 2.108.0 和 2.109.0 两份 Python 发行文件，HuggingFaceTokenizer.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？docling-core 2.108.0 → 2.109.0，HuggingFaceTokenizer.from_pretrained 新增显式参数 artifacts_path。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/docling-core/2.109.0/#files", "publisher": "docling-core · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "gemma-4-31b 在 cerebras 的输入单价记录"
-description: "2026-07-01 的 Models.dev 记录列出了 gemma-4-31b 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00960008 美元。"
+description: "2026-07-01 的 Models.dev 给 cerebras 上的 gemma-4-31b 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.00960008 美元。这份样例的输入比回答长，贵的也一定是它吗？"
 pubDate: 2026-07-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-01", "source": "https://github.com/anomalyco/models.dev/blob/fbd0eac493ef91be30dfc1a68291833e5d7c3f17/providers/cerebras/models/gemma-4-31b.toml", "publisher": "Models.dev"}

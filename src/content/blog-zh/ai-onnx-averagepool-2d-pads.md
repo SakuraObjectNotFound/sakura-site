@@ -1,6 +1,6 @@
 ---
 title: "ONNX AveragePool：2 维 填充"
-description: "在 ONNX 22 号算子集中观察局部平均池化。固定 test_averagepool_2d_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX AveragePool（opset 22，test_averagepool_2d_pads）中，x 展平后下标 1176 处的值从 0.4209183 改为 1.420918。只动了一个数，输出却要画 9 个圈才能标完。"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

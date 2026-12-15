@@ -1,10 +1,10 @@
 ---
 title: "Normalise units in extracted dimensions"
-description: "A catalogue stores millimetres while suppliers also use centimetres. Carry the unit alongside the number and route unsupported units to a reviewer."
+description: "Ten and a hundred might agree once you introduce their units. A catalogue stores millimetres while suppliers also use centimetres. Carry the unit alongside the number and route unsupported units to a reviewer."
 pubDate: "2026-06-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "目录一侧用毫米，供应商一侧混用厘米。让单位和值一起进入转换函数，未知单位单独处理，避免把英寸当毫米入库。"
+summaryZh: "商品尺寸里的 10 和 100，换完单位可能刚好握手。目录一侧用毫米，供应商一侧混用厘米。让单位和值一起进入转换函数，未知单位单独处理，避免把英寸当毫米入库。"
 ---
 
 > Series date 2026-06-26. Written and first posted on 12 December 2026.

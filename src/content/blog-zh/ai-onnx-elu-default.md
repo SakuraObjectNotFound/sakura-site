@@ -1,6 +1,6 @@
 ---
 title: "ONNX Elu：默认参数"
-description: "在 ONNX 22 号算子集中观察ELU 激活。固定 test_elu_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在输出里玩找不同，这局只需圈一处。ONNX Elu（opset 22，test_elu_default）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 pubDate: 2026-02-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

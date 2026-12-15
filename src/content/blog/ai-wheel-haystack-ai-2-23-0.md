@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 2.23.0 · from_function.tool adds the named parameter outputs_to_string"
-description: "Comparing the 2.22.0 and 2.23.0 Python distributions reveals a change to from_function.tool. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. from_function.tool names outputs_to_string explicitly in haystack-ai 2.23.0. The 2.22.0 signature leaves it off the list."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-27", "source": "https://pypi.org/project/haystack-ai/2.23.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.22.0 和 2.23.0 两份 Python 发行文件，from_function.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。from_function.tool 在 haystack-ai 2.23.0 明列了 outputs_to_string，2.22.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

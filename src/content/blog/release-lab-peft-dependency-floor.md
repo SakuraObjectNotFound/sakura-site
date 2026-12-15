@@ -1,13 +1,13 @@
 ---
 title: "Testing the dependency floor of a PEFT adapter project"
-description: "PEFT 0.18.1 corrected a regression that inadvertently required Transformers 4.52 or later. Supporting an older training environment entails three different checks: resolving packages, importing them and loading the adapter."
+description: "The training run tripped over a dependency at the starting line. PEFT 0.18.1 corrected a regression that inadvertently required Transformers 4.52 or later."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI News", "peft"]
 featured: false
 draft: false
-summaryZh: "PEFT 0.18.1 修正了一项回归：此前意外要求 Transformers 至少为 4.52。打算支持旧训练环境时，需要知道依赖求解、导入模块和装载适配器分别能走多远。"
+summaryZh: "训练还没起跑，依赖版本先在起点绊了一跤。PEFT 0.18.1 修正了一项回归：此前意外要求 Transformers 至少为 4.52。打算支持旧训练环境时，需要知道依赖求解、导入模块和装载适配器分别能走多远。"
 ---
 
 PEFT 0.18.1 corrected a regression that inadvertently required Transformers 4.52 or later. Supporting an older training environment entails three different checks: resolving packages, importing them and loading the adapter. [huggingface/peft v0.18.1 · 2026-01-09](https://github.com/huggingface/peft/releases/tag/v0.18.1)

@@ -1,13 +1,13 @@
 ---
 title: "llama-index-embeddings-huggingface 0.7.0 · the Python installation requirement"
-description: "Compare the llama-index-embeddings-huggingface manifests for 0.6.1 and 0.7.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In llama-index-embeddings-huggingface, Requires-Python went from “<4.0,>=3.9” in 0.6.1 to “<4.0,>=3.10” in 0.7.0. Measure the interpreter before packing it for deployment."
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-embeddings-huggingface/0.7.0/#files", "publisher": "llama-index-embeddings-huggingface · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-embeddings-huggingface 0.6.1 与 0.7.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "llama-index-embeddings-huggingface 0.6.1 → 0.7.0，Requires-Python 的声明从「<4.0,>=3.9」变为「<4.0,>=3.10」。部署前先给解释器量个身高。"
 updatedDate: 2026-12-12
 ---
 

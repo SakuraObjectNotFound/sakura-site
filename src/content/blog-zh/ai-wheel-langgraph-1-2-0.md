@@ -1,6 +1,6 @@
 ---
 title: "langgraph 1.2.0 · func.task 增加显式参数 timeout"
-description: "对照 langgraph 的 1.1.10 和 1.2.0 两份 Python 发行文件，func.task 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？func.task 在 langgraph 1.2.0 明列了 timeout，1.1.10 的签名没列这一项。"
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/langgraph/1.2.0/#files", "publisher": "langgraph · PyPI"}

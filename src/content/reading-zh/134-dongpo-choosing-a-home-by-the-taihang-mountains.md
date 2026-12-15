@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "太行卜居"
-description: "一顿饭和一番谈山的闲话，动摇了苏轼的居住打算。"
+description: "饭还在桌上，苏轼心里的新家已经挪了地方。太行山究竟有多诱人？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

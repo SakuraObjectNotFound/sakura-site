@@ -1,13 +1,13 @@
 ---
 title: "llama-index-embeddings-openai 0.6.0 · the Python installation requirement"
-description: "Compare the llama-index-embeddings-openai manifests for 0.5.2 and 0.6.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "The wheel has arrived. Will it fit the axle? In llama-index-embeddings-openai, Requires-Python went from “<4.0,>=3.9” in 0.5.2 to “<4.0,>=3.10” in 0.6.0."
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-embeddings-openai/0.6.0/#files", "publisher": "llama-index-embeddings-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-embeddings-openai 0.5.2 与 0.6.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "轮子到了，先看看车轴配不配。llama-index-embeddings-openai 0.5.2 → 0.6.0，Requires-Python 的声明从「<4.0,>=3.9」变为「<4.0,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

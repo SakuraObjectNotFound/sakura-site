@@ -1,13 +1,13 @@
 ---
 title: "Beta distribution — Measuring the width of the middle half"
-description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Give the extremes a break. The middle half spans about 0.22831657."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。两端最抢镜的先歇一会儿，中间那半截跨度约 0.22831657。"
 ---
 
 Interquartile range ≈ **0.22831657**.

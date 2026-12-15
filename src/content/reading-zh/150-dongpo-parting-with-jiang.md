@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "别姜君"
-description: "姜君要走了，苏轼用两首诗交代离别后的日子。"
+description: "送别的诗写了两首，写着写着，笔就走到了分别以后的日子。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

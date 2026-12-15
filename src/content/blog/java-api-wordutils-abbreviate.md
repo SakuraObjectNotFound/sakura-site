@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.abbreviate with contrasting Java inputs"
-description: "Trace WordUtils.abbreviate in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A boundary case hiding between two quotation marks. In Apache Commons Text 1.13.0, WordUtils.abbreviate(\"0123456789\", 0, 5, \"\") returns 01234 and WordUtils.abbreviate(\"0123456789\", 0, -1, \"\") returns 0123456789."
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.abbreviate 限宽显示长文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Text 1.13.0 试一次，WordUtils.abbreviate(\"0123456789\", 0, 5, \"\") 得到 01234，WordUtils.abbreviate(\"0123456789\", 0, -1, \"\") 得到 0123456789。"
 ---
 
 `WordUtils.abbreviate("0123456789", 0, 5, "")` yields `01234` and `WordUtils.abbreviate("0123456789", 0, -1, "")` yields `0123456789`. Run both calls again after upgrading the library and check the results against this pair.

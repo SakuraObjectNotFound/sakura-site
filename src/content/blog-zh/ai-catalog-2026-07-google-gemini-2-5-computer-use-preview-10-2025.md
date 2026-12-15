@@ -1,6 +1,6 @@
 ---
 title: "gemini-2.5-computer-use-preview-10-2025 在 google 的上下文上限记录"
-description: "2026-07-24 的 Models.dev 记录列出了 gemini-2.5-computer-use-preview-10-2025 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.02024 美元。"
+description: "回答按千算，提问也要过秤。2026-07-24 的 Models.dev 给 google 上的 gemini-2.5-computer-use-preview-10-2025 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.02024 美元。"
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-24", "source": "https://github.com/anomalyco/models.dev/blob/7dc6b8def46d42bbc5fa67932de245de4711d917/providers/google/models/gemini-2.5-computer-use-preview-10-2025.toml", "publisher": "Models.dev"}

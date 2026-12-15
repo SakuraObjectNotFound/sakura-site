@@ -1,13 +1,13 @@
 ---
 title: "Sinh in ONNX — a one-element change"
-description: "Trace Sinh on fixture test_sinh_example at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. In test_sinh_example (opset 22), flat index 1 of x goes from 0 to 1."
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察双曲正弦。固定 test_sinh_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。ONNX Sinh（opset 22，test_sinh_example）中，x 展平后下标 1 处的值从 0 改为 1。"
 ---
 
 The response to one input unit grows as magnitude increases.

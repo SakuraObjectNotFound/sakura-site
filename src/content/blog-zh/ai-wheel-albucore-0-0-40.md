@@ -1,6 +1,6 @@
 ---
 title: "albucore 0.0.40 · geometric.remap 增加显式参数 dst"
-description: "对照 albucore 的 0.0.39 和 0.0.40 两份 Python 发行文件，geometric.remap 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。geometric.remap 在 albucore 0.0.40 明列了 dst，0.0.39 的签名没列这一项。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/albucore/0.0.40/#files", "publisher": "albucore · PyPI"}

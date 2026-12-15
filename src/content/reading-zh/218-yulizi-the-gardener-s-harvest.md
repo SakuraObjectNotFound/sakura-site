@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "治圃"
-description: "园丁怎样天天给厨房供菜，又能保持园中不匮？"
+description: "厨房天天来取菜，菜园却总有下一顿。跟园丁讨教排菜谱之前的那道功夫。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "deepseek-ai/DeepSeek-V3-0324 on huggingface: the output rate record"
-description: "The 2026-08-13 catalog entry for deepseek-ai/DeepSeek-V3-0324 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.00333184."
+description: "The prompt is longer than the reply. Is it pricier too? At huggingface rates in Models.dev on 2026-08-13, deepseek-ai/DeepSeek-V3-0324 costs about USD 0.00333184 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://github.com/anomalyco/models.dev/blob/e7ff2fb1626c5efb425227ba00ffd1c2137400fe/providers/huggingface/models/deepseek-ai/DeepSeek-V3-0324.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
-summaryZh: "2026-08-13 的 Models.dev 记录列出了 deepseek-ai/DeepSeek-V3-0324 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00333184 美元。"
+summaryZh: "这份样例的输入比回答长，贵的也一定是它吗？按 Models.dev 2026-08-13 的 huggingface 记录，deepseek-ai/DeepSeek-V3-0324 输入 8,192、输出 1,000 个 token，基础文本费约 0.00333184 美元。"
 updatedDate: 2026-12-12
 ---
 

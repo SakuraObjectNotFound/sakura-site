@@ -1,6 +1,6 @@
 ---
 title: "定位节点所在树的根：Java 查询实验 root"
-description: "在 Java 17 中用 Saxon-HE 12.5 定位节点所在树的根。本例并排记录每次查询返回的条目数量和内容，跟踪 root 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 let $var := text {\"a text Node\"} return fn:root($var) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、1 项。"
 pubDate: 2026-01-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

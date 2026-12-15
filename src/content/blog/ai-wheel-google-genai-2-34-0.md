@@ -1,13 +1,13 @@
 ---
 title: "google-genai 2.34.0 · the Python installation requirement"
-description: "Compare the google-genai manifests for 2.33.0 and 2.34.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Will yesterday’s container pass today’s ID check? In google-genai, Requires-Python went from “>=3.10” in 2.33.0 to “>=3.11” in 2.34.0."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/google-genai/2.34.0/#files", "publisher": "google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 google-genai 2.33.0 与 2.34.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "旧镜像拿着昨天的通行证，今天还能进吗？google-genai 2.33.0 → 2.34.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "flax 0.12.6 · spmd.shard_value 增加显式参数 out_sharding"
-description: "对照 flax 的 0.12.5 和 0.12.6 两份 Python 发行文件，spmd.shard_value 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "flax 0.12.5 → 0.12.6，spmd.shard_value 新增显式参数 out_sharding。升级前先认认这位新同事，它有默认值吗？"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/flax/0.12.6/#files", "publisher": "flax · PyPI"}

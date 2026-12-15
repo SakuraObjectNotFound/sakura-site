@@ -1,6 +1,6 @@
 ---
 title: "ONNX And：3 维"
-description: "在 ONNX 7 号算子集中观察逻辑与。固定 test_and3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别怀疑没按保存，差异确实全在容差以内。在 ONNX And 的 test_and3d 样例里，x 展平后下标 30 处的值从 False 改为 True，其余输入不动。"
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

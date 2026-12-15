@@ -1,13 +1,13 @@
 ---
 title: "Gamma distribution — Measuring the width of the middle half"
-description: "Time spent in three independent exponential stages, each averaging two seconds. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Time spent in three independent exponential stages, each averaging two seconds. Stretch a tape from the lower quartile to the upper. It reads about 4.38620528."
 pubDate: 2026-07-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。这把尺从下四分位量到上四分位，读数约为 4.38620528。"
 ---
 
 Interquartile range ≈ **4.38620528**.

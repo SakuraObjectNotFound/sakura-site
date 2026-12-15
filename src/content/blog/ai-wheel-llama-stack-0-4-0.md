@@ -1,13 +1,13 @@
 ---
 title: "llama-stack 0.4.0 · VectorStoresRoutingTable.openai_create_vector_store_file_batch adds the named parameter params"
-description: "Comparing the 0.3.5 and 0.4.0 Python distributions reveals a change to VectorStoresRoutingTable.openai_create_vector_store_file_batch. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? llama-stack 0.4.0 adds params to the named parameters of VectorStoresRoutingTable.openai_create_vector_store_file_batch compared with 0.3.5."
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-06", "source": "https://pypi.org/project/llama-stack/0.4.0/#files", "publisher": "llama-stack · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-stack 的 0.3.5 和 0.4.0 两份 Python 发行文件，VectorStoresRoutingTable.openai_create_vector_store_file_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？llama-stack 0.3.5 → 0.4.0，VectorStoresRoutingTable.openai_create_vector_store_file_batch 新增显式参数 params。"
 updatedDate: 2026-12-12
 ---
 

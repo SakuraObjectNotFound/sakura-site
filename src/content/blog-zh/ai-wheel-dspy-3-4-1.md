@@ -1,6 +1,6 @@
 ---
 title: "dspy 3.4.1 · TwoStepAdapter.format_user_message_content 增加显式参数 main_request"
-description: "对照 dspy 的 3.4.0 和 3.4.1 两份 Python 发行文件，TwoStepAdapter.format_user_message_content 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。TwoStepAdapter.format_user_message_content 在 dspy 3.4.1 明列了 main_request，3.4.0 的签名没列这一项。"
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/project/dspy/3.4.1/#files", "publisher": "dspy · PyPI"}

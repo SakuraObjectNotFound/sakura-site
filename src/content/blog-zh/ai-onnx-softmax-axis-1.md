@@ -1,6 +1,6 @@
 ---
 title: "ONNX Softmax：轴 1"
-description: "在 ONNX 13 号算子集中观察归一化概率。固定 test_softmax_axis_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Softmax 的 test_softmax_axis_1 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。只动了一个数，输出却要画 4 个圈才能标完。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "dashscope 1.26.5 · OmniRealtimeConversation.update_session 增加显式参数 input_audio_config"
-description: "对照 dashscope 的 1.26.4 和 1.26.5 两份 Python 发行文件，OmniRealtimeConversation.update_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "dashscope 1.26.4 → 1.26.5，OmniRealtimeConversation.update_session 新增显式参数 input_audio_config。这个名字终于能在签名里点到了。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/dashscope/1.26.5/#files", "publisher": "dashscope · PyPI"}

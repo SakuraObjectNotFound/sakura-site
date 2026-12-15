@@ -1,6 +1,6 @@
 ---
 title: "numpyro 0.22.0 · HMC.postprocess_fn 增加显式参数 model_args"
-description: "对照 numpyro 的 0.21.0 和 0.22.0 两份 Python 发行文件，HMC.postprocess_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "numpyro 0.21.0 → 0.22.0，HMC.postprocess_fn 新增显式参数 model_args。把两版签名叠在一起，这个名字就冒出来了。"
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/project/numpyro/0.22.0/#files", "publisher": "numpyro · PyPI"}

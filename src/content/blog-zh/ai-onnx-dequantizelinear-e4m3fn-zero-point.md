@@ -1,6 +1,6 @@
 ---
 title: "ONNX DequantizeLinear：e4m3fn 零点"
-description: "在 ONNX 23 号算子集中观察线性反量化。固定 test_dequantizelinear_e4m3fn_zero_point 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "把两份输出叠起来，容差之外只亮一个点。ONNX DequantizeLinear（opset 23，test_dequantizelinear_e4m3fn_zero_point）中，x 展平后下标 2 处的值从 56 改为 57。"
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

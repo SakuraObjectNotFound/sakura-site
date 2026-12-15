@@ -1,13 +1,13 @@
 ---
 title: "step-3.7-flash on stepfun: the input rate record"
-description: "The 2026-06-29 catalog entry for step-3.7-flash records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0027884."
+description: "The model takes the question. The calculator takes the check. Price 8,192 input and 1,000 output tokens for step-3.7-flash on stepfun using the 2026-06-29 Models.dev snapshot. Base text cost comes to about USD 0.0027884."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://github.com/anomalyco/models.dev/blob/bf2166576d0f7c14f3ed5e7954d4f90fd902adeb/providers/stepfun/models/step-3.7-flash.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "stepfun"]
 featured: false
 draft: false
-summaryZh: "2026-06-29 的 Models.dev 记录列出了 step-3.7-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0027884 美元。"
+summaryZh: "模型负责接话，这次请计算器负责接账单。2026-06-29 的 Models.dev 给 stepfun 上的 step-3.7-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0027884 美元。"
 updatedDate: 2026-12-12
 ---
 

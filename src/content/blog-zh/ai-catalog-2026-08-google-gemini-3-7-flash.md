@@ -1,6 +1,6 @@
 ---
 title: "gemini-3.7-flash 在 google 的输出单价记录"
-description: "2026-08-13 的 Models.dev 记录列出了 gemini-3.7-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.009894 美元。"
+description: "如果模型开了家复印店，这单该收多少？按 Models.dev 2026-08-13 的 google 记录，gemini-3.7-flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.009894 美元。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://github.com/anomalyco/models.dev/blob/0012011936a24dcd24b0d4242ed9be27e2b77495/providers/google/models/gemini-3.7-flash.toml", "publisher": "Models.dev"}

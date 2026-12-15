@@ -1,13 +1,13 @@
 ---
 title: "torchao 0.16.0 · mx_mm.forward adds the named parameter mxfp8_dim0_cast_kernel_choice"
-description: "Comparing the 0.15.0 and 0.16.0 Python distributions reveals a change to mx_mm.forward. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? mx_mm.forward names mxfp8_dim0_cast_kernel_choice explicitly in torchao 0.16.0. The 0.15.0 signature leaves it off the list."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/torchao/0.16.0/#files", "publisher": "torchao · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torchao 的 0.15.0 和 0.16.0 两份 Python 发行文件，mx_mm.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。mx_mm.forward 在 torchao 0.16.0 明列了 mxfp8_dim0_cast_kernel_choice，0.15.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

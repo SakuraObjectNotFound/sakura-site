@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "导引语"
-description: "深水里的珠子和水面的泡沫，画出了两种心境。"
+description: "水面很忙，一串泡沫追着另一串。再往下看看，那颗珠子在做什么？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

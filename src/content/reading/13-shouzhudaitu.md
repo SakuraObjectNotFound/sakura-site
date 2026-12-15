@@ -3,8 +3,8 @@ category: chinese-fables
 weight: 13
 titleEn: "The Hare and the Tree Stump"
 titleZh: "守株待兔"
-descriptionEn: "Han Feizi’s fable turns one lucky accident into a lesson about evidence, judgment, and policies that outlive their time."
-descriptionZh: "《韩非子·五蠹》借一次偶然收获，讨论证据、判断与沿用旧法治理当世。"
+descriptionEn: "One rabbit hits a stump. The farmer is ready to sign a long lease. Han Fei asks what a single lucky break proves."
+descriptionZh: "兔子只撞了一回树，农夫却打算跟树桩签长约。韩非子算的是哪笔账？"
 bylineEn: "Han Feizi · Wuzhu chapter"
 bylineZh: "韩非《韩非子·五蠹》"
 signalEn: "Public-domain classical fable"

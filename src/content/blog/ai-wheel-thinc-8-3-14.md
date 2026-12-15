@@ -1,13 +1,13 @@
 ---
 title: "thinc 8.3.14 · the Python installation requirement"
-description: "Compare the thinc manifests for 8.3.13 and 8.3.14 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop says yes, CI shakes its head. Ask both interpreters for ID. In thinc, Requires-Python went from “<3.15,>=3.10” in 8.3.13 to “<3.16,>=3.10” in 8.3.14."
 pubDate: 2026-10-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-25", "source": "https://pypi.org/project/thinc/8.3.14/#files", "publisher": "thinc · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 thinc 8.3.13 与 8.3.14 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "本地说能装，CI 摇摇头。先让两边的 Python 报个版本。thinc 8.3.13 → 8.3.14，Requires-Python 的声明从「<3.15,>=3.10」变为「<3.16,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

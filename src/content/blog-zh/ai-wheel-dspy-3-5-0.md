@@ -1,6 +1,6 @@
 ---
 title: "dspy 3.5.0 · execution.prepare 增加显式参数 options"
-description: "对照 dspy 的 3.4.1 和 3.5.0 两份 Python 发行文件，execution.prepare 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 dspy 3.4.1 升到 3.5.0，options 出现在 execution.prepare 的显式形参里。按名字传参的朋友，请核对一下通讯录。"
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-10", "source": "https://pypi.org/project/dspy/3.5.0/#files", "publisher": "dspy · PyPI"}

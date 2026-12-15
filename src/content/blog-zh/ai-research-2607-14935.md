@@ -1,6 +1,6 @@
 ---
 title: "VideoChat3 提醒读者分别评估长视频与流式提问"
-description: "VideoChat3 面向通用视频理解。完整视频回放与边看边问能提供不同的证据，测试前需要写清楚模型在回答那一刻已经看到了什么。"
+description: "一位考生可以倒带，另一位只能边看边答。读 VideoChat3 时，先看两人各自拿到了哪些画面。"
 pubDate: 2026-07-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://arxiv.org/abs/2607.14935v1", "publisher": "arXiv"}

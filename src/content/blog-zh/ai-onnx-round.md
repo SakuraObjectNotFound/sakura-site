@@ -1,6 +1,6 @@
 ---
 title: "ONNX Round：最近整数舍入的单点扰动"
-description: "在 ONNX 22 号算子集中观察最近整数舍入。固定 test_round 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Round 的 test_round 样例里，x 展平后下标 7 处的值从 2.5 改为 3.5，其余输入不动。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 pubDate: 2026-03-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

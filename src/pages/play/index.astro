@@ -8,11 +8,11 @@ const { categories, classics, games } = arcade(zh);
 const catalog = [...games, ...classics];
 const spotlight = games.find((game) => game.id === 'star-drift')!;
 ---
-<ArcadeLayout title={zh ? "浏览器小游戏" : "Browser games"} description={zh ? "浏览益智、记忆、反应、街机和棋盘游戏，支持搜索、收藏和最近玩过。" : "Explore puzzles, memory games, reflex challenges, arcade games and board games. Search the catalog or revisit your favorites and recent games."}>
+<ArcadeLayout title={zh ? "浏览器小游戏" : "Browser games"} description={zh ? "等编译的空档，来一局益智、记忆、反应、街机或棋盘游戏。可以搜索、收藏，也能找回最近玩过的游戏。" : "Build still running? Search puzzles, memory games, reflex challenges, arcade and board games, or revisit favorites and recent picks."}>
   <section class="arcade-hero" aria-labelledby="intro-title">
     <div>
       <h1 id="intro-title">{zh ? "选一局，" : "Pick a game."}<br />{zh ? "现在就玩。" : "Play now."}</h1>
-      <p>{zh ? `从解谜到街机，${catalog.length} 款小游戏打开浏览器就能玩。` : `Choose from ${catalog.length} browser games, from puzzles to arcade classics.`}</p>
+      <p>{zh ? `等编译的工夫，够玩一局吗？浏览器里备了 ${catalog.length} 款小游戏，先挑一个。` : `Time for a round while the build runs? Pick one of ${catalog.length} games in your browser.`}</p>
       <a class="solid-button" href="#catalog">{zh ? "浏览全部游戏" : "Browse all games"} <span aria-hidden="true">↓</span></a>
     </div>
     <a class="spotlight" href={`${base}${spotlight.id}/`}>

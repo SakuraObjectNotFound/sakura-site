@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.4.0 · utils.convert_to_openai_messages adds the named parameter pass_through_unknown_blocks"
-description: "Comparing the 0.3.86 and 1.4.0 Python distributions reveals a change to utils.convert_to_openai_messages. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. utils.convert_to_openai_messages names pass_through_unknown_blocks explicitly in langchain-core 1.4.0. The 0.3.86 signature leaves it off the list."
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/langchain-core/1.4.0/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 的 0.3.86 和 1.4.0 两份 Python 发行文件，utils.convert_to_openai_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。utils.convert_to_openai_messages 在 langchain-core 1.4.0 明列了 pass_through_unknown_blocks，0.3.86 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

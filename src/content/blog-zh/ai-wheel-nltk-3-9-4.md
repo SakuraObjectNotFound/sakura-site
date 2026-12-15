@@ -1,6 +1,6 @@
 ---
 title: "nltk 3.9.4 · texttiling.demo 增加显式参数 similarity_method"
-description: "对照 nltk 的 3.9.3 和 3.9.4 两份 Python 发行文件，texttiling.demo 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "nltk 3.9.3 → 3.9.4，texttiling.demo 新增显式参数 similarity_method。按名字传参的朋友，请核对一下通讯录。"
 pubDate: 2026-03-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-24", "source": "https://pypi.org/project/nltk/3.9.4/#files", "publisher": "nltk · PyPI"}

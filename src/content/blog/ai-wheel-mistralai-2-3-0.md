@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.3.0 · security.get_security adds the named parameter allowed_fields"
-description: "Comparing the 2.2.0 and 2.3.0 Python distributions reveals a change to security.get_security. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? security.get_security names allowed_fields explicitly in mistralai 2.3.0. The 2.2.0 signature leaves it off the list."
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-03", "source": "https://pypi.org/project/mistralai/2.3.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.2.0 和 2.3.0 两份 Python 发行文件，security.get_security 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？security.get_security 在 mistralai 2.3.0 明列了 allowed_fields，2.2.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

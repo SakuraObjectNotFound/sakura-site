@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.14.1 · handlers.is_call_handler_safe adds the named parameter state"
-description: "Comparing the 1.13.0 and 1.14.1 Python distributions reveals a change to handlers.is_call_handler_safe. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. Compare handlers.is_call_handler_safe in crewai 1.13.0 and 1.14.1. The newer signature names state explicitly."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/crewai/1.14.1/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.13.0 和 1.14.1 两份 Python 发行文件，handlers.is_call_handler_safe 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。从 crewai 1.13.0 升到 1.14.1，state 出现在 handlers.is_call_handler_safe 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

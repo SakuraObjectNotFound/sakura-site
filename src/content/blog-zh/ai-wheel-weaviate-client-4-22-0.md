@@ -1,6 +1,6 @@
 ---
 title: "weaviate-client 4.22.0 · Boost.blend 的新定义"
-description: "逐项比对 weaviate-client 4.21.3 与 4.22.0 的 Python 源文件，本次记录定位到 Boost.blend。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "同一路径两次点名，只有新版答了到。weaviate-client 4.21.3 → 4.22.0，新版源码里找到了 Boost.blend，旧包同一路径没有对应定义。"
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-18", "source": "https://pypi.org/project/weaviate-client/4.22.0/#files", "publisher": "weaviate-client · PyPI"}

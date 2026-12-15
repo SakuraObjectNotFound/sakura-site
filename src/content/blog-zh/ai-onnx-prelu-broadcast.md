@@ -1,6 +1,6 @@
 ---
 title: "ONNX PRelu：广播"
-description: "在 ONNX 16 号算子集中观察可学习斜率整流。固定 test_prelu_broadcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。在 ONNX PRelu 的 test_prelu_broadcast 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

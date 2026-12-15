@@ -1,13 +1,13 @@
 ---
 title: "anthropic.claude-opus-5 on amazon-bedrock: the input rate record"
-description: "The 2026-11-19 catalog entry for anthropic.claude-opus-5 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.072556."
+description: "At amazon-bedrock rates in Models.dev on 2026-11-19, anthropic.claude-opus-5 costs about USD 0.072556 in base text fees for 8,192 tokens in and 1,000 out. How many guests live after the decimal point?"
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://github.com/anomalyco/models.dev/blob/4d96b1f6a298191f3f7737a6c252e0fd1a95d80a/providers/amazon-bedrock/models/anthropic.claude-opus-5.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "amazon-bedrock"]
 featured: false
 draft: false
-summaryZh: "2026-11-19 的 Models.dev 记录列出了 anthropic.claude-opus-5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.072556 美元。"
+summaryZh: "按 Models.dev 2026-11-19 的 amazon-bedrock 记录，anthropic.claude-opus-5 输入 8,192、输出 1,000 个 token，基础文本费约 0.072556 美元。小数点后面住着几位房客？"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.upperCase with contrasting Java inputs"
-description: "Trace StringUtils.upperCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.upperCase(\"fOo test THING\") returns FOO TEST THING and StringUtils.upperCase(\"\") returns \"\". An empty string walks in. Does the method name explain what follows?"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.upperCase 将文本转换为大写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.upperCase(\"fOo test THING\") 得到 FOO TEST THING，StringUtils.upperCase(\"\") 得到 \"\"。空字符串往这一站，方法名够解释吗？"
 ---
 
 `StringUtils.upperCase("fOo test THING")` yields `FOO TEST THING` and `StringUtils.upperCase("")` yields `""`. Run both calls again after upgrading the library and check the results against this pair.

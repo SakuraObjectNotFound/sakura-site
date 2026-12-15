@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.8.0 · RunDaoBase.list_all_runs appears in the wheel"
-description: "A comparison of trulens-core 2.7.2 and 2.8.0 locates a change at RunDaoBase.list_all_runs. Both original wheels are available to inspect the definition and its arguments."
+description: "trulens-core 2.8.0 defines RunDaoBase.list_all_runs. The same path in 2.7.2 has no matching definition. Two roll calls at the same path. Only the new release answers."
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-30", "source": "https://pypi.org/project/trulens-core/2.8.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 trulens-core 2.7.2 与 2.8.0 的 Python 源文件，本次记录定位到 RunDaoBase.list_all_runs。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "trulens-core 2.7.2 → 2.8.0，新版源码里找到了 RunDaoBase.list_all_runs，旧包同一路径没有对应定义。同一路径两次点名，只有新版答了到。"
 updatedDate: 2026-12-12
 ---
 

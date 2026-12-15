@@ -1,6 +1,6 @@
 ---
 title: "sentencepiece 0.2.2 · SentencePieceProcessor.SampleEncodeAndScore 增加显式参数 return_type"
-description: "对照 sentencepiece 的 0.2.1 和 0.2.2 两份 Python 发行文件，SentencePieceProcessor.SampleEncodeAndScore 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "SentencePieceProcessor.SampleEncodeAndScore 在 sentencepiece 0.2.2 明列了 return_type，0.2.1 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 pubDate: 2026-07-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-12", "source": "https://pypi.org/project/sentencepiece/0.2.2/#files", "publisher": "sentencepiece · PyPI"}

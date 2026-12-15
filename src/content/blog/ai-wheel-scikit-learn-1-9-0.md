@@ -1,13 +1,13 @@
 ---
 title: "scikit-learn 1.9.0 · estimator_checks.check_array_api_input adds the named parameter device_name"
-description: "Comparing the 1.8.0 and 1.9.0 Python distributions reveals a change to estimator_checks.check_array_api_input. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? estimator_checks.check_array_api_input names device_name explicitly in scikit-learn 1.9.0. The 1.8.0 signature leaves it off the list."
 pubDate: 2026-06-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-02", "source": "https://pypi.org/project/scikit-learn/1.9.0/#files", "publisher": "scikit-learn · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 scikit-learn 的 1.8.0 和 1.9.0 两份 Python 发行文件，estimator_checks.check_array_api_input 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？estimator_checks.check_array_api_input 在 scikit-learn 1.9.0 明列了 device_name，1.8.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

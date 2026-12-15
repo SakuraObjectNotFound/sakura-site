@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.12.1 · Memory.remember 增加显式参数 root_scope"
-description: "对照 crewai 的 1.11.1 和 1.12.1 两份 Python 发行文件，Memory.remember 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。从 crewai 1.11.1 升到 1.12.1，root_scope 出现在 Memory.remember 的显式形参里。"
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-26", "source": "https://pypi.org/project/crewai/1.12.1/#files", "publisher": "crewai · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.2.12 · types.interrupt adds the named parameter response_schema"
-description: "Comparing the 1.2.11 and 1.2.12 Python distributions reveals a change to types.interrupt. The source definitions identify the named parameters and which ones have no default."
+description: "Compare types.interrupt in langgraph 1.2.11 and 1.2.12. The newer signature names response_schema explicitly. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/langgraph/1.2.12/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 的 1.2.11 和 1.2.12 两份 Python 发行文件，types.interrupt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 langgraph 1.2.11 升到 1.2.12，response_schema 出现在 types.interrupt 的显式形参里。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

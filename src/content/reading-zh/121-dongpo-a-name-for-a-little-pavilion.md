@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "名容安亭"
-description: "一座还没盖的小亭，先有了名字。"
+description: "亭子连根柱子都没有，招牌倒可以先挂了。苏轼这回起了个什么名字？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

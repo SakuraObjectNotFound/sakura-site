@@ -1,7 +1,7 @@
 ---
 title: "Tool Calling in Java: Let the LLM Call Your Spring Services"
-description: "A small, safe pattern for exposing Spring beans as LLM tools with Spring AI, including validation, authorization, and the guardrails demos skip."
-summaryZh: "用 Spring AI 把 Spring Bean 暴露成 LLM 工具：参数校验、授权、审计，以及哪些写操作不该开放。"
+description: "A model wants to call your Spring service. Read the form it filled out, then follow the arguments, execution and result through Java."
+summaryZh: "模型说它想调用服务，Java 得先看看它填的表。跟一次 Spring 工具调用，核对参数、执行和返回值。"
 pubDate: 2026-11-18
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]

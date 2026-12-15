@@ -1,13 +1,13 @@
 ---
 title: "MaxPool in ONNX — 2d same lower"
-description: "Trace MaxPool on fixture test_maxpool_2d_same_lower at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_maxpool_2d_same_lower (opset 22), flat index 1536 of x goes from -1.61936 to -0.61936. One edit, one changed output value. Do the indices match too?"
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_2d_same_lower 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX MaxPool（opset 22，test_maxpool_2d_same_lower）中，x 展平后下标 1536 处的值从 -1.61936 改为 -0.61936。改一个，动一个。可它们的下标也一样吗？"
 ---
 
 A changed value affects a window only if it changes the winning value or index.

@@ -1,6 +1,6 @@
 ---
 title: "ONNX RMSNormalization：沿轴 1 处理 2 维张量"
-description: "在 ONNX 23 号算子集中观察均方根归一化。固定 test_rms_normalization_2d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 4 处。在 ONNX RMSNormalization 的 test_rms_normalization_2d_axis1 样例里，X 展平后下标 6 处的值从 0.9500884 改为 1.950089，其余输入不动。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

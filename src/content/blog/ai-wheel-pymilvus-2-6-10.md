@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 2.6.10 · AsyncGrpcHandler.ensure_channel_ready adds the named parameter timeout"
-description: "Comparing the 2.6.9 and 2.6.10 Python distributions reveals a change to AsyncGrpcHandler.ensure_channel_ready. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? AsyncGrpcHandler.ensure_channel_ready names timeout explicitly in pymilvus 2.6.10. The 2.6.9 signature leaves it off the list."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/pymilvus/2.6.10/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 2.6.9 和 2.6.10 两份 Python 发行文件，AsyncGrpcHandler.ensure_channel_ready 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。AsyncGrpcHandler.ensure_channel_ready 在 pymilvus 2.6.10 明列了 timeout，2.6.9 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

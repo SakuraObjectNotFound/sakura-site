@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.3.2 · anthropic in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.3.1 and 1.3.2 to see how anthropic affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-anthropic, anthropic went from “<1.0.0,>=0.75.0” in 1.3.1 to “<1.0.0,>=0.78.0” in 1.3.2. An environment is a group photo. Direct dependencies are just the front row."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-06", "source": "https://pypi.org/project/langchain-anthropic/1.3.2/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.3.1 与 1.3.2 的发行元数据，检查 anthropic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-anthropic 1.3.1 → 1.3.2，anthropic 的声明从「<1.0.0,>=0.75.0」变为「<1.0.0,>=0.78.0」。装好的环境像张合影，直接依赖只是前排。"
 updatedDate: 2026-12-12
 ---
 

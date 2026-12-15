@@ -1,6 +1,6 @@
 ---
 title: "ONNX SoftmaxCrossEntropyLoss：求和"
-description: "在 ONNX 13 号算子集中观察交叉熵损失。固定 test_sce_sum 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX SoftmaxCrossEntropyLoss（opset 13，test_sce_sum）中，x 展平后下标 7 处的值从 0.891773 改为 1.891773。"
 pubDate: 2026-07-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

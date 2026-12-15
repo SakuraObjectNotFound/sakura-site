@@ -1,6 +1,6 @@
 ---
 title: "anthropic 1.2.0 · Files.list 增加显式参数 ids"
-description: "对照 anthropic 的 1.1.0 和 1.2.0 两份 Python 发行文件，Files.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。anthropic 1.1.0 → 1.2.0，Files.list 新增显式参数 ids。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/anthropic/1.2.0/#files", "publisher": "anthropic · PyPI"}

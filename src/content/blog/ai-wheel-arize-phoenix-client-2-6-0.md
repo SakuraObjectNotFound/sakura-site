@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 2.6.0 · Datasets.create_dataset adds the named parameter split_key"
-description: "Comparing the 2.5.0 and 2.6.0 Python distributions reveals a change to Datasets.create_dataset. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. Compare Datasets.create_dataset in arize-phoenix-client 2.5.0 and 2.6.0. The newer signature names split_key explicitly."
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/arize-phoenix-client/2.6.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 2.5.0 和 2.6.0 两份 Python 发行文件，Datasets.create_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。从 arize-phoenix-client 2.5.0 升到 2.6.0，split_key 出现在 Datasets.create_dataset 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

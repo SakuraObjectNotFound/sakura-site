@@ -1,10 +1,10 @@
 ---
 title: "Test the exact expiry boundary of session memory"
-description: "Pass the observation time into the policy function. Enforce the boundary on reads so delayed cache cleanup does not extend retention."
+description: "Memory expires at ten. What happens at ten on the dot? Pass the observation time into the policy function. Enforce the boundary on reads so delayed cache cleanup does not extend retention."
 pubDate: "2026-10-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
+summaryZh: "记忆说好十点过期，十点整还记得吗？将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
 ---
 
 > Series date 2026-10-29. Written and first posted on 12 December 2026.

@@ -2,10 +2,10 @@
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title={zh ? "文本、编码与生成工具 · 工具箱" : "Text, encoding and generators · Toolbox"} description={zh ? "在浏览器本地转换编码、处理文本、测试正则、生成 UUID 和密码、压缩图片。" : "Convert text, test regular expressions, generate UUIDs and passwords, or compress images in your browser."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={zh ? "文本、编码与生成工具 · 工具箱" : "Text, encoding and generators · Toolbox"} description={zh ? "给时间戳找日期，给正则找匹配，给图片减重。编码、文本、密码和 UUID 工具也在这里，输入和输出保留在浏览器内存中。" : "Give a timestamp a date, a regex a match or an image a smaller suitcase. Try encoding, text, password and UUID tools too. Inputs and outputs stay in browser memory."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main" data-tool="lab">
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
-    <section class="page-heading"><p class="eyebrow">TEXT · CONVERT · GENERATE</p><h1>{zh ? "文本与转换工具" : "Text and conversion tools"}</h1><p>{zh ? "选择工具后，在当前页面完成计算。输入和输出保留在浏览器内存中。" : "Choose a tool to get started. Your input and results stay in browser memory."}</p></section>
+    <section class="page-heading"><p class="eyebrow">TEXT · CONVERT · GENERATE</p><h1>{zh ? "文本与转换工具" : "Text and conversion tools"}</h1><p>{zh ? "给时间戳找日期，给正则找匹配，给图片减重。编码、文本、密码和 UUID 工具也在这里，输入和输出保留在浏览器内存中。" : "Give a timestamp a date, a regex a match or an image a smaller suitcase. Try encoding, text, password and UUID tools too. Inputs and outputs stay in browser memory."}</p></section>
 
     <nav class="lab-tabs" role="tablist" aria-label={zh ? "工具类别" : "Tool categories"}>
       <button class="lab-tab active" type="button" role="tab" id="tab-encoding" aria-controls="panel-encoding" aria-selected="true" data-lab-tab="encoding">Base64 / URL</button>
@@ -17,7 +17,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </nav>
 
     <section class="lab-panel" id="panel-encoding" role="tabpanel" aria-labelledby="tab-encoding" data-lab-panel="encoding">
-      <div class="panel-title"><div><p class="eyebrow">01 / ENCODING</p><h2>{zh ? "编码与 SHA-256" : "Encoding and SHA-256"}</h2><p>{zh ? "Base64 按 UTF-8 字节转换文本，URL 模式处理单个 URL 组件；SHA-256 生成 UTF-8 输入的十六进制摘要。" : "Base64 converts UTF-8 bytes. URL mode handles one component at a time. SHA-256 produces a hexadecimal digest of the UTF-8 input."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">01 / ENCODING</p><h2>{zh ? "编码与 SHA-256" : "Encoding and SHA-256"}</h2><p>{zh ? "同一段文字，换身打扮。Base64 按 UTF-8 字节转换，URL 模式处理单个组件，SHA-256 则给出 UTF-8 文本的十六进制摘要。" : "One text, several outfits. Convert UTF-8 bytes with Base64, encode a single URL component or get a hexadecimal SHA-256 digest of UTF-8 input."}</p></div></div>
       <div class="tool-toolbar">
         <label class="indent-control" for="encoding-mode">{zh ? "操作" : "Operation"}<select id="encoding-mode"><option value="base64-encode">{zh ? "Base64 编码" : "Encode Base64"}</option><option value="base64-decode">{zh ? "Base64 解码" : "Decode Base64"}</option><option value="url-encode">{zh ? "URL 编码" : "Encode URL component"}</option><option value="url-decode">{zh ? "URL 解码" : "Decode URL component"}</option><option value="sha-256">{zh ? "SHA-256 摘要" : "SHA-256 hash"}</option></select></label>
         <button class="button button-primary" id="run-encoding" type="button">{zh ? "转换" : "Conversion"}</button>
@@ -30,7 +30,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="lab-panel" id="panel-timestamp" role="tabpanel" aria-labelledby="tab-timestamp" data-lab-panel="timestamp" hidden>
-      <div class="panel-title"><div><p class="eyebrow">02 / TIME</p><h2>{zh ? "Unix 时间戳转换" : "Unix timestamp converter"}</h2><p>{zh ? "读取秒或毫秒时间戳，并查看对应的 UTC、ISO 8601 和设备本地时间。" : "Enter seconds or milliseconds to see UTC, ISO 8601 and local time."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">02 / TIME</p><h2>{zh ? "Unix 时间戳转换" : "Unix timestamp converter"}</h2><p>{zh ? "相差三个零，日期就可能差上几十年。用秒或毫秒核对 UTC、ISO 8601 和本地时间。" : "Three zeroes can cost you decades. Check seconds or milliseconds against UTC, ISO 8601 and local time."}</p></div></div>
       <section class="editor-panel">
         <label class="field-label" for="timestamp-input">{zh ? "Unix 时间戳" : "Unix timestamp"}</label>
         <div class="cron-entry"><input id="timestamp-input" inputmode="numeric" autocomplete="off" placeholder={zh ? "例如 1735689600" : "e.g. 1735689600"}><label class="indent-control" for="timestamp-unit">{zh ? "单位" : "Unit"}<select id="timestamp-unit"><option value="auto">{zh ? "自动判断" : "Auto-detect"}</option><option value="seconds">{zh ? "秒" : "Seconds"}</option><option value="milliseconds">{zh ? "毫秒" : "Milliseconds"}</option></select></label><button class="button button-primary" id="convert-timestamp" type="button">{zh ? "转换" : "Conversion"}</button></div>
@@ -44,7 +44,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="lab-panel" id="panel-text" role="tabpanel" aria-labelledby="tab-text" data-lab-panel="text" hidden>
-      <div class="panel-title"><div><p class="eyebrow">03 / TEXT</p><h2>{zh ? "文本处理" : "Text tools"}</h2><p>{zh ? "统计文本长度并执行逐行清理、排序、去重和大小写转换。" : "Check text length, trim or sort lines, remove duplicates and change case."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">03 / TEXT</p><h2>{zh ? "文本处理" : "Text tools"}</h2><p>{zh ? "一段文字排排队，顺手清点人数。统计长度，逐行清理、排序、去重或切换大小写。" : "Get those lines in order. Count text, clean it up, sort, deduplicate or change case."}</p></div></div>
       <section class="editor-panel">
         <div class="panel-heading"><label for="text-input">{zh ? "输入文本" : "Text input"}</label><button class="text-button" id="clear-text" type="button">{zh ? "清空" : "Clear"}</button></div>
         <textarea id="text-input" spellcheck="false" placeholder={zh ? "粘贴或输入文本" : "Paste or type text"}></textarea>
@@ -55,7 +55,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="lab-panel" id="panel-generator" role="tabpanel" aria-labelledby="tab-generator" data-lab-panel="generator" hidden>
-      <div class="panel-title"><div><p class="eyebrow">04 / GENERATE</p><h2>{zh ? "UUID 与密码生成" : "UUID and password generator"}</h2><p>{zh ? "随机值由浏览器 Web Crypto API 生成。密码字符集和长度可以调整。" : "Your browser’s Web Crypto API generates random values. Choose a password length and character set."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">04 / GENERATE</p><h2>{zh ? "UUID 与密码生成" : "UUID and password generator"}</h2><p>{zh ? "长度和字符集你来挑，随机的部分交给浏览器的 Web Crypto API。" : "Pick your password length and characters. Leave the dice rolling to the browser’s Web Crypto API."}</p></div></div>
       <div class="generator-grid">
         <section class="editor-panel">
           <div class="panel-heading"><h3>UUID v4</h3></div>
@@ -74,7 +74,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="lab-panel" id="panel-regex" role="tabpanel" aria-labelledby="tab-regex" data-lab-panel="regex" hidden>
-      <div class="panel-title"><div><p class="eyebrow">05 / REGEX</p><h2>{zh ? "正则表达式测试" : "Regex tester"}</h2><p>{zh ? "查看匹配文本、字符位置和捕获组。匹配计算运行在可终止的浏览器 Worker 中。" : "See matches, positions and capture groups. A dedicated browser worker runs each test and can stop long searches."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">05 / REGEX</p><h2>{zh ? "正则表达式测试" : "Regex tester"}</h2><p>{zh ? "看看正则捞到了什么。匹配文本、位置和捕获组都列出来，计算在可终止的浏览器 Worker 中运行。" : "See what the regex net brought in. Inspect matches, positions and captures in a browser worker that can be stopped."}</p></div></div>
       <section class="editor-panel">
         <label class="field-label" for="regex-pattern">{zh ? "表达式" : "Pattern"}</label>
         <div class="regex-entry"><span class="regex-slash">/</span><input id="regex-pattern" type="text" spellcheck="false" placeholder={zh ? "例如 \\\\b[\\\\w.+-]+@[\\\\w.-]+\\\\.\\\\w+" : "e.g. \\b[\\w.+-]+@[\\w.-]+\\.\\w+"}><span class="regex-slash">/</span><input id="regex-flags" type="text" value="i" spellcheck="false" aria-label={zh ? "正则表达式 flags" : "Regex flags"} maxlength="5" placeholder="gi"></div>
@@ -86,7 +86,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     </section>
 
     <section class="lab-panel" id="panel-image" role="tabpanel" aria-labelledby="tab-image" data-lab-panel="image" hidden>
-      <div class="panel-title"><div><p class="eyebrow">06 / IMAGE</p><h2>{zh ? "图片缩放与压缩" : "Resize and compress images"}</h2><p>{zh ? "本地选择 PNG、JPEG 或 WebP，调整尺寸并导出指定格式。图片数据留在当前浏览器。" : "Select a PNG, JPEG or WebP image, resize it and export it in your chosen format. Images stay in your browser."}</p></div></div>
+      <div class="panel-title"><div><p class="eyebrow">06 / IMAGE</p><h2>{zh ? "图片缩放与压缩" : "Resize and compress images"}</h2><p>{zh ? "给图片换个合身的尺寸。选择 PNG、JPEG 或 WebP，在本地调整和导出，图片数据留在当前浏览器。" : "Give the picture a better fit. Resize and export PNG, JPEG or WebP locally. Image data stays in this browser."}</p></div></div>
       <section class="editor-panel">
         <label class="file-drop" for="image-file"><span class="drop-icon" aria-hidden="true">＋</span><strong>{zh ? "选择图片" : "Choose an image"}</strong><span>{zh ? "PNG、JPEG、WebP · 最大 20 MB · 输出最多 2,400 万像素" : "PNG, JPEG or WebP · 20 MB maximum · Up to 24 megapixels on export"}</span><input id="image-file" type="file" accept="image/png,image/jpeg,image/webp"></label>
         <p id="image-status" class="field-help" role="status" aria-live="polite">{zh ? "选择图片开始处理。" : "Choose an image to get started."}</p>

@@ -1,13 +1,13 @@
 ---
 title: "pydantic-graph 2.0.0 · Graph.run_sync appears in the wheel"
-description: "A comparison of pydantic-graph 1.107.0 and 2.0.0 locates a change at Graph.run_sync. Both original wheels are available to inspect the definition and its arguments."
+description: "Two roll calls at the same path. Only the new release answers. pydantic-graph 2.0.0 defines Graph.run_sync. The same path in 1.107.0 has no matching definition."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/project/pydantic-graph/2.0.0/#files", "publisher": "pydantic-graph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 pydantic-graph 1.107.0 与 2.0.0 的 Python 源文件，本次记录定位到 Graph.run_sync。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一路径两次点名，只有新版答了到。pydantic-graph 1.107.0 → 2.0.0，新版源码里找到了 Graph.run_sync，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 3.1.0 · InMemoryDocumentStore.get_metadata_field_unique_values adds the named parameter from_"
-description: "Comparing the 3.0.0 and 3.1.0 Python distributions reveals a change to InMemoryDocumentStore.get_metadata_field_unique_values. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. InMemoryDocumentStore.get_metadata_field_unique_values names from_ explicitly in haystack-ai 3.1.0. The 3.0.0 signature leaves it off the list."
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/haystack-ai/3.1.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 3.0.0 和 3.1.0 两份 Python 发行文件，InMemoryDocumentStore.get_metadata_field_unique_values 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。InMemoryDocumentStore.get_metadata_field_unique_values 在 haystack-ai 3.1.0 明列了 from_，3.0.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

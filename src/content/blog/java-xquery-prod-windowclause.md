@@ -1,13 +1,13 @@
 ---
 title: "Evaluating WindowClause on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine WindowClause. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "The queue of results keeps changing length. Start with WindowClause on Java 17. Saxon-HE 12.5 returns these item counts in order — 7, 6."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 为连续记录划分窗口。本例并排记录每次查询返回的条目数量和内容，跟踪 WindowClause 在不同输入上的结果。"
+summaryZh: "同一组实验，返回队伍忽长忽短。从 WindowClause 开始，Saxon-HE 12.5 在 Java 17 上依次返回 7、6 项。"
 ---
 
 The first query is `for sliding window $w in (1, 2, 3, 4) start at $s when fn:true() end at $e when $e - $s eq 1 return $w`.

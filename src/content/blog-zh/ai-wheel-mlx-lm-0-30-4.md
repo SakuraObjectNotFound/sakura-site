@@ -1,6 +1,6 @@
 ---
 title: "mlx-lm 0.30.4 · ssm.ssm_attn 增加显式参数 lengths"
-description: "对照 mlx-lm 的 0.30.2 和 0.30.4 两份 Python 发行文件，ssm.ssm_attn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。mlx-lm 0.30.2 → 0.30.4，ssm.ssm_attn 新增显式参数 lengths。"
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-19", "source": "https://pypi.org/project/mlx-lm/0.30.4/#files", "publisher": "mlx-lm · PyPI"}

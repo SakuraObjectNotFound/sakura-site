@@ -1,6 +1,6 @@
 ---
 title: "trl 1.11.0 · VLLMClient.chat 增加显式参数 max_concurrent_requests"
-description: "对照 trl 的 1.10.0 和 1.11.0 两份 Python 发行文件，VLLMClient.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？trl 1.10.0 → 1.11.0，VLLMClient.chat 新增显式参数 max_concurrent_requests。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/trl/1.11.0/#files", "publisher": "trl · PyPI"}

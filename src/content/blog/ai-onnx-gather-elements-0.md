@@ -1,13 +1,13 @@
 ---
 title: "GatherElements in ONNX — 0"
-description: "Trace GatherElements on fixture test_gather_elements_0 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. In test_gather_elements_0 (opset 13), flat index 2 of data goes from 3 to 4."
 pubDate: 2026-01-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察按元素索引。固定 test_gather_elements_0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX GatherElements（opset 13，test_gather_elements_0）中，data 展平后下标 2 处的值从 3 改为 4。"
 ---
 
 Each output follows a coordinate assembled from its index tensor and the selected axis.

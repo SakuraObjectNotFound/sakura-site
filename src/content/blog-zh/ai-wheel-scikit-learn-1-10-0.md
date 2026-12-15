@@ -1,6 +1,6 @@
 ---
 title: "scikit-learn 1.10.0 · estimator_checks.check_array_api_input 增加显式参数 X_ns_and_device"
-description: "对照 scikit-learn 的 1.9.1 和 1.10.0 两份 Python 发行文件，estimator_checks.check_array_api_input 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "两份 wheel 摊在桌上，多出来的座位留给了谁？从 scikit-learn 1.9.1 升到 1.10.0，X_ns_and_device 出现在 estimator_checks.check_array_api_input 的显式形参里。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/project/scikit-learn/1.10.0/#files", "publisher": "scikit-learn · PyPI"}

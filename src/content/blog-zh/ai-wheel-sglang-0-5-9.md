@@ -1,6 +1,6 @@
 ---
 title: "sglang 0.5.9 · Gemma3ForConditionalGeneration.prepare_attn_masks 增加显式参数 forward_batch"
-description: "对照 sglang 的 0.5.8 和 0.5.9 两份 Python 发行文件，Gemma3ForConditionalGeneration.prepare_attn_masks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。sglang 0.5.8 → 0.5.9，Gemma3ForConditionalGeneration.prepare_attn_masks 新增显式参数 forward_batch。"
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/sglang/0.5.9/#files", "publisher": "sglang · PyPI"}

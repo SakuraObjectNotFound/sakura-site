@@ -1,6 +1,6 @@
 ---
 title: "albucore 0.3.13 · torch_backend.sqrt_uint8_torch 的新定义"
-description: "逐项比对 albucore 0.3.12 与 0.3.13 的 Python 源文件，本次记录定位到 torch_backend.sqrt_uint8_torch。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "albucore 0.3.12 → 0.3.13，新版源码里找到了 torch_backend.sqrt_uint8_torch，旧包同一路径没有对应定义。同一路径两次点名，只有新版答了到。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://pypi.org/project/albucore/0.3.13/#files", "publisher": "albucore · PyPI"}

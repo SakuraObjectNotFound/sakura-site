@@ -1,10 +1,10 @@
 ---
 title: "Compare decision thresholds by error cost"
-description: "An incorrect approval may cost as much as five mistaken refusals. Count the two errors on the same labelled set and weight them with an agreed cost model."
+description: "Two wrong decisions can have very different price tags. An incorrect approval may cost as much as five mistaken refusals. Count the two errors on the same labelled set and weight them with an agreed cost model."
 pubDate: "2026-11-18"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
+summaryZh: "放错一个和拦错一个，代价可能差好几个零。错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
 ---
 
 > Series date 2026-11-18. Written and first posted on 12 December 2026.

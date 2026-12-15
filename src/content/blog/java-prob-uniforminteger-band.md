@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Probability inside a service window"
-description: "A scheduler allocating uniformly across integer slots two through eight. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A scheduler allocating uniformly across integer slots two through eight (window (3, 6]). How much fits through this window? About 42.857143% with the lower end excluded."
 pubDate: 2026-02-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配，区间为 (3, 6]。这扇窗能接住多少概率？按左开右闭来算，约 42.857143%。"
 ---
 
 Probability inside the interval ≈ **42.857143%**.

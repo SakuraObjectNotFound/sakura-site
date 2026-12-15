@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.18.0 · mcp_server_api.search_mcp_servers adds the named parameter request"
-description: "Comparing the 3.17.2 and 3.18.0 Python distributions reveals a change to mcp_server_api.search_mcp_servers. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. mcp_server_api.search_mcp_servers names request explicitly in mlflow-skinny 3.18.0. The 3.17.2 signature leaves it off the list."
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-03", "source": "https://pypi.org/project/mlflow-skinny/3.18.0/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.17.2 和 3.18.0 两份 Python 发行文件，mcp_server_api.search_mcp_servers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。mcp_server_api.search_mcp_servers 在 mlflow-skinny 3.18.0 明列了 request，3.17.2 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

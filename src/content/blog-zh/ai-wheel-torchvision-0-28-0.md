@@ -1,6 +1,6 @@
 ---
 title: "torchvision 0.28.0 · torch 的依赖声明有变化"
-description: "对照 torchvision 0.27.1 与 0.28.0 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "torchvision 0.27.1 → 0.28.0，torch 的声明从「==2.12.1」变为「==2.13.0」。两张配料表摊开，找出那味变了的料。"
 pubDate: 2026-07-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-08", "source": "https://pypi.org/project/torchvision/0.28.0/#files", "publisher": "torchvision · PyPI"}

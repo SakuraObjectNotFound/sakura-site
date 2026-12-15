@@ -1,6 +1,6 @@
 ---
 title: "keras-hub 0.29.0 · Qwen3_5VisionEncoder.build 的新定义"
-description: "逐项比对 keras-hub 0.28.0 与 0.29.0 的 Python 源文件，本次记录定位到 Qwen3_5VisionEncoder.build。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "keras-hub 0.28.0 → 0.29.0，新版源码里找到了 Qwen3_5VisionEncoder.build，旧包同一路径没有对应定义。多了一位新面孔，先看看它在源码里怎么自我介绍。"
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-05", "source": "https://pypi.org/project/keras-hub/0.29.0/#files", "publisher": "keras-hub · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "torchcodec 1.0.0 · 安装所需的 Python 版本"
-description: "对照 torchcodec 0.17.0 与 1.0.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "安装前的小测验，容器里的 python --version 会答什么？torchcodec 0.17.0 → 1.0.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/project/torchcodec/1.0.0/#files", "publisher": "torchcodec · PyPI"}

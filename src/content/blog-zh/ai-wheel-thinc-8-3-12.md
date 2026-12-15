@@ -1,6 +1,6 @@
 ---
 title: "thinc 8.3.12 · confection 的依赖声明有变化"
-description: "对照 thinc 8.3.11 与 8.3.12 的发行元数据，检查 confection 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "先在锁文件里找座位，再看新版的名单。thinc 8.3.11 → 8.3.12，confection 的声明从「<1.1.0,>=0.0.1」变为「<2.0.0,>=1.1.0」。"
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-21", "source": "https://pypi.org/project/thinc/8.3.12/#files", "publisher": "thinc · PyPI"}

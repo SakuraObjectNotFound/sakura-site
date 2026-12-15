@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.58.6 · connection_upload.send_direct_s3_multipart_file 增加显式参数 multipart_options"
-description: "对照 comet-ml 的 3.58.5 和 3.58.6 两份 Python 发行文件，connection_upload.send_direct_s3_multipart_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。connection_upload.send_direct_s3_multipart_file 在 comet-ml 3.58.6 明列了 multipart_options，3.58.5 的签名没列这一项。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/comet-ml/3.58.6/#files", "publisher": "comet-ml · PyPI"}

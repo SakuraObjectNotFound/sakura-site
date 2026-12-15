@@ -1,6 +1,6 @@
 ---
 title: "elasticsearch-haystack 6.1.0 · ElasticsearchInferenceHybridRetriever.run_async 的新定义"
-description: "逐项比对 elasticsearch-haystack 6.0.0 与 6.1.0 的 Python 源文件，本次记录定位到 ElasticsearchInferenceHybridRetriever.run_async。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "对着旧包找半天？换一份发行文件再试试。elasticsearch-haystack 6.0.0 → 6.1.0，新版源码里找到了 ElasticsearchInferenceHybridRetriever.run_async，旧包同一路径没有对应定义。"
 pubDate: 2026-05-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-04", "source": "https://pypi.org/project/elasticsearch-haystack/6.1.0/#files", "publisher": "elasticsearch-haystack · PyPI"}

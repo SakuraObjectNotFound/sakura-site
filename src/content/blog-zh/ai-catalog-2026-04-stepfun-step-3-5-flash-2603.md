@@ -1,6 +1,6 @@
 ---
 title: "step-3.5-flash-2603 在 stepfun 的输入单价记录"
-description: "2026-04-07 的 Models.dev 记录列出了 step-3.5-flash-2603 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0011192 美元。"
+description: "提示词写成小论文，先让计算器读一遍。2026-04-07 的 Models.dev 给 stepfun 上的 step-3.5-flash-2603 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0011192 美元。"
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://github.com/anomalyco/models.dev/blob/5b37d05f829e13d96d36c008491e96caba9609c8/providers/stepfun/models/step-3.5-flash-2603.toml", "publisher": "Models.dev"}

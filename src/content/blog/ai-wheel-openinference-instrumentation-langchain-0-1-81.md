@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-langchain 0.1.81 · openinference-semantic-conventions in the dependency manifest"
-description: "Compare the openinference-instrumentation-langchain manifests for 0.1.80 and 0.1.81 to see how openinference-semantic-conventions affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In openinference-instrumentation-langchain, openinference-semantic-conventions went from “>=0.1.41” in 0.1.80 to “>=0.1.42” in 0.1.81. A direct requirement changed its tune. Ask the lockfile for its side."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/openinference-instrumentation-langchain/0.1.81/#files", "publisher": "openinference-instrumentation-langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-langchain 0.1.80 与 0.1.81 的发行元数据，检查 openinference-semantic-conventions 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "openinference-instrumentation-langchain 0.1.80 → 0.1.81，openinference-semantic-conventions 的声明从「>=0.1.41」变为「>=0.1.42」。直接依赖改了口风，别忘了问问锁文件。"
 updatedDate: 2026-12-12
 ---
 

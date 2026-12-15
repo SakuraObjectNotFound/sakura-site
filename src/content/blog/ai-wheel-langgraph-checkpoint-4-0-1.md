@@ -1,13 +1,13 @@
 ---
 title: "langgraph-checkpoint 4.0.1 · BaseCheckpointSaver.with_allowlist appears in the wheel"
-description: "A comparison of langgraph-checkpoint 4.0.0 and 4.0.1 locates a change at BaseCheckpointSaver.with_allowlist. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. langgraph-checkpoint 4.0.1 defines BaseCheckpointSaver.with_allowlist. The same path in 4.0.0 has no matching definition."
 pubDate: 2026-02-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-27", "source": "https://pypi.org/project/langgraph-checkpoint/4.0.1/#files", "publisher": "langgraph-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph-checkpoint 4.0.0 与 4.0.1 的 Python 源文件，本次记录定位到 BaseCheckpointSaver.with_allowlist。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。langgraph-checkpoint 4.0.0 → 4.0.1，新版源码里找到了 BaseCheckpointSaver.with_allowlist，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

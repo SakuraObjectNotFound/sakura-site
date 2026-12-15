@@ -1,6 +1,6 @@
 ---
 title: "amazon.nova-pro-v1:0 在 amazon-bedrock 的输出上限记录"
-description: "2026-09-11 的 Models.dev 记录列出了 amazon.nova-pro-v1:0 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0097536 美元。"
+description: "按 Models.dev 2026-09-11 的 amazon-bedrock 记录，amazon.nova-pro-v1:0 输入 8,192、输出 1,000 个 token，基础文本费约 0.0097536 美元。提示词写成小论文，先让计算器读一遍。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-11", "source": "https://github.com/anomalyco/models.dev/blob/ee77699da79a10fbab0caa9ca62cbdab7c82ba8a/providers/amazon-bedrock/models/amazon.nova-pro-v1%3A0.toml", "publisher": "Models.dev"}

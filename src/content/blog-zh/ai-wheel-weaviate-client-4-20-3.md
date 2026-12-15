@@ -1,6 +1,6 @@
 ---
 title: "weaviate-client 4.20.3 · authlib 的依赖声明有变化"
-description: "对照 weaviate-client 4.20.2 与 4.20.3 的发行元数据，检查 authlib 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "weaviate-client 4.20.2 → 4.20.3，authlib 的声明从「<2.0.0,>=1.6.5」变为「<2.0.0,>=1.6.7」。这趟升级带谁同行，发行包和锁文件得分开问。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/weaviate-client/4.20.3/#files", "publisher": "weaviate-client · PyPI"}

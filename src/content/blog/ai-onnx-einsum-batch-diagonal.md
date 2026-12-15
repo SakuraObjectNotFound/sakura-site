@@ -1,13 +1,13 @@
 ---
 title: "Einsum in ONNX — batch diagonal"
-description: "Trace Einsum on fixture test_einsum_batch_diagonal at opset 12. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One changed output value is enough for a little index detective work. Hold the other inputs fixed in test_einsum_batch_diagonal (opset 12) while flat index 37 of x goes from 1.20238 to 2.20238."
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_batch_diagonal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Einsum 的 test_einsum_batch_diagonal 样例里，x 展平后下标 37 处的值从 1.20238 改为 2.20238，其余输入不动。"
 ---
 
 Repeated and omitted index labels determine which axes are summed.

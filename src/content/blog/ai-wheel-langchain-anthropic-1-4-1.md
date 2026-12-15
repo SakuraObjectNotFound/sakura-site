@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.4.1 · anthropic in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.4.0 and 1.4.1 to see how anthropic affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask the wheel who’s invited and the lockfile who actually came. In langchain-anthropic, anthropic went from “<1.0.0,>=0.85.0” in 1.4.0 to “<1.0.0,>=0.96.0” in 1.4.1."
 pubDate: 2026-04-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-17", "source": "https://pypi.org/project/langchain-anthropic/1.4.1/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.4.0 与 1.4.1 的发行元数据，检查 anthropic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这趟升级带谁同行，发行包和锁文件得分开问。langchain-anthropic 1.4.0 → 1.4.1，anthropic 的声明从「<1.0.0,>=0.85.0」变为「<1.0.0,>=0.96.0」。"
 updatedDate: 2026-12-12
 ---
 

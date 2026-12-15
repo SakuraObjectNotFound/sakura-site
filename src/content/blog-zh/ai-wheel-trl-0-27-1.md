@@ -1,6 +1,6 @@
 ---
 title: "trl 0.27.1 · GRPOTrainer.get_off_policy_mask 增加显式参数 sampling_per_token_logps"
-description: "对照 trl 的 0.27.0 和 0.27.1 两份 Python 发行文件，GRPOTrainer.get_off_policy_mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "GRPOTrainer.get_off_policy_mask 在 trl 0.27.1 明列了 sampling_per_token_logps，0.27.0 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-01-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-24", "source": "https://pypi.org/project/trl/0.27.1/#files", "publisher": "trl · PyPI"}

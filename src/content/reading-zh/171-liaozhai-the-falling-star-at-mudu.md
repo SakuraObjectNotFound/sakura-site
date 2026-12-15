@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "化男"
-description: "木渎的一颗落星，让一个家庭经历了哀哭和暗喜。"
+description: "一颗星坠在木渎，一家人先是放声哭，后来却悄悄欢喜。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

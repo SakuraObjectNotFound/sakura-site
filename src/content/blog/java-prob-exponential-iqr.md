@@ -1,13 +1,13 @@
 ---
 title: "Exponential distribution — Measuring the width of the middle half"
-description: "Time between arrivals in a stationary queue with a mean gap of six seconds. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Time between arrivals in a stationary queue with a mean gap of six seconds. Measure the waistline of the distribution. The interquartile range is about 6.59167373."
 pubDate: 2026-04-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。给中间一半量腰围，四分位距约为 6.59167373。"
 ---
 
 Interquartile range ≈ **6.59167373**.

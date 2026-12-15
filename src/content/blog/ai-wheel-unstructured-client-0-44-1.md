@@ -1,13 +1,13 @@
 ---
 title: "unstructured-client 0.44.1 · retries.retry_with_backoff adds the named parameter min_attempts"
-description: "Comparing the 0.44.0 and 0.44.1 Python distributions reveals a change to retries.retry_with_backoff. The source definitions identify the named parameters and which ones have no default."
+description: "Compare retries.retry_with_backoff in unstructured-client 0.44.0 and 0.44.1. The newer signature names min_attempts explicitly. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-27", "source": "https://pypi.org/project/unstructured-client/0.44.1/#files", "publisher": "unstructured-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 unstructured-client 的 0.44.0 和 0.44.1 两份 Python 发行文件，retries.retry_with_backoff 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 unstructured-client 0.44.0 升到 0.44.1，min_attempts 出现在 retries.retry_with_backoff 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

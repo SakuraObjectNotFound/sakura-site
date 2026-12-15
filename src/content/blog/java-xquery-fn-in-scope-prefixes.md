@@ -1,13 +1,13 @@
 ---
 title: "Evaluating in-scope-prefixes on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine in-scope-prefixes. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A tie on count. Values and types get the tiebreaker. Start with count(in-scope-prefixes(element fn:space {()})). Saxon-HE 12.5 returns one item per query with these types in order — xs:integer → xs:integer → xs:string."
 pubDate: 2026-01-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 列出可见命名空间前缀。本例并排记录每次查询返回的条目数量和内容，跟踪 in-scope-prefixes 在不同输入上的结果。"
+summaryZh: "数量打成平手，内容和类型还得加赛。从 count(in-scope-prefixes(element fn:space {()})) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:integer → xs:string。"
 ---
 
 The first query is `count(in-scope-prefixes(element fn:space {()}))`.

@@ -1,13 +1,13 @@
 ---
 title: "Measuring inter-token decoding throughput"
-description: "A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
+description: "Twenty-one tokens and twenty gaps. The fence-post puzzle has found a new job. A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
+summaryZh: "21 个词元只隔了 20 段时间，数栅栏时那道老题又回来了。一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
 ---
 
 Archive date 2026-07-29. First published on 2026-12-12.

@@ -1,13 +1,13 @@
 ---
 title: "langgraph-prebuilt 1.0.6 · langgraph-checkpoint in the dependency manifest"
-description: "Compare the langgraph-prebuilt manifests for 1.0.5 and 1.0.6 to see how langgraph-checkpoint affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In langgraph-prebuilt, langgraph-checkpoint went from “<4.0.0,>=2.1.0” in 1.0.5 to “<5.0.0,>=2.1.0” in 1.0.6."
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/project/langgraph-prebuilt/1.0.6/#files", "publisher": "langgraph-prebuilt · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph-prebuilt 1.0.5 与 1.0.6 的发行元数据，检查 langgraph-checkpoint 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？langgraph-prebuilt 1.0.5 → 1.0.6，langgraph-checkpoint 的声明从「<4.0.0,>=2.1.0」变为「<5.0.0,>=2.1.0」。"
 updatedDate: 2026-12-12
 ---
 

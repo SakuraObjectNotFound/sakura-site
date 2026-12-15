@@ -1,6 +1,6 @@
 ---
 title: "weaviate-client 4.21.2 · packaging 的依赖声明有变化"
-description: "对照 weaviate-client 4.21.0 与 4.21.2 的发行元数据，检查 packaging 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "直接依赖改了口风，别忘了问问锁文件。weaviate-client 4.21.0 → 4.21.2，packaging 的声明从「未列入直接依赖」变为「>=21.0」。"
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-29", "source": "https://pypi.org/project/weaviate-client/4.21.2/#files", "publisher": "weaviate-client · PyPI"}

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "退之平生多得谤誉"
-description: "苏轼从韩愈的诗里，读到了两人相像的命数。"
+description: "苏轼读韩愈，读着读着，怎么像在照镜子？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

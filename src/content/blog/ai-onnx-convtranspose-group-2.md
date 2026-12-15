@@ -1,13 +1,13 @@
 ---
 title: "ConvTranspose in ONNX — group 2"
-description: "Trace ConvTranspose on fixture test_convtranspose_group_2 at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_convtranspose_group_2 (opset 22) while flat index 9 of X goes from 9 to 10. One number edited, 9 output differences to circle."
 pubDate: 2026-07-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察转置卷积。固定 test_convtranspose_group_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX ConvTranspose 的 test_convtranspose_group_2 样例里，X 展平后下标 9 处的值从 9 改为 10，其余输入不动。只动了一个数，输出却要画 9 个圈才能标完。"
 ---
 
 One input position distributes contributions across the output kernel footprint.

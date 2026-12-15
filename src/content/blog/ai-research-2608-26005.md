@@ -1,6 +1,6 @@
 ---
 title: "How VoiceMem separates facts from conversational affect"
-description: "VoiceMem proposes separate memory pathways for information and affect in real-time conversation. Factual recall and an appropriate response can be assessed independently."
+description: "Remembering my order and noticing my mood take different clues. VoiceMem gives them separate memory channels."
 pubDate: 2026-08-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://arxiv.org/abs/2608.26005v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "VoiceMem 为实时语音对话设计了不同的记忆通道，分别处理信息与情绪线索。评价这类助手时，事实准确与回应是否合宜值得分别打分。"
+summaryZh: "记得我点过什么菜，也听得出我今天不高兴吗？VoiceMem 把事实和情绪线索分开记。"
 ---
 
 ## Listen to the same request twice

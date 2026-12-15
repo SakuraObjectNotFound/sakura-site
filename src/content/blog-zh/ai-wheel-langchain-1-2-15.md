@@ -1,6 +1,6 @@
 ---
 title: "langchain 1.2.15 · langgraph 的依赖声明有变化"
-description: "对照 langchain 1.2.14 与 1.2.15 的发行元数据，检查 langgraph 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "装好的环境像张合影，直接依赖只是前排。langchain 1.2.14 → 1.2.15，langgraph 的声明从「<1.2.0,>=1.1.1」变为「<1.2.0,>=1.1.5」。"
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-03", "source": "https://pypi.org/project/langchain/1.2.15/#files", "publisher": "langchain · PyPI"}

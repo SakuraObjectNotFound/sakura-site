@@ -1,6 +1,6 @@
 ---
 title: "第一次用 MCP：让助手只读查询一本内部手册"
-description: "用一项可重复的查询认识主机、客户端、服务器和工具。练习可先用下面的模拟结果走通，再换成组织批准的只读连接。"
+description: "一本手册，一次只读查询，为什么来了四个角色？跟着 MCP 的主机、客户端、服务器和工具走完第一趟。"
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}

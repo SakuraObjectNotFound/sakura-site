@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.15.22 · utils.prompt_user_for_trace_viewing 增加显式参数 sharing"
-description: "对照 crewai 的 1.15.21 和 1.15.22 两份 Python 发行文件，utils.prompt_user_for_trace_viewing 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。utils.prompt_user_for_trace_viewing 在 crewai 1.15.22 明列了 sharing，1.15.21 的签名没列这一项。"
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/crewai/1.15.22/#files", "publisher": "crewai · PyPI"}

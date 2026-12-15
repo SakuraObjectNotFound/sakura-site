@@ -1,6 +1,6 @@
 ---
 title: "dashscope 1.25.17 · HttpSpeechSynthesizer.call 的新定义"
-description: "逐项比对 dashscope 1.25.16 与 1.25.17 的 Python 源文件，本次记录定位到 HttpSpeechSynthesizer.call。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "同一路径两次点名，只有新版答了到。dashscope 1.25.16 → 1.25.17，新版源码里找到了 HttpSpeechSynthesizer.call，旧包同一路径没有对应定义。"
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/dashscope/1.25.17/#files", "publisher": "dashscope · PyPI"}

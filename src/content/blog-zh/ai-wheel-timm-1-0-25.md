@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.25 · adamp.projection 增加显式参数 caution"
-description: "对照 timm 的 1.0.24 和 1.0.25 两份 Python 发行文件，adamp.projection 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。timm 1.0.24 → 1.0.25，adamp.projection 新增显式参数 caution。"
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/timm/1.0.25/#files", "publisher": "timm · PyPI"}

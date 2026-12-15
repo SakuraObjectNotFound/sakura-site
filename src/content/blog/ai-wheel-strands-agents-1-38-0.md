@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.38.0 · Model.count_tokens appears in the wheel"
-description: "A comparison of strands-agents 1.37.0 and 1.38.0 locates a change at Model.count_tokens. Both original wheels are available to inspect the definition and its arguments."
+description: "strands-agents 1.38.0 defines Model.count_tokens. The same path in 1.37.0 has no matching definition. Still searching the old wheel? Try the other release."
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-30", "source": "https://pypi.org/project/strands-agents/1.38.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 strands-agents 1.37.0 与 1.38.0 的 Python 源文件，本次记录定位到 Model.count_tokens。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "strands-agents 1.37.0 → 1.38.0，新版源码里找到了 Model.count_tokens，旧包同一路径没有对应定义。对着旧包找半天？换一份发行文件再试试。"
 updatedDate: 2026-12-12
 ---
 

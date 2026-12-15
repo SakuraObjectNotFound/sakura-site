@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 12
 title: "鸟语林"
-description: "陈小手的校园短篇借鸟语林映照群体排斥、孤独与迟来的愧疚。"
+description: "鸟语林里有许多声音，也有人没被听见。陈小手写校园里的孤独和迟来的愧疚。"
 byline: "陈小手 · 短篇小说，发表于《十月》2026 年第 5 期"
 signal: "中国作家网“优选中短篇”月度推荐"
 sourceLabel: "中国作家网推荐与作品介绍"

@@ -1,6 +1,6 @@
 ---
 title: "kimi-k2.6 在 moonshotai 的输出单价记录"
-description: "2026-04-21 的 Models.dev 记录列出了 kimi-k2.6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0117824 美元。"
+description: "按 Models.dev 2026-04-21 的 moonshotai 记录，kimi-k2.6 输入 8,192、输出 1,000 个 token，基础文本费约 0.0117824 美元。把上下文往里塞时，记得给账单也留个座。"
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-21", "source": "https://github.com/anomalyco/models.dev/blob/b08721206d1b0fda668cedea1cdafbd7a4c50596/providers/moonshotai/models/kimi-k2.6.toml", "publisher": "Models.dev"}

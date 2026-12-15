@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 2.10.0 · SuiteState.record_run appears in the wheel"
-description: "A comparison of arize-phoenix-client 2.9.0 and 2.10.0 locates a change at SuiteState.record_run. Both original wheels are available to inspect the definition and its arguments."
+description: "Still searching the old wheel? Try the other release. arize-phoenix-client 2.10.0 defines SuiteState.record_run. The same path in 2.9.0 has no matching definition."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/arize-phoenix-client/2.10.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 arize-phoenix-client 2.9.0 与 2.10.0 的 Python 源文件，本次记录定位到 SuiteState.record_run。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "对着旧包找半天？换一份发行文件再试试。arize-phoenix-client 2.9.0 → 2.10.0，新版源码里找到了 SuiteState.record_run，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

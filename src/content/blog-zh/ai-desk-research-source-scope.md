@@ -1,6 +1,6 @@
 ---
 title: "Deep research 增加了限定网站和中途调整任务的能力"
-description: "OpenAI 在 deep research 的原始发布页追加了 2 月 10 日更新，允许把网页搜索限定到指定站点，也可以在研究进行时补充来源或调整要求。"
+description: "调研发车后才想起漏说了范围？看看 deep research 二月更新里的站点限定，以及任务跑到一半怎样改方向。"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://openai.com/index/introducing-deep-research/", "publisher": "OpenAI"}

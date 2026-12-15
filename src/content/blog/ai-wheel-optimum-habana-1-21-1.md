@@ -1,13 +1,13 @@
 ---
 title: "optimum-habana 1.21.1 · security_patches.gaudi_get_cached_module_file appears in the wheel"
-description: "A comparison of optimum-habana 1.21.0 and 1.21.1 locates a change at security_patches.gaudi_get_cached_module_file. Both original wheels are available to inspect the definition and its arguments."
+description: "optimum-habana 1.21.1 defines security_patches.gaudi_get_cached_module_file. The same path in 1.21.0 has no matching definition. Check the address before putting this name on speed dial."
 pubDate: 2026-09-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-03", "source": "https://pypi.org/project/optimum-habana/1.21.1/#files", "publisher": "optimum-habana · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 optimum-habana 1.21.0 与 1.21.1 的 Python 源文件，本次记录定位到 security_patches.gaudi_get_cached_module_file。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "optimum-habana 1.21.0 → 1.21.1，新版源码里找到了 security_patches.gaudi_get_cached_module_file，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 updatedDate: 2026-12-12
 ---
 

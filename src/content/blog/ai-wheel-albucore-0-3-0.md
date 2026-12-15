@@ -1,13 +1,13 @@
 ---
 title: "albucore 0.3.0 · geometric.remap adds the named parameter layout"
-description: "Comparing the 0.2.21 and 0.3.0 Python distributions reveals a change to geometric.remap. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. albucore 0.3.0 adds layout to the named parameters of geometric.remap compared with 0.2.21."
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/project/albucore/0.3.0/#files", "publisher": "albucore · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 albucore 的 0.2.21 和 0.3.0 两份 Python 发行文件，geometric.remap 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。albucore 0.2.21 → 0.3.0，geometric.remap 新增显式参数 layout。"
 updatedDate: 2026-12-12
 ---
 

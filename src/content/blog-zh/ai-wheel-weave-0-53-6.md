@@ -1,6 +1,6 @@
 ---
 title: "weave 0.53.6 · SubAgent.record 增加显式参数 input_messages"
-description: "对照 weave 的 0.53.4 和 0.53.6 两份 Python 发行文件，SubAgent.record 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。weave 0.53.4 → 0.53.6，SubAgent.record 新增显式参数 input_messages。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://pypi.org/project/weave/0.53.6/#files", "publisher": "weave · PyPI"}

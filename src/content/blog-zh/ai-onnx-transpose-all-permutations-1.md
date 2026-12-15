@@ -1,6 +1,6 @@
 ---
 title: "ONNX Transpose：轴排列示例 1"
-description: "在 ONNX 23 号算子集中观察交换张量轴。固定 test_transpose_all_permutations_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁跟着变了？逐项点名，输出里只有一个位置应声。ONNX Transpose（opset 23，test_transpose_all_permutations_1）中，data 展平后下标 12 处的值从 0.5680445 改为 1.568045。"
 pubDate: 2026-10-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

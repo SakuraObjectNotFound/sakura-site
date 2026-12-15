@@ -1,13 +1,13 @@
 ---
 title: "numpyro 0.22.0 · HMC.postprocess_fn adds the named parameter model_args"
-description: "Comparing the 0.21.0 and 0.22.0 Python distributions reveals a change to HMC.postprocess_fn. The source definitions identify the named parameters and which ones have no default."
+description: "numpyro 0.22.0 adds model_args to the named parameters of HMC.postprocess_fn compared with 0.21.0. Overlay both signatures and this name pops out."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/project/numpyro/0.22.0/#files", "publisher": "numpyro · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 numpyro 的 0.21.0 和 0.22.0 两份 Python 发行文件，HMC.postprocess_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "numpyro 0.21.0 → 0.22.0，HMC.postprocess_fn 新增显式参数 model_args。把两版签名叠在一起，这个名字就冒出来了。"
 updatedDate: 2026-12-12
 ---
 

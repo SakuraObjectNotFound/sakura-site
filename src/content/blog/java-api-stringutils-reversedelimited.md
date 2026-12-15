@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.reverseDelimited with contrasting Java inputs"
-description: "Trace StringUtils.reverseDelimited in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Different outfits on the input. Can you recognise the results? In Apache Commons Lang 3.17.0, StringUtils.reverseDelimited(\"a b c\", '.') returns a b c and StringUtils.reverseDelimited(\"a.b.c\", '.') returns c.b.a."
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.reverseDelimited 按分隔符反转字段顺序。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "输入换了身衣服，认得出返回值吗？用 Apache Commons Lang 3.17.0 试一次，StringUtils.reverseDelimited(\"a b c\", '.') 得到 a b c，StringUtils.reverseDelimited(\"a.b.c\", '.') 得到 c.b.a。"
 ---
 
 `StringUtils.reverseDelimited("a b c", '.')` yields `a b c` and `StringUtils.reverseDelimited("a.b.c", '.')` yields `c.b.a`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "MiniMax-M2.7-highspeed 在 minimax 的输出单价记录"
-description: "2026-03-18 的 Models.dev 记录列出了 MiniMax-M2.7-highspeed 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0073152 美元。"
+description: "按百万标价，问一次究竟花多少？2026-03-18 的 Models.dev 给 minimax 上的 MiniMax-M2.7-highspeed 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0073152 美元。"
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://github.com/anomalyco/models.dev/blob/380f9dd8eb4e93347e877747c258777c9bce1615/providers/minimax/models/MiniMax-M2.7-highspeed.toml", "publisher": "Models.dev"}

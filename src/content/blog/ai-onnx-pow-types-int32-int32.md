@@ -1,13 +1,13 @@
 ---
 title: "Pow in ONNX — types int32 int32"
-description: "Trace Pow on fixture test_pow_types_int32_int32 at opset 15. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Roll call at the output. Exactly one value raises its hand. Hold the other inputs fixed in test_pow_types_int32_int32 (opset 15) while flat index 1 of x goes from 2 to 3."
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 15 号算子集中观察指数幂。固定 test_pow_types_int32_int32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "满场输出，只有一处举手说数值变了。在 ONNX Pow 的 test_pow_types_int32_int32 样例里，x 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 ---
 
 The sign and magnitude of the base matter when the exponent is fixed.

@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 1.63.0 · Agent.tool adds the named parameter args_validator"
-description: "Comparing the 1.62.0 and 1.63.0 Python distributions reveals a change to Agent.tool. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. Compare Agent.tool in pydantic-ai-slim 1.62.0 and 1.63.0. The newer signature names args_validator explicitly."
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/pydantic-ai-slim/1.63.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.62.0 和 1.63.0 两份 Python 发行文件，Agent.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。从 pydantic-ai-slim 1.62.0 升到 1.63.0，args_validator 出现在 Agent.tool 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "llama-index-vector-stores-postgres 0.8.0 · 安装所需的 Python 版本"
-description: "对照 llama-index-vector-stores-postgres 0.7.3 与 0.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "llama-index-vector-stores-postgres 0.7.3 → 0.8.0，Requires-Python 的声明从「<4.0,>=3.9」变为「<4.0,>=3.10」。开发机装得欢，镜像里的 Python 也够得着门槛吗？"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-vector-stores-postgres/0.8.0/#files", "publisher": "llama-index-vector-stores-postgres · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Less in ONNX — bcast"
-description: "Trace Less on fixture test_less_bcast at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "We marked the input. No trace exceeds tolerance at the output. In test_less_bcast (opset 13), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察小于比较。固定 test_less_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "给输入留个记号，输出端却找不到超出容差的痕迹。ONNX Less（opset 13，test_less_bcast）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 The strict boundary excludes equal values.

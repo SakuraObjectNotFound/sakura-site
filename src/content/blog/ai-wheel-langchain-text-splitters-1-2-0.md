@@ -1,13 +1,13 @@
 ---
 title: "langchain-text-splitters 1.2.0 · the Python installation requirement"
-description: "Compare the langchain-text-splitters manifests for 1.1.3 and 1.2.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Quick quiz. What does python --version say inside the container? In langchain-text-splitters, Requires-Python went from “<4.0.0,>=3.10.0” in 1.1.3 to “<4.0.0,>=3.11.0” in 1.2.0."
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://pypi.org/project/langchain-text-splitters/1.2.0/#files", "publisher": "langchain-text-splitters · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-text-splitters 1.1.3 与 1.2.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "安装前的小测验，容器里的 python --version 会答什么？langchain-text-splitters 1.1.3 → 1.2.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。"
 updatedDate: 2026-12-12
 ---
 

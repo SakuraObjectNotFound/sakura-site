@@ -1,13 +1,13 @@
 ---
 title: "Evaluating add-dayTimeDuration-to-dateTime on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine add-dayTimeDuration-to-dateTime. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Attendance stays steady. Look closer at who showed up. Start with xs:dateTime(\"2000-10-30T11:12:00\") + xs:dayTimeDuration(\"P3DT1H15M\"). Saxon-HE 12.5 returns one item per query with these values in order — \"2000-11-02T12:27:00\" → \"1970-01-01T00:00:00Z\" → \"1996-04-07T01:40:52Z\"."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长与日期时间相加。本例并排记录每次查询返回的条目数量和内容，跟踪 add-dayTimeDuration-to-dateTime 在不同输入上的结果。"
+summaryZh: "几轮点名人数没变，细看结果才有意思。从 xs:dateTime(\"2000-10-30T11:12:00\") + xs:dayTimeDuration(\"P3DT1H15M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"2000-11-02T12:27:00\" → \"1970-01-01T00:00:00Z\" → \"1996-04-07T01:40:52Z\"。"
 ---
 
 The first query is `xs:dateTime("2000-10-30T11:12:00") + xs:dayTimeDuration("P3DT1H15M")`.

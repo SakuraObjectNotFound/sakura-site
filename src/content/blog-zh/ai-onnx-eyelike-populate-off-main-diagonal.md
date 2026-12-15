@@ -1,6 +1,6 @@
 ---
 title: "ONNX EyeLike：在主对角线以外填值"
-description: "在 ONNX 22 号算子集中观察生成对角张量。固定 test_eyelike_populate_off_main_diagonal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别怀疑没按保存，差异确实全在容差以内。ONNX EyeLike（opset 22，test_eyelike_populate_off_main_diagonal）中，x 展平后下标 10 处的值从 70 改为 71。"
 pubDate: 2026-10-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

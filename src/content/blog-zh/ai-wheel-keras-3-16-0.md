@@ -1,6 +1,6 @@
 ---
 title: "keras 3.16.0 · rnn.cudnn_ok 增加显式参数 activation"
-description: "对照 keras 的 3.12.4 和 3.16.0 两份 Python 发行文件，rnn.cudnn_ok 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。从 keras 3.12.4 升到 3.16.0，activation 出现在 rnn.cudnn_ok 的显式形参里。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/keras/3.16.0/#files", "publisher": "keras · PyPI"}

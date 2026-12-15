@@ -1,6 +1,6 @@
 ---
 title: "langgraph 1.0.9 · langgraph-prebuilt 的依赖声明有变化"
-description: "对照 langgraph 1.0.8 与 1.0.9 的发行元数据，检查 langgraph-prebuilt 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "两张配料表摊开，找出那味变了的料。langgraph 1.0.8 → 1.0.9，langgraph-prebuilt 的声明从「<1.1.0,>=1.0.7」变为「<1.1.0,>=1.0.8」。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/langgraph/1.0.9/#files", "publisher": "langgraph · PyPI"}

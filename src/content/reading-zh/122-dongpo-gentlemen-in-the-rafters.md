@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "梁上君子"
-description: "两晚失窃的主人，替梁上的客人算了一笔账。"
+description: "连丢两晚东西，主人索性替梁上那位算起了收支。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

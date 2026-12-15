@@ -1,13 +1,13 @@
 ---
 title: "HannWindow in ONNX — symmetric"
-description: "Trace HannWindow on fixture test_hannwindow_symmetric at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Check the seating plan before comparing the guests. In test_hannwindow_symmetric, flat index 0 of x goes from 10 to 11 and the shape of y goes from [10] to [11]."
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 17 号算子集中观察Hann 窗。固定 test_hannwindow_symmetric 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别急着逐项找不同，连形状都变了。ONNX HannWindow 的 test_hannwindow_symmetric 里，x 展平后下标 0 处的值从 10 改为 11，输出 y 的形状从 [10] 变成 [11]。"
 ---
 
 The chosen window length determines how a frame is tapered before a transform.

@@ -1,7 +1,7 @@
 export const communityCopy = {
   en: {
     forum: 'Forum',
-    forumSummary: 'Browse discussion boards, start a topic, or join a conversation.',
+    forumSummary: 'Bring a question about a line of code or the last line of a story. Start a topic or join a conversation.',
     comments: 'Comments',
     login: 'Sign in',
     loginIdentifier: 'Username or email',
@@ -118,7 +118,7 @@ export const communityCopy = {
   },
   zh: {
     forum: '论坛',
-    forumSummary: '浏览各板块，发起话题，或加入已有讨论。',
+    forumSummary: '哪行代码让你挠头，哪篇小说的最后一句让你愣了一下？开个话题，或接着大家的话聊。',
     comments: '评论',
     login: '登录',
     loginIdentifier: '用户名或邮箱',

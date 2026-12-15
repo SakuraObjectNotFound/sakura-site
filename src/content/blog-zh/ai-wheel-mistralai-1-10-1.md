@@ -1,6 +1,6 @@
 ---
 title: "mistralai 1.10.1 · Chat.stream 增加显式参数 prompt_mode"
-description: "对照 mistralai 的 1.10.0 和 1.10.1 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Chat.stream 在 mistralai 1.10.1 明列了 prompt_mode，1.10.0 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-16", "source": "https://pypi.org/project/mistralai/1.10.1/#files", "publisher": "mistralai · PyPI"}

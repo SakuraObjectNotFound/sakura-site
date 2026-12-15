@@ -1,13 +1,13 @@
 ---
 title: "anthropic 1.2.0 · Files.list adds the named parameter ids"
-description: "Comparing the 1.1.0 and 1.2.0 Python distributions reveals a change to Files.list. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. anthropic 1.2.0 adds ids to the named parameters of Files.list compared with 1.1.0."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/anthropic/1.2.0/#files", "publisher": "anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 anthropic 的 1.1.0 和 1.2.0 两份 Python 发行文件，Files.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。anthropic 1.1.0 → 1.2.0，Files.list 新增显式参数 ids。"
 updatedDate: 2026-12-12
 ---
 

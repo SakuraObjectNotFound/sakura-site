@@ -1,6 +1,6 @@
 ---
 title: "speechbrain 1.1.2 · torch 的依赖声明有变化"
-description: "对照 speechbrain 1.1.1 与 1.1.2 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "speechbrain 1.1.1 → 1.1.2，torch 的声明从「>=2.1.0」变为「>=2.7.1」。两张配料表摊开，找出那味变了的料。"
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-14", "source": "https://pypi.org/project/speechbrain/1.1.2/#files", "publisher": "speechbrain · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 3.6.0 · Sessions.get_sessions_dataframe adds the named parameter filter"
-description: "Comparing the 3.5.0 and 3.6.0 Python distributions reveals a change to Sessions.get_sessions_dataframe. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare Sessions.get_sessions_dataframe in arize-phoenix-client 3.5.0 and 3.6.0. The newer signature names filter explicitly."
 pubDate: 2026-10-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-30", "source": "https://pypi.org/project/arize-phoenix-client/3.6.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 3.5.0 和 3.6.0 两份 Python 发行文件，Sessions.get_sessions_dataframe 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 arize-phoenix-client 3.5.0 升到 3.6.0，filter 出现在 Sessions.get_sessions_dataframe 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

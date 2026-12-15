@@ -1,13 +1,13 @@
 ---
 title: "Turn a recurring weekly task into a skill"
-description: "Start with one weekly report you have already checked. Separate the reusable decisions, changing inputs and final acceptance test."
+description: "Reuse the good judgment in last week’s report without recycling last week’s dates. Turn the routine into a Skill."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}
 tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
-summaryZh: "从自己已经做对的一次周报开始，把可复用的判断步骤、每周变动的材料和最终验收分开记录。"
+summaryZh: "上周的周报写得好，别连上周的日期一起复用。把判断步骤、当周材料和验收条件拆成一个 Skill。"
 ---
 
 ## A working method

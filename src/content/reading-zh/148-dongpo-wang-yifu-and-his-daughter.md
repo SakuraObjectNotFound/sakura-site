@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "王夷甫"
-description: "父亲与女儿各自面对乱世，苏轼把最后的评判交给亲情。"
+description: "乱世里，父亲与女儿各有难处。苏轼把史书翻到了一家人面前。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "einops 0.8.2 · the Python installation requirement"
-description: "Compare the einops manifests for 0.8.1 and 0.8.2 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Read the fine print once more from inside the build image. In einops, Requires-Python went from “>=3.8” in 0.8.1 to “>=3.9” in 0.8.2."
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://pypi.org/project/einops/0.8.2/#files", "publisher": "einops · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 einops 0.8.1 与 0.8.2 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这个版本号值得在构建镜像里再念一遍。einops 0.8.1 → 0.8.2，Requires-Python 的声明从「>=3.8」变为「>=3.9」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "llama-index-embeddings-openai 0.6.0 · 安装所需的 Python 版本"
-description: "对照 llama-index-embeddings-openai 0.5.2 与 0.6.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "轮子到了，先看看车轴配不配。llama-index-embeddings-openai 0.5.2 → 0.6.0，Requires-Python 的声明从「<4.0,>=3.9」变为「<4.0,>=3.10」。"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-embeddings-openai/0.6.0/#files", "publisher": "llama-index-embeddings-openai · PyPI"}

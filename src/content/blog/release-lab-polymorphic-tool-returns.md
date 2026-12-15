@@ -1,13 +1,13 @@
 ---
 title: "Testing both branches of a polymorphic tool contract"
-description: "LangChain4j 1.14.0 added support for polymorphic return types and tool parameters. A pair of Java subtypes creates a concrete question for the caller: how does it tell which one arrived?"
+description: "Two subtypes use the same door. Do they keep their identities? LangChain4j 1.14.0 added support for polymorphic return types and tool parameters. A pair of Java subtypes creates a concrete question for the caller: how does it tell which one arrived?"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。"
+summaryZh: "两个子类共用一扇门，出来时还认得自己吗？LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。"
 ---
 
 LangChain4j 1.14.0 added support for polymorphic return types and tool parameters. A pair of Java subtypes creates a concrete question for the caller: how does it tell which one arrived? [langchain4j/langchain4j 1.14.0 · 2026-04-30](https://github.com/langchain4j/langchain4j/releases/tag/1.14.0)

@@ -1,6 +1,6 @@
 ---
 title: "MulTaBench 追问表格里的图片究竟贡献了什么"
-description: "MulTaBench 研究含文字、图片和结构化列的表格任务。读评测时值得检查：图片是真能帮助判断，还是只与标签碰巧同时出现。"
+description: "把表格里的图片遮住，模型还能答对多少？用 MulTaBench 看看图片究竟出了力，还是来合影的。"
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://arxiv.org/abs/2605.10616v1", "publisher": "arXiv"}

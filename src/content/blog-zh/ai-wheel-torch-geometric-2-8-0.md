@@ -1,6 +1,6 @@
 ---
 title: "torch-geometric 2.8.0 · PyGModelHubMixin.from_pretrained 移除显式参数 resume_download"
-description: "对照 torch-geometric 的 2.7.0 和 2.8.0 两份 Python 发行文件，PyGModelHubMixin.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表上空了个座，往调用处找找线索。torch-geometric 2.7.0 → 2.8.0，PyGModelHubMixin.from_pretrained 不再显式列出 resume_download。"
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-05", "source": "https://pypi.org/project/torch-geometric/2.8.0/#files", "publisher": "torch-geometric · PyPI"}

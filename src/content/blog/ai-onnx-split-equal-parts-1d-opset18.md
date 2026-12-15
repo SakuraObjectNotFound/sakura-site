@@ -1,13 +1,13 @@
 ---
 title: "Split in ONNX — equal parts 1d opset18"
-description: "Trace Split on fixture test_split_equal_parts_1d_opset18 at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. In test_split_equal_parts_1d_opset18 (opset 18), flat index 3 of input goes from 4 to 5."
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按轴拆分张量。固定 test_split_equal_parts_1d_opset18 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。ONNX Split（opset 18，test_split_equal_parts_1d_opset18）中，input 展平后下标 3 处的值从 4 改为 5。"
 ---
 
 The split boundaries identify the output that receives a particular input coordinate.

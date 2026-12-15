@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.26.0 · state_store.serialize_dict_state_data adds the named parameter encode"
-description: "Comparing the 2.25.0 and 2.26.0 Python distributions reveals a change to state_store.serialize_dict_state_data. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. llama-index-workflows 2.26.0 adds encode to the named parameters of state_store.serialize_dict_state_data compared with 2.25.0."
 pubDate: 2026-10-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-11", "source": "https://pypi.org/project/llama-index-workflows/2.26.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.25.0 和 2.26.0 两份 Python 发行文件，state_store.serialize_dict_state_data 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。llama-index-workflows 2.25.0 → 2.26.0，state_store.serialize_dict_state_data 新增显式参数 encode。"
 updatedDate: 2026-12-12
 ---
 

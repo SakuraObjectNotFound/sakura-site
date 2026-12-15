@@ -1,13 +1,13 @@
 ---
 title: "mistralai 1.12.0 · Transcriptions.stream adds the named parameter diarize"
-description: "Comparing the 1.11.1 and 1.12.0 Python distributions reveals a change to Transcriptions.stream. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? mistralai 1.12.0 adds diarize to the named parameters of Transcriptions.stream compared with 1.11.1."
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://pypi.org/project/mistralai/1.12.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 1.11.1 和 1.12.0 两份 Python 发行文件，Transcriptions.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？mistralai 1.11.1 → 1.12.0，Transcriptions.stream 新增显式参数 diarize。"
 updatedDate: 2026-12-12
 ---
 

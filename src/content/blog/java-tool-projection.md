@@ -1,10 +1,10 @@
 ---
 title: "Project a tool reply onto the fields needed for an answer"
-description: "A shipping question needs the parcel status. The service object also contains staff notes. Project known fields and preserve the distinction between absent and blank values."
+description: "The tool delivered a banquet. The model ordered a side dish. A shipping question needs the parcel status. The service object also contains staff notes. Project known fields and preserve the distinction between absent and blank values."
 pubDate: "2026-07-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
+summaryZh: "工具回了一大包，模型其实只点了一小份。客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
 ---
 
 > Series date 2026-07-29. Written and first posted on 12 December 2026.

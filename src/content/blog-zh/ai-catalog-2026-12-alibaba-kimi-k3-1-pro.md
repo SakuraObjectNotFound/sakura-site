@@ -1,6 +1,6 @@
 ---
 title: "kimi-k3.1-pro 在 alibaba 的输入单价记录"
-description: "2026-12-08 的 Models.dev 记录列出了 kimi-k3.1-pro 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.024659704 美元。"
+description: "按 Models.dev 2026-12-08 的 alibaba 记录，kimi-k3.1-pro 输入 8,192、输出 1,000 个 token，基础文本费约 0.024659704 美元。一句“再详细点”，会让账单的哪一栏长高？"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://github.com/anomalyco/models.dev/blob/e5af8ef3cf145255caa1af10db44fc5cf8215f96/providers/alibaba/models/kimi-k3.1-pro.toml", "publisher": "Models.dev"}

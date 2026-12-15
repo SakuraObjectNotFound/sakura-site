@@ -1,6 +1,6 @@
 ---
 title: "把每周重复的工作写成一个 Skill"
-description: "从自己已经做对的一次周报开始，把可复用的判断步骤、每周变动的材料和最终验收分开记录。"
+description: "上周的周报写得好，别连上周的日期一起复用。把判断步骤、当周材料和验收条件拆成一个 Skill。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}

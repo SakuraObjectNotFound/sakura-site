@@ -1,6 +1,6 @@
 ---
 title: "ONNX BitwiseXor：ui64 广播 3 维与 1 维广播"
-description: "在 ONNX 18 号算子集中观察按位异或。固定 test_bitwise_xor_ui64_bcast_3v1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX BitwiseXor 的 test_bitwise_xor_ui64_bcast_3v1d 样例里，x 展平后下标 30 处的值从 732152370 改为 732152371，其余输入不动。满场输出，只有一处举手说数值变了。"
 pubDate: 2026-03-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

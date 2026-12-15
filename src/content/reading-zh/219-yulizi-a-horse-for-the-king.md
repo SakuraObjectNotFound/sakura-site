@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "献马"
-description: "献给周王的一匹好马，在朝臣眼里却成了另外许多匹马的证据。"
+description: "周王只收到一匹马，朝臣怎么从马背上看出了一整个马群？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

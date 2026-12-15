@@ -1,6 +1,6 @@
 ---
 title: "arize-phoenix-client 2.13.0 · config.get_base_url 增加显式参数 credential_source"
-description: "对照 arize-phoenix-client 的 2.12.0 和 2.13.0 两份 Python 发行文件，config.get_base_url 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。config.get_base_url 在 arize-phoenix-client 2.13.0 明列了 credential_source，2.12.0 的签名没列这一项。"
 pubDate: 2026-07-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-12", "source": "https://pypi.org/project/arize-phoenix-client/2.13.0/#files", "publisher": "arize-phoenix-client · PyPI"}

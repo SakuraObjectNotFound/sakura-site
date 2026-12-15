@@ -1,6 +1,6 @@
 ---
 title: "ONNX Unique：沿负轴去重并排序"
-description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别急着逐项找不同，连形状都变了。ONNX Unique 的 test_unique_sorted_with_negative_axis 里，X 展平后下标 4 处的值从 0 改为 1，输出 Y 的形状从 [3, 2] 变成 [3, 3]。"
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "smolagents 1.24.0 · local_python_executor.evaluate_python_code 增加显式参数 timeout_seconds"
-description: "对照 smolagents 的 1.23.0 和 1.24.0 两份 Python 发行文件，local_python_executor.evaluate_python_code 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。smolagents 1.23.0 → 1.24.0，local_python_executor.evaluate_python_code 新增显式参数 timeout_seconds。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-16", "source": "https://pypi.org/project/smolagents/1.24.0/#files", "publisher": "smolagents · PyPI"}

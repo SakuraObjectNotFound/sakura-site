@@ -1,13 +1,13 @@
 ---
 title: "tiktoken 0.13.0 · regex in the dependency manifest"
-description: "Compare the tiktoken manifests for 0.12.0 and 0.13.0 to see how regex affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Who invited it into the environment? Start with the wheel’s guest list. In tiktoken, regex went from “>=2022.1.18” in 0.12.0 to “unspecified” in 0.13.0."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-15", "source": "https://pypi.org/project/tiktoken/0.13.0/#files", "publisher": "tiktoken · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 tiktoken 0.12.0 与 0.13.0 的发行元数据，检查 regex 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "谁把它带进环境的？先翻发行包的直接依赖。tiktoken 0.12.0 → 0.13.0，regex 的声明从「>=2022.1.18」变为「未限定版本」。"
 updatedDate: 2026-12-12
 ---
 

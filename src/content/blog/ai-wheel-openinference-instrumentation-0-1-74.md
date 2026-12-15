@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation 0.1.74 · the Python installation requirement"
-description: "Compare the openinference-instrumentation manifests for 0.1.73 and 0.1.74 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Measure the interpreter before packing it for deployment. In openinference-instrumentation, Requires-Python went from “<3.15,>=3.10” in 0.1.73 to “<3.16,>=3.10” in 0.1.74."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/openinference-instrumentation/0.1.74/#files", "publisher": "openinference-instrumentation · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation 0.1.73 与 0.1.74 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "部署前先给解释器量个身高。openinference-instrumentation 0.1.73 → 0.1.74，Requires-Python 的声明从「<3.15,>=3.10」变为「<3.16,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

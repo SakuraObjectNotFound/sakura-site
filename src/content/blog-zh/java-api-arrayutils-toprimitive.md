@@ -1,6 +1,6 @@
 ---
 title: "把包装类型数组转为基本类型（ArrayUtils.toPrimitive）"
-description: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.toPrimitive 把包装类型数组转为基本类型。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.toPrimitive(new Byte[]{1}) 得到 [1]，ArrayUtils.toPrimitive(new Short[]{2}) 得到 [2]。写断言前先猜一次，看看库和你有没有默契。"
 pubDate: 2026-09-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

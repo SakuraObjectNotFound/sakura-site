@@ -1,6 +1,6 @@
 ---
 title: "dspy 3.1.0 · Cache.load_memory_cache 增加显式参数 allow_pickle"
-description: "对照 dspy 的 3.0.4 和 3.1.0 两份 Python 发行文件，Cache.load_memory_cache 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？dspy 3.0.4 → 3.1.0，Cache.load_memory_cache 新增显式参数 allow_pickle。"
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-06", "source": "https://pypi.org/project/dspy/3.1.0/#files", "publisher": "dspy · PyPI"}

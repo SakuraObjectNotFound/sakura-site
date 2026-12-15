@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.7.7 · pydantic in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.7.6 and 1.7.7 to see how pydantic affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In langchain-anthropic, pydantic went from “<3.0.0,>=2.7.4” in 1.7.6 to “>=2.7.4” in 1.7.7."
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-27", "source": "https://pypi.org/project/langchain-anthropic/1.7.7/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.7.6 与 1.7.7 的发行元数据，检查 pydantic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。langchain-anthropic 1.7.6 → 1.7.7，pydantic 的声明从「<3.0.0,>=2.7.4」变为「>=2.7.4」。"
 updatedDate: 2026-12-12
 ---
 

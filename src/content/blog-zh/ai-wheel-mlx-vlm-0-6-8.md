@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.6.8 · convert.convert 增加显式参数 quant_method"
-description: "对照 mlx-vlm 的 0.6.7 和 0.6.8 两份 Python 发行文件，convert.convert 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 mlx-vlm 0.6.7 升到 0.6.8，quant_method 出现在 convert.convert 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/mlx-vlm/0.6.8/#files", "publisher": "mlx-vlm · PyPI"}

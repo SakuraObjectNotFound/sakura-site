@@ -2,10 +2,10 @@
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title={zh ? "JWT 载荷查看器 · 工具箱" : "JWT inspector · Toolbox"} description={zh ? "在浏览器本地解码 JWT header 和 payload，查看声明与过期时间。" : "Decode a JWT header and payload locally to inspect claims and expiry times."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={zh ? "JWT 载荷查看器 · 工具箱" : "JWT inspector · Toolbox"} description={zh ? "给 JWT 对个表。查看 header、payload、签名片段和时间声明。仅解码，不验证签名。" : "Check the clock on a JWT. Inspect its header, payload, signature segment and time claims. Decoding only. The signature is unverified."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main" data-tool="jwt">
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
-    <section class="page-heading"><p class="eyebrow">03 / AUTH</p><h1>{zh ? "JWT 载荷查看" : "JWT inspector"}</h1><p>{zh ? "查看 token 的 header、payload、signature 片段和常见时间声明。" : "Inspect the header, payload, signature segment and common time claims."}</p></section>
+    <section class="page-heading"><p class="eyebrow">03 / AUTH</p><h1>{zh ? "JWT 载荷查看" : "JWT inspector"}</h1><p>{zh ? "给 JWT 对个表。查看 header、payload、签名片段和时间声明。仅解码，不验证签名。" : "Check the clock on a JWT. Inspect its header, payload, signature segment and time claims. Decoding only. The signature is unverified."}</p></section>
     <section class="jwt-card">
       <div class="panel-heading"><label for="jwt-input">JWT</label><button class="text-button" id="clear-jwt" type="button">{zh ? "清空" : "Clear"}</button></div>
       <textarea id="jwt-input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder={zh ? "粘贴用两个点分成三段的 JWT" : "Paste a JWT with three dot-separated segments"}></textarea>

@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.39.3 · DaprProcessInfo.to_kernel_process adds the named parameter allowed_module_prefixes"
-description: "Comparing the 1.39.2 and 1.39.3 Python distributions reveals a change to DaprProcessInfo.to_kernel_process. The source definitions identify the named parameters and which ones have no default."
+description: "Compare DaprProcessInfo.to_kernel_process in semantic-kernel 1.39.2 and 1.39.3. The newer signature names allowed_module_prefixes explicitly. This name now answers roll call in the signature."
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-02", "source": "https://pypi.org/project/semantic-kernel/1.39.3/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 的 1.39.2 和 1.39.3 两份 Python 发行文件，DaprProcessInfo.to_kernel_process 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 semantic-kernel 1.39.2 升到 1.39.3，allowed_module_prefixes 出现在 DaprProcessInfo.to_kernel_process 的显式形参里。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

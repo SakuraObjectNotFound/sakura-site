@@ -1,13 +1,13 @@
 ---
 title: "Counting ignored labels before reducing a loss"
-description: "A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator."
+description: "Some labels fill a seat without sitting the exam. A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator."
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
+summaryZh: "有些标签坐满了教室，却不用参加考试。训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
 ---
 
 Archive date 2026-05-03. First published on 2026-12-12.

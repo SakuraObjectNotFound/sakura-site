@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "人生有定分"
-description: "只够吃粥的一块田，也成了四处求不来的东西。"
+description: "愿望小到只盼一碗粥，偏偏还差一块求不到的田。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

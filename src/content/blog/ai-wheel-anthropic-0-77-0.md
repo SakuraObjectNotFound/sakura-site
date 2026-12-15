@@ -1,13 +1,13 @@
 ---
 title: "anthropic 0.77.0 · Messages.stream adds the named parameter output_config"
-description: "Comparing the 0.76.0 and 0.77.0 Python distributions reveals a change to Messages.stream. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. Compare Messages.stream in anthropic 0.76.0 and 0.77.0. The newer signature names output_config explicitly."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/anthropic/0.77.0/#files", "publisher": "anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 anthropic 的 0.76.0 和 0.77.0 两份 Python 发行文件，Messages.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。从 anthropic 0.76.0 升到 0.77.0，output_config 出现在 Messages.stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

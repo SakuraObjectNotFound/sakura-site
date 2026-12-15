@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "李邦直言周瑜"
-description: "周瑜二十四岁时做什么，四十岁的李邦直又在做什么？"
+description: "周瑜二十四岁那年，最好别拿来给四十岁的李邦直过生日。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

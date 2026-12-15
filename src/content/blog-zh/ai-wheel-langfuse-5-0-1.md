@@ -1,6 +1,6 @@
 ---
 title: "langfuse 5.0.1 · BatchEvaluationRunner.run_async 增加显式参数 fields"
-description: "对照 langfuse 的 4.18.0 和 5.0.1 两份 Python 发行文件，BatchEvaluationRunner.run_async 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。BatchEvaluationRunner.run_async 在 langfuse 5.0.1 明列了 fields，4.18.0 的签名没列这一项。"
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-14", "source": "https://pypi.org/project/langfuse/5.0.1/#files", "publisher": "langfuse · PyPI"}

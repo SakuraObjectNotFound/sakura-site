@@ -1,10 +1,10 @@
 ---
 title: "Spot a change in embedding norms"
-description: "An index expects unit-length rows. A change in the norm distribution can reveal a missing normalisation step. Sample retrieval quality alongside this diagnostic."
+description: "The vectors just had a group growth spurt. Check the import. An index expects unit-length rows. A change in the norm distribution can reveal a missing normalisation step. Sample retrieval quality alongside this diagnostic."
 pubDate: "2026-09-27"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "基线导入使用了单位向量。升级后若大量范数偏离 1，应检查归一化步骤；把这个指标当线索，同时抽样比较检索质量。"
+summaryZh: "一批向量忽然集体长高，先翻翻导入记录。基线导入使用了单位向量。升级后若大量范数偏离 1，应检查归一化步骤；把这个指标当线索，同时抽样比较检索质量。"
 ---
 
 > Series date 2026-09-27. Written and first posted on 12 December 2026.

@@ -1,6 +1,6 @@
 ---
 title: "从 ASCII 字节恢复文本（StringUtils.newStringUsAscii）"
-description: "用 Apache Commons Codec 1.17.1 的 StringUtils.newStringUsAscii 从 ASCII 字节恢复文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "猜完再跑，Java 会给几分？用 Apache Commons Codec 1.17.1 试一次，StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zm9v\")) 得到 foo，StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zg==\")) 得到 f。"
 pubDate: 2026-05-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

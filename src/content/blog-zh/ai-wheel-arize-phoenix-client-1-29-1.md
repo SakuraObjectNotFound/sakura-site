@@ -1,6 +1,6 @@
 ---
 title: "arize-phoenix-client 1.29.1 · Experiments.delete 增加显式参数 delete_project"
-description: "对照 arize-phoenix-client 的 1.29.0 和 1.29.1 两份 Python 发行文件，Experiments.delete 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。从 arize-phoenix-client 1.29.0 升到 1.29.1，delete_project 出现在 Experiments.delete 的显式形参里。"
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/arize-phoenix-client/1.29.1/#files", "publisher": "arize-phoenix-client · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "给 AI 试运行写一条暂停条件"
-description: "在试运行前约定哪些错误需要暂停自动流转，值班同事才能在问题发生时做出一致决定。"
+description: "试运行前先把刹车找好。写清哪种错误一出现就暂停自动流转，免得夜班同事现场开会。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}

@@ -1,6 +1,6 @@
 ---
 title: "openai 2.24.0 · Responses.compact 增加显式参数 prompt_cache_key"
-description: "对照 openai 的 2.23.0 和 2.24.0 两份 Python 发行文件，Responses.compact 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 openai 2.23.0 升到 2.24.0，prompt_cache_key 出现在 Responses.compact 的显式形参里。把两版签名叠在一起，这个名字就冒出来了。"
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/openai/2.24.0/#files", "publisher": "openai · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "google-adk 1.23.0 · TraceManager.push_span 增加显式参数 span_name"
-description: "对照 google-adk 的 1.22.1 和 1.23.0 两份 Python 发行文件，TraceManager.push_span 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。google-adk 1.22.1 → 1.23.0，TraceManager.push_span 新增显式参数 span_name。"
 pubDate: 2026-01-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-22", "source": "https://pypi.org/project/google-adk/1.23.0/#files", "publisher": "google-adk · PyPI"}

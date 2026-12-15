@@ -1,6 +1,6 @@
 ---
 title: "同一批样本，为什么两个超限比例都对？"
-description: "一百个请求中，四十个超过 200 毫秒，十个超过 500 毫秒。怎样分别回答值班同事和产品经理？"
+description: "100 个请求里，40 个超过 200 毫秒，10 个超过 500 毫秒。值班群里两个比例都对，大家在回答哪道题？"
 pubDate: "2026-12-12"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false

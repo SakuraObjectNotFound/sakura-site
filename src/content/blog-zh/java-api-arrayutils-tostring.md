@@ -1,6 +1,6 @@
 ---
 title: "将值转为文本（ArrayUtils.toString）"
-description: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.toString 将值转为文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.toString(null) 得到 {}，ArrayUtils.toString(new String[]{\"pink\", \"blue\"}) 得到 {pink,blue}。"
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

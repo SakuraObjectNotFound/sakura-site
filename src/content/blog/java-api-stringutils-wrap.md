@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.wrap with contrasting Java inputs"
-description: "Trace StringUtils.wrap in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Put the calls side by side and give the signature flashcards a rest. In Apache Commons Lang 3.17.0, StringUtils.wrap(\"ab\", \"x\") returns xabx and StringUtils.wrap(\"ab\", \"'\") returns 'ab'."
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.wrap 包裹文本或按宽度换行。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两个调用放到一起，比背签名管用。用 Apache Commons Lang 3.17.0 试一次，StringUtils.wrap(\"ab\", \"x\") 得到 xabx，StringUtils.wrap(\"ab\", \"'\") 得到 'ab'。"
 ---
 
 `StringUtils.wrap("ab", "x")` yields `xabx` and `StringUtils.wrap("ab", "'")` yields `'ab'`. Run both calls again after upgrading the library and check the results against this pair.

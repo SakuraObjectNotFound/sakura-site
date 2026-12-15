@@ -1,6 +1,6 @@
 ---
 title: "对每一个条目应用函数：Java 查询实验 for-each"
-description: "在 Java 17 中用 Saxon-HE 12.5 对每一个条目应用函数。本例并排记录每次查询返回的条目数量和内容，跟踪 for-each 在不同输入上的结果。"
+description: "从 for-each((4, 5, 6), [(), (), (), \"four\", \"five\", \"six\"]) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 3、6、3 项。别让第一条结果替后面的队伍报人数。"
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

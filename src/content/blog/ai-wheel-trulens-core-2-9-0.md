@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.9.0 · TruSession.get_leaderboard adds the named parameter format"
-description: "Comparing the 2.8.1 and 2.9.0 Python distributions reveals a change to TruSession.get_leaderboard. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. Compare TruSession.get_leaderboard in trulens-core 2.8.1 and 2.9.0. The newer signature names format explicitly."
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-23", "source": "https://pypi.org/project/trulens-core/2.9.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 trulens-core 的 2.8.1 和 2.9.0 两份 Python 发行文件，TruSession.get_leaderboard 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。从 trulens-core 2.8.1 升到 2.9.0，format 出现在 TruSession.get_leaderboard 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

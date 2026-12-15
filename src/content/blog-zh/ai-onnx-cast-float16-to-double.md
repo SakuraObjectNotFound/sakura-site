@@ -1,6 +1,6 @@
 ---
 title: "ONNX Cast：FLOAT16 转 DOUBLE"
-description: "在 ONNX 23 号算子集中观察类型转换。固定 test_cast_FLOAT16_to_DOUBLE 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Cast 的 test_cast_FLOAT16_to_DOUBLE 样例里，input 展平后下标 6 处的值从 0.6977539 改为 1.697266，其余输入不动。"
 pubDate: 2026-04-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "weave 0.54.1 · WeaveOtelTracingProcessor.record_tool_call_id appears in the wheel"
-description: "A comparison of weave 0.54.0 and 0.54.1 locates a change at WeaveOtelTracingProcessor.record_tool_call_id. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. weave 0.54.1 defines WeaveOtelTracingProcessor.record_tool_call_id. The same path in 0.54.0 has no matching definition."
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/weave/0.54.1/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 weave 0.54.0 与 0.54.1 的 Python 源文件，本次记录定位到 WeaveOtelTracingProcessor.record_tool_call_id。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。weave 0.54.0 → 0.54.1，新版源码里找到了 WeaveOtelTracingProcessor.record_tool_call_id，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

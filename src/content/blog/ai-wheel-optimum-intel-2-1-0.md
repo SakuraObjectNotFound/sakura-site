@@ -1,13 +1,13 @@
 ---
 title: "optimum-intel 2.1.0 · model_configs.get_vlm_text_generation_config adds the named parameter task"
-description: "Comparing the 2.0.0 and 2.1.0 Python distributions reveals a change to model_configs.get_vlm_text_generation_config. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. model_configs.get_vlm_text_generation_config names task explicitly in optimum-intel 2.1.0. The 2.0.0 signature leaves it off the list."
 pubDate: 2026-08-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-05", "source": "https://pypi.org/project/optimum-intel/2.1.0/#files", "publisher": "optimum-intel · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 optimum-intel 的 2.0.0 和 2.1.0 两份 Python 发行文件，model_configs.get_vlm_text_generation_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。model_configs.get_vlm_text_generation_config 在 optimum-intel 2.1.0 明列了 task，2.0.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "工具声明移到 Java 接口后，模型还能看见它吗"
-description: "LangChain4j 1.16.0 支持继承父类和接口上声明的 @Tool 方法。重构后单元测试仍能直接调用实现类，模型看到的工具清单则需要另查。"
+description: "工具搬到了接口上，模型手里的通讯录更新了吗？LangChain4j 1.16.0 支持继承父类和接口上声明的 @Tool 方法。重构后单元测试仍能直接调用实现类，模型看到的工具清单则需要另查。"
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

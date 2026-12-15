@@ -1,13 +1,13 @@
 ---
 title: "Normal distribution — Sizing the share above a cutoff"
-description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms (threshold 12.5). Cross equality off the list. The probability of a strict overrun is about 40.129367%."
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒，阈值为 12.5。把“刚好等于”请出名单，严格超限的概率约为 40.129367%。"
 ---
 
 Probability above the cutoff ≈ **40.129367%**.

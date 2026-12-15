@@ -1,13 +1,13 @@
 ---
 title: "ministral-3b-latest on mistral: the output limit record"
-description: "The 2026-11-23 catalog entry for ministral-3b-latest records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0009192."
+description: "Take a wholesale price list down to the size of a single chat. Price 8,192 input and 1,000 output tokens for ministral-3b-latest on mistral using the 2026-11-23 Models.dev snapshot. Base text cost comes to about USD 0.0009192."
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://github.com/anomalyco/models.dev/blob/a6dee4f194b473a5c22fc446827eba899604d807/providers/mistral/models/ministral-3b-latest.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "mistral"]
 featured: false
 draft: false
-summaryZh: "2026-11-23 的 Models.dev 记录列出了 ministral-3b-latest 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0009192 美元。"
+summaryZh: "把价目表从批发单位换算成一次聊天。2026-11-23 的 Models.dev 给 mistral 上的 ministral-3b-latest 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0009192 美元。"
 updatedDate: 2026-12-12
 ---
 

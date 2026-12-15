@@ -3,8 +3,8 @@ category: essays
 weight: 8
 titleEn: "Life on Paper"
 titleZh: "纸上的生活"
-descriptionEn: "Wang Yao’s essay collection maps an intellectual life through reading, memory, university work, and everyday encounters."
-descriptionZh: "王尧散文集从阅读、记忆、大学生活与日常交往中描绘知识分子的精神地图。"
+descriptionEn: "In Wang Yao’s essays, turning a page can pull up a chair for an old friend from university."
+descriptionZh: "王尧摊开一本纸上的通讯录。翻到哪位故人，哪段大学时光就跟着坐了下来。"
 bylineEn: "Wang Yao · essay collection"
 bylineZh: "王尧 · 散文集"
 signalEn: "2026 literary-book shortlist and new-book discussion"

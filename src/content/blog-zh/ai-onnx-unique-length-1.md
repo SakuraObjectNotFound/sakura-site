@@ -1,6 +1,6 @@
 ---
 title: "ONNX Unique：长度 1"
-description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_length_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "把两份输出叠起来，容差之外只亮一个点。在 ONNX Unique 的 test_unique_length_1 样例里，X 展平后下标 0 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.toString with contrasting Java inputs"
-description: "Trace BooleanUtils.toString in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Take a family photo for the next library upgrade. In Apache Commons Lang 3.17.0, BooleanUtils.toString(true, \"Y\", \"N\") returns Y and BooleanUtils.toString(false, \"Y\", \"N\") returns N."
 pubDate: 2026-09-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toString 将值转为文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给旧代码留张合影，升级后照着认人。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toString(true, \"Y\", \"N\") 得到 Y，BooleanUtils.toString(false, \"Y\", \"N\") 得到 N。"
 ---
 
 `BooleanUtils.toString(true, "Y", "N")` yields `Y` and `BooleanUtils.toString(false, "Y", "N")` yields `N`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,13 +1,13 @@
 ---
 title: "dashscope 2.1.6 · SyncTransport.open_stream adds the named parameter content"
-description: "Comparing the 2.1.5 and 2.1.6 Python distributions reveals a change to SyncTransport.open_stream. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. dashscope 2.1.6 adds content to the named parameters of SyncTransport.open_stream compared with 2.1.5."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/dashscope/2.1.6/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 2.1.5 和 2.1.6 两份 Python 发行文件，SyncTransport.open_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。dashscope 2.1.5 → 2.1.6，SyncTransport.open_stream 新增显式参数 content。"
 updatedDate: 2026-12-12
 ---
 

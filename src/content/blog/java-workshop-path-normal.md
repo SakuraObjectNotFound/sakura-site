@@ -1,13 +1,13 @@
 ---
 title: "Collapsing dot segments in resource paths"
-description: "A build manifest refers to the same resource with different relative paths. Collapse dot segments before comparing keys."
+description: "A path takes a detour through two dots. Which directory wins? A build manifest refers to the same resource with different relative paths. Collapse dot segments before comparing keys."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。"
+summaryZh: "路径拐进两个点，又绕回了哪一层目录？构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。"
 ---
 
 Archive date 2026-05-08. First published on 2026-12-12.

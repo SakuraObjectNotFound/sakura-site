@@ -1,6 +1,6 @@
 ---
 title: "atomic-agents 2.16.0 · message_payloads.write_messages 的新定义"
-description: "逐项比对 atomic-agents 2.15.0 与 2.16.0 的 Python 源文件，本次记录定位到 message_payloads.write_messages。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "atomic-agents 2.15.0 → 2.16.0，新版源码里找到了 message_payloads.write_messages，旧包同一路径没有对应定义。名字找到了，接着看看签名里写了谁。"
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/atomic-agents/2.16.0/#files", "publisher": "atomic-agents · PyPI"}

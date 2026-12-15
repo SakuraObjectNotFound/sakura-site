@@ -1,6 +1,6 @@
 ---
 title: "传递函数参数：Java 查询实验 FunctionCall"
-description: "在 Java 17 中用 Saxon-HE 12.5 传递函数参数。本例并排记录每次查询返回的条目数量和内容，跟踪 FunctionCall 在不同输入上的结果。"
+description: "盯着字符容易看走眼，条目数为零可有讲究。从 let $f := function($x) {} return $f(2) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 0、1、1 项。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

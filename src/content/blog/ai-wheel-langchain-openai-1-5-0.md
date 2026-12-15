@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.5.0 · certifi in the dependency manifest"
-description: "Compare the langchain-openai manifests for 1.4.3 and 1.5.0 to see how certifi affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-openai, certifi went from “no direct entry” in 1.4.3 to “>=2024.6.2” in 1.5.0. A direct requirement changed its tune. Ask the lockfile for its side."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://pypi.org/project/langchain-openai/1.5.0/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 1.4.3 与 1.5.0 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-openai 1.4.3 → 1.5.0，certifi 的声明从「未列入直接依赖」变为「>=2024.6.2」。直接依赖改了口风，别忘了问问锁文件。"
 updatedDate: 2026-12-12
 ---
 

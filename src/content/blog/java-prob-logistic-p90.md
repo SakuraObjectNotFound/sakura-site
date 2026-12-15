@@ -1,13 +1,13 @@
 ---
 title: "Logistic distribution — Finding a cutoff for 90% coverage"
-description: "A continuous threshold model centred at five with scale 1.5. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A continuous threshold model centred at five with scale 1.5. Looking for the nine-tenths mark? The P90 signpost stands near 8.29583687."
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。九成的位置在哪儿？这次 P90 的路标立在约 8.29583687。"
 ---
 
 90th percentile ≈ **8.29583687**.

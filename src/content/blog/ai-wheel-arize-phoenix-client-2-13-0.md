@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 2.13.0 · config.get_base_url adds the named parameter credential_source"
-description: "Comparing the 2.12.0 and 2.13.0 Python distributions reveals a change to config.get_base_url. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. config.get_base_url names credential_source explicitly in arize-phoenix-client 2.13.0. The 2.12.0 signature leaves it off the list."
 pubDate: 2026-07-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-12", "source": "https://pypi.org/project/arize-phoenix-client/2.13.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 2.12.0 和 2.13.0 两份 Python 发行文件，config.get_base_url 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。config.get_base_url 在 arize-phoenix-client 2.13.0 明列了 credential_source，2.12.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

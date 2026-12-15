@@ -1,6 +1,6 @@
 ---
 title: "sentence-transformers 6.3.0 · MultiVectorEncoder.encode_document 增加显式参数 truncate_dim"
-description: "对照 sentence-transformers 的 6.2.0 和 6.3.0 两份 Python 发行文件，MultiVectorEncoder.encode_document 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。从 sentence-transformers 6.2.0 升到 6.3.0，truncate_dim 出现在 MultiVectorEncoder.encode_document 的显式形参里。"
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-11", "source": "https://pypi.org/project/sentence-transformers/6.3.0/#files", "publisher": "sentence-transformers · PyPI"}

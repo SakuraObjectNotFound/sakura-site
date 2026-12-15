@@ -1,13 +1,13 @@
 ---
 title: "optimum 2.3.0 · quantizer.load_quantized_model drops the named parameter max_input_length"
-description: "Comparing the 2.2.0 and 2.3.0 Python distributions reveals a change to quantizer.load_quantized_model. The source definitions identify the named parameters and which ones have no default."
+description: "A vacant seat on the parameter list. Look for clues at the call site. From optimum 2.2.0 to 2.3.0, quantizer.load_quantized_model drops max_input_length from its explicit parameter list."
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/optimum/2.3.0/#files", "publisher": "optimum · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 optimum 的 2.2.0 和 2.3.0 两份 Python 发行文件，quantizer.load_quantized_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表上空了个座，往调用处找找线索。optimum 2.2.0 → 2.3.0，quantizer.load_quantized_model 不再显式列出 max_input_length。"
 updatedDate: 2026-12-12
 ---
 

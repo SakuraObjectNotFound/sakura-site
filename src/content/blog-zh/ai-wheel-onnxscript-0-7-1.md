@@ -1,6 +1,6 @@
 ---
 title: "onnxscript 0.7.1 · vision.torchvision_deform_conv2d 的新定义"
-description: "逐项比对 onnxscript 0.7.0 与 0.7.1 的 Python 源文件，本次记录定位到 vision.torchvision_deform_conv2d。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "onnxscript 0.7.0 → 0.7.1，新版源码里找到了 vision.torchvision_deform_conv2d，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/onnxscript/0.7.1/#files", "publisher": "onnxscript · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "ChiSquared distribution — Converting a tail into an expected count"
-description: "The sum of squares of six independent standard normal residuals. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "The sum of squares of six independent standard normal residuals (cutoff 9). Scale the probability up to a thousand trials. Pencil in about 173.57807091 overruns."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "六个独立标准正态残差的平方和。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "六个独立标准正态残差的平方和，超限门槛为 9。把超限概率放大一千倍，就有了每千次约 173.57807091 次的心理准备。"
 ---
 
 Expected count per 1,000 trials ≈ **173.57807091**.

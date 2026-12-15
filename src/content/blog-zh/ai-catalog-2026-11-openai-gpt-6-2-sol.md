@@ -1,6 +1,6 @@
 ---
 title: "gpt-6.2-sol 在 openai 的输出单价记录"
-description: "2026-11-17 的 Models.dev 记录列出了 gpt-6.2-sol 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.026384 美元。"
+description: "2026-11-17 的 Models.dev 给 openai 上的 gpt-6.2-sol 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.026384 美元。提示词写成小论文，先让计算器读一遍。"
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-17", "source": "https://github.com/anomalyco/models.dev/blob/2dbda9a2febeb5f62e116729ea0288ca75230129/providers/openai/models/gpt-6.2-sol.toml", "publisher": "Models.dev"}

@@ -1,6 +1,6 @@
 ---
 title: "Your first MCP lookup in an internal handbook"
-description: "Follow one repeatable lookup through the host, client, server and tool. Start with the simulated reply below, then repeat with an approved read-only connection."
+description: "One handbook, one read-only lookup and a cast of four. Follow the host, client, server and tool through a first MCP request."
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Tools and skills"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "用一项可重复的查询认识主机、客户端、服务器和工具。练习可先用下面的模拟结果走通，再换成组织批准的只读连接。"
+summaryZh: "一本手册，一次只读查询，为什么来了四个角色？跟着 MCP 的主机、客户端、服务器和工具走完第一趟。"
 ---
 
 ## Prepare the exercise

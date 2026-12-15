@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.20.0 · ConnectionAsync.connect adds the named parameter force"
-description: "Comparing the 4.19.4 and 4.20.0 Python distributions reveals a change to ConnectionAsync.connect. The source definitions identify the named parameters and which ones have no default."
+description: "weaviate-client 4.20.0 adds force to the named parameters of ConnectionAsync.connect compared with 4.19.4. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/weaviate-client/4.20.0/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 的 4.19.4 和 4.20.0 两份 Python 发行文件，ConnectionAsync.connect 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "weaviate-client 4.19.4 → 4.20.0，ConnectionAsync.connect 新增显式参数 force。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

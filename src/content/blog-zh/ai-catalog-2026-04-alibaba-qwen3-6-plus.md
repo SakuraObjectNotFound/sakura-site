@@ -1,6 +1,6 @@
 ---
 title: "qwen3.6-plus 在 alibaba 的输出单价记录"
-description: "2026-04-04 的 Models.dev 记录列出了 qwen3.6-plus 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.003911992 美元。"
+description: "小数点后面住着几位房客？2026-04-04 的 Models.dev 给 alibaba 上的 qwen3.6-plus 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.003911992 美元。"
 pubDate: 2026-04-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-04", "source": "https://github.com/anomalyco/models.dev/blob/1eb0b8c8e17ffddd89f53b2a3e426777dc560542/providers/alibaba/models/qwen3.6-plus.toml", "publisher": "Models.dev"}

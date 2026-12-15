@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "梦骑"
-description: "从梦里骑马到真马上路，刍甿一连得出两个笃定的结论。"
+description: "梦里骑一回，醒来骑一回。两趟下来，他倒有了两个同样笃定的答案。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

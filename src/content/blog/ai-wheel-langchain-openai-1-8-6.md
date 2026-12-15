@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.8.6 · langchain-core in the dependency manifest"
-description: "Compare the langchain-openai manifests for 1.8.5 and 1.8.6 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-openai, langchain-core went from “<2.0.0,>=1.8.4” in 1.8.5 to “<2.0.0,>=1.9.0” in 1.8.6. Ask the wheel who’s invited and the lockfile who actually came."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/langchain-openai/1.8.6/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 1.8.5 与 1.8.6 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-openai 1.8.5 → 1.8.6，langchain-core 的声明从「<2.0.0,>=1.8.4」变为「<2.0.0,>=1.9.0」。这趟升级带谁同行，发行包和锁文件得分开问。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "将查询结果序列化：Java 查询实验 serialize"
-description: "在 Java 17 中用 Saxon-HE 12.5 将查询结果序列化。本例并排记录每次查询返回的条目数量和内容，跟踪 serialize 在不同输入上的结果。"
+description: "计数这场比赛平局，别漏看类型栏。从 normalize-space(serialize(true(), map{'method':'json'})) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\" → \"1;2;3\"。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

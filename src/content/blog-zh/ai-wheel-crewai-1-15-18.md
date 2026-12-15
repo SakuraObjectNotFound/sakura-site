@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.15.18 · ConsoleFormatter.handle_mcp_connection_failed 增加显式参数 status_code"
-description: "对照 crewai 的 1.15.17 和 1.15.18 两份 Python 发行文件，ConsoleFormatter.handle_mcp_connection_failed 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "crewai 1.15.17 → 1.15.18，ConsoleFormatter.handle_mcp_connection_failed 新增显式参数 status_code。调用处还没动，形参表已经加了把椅子。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/crewai/1.15.18/#files", "publisher": "crewai · PyPI"}

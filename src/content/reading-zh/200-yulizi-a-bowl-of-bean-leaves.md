@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "羹藿"
-description: "逃难时喝过的豆叶汤，回家再煮就没有了原来的滋味。"
+description: "豆叶还是那把豆叶，汤却怎么都熬不出逃难时的好滋味。少了哪一味？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

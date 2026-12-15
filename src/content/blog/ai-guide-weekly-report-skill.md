@@ -1,6 +1,6 @@
 ---
 title: "Turn weekly handover instructions into an Agent Skill"
-description: "Put recurring handover instructions in a SKILL.md file. This exercise includes a minimal file, a sample input and an acceptance check."
+description: "That weekly handover deserves a file of its own. Build a small SKILL.md and give it a rehearsal with sample input."
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Tools and skills"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "一份反复使用的交接规则可以放进 SKILL.md。下面给出一份最小文件、练习输入和验收条件。"
+summaryZh: "每周都要复制粘贴的交接说明，该有自己的文件了。从一个小小的 SKILL.md 开始，带上样例跑一遍。"
 ---
 
 ## Prepare the exercise

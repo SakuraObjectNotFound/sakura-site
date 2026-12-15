@@ -1,6 +1,6 @@
 ---
 title: "将符号复制到另一数值（FastMath.copySign）"
-description: "用 Apache Commons Math 3.6.1 的 FastMath.copySign 将符号复制到另一数值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "两个调用放到一起，比背签名管用。用 Apache Commons Math 3.6.1 试一次，FastMath.copySign(1d, 2.0) 得到 1.0，FastMath.copySign(1d, -2.0) 得到 -1.0。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

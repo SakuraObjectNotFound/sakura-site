@@ -1,6 +1,6 @@
 ---
 title: "删除结尾的指定字符（StringUtils.stripEnd）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripEnd 删除结尾的指定字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "引号里空空如也，测试倒是有了看头。用 Apache Commons Lang 3.17.0 试一次，StringUtils.stripEnd(\"  abc  \", \"\") 得到 \"  abc  \"，StringUtils.stripEnd(\"        \", \"\") 得到 \"        \"。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

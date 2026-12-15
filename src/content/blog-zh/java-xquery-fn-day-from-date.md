@@ -1,6 +1,6 @@
 ---
 title: "从日期中取日号：Java 查询实验 day-from-date"
-description: "在 Java 17 中用 Saxon-HE 12.5 从日期中取日号。本例并排记录每次查询返回的条目数量和内容，跟踪 day-from-date 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 fn:day-from-date(xs:date(\"2000-01-01+05:00\")) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:integer → xs:boolean。"
 pubDate: 2026-06-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

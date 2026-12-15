@@ -1,6 +1,6 @@
 ---
 title: "anthropic 0.77.0 · Messages.stream 增加显式参数 output_config"
-description: "对照 anthropic 的 0.76.0 和 0.77.0 两份 Python 发行文件，Messages.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。从 anthropic 0.76.0 升到 0.77.0，output_config 出现在 Messages.stream 的显式形参里。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/anthropic/0.77.0/#files", "publisher": "anthropic · PyPI"}

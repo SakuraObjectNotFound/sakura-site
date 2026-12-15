@@ -1,6 +1,6 @@
 ---
 title: "清理跨行正则匹配（RegExUtils.removePattern）"
-description: "用 Apache Commons Lang 3.17.0 的 RegExUtils.removePattern 清理跨行正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "空值怎么处理？先让 null 在样例里走一趟。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.removePattern(\"any\", (String) null) 得到 any，RegExUtils.removePattern(\"ABCabc123\", \"[a-z]\") 得到 ABC123。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

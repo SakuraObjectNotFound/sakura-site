@@ -1,6 +1,6 @@
 ---
 title: "数值乘法：Java 查询实验 numeric-multiply"
-description: "在 Java 17 中用 Saxon-HE 12.5 数值乘法。本例并排记录每次查询返回的条目数量和内容，跟踪 numeric-multiply 在不同输入上的结果。"
+description: "从 (xs:float(6) * xs:float(2)) instance of xs:float 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:integer。计数这场比赛平局，别漏看类型栏。"
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

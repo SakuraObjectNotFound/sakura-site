@@ -1,6 +1,6 @@
 ---
 title: "claude-opus-4-6 在 anthropic 的上下文上限记录"
-description: "2026-03-13 的 Models.dev 记录列出了 claude-opus-4-6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.06596 美元。"
+description: "输出单价抢镜，别让输入悄悄溜出账本。2026-03-13 的 Models.dev 给 anthropic 上的 claude-opus-4-6 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.06596 美元。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://github.com/anomalyco/models.dev/blob/ee63449aa5aadb5f2a7cedd28fe1524a12ba76f5/providers/anthropic/models/claude-opus-4-6.toml", "publisher": "Models.dev"}

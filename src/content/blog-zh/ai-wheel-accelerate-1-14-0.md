@@ -1,6 +1,6 @@
 ---
 title: "accelerate 1.14.0 · TensorBoardTracker.log_images 允许省略 step"
-description: "对照 accelerate 的 1.13.0 和 1.14.0 两份 Python 发行文件，TensorBoardTracker.log_images 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "必填栏少了一项，谁松了口气？accelerate 1.13.0 → 1.14.0，TensorBoardTracker.log_images 的 step 可以省略了。"
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://pypi.org/project/accelerate/1.14.0/#files", "publisher": "accelerate · PyPI"}

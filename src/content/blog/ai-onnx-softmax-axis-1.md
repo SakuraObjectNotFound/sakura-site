@@ -1,13 +1,13 @@
 ---
 title: "Softmax in ONNX — axis 1"
-description: "Trace Softmax on fixture test_softmax_axis_1 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_softmax_axis_1 (opset 13) while flat index 30 of x goes from 0.1549474 to 1.154947. One number edited, 4 output differences to circle."
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察归一化概率。固定 test_softmax_axis_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Softmax 的 test_softmax_axis_1 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。只动了一个数，输出却要画 4 个圈才能标完。"
 ---
 
 Changing one logit can move the probabilities of other classes in the same slice.

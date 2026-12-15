@@ -1,6 +1,6 @@
 ---
 title: "把每周重复的交接说明写成一个 Agent Skill"
-description: "一份反复使用的交接规则可以放进 SKILL.md。下面给出一份最小文件、练习输入和验收条件。"
+description: "每周都要复制粘贴的交接说明，该有自己的文件了。从一个小小的 SKILL.md 开始，带上样例跑一遍。"
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}

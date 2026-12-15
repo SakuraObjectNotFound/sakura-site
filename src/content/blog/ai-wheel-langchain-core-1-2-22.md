@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.2.22 · loading.load_prompt adds the named parameter allow_dangerous_paths"
-description: "Comparing the 1.2.21 and 1.2.22 Python distributions reveals a change to loading.load_prompt. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. loading.load_prompt names allow_dangerous_paths explicitly in langchain-core 1.2.22. The 1.2.21 signature leaves it off the list."
 pubDate: 2026-03-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-24", "source": "https://pypi.org/project/langchain-core/1.2.22/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 的 1.2.21 和 1.2.22 两份 Python 发行文件，loading.load_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。loading.load_prompt 在 langchain-core 1.2.22 明列了 allow_dangerous_paths，1.2.21 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

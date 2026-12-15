@@ -1,13 +1,13 @@
 ---
 title: "STFT in ONNX — with window"
-description: "Trace STFT on fixture test_stft_with_window at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One number edited, 9 output differences to circle. In test_stft_with_window (opset 17), flat index 64 of signal goes from 64 to 65."
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 17 号算子集中观察短时傅里叶变换。固定 test_stft_with_window 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只动了一个数，输出却要画 9 个圈才能标完。ONNX STFT（opset 17，test_stft_with_window）中，signal 展平后下标 64 处的值从 64 改为 65。"
 ---
 
 Overlapping frames can carry one sample into several spectral bins.

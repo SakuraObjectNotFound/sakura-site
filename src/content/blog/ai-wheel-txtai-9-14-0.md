@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.14.0 · GGMLTensors.loadtensors adds the named parameter gguf"
-description: "Comparing the 9.13.0 and 9.14.0 Python distributions reveals a change to GGMLTensors.loadtensors. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. Compare GGMLTensors.loadtensors in txtai 9.13.0 and 9.14.0. The newer signature names gguf explicitly."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/txtai/9.14.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 txtai 的 9.13.0 和 9.14.0 两份 Python 发行文件，GGMLTensors.loadtensors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。从 txtai 9.13.0 升到 9.14.0，gguf 出现在 GGMLTensors.loadtensors 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

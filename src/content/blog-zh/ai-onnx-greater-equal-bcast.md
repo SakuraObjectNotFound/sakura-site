@@ -1,6 +1,6 @@
 ---
 title: "ONNX GreaterOrEqual：将长度为 5 的向量广播到三维张量"
-description: "在 ONNX 16 号算子集中观察大于等于比较。固定 test_greater_equal_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX GreaterOrEqual（opset 16，test_greater_equal_bcast）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。数值侦探这次空手而归，逐项检查也没有差异越过容差。"
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

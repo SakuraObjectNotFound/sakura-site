@@ -1,13 +1,13 @@
 ---
 title: "Shape in ONNX — end 1"
-description: "Trace Shape on fixture test_shape_end_1 at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Yes, the edit went through. Every output difference is within tolerance. In test_shape_end_1 (opset 23), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-04-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察读取形状。固定 test_shape_end_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别怀疑没按保存，差异确实全在容差以内。ONNX Shape（opset 23，test_shape_end_1）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 Changing a payload value alone usually leaves the reported dimensions intact.

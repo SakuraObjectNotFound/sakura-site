@@ -1,6 +1,6 @@
 ---
 title: "ONNX Gelu：默认参数 1"
-description: "在 ONNX 20 号算子集中观察GELU 激活。固定 test_gelu_default_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。在 ONNX Gelu 的 test_gelu_default_1 样例里，x 展平后下标 1 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

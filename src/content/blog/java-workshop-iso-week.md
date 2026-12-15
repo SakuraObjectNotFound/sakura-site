@@ -1,13 +1,13 @@
 ---
 title: "Grouping December orders by ISO week-based year"
-description: "A weekly report can assign late-December orders to the next week-based year. Use the week calendar for both parts of the key."
+description: "A December order turns up next year. The ISO week calendar has an alibi. A weekly report can assign late-December orders to the next week-based year. Use the week calendar for both parts of the key."
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。"
+summaryZh: "十二月底的订单怎么跑进了下一年？翻翻 ISO 周历。周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。"
 ---
 
 Archive date 2026-04-07. First published on 2026-12-12.

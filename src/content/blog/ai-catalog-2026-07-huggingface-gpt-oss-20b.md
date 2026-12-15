@@ -1,13 +1,13 @@
 ---
 title: "openai/gpt-oss-20b on huggingface: the output rate record"
-description: "The 2026-07-06 catalog entry for openai/gpt-oss-20b records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0013192."
+description: "If the model ran a copy shop, what would this job cost? Price 8,192 input and 1,000 output tokens for openai/gpt-oss-20b on huggingface using the 2026-07-06 Models.dev snapshot. Base text cost comes to about USD 0.0013192."
 pubDate: 2026-07-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-06", "source": "https://github.com/anomalyco/models.dev/blob/f867c07abba03e1fe3da51e816b2c158ff6ccf48/providers/huggingface/models/openai/gpt-oss-20b.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
-summaryZh: "2026-07-06 的 Models.dev 记录列出了 openai/gpt-oss-20b 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0013192 美元。"
+summaryZh: "如果模型开了家复印店，这单该收多少？2026-07-06 的 Models.dev 给 huggingface 上的 openai/gpt-oss-20b 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0013192 美元。"
 updatedDate: 2026-12-12
 ---
 

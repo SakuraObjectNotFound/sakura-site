@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.58.8 · model_helpers.download_s3_model_asset 增加显式参数 download_options"
-description: "对照 comet-ml 的 3.58.7 和 3.58.8 两份 Python 发行文件，model_helpers.download_s3_model_asset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？model_helpers.download_s3_model_asset 在 comet-ml 3.58.8 明列了 download_options，3.58.7 的签名没列这一项。"
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-08", "source": "https://pypi.org/project/comet-ml/3.58.8/#files", "publisher": "comet-ml · PyPI"}

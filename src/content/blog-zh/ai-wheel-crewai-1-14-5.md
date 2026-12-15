@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.14.5 · human_feedback.human_feedback 增加显式参数 learn_strict"
-description: "对照 crewai 的 1.14.4 和 1.14.5 两份 Python 发行文件，human_feedback.human_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。crewai 1.14.4 → 1.14.5，human_feedback.human_feedback 新增显式参数 learn_strict。"
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-18", "source": "https://pypi.org/project/crewai/1.14.5/#files", "publisher": "crewai · PyPI"}

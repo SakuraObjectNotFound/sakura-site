@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "车夫"
-description: "满载的车上坡时，狼挑中了车夫最腾不开手的一刻。"
+description: "车重，坡陡，两只手全占着。那匹狼挑时辰倒挑得准。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

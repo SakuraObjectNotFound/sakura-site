@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "瓜异"
-description: "一个县西的菜园里，瓜藤结出了意外的果实。"
+description: "县西的瓜藤交出一份收成，种瓜的人看了也得重新认一认。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

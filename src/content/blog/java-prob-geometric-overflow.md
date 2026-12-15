@@ -1,13 +1,13 @@
 ---
 title: "Geometric distribution — Converting a tail into an expected count"
-description: "Failures before the first success when each attempt succeeds with probability 0.25. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Failures before the first success when each attempt succeeds with probability 0.25 (cutoff 5). Book a thousand trials. Expect roughly 177.97851563 overruns. Expectations are allowed to use decimals."
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数，超限门槛为 5。把机会凑到一千次，预计约有 177.97851563 次超限。期望值允许带小数。"
 ---
 
 Expected count per 1,000 trials ≈ **177.97851563**.

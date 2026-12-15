@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.capitalize with contrasting Java inputs"
-description: "Trace WordUtils.capitalize in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Even a familiar helper deserves a two-question pop quiz. In Apache Commons Text 1.13.0, WordUtils.capitalize(\"I\") returns I and WordUtils.capitalize(\"  \") returns \"  \"."
 pubDate: 2026-01-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.capitalize 把首字符改为大写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "再熟悉的工具方法，也值得出两道口算题。用 Apache Commons Text 1.13.0 试一次，WordUtils.capitalize(\"I\") 得到 I，WordUtils.capitalize(\"  \") 得到 \"  \"。"
 ---
 
 `WordUtils.capitalize("I")` yields `I` and `WordUtils.capitalize("  ")` yields `"  "`. Run both calls again after upgrading the library and check the results against this pair.

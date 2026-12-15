@@ -1,13 +1,13 @@
 ---
 title: "Testing ArrayUtils.toString with contrasting Java inputs"
-description: "Trace ArrayUtils.toString in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One guest arrived without quotation marks. Meet null. In Apache Commons Lang 3.17.0, ArrayUtils.toString(null) returns {} and ArrayUtils.toString(new String[]{\"pink\", \"blue\"}) returns {pink,blue}."
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.toString 将值转为文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.toString(null) 得到 {}，ArrayUtils.toString(new String[]{\"pink\", \"blue\"}) 得到 {pink,blue}。"
 ---
 
 `ArrayUtils.toString(null)` yields `{}` and `ArrayUtils.toString(new String[]{"pink", "blue"})` yields `{pink,blue}`. Run both calls again after upgrading the library and check the results against this pair.

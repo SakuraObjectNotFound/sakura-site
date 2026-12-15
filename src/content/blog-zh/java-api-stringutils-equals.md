@@ -1,6 +1,6 @@
 ---
 title: "按库的相等规则比较输入（StringUtils.equals）"
-description: "用 Apache Commons Codec 1.17.1 的 StringUtils.equals 按库的相等规则比较输入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Codec 1.17.1 试一次，StringUtils.equals(null, null) 得到 true，StringUtils.equals(null, \"abc\") 得到 false。空值怎么处理？先让 null 在样例里走一趟。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

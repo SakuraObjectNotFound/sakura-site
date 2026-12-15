@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Sizing the share above a cutoff"
-description: "A scheduler allocating uniformly across integer slots two through eight. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A scheduler allocating uniformly across integer slots two through eight (threshold 5). The threshold gets no ticket. The probability above it is about 42.857143%."
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配，阈值为 5。门槛自己不买票，越过它的概率约为 42.857143%。"
 ---
 
 Probability above the cutoff ≈ **42.857143%**.

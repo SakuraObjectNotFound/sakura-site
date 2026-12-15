@@ -1,10 +1,10 @@
 ---
 title: "Give small language groups a voice in evaluation"
-description: "One hundred English cases can swamp two Chinese cases. Compute the rate within each language before averaging across languages, and publish group sizes beside it."
+description: "A loud majority can drown out an entire language in the average. One hundred English cases can swamp two Chinese cases. Compute the rate within each language before averaging across languages, and publish group sizes beside it."
 pubDate: "2026-08-20"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
+summaryZh: "大语种一嗓子，平均数就听不见旁边那桌了。一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
 ---
 
 > Series date 2026-08-20. Written and first posted on 12 December 2026.

@@ -1,6 +1,6 @@
 ---
 title: "查询函数的参数个数：Java 查询实验 function-arity"
-description: "在 Java 17 中用 Saxon-HE 12.5 查询函数的参数个数。本例并排记录每次查询返回的条目数量和内容，跟踪 function-arity 在不同输入上的结果。"
+description: "条目数很有默契，值和类型也这么整齐吗？从 fn:function-arity( function($node){name($node)} ) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"1\" → \"2\"。"
 pubDate: 2026-03-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

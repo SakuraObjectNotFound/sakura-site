@@ -1,6 +1,6 @@
 ---
 title: "qdrant-client 1.18.0 · SyncServiceApi.metrics 增加显式参数 per_collection"
-description: "对照 qdrant-client 的 1.17.1 和 1.18.0 两份 Python 发行文件，SyncServiceApi.metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。qdrant-client 1.17.1 → 1.18.0，SyncServiceApi.metrics 新增显式参数 per_collection。"
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/qdrant-client/1.18.0/#files", "publisher": "qdrant-client · PyPI"}

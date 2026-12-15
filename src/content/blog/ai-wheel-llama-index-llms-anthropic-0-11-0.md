@@ -1,13 +1,13 @@
 ---
 title: "llama-index-llms-anthropic 0.11.0 · the Python installation requirement"
-description: "Compare the llama-index-llms-anthropic manifests for 0.10.11 and 0.11.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop got in. Does the interpreter in the image make the height check? In llama-index-llms-anthropic, Requires-Python went from “<4.0,>=3.9” in 0.10.11 to “<4.0,>=3.10” in 0.11.0."
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/llama-index-llms-anthropic/0.11.0/#files", "publisher": "llama-index-llms-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-llms-anthropic 0.10.11 与 0.11.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "开发机装得欢，镜像里的 Python 也够得着门槛吗？llama-index-llms-anthropic 0.10.11 → 0.11.0，Requires-Python 的声明从「<4.0,>=3.9」变为「<4.0,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

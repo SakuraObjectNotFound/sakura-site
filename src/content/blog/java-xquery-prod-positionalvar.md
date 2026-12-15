@@ -1,13 +1,13 @@
 ---
 title: "Evaluating PositionalVar on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine PositionalVar. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "How many pockets will these results need? Start with for $i at $p in remove((1, 2, 3), 10) return $p on Java 17. Saxon-HE 12.5 returns these item counts in order — 3, 1, 8."
 pubDate: 2026-07-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 读取迭代位置。本例并排记录每次查询返回的条目数量和内容，跟踪 PositionalVar 在不同输入上的结果。"
+summaryZh: "结果到底要用几只口袋装？从 for $i at $p in remove((1, 2, 3), 10) return $p 开始，Saxon-HE 12.5 在 Java 17 上依次返回 3、1、8 项。"
 ---
 
 The first query is `for $i at $p in remove((1, 2, 3), 10) return $p`.

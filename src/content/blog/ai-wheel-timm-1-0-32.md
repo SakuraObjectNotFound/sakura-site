@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.32 · EMO.set_grad_checkpointing appears in the wheel"
-description: "A comparison of timm 1.0.31 and 1.0.32 locates a change at EMO.set_grad_checkpointing. Both original wheels are available to inspect the definition and its arguments."
+description: "timm 1.0.32 defines EMO.set_grad_checkpointing. The same path in 1.0.31 has no matching definition. Spot the difference in two wheels. This time it’s a whole definition."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://pypi.org/project/timm/1.0.32/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 timm 1.0.31 与 1.0.32 的 Python 源文件，本次记录定位到 EMO.set_grad_checkpointing。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "timm 1.0.31 → 1.0.32，新版源码里找到了 EMO.set_grad_checkpointing，旧包同一路径没有对应定义。两份源码玩找不同，这回多了一整段定义。"
 updatedDate: 2026-12-12
 ---
 

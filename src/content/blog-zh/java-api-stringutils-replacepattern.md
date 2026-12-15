@@ -1,6 +1,6 @@
 ---
 title: "替换可跨行的正则匹配（StringUtils.replacePattern）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.replacePattern 替换可跨行的正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，StringUtils.replacePattern(\"\", \"\", \"zzz\") 得到 zzz，StringUtils.replacePattern(\"any\", \"\", null) 得到 any。"
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

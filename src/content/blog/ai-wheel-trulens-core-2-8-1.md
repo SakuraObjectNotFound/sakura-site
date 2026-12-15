@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.8.1 · Evaluator.get_last_error appears in the wheel"
-description: "A comparison of trulens-core 2.8.0 and 2.8.1 locates a change at Evaluator.get_last_error. Both original wheels are available to inspect the definition and its arguments."
+description: "trulens-core 2.8.1 defines Evaluator.get_last_error. The same path in 2.8.0 has no matching definition. Still searching the old wheel? Try the other release."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/trulens-core/2.8.1/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 trulens-core 2.8.0 与 2.8.1 的 Python 源文件，本次记录定位到 Evaluator.get_last_error。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "trulens-core 2.8.0 → 2.8.1，新版源码里找到了 Evaluator.get_last_error，旧包同一路径没有对应定义。对着旧包找半天？换一份发行文件再试试。"
 updatedDate: 2026-12-12
 ---
 

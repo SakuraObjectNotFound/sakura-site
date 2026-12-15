@@ -1,13 +1,13 @@
 ---
 title: "Slice in ONNX — neg"
-description: "Trace Slice on fixture test_slice_neg at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit, one changed output value. Do the indices match too? Hold the other inputs fixed in test_slice_neg (opset 13) while flat index 500 of x goes from 0.3827324 to 1.382732."
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察对轴切片。固定 test_slice_neg 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "改一个，动一个。可它们的下标也一样吗？在 ONNX Slice 的 test_slice_neg 样例里，x 展平后下标 500 处的值从 0.3827324 改为 1.382732，其余输入不动。"
 ---
 
 A changed element outside the selected slice cannot reach the result.

@@ -15,7 +15,7 @@ const label = (chinese: string, english: string) => zh ? chinese : english;
 const desk = label('AI 专栏', 'AI Desk');
 const current = view && Object.hasOwn(sections, view) ? view as Section : undefined;
 const title = current ? sections[current][lang] : desk;
-const intro = current ? sections[current].intro[lang] : label('查阅 AI 情报，学一个术语，或挑一项与工作有关的练习。', 'Read an AI briefing, explore a term or try an exercise related to your work.');
+const intro = current ? sections[current].intro[lang] : label('新模型又刷屏了？先找原文，再拆术语，最后拿手头的一件小事考考它。', 'Another model all over your feed? Find the source, unpack the jargon and give it one real task from your desk.');
 const posts = await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !!data.ai);
 const news = posts.flatMap(post => {
   const item = post.data.ai;

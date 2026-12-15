@@ -1,13 +1,13 @@
 ---
 title: "Measuring a local day across a clock change"
-description: "A daily quota resets at local midnight. Elapsed time between consecutive midnights changes around clock transitions."
+description: "New York changes its clocks. The timesheet requests a recount. A daily quota resets at local midnight. Elapsed time between consecutive midnights changes around clock transitions."
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。"
+summaryZh: "纽约的钟一拨，今天的工时表就值得再看一眼。日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。"
 ---
 
 Archive date 2026-03-21. First published on 2026-12-12.

@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.14.0 · run_helpers.ensure_traceable 增加显式参数 agent_id"
-description: "对照 langsmith 的 0.13.0 和 0.14.0 两份 Python 发行文件，run_helpers.ensure_traceable 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 langsmith 0.13.0 升到 0.14.0，agent_id 出现在 run_helpers.ensure_traceable 的显式形参里。签名变长了一点，调用时要不要多写一项？"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/langsmith/0.14.0/#files", "publisher": "langsmith · PyPI"}

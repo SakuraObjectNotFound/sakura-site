@@ -1,13 +1,13 @@
 ---
 title: "pymupdf4llm 1.28.0 · utils.table_to_markdown adds the named parameter cells"
-description: "Comparing the 0.3.4 and 1.28.0 Python distributions reveals a change to utils.table_to_markdown. The source definitions identify the named parameters and which ones have no default."
+description: "Compare utils.table_to_markdown in pymupdf4llm 0.3.4 and 1.28.0. The newer signature names cells explicitly. It’s on the nameplate now. Did your old code ever pass it?"
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/pymupdf4llm/1.28.0/#files", "publisher": "pymupdf4llm · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pymupdf4llm 的 0.3.4 和 1.28.0 两份 Python 发行文件，utils.table_to_markdown 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 pymupdf4llm 0.3.4 升到 1.28.0，cells 出现在 utils.table_to_markdown 的显式形参里。新版把名字写在明处了，旧代码传过它吗？"
 updatedDate: 2026-12-12
 ---
 

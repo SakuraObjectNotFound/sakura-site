@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.1.0 · tracing.trace_tool_call adds the named parameter error_type"
-description: "Comparing the 1.34.1 and 2.1.0 Python distributions reveals a change to tracing.trace_tool_call. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. tracing.trace_tool_call names error_type explicitly in google-adk 2.1.0. The 1.34.1 signature leaves it off the list."
 pubDate: 2026-05-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-23", "source": "https://pypi.org/project/google-adk/2.1.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 1.34.1 和 2.1.0 两份 Python 发行文件，tracing.trace_tool_call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。tracing.trace_tool_call 在 google-adk 2.1.0 明列了 error_type，1.34.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

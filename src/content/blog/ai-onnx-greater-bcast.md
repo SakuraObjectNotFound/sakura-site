@@ -1,13 +1,13 @@
 ---
 title: "Greater in ONNX — bcast"
-description: "Trace Greater on fixture test_greater_bcast at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The detective comes back empty-handed. Every difference is within tolerance. Hold the other inputs fixed in test_greater_bcast (opset 13) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察大于比较。固定 test_greater_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "数值侦探这次空手而归，逐项检查也没有差异越过容差。在 ONNX Greater 的 test_greater_bcast 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 Equality belongs on the false side of a strict greater-than comparison.

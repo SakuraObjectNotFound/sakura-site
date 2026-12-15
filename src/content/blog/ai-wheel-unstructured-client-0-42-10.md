@@ -1,13 +1,13 @@
 ---
 title: "unstructured-client 0.42.10 · pypdfium2 in the dependency manifest"
-description: "Compare the unstructured-client manifests for 0.42.8 and 0.42.10 to see how pypdfium2 affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In unstructured-client, pypdfium2 went from “no direct entry” in 0.42.8 to “>=5.0.0” in 0.42.10."
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-03", "source": "https://pypi.org/project/unstructured-client/0.42.10/#files", "publisher": "unstructured-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 unstructured-client 0.42.8 与 0.42.10 的发行元数据，检查 pypdfium2 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。unstructured-client 0.42.8 → 0.42.10，pypdfium2 的声明从「未列入直接依赖」变为「>=5.0.0」。"
 updatedDate: 2026-12-12
 ---
 

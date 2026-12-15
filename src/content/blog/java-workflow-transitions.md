@@ -1,10 +1,10 @@
 ---
 title: "Define transitions for a research assistant"
-description: "Collection, drafting and review consume different artefacts. Encode allowed transitions explicitly and let the caller log an unrecognised event while preserving state."
+description: "Even a filing assistant needs rules about skipping ahead. Collection, drafting and review consume different artefacts. Encode allowed transitions explicitly and let the caller log an unrecognised event while preserving state."
 pubDate: "2026-12-04"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
+summaryZh: "整理资料也得按顺序来，别让草稿一步跳到归档。搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
 ---
 
 > Series date 2026-12-04. Written and first posted on 12 December 2026.

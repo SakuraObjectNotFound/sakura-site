@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.8.0 · AnthropicPauseTurnMiddleware.wrap_model_call appears in the wheel"
-description: "A comparison of langchain-anthropic 1.7.13 and 1.8.0 locates a change at AnthropicPauseTurnMiddleware.wrap_model_call. Both original wheels are available to inspect the definition and its arguments."
+description: "An old map might leave this stop off the route. langchain-anthropic 1.8.0 defines AnthropicPauseTurnMiddleware.wrap_model_call. The same path in 1.7.13 has no matching definition."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/langchain-anthropic/1.8.0/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langchain-anthropic 1.7.13 与 1.8.0 的 Python 源文件，本次记录定位到 AnthropicPauseTurnMiddleware.wrap_model_call。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "拿旧版当地图，这一站可能找不到。langchain-anthropic 1.7.13 → 1.8.0，新版源码里找到了 AnthropicPauseTurnMiddleware.wrap_model_call，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

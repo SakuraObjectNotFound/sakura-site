@@ -1,6 +1,6 @@
 ---
 title: "ONNX Shape：裁剪 起点"
-description: "在 ONNX 23 号算子集中观察读取形状。固定 test_shape_clip_start 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出集体保密，容差之外找不到一条线索。ONNX Shape（opset 23，test_shape_clip_start）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 pubDate: 2026-09-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

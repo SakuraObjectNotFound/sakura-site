@@ -1,6 +1,6 @@
 ---
 title: "Test an AI transcript on names, numbers and speaker turns"
-description: "Prepare a short recording with consent and a reference script, then check three details that change the meaning of a transcript. The supplied text fixture works for the editing portion."
+description: "Twenty seconds is plenty of time to swap two names. Check people, numbers and speakers against a transcript of a recording used with consent."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "准备一段经过同意的练习录音和一份逐字稿，检查转写中最会改变意思的三类细节。也可以直接用下方的转写样本做文字部分。"
+summaryZh: "二十秒够把小王听成小黄，也够把十听成四。用一段获准使用的录音，逐项核对人名、数字和说话人。"
 ---
 
 ## Prepare the exercise

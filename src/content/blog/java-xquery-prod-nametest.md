@@ -1,13 +1,13 @@
 ---
 title: "Evaluating NameTest on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine NameTest. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Same number of seats filled. Check the names each round. Start with let $e := <a attr1 = \"abc1\"/> return exists($e/self::Q{}*). Saxon-HE 12.5 returns one item per query with these types in order — xs:boolean → xs:string → xs:QName."
 pubDate: 2026-04-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 按名称筛选节点。本例并排记录每次查询返回的条目数量和内容，跟踪 NameTest 在不同输入上的结果。"
+summaryZh: "座位都坐满了，看看每轮坐的是谁。从 let $e := <a attr1 = \"abc1\"/> return exists($e/self::Q{}*) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:string → xs:QName。"
 ---
 
 The first query is `let $e := <a attr1 = "abc1"/> return exists($e/self::Q{}*)`.

@@ -1,13 +1,13 @@
 ---
 title: "cohere 7.3.1 · BaseClientWrapper.get_headers adds the named parameter include_token"
-description: "Comparing the 7.3.0 and 7.3.1 Python distributions reveals a change to BaseClientWrapper.get_headers. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? BaseClientWrapper.get_headers names include_token explicitly in cohere 7.3.1. The 7.3.0 signature leaves it off the list."
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-04", "source": "https://pypi.org/project/cohere/7.3.1/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cohere 的 7.3.0 和 7.3.1 两份 Python 发行文件，BaseClientWrapper.get_headers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？BaseClientWrapper.get_headers 在 cohere 7.3.1 明列了 include_token，7.3.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

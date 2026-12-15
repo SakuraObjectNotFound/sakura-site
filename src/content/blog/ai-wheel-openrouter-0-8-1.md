@@ -1,13 +1,13 @@
 ---
 title: "openrouter 0.8.1 · Credits.create_coinbase_charge drops the named parameter security"
-description: "Comparing the 0.8.0 and 0.8.1 Python distributions reveals a change to Credits.create_coinbase_charge. The source definitions identify the named parameters and which ones have no default."
+description: "A vacant seat on the parameter list. Look for clues at the call site. From openrouter 0.8.0 to 0.8.1, Credits.create_coinbase_charge drops security from its explicit parameter list."
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/openrouter/0.8.1/#files", "publisher": "openrouter · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openrouter 的 0.8.0 和 0.8.1 两份 Python 发行文件，Credits.create_coinbase_charge 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表上空了个座，往调用处找找线索。openrouter 0.8.0 → 0.8.1，Credits.create_coinbase_charge 不再显式列出 security。"
 updatedDate: 2026-12-12
 ---
 

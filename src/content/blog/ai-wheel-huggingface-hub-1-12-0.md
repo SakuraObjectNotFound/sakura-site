@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.12.0 · HfApi.list_buckets adds the named parameter search"
-description: "Comparing the 1.11.0 and 1.12.0 Python distributions reveals a change to HfApi.list_buckets. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? Compare HfApi.list_buckets in huggingface-hub 1.11.0 and 1.12.0. The newer signature names search explicitly."
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-24", "source": "https://pypi.org/project/huggingface-hub/1.12.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.11.0 和 1.12.0 两份 Python 发行文件，HfApi.list_buckets 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？从 huggingface-hub 1.11.0 升到 1.12.0，search 出现在 HfApi.list_buckets 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

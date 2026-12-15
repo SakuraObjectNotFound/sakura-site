@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 3.0.4 · global_topology.fetch_topology adds the named parameter cached_version"
-description: "Comparing the 3.0.3 and 3.0.4 Python distributions reveals a change to global_topology.fetch_topology. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? pymilvus 3.0.4 adds cached_version to the named parameters of global_topology.fetch_topology compared with 3.0.3."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/pymilvus/3.0.4/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 3.0.3 和 3.0.4 两份 Python 发行文件，global_topology.fetch_topology 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？pymilvus 3.0.3 → 3.0.4，global_topology.fetch_topology 新增显式参数 cached_version。"
 updatedDate: 2026-12-12
 ---
 

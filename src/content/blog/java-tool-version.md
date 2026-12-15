@@ -1,10 +1,10 @@
 ---
 title: "Route a tool request by contract version"
-description: "After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
+description: "Two handlers volunteer. Check which contract each one signed. After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
 pubDate: "2026-07-08"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
+summaryZh: "两个版本都举手说能处理，先核对工具契约。报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
 ---
 
 > Series date 2026-07-08. Written and first posted on 12 December 2026.

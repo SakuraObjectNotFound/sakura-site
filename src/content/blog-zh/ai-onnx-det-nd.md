@@ -1,6 +1,6 @@
 ---
 title: "ONNX Det：nd"
-description: "在 ONNX 22 号算子集中观察矩阵行列式。固定 test_det_nd 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX Det（opset 22，test_det_nd）中，x 展平后下标 6 处的值从 2 改为 3。"
 pubDate: 2026-11-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

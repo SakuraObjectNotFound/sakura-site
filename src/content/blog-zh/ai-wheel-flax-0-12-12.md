@@ -1,6 +1,6 @@
 ---
 title: "flax 0.12.12 · Module.sow 增加显式参数 capture_noop"
-description: "对照 flax 的 0.12.10 和 0.12.12 两份 Python 发行文件，Module.sow 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？从 flax 0.12.10 升到 0.12.12，capture_noop 出现在 Module.sow 的显式形参里。"
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-27", "source": "https://pypi.org/project/flax/0.12.12/#files", "publisher": "flax · PyPI"}

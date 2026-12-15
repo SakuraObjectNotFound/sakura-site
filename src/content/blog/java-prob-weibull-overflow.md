@@ -1,13 +1,13 @@
 ---
 title: "Weibull distribution — Converting a tail into an expected count"
-description: "A component lifetime model with shape 1.6 and scale eight hours. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A component lifetime model with shape 1.6 and scale eight hours (cutoff 10). Scale the probability up to a thousand trials. Pencil in about 239.52959801 overruns."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型，超限门槛为 10。把超限概率放大一千倍，就有了每千次约 239.52959801 次的心理准备。"
 ---
 
 Expected count per 1,000 trials ≈ **239.52959801**.

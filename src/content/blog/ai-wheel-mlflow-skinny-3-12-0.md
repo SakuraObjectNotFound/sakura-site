@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.12.0 · transformers.log_model adds the named parameter base_model_path"
-description: "Comparing the 3.11.1 and 3.12.0 Python distributions reveals a change to transformers.log_model. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? mlflow-skinny 3.12.0 adds base_model_path to the named parameters of transformers.log_model compared with 3.11.1."
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-05", "source": "https://pypi.org/project/mlflow-skinny/3.12.0/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.11.1 和 3.12.0 两份 Python 发行文件，transformers.log_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？mlflow-skinny 3.11.1 → 3.12.0，transformers.log_model 新增显式参数 base_model_path。"
 updatedDate: 2026-12-12
 ---
 

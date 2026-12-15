@@ -1,13 +1,13 @@
 ---
 title: "nltk 3.9.3 · util.filestring adds the named parameter allowed_dir"
-description: "Comparing the 3.9.2 and 3.9.3 Python distributions reveals a change to util.filestring. The source definitions identify the named parameters and which ones have no default."
+description: "util.filestring names allowed_dir explicitly in nltk 3.9.3. The 3.9.2 signature leaves it off the list. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/nltk/3.9.3/#files", "publisher": "nltk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 nltk 的 3.9.2 和 3.9.3 两份 Python 发行文件，util.filestring 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "util.filestring 在 nltk 3.9.3 明列了 allowed_dir，3.9.2 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写删除匹配（StringUtils.removeIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.removeIgnoreCase 忽略大小写删除匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，StringUtils.removeIgnoreCase(\"a\", \"\") 得到 a，StringUtils.removeIgnoreCase(\"queued\", \"zZ\") 得到 queued。"
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

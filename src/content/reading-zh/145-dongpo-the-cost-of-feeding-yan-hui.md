@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "戏书颜回事"
-description: "把颜回与盗跖的粮食放在一张想象的账单上。"
+description: "把颜回和盗跖的饭钱记在一页，苏轼这本账越算越有意思。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

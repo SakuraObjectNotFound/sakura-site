@@ -1,6 +1,6 @@
 ---
 title: "openai 3.22.0 · Templates.create 增加显式参数 desktop"
-description: "对照 openai 的 3.21.0 和 3.22.0 两份 Python 发行文件，Templates.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 openai 3.21.0 升到 3.22.0，desktop 出现在 Templates.create 的显式形参里。新版把名字写在明处了，旧代码传过它吗？"
 pubDate: 2026-09-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-29", "source": "https://pypi.org/project/openai/3.22.0/#files", "publisher": "openai · PyPI"}

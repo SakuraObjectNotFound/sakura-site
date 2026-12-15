@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.indexOfAnyBut with contrasting Java inputs"
-description: "Trace StringUtils.indexOfAnyBut in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Those empty quotes are doing real work. In Apache Commons Lang 3.17.0, StringUtils.indexOfAnyBut(\"\") returns -1 and StringUtils.indexOfAnyBut(\"ab\", \"z\") returns 0."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.indexOfAnyBut 定位首个超出字符集的位置。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，StringUtils.indexOfAnyBut(\"\") 得到 -1，StringUtils.indexOfAnyBut(\"ab\", \"z\") 得到 0。"
 ---
 
 `StringUtils.indexOfAnyBut("")` yields `-1` and `StringUtils.indexOfAnyBut("ab", "z")` yields `0`. Run both calls again after upgrading the library and check the results against this pair.

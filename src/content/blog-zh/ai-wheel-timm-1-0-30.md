@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.30 · naflexvit.get_block_fn 增加显式参数 block_idx"
-description: "对照 timm 的 1.0.29 和 1.0.30 两份 Python 发行文件，naflexvit.get_block_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？timm 1.0.29 → 1.0.30，naflexvit.get_block_fn 新增显式参数 block_idx。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://pypi.org/project/timm/1.0.30/#files", "publisher": "timm · PyPI"}

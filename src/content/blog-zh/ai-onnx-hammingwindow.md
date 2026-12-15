@@ -1,6 +1,6 @@
 ---
 title: "ONNX HammingWindow：Hamming 窗的单点扰动"
-description: "在 ONNX 17 号算子集中观察Hamming 窗。固定 test_hammingwindow 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别急着逐项找不同，连形状都变了。ONNX HammingWindow 的 test_hammingwindow 里，x 展平后下标 0 处的值从 10 改为 11，输出 y 的形状从 [10] 变成 [11]。"
 pubDate: 2026-10-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

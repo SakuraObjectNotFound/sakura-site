@@ -1,6 +1,6 @@
 ---
 title: "ONNX Unique：沿指定轴对三维张量去重并排序"
-description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_axis_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX Unique 的 test_unique_sorted_with_axis_3d 样例里，X 展平后下标 8 处的值从 1 改为 2，其余输入不动。"
 pubDate: 2026-02-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

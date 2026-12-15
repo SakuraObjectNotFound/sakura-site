@@ -1,6 +1,6 @@
 ---
 title: "检验Base64 二进制值的小于比较：Java 查询实验 base64Binary-less-than"
-description: "在 Java 17 中用 Saxon-HE 12.5 检验Base64 二进制值的小于比较。本例并排记录每次查询返回的条目数量和内容，跟踪 base64Binary-less-than 在不同输入上的结果。"
+description: "条目数很有默契，值和类型也这么整齐吗？从 xs:base64Binary(\"\") le xs:base64Binary(\"AAE=\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

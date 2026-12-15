@@ -1,6 +1,6 @@
 ---
 title: "langchain-anthropic 1.4.7 · langchain-core 的依赖声明有变化"
-description: "对照 langchain-anthropic 1.4.6 与 1.4.7 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "langchain-anthropic 1.4.6 → 1.4.7，langchain-core 的声明从「<2.0.0,>=1.4.6」变为「<2.0.0,>=1.4.7」。两张配料表摊开，找出那味变了的料。"
 pubDate: 2026-06-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/project/langchain-anthropic/1.4.7/#files", "publisher": "langchain-anthropic · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "together 2.5.0 · fine_tuning.create_finetune_request 增加显式参数 random_seed"
-description: "对照 together 的 2.4.0 和 2.5.0 两份 Python 发行文件，fine_tuning.create_finetune_request 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。fine_tuning.create_finetune_request 在 together 2.5.0 明列了 random_seed，2.4.0 的签名没列这一项。"
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/project/together/2.5.0/#files", "publisher": "together · PyPI"}

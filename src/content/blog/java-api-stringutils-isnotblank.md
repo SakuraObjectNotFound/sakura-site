@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.isNotBlank with contrasting Java inputs"
-description: "Trace StringUtils.isNotBlank in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.isNotBlank(\"\") returns false and StringUtils.isNotBlank(\"a\") returns true. The zero-length string gets a speaking part."
 pubDate: 2026-02-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.isNotBlank 判断字段能否作为显示文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.isNotBlank(\"\") 得到 false，StringUtils.isNotBlank(\"a\") 得到 true。长度为零的字符串也有戏份。"
 ---
 
 `StringUtils.isNotBlank("")` yields `false` and `StringUtils.isNotBlank("a")` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

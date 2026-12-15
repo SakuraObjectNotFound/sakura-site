@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.20.3 · authlib in the dependency manifest"
-description: "Compare the weaviate-client manifests for 4.20.2 and 4.20.3 to see how authlib affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In weaviate-client, authlib went from “<2.0.0,>=1.6.5” in 4.20.2 to “<2.0.0,>=1.6.7” in 4.20.3. Ask the wheel who’s invited and the lockfile who actually came."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/weaviate-client/4.20.3/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 4.20.2 与 4.20.3 的发行元数据，检查 authlib 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "weaviate-client 4.20.2 → 4.20.3，authlib 的声明从「<2.0.0,>=1.6.5」变为「<2.0.0,>=1.6.7」。这趟升级带谁同行，发行包和锁文件得分开问。"
 updatedDate: 2026-12-12
 ---
 

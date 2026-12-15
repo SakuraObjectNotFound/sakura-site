@@ -1,6 +1,6 @@
 ---
 title: "折叠文本中重复的空白（StringUtils.normalizeSpace）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.normalizeSpace 折叠文本中重复的空白。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.normalizeSpace(\"  a  \") 得到 a，StringUtils.normalizeSpace(\"  a  b   c  \") 得到 a b c。这两个调用看着像双胞胎，返回值也像吗？"
 pubDate: 2026-01-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Split in ONNX — equal parts 2d opset13"
-description: "Trace Split on fixture test_split_equal_parts_2d_opset13 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. In test_split_equal_parts_2d_opset13 (opset 13), flat index 6 of input goes from 7 to 8."
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察按轴拆分张量。固定 test_split_equal_parts_2d_opset13 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。ONNX Split（opset 13，test_split_equal_parts_2d_opset13）中，input 展平后下标 6 处的值从 7 改为 8。"
 ---
 
 The split boundaries identify the output that receives a particular input coordinate.

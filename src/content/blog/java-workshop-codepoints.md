@@ -1,13 +1,13 @@
 ---
 title: "Counting supplementary characters in Java"
-description: "A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
+description: "How many characters in a single emoji? Ask Java which ruler it brought. A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
+summaryZh: "一个表情算几个字符？先问问 Java 拿的哪把尺。昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
 ---
 
 Archive date 2026-12-08. First published on 2026-12-12.

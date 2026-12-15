@@ -1,13 +1,13 @@
 ---
 title: "SoftmaxCrossEntropyLoss in ONNX — mean 3d"
-description: "Trace SoftmaxCrossEntropyLoss on fixture test_sce_mean_3d at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. Hold the other inputs fixed in test_sce_mean_3d (opset 13) while flat index 15 of x goes from 0.0871293 to 1.087129."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察交叉熵损失。固定 test_sce_mean_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX SoftmaxCrossEntropyLoss 的 test_sce_mean_3d 样例里，x 展平后下标 15 处的值从 0.0871293 改为 1.087129，其余输入不动。"
 ---
 
 A changed class logit can affect the loss even when its class is not the target.

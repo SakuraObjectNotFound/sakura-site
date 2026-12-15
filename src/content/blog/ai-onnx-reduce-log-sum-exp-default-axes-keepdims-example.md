@@ -1,13 +1,13 @@
 ---
 title: "ReduceLogSumExp in ONNX — default axes keepdims"
-description: "Trace ReduceLogSumExp on fixture test_reduce_log_sum_exp_default_axes_keepdims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A little commotion at the input. Every output difference stays within tolerance. Hold the other inputs fixed in test_reduce_log_sum_exp_default_axes_keepdims_example (opset 18) while flat index 6 of data goes from 40 to 41."
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察指数和的对数。固定 test_reduce_log_sum_exp_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入这边忙着改数，输出那边全在容差里喝茶。在 ONNX ReduceLogSumExp 的 test_reduce_log_sum_exp_default_axes_keepdims_example 样例里，data 展平后下标 6 处的值从 40 改为 41，其余输入不动。"
 ---
 
 The largest values can dominate the grouped result.

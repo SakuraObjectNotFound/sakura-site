@@ -1,13 +1,13 @@
 ---
 title: "What the long-context announcement for Sonnet 4.6 tells a reader"
-description: "Anthropic released Claude Sonnet 4.6 and listed a million-token context window in beta. Window size describes the space available for context. Finding the relevant passage is a separate outcome readers can test."
+description: "A million tokens make quite a filing cabinet. Hide the answer in the middle and see what the Claude Sonnet 4.6 context beta actually tests."
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://www.anthropic.com/news/claude-sonnet-4-6", "publisher": "Anthropic"}
 tags: ["AI News", "Anthropic"]
 featured: false
 draft: false
-summaryZh: "Anthropic 发布 Claude Sonnet 4.6，并把一百万 token 的上下文窗口列为测试功能。窗口大小描述的是可容纳的输入范围，实际任务还要看模型能否找到相关段落。"
+summaryZh: "一百万 token 能装下不少材料。把答案藏在中间试试，看看 Claude Sonnet 4.6 的长窗口测试究竟能说明什么。"
 ---
 
 Event date 2026-02-17. First published here on 2026-12-12.

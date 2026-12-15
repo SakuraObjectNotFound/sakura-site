@@ -1,6 +1,6 @@
 ---
 title: "ONNX Tile：固定样本"
-description: "在 ONNX 13 号算子集中观察平铺复制。固定 test_tile_precomputed 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 4 行变化要记。ONNX Tile（opset 13，test_tile_precomputed）中，x 展平后下标 2 处的值从 2 改为 3。"
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

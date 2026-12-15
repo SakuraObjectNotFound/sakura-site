@@ -1,13 +1,13 @@
 ---
 title: "torchvision 0.27.1 · torch in the dependency manifest"
-description: "Compare the torchvision manifests for 0.27.0 and 0.27.1 to see how torch affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In torchvision, torch went from “==2.12.0” in 0.27.0 to “==2.12.1” in 0.27.1."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/torchvision/0.27.1/#files", "publisher": "torchvision · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torchvision 0.27.0 与 0.27.1 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。torchvision 0.27.0 → 0.27.1，torch 的声明从「==2.12.0」变为「==2.12.1」。"
 updatedDate: 2026-12-12
 ---
 

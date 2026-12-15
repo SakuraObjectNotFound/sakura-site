@@ -1,6 +1,6 @@
 ---
 title: "ONNX Conv：基础输入 卷积 填充"
-description: "在 ONNX 22 号算子集中观察卷积窗口。固定 test_basic_conv_with_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，9 个输出位置的差异越过了容差。在 ONNX Conv 的 test_basic_conv_with_padding 样例里，x 展平后下标 12 处的值从 12 改为 13，其余输入不动。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

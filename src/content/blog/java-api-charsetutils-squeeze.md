@@ -1,13 +1,13 @@
 ---
 title: "Testing CharSetUtils.squeeze with contrasting Java inputs"
-description: "Trace CharSetUtils.squeeze in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One method, a revolving cast of arguments. In Apache Commons Lang 3.17.0, CharSetUtils.squeeze(\"hello\") returns hello and CharSetUtils.squeeze(\"hello\", \"el\") returns helo."
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharSetUtils.squeeze 折叠集合中连续重复的字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，CharSetUtils.squeeze(\"hello\") 得到 hello，CharSetUtils.squeeze(\"hello\", \"el\") 得到 helo。"
 ---
 
 `CharSetUtils.squeeze("hello")` yields `hello` and `CharSetUtils.squeeze("hello", "el")` yields `helo`. Run both calls again after upgrading the library and check the results against this pair.

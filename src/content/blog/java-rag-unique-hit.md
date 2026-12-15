@@ -1,10 +1,10 @@
 ---
 title: "Measure whether a search retrieved any evidence"
-description: "A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
+description: "Ten documents came back. Can any of them testify? A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
 pubDate: "2026-08-03"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
+summaryZh: "检索带回十份材料，里面有一份能作证吗？工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
 ---
 
 > Series date 2026-08-03. Written and first posted on 12 December 2026.

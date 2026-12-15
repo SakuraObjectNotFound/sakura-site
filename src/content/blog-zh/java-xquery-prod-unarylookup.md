@@ -1,6 +1,6 @@
 ---
 title: "从上下文查找条目：Java 查询实验 UnaryLookup"
-description: "在 Java 17 中用 Saxon-HE 12.5 从上下文查找条目。本例并排记录每次查询返回的条目数量和内容，跟踪 UnaryLookup 在不同输入上的结果。"
+description: "这组结果有个空座，别给它填上空字符串。从 (map{1:1, 2:2, 3:3},  map{1:2, 2:3, 3:4})[exists(?())] 开始，Saxon-HE 12.5 在 Java 17 上依次返回 0、3、1 项。"
 pubDate: 2026-05-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

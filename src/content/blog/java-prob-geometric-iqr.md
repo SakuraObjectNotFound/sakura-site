@@ -1,13 +1,13 @@
 ---
 title: "Geometric distribution — Measuring the width of the middle half"
-description: "Failures before the first success when each attempt succeeds with probability 0.25. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Failures before the first success when each attempt succeeds with probability 0.25. Line up percentiles 25 and 75. They stand about 4 apart."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。第 25 和第 75 百分位站好，两人相距约 4。"
 ---
 
 Interquartile range ≈ **4**.

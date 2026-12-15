@@ -1,6 +1,6 @@
 ---
 title: "pydantic-ai-slim 2.0.0 · image_generation.image_generation_tool 必填参数调整为包含 native_tool"
-description: "对照 pydantic-ai-slim 的 1.107.0 和 2.0.0 两份 Python 发行文件，image_generation.image_generation_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这格还能交白卷吗？pydantic-ai-slim 1.107.0 → 2.0.0，image_generation.image_generation_tool 的无默认值形参里多了 native_tool。"
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/project/pydantic-ai-slim/2.0.0/#files", "publisher": "pydantic-ai-slim · PyPI"}

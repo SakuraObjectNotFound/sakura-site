@@ -1,6 +1,6 @@
 ---
 title: "ONNX Slice：使用默认归约轴"
-description: "在 ONNX 13 号算子集中观察对轴切片。固定 test_slice_default_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "数值侦探这次空手而归，逐项检查也没有差异越过容差。ONNX Slice（opset 13，test_slice_default_axes）中，x 展平后下标 500 处的值从 0.3827324 改为 1.382732。"
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

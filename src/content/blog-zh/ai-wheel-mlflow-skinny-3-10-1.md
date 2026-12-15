@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.10.1 · autolog.autolog 增加显式参数 disable_openai_agent_tracer"
-description: "对照 mlflow-skinny 的 3.10.0 和 3.10.1 两份 Python 发行文件，autolog.autolog 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "autolog.autolog 在 mlflow-skinny 3.10.1 明列了 disable_openai_agent_tracer，3.10.0 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/mlflow-skinny/3.10.1/#files", "publisher": "mlflow-skinny · PyPI"}

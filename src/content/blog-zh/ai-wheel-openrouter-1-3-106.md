@@ -1,6 +1,6 @@
 ---
 title: "openrouter 1.3.106 · PrivateProviders.create 移除显式参数 data_policy"
-description: "对照 openrouter 的 1.3.105 和 1.3.106 两份 Python 发行文件，PrivateProviders.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表上空了个座，往调用处找找线索。openrouter 1.3.105 → 1.3.106，PrivateProviders.create 不再显式列出 data_policy。"
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-31", "source": "https://pypi.org/project/openrouter/1.3.106/#files", "publisher": "openrouter · PyPI"}

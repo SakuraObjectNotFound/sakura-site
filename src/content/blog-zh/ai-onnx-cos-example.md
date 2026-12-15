@@ -1,6 +1,6 @@
 ---
 title: "ONNX Cos：余弦的单点扰动，输入形状为 [3]"
-description: "在 ONNX 22 号算子集中观察余弦。固定 test_cos_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？在 ONNX Cos 的 test_cos_example 样例里，x 展平后下标 1 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Logistic distribution — Converting a tail into an expected count"
-description: "A continuous threshold model centred at five with scale 1.5. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A continuous threshold model centred at five with scale 1.5 (cutoff 7). Budget for a thousand trials and the expected overrun count lands near 208.60852733."
 pubDate: 2026-10-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型，超限门槛为 7。给一千次试验备本账，超限次数的期望约为 208.60852733。"
 ---
 
 Expected count per 1,000 trials ≈ **208.60852733**.

@@ -1,6 +1,6 @@
 ---
 title: "GraLoRA 的分块适配该怎样做对照"
-description: "4 月 14 日的 PEFT 0.19.0 加入 GraLoRA，在基础权重的较小分块上做低秩适配。比较时，同一个秩值可能对应不同的可训练参数预算。"
+description: "把权重切小块，实验条件可别跟着碎一地。给 PEFT 0.19.0 的 GraLoRA 找个公平的对照组。"
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

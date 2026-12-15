@@ -1,6 +1,6 @@
 ---
 title: "给有类型的 A2A 参数留一份传输样本"
-description: "LangChain4j 1.13.1 修正了有类型的 A2A 智能体如何取得实参类型。日志中的 17 既可能是数字，也可能是两个字符。"
+description: "参数到了对面，类型这张名片还在吗？LangChain4j 1.13.1 修正了有类型的 A2A 智能体如何取得实参类型。日志中的 17 既可能是数字，也可能是两个字符。"
 pubDate: 2026-04-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

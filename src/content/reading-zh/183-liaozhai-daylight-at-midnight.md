@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "夜明"
-description: "船上人看见海面升起两只眼睛，岸上人只记得夜里天亮过。"
+description: "那一夜，岸上人说天亮过，船上人说有双眼睛睁开了。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

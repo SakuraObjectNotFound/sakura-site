@@ -1,13 +1,13 @@
 ---
 title: "Atanh in ONNX — a one-element change, input shape [3, 4, 5]"
-description: "Trace Atanh on fixture test_atanh at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Who moved? Take attendance and just one output position answers. In test_atanh (opset 22), flat index 30 of x goes from 0.2645556 to 1.264556."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反双曲正切。固定 test_atanh 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁跟着变了？逐项点名，输出里只有一个位置应声。ONNX Atanh（opset 22，test_atanh）中，x 展平后下标 30 处的值从 0.2645556 改为 1.264556。"
 ---
 
 Values near either end of the open interval from minus one to one deserve separate checks.

@@ -1,13 +1,13 @@
 ---
 title: "keras-hub 0.34.0 · byte_pair_tokenizer.split_strings_for_bpe adds the named parameter split_pattern_1"
-description: "Comparing the 0.33.0 and 0.34.0 Python distributions reveals a change to byte_pair_tokenizer.split_strings_for_bpe. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. byte_pair_tokenizer.split_strings_for_bpe names split_pattern_1 explicitly in keras-hub 0.34.0. The 0.33.0 signature leaves it off the list."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/keras-hub/0.34.0/#files", "publisher": "keras-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras-hub 的 0.33.0 和 0.34.0 两份 Python 发行文件，byte_pair_tokenizer.split_strings_for_bpe 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。byte_pair_tokenizer.split_strings_for_bpe 在 keras-hub 0.34.0 明列了 split_pattern_1，0.33.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

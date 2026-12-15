@@ -1,6 +1,6 @@
 ---
 title: "Token 是什么，为什么同一句话的计数会变"
-description: "模型接收的是编码后的序列。一个 token 可以对应词的一部分、标点或其他片段；同一段文字的计数取决于具体的分词器。"
+description: "标点也来分一杯羹。同一句话换个编码器，看看词、半个词和符号怎么凑成不同的 token 数。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}

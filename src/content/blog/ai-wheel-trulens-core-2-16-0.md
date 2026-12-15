@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.16.0 · HookService.ingest adds the named parameter environ"
-description: "Comparing the 2.15.0 and 2.16.0 Python distributions reveals a change to HookService.ingest. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. HookService.ingest names environ explicitly in trulens-core 2.16.0. The 2.15.0 signature leaves it off the list."
 pubDate: 2026-10-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-19", "source": "https://pypi.org/project/trulens-core/2.16.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 trulens-core 的 2.15.0 和 2.16.0 两份 Python 发行文件，HookService.ingest 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。HookService.ingest 在 trulens-core 2.16.0 明列了 environ，2.15.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "onnx-ir 1.0.0 · serde.serialize_graph_into adds the named parameter model_ir_version"
-description: "Comparing the 0.2.1 and 1.0.0 Python distributions reveals a change to serde.serialize_graph_into. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. onnx-ir 1.0.0 adds model_ir_version to the named parameters of serde.serialize_graph_into compared with 0.2.1."
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/onnx-ir/1.0.0/#files", "publisher": "onnx-ir · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 onnx-ir 的 0.2.1 和 1.0.0 两份 Python 发行文件，serde.serialize_graph_into 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。onnx-ir 0.2.1 → 1.0.0，serde.serialize_graph_into 新增显式参数 model_ir_version。"
 updatedDate: 2026-12-12
 ---
 

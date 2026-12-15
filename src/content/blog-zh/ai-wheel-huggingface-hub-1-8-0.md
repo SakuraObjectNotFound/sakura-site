@@ -1,6 +1,6 @@
 ---
 title: "huggingface-hub 1.8.0 · HfApi.run_job 增加显式参数 volumes"
-description: "对照 huggingface-hub 的 1.7.2 和 1.8.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。HfApi.run_job 在 huggingface-hub 1.8.0 明列了 volumes，1.7.2 的签名没列这一项。"
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-25", "source": "https://pypi.org/project/huggingface-hub/1.8.0/#files", "publisher": "huggingface-hub · PyPI"}

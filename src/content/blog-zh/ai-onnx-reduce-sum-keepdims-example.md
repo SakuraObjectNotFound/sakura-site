@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceSum：保留归约轴"
-description: "在 ONNX 13 号算子集中观察沿轴求和。固定 test_reduce_sum_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ReduceSum（opset 13，test_reduce_sum_keepdims_example）中，data 展平后下标 6 处的值从 7 改为 8。只揪出一个变化的位置，也值得顺着下标走一遍。"
 pubDate: 2026-07-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

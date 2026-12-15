@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.1.4 · hs_backends.run_hs_backend adds the named parameter surface"
-description: "Comparing the 2.1.3 and 2.1.4 Python distributions reveals a change to hs_backends.run_hs_backend. The source definitions identify the named parameters and which ones have no default."
+description: "Compare hs_backends.run_hs_backend in label-studio-sdk 2.1.3 and 2.1.4. The newer signature names surface explicitly. Take a before-and-after photo of the parameter list. This name stands out."
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/label-studio-sdk/2.1.4/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.1.3 和 2.1.4 两份 Python 发行文件，hs_backends.run_hs_backend 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 label-studio-sdk 2.1.3 升到 2.1.4，surface 出现在 hs_backends.run_hs_backend 的显式形参里。给参数表拍张前后对比照，这个名字很抢镜。"
 updatedDate: 2026-12-12
 ---
 

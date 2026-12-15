@@ -1,6 +1,6 @@
 ---
 title: "Keep the open decision in a conversation handover"
-description: "Condense a long conversation into a checkable handover containing confirmed facts, active constraints and the next decision."
+description: "The next chat has no time for the whole box set. Hand it a short card with confirmed facts, live constraints and the next move."
 pubDate: 2026-10-14
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Prompting"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "把一段长对话压缩成可核对的交接卡，只保留已经确认的事实、仍有效的限制和下一步。"
+summaryZh: "对话太长，下一轮可没耐心看前情提要。把确认过的事实、仍生效的限制和下一步压成一张交接卡。"
 ---
 
 ## Prepare the exercise

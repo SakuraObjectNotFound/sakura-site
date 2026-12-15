@@ -1,13 +1,13 @@
 ---
 title: "paddleocr 3.6.0 · aiohttp in the dependency manifest"
-description: "Compare the paddleocr manifests for 3.5.0 and 3.6.0 to see how aiohttp affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In paddleocr, aiohttp went from “no direct entry” in 3.5.0 to “>=3.8.0” in 3.6.0."
 pubDate: 2026-05-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-28", "source": "https://pypi.org/project/paddleocr/3.6.0/#files", "publisher": "paddleocr · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 paddleocr 3.5.0 与 3.6.0 的发行元数据，检查 aiohttp 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？paddleocr 3.5.0 → 3.6.0，aiohttp 的声明从「未列入直接依赖」变为「>=3.8.0」。"
 updatedDate: 2026-12-12
 ---
 

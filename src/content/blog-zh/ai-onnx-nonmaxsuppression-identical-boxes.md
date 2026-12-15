@@ -1,6 +1,6 @@
 ---
 title: "ONNX NonMaxSuppression：相同 边界框"
-description: "在 ONNX 11 号算子集中观察去除重叠检测框。固定 test_nonmaxsuppression_identical_boxes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别急着逐项找不同，连形状都变了。ONNX NonMaxSuppression 的 test_nonmaxsuppression_identical_boxes 里，boxes 展平后下标 20 处的值从 0 改为 1，输出 selected_indices 的形状从 [1, 3] 变成 [2, 3]。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

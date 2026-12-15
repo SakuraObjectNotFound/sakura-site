@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.19.0 · model_retry.stream_response_with_retry adds the named parameter replay_unsafe_request"
-description: "Comparing the 0.18.3 and 0.19.0 Python distributions reveals a change to model_retry.stream_response_with_retry. The source definitions identify the named parameters and which ones have no default."
+description: "openai-agents 0.19.0 adds replay_unsafe_request to the named parameters of model_retry.stream_response_with_retry compared with 0.18.3. Calling by name? Check your address book."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/openai-agents/0.19.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.18.3 和 0.19.0 两份 Python 发行文件，model_retry.stream_response_with_retry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "openai-agents 0.18.3 → 0.19.0，model_retry.stream_response_with_retry 新增显式参数 replay_unsafe_request。按名字传参的朋友，请核对一下通讯录。"
 updatedDate: 2026-12-12
 ---
 

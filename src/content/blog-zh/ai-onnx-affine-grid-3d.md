@@ -1,6 +1,6 @@
 ---
 title: "ONNX AffineGrid：3 维"
-description: "在 ONNX 20 号算子集中观察仿射采样网格。固定 test_affine_grid_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只动了一个数，输出却要画 120 个圈才能标完。ONNX AffineGrid（opset 20，test_affine_grid_3d）中，theta 展平后下标 12 处的值从 -0.3555256 改为 0.6444744。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

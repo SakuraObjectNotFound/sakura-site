@@ -1,6 +1,6 @@
 ---
 title: "gpt-5.4-nano 在 openai 的输出单价记录"
-description: "2026-03-17 的 Models.dev 记录列出了 gpt-5.4-nano 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0028884 美元。"
+description: "提示词写成小论文，先让计算器读一遍。按 Models.dev 2026-03-17 的 openai 记录，gpt-5.4-nano 输入 8,192、输出 1,000 个 token，基础文本费约 0.0028884 美元。"
 pubDate: 2026-03-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-17", "source": "https://github.com/anomalyco/models.dev/blob/74099b7c9ca592e6606ecb7ad85413d0a6713528/providers/openai/models/gpt-5.4-nano.toml", "publisher": "Models.dev"}

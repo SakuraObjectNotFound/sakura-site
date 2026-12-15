@@ -1,13 +1,13 @@
 ---
 title: "Testing RegExUtils.removePattern with contrasting Java inputs"
-description: "Trace RegExUtils.removePattern in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Give null a rehearsal before it turns up in production. In Apache Commons Lang 3.17.0, RegExUtils.removePattern(\"any\", (String) null) returns any and RegExUtils.removePattern(\"ABCabc123\", \"[a-z]\") returns ABC123."
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.removePattern 清理跨行正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空值怎么处理？先让 null 在样例里走一趟。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.removePattern(\"any\", (String) null) 得到 any，RegExUtils.removePattern(\"ABCabc123\", \"[a-z]\") 得到 ABC123。"
 ---
 
 `RegExUtils.removePattern("any", (String) null)` yields `any` and `RegExUtils.removePattern("ABCabc123", "[a-z]")` yields `ABC123`. Run both calls again after upgrading the library and check the results against this pair.

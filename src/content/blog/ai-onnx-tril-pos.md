@@ -1,13 +1,13 @@
 ---
 title: "Trilu in ONNX — pos"
-description: "Trace Trilu on fixture test_tril_pos at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. In test_tril_pos (opset 14), flat index 10 of x goes from 7 to 8."
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察三角矩阵遮罩。固定 test_tril_pos 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。ONNX Trilu（opset 14，test_tril_pos）中，x 展平后下标 10 处的值从 7 改为 8。"
 ---
 
 The triangular mask can conceal a change to an entry outside its selected region.

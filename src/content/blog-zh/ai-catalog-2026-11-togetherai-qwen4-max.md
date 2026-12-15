@@ -1,6 +1,6 @@
 ---
 title: "Qwen/Qwen4-Max 在 togetherai 的输入单价记录"
-description: "2026-11-24 的 Models.dev 记录列出了 Qwen/Qwen4-Max 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.016788 美元。"
+description: "按 Models.dev 2026-11-24 的 togetherai 记录，Qwen/Qwen4-Max 输入 8,192、输出 1,000 个 token，基础文本费约 0.016788 美元。请模型读一摞材料，再交一页作业，得备多少零钱？"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://github.com/anomalyco/models.dev/blob/c36930455d7aa4753c45405c0800371c112e42ad/providers/togetherai/models/Qwen/Qwen4-Max.toml", "publisher": "Models.dev"}

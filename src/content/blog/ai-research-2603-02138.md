@@ -1,6 +1,6 @@
 ---
 title: "What remains editable in an OmniLottie animation"
-description: "OmniLottie represents vector shapes and motion parameters as commands for Lottie animation. Ease of subsequent editing can become part of the acceptance test."
+description: "“A little to the left” arrives after delivery. See what remains editable when OmniLottie describes shapes and motion as instructions."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-02", "source": "https://arxiv.org/abs/2603.02138v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "OmniLottie 把矢量形状和动画参数表示为一串指令，输出面向 Lottie 动画。评估这种输出时，可以把后期编辑本身列为交付条件。"
+summaryZh: "动画交稿后收到一句「再往左一点」。看看 OmniLottie 把形状和动作写成指令后，还有哪些地方能改。"
 ---
 
 ## Change the colour and keep the beat

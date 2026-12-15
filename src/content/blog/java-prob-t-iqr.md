@@ -1,13 +1,13 @@
 ---
 title: "T distribution — Measuring the width of the middle half"
-description: "A reference distribution for a standardised mean error with seven degrees of freedom. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A reference distribution for a standardised mean error with seven degrees of freedom. Line up percentiles 25 and 75. They stand about 1.42228356 apart."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "七个自由度下标准化均值误差的参考分布。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "七个自由度下标准化均值误差的参考分布。第 25 和第 75 百分位站好，两人相距约 1.42228356。"
 ---
 
 Interquartile range ≈ **1.42228356**.

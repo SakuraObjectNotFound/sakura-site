@@ -1,6 +1,6 @@
 ---
 title: "ONNX NegativeLogLikelihoodLoss：NCd1 均值 权重 负值 ii"
-description: "在 ONNX 22 号算子集中观察负对数似然损失。固定 test_nllloss_NCd1_mean_weight_negative_ii 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX NegativeLogLikelihoodLoss（opset 22，test_nllloss_NCd1_mean_weight_negative_ii）中，input 展平后下标 45 处的值从 0.6706378 改为 1.670638。改一个，动一个。可它们的下标也一样吗？"
 pubDate: 2026-06-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

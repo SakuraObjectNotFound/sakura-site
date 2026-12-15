@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Converting a tail into an expected count"
-description: "Messages per fixed window with a mean of four. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Messages per fixed window with a mean of four (cutoff 6). Budget for a thousand trials and the expected overrun count lands near 110.6739784."
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条，超限门槛为 6。给一千次试验备本账，超限次数的期望约为 110.6739784。"
 ---
 
 Expected count per 1,000 trials ≈ **110.6739784**.

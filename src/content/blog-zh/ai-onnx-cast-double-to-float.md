@@ -1,6 +1,6 @@
 ---
 title: "ONNX Cast：DOUBLE 转 浮点"
-description: "在 ONNX 23 号算子集中观察类型转换。固定 test_cast_DOUBLE_to_FLOAT 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Cast 的 test_cast_DOUBLE_to_FLOAT 样例里，input 展平后下标 6 处的值从 0.2088768 改为 1.208877，其余输入不动。只揪出一个变化的位置，也值得顺着下标走一遍。"
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

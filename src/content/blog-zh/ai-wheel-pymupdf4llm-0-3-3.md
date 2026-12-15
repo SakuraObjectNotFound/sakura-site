@@ -1,6 +1,6 @@
 ---
 title: "pymupdf4llm 0.3.3 · document_layout.parse_document 增加显式参数 force_ocr"
-description: "对照 pymupdf4llm 的 0.2.9 和 0.3.3 两份 Python 发行文件，document_layout.parse_document 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "pymupdf4llm 0.2.9 → 0.3.3，document_layout.parse_document 新增显式参数 force_ocr。升级前先认认这位新同事，它有默认值吗？"
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-13", "source": "https://pypi.org/project/pymupdf4llm/0.3.3/#files", "publisher": "pymupdf4llm · PyPI"}

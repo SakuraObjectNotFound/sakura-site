@@ -1,6 +1,6 @@
 ---
 title: "langchain-google-genai 4.3.7 · ChatGoogleGenerativeAI.aclose 的新定义"
-description: "逐项比对 langchain-google-genai 4.3.6 与 4.3.7 的 Python 源文件，本次记录定位到 ChatGoogleGenerativeAI.aclose。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "langchain-google-genai 4.3.6 → 4.3.7，新版源码里找到了 ChatGoogleGenerativeAI.aclose，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/langchain-google-genai/4.3.7/#files", "publisher": "langchain-google-genai · PyPI"}

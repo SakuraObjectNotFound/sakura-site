@@ -1,6 +1,6 @@
 ---
 title: "ONNX InstanceNormalization：稳定项"
-description: "在 ONNX 22 号算子集中观察实例归一化。固定 test_instancenorm_epsilon 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 20 份回信。ONNX InstanceNormalization（opset 22，test_instancenorm_epsilon）中，x 展平后下标 60 处的值从 -0.6724604 改为 0.3275396。"
 pubDate: 2026-11-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

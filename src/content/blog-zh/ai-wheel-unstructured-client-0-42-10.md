@@ -1,6 +1,6 @@
 ---
 title: "unstructured-client 0.42.10 · pypdfium2 的依赖声明有变化"
-description: "对照 unstructured-client 0.42.8 与 0.42.10 的发行元数据，检查 pypdfium2 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "名字眼熟也得看小字，版本条件就藏在后面。unstructured-client 0.42.8 → 0.42.10，pypdfium2 的声明从「未列入直接依赖」变为「>=5.0.0」。"
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-03", "source": "https://pypi.org/project/unstructured-client/0.42.10/#files", "publisher": "unstructured-client · PyPI"}

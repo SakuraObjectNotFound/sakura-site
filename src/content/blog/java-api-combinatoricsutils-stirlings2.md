@@ -1,13 +1,13 @@
 ---
 title: "Testing CombinatoricsUtils.stirlingS2 with contrasting Java inputs"
-description: "Trace CombinatoricsUtils.stirlingS2 in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Guess before you write the assertion. Does the library agree? In Apache Commons Math 3.6.1, CombinatoricsUtils.stirlingS2(0, 0) returns 1 and CombinatoricsUtils.stirlingS2( 6, 3) returns 90."
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 CombinatoricsUtils.stirlingS2 计算集合分组数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Math 3.6.1 试一次，CombinatoricsUtils.stirlingS2(0, 0) 得到 1，CombinatoricsUtils.stirlingS2( 6, 3) 得到 90。"
 ---
 
 `CombinatoricsUtils.stirlingS2(0, 0)` yields `1` and `CombinatoricsUtils.stirlingS2( 6, 3)` yields `90`. Run both calls again after upgrading the library and check the results against this pair.

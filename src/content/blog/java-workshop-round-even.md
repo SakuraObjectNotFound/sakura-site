@@ -1,13 +1,13 @@
 ---
 title: "Checking halfway cases in decimal rounding"
-description: "A report uses half-even rounding. Test ties on opposite sides of an even neighbour."
+description: "A perfect tie. Which way does half-even rounding vote? A report uses half-even rounding. Test ties on opposite sides of an even neighbour."
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
+summaryZh: "恰好卡在正中间，银行家舍入把票投给谁？报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
 ---
 
 Archive date 2026-09-01. First published on 2026-12-12.

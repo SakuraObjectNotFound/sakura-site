@@ -1,13 +1,13 @@
 ---
 title: "gradio-client 2.7.2 · Endpoint.client appears in the wheel"
-description: "A comparison of gradio-client 2.7.1 and 2.7.2 locates a change at Endpoint.client. Both original wheels are available to inspect the definition and its arguments."
+description: "gradio-client 2.7.2 defines Endpoint.client. The same path in 2.7.1 has no matching definition. A new face. Read its introduction in the source."
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-02", "source": "https://pypi.org/project/gradio-client/2.7.2/#files", "publisher": "gradio-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "逐项比对 gradio-client 2.7.1 与 2.7.2 的 Python 源文件，本次记录定位到 Endpoint.client。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "gradio-client 2.7.1 → 2.7.2，新版源码里找到了 Endpoint.client，旧包同一路径没有对应定义。多了一位新面孔，先看看它在源码里怎么自我介绍。"
 updatedDate: 2026-12-12
 ---
 

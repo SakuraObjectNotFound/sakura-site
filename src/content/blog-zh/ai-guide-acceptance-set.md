@@ -1,6 +1,6 @@
 ---
 title: "为日常提示词做一个五题验收集"
-description: "保存五个输入及预期条件，让每一次改提示词都有可以复跑的检查。答案措辞可以不同，事实和状态要对得上。"
+description: "别让提示词只会做那道背熟的例题。存下五个输入和验收条件，以后每改一次都能来场小测。"
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}

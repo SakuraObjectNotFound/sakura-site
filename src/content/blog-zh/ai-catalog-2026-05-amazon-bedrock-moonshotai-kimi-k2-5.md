@@ -1,6 +1,6 @@
 ---
 title: "moonshotai.kimi-k2.5 在 amazon-bedrock 的上下文上限记录"
-description: "2026-05-19 的 Models.dev 记录列出了 moonshotai.kimi-k2.5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0079152 美元。"
+description: "给这次对话打一张带日期的小票。2026-05-19 的 Models.dev 给 amazon-bedrock 上的 moonshotai.kimi-k2.5 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0079152 美元。"
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-19", "source": "https://github.com/anomalyco/models.dev/blob/356bc79d08d2da45c524fb77abfec2f1f4e3c928/providers/amazon-bedrock/models/moonshotai.kimi-k2.5.toml", "publisher": "Models.dev"}

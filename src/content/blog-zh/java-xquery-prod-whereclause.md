@@ -1,6 +1,6 @@
 ---
 title: "筛选满足条件的记录：Java 查询实验 WhereClause"
-description: "在 Java 17 中用 Saxon-HE 12.5 筛选满足条件的记录。本例并排记录每次查询返回的条目数量和内容，跟踪 WhereClause 在不同输入上的结果。"
+description: "计数这场比赛平局，别漏看类型栏。从 for $a in 1 where true() where true() return $a 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:integer → xs:boolean。"
 pubDate: 2026-01-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

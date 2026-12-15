@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.20.0 · validate.validate_graph adds the named parameter catch_error_steps"
-description: "Comparing the 2.19.1 and 2.20.0 Python distributions reveals a change to validate.validate_graph. The source definitions identify the named parameters and which ones have no default."
+description: "llama-index-workflows 2.20.0 adds catch_error_steps to the named parameters of validate.validate_graph compared with 2.19.1. Give that old call a checkup against the new parameter list."
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-24", "source": "https://pypi.org/project/llama-index-workflows/2.20.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.19.1 和 2.20.0 两份 Python 发行文件，validate.validate_graph 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "llama-index-workflows 2.19.1 → 2.20.0，validate.validate_graph 新增显式参数 catch_error_steps。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.initials with contrasting Java inputs"
-description: "Trace WordUtils.initials in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A two-minute interview for a Java helper. In Apache Commons Text 1.13.0, WordUtils.initials(\"i\") returns i and WordUtils.initials(\"I\") returns I."
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.initials 从多词名称提取首字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给这位工具类同事做个两分钟面试。用 Apache Commons Text 1.13.0 试一次，WordUtils.initials(\"i\") 得到 i，WordUtils.initials(\"I\") 得到 I。"
 ---
 
 `WordUtils.initials("i")` yields `i` and `WordUtils.initials("I")` yields `I`. Run both calls again after upgrading the library and check the results against this pair.

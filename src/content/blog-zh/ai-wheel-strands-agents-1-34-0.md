@@ -1,6 +1,6 @@
 ---
 title: "strands-agents 1.34.0 · streaming.stream_messages 增加显式参数 model_state"
-description: "对照 strands-agents 的 1.33.0 和 1.34.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "streaming.stream_messages 在 strands-agents 1.34.0 明列了 model_state，1.33.0 的签名没列这一项。代码评审里的一道眼力题，哪一项刚有了名牌？"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/strands-agents/1.34.0/#files", "publisher": "strands-agents · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "EvoArena tests memory against a changing environment"
-description: "EvoArena evaluates agents across sequences of environment changes. Separate questions can distinguish remembering an old procedure from adopting its replacement."
+description: "Perfect recall can be a liability when the rules change. EvoArena adds a correction round to a memory test."
 pubDate: 2026-06-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://arxiv.org/abs/2606.13681v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "EvoArena 把环境更新排成序列，观察助手如何沿用或修正以前学到的内容。记得旧流程与能采用新流程，可以由不同的测试题区分。"
+summaryZh: "把旧流程背得滚瓜烂熟，碰上新规矩反而容易栽跟头。看 EvoArena 怎样给记忆力加一道改错题。"
 ---
 
 ## Move a Friday deadline to Wednesday

@@ -1,6 +1,6 @@
 ---
 title: "xgboost 3.1.3 · nvidia-nccl-cu12 的依赖声明有变化"
-description: "对照 xgboost 3.1.2 与 3.1.3 的发行元数据，检查 nvidia-nccl-cu12 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "名字眼熟也得看小字，版本条件就藏在后面。xgboost 3.1.2 → 3.1.3，nvidia-nccl-cu12 的声明从「 if platform_system == \"Linux\" and platform_machine != \"aarch64\"」变为「 if platform_system == \"Linux\"」。"
 pubDate: 2026-01-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-10", "source": "https://pypi.org/project/xgboost/3.1.3/#files", "publisher": "xgboost · PyPI"}

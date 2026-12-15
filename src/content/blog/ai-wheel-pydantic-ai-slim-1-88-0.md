@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 1.88.0 · ag_ui.run_ag_ui adds the named parameter allowed_file_url_schemes"
-description: "Comparing the 1.87.0 and 1.88.0 Python distributions reveals a change to ag_ui.run_ag_ui. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. pydantic-ai-slim 1.88.0 adds allowed_file_url_schemes to the named parameters of ag_ui.run_ag_ui compared with 1.87.0."
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/pydantic-ai-slim/1.88.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.87.0 和 1.88.0 两份 Python 发行文件，ag_ui.run_ag_ui 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。pydantic-ai-slim 1.87.0 → 1.88.0，ag_ui.run_ag_ui 新增显式参数 allowed_file_url_schemes。"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "医生"
-description: "医术高下之外，苏轼还记下两位医生怎样待人。"
+description: "两位医生摆在一起，苏轼看的还有药方之外的那点人情。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

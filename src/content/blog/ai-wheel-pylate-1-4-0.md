@@ -1,13 +1,13 @@
 ---
 title: "pylate 1.4.0 · ColBERT.tokenize adds the named parameter task"
-description: "Comparing the 1.3.4 and 1.4.0 Python distributions reveals a change to ColBERT.tokenize. The source definitions identify the named parameters and which ones have no default."
+description: "pylate 1.4.0 adds task to the named parameters of ColBERT.tokenize compared with 1.3.4. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-02-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-25", "source": "https://pypi.org/project/pylate/1.4.0/#files", "publisher": "pylate · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pylate 的 1.3.4 和 1.4.0 两份 Python 发行文件，ColBERT.tokenize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "pylate 1.3.4 → 1.4.0，ColBERT.tokenize 新增显式参数 task。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

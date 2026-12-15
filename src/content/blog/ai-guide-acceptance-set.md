@@ -1,6 +1,6 @@
 ---
 title: "Build a five-case acceptance set for a prompt you use every week"
-description: "Save five inputs and expected conditions so each wording change has a repeatable check. Allow varied prose while verifying facts and status."
+description: "Give your prompt a five-question pop quiz. Keep the inputs and acceptance criteria so the next edit has to earn its grade too."
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Evaluation"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "保存五个输入及预期条件，让每一次改提示词都有可以复跑的检查。答案措辞可以不同，事实和状态要对得上。"
+summaryZh: "别让提示词只会做那道背熟的例题。存下五个输入和验收条件，以后每改一次都能来场小测。"
 ---
 
 ## Prepare the exercise

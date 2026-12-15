@@ -1,13 +1,13 @@
 ---
 title: "Pareto distribution — Estimating a tail after the first cutoff"
-description: "A heavy-tail model for objects at least 2 MB in size, with shape three. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A heavy-tail model for objects at least 2 MB in size, with shape three (thresholds 2.5 → 5). Poll only those above the lower threshold. About 12.5% also clear the higher one."
 pubDate: 2026-07-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型，两道门槛为 2.5 → 5。只让已越过低门槛的样本投票，约 12.5% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **12.5%**.

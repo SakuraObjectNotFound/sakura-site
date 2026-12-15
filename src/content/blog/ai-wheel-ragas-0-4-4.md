@@ -1,13 +1,13 @@
 ---
 title: "ragas 0.4.4 · base.llm_factory adds the named parameter mode"
-description: "Comparing the 0.4.3 and 0.4.4 Python distributions reveals a change to base.llm_factory. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. Compare base.llm_factory in ragas 0.4.3 and 0.4.4. The newer signature names mode explicitly."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/ragas/0.4.4/#files", "publisher": "ragas · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 ragas 的 0.4.3 和 0.4.4 两份 Python 发行文件，base.llm_factory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。从 ragas 0.4.3 升到 0.4.4，mode 出现在 base.llm_factory 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

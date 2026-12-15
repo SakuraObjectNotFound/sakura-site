@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 2.1.0 · Spans.get_spans adds the named parameter name"
-description: "Comparing the 2.0.1 and 2.1.0 Python distributions reveals a change to Spans.get_spans. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Spans.get_spans in arize-phoenix-client 2.0.1 and 2.1.0. The newer signature names name explicitly. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/project/arize-phoenix-client/2.1.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 2.0.1 和 2.1.0 两份 Python 发行文件，Spans.get_spans 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 arize-phoenix-client 2.0.1 升到 2.1.0，name 出现在 Spans.get_spans 的显式形参里。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

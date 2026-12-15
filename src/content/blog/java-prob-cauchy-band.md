@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Probability inside a service window"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget (window (-1, 2]). Subtract two cumulative readings and the slice between them weighs in at about 60.241638%."
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算，区间为 (-1, 2]。拿两次累计概率做减法，夹在这段区间里的约有 60.241638%。"
 ---
 
 Probability inside the interval ≈ **60.241638%**.

@@ -1,13 +1,13 @@
 ---
 title: "qwen-vl-ocr on alibaba: the context limit record"
-description: "The 2026-11-25 catalog entry for qwen-vl-ocr records text rates and token limits. At 5,682 input and 1,000 output tokens, the base text charge works out to USD 0.00055774."
+description: "Price 5,682 input and 1,000 output tokens for qwen-vl-ocr on alibaba using the 2026-11-25 Models.dev snapshot. Base text cost comes to about USD 0.00055774. How much change for a stack of reading and a page of homework?"
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://github.com/anomalyco/models.dev/blob/8e75f2ad9d6c7a7d91d24bbed9c0cca19efcea89/providers/alibaba/models/qwen-vl-ocr.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-11-25 的 Models.dev 记录列出了 qwen-vl-ocr 的文本费率和长度上限。按 5,682 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00055774 美元。"
+summaryZh: "2026-11-25 的 Models.dev 给 alibaba 上的 qwen-vl-ocr 记了价。拿 5,682 个输入和 1,000 个输出 token 试算，基础文本费约 0.00055774 美元。请模型读一摞材料，再交一页作业，得备多少零钱？"
 updatedDate: 2026-12-12
 ---
 

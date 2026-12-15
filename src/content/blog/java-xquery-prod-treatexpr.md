@@ -1,13 +1,13 @@
 ---
 title: "Evaluating TreatExpr on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine TreatExpr. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with (remove((5, 1e0), 2) treat as xs:integer) eq 5 on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 1, 5. The queue of results keeps changing length."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 声明表达式所需类型。本例并排记录每次查询返回的条目数量和内容，跟踪 TreatExpr 在不同输入上的结果。"
+summaryZh: "从 (remove((5, 1e0), 2) treat as xs:integer) eq 5 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、5 项。同一组实验，返回队伍忽长忽短。"
 ---
 
 The first query is `(remove((5, 1e0), 2) treat as xs:integer) eq 5`.

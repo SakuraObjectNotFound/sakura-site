@@ -1,13 +1,13 @@
 ---
 title: "Estimating payload bytes per embedding"
-description: "Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes."
+description: "Weigh the vectors before packing them into an index. Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes."
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
+summaryZh: "向量还没装进索引，先称一次净重。每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
 ---
 
 Archive date 2026-08-27. First published on 2026-12-12.

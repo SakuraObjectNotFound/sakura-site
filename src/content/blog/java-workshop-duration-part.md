@@ -1,13 +1,13 @@
 ---
 title: "Reading the minute field from a duration"
-description: "A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour."
+description: "Two hours and five minutes. Should a method return 5 or 125? A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour."
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
+summaryZh: "两小时零五分，到底是 5 分钟还是 125 分钟？播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
 ---
 
 Archive date 2026-09-12. First published on 2026-12-12.

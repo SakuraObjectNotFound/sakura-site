@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 2.77.0 · AbstractAgent.run_stream adds the named parameter compact"
-description: "Comparing the 2.76.0 and 2.77.0 Python distributions reveals a change to AbstractAgent.run_stream. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? Compare AbstractAgent.run_stream in pydantic-ai-slim 2.76.0 and 2.77.0. The newer signature names compact explicitly."
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-28", "source": "https://pypi.org/project/pydantic-ai-slim/2.77.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 2.76.0 和 2.77.0 两份 Python 发行文件，AbstractAgent.run_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？从 pydantic-ai-slim 2.76.0 升到 2.77.0，compact 出现在 AbstractAgent.run_stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

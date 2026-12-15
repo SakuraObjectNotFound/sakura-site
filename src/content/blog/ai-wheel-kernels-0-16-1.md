@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.16.1 · utils.get_kernel adds the named parameter check_arch"
-description: "Comparing the 0.16.0 and 0.16.1 Python distributions reveals a change to utils.get_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? kernels 0.16.1 adds check_arch to the named parameters of utils.get_kernel compared with 0.16.0."
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/kernels/0.16.1/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.16.0 和 0.16.1 两份 Python 发行文件，utils.get_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？kernels 0.16.0 → 0.16.1，utils.get_kernel 新增显式参数 check_arch。"
 updatedDate: 2026-12-12
 ---
 

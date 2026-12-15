@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.8.0 · application.createmcp appears in the wheel"
-description: "A comparison of txtai 9.7.0 and 9.8.0 locates a change at application.createmcp. Both original wheels are available to inspect the definition and its arguments."
+description: "Still searching the old wheel? Try the other release. txtai 9.8.0 defines application.createmcp. The same path in 9.7.0 has no matching definition."
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/txtai/9.8.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 txtai 9.7.0 与 9.8.0 的 Python 源文件，本次记录定位到 application.createmcp。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "对着旧包找半天？换一份发行文件再试试。txtai 9.7.0 → 9.8.0，新版源码里找到了 application.createmcp，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

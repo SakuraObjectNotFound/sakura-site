@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.toByte with contrasting Java inputs"
-description: "Trace NumberUtils.toByte in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An empty string walks in. Does the method name explain what follows? In Apache Commons Lang 3.17.0, NumberUtils.toByte(\"\") returns 0 and NumberUtils.toByte(\"123\") returns 123."
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.toByte 读取单字节整数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，NumberUtils.toByte(\"\") 得到 0，NumberUtils.toByte(\"123\") 得到 123。"
 ---
 
 `NumberUtils.toByte("")` yields `0` and `NumberUtils.toByte("123")` yields `123`. Run both calls again after upgrading the library and check the results against this pair.

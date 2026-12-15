@@ -1,6 +1,6 @@
 ---
 title: "weave 0.52.41 · session.log_turn 增加显式参数 started_at"
-description: "对照 weave 的 0.52.38 和 0.52.41 两份 Python 发行文件，session.log_turn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "weave 0.52.38 → 0.52.41，session.log_turn 新增显式参数 started_at。这个名字终于能在签名里点到了。"
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-19", "source": "https://pypi.org/project/weave/0.52.41/#files", "publisher": "weave · PyPI"}

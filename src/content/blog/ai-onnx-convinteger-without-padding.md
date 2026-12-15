@@ -1,13 +1,13 @@
 ---
 title: "ConvInteger in ONNX — unpadded input"
-description: "Trace ConvInteger on fixture test_convinteger_without_padding at opset 10. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_convinteger_without_padding (opset 10) while flat index 4 of x goes from 6 to 7. One number edited, 4 output differences to circle."
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 10 号算子集中观察整数卷积。固定 test_convinteger_without_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX ConvInteger 的 test_convinteger_without_padding 样例里，x 展平后下标 4 处的值从 6 改为 7，其余输入不动。只动了一个数，输出却要画 4 个圈才能标完。"
 ---
 
 Input and weight zero points affect the accumulated integer products.

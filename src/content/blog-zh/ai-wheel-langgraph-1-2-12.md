@@ -1,6 +1,6 @@
 ---
 title: "langgraph 1.2.12 · types.interrupt 增加显式参数 response_schema"
-description: "对照 langgraph 的 1.2.11 和 1.2.12 两份 Python 发行文件，types.interrupt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 langgraph 1.2.11 升到 1.2.12，response_schema 出现在 types.interrupt 的显式形参里。如果你手写过参数白名单，现在适合翻出来看看。"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/langgraph/1.2.12/#files", "publisher": "langgraph · PyPI"}

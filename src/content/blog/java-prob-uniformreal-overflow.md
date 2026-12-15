@@ -1,13 +1,13 @@
 ---
 title: "UniformReal distribution — Converting a tail into an expected count"
-description: "Retry jitter spread uniformly between two and eight seconds. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Retry jitter spread uniformly between two and eight seconds (cutoff 6). Budget for a thousand trials and the expected overrun count lands near 333.33333333."
 pubDate: 2026-04-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动，超限门槛为 6。给一千次试验备本账，超限次数的期望约为 333.33333333。"
 ---
 
 Expected count per 1,000 trials ≈ **333.33333333**.

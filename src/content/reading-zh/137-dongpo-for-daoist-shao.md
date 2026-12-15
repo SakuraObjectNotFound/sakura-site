@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "赠邵道士"
-description: "苏轼写给邵道士的一段赠语，从耳朵写到八万四千。"
+description: "开头是一只耳朵，写着写着就到了八万四千。跟得上苏轼这份赠言吗？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

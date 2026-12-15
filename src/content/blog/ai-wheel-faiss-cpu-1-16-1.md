@@ -1,13 +1,13 @@
 ---
 title: "faiss-cpu 1.16.1 · Index.train adds the named parameter n"
-description: "Comparing the 1.16.0 and 1.16.1 Python distributions reveals a change to Index.train. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. Compare Index.train in faiss-cpu 1.16.0 and 1.16.1. The newer signature names n explicitly."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/faiss-cpu/1.16.1/#files", "publisher": "faiss-cpu · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 faiss-cpu 的 1.16.0 和 1.16.1 两份 Python 发行文件，Index.train 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。从 faiss-cpu 1.16.0 升到 1.16.1，n 出现在 Index.train 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

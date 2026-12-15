@@ -1,6 +1,6 @@
 ---
 title: "ONNX Col2Im：步幅"
-description: "在 ONNX 18 号算子集中观察将列块还原到图像。固定 test_col2im_strides 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。在 ONNX Col2Im 的 test_col2im_strides 样例里，input 展平后下标 18 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

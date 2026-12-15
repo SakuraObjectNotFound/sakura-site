@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 2.3.0 · HfApi.accept_access_request adds the named parameter request_id"
-description: "Comparing the 2.2.0 and 2.3.0 Python distributions reveals a change to HfApi.accept_access_request. The source definitions identify the named parameters and which ones have no default."
+description: "Compare HfApi.accept_access_request in huggingface-hub 2.2.0 and 2.3.0. The newer signature names request_id explicitly. Another named slot. Does your call actually need to fill it?"
 pubDate: 2026-10-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-23", "source": "https://pypi.org/project/huggingface-hub/2.3.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 2.2.0 和 2.3.0 两份 Python 发行文件，HfApi.accept_access_request 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 huggingface-hub 2.2.0 升到 2.3.0，request_id 出现在 HfApi.accept_access_request 的显式形参里。签名变长了一点，调用时要不要多写一项？"
 updatedDate: 2026-12-12
 ---
 

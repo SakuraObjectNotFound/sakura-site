@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "龁石"
-description: "一个能辨石头滋味的修行人，为照料老母重回村中。"
+description: "石头也有滋味？偏有个人尝得出，惦记老母，又从山里回了村。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

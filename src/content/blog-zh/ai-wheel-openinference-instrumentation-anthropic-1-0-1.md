@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation-anthropic 1.0.1 · 安装所需的 Python 版本"
-description: "对照 openinference-instrumentation-anthropic 1.0.0 与 1.0.1 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "电脑和服务器各报一个数，看看谁能拿到安装入场券。openinference-instrumentation-anthropic 1.0.0 → 1.0.1，Requires-Python 的声明从「<3.15,>=3.9」变为「<3.15,>=3.10」。"
 pubDate: 2026-04-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-22", "source": "https://pypi.org/project/openinference-instrumentation-anthropic/1.0.1/#files", "publisher": "openinference-instrumentation-anthropic · PyPI"}

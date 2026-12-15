@@ -1,13 +1,13 @@
 ---
 title: "Mean in ONNX — one input"
-description: "Trace Mean on fixture test_mean_one_input at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_mean_one_input (opset 13) while flat index 1 of data_0 goes from 0 to 1. One edit in, exactly one changed value out. A coincidence?"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察多张量逐点均值。固定 test_mean_one_input 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Mean 的 test_mean_one_input 样例里，data_0 展平后下标 1 处的值从 0 改为 1，其余输入不动。输入换了个数，输出也恰好只换了一个。巧合吗？"
 ---
 
 The unchanged operands dilute the contribution of a single modified input.

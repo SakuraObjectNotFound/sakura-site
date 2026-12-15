@@ -1,6 +1,6 @@
 ---
 title: "Make a practice quiz that can explain a wrong answer"
-description: "Make three questions from a fictional lending policy. Answer before revealing the supporting passage and the missing detail."
+description: "Give your AI tutor an open-book test too. Answer three questions on a fictional lending policy and ask it to show the exact evidence."
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "用一份虚构的借阅规则做三道小题。每次先回答，再让助手指出原文依据和答案还差什么。"
+summaryZh: "让 AI 当陪练，也让它带上答案出处。拿一份虚构借阅规则做三道题，看看错题究竟错在哪个字。"
 ---
 
 ## Prepare the exercise

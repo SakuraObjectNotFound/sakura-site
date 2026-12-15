@@ -1,6 +1,6 @@
 ---
 title: "查找任意一个候选字符或文本（StringUtils.containsAny）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.containsAny 查找任意一个候选字符或文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "长度为零的字符串也有戏份。用 Apache Commons Lang 3.17.0 试一次，StringUtils.containsAny(\"\", \"\") 得到 false，StringUtils.containsAny(\"abc\", \"d\", \"abc\") 得到 true。"
 pubDate: 2026-05-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Attention：4 维 缩放"
-description: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_4d_scaled 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一颗石子落下去，输出里数到了 8 处涟漪。在 ONNX Attention 的 test_attention_4d_scaled 样例里，Q 展平后下标 96 处的值从 0.5865129 改为 1.586513，其余输入不动。"
 pubDate: 2026-06-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

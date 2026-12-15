@@ -1,13 +1,13 @@
 ---
 title: "T distribution — Finding a cutoff for 90% coverage"
-description: "A reference distribution for a standardised mean error with seven degrees of freedom. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A reference distribution for a standardised mean error with seven degrees of freedom. Start from 90% and work backwards. The 90th percentile is about 1.41492393."
 pubDate: 2026-06-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "七个自由度下标准化均值误差的参考分布。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "七个自由度下标准化均值误差的参考分布。从九成这个目标倒着找门槛，找到的第 90 百分位约为 1.41492393。"
 ---
 
 90th percentile ≈ **1.41492393**.

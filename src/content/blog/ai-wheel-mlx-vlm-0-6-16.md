@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.6.16 · convert.convert adds the named parameter mtp"
-description: "Comparing the 0.6.15 and 0.6.16 Python distributions reveals a change to convert.convert. The source definitions identify the named parameters and which ones have no default."
+description: "convert.convert names mtp explicitly in mlx-vlm 0.6.16. The 0.6.15 signature leaves it off the list. Give your editor’s completion list a second look."
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/mlx-vlm/0.6.16/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.6.15 和 0.6.16 两份 Python 发行文件，convert.convert 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "convert.convert 在 mlx-vlm 0.6.16 明列了 mtp，0.6.15 的签名没列这一项。编辑器的补全名单可以多看一眼了。"
 updatedDate: 2026-12-12
 ---
 

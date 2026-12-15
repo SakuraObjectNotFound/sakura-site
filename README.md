@@ -1,6 +1,6 @@
 # objectnotfound
 
-objectnotfound publishes Java tutorials, the AI Desk and a bilingual Reading Room. Readers can discuss articles, save them and follow topics. The toolbox and arcade run in the browser.
+You came to debug a Java service. Three tabs later a language model is citing its sources, Su Shi is out for a moonlit walk and two tiles are about to make 2048. That’s **objectnotfound**. Find Java tutorials, the AI Desk, a bilingual Reading Room, a forum, saved articles and topic follows here. The toolbox and arcade run in your browser.
 
 The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The [code playground](https://objectnotfound.top/ai/lab/code/) runs JavaScript and transpiled TypeScript locally in a QuickJS worker. The editor offers local completions and optional browser drafts. Role checklists stay on the reader’s device.
 

@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.85.0 · doclang 的依赖声明有变化"
-description: "对照 docling-core 2.84.0 与 2.85.0 的发行元数据，检查 doclang 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "升级前对一遍采购单，免得安装时现场换菜。docling-core 2.84.0 → 2.85.0，doclang 的声明从「未列入直接依赖」变为「<0.8,>=0.7」。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/docling-core/2.85.0/#files", "publisher": "docling-core · PyPI"}

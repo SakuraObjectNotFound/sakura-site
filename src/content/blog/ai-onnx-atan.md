@@ -1,13 +1,13 @@
 ---
 title: "Atan in ONNX — a one-element change, input shape [3, 4, 5]"
-description: "Trace Atan on fixture test_atan at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_atan (opset 22) while flat index 30 of x goes from 0.1549474 to 1.154947. Roll call at the output. Exactly one value raises its hand."
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反正切。固定 test_atan 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Atan 的 test_atan 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。满场输出，只有一处举手说数值变了。"
 ---
 
 Angles approach a finite limit as the input magnitude grows.

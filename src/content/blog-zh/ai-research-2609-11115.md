@@ -1,6 +1,6 @@
 ---
 title: "Benchmark Radar 让评测分数回到测试设置"
-description: "Benchmark Radar 汇集评测资料、代码、数据集及模型报告里的引用。找到一个分数后，读者还可以继续追问用的是哪个版本和哪种设置。"
+description: "排行榜上的一分有多重？顺着 Benchmark Radar 找回数据、代码和设置，先看看双方答的是不是同一张卷子。"
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://arxiv.org/abs/2609.11115v1", "publisher": "arXiv"}

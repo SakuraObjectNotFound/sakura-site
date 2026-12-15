@@ -1,6 +1,6 @@
 ---
 title: "ONNX ArgMin：使用默认轴"
-description: "在 ONNX 13 号算子集中观察最小值的索引。固定 test_argmin_default_axis_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ArgMin（opset 13，test_argmin_default_axis_example）中，data 展平后下标 2 处的值从 3 改为 4。输出集体保密，容差之外找不到一条线索。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

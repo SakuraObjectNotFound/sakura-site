@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-openai 0.1.68 · the Python installation requirement"
-description: "Compare the openinference-instrumentation-openai manifests for 0.1.67 and 0.1.68 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop says yes, CI shakes its head. Ask both interpreters for ID. In openinference-instrumentation-openai, Requires-Python went from “<3.15,>=3.10” in 0.1.67 to “<3.16,>=3.10” in 0.1.68."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/openinference-instrumentation-openai/0.1.68/#files", "publisher": "openinference-instrumentation-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-openai 0.1.67 与 0.1.68 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "本地说能装，CI 摇摇头。先让两边的 Python 报个版本。openinference-instrumentation-openai 0.1.67 → 0.1.68，Requires-Python 的声明从「<3.15,>=3.10」变为「<3.16,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

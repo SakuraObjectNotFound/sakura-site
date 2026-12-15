@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 2.64.0 · Agent.system_prompt adds the named parameter name"
-description: "Comparing the 2.63.0 and 2.64.0 Python distributions reveals a change to Agent.system_prompt. The source definitions identify the named parameters and which ones have no default."
+description: "Agent.system_prompt names name explicitly in pydantic-ai-slim 2.64.0. The 2.63.0 signature leaves it off the list. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-31", "source": "https://pypi.org/project/pydantic-ai-slim/2.64.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 2.63.0 和 2.64.0 两份 Python 发行文件，Agent.system_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Agent.system_prompt 在 pydantic-ai-slim 2.64.0 明列了 name，2.63.0 的签名没列这一项。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

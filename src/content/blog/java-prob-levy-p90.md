@@ -1,13 +1,13 @@
 ---
 title: "Levy distribution — Finding a cutoff for 90% coverage"
-description: "A one-sided heavy-tail waiting model with location zero and scale one. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A one-sided heavy-tail waiting model with location zero and scale one. Feed 0.9 to the inverse CDF and collect a threshold of about 63.32811768."
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。把 0.9 塞进逆累计函数，换回来的门槛约为 63.32811768。"
 ---
 
 90th percentile ≈ **63.32811768**.

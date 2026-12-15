@@ -1,6 +1,6 @@
 ---
 title: "moonshotai/Kimi-K3 在 togetherai 的输出单价记录"
-description: "2026-07-27 的 Models.dev 记录列出了 moonshotai/Kimi-K3 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.039576 美元。"
+description: "一句“再详细点”，会让账单的哪一栏长高？2026-07-27 的 Models.dev 给 togetherai 上的 moonshotai/Kimi-K3 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.039576 美元。"
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://github.com/anomalyco/models.dev/blob/236d2dd99aa439e82dce4e375a938f1a473cf5bc/providers/togetherai/models/moonshotai/Kimi-K3.toml", "publisher": "Models.dev"}

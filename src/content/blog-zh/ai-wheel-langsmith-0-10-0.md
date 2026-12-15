@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.10.0 · otel.get_langsmith_run_url_for_span 的新定义"
-description: "逐项比对 langsmith 0.9.8 与 0.10.0 的 Python 源文件，本次记录定位到 otel.get_langsmith_run_url_for_span。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "langsmith 0.9.8 → 0.10.0，新版源码里找到了 otel.get_langsmith_run_url_for_span，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 pubDate: 2026-07-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-08", "source": "https://pypi.org/project/langsmith/0.10.0/#files", "publisher": "langsmith · PyPI"}

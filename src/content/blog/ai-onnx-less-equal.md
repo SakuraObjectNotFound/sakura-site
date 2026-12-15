@@ -1,13 +1,13 @@
 ---
 title: "LessOrEqual in ONNX — equal"
-description: "Trace LessOrEqual on fixture test_less_equal at opset 16. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A little commotion at the input. Every output difference stays within tolerance. In test_less_equal (opset 16), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-02-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 16 号算子集中观察小于等于比较。固定 test_less_equal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入这边忙着改数，输出那边全在容差里喝茶。ONNX LessOrEqual（opset 16，test_less_equal）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 Check inputs that land exactly on the comparison boundary.

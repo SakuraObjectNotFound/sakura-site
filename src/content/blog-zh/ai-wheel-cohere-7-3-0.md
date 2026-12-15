@@ -1,6 +1,6 @@
 ---
 title: "cohere 7.3.0 · V2Client.rerank 增加显式参数 relevant_spans"
-description: "对照 cohere 的 7.2.0 和 7.3.0 两份 Python 发行文件，V2Client.rerank 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。从 cohere 7.2.0 升到 7.3.0，relevant_spans 出现在 V2Client.rerank 的显式形参里。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/cohere/7.3.0/#files", "publisher": "cohere · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Converting a tail into an expected count"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget (cutoff 2). How many overruns in a thousand trials? About 147.58361765 on average. Individual runs can improvise."
 pubDate: 2026-08-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算，超限门槛为 2。一千次里能超限几回？平均约 147.58361765 次，单轮账单可不会照抄。"
 ---
 
 Expected count per 1,000 trials ≈ **147.58361765**.

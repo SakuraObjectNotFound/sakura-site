@@ -1,13 +1,13 @@
 ---
 title: "Evaluating xml-to-json on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine xml-to-json. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with xml-to-json(json-to-xml('\"\\\\\\/\\\"\\r\\t\\n\\u0020\"')) on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 1, 1. A dead heat on numbers. Time for an identity check."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 将 XML 表示还原为 JSON。本例并排记录每次查询返回的条目数量和内容，跟踪 xml-to-json 在不同输入上的结果。"
+summaryZh: "从 xml-to-json(json-to-xml('\"\\\\\\/\\\"\\r\\t\\n\\u0020\"')) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、1 项。每轮一样多，下一步该查条目的身份证了。"
 ---
 
 The first query is `xml-to-json(json-to-xml('"\\\/\"\r\t\n\u0020"'))`.

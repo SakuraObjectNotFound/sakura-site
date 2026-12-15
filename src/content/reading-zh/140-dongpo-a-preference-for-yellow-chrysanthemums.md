@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "勃逊之"
-description: "席间一句论菊花的话，让苏轼记下了说话的人。"
+description: "一桌人的话都散了，偏有一句说菊花的，让苏轼连说话人也记住了。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

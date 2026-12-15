@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.21.2 · packaging in the dependency manifest"
-description: "Compare the weaviate-client manifests for 4.21.0 and 4.21.2 to see how packaging affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In weaviate-client, packaging went from “no direct entry” in 4.21.0 to “>=21.0” in 4.21.2."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-29", "source": "https://pypi.org/project/weaviate-client/4.21.2/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 4.21.0 与 4.21.2 的发行元数据，检查 packaging 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。weaviate-client 4.21.0 → 4.21.2，packaging 的声明从「未列入直接依赖」变为「>=21.0」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "ONNX ScatterElements：使用最小值归约"
-description: "在 ONNX 18 号算子集中观察按轴写入元素。固定 test_scatter_elements_with_reduction_min 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？ONNX ScatterElements（opset 18，test_scatter_elements_with_reduction_min）中，data 展平后下标 2 处的值从 3 改为 4。"
 pubDate: 2026-06-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

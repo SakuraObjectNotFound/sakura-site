@@ -1,6 +1,6 @@
 ---
 title: "unstructured-client 0.42.8 · AstraDBConnectorConfig.additional_properties 的新定义"
-description: "逐项比对 unstructured-client 0.42.6 与 0.42.8 的 Python 源文件，本次记录定位到 AstraDBConnectorConfig.additional_properties。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "unstructured-client 0.42.6 → 0.42.8，新版源码里找到了 AstraDBConnectorConfig.additional_properties，旧包同一路径没有对应定义。多了一位新面孔，先看看它在源码里怎么自我介绍。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/unstructured-client/0.42.8/#files", "publisher": "unstructured-client · PyPI"}

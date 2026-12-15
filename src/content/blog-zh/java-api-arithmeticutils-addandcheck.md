@@ -1,6 +1,6 @@
 ---
 title: "在整数相加时识别溢出（ArithmeticUtils.addAndCheck）"
-description: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.addAndCheck 在整数相加时识别溢出。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "升级那天，把这份小抄翻出来。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.addAndCheck(2L, -1L) 得到 1，ArithmeticUtils.addAndCheck(-2L, -1L) 得到 -3。"
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

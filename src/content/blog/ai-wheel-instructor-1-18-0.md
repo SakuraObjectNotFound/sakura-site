@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.18.0 · BatchProcessor.create_batch_from_messages adds the named parameter custom_ids"
-description: "Comparing the 1.17.0 and 1.18.0 Python distributions reveals a change to BatchProcessor.create_batch_from_messages. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. Compare BatchProcessor.create_batch_from_messages in instructor 1.17.0 and 1.18.0. The newer signature names custom_ids explicitly."
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/instructor/1.18.0/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 instructor 的 1.17.0 和 1.18.0 两份 Python 发行文件，BatchProcessor.create_batch_from_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。从 instructor 1.17.0 升到 1.18.0，custom_ids 出现在 BatchProcessor.create_batch_from_messages 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "numpyro 0.20.1 · util.progress_bar_factory 增加显式参数 progress_rate"
-description: "对照 numpyro 的 0.20.0 和 0.20.1 两份 Python 发行文件，util.progress_bar_factory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。从 numpyro 0.20.0 升到 0.20.1，progress_rate 出现在 util.progress_bar_factory 的显式形参里。"
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-25", "source": "https://pypi.org/project/numpyro/0.20.1/#files", "publisher": "numpyro · PyPI"}

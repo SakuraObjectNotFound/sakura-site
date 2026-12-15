@@ -3,8 +3,8 @@ category: technology
 weight: 2
 titleEn: "HarnessTax: How Much Does the Harness Matter for Coding Agents?"
 titleZh: "HarnessTax：编码智能体的运行框架有多重要？"
-descriptionEn: "A December 2026 study that measures how production coding-agent harnesses and their components affect cost and success."
-descriptionZh: "2026 年 12 月发布的研究，测量生产级编码智能体框架及其组件对成本和成功率的影响。"
+descriptionEn: "Same driver, different car. HarnessTax takes the harness apart and measures what each component buys in solved tasks."
+descriptionZh: "同一个模型，换辆车就能赢？HarnessTax 把框架拆开，分别称称成功率和成本。"
 bylineEn: "Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, and Matei Zaharia"
 bylineZh: "Melissa Z. Pan、Shuo Yang、Negar Arabzadeh、Wei-Lin Chiang、Ion Stoica、Matei Zaharia"
 signalEn: "New research · submitted 3 Dec 2026"

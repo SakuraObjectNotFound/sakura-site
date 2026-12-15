@@ -1,6 +1,6 @@
 ---
 title: "ONNX Unique：展平后按首次出现的顺序去重"
-description: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_not_sorted_without_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Unique 的 test_unique_not_sorted_without_axis 样例里，X 展平后下标 3 处的值从 3 改为 4，其余输入不动。只动了一个数，输出却要画 5 个圈才能标完。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

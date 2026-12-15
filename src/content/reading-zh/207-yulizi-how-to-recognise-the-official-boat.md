@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "官舟"
-description: "面对成千上百艘船，送行者教客人凭破旧的船篷辨认官舟。"
+description: "千百条船里找官船，送行人传了一招，专挑船篷最破的看。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

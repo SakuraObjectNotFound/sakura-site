@@ -1,13 +1,13 @@
 ---
 title: "openai 3.66.0 · Images.edit adds the named parameter moderation"
-description: "Comparing the 3.65.0 and 3.66.0 Python distributions reveals a change to Images.edit. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. openai 3.66.0 adds moderation to the named parameters of Images.edit compared with 3.65.0."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-07", "source": "https://pypi.org/project/openai/3.66.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 3.65.0 和 3.66.0 两份 Python 发行文件，Images.edit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。openai 3.65.0 → 3.66.0，Images.edit 新增显式参数 moderation。"
 updatedDate: 2026-12-12
 ---
 

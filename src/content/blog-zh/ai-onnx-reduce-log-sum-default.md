@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceLogSum：默认参数"
-description: "在 ONNX 18 号算子集中观察和的对数。固定 test_reduce_log_sum_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX ReduceLogSum 的 test_reduce_log_sum_default 样例里，data 展平后下标 30 处的值从 0.2645556 改为 1.264556，其余输入不动。只揪出一个变化的位置，也值得顺着下标走一遍。"
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

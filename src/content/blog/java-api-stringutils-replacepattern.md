@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.replacePattern with contrasting Java inputs"
-description: "Trace StringUtils.replacePattern in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Today’s special guest goes by the name of null. In Apache Commons Lang 3.17.0, StringUtils.replacePattern(\"\", \"\", \"zzz\") returns zzz and StringUtils.replacePattern(\"any\", \"\", null) returns any."
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.replacePattern 替换可跨行的正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，StringUtils.replacePattern(\"\", \"\", \"zzz\") 得到 zzz，StringUtils.replacePattern(\"any\", \"\", null) 得到 any。"
 ---
 
 `StringUtils.replacePattern("", "", "zzz")` yields `zzz` and `StringUtils.replacePattern("any", "", null)` yields `any`. Run both calls again after upgrading the library and check the results against this pair.

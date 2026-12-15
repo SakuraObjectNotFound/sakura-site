@@ -1,13 +1,13 @@
 ---
 title: "pydantic-evals 2.81.0 · Dataset.evaluate_sync adds the named parameter task_timeout"
-description: "Comparing the 1.107.12 and 2.81.0 Python distributions reveals a change to Dataset.evaluate_sync. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? pydantic-evals 2.81.0 adds task_timeout to the named parameters of Dataset.evaluate_sync compared with 1.107.12."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-evals/2.81.0/#files", "publisher": "pydantic-evals · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-evals 的 1.107.12 和 2.81.0 两份 Python 发行文件，Dataset.evaluate_sync 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？pydantic-evals 1.107.12 → 2.81.0，Dataset.evaluate_sync 新增显式参数 task_timeout。"
 updatedDate: 2026-12-12
 ---
 

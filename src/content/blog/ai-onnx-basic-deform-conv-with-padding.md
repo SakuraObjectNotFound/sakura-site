@@ -1,13 +1,13 @@
 ---
 title: "DeformConv in ONNX — basic deform conv with padding"
-description: "Trace DeformConv on fixture test_basic_deform_conv_with_padding at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_basic_deform_conv_with_padding (opset 22), flat index 4 of X goes from 4 to 5. So much for bringing just one friend. The edit changes 4 output values."
 pubDate: 2026-04-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察可变形卷积。固定 test_basic_deform_conv_with_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX DeformConv（opset 22，test_basic_deform_conv_with_padding）中，X 展平后下标 4 处的值从 4 改为 5。谁说一人只能带一位朋友？输出端有 4 处变化。"
 ---
 
 Learned offsets change where the kernel reads its input.

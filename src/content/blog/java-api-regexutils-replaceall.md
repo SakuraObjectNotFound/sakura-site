@@ -1,13 +1,13 @@
 ---
 title: "Testing RegExUtils.replaceAll with contrasting Java inputs"
-description: "Trace RegExUtils.replaceAll in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Those empty quotes are doing real work. In Apache Commons Lang 3.17.0, RegExUtils.replaceAll(\"\", \"\", \"zzz\") returns zzz and RegExUtils.replaceAll(\"abc\", \"\", \"ZZ\") returns ZZaZZbZZcZZ."
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.replaceAll 替换正则的全部匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.replaceAll(\"\", \"\", \"zzz\") 得到 zzz，RegExUtils.replaceAll(\"abc\", \"\", \"ZZ\") 得到 ZZaZZbZZcZZ。"
 ---
 
 `RegExUtils.replaceAll("", "", "zzz")` yields `zzz` and `RegExUtils.replaceAll("abc", "", "ZZ")` yields `ZZaZZbZZcZZ`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "ONNX DeformConv：结合掩码与偏置"
-description: "在 ONNX 22 号算子集中观察可变形卷积。固定 test_deform_conv_with_mask_bias 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只动了一个数，输出却要画 4 个圈才能标完。ONNX DeformConv（opset 22，test_deform_conv_with_mask_bias）中，X 展平后下标 4 处的值从 4 改为 5。"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

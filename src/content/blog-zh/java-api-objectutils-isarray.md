@@ -1,6 +1,6 @@
 ---
 title: "检查运行时值是否为数组（ObjectUtils.isArray）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.isArray 检查运行时值是否为数组。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "长度为零的字符串也有戏份。用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.isArray(\"\") 得到 false，ObjectUtils.isArray(new int[]{1, 2, 3}) 得到 true。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

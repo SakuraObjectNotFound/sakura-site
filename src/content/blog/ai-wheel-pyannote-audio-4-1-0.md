@@ -1,13 +1,13 @@
 ---
 title: "pyannote-audio 4.1.0 · the Python installation requirement"
-description: "Compare the pyannote-audio manifests for 4.0.7 and 4.1.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Read the fine print once more from inside the build image. In pyannote-audio, Requires-Python went from “>=3.10” in 4.0.7 to “>=3.11” in 4.1.0."
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-17", "source": "https://pypi.org/project/pyannote-audio/4.1.0/#files", "publisher": "pyannote-audio · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pyannote-audio 4.0.7 与 4.1.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这个版本号值得在构建镜像里再念一遍。pyannote-audio 4.0.7 → 4.1.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

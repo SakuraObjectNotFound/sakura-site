@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Checking the coverage of a median cutoff"
-description: "A scheduler allocating uniformly across integer slots two through eight. Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage."
+description: "A scheduler allocating uniformly across integer slots two through eight. The median takes the stairs. Its cumulative probability lands near 57.142857%, already past halfway."
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。中位数也会迈大步。这一级台阶上的累计概率约为 57.142857%，已经跨过一半。"
 ---
 
 Cumulative probability at the median ≈ **57.142857%**.

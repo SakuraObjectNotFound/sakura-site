@@ -1,6 +1,6 @@
 ---
 title: "从日期时间中取月份：Java 查询实验 month-from-dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 从日期时间中取月份。本例并排记录每次查询返回的条目数量和内容，跟踪 month-from-dateTime 在不同输入上的结果。"
+description: "从 fn:count(fn:month-from-dateTime(())) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"0\" → \"1\" → \"4\"。数量这一关没分出胜负。让返回值上台。"
 pubDate: 2026-07-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

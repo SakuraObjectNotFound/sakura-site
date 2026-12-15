@@ -1,13 +1,13 @@
 ---
 title: "peft 0.22.0 · lorafa.create_lorafa_optimizer drops the named parameter r"
-description: "Comparing the 0.21.3 and 0.22.0 Python distributions reveals a change to lorafa.create_lorafa_optimizer. The source definitions identify the named parameters and which ones have no default."
+description: "From peft 0.21.3 to 0.22.0, lorafa.create_lorafa_optimizer drops r from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://pypi.org/project/peft/0.22.0/#files", "publisher": "peft · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 peft 的 0.21.3 和 0.22.0 两份 Python 发行文件，lorafa.create_lorafa_optimizer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "peft 0.21.3 → 0.22.0，lorafa.create_lorafa_optimizer 不再显式列出 r。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

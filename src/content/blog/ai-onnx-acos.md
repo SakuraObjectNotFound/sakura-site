@@ -1,13 +1,13 @@
 ---
 title: "Acos in ONNX — a one-element change, input shape [3, 4, 5]"
-description: "Trace Acos on fixture test_acos at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A round of spot the difference with exactly one output value to circle. In test_acos (opset 22), flat index 30 of x goes from 0.2645556 to 1.264556."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反余弦。固定 test_acos 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在输出里玩找不同，这局只需圈一处。ONNX Acos（opset 22，test_acos）中，x 展平后下标 30 处的值从 0.2645556 改为 1.264556。"
 ---
 
 Check the input domain before interpreting an angle in radians.

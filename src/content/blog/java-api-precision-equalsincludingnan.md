@@ -1,13 +1,13 @@
 ---
 title: "Testing Precision.equalsIncludingNaN with contrasting Java inputs"
-description: "Trace Precision.equalsIncludingNaN in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Eyes on the arguments. No peeking at the answers yet. In Apache Commons Math 3.6.1, Precision.equalsIncludingNaN(0.0, -0.0, 1) returns true and Precision.equalsIncludingNaN(152.9374, 153.0000, .0625) returns false."
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 Precision.equalsIncludingNaN 让两个 NaN 参与相等比较。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "看一眼输入，先别偷看答案。用 Apache Commons Math 3.6.1 试一次，Precision.equalsIncludingNaN(0.0, -0.0, 1) 得到 true，Precision.equalsIncludingNaN(152.9374, 153.0000, .0625) 得到 false。"
 ---
 
 `Precision.equalsIncludingNaN(0.0, -0.0, 1)` yields `true` and `Precision.equalsIncludingNaN(152.9374, 153.0000, .0625)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

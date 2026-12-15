@@ -1,6 +1,6 @@
 ---
 title: "llama-index-llms-google-genai 0.9.3 · utils.create_file_part 增加显式参数 display_name"
-description: "对照 llama-index-llms-google-genai 的 0.9.2 和 0.9.3 两份 Python 发行文件，utils.create_file_part 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？从 llama-index-llms-google-genai 0.9.2 升到 0.9.3，display_name 出现在 utils.create_file_part 的显式形参里。"
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-13", "source": "https://pypi.org/project/llama-index-llms-google-genai/0.9.3/#files", "publisher": "llama-index-llms-google-genai · PyPI"}

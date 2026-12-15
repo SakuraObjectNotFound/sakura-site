@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.13.0 · DB.get_records_and_feedback adds the named parameter matched_record_ids"
-description: "Comparing the 2.12.0 and 2.13.0 Python distributions reveals a change to DB.get_records_and_feedback. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Compare DB.get_records_and_feedback in trulens-core 2.12.0 and 2.13.0. The newer signature names matched_record_ids explicitly."
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-14", "source": "https://pypi.org/project/trulens-core/2.13.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 trulens-core 的 2.12.0 和 2.13.0 两份 Python 发行文件，DB.get_records_and_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。从 trulens-core 2.12.0 升到 2.13.0，matched_record_ids 出现在 DB.get_records_and_feedback 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

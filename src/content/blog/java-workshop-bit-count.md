@@ -1,13 +1,13 @@
 ---
 title: "Counting switches in a bit mask"
-description: "A compatibility report needs the number of enabled switches in an integer mask."
+description: "An entire switchboard fits in one number. Count the lights. A compatibility report needs the number of enabled switches in an integer mask."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
+summaryZh: "一排开关挤进一个数，数数今天谁亮着。兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
 ---
 
 Archive date 2026-06-10. First published on 2026-12-12.

@@ -1,6 +1,6 @@
 ---
 title: "Keep a source location for every important number in a scanned table"
-description: "Extract values from a table and check them by page, row and column. A text stand-in for a scanned page is sufficient for the exercise."
+description: "All three digits survived the scan. Pity they landed one column over. Trace each number back to its page, row and column."
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "让助手从表格提取数据，练习按页、行名和列名复核。用文字模拟一张扫描表，也能完成这次练习。"
+summaryZh: "三位数都抄对了，抄到隔壁列也白搭。练习把扫描表上的数字送回它原来的页、行和列。"
 ---
 
 ## Prepare the exercise

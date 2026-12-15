@@ -1,13 +1,13 @@
 ---
 title: "Normal distribution — Converting a tail into an expected count"
-description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms (cutoff 14). Scale the probability up to a thousand trials. Pencil in about 158.65525393 overruns."
 pubDate: 2026-09-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒，超限门槛为 14。把超限概率放大一千倍，就有了每千次约 158.65525393 次的心理准备。"
 ---
 
 Expected count per 1,000 trials ≈ **158.65525393**.

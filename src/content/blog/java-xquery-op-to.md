@@ -1,13 +1,13 @@
 ---
 title: "Evaluating to on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine to. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with deep-equal((-1, -2, -3, -4), reverse(-4 to -1)) on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 1, 3. How many pockets will these results need?"
 pubDate: 2026-03-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 生成连续整数。本例并排记录每次查询返回的条目数量和内容，跟踪 to 在不同输入上的结果。"
+summaryZh: "从 deep-equal((-1, -2, -3, -4), reverse(-4 to -1)) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、3 项。结果到底要用几只口袋装？"
 ---
 
 The first query is `deep-equal((-1, -2, -3, -4), reverse(-4 to -1))`.

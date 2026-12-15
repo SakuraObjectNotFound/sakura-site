@@ -1,13 +1,13 @@
 ---
 title: "langgraph-checkpoint 4.1.0 · InMemorySaver.get_delta_channel_history appears in the wheel"
-description: "A comparison of langgraph-checkpoint 4.0.3 and 4.1.0 locates a change at InMemorySaver.get_delta_channel_history. Both original wheels are available to inspect the definition and its arguments."
+description: "Found the name. Now read the signatures on the guest book. langgraph-checkpoint 4.1.0 defines InMemorySaver.get_delta_channel_history. The same path in 4.0.3 has no matching definition."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/langgraph-checkpoint/4.1.0/#files", "publisher": "langgraph-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph-checkpoint 4.0.3 与 4.1.0 的 Python 源文件，本次记录定位到 InMemorySaver.get_delta_channel_history。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "名字找到了，接着看看签名里写了谁。langgraph-checkpoint 4.0.3 → 4.1.0，新版源码里找到了 InMemorySaver.get_delta_channel_history，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

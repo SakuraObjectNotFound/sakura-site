@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "役鬼"
-description: "夜路上来了两个高大的人，只有杨医的朋友吓了一跳。"
+description: "夜路上迎来两个大个子。同行的朋友吓了一跳，杨医生倒像遇见了熟人。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

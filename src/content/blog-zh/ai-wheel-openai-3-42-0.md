@@ -1,6 +1,6 @@
 ---
 title: "openai 3.42.0 · Responses.parse 增加显式参数 parse_as"
-description: "对照 openai 的 3.41.0 和 3.42.0 两份 Python 发行文件，Responses.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "openai 3.41.0 → 3.42.0，Responses.parse 新增显式参数 parse_as。签名多了位来客，先别急着给它填值。"
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-31", "source": "https://pypi.org/project/openai/3.42.0/#files", "publisher": "openai · PyPI"}

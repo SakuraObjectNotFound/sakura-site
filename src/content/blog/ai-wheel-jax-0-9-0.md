@@ -1,13 +1,13 @@
 ---
 title: "jax 0.9.0 · collect_profile.main adds the named parameter known_args"
-description: "Comparing the 0.8.2 and 0.9.0 Python distributions reveals a change to collect_profile.main. The source definitions identify the named parameters and which ones have no default."
+description: "jax 0.9.0 adds known_args to the named parameters of collect_profile.main compared with 0.8.2. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-01-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-20", "source": "https://pypi.org/project/jax/0.9.0/#files", "publisher": "jax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 jax 的 0.8.2 和 0.9.0 两份 Python 发行文件，collect_profile.main 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "jax 0.8.2 → 0.9.0，collect_profile.main 新增显式参数 known_args。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

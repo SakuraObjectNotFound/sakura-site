@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.removeFirst with contrasting Java inputs"
-description: "Trace StringUtils.removeFirst in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A boundary case hiding between two quotation marks. In Apache Commons Lang 3.17.0, StringUtils.removeFirst(\"any\", \"\") returns any and StringUtils.removeFirst(\"abc\", \".?\") returns bc."
 pubDate: 2026-05-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.removeFirst 只去除第一处正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，StringUtils.removeFirst(\"any\", \"\") 得到 any，StringUtils.removeFirst(\"abc\", \".?\") 得到 bc。"
 ---
 
 `StringUtils.removeFirst("any", "")` yields `any` and `StringUtils.removeFirst("abc", ".?")` yields `bc`. Run both calls again after upgrading the library and check the results against this pair.

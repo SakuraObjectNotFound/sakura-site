@@ -1,6 +1,6 @@
 ---
 title: "langgraph-checkpoint-sqlite 3.1.2 · utils.load_pending_writes 的新定义"
-description: "逐项比对 langgraph-checkpoint-sqlite 3.1.1 与 3.1.2 的 Python 源文件，本次记录定位到 utils.load_pending_writes。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "两份源码玩找不同，这回多了一整段定义。langgraph-checkpoint-sqlite 3.1.1 → 3.1.2，新版源码里找到了 utils.load_pending_writes，旧包同一路径没有对应定义。"
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/project/langgraph-checkpoint-sqlite/3.1.2/#files", "publisher": "langgraph-checkpoint-sqlite · PyPI"}

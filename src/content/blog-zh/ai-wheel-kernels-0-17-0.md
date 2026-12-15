@@ -1,6 +1,6 @@
 ---
 title: "kernels 0.17.0 · layer.use_kernel_forward_from_hub 增加显式参数 condition"
-description: "对照 kernels 的 0.16.1 和 0.17.0 两份 Python 发行文件，layer.use_kernel_forward_from_hub 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。layer.use_kernel_forward_from_hub 在 kernels 0.17.0 明列了 condition，0.16.1 的签名没列这一项。"
 pubDate: 2026-09-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-14", "source": "https://pypi.org/project/kernels/0.17.0/#files", "publisher": "kernels · PyPI"}

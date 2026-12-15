@@ -3,8 +3,8 @@ category: short-fiction
 weight: 9
 titleEn: "Rebirth"
 titleZh: "再生"
-descriptionEn: "Liu Zijie’s nine-story collection received the 2026 Taiwan Literature Award Gold Book grand prize."
-descriptionZh: "刘梓洁的九篇短篇小说集《再生》获得 2026 年台湾文学奖金典奖年度大奖。"
+descriptionEn: "Nine stories, nine chances to look at life again. Liu Tzu-chieh asks where a fresh start might begin."
+descriptionZh: "九篇小说，九次重新打量生活的机会。翻开刘梓洁的《再生》，想想一个人可以从哪里重新开始。"
 bylineEn: "Liu Zijie · short-story collection"
 bylineZh: "刘梓洁 · 短篇小说集"
 signalEn: "2026 Taiwan Literature Award Gold Book grand prize"

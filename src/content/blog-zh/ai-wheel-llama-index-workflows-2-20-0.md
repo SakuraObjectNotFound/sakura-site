@@ -1,6 +1,6 @@
 ---
 title: "llama-index-workflows 2.20.0 · validate.validate_graph 增加显式参数 catch_error_steps"
-description: "对照 llama-index-workflows 的 2.19.1 和 2.20.0 两份 Python 发行文件，validate.validate_graph 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "llama-index-workflows 2.19.1 → 2.20.0，validate.validate_graph 新增显式参数 catch_error_steps。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-24", "source": "https://pypi.org/project/llama-index-workflows/2.20.0/#files", "publisher": "llama-index-workflows · PyPI"}

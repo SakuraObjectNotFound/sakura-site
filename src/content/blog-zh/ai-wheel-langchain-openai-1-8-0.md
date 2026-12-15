@@ -1,6 +1,6 @@
 ---
 title: "langchain-openai 1.8.0 · 安装所需的 Python 版本"
-description: "对照 langchain-openai 1.7.4 与 1.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "langchain-openai 1.7.4 → 1.8.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。旧镜像拿着昨天的通行证，今天还能进吗？"
 pubDate: 2026-11-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://pypi.org/project/langchain-openai/1.8.0/#files", "publisher": "langchain-openai · PyPI"}

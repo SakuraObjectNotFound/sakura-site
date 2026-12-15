@@ -1,13 +1,13 @@
 ---
 title: "A work sample for a Java engineer integrating a read-only tool"
-description: "Deliver a replayable stock lookup covering a successful response, an unknown product and a timeout."
+description: "A missing stock count could mean an unknown item or a sleepy service. Replay success, missing products and timeouts in Java."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}
 tags: ["Role Skills", "AI"]
 featured: false
 draft: false
-summaryZh: "交付一份可重放的查库存请求，演示成功、未知商品和服务超时三条路径。"
+summaryZh: "库存查不到，可能没这件货，也可能服务还没睡醒。用 Java 重放成功、查无商品和超时三种结果。"
 ---
 
 ## Assignment and acceptance criteria

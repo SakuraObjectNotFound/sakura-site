@@ -1,13 +1,13 @@
 ---
 title: "Max in ONNX — int32"
-description: "Trace Max on fixture test_max_int32 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Can the edit pass unnoticed? This time every difference stays within tolerance. Hold the other inputs fixed in test_max_int32 (opset 13) while flat index 1 of data_0 goes from 2 to 3."
 pubDate: 2026-07-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察逐元素最大值。固定 test_max_int32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "动过的输入能躲过检查吗？这次输出差异都在容差内。在 ONNX Max 的 test_max_int32 样例里，data_0 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 ---
 
 Changing a losing operand can leave the winning value untouched.

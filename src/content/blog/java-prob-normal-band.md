@@ -1,13 +1,13 @@
 ---
 title: "Normal distribution — Probability inside a service window"
-description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms (window (11, 14]). The lower endpoint waits outside, the upper gets a seat. About 53.280721% of the probability lands inside."
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒，区间为 (11, 14]。下界在门外，上界有座位，这段区间分到约 53.280721% 的概率。"
 ---
 
 Probability inside the interval ≈ **53.280721%**.

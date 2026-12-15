@@ -1,6 +1,6 @@
 ---
 title: "连接两个文本：Java 查询实验 concat"
-description: "在 Java 17 中用 Saxon-HE 12.5 连接两个文本。本例并排记录每次查询返回的条目数量和内容，跟踪 concat 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 (xs:unsignedLong(\"0\") || xs:unsignedLong(\"0\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"00\" → \"ABCDH\" → \"0-3.4028235E38\"。"
 pubDate: 2026-04-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "提取一个字符（CharUtils.toChar）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.toChar 提取一个字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "这两个调用看着像双胞胎，返回值也像吗？用 Apache Commons Lang 3.17.0 试一次，CharUtils.toChar(\"A\") 得到 A，CharUtils.toChar(\"BA\") 得到 B。"
 pubDate: 2026-05-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

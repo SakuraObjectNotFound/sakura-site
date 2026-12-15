@@ -1,6 +1,6 @@
 ---
 title: "ONNX Einsum：批量提取对角线"
-description: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_batch_diagonal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Einsum 的 test_einsum_batch_diagonal 样例里，x 展平后下标 37 处的值从 1.20238 改为 2.20238，其余输入不动。"
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,10 +1,10 @@
 ---
 title: "Give a ticket classifier a closed vocabulary"
-description: "A support dashboard counts tickets by label. Normalise case before aggregation, but send an unfamiliar label to review so a new line of business remains visible."
+description: "The classifier brought a new label. The filing cabinet has other ideas. A support dashboard counts tickets by label. Normalise case before aggregation, but send an unfamiliar label to review so a new line of business remains visible."
 pubDate: "2026-06-13"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
+summaryZh: "工单只有几个抽屉，模型却又起了个新标签。客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
 ---
 
 > Series date 2026-06-13. Written and first posted on 12 December 2026.

@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.26.2 · model_retry.stream_response_with_retry adds the named parameter reported_usage"
-description: "Comparing the 0.26.1 and 0.26.2 Python distributions reveals a change to model_retry.stream_response_with_retry. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. Compare model_retry.stream_response_with_retry in openai-agents 0.26.1 and 0.26.2. The newer signature names reported_usage explicitly."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/openai-agents/0.26.2/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.26.1 和 0.26.2 两份 Python 发行文件，model_retry.stream_response_with_retry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。从 openai-agents 0.26.1 升到 0.26.2，reported_usage 出现在 model_retry.stream_response_with_retry 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

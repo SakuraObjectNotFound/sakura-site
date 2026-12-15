@@ -1,13 +1,13 @@
 ---
 title: "Testing MathUtils.copySign with contrasting Java inputs"
-description: "Trace MathUtils.copySign in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Cover the results and test your muscle memory. In Apache Commons Math 3.6.1, MathUtils.copySign(1, 0) returns 1 and MathUtils.copySign(1, -2) returns -1."
 pubDate: 2026-03-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 MathUtils.copySign 将符号复制到另一数值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Math 3.6.1 试一次，MathUtils.copySign(1, 0) 得到 1，MathUtils.copySign(1, -2) 得到 -1。"
 ---
 
 `MathUtils.copySign(1, 0)` yields `1` and `MathUtils.copySign(1, -2)` yields `-1`. Run both calls again after upgrading the library and check the results against this pair.

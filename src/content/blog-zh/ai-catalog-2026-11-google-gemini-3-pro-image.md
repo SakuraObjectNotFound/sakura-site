@@ -1,6 +1,6 @@
 ---
 title: "gemini-3-pro-image 在 google 的输出单价记录"
-description: "2026-11-15 的 Models.dev 记录列出了 gemini-3-pro-image 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.028384 美元。"
+description: "2026-11-15 的 Models.dev 给 google 上的 gemini-3-pro-image 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.028384 美元。长问题、短回答，账单偏向哪一头？"
 pubDate: 2026-11-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-15", "source": "https://github.com/anomalyco/models.dev/blob/fe0cfe614c46d6dea946de1406ebe606396f94a6/providers/google/models/gemini-3-pro-image.toml", "publisher": "Models.dev"}

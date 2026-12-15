@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.1.4 · hs_backends.run_hs_backend 增加显式参数 surface"
-description: "对照 label-studio-sdk 的 2.1.3 和 2.1.4 两份 Python 发行文件，hs_backends.run_hs_backend 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 label-studio-sdk 2.1.3 升到 2.1.4，surface 出现在 hs_backends.run_hs_backend 的显式形参里。给参数表拍张前后对比照，这个名字很抢镜。"
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/label-studio-sdk/2.1.4/#files", "publisher": "label-studio-sdk · PyPI"}

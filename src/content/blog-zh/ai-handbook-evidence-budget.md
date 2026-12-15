@@ -1,6 +1,6 @@
 ---
 title: "知识库答疑先算一算证据预算"
-description: "给门店做配送问答时，先列出答案需要哪些证据，再决定每次检索多少段。"
+description: "门店一句「能送吗」，要翻出几条规定才敢答？先列证据清单，再给检索条数定预算。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}

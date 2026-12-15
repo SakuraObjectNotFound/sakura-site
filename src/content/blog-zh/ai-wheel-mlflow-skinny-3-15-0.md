@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.15.0 · api.get_config 增加显式参数 request"
-description: "对照 mlflow-skinny 的 3.14.0 和 3.15.0 两份 Python 发行文件，api.get_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 mlflow-skinny 3.14.0 升到 3.15.0，request 出现在 api.get_config 的显式形参里。这次找不同，从括号里开始。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/mlflow-skinny/3.15.0/#files", "publisher": "mlflow-skinny · PyPI"}

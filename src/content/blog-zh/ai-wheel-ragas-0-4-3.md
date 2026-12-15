@@ -1,6 +1,6 @@
 ---
 title: "ragas 0.4.3 · dspy_adapter.create_dspy_metric 的新定义"
-description: "逐项比对 ragas 0.4.2 与 0.4.3 的 Python 源文件，本次记录定位到 dspy_adapter.create_dspy_metric。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "ragas 0.4.2 → 0.4.3，新版源码里找到了 dspy_adapter.create_dspy_metric，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/ragas/0.4.3/#files", "publisher": "ragas · PyPI"}

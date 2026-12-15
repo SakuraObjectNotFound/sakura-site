@@ -1,10 +1,10 @@
 ---
 title: "Check that an extracted quote occurs in the source"
-description: "One extra word in a quotation can change a returns policy. Match against the exact document revision. A match establishes presence, leaving interpretation for a separate check."
+description: "Quotation marks are cheap. Can you find the words inside them? One extra word in a quotation can change a returns policy. Match against the exact document revision. A match establishes presence, leaving interpretation for a separate check."
 pubDate: "2026-06-24"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "摘要里的“免费退换”可能比原文多一个字。把引文按原样与当前文档版本匹配；这个检查只能证明文字出现过，语境还要另审。"
+summaryZh: "引号很容易打，原文里真有这句话吗？摘要里的“免费退换”可能比原文多一个字。把引文按原样与当前文档版本匹配；这个检查只能证明文字出现过，语境还要另审。"
 ---
 
 > Series date 2026-06-24. Written and first posted on 12 December 2026.

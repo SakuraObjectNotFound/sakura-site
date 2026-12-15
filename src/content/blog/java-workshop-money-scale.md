@@ -1,13 +1,13 @@
 ---
 title: "Converting an invoice amount into exact cents"
-description: "A payment endpoint accepts integer cents. Make incompatible precision visible at the conversion boundary."
+description: "Every cent counts. What should happen to half of one? A payment endpoint accepts integer cents. Make incompatible precision visible at the conversion boundary."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "支付接口收整数分，解析字符串后应让小数精度不匹配在边界处显形。"
+summaryZh: "一分钱都不能少，半分钱又该怎么办？支付接口收整数分，解析字符串后应让小数精度不匹配在边界处显形。"
 ---
 
 Archive date 2026-08-20. First published on 2026-12-12.

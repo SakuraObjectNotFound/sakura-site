@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 2.21.0 · UsageLimits.check_per_request_input_tokens appears in the wheel"
-description: "A comparison of pydantic-ai-slim 2.20.0 and 2.21.0 locates a change at UsageLimits.check_per_request_input_tokens. Both original wheels are available to inspect the definition and its arguments."
+description: "pydantic-ai-slim 2.21.0 defines UsageLimits.check_per_request_input_tokens. The same path in 2.20.0 has no matching definition. Same address, but only the newer wheel answers the door."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/pydantic-ai-slim/2.21.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 pydantic-ai-slim 2.20.0 与 2.21.0 的 Python 源文件，本次记录定位到 UsageLimits.check_per_request_input_tokens。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "pydantic-ai-slim 2.20.0 → 2.21.0，新版源码里找到了 UsageLimits.check_per_request_input_tokens，旧包同一路径没有对应定义。同一个门牌，翻到新版才有人应门。"
 updatedDate: 2026-12-12
 ---
 

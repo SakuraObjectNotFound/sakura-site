@@ -1,13 +1,13 @@
 ---
 title: "qdrant-client 1.18.0 · SyncServiceApi.metrics adds the named parameter per_collection"
-description: "Comparing the 1.17.1 and 1.18.0 Python distributions reveals a change to SyncServiceApi.metrics. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. qdrant-client 1.18.0 adds per_collection to the named parameters of SyncServiceApi.metrics compared with 1.17.1."
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/qdrant-client/1.18.0/#files", "publisher": "qdrant-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 qdrant-client 的 1.17.1 和 1.18.0 两份 Python 发行文件，SyncServiceApi.metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。qdrant-client 1.17.1 → 1.18.0，SyncServiceApi.metrics 新增显式参数 per_collection。"
 updatedDate: 2026-12-12
 ---
 

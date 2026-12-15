@@ -1,13 +1,13 @@
 ---
 title: "cohere 7.3.0 · V2Client.rerank adds the named parameter relevant_spans"
-description: "Comparing the 7.2.0 and 7.3.0 Python distributions reveals a change to V2Client.rerank. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. Compare V2Client.rerank in cohere 7.2.0 and 7.3.0. The newer signature names relevant_spans explicitly."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/cohere/7.3.0/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cohere 的 7.2.0 和 7.3.0 两份 Python 发行文件，V2Client.rerank 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。从 cohere 7.2.0 升到 7.3.0，relevant_spans 出现在 V2Client.rerank 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

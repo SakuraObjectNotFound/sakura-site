@@ -1,6 +1,6 @@
 ---
 title: "比较节点的文档前序位置：Java 查询实验 node-before"
-description: "在 Java 17 中用 Saxon-HE 12.5 比较节点的文档前序位置。本例并排记录每次查询返回的条目数量和内容，跟踪 node-before 在不同输入上的结果。"
+description: "从 let $node := <a> <b/> <c/> </a> return not(exactly-one($node/b[1]) << exactly-one($node/c[1])) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"false\" → \"true\"。几轮点名人数没变，细看结果才有意思。"
 pubDate: 2026-06-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

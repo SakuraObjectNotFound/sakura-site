@@ -1,13 +1,13 @@
 ---
 title: "Weibull distribution — Finding a cutoff for 90% coverage"
-description: "A component lifetime model with shape 1.6 and scale eight hours. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A component lifetime model with shape 1.6 and scale eight hours. Feed 0.9 to the inverse CDF and collect a threshold of about 13.4733252."
 pubDate: 2026-11-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。把 0.9 塞进逆累计函数，换回来的门槛约为 13.4733252。"
 ---
 
 90th percentile ≈ **13.4733252**.

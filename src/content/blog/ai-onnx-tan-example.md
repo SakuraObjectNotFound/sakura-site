@@ -1,13 +1,13 @@
 ---
 title: "Tan in ONNX — a one-element change, input shape [3]"
-description: "Trace Tan on fixture test_tan_example at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_tan_example (opset 22), flat index 1 of x goes from 0 to 1. Roll call at the output. Exactly one value raises its hand."
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察正切。固定 test_tan_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Tan（opset 22，test_tan_example）中，x 展平后下标 1 处的值从 0 改为 1。满场输出，只有一处举手说数值变了。"
 ---
 
 Check the angle and its distance from a pole before interpreting a large difference.

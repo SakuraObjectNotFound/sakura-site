@@ -1,6 +1,6 @@
 ---
 title: "lm-eval 0.4.12 · utils.chunks 增加显式参数 _iter"
-description: "对照 lm-eval 的 0.4.11 和 0.4.12 两份 Python 发行文件，utils.chunks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。从 lm-eval 0.4.11 升到 0.4.12，_iter 出现在 utils.chunks 的显式形参里。"
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/lm-eval/0.4.12/#files", "publisher": "lm-eval · PyPI"}

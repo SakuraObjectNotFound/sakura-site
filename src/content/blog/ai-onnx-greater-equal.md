@@ -1,13 +1,13 @@
 ---
 title: "GreaterOrEqual in ONNX — equal"
-description: "Trace GreaterOrEqual on fixture test_greater_equal at opset 16. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_greater_equal (opset 16) while flat index 30 of x goes from 0.1549474 to 1.154947. The outputs keep the secret. No clue lies outside tolerance."
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 16 号算子集中观察大于等于比较。固定 test_greater_equal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX GreaterOrEqual 的 test_greater_equal 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。输出集体保密，容差之外找不到一条线索。"
 ---
 
 A value equal to the threshold already satisfies this comparison.

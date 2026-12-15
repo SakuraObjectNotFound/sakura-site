@@ -1,13 +1,13 @@
 ---
 title: "Counting non-overlapping square image patches"
-description: "A vision encoder cuts a square image into 16-by-16 patches. Use divisible dimensions to check how many image entries its position table needs."
+description: "A picture goes in and a queue of patches comes out. A vision encoder cuts a square image into 16-by-16 patches. Use divisible dimensions to check how many image entries its position table needs."
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。"
+summaryZh: "图片进模型前先切方块，数错一排就少一串。视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。"
 ---
 
 Archive date 2026-04-06. First published on 2026-12-12.

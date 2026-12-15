@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Measuring the width of the middle half"
-description: "A scheduler allocating uniformly across integer slots two through eight. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A scheduler allocating uniformly across integer slots two through eight. Line up percentiles 25 and 75. They stand about 4 apart."
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。第 25 和第 75 百分位站好，两人相距约 4。"
 ---
 
 Interquartile range ≈ **4**.

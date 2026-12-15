@@ -1,6 +1,6 @@
 ---
 title: "按输入类型分派：Java 查询实验 TypeswitchExpr"
-description: "在 Java 17 中用 Saxon-HE 12.5 按输入类型分派。本例并排记录每次查询返回的条目数量和内容，跟踪 TypeswitchExpr 在不同输入上的结果。"
+description: "计数器给了同一个答案，换个问题考考它。从 xs:string((1 to 10)[. mod 2 = 0] instance of xs:integer+) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:integer → xs:boolean。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

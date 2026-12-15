@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.7.3 · openai in the dependency manifest"
-description: "Compare the langchain-openai manifests for 1.7.2 and 1.7.3 to see how openai affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In langchain-openai, openai went from “<4.0.0,>=2.45.0” in 1.7.2 to “>=2.45.0” in 1.7.3."
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-26", "source": "https://pypi.org/project/langchain-openai/1.7.3/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 1.7.2 与 1.7.3 的发行元数据，检查 openai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。langchain-openai 1.7.2 → 1.7.3，openai 的声明从「<4.0.0,>=2.45.0」变为「>=2.45.0」。"
 updatedDate: 2026-12-12
 ---
 

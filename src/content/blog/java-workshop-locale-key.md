@@ -1,13 +1,13 @@
 ---
 title: "Lowercasing protocol keys with a fixed locale"
-description: "Two hosts with different regional settings must derive the same ASCII key for a header adapter."
+description: "A protocol key picks up a local accent when the locale changes. Two hosts with different regional settings must derive the same ASCII key for a header adapter."
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
+summaryZh: "同一段协议键，换个地区设置竟然有了乡音。请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
 ---
 
 Archive date 2026-04-20. First published on 2026-12-12.

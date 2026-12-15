@@ -1,13 +1,13 @@
 ---
 title: "Testing CharUtils.isAsciiAlphaLower with contrasting Java inputs"
-description: "Trace CharUtils.isAsciiAlphaLower in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Can two examples upend your first impression of a method name? In Apache Commons Lang 3.17.0, CharUtils.isAsciiAlphaLower('3') returns false and CharUtils.isAsciiAlphaLower('a') returns true."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlphaLower 限制为 ASCII 小写字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两条样例，够不够戳破对方法名的第一印象？用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlphaLower('3') 得到 false，CharUtils.isAsciiAlphaLower('a') 得到 true。"
 ---
 
 `CharUtils.isAsciiAlphaLower('3')` yields `false` and `CharUtils.isAsciiAlphaLower('a')` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

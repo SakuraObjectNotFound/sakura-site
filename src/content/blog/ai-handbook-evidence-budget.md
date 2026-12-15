@@ -1,13 +1,13 @@
 ---
 title: "Set an evidence budget for a knowledge-base answer"
-description: "Before setting a retrieval limit for a delivery assistant, list the evidence required to answer a customer."
+description: "How many passages does “Can you deliver?” really need? List the evidence a shop needs before setting a retrieval budget."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}
 tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
-summaryZh: "给门店做配送问答时，先列出答案需要哪些证据，再决定每次检索多少段。"
+summaryZh: "门店一句「能送吗」，要翻出几条规定才敢答？先列证据清单，再给检索条数定预算。"
 ---
 
 ## A working method

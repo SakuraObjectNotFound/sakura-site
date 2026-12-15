@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.signum with contrasting Java inputs"
-description: "Trace FastMath.signum in Apache Commons Math 3.6.1 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Math 3.6.1, FastMath.signum(0.0) returns 0.0 and FastMath.signum(2.0) returns 1.0. At review time, which line earns a place in the regression suite?"
 pubDate: 2026-11-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.signum 取数值符号。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Math 3.6.1 试一次，FastMath.signum(0.0) 得到 0.0，FastMath.signum(2.0) 得到 1.0。代码评审现场，哪一行更值得留作回归测试？"
 ---
 
 `FastMath.signum(0.0)` yields `0.0` and `FastMath.signum(2.0)` yields `1.0`. Run both calls again after upgrading the library and check the results against this pair.

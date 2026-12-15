@@ -1,6 +1,6 @@
 ---
 title: "weave 0.52.24 · op.setup_dunder_weave_dict 增加显式参数 op"
-description: "对照 weave 的 0.52.23 和 0.52.24 两份 Python 发行文件，op.setup_dunder_weave_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "op.setup_dunder_weave_dict 在 weave 0.52.24 明列了 op，0.52.23 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/project/weave/0.52.24/#files", "publisher": "weave · PyPI"}

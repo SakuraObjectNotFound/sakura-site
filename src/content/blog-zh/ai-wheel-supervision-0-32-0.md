@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.32.0 · coco.load_coco_annotations 增加显式参数 mask_rasterizer"
-description: "对照 supervision 的 0.31.7 和 0.32.0 两份 Python 发行文件，coco.load_coco_annotations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "coco.load_coco_annotations 在 supervision 0.32.0 明列了 mask_rasterizer，0.31.7 的签名没列这一项。按名字传参的朋友，请核对一下通讯录。"
 pubDate: 2026-11-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-18", "source": "https://pypi.org/project/supervision/0.32.0/#files", "publisher": "supervision · PyPI"}

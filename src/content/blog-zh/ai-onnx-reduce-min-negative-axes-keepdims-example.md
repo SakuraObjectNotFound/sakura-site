@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceMin：沿负轴归约并保留维度"
-description: "在 ONNX 18 号算子集中观察沿轴取最小值。固定 test_reduce_min_negative_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "给输入留个记号，输出端却找不到超出容差的痕迹。ONNX ReduceMin（opset 18，test_reduce_min_negative_axes_keepdims_example）中，data 展平后下标 6 处的值从 40 改为 41。"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "accelerate 1.16.0 · estimate.estimate_training_usage 移除显式参数 msamp_config"
-description: "对照 accelerate 的 1.15.0 和 1.16.0 两份 Python 发行文件，estimate.estimate_training_usage 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "形参表里少了个熟人，旧调用还在点它的名吗？accelerate 1.15.0 → 1.16.0，estimate.estimate_training_usage 不再显式列出 msamp_config。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-16", "source": "https://pypi.org/project/accelerate/1.16.0/#files", "publisher": "accelerate · PyPI"}

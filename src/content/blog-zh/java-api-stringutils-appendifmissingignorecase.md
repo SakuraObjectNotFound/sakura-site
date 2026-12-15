@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写后按需补齐后缀（StringUtils.appendIfMissingIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.appendIfMissingIgnoreCase 忽略大小写后按需补齐后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "空值怎么处理？先让 null 在样例里走一趟。用 Apache Commons Lang 3.17.0 试一次，StringUtils.appendIfMissingIgnoreCase(\"\", \"xyz\") 得到 xyz，StringUtils.appendIfMissingIgnoreCase(\"abc\", null) 得到 abc。"
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

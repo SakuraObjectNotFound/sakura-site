@@ -1,13 +1,13 @@
 ---
 title: "Reading an MCP tool definition"
-description: "A tool name, description and input schema show which service an assistant intends to call and which arguments it plans to send."
+description: "Read the label before the assistant reaches for a tool. An MCP name, description and input schema tell you what might get sent where."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "看懂一个工具的名称、用途和输入结构，才能判断助手接下来准备向哪一个服务发送什么。"
+summaryZh: "助手伸手去拿工具之前，先读一遍标签。从 MCP 的名称、用途和输入结构，看清它打算把什么发给谁。"
 ---
 
 ## Worked example

@@ -1,6 +1,6 @@
 ---
 title: "按函数筛选条目：Java 查询实验 filter"
-description: "在 Java 17 中用 Saxon-HE 12.5 按函数筛选条目。本例并排记录每次查询返回的条目数量和内容，跟踪 filter 在不同输入上的结果。"
+description: "从 filter((12, 4, 46, 23, -8), function($x){$x gt 10}) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 3、2、3 项。条目排着队出来，哪一轮得加凳子？"
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

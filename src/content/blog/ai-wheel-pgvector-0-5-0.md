@@ -1,13 +1,13 @@
 ---
 title: "pgvector 0.5.0 · SparseVectorField.formfield adds the named parameter form_class"
-description: "Comparing the 0.4.2 and 0.5.0 Python distributions reveals a change to SparseVectorField.formfield. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. pgvector 0.5.0 adds form_class to the named parameters of SparseVectorField.formfield compared with 0.4.2."
 pubDate: 2026-07-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-06", "source": "https://pypi.org/project/pgvector/0.5.0/#files", "publisher": "pgvector · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pgvector 的 0.4.2 和 0.5.0 两份 Python 发行文件，SparseVectorField.formfield 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。pgvector 0.4.2 → 0.5.0，SparseVectorField.formfield 新增显式参数 form_class。"
 updatedDate: 2026-12-12
 ---
 

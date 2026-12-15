@@ -1,13 +1,13 @@
 ---
 title: "Evaluating format-number on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine format-number. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with fn:format-number(12345.678, 'end9.9999e99end'). Saxon-HE 12.5 returns one item per query with these values in order — \"end1.2346e04end\" → \"087,504.481200\" → \"1.2346e04end\". A dead heat on numbers. Time for an identity check."
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 按图样输出数值。本例并排记录每次查询返回的条目数量和内容，跟踪 format-number 在不同输入上的结果。"
+summaryZh: "从 fn:format-number(12345.678, 'end9.9999e99end') 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"end1.2346e04end\" → \"087,504.481200\" → \"1.2346e04end\"。每轮一样多，下一步该查条目的身份证了。"
 ---
 
 The first query is `fn:format-number(12345.678, 'end9.9999e99end')`.

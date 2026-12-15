@@ -1,6 +1,6 @@
 ---
 title: "langfuse 5.2.0 · LlmConnectionsClient.list_organization 的新定义"
-description: "逐项比对 langfuse 5.1.0 与 5.2.0 的 Python 源文件，本次记录定位到 LlmConnectionsClient.list_organization。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "对着旧包找半天？换一份发行文件再试试。langfuse 5.1.0 → 5.2.0，新版源码里找到了 LlmConnectionsClient.list_organization，旧包同一路径没有对应定义。"
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/langfuse/5.2.0/#files", "publisher": "langfuse · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "together 2.15.0 · JigResource.retrieve_logs adds the named parameter revision"
-description: "Comparing the 2.14.0 and 2.15.0 Python distributions reveals a change to JigResource.retrieve_logs. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. JigResource.retrieve_logs names revision explicitly in together 2.15.0. The 2.14.0 signature leaves it off the list."
 pubDate: 2026-05-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-20", "source": "https://pypi.org/project/together/2.15.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.14.0 和 2.15.0 两份 Python 发行文件，JigResource.retrieve_logs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。JigResource.retrieve_logs 在 together 2.15.0 明列了 revision，2.14.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

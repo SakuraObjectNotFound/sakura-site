@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "躁人"
-description: "射不中就怪箭靶，下不赢就咬棋子，旁人的劝告也进不了耳。"
+description: "今天箭靶挨骂，棋子挨咬。要劝这位急脾气，最好先站远一点。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

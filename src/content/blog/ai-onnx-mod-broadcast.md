@@ -1,13 +1,13 @@
 ---
 title: "Mod in ONNX — broadcast"
-description: "Trace Mod on fixture test_mod_broadcast at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A solo act at the output. Exactly one position changes. In test_mod_broadcast (opset 13), flat index 15 of x goes from 15 to 16."
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察张量求余。固定 test_mod_broadcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端的独角戏，变动只落在一个位置。ONNX Mod（opset 13，test_mod_broadcast）中，x 展平后下标 15 处的值从 15 改为 16。"
 ---
 
 Sign and the chosen remainder convention matter around zero.

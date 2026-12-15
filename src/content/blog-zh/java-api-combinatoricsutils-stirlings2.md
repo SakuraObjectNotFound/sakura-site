@@ -1,6 +1,6 @@
 ---
 title: "计算集合分组数（CombinatoricsUtils.stirlingS2）"
-description: "用 Apache Commons Math 3.6.1 的 CombinatoricsUtils.stirlingS2 计算集合分组数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Math 3.6.1 试一次，CombinatoricsUtils.stirlingS2(0, 0) 得到 1，CombinatoricsUtils.stirlingS2( 6, 3) 得到 90。"
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

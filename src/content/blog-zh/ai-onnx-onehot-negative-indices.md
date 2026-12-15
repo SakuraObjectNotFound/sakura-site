@@ -1,6 +1,6 @@
 ---
 title: "ONNX OneHot：负索引"
-description: "在 ONNX 11 号算子集中观察类别独热编码。固定 test_onehot_negative_indices 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX OneHot（opset 11，test_onehot_negative_indices）中，indices 展平后下标 1 处的值从 -7 改为 -6。这次有连锁反应，2 个输出位置的差异越过了容差。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

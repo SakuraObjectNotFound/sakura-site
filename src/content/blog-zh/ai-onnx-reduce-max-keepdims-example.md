@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceMax：保留归约轴"
-description: "在 ONNX 18 号算子集中观察沿轴取最大值。固定 test_reduce_max_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX ReduceMax（opset 18，test_reduce_max_keepdims_example）中，data 展平后下标 6 处的值从 40 改为 41。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "只匹配明确的真值（BooleanUtils.isTrue）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.isTrue 只匹配明确的真值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.isTrue(null) 得到 false，BooleanUtils.isTrue(Boolean.TRUE) 得到 true。有个 null 混在队伍里，猜猜它站在哪一头。"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "trl 1.7.1 · chat_template_utils.parse_response 增加显式参数 prefix"
-description: "对照 trl 的 1.7.0 和 1.7.1 两份 Python 发行文件，chat_template_utils.parse_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。trl 1.7.0 → 1.7.1，chat_template_utils.parse_response 新增显式参数 prefix。"
 pubDate: 2026-07-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-04", "source": "https://pypi.org/project/trl/1.7.1/#files", "publisher": "trl · PyPI"}

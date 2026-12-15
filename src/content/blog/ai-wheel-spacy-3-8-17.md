@@ -1,13 +1,13 @@
 ---
 title: "spacy 3.8.17 · the Python installation requirement"
-description: "Compare the spacy manifests for 3.8.16 and 3.8.17 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Quick quiz. What does python --version say inside the container? In spacy, Requires-Python went from “<3.15,>=3.9” in 3.8.16 to “<3.16,>=3.9” in 3.8.17."
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-26", "source": "https://pypi.org/project/spacy/3.8.17/#files", "publisher": "spacy · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 spacy 3.8.16 与 3.8.17 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "安装前的小测验，容器里的 python --version 会答什么？spacy 3.8.16 → 3.8.17，Requires-Python 的声明从「<3.15,>=3.9」变为「<3.16,>=3.9」。"
 updatedDate: 2026-12-12
 ---
 

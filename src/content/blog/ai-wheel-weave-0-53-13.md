@@ -1,13 +1,13 @@
 ---
 title: "weave 0.53.13 · http_utils.process_batch_with_retry adds the named parameter split_invalid"
-description: "Comparing the 0.53.12 and 0.53.13 Python distributions reveals a change to http_utils.process_batch_with_retry. The source definitions identify the named parameters and which ones have no default."
+description: "http_utils.process_batch_with_retry names split_invalid explicitly in weave 0.53.13. The 0.53.12 signature leaves it off the list. Pairing old code with new docs? Circle this name."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-22", "source": "https://pypi.org/project/weave/0.53.13/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.53.12 和 0.53.13 两份 Python 发行文件，http_utils.process_batch_with_retry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "http_utils.process_batch_with_retry 在 weave 0.53.13 明列了 split_invalid，0.53.12 的签名没列这一项。老版本和新文档同桌时，这个名字值得圈出来。"
 updatedDate: 2026-12-12
 ---
 

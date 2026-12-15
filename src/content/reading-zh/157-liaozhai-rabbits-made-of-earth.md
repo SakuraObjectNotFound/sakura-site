@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "土化兔"
-description: "从兰州猎场带回的兔子，有的身上还带着土的形质。"
+description: "兰州猎场带回来的兔子，身上有些地方仿佛还没来得及变完。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "ONNX GridSample：零值 填充"
-description: "在 ONNX 22 号算子集中观察网格采样。固定 test_gridsample_zeros_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX GridSample 的 test_gridsample_zeros_padding 样例里，X 展平后下标 3 处的值从 3 改为 4，其余输入不动。谁说一人只能带一位朋友？输出端有 2 处变化。"
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

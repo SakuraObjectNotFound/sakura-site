@@ -1,6 +1,6 @@
 ---
 title: "qdrant-client 1.17.1 · version_check.get_server_version 增加显式参数 timeout"
-description: "对照 qdrant-client 的 1.17.0 和 1.17.1 两份 Python 发行文件，version_check.get_server_version 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。version_check.get_server_version 在 qdrant-client 1.17.1 明列了 timeout，1.17.0 的签名没列这一项。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/qdrant-client/1.17.1/#files", "publisher": "qdrant-client · PyPI"}

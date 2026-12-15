@@ -1,6 +1,6 @@
 ---
 title: "导出 yes/no 文本（BooleanUtils.toStringYesNo）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toStringYesNo 导出 yes/no 文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toStringYesNo(true) 得到 yes，BooleanUtils.toStringYesNo(false) 得到 no。"
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "去掉结尾的一个换行序列（StringUtils.chomp）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.chomp 去掉结尾的一个换行序列。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.chomp(\"foobar\", \"\") 得到 foobar，StringUtils.chomp(\"foo \", \"foo\") 得到 \"foo \"。别把那对空引号当成排版失误。"
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

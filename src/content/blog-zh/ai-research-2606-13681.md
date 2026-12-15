@@ -1,6 +1,6 @@
 ---
 title: "EvoArena 用变化的环境考查助手记忆"
-description: "EvoArena 把环境更新排成序列，观察助手如何沿用或修正以前学到的内容。记得旧流程与能采用新流程，可以由不同的测试题区分。"
+description: "把旧流程背得滚瓜烂熟，碰上新规矩反而容易栽跟头。看 EvoArena 怎样给记忆力加一道改错题。"
 pubDate: 2026-06-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://arxiv.org/abs/2606.13681v1", "publisher": "arXiv"}

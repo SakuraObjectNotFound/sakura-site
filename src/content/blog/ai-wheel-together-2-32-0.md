@@ -1,13 +1,13 @@
 ---
 title: "together 2.32.0 · files.check_file adds the named parameter progress_callback"
-description: "Comparing the 2.31.0 and 2.32.0 Python distributions reveals a change to files.check_file. The source definitions identify the named parameters and which ones have no default."
+description: "files.check_file names progress_callback explicitly in together 2.32.0. The 2.31.0 signature leaves it off the list. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/together/2.32.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.31.0 和 2.32.0 两份 Python 发行文件，files.check_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "files.check_file 在 together 2.32.0 明列了 progress_callback，2.31.0 的签名没列这一项。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "ONNX NegativeLogLikelihoodLoss：NCd1d2 归约 均值"
-description: "在 ONNX 22 号算子集中观察负对数似然损失。固定 test_nllloss_NCd1d2_reduction_mean 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX NegativeLogLikelihoodLoss（opset 22，test_nllloss_NCd1d2_reduction_mean）中，input 展平后下标 270 处的值从 0.9774951 改为 1.977495。"
 pubDate: 2026-01-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.11.2 · livekit.configure_livekit adds the named parameter recording_mode"
-description: "Comparing the 0.11.1 and 0.11.2 Python distributions reveals a change to livekit.configure_livekit. The source definitions identify the named parameters and which ones have no default."
+description: "langsmith 0.11.2 adds recording_mode to the named parameters of livekit.configure_livekit compared with 0.11.1. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/langsmith/0.11.2/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.11.1 和 0.11.2 两份 Python 发行文件，livekit.configure_livekit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "langsmith 0.11.1 → 0.11.2，livekit.configure_livekit 新增显式参数 recording_mode。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

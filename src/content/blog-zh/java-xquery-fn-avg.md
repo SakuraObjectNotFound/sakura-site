@@ -1,6 +1,6 @@
 ---
 title: "给一组值求平均：Java 查询实验 avg"
-description: "在 Java 17 中用 Saxon-HE 12.5 给一组值求平均。本例并排记录每次查询返回的条目数量和内容，跟踪 avg 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 fn:avg((xs:short(\"-32768\"),xs:short(\"-32768\"))) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"-32768\" → \"-0.5\" → \"-19046\"。"
 pubDate: 2026-04-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

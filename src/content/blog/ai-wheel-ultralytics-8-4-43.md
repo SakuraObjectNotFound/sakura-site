@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.43 · utils.convert_ndjson_to_yolo_if_needed appears in the wheel"
-description: "A comparison of ultralytics 8.4.42 and 8.4.43 locates a change at utils.convert_ndjson_to_yolo_if_needed. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. ultralytics 8.4.43 defines utils.convert_ndjson_to_yolo_if_needed. The same path in 8.4.42 has no matching definition."
 pubDate: 2026-04-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-28", "source": "https://pypi.org/project/ultralytics/8.4.43/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 ultralytics 8.4.42 与 8.4.43 的 Python 源文件，本次记录定位到 utils.convert_ndjson_to_yolo_if_needed。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。ultralytics 8.4.42 → 8.4.43，新版源码里找到了 utils.convert_ndjson_to_yolo_if_needed，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

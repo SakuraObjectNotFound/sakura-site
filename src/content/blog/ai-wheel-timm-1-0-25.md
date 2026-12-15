@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.25 · adamp.projection adds the named parameter caution"
-description: "Comparing the 1.0.24 and 1.0.25 Python distributions reveals a change to adamp.projection. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. timm 1.0.25 adds caution to the named parameters of adamp.projection compared with 1.0.24."
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/timm/1.0.25/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.24 和 1.0.25 两份 Python 发行文件，adamp.projection 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。timm 1.0.24 → 1.0.25，adamp.projection 新增显式参数 caution。"
 updatedDate: 2026-12-12
 ---
 

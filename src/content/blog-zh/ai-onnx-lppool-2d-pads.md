@@ -1,6 +1,6 @@
 ---
 title: "ONNX LpPool：2 维 填充"
-description: "在 ONNX 22 号算子集中观察局部范数池化。固定 test_lppool_2d_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX LpPool 的 test_lppool_2d_pads 样例里，x 展平后下标 1176 处的值从 0.4209183 改为 1.420918，其余输入不动。输入端只改一笔，输出端的清单却有 9 行变化要记。"
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

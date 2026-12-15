@@ -2,7 +2,7 @@
 category: "essays"
 weight: 230
 title: "匆匆"
-description: "燕子与桃花还会回来，日子为什么一去不返？朱自清从洗手、吃饭和临睡写起，追问时间去了哪里。"
+description: "洗手、吃饭、准备睡觉，日子就从这些小缝里溜走了。朱自清试着跟上它的脚步。"
 byline: "朱自清"
 signal: "经典散文 · 公版全文"
 sourceLabel: "在维基文库校对公版原文"

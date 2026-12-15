@@ -1,6 +1,6 @@
 ---
 title: "qwen-vl-ocr 在 alibaba 的上下文上限记录"
-description: "2026-11-25 的 Models.dev 记录列出了 qwen-vl-ocr 的文本费率和长度上限。按 5,682 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00055774 美元。"
+description: "2026-11-25 的 Models.dev 给 alibaba 上的 qwen-vl-ocr 记了价。拿 5,682 个输入和 1,000 个输出 token 试算，基础文本费约 0.00055774 美元。请模型读一摞材料，再交一页作业，得备多少零钱？"
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://github.com/anomalyco/models.dev/blob/8e75f2ad9d6c7a7d91d24bbed9c0cca19efcea89/providers/alibaba/models/qwen-vl-ocr.toml", "publisher": "Models.dev"}

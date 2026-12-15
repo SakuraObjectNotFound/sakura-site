@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.8.0 · utils.load_model adds the named parameter sharding_group"
-description: "Comparing the 0.7.12 and 0.8.0 Python distributions reveals a change to utils.load_model. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. mlx-vlm 0.8.0 adds sharding_group to the named parameters of utils.load_model compared with 0.7.12."
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-16", "source": "https://pypi.org/project/mlx-vlm/0.8.0/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.7.12 和 0.8.0 两份 Python 发行文件，utils.load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。mlx-vlm 0.7.12 → 0.8.0，utils.load_model 新增显式参数 sharding_group。"
 updatedDate: 2026-12-12
 ---
 

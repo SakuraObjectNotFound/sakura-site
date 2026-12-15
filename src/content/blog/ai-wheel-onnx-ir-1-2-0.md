@@ -1,13 +1,13 @@
 ---
 title: "onnx-ir 1.2.0 · external_data.unload_from_model adds the named parameter convert_attributes"
-description: "Comparing the 1.1.0 and 1.2.0 Python distributions reveals a change to external_data.unload_from_model. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. onnx-ir 1.2.0 adds convert_attributes to the named parameters of external_data.unload_from_model compared with 1.1.0."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-07", "source": "https://pypi.org/project/onnx-ir/1.2.0/#files", "publisher": "onnx-ir · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 onnx-ir 的 1.1.0 和 1.2.0 两份 Python 发行文件，external_data.unload_from_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。onnx-ir 1.1.0 → 1.2.0，external_data.unload_from_model 新增显式参数 convert_attributes。"
 updatedDate: 2026-12-12
 ---
 

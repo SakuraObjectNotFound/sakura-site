@@ -1,6 +1,6 @@
 ---
 title: "Java 聊天接口返回 Future，测试怎样知道它何时结束"
-description: "LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
+description: "拿到 Future 就宣布完工，庆功宴开早了。LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

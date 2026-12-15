@@ -1,13 +1,13 @@
 ---
 title: "outlines 1.2.10 · llamacpp.from_llamacpp adds the named parameter chat_mode"
-description: "Comparing the 1.2.9 and 1.2.10 Python distributions reveals a change to llamacpp.from_llamacpp. The source definitions identify the named parameters and which ones have no default."
+description: "outlines 1.2.10 adds chat_mode to the named parameters of llamacpp.from_llamacpp compared with 1.2.9. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-06", "source": "https://pypi.org/project/outlines/1.2.10/#files", "publisher": "outlines · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 outlines 的 1.2.9 和 1.2.10 两份 Python 发行文件，llamacpp.from_llamacpp 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "outlines 1.2.9 → 1.2.10，llamacpp.from_llamacpp 新增显式参数 chat_mode。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

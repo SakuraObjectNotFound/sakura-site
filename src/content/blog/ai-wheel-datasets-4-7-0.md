@@ -1,13 +1,13 @@
 ---
 title: "datasets 4.7.0 · Dataset.from_list adds the named parameter on_mixed_types"
-description: "Comparing the 4.6.1 and 4.7.0 Python distributions reveals a change to Dataset.from_list. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. Dataset.from_list names on_mixed_types explicitly in datasets 4.7.0. The 4.6.1 signature leaves it off the list."
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-09", "source": "https://pypi.org/project/datasets/4.7.0/#files", "publisher": "datasets · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 datasets 的 4.6.1 和 4.7.0 两份 Python 发行文件，Dataset.from_list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。Dataset.from_list 在 datasets 4.7.0 明列了 on_mixed_types，4.6.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

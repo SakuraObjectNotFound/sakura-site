@@ -1,6 +1,6 @@
 ---
 title: "diffusers 0.37.0 · pipeline_loading_utils.load_sub_model 增加显式参数 disable_mmap"
-description: "对照 diffusers 的 0.36.0 和 0.37.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。pipeline_loading_utils.load_sub_model 在 diffusers 0.37.0 明列了 disable_mmap，0.36.0 的签名没列这一项。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/diffusers/0.37.0/#files", "publisher": "diffusers · PyPI"}

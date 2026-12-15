@@ -1,6 +1,6 @@
 ---
 title: "Agent Skill 里应该放什么"
-description: "Skill 可以把完成某项任务需要的说明、参考资料和辅助文件放在一起，供助手在匹配任务时使用。"
+description: "给助手写份能用的交接说明。把 Agent Skill 里的步骤、参考材料和辅助文件摆开，看看哪些该随任务一起出现。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}

@@ -1,6 +1,6 @@
 ---
 title: "fireworks-ai 1.2.11 · DeploymentSampler.async_completions_stream 增加显式参数 prompt_cache_key"
-description: "对照 fireworks-ai 的 1.2.10 和 1.2.11 两份 Python 发行文件，DeploymentSampler.async_completions_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。fireworks-ai 1.2.10 → 1.2.11，DeploymentSampler.async_completions_stream 新增显式参数 prompt_cache_key。"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-31", "source": "https://pypi.org/project/fireworks-ai/1.2.11/#files", "publisher": "fireworks-ai · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "T distribution — Estimating a tail after the first cutoff"
-description: "A reference distribution for a standardised mean error with seven degrees of freedom. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A reference distribution for a standardised mean error with seven degrees of freedom (thresholds -1 → 2). Recalculate the odds for the shortlist and the conditional probability comes to about 5.19099%."
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "七个自由度下标准化均值误差的参考分布。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "七个自由度下标准化均值误差的参考分布，两道门槛为 -1 → 2。入围以后再算胜率，这道条件概率题约得 5.19099%。"
 ---
 
 Conditional probability ≈ **5.19099%**.

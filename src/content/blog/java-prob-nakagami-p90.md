@@ -1,13 +1,13 @@
 ---
 title: "Nakagami distribution — Finding a cutoff for 90% coverage"
-description: "A nonnegative signal amplitude with shape two and spread three. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A nonnegative signal amplitude with shape two and spread three. Line up the distribution. The P90 ticket reads about 2.41548758."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状 2、展布参数 3 的非负幅度。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "形状 2、展布参数 3 的非负幅度。给分布排队，P90 的号码牌约为 2.41548758。"
 ---
 
 90th percentile ≈ **2.41548758**.

@@ -1,6 +1,6 @@
 ---
 title: "lightgbm 4.7.0 · LGBMModel.fit 增加显式参数 eval_X"
-description: "对照 lightgbm 的 4.6.0 和 4.7.0 两份 Python 发行文件，LGBMModel.fit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。LGBMModel.fit 在 lightgbm 4.7.0 明列了 eval_X，4.6.0 的签名没列这一项。"
 pubDate: 2026-07-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-18", "source": "https://pypi.org/project/lightgbm/4.7.0/#files", "publisher": "lightgbm · PyPI"}

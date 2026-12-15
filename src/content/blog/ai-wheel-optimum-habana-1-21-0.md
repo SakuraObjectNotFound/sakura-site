@@ -1,13 +1,13 @@
 ---
 title: "optimum-habana 1.21.0 · misc.speed_metrics adds the named parameter end_time"
-description: "Comparing the 1.20.0 and 1.21.0 Python distributions reveals a change to misc.speed_metrics. The source definitions identify the named parameters and which ones have no default."
+description: "Compare misc.speed_metrics in optimum-habana 1.20.0 and 1.21.0. The newer signature names end_time explicitly. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/optimum-habana/1.21.0/#files", "publisher": "optimum-habana · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 optimum-habana 的 1.20.0 和 1.21.0 两份 Python 发行文件，misc.speed_metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 optimum-habana 1.20.0 升到 1.21.0，end_time 出现在 misc.speed_metrics 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

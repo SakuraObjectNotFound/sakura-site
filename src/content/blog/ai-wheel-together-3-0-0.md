@@ -1,13 +1,13 @@
 ---
 title: "together 3.0.0 · EndpointsResource.retrieve adds the named parameter id"
-description: "Comparing the 2.42.0 and 3.0.0 Python distributions reveals a change to EndpointsResource.retrieve. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? EndpointsResource.retrieve names id explicitly in together 3.0.0. The 2.42.0 signature leaves it off the list."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-22", "source": "https://pypi.org/project/together/3.0.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.42.0 和 3.0.0 两份 Python 发行文件，EndpointsResource.retrieve 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？EndpointsResource.retrieve 在 together 3.0.0 明列了 id，2.42.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

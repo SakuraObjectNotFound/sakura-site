@@ -1,13 +1,13 @@
 ---
 title: "Momentum in ONNX — nesterov momentum"
-description: "Trace Momentum on fixture test_nesterov_momentum at opset 1. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_nesterov_momentum (opset 1) while flat index 0 of R goes from 0.1 to 1.1. So much for bringing just one friend. The edit changes 2 output values."
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 1 号算子集中观察动量更新。固定 test_nesterov_momentum 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Momentum 的 test_nesterov_momentum 样例里，R 展平后下标 0 处的值从 0.1 改为 1.1，其余输入不动。谁说一人只能带一位朋友？输出端有 2 处变化。"
 ---
 
 A change to an optimizer input can appear in both the parameter and its carried state.

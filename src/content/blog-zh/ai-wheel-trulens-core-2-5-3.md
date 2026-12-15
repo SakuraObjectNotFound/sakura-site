@@ -1,6 +1,6 @@
 ---
 title: "trulens-core 2.5.3 · trace_compression.compress_trace_for_feedback 增加显式参数 preserve_plan"
-description: "对照 trulens-core 的 2.5.2 和 2.5.3 两份 Python 发行文件，trace_compression.compress_trace_for_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。从 trulens-core 2.5.2 升到 2.5.3，preserve_plan 出现在 trace_compression.compress_trace_for_feedback 的显式形参里。"
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/project/trulens-core/2.5.3/#files", "publisher": "trulens-core · PyPI"}

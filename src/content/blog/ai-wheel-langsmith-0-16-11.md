@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.16.11 · DataPlanesResource.create adds the named parameter custom_hostname"
-description: "Comparing the 0.16.10 and 0.16.11 Python distributions reveals a change to DataPlanesResource.create. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. Compare DataPlanesResource.create in langsmith 0.16.10 and 0.16.11. The newer signature names custom_hostname explicitly."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/langsmith/0.16.11/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.16.10 和 0.16.11 两份 Python 发行文件，DataPlanesResource.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。从 langsmith 0.16.10 升到 0.16.11，custom_hostname 出现在 DataPlanesResource.create 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

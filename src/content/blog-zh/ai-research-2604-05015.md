@@ -1,6 +1,6 @@
 ---
 title: "Video-MME-v2 怎样拉开视频理解题的难度"
-description: "Video-MME-v2 把收集多个画面线索、理解时序变化等能力分层考查。这给团队一个办法，把一个笼统的视频问答分数拆开看。"
+description: "暂停一下就能答的题，和得看完前因后果的题，难在哪儿？拆开 Video-MME-v2 的考卷看看。"
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-06", "source": "https://arxiv.org/abs/2604.05015v1", "publisher": "arXiv"}

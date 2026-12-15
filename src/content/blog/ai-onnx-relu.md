@@ -1,13 +1,13 @@
 ---
 title: "Relu in ONNX — a one-element change"
-description: "Trace Relu on fixture test_relu at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_relu (opset 14) while flat index 30 of x goes from 0.1549474 to 1.154947. Roll call at the output. Exactly one value raises its hand."
 pubDate: 2026-04-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察线性整流。固定 test_relu 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Relu 的 test_relu 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。满场输出，只有一处举手说数值变了。"
 ---
 
 A negative value and its perturbed neighbour can both be clipped to zero.

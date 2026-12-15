@@ -1,6 +1,6 @@
 ---
 title: "faiss-cpu 1.16.1 · Index.train 增加显式参数 n"
-description: "对照 faiss-cpu 的 1.16.0 和 1.16.1 两份 Python 发行文件，Index.train 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。从 faiss-cpu 1.16.0 升到 1.16.1，n 出现在 Index.train 的显式形参里。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/faiss-cpu/1.16.1/#files", "publisher": "faiss-cpu · PyPI"}

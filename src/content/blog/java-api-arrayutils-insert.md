@@ -1,13 +1,13 @@
 ---
 title: "Testing ArrayUtils.insert with contrasting Java inputs"
-description: "Trace ArrayUtils.insert in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One guest arrived without quotation marks. Meet null. In Apache Commons Lang 3.17.0, ArrayUtils.insert(0, new int[0], null) returns [] and ArrayUtils.insert(42, (int[]) null, null) returns null."
 pubDate: 2026-03-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.insert 按下标插入一段元素。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.insert(0, new int[0], null) 得到 []，ArrayUtils.insert(42, (int[]) null, null) 得到 null。"
 ---
 
 `ArrayUtils.insert(0, new int[0], null)` yields `[]` and `ArrayUtils.insert(42, (int[]) null, null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

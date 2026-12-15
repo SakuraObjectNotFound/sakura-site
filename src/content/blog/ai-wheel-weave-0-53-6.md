@@ -1,13 +1,13 @@
 ---
 title: "weave 0.53.6 · SubAgent.record adds the named parameter input_messages"
-description: "Comparing the 0.53.4 and 0.53.6 Python distributions reveals a change to SubAgent.record. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. weave 0.53.6 adds input_messages to the named parameters of SubAgent.record compared with 0.53.4."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://pypi.org/project/weave/0.53.6/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.53.4 和 0.53.6 两份 Python 发行文件，SubAgent.record 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。weave 0.53.4 → 0.53.6，SubAgent.record 新增显式参数 input_messages。"
 updatedDate: 2026-12-12
 ---
 

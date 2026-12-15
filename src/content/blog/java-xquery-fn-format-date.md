@@ -1,13 +1,13 @@
 ---
 title: "Evaluating format-date on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine format-date. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "The counter has one answer. Give the results a harder question. Start with format-date(xs:date('2012-05-18'), '[Y9,999,*]'). Saxon-HE 12.5 returns one item per query with these values in order — \"2,012\" → \"+05:30\" → \"+13:00\"."
 pubDate: 2026-09-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 格式化日期。本例并排记录每次查询返回的条目数量和内容，跟踪 format-date 在不同输入上的结果。"
+summaryZh: "计数器给了同一个答案，换个问题考考它。从 format-date(xs:date('2012-05-18'), '[Y9,999,*]') 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"2,012\" → \"+05:30\" → \"+13:00\"。"
 ---
 
 The first query is `format-date(xs:date('2012-05-18'), '[Y9,999,*]')`.

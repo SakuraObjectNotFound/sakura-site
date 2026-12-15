@@ -1,13 +1,13 @@
 ---
 title: "Evaluating day-from-dateTime on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine day-from-dateTime. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Attendance stays steady. Look closer at who showed up. Start with fn:day-from-dateTime(xs:dateTime(\"2030-12-31T23:59:59Z\")). Saxon-HE 12.5 returns one item per query with these values in order — \"31\" → \"1\" → \"7\"."
 pubDate: 2026-01-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 从日期时间中取日号。本例并排记录每次查询返回的条目数量和内容，跟踪 day-from-dateTime 在不同输入上的结果。"
+summaryZh: "几轮点名人数没变，细看结果才有意思。从 fn:day-from-dateTime(xs:dateTime(\"2030-12-31T23:59:59Z\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"31\" → \"1\" → \"7\"。"
 ---
 
 The first query is `fn:day-from-dateTime(xs:dateTime("2030-12-31T23:59:59Z"))`.

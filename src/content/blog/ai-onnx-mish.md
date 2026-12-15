@@ -1,13 +1,13 @@
 ---
 title: "Mish in ONNX — a one-element change"
-description: "Trace Mish on fixture test_mish at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_mish (opset 22), flat index 5000 of X goes from 0.0010001 to 1.001. A round of spot the difference with exactly one output value to circle."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察Mish 激活。固定 test_mish 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Mish（opset 22，test_mish）中，X 展平后下标 5000 处的值从 0.0010001 改为 1.001。在输出里玩找不同，这局只需圈一处。"
 ---
 
 A change near zero passes through both the input factor and its nonlinear gate.

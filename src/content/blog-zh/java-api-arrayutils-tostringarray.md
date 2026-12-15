@@ -1,6 +1,6 @@
 ---
 title: "将数组元素转换为文本（ArrayUtils.toStringArray）"
-description: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.toStringArray 将数组元素转换为文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.toStringArray(null) 得到 null，ArrayUtils.toStringArray(new Object[0]) 得到 []。这组调用有位特殊嘉宾，名字就叫 null。"
 pubDate: 2026-05-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

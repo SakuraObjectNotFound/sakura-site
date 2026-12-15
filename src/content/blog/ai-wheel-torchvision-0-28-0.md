@@ -1,13 +1,13 @@
 ---
 title: "torchvision 0.28.0 · torch in the dependency manifest"
-description: "Compare the torchvision manifests for 0.27.1 and 0.28.0 to see how torch affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In torchvision, torch went from “==2.12.1” in 0.27.1 to “==2.13.0” in 0.28.0. Lay both ingredient labels flat and spot the substitution."
 pubDate: 2026-07-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-08", "source": "https://pypi.org/project/torchvision/0.28.0/#files", "publisher": "torchvision · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torchvision 0.27.1 与 0.28.0 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "torchvision 0.27.1 → 0.28.0，torch 的声明从「==2.12.1」变为「==2.13.0」。两张配料表摊开，找出那味变了的料。"
 updatedDate: 2026-12-12
 ---
 

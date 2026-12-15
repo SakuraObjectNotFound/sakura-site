@@ -1,13 +1,13 @@
 ---
 title: "Range in ONNX — int32 type negative delta"
-description: "Trace Range on fixture test_range_int32_type_negative_delta at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A single edit gets 2 replies in changed output values. Hold the other inputs fixed in test_range_int32_type_negative_delta (opset 11) while flat index 0 of start goes from 10 to 11."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察创建等步长序列。固定 test_range_int32_type_negative_delta 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "一处小改动，在输出端收到了 2 份回信。在 ONNX Range 的 test_range_int32_type_negative_delta 样例里，start 展平后下标 0 处的值从 10 改为 11，其余输入不动。"
 ---
 
 Changing an endpoint can affect both output length and contents.

@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 2.81.0 · Agent.from_file adds the named parameter capability_namespace"
-description: "Comparing the 1.107.12 and 2.81.0 Python distributions reveals a change to Agent.from_file. The source definitions identify the named parameters and which ones have no default."
+description: "Agent.from_file names capability_namespace explicitly in pydantic-ai-slim 2.81.0. The 1.107.12 signature leaves it off the list. This name now answers roll call in the signature."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-ai-slim/2.81.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.107.12 和 2.81.0 两份 Python 发行文件，Agent.from_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Agent.from_file 在 pydantic-ai-slim 2.81.0 明列了 capability_namespace，1.107.12 的签名没列这一项。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Einsum：批量矩阵乘法"
-description: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_batch_matmul 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，4 个输出位置的差异越过了容差。在 ONNX Einsum 的 test_einsum_batch_matmul 样例里，x 展平后下标 15 处的值从 0.3336743 改为 1.333674，其余输入不动。"
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

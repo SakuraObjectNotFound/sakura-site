@@ -1,6 +1,6 @@
 ---
 title: "ONNX Gelu：默认参数 2"
-description: "在 ONNX 20 号算子集中观察GELU 激活。固定 test_gelu_default_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX Gelu（opset 20，test_gelu_default_2）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

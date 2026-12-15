@@ -1,6 +1,6 @@
 # objectnotfound（中文说明）
 
-objectnotfound 收录 Java 技术文章、AI 专栏和双语阅读室。读者可以在论坛发帖、收藏文章和关注主题。工具箱和游戏厅在浏览器内运行。
+本来只想查一个 Java 报错。多开三个标签页，模型在翻资料，苏轼正出门赏月，你还差一步就能拼出 2048。欢迎来到 **objectnotfound**。这里有 Java 教程、AI 专栏和双语阅读室，能在论坛发帖、收藏文章、关注主题，工具箱和游戏厅都在浏览器里运行。
 
 [AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。[代码实训](https://objectnotfound.top/zh/ai/lab/code/)支持 JavaScript 和 TypeScript 转译、本地代码补全与草稿保存。代码在浏览器中的 QuickJS 独立线程内运行。岗位自评保存在读者自己的设备上。
 

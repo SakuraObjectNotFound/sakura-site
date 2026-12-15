@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.15.0 · diskcache in the dependency manifest"
-description: "Compare the instructor manifests for 1.14.5 and 1.15.0 to see how diskcache affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In instructor, diskcache went from “>=5.6.3” in 1.14.5 to “no direct entry” in 1.15.0. A package has friends of friends. Direct requirements tell just one layer of the story."
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/instructor/1.15.0/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 instructor 1.14.5 与 1.15.0 的发行元数据，检查 diskcache 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "instructor 1.14.5 → 1.15.0，diskcache 的声明从「>=5.6.3」变为「未列入直接依赖」。包管理器有自己的朋友圈，直接依赖只占一层。"
 updatedDate: 2026-12-12
 ---
 

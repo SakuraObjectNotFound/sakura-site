@@ -2,7 +2,7 @@
 category: "essays"
 weight: 8
 title: "纸上的生活"
-description: "王尧散文集从阅读、记忆、大学生活与日常交往中描绘知识分子的精神地图。"
+description: "王尧摊开一本纸上的通讯录。翻到哪位故人，哪段大学时光就跟着坐了下来。"
 byline: "王尧 · 散文集"
 signal: "入选中国作家网 2026 年文学好书名单，并举办新书分享会"
 sourceLabel: "中国作家网新书报道"

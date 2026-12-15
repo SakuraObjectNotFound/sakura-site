@@ -1,6 +1,6 @@
 ---
 title: "keras 3.14.1 · legacy_h5_format.save_optimizer_weights_to_hdf5_group 增加显式参数 group"
-description: "对照 keras 的 3.14.0 和 3.14.1 两份 Python 发行文件，legacy_h5_format.save_optimizer_weights_to_hdf5_group 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "legacy_h5_format.save_optimizer_weights_to_hdf5_group 在 keras 3.14.1 明列了 group，3.14.0 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/keras/3.14.1/#files", "publisher": "keras · PyPI"}

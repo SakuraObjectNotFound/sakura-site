@@ -1,13 +1,13 @@
 ---
 title: "xgboost 3.4.0 · continuation.run_training_continuation_determinism adds the named parameter learning_to_rank"
-description: "Comparing the 3.3.0 and 3.4.0 Python distributions reveals a change to continuation.run_training_continuation_determinism. The source definitions identify the named parameters and which ones have no default."
+description: "xgboost 3.4.0 adds learning_to_rank to the named parameters of continuation.run_training_continuation_determinism compared with 3.3.0. Give that old call a checkup against the new parameter list."
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/xgboost/3.4.0/#files", "publisher": "xgboost · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 xgboost 的 3.3.0 和 3.4.0 两份 Python 发行文件，continuation.run_training_continuation_determinism 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "xgboost 3.3.0 → 3.4.0，continuation.run_training_continuation_determinism 新增显式参数 learning_to_rank。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

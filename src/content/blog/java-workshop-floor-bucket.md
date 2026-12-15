@@ -1,13 +1,13 @@
 ---
 title: "Bucketing negative event offsets"
-description: "Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left."
+description: "One step left of zero, which time bucket catches the event? Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
+summaryZh: "时间戳往零左边迈一步，该坐进哪个时间桶？重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
 ---
 
 Archive date 2026-07-21. First published on 2026-12-12.

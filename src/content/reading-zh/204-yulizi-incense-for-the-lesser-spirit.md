@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "规姬献"
-description: "从两座祭坛的香火，郁离子谈到一位门庭热闹的官员。"
+description: "数完两座祭坛前的香火，再去看看那位官员门前排的队。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

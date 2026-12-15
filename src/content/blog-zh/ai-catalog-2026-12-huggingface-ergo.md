@@ -1,6 +1,6 @@
 ---
 title: "Amazon-FMR/Ergo 在 huggingface 的输出单价记录"
-description: "2026-12-11 的 Models.dev 记录列出了 Amazon-FMR/Ergo 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0089536 美元。"
+description: "如果模型开了家复印店，这单该收多少？按 Models.dev 2026-12-11 的 huggingface 记录，Amazon-FMR/Ergo 输入 8,192、输出 1,000 个 token，基础文本费约 0.0089536 美元。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://github.com/anomalyco/models.dev/blob/5851ee6c7c0eafa71e82a33b8c47f4d281156138/providers/huggingface/models/Amazon-FMR/Ergo.toml", "publisher": "Models.dev"}

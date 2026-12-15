@@ -1,13 +1,13 @@
 ---
 title: "ONNX ThresholdedRelu · What happens when 1.2 becomes 2.2?"
-description: "The threshold is 2. An input of 1.2 produces zero. An input of 2.2 passes through at its full value."
+description: "A taller input steps up to the height check. The threshold is 2. An input of 1.2 produces zero. An input of 2.2 passes through at its full value."
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
+summaryZh: "输入长了一截，过门槛了吗？阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
 ---
 
 The operator tests each element separately. It returns `x` when `x > 2` and zero otherwise. Try `1.9`, `2` and `2.1` on paper. The outputs are `0`, `0` and `2.1`. The middle case catches an implementation that treats equality as a pass.

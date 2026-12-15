@@ -1,13 +1,13 @@
 ---
 title: "kimi-k2.6 on moonshotai: the output rate record"
-description: "The 2026-04-21 catalog entry for kimi-k2.6 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0117824."
+description: "At moonshotai rates in Models.dev on 2026-04-21, kimi-k2.6 costs about USD 0.0117824 in base text fees for 8,192 tokens in and 1,000 out. Packing the context window? Save a seat for the bill."
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-21", "source": "https://github.com/anomalyco/models.dev/blob/b08721206d1b0fda668cedea1cdafbd7a4c50596/providers/moonshotai/models/kimi-k2.6.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "moonshotai"]
 featured: false
 draft: false
-summaryZh: "2026-04-21 的 Models.dev 记录列出了 kimi-k2.6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0117824 美元。"
+summaryZh: "按 Models.dev 2026-04-21 的 moonshotai 记录，kimi-k2.6 输入 8,192、输出 1,000 个 token，基础文本费约 0.0117824 美元。把上下文往里塞时，记得给账单也留个座。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.29 · loader.create_loader adds the named parameter input_size_choices"
-description: "Comparing the 1.0.28 and 1.0.29 Python distributions reveals a change to loader.create_loader. The source definitions identify the named parameters and which ones have no default."
+description: "timm 1.0.29 adds input_size_choices to the named parameters of loader.create_loader compared with 1.0.28. A quick code review puzzle. Which entry just got a name tag?"
 pubDate: 2026-08-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-28", "source": "https://pypi.org/project/timm/1.0.29/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.28 和 1.0.29 两份 Python 发行文件，loader.create_loader 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "timm 1.0.28 → 1.0.29，loader.create_loader 新增显式参数 input_size_choices。代码评审里的一道眼力题，哪一项刚有了名牌？"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "记朝斗"
-description: "一次北斗祭祀的前后，风雨恰好开出一段晴空。"
+description: "风雨中间恰好空出一段晴天，够不够向北斗行完一场礼？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

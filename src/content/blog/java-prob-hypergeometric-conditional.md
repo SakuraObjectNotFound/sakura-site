@@ -1,13 +1,13 @@
 ---
 title: "Hypergeometric distribution — Estimating a tail after the first cutoff"
-description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked (thresholds 0 → 3). Poll only those above the lower threshold. About 3.357334% also clear the higher one."
 pubDate: 2026-09-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记，两道门槛为 0 → 3。只让已越过低门槛的样本投票，约 3.357334% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **3.357334%**.

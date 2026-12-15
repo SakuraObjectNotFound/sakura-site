@@ -1,13 +1,13 @@
 ---
 title: "CumSum in ONNX — 1d exclusive"
-description: "Trace CumSum on fixture test_cumsum_1d_exclusive at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pebble dropped. The ripple reaches 2 output positions. Hold the other inputs fixed in test_cumsum_1d_exclusive (opset 14) while flat index 2 of x goes from 3 to 4."
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察累积和。固定 test_cumsum_1d_exclusive 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "一颗石子落下去，输出里数到了 2 处涟漪。在 ONNX CumSum 的 test_cumsum_1d_exclusive 样例里，x 展平后下标 2 处的值从 3 改为 4，其余输入不动。"
 ---
 
 The axis and direction determine which later entries inherit an input change.

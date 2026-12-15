@@ -1,13 +1,13 @@
 ---
 title: "Evaluating CastExpr.schema on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine CastExpr.schema. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with xs:QName(\"value1\") cast as xs:QName. Saxon-HE 12.5 returns one item per query with these types in order — xs:QName → xs:boolean. Attendance stays steady. Look closer at who showed up."
 pubDate: 2026-01-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 执行显式类型转换。本例并排记录每次查询返回的条目数量和内容，跟踪 CastExpr.schema 在不同输入上的结果。"
+summaryZh: "从 xs:QName(\"value1\") cast as xs:QName 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:QName → xs:boolean。几轮点名人数没变，细看结果才有意思。"
 ---
 
 The first query is `xs:QName("value1") cast as xs:QName`.

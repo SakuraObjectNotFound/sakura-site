@@ -1,6 +1,6 @@
 ---
 title: "keras 3.15.0 · rnn.gru 增加显式参数 inputs"
-description: "对照 keras 的 3.12.2 和 3.15.0 两份 Python 发行文件，rnn.gru 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。从 keras 3.12.2 升到 3.15.0，inputs 出现在 rnn.gru 的显式形参里。"
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-24", "source": "https://pypi.org/project/keras/3.15.0/#files", "publisher": "keras · PyPI"}

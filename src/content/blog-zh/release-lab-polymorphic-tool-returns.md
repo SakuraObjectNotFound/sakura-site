@@ -1,6 +1,6 @@
 ---
 title: "两种返回类型，共用一组反序列化验收用例"
-description: "LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。"
+description: "两个子类共用一扇门，出来时还认得自己吗？LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

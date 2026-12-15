@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 3.0.2 · Prepare.get_persistent_segment_info_request adds the named parameter states"
-description: "Comparing the 3.0.1 and 3.0.2 Python distributions reveals a change to Prepare.get_persistent_segment_info_request. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Prepare.get_persistent_segment_info_request in pymilvus 3.0.1 and 3.0.2. The newer signature names states explicitly. This name now answers roll call in the signature."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/project/pymilvus/3.0.2/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 3.0.1 和 3.0.2 两份 Python 发行文件，Prepare.get_persistent_segment_info_request 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 pymilvus 3.0.1 升到 3.0.2，states 出现在 Prepare.get_persistent_segment_info_request 的显式形参里。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

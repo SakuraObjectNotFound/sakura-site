@@ -1,13 +1,13 @@
 ---
 title: "lightgbm 4.7.0 · LGBMModel.fit adds the named parameter eval_X"
-description: "Comparing the 4.6.0 and 4.7.0 Python distributions reveals a change to LGBMModel.fit. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. LGBMModel.fit names eval_X explicitly in lightgbm 4.7.0. The 4.6.0 signature leaves it off the list."
 pubDate: 2026-07-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-18", "source": "https://pypi.org/project/lightgbm/4.7.0/#files", "publisher": "lightgbm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 lightgbm 的 4.6.0 和 4.7.0 两份 Python 发行文件，LGBMModel.fit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。LGBMModel.fit 在 lightgbm 4.7.0 明列了 eval_X，4.6.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

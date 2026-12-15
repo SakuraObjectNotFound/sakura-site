@@ -1,13 +1,13 @@
 ---
 title: "Hypergeometric distribution — Checking the coverage of a median cutoff"
-description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage."
+description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. The median lands on a step at about 82.540525% cumulative probability. Stairs rarely pause for 50%."
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
+summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。中位数踩中的这一级，累计概率约为 82.540525%。台阶可不会为 50% 特意停一下。"
 ---
 
 Cumulative probability at the median ≈ **82.540525%**.

@@ -1,6 +1,6 @@
 ---
 title: "年月时长与日期时间相加：Java 查询实验 add-yearMonthDuration-to-dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 年月时长与日期时间相加。本例并排记录每次查询返回的条目数量和内容，跟踪 add-yearMonthDuration-to-dateTime 在不同输入上的结果。"
+description: "条目数很有默契，值和类型也这么整齐吗？从 xs:dateTime(\"2000-10-30T11:12:00\") + xs:yearMonthDuration(\"P1Y2M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"2001-12-30T11:12:00\" → \"1996-04-07T01:40:52Z\" → \"2030-12-31T23:59:59Z\"。"
 pubDate: 2026-05-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

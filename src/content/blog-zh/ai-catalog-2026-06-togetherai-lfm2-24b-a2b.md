@@ -1,6 +1,6 @@
 ---
 title: "LiquidAI/LFM2-24B-A2B 在 togetherai 的输出单价记录"
-description: "2026-06-11 的 Models.dev 记录列出了 LiquidAI/LFM2-24B-A2B 的文本费率和长度上限。按 5,461 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00028383 美元。"
+description: "2026-06-11 的 Models.dev 给 togetherai 上的 LiquidAI/LFM2-24B-A2B 记了价。拿 5,461 个输入和 1,000 个输出 token 试算，基础文本费约 0.00028383 美元。先别心算，输入和输出各有一本账。"
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://github.com/anomalyco/models.dev/blob/8521822a96646343d75923f5405d4b64687943bb/providers/togetherai/models/LiquidAI/LFM2-24B-A2B.toml", "publisher": "Models.dev"}

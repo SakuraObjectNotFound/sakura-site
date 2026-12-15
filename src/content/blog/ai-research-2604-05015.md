@@ -1,6 +1,6 @@
 ---
 title: "How Video-MME-v2 separates levels of video understanding"
-description: "Video-MME-v2 separates abilities such as gathering visual clues from multiple moments and modelling change through time. Its hierarchy gives teams a way to unpack a single video-question score."
+description: "Some questions need a pause button. Others need the whole plot. See how Video-MME-v2 separates their difficulty."
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-06", "source": "https://arxiv.org/abs/2604.05015v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "Video-MME-v2 把收集多个画面线索、理解时序变化等能力分层考查。这给团队一个办法，把一个笼统的视频问答分数拆开看。"
+summaryZh: "暂停一下就能答的题，和得看完前因后果的题，难在哪儿？拆开 Video-MME-v2 的考卷看看。"
 ---
 
 ## Ask three questions about one recording

@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Estimating a tail after the first cutoff"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget (thresholds -1 → 2). Poll only those above the lower threshold. About 19.677816% also clear the higher one."
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算，两道门槛为 -1 → 2。只让已越过低门槛的样本投票，约 19.677816% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **19.677816%**.

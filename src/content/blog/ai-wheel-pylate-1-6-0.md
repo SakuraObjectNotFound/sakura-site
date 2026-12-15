@@ -1,13 +1,13 @@
 ---
 title: "pylate 1.6.0 · ColBERT.encode adds the named parameter output_value"
-description: "Comparing the 1.5.1 and 1.6.0 Python distributions reveals a change to ColBERT.encode. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? pylate 1.6.0 adds output_value to the named parameters of ColBERT.encode compared with 1.5.1."
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://pypi.org/project/pylate/1.6.0/#files", "publisher": "pylate · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pylate 的 1.5.1 和 1.6.0 两份 Python 发行文件，ColBERT.encode 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？pylate 1.5.1 → 1.6.0，ColBERT.encode 新增显式参数 output_value。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Div in ONNX — a one-element change"
-description: "Trace Div on fixture test_div_example at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. In test_div_example (opset 14), flat index 1 of x goes from 4 to 5."
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察张量除法。固定 test_div_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX Div（opset 14，test_div_example）中，x 展平后下标 1 处的值从 4 改为 5。"
 ---
 
 Operand type and denominator values determine which numerical cases need a tolerance.

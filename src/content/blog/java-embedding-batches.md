@@ -1,10 +1,10 @@
 ---
 title: "Plan auditable batches for embedding imports"
-description: "The final import batch is often short. Describe each batch by a half-open row range, check adjacent boundaries, and record how many rows actually succeeded."
+description: "If an import stops halfway, can you name the last batch? The final import batch is often short. Describe each batch by a half-open row range, check adjacent boundaries, and record how many rows actually succeeded."
 pubDate: "2026-09-27"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
+summaryZh: "导入跑到一半断了，最好能叫出最后一批的名字。最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
 ---
 
 > Series date 2026-09-27. Written and first posted on 12 December 2026.

@@ -1,6 +1,6 @@
 ---
 title: "langchain 1.4.0 · MCPAdapter.list_tools 的新定义"
-description: "逐项比对 langchain 1.3.18 与 1.4.0 的 Python 源文件，本次记录定位到 MCPAdapter.list_tools。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？langchain 1.3.18 → 1.4.0，新版源码里找到了 MCPAdapter.list_tools，旧包同一路径没有对应定义。"
 pubDate: 2026-09-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-03", "source": "https://pypi.org/project/langchain/1.4.0/#files", "publisher": "langchain · PyPI"}

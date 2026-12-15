@@ -1,13 +1,13 @@
 ---
 title: "Computing WER from word-level edits"
-description: "A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits."
+description: "Can a bonus word make up for one the transcript missed? A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
+summaryZh: "转写稿少听一个词又多送一个词，能抵消吗？一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
 ---
 
 Archive date 2026-08-20. First published on 2026-12-12.

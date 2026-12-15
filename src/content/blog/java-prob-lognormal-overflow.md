@@ -1,13 +1,13 @@
 ---
 title: "LogNormal distribution — Converting a tail into an expected count"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale (cutoff 10). How many overruns in a thousand trials? About 272.53296168 on average. Individual runs can improvise."
 pubDate: 2026-09-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5，超限门槛为 10。一千次里能超限几回？平均约 272.53296168 次，单轮账单可不会照抄。"
 ---
 
 Expected count per 1,000 trials ≈ **272.53296168**.

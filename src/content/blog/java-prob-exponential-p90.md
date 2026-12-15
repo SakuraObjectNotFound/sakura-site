@@ -1,13 +1,13 @@
 ---
 title: "Exponential distribution — Finding a cutoff for 90% coverage"
-description: "Time between arrivals in a stationary queue with a mean gap of six seconds. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Time between arrivals in a stationary queue with a mean gap of six seconds. Line up the distribution. The P90 ticket reads about 13.81551056."
 pubDate: 2026-06-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。给分布排队，P90 的号码牌约为 13.81551056。"
 ---
 
 90th percentile ≈ **13.81551056**.

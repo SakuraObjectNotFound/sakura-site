@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.72.0 · DoclingDocument.validate_tree 增加显式参数 raise_on_error"
-description: "对照 docling-core 的 2.71.0 和 2.72.0 两份 Python 发行文件，DoclingDocument.validate_tree 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "DoclingDocument.validate_tree 在 docling-core 2.72.0 明列了 raise_on_error，2.71.0 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://pypi.org/project/docling-core/2.72.0/#files", "publisher": "docling-core · PyPI"}

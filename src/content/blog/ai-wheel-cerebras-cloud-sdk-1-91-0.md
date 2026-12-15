@@ -1,13 +1,13 @@
 ---
 title: "cerebras-cloud-sdk 1.91.0 · ModelsResource.list adds the named parameter format"
-description: "Comparing the 1.67.0 and 1.91.0 Python distributions reveals a change to ModelsResource.list. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. ModelsResource.list names format explicitly in cerebras-cloud-sdk 1.91.0. The 1.67.0 signature leaves it off the list."
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://pypi.org/project/cerebras-cloud-sdk/1.91.0/#files", "publisher": "cerebras-cloud-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cerebras-cloud-sdk 的 1.67.0 和 1.91.0 两份 Python 发行文件，ModelsResource.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。ModelsResource.list 在 cerebras-cloud-sdk 1.91.0 明列了 format，1.67.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.28.0 · internal.format_warning 增加显式参数 message"
-description: "对照 supervision 的 0.27.0 和 0.28.0 两份 Python 发行文件，internal.format_warning 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。supervision 0.27.0 → 0.28.0，internal.format_warning 新增显式参数 message。"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-30", "source": "https://pypi.org/project/supervision/0.28.0/#files", "publisher": "supervision · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "组合布尔位的异或结果（BooleanUtils.xor）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.xor 组合布尔位的异或结果。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "轮到 null 露面，先看看哪边接住了它。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.xor(new Boolean[] {null}) 得到 false，BooleanUtils.xor(new boolean[] { true }) 得到 true。"
 pubDate: 2026-08-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Unsqueeze：保留原序 轴组"
-description: "在 ONNX 23 号算子集中观察插入单例维度。固定 test_unsqueeze_unsorted_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Unsqueeze（opset 23，test_unsqueeze_unsorted_axes）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。先猜变化会传多远。揭晓答案，输出只动了一处。"
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

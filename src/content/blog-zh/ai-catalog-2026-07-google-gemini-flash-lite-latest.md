@@ -1,6 +1,6 @@
 ---
 title: "gemini-flash-lite-latest 在 google 的输入单价记录"
-description: "2026-07-15 的 Models.dev 记录列出了 gemini-flash-lite-latest 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.003548 美元。"
+description: "按 Models.dev 2026-07-15 的 google 记录，gemini-flash-lite-latest 输入 8,192、输出 1,000 个 token，基础文本费约 0.003548 美元。先别心算，输入和输出各有一本账。"
 pubDate: 2026-07-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-15", "source": "https://github.com/anomalyco/models.dev/blob/2953fed88b788fe3ba30575beae9f74088aaf508/providers/google/models/gemini-flash-lite-latest.toml", "publisher": "Models.dev"}

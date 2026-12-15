@@ -1,6 +1,6 @@
 ---
 title: "fastembed 0.8.1 · LastTokenNormalizedEmbedding.load_onnx_model 的新定义"
-description: "逐项比对 fastembed 0.8.0 与 0.8.1 的 Python 源文件，本次记录定位到 LastTokenNormalizedEmbedding.load_onnx_model。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "fastembed 0.8.0 → 0.8.1，新版源码里找到了 LastTokenNormalizedEmbedding.load_onnx_model，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://pypi.org/project/fastembed/0.8.1/#files", "publisher": "fastembed · PyPI"}

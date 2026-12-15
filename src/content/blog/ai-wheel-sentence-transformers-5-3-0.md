@@ -1,13 +1,13 @@
 ---
 title: "sentence-transformers 5.3.0 · ContrastiveTensionLoss.forward makes this parameter optional: labels"
-description: "Comparing the 5.2.3 and 5.3.0 Python distributions reveals a change to ContrastiveTensionLoss.forward. The source definitions identify the named parameters and which ones have no default."
+description: "With sentence-transformers 5.2.3 → 5.3.0, ContrastiveTensionLoss.forward lets you omit labels. One fewer required field. Who gets a breather?"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/sentence-transformers/5.3.0/#files", "publisher": "sentence-transformers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 sentence-transformers 的 5.2.3 和 5.3.0 两份 Python 发行文件，ContrastiveTensionLoss.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "sentence-transformers 5.2.3 → 5.3.0，ContrastiveTensionLoss.forward 的 labels 可以省略了。必填栏少了一项，谁松了口气？"
 updatedDate: 2026-12-12
 ---
 

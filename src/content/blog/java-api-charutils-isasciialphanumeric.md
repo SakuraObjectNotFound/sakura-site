@@ -1,13 +1,13 @@
 ---
 title: "Testing CharUtils.isAsciiAlphanumeric with contrasting Java inputs"
-description: "Trace CharUtils.isAsciiAlphanumeric in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Guess before you write the assertion. Does the library agree? In Apache Commons Lang 3.17.0, CharUtils.isAsciiAlphanumeric('3') returns true and CharUtils.isAsciiAlphanumeric('-') returns false."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlphanumeric 识别 ASCII 字母和数字。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlphanumeric('3') 得到 true，CharUtils.isAsciiAlphanumeric('-') 得到 false。"
 ---
 
 `CharUtils.isAsciiAlphanumeric('3')` yields `true` and `CharUtils.isAsciiAlphanumeric('-')` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

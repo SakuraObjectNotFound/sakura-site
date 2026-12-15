@@ -1,13 +1,13 @@
 ---
 title: "llama-index-readers-file 0.8.0 · the Python installation requirement"
-description: "Compare the llama-index-readers-file manifests for 0.7.0 and 0.8.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Quick quiz. What does python --version say inside the container? In llama-index-readers-file, Requires-Python went from “<4.0,>=3.10” in 0.7.0 to “<4.0,>=3.11” in 0.8.0."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/llama-index-readers-file/0.8.0/#files", "publisher": "llama-index-readers-file · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-readers-file 0.7.0 与 0.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "安装前的小测验，容器里的 python --version 会答什么？llama-index-readers-file 0.7.0 → 0.8.0，Requires-Python 的声明从「<4.0,>=3.10」变为「<4.0,>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langfuse 5.2.0 · LlmConnectionsClient.list_organization appears in the wheel"
-description: "A comparison of langfuse 5.1.0 and 5.2.0 locates a change at LlmConnectionsClient.list_organization. Both original wheels are available to inspect the definition and its arguments."
+description: "Still searching the old wheel? Try the other release. langfuse 5.2.0 defines LlmConnectionsClient.list_organization. The same path in 5.1.0 has no matching definition."
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/langfuse/5.2.0/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langfuse 5.1.0 与 5.2.0 的 Python 源文件，本次记录定位到 LlmConnectionsClient.list_organization。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "对着旧包找半天？换一份发行文件再试试。langfuse 5.1.0 → 5.2.0，新版源码里找到了 LlmConnectionsClient.list_organization，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "马梦得同岁"
-description: "两位同年同月生的朋友，比谁更配拿穷困的头名。"
+description: "同年同月生，连穷也要争个状元。两位老朋友谁肯让这第一名？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

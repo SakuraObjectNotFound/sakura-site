@@ -1,6 +1,6 @@
 ---
 title: "gemini-nano-banana-2.1 在 google 的输出单价记录"
-description: "2026-11-15 的 Models.dev 记录列出了 gemini-nano-banana-2.1 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.019788 美元。"
+description: "按 Models.dev 2026-11-15 的 google 记录，gemini-nano-banana-2.1 输入 8,192、输出 1,000 个 token，基础文本费约 0.019788 美元。先别心算，输入和输出各有一本账。"
 pubDate: 2026-11-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-15", "source": "https://github.com/anomalyco/models.dev/blob/fe0cfe614c46d6dea946de1406ebe606396f94a6/providers/google/models/gemini-nano-banana-2.1.toml", "publisher": "Models.dev"}

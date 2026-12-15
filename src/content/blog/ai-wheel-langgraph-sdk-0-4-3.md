@@ -1,13 +1,13 @@
 ---
 title: "langgraph-sdk 0.4.3 · websockets in the dependency manifest"
-description: "Compare the langgraph-sdk manifests for 0.4.2 and 0.4.3 to see how websockets affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A package has friends of friends. Direct requirements tell just one layer of the story. In langgraph-sdk, websockets went from “<16,>=14” in 0.4.2 to “<17,>=14” in 0.4.3."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-19", "source": "https://pypi.org/project/langgraph-sdk/0.4.3/#files", "publisher": "langgraph-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph-sdk 0.4.2 与 0.4.3 的发行元数据，检查 websockets 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "包管理器有自己的朋友圈，直接依赖只占一层。langgraph-sdk 0.4.2 → 0.4.3，websockets 的声明从「<16,>=14」变为「<17,>=14」。"
 updatedDate: 2026-12-12
 ---
 

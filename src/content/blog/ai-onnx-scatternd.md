@@ -1,13 +1,13 @@
 ---
 title: "ScatterND in ONNX — a one-element change"
-description: "Trace ScatterND on fixture test_scatternd at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The output keeps a straight face. No difference clears the tolerance. In test_scatternd (opset 18), flat index 32 of data goes from 8 to 9."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按多维坐标写入。固定 test_scatternd 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这回输出很沉得住气，没一个位置超出容差。ONNX ScatterND（opset 18，test_scatternd）中，data 展平后下标 32 处的值从 8 改为 9。"
 ---
 
 A scatter update may replace all or part of a selected slice.

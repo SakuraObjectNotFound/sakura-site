@@ -1,10 +1,10 @@
 ---
 title: "Find a gap in a session replay"
-description: "Resume from the last acknowledged event. Stop at the first sequence gap and fetch the missing range from durable storage before assembling the reply."
+description: "Messages one, two and four are here. Anyone seen three? Resume from the last acknowledged event. Stop at the first sequence gap and fetch the missing range from durable storage before assembling the reply."
 pubDate: "2026-10-25"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
+summaryZh: "第一、二、四条消息都在，第三条去哪儿了？发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
 ---
 
 > Series date 2026-10-25. Written and first posted on 12 December 2026.

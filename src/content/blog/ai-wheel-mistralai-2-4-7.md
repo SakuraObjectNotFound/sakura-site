@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.4.7 · Chat.stream adds the named parameter reasoning_effort"
-description: "Comparing the 2.4.5 and 2.4.7 Python distributions reveals a change to Chat.stream. The source definitions identify the named parameters and which ones have no default."
+description: "Chat.stream names reasoning_effort explicitly in mistralai 2.4.7. The 2.4.5 signature leaves it off the list. Give that old call a checkup against the new parameter list."
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-25", "source": "https://pypi.org/project/mistralai/2.4.7/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.4.5 和 2.4.7 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Chat.stream 在 mistralai 2.4.7 明列了 reasoning_effort，2.4.5 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

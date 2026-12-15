@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.2.29 · utils.count_tokens_approximately 增加显式参数 tokens_per_image"
-description: "对照 langchain-core 的 0.3.84 和 1.2.29 两份 Python 发行文件，utils.count_tokens_approximately 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？langchain-core 0.3.84 → 1.2.29，utils.count_tokens_approximately 新增显式参数 tokens_per_image。"
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://pypi.org/project/langchain-core/1.2.29/#files", "publisher": "langchain-core · PyPI"}

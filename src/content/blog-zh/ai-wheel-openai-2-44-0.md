@@ -1,6 +1,6 @@
 ---
 title: "openai 2.44.0 · BedrockOpenAI.copy 增加显式参数 provider"
-description: "对照 openai 的 2.43.0 和 2.44.0 两份 Python 发行文件，BedrockOpenAI.copy 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？openai 2.43.0 → 2.44.0，BedrockOpenAI.copy 新增显式参数 provider。"
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-24", "source": "https://pypi.org/project/openai/2.44.0/#files", "publisher": "openai · PyPI"}

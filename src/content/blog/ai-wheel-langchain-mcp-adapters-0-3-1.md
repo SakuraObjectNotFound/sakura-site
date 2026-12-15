@@ -1,13 +1,13 @@
 ---
 title: "langchain-mcp-adapters 0.3.1 · server_info.load_mcp_server_info appears in the wheel"
-description: "A comparison of langchain-mcp-adapters 0.3.0 and 0.3.1 locates a change at server_info.load_mcp_server_info. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. langchain-mcp-adapters 0.3.1 defines server_info.load_mcp_server_info. The same path in 0.3.0 has no matching definition."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/langchain-mcp-adapters/0.3.1/#files", "publisher": "langchain-mcp-adapters · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langchain-mcp-adapters 0.3.0 与 0.3.1 的 Python 源文件，本次记录定位到 server_info.load_mcp_server_info。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。langchain-mcp-adapters 0.3.0 → 0.3.1，新版源码里找到了 server_info.load_mcp_server_info，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

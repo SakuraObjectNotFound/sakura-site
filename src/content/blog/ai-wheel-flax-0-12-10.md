@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.10 · GetVariable.transpose adds the named parameter accum"
-description: "Comparing the 0.12.9 and 0.12.10 Python distributions reveals a change to GetVariable.transpose. The source definitions identify the named parameters and which ones have no default."
+description: "GetVariable.transpose names accum explicitly in flax 0.12.10. The 0.12.9 signature leaves it off the list. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/flax/0.12.10/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.9 和 0.12.10 两份 Python 发行文件，GetVariable.transpose 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "GetVariable.transpose 在 flax 0.12.10 明列了 accum，0.12.9 的签名没列这一项。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

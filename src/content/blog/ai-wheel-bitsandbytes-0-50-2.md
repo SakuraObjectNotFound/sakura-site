@@ -1,13 +1,13 @@
 ---
 title: "bitsandbytes 0.50.2 · kernels_4bit.quantize_fp4_blockwise_kernel adds the named parameter absmax_elements"
-description: "Comparing the 0.50.1 and 0.50.2 Python distributions reveals a change to kernels_4bit.quantize_fp4_blockwise_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. bitsandbytes 0.50.2 adds absmax_elements to the named parameters of kernels_4bit.quantize_fp4_blockwise_kernel compared with 0.50.1."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/bitsandbytes/0.50.2/#files", "publisher": "bitsandbytes · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 bitsandbytes 的 0.50.1 和 0.50.2 两份 Python 发行文件，kernels_4bit.quantize_fp4_blockwise_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。bitsandbytes 0.50.1 → 0.50.2，kernels_4bit.quantize_fp4_blockwise_kernel 新增显式参数 absmax_elements。"
 updatedDate: 2026-12-12
 ---
 

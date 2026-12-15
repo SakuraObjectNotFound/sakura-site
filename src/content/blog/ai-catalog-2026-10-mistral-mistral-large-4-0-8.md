@@ -1,13 +1,13 @@
 ---
 title: "mistral-large-4-0-8 on mistral: the output rate record"
-description: "The 2026-10-30 catalog entry for mistral-large-4-0-8 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0078344."
+description: "How many guests live after the decimal point? Price 8,192 input and 1,000 output tokens for mistral-large-4-0-8 on mistral using the 2026-10-30 Models.dev snapshot. Base text cost comes to about USD 0.0078344."
 pubDate: 2026-10-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-30", "source": "https://github.com/anomalyco/models.dev/blob/1ab25cf511cbef29841bab91a794ef2dd62f7795/providers/mistral/models/mistral-large-4-0-8.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "mistral"]
 featured: false
 draft: false
-summaryZh: "2026-10-30 的 Models.dev 记录列出了 mistral-large-4-0-8 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0078344 美元。"
+summaryZh: "小数点后面住着几位房客？2026-10-30 的 Models.dev 给 mistral 上的 mistral-large-4-0-8 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0078344 美元。"
 updatedDate: 2026-12-12
 ---
 

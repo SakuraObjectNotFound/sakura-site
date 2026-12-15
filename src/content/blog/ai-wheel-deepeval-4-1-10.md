@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.1.10 · EvaluationDataset.add_goldens_from_json_file adds the named parameter persona_key_name"
-description: "Comparing the 4.1.9 and 4.1.10 Python distributions reveals a change to EvaluationDataset.add_goldens_from_json_file. The source definitions identify the named parameters and which ones have no default."
+description: "EvaluationDataset.add_goldens_from_json_file names persona_key_name explicitly in deepeval 4.1.10. The 4.1.9 signature leaves it off the list. It’s on the nameplate now. Did your old code ever pass it?"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/deepeval/4.1.10/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 4.1.9 和 4.1.10 两份 Python 发行文件，EvaluationDataset.add_goldens_from_json_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "EvaluationDataset.add_goldens_from_json_file 在 deepeval 4.1.10 明列了 persona_key_name，4.1.9 的签名没列这一项。新版把名字写在明处了，旧代码传过它吗？"
 updatedDate: 2026-12-12
 ---
 

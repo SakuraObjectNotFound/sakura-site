@@ -1,13 +1,13 @@
 ---
 title: "agno 2.6.0 · ScrapeGraphTools.searchscraper adds the named parameter query"
-description: "Comparing the 2.5.17 and 2.6.0 Python distributions reveals a change to ScrapeGraphTools.searchscraper. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. ScrapeGraphTools.searchscraper names query explicitly in agno 2.6.0. The 2.5.17 signature leaves it off the list."
 pubDate: 2026-04-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-23", "source": "https://pypi.org/project/agno/2.6.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.5.17 和 2.6.0 两份 Python 发行文件，ScrapeGraphTools.searchscraper 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。ScrapeGraphTools.searchscraper 在 agno 2.6.0 明列了 query，2.5.17 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

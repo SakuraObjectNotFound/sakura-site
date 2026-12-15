@@ -1,6 +1,6 @@
 ---
 title: "scikit-learn 1.9.1 · linalg.eig 的新定义"
-description: "逐项比对 scikit-learn 1.9.0 与 1.9.1 的 Python 源文件，本次记录定位到 linalg.eig。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "两份源码玩找不同，这回多了一整段定义。scikit-learn 1.9.0 → 1.9.1，新版源码里找到了 linalg.eig，旧包同一路径没有对应定义。"
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://pypi.org/project/scikit-learn/1.9.1/#files", "publisher": "scikit-learn · PyPI"}

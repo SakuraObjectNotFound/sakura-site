@@ -1,6 +1,6 @@
 ---
 title: "计算整数次幂（ArithmeticUtils.pow）"
-description: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.pow 计算整数次幂。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "把这两行塞进测试，给未来的自己省一次挠头。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.pow(21, 0) 得到 1，ArithmeticUtils.pow(21, 7) 得到 1801088541。"
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Tile：平铺复制的单点扰动"
-description: "在 ONNX 13 号算子集中观察平铺复制。固定 test_tile 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 336 处。ONNX Tile（opset 13，test_tile）中，x 展平后下标 60 处的值从 0.1589696 改为 1.15897。"
 pubDate: 2026-01-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

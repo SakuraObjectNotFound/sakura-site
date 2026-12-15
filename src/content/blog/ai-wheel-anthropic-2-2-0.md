@@ -1,13 +1,13 @@
 ---
 title: "anthropic 2.2.0 · Messages.parse adds the named parameter thread"
-description: "Comparing the 2.1.0 and 2.2.0 Python distributions reveals a change to Messages.parse. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare Messages.parse in anthropic 2.1.0 and 2.2.0. The newer signature names thread explicitly."
 pubDate: 2026-10-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-23", "source": "https://pypi.org/project/anthropic/2.2.0/#files", "publisher": "anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 anthropic 的 2.1.0 和 2.2.0 两份 Python 发行文件，Messages.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 anthropic 2.1.0 升到 2.2.0，thread 出现在 Messages.parse 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

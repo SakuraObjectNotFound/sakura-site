@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "五羖大夫"
-description: "一个听着像官衔的梦，直到冬天的黑屋里才有了解释。"
+description: "梦里得了个像模像样的官衔，真正读懂它，却要等到冬天进了黑屋。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

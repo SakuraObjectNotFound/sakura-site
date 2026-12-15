@@ -1,13 +1,13 @@
 ---
 title: "gemini-4-live on google: the output rate record"
-description: "The 2026-12-03 catalog entry for gemini-4-live records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.010644."
+description: "Price 8,192 input and 1,000 output tokens for gemini-4-live on google using the 2026-12-03 Models.dev snapshot. Base text cost comes to about USD 0.010644. A good reason to dig up an old receipt. Rates have dates."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://github.com/anomalyco/models.dev/blob/a52a4d07ed9fe7a72a170575bc80230147982ae4/providers/google/models/gemini-4-live.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "google"]
 featured: false
 draft: false
-summaryZh: "2026-12-03 的 Models.dev 记录列出了 gemini-4-live 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.010644 美元。"
+summaryZh: "2026-12-03 的 Models.dev 给 google 上的 gemini-4-live 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.010644 美元。这次翻旧账有个好理由，费率得看日期。"
 updatedDate: 2026-12-12
 ---
 

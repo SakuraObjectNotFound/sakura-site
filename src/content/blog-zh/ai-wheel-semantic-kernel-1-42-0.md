@@ -1,6 +1,6 @@
 ---
 title: "semantic-kernel 1.42.0 · pydantic 的依赖声明有变化"
-description: "对照 semantic-kernel 1.41.3 与 1.42.0 的发行元数据，检查 pydantic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "semantic-kernel 1.41.3 → 1.42.0，pydantic 的声明从「!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.13,>=2.0」变为「!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.14,>=2.0」。谁把它带进环境的？先翻发行包的直接依赖。"
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/semantic-kernel/1.42.0/#files", "publisher": "semantic-kernel · PyPI"}

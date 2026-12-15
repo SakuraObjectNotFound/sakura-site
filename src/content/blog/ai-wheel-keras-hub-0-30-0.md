@@ -1,13 +1,13 @@
 ---
 title: "keras-hub 0.30.0 · CachedMultiHeadAttention.call adds the named parameter return_attention_scores"
-description: "Comparing the 0.29.1 and 0.30.0 Python distributions reveals a change to CachedMultiHeadAttention.call. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. CachedMultiHeadAttention.call names return_attention_scores explicitly in keras-hub 0.30.0. The 0.29.1 signature leaves it off the list."
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-24", "source": "https://pypi.org/project/keras-hub/0.30.0/#files", "publisher": "keras-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras-hub 的 0.29.1 和 0.30.0 两份 Python 发行文件，CachedMultiHeadAttention.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。CachedMultiHeadAttention.call 在 keras-hub 0.30.0 明列了 return_attention_scores，0.29.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

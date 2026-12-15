@@ -1,13 +1,13 @@
 ---
 title: "Zipf distribution — Probability inside a service window"
-description: "A lookup workload over thirty ranked keys with exponent 1.3. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A lookup workload over thirty ranked keys with exponent 1.3 (window (2, 7]). Fence off a window open on the left and closed on the right. It catches about 25.769092%."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载，区间为 (2, 7]。一段左开右闭的围栏，圈住的概率约为 25.769092%。"
 ---
 
 Probability inside the interval ≈ **25.769092%**.

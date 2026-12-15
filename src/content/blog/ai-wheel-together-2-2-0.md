@@ -1,13 +1,13 @@
 ---
 title: "together 2.2.0 · EvalsResource.list drops the named parameter user_id"
-description: "Comparing the 2.1.1 and 2.2.0 Python distributions reveals a change to EvalsResource.list. The source definitions identify the named parameters and which ones have no default."
+description: "From together 2.1.1 to 2.2.0, EvalsResource.list drops user_id from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/together/2.2.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.1.1 和 2.2.0 两份 Python 发行文件，EvalsResource.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "together 2.1.1 → 2.2.0，EvalsResource.list 不再显式列出 user_id。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

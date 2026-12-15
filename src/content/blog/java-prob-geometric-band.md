@@ -1,13 +1,13 @@
 ---
 title: "Geometric distribution — Probability inside a service window"
-description: "Failures before the first success when each attempt succeeds with probability 0.25. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Failures before the first success when each attempt succeeds with probability 0.25 (window (1, 5]). Subtract two cumulative readings and the slice between them weighs in at about 38.452148%."
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数，区间为 (1, 5]。拿两次累计概率做减法，夹在这段区间里的约有 38.452148%。"
 ---
 
 Probability inside the interval ≈ **38.452148%**.

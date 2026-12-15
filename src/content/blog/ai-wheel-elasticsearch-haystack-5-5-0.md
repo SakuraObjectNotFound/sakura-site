@@ -1,13 +1,13 @@
 ---
 title: "elasticsearch-haystack 5.5.0 · ElasticsearchSparseEmbeddingRetriever.run_async appears in the wheel"
-description: "A comparison of elasticsearch-haystack 5.4.0 and 5.5.0 locates a change at ElasticsearchSparseEmbeddingRetriever.run_async. Both original wheels are available to inspect the definition and its arguments."
+description: "elasticsearch-haystack 5.5.0 defines ElasticsearchSparseEmbeddingRetriever.run_async. The same path in 5.4.0 has no matching definition. A new face. Read its introduction in the source."
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-13", "source": "https://pypi.org/project/elasticsearch-haystack/5.5.0/#files", "publisher": "elasticsearch-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 elasticsearch-haystack 5.4.0 与 5.5.0 的 Python 源文件，本次记录定位到 ElasticsearchSparseEmbeddingRetriever.run_async。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "elasticsearch-haystack 5.4.0 → 5.5.0，新版源码里找到了 ElasticsearchSparseEmbeddingRetriever.run_async，旧包同一路径没有对应定义。多了一位新面孔，先看看它在源码里怎么自我介绍。"
 updatedDate: 2026-12-12
 ---
 

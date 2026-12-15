@@ -1,6 +1,6 @@
 ---
 title: "ONNX GRU：默认值"
-description: "在 ONNX 22 号算子集中观察门控循环状态。固定 test_gru_defaults 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，5 个输出位置的差异越过了容差。ONNX GRU（opset 22，test_gru_defaults）中，X 展平后下标 3 处的值从 4 改为 5。"
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

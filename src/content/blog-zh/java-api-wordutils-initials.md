@@ -1,6 +1,6 @@
 ---
 title: "从多词名称提取首字母（WordUtils.initials）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.initials 从多词名称提取首字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给这位工具类同事做个两分钟面试。用 Apache Commons Text 1.13.0 试一次，WordUtils.initials(\"i\") 得到 i，WordUtils.initials(\"I\") 得到 I。"
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

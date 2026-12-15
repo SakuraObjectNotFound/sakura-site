@@ -1,13 +1,13 @@
 ---
 title: "TfIdfVectorizer in ONNX — batch counts for bigrams with gaps of up to 5 tokens"
-description: "Trace TfIdfVectorizer on fixture test_tfidfvectorizer_tf_batch_onlybigrams_skip5 at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The output keeps a straight face. No difference clears the tolerance. In test_tfidfvectorizer_tf_batch_onlybigrams_skip5 (opset 9), flat index 6 of X goes from 8 to 9."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_batch_onlybigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这回输出很沉得住气，没一个位置超出容差。ONNX TfIdfVectorizer（opset 9，test_tfidfvectorizer_tf_batch_onlybigrams_skip5）中，X 展平后下标 6 处的值从 8 改为 9。"
 ---
 
 Changing a token can affect several n-gram counts before weighting.

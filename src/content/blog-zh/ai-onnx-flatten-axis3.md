@@ -1,6 +1,6 @@
 ---
 title: "ONNX Flatten：axis = 3 时，索引 60 落在第几行？"
-description: "把 120 个值排成 24 行、5 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+description: "矩阵换了队形，点名还得点到同一个数。axis = 3 时，把 120 个值排成 24 行、5 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

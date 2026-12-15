@@ -1,6 +1,6 @@
 ---
 title: "保留头尾并缩短文本中段（StringUtils.abbreviateMiddle）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.abbreviateMiddle 保留头尾并缩短文本中段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给旧代码留张合影，升级后照着认人。用 Apache Commons Lang 3.17.0 试一次，StringUtils.abbreviateMiddle(\"a\", \".\", 1) 得到 a，StringUtils.abbreviateMiddle(\"abc\", \".\", 3) 得到 abc。"
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

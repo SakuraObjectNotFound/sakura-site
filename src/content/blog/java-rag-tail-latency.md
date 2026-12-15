@@ -1,10 +1,10 @@
 ---
 title: "Calculate nearest-rank tail latency"
-description: "Measure through the final token, then take a nearest-rank percentile of completed requests. Report timeouts separately. Small samples often put p95 at the maximum."
+description: "Line up the requests and meet the ones holding up the tail. Measure through the final token, then take a nearest-rank percentile of completed requests. Report timeouts separately. Small samples often put p95 at the maximum."
 pubDate: "2026-08-27"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "用户等到最后一个字的时间包含检索和生成。固定口径后，对完成请求计算最近秩分位数，超时请求另报；小样本的 p95 常常就是最大值。"
+summaryZh: "排好队，看看最慢那几位把延迟拖到了哪儿。用户等到最后一个字的时间包含检索和生成。固定口径后，对完成请求计算最近秩分位数，超时请求另报；小样本的 p95 常常就是最大值。"
 ---
 
 > Series date 2026-08-27. Written and first posted on 12 December 2026.

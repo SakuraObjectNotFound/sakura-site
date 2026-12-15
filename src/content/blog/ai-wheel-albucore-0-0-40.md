@@ -1,13 +1,13 @@
 ---
 title: "albucore 0.0.40 · geometric.remap adds the named parameter dst"
-description: "Comparing the 0.0.39 and 0.0.40 Python distributions reveals a change to geometric.remap. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. geometric.remap names dst explicitly in albucore 0.0.40. The 0.0.39 signature leaves it off the list."
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/albucore/0.0.40/#files", "publisher": "albucore · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 albucore 的 0.0.39 和 0.0.40 两份 Python 发行文件，geometric.remap 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。geometric.remap 在 albucore 0.0.40 明列了 dst，0.0.39 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

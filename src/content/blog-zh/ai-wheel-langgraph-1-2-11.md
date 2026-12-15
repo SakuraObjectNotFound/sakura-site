@@ -1,6 +1,6 @@
 ---
 title: "langgraph 1.2.11 · StateGraph.add_node 增加显式参数 trace_policy"
-description: "对照 langgraph 的 1.2.10 和 1.2.11 两份 Python 发行文件，StateGraph.add_node 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 langgraph 1.2.10 升到 1.2.11，trace_policy 出现在 StateGraph.add_node 的显式形参里。"
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/langgraph/1.2.11/#files", "publisher": "langgraph · PyPI"}

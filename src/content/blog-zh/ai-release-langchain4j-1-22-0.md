@@ -1,6 +1,6 @@
 ---
 title: "把提示词缓存命中记到哪一次请求"
-description: "10 月 8 日的 LangChain4j 1.22.0 在 Anthropic 集成里增加了自动提示词缓存和 TTL 支持。模板相似度不能直接替代服务方返回的用量字段。"
+description: "提示词缓存省了钱，功劳记在谁头上？沿着 LangChain4j 1.22.0 的 Anthropic 请求逐笔核对。"
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "工具调用获批后取消，怎样验证补偿动作"
-description: "12 月 10 日的 LangChain4j 1.25.0 为 AI Services 增加工具审批与策略，并记录了在取消或重新抛出错误时执行工具补偿的改动。审批、执行、补偿各有自己的状态。"
+description: "刚点同意就想撤回，工具跑到哪一步了？在 LangChain4j 1.25.0 里检查取消后该做的补偿。"
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

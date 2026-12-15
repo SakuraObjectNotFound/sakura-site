@@ -1,6 +1,6 @@
 ---
 title: "ONNX ArgMax：移除归约轴"
-description: "在 ONNX 13 号算子集中观察最大值的索引。固定 test_argmax_no_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ArgMax（opset 13，test_argmax_no_keepdims_example）中，data 展平后下标 2 处的值从 3 改为 4。先别怀疑没按保存，差异确实全在容差以内。"
 pubDate: 2026-10-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

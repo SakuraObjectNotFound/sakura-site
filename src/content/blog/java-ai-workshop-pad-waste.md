@@ -1,13 +1,13 @@
 ---
 title: "Counting padding waste in a variable-length batch"
-description: "Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding."
+description: "When every request dresses up to the longest one, count the padding. Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
+summaryZh: "整批请求向最长那条看齐，空座也要算钱。同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
 ---
 
 Archive date 2026-05-16. First published on 2026-12-12.

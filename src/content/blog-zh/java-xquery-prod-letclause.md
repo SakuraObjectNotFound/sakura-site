@@ -1,6 +1,6 @@
 ---
 title: "给中间结果命名：Java 查询实验 LetClause"
-description: "在 Java 17 中用 Saxon-HE 12.5 给中间结果命名。本例并排记录每次查询返回的条目数量和内容，跟踪 LetClause 在不同输入上的结果。"
+description: "从 let $var as xs:string := \"A String\" return $var 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:boolean → xs:boolean。计数器给了同一个答案，换个问题考考它。"
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

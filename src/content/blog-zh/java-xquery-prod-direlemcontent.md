@@ -1,6 +1,6 @@
 ---
 title: "组织元素内容：Java 查询实验 DirElemContent"
-description: "在 Java 17 中用 Saxon-HE 12.5 组织元素内容。本例并排记录每次查询返回的条目数量和内容，跟踪 DirElemContent 在不同输入上的结果。"
+description: "每轮一样多，下一步该查条目的身份证了。从 data(<e>dsa</e>) instance of xs:untypedAtomic 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:integer。"
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

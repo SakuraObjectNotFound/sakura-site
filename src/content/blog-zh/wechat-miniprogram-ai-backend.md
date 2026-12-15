@@ -1,6 +1,6 @@
 ---
 title: "微信小程序 + Spring Boot AI 后端：架构笔记"
-description: "当客户端是微信小程序：登录、WebSocket 流式、按 openid 限流、内容审核，以及域名/备案这些容易漏的约束。"
+description: "小程序里只有一个对话框，后台却坐了好几位同事。顺着一条微信消息看看 Spring Boot 怎么分工。"
 pubDate: 2026-10-28
 updatedDate: "2026-12-12"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]

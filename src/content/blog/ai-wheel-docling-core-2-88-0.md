@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.88.0 · DoclingDocument.save_as_markdown adds the named parameter enable_chart_tables"
-description: "Comparing the 2.87.1 and 2.88.0 Python distributions reveals a change to DoclingDocument.save_as_markdown. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? DoclingDocument.save_as_markdown names enable_chart_tables explicitly in docling-core 2.88.0. The 2.87.1 signature leaves it off the list."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/docling-core/2.88.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.87.1 和 2.88.0 两份 Python 发行文件，DoclingDocument.save_as_markdown 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？DoclingDocument.save_as_markdown 在 docling-core 2.88.0 明列了 enable_chart_tables，2.87.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

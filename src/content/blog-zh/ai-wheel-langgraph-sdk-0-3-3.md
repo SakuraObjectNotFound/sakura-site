@@ -1,6 +1,6 @@
 ---
 title: "langgraph-sdk 0.3.3 · CronClient.create_for_thread 增加显式参数 end_time"
-description: "对照 langgraph-sdk 的 0.3.2 和 0.3.3 两份 Python 发行文件，CronClient.create_for_thread 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "两份 wheel 摊在桌上，多出来的座位留给了谁？从 langgraph-sdk 0.3.2 升到 0.3.3，end_time 出现在 CronClient.create_for_thread 的显式形参里。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/langgraph-sdk/0.3.3/#files", "publisher": "langgraph-sdk · PyPI"}

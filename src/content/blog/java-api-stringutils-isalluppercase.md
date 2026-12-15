@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.isAllUpperCase with contrasting Java inputs"
-description: "Trace StringUtils.isAllUpperCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Save a seat for null at the test table. In Apache Commons Lang 3.17.0, StringUtils.isAllUpperCase(null) returns false and StringUtils.isAllUpperCase(\"ABC\") returns true."
 pubDate: 2026-02-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.isAllUpperCase 验证全大写字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "null 也来参加测试了，给它留个座。用 Apache Commons Lang 3.17.0 试一次，StringUtils.isAllUpperCase(null) 得到 false，StringUtils.isAllUpperCase(\"ABC\") 得到 true。"
 ---
 
 `StringUtils.isAllUpperCase(null)` yields `false` and `StringUtils.isAllUpperCase("ABC")` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

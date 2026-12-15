@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "衢州三怪"
-description: "一座钟楼、一匹布和一声鸭叫，拼成衢州的三则夜话。"
+description: "夜游衢州，钟楼和布匹都得多看一眼。至于那声鸭叫，听过再说。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

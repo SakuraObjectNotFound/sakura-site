@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.12.0 · APIFactory.get adds the named parameter path"
-description: "Comparing the 9.11.0 and 9.12.0 Python distributions reveals a change to APIFactory.get. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. Compare APIFactory.get in txtai 9.11.0 and 9.12.0. The newer signature names path explicitly."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/txtai/9.12.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 txtai 的 9.11.0 和 9.12.0 两份 Python 发行文件，APIFactory.get 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。从 txtai 9.11.0 升到 9.12.0，path 出现在 APIFactory.get 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "giskard 2.19.1 · setuptools in the dependency manifest"
-description: "Compare the giskard manifests for 2.19.0 and 2.19.1 to see how setuptools affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In giskard, setuptools went from “<70” in 2.19.0 to “no direct entry” in 2.19.1."
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://pypi.org/project/giskard/2.19.1/#files", "publisher": "giskard · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 giskard 2.19.0 与 2.19.1 的发行元数据，检查 setuptools 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。giskard 2.19.0 → 2.19.1，setuptools 的声明从「<70」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

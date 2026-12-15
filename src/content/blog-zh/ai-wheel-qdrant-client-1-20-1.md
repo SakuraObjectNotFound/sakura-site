@@ -1,6 +1,6 @@
 ---
 title: "qdrant-client 1.20.1 · persistence.load_point 的新定义"
-description: "逐项比对 qdrant-client 1.20.0 与 1.20.1 的 Python 源文件，本次记录定位到 persistence.load_point。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "先认门牌，再决定要不要把它写进调用代码。qdrant-client 1.20.0 → 1.20.1，新版源码里找到了 persistence.load_point，旧包同一路径没有对应定义。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/qdrant-client/1.20.1/#files", "publisher": "qdrant-client · PyPI"}

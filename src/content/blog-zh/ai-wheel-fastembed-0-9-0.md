@@ -1,6 +1,6 @@
 ---
 title: "fastembed 0.9.0 · TextEmbedding.add_custom_model 增加显式参数 output_name"
-description: "对照 fastembed 的 0.8.1 和 0.9.0 两份 Python 发行文件，TextEmbedding.add_custom_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "两份 wheel 摊在桌上，多出来的座位留给了谁？fastembed 0.8.1 → 0.9.0，TextEmbedding.add_custom_model 新增显式参数 output_name。"
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-07", "source": "https://pypi.org/project/fastembed/0.9.0/#files", "publisher": "fastembed · PyPI"}

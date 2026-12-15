@@ -1,6 +1,6 @@
 ---
 title: "ONNX CenterCropPad：裁剪"
-description: "在 ONNX 18 号算子集中观察居中裁剪与填充。固定 test_center_crop_pad_crop 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX CenterCropPad（opset 18，test_center_crop_pad_crop）中，x 展平后下标 300 处的值从 -1.306527 改为 -0.3065269。数值侦探这次空手而归，逐项检查也没有差异越过容差。"
 pubDate: 2026-01-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

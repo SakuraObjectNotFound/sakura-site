@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.9.0 · GatewayStoreMixin.attach_model_to_endpoint 增加显式参数 model_config"
-description: "对照 mlflow-skinny 的 3.8.1 和 3.9.0 两份 Python 发行文件，GatewayStoreMixin.attach_model_to_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？从 mlflow-skinny 3.8.1 升到 3.9.0，model_config 出现在 GatewayStoreMixin.attach_model_to_endpoint 的显式形参里。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/mlflow-skinny/3.9.0/#files", "publisher": "mlflow-skinny · PyPI"}

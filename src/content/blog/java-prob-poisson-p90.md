@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Finding a cutoff for 90% coverage"
-description: "Messages per fixed window with a mean of four. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Messages per fixed window with a mean of four. Line up the distribution. The P90 ticket reads about 7."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条。给分布排队，P90 的号码牌约为 7。"
 ---
 
 90th percentile ≈ **7**.

@@ -1,13 +1,13 @@
 ---
 title: "accelerate 1.13.0 · fsdp_utils.fsdp2_load_full_state_dict adds the named parameter cpu_offload"
-description: "Comparing the 1.12.0 and 1.13.0 Python distributions reveals a change to fsdp_utils.fsdp2_load_full_state_dict. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare fsdp_utils.fsdp2_load_full_state_dict in accelerate 1.12.0 and 1.13.0. The newer signature names cpu_offload explicitly."
 pubDate: 2026-03-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-04", "source": "https://pypi.org/project/accelerate/1.13.0/#files", "publisher": "accelerate · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 accelerate 的 1.12.0 和 1.13.0 两份 Python 发行文件，fsdp_utils.fsdp2_load_full_state_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 accelerate 1.12.0 升到 1.13.0，cpu_offload 出现在 fsdp_utils.fsdp2_load_full_state_dict 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.12.0 · utils.load_kernel now requires lockfile"
-description: "Comparing the 0.11.7 and 0.12.0 Python distributions reveals a change to utils.load_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "Can you still hand in a blank here? kernels 0.11.7 → 0.12.0 adds lockfile to the parameters without defaults in utils.load_kernel."
 pubDate: 2026-01-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-24", "source": "https://pypi.org/project/kernels/0.12.0/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.11.7 和 0.12.0 两份 Python 发行文件，utils.load_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这格还能交白卷吗？kernels 0.11.7 → 0.12.0，utils.load_kernel 的无默认值形参里多了 lockfile。"
 updatedDate: 2026-12-12
 ---
 

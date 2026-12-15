@@ -1,13 +1,13 @@
 ---
 title: "BitwiseXor in ONNX — ui8 bcast 4v3d"
-description: "Trace BitwiseXor on fixture test_bitwise_xor_ui8_bcast_4v3d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Roll call at the output. Exactly one value raises its hand. In test_bitwise_xor_ui8_bcast_4v3d (opset 18), flat index 180 of x goes from 220 to 221."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位异或。固定 test_bitwise_xor_ui8_bcast_4v3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "满场输出，只有一处举手说数值变了。ONNX BitwiseXor（opset 18，test_bitwise_xor_ui8_bcast_4v3d）中，x 展平后下标 180 处的值从 220 改为 221。"
 ---
 
 The operand width and broadcasting shape both matter when comparing bit patterns.

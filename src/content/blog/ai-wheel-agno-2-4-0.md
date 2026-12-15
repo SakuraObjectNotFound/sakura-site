@@ -1,13 +1,13 @@
 ---
 title: "agno 2.4.0 · Mem0Tools.search_memory adds the named parameter run_context"
-description: "Comparing the 2.3.26 and 2.4.0 Python distributions reveals a change to Mem0Tools.search_memory. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. agno 2.4.0 adds run_context to the named parameters of Mem0Tools.search_memory compared with 2.3.26."
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-19", "source": "https://pypi.org/project/agno/2.4.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.3.26 和 2.4.0 两份 Python 发行文件，Mem0Tools.search_memory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。agno 2.3.26 → 2.4.0，Mem0Tools.search_memory 新增显式参数 run_context。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Evaluating insert-before on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine insert-before. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Take only the first item. Which round leaves something behind? Start with count(insert-before((1, 2, 3, 4), 30, ())) eq 4 on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 4, 4."
 pubDate: 2026-05-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 在指定位置前插入条目。本例并排记录每次查询返回的条目数量和内容，跟踪 insert-before 在不同输入上的结果。"
+summaryZh: "只拿第一项就走，哪一轮会落下东西？从 count(insert-before((1, 2, 3, 4), 30, ())) eq 4 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、4、4 项。"
 ---
 
 The first query is `count(insert-before((1, 2, 3, 4), 30, ())) eq 4`.

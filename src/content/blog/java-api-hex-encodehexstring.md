@@ -1,13 +1,13 @@
 ---
 title: "Testing Hex.encodeHexString with contrasting Java inputs"
-description: "Trace Hex.encodeHexString in Apache Commons Codec 1.17.1 across 2 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Take a family photo for the next library upgrade. In Apache Commons Codec 1.17.1, Hex.encodeHexString(new byte[] { 10 }, true) returns 0a and Hex.encodeHexString(new byte[] { 10 }, false) returns 0A."
 pubDate: 2026-04-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Codec"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Codec 1.17.1 的 Hex.encodeHexString 将字节显示为十六进制。比较 2 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给旧代码留张合影，升级后照着认人。用 Apache Commons Codec 1.17.1 试一次，Hex.encodeHexString(new byte[] { 10 }, true) 得到 0a，Hex.encodeHexString(new byte[] { 10 }, false) 得到 0A。"
 ---
 
 `Hex.encodeHexString(new byte[] { 10 }, true)` yields `0a` and `Hex.encodeHexString(new byte[] { 10 }, false)` yields `0A`. Run both calls again after upgrading the library and check the results against this pair.

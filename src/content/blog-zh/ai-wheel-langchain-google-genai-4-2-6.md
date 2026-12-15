@@ -1,6 +1,6 @@
 ---
 title: "langchain-google-genai 4.2.6 · langchain-core 的依赖声明有变化"
-description: "对照 langchain-google-genai 4.2.5 与 4.2.6 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "升级前对一遍采购单，免得安装时现场换菜。langchain-google-genai 4.2.5 → 4.2.6，langchain-core 的声明从「<2.0.0,>=1.3.2」变为「<2.0.0,>=1.4.7」。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/langchain-google-genai/4.2.6/#files", "publisher": "langchain-google-genai · PyPI"}

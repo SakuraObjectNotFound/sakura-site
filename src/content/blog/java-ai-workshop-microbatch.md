@@ -1,13 +1,13 @@
 ---
 title: "Computing the effective batch with gradient accumulation"
-description: "Two data-parallel replicas process eight examples each and accumulate several microsteps before an update."
+description: "The GPU serves small portions. How many make a batch? Two data-parallel replicas process eight examples each and accumulate several microsteps before an update."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
+summaryZh: "显存只装得下一小份，攒几份才算一批？两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
 ---
 
 Archive date 2026-02-07. First published on 2026-12-12.

@@ -1,6 +1,6 @@
 ---
 title: "langfuse 3.12.0 · ScoreDataType.visit 增加显式参数 correction"
-description: "对照 langfuse 的 3.11.2 和 3.12.0 两份 Python 发行文件，ScoreDataType.visit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "ScoreDataType.visit 在 langfuse 3.12.0 明列了 correction，3.11.2 的签名没列这一项。这次找不同，从括号里开始。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/langfuse/3.12.0/#files", "publisher": "langfuse · PyPI"}

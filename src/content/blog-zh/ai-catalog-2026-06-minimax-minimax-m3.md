@@ -1,6 +1,6 @@
 ---
 title: "MiniMax-M3 在 minimax 的输入单价记录"
-description: "2026-06-25 的 Models.dev 记录列出了 MiniMax-M3 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0036576 美元。"
+description: "按 Models.dev 2026-06-25 的 minimax 记录，MiniMax-M3 输入 8,192、输出 1,000 个 token，基础文本费约 0.0036576 美元。长问题、短回答，账单偏向哪一头？"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://github.com/anomalyco/models.dev/blob/abcc173390c0b3f5f3095c26de5bb09fe86ec23c/providers/minimax/models/MiniMax-M3.toml", "publisher": "Models.dev"}

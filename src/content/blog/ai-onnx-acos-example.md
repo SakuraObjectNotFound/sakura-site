@@ -1,13 +1,13 @@
 ---
 title: "Acos in ONNX — a one-element change"
-description: "Trace Acos on fixture test_acos_example at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_acos_example (opset 22), flat index 1 of x goes from 0 to 1. One edit, one changed output value. Do the indices match too?"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反余弦。固定 test_acos_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Acos（opset 22，test_acos_example）中，x 展平后下标 1 处的值从 0 改为 1。改一个，动一个。可它们的下标也一样吗？"
 ---
 
 Check the input domain before interpreting an angle in radians.

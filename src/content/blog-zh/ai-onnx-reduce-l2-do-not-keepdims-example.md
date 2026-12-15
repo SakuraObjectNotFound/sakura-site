@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceL2：移除归约轴"
-description: "在 ONNX 18 号算子集中观察欧几里得范数。固定 test_reduce_l2_do_not_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只揪出一个变化的位置，也值得顺着下标走一遍。ONNX ReduceL2（opset 18，test_reduce_l2_do_not_keepdims_example）中，data 展平后下标 6 处的值从 7 改为 8。"
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

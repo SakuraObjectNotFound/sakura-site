@@ -1,13 +1,13 @@
 ---
 title: "Zipf distribution — Sizing the share above a cutoff"
-description: "A lookup workload over thirty ranked keys with exponent 1.3. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A lookup workload over thirty ranked keys with exponent 1.3 (threshold 3). Landing on the line doesn’t count. The chance of going over is about 39.851995%."
 pubDate: 2026-09-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载，阈值为 3。刚好踩在线上不算出界，这次越线概率约为 39.851995%。"
 ---
 
 Probability above the cutoff ≈ **39.851995%**.

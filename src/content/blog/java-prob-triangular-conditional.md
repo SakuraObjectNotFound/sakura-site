@@ -1,13 +1,13 @@
 ---
 title: "Triangular distribution — Estimating a tail after the first cutoff"
-description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven (thresholds 4 → 8). Past the first gate, the chance of clearing the higher one is about 19.565217%. Count the survivors again."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期，两道门槛为 4 → 8。过了第一关，再过高门槛的把握约有 19.565217%。分母得重新点名。"
 ---
 
 Conditional probability ≈ **19.565217%**.

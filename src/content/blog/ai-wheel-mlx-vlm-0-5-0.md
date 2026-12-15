@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.5.0 · server.responses_endpoint adds the named parameter request"
-description: "Comparing the 0.4.4 and 0.5.0 Python distributions reveals a change to server.responses_endpoint. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. server.responses_endpoint names request explicitly in mlx-vlm 0.5.0. The 0.4.4 signature leaves it off the list."
 pubDate: 2026-05-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-06", "source": "https://pypi.org/project/mlx-vlm/0.5.0/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.4.4 和 0.5.0 两份 Python 发行文件，server.responses_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。server.responses_endpoint 在 mlx-vlm 0.5.0 明列了 request，0.4.4 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

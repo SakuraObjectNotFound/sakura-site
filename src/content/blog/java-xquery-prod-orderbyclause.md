@@ -1,13 +1,13 @@
 ---
 title: "Evaluating OrderByClause on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine OrderByClause. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with for $i in (1, 3, 2) order by $i return ($i, 2) on Java 17. Saxon-HE 12.5 returns these item counts in order — 6, 3, 3. Take only the first item. Which round leaves something behind?"
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 为序列定义排序。本例并排记录每次查询返回的条目数量和内容，跟踪 OrderByClause 在不同输入上的结果。"
+summaryZh: "从 for $i in (1, 3, 2) order by $i return ($i, 2) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 6、3、3 项。只拿第一项就走，哪一轮会落下东西？"
 ---
 
 The first query is `for $i in (1, 3, 2) order by $i return ($i, 2)`.

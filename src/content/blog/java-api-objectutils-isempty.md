@@ -1,13 +1,13 @@
 ---
 title: "Testing ObjectUtils.isEmpty with contrasting Java inputs"
-description: "Trace ObjectUtils.isEmpty in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An empty string walks in. Does the method name explain what follows? In Apache Commons Lang 3.17.0, ObjectUtils.isEmpty(\"\") returns true and ObjectUtils.isEmpty(\"  \") returns false."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.isEmpty 确认空值与长度为零的边界。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.isEmpty(\"\") 得到 true，ObjectUtils.isEmpty(\"  \") 得到 false。"
 ---
 
 `ObjectUtils.isEmpty("")` yields `true` and `ObjectUtils.isEmpty("  ")` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.32 · EMO.set_grad_checkpointing 的新定义"
-description: "逐项比对 timm 1.0.31 与 1.0.32 的 Python 源文件，本次记录定位到 EMO.set_grad_checkpointing。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "timm 1.0.31 → 1.0.32，新版源码里找到了 EMO.set_grad_checkpointing，旧包同一路径没有对应定义。两份源码玩找不同，这回多了一整段定义。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://pypi.org/project/timm/1.0.32/#files", "publisher": "timm · PyPI"}

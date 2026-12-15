@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "噬狗"
-description: "样样齐备的客店门可罗雀，原因就在客人见到掌柜之前。"
+description: "客店样样齐全，怎么没人进门？沿着客人进店的路，先看看第一位迎宾。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

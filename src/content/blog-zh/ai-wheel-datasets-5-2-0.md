@@ -1,6 +1,6 @@
 ---
 title: "datasets 5.2.0 · json.get_json_field_path_from_pyarrow_json_error 增加显式参数 examples"
-description: "对照 datasets 的 5.1.0 和 5.2.0 两份 Python 发行文件，json.get_json_field_path_from_pyarrow_json_error 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？datasets 5.1.0 → 5.2.0，json.get_json_field_path_from_pyarrow_json_error 新增显式参数 examples。"
 pubDate: 2026-11-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-09", "source": "https://pypi.org/project/datasets/5.2.0/#files", "publisher": "datasets · PyPI"}

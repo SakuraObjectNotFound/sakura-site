@@ -1,13 +1,13 @@
 ---
 title: "Evaluating format-time on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine format-time. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Attendance stays steady. Look closer at who showed up. Start with format-time(xs:time('12:01:01.133'), \"[f,2-4]\"). Saxon-HE 12.5 returns one item per query with these values in order — \"133\" → \"13\" → \"135000\"."
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 按图样输出时间。本例并排记录每次查询返回的条目数量和内容，跟踪 format-time 在不同输入上的结果。"
+summaryZh: "几轮点名人数没变，细看结果才有意思。从 format-time(xs:time('12:01:01.133'), \"[f,2-4]\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"133\" → \"13\" → \"135000\"。"
 ---
 
 The first query is `format-time(xs:time('12:01:01.133'), "[f,2-4]")`.

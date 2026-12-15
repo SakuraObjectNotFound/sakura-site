@@ -1,6 +1,6 @@
 ---
 title: "ultralytics 8.4.33 · tuner.run_ray_tune 增加显式参数 iterations"
-description: "对照 ultralytics 的 8.4.32 和 8.4.33 两份 Python 发行文件，tuner.run_ray_tune 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。tuner.run_ray_tune 在 ultralytics 8.4.33 明列了 iterations，8.4.32 的签名没列这一项。"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/ultralytics/8.4.33/#files", "publisher": "ultralytics · PyPI"}

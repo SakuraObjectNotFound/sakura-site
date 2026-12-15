@@ -1,6 +1,6 @@
 ---
 title: "解析长整数值（NumberUtils.createLong）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.createLong 解析长整数值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.createLong(\"12345\") 得到 12345，NumberUtils.createLong(\"+0xFFFFFFFF\") 得到 4294967295。两条样例，够不够戳破对方法名的第一印象？"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

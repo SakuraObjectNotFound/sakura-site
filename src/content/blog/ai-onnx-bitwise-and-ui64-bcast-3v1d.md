@@ -1,13 +1,13 @@
 ---
 title: "BitwiseAnd in ONNX — ui64 bcast 3v1d"
-description: "Trace BitwiseAnd on fixture test_bitwise_and_ui64_bcast_3v1d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Roll call at the output. Exactly one value raises its hand. In test_bitwise_and_ui64_bcast_3v1d (opset 18), flat index 30 of x goes from 732152370 to 732152371."
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位与。固定 test_bitwise_and_ui64_bcast_3v1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "满场输出，只有一处举手说数值变了。ONNX BitwiseAnd（opset 18，test_bitwise_and_ui64_bcast_3v1d）中，x 展平后下标 30 处的值从 732152370 改为 732152371。"
 ---
 
 A cleared bit in the mask suppresses that bit in the result.

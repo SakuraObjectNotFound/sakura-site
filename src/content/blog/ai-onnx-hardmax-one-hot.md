@@ -1,13 +1,13 @@
 ---
 title: "Hardmax in ONNX — one hot"
-description: "Trace Hardmax on fixture test_hardmax_one_hot at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "So much for bringing just one friend. The edit changes 2 output values. In test_hardmax_one_hot (opset 13), flat index 2 of x goes from 3 to 4."
 pubDate: 2026-11-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察最大项独热掩码。固定 test_hardmax_one_hot 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁说一人只能带一位朋友？输出端有 2 处变化。ONNX Hardmax（opset 13，test_hardmax_one_hot）中，x 展平后下标 2 处的值从 3 改为 4。"
 ---
 
 A score can move while the winning position keeps the same one-hot mask.

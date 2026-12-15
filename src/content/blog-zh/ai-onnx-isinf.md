@@ -1,6 +1,6 @@
 ---
 title: "ONNX IsInf：无穷值识别的单点扰动"
-description: "在 ONNX 20 号算子集中观察无穷值识别。固定 test_isinf 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX IsInf 的 test_isinf 样例里，x 展平后下标 3 处的值从 2.8 改为 3.8，其余输入不动。给输入留个记号，输出端却找不到超出容差的痕迹。"
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

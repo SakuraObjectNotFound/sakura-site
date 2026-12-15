@@ -1,10 +1,10 @@
 ---
 title: "Pass a remaining deadline to each workflow step"
-description: "A ten-second retrieval timeout makes little sense with two seconds left on the parent. Use readings from one monotonic clock and cap the step by the remaining budget."
+description: "Two seconds left. Every subtask would like both of them. A ten-second retrieval timeout makes little sense with two seconds left on the parent. Use readings from one monotonic clock and cap the step by the remaining budget."
 pubDate: "2026-12-08"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "父请求只剩两秒时，给检索步骤配置十秒超时会拖住整条链。用同一单调时钟的毫秒值比较局部上限和剩余时间，零表示跳过。"
+summaryZh: "总共只剩两秒，每个子任务都想再要两秒。父请求只剩两秒时，给检索步骤配置十秒超时会拖住整条链。用同一单调时钟的毫秒值比较局部上限和剩余时间，零表示跳过。"
 ---
 
 > Series date 2026-12-08. Written and first posted on 12 December 2026.

@@ -1,13 +1,13 @@
 ---
 title: "Pad in ONNX — edge pad"
-description: "Trace Pad on fixture test_edge_pad at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One input stands up. 2 output positions follow. In test_edge_pad (opset 23), flat index 30 of x goes from 0 to 1."
 pubDate: 2026-10-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察边界填充。固定 test_edge_pad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入只动一格，输出却有 2 处跟着起身。ONNX Pad（opset 23，test_edge_pad）中，x 展平后下标 30 处的值从 0 改为 1。"
 ---
 
 The padding mode determines whether edge values are copied, reflected or replaced by a constant.

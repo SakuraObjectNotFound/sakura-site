@@ -1,13 +1,13 @@
 ---
 title: "Range in ONNX — float type positive delta"
-description: "Trace Range on fixture test_range_float_type_positive_delta at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One input stands up. 2 output positions follow. In test_range_float_type_positive_delta (opset 11), flat index 0 of start goes from 1 to 2."
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察创建等步长序列。固定 test_range_float_type_positive_delta 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入只动一格，输出却有 2 处跟着起身。ONNX Range（opset 11，test_range_float_type_positive_delta）中，start 展平后下标 0 处的值从 1 改为 2。"
 ---
 
 Changing an endpoint can affect both output length and contents.

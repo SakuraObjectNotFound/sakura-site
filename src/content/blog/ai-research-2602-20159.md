@@ -1,6 +1,6 @@
 ---
 title: "Testing whether a video model follows a change over time"
-description: "VBVR collects visual reasoning tasks involving changes over time. A reviewer can score what appears in the final frame separately from how the scene got there."
+description: "The final frame won’t tell you who swapped seats. Follow the changes through a VBVR video task."
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://arxiv.org/abs/2602.20159v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "VBVR 收集了需要沿时间追踪关系的视觉推理任务。评卷时可以把“最后出现了什么”和“中途怎样变化”分成两道题。"
+summaryZh: "只看大结局，猜不出谁换了座位。跟着 VBVR 一帧帧找变化，检查模型有没有看懂过程。"
 ---
 
 ## End two clips on the same frame

@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "捕鼠"
-description: "一只猫把老鼠和鸡都捉尽之后，父子为它的去留争了起来。"
+description: "老鼠抓光了，鸡也没剩下。给这只猫打年终分，父子俩能差出多少？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "用三种问法检查 Milvus 的混合检索"
-description: "LangChain4j 1.19.0 更新了 Milvus 集成并支持混合搜索。只收集一种问法，很难看出文本匹配和向量召回分别贡献了什么。"
+description: "同一个问题换三件外套，看看 Milvus 还能不能认出来。LangChain4j 1.19.0 更新了 Milvus 集成并支持混合搜索。只收集一种问法，很难看出文本匹配和向量召回分别贡献了什么。"
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "xgboost 3.4.0 · continuation.run_training_continuation_determinism 增加显式参数 learning_to_rank"
-description: "对照 xgboost 的 3.3.0 和 3.4.0 两份 Python 发行文件，continuation.run_training_continuation_determinism 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "xgboost 3.3.0 → 3.4.0，continuation.run_training_continuation_determinism 新增显式参数 learning_to_rank。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/xgboost/3.4.0/#files", "publisher": "xgboost · PyPI"}

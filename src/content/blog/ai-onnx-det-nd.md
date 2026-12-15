@@ -1,13 +1,13 @@
 ---
 title: "Det in ONNX — nd"
-description: "Trace Det on fixture test_det_nd at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Guess how far the change travels. The output count stops at one. In test_det_nd (opset 22), flat index 6 of x goes from 2 to 3."
 pubDate: 2026-11-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察矩阵行列式。固定 test_det_nd 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX Det（opset 22，test_det_nd）中，x 展平后下标 6 处的值从 2 改为 3。"
 ---
 
 A one-entry change depends on the rest of the matrix through its cofactor.

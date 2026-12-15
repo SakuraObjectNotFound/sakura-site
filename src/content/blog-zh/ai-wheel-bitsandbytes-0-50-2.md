@@ -1,6 +1,6 @@
 ---
 title: "bitsandbytes 0.50.2 · kernels_4bit.quantize_fp4_blockwise_kernel 增加显式参数 absmax_elements"
-description: "对照 bitsandbytes 的 0.50.1 和 0.50.2 两份 Python 发行文件，kernels_4bit.quantize_fp4_blockwise_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。bitsandbytes 0.50.1 → 0.50.2，kernels_4bit.quantize_fp4_blockwise_kernel 新增显式参数 absmax_elements。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/bitsandbytes/0.50.2/#files", "publisher": "bitsandbytes · PyPI"}

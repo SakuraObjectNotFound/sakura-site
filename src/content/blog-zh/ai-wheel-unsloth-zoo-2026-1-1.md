@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.1.1 · gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers 的新定义"
-description: "逐项比对 unsloth-zoo 2025.12.8 与 2026.1.1 的 Python 源文件，本次记录定位到 gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "两份源码玩找不同，这回多了一整段定义。unsloth-zoo 2025.12.8 → 2026.1.1，新版源码里找到了 gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers，旧包同一路径没有对应定义。"
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-04", "source": "https://pypi.org/project/unsloth-zoo/2026.1.1/#files", "publisher": "unsloth-zoo · PyPI"}

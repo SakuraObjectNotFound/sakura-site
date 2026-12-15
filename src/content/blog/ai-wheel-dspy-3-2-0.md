@@ -1,13 +1,13 @@
 ---
 title: "dspy 3.2.0 · clients.configure_cache adds the named parameter restrict_pickle"
-description: "Comparing the 3.1.3 and 3.2.0 Python distributions reveals a change to clients.configure_cache. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? dspy 3.2.0 adds restrict_pickle to the named parameters of clients.configure_cache compared with 3.1.3."
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-21", "source": "https://pypi.org/project/dspy/3.2.0/#files", "publisher": "dspy · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 dspy 的 3.1.3 和 3.2.0 两份 Python 发行文件，clients.configure_cache 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？dspy 3.1.3 → 3.2.0，clients.configure_cache 新增显式参数 restrict_pickle。"
 updatedDate: 2026-12-12
 ---
 

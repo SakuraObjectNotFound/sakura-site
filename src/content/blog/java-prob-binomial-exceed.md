@@ -1,13 +1,13 @@
 ---
 title: "Binomial distribution — Sizing the share above a cutoff"
-description: "Manual reviews in twelve independent jobs, each with review probability 0.3. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Manual reviews in twelve independent jobs, each with review probability 0.3 (threshold 4). Landing on the line doesn’t count. The chance of going over is about 27.634453%."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核，阈值为 4。刚好踩在线上不算出界，这次越线概率约为 27.634453%。"
 ---
 
 Probability above the cutoff ≈ **27.634453%**.

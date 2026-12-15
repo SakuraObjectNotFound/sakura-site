@@ -1,6 +1,6 @@
 ---
 title: "Checking ONNX IR and operator-set compatibility separately"
-description: "ONNX 1.23.0 advanced the IR from 13 to 14 on September 18 and added SwiGLU. The model container and its operator semantics have separate version numbers."
+description: "A model carries two version IDs. ONNX 1.23.0 moves IR from 13 to 14. Check the opset on its own merits."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/on
 tags: ["AI News", "onnx"]
 featured: false
 draft: false
-summaryZh: "9 月 18 日的 ONNX 1.23.0 将 IR 从 13 提升到 14，并记录了 SwiGLU 算子。容器格式和算子语义各有版本，部署记录需要两项。"
+summaryZh: "模型文件带着两张版本证件。ONNX 1.23.0 把 IR 从 13 升到 14，算子集那张还得单独看。"
 ---
 
 Archive date 2026-09-19. First published on 2026-12-12.

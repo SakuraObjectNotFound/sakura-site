@@ -1,6 +1,6 @@
 ---
 title: "取得朝目标方向相邻的浮点数（FastMath.nextAfter）"
-description: "用 Apache Commons Math 3.6.1 的 FastMath.nextAfter 取得朝目标方向相邻的浮点数。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "两个调用放到一起，比背签名管用。用 Apache Commons Math 3.6.1 试一次，FastMath.nextAfter(Float.NaN, 0F) 得到 NaN，FastMath.nextAfter(8.0, 2.142222222222222) 得到 7.999999999999999。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

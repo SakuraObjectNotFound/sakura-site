@@ -1,13 +1,13 @@
 ---
 title: "deepeval 3.9.8 · utils.validate_evaluate_inputs drops the named parameter goldens"
-description: "Comparing the 3.9.7 and 3.9.8 Python distributions reveals a change to utils.validate_evaluate_inputs. The source definitions identify the named parameters and which ones have no default."
+description: "From deepeval 3.9.7 to 3.9.8, utils.validate_evaluate_inputs drops goldens from its explicit parameter list. A vacant seat on the parameter list. Look for clues at the call site."
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-26", "source": "https://pypi.org/project/deepeval/3.9.8/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 3.9.7 和 3.9.8 两份 Python 发行文件，utils.validate_evaluate_inputs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "deepeval 3.9.7 → 3.9.8，utils.validate_evaluate_inputs 不再显式列出 goldens。参数表上空了个座，往调用处找找线索。"
 updatedDate: 2026-12-12
 ---
 

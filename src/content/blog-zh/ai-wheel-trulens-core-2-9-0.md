@@ -1,6 +1,6 @@
 ---
 title: "trulens-core 2.9.0 · TruSession.get_leaderboard 增加显式参数 format"
-description: "对照 trulens-core 的 2.8.1 和 2.9.0 两份 Python 发行文件，TruSession.get_leaderboard 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。从 trulens-core 2.8.1 升到 2.9.0，format 出现在 TruSession.get_leaderboard 的显式形参里。"
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-23", "source": "https://pypi.org/project/trulens-core/2.9.0/#files", "publisher": "trulens-core · PyPI"}

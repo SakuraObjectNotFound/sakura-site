@@ -1,13 +1,13 @@
 ---
 title: "GRU in ONNX — defaults"
-description: "Trace GRU on fixture test_gru_defaults at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A ripple reaches 5 output positions beyond tolerance. In test_gru_defaults (opset 22), flat index 3 of X goes from 4 to 5."
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察门控循环状态。固定 test_gru_defaults 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这次有连锁反应，5 个输出位置的差异越过了容差。ONNX GRU（opset 22，test_gru_defaults）中，X 展平后下标 3 处的值从 4 改为 5。"
 ---
 
 Update and reset gates determine how a changed input is retained at later steps.

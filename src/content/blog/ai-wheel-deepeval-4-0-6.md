@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.0.6 · Synthesizer.generate_goldens_from_contexts adds the named parameter context_chunk_source_files"
-description: "Comparing the 4.0.5 and 4.0.6 Python distributions reveals a change to Synthesizer.generate_goldens_from_contexts. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Synthesizer.generate_goldens_from_contexts names context_chunk_source_files explicitly in deepeval 4.0.6. The 4.0.5 signature leaves it off the list."
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/project/deepeval/4.0.6/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 4.0.5 和 4.0.6 两份 Python 发行文件，Synthesizer.generate_goldens_from_contexts 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？Synthesizer.generate_goldens_from_contexts 在 deepeval 4.0.6 明列了 context_chunk_source_files，4.0.5 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.3.1 · the Python installation requirement"
-description: "Compare the unsloth-zoo manifests for 2026.2.1 and 2026.3.1 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In unsloth-zoo, Requires-Python went from “<3.14,>=3.9” in 2026.2.1 to “<3.15,>=3.9” in 2026.3.1. The wheel has arrived. Will it fit the axle?"
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-03", "source": "https://pypi.org/project/unsloth-zoo/2026.3.1/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 2026.2.1 与 2026.3.1 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "unsloth-zoo 2026.2.1 → 2026.3.1，Requires-Python 的声明从「<3.14,>=3.9」变为「<3.15,>=3.9」。轮子到了，先看看车轴配不配。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.4.0 · google-genai in the dependency manifest"
-description: "Compare the langchain-google-genai manifests for 4.3.7 and 4.4.0 to see how google-genai affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In langchain-google-genai, google-genai went from “<3.0.0,>=1.65.0” in 4.3.7 to “<3.0.0,>=2.20.0” in 4.4.0."
 pubDate: 2026-09-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/project/langchain-google-genai/4.4.0/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.3.7 与 4.4.0 的发行元数据，检查 google-genai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。langchain-google-genai 4.3.7 → 4.4.0，google-genai 的声明从「<3.0.0,>=1.65.0」变为「<3.0.0,>=2.20.0」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "替换正则的全部匹配（RegExUtils.replaceAll）"
-description: "用 Apache Commons Lang 3.17.0 的 RegExUtils.replaceAll 替换正则的全部匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.replaceAll(\"\", \"\", \"zzz\") 得到 zzz，RegExUtils.replaceAll(\"abc\", \"\", \"ZZ\") 得到 ZZaZZbZZcZZ。"
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

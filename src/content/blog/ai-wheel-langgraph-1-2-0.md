@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.2.0 · func.task adds the named parameter timeout"
-description: "Comparing the 1.1.10 and 1.2.0 Python distributions reveals a change to func.task. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? func.task names timeout explicitly in langgraph 1.2.0. The 1.1.10 signature leaves it off the list."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/langgraph/1.2.0/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 的 1.1.10 和 1.2.0 两份 Python 发行文件，func.task 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？func.task 在 langgraph 1.2.0 明列了 timeout，1.1.10 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

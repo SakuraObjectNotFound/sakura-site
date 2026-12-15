@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.indexOfDifference with contrasting Java inputs"
-description: "Trace StringUtils.indexOfDifference in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Today’s special guest goes by the name of null. In Apache Commons Lang 3.17.0, StringUtils.indexOfDifference(\"abc\") returns -1 and StringUtils.indexOfDifference(\"\", null) returns 0."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.indexOfDifference 返回首个不一致位置。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，StringUtils.indexOfDifference(\"abc\") 得到 -1，StringUtils.indexOfDifference(\"\", null) 得到 0。"
 ---
 
 `StringUtils.indexOfDifference("abc")` yields `-1` and `StringUtils.indexOfDifference("", null)` yields `0`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,13 +1,13 @@
 ---
 title: "lm-eval 0.4.11 · VLLM_VLM.loglikelihood_rolling adds the named parameter disable_tqdm"
-description: "Comparing the 0.4.10 and 0.4.11 Python distributions reveals a change to VLLM_VLM.loglikelihood_rolling. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. VLLM_VLM.loglikelihood_rolling names disable_tqdm explicitly in lm-eval 0.4.11. The 0.4.10 signature leaves it off the list."
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-13", "source": "https://pypi.org/project/lm-eval/0.4.11/#files", "publisher": "lm-eval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 lm-eval 的 0.4.10 和 0.4.11 两份 Python 发行文件，VLLM_VLM.loglikelihood_rolling 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。VLLM_VLM.loglikelihood_rolling 在 lm-eval 0.4.11 明列了 disable_tqdm，0.4.10 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "pymupdf4llm 2.0 · psutil 的依赖声明有变化"
-description: "对照 pymupdf4llm 1.28.2 与 2.0 的发行元数据，检查 psutil 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "这趟升级带谁同行，发行包和锁文件得分开问。pymupdf4llm 1.28.2 → 2.0，psutil 的声明从「未限定版本」变为「未列入直接依赖」。"
 pubDate: 2026-10-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-19", "source": "https://pypi.org/project/pymupdf4llm/2.0/#files", "publisher": "pymupdf4llm · PyPI"}

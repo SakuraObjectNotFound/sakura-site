@@ -1,6 +1,6 @@
 ---
 title: "pymilvus 2.6.13 · decorators.deprecated 增加显式参数 api_name"
-description: "对照 pymilvus 的 2.6.12 和 2.6.13 两份 Python 发行文件，decorators.deprecated 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？pymilvus 2.6.12 → 2.6.13，decorators.deprecated 新增显式参数 api_name。"
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/pymilvus/2.6.13/#files", "publisher": "pymilvus · PyPI"}

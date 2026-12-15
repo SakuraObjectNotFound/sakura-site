@@ -1,6 +1,6 @@
 ---
 title: "ONNX MaxPool：2 维 向上取整"
-description: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_2d_ceil 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入这边忙着改数，输出那边全在容差里喝茶。ONNX MaxPool（opset 22，test_maxpool_2d_ceil）中，x 展平后下标 8 处的值从 9 改为 10。"
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

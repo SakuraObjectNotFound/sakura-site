@@ -1,6 +1,6 @@
 ---
 title: "dspy 3.3.1 · mcp.convert_mcp_tool 增加显式参数 result_mode"
-description: "对照 dspy 的 3.3.0 和 3.3.1 两份 Python 发行文件，mcp.convert_mcp_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。dspy 3.3.0 → 3.3.1，mcp.convert_mcp_tool 新增显式参数 result_mode。"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/dspy/3.3.1/#files", "publisher": "dspy · PyPI"}

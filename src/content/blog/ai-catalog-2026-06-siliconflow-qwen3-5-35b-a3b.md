@@ -1,13 +1,13 @@
 ---
 title: "Qwen/Qwen3.5-35B-A3B on siliconflow: the output rate record"
-description: "The 2026-06-27 catalog entry for Qwen/Qwen3.5-35B-A3B records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.00376608."
+description: "At siliconflow rates in Models.dev on 2026-06-27, Qwen/Qwen3.5-35B-A3B costs about USD 0.00376608 in base text fees for 8,192 tokens in and 1,000 out. The model can keep talking. The calculator gets one number."
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-27", "source": "https://github.com/anomalyco/models.dev/blob/521bb2c01f05b42560adfa55d2a8acc9ba0e08ba/providers/siliconflow/models/Qwen/Qwen3.5-35B-A3B.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "siliconflow"]
 featured: false
 draft: false
-summaryZh: "2026-06-27 的 Models.dev 记录列出了 Qwen/Qwen3.5-35B-A3B 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00376608 美元。"
+summaryZh: "按 Models.dev 2026-06-27 的 siliconflow 记录，Qwen/Qwen3.5-35B-A3B 输入 8,192、输出 1,000 个 token，基础文本费约 0.00376608 美元。模型可以多聊几句，计算器只报一个数。"
 updatedDate: 2026-12-12
 ---
 

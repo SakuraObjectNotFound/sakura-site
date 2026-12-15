@@ -1,13 +1,13 @@
 ---
 title: "Pascal distribution — Converting a tail into an expected count"
-description: "Failures before three successes with per-attempt success probability 0.4. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Failures before three successes with per-attempt success probability 0.4 (cutoff 7). Scale the probability up to a thousand trials. Pencil in about 167.2897536 overruns."
 pubDate: 2026-02-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数，超限门槛为 7。把超限概率放大一千倍，就有了每千次约 167.2897536 次的心理准备。"
 ---
 
 Expected count per 1,000 trials ≈ **167.2897536**.

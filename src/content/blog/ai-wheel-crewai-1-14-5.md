@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.14.5 · human_feedback.human_feedback adds the named parameter learn_strict"
-description: "Comparing the 1.14.4 and 1.14.5 Python distributions reveals a change to human_feedback.human_feedback. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. crewai 1.14.5 adds learn_strict to the named parameters of human_feedback.human_feedback compared with 1.14.4."
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-18", "source": "https://pypi.org/project/crewai/1.14.5/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.14.4 和 1.14.5 两份 Python 发行文件，human_feedback.human_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。crewai 1.14.4 → 1.14.5，human_feedback.human_feedback 新增显式参数 learn_strict。"
 updatedDate: 2026-12-12
 ---
 

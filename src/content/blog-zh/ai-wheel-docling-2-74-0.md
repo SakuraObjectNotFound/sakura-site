@@ -1,6 +1,6 @@
 ---
 title: "docling 2.74.0 · DoclingParseDocumentBackend.load_page 增加显式参数 create_words"
-description: "对照 docling 的 2.73.1 和 2.74.0 两份 Python 发行文件，DoclingParseDocumentBackend.load_page 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。DoclingParseDocumentBackend.load_page 在 docling 2.74.0 明列了 create_words，2.73.1 的签名没列这一项。"
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://pypi.org/project/docling/2.74.0/#files", "publisher": "docling · PyPI"}

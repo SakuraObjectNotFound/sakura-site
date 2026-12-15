@@ -1,13 +1,13 @@
 ---
 title: "comet-ml 3.58.0 · trial_save_logger.log_checkpoint appears in the wheel"
-description: "A comparison of comet-ml 3.57.4 and 3.58.0 locates a change at trial_save_logger.log_checkpoint. Both original wheels are available to inspect the definition and its arguments."
+description: "Before blaming autocomplete, see which release your editor opened. comet-ml 3.58.0 defines trial_save_logger.log_checkpoint. The same path in 3.57.4 has no matching definition."
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://pypi.org/project/comet-ml/3.58.0/#files", "publisher": "comet-ml · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 comet-ml 3.57.4 与 3.58.0 的 Python 源文件，本次记录定位到 trial_save_logger.log_checkpoint。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "别急着怪编辑器没补全，先看它打开的是哪一版。comet-ml 3.57.4 → 3.58.0，新版源码里找到了 trial_save_logger.log_checkpoint，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

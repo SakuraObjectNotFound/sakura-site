@@ -1,6 +1,6 @@
 ---
 title: "deepeval 3.9.8 · utils.validate_evaluate_inputs 移除显式参数 goldens"
-description: "对照 deepeval 的 3.9.7 和 3.9.8 两份 Python 发行文件，utils.validate_evaluate_inputs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "deepeval 3.9.7 → 3.9.8，utils.validate_evaluate_inputs 不再显式列出 goldens。参数表上空了个座，往调用处找找线索。"
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-26", "source": "https://pypi.org/project/deepeval/3.9.8/#files", "publisher": "deepeval · PyPI"}

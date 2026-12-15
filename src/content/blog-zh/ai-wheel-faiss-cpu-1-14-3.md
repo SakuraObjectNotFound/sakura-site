@@ -1,6 +1,6 @@
 ---
 title: "faiss-cpu 1.14.3 · VisitedTable.reserve 增加显式参数 arg2"
-description: "对照 faiss-cpu 的 1.14.2 和 1.14.3 两份 Python 发行文件，VisitedTable.reserve 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。faiss-cpu 1.14.2 → 1.14.3，VisitedTable.reserve 新增显式参数 arg2。"
 pubDate: 2026-06-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-13", "source": "https://pypi.org/project/faiss-cpu/1.14.3/#files", "publisher": "faiss-cpu · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "grok-4.20-0309-reasoning on xai: the context limit record"
-description: "The 2026-06-09 catalog entry for grok-4.20-0309-reasoning records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.01274."
+description: "Line up the zeroes to price a single call. Price 8,192 input and 1,000 output tokens for grok-4.20-0309-reasoning on xai using the 2026-06-09 Models.dev snapshot. Base text cost comes to about USD 0.01274."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://github.com/anomalyco/models.dev/blob/b6e8a23d766e720bf00882d9707670184d336fe6/providers/xai/models/grok-4.20-0309-reasoning.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "xai"]
 featured: false
 draft: false
-summaryZh: "2026-06-09 的 Models.dev 记录列出了 grok-4.20-0309-reasoning 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.01274 美元。"
+summaryZh: "把长串的零排整齐，就知道一次调用值多少。2026-06-09 的 Models.dev 给 xai 上的 grok-4.20-0309-reasoning 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.01274 美元。"
 updatedDate: 2026-12-12
 ---
 

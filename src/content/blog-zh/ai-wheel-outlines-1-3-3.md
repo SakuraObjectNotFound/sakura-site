@@ -1,6 +1,6 @@
 ---
 title: "outlines 1.3.3 · jsonpath-ng 的依赖声明有变化"
-description: "对照 outlines 1.3.2 与 1.3.3 的发行元数据，检查 jsonpath-ng 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "依赖名单重新点名，锁文件里坐着哪一版？outlines 1.3.2 → 1.3.3，jsonpath-ng 的声明从「未限定版本」变为「未列入直接依赖」。"
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/outlines/1.3.3/#files", "publisher": "outlines · PyPI"}

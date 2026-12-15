@@ -1,13 +1,13 @@
 ---
 title: "speechbrain 1.1.1 · dataio.load_data_csv adds the named parameter col_types"
-description: "Comparing the 1.1.0 and 1.1.1 Python distributions reveals a change to dataio.load_data_csv. The source definitions identify the named parameters and which ones have no default."
+description: "speechbrain 1.1.1 adds col_types to the named parameters of dataio.load_data_csv compared with 1.1.0. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/speechbrain/1.1.1/#files", "publisher": "speechbrain · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 speechbrain 的 1.1.0 和 1.1.1 两份 Python 发行文件，dataio.load_data_csv 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "speechbrain 1.1.0 → 1.1.1，dataio.load_data_csv 新增显式参数 col_types。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

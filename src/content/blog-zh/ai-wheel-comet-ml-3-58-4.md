@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.58.4 · connection_helpers.get_clientlib_params 移除显式参数 api_key"
-description: "对照 comet-ml 的 3.58.3 和 3.58.4 两份 Python 发行文件，connection_helpers.get_clientlib_params 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表上空了个座，往调用处找找线索。comet-ml 3.58.3 → 3.58.4，connection_helpers.get_clientlib_params 不再显式列出 api_key。"
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://pypi.org/project/comet-ml/3.58.4/#files", "publisher": "comet-ml · PyPI"}

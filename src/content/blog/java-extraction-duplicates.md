@@ -1,10 +1,10 @@
 ---
 title: "Detect duplicate invoice lines by source position"
-description: "The same product can legitimately appear twice. Use a unique source position for each line, adding a page number on multi-page invoices."
+description: "One purchase, two appearances on the invoice. The same product can legitimately appear twice. Use a unique source position for each line, adding a page number on multi-page invoices."
 pubDate: "2026-06-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
+summaryZh: "发票只买过一次，明细怎么报了两遍？同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
 ---
 
 > Series date 2026-06-28. Written and first posted on 12 December 2026.

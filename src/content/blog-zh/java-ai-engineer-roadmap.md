@@ -1,6 +1,6 @@
 ---
 title: "Java 开发者转 AI 工程：从辅助编程到第一个应用"
-description: "用 Java 与 Spring Boot 建立 AI 工程学习路线：模型接口、RAG、工具调用、评估与安全。"
+description: "会写 Spring Boot，第一款 AI 应用还缺哪几块？从一次模型调用走到 RAG，把学习路线写成能运行的项目。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]

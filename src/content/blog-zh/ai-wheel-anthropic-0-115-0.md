@@ -1,6 +1,6 @@
 ---
 title: "anthropic 0.115.0 · Events.stream 增加显式参数 event_deltas"
-description: "对照 anthropic 的 0.114.0 和 0.115.0 两份 Python 发行文件，Events.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。从 anthropic 0.114.0 升到 0.115.0，event_deltas 出现在 Events.stream 的显式形参里。"
 pubDate: 2026-07-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-30", "source": "https://pypi.org/project/anthropic/0.115.0/#files", "publisher": "anthropic · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "markitdown 0.1.8 · the Python installation requirement"
-description: "Compare the markitdown manifests for 0.1.7 and 0.1.8 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "The wheel has arrived. Will it fit the axle? In markitdown, Requires-Python went from “>=3.10” in 0.1.7 to “<3.15,>=3.10” in 0.1.8."
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/markitdown/0.1.8/#files", "publisher": "markitdown · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 markitdown 0.1.7 与 0.1.8 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "轮子到了，先看看车轴配不配。markitdown 0.1.7 → 0.1.8，Requires-Python 的声明从「>=3.10」变为「<3.15,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

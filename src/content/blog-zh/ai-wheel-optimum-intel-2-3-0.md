@@ -1,6 +1,6 @@
 ---
 title: "optimum-intel 2.3.0 · Qwen3DFlashDecoderLayer.forward 增加显式参数 block_rows"
-description: "对照 optimum-intel 的 2.2.0 和 2.3.0 两份 Python 发行文件，Qwen3DFlashDecoderLayer.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？optimum-intel 2.2.0 → 2.3.0，Qwen3DFlashDecoderLayer.forward 新增显式参数 block_rows。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/optimum-intel/2.3.0/#files", "publisher": "optimum-intel · PyPI"}

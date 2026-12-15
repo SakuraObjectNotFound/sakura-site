@@ -1,13 +1,13 @@
 ---
 title: "jax 0.10.0 · scipy in the dependency manifest"
-description: "Compare the jax manifests for 0.9.2 and 0.10.0 to see how scipy affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In jax, scipy went from “>=1.13” in 0.9.2 to “>=1.14” in 0.10.0."
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/jax/0.10.0/#files", "publisher": "jax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 jax 0.9.2 与 0.10.0 的发行元数据，检查 scipy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。jax 0.9.2 → 0.10.0，scipy 的声明从「>=1.13」变为「>=1.14」。"
 updatedDate: 2026-12-12
 ---
 

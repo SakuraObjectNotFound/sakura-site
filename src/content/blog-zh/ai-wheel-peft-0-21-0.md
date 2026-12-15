@@ -1,6 +1,6 @@
 ---
 title: "peft 0.21.0 · UniLoraLayer.update_layer 增加显式参数 config"
-description: "对照 peft 的 0.20.0 和 0.21.0 两份 Python 发行文件，UniLoraLayer.update_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。UniLoraLayer.update_layer 在 peft 0.21.0 明列了 config，0.20.0 的签名没列这一项。"
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://pypi.org/project/peft/0.21.0/#files", "publisher": "peft · PyPI"}

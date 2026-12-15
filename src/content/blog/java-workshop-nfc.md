@@ -1,13 +1,13 @@
 ---
 title: "Normalising accents before indexing a search term"
-description: "A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
+description: "An accent sometimes takes a seat of its own. Will search recognize the word? A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
+summaryZh: "重音符号有时自己占个座，搜索框能认出老朋友吗？同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
 ---
 
 Archive date 2026-01-01. First published on 2026-12-12.

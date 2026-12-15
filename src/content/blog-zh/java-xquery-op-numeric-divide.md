@@ -1,6 +1,6 @@
 ---
 title: "数值除法：Java 查询实验 numeric-divide"
-description: "在 Java 17 中用 Saxon-HE 12.5 数值除法。本例并排记录每次查询返回的条目数量和内容，跟踪 numeric-divide 在不同输入上的结果。"
+description: "从 (xs:double(3) div xs:untypedAtomic(\"3\")) eq 1 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:float。几轮点名人数没变，细看结果才有意思。"
 pubDate: 2026-09-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

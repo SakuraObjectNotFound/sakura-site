@@ -1,6 +1,6 @@
 ---
 title: "faiss-cpu 1.16.0 · Index.train 移除显式参数 n"
-description: "对照 faiss-cpu 的 1.15.1 和 1.16.0 两份 Python 发行文件，Index.train 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "搜一搜旧关键字，看看谁还拿着昨天的名单。faiss-cpu 1.15.1 → 1.16.0，Index.train 不再显式列出 n。"
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-10", "source": "https://pypi.org/project/faiss-cpu/1.16.0/#files", "publisher": "faiss-cpu · PyPI"}

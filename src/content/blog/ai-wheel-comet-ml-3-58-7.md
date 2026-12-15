@@ -1,13 +1,13 @@
 ---
 title: "comet-ml 3.58.7 · BaseApiClient.update_api_key appears in the wheel"
-description: "A comparison of comet-ml 3.58.6 and 3.58.7 locates a change at BaseApiClient.update_api_key. Both original wheels are available to inspect the definition and its arguments."
+description: "comet-ml 3.58.7 defines BaseApiClient.update_api_key. The same path in 3.58.6 has no matching definition. Which parameters did the new definition bring along?"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/comet-ml/3.58.7/#files", "publisher": "comet-ml · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 comet-ml 3.58.6 与 3.58.7 的 Python 源文件，本次记录定位到 BaseApiClient.update_api_key。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "comet-ml 3.58.6 → 3.58.7，新版源码里找到了 BaseApiClient.update_api_key，旧包同一路径没有对应定义。多出来的定义带了哪些形参来报到？"
 updatedDate: 2026-12-12
 ---
 

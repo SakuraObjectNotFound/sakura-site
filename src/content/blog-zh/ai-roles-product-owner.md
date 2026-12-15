@@ -1,6 +1,6 @@
 ---
 title: "产品经理怎样验收一项 AI 摘要功能"
-description: "从三条用户需要倒推验收样例，交付别人能独立打分的一页表格。"
+description: "「摘要写得挺好」值几分？把三条用户需求改成一页验收样例，交给没参加会议的人独立打分。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}

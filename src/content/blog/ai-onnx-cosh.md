@@ -1,13 +1,13 @@
 ---
 title: "Cosh in ONNX — a one-element change"
-description: "Trace Cosh on fixture test_cosh at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_cosh (opset 22) while flat index 30 of x goes from 0.1549474 to 1.154947. A round of spot the difference with exactly one output value to circle."
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察双曲余弦。固定 test_cosh 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Cosh 的 test_cosh 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。在输出里玩找不同，这局只需圈一处。"
 ---
 
 Positive and negative arguments of equal magnitude have the same result.

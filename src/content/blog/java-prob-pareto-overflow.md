@@ -1,13 +1,13 @@
 ---
 title: "Pareto distribution — Converting a tail into an expected count"
-description: "A heavy-tail model for objects at least 2 MB in size, with shape three. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A heavy-tail model for objects at least 2 MB in size, with shape three (cutoff 5). Budget for a thousand trials and the expected overrun count lands near 64."
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型，超限门槛为 5。给一千次试验备本账，超限次数的期望约为 64。"
 ---
 
 Expected count per 1,000 trials ≈ **64**.

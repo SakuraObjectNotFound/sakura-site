@@ -1,13 +1,13 @@
 ---
 title: "Pad in ONNX — wrap pad"
-description: "Trace Pad on fixture test_wrap_pad at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_wrap_pad (opset 23) while flat index 30 of x goes from 0 to 1. Spot the difference gets busy with 2 changed output values."
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察边界填充。固定 test_wrap_pad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Pad 的 test_wrap_pad 样例里，x 展平后下标 30 处的值从 0 改为 1，其余输入不动。找不同有点费眼睛，这一轮输出共变了 2 处。"
 ---
 
 The padding mode determines whether edge values are copied, reflected or replaced by a constant.

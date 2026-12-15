@@ -1,6 +1,6 @@
 ---
 title: "从节点提取原子值：Java 查询实验 data"
-description: "在 Java 17 中用 Saxon-HE 12.5 从节点提取原子值。本例并排记录每次查询返回的条目数量和内容，跟踪 data 在不同输入上的结果。"
+description: "从 fn:data((xs:nonPositiveInteger(\"0\"))) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:nonPositiveInteger → xs:float → xs:unsignedShort。每轮一样多，下一步该查条目的身份证了。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

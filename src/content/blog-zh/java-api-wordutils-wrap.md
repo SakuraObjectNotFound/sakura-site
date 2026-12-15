@@ -1,6 +1,6 @@
 ---
 title: "包裹文本或按宽度换行（WordUtils.wrap）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.wrap 包裹文本或按宽度换行。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，WordUtils.wrap(\"\", 20) 得到 \"\"，WordUtils.wrap(null, -1) 得到 null。看到 null 就绕道？工具类倒可以先试两次。"
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Sign in ONNX — a one-element change"
-description: "Trace Sign on fixture test_sign at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit in, exactly one changed value out. A coincidence? Hold the other inputs fixed in test_sign (opset 13) while flat index 5 of x goes from 0 to 1."
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察数值符号。固定 test_sign 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入换了个数，输出也恰好只换了一个。巧合吗？在 ONNX Sign 的 test_sign 样例里，x 展平后下标 5 处的值从 0 改为 1，其余输入不动。"
 ---
 
 Only a crossing of zero can change the sign class of a finite input.

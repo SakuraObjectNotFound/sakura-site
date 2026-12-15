@@ -1,13 +1,13 @@
 ---
 title: "Triangular distribution — Probability inside a service window"
-description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven (window (4, 8]). Subtract two cumulative readings and the slice between them weighs in at about 68.518519%."
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期，区间为 (4, 8]。拿两次累计概率做减法，夹在这段区间里的约有 68.518519%。"
 ---
 
 Probability inside the interval ≈ **68.518519%**.

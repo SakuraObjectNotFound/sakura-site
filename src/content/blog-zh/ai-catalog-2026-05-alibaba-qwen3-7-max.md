@@ -1,6 +1,6 @@
 ---
 title: "qwen3.7-max 在 alibaba 的输入单价记录"
-description: "2026-05-21 的 Models.dev 记录列出了 qwen3.7-max 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.02798 美元。"
+description: "按 Models.dev 2026-05-21 的 alibaba 记录，qwen3.7-max 输入 8,192、输出 1,000 个 token，基础文本费约 0.02798 美元。请模型读一摞材料，再交一页作业，得备多少零钱？"
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-21", "source": "https://github.com/anomalyco/models.dev/blob/1ab2ff81634d1f29e7a1a9149ac58b03d6a59362/providers/alibaba/models/qwen3.7-max.toml", "publisher": "Models.dev"}

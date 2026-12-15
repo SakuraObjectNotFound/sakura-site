@@ -1,6 +1,6 @@
 ---
 title: "paddleocr 3.4.0 · paddlex 的依赖声明有变化"
-description: "对照 paddleocr 3.3.3 与 3.4.0 的发行元数据，检查 paddlex 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "paddleocr 3.3.3 → 3.4.0，paddlex 的声明从「<3.4.0,>=3.3.0」变为「<3.5.0,>=3.4.0」。直接依赖改了口风，别忘了问问锁文件。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/paddleocr/3.4.0/#files", "publisher": "paddleocr · PyPI"}

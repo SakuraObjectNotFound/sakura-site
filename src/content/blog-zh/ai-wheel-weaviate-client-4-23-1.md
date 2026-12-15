@@ -1,6 +1,6 @@
 ---
 title: "weaviate-client 4.23.1 · GenerativeConfig.cohere 增加显式参数 frequency_penalty"
-description: "对照 weaviate-client 的 4.23.0 和 4.23.1 两份 Python 发行文件，GenerativeConfig.cohere 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。从 weaviate-client 4.23.0 升到 4.23.1，frequency_penalty 出现在 GenerativeConfig.cohere 的显式形参里。"
 pubDate: 2026-09-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-07", "source": "https://pypi.org/project/weaviate-client/4.23.1/#files", "publisher": "weaviate-client · PyPI"}

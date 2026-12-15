@@ -1,6 +1,6 @@
 ---
 title: "筛选 ASCII 字母（CharUtils.isAsciiAlpha）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlpha 筛选 ASCII 字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "升级那天，把这份小抄翻出来。用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlpha('3') 得到 false，CharUtils.isAsciiAlpha('A') 得到 true。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

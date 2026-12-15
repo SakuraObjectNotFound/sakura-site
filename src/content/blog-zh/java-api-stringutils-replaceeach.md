@@ -1,6 +1,6 @@
 ---
 title: "应用一组替换规则（StringUtils.replaceEach）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.replaceEach 应用一组替换规则。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "轮到 null 露面，先看看哪边接住了它。用 Apache Commons Lang 3.17.0 试一次，StringUtils.replaceEach(\"abc\", new String[]{\"a\", \"b\"}, new String[]{\"b\", \"c\"}) 得到 bcc，StringUtils.replaceEach(null, new String[]{\"a\"}, new String[]{\"b\"}) 得到 null。"
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

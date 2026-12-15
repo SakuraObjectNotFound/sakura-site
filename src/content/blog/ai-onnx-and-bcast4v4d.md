@@ -1,13 +1,13 @@
 ---
 title: "And in ONNX — bcast4v4d"
-description: "Trace And on fixture test_and_bcast4v4d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One input stands up. 7 output positions follow. In test_and_bcast4v4d (opset 7), flat index 12 of x goes from False to True."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑与。固定 test_and_bcast4v4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入只动一格，输出却有 7 处跟着起身。ONNX And（opset 7，test_and_bcast4v4d）中，x 展平后下标 12 处的值从 False 改为 True。"
 ---
 
 The other input masks a change wherever its value is false.

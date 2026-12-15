@@ -1,13 +1,13 @@
 ---
 title: "Levy distribution — Probability inside a service window"
-description: "A one-sided heavy-tail waiting model with location zero and scale one. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A one-sided heavy-tail waiting model with location zero and scale one (window (0.7, 4]). The lower endpoint waits outside, the upper gets a seat. About 38.507735% of the probability lands inside."
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "起点 0、尺度 1 的单侧重尾等待模型，区间为 (0.7, 4]。下界在门外，上界有座位，这段区间分到约 38.507735% 的概率。"
 ---
 
 Probability inside the interval ≈ **38.507735%**.

@@ -1,6 +1,6 @@
 ---
 title: "anthropic 0.105.0 · AsyncWork.worker 增加显式参数 max_file_bytes"
-description: "对照 anthropic 的 0.104.1 和 0.105.0 两份 Python 发行文件，AsyncWork.worker 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "anthropic 0.104.1 → 0.105.0，AsyncWork.worker 新增显式参数 max_file_bytes。升级前先认认这位新同事，它有默认值吗？"
 pubDate: 2026-05-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-28", "source": "https://pypi.org/project/anthropic/0.105.0/#files", "publisher": "anthropic · PyPI"}

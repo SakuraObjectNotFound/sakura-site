@@ -1,13 +1,13 @@
 ---
 title: "Logistic distribution — Measuring the width of the middle half"
-description: "A continuous threshold model centred at five with scale 1.5. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A continuous threshold model centred at five with scale 1.5. Give the extremes a break. The middle half spans about 3.29583687."
 pubDate: 2026-01-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。两端最抢镜的先歇一会儿，中间那半截跨度约 3.29583687。"
 ---
 
 Interquartile range ≈ **3.29583687**.

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "元宝"
-description: "山崖上的银锭，把过船的人引到浪涌的江边。"
+description: "银锭在崖上发亮，江水在脚下翻涌。这笔钱究竟好不好捡？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "dashscope 1.25.11 · QwenTtsRealtime.update_session adds the named parameter instructions"
-description: "Comparing the 1.25.10 and 1.25.11 Python distributions reveals a change to QwenTtsRealtime.update_session. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. QwenTtsRealtime.update_session names instructions explicitly in dashscope 1.25.11. The 1.25.10 signature leaves it off the list."
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-03", "source": "https://pypi.org/project/dashscope/1.25.11/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 1.25.10 和 1.25.11 两份 Python 发行文件，QwenTtsRealtime.update_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。QwenTtsRealtime.update_session 在 dashscope 1.25.11 明列了 instructions，1.25.10 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

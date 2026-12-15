@@ -1,6 +1,6 @@
 ---
 title: "stepfun-ai/Step-3.5-Flash 在 siliconflow 的输出上限记录"
-description: "2026-10-21 的 Models.dev 记录列出了 stepfun-ai/Step-3.5-Flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0011192 美元。"
+description: "按 Models.dev 2026-10-21 的 siliconflow 记录，stepfun-ai/Step-3.5-Flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.0011192 美元。把价目表从批发单位换算成一次聊天。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://github.com/anomalyco/models.dev/blob/b22b74dbd7603910828a2940aa7462b36de71e31/providers/siliconflow/models/stepfun-ai/Step-3.5-Flash.toml", "publisher": "Models.dev"}

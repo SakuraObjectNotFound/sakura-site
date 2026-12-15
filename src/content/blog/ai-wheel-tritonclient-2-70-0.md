@@ -1,13 +1,13 @@
 ---
 title: "tritonclient 2.70.0 · ml-dtypes in the dependency manifest"
-description: "Compare the tritonclient manifests for 2.69.0 and 2.70.0 to see how ml-dtypes affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In tritonclient, ml-dtypes went from “no direct entry” in 2.69.0 to “<=0.5.4” in 2.70.0. A package has friends of friends. Direct requirements tell just one layer of the story."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/tritonclient/2.70.0/#files", "publisher": "tritonclient · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 tritonclient 2.69.0 与 2.70.0 的发行元数据，检查 ml-dtypes 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "tritonclient 2.69.0 → 2.70.0，ml-dtypes 的声明从「未列入直接依赖」变为「<=0.5.4」。包管理器有自己的朋友圈，直接依赖只占一层。"
 updatedDate: 2026-12-12
 ---
 

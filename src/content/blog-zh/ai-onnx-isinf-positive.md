@@ -1,6 +1,6 @@
 ---
 title: "ONNX IsInf：正值"
-description: "在 ONNX 20 号算子集中观察无穷值识别。固定 test_isinf_positive 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "给输入留个记号，输出端却找不到超出容差的痕迹。在 ONNX IsInf 的 test_isinf_positive 样例里，x 展平后下标 3 处的值从 3.6 改为 4.6，其余输入不动。"
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

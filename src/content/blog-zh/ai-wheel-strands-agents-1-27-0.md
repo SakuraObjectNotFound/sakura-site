@@ -1,6 +1,6 @@
 ---
 title: "strands-agents 1.27.0 · Agent.add_hook 的新定义"
-description: "逐项比对 strands-agents 1.26.0 与 1.27.0 的 Python 源文件，本次记录定位到 Agent.add_hook。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "拿旧版当地图，这一站可能找不到。strands-agents 1.26.0 → 1.27.0，新版源码里找到了 Agent.add_hook，旧包同一路径没有对应定义。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/strands-agents/1.27.0/#files", "publisher": "strands-agents · PyPI"}

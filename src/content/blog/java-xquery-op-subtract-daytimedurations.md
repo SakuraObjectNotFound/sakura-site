@@ -1,13 +1,13 @@
 ---
 title: "Evaluating subtract-dayTimeDurations on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine subtract-dayTimeDurations. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with xs:dayTimeDuration(\"P2DT12H\") - xs:dayTimeDuration(\"P1DT10H30M\"). Saxon-HE 12.5 returns one item per query with these values in order — \"P1DT1H30M\" → \"PT0S\" → \"-P1DT1H1M\". The counter has one answer. Give the results a harder question."
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长求差。本例并排记录每次查询返回的条目数量和内容，跟踪 subtract-dayTimeDurations 在不同输入上的结果。"
+summaryZh: "从 xs:dayTimeDuration(\"P2DT12H\") - xs:dayTimeDuration(\"P1DT10H30M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"P1DT1H30M\" → \"PT0S\" → \"-P1DT1H1M\"。计数器给了同一个答案，换个问题考考它。"
 ---
 
 The first query is `xs:dayTimeDuration("P2DT12H") - xs:dayTimeDuration("P1DT10H30M")`.

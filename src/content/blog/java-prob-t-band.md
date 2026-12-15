@@ -1,13 +1,13 @@
 ---
 title: "T distribution — Probability inside a service window"
-description: "A reference distribution for a standardised mean error with seven degrees of freedom. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A reference distribution for a standardised mean error with seven degrees of freedom (window (-1, 2]). Subtract two cumulative readings and the slice between them weighs in at about 78.1882%."
 pubDate: 2026-08-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "七个自由度下标准化均值误差的参考分布。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "七个自由度下标准化均值误差的参考分布，区间为 (-1, 2]。拿两次累计概率做减法，夹在这段区间里的约有 78.1882%。"
 ---
 
 Probability inside the interval ≈ **78.1882%**.

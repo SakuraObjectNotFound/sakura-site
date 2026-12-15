@@ -1,13 +1,13 @@
 ---
 title: "gemini-3.1-flash-lite-preview on google: the input rate record"
-description: "The 2026-03-13 catalog entry for gemini-3.1-flash-lite-preview records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.003548."
+description: "The model takes the question. The calculator takes the check. At google rates in Models.dev on 2026-03-13, gemini-3.1-flash-lite-preview costs about USD 0.003548 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://github.com/anomalyco/models.dev/blob/1e3bc38b313814a76e1f46c122316f7cd039cd04/providers/google/models/gemini-3.1-flash-lite-preview.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "google"]
 featured: false
 draft: false
-summaryZh: "2026-03-13 的 Models.dev 记录列出了 gemini-3.1-flash-lite-preview 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.003548 美元。"
+summaryZh: "模型负责接话，这次请计算器负责接账单。按 Models.dev 2026-03-13 的 google 记录，gemini-3.1-flash-lite-preview 输入 8,192、输出 1,000 个 token，基础文本费约 0.003548 美元。"
 updatedDate: 2026-12-12
 ---
 

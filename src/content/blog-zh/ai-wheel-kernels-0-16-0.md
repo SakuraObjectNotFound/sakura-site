@@ -1,6 +1,6 @@
 ---
 title: "kernels 0.16.0 · utils.install_kernel 增加显式参数 validate_dependencies"
-description: "对照 kernels 的 0.15.2 和 0.16.0 两份 Python 发行文件，utils.install_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。kernels 0.15.2 → 0.16.0，utils.install_kernel 新增显式参数 validate_dependencies。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/kernels/0.16.0/#files", "publisher": "kernels · PyPI"}

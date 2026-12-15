@@ -1,6 +1,6 @@
 ---
 title: "peft 0.19.0 · Embedding.update_layer 增加显式参数 config"
-description: "对照 peft 的 0.18.1 和 0.19.0 两份 Python 发行文件，Embedding.update_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 peft 0.18.1 升到 0.19.0，config 出现在 Embedding.update_layer 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://pypi.org/project/peft/0.19.0/#files", "publisher": "peft · PyPI"}

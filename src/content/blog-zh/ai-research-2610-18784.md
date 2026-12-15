@@ -1,6 +1,6 @@
 ---
 title: "CarryOn 用任务对象保存长流程的进展"
-description: "CarryOn 研究把长流程的延续信息组织成可重用的任务对象。交给下一轮的材料可以包含已经核对的产物、尚欠的工作及需要重新读取的上下文。"
+description: "任务做到一半换人，最怕只留一句「接着做」。看看 CarryOn 给下一轮打包了哪些进展。"
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-13", "source": "https://arxiv.org/abs/2610.18784v1", "publisher": "arXiv"}

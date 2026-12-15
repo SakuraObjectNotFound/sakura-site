@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.uncapitalize with contrasting Java inputs"
-description: "Trace WordUtils.uncapitalize in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, WordUtils.uncapitalize(\"i\") returns i and WordUtils.uncapitalize(\"  \") returns \"  \". Cover the results and test your muscle memory."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.uncapitalize 将单词首字母改成小写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，WordUtils.uncapitalize(\"i\") 得到 i，WordUtils.uncapitalize(\"  \") 得到 \"  \"。先遮住等号右边，考考肌肉记忆。"
 ---
 
 `WordUtils.uncapitalize("i")` yields `i` and `WordUtils.uncapitalize("  ")` yields `"  "`. Run both calls again after upgrading the library and check the results against this pair.

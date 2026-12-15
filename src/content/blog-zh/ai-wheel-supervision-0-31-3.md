@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.31.3 · yolo.save_yolo_annotations 增加显式参数 ignore_crowd"
-description: "对照 supervision 的 0.31.2 和 0.31.3 两份 Python 发行文件，yolo.save_yolo_annotations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。yolo.save_yolo_annotations 在 supervision 0.31.3 明列了 ignore_crowd，0.31.2 的签名没列这一项。"
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/supervision/0.31.3/#files", "publisher": "supervision · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.unescapeHtml3 with contrasting Java inputs"
-description: "Trace StringEscapeUtils.unescapeHtml3 in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, StringEscapeUtils.unescapeHtml3(\"Hello&;World\") returns Hello&;World and StringEscapeUtils.unescapeHtml3(\"Hello&#;World\") returns Hello&#;World. Two inputs finish the story the method name started."
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeHtml3 还原 HTML 3 字符实体。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeHtml3(\"Hello&;World\") 得到 Hello&;World，StringEscapeUtils.unescapeHtml3(\"Hello&#;World\") 得到 Hello&#;World。方法名没讲完的故事，让两个输入接着讲。"
 ---
 
 `StringEscapeUtils.unescapeHtml3("Hello&;World")` yields `Hello&;World` and `StringEscapeUtils.unescapeHtml3("Hello&#;World")` yields `Hello&#;World`. Run both calls again after upgrading the library and check the results against this pair.

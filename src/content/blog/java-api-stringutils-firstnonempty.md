@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.firstNonEmpty with contrasting Java inputs"
-description: "Trace StringUtils.firstNonEmpty in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.firstNonEmpty(\"abc\") returns abc and StringUtils.firstNonEmpty(null, \"a\") returns a. Curious about null? Give this helper two chances to explain."
 pubDate: 2026-07-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.firstNonEmpty 选择第一个长度非零的字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.firstNonEmpty(\"abc\") 得到 abc，StringUtils.firstNonEmpty(null, \"a\") 得到 a。看到 null 就绕道？工具类倒可以先试两次。"
 ---
 
 `StringUtils.firstNonEmpty("abc")` yields `abc` and `StringUtils.firstNonEmpty(null, "a")` yields `a`. Run both calls again after upgrading the library and check the results against this pair.

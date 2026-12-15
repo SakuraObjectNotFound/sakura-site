@@ -1,6 +1,6 @@
 ---
 title: "ONNX Attention：4 维 软上限"
-description: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_4d_softcap 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 8 处。ONNX Attention（opset 23，test_attention_4d_softcap）中，Q 展平后下标 96 处的值从 0.5865129 改为 1.586513。"
 pubDate: 2026-07-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

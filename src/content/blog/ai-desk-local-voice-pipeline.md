@@ -1,13 +1,13 @@
 ---
 title: "Hugging Face demonstrates the stages of a local voice conversation"
-description: "Hugging Face published a local conversation example for Reachy Mini. It connects voice activity detection, transcription, a language model and speech synthesis, and documents interchangeable components."
+description: "You say hello. How does the robot know it’s up next? Listen in on the stages of Hugging Face’s local voice demo for Reachy Mini."
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-27", "source": "https://huggingface.co/blog/local-reachy-mini-conversation", "publisher": "Hugging Face"}
 tags: ["AI News", "Hugging Face"]
 featured: false
 draft: false
-summaryZh: "Hugging Face 为 Reachy Mini 发布本地语音对话示例，把语音活动检测、转写、语言模型和语音合成串在一起。文章给出了可替换的组件和本地运行方式。"
+summaryZh: "你说完「你好」，小机器人怎么知道该轮到它了？拆开 Hugging Face 的 Reachy Mini 本地语音示例，听听每一步。"
 ---
 
 Event date 2026-05-27. First published here on 2026-12-12.

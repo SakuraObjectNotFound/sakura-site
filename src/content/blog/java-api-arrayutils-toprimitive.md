@@ -1,13 +1,13 @@
 ---
 title: "Testing ArrayUtils.toPrimitive with contrasting Java inputs"
-description: "Trace ArrayUtils.toPrimitive in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, ArrayUtils.toPrimitive(new Byte[]{1}) returns [1] and ArrayUtils.toPrimitive(new Short[]{2}) returns [2]. Guess before you write the assertion. Does the library agree?"
 pubDate: 2026-09-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.toPrimitive 把包装类型数组转为基本类型。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.toPrimitive(new Byte[]{1}) 得到 [1]，ArrayUtils.toPrimitive(new Short[]{2}) 得到 [2]。写断言前先猜一次，看看库和你有没有默契。"
 ---
 
 `ArrayUtils.toPrimitive(new Byte[]{1})` yields `[1]` and `ArrayUtils.toPrimitive(new Short[]{2})` yields `[2]`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "MCP 工具声明里有哪些信息"
-description: "看懂一个工具的名称、用途和输入结构，才能判断助手接下来准备向哪一个服务发送什么。"
+description: "助手伸手去拿工具之前，先读一遍标签。从 MCP 的名称、用途和输入结构，看清它打算把什么发给谁。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}

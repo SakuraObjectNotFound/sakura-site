@@ -1,6 +1,6 @@
 ---
 title: "keras-hub 0.29.1 · Gemma4CausalLM.generate 增加显式参数 assistant_model"
-description: "对照 keras-hub 的 0.29.0 和 0.29.1 两份 Python 发行文件，Gemma4CausalLM.generate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。从 keras-hub 0.29.0 升到 0.29.1，assistant_model 出现在 Gemma4CausalLM.generate 的显式形参里。"
 pubDate: 2026-06-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-02", "source": "https://pypi.org/project/keras-hub/0.29.1/#files", "publisher": "keras-hub · PyPI"}

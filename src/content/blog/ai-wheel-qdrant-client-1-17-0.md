@@ -1,13 +1,13 @@
 ---
 title: "qdrant-client 1.17.0 · rest_uploader.upload_batch adds the named parameter update_mode"
-description: "Comparing the 1.16.2 and 1.17.0 Python distributions reveals a change to rest_uploader.upload_batch. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? Compare rest_uploader.upload_batch in qdrant-client 1.16.2 and 1.17.0. The newer signature names update_mode explicitly."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/qdrant-client/1.17.0/#files", "publisher": "qdrant-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 qdrant-client 的 1.16.2 和 1.17.0 两份 Python 发行文件，rest_uploader.upload_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。从 qdrant-client 1.16.2 升到 1.17.0，update_mode 出现在 rest_uploader.upload_batch 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

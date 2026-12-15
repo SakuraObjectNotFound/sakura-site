@@ -1,6 +1,6 @@
 ---
 title: "检验日期时间的小于比较：Java 查询实验 dateTime-less-than"
-description: "在 Java 17 中用 Saxon-HE 12.5 检验日期时间的小于比较。本例并排记录每次查询返回的条目数量和内容，跟踪 dateTime-less-than 在不同输入上的结果。"
+description: "数量打成平手，内容和类型还得加赛。从 xs:dateTime(\"1970-01-01T00:00:00Z\") lt xs:dateTime(\"1970-01-01T00:00:00Z\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"false\" → \"true\"。"
 pubDate: 2026-03-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

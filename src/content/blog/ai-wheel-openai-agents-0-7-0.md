@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.7.0 · MCPServerManager.reconnect appears in the wheel"
-description: "A comparison of openai-agents 0.6.9 and 0.7.0 locates a change at MCPServerManager.reconnect. Both original wheels are available to inspect the definition and its arguments."
+description: "Found the name. Now read the signatures on the guest book. openai-agents 0.7.0 defines MCPServerManager.reconnect. The same path in 0.6.9 has no matching definition."
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-23", "source": "https://pypi.org/project/openai-agents/0.7.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 openai-agents 0.6.9 与 0.7.0 的 Python 源文件，本次记录定位到 MCPServerManager.reconnect。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "名字找到了，接着看看签名里写了谁。openai-agents 0.6.9 → 0.7.0，新版源码里找到了 MCPServerManager.reconnect，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

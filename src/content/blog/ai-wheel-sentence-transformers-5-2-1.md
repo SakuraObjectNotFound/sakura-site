@@ -1,13 +1,13 @@
 ---
 title: "sentence-transformers 5.2.1 · numpy in the dependency manifest"
-description: "Compare the sentence-transformers manifests for 5.2.0 and 5.2.1 to see how numpy affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In sentence-transformers, numpy went from “no direct entry” in 5.2.0 to “unspecified” in 5.2.1. Who invited it into the environment? Start with the wheel’s guest list."
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://pypi.org/project/sentence-transformers/5.2.1/#files", "publisher": "sentence-transformers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 sentence-transformers 5.2.0 与 5.2.1 的发行元数据，检查 numpy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "sentence-transformers 5.2.0 → 5.2.1，numpy 的声明从「未列入直接依赖」变为「未限定版本」。谁把它带进环境的？先翻发行包的直接依赖。"
 updatedDate: 2026-12-12
 ---
 

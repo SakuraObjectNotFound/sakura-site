@@ -1,13 +1,13 @@
 ---
 title: "PRelu in ONNX — a one-element change"
-description: "Trace PRelu on fixture test_prelu_example at opset 16. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One changed output value is enough for a little index detective work. In test_prelu_example (opset 16), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 16 号算子集中观察可学习斜率整流。固定 test_prelu_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只揪出一个变化的位置，也值得顺着下标走一遍。ONNX PRelu（opset 16，test_prelu_example）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 The slope tensor can broadcast across several input positions.

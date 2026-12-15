@@ -1,13 +1,13 @@
 ---
 title: "sentence-transformers 6.2.0 · CrossEncoder.rank drops the named parameter apply_softmax"
-description: "Comparing the 6.1.0 and 6.2.0 Python distributions reveals a change to CrossEncoder.rank. The source definitions identify the named parameters and which ones have no default."
+description: "From sentence-transformers 6.1.0 to 6.2.0, CrossEncoder.rank drops apply_softmax from its explicit parameter list. Search for the old keyword to find callers using yesterday’s list."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/sentence-transformers/6.2.0/#files", "publisher": "sentence-transformers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 sentence-transformers 的 6.1.0 和 6.2.0 两份 Python 发行文件，CrossEncoder.rank 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "sentence-transformers 6.1.0 → 6.2.0，CrossEncoder.rank 不再显式列出 apply_softmax。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 updatedDate: 2026-12-12
 ---
 

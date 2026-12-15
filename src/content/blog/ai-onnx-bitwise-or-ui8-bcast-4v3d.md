@@ -1,13 +1,13 @@
 ---
 title: "BitwiseOr in ONNX — ui8 bcast 4v3d"
-description: "Trace BitwiseOr on fixture test_bitwise_or_ui8_bcast_4v3d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_bitwise_or_ui8_bcast_4v3d (opset 18) while flat index 180 of x goes from 220 to 221. Can the edit pass unnoticed? This time every difference stays within tolerance."
 pubDate: 2026-06-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位或。固定 test_bitwise_or_ui8_bcast_4v3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX BitwiseOr 的 test_bitwise_or_ui8_bcast_4v3d 样例里，x 展平后下标 180 处的值从 220 改为 221，其余输入不动。动过的输入能躲过检查吗？这次输出差异都在容差内。"
 ---
 
 Bits already set by the other operand remain set.

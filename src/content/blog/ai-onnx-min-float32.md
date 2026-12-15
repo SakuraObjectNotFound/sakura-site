@@ -1,13 +1,13 @@
 ---
 title: "Min in ONNX — float32"
-description: "Trace Min on fixture test_min_float32 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit in, exactly one changed value out. A coincidence? Hold the other inputs fixed in test_min_float32 (opset 13) while flat index 1 of data_0 goes from 2 to 3."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察逐元素最小值。固定 test_min_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入换了个数，输出也恰好只换了一个。巧合吗？在 ONNX Min 的 test_min_float32 样例里，data_0 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 ---
 
 Only inputs at or near the minimum can change the selected value.

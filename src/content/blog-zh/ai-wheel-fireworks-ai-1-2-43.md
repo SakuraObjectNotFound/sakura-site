@@ -1,6 +1,6 @@
 ---
 title: "fireworks-ai 1.2.43 · FiretitanSamplingClient.create 增加显式参数 workload_identity"
-description: "对照 fireworks-ai 的 1.2.42 和 1.2.43 两份 Python 发行文件，FiretitanSamplingClient.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "FiretitanSamplingClient.create 在 fireworks-ai 1.2.43 明列了 workload_identity，1.2.42 的签名没列这一项。这个名字终于能在签名里点到了。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-07", "source": "https://pypi.org/project/fireworks-ai/1.2.43/#files", "publisher": "fireworks-ai · PyPI"}

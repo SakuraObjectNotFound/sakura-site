@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.17.6 · tool.function_tool adds the named parameter custom_data_extractor"
-description: "Comparing the 0.17.5 and 0.17.6 Python distributions reveals a change to tool.function_tool. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. openai-agents 0.17.6 adds custom_data_extractor to the named parameters of tool.function_tool compared with 0.17.5."
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-19", "source": "https://pypi.org/project/openai-agents/0.17.6/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.17.5 和 0.17.6 两份 Python 发行文件，tool.function_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。openai-agents 0.17.5 → 0.17.6，tool.function_tool 新增显式参数 custom_data_extractor。"
 updatedDate: 2026-12-12
 ---
 

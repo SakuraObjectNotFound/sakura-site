@@ -1,13 +1,13 @@
 ---
 title: "diffusers 0.38.0 · pipeline_loading_utils.load_sub_model adds the named parameter use_flashpack"
-description: "Comparing the 0.37.1 and 0.38.0 Python distributions reveals a change to pipeline_loading_utils.load_sub_model. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. pipeline_loading_utils.load_sub_model names use_flashpack explicitly in diffusers 0.38.0. The 0.37.1 signature leaves it off the list."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-01", "source": "https://pypi.org/project/diffusers/0.38.0/#files", "publisher": "diffusers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 diffusers 的 0.37.1 和 0.38.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。pipeline_loading_utils.load_sub_model 在 diffusers 0.38.0 明列了 use_flashpack，0.37.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

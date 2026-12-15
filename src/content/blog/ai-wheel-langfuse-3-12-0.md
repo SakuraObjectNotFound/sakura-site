@@ -1,13 +1,13 @@
 ---
 title: "langfuse 3.12.0 · ScoreDataType.visit adds the named parameter correction"
-description: "Comparing the 3.11.2 and 3.12.0 Python distributions reveals a change to ScoreDataType.visit. The source definitions identify the named parameters and which ones have no default."
+description: "ScoreDataType.visit names correction explicitly in langfuse 3.12.0. The 3.11.2 signature leaves it off the list. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/langfuse/3.12.0/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langfuse 的 3.11.2 和 3.12.0 两份 Python 发行文件，ScoreDataType.visit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "ScoreDataType.visit 在 langfuse 3.12.0 明列了 correction，3.11.2 的签名没列这一项。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

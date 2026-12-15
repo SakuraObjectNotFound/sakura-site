@@ -1,13 +1,13 @@
 ---
 title: "Slice in ONNX — default steps"
-description: "Trace Slice on fixture test_slice_default_steps at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "We have a witness to the edit, but no output difference beyond tolerance. Hold the other inputs fixed in test_slice_default_steps (opset 13) while flat index 500 of x goes from 0.3827324 to 1.382732."
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察对轴切片。固定 test_slice_default_steps 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "改动有凭有据，输出却没露出超过容差的破绽。在 ONNX Slice 的 test_slice_default_steps 样例里，x 展平后下标 500 处的值从 0.3827324 改为 1.382732，其余输入不动。"
 ---
 
 A changed element outside the selected slice cannot reach the result.

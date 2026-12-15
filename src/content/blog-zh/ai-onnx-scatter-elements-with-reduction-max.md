@@ -1,6 +1,6 @@
 ---
 title: "ONNX ScatterElements：使用最大值归约"
-description: "在 ONNX 18 号算子集中观察按轴写入元素。固定 test_scatter_elements_with_reduction_max 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。ONNX ScatterElements（opset 18，test_scatter_elements_with_reduction_max）中，data 展平后下标 2 处的值从 3 改为 4。"
 pubDate: 2026-06-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-anthropic 1.0.4 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-anthropic manifests for 1.0.3 and 1.0.4 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In openinference-instrumentation-anthropic, openinference-instrumentation went from “>=0.1.49” in 1.0.3 to “>=0.1.50” in 1.0.4."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/openinference-instrumentation-anthropic/1.0.4/#files", "publisher": "openinference-instrumentation-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-anthropic 1.0.3 与 1.0.4 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。openinference-instrumentation-anthropic 1.0.3 → 1.0.4，openinference-instrumentation 的声明从「>=0.1.49」变为「>=0.1.50」。"
 updatedDate: 2026-12-12
 ---
 

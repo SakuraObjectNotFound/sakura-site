@@ -1,6 +1,6 @@
 ---
 title: "解析带进制前缀的整数（NumberUtils.createInteger）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.createInteger 解析带进制前缀的整数。比较 2 组实际调用，分清返回值怎样随输入改变。"
+description: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Lang 3.17.0 试一次，NumberUtils.createInteger(\"+0xF\") 得到 15，NumberUtils.createInteger(\"12345\") 得到 12345。"
 pubDate: 2026-01-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

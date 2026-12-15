@@ -1,6 +1,6 @@
 ---
 title: "together 2.28.0 · RealtimeResource.transcription 的新定义"
-description: "逐项比对 together 2.27.1 与 2.28.0 的 Python 源文件，本次记录定位到 RealtimeResource.transcription。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "拿旧版当地图，这一站可能找不到。together 2.27.1 → 2.28.0，新版源码里找到了 RealtimeResource.transcription，旧包同一路径没有对应定义。"
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-24", "source": "https://pypi.org/project/together/2.28.0/#files", "publisher": "together · PyPI"}

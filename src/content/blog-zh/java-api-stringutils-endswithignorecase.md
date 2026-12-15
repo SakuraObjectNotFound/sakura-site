@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写匹配后缀（StringUtils.endsWithIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.endsWithIgnoreCase 忽略大小写匹配后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.endsWithIgnoreCase(\"ABCDEF\", \"def\") 得到 true，StringUtils.endsWithIgnoreCase(\"ABCDEF\", \"cde\") 得到 false。方法只点一次名，参数轮流上场。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

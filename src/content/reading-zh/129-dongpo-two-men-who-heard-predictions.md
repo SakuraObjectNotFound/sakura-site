@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "刘聪吴中高士二事"
-description: "两则听信预言的轶事，分别牵出富贵心与好名心。"
+description: "预言还没应验，听的人倒先交了底。一个惦记富贵，一个惦记名声。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

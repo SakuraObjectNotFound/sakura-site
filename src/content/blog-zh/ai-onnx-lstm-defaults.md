@@ -1,6 +1,6 @@
 ---
 title: "ONNX LSTM：默认值"
-description: "在 ONNX 22 号算子集中观察长短期记忆状态。固定 test_lstm_defaults 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX LSTM 的 test_lstm_defaults 样例里，X 展平后下标 3 处的值从 4 改为 5，其余输入不动。只动了一个数，输出却要画 3 个圈才能标完。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

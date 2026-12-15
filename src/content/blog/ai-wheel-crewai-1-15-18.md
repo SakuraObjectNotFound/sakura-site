@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.18 · ConsoleFormatter.handle_mcp_connection_failed adds the named parameter status_code"
-description: "Comparing the 1.15.17 and 1.15.18 Python distributions reveals a change to ConsoleFormatter.handle_mcp_connection_failed. The source definitions identify the named parameters and which ones have no default."
+description: "crewai 1.15.18 adds status_code to the named parameters of ConsoleFormatter.handle_mcp_connection_failed compared with 1.15.17. The call site hasn’t moved. The signature pulled up another chair."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/crewai/1.15.18/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.15.17 和 1.15.18 两份 Python 发行文件，ConsoleFormatter.handle_mcp_connection_failed 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "crewai 1.15.17 → 1.15.18，ConsoleFormatter.handle_mcp_connection_failed 新增显式参数 status_code。调用处还没动，形参表已经加了把椅子。"
 updatedDate: 2026-12-12
 ---
 

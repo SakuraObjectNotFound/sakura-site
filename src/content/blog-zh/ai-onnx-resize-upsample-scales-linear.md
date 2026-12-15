@@ -1,6 +1,6 @@
 ---
 title: "ONNX Resize：上采样 缩放因子 线性"
-description: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_scales_linear 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 9 处。在 ONNX Resize 的 test_resize_upsample_scales_linear 样例里，X 展平后下标 2 处的值从 3 改为 4，其余输入不动。"
 pubDate: 2026-04-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

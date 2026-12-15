@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "龙取水"
-description: "一位夜泊的旅客，先看见亮起的江水，随后等来倾盆大雨。"
+description: "夜船上先见江水发亮。等雨落下来，再想想方才是谁来取过水。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

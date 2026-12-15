@@ -1,13 +1,13 @@
 ---
 title: "keras-hub 0.32.0 · T5TransformerLayer.call adds the named parameter self_attention_cache"
-description: "Comparing the 0.31.1 and 0.32.0 Python distributions reveals a change to T5TransformerLayer.call. The source definitions identify the named parameters and which ones have no default."
+description: "Compare T5TransformerLayer.call in keras-hub 0.31.1 and 0.32.0. The newer signature names self_attention_cache explicitly. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/project/keras-hub/0.32.0/#files", "publisher": "keras-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras-hub 的 0.31.1 和 0.32.0 两份 Python 发行文件，T5TransformerLayer.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 keras-hub 0.31.1 升到 0.32.0，self_attention_cache 出现在 T5TransformerLayer.call 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

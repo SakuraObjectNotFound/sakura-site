@@ -1,13 +1,13 @@
 ---
 title: "Testing blank form values with nonbreaking spaces"
-description: "Pasted whitespace can change a required-field check. Try three strings that look nearly identical."
+description: "One of these innocent-looking spaces refuses to break. Pasted whitespace can change a required-field check. Try three strings that look nearly identical."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
+summaryZh: "看起来都是空格，有一位坚决不肯换行。粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
 ---
 
 Archive date 2026-02-11. First published on 2026-12-12.

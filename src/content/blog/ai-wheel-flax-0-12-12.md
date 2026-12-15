@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.12 · Module.sow adds the named parameter capture_noop"
-description: "Comparing the 0.12.10 and 0.12.12 Python distributions reveals a change to Module.sow. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? Compare Module.sow in flax 0.12.10 and 0.12.12. The newer signature names capture_noop explicitly."
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-27", "source": "https://pypi.org/project/flax/0.12.12/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.10 和 0.12.12 两份 Python 发行文件，Module.sow 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？从 flax 0.12.10 升到 0.12.12，capture_noop 出现在 Module.sow 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

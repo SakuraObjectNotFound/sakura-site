@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.escapeJson with contrasting Java inputs"
-description: "Trace StringEscapeUtils.escapeJson in Apache Commons Text 1.13.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, StringEscapeUtils.escapeJson(\"He didn't say, \\\"stop!\\\"\") returns He didn't say, \\\"stop!\\\" and StringEscapeUtils.escapeJson(null) returns null. Spot the null. Is it coming or going?"
 pubDate: 2026-05-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeJson 给 JSON 字符串中的控制字符转义。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.escapeJson(\"He didn't say, \\\"stop!\\\"\") 得到 He didn't say, \\\"stop!\\\"，StringEscapeUtils.escapeJson(null) 得到 null。有个 null 混在队伍里，猜猜它站在哪一头。"
 ---
 
 `StringEscapeUtils.escapeJson("He didn't say, \"stop!\"")` yields `He didn't say, \"stop!\"` and `StringEscapeUtils.escapeJson(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,13 +1,13 @@
 ---
 title: "Evaluating ContextItemExpr on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine ContextItemExpr. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "The queue of results keeps changing length. Start with (fn:true(),fn:false(),fn:true())[xs:boolean(.)] on Java 17. Saxon-HE 12.5 returns these item counts in order — 2, 1, 1."
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 读取当前上下文项。本例并排记录每次查询返回的条目数量和内容，跟踪 ContextItemExpr 在不同输入上的结果。"
+summaryZh: "同一组实验，返回队伍忽长忽短。从 (fn:true(),fn:false(),fn:true())[xs:boolean(.)] 开始，Saxon-HE 12.5 在 Java 17 上依次返回 2、1、1 项。"
 ---
 
 The first query is `(fn:true(),fn:false(),fn:true())[xs:boolean(.)]`.

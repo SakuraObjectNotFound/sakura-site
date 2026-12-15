@@ -1,6 +1,6 @@
 ---
 title: "datasets 4.7.0 · Dataset.from_list 增加显式参数 on_mixed_types"
-description: "对照 datasets 的 4.6.1 和 4.7.0 两份 Python 发行文件，Dataset.from_list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。Dataset.from_list 在 datasets 4.7.0 明列了 on_mixed_types，4.6.1 的签名没列这一项。"
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-09", "source": "https://pypi.org/project/datasets/4.7.0/#files", "publisher": "datasets · PyPI"}

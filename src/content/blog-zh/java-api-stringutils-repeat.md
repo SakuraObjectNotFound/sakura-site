@@ -1,6 +1,6 @@
 ---
 title: "按固定次数重复内容（StringUtils.repeat）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.repeat 按固定次数重复内容。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，StringUtils.repeat(\"a\", 3) 得到 aaa，StringUtils.repeat('z', 3) 得到 zzz。"
 pubDate: 2026-09-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

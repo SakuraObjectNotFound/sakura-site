@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.15.46 · conversation.agent_flow 增加显式参数 state"
-description: "对照 crewai 的 1.15.45 和 1.15.46 两份 Python 发行文件，conversation.agent_flow 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 crewai 1.15.45 升到 1.15.46，state 出现在 conversation.agent_flow 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/crewai/1.15.46/#files", "publisher": "crewai · PyPI"}

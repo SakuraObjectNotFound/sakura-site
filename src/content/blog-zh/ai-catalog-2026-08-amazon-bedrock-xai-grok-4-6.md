@@ -1,6 +1,6 @@
 ---
 title: "xai.grok-4.6 在 amazon-bedrock 的输入单价记录"
-description: "2026-08-19 的 Models.dev 记录列出了 xai.grok-4.6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0246224 美元。"
+description: "把长串的零排整齐，就知道一次调用值多少。按 Models.dev 2026-08-19 的 amazon-bedrock 记录，xai.grok-4.6 输入 8,192、输出 1,000 个 token，基础文本费约 0.0246224 美元。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-19", "source": "https://github.com/anomalyco/models.dev/blob/10b6f981589e460fc367dd84b6d9e2b482b2525f/providers/amazon-bedrock/models/xai.grok-4.6.toml", "publisher": "Models.dev"}

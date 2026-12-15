@@ -1,6 +1,6 @@
 ---
 title: "ONNX Hardmax：使用默认轴"
-description: "在 ONNX 13 号算子集中观察最大项独热掩码。固定 test_hardmax_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 2 份回信。ONNX Hardmax（opset 13，test_hardmax_default_axis）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

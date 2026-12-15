@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.8.17 · preference.tokenize_preference_row adds the named parameter length_policy"
-description: "Comparing the 2026.8.16 and 2026.8.17 Python distributions reveals a change to preference.tokenize_preference_row. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. preference.tokenize_preference_row names length_policy explicitly in unsloth-zoo 2026.8.17. The 2026.8.16 signature leaves it off the list."
 pubDate: 2026-09-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/project/unsloth-zoo/2026.8.17/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.8.16 和 2026.8.17 两份 Python 发行文件，preference.tokenize_preference_row 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。preference.tokenize_preference_row 在 unsloth-zoo 2026.8.17 明列了 length_policy，2026.8.16 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

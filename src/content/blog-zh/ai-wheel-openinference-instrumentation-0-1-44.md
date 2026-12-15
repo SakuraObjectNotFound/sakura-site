@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation 0.1.44 · openinference-semantic-conventions 的依赖声明有变化"
-description: "对照 openinference-instrumentation 0.1.43 与 0.1.44 的发行元数据，检查 openinference-semantic-conventions 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "谁把它带进环境的？先翻发行包的直接依赖。openinference-instrumentation 0.1.43 → 0.1.44，openinference-semantic-conventions 的声明从「>=0.1.17」变为「>=0.1.26」。"
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-01", "source": "https://pypi.org/project/openinference-instrumentation/0.1.44/#files", "publisher": "openinference-instrumentation · PyPI"}

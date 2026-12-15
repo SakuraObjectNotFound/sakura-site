@@ -1,13 +1,13 @@
 ---
 title: "smolagents 1.25.0 · SafeSerializer.dumps appears in the wheel"
-description: "A comparison of smolagents 1.24.0 and 1.25.0 locates a change at SafeSerializer.dumps. Both original wheels are available to inspect the definition and its arguments."
+description: "Two roll calls at the same path. Only the new release answers. smolagents 1.25.0 defines SafeSerializer.dumps. The same path in 1.24.0 has no matching definition."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/smolagents/1.25.0/#files", "publisher": "smolagents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 smolagents 1.24.0 与 1.25.0 的 Python 源文件，本次记录定位到 SafeSerializer.dumps。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一路径两次点名，只有新版答了到。smolagents 1.24.0 → 1.25.0，新版源码里找到了 SafeSerializer.dumps，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

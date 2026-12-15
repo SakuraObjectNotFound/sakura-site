@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.1.1 · gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers appears in the wheel"
-description: "A comparison of unsloth-zoo 2025.12.8 and 2026.1.1 locates a change at gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. unsloth-zoo 2026.1.1 defines gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers. The same path in 2025.12.8 has no matching definition."
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-04", "source": "https://pypi.org/project/unsloth-zoo/2026.1.1/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 unsloth-zoo 2025.12.8 与 2026.1.1 的 Python 源文件，本次记录定位到 gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。unsloth-zoo 2025.12.8 → 2026.1.1，新版源码里找到了 gradient_checkpointing.reset_unsloth_gradient_checkpointing_buffers，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

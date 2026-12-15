@@ -1,6 +1,6 @@
 ---
 title: "deepseek-ai/DeepSeek-V3.1 在 huggingface 的输出单价记录"
-description: "2026-08-06 的 Models.dev 记录列出了 deepseek-ai/DeepSeek-V3.1 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00321184 美元。"
+description: "按 Models.dev 2026-08-06 的 huggingface 记录，deepseek-ai/DeepSeek-V3.1 输入 8,192、输出 1,000 个 token，基础文本费约 0.00321184 美元。模型负责接话，这次请计算器负责接账单。"
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://github.com/anomalyco/models.dev/blob/0b3c410a0186c01da5d875e85a41815b17483655/providers/huggingface/models/deepseek-ai/DeepSeek-V3.1.toml", "publisher": "Models.dev"}

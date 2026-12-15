@@ -1,13 +1,13 @@
 ---
 title: "Evaluating gMonth-equal on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine gMonth-equal. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "The counts look like copy and paste. Open the results before deciding. Start with (xs:gMonth(\"--12-05:00\") eq xs:gMonth(\"--12Z\")). Saxon-HE 12.5 returns one item per query with these values in order — \"false\" → \"true\"."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 检验月份的相等性。本例并排记录每次查询返回的条目数量和内容，跟踪 gMonth-equal 在不同输入上的结果。"
+summaryZh: "单看数量像复制粘贴，展开内容再判断。从 (xs:gMonth(\"--12-05:00\") eq xs:gMonth(\"--12Z\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"false\" → \"true\"。"
 ---
 
 The first query is `(xs:gMonth("--12-05:00") eq xs:gMonth("--12Z"))`.

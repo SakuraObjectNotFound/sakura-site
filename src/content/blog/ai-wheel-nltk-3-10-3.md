@@ -1,13 +1,13 @@
 ---
 title: "nltk 3.10.3 · internals.java adds the named parameter trusted_raw_options"
-description: "Comparing the 3.10.2 and 3.10.3 Python distributions reveals a change to internals.java. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. nltk 3.10.3 adds trusted_raw_options to the named parameters of internals.java compared with 3.10.2."
 pubDate: 2026-08-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-12", "source": "https://pypi.org/project/nltk/3.10.3/#files", "publisher": "nltk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 nltk 的 3.10.2 和 3.10.3 两份 Python 发行文件，internals.java 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。nltk 3.10.2 → 3.10.3，internals.java 新增显式参数 trusted_raw_options。"
 updatedDate: 2026-12-12
 ---
 

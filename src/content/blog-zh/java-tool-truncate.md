@@ -1,6 +1,6 @@
 ---
 title: "按 Unicode 码点截短工具摘要"
-description: "订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
+description: "截短摘要时，别把一个笑脸留成半张。订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
 pubDate: "2026-07-31"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]

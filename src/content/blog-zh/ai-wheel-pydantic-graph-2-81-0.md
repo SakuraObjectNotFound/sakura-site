@@ -1,6 +1,6 @@
 ---
 title: "pydantic-graph 2.81.0 · GraphBuilder.join 增加显式参数 takes_ctx"
-description: "对照 pydantic-graph 的 1.107.12 和 2.81.0 两份 Python 发行文件，GraphBuilder.join 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？从 pydantic-graph 1.107.12 升到 2.81.0，takes_ctx 出现在 GraphBuilder.join 的显式形参里。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-graph/2.81.0/#files", "publisher": "pydantic-graph · PyPI"}

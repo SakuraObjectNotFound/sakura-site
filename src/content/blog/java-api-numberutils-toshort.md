@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.toShort with contrasting Java inputs"
-description: "Trace NumberUtils.toShort in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, NumberUtils.toShort(\"\") returns 0 and NumberUtils.toShort(\"12345\") returns 12345. Nothing between the quotes. Plenty to test."
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.toShort 解析短整数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.toShort(\"\") 得到 0，NumberUtils.toShort(\"12345\") 得到 12345。引号里空空如也，测试倒是有了看头。"
 ---
 
 `NumberUtils.toShort("")` yields `0` and `NumberUtils.toShort("12345")` yields `12345`. Run both calls again after upgrading the library and check the results against this pair.

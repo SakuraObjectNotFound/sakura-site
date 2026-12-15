@@ -1,13 +1,13 @@
 ---
 title: "Zipf distribution — Finding a cutoff for 90% coverage"
-description: "A lookup workload over thirty ranked keys with exponent 1.3. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A lookup workload over thirty ranked keys with exponent 1.3. Start from 90% and work backwards. The 90th percentile is about 15."
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。从九成这个目标倒着找门槛，找到的第 90 百分位约为 15。"
 ---
 
 90th percentile ≈ **15**.

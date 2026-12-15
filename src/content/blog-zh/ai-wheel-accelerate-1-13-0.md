@@ -1,6 +1,6 @@
 ---
 title: "accelerate 1.13.0 · fsdp_utils.fsdp2_load_full_state_dict 增加显式参数 cpu_offload"
-description: "对照 accelerate 的 1.12.0 和 1.13.0 两份 Python 发行文件，fsdp_utils.fsdp2_load_full_state_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 accelerate 1.12.0 升到 1.13.0，cpu_offload 出现在 fsdp_utils.fsdp2_load_full_state_dict 的显式形参里。"
 pubDate: 2026-03-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-04", "source": "https://pypi.org/project/accelerate/1.13.0/#files", "publisher": "accelerate · PyPI"}

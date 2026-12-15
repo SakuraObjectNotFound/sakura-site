@@ -1,10 +1,10 @@
 ---
 title: "Find missing fields in an extracted record"
-description: "Before importing an expense claim, list every missing field in declaration order. A reviewer can request all corrections in one pass."
+description: "Every field has a seat. A few answers called in sick. Before importing an expense claim, list every missing field in declaration order. A reviewer can request all corrections in one pass."
 pubDate: "2026-06-25"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
+summaryZh: "表格每一栏都有位置，答案却请了假。导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
 ---
 
 > Series date 2026-06-25. Written and first posted on 12 December 2026.

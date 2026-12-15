@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.58.0 · trial_save_logger.log_checkpoint 的新定义"
-description: "逐项比对 comet-ml 3.57.4 与 3.58.0 的 Python 源文件，本次记录定位到 trial_save_logger.log_checkpoint。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "别急着怪编辑器没补全，先看它打开的是哪一版。comet-ml 3.57.4 → 3.58.0，新版源码里找到了 trial_save_logger.log_checkpoint，旧包同一路径没有对应定义。"
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://pypi.org/project/comet-ml/3.58.0/#files", "publisher": "comet-ml · PyPI"}

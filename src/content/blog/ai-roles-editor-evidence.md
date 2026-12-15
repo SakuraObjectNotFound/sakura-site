@@ -1,13 +1,13 @@
 ---
 title: "An editor’s work sample for checking an AI-written figure"
-description: "Produce an audit trail from a figure in a draft back to the table that supports it."
+description: "That percentage looks very confident. Make it point to its cell and leave an audit trail another editor can follow."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}
 tags: ["Role Skills", "AI"]
 featured: false
 draft: false
-summaryZh: "交付一份能从稿件数字追到原始表格的校对记录。"
+summaryZh: "稿子里的百分号看着挺自信，先让它带路回原表。做一次能交给下一位编辑复查的数字校对。"
 ---
 
 ## Assignment and acceptance criteria

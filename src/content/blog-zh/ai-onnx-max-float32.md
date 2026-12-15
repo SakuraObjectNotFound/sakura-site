@@ -1,6 +1,6 @@
 ---
 title: "ONNX Max：float32"
-description: "在 ONNX 13 号算子集中观察逐元素最大值。固定 test_max_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "给输入留个记号，输出端却找不到超出容差的痕迹。在 ONNX Max 的 test_max_float32 样例里，data_0 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 pubDate: 2026-01-31
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

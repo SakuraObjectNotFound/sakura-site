@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.7.3 · certifi in the dependency manifest"
-description: "Compare the langchain-core manifests for 1.7.2 and 1.7.3 to see how certifi affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In langchain-core, certifi went from “no direct entry” in 1.7.2 to “>=2026.10.19” in 1.7.3."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/langchain-core/1.7.3/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 1.7.2 与 1.7.3 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。langchain-core 1.7.2 → 1.7.3，certifi 的声明从「未列入直接依赖」变为「>=2026.10.19」。"
 updatedDate: 2026-12-12
 ---
 

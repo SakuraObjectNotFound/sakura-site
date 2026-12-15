@@ -1,13 +1,13 @@
 ---
 title: "datasets 4.5.0 · lance.resolve_dataset_uris appears in the wheel"
-description: "A comparison of datasets 4.4.2 and 4.5.0 locates a change at lance.resolve_dataset_uris. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. datasets 4.5.0 defines lance.resolve_dataset_uris. The same path in 4.4.2 has no matching definition."
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/datasets/4.5.0/#files", "publisher": "datasets · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 datasets 4.4.2 与 4.5.0 的 Python 源文件，本次记录定位到 lance.resolve_dataset_uris。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。datasets 4.4.2 → 4.5.0，新版源码里找到了 lance.resolve_dataset_uris，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.66.0 · WebVTTFile.format adds the named parameter omit_voice_end"
-description: "Comparing the 2.65.2 and 2.66.0 Python distributions reveals a change to WebVTTFile.format. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? Compare WebVTTFile.format in docling-core 2.65.2 and 2.66.0. The newer signature names omit_voice_end explicitly."
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/docling-core/2.66.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.65.2 和 2.66.0 两份 Python 发行文件，WebVTTFile.format 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？从 docling-core 2.65.2 升到 2.66.0，omit_voice_end 出现在 WebVTTFile.format 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

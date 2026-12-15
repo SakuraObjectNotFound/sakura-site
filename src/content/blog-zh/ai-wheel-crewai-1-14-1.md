@@ -1,6 +1,6 @@
 ---
 title: "crewai 1.14.1 · handlers.is_call_handler_safe 增加显式参数 state"
-description: "对照 crewai 的 1.13.0 和 1.14.1 两份 Python 发行文件，handlers.is_call_handler_safe 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。从 crewai 1.13.0 升到 1.14.1，state 出现在 handlers.is_call_handler_safe 的显式形参里。"
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/crewai/1.14.1/#files", "publisher": "crewai · PyPI"}

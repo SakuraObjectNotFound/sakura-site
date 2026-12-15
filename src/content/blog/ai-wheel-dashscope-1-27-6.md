@@ -1,13 +1,13 @@
 ---
 title: "dashscope 1.27.6 · messages.tool_result_for_history adds the named parameter note"
-description: "Comparing the 1.27.5 and 1.27.6 Python distributions reveals a change to messages.tool_result_for_history. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. messages.tool_result_for_history names note explicitly in dashscope 1.27.6. The 1.27.5 signature leaves it off the list."
 pubDate: 2026-09-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-17", "source": "https://pypi.org/project/dashscope/1.27.6/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 1.27.5 和 1.27.6 两份 Python 发行文件，messages.tool_result_for_history 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。messages.tool_result_for_history 在 dashscope 1.27.6 明列了 note，1.27.5 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "thinc 8.3.12 · confection in the dependency manifest"
-description: "Compare the thinc manifests for 8.3.11 and 8.3.12 to see how confection affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Find the seat in your lockfile, then check the new guest list. In thinc, confection went from “<1.1.0,>=0.0.1” in 8.3.11 to “<2.0.0,>=1.1.0” in 8.3.12."
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-21", "source": "https://pypi.org/project/thinc/8.3.12/#files", "publisher": "thinc · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 thinc 8.3.11 与 8.3.12 的发行元数据，检查 confection 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "先在锁文件里找座位，再看新版的名单。thinc 8.3.11 → 8.3.12，confection 的声明从「<1.1.0,>=0.0.1」变为「<2.0.0,>=1.1.0」。"
 updatedDate: 2026-12-12
 ---
 

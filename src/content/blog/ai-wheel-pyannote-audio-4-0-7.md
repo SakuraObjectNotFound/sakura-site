@@ -1,13 +1,13 @@
 ---
 title: "pyannote-audio 4.0.7 · Pipeline.from_pretrained adds the named parameter subfolder"
-description: "Comparing the 4.0.5 and 4.0.7 Python distributions reveals a change to Pipeline.from_pretrained. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. pyannote-audio 4.0.7 adds subfolder to the named parameters of Pipeline.from_pretrained compared with 4.0.5."
 pubDate: 2026-07-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-30", "source": "https://pypi.org/project/pyannote-audio/4.0.7/#files", "publisher": "pyannote-audio · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pyannote-audio 的 4.0.5 和 4.0.7 两份 Python 发行文件，Pipeline.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。pyannote-audio 4.0.5 → 4.0.7，Pipeline.from_pretrained 新增显式参数 subfolder。"
 updatedDate: 2026-12-12
 ---
 

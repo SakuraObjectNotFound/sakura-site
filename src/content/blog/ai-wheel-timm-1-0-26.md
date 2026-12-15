@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.26 · Block.forward adds the named parameter is_causal"
-description: "Comparing the 1.0.25 and 1.0.26 Python distributions reveals a change to Block.forward. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. Compare Block.forward in timm 1.0.25 and 1.0.26. The newer signature names is_causal explicitly."
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-23", "source": "https://pypi.org/project/timm/1.0.26/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.25 和 1.0.26 两份 Python 发行文件，Block.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。从 timm 1.0.25 升到 1.0.26，is_causal 出现在 Block.forward 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

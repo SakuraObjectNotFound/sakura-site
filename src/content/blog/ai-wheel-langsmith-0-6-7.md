@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.6.7 · Client.create_feedback adds the named parameter session_id"
-description: "Comparing the 0.6.6 and 0.6.7 Python distributions reveals a change to Client.create_feedback. The source definitions identify the named parameters and which ones have no default."
+description: "Client.create_feedback names session_id explicitly in langsmith 0.6.7. The 0.6.6 signature leaves it off the list. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/project/langsmith/0.6.7/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.6.6 和 0.6.7 两份 Python 发行文件，Client.create_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Client.create_feedback 在 langsmith 0.6.7 明列了 session_id，0.6.6 的签名没列这一项。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

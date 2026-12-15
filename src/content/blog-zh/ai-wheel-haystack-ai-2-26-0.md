@@ -1,6 +1,6 @@
 ---
 title: "haystack-ai 2.26.0 · Agent.run 允许省略 messages"
-description: "对照 haystack-ai 的 2.25.2 和 2.26.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "必填栏少了一项，谁松了口气？haystack-ai 2.25.2 → 2.26.0，Agent.run 的 messages 可以省略了。"
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/project/haystack-ai/2.26.0/#files", "publisher": "haystack-ai · PyPI"}

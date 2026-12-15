@@ -1,6 +1,6 @@
 ---
 title: "ONNX MatMulInteger：整数矩阵乘法的单点扰动"
-description: "在 ONNX 10 号算子集中观察整数矩阵乘法。固定 test_matmulinteger 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 2 处变化。ONNX MatMulInteger（opset 10，test_matmulinteger）中，A 展平后下标 6 处的值从 9 改为 10。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

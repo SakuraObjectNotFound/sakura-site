@@ -1,10 +1,10 @@
 ---
 title: "Screen duplicate evaluation questions with token overlap"
-description: "Near duplicates give one intent extra weight in an evaluation set. Use Jaccard overlap on token sets to nominate pairs for human review of meaning and negation."
+description: "These questions look related. Compare their vocabularies first. Near duplicates give one intent extra weight in an evaluation set. Use Jaccard overlap on token sets to nominate pairs for human review of meaning and negation."
 pubDate: "2026-08-14"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
+summaryZh: "两个问题像双胞胎，先把用词摊开比一比。评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
 ---
 
 > Series date 2026-08-14. Written and first posted on 12 December 2026.

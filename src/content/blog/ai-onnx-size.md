@@ -1,13 +1,13 @@
 ---
 title: "Size in ONNX — a one-element change"
-description: "Trace Size on fixture test_size at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_size (opset 23) while flat index 30 of x goes from 0.1549474 to 1.154947. Can the edit pass unnoticed? This time every difference stays within tolerance."
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察统计元素数。固定 test_size 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Size 的 test_size 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。动过的输入能躲过检查吗？这次输出差异都在容差内。"
 ---
 
 A value change preserves the count when dimensions stay fixed.

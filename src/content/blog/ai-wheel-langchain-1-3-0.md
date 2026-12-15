@@ -1,13 +1,13 @@
 ---
 title: "langchain 1.3.0 · factory.create_agent adds the named parameter transformers"
-description: "Comparing the 1.2.18 and 1.3.0 Python distributions reveals a change to factory.create_agent. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? langchain 1.3.0 adds transformers to the named parameters of factory.create_agent compared with 1.2.18."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/langchain/1.3.0/#files", "publisher": "langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain 的 1.2.18 和 1.3.0 两份 Python 发行文件，factory.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？langchain 1.2.18 → 1.3.0，factory.create_agent 新增显式参数 transformers。"
 updatedDate: 2026-12-12
 ---
 

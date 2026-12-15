@@ -1,6 +1,6 @@
 ---
 title: "暂停等人审核时，监控页面应该显示什么"
-description: "LangChain4j 1.24.0 的 AgentMonitor 增加了对暂停状态的支持。同样是几十秒没有新输出，可能是模型还在生成，也可能是流程正等人签字。"
+description: "等人签字和卡死看起来都很安静，仪表盘怎么分辨？LangChain4j 1.24.0 的 AgentMonitor 增加了对暂停状态的支持。同样是几十秒没有新输出，可能是模型还在生成，也可能是流程正等人签字。"
 pubDate: 2026-11-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

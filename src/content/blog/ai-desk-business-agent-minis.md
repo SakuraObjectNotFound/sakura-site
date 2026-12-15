@@ -1,13 +1,13 @@
 ---
 title: "Google previews specialised agents for repeatable team tasks"
-description: "Alongside a wider rollout of its business Gemini agent, Google previewed specialised helpers called minis. The announcement described individual and team uses including onboarding, weekly pipeline reports and launch preparation."
+description: "If a Monday task needs the same briefing every Monday, try writing it once. Google’s Gemini minis preview raises a useful question about who handles exceptions."
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "publisher": "Google"}
 tags: ["AI News", "Google"]
 featured: false
 draft: false
-summaryZh: "Google 在扩展企业版 Gemini agent 时预览了称作 minis 的专用助手，列举入职流程、每周销售进展和发布准备等任务。公告区分了个人使用与团队协作的场景。"
+summaryZh: "每周一都要解释一遍的工作，能不能只解释一次？看看 Google 预览的 Gemini minis，交接时别漏了那句「遇到例外找谁」。"
 ---
 
 Event date 2026-12-09. First published here on 2026-12-12.

@@ -1,13 +1,13 @@
 ---
 title: "supervision 0.30.0 · downloader.download_assets adds the named parameter directory"
-description: "Comparing the 0.29.1 and 0.30.0 Python distributions reveals a change to downloader.download_assets. The source definitions identify the named parameters and which ones have no default."
+description: "supervision 0.30.0 adds directory to the named parameters of downloader.download_assets compared with 0.29.1. It’s on the nameplate now. Did your old code ever pass it?"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/supervision/0.30.0/#files", "publisher": "supervision · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 supervision 的 0.29.1 和 0.30.0 两份 Python 发行文件，downloader.download_assets 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "supervision 0.29.1 → 0.30.0，downloader.download_assets 新增显式参数 directory。新版把名字写在明处了，旧代码传过它吗？"
 updatedDate: 2026-12-12
 ---
 

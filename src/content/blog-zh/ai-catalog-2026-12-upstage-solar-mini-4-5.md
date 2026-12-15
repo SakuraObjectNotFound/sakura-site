@@ -1,6 +1,6 @@
 ---
 title: "solar-mini-4-5 在 upstage 的输出单价记录"
-description: "2026-12-08 的 Models.dev 记录列出了 solar-mini-4-5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0012192 美元。"
+description: "模型负责接话，这次请计算器负责接账单。2026-12-08 的 Models.dev 给 upstage 上的 solar-mini-4-5 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0012192 美元。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://github.com/anomalyco/models.dev/blob/0dcd4840951b3c545b5216b7fbfaab53c6dfd7fc/providers/upstage/models/solar-mini-4-5.toml", "publisher": "Models.dev"}

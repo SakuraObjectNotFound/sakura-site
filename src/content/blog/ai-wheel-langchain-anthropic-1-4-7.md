@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.4.7 · langchain-core in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.4.6 and 1.4.7 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-anthropic, langchain-core went from “<2.0.0,>=1.4.6” in 1.4.6 to “<2.0.0,>=1.4.7” in 1.4.7. Lay both ingredient labels flat and spot the substitution."
 pubDate: 2026-06-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/project/langchain-anthropic/1.4.7/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.4.6 与 1.4.7 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-anthropic 1.4.6 → 1.4.7，langchain-core 的声明从「<2.0.0,>=1.4.6」变为「<2.0.0,>=1.4.7」。两张配料表摊开，找出那味变了的料。"
 updatedDate: 2026-12-12
 ---
 

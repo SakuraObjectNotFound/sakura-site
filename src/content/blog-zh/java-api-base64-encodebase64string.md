@@ -1,6 +1,6 @@
 ---
 title: "将字节编码为 Base64 字符串（Base64.encodeBase64String）"
-description: "用 Apache Commons Codec 1.17.1 的 Base64.encodeBase64String 将字节编码为 Base64 字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给这位工具类同事做个两分钟面试。用 Apache Commons Codec 1.17.1 试一次，Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")) 得到 Zg==，Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")) 得到 Zm8=。"
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

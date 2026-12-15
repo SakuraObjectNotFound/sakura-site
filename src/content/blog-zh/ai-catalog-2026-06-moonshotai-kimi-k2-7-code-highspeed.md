@@ -1,6 +1,6 @@
 ---
 title: "kimi-k2.7-code-highspeed 在 moonshotai 的输出单价记录"
-description: "2026-06-16 的 Models.dev 记录列出了 kimi-k2.7-code-highspeed 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0235648 美元。"
+description: "这份样例的输入比回答长，贵的也一定是它吗？按 Models.dev 2026-06-16 的 moonshotai 记录，kimi-k2.7-code-highspeed 输入 8,192、输出 1,000 个 token，基础文本费约 0.0235648 美元。"
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-16", "source": "https://github.com/anomalyco/models.dev/blob/abb6c053f42506317d33a5e670fbbd80061716a2/providers/moonshotai/models/kimi-k2.7-code-highspeed.toml", "publisher": "Models.dev"}

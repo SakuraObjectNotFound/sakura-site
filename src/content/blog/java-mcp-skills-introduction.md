@@ -1,7 +1,7 @@
 ---
 title: "An order lookup in Java with MCP and skills"
-description: "Trace a parcel enquiry from a chat message to a Java method. See how the model requests a lookup, where the service checks access and what a skill adds to the reply."
-summaryZh: "客服问“包裹到哪儿了？”跟着一个订单号走过模型、工具和 Java 服务，看看谁负责查单，谁决定能看哪些字段。"
+description: "The parcel shipped. Who promised Friday? Follow order A17 through MCP and a Java service, then see how a skill keeps the reply honest."
+summaryZh: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "connections"}

@@ -1,13 +1,13 @@
 ---
 title: "fastembed 0.9.0 · TextEmbedding.add_custom_model adds the named parameter output_name"
-description: "Comparing the 0.8.1 and 0.9.0 Python distributions reveals a change to TextEmbedding.add_custom_model. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? fastembed 0.9.0 adds output_name to the named parameters of TextEmbedding.add_custom_model compared with 0.8.1."
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-07", "source": "https://pypi.org/project/fastembed/0.9.0/#files", "publisher": "fastembed · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 fastembed 的 0.8.1 和 0.9.0 两份 Python 发行文件，TextEmbedding.add_custom_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？fastembed 0.8.1 → 0.9.0，TextEmbedding.add_custom_model 新增显式参数 output_name。"
 updatedDate: 2026-12-12
 ---
 

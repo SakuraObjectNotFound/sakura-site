@@ -1,6 +1,6 @@
 ---
 title: "semantic-kernel 1.44.1 · mcp 的依赖声明有变化"
-description: "对照 semantic-kernel 1.44.0 与 1.44.1 的发行元数据，检查 mcp 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "直接依赖改了口风，别忘了问问锁文件。semantic-kernel 1.44.0 → 1.44.1，mcp 的声明从「>=1.26.0」变为「<2.0,>=1.26.0」。"
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/semantic-kernel/1.44.1/#files", "publisher": "semantic-kernel · PyPI"}

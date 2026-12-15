@@ -1,13 +1,13 @@
 ---
 title: "diffusers 0.37.0 · pipeline_loading_utils.load_sub_model adds the named parameter disable_mmap"
-description: "Comparing the 0.36.0 and 0.37.0 Python distributions reveals a change to pipeline_loading_utils.load_sub_model. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. pipeline_loading_utils.load_sub_model names disable_mmap explicitly in diffusers 0.37.0. The 0.36.0 signature leaves it off the list."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/diffusers/0.37.0/#files", "publisher": "diffusers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 diffusers 的 0.36.0 和 0.37.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。pipeline_loading_utils.load_sub_model 在 diffusers 0.37.0 明列了 disable_mmap，0.36.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

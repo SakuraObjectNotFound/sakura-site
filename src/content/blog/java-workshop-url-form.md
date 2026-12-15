@@ -1,13 +1,13 @@
 ---
 title: "Telling a literal plus from a form-encoded space"
-description: "A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding."
+description: "A plus sign walks into a form and comes out dressed as a space. A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding."
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
+summaryZh: "加号到了表单里，有时会换装成空格。搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
 ---
 
 Archive date 2026-02-02. First published on 2026-12-12.

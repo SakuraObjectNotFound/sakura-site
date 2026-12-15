@@ -1,13 +1,13 @@
 ---
 title: "MatMul in ONNX — 4d"
-description: "Trace MatMul on fixture test_matmul_4d at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit in the log, 3 changed output values on the tally. In test_matmul_4d (opset 13), flat index 12 of a goes from 1.488252 to 2.488252."
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察矩阵乘法。固定 test_matmul_4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入端只改一笔，输出端的清单却有 3 行变化要记。ONNX MatMul（opset 13，test_matmul_4d）中，a 展平后下标 12 处的值从 1.488252 改为 2.488252。"
 ---
 
 A change in one input row can propagate across several output columns.

@@ -1,13 +1,13 @@
 ---
 title: "ReduceMin in ONNX — bool inputs"
-description: "Trace ReduceMin on fixture test_reduce_min_bool_inputs at opset 20. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_reduce_min_bool_inputs (opset 20) while flat index 4 of data goes from False to True. Roll call at the output. Exactly one value raises its hand."
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 20 号算子集中观察沿轴取最小值。固定 test_reduce_min_bool_inputs 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX ReduceMin 的 test_reduce_min_bool_inputs 样例里，data 展平后下标 4 处的值从 False 改为 True，其余输入不动。满场输出，只有一处举手说数值变了。"
 ---
 
 The minimum changes only when the selected value or one of its competitors moves past it.

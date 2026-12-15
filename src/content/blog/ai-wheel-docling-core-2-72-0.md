@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.72.0 · DoclingDocument.validate_tree adds the named parameter raise_on_error"
-description: "Comparing the 2.71.0 and 2.72.0 Python distributions reveals a change to DoclingDocument.validate_tree. The source definitions identify the named parameters and which ones have no default."
+description: "DoclingDocument.validate_tree names raise_on_error explicitly in docling-core 2.72.0. The 2.71.0 signature leaves it off the list. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://pypi.org/project/docling-core/2.72.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.71.0 和 2.72.0 两份 Python 发行文件，DoclingDocument.validate_tree 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "DoclingDocument.validate_tree 在 docling-core 2.72.0 明列了 raise_on_error，2.71.0 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

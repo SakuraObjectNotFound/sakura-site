@@ -1,13 +1,13 @@
 ---
 title: "langfuse 5.3.0 · EvaluatorType.visit adds the named parameter decision_model"
-description: "Comparing the 5.2.0 and 5.3.0 Python distributions reveals a change to EvaluatorType.visit. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. Compare EvaluatorType.visit in langfuse 5.2.0 and 5.3.0. The newer signature names decision_model explicitly."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/project/langfuse/5.3.0/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langfuse 的 5.2.0 和 5.3.0 两份 Python 发行文件，EvaluatorType.visit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。从 langfuse 5.2.0 升到 5.3.0，decision_model 出现在 EvaluatorType.visit 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.0.22 · PromptsClient.subset_tasks adds the named parameter alignment_class"
-description: "Comparing the 2.0.21 and 2.0.22 Python distributions reveals a change to PromptsClient.subset_tasks. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. Compare PromptsClient.subset_tasks in label-studio-sdk 2.0.21 and 2.0.22. The newer signature names alignment_class explicitly."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/label-studio-sdk/2.0.22/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.0.21 和 2.0.22 两份 Python 发行文件，PromptsClient.subset_tasks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。从 label-studio-sdk 2.0.21 升到 2.0.22，alignment_class 出现在 PromptsClient.subset_tasks 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

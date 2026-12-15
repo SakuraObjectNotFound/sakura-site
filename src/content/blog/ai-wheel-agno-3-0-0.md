@@ -1,13 +1,13 @@
 ---
 title: "agno 3.0.0 · FirestoreDb.get_eval_run adds the named parameter user_id"
-description: "Comparing the 2.9.0 and 3.0.0 Python distributions reveals a change to FirestoreDb.get_eval_run. The source definitions identify the named parameters and which ones have no default."
+description: "FirestoreDb.get_eval_run names user_id explicitly in agno 3.0.0. The 2.9.0 signature leaves it off the list. Another named slot. Does your call actually need to fill it?"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/agno/3.0.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.9.0 和 3.0.0 两份 Python 发行文件，FirestoreDb.get_eval_run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "FirestoreDb.get_eval_run 在 agno 3.0.0 明列了 user_id，2.9.0 的签名没列这一项。签名变长了一点，调用时要不要多写一项？"
 updatedDate: 2026-12-12
 ---
 

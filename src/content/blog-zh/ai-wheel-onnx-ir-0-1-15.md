@@ -1,6 +1,6 @@
 ---
 title: "onnx-ir 0.1.15 · AddDefaultAttributesPass.call 的新定义"
-description: "逐项比对 onnx-ir 0.1.14 与 0.1.15 的 Python 源文件，本次记录定位到 AddDefaultAttributesPass.call。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "同一个门牌，翻到新版才有人应门。onnx-ir 0.1.14 → 0.1.15，新版源码里找到了 AddDefaultAttributesPass.call，旧包同一路径没有对应定义。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/project/onnx-ir/0.1.15/#files", "publisher": "onnx-ir · PyPI"}

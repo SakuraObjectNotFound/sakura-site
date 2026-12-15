@@ -1,13 +1,13 @@
 ---
 title: "Laplace distribution — Measuring the width of the middle half"
-description: "A positional residual centred at zero with scale two pixels. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A positional residual centred at zero with scale two pixels. Stretch a tape from the lower quartile to the upper. It reads about 2.77258872."
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "以零为中心、尺度为 2 像素的位置残差。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "以零为中心、尺度为 2 像素的位置残差。这把尺从下四分位量到上四分位，读数约为 2.77258872。"
 ---
 
 Interquartile range ≈ **2.77258872**.

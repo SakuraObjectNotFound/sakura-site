@@ -1,13 +1,13 @@
 ---
 title: "tritonclient 2.73.0 · the Python installation requirement"
-description: "Compare the tritonclient manifests for 2.72.0 and 2.73.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "The wheel has arrived. Will it fit the axle? In tritonclient, Requires-Python went from “>=3.12” in 2.72.0 to “>=3.9” in 2.73.0."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/tritonclient/2.73.0/#files", "publisher": "tritonclient · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 tritonclient 2.72.0 与 2.73.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "轮子到了，先看看车轴配不配。tritonclient 2.72.0 → 2.73.0，Requires-Python 的声明从「>=3.12」变为「>=3.9」。"
 updatedDate: 2026-12-12
 ---
 

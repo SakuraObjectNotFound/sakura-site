@@ -1,6 +1,6 @@
 ---
 title: "ONNX ScatterND：按多维坐标写入的单点扰动"
-description: "在 ONNX 18 号算子集中观察按多维坐标写入。固定 test_scatternd 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这回输出很沉得住气，没一个位置超出容差。ONNX ScatterND（opset 18，test_scatternd）中，data 展平后下标 32 处的值从 8 改为 9。"
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

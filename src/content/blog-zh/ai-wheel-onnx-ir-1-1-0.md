@@ -1,6 +1,6 @@
 ---
 title: "onnx-ir 1.1.0 · external_data.unload_from_model 增加显式参数 max_workers"
-description: "对照 onnx-ir 的 1.0.0 和 1.1.0 两份 Python 发行文件，external_data.unload_from_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。external_data.unload_from_model 在 onnx-ir 1.1.0 明列了 max_workers，1.0.0 的签名没列这一项。"
 pubDate: 2026-10-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-20", "source": "https://pypi.org/project/onnx-ir/1.1.0/#files", "publisher": "onnx-ir · PyPI"}

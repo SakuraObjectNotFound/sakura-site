@@ -1,6 +1,6 @@
 ---
 title: "检查序列类型：Java 查询实验 SequenceType"
-description: "在 Java 17 中用 Saxon-HE 12.5 检查序列类型。本例并排记录每次查询返回的条目数量和内容，跟踪 SequenceType 在不同输入上的结果。"
+description: "从 (fn:true(),fn:false()) instance of xs:boolean+ 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。同样的条目数，能放心用同一个类型接吗？"
 pubDate: 2026-06-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

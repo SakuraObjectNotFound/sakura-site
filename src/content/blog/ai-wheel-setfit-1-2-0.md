@@ -1,13 +1,13 @@
 ---
 title: "setfit 1.2.0 · evaluate in the dependency manifest"
-description: "Compare the setfit manifests for 1.1.3 and 1.2.0 to see how evaluate affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In setfit, evaluate went from “>=0.3.0” in 1.1.3 to “>=0.4.6” in 1.2.0. Check the shopping list before the installer starts swapping ingredients."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-04", "source": "https://pypi.org/project/setfit/1.2.0/#files", "publisher": "setfit · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 setfit 1.1.3 与 1.2.0 的发行元数据，检查 evaluate 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "setfit 1.1.3 → 1.2.0，evaluate 的声明从「>=0.3.0」变为「>=0.4.6」。升级前对一遍采购单，免得安装时现场换菜。"
 updatedDate: 2026-12-12
 ---
 

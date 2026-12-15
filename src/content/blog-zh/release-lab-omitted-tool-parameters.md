@@ -1,6 +1,6 @@
 ---
 title: "工具调用省略一项参数时，谁来填默认值"
-description: "LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。"
+description: "参数留白以后，谁在幕后填了那个数字？LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。"
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX ConvInteger：填充"
-description: "在 ONNX 10 号算子集中观察整数卷积。固定 test_convinteger_with_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 4 行变化要记。ONNX ConvInteger（opset 10，test_convinteger_with_padding）中，x 展平后下标 4 处的值从 6 改为 7。"
 pubDate: 2026-03-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

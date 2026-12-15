@@ -1,13 +1,13 @@
 ---
 title: "torch-geometric 2.8.0 · PyGModelHubMixin.from_pretrained drops the named parameter resume_download"
-description: "Comparing the 2.7.0 and 2.8.0 Python distributions reveals a change to PyGModelHubMixin.from_pretrained. The source definitions identify the named parameters and which ones have no default."
+description: "A vacant seat on the parameter list. Look for clues at the call site. From torch-geometric 2.7.0 to 2.8.0, PyGModelHubMixin.from_pretrained drops resume_download from its explicit parameter list."
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-05", "source": "https://pypi.org/project/torch-geometric/2.8.0/#files", "publisher": "torch-geometric · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torch-geometric 的 2.7.0 和 2.8.0 两份 Python 发行文件，PyGModelHubMixin.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表上空了个座，往调用处找找线索。torch-geometric 2.7.0 → 2.8.0，PyGModelHubMixin.from_pretrained 不再显式列出 resume_download。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "约束结果至少有一项：Java 查询实验 one-or-more"
-description: "在 Java 17 中用 Saxon-HE 12.5 约束结果至少有一项。本例并排记录每次查询返回的条目数量和内容，跟踪 one-or-more 在不同输入上的结果。"
+description: "同样的条目数，能放心用同一个类型接吗？从 count(one-or-more( (1, 2, 3, \"four\") )) eq 4 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:nonNegativeInteger → xs:unsignedShort。"
 pubDate: 2026-10-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "TopK in ONNX — smallest"
-description: "Trace TopK on fixture test_top_k_smallest at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. In test_top_k_smallest (opset 11), flat index 6 of x goes from 6 to 7."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k_smallest 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。ONNX TopK（opset 11，test_top_k_smallest）中，x 展平后下标 6 处的值从 6 改为 7。"
 ---
 
 Inspect the values and indices together, especially when scores tie.

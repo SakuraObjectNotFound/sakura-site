@@ -1,6 +1,6 @@
 ---
 title: "ONNX GatherND：int32"
-description: "在 ONNX 13 号算子集中观察多维坐标取值。固定 test_gathernd_example_int32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这回输出很沉得住气，没一个位置超出容差。在 ONNX GatherND 的 test_gathernd_example_int32 样例里，data 展平后下标 2 处的值从 2 改为 3，其余输入不动。"
 pubDate: 2026-05-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

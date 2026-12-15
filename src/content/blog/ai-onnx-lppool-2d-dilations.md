@@ -1,13 +1,13 @@
 ---
 title: "LpPool in ONNX — 2d dilations"
-description: "Trace LpPool on fixture test_lppool_2d_dilations at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_lppool_2d_dilations (opset 22) while flat index 8 of x goes from 9 to 10. One edit in, exactly one changed value out. A coincidence?"
 pubDate: 2026-06-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察局部范数池化。固定 test_lppool_2d_dilations 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX LpPool 的 test_lppool_2d_dilations 样例里，x 展平后下标 8 处的值从 9 改为 10，其余输入不动。输入换了个数，输出也恰好只换了一个。巧合吗？"
 ---
 
 The pooling region determines which windows include the changed value.

@@ -1,6 +1,6 @@
 ---
 title: "限宽显示长文本（WordUtils.abbreviate）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.abbreviate 限宽显示长文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Text 1.13.0 试一次，WordUtils.abbreviate(\"0123456789\", 0, 5, \"\") 得到 01234，WordUtils.abbreviate(\"0123456789\", 0, -1, \"\") 得到 0123456789。"
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "langgraph-sdk 0.3.3 · CronClient.create_for_thread adds the named parameter end_time"
-description: "Comparing the 0.3.2 and 0.3.3 Python distributions reveals a change to CronClient.create_for_thread. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? Compare CronClient.create_for_thread in langgraph-sdk 0.3.2 and 0.3.3. The newer signature names end_time explicitly."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/langgraph-sdk/0.3.3/#files", "publisher": "langgraph-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph-sdk 的 0.3.2 和 0.3.3 两份 Python 发行文件，CronClient.create_for_thread 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？从 langgraph-sdk 0.3.2 升到 0.3.3，end_time 出现在 CronClient.create_for_thread 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

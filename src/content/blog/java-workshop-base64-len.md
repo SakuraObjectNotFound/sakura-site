@@ -1,13 +1,13 @@
 ---
 title: "Sizing a padded Base64 field"
-description: "A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width."
+description: "The trailing equals signs need seats too. A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width."
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
+summaryZh: "末尾那两个等号也要坐车，字段宽度留够了吗？固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
 ---
 
 Archive date 2026-07-14. First published on 2026-12-12.

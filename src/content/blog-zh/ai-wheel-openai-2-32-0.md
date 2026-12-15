@@ -1,6 +1,6 @@
 ---
 title: "openai 2.32.0 · Responses.connect 增加显式参数 on_reconnecting"
-description: "对照 openai 的 2.31.0 和 2.32.0 两份 Python 发行文件，Responses.connect 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。openai 2.31.0 → 2.32.0，Responses.connect 新增显式参数 on_reconnecting。"
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-15", "source": "https://pypi.org/project/openai/2.32.0/#files", "publisher": "openai · PyPI"}

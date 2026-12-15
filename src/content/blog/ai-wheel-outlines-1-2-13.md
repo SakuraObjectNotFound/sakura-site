@@ -1,13 +1,13 @@
 ---
 title: "outlines 1.2.13 · dottxt.from_dottxt adds the named parameter model"
-description: "Comparing the 1.2.12 and 1.2.13 Python distributions reveals a change to dottxt.from_dottxt. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. dottxt.from_dottxt names model explicitly in outlines 1.2.13. The 1.2.12 signature leaves it off the list."
 pubDate: 2026-05-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-04", "source": "https://pypi.org/project/outlines/1.2.13/#files", "publisher": "outlines · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 outlines 的 1.2.12 和 1.2.13 两份 Python 发行文件，dottxt.from_dottxt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。dottxt.from_dottxt 在 outlines 1.2.13 明列了 model，1.2.12 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

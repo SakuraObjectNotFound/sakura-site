@@ -1,6 +1,6 @@
 ---
 title: "Checking tensor metadata after the Safetensors 0.8 upgrade"
-description: "Safetensors 0.8.0 changed the inputs to the low-level serialize and serialize_file APIs on June 9. TensorSpec represents tensor metadata, and these writes now release the GIL."
+description: "Tensors have new paperwork. Meet TensorSpec in Safetensors 0.8.0 and check when a write lets go of the GIL."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://github.com/sa
 tags: ["AI News", "safetensors"]
 featured: false
 draft: false
-summaryZh: "6 月 9 日的 Safetensors 0.8.0 改动了底层 serialize 和 serialize_file 的输入，张量说明改用 TensorSpec；发布说明还记录了写入期间释放 GIL。"
+summaryZh: "张量出门要换证件了。Safetensors 0.8.0 改用 TensorSpec 描述元数据，顺带看看写入时 GIL 什么时候松手。"
 ---
 
 Archive date 2026-06-10. First published on 2026-12-12.

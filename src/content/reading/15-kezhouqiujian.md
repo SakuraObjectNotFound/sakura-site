@@ -3,8 +3,8 @@ category: chinese-fables
 weight: 15
 titleEn: "Marking the Boat to Find the Sword"
 titleZh: "刻舟求剑"
-descriptionEn: "Lüshi Chunqiu uses a lost sword and a mark on a moving boat to examine rules that ignore changing conditions."
-descriptionZh: "《吕氏春秋·察今》借落水的剑和船上的刻痕，讨论忽略条件变化的做法。"
+descriptionEn: "The mark stayed put. The boat sailed on. Which coordinates should the missing sword trust?"
+descriptionZh: "刻痕倒是没动，可船已经划走了。那把剑到底该听谁的定位？"
 bylineEn: "Lüshi Chunqiu · Chajin"
 bylineZh: "《吕氏春秋·察今》"
 signalEn: "Public-domain classical fable"

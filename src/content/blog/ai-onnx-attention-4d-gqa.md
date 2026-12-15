@@ -1,13 +1,13 @@
 ---
 title: "Attention in ONNX — 4d gqa"
-description: "Trace Attention on fixture test_attention_4d_gqa at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "So much for bringing just one friend. The edit changes 8 output values. In test_attention_4d_gqa (opset 23), flat index 288 of Q goes from 0.4973914 to 1.497391."
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_4d_gqa 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁说一人只能带一位朋友？输出端有 8 处变化。ONNX Attention（opset 23，test_attention_4d_gqa）中，Q 展平后下标 288 处的值从 0.4973914 改为 1.497391。"
 ---
 
 One changed component can affect several positions through the attention weights.

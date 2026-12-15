@@ -1,13 +1,13 @@
 ---
 title: "mistralai 3.10.0 · client.init adds the named parameter worker_name"
-description: "Comparing the 3.9.0 and 3.10.0 Python distributions reveals a change to client.init. The source definitions identify the named parameters and which ones have no default."
+description: "mistralai 3.10.0 adds worker_name to the named parameters of client.init compared with 3.9.0. Is your wrapper still reading the old script?"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/mistralai/3.10.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 3.9.0 和 3.10.0 两份 Python 发行文件，client.init 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "mistralai 3.9.0 → 3.10.0，client.init 新增显式参数 worker_name。包装函数还背着旧台词吗？"
 updatedDate: 2026-12-12
 ---
 

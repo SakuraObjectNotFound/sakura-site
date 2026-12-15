@@ -1,6 +1,6 @@
 ---
 title: "deepeval 3.8.3 · context.update_current_trace 增加显式参数 test_case_id"
-description: "对照 deepeval 的 3.8.2 和 3.8.3 两份 Python 发行文件，context.update_current_trace 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 deepeval 3.8.2 升到 3.8.3，test_case_id 出现在 context.update_current_trace 的显式形参里。"
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/project/deepeval/3.8.3/#files", "publisher": "deepeval · PyPI"}

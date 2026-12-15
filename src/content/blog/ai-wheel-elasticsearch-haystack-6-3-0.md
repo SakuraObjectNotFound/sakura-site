@@ -1,13 +1,13 @@
 ---
 title: "elasticsearch-haystack 6.3.0 · ElasticsearchDocumentStore.close_async appears in the wheel"
-description: "A comparison of elasticsearch-haystack 6.2.0 and 6.3.0 locates a change at ElasticsearchDocumentStore.close_async. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. elasticsearch-haystack 6.3.0 defines ElasticsearchDocumentStore.close_async. The same path in 6.2.0 has no matching definition."
 pubDate: 2026-07-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-22", "source": "https://pypi.org/project/elasticsearch-haystack/6.3.0/#files", "publisher": "elasticsearch-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 elasticsearch-haystack 6.2.0 与 6.3.0 的 Python 源文件，本次记录定位到 ElasticsearchDocumentStore.close_async。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。elasticsearch-haystack 6.2.0 → 6.3.0，新版源码里找到了 ElasticsearchDocumentStore.close_async，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

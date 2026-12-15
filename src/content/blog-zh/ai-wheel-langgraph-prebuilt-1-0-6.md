@@ -1,6 +1,6 @@
 ---
 title: "langgraph-prebuilt 1.0.6 · langgraph-checkpoint 的依赖声明有变化"
-description: "对照 langgraph-prebuilt 1.0.5 与 1.0.6 的发行元数据，检查 langgraph-checkpoint 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "依赖名单重新点名，锁文件里坐着哪一版？langgraph-prebuilt 1.0.5 → 1.0.6，langgraph-checkpoint 的声明从「<4.0.0,>=2.1.0」变为「<5.0.0,>=2.1.0」。"
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/project/langgraph-prebuilt/1.0.6/#files", "publisher": "langgraph-prebuilt · PyPI"}

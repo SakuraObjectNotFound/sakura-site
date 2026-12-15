@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.10.1 · autolog.autolog adds the named parameter disable_openai_agent_tracer"
-description: "Comparing the 3.10.0 and 3.10.1 Python distributions reveals a change to autolog.autolog. The source definitions identify the named parameters and which ones have no default."
+description: "autolog.autolog names disable_openai_agent_tracer explicitly in mlflow-skinny 3.10.1. The 3.10.0 signature leaves it off the list. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://pypi.org/project/mlflow-skinny/3.10.1/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.10.0 和 3.10.1 两份 Python 发行文件，autolog.autolog 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "autolog.autolog 在 mlflow-skinny 3.10.1 明列了 disable_openai_agent_tracer，3.10.0 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "weave 0.52.29 · ClickHouseTraceServer.call_end 移除显式参数 flush_immediately"
-description: "对照 weave 的 0.52.28 和 0.52.29 两份 Python 发行文件，ClickHouseTraceServer.call_end 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "weave 0.52.28 → 0.52.29，ClickHouseTraceServer.call_end 不再显式列出 flush_immediately。签名划掉一个名字，包装层收到消息了吗？"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/weave/0.52.29/#files", "publisher": "weave · PyPI"}

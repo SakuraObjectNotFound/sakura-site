@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.30.0 · downloader.download_assets 增加显式参数 directory"
-description: "对照 supervision 的 0.29.1 和 0.30.0 两份 Python 发行文件，downloader.download_assets 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "supervision 0.29.1 → 0.30.0，downloader.download_assets 新增显式参数 directory。新版把名字写在明处了，旧代码传过它吗？"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/supervision/0.30.0/#files", "publisher": "supervision · PyPI"}

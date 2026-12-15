@@ -1,6 +1,6 @@
 ---
 title: "ONNX Sigmoid：逻辑函数的单点扰动"
-description: "在 ONNX 13 号算子集中观察逻辑函数。固定 test_sigmoid 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Sigmoid 的 test_sigmoid 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

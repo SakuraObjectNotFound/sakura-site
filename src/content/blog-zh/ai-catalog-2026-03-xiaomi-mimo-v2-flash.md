@@ -1,6 +1,6 @@
 ---
 title: "mimo-v2-flash 在 xiaomi 的输入单价记录"
-description: "2026-03-07 的 Models.dev 记录列出了 mimo-v2-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0011192 美元。"
+description: "2026-03-07 的 Models.dev 给 xiaomi 上的 mimo-v2-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0011192 美元。按百万标价，问一次究竟花多少？"
 pubDate: 2026-03-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-07", "source": "https://github.com/anomalyco/models.dev/blob/b8c0c1d3a1afe4cc8b3824a0791558bd4a72c74d/providers/xiaomi/models/mimo-v2-flash.toml", "publisher": "Models.dev"}

@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.9.0 · BetaPrompts.list 增加显式参数 sort_field"
-description: "对照 mistralai 的 2.8.0 和 2.9.0 两份 Python 发行文件，BetaPrompts.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。mistralai 2.8.0 → 2.9.0，BetaPrompts.list 新增显式参数 sort_field。"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/mistralai/2.9.0/#files", "publisher": "mistralai · PyPI"}

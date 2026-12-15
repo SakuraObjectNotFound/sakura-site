@@ -1,6 +1,6 @@
 ---
 title: "只改一个数，为什么三个概率都变了？"
-description: "给三个候选项打分，手算两次 Softmax，再把数字和 ONNX 的输出坐标对上。"
+description: "给一位选手加分，另外两位的概率也跟着变。手算两轮 Softmax，再和 ONNX 的输出逐格对账。"
 pubDate: "2026-12-12"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false

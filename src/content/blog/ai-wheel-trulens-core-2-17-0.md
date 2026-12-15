@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.17.0 · Endpoint.track_all_costs adds the named parameter with_anthropic"
-description: "Comparing the 2.16.0 and 2.17.0 Python distributions reveals a change to Endpoint.track_all_costs. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare Endpoint.track_all_costs in trulens-core 2.16.0 and 2.17.0. The newer signature names with_anthropic explicitly."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/trulens-core/2.17.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 trulens-core 的 2.16.0 和 2.17.0 两份 Python 发行文件，Endpoint.track_all_costs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 trulens-core 2.16.0 升到 2.17.0，with_anthropic 出现在 Endpoint.track_all_costs 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

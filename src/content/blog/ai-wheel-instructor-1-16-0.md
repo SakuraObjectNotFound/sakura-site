@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.16.0 · Response.create adds the named parameter token_budget"
-description: "Comparing the 1.15.4 and 1.16.0 Python distributions reveals a change to Response.create. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? Response.create names token_budget explicitly in instructor 1.16.0. The 1.15.4 signature leaves it off the list."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/instructor/1.16.0/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 instructor 的 1.15.4 和 1.16.0 两份 Python 发行文件，Response.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？Response.create 在 instructor 1.16.0 明列了 token_budget，1.15.4 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "ReduceSum in ONNX — do not keepdims"
-description: "Trace ReduceSum on fixture test_reduce_sum_do_not_keepdims_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_reduce_sum_do_not_keepdims_example (opset 13) while flat index 6 of data goes from 7 to 8. One edit in, exactly one changed value out. A coincidence?"
 pubDate: 2026-11-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察沿轴求和。固定 test_reduce_sum_do_not_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX ReduceSum 的 test_reduce_sum_do_not_keepdims_example 样例里，data 展平后下标 6 处的值从 7 改为 8，其余输入不动。输入换了个数，输出也恰好只换了一个。巧合吗？"
 ---
 
 Each changed input belongs to one or more reported reduction coordinates according to the layout.

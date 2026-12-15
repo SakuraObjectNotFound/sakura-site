@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceL2：负轴 保留 维度"
-description: "在 ONNX 18 号算子集中观察欧几里得范数。固定 test_reduce_l2_negative_axes_keep_dims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ReduceL2（opset 18，test_reduce_l2_negative_axes_keep_dims_example）中，data 展平后下标 6 处的值从 7 改为 8。改一个，动一个。可它们的下标也一样吗？"
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

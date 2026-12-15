@@ -1,6 +1,6 @@
 ---
 title: "What a shape puzzle can reveal about a vision model"
-description: "BabyVision uses elementary visual puzzles to test multimodal models. Its focus on relations between shapes gives an evaluator a way to probe which details a model can distinguish."
+description: "An essay is easy enough. How about a few little shapes? BabyVision puts basic visual relationships on the exam."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-10", "source": "https://arxiv.org/abs/2601.06521v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "BabyVision 用基础视觉题检验多模态模型。题目把注意力放在图形关系上，方便观察模型能否真正分辨眼前的结构。"
+summaryZh: "模型能写长文，换成几幅小图还会做题吗？从 BabyVision 看基础视觉关系到底难在哪里。"
 ---
 
 ## Rotate the drawing and ask again

@@ -1,13 +1,13 @@
 ---
 title: "peft 0.19.0 · Embedding.update_layer adds the named parameter config"
-description: "Comparing the 0.18.1 and 0.19.0 Python distributions reveals a change to Embedding.update_layer. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Embedding.update_layer in peft 0.18.1 and 0.19.0. The newer signature names config explicitly. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://pypi.org/project/peft/0.19.0/#files", "publisher": "peft · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 peft 的 0.18.1 和 0.19.0 两份 Python 发行文件，Embedding.update_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 peft 0.18.1 升到 0.19.0，config 出现在 Embedding.update_layer 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

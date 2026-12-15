@@ -1,13 +1,13 @@
 ---
 title: "openai 2.32.0 · Responses.connect adds the named parameter on_reconnecting"
-description: "Comparing the 2.31.0 and 2.32.0 Python distributions reveals a change to Responses.connect. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. openai 2.32.0 adds on_reconnecting to the named parameters of Responses.connect compared with 2.31.0."
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-15", "source": "https://pypi.org/project/openai/2.32.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 2.31.0 和 2.32.0 两份 Python 发行文件，Responses.connect 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。openai 2.31.0 → 2.32.0，Responses.connect 新增显式参数 on_reconnecting。"
 updatedDate: 2026-12-12
 ---
 

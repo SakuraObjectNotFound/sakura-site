@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.2.1 · vllm_utils.load_lora 增加显式参数 lora_request_id"
-description: "对照 unsloth-zoo 的 2026.1.4 和 2026.2.1 两份 Python 发行文件，vllm_utils.load_lora 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？vllm_utils.load_lora 在 unsloth-zoo 2026.2.1 明列了 lora_request_id，2026.1.4 的签名没列这一项。"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/unsloth-zoo/2026.2.1/#files", "publisher": "unsloth-zoo · PyPI"}

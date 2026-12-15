@@ -1,13 +1,13 @@
 ---
 title: "skl2onnx 1.21.0 · nearest_neighbours.onnx_nearest_neighbors_indices_radius adds the named parameter outlier_label"
-description: "Comparing the 1.20.0 and 1.21.0 Python distributions reveals a change to nearest_neighbours.onnx_nearest_neighbors_indices_radius. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. skl2onnx 1.21.0 adds outlier_label to the named parameters of nearest_neighbours.onnx_nearest_neighbors_indices_radius compared with 1.20.0."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/skl2onnx/1.21.0/#files", "publisher": "skl2onnx · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 skl2onnx 的 1.20.0 和 1.21.0 两份 Python 发行文件，nearest_neighbours.onnx_nearest_neighbors_indices_radius 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。skl2onnx 1.20.0 → 1.21.0，nearest_neighbours.onnx_nearest_neighbors_indices_radius 新增显式参数 outlier_label。"
 updatedDate: 2026-12-12
 ---
 

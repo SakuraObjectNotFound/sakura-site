@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.13.0 · FlavorBackend.generate_dockerfile adds the named parameter output_dir"
-description: "Comparing the 2.22.5 and 3.13.0 Python distributions reveals a change to FlavorBackend.generate_dockerfile. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. mlflow-skinny 3.13.0 adds output_dir to the named parameters of FlavorBackend.generate_dockerfile compared with 2.22.5."
 pubDate: 2026-06-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-01", "source": "https://pypi.org/project/mlflow-skinny/3.13.0/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 2.22.5 和 3.13.0 两份 Python 发行文件，FlavorBackend.generate_dockerfile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。mlflow-skinny 2.22.5 → 3.13.0，FlavorBackend.generate_dockerfile 新增显式参数 output_dir。"
 updatedDate: 2026-12-12
 ---
 

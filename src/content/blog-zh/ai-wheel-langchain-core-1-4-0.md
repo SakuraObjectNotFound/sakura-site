@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.4.0 · utils.convert_to_openai_messages 增加显式参数 pass_through_unknown_blocks"
-description: "对照 langchain-core 的 0.3.86 和 1.4.0 两份 Python 发行文件，utils.convert_to_openai_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。utils.convert_to_openai_messages 在 langchain-core 1.4.0 明列了 pass_through_unknown_blocks，0.3.86 的签名没列这一项。"
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://pypi.org/project/langchain-core/1.4.0/#files", "publisher": "langchain-core · PyPI"}

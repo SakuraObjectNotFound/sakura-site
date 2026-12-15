@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.1.7 · langchain-core in the dependency manifest"
-description: "Compare the langchain-openai manifests for 1.1.6 and 1.1.7 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Who invited it into the environment? Start with the wheel’s guest list. In langchain-openai, langchain-core went from “<2.0.0,>=1.2.2” in 1.1.6 to “<2.0.0,>=1.2.6” in 1.1.7."
 pubDate: 2026-01-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-07", "source": "https://pypi.org/project/langchain-openai/1.1.7/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 1.1.6 与 1.1.7 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "谁把它带进环境的？先翻发行包的直接依赖。langchain-openai 1.1.6 → 1.1.7，langchain-core 的声明从「<2.0.0,>=1.2.2」变为「<2.0.0,>=1.2.6」。"
 updatedDate: 2026-12-12
 ---
 

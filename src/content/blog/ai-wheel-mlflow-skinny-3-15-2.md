@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.15.2 · datasets.get_dataset adds the named parameter version"
-description: "Comparing the 3.15.1 and 3.15.2 Python distributions reveals a change to datasets.get_dataset. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. mlflow-skinny 3.15.2 adds version to the named parameters of datasets.get_dataset compared with 3.15.1."
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/mlflow-skinny/3.15.2/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.15.1 和 3.15.2 两份 Python 发行文件，datasets.get_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。mlflow-skinny 3.15.1 → 3.15.2，datasets.get_dataset 新增显式参数 version。"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "合江楼下戏"
-description: "楼上望见的秋水，也是楼下人家两度经历的洪水。"
+description: "楼上看秋水，楼下数洪水。苏轼从一处风景里看见了两种日子。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

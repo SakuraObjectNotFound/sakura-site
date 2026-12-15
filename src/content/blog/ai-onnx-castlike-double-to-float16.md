@@ -1,13 +1,13 @@
 ---
 title: "CastLike in ONNX — DOUBLE to FLOAT16"
-description: "Trace CastLike on fixture test_castlike_DOUBLE_to_FLOAT16 at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_castlike_DOUBLE_to_FLOAT16 (opset 23) while flat index 6 of input goes from 0.8209932 to 1.820993. Guess how far the change travels. The output count stops at one."
 pubDate: 2026-11-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察对齐目标类型。固定 test_castlike_DOUBLE_to_FLOAT16 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX CastLike 的 test_castlike_DOUBLE_to_FLOAT16 样例里，input 展平后下标 6 处的值从 0.8209932 改为 1.820993，其余输入不动。先猜变化会传多远。揭晓答案，输出只动了一处。"
 ---
 
 The second tensor supplies the destination type for the first tensor.

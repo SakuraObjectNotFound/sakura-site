@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.9.0 · tool.function_tool adds the named parameter timeout"
-description: "Comparing the 0.8.4 and 0.9.0 Python distributions reveals a change to tool.function_tool. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. tool.function_tool names timeout explicitly in openai-agents 0.9.0. The 0.8.4 signature leaves it off the list."
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-13", "source": "https://pypi.org/project/openai-agents/0.9.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.8.4 和 0.9.0 两份 Python 发行文件，tool.function_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。tool.function_tool 在 openai-agents 0.9.0 明列了 timeout，0.8.4 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

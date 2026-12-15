@@ -1,13 +1,13 @@
 ---
 title: "ScatterElements in ONNX — with duplicate indices"
-description: "Trace ScatterElements on fixture test_scatter_elements_with_duplicate_indices at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_scatter_elements_with_duplicate_indices (opset 18), flat index 2 of data goes from 3 to 4. One pen, one circle. That covers every changed value in this output."
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按轴写入元素。固定 test_scatter_elements_with_duplicate_indices 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX ScatterElements（opset 18，test_scatter_elements_with_duplicate_indices）中，data 展平后下标 2 处的值从 3 改为 4。对照表上只需要一支笔、一个圈，输出就这一处变了。"
 ---
 
 The index tensor can overwrite a changed value in the base tensor.

@@ -1,6 +1,6 @@
 ---
 title: "计算两个整数的最大公约数（ArithmeticUtils.gcd）"
-description: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.gcd 计算两个整数的最大公约数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "看一眼输入，先别偷看答案。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.gcd(0, 0) 得到 0，ArithmeticUtils.gcd(60247241209L, 153092023L) 得到 1。"
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

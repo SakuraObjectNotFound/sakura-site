@@ -1,6 +1,6 @@
 ---
 title: "匹配多个候选前缀（StringUtils.startsWithAny）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.startsWithAny 匹配多个候选前缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.startsWithAny(\"abcxyz\") 得到 false，StringUtils.startsWithAny(\"abcxyz\", \"\") 得到 true。引号里空空如也，测试倒是有了看头。"
 pubDate: 2026-03-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

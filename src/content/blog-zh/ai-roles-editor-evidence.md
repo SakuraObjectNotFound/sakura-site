@@ -1,6 +1,6 @@
 ---
 title: "内容编辑岗位练习：验一段带数字的 AI 稿"
-description: "交付一份能从稿件数字追到原始表格的校对记录。"
+description: "稿子里的百分号看着挺自信，先让它带路回原表。做一次能交给下一位编辑复查的数字校对。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}

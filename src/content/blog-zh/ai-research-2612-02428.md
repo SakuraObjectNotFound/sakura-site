@@ -1,6 +1,6 @@
 ---
 title: "把视频模型当渲染器时，脚本要交付什么"
-description: "这篇综述从渲染的角度讨论视频生成：场景、走位或参考图可以事先指定，再由模型补全画面细节。读者可以据此区分创意自由与必须保留的约束。"
+description: "导演说「拍得好看点」，渲染器还得追问站哪儿。读一篇视频生成综述，看看脚本要交代哪些场景和走位。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://arxiv.org/abs/2612.02428v1", "publisher": "arXiv"}

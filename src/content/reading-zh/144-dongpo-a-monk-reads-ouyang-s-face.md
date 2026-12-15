@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "僧相欧阳公"
-description: "欧阳修转述少年时的一次相面，苏轼只敢核实其中一半。"
+description: "欧阳修转述少年时的相面奇谈。轮到苏轼作证，他只认领一半。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

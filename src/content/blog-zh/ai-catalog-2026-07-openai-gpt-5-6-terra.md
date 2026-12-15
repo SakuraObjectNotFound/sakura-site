@@ -1,6 +1,6 @@
 ---
 title: "gpt-5.6-terra 在 openai 的输入单价记录"
-description: "2026-07-31 的 Models.dev 记录列出了 gpt-5.6-terra 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.028384 美元。"
+description: "给这次对话打一张带日期的小票。2026-07-31 的 Models.dev 给 openai 上的 gpt-5.6-terra 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.028384 美元。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://github.com/anomalyco/models.dev/blob/9b6e58f1e296f12af4d06a04bb216dcf73baba5a/providers/openai/models/gpt-5.6-terra.toml", "publisher": "Models.dev"}

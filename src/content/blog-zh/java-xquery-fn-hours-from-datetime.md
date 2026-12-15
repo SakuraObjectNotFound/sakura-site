@@ -1,6 +1,6 @@
 ---
 title: "从日期时间中取小时：Java 查询实验 hours-from-dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 从日期时间中取小时。本例并排记录每次查询返回的条目数量和内容，跟踪 hours-from-dateTime 在不同输入上的结果。"
+description: "同样的条目数，能放心用同一个类型接吗？从 fn:hours-from-dateTime(xs:dateTime(\"1996-04-07T01:40:52\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"1\" → \"23\" → \"12\"。"
 pubDate: 2026-01-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

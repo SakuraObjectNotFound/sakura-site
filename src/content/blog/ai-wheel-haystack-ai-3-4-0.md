@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 3.4.0 · logging.patch_log_method_to_kwargs_only adds the named parameter default_exc_info"
-description: "Comparing the 3.3.0 and 3.4.0 Python distributions reveals a change to logging.patch_log_method_to_kwargs_only. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. haystack-ai 3.4.0 adds default_exc_info to the named parameters of logging.patch_log_method_to_kwargs_only compared with 3.3.0."
 pubDate: 2026-10-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-15", "source": "https://pypi.org/project/haystack-ai/3.4.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 3.3.0 和 3.4.0 两份 Python 发行文件，logging.patch_log_method_to_kwargs_only 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。haystack-ai 3.3.0 → 3.4.0，logging.patch_log_method_to_kwargs_only 新增显式参数 default_exc_info。"
 updatedDate: 2026-12-12
 ---
 

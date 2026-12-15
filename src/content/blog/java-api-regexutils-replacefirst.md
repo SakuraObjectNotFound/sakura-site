@@ -1,13 +1,13 @@
 ---
 title: "Testing RegExUtils.replaceFirst with contrasting Java inputs"
-description: "Trace RegExUtils.replaceFirst in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An empty string walks in. Does the method name explain what follows? In Apache Commons Lang 3.17.0, RegExUtils.replaceFirst(\"\", \"\", \"zzz\") returns zzz and RegExUtils.replaceFirst(\"abc\", \"\", \"ZZ\") returns ZZabc."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.replaceFirst 仅替换第一处正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，RegExUtils.replaceFirst(\"\", \"\", \"zzz\") 得到 zzz，RegExUtils.replaceFirst(\"abc\", \"\", \"ZZ\") 得到 ZZabc。"
 ---
 
 `RegExUtils.replaceFirst("", "", "zzz")` yields `zzz` and `RegExUtils.replaceFirst("abc", "", "ZZ")` yields `ZZabc`. Run both calls again after upgrading the library and check the results against this pair.

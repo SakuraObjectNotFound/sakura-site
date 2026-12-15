@@ -1,6 +1,6 @@
 ---
 title: "读取数字字符的数值（CharUtils.toIntValue）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.toIntValue 读取数字字符的数值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "把这两行塞进测试，给未来的自己省一次挠头。用 Apache Commons Lang 3.17.0 试一次，CharUtils.toIntValue('7') 得到 7，CharUtils.toIntValue('0') 得到 0。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

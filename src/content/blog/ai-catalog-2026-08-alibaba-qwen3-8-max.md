@@ -1,13 +1,13 @@
 ---
 title: "qwen3.8-max on alibaba: the input rate record"
-description: "The 2026-08-04 catalog entry for qwen3.8-max records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.022384."
+description: "At alibaba rates in Models.dev on 2026-08-04, qwen3.8-max costs about USD 0.022384 in base text fees for 8,192 tokens in and 1,000 out. The prompt is longer than the reply. Is it pricier too?"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://github.com/anomalyco/models.dev/blob/b9f3acd5bf56fcba5beb74786f55f03b3fa365ee/providers/alibaba/models/qwen3.8-max.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-08-04 的 Models.dev 记录列出了 qwen3.8-max 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.022384 美元。"
+summaryZh: "按 Models.dev 2026-08-04 的 alibaba 记录，qwen3.8-max 输入 8,192、输出 1,000 个 token，基础文本费约 0.022384 美元。这份样例的输入比回答长，贵的也一定是它吗？"
 updatedDate: 2026-12-12
 ---
 

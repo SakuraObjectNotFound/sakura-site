@@ -1,6 +1,6 @@
 ---
 title: "deepseek-reasoner 在 deepseek 的输出上限记录"
-description: "2026-03-07 的 Models.dev 记录列出了 deepseek-reasoner 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00271376 美元。"
+description: "2026-03-07 的 Models.dev 给 deepseek 上的 deepseek-reasoner 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.00271376 美元。按百万标价，问一次究竟花多少？"
 pubDate: 2026-03-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-07", "source": "https://github.com/anomalyco/models.dev/blob/adb0c0b305f95f34f6328d888225e76c4646210f/providers/deepseek/models/deepseek-reasoner.toml", "publisher": "Models.dev"}

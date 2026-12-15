@@ -1,6 +1,6 @@
 ---
 title: "langfuse 5.3.0 · EvaluatorType.visit 增加显式参数 decision_model"
-description: "对照 langfuse 的 5.2.0 和 5.3.0 两份 Python 发行文件，EvaluatorType.visit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。从 langfuse 5.2.0 升到 5.3.0，decision_model 出现在 EvaluatorType.visit 的显式形参里。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/project/langfuse/5.3.0/#files", "publisher": "langfuse · PyPI"}

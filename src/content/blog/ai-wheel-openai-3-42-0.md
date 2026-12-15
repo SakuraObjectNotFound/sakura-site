@@ -1,13 +1,13 @@
 ---
 title: "openai 3.42.0 · Responses.parse adds the named parameter parse_as"
-description: "Comparing the 3.41.0 and 3.42.0 Python distributions reveals a change to Responses.parse. The source definitions identify the named parameters and which ones have no default."
+description: "openai 3.42.0 adds parse_as to the named parameters of Responses.parse compared with 3.41.0. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-31", "source": "https://pypi.org/project/openai/3.42.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 3.41.0 和 3.42.0 两份 Python 发行文件，Responses.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "openai 3.41.0 → 3.42.0，Responses.parse 新增显式参数 parse_as。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

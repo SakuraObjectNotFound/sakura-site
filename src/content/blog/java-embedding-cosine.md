@@ -1,10 +1,10 @@
 ---
 title: "Build a two-dimensional cosine scorer"
-description: "A raw dot product favours magnitude. For small finite two-dimensional fixtures, divide by both norms. A zero vector has no direction and receives no score."
+description: "Two arrows and a sheet of paper make a tiny search engine. A raw dot product favours magnitude. For small finite two-dimensional fixtures, divide by both norms. A zero vector has no direction and receives no score."
 pubDate: "2026-09-12"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "向量长度不同时，原始点积会偏向大数值。以二维有限小数为教学样本，除以两个范数；零向量没有方向，单列为无分数。"
+summaryZh: "纸上画两根箭头，今天自己当一回搜索引擎。向量长度不同时，原始点积会偏向大数值。以二维有限小数为教学样本，除以两个范数；零向量没有方向，单列为无分数。"
 ---
 
 > Series date 2026-09-12. Written and first posted on 12 December 2026.

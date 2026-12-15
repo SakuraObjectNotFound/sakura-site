@@ -1,13 +1,13 @@
 ---
 title: "Counting complete frames in unpadded audio"
-description: "The window holds 400 samples with a hop of 160 and keeps complete frames. One extra full hop admits another frame."
+description: "A half-full window would like credit for a whole frame. The window holds 400 samples with a hop of 160 and keeps complete frames. One extra full hop admits another frame."
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
+summaryZh: "音频还剩半个窗口，也想算一帧？窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
 ---
 
 Archive date 2026-09-03. First published on 2026-12-12.

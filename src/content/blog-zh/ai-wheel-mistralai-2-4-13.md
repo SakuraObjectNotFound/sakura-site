@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.4.13 · Runs.list_runs 增加显式参数 root_execution_id"
-description: "对照 mistralai 的 2.4.12 和 2.4.13 两份 Python 发行文件，Runs.list_runs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Runs.list_runs 在 mistralai 2.4.13 明列了 root_execution_id，2.4.12 的签名没列这一项。如果你手写过参数白名单，现在适合翻出来看看。"
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-19", "source": "https://pypi.org/project/mistralai/2.4.13/#files", "publisher": "mistralai · PyPI"}

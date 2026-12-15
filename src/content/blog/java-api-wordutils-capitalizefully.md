@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.capitalizeFully with contrasting Java inputs"
-description: "Trace WordUtils.capitalizeFully in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "At review time, which line earns a place in the regression suite? In Apache Commons Text 1.13.0, WordUtils.capitalizeFully(\"i\") returns I and WordUtils.capitalizeFully(\"  \") returns \"  \"."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.capitalizeFully 规范单词的首字母和其余字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "代码评审现场，哪一行更值得留作回归测试？用 Apache Commons Text 1.13.0 试一次，WordUtils.capitalizeFully(\"i\") 得到 I，WordUtils.capitalizeFully(\"  \") 得到 \"  \"。"
 ---
 
 `WordUtils.capitalizeFully("i")` yields `I` and `WordUtils.capitalizeFully("  ")` yields `"  "`. Run both calls again after upgrading the library and check the results against this pair.

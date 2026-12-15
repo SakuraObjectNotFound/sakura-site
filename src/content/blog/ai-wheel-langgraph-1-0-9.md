@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.0.9 · langgraph-prebuilt in the dependency manifest"
-description: "Compare the langgraph manifests for 1.0.8 and 1.0.9 to see how langgraph-prebuilt affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In langgraph, langgraph-prebuilt went from “<1.1.0,>=1.0.7” in 1.0.8 to “<1.1.0,>=1.0.8” in 1.0.9."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/langgraph/1.0.9/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 1.0.8 与 1.0.9 的发行元数据，检查 langgraph-prebuilt 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。langgraph 1.0.8 → 1.0.9，langgraph-prebuilt 的声明从「<1.1.0,>=1.0.7」变为「<1.1.0,>=1.0.8」。"
 updatedDate: 2026-12-12
 ---
 

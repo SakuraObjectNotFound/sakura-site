@@ -1,13 +1,13 @@
 ---
 title: "Pareto distribution — Sizing the share above a cutoff"
-description: "A heavy-tail model for objects at least 2 MB in size, with shape three. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A heavy-tail model for objects at least 2 MB in size, with shape three (threshold 3). How busy is the far side of the threshold? The chance of crossing it is about 29.62963%."
 pubDate: 2026-09-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型，阈值为 3。阈值右边有多热闹？严格超过它的概率约为 29.62963%。"
 ---
 
 Probability above the cutoff ≈ **29.62963%**.

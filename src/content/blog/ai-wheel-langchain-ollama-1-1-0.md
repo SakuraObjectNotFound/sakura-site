@@ -1,13 +1,13 @@
 ---
 title: "langchain-ollama 1.1.0 · ollama in the dependency manifest"
-description: "Compare the langchain-ollama manifests for 1.0.1 and 1.1.0 to see how ollama affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-ollama, ollama went from “<1.0.0,>=0.6.0” in 1.0.1 to “<1.0.0,>=0.6.1” in 1.1.0. Find the seat in your lockfile, then check the new guest list."
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://pypi.org/project/langchain-ollama/1.1.0/#files", "publisher": "langchain-ollama · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-ollama 1.0.1 与 1.1.0 的发行元数据，检查 ollama 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-ollama 1.0.1 → 1.1.0，ollama 的声明从「<1.0.0,>=0.6.0」变为「<1.0.0,>=0.6.1」。先在锁文件里找座位，再看新版的名单。"
 updatedDate: 2026-12-12
 ---
 

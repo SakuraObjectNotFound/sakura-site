@@ -1,6 +1,6 @@
 ---
 title: "检测文本中间的空白（StringUtils.containsWhitespace）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.containsWhitespace 检测文本中间的空白。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "引号里空空如也，测试倒是有了看头。用 Apache Commons Lang 3.17.0 试一次，StringUtils.containsWhitespace(\"\") 得到 false，StringUtils.containsWhitespace(\" \") 得到 true。"
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

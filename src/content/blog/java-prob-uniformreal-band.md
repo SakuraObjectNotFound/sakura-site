@@ -1,13 +1,13 @@
 ---
 title: "UniformReal distribution — Probability inside a service window"
-description: "Retry jitter spread uniformly between two and eight seconds. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Retry jitter spread uniformly between two and eight seconds (window (3, 6]). How much fits through this window? About 50% with the lower end excluded."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动，区间为 (3, 6]。这扇窗能接住多少概率？按左开右闭来算，约 50%。"
 ---
 
 Probability inside the interval ≈ **50%**.

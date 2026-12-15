@@ -1,6 +1,6 @@
 ---
 title: "onnxscript 0.7.0 · vision.torchvision_roi_align 增加显式参数 rois"
-description: "对照 onnxscript 的 0.6.2 和 0.7.0 两份 Python 发行文件，vision.torchvision_roi_align 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。vision.torchvision_roi_align 在 onnxscript 0.7.0 明列了 rois，0.6.2 的签名没列这一项。"
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-20", "source": "https://pypi.org/project/onnxscript/0.7.0/#files", "publisher": "onnxscript · PyPI"}

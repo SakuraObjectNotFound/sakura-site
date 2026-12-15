@@ -1,13 +1,13 @@
 ---
 title: "agno 2.5.0 · AgentOSClient.delete_session adds the named parameter user_id"
-description: "Comparing the 2.4.8 and 2.5.0 Python distributions reveals a change to AgentOSClient.delete_session. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. Compare AgentOSClient.delete_session in agno 2.4.8 and 2.5.0. The newer signature names user_id explicitly."
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-12", "source": "https://pypi.org/project/agno/2.5.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.4.8 和 2.5.0 两份 Python 发行文件，AgentOSClient.delete_session 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。从 agno 2.4.8 升到 2.5.0，user_id 出现在 AgentOSClient.delete_session 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

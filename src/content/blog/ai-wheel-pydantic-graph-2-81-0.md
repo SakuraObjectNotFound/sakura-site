@@ -1,13 +1,13 @@
 ---
 title: "pydantic-graph 2.81.0 · GraphBuilder.join adds the named parameter takes_ctx"
-description: "Comparing the 1.107.12 and 2.81.0 Python distributions reveals a change to GraphBuilder.join. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? Compare GraphBuilder.join in pydantic-graph 1.107.12 and 2.81.0. The newer signature names takes_ctx explicitly."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-graph/2.81.0/#files", "publisher": "pydantic-graph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-graph 的 1.107.12 和 2.81.0 两份 Python 发行文件，GraphBuilder.join 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？从 pydantic-graph 1.107.12 升到 2.81.0，takes_ctx 出现在 GraphBuilder.join 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

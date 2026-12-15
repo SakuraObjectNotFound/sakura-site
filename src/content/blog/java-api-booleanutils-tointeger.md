@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.toInteger with contrasting Java inputs"
-description: "Trace BooleanUtils.toInteger in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Two rounds for the same helper. How long does intuition hold up? In Apache Commons Lang 3.17.0, BooleanUtils.toInteger(true) returns 1 and BooleanUtils.toInteger(false) returns 0."
 pubDate: 2026-02-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toInteger 给布尔状态编码。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toInteger(true) 得到 1，BooleanUtils.toInteger(false) 得到 0。"
 ---
 
 `BooleanUtils.toInteger(true)` yields `1` and `BooleanUtils.toInteger(false)` yields `0`. Run both calls again after upgrading the library and check the results against this pair.

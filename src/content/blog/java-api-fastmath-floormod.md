@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.floorMod with contrasting Java inputs"
-description: "Trace FastMath.floorMod in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One method, a revolving cast of arguments. In Apache Commons Math 3.6.1, FastMath.floorMod(+4, +3) returns 1 and FastMath.floorMod(+4, -3) returns -2."
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.floorMod 计算与向下整除配套的余数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "方法只点一次名，参数轮流上场。用 Apache Commons Math 3.6.1 试一次，FastMath.floorMod(+4, +3) 得到 1，FastMath.floorMod(+4, -3) 得到 -2。"
 ---
 
 `FastMath.floorMod(+4, +3)` yields `1` and `FastMath.floorMod(+4, -3)` yields `-2`. Run both calls again after upgrading the library and check the results against this pair.

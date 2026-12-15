@@ -1,13 +1,13 @@
 ---
 title: "paddleocr 3.7.0 · paddlex in the dependency manifest"
-description: "Compare the paddleocr manifests for 3.6.0 and 3.7.0 to see how paddlex affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Check the shopping list before the installer starts swapping ingredients. In paddleocr, paddlex went from “<3.7.0,>=3.6.0” in 3.6.0 to “<3.8.0,>=3.7.0” in 3.7.0."
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://pypi.org/project/paddleocr/3.7.0/#files", "publisher": "paddleocr · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 paddleocr 3.6.0 与 3.7.0 的发行元数据，检查 paddlex 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "升级前对一遍采购单，免得安装时现场换菜。paddleocr 3.6.0 → 3.7.0，paddlex 的声明从「<3.7.0,>=3.6.0」变为「<3.8.0,>=3.7.0」。"
 updatedDate: 2026-12-12
 ---
 

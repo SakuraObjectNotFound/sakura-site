@@ -1,13 +1,13 @@
 ---
 title: "What crossed the wire in a typed A2A call?"
-description: "LangChain4j 1.13.1 corrected argument type handling for typed A2A agents. A printed 17 could have been a number or a two-character string."
+description: "The argument made the journey. Did its type arrive too? LangChain4j 1.13.1 corrected argument type handling for typed A2A agents. A printed 17 could have been a number or a two-character string."
 pubDate: 2026-04-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "LangChain4j 1.13.1 修正了有类型的 A2A 智能体如何取得实参类型。日志中的 17 既可能是数字，也可能是两个字符。"
+summaryZh: "参数到了对面，类型这张名片还在吗？LangChain4j 1.13.1 修正了有类型的 A2A 智能体如何取得实参类型。日志中的 17 既可能是数字，也可能是两个字符。"
 ---
 
 LangChain4j 1.13.1 corrected argument type handling for typed A2A agents. A printed 17 could have been a number or a two-character string. [langchain4j/langchain4j 1.13.1 · 2026-04-23](https://github.com/langchain4j/langchain4j/releases/tag/1.13.1)

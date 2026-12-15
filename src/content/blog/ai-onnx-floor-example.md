@@ -1,13 +1,13 @@
 ---
 title: "Floor in ONNX — a one-element change, input shape [3]"
-description: "Trace Floor on fixture test_floor_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_floor_example (opset 13), flat index 1 of x goes from 1.2 to 2.2. Just one output value breaks ranks beyond tolerance. Guess where."
 pubDate: 2026-05-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察向下取整。固定 test_floor_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Floor（opset 13，test_floor_example）中，x 展平后下标 1 处的值从 1.2 改为 2.2。只有一个位置的变化超过了容差。猜猜在哪儿？"
 ---
 
 Negative values expose the difference between flooring and truncating toward zero.

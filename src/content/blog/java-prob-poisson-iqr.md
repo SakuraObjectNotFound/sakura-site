@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Measuring the width of the middle half"
-description: "Messages per fixed window with a mean of four. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Messages per fixed window with a mean of four. Stretch a tape from the lower quartile to the upper. It reads about 2."
 pubDate: 2026-09-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条。这把尺从下四分位量到上四分位，读数约为 2。"
 ---
 
 Interquartile range ≈ **2**.

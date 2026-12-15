@@ -1,13 +1,13 @@
 ---
 title: "Gamma distribution — Converting a tail into an expected count"
-description: "Time spent in three independent exponential stages, each averaging two seconds. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Time spent in three independent exponential stages, each averaging two seconds (cutoff 8). How many overruns in a thousand trials? About 238.10330555 on average. Individual runs can improvise."
 pubDate: 2026-06-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒，超限门槛为 8。一千次里能超限几回？平均约 238.10330555 次，单轮账单可不会照抄。"
 ---
 
 Expected count per 1,000 trials ≈ **238.10330555**.

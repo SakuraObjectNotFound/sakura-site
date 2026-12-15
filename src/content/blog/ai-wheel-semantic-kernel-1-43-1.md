@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.43.1 · AgentThreadActions.invoke_stream adds the named parameter function_choice_behavior"
-description: "Comparing the 1.43.0 and 1.43.1 Python distributions reveals a change to AgentThreadActions.invoke_stream. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Compare AgentThreadActions.invoke_stream in semantic-kernel 1.43.0 and 1.43.1. The newer signature names function_choice_behavior explicitly."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/semantic-kernel/1.43.1/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 的 1.43.0 和 1.43.1 两份 Python 发行文件，AgentThreadActions.invoke_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。从 semantic-kernel 1.43.0 升到 1.43.1，function_choice_behavior 出现在 AgentThreadActions.invoke_stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

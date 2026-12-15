@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.9.0 · BetaPrompts.list adds the named parameter sort_field"
-description: "Comparing the 2.8.0 and 2.9.0 Python distributions reveals a change to BetaPrompts.list. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. mistralai 2.9.0 adds sort_field to the named parameters of BetaPrompts.list compared with 2.8.0."
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/mistralai/2.9.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.8.0 和 2.9.0 两份 Python 发行文件，BetaPrompts.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。mistralai 2.8.0 → 2.9.0，BetaPrompts.list 新增显式参数 sort_field。"
 updatedDate: 2026-12-12
 ---
 

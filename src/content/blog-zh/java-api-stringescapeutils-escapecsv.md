@@ -1,6 +1,6 @@
 ---
 title: "处理 CSV 单字段的引号（StringEscapeUtils.escapeCsv）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeCsv 处理 CSV 单字段的引号。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.escapeCsv(\"foo,bar\") 得到 \"foo,bar\"，StringEscapeUtils.escapeCsv(\"foo.bar\") 得到 foo.bar。这两个调用看着像双胞胎，返回值也像吗？"
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

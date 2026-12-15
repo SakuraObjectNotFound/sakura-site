@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.1.3 · ProjectsClient.create adds the named parameter annotator_column_access_grant"
-description: "Comparing the 2.1.2 and 2.1.3 Python distributions reveals a change to ProjectsClient.create. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. label-studio-sdk 2.1.3 adds annotator_column_access_grant to the named parameters of ProjectsClient.create compared with 2.1.2."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/label-studio-sdk/2.1.3/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.1.2 和 2.1.3 两份 Python 发行文件，ProjectsClient.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。label-studio-sdk 2.1.2 → 2.1.3，ProjectsClient.create 新增显式参数 annotator_column_access_grant。"
 updatedDate: 2026-12-12
 ---
 

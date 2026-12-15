@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "庞安常耳聩"
-description: "一位听不见的医生与苏轼用笔交谈。"
+description: "医生听不见，苏轼又有一肚子话。一支笔接下了两个人的谈兴。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写后补齐前缀（StringUtils.prependIfMissingIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.prependIfMissingIgnoreCase 忽略大小写后补齐前缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.prependIfMissingIgnoreCase(\"\", \"xyz\") 得到 xyz，StringUtils.prependIfMissingIgnoreCase(\"abc\", null) 得到 abc。null 也来参加测试了，给它留个座。"
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

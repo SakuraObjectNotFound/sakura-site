@@ -1,6 +1,6 @@
 ---
 title: "glm-5.3-flash 在 zai 的输入单价记录"
-description: "2026-09-19 的 Models.dev 记录列出了 glm-5.3-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0017288 美元。"
+description: "2026-09-19 的 Models.dev 给 zai 上的 glm-5.3-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0017288 美元。给这次对话打一张带日期的小票。"
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-19", "source": "https://github.com/anomalyco/models.dev/blob/ebfeed5f5eb53e48f6fdf659cf9907ee0172ec03/providers/zai/models/glm-5.3-flash.toml", "publisher": "Models.dev"}

@@ -1,13 +1,13 @@
 ---
 title: "Mul in ONNX — bcast"
-description: "Trace Mul on fixture test_mul_bcast at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Who moved? Take attendance and just one output position answers. Hold the other inputs fixed in test_mul_bcast (opset 14) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察逐元素乘法。固定 test_mul_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX Mul 的 test_mul_bcast 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 A zero in the other operand can suppress the effect of an input change.

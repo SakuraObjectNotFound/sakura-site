@@ -1,13 +1,13 @@
 ---
 title: "openrouter 1.3.216 · BatchImageGenerationImage.serialize_model appears in the wheel"
-description: "A comparison of openrouter 1.3.215 and 1.3.216 locates a change at BatchImageGenerationImage.serialize_model. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? openrouter 1.3.216 defines BatchImageGenerationImage.serialize_model. The same path in 1.3.215 has no matching definition."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/openrouter/1.3.216/#files", "publisher": "openrouter · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 openrouter 1.3.215 与 1.3.216 的 Python 源文件，本次记录定位到 BatchImageGenerationImage.serialize_model。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？openrouter 1.3.215 → 1.3.216，新版源码里找到了 BatchImageGenerationImage.serialize_model，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

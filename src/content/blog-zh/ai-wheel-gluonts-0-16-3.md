@@ -1,6 +1,6 @@
 ---
 title: "gluonts 0.16.3 · numpy 的依赖声明有变化"
-description: "对照 gluonts 0.16.2 与 0.16.3 的发行元数据，检查 numpy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "gluonts 0.16.2 → 0.16.3，numpy 的声明从「<2.2,>=1.16」变为「<2.5,>=1.16」。这趟升级带谁同行，发行包和锁文件得分开问。"
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/gluonts/0.16.3/#files", "publisher": "gluonts · PyPI"}

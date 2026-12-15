@@ -1,13 +1,13 @@
 ---
 title: "Keeping escaped path data in a download URL"
-description: "An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends."
+description: "The percent signs in a download URL have a job to finish. An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
+summaryZh: "下载地址里的百分号身负重任，先别急着解码。对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
 ---
 
 Archive date 2026-03-17. First published on 2026-12-12.

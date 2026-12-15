@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.2.11 · StateGraph.add_node adds the named parameter trace_policy"
-description: "Comparing the 1.2.10 and 1.2.11 Python distributions reveals a change to StateGraph.add_node. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare StateGraph.add_node in langgraph 1.2.10 and 1.2.11. The newer signature names trace_policy explicitly."
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/langgraph/1.2.11/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 的 1.2.10 和 1.2.11 两份 Python 发行文件，StateGraph.add_node 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 langgraph 1.2.10 升到 1.2.11，trace_policy 出现在 StateGraph.add_node 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

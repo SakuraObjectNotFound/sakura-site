@@ -1,6 +1,6 @@
 ---
 title: "keras-hub 0.26.0 · 安装所需的 Python 版本"
-description: "对照 keras-hub 0.25.1 与 0.26.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "电脑和服务器各报一个数，看看谁能拿到安装入场券。keras-hub 0.25.1 → 0.26.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-06", "source": "https://pypi.org/project/keras-hub/0.26.0/#files", "publisher": "keras-hub · PyPI"}

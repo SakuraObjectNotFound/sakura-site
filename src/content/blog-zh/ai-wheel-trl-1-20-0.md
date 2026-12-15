@@ -1,6 +1,6 @@
 ---
 title: "trl 1.20.0 · utils.compute_flops_per_token 增加显式参数 model"
-description: "对照 trl 的 1.19.0 和 1.20.0 两份 Python 发行文件，utils.compute_flops_per_token 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 trl 1.19.0 升到 1.20.0，model 出现在 utils.compute_flops_per_token 的显式形参里。代码评审里的一道眼力题，哪一项刚有了名牌？"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/project/trl/1.20.0/#files", "publisher": "trl · PyPI"}

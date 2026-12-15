@@ -1,6 +1,6 @@
 ---
 title: "输出开关协议文本（BooleanUtils.toStringOnOff）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toStringOnOff 输出开关协议文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "方法名没讲完的故事，让两个输入接着讲。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toStringOnOff(true) 得到 on，BooleanUtils.toStringOnOff(false) 得到 off。"
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

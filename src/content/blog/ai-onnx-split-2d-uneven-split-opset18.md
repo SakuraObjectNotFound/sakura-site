@@ -1,13 +1,13 @@
 ---
 title: "Split in ONNX — 2d uneven split opset18"
-description: "Trace Split on fixture test_split_2d_uneven_split_opset18 at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Who moved? Take attendance and just one output position answers. Hold the other inputs fixed in test_split_2d_uneven_split_opset18 (opset 18) while flat index 8 of input goes from 9 to 10."
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按轴拆分张量。固定 test_split_2d_uneven_split_opset18 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX Split 的 test_split_2d_uneven_split_opset18 样例里，input 展平后下标 8 处的值从 9 改为 10，其余输入不动。"
 ---
 
 The split boundaries identify the output that receives a particular input coordinate.

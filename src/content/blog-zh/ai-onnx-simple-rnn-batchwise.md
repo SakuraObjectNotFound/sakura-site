@@ -1,6 +1,6 @@
 ---
 title: "ONNX RNN：基础输入 循环网络 按批次"
-description: "在 ONNX 22 号算子集中观察循环隐状态。固定 test_simple_rnn_batchwise 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入只动一格，输出却有 8 处跟着起身。ONNX RNN（opset 22，test_simple_rnn_batchwise）中，X 展平后下标 3 处的值从 4 改为 5。"
 pubDate: 2026-10-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

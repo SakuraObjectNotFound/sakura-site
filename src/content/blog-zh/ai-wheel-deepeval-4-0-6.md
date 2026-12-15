@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.0.6 · Synthesizer.generate_goldens_from_contexts 增加显式参数 context_chunk_source_files"
-description: "对照 deepeval 的 4.0.5 和 4.0.6 两份 Python 发行文件，Synthesizer.generate_goldens_from_contexts 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？Synthesizer.generate_goldens_from_contexts 在 deepeval 4.0.6 明列了 context_chunk_source_files，4.0.5 的签名没列这一项。"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/project/deepeval/4.0.6/#files", "publisher": "deepeval · PyPI"}

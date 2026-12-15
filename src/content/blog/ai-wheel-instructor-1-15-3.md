@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.15.3 · ResponseSchema.parse_tools appears in the wheel"
-description: "A comparison of instructor 1.15.1 and 1.15.3 locates a change at ResponseSchema.parse_tools. Both original wheels are available to inspect the definition and its arguments."
+description: "instructor 1.15.3 defines ResponseSchema.parse_tools. The same path in 1.15.1 has no matching definition. Before blaming autocomplete, see which release your editor opened."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/instructor/1.15.3/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 instructor 1.15.1 与 1.15.3 的 Python 源文件，本次记录定位到 ResponseSchema.parse_tools。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "instructor 1.15.1 → 1.15.3，新版源码里找到了 ResponseSchema.parse_tools，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "elasticsearch-haystack 5.2.0 · ElasticsearchSQLRetriever.run_async appears in the wheel"
-description: "A comparison of elasticsearch-haystack 5.1.1 and 5.2.0 locates a change at ElasticsearchSQLRetriever.run_async. Both original wheels are available to inspect the definition and its arguments."
+description: "Before blaming autocomplete, see which release your editor opened. elasticsearch-haystack 5.2.0 defines ElasticsearchSQLRetriever.run_async. The same path in 5.1.1 has no matching definition."
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-02", "source": "https://pypi.org/project/elasticsearch-haystack/5.2.0/#files", "publisher": "elasticsearch-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 elasticsearch-haystack 5.1.1 与 5.2.0 的 Python 源文件，本次记录定位到 ElasticsearchSQLRetriever.run_async。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "别急着怪编辑器没补全，先看它打开的是哪一版。elasticsearch-haystack 5.1.1 → 5.2.0，新版源码里找到了 ElasticsearchSQLRetriever.run_async，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

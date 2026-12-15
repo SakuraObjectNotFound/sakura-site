@@ -1,13 +1,13 @@
 ---
 title: "Weibull distribution — Measuring the width of the middle half"
-description: "A component lifetime model with shape 1.6 and scale eight hours. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A component lifetime model with shape 1.6 and scale eight hours. Stretch a tape from the lower quartile to the upper. It reads about 6.13975563."
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。这把尺从下四分位量到上四分位，读数约为 6.13975563。"
 ---
 
 Interquartile range ≈ **6.13975563**.

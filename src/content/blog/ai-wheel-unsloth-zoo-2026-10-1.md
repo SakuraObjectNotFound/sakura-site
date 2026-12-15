@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.10.1 · decision.load_decision_model adds the named parameter family"
-description: "Comparing the 2026.9.9 and 2026.10.1 Python distributions reveals a change to decision.load_decision_model. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. unsloth-zoo 2026.10.1 adds family to the named parameters of decision.load_decision_model compared with 2026.9.9."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/unsloth-zoo/2026.10.1/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.9.9 和 2026.10.1 两份 Python 发行文件，decision.load_decision_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。unsloth-zoo 2026.9.9 → 2026.10.1，decision.load_decision_model 新增显式参数 family。"
 updatedDate: 2026-12-12
 ---
 

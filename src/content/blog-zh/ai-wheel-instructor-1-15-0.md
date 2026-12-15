@@ -1,6 +1,6 @@
 ---
 title: "instructor 1.15.0 · diskcache 的依赖声明有变化"
-description: "对照 instructor 1.14.5 与 1.15.0 的发行元数据，检查 diskcache 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "instructor 1.14.5 → 1.15.0，diskcache 的声明从「>=5.6.3」变为「未列入直接依赖」。包管理器有自己的朋友圈，直接依赖只占一层。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/instructor/1.15.0/#files", "publisher": "instructor · PyPI"}

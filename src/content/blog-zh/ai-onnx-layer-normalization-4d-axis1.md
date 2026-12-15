@@ -1,6 +1,6 @@
 ---
 title: "ONNX LayerNormalization：沿轴 1 处理 4 维张量"
-description: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_4d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 61 份回信。在 ONNX LayerNormalization 的 test_layer_normalization_4d_axis1 样例里，X 展平后下标 60 处的值从 -0.6724604 改为 0.3275396，其余输入不动。"
 pubDate: 2026-06-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

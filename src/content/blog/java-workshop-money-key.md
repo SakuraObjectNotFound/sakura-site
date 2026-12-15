@@ -1,13 +1,13 @@
 ---
 title: "Trailing zeros in monetary map keys"
-description: "A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns."
+description: "Two prices differ by a trailing zero. How many rooms does the map book? A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns."
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
+summaryZh: "两个金额只差一个尾零，Map 给它们开了几间房？账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
 ---
 
 Archive date 2026-11-07. First published on 2026-12-12.

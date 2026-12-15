@@ -1,6 +1,6 @@
 ---
 title: "anthropic 2.14.0 · AsyncUserProfilesWithStreamingResponse.providers 的新定义"
-description: "逐项比对 anthropic 2.13.0 与 2.14.0 的 Python 源文件，本次记录定位到 AsyncUserProfilesWithStreamingResponse.providers。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "两份源码玩找不同，这回多了一整段定义。anthropic 2.13.0 → 2.14.0，新版源码里找到了 AsyncUserProfilesWithStreamingResponse.providers，旧包同一路径没有对应定义。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://pypi.org/project/anthropic/2.14.0/#files", "publisher": "anthropic · PyPI"}

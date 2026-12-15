@@ -1,6 +1,6 @@
 ---
 title: "atomic-agents 2.9.0 · BaseChatHistory.load 的新定义"
-description: "逐项比对 atomic-agents 2.8.1 与 2.9.0 的 Python 源文件，本次记录定位到 BaseChatHistory.load。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？atomic-agents 2.8.1 → 2.9.0，新版源码里找到了 BaseChatHistory.load，旧包同一路径没有对应定义。"
 pubDate: 2026-07-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-09", "source": "https://pypi.org/project/atomic-agents/2.9.0/#files", "publisher": "atomic-agents · PyPI"}

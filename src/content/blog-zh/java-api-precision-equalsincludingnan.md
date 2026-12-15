@@ -1,6 +1,6 @@
 ---
 title: "让两个 NaN 参与相等比较（Precision.equalsIncludingNaN）"
-description: "用 Apache Commons Math 3.6.1 的 Precision.equalsIncludingNaN 让两个 NaN 参与相等比较。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "看一眼输入，先别偷看答案。用 Apache Commons Math 3.6.1 试一次，Precision.equalsIncludingNaN(0.0, -0.0, 1) 得到 true，Precision.equalsIncludingNaN(152.9374, 153.0000, .0625) 得到 false。"
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

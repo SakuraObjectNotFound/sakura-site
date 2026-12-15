@@ -1,6 +1,6 @@
 ---
 title: "第一次给 Transformers 5 做分词回归"
-description: "1 月 26 日发布的 5.0.0 调整了分词和权重加载接口。一套仍能启动的服务，有可能已经把相同文字切成另一串输入 ID。"
+description: "服务还活着，分词却可能换了切法。升级 Transformers 5 后，把熟悉的句子再送进去数一次。"
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Geometric distribution — Finding a cutoff for 90% coverage"
-description: "Failures before the first success when each attempt succeeds with probability 0.25. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Failures before the first success when each attempt succeeds with probability 0.25. Feed 0.9 to the inverse CDF and collect a threshold of about 8."
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。把 0.9 塞进逆累计函数，换回来的门槛约为 8。"
 ---
 
 90th percentile ≈ **8**.

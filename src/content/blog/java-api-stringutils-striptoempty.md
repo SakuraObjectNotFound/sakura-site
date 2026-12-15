@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.stripToEmpty with contrasting Java inputs"
-description: "Trace StringUtils.stripToEmpty in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An empty string walks in. Does the method name explain what follows? In Apache Commons Lang 3.17.0, StringUtils.stripToEmpty(\"  ab c  \") returns ab c and StringUtils.stripToEmpty(\"\") returns \"\"."
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripToEmpty 清理后将空值归为空字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，StringUtils.stripToEmpty(\"  ab c  \") 得到 ab c，StringUtils.stripToEmpty(\"\") 得到 \"\"。"
 ---
 
 `StringUtils.stripToEmpty("  ab c  ")` yields `ab c` and `StringUtils.stripToEmpty("")` yields `""`. Run both calls again after upgrading the library and check the results against this pair.

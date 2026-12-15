@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "鹰化为鸠"
-description: "鹰变成鸠以后，旧日的叫声在树林里还管用多久？"
+description: "鹰换了鸠的模样，叫声还想照旧用。林子里的听众肯买账吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

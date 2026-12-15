@@ -1,6 +1,6 @@
 ---
 title: "openai-agents 0.17.6 · tool.function_tool 增加显式参数 custom_data_extractor"
-description: "对照 openai-agents 的 0.17.5 和 0.17.6 两份 Python 发行文件，tool.function_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。openai-agents 0.17.5 → 0.17.6，tool.function_tool 新增显式参数 custom_data_extractor。"
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-19", "source": "https://pypi.org/project/openai-agents/0.17.6/#files", "publisher": "openai-agents · PyPI"}

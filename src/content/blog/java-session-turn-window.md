@@ -1,10 +1,10 @@
 ---
 title: "Trim chat history by complete turns"
-description: "A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
+description: "Trim the chat without leaving an answer looking for its question. A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
 pubDate: "2026-10-24"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
+summaryZh: "聊天记录瘦身，别把问题和回答拆散了。截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
 ---
 
 > Series date 2026-10-24. Written and first posted on 12 December 2026.

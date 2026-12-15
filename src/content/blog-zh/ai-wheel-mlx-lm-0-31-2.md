@@ -1,6 +1,6 @@
 ---
 title: "mlx-lm 0.31.2 · BatchGenerator.insert 增加显式参数 all_tokens"
-description: "对照 mlx-lm 的 0.31.1 和 0.31.2 两份 Python 发行文件，BatchGenerator.insert 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。从 mlx-lm 0.31.1 升到 0.31.2，all_tokens 出现在 BatchGenerator.insert 的显式形参里。"
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-07", "source": "https://pypi.org/project/mlx-lm/0.31.2/#files", "publisher": "mlx-lm · PyPI"}

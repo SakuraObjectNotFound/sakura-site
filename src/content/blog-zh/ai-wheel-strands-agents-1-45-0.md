@@ -1,6 +1,6 @@
 ---
 title: "strands-agents 1.45.0 · ContextOffloader.retrieve_offloaded_content 增加显式参数 pattern"
-description: "对照 strands-agents 的 1.44.0 和 1.45.0 两份 Python 发行文件，ContextOffloader.retrieve_offloaded_content 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？strands-agents 1.44.0 → 1.45.0，ContextOffloader.retrieve_offloaded_content 新增显式参数 pattern。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/strands-agents/1.45.0/#files", "publisher": "strands-agents · PyPI"}

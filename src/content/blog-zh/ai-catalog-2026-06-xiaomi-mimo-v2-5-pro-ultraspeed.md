@@ -1,6 +1,6 @@
 ---
 title: "mimo-v2.5-pro-ultraspeed 在 xiaomi 的输入单价记录"
-description: "2026-06-09 的 Models.dev 记录列出了 mimo-v2.5-pro-ultraspeed 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.01330056 美元。"
+description: "给这次对话打一张带日期的小票。2026-06-09 的 Models.dev 给 xiaomi 上的 mimo-v2.5-pro-ultraspeed 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.01330056 美元。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://github.com/anomalyco/models.dev/blob/3bc08e099110e910b304bf053251050e03f92016/providers/xiaomi/models/mimo-v2.5-pro-ultraspeed.toml", "publisher": "Models.dev"}

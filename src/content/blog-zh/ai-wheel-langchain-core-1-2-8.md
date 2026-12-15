@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.2.8 · utils.get_buffer_string 增加显式参数 system_prefix"
-description: "对照 langchain-core 的 0.3.83 和 1.2.8 两份 Python 发行文件，utils.get_buffer_string 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。utils.get_buffer_string 在 langchain-core 1.2.8 明列了 system_prefix，0.3.83 的签名没列这一项。"
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-02", "source": "https://pypi.org/project/langchain-core/1.2.8/#files", "publisher": "langchain-core · PyPI"}

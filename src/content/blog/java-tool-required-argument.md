@@ -1,10 +1,10 @@
 ---
 title: "Validate an order key before dispatch"
-description: "The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
+description: "Give the order number a quick inspection before dispatching a lookup. The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
 pubDate: "2026-07-05"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
+summaryZh: "订单号多了个尾巴，先别让查询服务白跑一趟。查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
 ---
 
 > Series date 2026-07-05. Written and first posted on 12 December 2026.

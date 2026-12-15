@@ -1,13 +1,13 @@
 ---
 title: "Testing ArithmeticUtils.pow with contrasting Java inputs"
-description: "Trace ArithmeticUtils.pow in Apache Commons Math 3.6.1 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Save these two calls and spare your future self a puzzled afternoon. In Apache Commons Math 3.6.1, ArithmeticUtils.pow(21, 0) returns 1 and ArithmeticUtils.pow(21, 7) returns 1801088541."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.pow 计算整数次幂。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "把这两行塞进测试，给未来的自己省一次挠头。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.pow(21, 0) 得到 1，ArithmeticUtils.pow(21, 7) 得到 1801088541。"
 ---
 
 `ArithmeticUtils.pow(21, 0)` yields `1` and `ArithmeticUtils.pow(21, 7)` yields `1801088541`. Run both calls again after upgrading the library and check the results against this pair.

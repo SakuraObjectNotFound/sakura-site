@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "记服绢"
-description: "若把绢当饭吃，冬天又拿什么来保暖？"
+description: "把绢吃进肚子，冬天拿什么裁衣？苏轼替这份奇特的食谱算了算。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

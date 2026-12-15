@@ -1,6 +1,6 @@
 ---
 title: "OpenAI 披露内部代理使用情况，怎样解读这种团队案例"
-description: "OpenAI 发表文章，描述公司内部使用 Codex 的情况，包括法律和招聘等非工程部门。它提供了一个观察团队怎样委派工作的案例，文中的用量来自这家公司自身。"
+description: "Codex 也去法务和招聘串门了。翻翻 OpenAI 自家的使用记录，看哪些活儿真的能交出去，哪些数字还得留在这家公司里读。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://openai.com/index/how-agents-are-transforming-work/", "publisher": "OpenAI"}

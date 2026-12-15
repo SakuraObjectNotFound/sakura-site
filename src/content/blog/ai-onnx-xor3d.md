@@ -1,13 +1,13 @@
 ---
 title: "Xor in ONNX — 3d"
-description: "Trace Xor on fixture test_xor3d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. In test_xor3d (opset 7), flat index 30 of x goes from False to True."
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑异或。固定 test_xor3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。ONNX Xor（opset 7，test_xor3d）中，x 展平后下标 30 处的值从 False 改为 True。"
 ---
 
 Flip one input bit and check the matching positions after broadcasting.

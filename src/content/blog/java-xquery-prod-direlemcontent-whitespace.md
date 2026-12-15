@@ -1,13 +1,13 @@
 ---
 title: "Evaluating DirElemContent.whitespace on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine DirElemContent.whitespace. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A draw in the counting contest. Keep an eye on the type column. Start with string(<a> {1} <b> {1} </b> </a>). Saxon-HE 12.5 returns one item per query with these types in order — xs:string → xs:string → xs:boolean."
 pubDate: 2026-08-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 组织元素内容。本例并排记录每次查询返回的条目数量和内容，跟踪 DirElemContent.whitespace 在不同输入上的结果。"
+summaryZh: "计数这场比赛平局，别漏看类型栏。从 string(<a> {1} <b> {1} </b> </a>) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:string → xs:boolean。"
 ---
 
 The first query is `string(<a> {1} <b> {1} </b> </a>)`.

@@ -1,6 +1,6 @@
 ---
 title: "elasticsearch-haystack 5.3.0 · haystack-ai 的依赖声明有变化"
-description: "对照 elasticsearch-haystack 5.2.0 与 5.3.0 的发行元数据，检查 haystack-ai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "先在锁文件里找座位，再看新版的名单。elasticsearch-haystack 5.2.0 → 5.3.0，haystack-ai 的声明从「>=2.22.0」变为「>=2.24.0」。"
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-10", "source": "https://pypi.org/project/elasticsearch-haystack/5.3.0/#files", "publisher": "elasticsearch-haystack · PyPI"}

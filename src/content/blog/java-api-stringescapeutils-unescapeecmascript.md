@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.unescapeEcmaScript with contrasting Java inputs"
-description: "Trace StringEscapeUtils.unescapeEcmaScript in Apache Commons Text 1.13.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Spot the null. Is it coming or going? In Apache Commons Text 1.13.0, StringEscapeUtils.unescapeEcmaScript(\"8lvc1u+6B#-I\") returns 8lvc1u+6B#-I and StringEscapeUtils.unescapeEcmaScript(null) returns null."
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeEcmaScript 解开脚本字符串里的转义。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeEcmaScript(\"8lvc1u+6B#-I\") 得到 8lvc1u+6B#-I，StringEscapeUtils.unescapeEcmaScript(null) 得到 null。"
 ---
 
 `StringEscapeUtils.unescapeEcmaScript("8lvc1u+6B#-I")` yields `8lvc1u+6B#-I` and `StringEscapeUtils.unescapeEcmaScript(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

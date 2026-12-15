@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.11.13 · generate.prefill_image_prompt adds the named parameter progress"
-description: "Comparing the 2026.11.12 and 2026.11.13 Python distributions reveals a change to generate.prefill_image_prompt. The source definitions identify the named parameters and which ones have no default."
+description: "generate.prefill_image_prompt names progress explicitly in unsloth-zoo 2026.11.13. The 2026.11.12 signature leaves it off the list. Give that old call a checkup against the new parameter list."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/unsloth-zoo/2026.11.13/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.11.12 和 2026.11.13 两份 Python 发行文件，generate.prefill_image_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "generate.prefill_image_prompt 在 unsloth-zoo 2026.11.13 明列了 progress，2026.11.12 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "沿 XML 树选择节点：Java 查询实验 AxisStep.ancestor-or-self"
-description: "在 Java 17 中用 Saxon-HE 12.5 沿 XML 树选择节点。本例并排记录每次查询返回的条目数量和内容，跟踪 AxisStep.ancestor-or-self 在不同输入上的结果。"
+description: "结果到底要用几只口袋装？从 <a> <b c=\"\"> <c/> </b> <d/> </a>//count(ancestor-or-self::*) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 4、1、3 项。"
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

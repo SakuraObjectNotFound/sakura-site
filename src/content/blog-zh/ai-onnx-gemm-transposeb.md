@@ -1,6 +1,6 @@
 ---
 title: "ONNX Gemm：转置 B"
-description: "在 ONNX 13 号算子集中观察矩阵乘积与偏置。固定 test_gemm_transposeB 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 4 处。ONNX Gemm（opset 13，test_gemm_transposeB）中，a 展平后下标 9 处的值从 0.3834415 改为 1.383441。"
 pubDate: 2026-08-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

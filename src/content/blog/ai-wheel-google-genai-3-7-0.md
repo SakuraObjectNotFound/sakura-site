@@ -1,13 +1,13 @@
 ---
 title: "google-genai 3.7.0 · Part.from_function_response adds the named parameter id"
-description: "Comparing the 3.6.1 and 3.7.0 Python distributions reveals a change to Part.from_function_response. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. Compare Part.from_function_response in google-genai 3.6.1 and 3.7.0. The newer signature names id explicitly."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/project/google-genai/3.7.0/#files", "publisher": "google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 google-genai 的 3.6.1 和 3.7.0 两份 Python 发行文件，Part.from_function_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。从 google-genai 3.6.1 升到 3.7.0，id 出现在 Part.from_function_response 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

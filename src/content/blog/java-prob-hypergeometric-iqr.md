@@ -1,13 +1,13 @@
 ---
 title: "Hypergeometric distribution — Measuring the width of the middle half"
-description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. Stretch a tape from the lower quartile to the upper. It reads about 1."
 pubDate: 2026-01-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。这把尺从下四分位量到上四分位，读数约为 1。"
 ---
 
 Interquartile range ≈ **1**.

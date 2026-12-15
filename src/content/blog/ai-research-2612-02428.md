@@ -1,6 +1,6 @@
 ---
 title: "What a scene specification gives a generative renderer"
-description: "This survey views video generation as rendering from a specification. Scene layout, movement or references can be supplied in advance while the model fills in visual detail."
+description: "“Make it look good” leaves the renderer guessing where to stand. This survey asks what a video script should specify about scenes and movement."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://arxiv.org/abs/2612.02428v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "这篇综述从渲染的角度讨论视频生成：场景、走位或参考图可以事先指定，再由模型补全画面细节。读者可以据此区分创意自由与必须保留的约束。"
+summaryZh: "导演说「拍得好看点」，渲染器还得追问站哪儿。读一篇视频生成综述，看看脚本要交代哪些场景和走位。"
 ---
 
 ## Run the same storyboard three times

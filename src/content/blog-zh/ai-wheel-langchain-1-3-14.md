@@ -1,6 +1,6 @@
 ---
 title: "langchain 1.3.14 · ToolErrorMiddleware.wrap_tool_call 的新定义"
-description: "逐项比对 langchain 1.3.13 与 1.3.14 的 Python 源文件，本次记录定位到 ToolErrorMiddleware.wrap_tool_call。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "别急着怪编辑器没补全，先看它打开的是哪一版。langchain 1.3.13 → 1.3.14，新版源码里找到了 ToolErrorMiddleware.wrap_tool_call，旧包同一路径没有对应定义。"
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://pypi.org/project/langchain/1.3.14/#files", "publisher": "langchain · PyPI"}

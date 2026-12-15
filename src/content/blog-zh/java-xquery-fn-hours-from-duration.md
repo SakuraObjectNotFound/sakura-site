@@ -1,6 +1,6 @@
 ---
 title: "从时长中取小时：Java 查询实验 hours-from-duration"
-description: "在 Java 17 中用 Saxon-HE 12.5 从时长中取小时。本例并排记录每次查询返回的条目数量和内容，跟踪 hours-from-duration 在不同输入上的结果。"
+description: "从 fn:hours-from-duration(xs:yearMonthDuration('P1Y')) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"0\" → \"3\" → \"10\"。座位都坐满了，看看每轮坐的是谁。"
 pubDate: 2026-11-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Xor：4 维与 4 维广播"
-description: "在 ONNX 7 号算子集中观察逻辑异或。固定 test_xor_bcast4v4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入只动一格，输出却有 15 处跟着起身。ONNX Xor（opset 7，test_xor_bcast4v4d）中，x 展平后下标 12 处的值从 False 改为 True。"
 pubDate: 2026-06-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Nakagami distribution — Measuring the width of the middle half"
-description: "A nonnegative signal amplitude with shape two and spread three. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A nonnegative signal amplitude with shape two and spread three. Stretch a tape from the lower quartile to the upper. It reads about 0.8089154."
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状 2、展布参数 3 的非负幅度。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "形状 2、展布参数 3 的非负幅度。这把尺从下四分位量到上四分位，读数约为 0.8089154。"
 ---
 
 Interquartile range ≈ **0.8089154**.

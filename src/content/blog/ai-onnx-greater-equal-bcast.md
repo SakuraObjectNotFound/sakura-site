@@ -1,13 +1,13 @@
 ---
 title: "GreaterOrEqual in ONNX — comparing a 3D tensor against a length-five vector"
-description: "Trace GreaterOrEqual on fixture test_greater_equal_bcast at opset 16. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_greater_equal_bcast (opset 16), flat index 30 of x goes from 0.1549474 to 1.154947. The detective comes back empty-handed. Every difference is within tolerance."
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 16 号算子集中观察大于等于比较。固定 test_greater_equal_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX GreaterOrEqual（opset 16，test_greater_equal_bcast）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。数值侦探这次空手而归，逐项检查也没有差异越过容差。"
 ---
 
 A value equal to the threshold already satisfies this comparison.

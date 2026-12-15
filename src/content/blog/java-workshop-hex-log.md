@@ -1,13 +1,13 @@
 ---
 title: "Logging byte flags as fixed-width hex"
-description: "Status codes below sixteen still need two digits for a byte-aligned log diff."
+description: "Even a byte has a dress code. Keep both hex digits. Status codes below sixteen still need two digits for a byte-aligned log diff."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
+summaryZh: "一个字节换成十六进制，前导零也要穿戴整齐。状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
 ---
 
 Archive date 2026-12-08. First published on 2026-12-12.

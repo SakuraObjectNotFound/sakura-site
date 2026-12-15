@@ -1,13 +1,13 @@
 ---
 title: "Evaluating format-integer on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine format-integer. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A draw in the counting contest. Keep an eye on the type column. Start with string-join(for $i in 1 to 4 return format-integer($i, 'a')). Saxon-HE 12.5 returns one item per query with these values in order — \"abcd\" → \"ABCD\" → \"1,500,000\"."
 pubDate: 2026-02-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 格式化整数。本例并排记录每次查询返回的条目数量和内容，跟踪 format-integer 在不同输入上的结果。"
+summaryZh: "计数这场比赛平局，别漏看类型栏。从 string-join(for $i in 1 to 4 return format-integer($i, 'a')) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"abcd\" → \"ABCD\" → \"1,500,000\"。"
 ---
 
 The first query is `string-join(for $i in 1 to 4 return format-integer($i, 'a'))`.

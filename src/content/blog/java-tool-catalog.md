@@ -1,10 +1,10 @@
 ---
 title: "Expose a stage-specific tool catalogue"
-description: "A draft order needs stock lookup. Offer reservation only after confirmation, and check the actual session's authority again at execution time."
+description: "The ticket is still a draft. Which tools should stay in the drawer? A draft order needs stock lookup. Offer reservation only after confirmation, and check the actual session's authority again at execution time."
 pubDate: "2026-07-02"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
+summaryZh: "工单还在起草，先把提交按钮收进抽屉。草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
 ---
 
 > Series date 2026-07-02. Written and first posted on 12 December 2026.

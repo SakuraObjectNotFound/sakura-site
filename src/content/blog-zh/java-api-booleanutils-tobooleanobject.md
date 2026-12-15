@@ -1,6 +1,6 @@
 ---
 title: "把输入映射到可空布尔值（BooleanUtils.toBooleanObject）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toBooleanObject 把输入映射到可空布尔值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两个调用放到一起，比背签名管用。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toBooleanObject(1) 得到 true，BooleanUtils.toBooleanObject(0) 得到 false。"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

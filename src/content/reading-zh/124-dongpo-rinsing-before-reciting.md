@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "诵经帖"
-description: "一碗漱口水，引出吃肉与诵经的对答。"
+description: "一碗水本来只管漱口，偏偏漱出一道吃肉与诵经的难题。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

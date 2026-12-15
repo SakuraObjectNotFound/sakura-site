@@ -1,13 +1,13 @@
 ---
 title: "optimum-intel 2.0.0 · accelerator_utils.openvino_infer_framework_load_model adds the named parameter model_classes"
-description: "Comparing the 1.27.0 and 2.0.0 Python distributions reveals a change to accelerator_utils.openvino_infer_framework_load_model. The source definitions identify the named parameters and which ones have no default."
+description: "optimum-intel 2.0.0 adds model_classes to the named parameters of accelerator_utils.openvino_infer_framework_load_model compared with 1.27.0. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/project/optimum-intel/2.0.0/#files", "publisher": "optimum-intel · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 optimum-intel 的 1.27.0 和 2.0.0 两份 Python 发行文件，accelerator_utils.openvino_infer_framework_load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "optimum-intel 1.27.0 → 2.0.0，accelerator_utils.openvino_infer_framework_load_model 新增显式参数 model_classes。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

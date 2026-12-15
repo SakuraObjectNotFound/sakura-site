@@ -1,13 +1,13 @@
 ---
 title: "dashscope 1.25.24 · Files.list appears in the wheel"
-description: "A comparison of dashscope 1.25.23 and 1.25.24 locates a change at Files.list. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? dashscope 1.25.24 defines Files.list. The same path in 1.25.23 has no matching definition."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/project/dashscope/1.25.24/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 dashscope 1.25.23 与 1.25.24 的 Python 源文件，本次记录定位到 Files.list。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？dashscope 1.25.23 → 1.25.24，新版源码里找到了 Files.list，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

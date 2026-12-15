@@ -1,6 +1,6 @@
 ---
 title: "optimum-intel 2.0.0 · accelerator_utils.openvino_infer_framework_load_model 增加显式参数 model_classes"
-description: "对照 optimum-intel 的 1.27.0 和 2.0.0 两份 Python 发行文件，accelerator_utils.openvino_infer_framework_load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "optimum-intel 1.27.0 → 2.0.0，accelerator_utils.openvino_infer_framework_load_model 新增显式参数 model_classes。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/project/optimum-intel/2.0.0/#files", "publisher": "optimum-intel · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.swapCase with contrasting Java inputs"
-description: "Trace WordUtils.swapCase in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, WordUtils.swapCase(\"I\") returns i and WordUtils.swapCase(\"i\") returns I. One method, a revolving cast of arguments."
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.swapCase 互换大小写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，WordUtils.swapCase(\"I\") 得到 i，WordUtils.swapCase(\"i\") 得到 I。方法只点一次名，参数轮流上场。"
 ---
 
 `WordUtils.swapCase("I")` yields `i` and `WordUtils.swapCase("i")` yields `I`. Run both calls again after upgrading the library and check the results against this pair.

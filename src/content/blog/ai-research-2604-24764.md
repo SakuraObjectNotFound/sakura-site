@@ -1,6 +1,6 @@
 ---
 title: "How World-R1 brings geometry into video training"
-description: "World-R1 trains video generation using feedback about three-dimensional structure. In a product shot, an observable question is whether an object keeps its shape as the view moves around it."
+description: "The camera turns a corner. Did a table leg vanish? World-R1 brings feedback about 3D consistency into video training."
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://arxiv.org/abs/2604.24764v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "World-R1 用与三维结构有关的反馈调整视频生成。对需要展示空间的产品镜头，物体绕到侧面后能否保持形状，是一个可直接观察的问题。"
+summaryZh: "镜头转了半圈，桌腿怎么少了一条？看 World-R1 怎样把三维结构的一致性带进视频训练。"
 ---
 
 ## Walk around a mug

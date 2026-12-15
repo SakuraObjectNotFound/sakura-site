@@ -1,6 +1,6 @@
 ---
 title: "@cf/zai-org/glm-4.7-flash 在 cloudflare-workers-ai 的输入单价记录"
-description: "2026-05-20 的 Models.dev 记录列出了 @cf/zai-org/glm-4.7-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.000895616 美元。"
+description: "2026-05-20 的 Models.dev 给 cloudflare-workers-ai 上的 @cf/zai-org/glm-4.7-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.000895616 美元。小数点后面住着几位房客？"
 pubDate: 2026-05-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-20", "source": "https://github.com/anomalyco/models.dev/blob/5fdcea6b361d67249018f2827da9b7e6bfbd9926/providers/cloudflare-workers-ai/models/%40cf/zai-org/glm-4.7-flash.toml", "publisher": "Models.dev"}

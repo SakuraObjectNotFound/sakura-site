@@ -1,6 +1,6 @@
 ---
 title: "setfit 1.2.0 · evaluate 的依赖声明有变化"
-description: "对照 setfit 1.1.3 与 1.2.0 的发行元数据，检查 evaluate 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "setfit 1.1.3 → 1.2.0，evaluate 的声明从「>=0.3.0」变为「>=0.4.6」。升级前对一遍采购单，免得安装时现场换菜。"
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-04", "source": "https://pypi.org/project/setfit/1.2.0/#files", "publisher": "setfit · PyPI"}

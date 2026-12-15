@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.0.6 · types.ensure_valid_checkpointer appears in the wheel"
-description: "A comparison of langgraph 1.0.5 and 1.0.6 locates a change at types.ensure_valid_checkpointer. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. langgraph 1.0.6 defines types.ensure_valid_checkpointer. The same path in 1.0.5 has no matching definition."
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/project/langgraph/1.0.6/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph 1.0.5 与 1.0.6 的 Python 源文件，本次记录定位到 types.ensure_valid_checkpointer。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。langgraph 1.0.5 → 1.0.6，新版源码里找到了 types.ensure_valid_checkpointer，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

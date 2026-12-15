@@ -1,6 +1,6 @@
 ---
 title: "检查子串是否出现（StringUtils.contains）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.contains 检查子串是否出现。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.contains(\"\", \"\") 得到 true，StringUtils.contains(\"\", \"a\") 得到 false。空字符串往这一站，方法名够解释吗？"
 pubDate: 2026-04-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "sentence-transformers 6.0.0 · SparseTripletEvaluator.embed_inputs 增加显式参数 encode_fn_name"
-description: "对照 sentence-transformers 的 5.7.0 和 6.0.0 两份 Python 发行文件，SparseTripletEvaluator.embed_inputs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。从 sentence-transformers 5.7.0 升到 6.0.0，encode_fn_name 出现在 SparseTripletEvaluator.embed_inputs 的显式形参里。"
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-18", "source": "https://pypi.org/project/sentence-transformers/6.0.0/#files", "publisher": "sentence-transformers · PyPI"}

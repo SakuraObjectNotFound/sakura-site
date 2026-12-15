@@ -1,6 +1,6 @@
 ---
 title: "查出最靠后的候选子串（StringUtils.lastIndexOfAny）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.lastIndexOfAny 查出最靠后的候选子串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.lastIndexOfAny(null) 得到 -1，StringUtils.lastIndexOfAny(\"\", new String[] {\"\"}) 得到 0。轮到 null 露面，先看看哪边接住了它。"
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

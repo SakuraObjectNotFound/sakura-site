@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Measuring the width of the middle half"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Line up percentiles 25 and 75. They stand about 2 apart."
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。第 25 和第 75 百分位站好，两人相距约 2。"
 ---
 
 Interquartile range ≈ **2**.

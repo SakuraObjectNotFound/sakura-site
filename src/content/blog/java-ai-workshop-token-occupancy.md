@@ -1,13 +1,13 @@
 ---
 title: "Measuring prompt occupancy against a context window"
-description: "A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count."
+description: "The prompt arrived early and saved a few seats. How many are left? A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
+summaryZh: "提示词先把座位占了，留给回答的还有多少？同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
 ---
 
 Archive date 2026-09-11. First published on 2026-12-12.

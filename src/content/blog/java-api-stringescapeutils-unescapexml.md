@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.unescapeXml with contrasting Java inputs"
-description: "Trace StringEscapeUtils.unescapeXml in Apache Commons Text 1.13.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A two-minute interview for a Java helper. In Apache Commons Text 1.13.0, StringEscapeUtils.unescapeXml(\"&#144308;\") returns 𣎴 and StringEscapeUtils.unescapeXml(\"a b c &#144308;\") returns a b c 𣎴."
 pubDate: 2026-10-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeXml 还原 XML 字符实体。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给这位工具类同事做个两分钟面试。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeXml(\"&#144308;\") 得到 𣎴，StringEscapeUtils.unescapeXml(\"a b c &#144308;\") 得到 a b c 𣎴。"
 ---
 
 `StringEscapeUtils.unescapeXml("&#144308;")` yields `𣎴` and `StringEscapeUtils.unescapeXml("a b c &#144308;")` yields `a b c 𣎴`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "deepeval 3.9.5 · Prompt.create_polling_task 增加显式参数 branch"
-description: "对照 deepeval 的 3.9.4 和 3.9.5 两份 Python 发行文件，Prompt.create_polling_task 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。Prompt.create_polling_task 在 deepeval 3.9.5 明列了 branch，3.9.4 的签名没列这一项。"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/deepeval/3.9.5/#files", "publisher": "deepeval · PyPI"}

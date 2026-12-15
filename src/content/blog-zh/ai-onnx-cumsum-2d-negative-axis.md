@@ -1,6 +1,6 @@
 ---
 title: "ONNX CumSum：2 维 负轴"
-description: "在 ONNX 14 号算子集中观察累积和。固定 test_cumsum_2d_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX CumSum 的 test_cumsum_2d_negative_axis 样例里，x 展平后下标 3 处的值从 4 改为 5，其余输入不动。谁说一人只能带一位朋友？输出端有 3 处变化。"
 pubDate: 2026-05-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

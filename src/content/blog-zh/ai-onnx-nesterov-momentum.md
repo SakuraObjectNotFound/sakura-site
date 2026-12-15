@@ -1,6 +1,6 @@
 ---
 title: "ONNX Momentum：Nesterov 动量"
-description: "在 ONNX 1 号算子集中观察动量更新。固定 test_nesterov_momentum 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Momentum 的 test_nesterov_momentum 样例里，R 展平后下标 0 处的值从 0.1 改为 1.1，其余输入不动。谁说一人只能带一位朋友？输出端有 2 处变化。"
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

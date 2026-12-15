@@ -1,6 +1,6 @@
 ---
 title: "How CodeNib ties repository search results to a commit"
-description: "CodeNib builds lexical, vector and structural views of a repository and maps results back to source ranges. After an edit, a reviewer can test whether a hit still identifies the intended implementation."
+description: "A code match needs a street address. CodeNib tracks lexical, vector and structural hits back to a commit and a span of source."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://arxiv.org/abs/2607.25431v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "CodeNib 为代码仓库建立词法、向量和结构视图，并把结果对应到源码范围。文件变化以后，可以检查旧索引的命中是否仍指向正确实现。"
+summaryZh: "代码找到了，能精确到哪次提交、哪几行？CodeNib 用词法、向量和结构三条线索把结果送回现场。"
 ---
 
 ## Move a function to a new file

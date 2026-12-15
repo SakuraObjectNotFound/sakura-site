@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "燕王好乌"
-description: "燕王宠乌，连乌鸦衔来的腐肉也有人替它找理由。"
+description: "燕王喜欢乌鸦，臣下便忙起来了，连腐肉也得替它夸出点道理。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.appendIfMissingIgnoreCase with contrasting Java inputs"
-description: "Trace StringUtils.appendIfMissingIgnoreCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Give null a rehearsal before it turns up in production. In Apache Commons Lang 3.17.0, StringUtils.appendIfMissingIgnoreCase(\"\", \"xyz\") returns xyz and StringUtils.appendIfMissingIgnoreCase(\"abc\", null) returns abc."
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.appendIfMissingIgnoreCase 忽略大小写后按需补齐后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空值怎么处理？先让 null 在样例里走一趟。用 Apache Commons Lang 3.17.0 试一次，StringUtils.appendIfMissingIgnoreCase(\"\", \"xyz\") 得到 xyz，StringUtils.appendIfMissingIgnoreCase(\"abc\", null) 得到 abc。"
 ---
 
 `StringUtils.appendIfMissingIgnoreCase("", "xyz")` yields `xyz` and `StringUtils.appendIfMissingIgnoreCase("abc", null)` yields `abc`. Run both calls again after upgrading the library and check the results against this pair.

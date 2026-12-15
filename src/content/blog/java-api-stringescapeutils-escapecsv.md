@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.escapeCsv with contrasting Java inputs"
-description: "Trace StringEscapeUtils.escapeCsv in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, StringEscapeUtils.escapeCsv(\"foo,bar\") returns \"foo,bar\" and StringEscapeUtils.escapeCsv(\"foo.bar\") returns foo.bar. These calls look like twins. Do their results?"
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeCsv 处理 CSV 单字段的引号。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.escapeCsv(\"foo,bar\") 得到 \"foo,bar\"，StringEscapeUtils.escapeCsv(\"foo.bar\") 得到 foo.bar。这两个调用看着像双胞胎，返回值也像吗？"
 ---
 
 `StringEscapeUtils.escapeCsv("foo,bar")` yields `"foo,bar"` and `StringEscapeUtils.escapeCsv("foo.bar")` yields `foo.bar`. Run both calls again after upgrading the library and check the results against this pair.

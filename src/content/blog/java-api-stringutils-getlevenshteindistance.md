@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.getLevenshteinDistance with contrasting Java inputs"
-description: "Trace StringUtils.getLevenshteinDistance in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Those empty quotes are doing real work. In Apache Commons Lang 3.17.0, StringUtils.getLevenshteinDistance(\"\", \"\") returns 0 and StringUtils.getLevenshteinDistance(\"\", \"a\") returns 1."
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.getLevenshteinDistance 计算字符编辑距离。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getLevenshteinDistance(\"\", \"\") 得到 0，StringUtils.getLevenshteinDistance(\"\", \"a\") 得到 1。"
 ---
 
 `StringUtils.getLevenshteinDistance("", "")` yields `0` and `StringUtils.getLevenshteinDistance("", "a")` yields `1`. Run both calls again after upgrading the library and check the results against this pair.

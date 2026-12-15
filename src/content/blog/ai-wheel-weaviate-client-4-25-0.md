@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.25.0 · the Python installation requirement"
-description: "Compare the weaviate-client manifests for 4.24.1 and 4.25.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In weaviate-client, Requires-Python went from “>=3.10” in 4.24.1 to “>=3.11” in 4.25.0. Your laptop says yes, CI shakes its head. Ask both interpreters for ID."
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/weaviate-client/4.25.0/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 weaviate-client 4.24.1 与 4.25.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "weaviate-client 4.24.1 → 4.25.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。本地说能装，CI 摇摇头。先让两边的 Python 报个版本。"
 updatedDate: 2026-12-12
 ---
 

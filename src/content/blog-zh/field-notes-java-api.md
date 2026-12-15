@@ -1,6 +1,6 @@
 ---
 title: "累计字节数突然变成负数，应该查哪次加法？"
-description: "把两个合法的分片长度相加，先复现 int 溢出，再用 Java 17 对比三种计数方式。"
+description: "文件越传越大，计数器却欠起了字节。把两个合法长度相加，在 Java 17 里复现溢出并比较三种计法。"
 pubDate: "2026-12-12"
 tags: ["Java", "Java 17", "Testing"]
 draft: false

@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.unescapeHtml4 with contrasting Java inputs"
-description: "Trace StringEscapeUtils.unescapeHtml4 in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Different outfits on the input. Can you recognise the results? In Apache Commons Text 1.13.0, StringEscapeUtils.unescapeHtml4(\"&zzzz;\") returns &zzzz; and StringEscapeUtils.unescapeHtml4(\"&Beta;\") returns Β."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeHtml4 还原 HTML 4 实体。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "输入换了身衣服，认得出返回值吗？用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeHtml4(\"&zzzz;\") 得到 &zzzz;，StringEscapeUtils.unescapeHtml4(\"&Beta;\") 得到 Β。"
 ---
 
 `StringEscapeUtils.unescapeHtml4("&zzzz;")` yields `&zzzz;` and `StringEscapeUtils.unescapeHtml4("&Beta;")` yields `Β`. Run both calls again after upgrading the library and check the results against this pair.

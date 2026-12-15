@@ -1,6 +1,6 @@
 ---
 title: "ONNX Sum：单输入"
-description: "在 ONNX 13 号算子集中观察多张量逐点求和。固定 test_sum_one_input 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Sum 的 test_sum_one_input 样例里，data_0 展平后下标 1 处的值从 0 改为 1，其余输入不动。输出端只留下一枚超过容差的脚印。"
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

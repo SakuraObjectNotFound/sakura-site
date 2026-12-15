@@ -1,6 +1,6 @@
 ---
 title: "输出布尔协议文本（BooleanUtils.toStringTrueFalse）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toStringTrueFalse 输出布尔协议文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toStringTrueFalse(true) 得到 true，BooleanUtils.toStringTrueFalse(false) 得到 false。"
 pubDate: 2026-03-31
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "When a user quotes a control token in a chat template"
-description: "Transformers 5.25.1 fixed handling of tokenizer-configured control-token sanitization in chat templates. A user quoting a token name from documentation makes a small regression fixture."
+description: "A quoted control token wants to run the conversation. Transformers 5.25.1 fixed handling of tokenizer-configured control-token sanitization in chat templates. A user quoting a token name from documentation makes a small regression fixture."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
-summaryZh: "Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。"
+summaryZh: "文档里引用的一条指令，怎么读着读着就成真了？Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。"
 ---
 
 Transformers 5.25.1 fixed handling of tokenizer-configured control-token sanitization in chat templates. A user quoting a token name from documentation makes a small regression fixture. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)

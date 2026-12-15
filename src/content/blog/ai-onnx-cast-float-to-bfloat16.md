@@ -1,13 +1,13 @@
 ---
 title: "Cast in ONNX — FLOAT to BFLOAT16"
-description: "Trace Cast on fixture test_cast_FLOAT_to_BFLOAT16 at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Guess how far the change travels. The output count stops at one. In test_cast_FLOAT_to_BFLOAT16 (opset 23), flat index 6 of input goes from 0.2108719 to 1.210872."
 pubDate: 2026-09-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察类型转换。固定 test_cast_FLOAT_to_BFLOAT16 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX Cast（opset 23，test_cast_FLOAT_to_BFLOAT16）中，input 展平后下标 6 处的值从 0.2108719 改为 1.210872。"
 ---
 
 Inspect the destination type alongside the numbers. Rounding and representability matter.

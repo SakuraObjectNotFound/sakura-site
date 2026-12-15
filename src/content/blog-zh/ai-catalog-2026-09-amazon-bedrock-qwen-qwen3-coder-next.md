@@ -1,6 +1,6 @@
 ---
 title: "qwen.qwen3-coder-next 在 amazon-bedrock 的输入单价记录"
-description: "2026-09-11 的 Models.dev 记录列出了 qwen.qwen3-coder-next 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.005296 美元。"
+description: "按百万标价，问一次究竟花多少？2026-09-11 的 Models.dev 给 amazon-bedrock 上的 qwen.qwen3-coder-next 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.005296 美元。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-11", "source": "https://github.com/anomalyco/models.dev/blob/2427c8d0b4da97b5af55bee3fb22c93bd248cc23/providers/amazon-bedrock/models/qwen.qwen3-coder-next.toml", "publisher": "Models.dev"}

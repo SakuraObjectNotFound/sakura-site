@@ -1,6 +1,6 @@
 ---
 title: "按库的相等规则比较输入（Precision.equals）"
-description: "用 Apache Commons Math 3.6.1 的 Precision.equals 按库的相等规则比较输入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "猜完再跑，Java 会给几分？用 Apache Commons Math 3.6.1 试一次，Precision.equals(2.0, -2.0, 1) 得到 false，Precision.equals(0.0, -0.0, 0) 得到 true。"
 pubDate: 2026-08-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

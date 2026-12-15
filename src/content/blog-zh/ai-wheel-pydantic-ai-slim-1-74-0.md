@@ -1,6 +1,6 @@
 ---
 title: "pydantic-ai-slim 1.74.0 · MCPServer.get_instructions 的新定义"
-description: "逐项比对 pydantic-ai-slim 1.73.0 与 1.74.0 的 Python 源文件，本次记录定位到 MCPServer.get_instructions。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "别急着怪编辑器没补全，先看它打开的是哪一版。pydantic-ai-slim 1.73.0 → 1.74.0，新版源码里找到了 MCPServer.get_instructions，旧包同一路径没有对应定义。"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/pydantic-ai-slim/1.74.0/#files", "publisher": "pydantic-ai-slim · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "cohere 7.3.1 · BaseClientWrapper.get_headers 增加显式参数 include_token"
-description: "对照 cohere 的 7.3.0 和 7.3.1 两份 Python 发行文件，BaseClientWrapper.get_headers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？BaseClientWrapper.get_headers 在 cohere 7.3.1 明列了 include_token，7.3.0 的签名没列这一项。"
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-04", "source": "https://pypi.org/project/cohere/7.3.1/#files", "publisher": "cohere · PyPI"}

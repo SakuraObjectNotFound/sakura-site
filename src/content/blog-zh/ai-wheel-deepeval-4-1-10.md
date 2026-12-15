@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.1.10 · EvaluationDataset.add_goldens_from_json_file 增加显式参数 persona_key_name"
-description: "对照 deepeval 的 4.1.9 和 4.1.10 两份 Python 发行文件，EvaluationDataset.add_goldens_from_json_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "EvaluationDataset.add_goldens_from_json_file 在 deepeval 4.1.10 明列了 persona_key_name，4.1.9 的签名没列这一项。新版把名字写在明处了，旧代码传过它吗？"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/deepeval/4.1.10/#files", "publisher": "deepeval · PyPI"}

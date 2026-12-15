@@ -1,13 +1,13 @@
 ---
 title: "Binomial distribution — Probability inside a service window"
-description: "Manual reviews in twelve independent jobs, each with review probability 0.3. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Manual reviews in twelve independent jobs, each with review probability 0.3 (window (2, 6]). How much fits through this window? About 70.858381% with the lower end excluded."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核，区间为 (2, 6]。这扇窗能接住多少概率？按左开右闭来算，约 70.858381%。"
 ---
 
 Probability inside the interval ≈ **70.858381%**.

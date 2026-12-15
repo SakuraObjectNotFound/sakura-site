@@ -1,6 +1,6 @@
 ---
 title: "ONNX RNN：基础输入 循环网络 含 初始 偏置"
-description: "在 ONNX 22 号算子集中观察循环隐状态。固定 test_simple_rnn_with_initial_bias 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX RNN 的 test_simple_rnn_with_initial_bias 样例里，X 展平后下标 4 处的值从 5 改为 6，其余输入不动。输入端只改一笔，输出端的清单却有 5 行变化要记。"
 pubDate: 2026-05-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

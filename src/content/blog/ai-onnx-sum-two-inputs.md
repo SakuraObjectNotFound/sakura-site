@@ -1,13 +1,13 @@
 ---
 title: "Sum in ONNX — two inputs"
-description: "Trace Sum on fixture test_sum_two_inputs at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A round of spot the difference with exactly one output value to circle. Hold the other inputs fixed in test_sum_two_inputs (opset 13) while flat index 1 of data_0 goes from 0 to 1."
 pubDate: 2026-05-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察多张量逐点求和。固定 test_sum_two_inputs 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在输出里玩找不同，这局只需圈一处。在 ONNX Sum 的 test_sum_two_inputs 样例里，data_0 展平后下标 1 处的值从 0 改为 1，其余输入不动。"
 ---
 
 An input change contributes at matching positions in the addition.

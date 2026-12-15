@@ -1,13 +1,13 @@
 ---
 title: "Shrink in ONNX — hard"
-description: "Trace Shrink on fixture test_shrink_hard at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_shrink_hard (opset 9), flat index 2 of x goes from 0 to 1. We have a witness to the edit, but no output difference beyond tolerance."
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 9 号算子集中观察收缩阈值。固定 test_shrink_hard 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Shrink（opset 9，test_shrink_hard）中，x 展平后下标 2 处的值从 0 改为 1。改动有凭有据，输出却没露出超过容差的破绽。"
 ---
 
 Values in the dead zone can map to the same output even after a small change.

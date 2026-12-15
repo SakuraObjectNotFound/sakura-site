@@ -1,13 +1,13 @@
 ---
 title: "langchain-text-splitters 1.1.1 · langchain-core in the dependency manifest"
-description: "Compare the langchain-text-splitters manifests for 1.1.0 and 1.1.1 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In langchain-text-splitters, langchain-core went from “<2.0.0,>=1.2.0” in 1.1.0 to “<2.0.0,>=1.2.13” in 1.1.1."
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-18", "source": "https://pypi.org/project/langchain-text-splitters/1.1.1/#files", "publisher": "langchain-text-splitters · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-text-splitters 1.1.0 与 1.1.1 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？langchain-text-splitters 1.1.0 → 1.1.1，langchain-core 的声明从「<2.0.0,>=1.2.0」变为「<2.0.0,>=1.2.13」。"
 updatedDate: 2026-12-12
 ---
 

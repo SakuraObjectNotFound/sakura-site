@@ -1,6 +1,6 @@
 ---
 title: "Designing a controlled comparison for GraLoRA"
-description: "PEFT 0.19.0 introduced GraLoRA on April 14. It applies low-rank adaptation to smaller blocks of a base weight. The same rank can therefore imply different trainable-parameter budgets."
+description: "GraLoRA works in smaller blocks. Keep the experiment in one piece with a fair comparison in PEFT 0.19.0."
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://github.com/hu
 tags: ["AI News", "peft"]
 featured: false
 draft: false
-summaryZh: "4 月 14 日的 PEFT 0.19.0 加入 GraLoRA，在基础权重的较小分块上做低秩适配。比较时，同一个秩值可能对应不同的可训练参数预算。"
+summaryZh: "把权重切小块，实验条件可别跟着碎一地。给 PEFT 0.19.0 的 GraLoRA 找个公平的对照组。"
 ---
 
 Archive date 2026-04-15. First published on 2026-12-12.

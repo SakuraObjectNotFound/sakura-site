@@ -1,6 +1,6 @@
 ---
 title: "ONNX SoftmaxCrossEntropyLoss：求和 对数概率"
-description: "在 ONNX 13 号算子集中观察交叉熵损失。固定 test_sce_sum_log_prob 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX SoftmaxCrossEntropyLoss（opset 13，test_sce_sum_log_prob）中，x 展平后下标 7 处的值从 0.891773 改为 1.891773。一颗石子落下去，输出里数到了 6 处涟漪。"
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

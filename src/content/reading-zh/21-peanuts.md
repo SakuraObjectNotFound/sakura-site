@@ -2,7 +2,7 @@
 category: "essays"
 weight: 21
 title: "落花生"
-description: "许地山写一家人在茅亭里庆祝花生收成、谈花生的好处。收录简体原文及英文新译。"
+description: "一家人围坐茅亭，给藏在土里的花生开了场庆功会。许地山记下了父亲的那番话。附原文和英文新译。"
 byline: "许地山"
 signal: "经典散文 · 公版全文"
 sourceLabel: "在维基文库校对公版原文"

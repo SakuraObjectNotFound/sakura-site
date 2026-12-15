@@ -1,6 +1,6 @@
 ---
 title: "ONNX Not：2 维"
-description: "在 ONNX 1 号算子集中观察逻辑取反。固定 test_not_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Not（opset 1，test_not_2d）中，x 展平后下标 6 处的值从 True 改为 False。把两份输出叠起来，容差之外只亮一个点。"
 pubDate: 2026-05-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "qdrant-client 1.20.0 · QdrantClient.get_optimizations adds the named parameter with_"
-description: "Comparing the 1.19.1 and 1.20.0 Python distributions reveals a change to QdrantClient.get_optimizations. The source definitions identify the named parameters and which ones have no default."
+description: "QdrantClient.get_optimizations names with_ explicitly in qdrant-client 1.20.0. The 1.19.1 signature leaves it off the list. Overlay both signatures and this name pops out."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-22", "source": "https://pypi.org/project/qdrant-client/1.20.0/#files", "publisher": "qdrant-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 qdrant-client 的 1.19.1 和 1.20.0 两份 Python 发行文件，QdrantClient.get_optimizations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "QdrantClient.get_optimizations 在 qdrant-client 1.20.0 明列了 with_，1.19.1 的签名没列这一项。把两版签名叠在一起，这个名字就冒出来了。"
 updatedDate: 2026-12-12
 ---
 

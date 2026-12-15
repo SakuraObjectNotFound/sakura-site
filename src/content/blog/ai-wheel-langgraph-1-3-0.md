@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.3.0 · the Python installation requirement"
-description: "Compare the langgraph manifests for 1.2.25 and 1.3.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langgraph, Requires-Python went from “>=3.10” in 1.2.25 to “>=3.11” in 1.3.0. Remember to check the interpreter reading your upgrade list."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://pypi.org/project/langgraph/1.3.0/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 1.2.25 与 1.3.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langgraph 1.2.25 → 1.3.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。升级清单上，别漏了那位负责念清单的解释器。"
 updatedDate: 2026-12-12
 ---
 

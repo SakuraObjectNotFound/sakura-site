@@ -1,6 +1,6 @@
 ---
 title: "还原 XML 字符实体（StringEscapeUtils.unescapeXml）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeXml 还原 XML 字符实体。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "给这位工具类同事做个两分钟面试。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeXml(\"&#144308;\") 得到 𣎴，StringEscapeUtils.unescapeXml(\"a b c &#144308;\") 得到 a b c 𣎴。"
 pubDate: 2026-10-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.5.3 · trace_compression.compress_trace_for_feedback adds the named parameter preserve_plan"
-description: "Comparing the 2.5.2 and 2.5.3 Python distributions reveals a change to trace_compression.compress_trace_for_feedback. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. Compare trace_compression.compress_trace_for_feedback in trulens-core 2.5.2 and 2.5.3. The newer signature names preserve_plan explicitly."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/project/trulens-core/2.5.3/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 trulens-core 的 2.5.2 和 2.5.3 两份 Python 发行文件，trace_compression.compress_trace_for_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。从 trulens-core 2.5.2 升到 2.5.3，preserve_plan 出现在 trace_compression.compress_trace_for_feedback 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

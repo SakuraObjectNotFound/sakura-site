@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 2.6.8 · search_result.apply_valid_data drops the named parameter start"
-description: "Comparing the 2.6.7 and 2.6.8 Python distributions reveals a change to search_result.apply_valid_data. The source definitions identify the named parameters and which ones have no default."
+description: "A familiar face left the list. Do old calls still ask for it? From pymilvus 2.6.7 to 2.6.8, search_result.apply_valid_data drops start from its explicit parameter list."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/pymilvus/2.6.8/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 2.6.7 和 2.6.8 两份 Python 发行文件，search_result.apply_valid_data 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "形参表里少了个熟人，旧调用还在点它的名吗？pymilvus 2.6.7 → 2.6.8，search_result.apply_valid_data 不再显式列出 start。"
 updatedDate: 2026-12-12
 ---
 

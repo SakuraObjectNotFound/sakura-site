@@ -1,6 +1,6 @@
 ---
 title: "用 Java 估算超过 8 MiB 的压缩包占比"
-description: "上传接口允许单个压缩包最大为 8 MiB。假设文件大小服从对数正态分布，用 Java 估算有多少次上传会超过限制。"
+description: "上传接口允许单个压缩包最大为 8 MiB，阈值为 8。刚好踩在线上不算出界，这次越线概率约为 43.69%。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

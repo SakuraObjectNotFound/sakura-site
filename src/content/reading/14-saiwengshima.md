@@ -3,8 +3,8 @@ category: chinese-fables
 weight: 14
 titleEn: "The Old Man at the Frontier"
 titleZh: "塞翁失马"
-descriptionEn: "A passage from Huainanzi follows a family through reversals of fortune and asks how much anyone can know from one event."
-descriptionZh: "《淮南子·人间训》写一家人经历祸福转变，追问人能否凭单次事件断定得失。"
+descriptionEn: "The neighbours keep arriving with congratulations or condolences. Perhaps they could wait a day."
+descriptionZh: "邻居们先别急着道贺，也别忙着安慰。这家人的账，今天还算不完。"
 bylineEn: "Huainanzi · Renjianxun"
 bylineZh: "《淮南子·人间训》"
 signalEn: "Public-domain classical fable"

@@ -1,13 +1,13 @@
 ---
 title: "NonMaxSuppression in ONNX — center point box format"
-description: "Trace NonMaxSuppression on fixture test_nonmaxsuppression_center_point_box_format at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_nonmaxsuppression_center_point_box_format (opset 11) while flat index 12 of boxes goes from 0.5 to 1.5. A solo act at the output. Exactly one position changes."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察去除重叠检测框。固定 test_nonmaxsuppression_center_point_box_format 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX NonMaxSuppression 的 test_nonmaxsuppression_center_point_box_format 样例里，boxes 展平后下标 12 处的值从 0.5 改为 1.5，其余输入不动。输出端的独角戏，变动只落在一个位置。"
 ---
 
 Scores and overlaps jointly determine which candidate indices survive.

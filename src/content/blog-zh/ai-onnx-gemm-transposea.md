@@ -1,6 +1,6 @@
 ---
 title: "ONNX Gemm：转置 A"
-description: "在 ONNX 13 号算子集中观察矩阵乘积与偏置。固定 test_gemm_transposeA 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 4 处。在 ONNX Gemm 的 test_gemm_transposeA 样例里，a 展平后下标 9 处的值从 0.3834415 改为 1.383441，其余输入不动。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,10 +1,10 @@
 ---
 title: "Invalidate an embedding cache after a text revision"
-description: "A document ID can survive many edits. Reuse an embedding only when both text revision and model revision match. Track misses separately after either changes."
+description: "The text got a rewrite. Its cached vector missed the memo. A document ID can survive many edits. Reuse an embedding only when both text revision and model revision match. Track misses separately after either changes."
 pubDate: "2026-09-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
+summaryZh: "文字改版了，缓存里的向量还活在昨天。同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
 ---
 
 > Series date 2026-09-28. Written and first posted on 12 December 2026.

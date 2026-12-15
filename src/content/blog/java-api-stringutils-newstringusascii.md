@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.newStringUsAscii with contrasting Java inputs"
-description: "Trace StringUtils.newStringUsAscii in Apache Commons Codec 1.17.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Make a prediction and let Java grade it. In Apache Commons Codec 1.17.1, StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zm9v\")) returns foo and StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zg==\")) returns f."
 pubDate: 2026-05-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Codec"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Codec 1.17.1 的 StringUtils.newStringUsAscii 从 ASCII 字节恢复文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "猜完再跑，Java 会给几分？用 Apache Commons Codec 1.17.1 试一次，StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zm9v\")) 得到 foo，StringUtils.newStringUsAscii(Base64.decodeBase64(\"Zg==\")) 得到 f。"
 ---
 
 `StringUtils.newStringUsAscii(Base64.decodeBase64("Zm9v"))` yields `foo` and `StringUtils.newStringUsAscii(Base64.decodeBase64("Zg=="))` yields `f`. Run both calls again after upgrading the library and check the results against this pair.

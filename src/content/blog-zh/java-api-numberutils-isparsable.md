@@ -1,6 +1,6 @@
 ---
 title: "识别可以直接解析的数字文本（NumberUtils.isParsable）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.isParsable 识别可以直接解析的数字文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "长度为零的字符串也有戏份。用 Apache Commons Lang 3.17.0 试一次，NumberUtils.isParsable(\"\") 得到 false，NumberUtils.isParsable(\"64\") 得到 true。"
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

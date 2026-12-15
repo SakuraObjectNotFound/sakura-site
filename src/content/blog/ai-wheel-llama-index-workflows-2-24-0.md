@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.24.0 · SerializedContext.from_dict_auto adds the named parameter serializer"
-description: "Comparing the 2.23.3 and 2.24.0 Python distributions reveals a change to SerializedContext.from_dict_auto. The source definitions identify the named parameters and which ones have no default."
+description: "Compare SerializedContext.from_dict_auto in llama-index-workflows 2.23.3 and 2.24.0. The newer signature names serializer explicitly. The call site hasn’t moved. The signature pulled up another chair."
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/llama-index-workflows/2.24.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.23.3 和 2.24.0 两份 Python 发行文件，SerializedContext.from_dict_auto 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 llama-index-workflows 2.23.3 升到 2.24.0，serializer 出现在 SerializedContext.from_dict_auto 的显式形参里。调用处还没动，形参表已经加了把椅子。"
 updatedDate: 2026-12-12
 ---
 

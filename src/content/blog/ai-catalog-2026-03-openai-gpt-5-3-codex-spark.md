@@ -1,13 +1,13 @@
 ---
 title: "gpt-5.3-codex-spark on openai: the output rate record"
-description: "The 2026-03-13 catalog entry for gpt-5.3-codex-spark records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.028336."
+description: "At openai rates in Models.dev on 2026-03-13, gpt-5.3-codex-spark costs about USD 0.028336 in base text fees for 8,192 tokens in and 1,000 out. Which line on the bill grows when you ask for more detail?"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://github.com/anomalyco/models.dev/blob/7196b1fb2cbd859e2e97a831ab0903e5b83de992/providers/openai/models/gpt-5.3-codex-spark.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "openai"]
 featured: false
 draft: false
-summaryZh: "2026-03-13 的 Models.dev 记录列出了 gpt-5.3-codex-spark 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.028336 美元。"
+summaryZh: "按 Models.dev 2026-03-13 的 openai 记录，gpt-5.3-codex-spark 输入 8,192、输出 1,000 个 token，基础文本费约 0.028336 美元。一句“再详细点”，会让账单的哪一栏长高？"
 updatedDate: 2026-12-12
 ---
 

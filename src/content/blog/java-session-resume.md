@@ -1,10 +1,10 @@
 ---
 title: "Resume only unfinished generation turns"
-description: "Refreshing the page can race with answer persistence. Inspect durable turn status and replay a completed result instead of paying for a second generation."
+description: "The answer took its bow before the disconnect. Does it owe us an encore? Refreshing the page can race with answer persistence. Inspect durable turn status and replay a completed result instead of paying for a second generation."
 pubDate: "2026-10-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "用户刷新页面后，服务端可能已保存最终答案。先看持久化状态，为已完成轮次回放结果，避免重新付费生成同一条回复。"
+summaryZh: "断线前已经说了再见，重连后别再谢幕一次。用户刷新页面后，服务端可能已保存最终答案。先看持久化状态，为已完成轮次回放结果，避免重新付费生成同一条回复。"
 ---
 
 > Series date 2026-10-28. Written and first posted on 12 December 2026.

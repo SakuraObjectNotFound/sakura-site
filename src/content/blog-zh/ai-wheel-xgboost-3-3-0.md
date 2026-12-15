@@ -1,6 +1,6 @@
 ---
 title: "xgboost 3.3.0 · dask.make_categorical 增加显式参数 n_targets"
-description: "对照 xgboost 的 3.2.0 和 3.3.0 两份 Python 发行文件，dask.make_categorical 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。从 xgboost 3.2.0 升到 3.3.0，n_targets 出现在 dask.make_categorical 的显式形参里。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/xgboost/3.3.0/#files", "publisher": "xgboost · PyPI"}

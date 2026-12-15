@@ -1,6 +1,6 @@
 ---
 title: "weaviate-client 4.20.0 · ConnectionAsync.connect 增加显式参数 force"
-description: "对照 weaviate-client 的 4.19.4 和 4.20.0 两份 Python 发行文件，ConnectionAsync.connect 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "weaviate-client 4.19.4 → 4.20.0，ConnectionAsync.connect 新增显式参数 force。如果你手写过参数白名单，现在适合翻出来看看。"
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/weaviate-client/4.20.0/#files", "publisher": "weaviate-client · PyPI"}

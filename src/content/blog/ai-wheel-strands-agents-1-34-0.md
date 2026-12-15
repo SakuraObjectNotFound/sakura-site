@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.34.0 · streaming.stream_messages adds the named parameter model_state"
-description: "Comparing the 1.33.0 and 1.34.0 Python distributions reveals a change to streaming.stream_messages. The source definitions identify the named parameters and which ones have no default."
+description: "streaming.stream_messages names model_state explicitly in strands-agents 1.34.0. The 1.33.0 signature leaves it off the list. A quick code review puzzle. Which entry just got a name tag?"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/strands-agents/1.34.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.33.0 和 1.34.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "streaming.stream_messages 在 strands-agents 1.34.0 明列了 model_state，1.33.0 的签名没列这一项。代码评审里的一道眼力题，哪一项刚有了名牌？"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "子侨包藏祸心"
-description: "先掉进坑里的人，为什么不愿后面的朋友出声？"
+description: "掉进坑里，通常盼着有人喊一声。子侨却巴不得后面的朋友别出声。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

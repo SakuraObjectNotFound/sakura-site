@@ -1,6 +1,6 @@
 ---
 title: "arize-phoenix-client 4.0.0 · Prompts.create 增加显式参数 tags"
-description: "对照 arize-phoenix-client 的 3.8.0 和 4.0.0 两份 Python 发行文件，Prompts.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。arize-phoenix-client 3.8.0 → 4.0.0，Prompts.create 新增显式参数 tags。"
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/arize-phoenix-client/4.0.0/#files", "publisher": "arize-phoenix-client · PyPI"}

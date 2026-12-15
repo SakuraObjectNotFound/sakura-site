@@ -1,13 +1,13 @@
 ---
 title: "together 3.7.0 · ConfigsResource.list adds the named parameter channel"
-description: "Comparing the 3.6.0 and 3.7.0 Python distributions reveals a change to ConfigsResource.list. The source definitions identify the named parameters and which ones have no default."
+description: "ConfigsResource.list names channel explicitly in together 3.7.0. The 3.6.0 signature leaves it off the list. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/together/3.7.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 3.6.0 和 3.7.0 两份 Python 发行文件，ConfigsResource.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "ConfigsResource.list 在 together 3.7.0 明列了 channel，3.6.0 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

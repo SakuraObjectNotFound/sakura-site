@@ -1,6 +1,6 @@
 ---
 title: "检查是否存在内容（ObjectUtils.isNotEmpty）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.isNotEmpty 检查是否存在内容。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.isNotEmpty(\"\") 得到 false，ObjectUtils.isNotEmpty(\"ab\") 得到 true。"
 pubDate: 2026-09-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

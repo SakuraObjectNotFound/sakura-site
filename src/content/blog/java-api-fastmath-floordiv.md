@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.floorDiv with contrasting Java inputs"
-description: "Trace FastMath.floorDiv in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Math 3.6.1, FastMath.floorDiv(+4, +3) returns 1 and FastMath.floorDiv(-4, +3) returns -2. Can two examples upend your first impression of a method name?"
 pubDate: 2026-03-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.floorDiv 朝负无穷取整的整除。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Math 3.6.1 试一次，FastMath.floorDiv(+4, +3) 得到 1，FastMath.floorDiv(-4, +3) 得到 -2。两条样例，够不够戳破对方法名的第一印象？"
 ---
 
 `FastMath.floorDiv(+4, +3)` yields `1` and `FastMath.floorDiv(-4, +3)` yields `-2`. Run both calls again after upgrading the library and check the results against this pair.

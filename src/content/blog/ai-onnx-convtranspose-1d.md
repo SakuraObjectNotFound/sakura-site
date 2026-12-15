@@ -1,13 +1,13 @@
 ---
 title: "ConvTranspose in ONNX — 1d"
-description: "Trace ConvTranspose on fixture test_convtranspose_1d at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_convtranspose_1d (opset 22), flat index 1 of X goes from 1 to 2. A single edit gets 6 replies in changed output values."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察转置卷积。固定 test_convtranspose_1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX ConvTranspose（opset 22，test_convtranspose_1d）中，X 展平后下标 1 处的值从 1 改为 2。一处小改动，在输出端收到了 6 份回信。"
 ---
 
 One input position distributes contributions across the output kernel footprint.

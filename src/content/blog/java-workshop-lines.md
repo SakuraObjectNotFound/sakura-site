@@ -1,13 +1,13 @@
 ---
 title: "Counting lines in a multiline note"
-description: "Editors can append a newline when saving. Check the boundary before charging an import by line count."
+description: "Those blank lines at the end of a note are excellent at hiding. Editors can append a newline when saving. Check the boundary before charging an import by line count."
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
+summaryZh: "备注最后敲了几次回车，肉眼说了可不算。编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
 ---
 
 Archive date 2026-04-21. First published on 2026-12-12.

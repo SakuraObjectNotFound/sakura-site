@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.50.0 · httpx in the dependency manifest"
-description: "Compare the strands-agents manifests for 1.48.0 and 1.50.0 to see how httpx affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In strands-agents, httpx went from “no direct entry” in 1.48.0 to “<1.0.0,>=0.28.1” in 1.50.0. Roll call for dependencies. Which version is sitting in the lockfile?"
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-24", "source": "https://pypi.org/project/strands-agents/1.50.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 1.48.0 与 1.50.0 的发行元数据，检查 httpx 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "strands-agents 1.48.0 → 1.50.0，httpx 的声明从「未列入直接依赖」变为「<1.0.0,>=0.28.1」。依赖名单重新点名，锁文件里坐着哪一版？"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.4.1 · gemma4.patch_Gemma4ForConditionalGeneration_causal_mask 的新定义"
-description: "逐项比对 unsloth-zoo 2026.3.7 与 2026.4.1 的 Python 源文件，本次记录定位到 gemma4.patch_Gemma4ForConditionalGeneration_causal_mask。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "拿旧版当地图，这一站可能找不到。unsloth-zoo 2026.3.7 → 2026.4.1，新版源码里找到了 gemma4.patch_Gemma4ForConditionalGeneration_causal_mask，旧包同一路径没有对应定义。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/unsloth-zoo/2026.4.1/#files", "publisher": "unsloth-zoo · PyPI"}

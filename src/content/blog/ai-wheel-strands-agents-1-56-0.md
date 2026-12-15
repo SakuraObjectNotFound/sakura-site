@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.56.0 · streaming.stream_messages adds the named parameter agent_metadata"
-description: "Comparing the 1.55.1 and 1.56.0 Python distributions reveals a change to streaming.stream_messages. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? Compare streaming.stream_messages in strands-agents 1.55.1 and 1.56.0. The newer signature names agent_metadata explicitly."
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://pypi.org/project/strands-agents/1.56.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.55.1 和 1.56.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？从 strands-agents 1.55.1 升到 1.56.0，agent_metadata 出现在 streaming.stream_messages 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

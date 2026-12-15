@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.6.0 · BatchQuantizedKVCache.make_mask adds the named parameter N"
-description: "Comparing the 0.5.0 and 0.6.0 Python distributions reveals a change to BatchQuantizedKVCache.make_mask. The source definitions identify the named parameters and which ones have no default."
+description: "mlx-vlm 0.6.0 adds N to the named parameters of BatchQuantizedKVCache.make_mask compared with 0.5.0. The call site hasn’t moved. The signature pulled up another chair."
 pubDate: 2026-06-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-01", "source": "https://pypi.org/project/mlx-vlm/0.6.0/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.5.0 和 0.6.0 两份 Python 发行文件，BatchQuantizedKVCache.make_mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "mlx-vlm 0.5.0 → 0.6.0，BatchQuantizedKVCache.make_mask 新增显式参数 N。调用处还没动，形参表已经加了把椅子。"
 updatedDate: 2026-12-12
 ---
 

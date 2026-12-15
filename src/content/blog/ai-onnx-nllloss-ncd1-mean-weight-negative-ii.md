@@ -1,13 +1,13 @@
 ---
 title: "NegativeLogLikelihoodLoss in ONNX — NCd1 mean weight negative ii"
-description: "Trace NegativeLogLikelihoodLoss on fixture test_nllloss_NCd1_mean_weight_negative_ii at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_nllloss_NCd1_mean_weight_negative_ii (opset 22), flat index 45 of input goes from 0.6706378 to 1.670638. One edit, one changed output value. Do the indices match too?"
 pubDate: 2026-06-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察负对数似然损失。固定 test_nllloss_NCd1_mean_weight_negative_ii 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX NegativeLogLikelihoodLoss（opset 22，test_nllloss_NCd1_mean_weight_negative_ii）中，input 展平后下标 45 处的值从 0.6706378 改为 1.670638。改一个，动一个。可它们的下标也一样吗？"
 ---
 
 Labels choose score entries. Weights and reduction determine how selected scores are combined.

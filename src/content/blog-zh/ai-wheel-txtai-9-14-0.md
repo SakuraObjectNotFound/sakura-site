@@ -1,6 +1,6 @@
 ---
 title: "txtai 9.14.0 · GGMLTensors.loadtensors 增加显式参数 gguf"
-description: "对照 txtai 的 9.13.0 和 9.14.0 两份 Python 发行文件，GGMLTensors.loadtensors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。从 txtai 9.13.0 升到 9.14.0，gguf 出现在 GGMLTensors.loadtensors 的显式形参里。"
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/txtai/9.14.0/#files", "publisher": "txtai · PyPI"}

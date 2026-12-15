@@ -1,6 +1,6 @@
 ---
 title: "提取分隔符之前的文本：Java 查询实验 substring-before"
-description: "在 Java 17 中用 Saxon-HE 12.5 提取分隔符之前的文本。本例并排记录每次查询返回的条目数量和内容，跟踪 substring-before 在不同输入上的结果。"
+description: "计数这场比赛平局，别漏看类型栏。从 fn:substring-before(\"AAAAABBBBBCCCCC\",\"BBBBB\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:boolean。"
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

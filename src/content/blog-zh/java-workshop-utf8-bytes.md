@@ -1,6 +1,6 @@
 ---
 title: "UTF-8 消息按字节限长"
-description: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
+description: "字符数刚刚好，UTF-8 称重时却超标了。消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

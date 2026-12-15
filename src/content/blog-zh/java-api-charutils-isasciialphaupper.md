@@ -1,6 +1,6 @@
 ---
 title: "限制为 ASCII 大写字母（CharUtils.isAsciiAlphaUpper）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlphaUpper 限制为 ASCII 大写字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlphaUpper('a') 得到 false，CharUtils.isAsciiAlphaUpper('A') 得到 true。先遮住等号右边，考考肌肉记忆。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

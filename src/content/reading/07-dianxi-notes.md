@@ -3,8 +3,8 @@ category: essays
 weight: 7
 titleEn: "Notes from Western Yunnan"
 titleZh: "滇西笔记"
-descriptionEn: "Yang Yongkang’s ten essays draw on a decade of field visits to the mountains, plants, wildlife, and communities of western Yunnan."
-descriptionZh: "杨永康十篇散文取材于十年间四次滇西田野调查，记录山川、草木、生灵与地方生活。"
+descriptionEn: "Four visits in ten years turn a patch of map into western Yunnan’s plants, mountains and neighbourhood voices."
+descriptionZh: "十年四访，滇西从地图上的一块地方，长出了草木、山川和邻里的声音。"
 bylineEn: "Yang Yongkang · essay collection"
 bylineZh: "杨永康 · 散文集"
 signalEn: "China Writers literary-book shortlist · 2026"

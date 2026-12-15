@@ -1,13 +1,13 @@
 ---
 title: "A product manager’s acceptance test for AI summaries"
-description: "Work back from reader needs and deliver a one-page rubric another person can score independently."
+description: "How many points is “pretty good”? Turn three user needs into a one-page test that someone outside the meeting can score."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}
 tags: ["Role Skills", "AI"]
 featured: false
 draft: false
-summaryZh: "从三条用户需要倒推验收样例，交付别人能独立打分的一页表格。"
+summaryZh: "「摘要写得挺好」值几分？把三条用户需求改成一页验收样例，交给没参加会议的人独立打分。"
 ---
 
 ## Assignment and acceptance criteria

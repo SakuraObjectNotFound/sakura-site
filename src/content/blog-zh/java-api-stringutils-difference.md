@@ -1,6 +1,6 @@
 ---
 title: "找到两个文本开始分歧后的部分（StringUtils.difference）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.difference 找到两个文本开始分歧后的部分。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "轮到 null 露面，先看看哪边接住了它。用 Apache Commons Lang 3.17.0 试一次，StringUtils.difference(\"\", \"abc\") 得到 abc，StringUtils.difference(null, \"i am a robot\") 得到 i am a robot。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

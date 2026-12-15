@@ -1,13 +1,13 @@
 ---
 title: "Testing ArithmeticUtils.addAndCheck with contrasting Java inputs"
-description: "Trace ArithmeticUtils.addAndCheck in Apache Commons Math 3.6.1 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Keep this cheat sheet handy for upgrade day. In Apache Commons Math 3.6.1, ArithmeticUtils.addAndCheck(2L, -1L) returns 1 and ArithmeticUtils.addAndCheck(-2L, -1L) returns -3."
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 ArithmeticUtils.addAndCheck 在整数相加时识别溢出。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "升级那天，把这份小抄翻出来。用 Apache Commons Math 3.6.1 试一次，ArithmeticUtils.addAndCheck(2L, -1L) 得到 1，ArithmeticUtils.addAndCheck(-2L, -1L) 得到 -3。"
 ---
 
 `ArithmeticUtils.addAndCheck(2L, -1L)` yields `1` and `ArithmeticUtils.addAndCheck(-2L, -1L)` yields `-3`. Run both calls again after upgrading the library and check the results against this pair.

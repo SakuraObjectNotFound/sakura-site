@@ -1,6 +1,6 @@
 ---
 title: "对小数按指定位数舍入（Precision.round）"
-description: "用 Apache Commons Math 3.6.1 的 Precision.round 对小数按指定位数舍入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Math 3.6.1 试一次，Precision.round(0.0, 2) 得到 0.0，Precision.round(39.245, 2) 得到 39.25。这道题允许开卷，答案就在调用旁边。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "清理后将空结果归为空引用（StringUtils.stripToNull）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripToNull 清理后将空结果归为空引用。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，StringUtils.stripToNull(\"  ab c  \") 得到 ab c，StringUtils.stripToNull(\"\") 得到 null。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

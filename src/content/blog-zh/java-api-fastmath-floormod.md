@@ -1,6 +1,6 @@
 ---
 title: "计算与向下整除配套的余数（FastMath.floorMod）"
-description: "用 Apache Commons Math 3.6.1 的 FastMath.floorMod 计算与向下整除配套的余数。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "方法只点一次名，参数轮流上场。用 Apache Commons Math 3.6.1 试一次，FastMath.floorMod(+4, +3) 得到 1，FastMath.floorMod(+4, -3) 得到 -2。"
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

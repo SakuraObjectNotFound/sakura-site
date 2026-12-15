@@ -1,13 +1,13 @@
 ---
 title: "pymupdf4llm 2.0 · psutil in the dependency manifest"
-description: "Compare the pymupdf4llm manifests for 1.28.2 and 2.0 to see how psutil affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask the wheel who’s invited and the lockfile who actually came. In pymupdf4llm, psutil went from “unspecified” in 1.28.2 to “no direct entry” in 2.0."
 pubDate: 2026-10-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-19", "source": "https://pypi.org/project/pymupdf4llm/2.0/#files", "publisher": "pymupdf4llm · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pymupdf4llm 1.28.2 与 2.0 的发行元数据，检查 psutil 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这趟升级带谁同行，发行包和锁文件得分开问。pymupdf4llm 1.28.2 → 2.0，psutil 的声明从「未限定版本」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

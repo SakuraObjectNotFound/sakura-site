@@ -1,6 +1,6 @@
 ---
 title: "sglang 0.5.12 · wan_repack.load_sharded_safetensors 增加显式参数 directory"
-description: "对照 sglang 的 0.5.11 和 0.5.12 两份 Python 发行文件，wan_repack.load_sharded_safetensors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 sglang 0.5.11 升到 0.5.12，directory 出现在 wan_repack.load_sharded_safetensors 的显式形参里。编辑器的补全名单可以多看一眼了。"
 pubDate: 2026-05-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-16", "source": "https://pypi.org/project/sglang/0.5.12/#files", "publisher": "sglang · PyPI"}

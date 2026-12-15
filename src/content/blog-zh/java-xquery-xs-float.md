@@ -1,6 +1,6 @@
 ---
 title: "在 Java 中转换单精度数：Java 查询实验 float"
-description: "在 Java 17 中用 Saxon-HE 12.5 在 Java 中转换单精度数。本例并排记录每次查询返回的条目数量和内容，跟踪 float 在不同输入上的结果。"
+description: "数量打成平手，内容和类型还得加赛。从 1 div xs:float(\"-0\") ne 1 div xs:float(\"0\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:string → xs:integer。"
 pubDate: 2026-02-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

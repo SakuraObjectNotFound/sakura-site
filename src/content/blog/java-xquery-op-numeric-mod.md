@@ -1,13 +1,13 @@
 ---
 title: "Evaluating numeric-mod on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine numeric-mod. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with xs:float(\"-10000000\") mod xs:float(\"-10000000\"). Saxon-HE 12.5 returns one item per query with these types in order — xs:float → xs:double → xs:boolean. Don’t clock out after roll call. Read the name tags too."
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 数值余数。本例并排记录每次查询返回的条目数量和内容，跟踪 numeric-mod 在不同输入上的结果。"
+summaryZh: "从 xs:float(\"-10000000\") mod xs:float(\"-10000000\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:float → xs:double → xs:boolean。数完条目先别下班，再翻翻每一项的名牌。"
 ---
 
 The first query is `xs:float("-10000000") mod xs:float("-10000000")`.

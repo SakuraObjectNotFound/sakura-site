@@ -1,10 +1,10 @@
 ---
 title: "Budget tool invocations per user turn"
-description: "A search tool suggesting another query can keep a loop alive. Keep a per-turn allowance and reserve a call immediately before dispatch."
+description: "How many knocks on the tool’s door should one order lookup get? A search tool suggesting another query can keep a loop alive. Keep a per-turn allowance and reserve a call immediately before dispatch."
 pubDate: "2026-07-20"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
+summaryZh: "查一次订单，助手到底可以敲几次门？搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
 ---
 
 > Series date 2026-07-20. Written and first posted on 12 December 2026.

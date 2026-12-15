@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.7.0 · SearchIndexes.set_index_summary 增加显式参数 language"
-description: "对照 mistralai 的 2.6.0 和 2.7.0 两份 Python 发行文件，SearchIndexes.set_index_summary 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。mistralai 2.6.0 → 2.7.0，SearchIndexes.set_index_summary 新增显式参数 language。"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-17", "source": "https://pypi.org/project/mistralai/2.7.0/#files", "publisher": "mistralai · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Following a Java speech response into the player"
-description: "LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns?"
+description: "The API says success. The speaker has yet to comment. LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns?"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。"
+summaryZh: "接口说成功，喇叭怎么还没开口？LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。"
 ---
 
 LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns? [langchain4j/langchain4j 1.18.0 · 2026-07-17](https://github.com/langchain4j/langchain4j/releases/tag/1.18.0)

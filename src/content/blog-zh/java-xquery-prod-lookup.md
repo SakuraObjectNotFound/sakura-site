@@ -1,6 +1,6 @@
 ---
 title: "读取映射或数组项：Java 查询实验 Lookup"
-description: "在 Java 17 中用 Saxon-HE 12.5 读取映射或数组项。本例并排记录每次查询返回的条目数量和内容，跟踪 Lookup 在不同输入上的结果。"
+description: "结果到底要用几只口袋装？从 fn:data([['A', 'B', 'C'], ['D', 'E'], []]?*?*) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 5、2、1 项。"
 pubDate: 2026-05-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

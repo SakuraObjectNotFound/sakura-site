@@ -1,13 +1,13 @@
 ---
 title: "langfuse 5.0.1 · BatchEvaluationRunner.run_async adds the named parameter fields"
-description: "Comparing the 4.18.0 and 5.0.1 Python distributions reveals a change to BatchEvaluationRunner.run_async. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. BatchEvaluationRunner.run_async names fields explicitly in langfuse 5.0.1. The 4.18.0 signature leaves it off the list."
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-14", "source": "https://pypi.org/project/langfuse/5.0.1/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langfuse 的 4.18.0 和 5.0.1 两份 Python 发行文件，BatchEvaluationRunner.run_async 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。BatchEvaluationRunner.run_async 在 langfuse 5.0.1 明列了 fields，4.18.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

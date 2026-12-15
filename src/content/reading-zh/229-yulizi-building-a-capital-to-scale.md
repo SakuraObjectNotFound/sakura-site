@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "城莒"
-description: "小国仿照大国修城，劝谏者问的是建成后有多少人来守。"
+description: "城墙可以照大国的尺寸修，守城的人也能照着变多吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

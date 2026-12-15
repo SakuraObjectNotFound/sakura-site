@@ -1,6 +1,6 @@
 ---
 title: "给带概率的分类结果留出人工复核区"
-description: "LangChain4j 1.21.0 公布了实验性的 DecisionModel，可以返回类型化答案与概率。是否把一条客服请求直接路由出去，还取决于你愿意承担哪种误分。"
+description: "分类器答得犹犹豫豫，替它留一把人工复核的椅子。LangChain4j 1.21.0 公布了实验性的 DecisionModel，可以返回类型化答案与概率。是否把一条客服请求直接路由出去，还取决于你愿意承担哪种误分。"
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

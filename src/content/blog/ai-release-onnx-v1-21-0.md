@@ -1,6 +1,6 @@
 ---
 title: "Checking integer division when reviewing ONNX opset 26"
-description: "ONNX 1.21.0 raised the operator set to 26 on March 27. Its release records a correction to integer Div that uses truncation. Positive operands alone cannot distinguish truncation from flooring."
+description: "Where does the leftover fraction go? Put integer division in ONNX 1.21.0 and Opset 26 through a little long division."
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://github.com/on
 tags: ["AI News", "onnx"]
 featured: false
 draft: false
-summaryZh: "3 月 27 日的 ONNX 1.21.0 将算子集提到 26，发布记录还列出了整数 Div 的向零截断修订。只测正数的导出检查会看不出向下取整和向零截断的区别。"
+summaryZh: "除不尽的时候，余下那一点去哪儿了？让 ONNX 1.21.0 的 Opset 26 做几道整数除法题。"
 ---
 
 Archive date 2026-03-28. First published on 2026-12-12.

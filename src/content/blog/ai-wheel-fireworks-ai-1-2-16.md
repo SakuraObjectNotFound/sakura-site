@@ -1,13 +1,13 @@
 ---
 title: "fireworks-ai 1.2.16 · FiretitanServiceClient.create_training_client adds the named parameter projection_head_dim"
-description: "Comparing the 1.2.15 and 1.2.16 Python distributions reveals a change to FiretitanServiceClient.create_training_client. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. Compare FiretitanServiceClient.create_training_client in fireworks-ai 1.2.15 and 1.2.16. The newer signature names projection_head_dim explicitly."
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-25", "source": "https://pypi.org/project/fireworks-ai/1.2.16/#files", "publisher": "fireworks-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 fireworks-ai 的 1.2.15 和 1.2.16 两份 Python 发行文件，FiretitanServiceClient.create_training_client 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。从 fireworks-ai 1.2.15 升到 1.2.16，projection_head_dim 出现在 FiretitanServiceClient.create_training_client 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

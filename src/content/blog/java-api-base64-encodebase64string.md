@@ -1,13 +1,13 @@
 ---
 title: "Testing Base64.encodeBase64String with contrasting Java inputs"
-description: "Trace Base64.encodeBase64String in Apache Commons Codec 1.17.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A two-minute interview for a Java helper. In Apache Commons Codec 1.17.1, Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")) returns Zg== and Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")) returns Zm8=."
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Codec"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Codec 1.17.1 的 Base64.encodeBase64String 将字节编码为 Base64 字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给这位工具类同事做个两分钟面试。用 Apache Commons Codec 1.17.1 试一次，Base64.encodeBase64String(StringUtils.getBytesUtf8(\"f\")) 得到 Zg==，Base64.encodeBase64String(StringUtils.getBytesUtf8(\"fo\")) 得到 Zm8=。"
 ---
 
 `Base64.encodeBase64String(StringUtils.getBytesUtf8("f"))` yields `Zg==` and `Base64.encodeBase64String(StringUtils.getBytesUtf8("fo"))` yields `Zm8=`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "限宽显示长文本（StringUtils.abbreviate）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.abbreviate 限宽显示长文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.abbreviate(\"short\", 10) 得到 short，StringUtils.abbreviate(\"abcdefg\", 8) 得到 abcdefg。给旧代码留张合影，升级后照着认人。"
 pubDate: 2026-07-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "dspy 3.4.1 · TwoStepAdapter.format_user_message_content adds the named parameter main_request"
-description: "Comparing the 3.4.0 and 3.4.1 Python distributions reveals a change to TwoStepAdapter.format_user_message_content. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. TwoStepAdapter.format_user_message_content names main_request explicitly in dspy 3.4.1. The 3.4.0 signature leaves it off the list."
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/project/dspy/3.4.1/#files", "publisher": "dspy · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 dspy 的 3.4.0 和 3.4.1 两份 Python 发行文件，TwoStepAdapter.format_user_message_content 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。TwoStepAdapter.format_user_message_content 在 dspy 3.4.1 明列了 main_request，3.4.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

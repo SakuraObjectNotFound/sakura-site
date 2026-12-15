@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.17.0 · cache.load_cached_response adds the named parameter context"
-description: "Comparing the 1.16.0 and 1.17.0 Python distributions reveals a change to cache.load_cached_response. The source definitions identify the named parameters and which ones have no default."
+description: "cache.load_cached_response names context explicitly in instructor 1.17.0. The 1.16.0 signature leaves it off the list. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-09", "source": "https://pypi.org/project/instructor/1.17.0/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 instructor 的 1.16.0 和 1.17.0 两份 Python 发行文件，cache.load_cached_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "cache.load_cached_response 在 instructor 1.17.0 明列了 context，1.16.0 的签名没列这一项。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "MCP 工具的结果可以是一张可操作的表单"
-description: "MCP 项目发布首个正式扩展 MCP Apps。支持该扩展的客户端能在对话中显示工具返回的交互界面，例如表单、图表或仪表板。"
+description: "工具回了一张表单，聊天框里忽然有了按钮。顺着 MCP Apps 看看谁负责画界面，谁接手下一次点击。"
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://blog.modelcontextprotocol.io/posts/2026-01-26-mcp-apps/", "publisher": "Model Context Protocol"}

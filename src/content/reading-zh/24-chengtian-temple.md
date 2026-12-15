@@ -2,7 +2,7 @@
 category: "essays"
 weight: 24
 title: "记承天寺夜游"
-description: "跟着苏轼从床边走到中庭，再读一遍水中交错的影子。"
+description: "月光把人从床边请了出去。跟苏轼走进中庭，看看那一池清水究竟在哪儿。"
 byline: "苏轼"
 signal: "北宋散文"
 sourceLabel: "核对维基文库所收《东坡志林》文本"

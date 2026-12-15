@@ -1,6 +1,6 @@
 ---
 title: "ONNX Not：3 维"
-description: "在 ONNX 1 号算子集中观察逻辑取反。固定 test_not_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在输出里玩找不同，这局只需圈一处。ONNX Not（opset 1，test_not_3d）中，x 展平后下标 30 处的值从 False 改为 True。"
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

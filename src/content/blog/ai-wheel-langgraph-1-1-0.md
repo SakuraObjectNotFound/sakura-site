@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.1.0 · Pregel.stream adds the named parameter version"
-description: "Comparing the 1.0.10 and 1.1.0 Python distributions reveals a change to Pregel.stream. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? Compare Pregel.stream in langgraph 1.0.10 and 1.1.0. The newer signature names version explicitly."
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-10", "source": "https://pypi.org/project/langgraph/1.1.0/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 的 1.0.10 和 1.1.0 两份 Python 发行文件，Pregel.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？从 langgraph 1.0.10 升到 1.1.0，version 出现在 Pregel.stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

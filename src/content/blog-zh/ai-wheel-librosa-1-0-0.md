@@ -1,6 +1,6 @@
 ---
 title: "librosa 1.0.0 · audio.stream 增加显式参数 sr"
-description: "对照 librosa 的 0.11.0 和 1.0.0 两份 Python 发行文件，audio.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "librosa 0.11.0 → 1.0.0，audio.stream 新增显式参数 sr。这个名字终于能在签名里点到了。"
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/librosa/1.0.0/#files", "publisher": "librosa · PyPI"}

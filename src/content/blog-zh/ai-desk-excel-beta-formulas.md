@@ -1,6 +1,6 @@
 ---
 title: "ChatGPT for Excel 开始测试，工作簿里的公式也需要验收"
-description: "OpenAI 公布 ChatGPT for Excel 测试版，支持直接在工作簿中创建、修改和分析表格。对维护报表的人来说，变化在于建议可以落到实际单元格上。"
+description: "Excel 里的数字个个衣冠楚楚，哪一个偷偷算错了？试用 ChatGPT for Excel 时，改几个单元格，让公式自己交代。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://openai.com/index/chatgpt-for-excel/", "publisher": "OpenAI"}

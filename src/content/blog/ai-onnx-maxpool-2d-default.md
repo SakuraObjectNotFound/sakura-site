@@ -1,13 +1,13 @@
 ---
 title: "MaxPool in ONNX — 2d default"
-description: "Trace MaxPool on fixture test_maxpool_2d_default at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_maxpool_2d_default (opset 22) while flat index 1536 of x goes from -1.61936 to -0.61936. We marked the input. No trace exceeds tolerance at the output."
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_2d_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX MaxPool 的 test_maxpool_2d_default 样例里，x 展平后下标 1536 处的值从 -1.61936 改为 -0.61936，其余输入不动。给输入留个记号，输出端却找不到超出容差的痕迹。"
 ---
 
 A changed value affects a window only if it changes the winning value or index.

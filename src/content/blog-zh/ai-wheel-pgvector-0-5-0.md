@@ -1,6 +1,6 @@
 ---
 title: "pgvector 0.5.0 · SparseVectorField.formfield 增加显式参数 form_class"
-description: "对照 pgvector 的 0.4.2 和 0.5.0 两份 Python 发行文件，SparseVectorField.formfield 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。pgvector 0.4.2 → 0.5.0，SparseVectorField.formfield 新增显式参数 form_class。"
 pubDate: 2026-07-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-06", "source": "https://pypi.org/project/pgvector/0.5.0/#files", "publisher": "pgvector · PyPI"}

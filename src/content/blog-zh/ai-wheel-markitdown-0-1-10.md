@@ -1,6 +1,6 @@
 ---
 title: "markitdown 0.1.10 · pre_process.pre_process_docx 增加显式参数 archive_limits"
-description: "对照 markitdown 的 0.1.9 和 0.1.10 两份 Python 发行文件，pre_process.pre_process_docx 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 markitdown 0.1.9 升到 0.1.10，archive_limits 出现在 pre_process.pre_process_docx 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/markitdown/0.1.10/#files", "publisher": "markitdown · PyPI"}

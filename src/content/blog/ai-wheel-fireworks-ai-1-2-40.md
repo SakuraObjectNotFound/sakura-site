@@ -1,13 +1,13 @@
 ---
 title: "fireworks-ai 1.2.40 · FiretitanTrainingClient.optim_step adds the named parameter optim_params"
-description: "Comparing the 1.2.39 and 1.2.40 Python distributions reveals a change to FiretitanTrainingClient.optim_step. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. fireworks-ai 1.2.40 adds optim_params to the named parameters of FiretitanTrainingClient.optim_step compared with 1.2.39."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/fireworks-ai/1.2.40/#files", "publisher": "fireworks-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 fireworks-ai 的 1.2.39 和 1.2.40 两份 Python 发行文件，FiretitanTrainingClient.optim_step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。fireworks-ai 1.2.39 → 1.2.40，FiretitanTrainingClient.optim_step 新增显式参数 optim_params。"
 updatedDate: 2026-12-12
 ---
 

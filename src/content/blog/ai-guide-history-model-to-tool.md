@@ -1,6 +1,6 @@
 ---
 title: "From Transformers to tool use, through one leave request"
-description: "Use one question about Friday leave to understand four developments: modelling relationships in text, retrieving evidence, following instructions and connecting tools."
+description: "“Can I take Friday off?” follows four milestones from Transformers to tools. When can the model understand you, and when can it check your leave?"
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "AI foundations"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "用“我周五能请假吗”读懂四个发展节点：建模文字关系、查找外部资料、学习遵循指令和连接业务工具。"
+summaryZh: "「周五能请假吗？」一句话从 Transformer 问到工具调用。看看模型什么时候读懂了你，什么时候才查得到假期余额。"
 ---
 
 ## Prepare the exercise

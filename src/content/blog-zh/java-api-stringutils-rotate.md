@@ -1,6 +1,6 @@
 ---
 title: "环形移动字符串（StringUtils.rotate）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.rotate 环形移动字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.rotate(\"abcdefg\", 9) 得到 fgabcde，StringUtils.rotate(\"abcdefg\", 0) 得到 abcdefg。两个调用放到一起，比背签名管用。"
 pubDate: 2026-10-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

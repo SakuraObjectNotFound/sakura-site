@@ -1,13 +1,13 @@
 ---
 title: "Testing Precision.equals with contrasting Java inputs"
-description: "Trace Precision.equals in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Make a prediction and let Java grade it. In Apache Commons Math 3.6.1, Precision.equals(2.0, -2.0, 1) returns false and Precision.equals(0.0, -0.0, 0) returns true."
 pubDate: 2026-08-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 Precision.equals 按库的相等规则比较输入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "猜完再跑，Java 会给几分？用 Apache Commons Math 3.6.1 试一次，Precision.equals(2.0, -2.0, 1) 得到 false，Precision.equals(0.0, -0.0, 0) 得到 true。"
 ---
 
 `Precision.equals(2.0, -2.0, 1)` yields `false` and `Precision.equals(0.0, -0.0, 0)` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

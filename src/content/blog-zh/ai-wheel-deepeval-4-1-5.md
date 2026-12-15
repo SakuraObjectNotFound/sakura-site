@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.1.5 · api.capture_login_event 的新定义"
-description: "逐项比对 deepeval 4.1.4 与 4.1.5 的 Python 源文件，本次记录定位到 api.capture_login_event。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？deepeval 4.1.4 → 4.1.5，新版源码里找到了 api.capture_login_event，旧包同一路径没有对应定义。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/deepeval/4.1.5/#files", "publisher": "deepeval · PyPI"}

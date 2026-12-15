@@ -1,13 +1,13 @@
 ---
 title: "The July MCP specification moves to a stateless protocol core"
-description: "The MCP project published its July 28 specification with a stateless protocol core, cacheable list results and updated SDKs. Applications still need to decide where their business state belongs."
+description: "If the server forgets your last visit, what must the next tool call bring along? Read the July 28 MCP spec with a list cache handy."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://blog.modelcontextprotocol.io/posts/2026-07-28/", "publisher": "Model Context Protocol"}
 tags: ["AI News", "Model Context Protocol"]
 featured: false
 draft: false
-summaryZh: "MCP 项目发布 2026-07-28 正式规范，包含无状态协议核心、可缓存的列表结果和更新后的 SDK。应用自己保存的业务状态仍需要有明确的归属。"
+summaryZh: "服务器不替你记上回聊到哪儿，下一次工具调用得自己带齐什么？翻开 7 月 28 日的 MCP 规范，顺手检查列表缓存。"
 ---
 
 Event date 2026-07-28. First published here on 2026-12-12.

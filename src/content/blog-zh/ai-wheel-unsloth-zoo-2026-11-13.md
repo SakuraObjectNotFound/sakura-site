@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.11.13 · generate.prefill_image_prompt 增加显式参数 progress"
-description: "对照 unsloth-zoo 的 2026.11.12 和 2026.11.13 两份 Python 发行文件，generate.prefill_image_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "generate.prefill_image_prompt 在 unsloth-zoo 2026.11.13 明列了 progress，2026.11.12 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/unsloth-zoo/2026.11.13/#files", "publisher": "unsloth-zoo · PyPI"}

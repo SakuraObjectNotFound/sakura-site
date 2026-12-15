@@ -1,13 +1,13 @@
 ---
 title: "DynamicQuantizeLinear in ONNX — a one-element change"
-description: "Trace DynamicQuantizeLinear on fixture test_dynamicquantizelinear at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. In test_dynamicquantizelinear (opset 11), flat index 3 of x goes from -2.5 to -1.5."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察动态量化。固定 test_dynamicquantizelinear 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。ONNX DynamicQuantizeLinear（opset 11，test_dynamicquantizelinear）中，x 展平后下标 3 处的值从 -2.5 改为 -1.5。"
 ---
 
 Changing a range endpoint can also change the reported scale and zero point.

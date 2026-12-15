@@ -1,13 +1,13 @@
 ---
 title: "atomic-agents 2.10.0 · VideoURL.to_openai appears in the wheel"
-description: "A comparison of atomic-agents 2.9.1 and 2.10.0 locates a change at VideoURL.to_openai. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. atomic-agents 2.10.0 defines VideoURL.to_openai. The same path in 2.9.1 has no matching definition."
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/atomic-agents/2.10.0/#files", "publisher": "atomic-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 atomic-agents 2.9.1 与 2.10.0 的 Python 源文件，本次记录定位到 VideoURL.to_openai。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。atomic-agents 2.9.1 → 2.10.0，新版源码里找到了 VideoURL.to_openai，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

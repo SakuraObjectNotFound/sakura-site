@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.1.0 · Chat.stream adds the named parameter additional_properties"
-description: "Comparing the 2.0.5 and 2.1.0 Python distributions reveals a change to Chat.stream. The source definitions identify the named parameters and which ones have no default."
+description: "Chat.stream names additional_properties explicitly in mistralai 2.1.0. The 2.0.5 signature leaves it off the list. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/mistralai/2.1.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.0.5 和 2.1.0 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Chat.stream 在 mistralai 2.1.0 明列了 additional_properties，2.0.5 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Finding a cutoff for 90% coverage"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. Looking for the nine-tenths mark? The P90 signpost stands near 3.07768354."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。九成的位置在哪儿？这次 P90 的路标立在约 3.07768354。"
 ---
 
 90th percentile ≈ **3.07768354**.

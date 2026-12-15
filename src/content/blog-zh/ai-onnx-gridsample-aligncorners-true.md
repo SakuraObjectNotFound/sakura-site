@@ -1,6 +1,6 @@
 ---
 title: "ONNX GridSample：角点对齐 true"
-description: "在 ONNX 22 号算子集中观察网格采样。固定 test_gridsample_aligncorners_true 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只动了一个数，输出却要画 6 个圈才能标完。ONNX GridSample（opset 22，test_gridsample_aligncorners_true）中，X 展平后下标 3 处的值从 3 改为 4。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

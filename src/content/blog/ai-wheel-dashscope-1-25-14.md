@@ -1,13 +1,13 @@
 ---
 title: "dashscope 1.25.14 · VideoSynthesis.call adds the named parameter reference_urls"
-description: "Comparing the 1.25.13 and 1.25.14 Python distributions reveals a change to VideoSynthesis.call. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? VideoSynthesis.call names reference_urls explicitly in dashscope 1.25.14. The 1.25.13 signature leaves it off the list."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-16", "source": "https://pypi.org/project/dashscope/1.25.14/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 1.25.13 和 1.25.14 两份 Python 发行文件，VideoSynthesis.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？VideoSynthesis.call 在 dashscope 1.25.14 明列了 reference_urls，1.25.13 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

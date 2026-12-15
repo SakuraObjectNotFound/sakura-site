@@ -1,13 +1,13 @@
 ---
 title: "Google publishes a source notebook for its I/O announcements"
-description: "Google gathered I/O 2026 keynotes, demo videos and posts in a NotebookLM notebook. Readers could ask questions about the material or start with an audio overview or slide deck."
+description: "Google I/O 2026 ran longer than your lunch break. Ask the NotebookLM collection a question and follow the answer back to the demo."
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-27", "source": "https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/", "publisher": "Google"}
 tags: ["AI News", "Google"]
 featured: false
 draft: false
-summaryZh: "Google 用 NotebookLM 汇集 I/O 2026 的主题演讲、演示视频和博客，读者可以提问，也能从音频概览或幻灯片开始浏览。"
+summaryZh: "I/O 2026 的视频太多，午休太短。给 Google 整理的 NotebookLM 笔记本出道题，再回到原演示核对答案。"
 ---
 
 Event date 2026-05-27. First published here on 2026-12-12.

@@ -3,8 +3,8 @@ category: technology
 weight: 4
 titleEn: "EnvPilot: Learning from Past Software Setup Tasks"
 titleZh: "EnvPilot：从过往软件环境配置任务中学习"
-descriptionEn: "A 2026 study tests trajectory-based memory for setting up real software projects across nine programming languages."
-descriptionZh: "2026 年的研究测试智能体如何利用历史执行经验配置九种语言的真实软件项目。"
+descriptionEn: "Can an agent remember yesterday’s setup mishaps? EnvPilot tests the idea on projects in nine languages."
+descriptionZh: "昨天配环境踩过的坑，今天能绕开吗？EnvPilot 拿九种语言的项目考智能体的记性。"
 bylineEn: "Hanwu Chen, Hanyu Lin, Zhanjiang Yang, and coauthors · arXiv preprint"
 bylineZh: "Hanwu Chen、Hanyu Lin、Zhanjiang Yang 等 · arXiv 预印本"
 signalEn: "Recent software-engineering preprint · Sep 2026"

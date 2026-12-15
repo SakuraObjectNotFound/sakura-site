@@ -1,10 +1,10 @@
 ---
 title: "Compare two retrieval runs question by question"
-description: "Two releases can have identical aggregate scores and entirely different misses. Align by question ID and inspect cases where a previous hit became a miss."
+description: "A tie on the scoreboard can hide two very different sets of misses. Two releases can have identical aggregate scores and entirely different misses. Align by question ID and inspect cases where a previous hit became a miss."
 pubDate: "2026-08-31"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
+summaryZh: "总分打平，两版检索器却可能各错一半。平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
 ---
 
 > Series date 2026-08-31. Written and first posted on 12 December 2026.

@@ -1,13 +1,13 @@
 ---
 title: "Beta distribution — Estimating a tail after the first cutoff"
-description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A conversion fraction bounded by zero and one, with shape parameters two and five (thresholds 0.2 → 0.5). Poll only those above the lower threshold. About 16.689301% also clear the higher one."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5，两道门槛为 0.2 → 0.5。只让已越过低门槛的样本投票，约 16.689301% 还能越过高门槛。"
 ---
 
 Conditional probability ≈ **16.689301%**.

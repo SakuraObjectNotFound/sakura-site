@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.15.2 · datasets.get_dataset 增加显式参数 version"
-description: "对照 mlflow-skinny 的 3.15.1 和 3.15.2 两份 Python 发行文件，datasets.get_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。mlflow-skinny 3.15.1 → 3.15.2，datasets.get_dataset 新增显式参数 version。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/mlflow-skinny/3.15.2/#files", "publisher": "mlflow-skinny · PyPI"}

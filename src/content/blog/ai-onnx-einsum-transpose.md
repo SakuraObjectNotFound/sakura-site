@@ -1,13 +1,13 @@
 ---
 title: "Einsum in ONNX — transpose"
-description: "Trace Einsum on fixture test_einsum_transpose at opset 12. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. Hold the other inputs fixed in test_einsum_transpose (opset 12) while flat index 6 of x goes from 0.9500884 to 1.950088."
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_transpose 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？在 ONNX Einsum 的 test_einsum_transpose 样例里，x 展平后下标 6 处的值从 0.9500884 改为 1.950088，其余输入不动。"
 ---
 
 Repeated and omitted index labels determine which axes are summed.

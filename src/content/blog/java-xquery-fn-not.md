@@ -1,13 +1,13 @@
 ---
 title: "Evaluating not on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine not. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with fn:not(for $x in 1 to 10 return <e>{$x}</e>). Saxon-HE 12.5 returns one item per query with these types in order — xs:boolean → xs:integer → xs:boolean. A dead heat on numbers. Time for an identity check."
 pubDate: 2026-10-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 取有效布尔值的反值。本例并排记录每次查询返回的条目数量和内容，跟踪 not 在不同输入上的结果。"
+summaryZh: "从 fn:not(for $x in 1 to 10 return <e>{$x}</e>) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:boolean。每轮一样多，下一步该查条目的身份证了。"
 ---
 
 The first query is `fn:not(for $x in 1 to 10 return <e>{$x}</e>)`.

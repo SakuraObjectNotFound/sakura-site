@@ -1,6 +1,6 @@
 ---
 title: "orbax-checkpoint 0.11.33 · test_utils.create_single_replica_restore_args 移除显式参数 replica_axis_index"
-description: "对照 orbax-checkpoint 的 0.11.32 和 0.11.33 两份 Python 发行文件，test_utils.create_single_replica_restore_args 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "形参表里少了个熟人，旧调用还在点它的名吗？orbax-checkpoint 0.11.32 → 0.11.33，test_utils.create_single_replica_restore_args 不再显式列出 replica_axis_index。"
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-18", "source": "https://pypi.org/project/orbax-checkpoint/0.11.33/#files", "publisher": "orbax-checkpoint · PyPI"}

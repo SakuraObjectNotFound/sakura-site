@@ -1,6 +1,6 @@
 ---
 title: "agno 3.3.0 · CompanyManager.list_tasks 增加显式参数 goal_id"
-description: "对照 agno 的 3.2.1 和 3.3.0 两份 Python 发行文件，CompanyManager.list_tasks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？从 agno 3.2.1 升到 3.3.0，goal_id 出现在 CompanyManager.list_tasks 的显式形参里。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://pypi.org/project/agno/3.3.0/#files", "publisher": "agno · PyPI"}

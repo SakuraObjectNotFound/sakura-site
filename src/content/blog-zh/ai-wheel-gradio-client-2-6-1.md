@@ -1,6 +1,6 @@
 ---
 title: "gradio-client 2.6.1 · utils.stream_sse_v1plus 增加显式参数 pending_lock"
-description: "对照 gradio-client 的 2.6.0 和 2.6.1 两份 Python 发行文件，utils.stream_sse_v1plus 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。utils.stream_sse_v1plus 在 gradio-client 2.6.1 明列了 pending_lock，2.6.0 的签名没列这一项。"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/gradio-client/2.6.1/#files", "publisher": "gradio-client · PyPI"}

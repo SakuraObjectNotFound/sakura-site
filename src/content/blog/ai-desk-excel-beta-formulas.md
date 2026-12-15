@@ -1,13 +1,13 @@
 ---
 title: "ChatGPT for Excel enters beta inside the workbook"
-description: "OpenAI announced the beta of ChatGPT for Excel for building, updating and analysing spreadsheets inside the workbook. A suggestion can now become a change to the cells that feed a report."
+description: "Every cell looks respectable. Change a few inputs in a ChatGPT for Excel workbook and see which formula starts sweating."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://openai.com/index/chatgpt-for-excel/", "publisher": "OpenAI"}
 tags: ["AI News", "OpenAI"]
 featured: false
 draft: false
-summaryZh: "OpenAI 公布 ChatGPT for Excel 测试版，支持直接在工作簿中创建、修改和分析表格。对维护报表的人来说，变化在于建议可以落到实际单元格上。"
+summaryZh: "Excel 里的数字个个衣冠楚楚，哪一个偷偷算错了？试用 ChatGPT for Excel 时，改几个单元格，让公式自己交代。"
 ---
 
 Event date 2026-03-05. First published here on 2026-12-12.

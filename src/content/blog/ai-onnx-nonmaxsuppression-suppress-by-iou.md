@@ -1,13 +1,13 @@
 ---
 title: "NonMaxSuppression in ONNX — suppress by IOU"
-description: "Trace NonMaxSuppression on fixture test_nonmaxsuppression_suppress_by_IOU at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_nonmaxsuppression_suppress_by_IOU (opset 11), flat index 12 of boxes goes from 0 to 1. One edit in, exactly one changed value out. A coincidence?"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察去除重叠检测框。固定 test_nonmaxsuppression_suppress_by_IOU 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX NonMaxSuppression（opset 11，test_nonmaxsuppression_suppress_by_IOU）中，boxes 展平后下标 12 处的值从 0 改为 1。输入换了个数，输出也恰好只换了一个。巧合吗？"
 ---
 
 Scores and overlaps jointly determine which candidate indices survive.

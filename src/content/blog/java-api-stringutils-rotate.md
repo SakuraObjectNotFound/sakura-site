@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.rotate with contrasting Java inputs"
-description: "Trace StringUtils.rotate in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.rotate(\"abcdefg\", 9) returns fgabcde and StringUtils.rotate(\"abcdefg\", 0) returns abcdefg. Put the calls side by side and give the signature flashcards a rest."
 pubDate: 2026-10-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.rotate 环形移动字符串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.rotate(\"abcdefg\", 9) 得到 fgabcde，StringUtils.rotate(\"abcdefg\", 0) 得到 abcdefg。两个调用放到一起，比背签名管用。"
 ---
 
 `StringUtils.rotate("abcdefg", 9)` yields `fgabcde` and `StringUtils.rotate("abcdefg", 0)` yields `abcdefg`. Run both calls again after upgrading the library and check the results against this pair.

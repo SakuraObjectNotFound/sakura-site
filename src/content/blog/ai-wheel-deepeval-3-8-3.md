@@ -1,13 +1,13 @@
 ---
 title: "deepeval 3.8.3 · context.update_current_trace adds the named parameter test_case_id"
-description: "Comparing the 3.8.2 and 3.8.3 Python distributions reveals a change to context.update_current_trace. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare context.update_current_trace in deepeval 3.8.2 and 3.8.3. The newer signature names test_case_id explicitly."
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/project/deepeval/3.8.3/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 3.8.2 和 3.8.3 两份 Python 发行文件，context.update_current_trace 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 deepeval 3.8.2 升到 3.8.3，test_case_id 出现在 context.update_current_trace 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "ONNX MaxPool：含 argmax 2 维 固定样本 填充"
-description: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_with_argmax_2d_precomputed_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只动了一个数，输出却要画 2 个圈才能标完。ONNX MaxPool（opset 22，test_maxpool_with_argmax_2d_precomputed_pads）中，x 展平后下标 12 处的值从 13 改为 14。"
 pubDate: 2026-02-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

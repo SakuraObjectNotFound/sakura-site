@@ -1,6 +1,6 @@
 ---
 title: "tiktoken 0.13.0 · regex 的依赖声明有变化"
-description: "对照 tiktoken 0.12.0 与 0.13.0 的发行元数据，检查 regex 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "谁把它带进环境的？先翻发行包的直接依赖。tiktoken 0.12.0 → 0.13.0，regex 的声明从「>=2022.1.18」变为「未限定版本」。"
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-15", "source": "https://pypi.org/project/tiktoken/0.13.0/#files", "publisher": "tiktoken · PyPI"}

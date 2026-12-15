@@ -1,6 +1,6 @@
 ---
 title: "给向量索引估算原始载荷"
-description: "每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
+description: "向量还没装进索引，先称一次净重。每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

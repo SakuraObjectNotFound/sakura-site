@@ -1,6 +1,6 @@
 ---
 title: "orbax-checkpoint 0.12.1 · test_utils.get_composite_save_args 的新定义"
-description: "逐项比对 orbax-checkpoint 0.12.0 与 0.12.1 的 Python 源文件，本次记录定位到 test_utils.get_composite_save_args。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多了一位新面孔，先看看它在源码里怎么自我介绍。orbax-checkpoint 0.12.0 → 0.12.1，新版源码里找到了 test_utils.get_composite_save_args，旧包同一路径没有对应定义。"
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-24", "source": "https://pypi.org/project/orbax-checkpoint/0.12.1/#files", "publisher": "orbax-checkpoint · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "llama-index-llms-google-genai 0.12.0 · 安装所需的 Python 版本"
-description: "对照 llama-index-llms-google-genai 0.11.3 与 0.12.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "llama-index-llms-google-genai 0.11.3 → 0.12.0，Requires-Python 的声明从「<4.0,>=3.10」变为「<4.0,>=3.11」。本地说能装，CI 摇摇头。先让两边的 Python 报个版本。"
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/llama-index-llms-google-genai/0.12.0/#files", "publisher": "llama-index-llms-google-genai · PyPI"}

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "赤字"
-description: "冬夜的天空出现一行火红的字，记录者逐字抄下。"
+description: "冬夜里，天上忽然写起了红字。地上有人赶紧逐字抄录。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "螘垤"
-description: "南枝与北枝上的蚂蚁，都在寻找大树上更安全的位置。"
+description: "南枝搬到北枝，北枝又往南看。蚂蚁们找房时可曾抬头看看整棵树？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

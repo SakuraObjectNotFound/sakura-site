@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.7.0 · SearchIndexes.set_index_summary adds the named parameter language"
-description: "Comparing the 2.6.0 and 2.7.0 Python distributions reveals a change to SearchIndexes.set_index_summary. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. mistralai 2.7.0 adds language to the named parameters of SearchIndexes.set_index_summary compared with 2.6.0."
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-17", "source": "https://pypi.org/project/mistralai/2.7.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.6.0 和 2.7.0 两份 Python 发行文件，SearchIndexes.set_index_summary 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。mistralai 2.6.0 → 2.7.0，SearchIndexes.set_index_summary 新增显式参数 language。"
 updatedDate: 2026-12-12
 ---
 

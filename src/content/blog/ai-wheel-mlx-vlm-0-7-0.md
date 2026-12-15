@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.7.0 · utils.load_video adds the named parameter sampling"
-description: "Comparing the 0.6.17 and 0.7.0 Python distributions reveals a change to utils.load_video. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? mlx-vlm 0.7.0 adds sampling to the named parameters of utils.load_video compared with 0.6.17."
 pubDate: 2026-09-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-07", "source": "https://pypi.org/project/mlx-vlm/0.7.0/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.6.17 和 0.7.0 两份 Python 发行文件，utils.load_video 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。mlx-vlm 0.6.17 → 0.7.0，utils.load_video 新增显式参数 sampling。"
 updatedDate: 2026-12-12
 ---
 

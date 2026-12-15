@@ -1,13 +1,13 @@
 ---
 title: "LpPool in ONNX — 2d pads"
-description: "Trace LpPool on fixture test_lppool_2d_pads at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_lppool_2d_pads (opset 22) while flat index 1176 of x goes from 0.4209183 to 1.420918. One edit in the log, 9 changed output values on the tally."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察局部范数池化。固定 test_lppool_2d_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX LpPool 的 test_lppool_2d_pads 样例里，x 展平后下标 1176 处的值从 0.4209183 改为 1.420918，其余输入不动。输入端只改一笔，输出端的清单却有 9 行变化要记。"
 ---
 
 The pooling region determines which windows include the changed value.

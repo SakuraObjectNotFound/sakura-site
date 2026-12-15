@@ -1,6 +1,6 @@
 ---
 title: "Build a one-page research brief with a source for each claim"
-description: "Build an evidence table from two dated documents and draft the brief from that table. Pasted excerpts work in a plain text assistant."
+description: "Give every fact in the brief a return address. Start with two effective dates, build an evidence table and write a single page."
 pubDate: 2026-02-12
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "用两份生效日期不同的说明编一张证据表，再由证据表生成简报。普通对话工具也能用粘贴的资料完成练习。"
+summaryZh: "给简报里的每个事实都留一条回家的路。两份说明、两个生效日，先排证据表，再动笔写一页。"
 ---
 
 ## Prepare the exercise

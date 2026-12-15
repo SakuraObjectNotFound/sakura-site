@@ -1,13 +1,13 @@
 ---
 title: "ArgMin in ONNX — no keepdims select last index"
-description: "Trace ArgMin on fixture test_argmin_no_keepdims_example_select_last_index at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The outputs keep the secret. No clue lies outside tolerance. In test_argmin_no_keepdims_example_select_last_index (opset 13), flat index 2 of data goes from 3 to 4."
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察最小值的索引。固定 test_argmin_no_keepdims_example_select_last_index 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出集体保密，容差之外找不到一条线索。ONNX ArgMin（opset 13，test_argmin_no_keepdims_example_select_last_index）中，data 展平后下标 2 处的值从 3 改为 4。"
 ---
 
 Increasing the current minimum can move the selected index. Ties depend on the selection rule.

@@ -1,13 +1,13 @@
 ---
 title: "What a required field guarantees"
-description: "A ticket summary can pass a format check while its owner is still unknown. Field presence, nullability and supporting evidence answer three different questions."
+description: "The JSON has an owner field. Does anybody actually own the ticket? Check presence, value and evidence separately."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "工单摘要缺少负责人时，含有必填字段的 JSON 也可能通过格式检查。字段是否存在、值能否为空和内容是否有依据要分别核对。"
+summaryZh: "JSON 里有「负责人」，可谁愿意认领这张工单？把必填字段、有效值和原文依据分开验一遍。"
 ---
 
 ## Worked example

@@ -1,13 +1,13 @@
 ---
 title: "Xor in ONNX — bcast3v1d"
-description: "Trace Xor on fixture test_xor_bcast3v1d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Guess how far the change travels. The output count stops at one. Hold the other inputs fixed in test_xor_bcast3v1d (opset 7) while flat index 30 of x goes from True to False."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑异或。固定 test_xor_bcast3v1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先猜变化会传多远。揭晓答案，输出只动了一处。在 ONNX Xor 的 test_xor_bcast3v1d 样例里，x 展平后下标 30 处的值从 True 改为 False，其余输入不动。"
 ---
 
 Flip one input bit and check the matching positions after broadcasting.

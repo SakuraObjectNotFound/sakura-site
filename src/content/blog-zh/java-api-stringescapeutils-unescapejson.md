@@ -1,6 +1,6 @@
 ---
 title: "还原 JSON 字符串转义（StringEscapeUtils.unescapeJson）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeJson 还原 JSON 字符串转义。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeJson(\" \") 得到 \" \"，StringEscapeUtils.unescapeJson(\"a:b\") 得到 a:b。"
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

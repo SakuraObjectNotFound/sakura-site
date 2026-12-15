@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "小人"
-description: "一次收费的开箱表演，被县令追问成了孩子的身世。"
+description: "花钱便能开箱看个稀奇。县令却想问清楚，箱里的孩子从哪儿来？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

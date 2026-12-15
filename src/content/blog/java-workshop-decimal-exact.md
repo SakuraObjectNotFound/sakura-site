@@ -1,13 +1,13 @@
 ---
 title: "Parsing whole counts stored with decimal zeros"
-description: "A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction."
+description: "The trailing zeros got a haircut. Can we recover the exact integer? A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction."
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "旧报表把计数写成小数文本，迁移时要接受尾零并拒绝真正的小数。"
+summaryZh: "尾巴上的零剪掉了，原来的整数还能找回来吗？旧报表把计数写成小数文本，迁移时要接受尾零并拒绝真正的小数。"
 ---
 
 Archive date 2026-02-16. First published on 2026-12-12.

@@ -1,13 +1,13 @@
 ---
 title: "speechbrain 1.1.2 · torch in the dependency manifest"
-description: "Compare the speechbrain manifests for 1.1.1 and 1.1.2 to see how torch affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In speechbrain, torch went from “>=2.1.0” in 1.1.1 to “>=2.7.1” in 1.1.2. Lay both ingredient labels flat and spot the substitution."
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-14", "source": "https://pypi.org/project/speechbrain/1.1.2/#files", "publisher": "speechbrain · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 speechbrain 1.1.1 与 1.1.2 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "speechbrain 1.1.1 → 1.1.2，torch 的声明从「>=2.1.0」变为「>=2.7.1」。两张配料表摊开，找出那味变了的料。"
 updatedDate: 2026-12-12
 ---
 

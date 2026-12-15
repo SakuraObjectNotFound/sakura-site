@@ -1,13 +1,13 @@
 ---
 title: "ONNX ThresholdedRelu · What changes when 0.1549474 crosses the default threshold?"
-description: "With the default threshold of 1, increasing the input from 0.1549474 to 1.154947 moves the output from 0 to 1.154947."
+description: "This gatekeeper cares about height, not persistence. With the default threshold of 1, increasing the input from 0.1549474 to 1.154947 moves the output from 0 to 1.154947."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "阈值默认为 1。输入从 0.1549474 增至 1.154947，输出从 0 跳到 1.154947。"
+summaryZh: "这位守门员只看数值，来得勤也没用。阈值默认为 1。输入从 0.1549474 增至 1.154947，输出从 0 跳到 1.154947。"
 ---
 
 The operator tests each element separately. It returns `x` when `x > 1` and zero otherwise. Try `0.9`, `1` and `1.1` on paper. The outputs are `0`, `0` and `1.1`. The middle case catches an implementation that treats equality as a pass.

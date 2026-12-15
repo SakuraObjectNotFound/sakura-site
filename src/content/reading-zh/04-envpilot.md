@@ -2,7 +2,7 @@
 category: "technology"
 weight: 4
 title: "EnvPilot：从过往软件环境配置任务中学习"
-description: "2026 年的研究测试智能体如何利用历史执行经验配置九种语言的真实软件项目。"
+description: "昨天配环境踩过的坑，今天能绕开吗？EnvPilot 拿九种语言的项目考智能体的记性。"
 byline: "Hanwu Chen、Hanyu Lin、Zhanjiang Yang 等 · arXiv 预印本"
 signal: "近期软件工程预印本 · 2026-09 发布"
 sourceLabel: "阅读 arXiv 论文记录"

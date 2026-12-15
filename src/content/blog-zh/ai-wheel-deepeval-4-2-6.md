@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.2.6 · models.initialize_system_one_model 增加显式参数 model"
-description: "对照 deepeval 的 4.2.5 和 4.2.6 两份 Python 发行文件，models.initialize_system_one_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。models.initialize_system_one_model 在 deepeval 4.2.6 明列了 model，4.2.5 的签名没列这一项。"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/deepeval/4.2.6/#files", "publisher": "deepeval · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "MelWeightMatrix in ONNX — a one-element change"
-description: "Trace MelWeightMatrix on fixture test_melweightmatrix at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Check the seating plan before comparing the guests. In test_melweightmatrix, flat index 0 of num_mel_bins goes from 8 to 9 and the shape of output goes from [9, 8] to [9, 9]."
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 17 号算子集中观察梅尔滤波权重。固定 test_melweightmatrix 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别急着逐项找不同，连形状都变了。ONNX MelWeightMatrix 的 test_melweightmatrix 里，num_mel_bins 展平后下标 0 处的值从 8 改为 9，输出 output 的形状从 [9, 8] 变成 [9, 9]。"
 ---
 
 The frequency-bin and mel-bin counts determine the layout of the filter bank.

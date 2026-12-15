@@ -1,13 +1,13 @@
 ---
 title: "together 2.37.0 · StorageResource.create adds the named parameter instance_cluster_id"
-description: "Comparing the 2.36.0 and 2.37.0 Python distributions reveals a change to StorageResource.create. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. together 2.37.0 adds instance_cluster_id to the named parameters of StorageResource.create compared with 2.36.0."
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-25", "source": "https://pypi.org/project/together/2.37.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.36.0 和 2.37.0 两份 Python 发行文件，StorageResource.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。together 2.36.0 → 2.37.0，StorageResource.create 新增显式参数 instance_cluster_id。"
 updatedDate: 2026-12-12
 ---
 

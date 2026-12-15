@@ -1,6 +1,6 @@
 ---
 title: "ONNX ConvTranspose：填充"
-description: "在 ONNX 22 号算子集中观察转置卷积。固定 test_convtranspose_pad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，18 个输出位置的差异越过了容差。ONNX ConvTranspose（opset 22，test_convtranspose_pad）中，X 展平后下标 4 处的值从 4 改为 5。"
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

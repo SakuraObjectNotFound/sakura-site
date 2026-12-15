@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 11
 title: "铭印"
-description: "慕明的近未来小说追问记忆科学能否延续一个人，以及什么仍然属于个人经验。"
+description: "如果记忆可以搬家，住进去的还是原来那个人吗？慕明把问题留给近未来。"
 byline: "慕明 · 短篇小说，发表于《收获》2026 年第 4 期"
 signal: "中国作家网“优选中短篇”月度推荐"
 sourceLabel: "中国作家网推荐与作品介绍"

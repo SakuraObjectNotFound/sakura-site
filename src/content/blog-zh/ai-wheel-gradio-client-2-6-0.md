@@ -1,6 +1,6 @@
 ---
 title: "gradio-client 2.6.0 · snippet.generate_js_snippet 增加显式参数 oauth_token"
-description: "对照 gradio-client 的 2.5.0 和 2.6.0 两份 Python 发行文件，snippet.generate_js_snippet 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？gradio-client 2.5.0 → 2.6.0，snippet.generate_js_snippet 新增显式参数 oauth_token。"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/gradio-client/2.6.0/#files", "publisher": "gradio-client · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.66.0 · WebVTTFile.format 增加显式参数 omit_voice_end"
-description: "对照 docling-core 的 2.65.2 和 2.66.0 两份 Python 发行文件，WebVTTFile.format 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？从 docling-core 2.65.2 升到 2.66.0，omit_voice_end 出现在 WebVTTFile.format 的显式形参里。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/docling-core/2.66.0/#files", "publisher": "docling-core · PyPI"}

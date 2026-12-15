@@ -3,12 +3,12 @@ import { AUTHOR } from '../../consts';
 import UtilityLayout from '../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title={(zh ? '工具箱 · ' : 'Toolbox · ') + AUTHOR} description={zh ? "浏览器本地开发工具：JSON、Cron、JWT、编码、时间戳、文本、正则、密码生成和图片压缩。" : "Local browser tools for JSON, cron, JWT, encoding, timestamps, text, regular expressions, passwords and image compression."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={(zh ? '工具箱 · ' : 'Toolbox · ') + AUTHOR} description={zh ? "给一行 JSON 松松绑，替 Cron 对对表。在浏览器本地查看 JWT、转换编码、调试正则、处理文本和图片。" : "Untangle JSON and set your watch by Cron. Inspect JWTs, convert text, test regex and shrink images locally in your browser."} stylesheet="/tool/assets/site.css">
   <main id="main" data-tool="directory">
     <section class="hero">
       <p class="eyebrow">{zh ? `${AUTHOR} · TOOLBOX · 浏览器本地处理` : `${AUTHOR} · TOOLBOX · Runs in your browser`}</p>
       <h1>{zh ? "小工具，" : "Small tools,"}<br><span>{zh ? "按任务归类。" : "sorted by task."}</span></h1>
-      <p class="hero-copy">{zh ? "JSON、Cron、JWT、编码转换、时间戳、文本、正则、密码生成和图片压缩。输入由当前浏览器页面处理。" : "Format JSON, check schedules, decode tokens, convert text and dates, generate passwords or compress images. Your input stays in this browser."}</p>
+      <p class="hero-copy">{zh ? "JSON 挤成一团，定时任务半夜起床，图片又胖了几兆？挑个工具，输入就在当前浏览器里处理。" : "Tangled JSON, a job that wakes you at midnight or an oversized photo? Pick a tool. Your input stays in this browser."}</p>
       <label class="tool-search" for="tool-search-input">
         <span aria-hidden="true">⌕</span>
         <input id="tool-search-input" type="search" placeholder={zh ? "搜索 JSON、Base64 等" : "Search tools…"} autocomplete="off">
@@ -34,7 +34,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="json" data-category="dev" data-search={zh ? "json 格式化 校验 压缩 排序 api 数据" : "json format validate minify sort api data"}>
           <a class="directory-card-link" href="json/">
             <span class="card-meta"><span class="category-tag">{zh ? "开发" : "Developer"}</span><span class="card-symbol accent-lime" is:raw>{ }</span></span>
-            <h2>{zh ? "JSON 工作台" : "JSON workspace"}</h2><p>{zh ? "校验语法、格式化、压缩和递归排序对象键名。" : "Validate JSON, format or minify it, and sort nested object keys."}</p>
+            <h2>{zh ? "JSON 工作台" : "JSON workspace"}</h2><p>{zh ? "挤成一行的 JSON 也能排好队。校验、格式化、压缩或按键名排序。" : "Untangle a one-line JSON knot. Validate, format, minify or sort keys."}</p>
             <span class="card-action">{zh ? "打开 JSON 工具" : "Open JSON tools"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="json" aria-label={zh ? "收藏 JSON 工作台" : "Save JSON workspace to favorites"} aria-pressed="false">☆</button>
@@ -42,7 +42,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="cron" data-category="dev time" data-search={zh ? "cron 计划 任务 定时 执行时间 schedule" : "cron schedule task timer run times"}>
           <a class="directory-card-link" href="cron/">
             <span class="card-meta"><span class="category-tag">{zh ? "开发 · 时间" : "Developer · Time"}</span><span class="card-symbol accent-blue">*/</span></span>
-            <h2>{zh ? "Cron 计划预览" : "Cron schedule"}</h2><p>{zh ? "解释五段式表达式，列出接下来五次本地触发时间。" : "Read a five-field cron expression and preview its next five runs in local time."}</p>
+            <h2>{zh ? "Cron 计划预览" : "Cron schedule"}</h2><p>{zh ? "想让任务准时起床？查五段式 Cron 接下来的五次本地触发时间。" : "When does that job wake up? Preview five local runs of a five-field Cron schedule."}</p>
             <span class="card-action">{zh ? "查看运行时间" : "Preview schedule"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="cron" aria-label={zh ? "收藏 Cron 计划预览" : "Save cron schedule to favorites"} aria-pressed="false">☆</button>
@@ -50,7 +50,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="jwt" data-category="dev" data-search="jwt token header payload claim exp decode">
           <a class="directory-card-link" href="jwt/">
             <span class="card-meta"><span class="category-tag">{zh ? "开发" : "Developer"}</span><span class="card-symbol accent-orange">JWT</span></span>
-            <h2>{zh ? "JWT 载荷查看" : "JWT inspector"}</h2><p>{zh ? "解码 header 和 payload，查看常见时间声明。" : "Decode the header and payload and check common time claims."}</p>
+            <h2>{zh ? "JWT 载荷查看" : "JWT inspector"}</h2><p>{zh ? "令牌到点下班了吗？解码 header 和 payload 查时间声明，不验证签名。" : "Has the token clocked out? Decode the header, payload and time claims. No signature verification."}</p>
             <span class="card-action">{zh ? "打开 JWT 工具" : "Inspect a JWT"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="jwt" aria-label={zh ? "收藏 JWT 载荷查看" : "Save JWT inspector to favorites"} aria-pressed="false">☆</button>
@@ -58,7 +58,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="encoding" data-category="dev convert text" data-search={zh ? "base64 url sha-256 sha256 编码 解码 unicode encode decode 摘要" : "base64 url sha-256 sha256 encoding decoding unicode encode decode hash digest"}>
           <a class="directory-card-link" href="lab/#encoding">
             <span class="card-meta"><span class="category-tag">{zh ? "转换" : "Conversion"}</span><span class="card-symbol accent-blue">B64</span></span>
-            <h2>{zh ? "编码与 SHA-256" : "Encoding and SHA-256"}</h2><p>{zh ? "转换 Base64、URL 组件编码，或生成 UTF-8 文本摘要。" : "Convert Base64 or URL components, or hash UTF-8 text."}</p>
+            <h2>{zh ? "编码与 SHA-256" : "Encoding and SHA-256"}</h2><p>{zh ? "给文本换件 Base64 或 URL 外套，或用 SHA-256 留枚指纹。" : "Dress text in Base64 or URL encoding, or take a SHA-256 fingerprint."}</p>
             <span class="card-action">{zh ? "打开编码转换" : "Open converter"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="encoding" aria-label={zh ? "收藏 Base64 / URL 编码" : "Save Base64 and URL encoding to favorites"} aria-pressed="false">☆</button>
@@ -66,7 +66,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="timestamp" data-category="dev convert time" data-search={zh ? "timestamp 时间戳 unix 秒 毫秒 日期 date time" : "timestamp unix seconds milliseconds date time"}>
           <a class="directory-card-link" href="lab/#timestamp">
             <span class="card-meta"><span class="category-tag">{zh ? "时间" : "Time"}</span><span class="card-symbol accent-lime">UTC</span></span>
-            <h2>{zh ? "时间戳转换" : "Timestamp converter"}</h2><p>{zh ? "在 Unix 秒、毫秒、本地时间和 ISO 8601 之间转换。" : "Convert Unix seconds or milliseconds to local time and ISO 8601, or back again."}</p>
+            <h2>{zh ? "时间戳转换" : "Timestamp converter"}</h2><p>{zh ? "日期突然回到 1970 年？核对 Unix 秒、毫秒、本地时间和 ISO 8601。" : "Landed in 1970? Check Unix seconds, milliseconds, local time and ISO 8601."}</p>
             <span class="card-action">{zh ? "打开时间工具" : "Convert time"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="timestamp" aria-label={zh ? "收藏时间戳转换" : "Save timestamp converter to favorites"} aria-pressed="false">☆</button>
@@ -74,7 +74,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="text" data-category="text" data-search={zh ? "文本 字符 字节 单词 行去重 排序 大小写" : "text characters bytes words lines deduplicate sort case"}>
           <a class="directory-card-link" href="lab/#text">
             <span class="card-meta"><span class="category-tag">{zh ? "文本" : "Text"}</span><span class="card-symbol accent-orange">Aa</span></span>
-            <h2>{zh ? "文本处理" : "Text tools"}</h2><p>{zh ? "统计字符、单词和字节，清理空行、去重或转换大小写。" : "Count characters, words and bytes, remove duplicate lines, trim spaces or change case."}</p>
+            <h2>{zh ? "文本处理" : "Text tools"}</h2><p>{zh ? "重复行只留一位代表。还能数词、数字节、删空行和换大小写。" : "Give duplicate lines one seat. Count words and bytes, clear blanks or change case."}</p>
             <span class="card-action">{zh ? "打开文本工具" : "Edit text"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="text" aria-label={zh ? "收藏文本处理" : "Save text tools to favorites"} aria-pressed="false">☆</button>
@@ -82,7 +82,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="generator" data-category="dev" data-search={zh ? "uuid v4 密码 password 随机 安全 crypto" : "uuid v4 password random secure crypto"}>
           <a class="directory-card-link" href="lab/#generator">
             <span class="card-meta"><span class="category-tag">{zh ? "开发" : "Developer"}</span><span class="card-symbol accent-lime">#4</span></span>
-            <h2>{zh ? "UUID 与密码生成" : "UUID and password generator"}</h2><p>{zh ? "使用浏览器密码学随机数生成 UUID v4 和自定义密码。" : "Generate UUIDs and custom passwords with your browser’s secure random number generator."}</p>
+            <h2>{zh ? "UUID 与密码生成" : "UUID and password generator"}</h2><p>{zh ? "别让键盘替你想密码。用浏览器的密码学随机数生成密码或 UUID v4。" : "Give your keyboard a break. Generate custom passwords or UUID v4 with browser cryptographic randomness."}</p>
             <span class="card-action">{zh ? "打开生成器" : "Open generator"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="generator" aria-label={zh ? "收藏 UUID 与密码生成" : "Save UUID and password generator to favorites"} aria-pressed="false">☆</button>
@@ -90,7 +90,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="regex" data-category="dev text" data-search={zh ? "regex regexp 正则表达式 匹配 capture groups test" : "regex regexp regular expressions matches capture groups test"}>
           <a class="directory-card-link" href="lab/#regex">
             <span class="card-meta"><span class="category-tag">{zh ? "开发 · 文本" : "Developer · Text"}</span><span class="card-symbol accent-blue">/.*/</span></span>
-            <h2>{zh ? "正则表达式测试" : "Regex tester"}</h2><p>{zh ? "查看匹配位置、完整匹配文本和捕获组。" : "Inspect matches, character positions and capture groups."}</p>
+            <h2>{zh ? "正则表达式测试" : "Regex tester"}</h2><p>{zh ? "这对括号到底抓到了什么？查看匹配文本、位置和捕获组。" : "What did those parentheses catch? Inspect matches, positions and capture groups."}</p>
             <span class="card-action">{zh ? "打开正则工具" : "Test a pattern"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="regex" aria-label={zh ? "收藏正则表达式测试" : "Save regex tester to favorites"} aria-pressed="false">☆</button>
@@ -98,7 +98,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
         <article class="directory-card" data-tool-card data-id="image" data-category="media convert" data-search={zh ? "图片 图像 压缩 resize png jpeg webp 转换" : "image photo compress resize png jpeg webp convert"}>
           <a class="directory-card-link" href="lab/#image">
             <span class="card-meta"><span class="category-tag">{zh ? "图片" : "Images"}</span><span class="card-symbol accent-orange">IMG</span></span>
-            <h2>{zh ? "图片缩放与压缩" : "Resize and compress images"}</h2><p>{zh ? "调整像素尺寸或导出 JPEG、PNG、WebP 文件。" : "Change the dimensions of an image or export it as JPEG, PNG or WebP."}</p>
+            <h2>{zh ? "图片缩放与压缩" : "Resize and compress images"}</h2><p>{zh ? "照片行李超重？本地调整尺寸，导出 JPEG、PNG 或 WebP。" : "Photo over the baggage limit? Resize locally and export JPEG, PNG or WebP."}</p>
             <span class="card-action">{zh ? "打开图片工具" : "Edit an image"} <span aria-hidden="true">↗</span></span>
           </a>
           <button class="favorite-button" type="button" data-favorite-button="image" aria-label={zh ? "收藏图片缩放与压缩" : "Save image tools to favorites"} aria-pressed="false">☆</button>

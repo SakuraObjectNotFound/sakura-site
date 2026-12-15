@@ -1,13 +1,13 @@
 ---
 title: "Concat in ONNX — 3d axis 2"
-description: "Trace Concat on fixture test_concat_3d_axis_2 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_concat_3d_axis_2 (opset 13) while flat index 4 of value0 goes from 5 to 6. Who moved? Take attendance and just one output position answers."
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察沿指定轴拼接。固定 test_concat_3d_axis_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Concat 的 test_concat_3d_axis_2 样例里，value0 展平后下标 4 处的值从 5 改为 6，其余输入不动。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 ---
 
 The concatenation axis determines where each source starts in the output.

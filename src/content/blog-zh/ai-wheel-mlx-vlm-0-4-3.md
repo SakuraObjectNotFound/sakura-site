@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.4.3 · generate.run_image 增加显式参数 annotator_name"
-description: "对照 mlx-vlm 的 0.4.2 和 0.4.3 两份 Python 发行文件，generate.run_image 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。mlx-vlm 0.4.2 → 0.4.3，generate.run_image 新增显式参数 annotator_name。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/mlx-vlm/0.4.3/#files", "publisher": "mlx-vlm · PyPI"}

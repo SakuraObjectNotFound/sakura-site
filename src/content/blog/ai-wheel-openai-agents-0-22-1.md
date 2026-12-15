@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.22.1 · pty_output.collect_pty_output adds the named parameter poll_output"
-description: "Comparing the 0.22.0 and 0.22.1 Python distributions reveals a change to pty_output.collect_pty_output. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? Compare pty_output.collect_pty_output in openai-agents 0.22.0 and 0.22.1. The newer signature names poll_output explicitly."
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-08", "source": "https://pypi.org/project/openai-agents/0.22.1/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.22.0 和 0.22.1 两份 Python 发行文件，pty_output.collect_pty_output 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？从 openai-agents 0.22.0 升到 0.22.1，poll_output 出现在 pty_output.collect_pty_output 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

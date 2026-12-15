@@ -1,6 +1,6 @@
 ---
 title: "mistral-medium-latest 在 mistral 的输入单价记录"
-description: "2026-06-04 的 Models.dev 记录列出了 mistral-medium-latest 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0052768 美元。"
+description: "2026-06-04 的 Models.dev 给 mistral 上的 mistral-medium-latest 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0052768 美元。提示词写成小论文，先让计算器读一遍。"
 pubDate: 2026-06-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-04", "source": "https://github.com/anomalyco/models.dev/blob/4bbb2c486f3168c7dd796ec8a9190d243d03cb99/providers/mistral/models/mistral-medium-latest.toml", "publisher": "Models.dev"}

@@ -1,13 +1,13 @@
 ---
 title: "BitwiseNot in ONNX — 3d"
-description: "Trace BitwiseNot on fixture test_bitwise_not_3d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_bitwise_not_3d (opset 18), flat index 30 of x goes from 49714 to 49715. Who moved? Take attendance and just one output position answers."
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位取反。固定 test_bitwise_not_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX BitwiseNot（opset 18，test_bitwise_not_3d）中，x 展平后下标 30 处的值从 49714 改为 49715。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 ---
 
 The integer width controls how many bits are inverted.

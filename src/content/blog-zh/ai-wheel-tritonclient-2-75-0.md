@@ -1,6 +1,6 @@
 ---
 title: "tritonclient 2.75.0 · InferenceServerClient.parse_response_body 增加显式参数 max_response_size"
-description: "对照 tritonclient 的 2.74.0 和 2.75.0 两份 Python 发行文件，InferenceServerClient.parse_response_body 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "tritonclient 2.74.0 → 2.75.0，InferenceServerClient.parse_response_body 新增显式参数 max_response_size。按名字传参的朋友，请核对一下通讯录。"
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-17", "source": "https://pypi.org/project/tritonclient/2.75.0/#files", "publisher": "tritonclient · PyPI"}

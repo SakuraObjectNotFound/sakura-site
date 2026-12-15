@@ -1,6 +1,6 @@
 ---
 title: "pymupdf4llm 1.28.2 · document_layout.parse_document 增加显式参数 render_html_tables"
-description: "对照 pymupdf4llm 的 1.28.0 和 1.28.2 两份 Python 发行文件，document_layout.parse_document 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。从 pymupdf4llm 1.28.0 升到 1.28.2，render_html_tables 出现在 document_layout.parse_document 的显式形参里。"
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/pymupdf4llm/1.28.2/#files", "publisher": "pymupdf4llm · PyPI"}

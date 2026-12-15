@@ -1,6 +1,6 @@
 ---
 title: "去除全部正则匹配（RegExUtils.removeAll）"
-description: "用 Apache Commons Lang 3.17.0 的 RegExUtils.removeAll 去除全部正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.removeAll(\"any\", \"\") 得到 any，RegExUtils.removeAll(\"ABCabc123abc\", \"[a-z]\") 得到 ABC123。"
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

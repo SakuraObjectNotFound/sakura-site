@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.13.0 · resource.ResourceConfig adds the named parameter label"
-description: "Comparing the 2.12.2 and 2.13.0 Python distributions reveals a change to resource.ResourceConfig. The source definitions identify the named parameters and which ones have no default."
+description: "resource.ResourceConfig names label explicitly in llama-index-workflows 2.13.0. The 2.12.2 signature leaves it off the list. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-23", "source": "https://pypi.org/project/llama-index-workflows/2.13.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.12.2 和 2.13.0 两份 Python 发行文件，resource.ResourceConfig 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "resource.ResourceConfig 在 llama-index-workflows 2.13.0 明列了 label，2.12.2 的签名没列这一项。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

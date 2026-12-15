@@ -1,6 +1,6 @@
 ---
 title: "清理跨行正则匹配（StringUtils.removePattern）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.removePattern 清理跨行正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Lang 3.17.0 试一次，StringUtils.removePattern(\"any\", null) 得到 any，StringUtils.removePattern(\"ABCabc123\", \"[a-z]\") 得到 ABC123。"
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

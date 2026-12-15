@@ -1,6 +1,6 @@
 ---
 title: "判断部分或全部元素：Java 查询实验 QuantifiedExpr"
-description: "在 Java 17 中用 Saxon-HE 12.5 判断部分或全部元素。本例并排记录每次查询返回的条目数量和内容，跟踪 QuantifiedExpr 在不同输入上的结果。"
+description: "计数这场比赛平局，别漏看类型栏。从 some $x in (1, 2) satisfies fn:string($x) = \"1\" 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 pubDate: 2026-08-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

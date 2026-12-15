@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写从尾端查找（StringUtils.lastIndexOfIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.lastIndexOfIgnoreCase 忽略大小写从尾端查找。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.lastIndexOfIgnoreCase(\"\", \"\") 得到 0，StringUtils.lastIndexOfIgnoreCase(\"\", \"a\") 得到 -1。空字符串往这一站，方法名够解释吗？"
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

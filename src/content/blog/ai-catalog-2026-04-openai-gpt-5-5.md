@@ -1,13 +1,13 @@
 ---
 title: "gpt-5.5 on openai: the output limit record"
-description: "The 2026-04-26 catalog entry for gpt-5.5 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.07096."
+description: "Price 8,192 input and 1,000 output tokens for gpt-5.5 on openai using the 2026-04-26 Models.dev snapshot. Base text cost comes to about USD 0.07096. Print a dated receipt for a sample conversation."
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-26", "source": "https://github.com/anomalyco/models.dev/blob/c5c803f4153a6b8c9023115a7827dda805aedebd/providers/openai/models/gpt-5.5.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "openai"]
 featured: false
 draft: false
-summaryZh: "2026-04-26 的 Models.dev 记录列出了 gpt-5.5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.07096 美元。"
+summaryZh: "2026-04-26 的 Models.dev 给 openai 上的 gpt-5.5 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.07096 美元。给这次对话打一张带日期的小票。"
 updatedDate: 2026-12-12
 ---
 

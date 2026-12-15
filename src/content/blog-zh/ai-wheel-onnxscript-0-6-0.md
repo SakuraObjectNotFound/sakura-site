@@ -1,6 +1,6 @@
 ---
 title: "onnxscript 0.6.0 · core.aten_embedding_bag 增加显式参数 padding_idx"
-description: "对照 onnxscript 的 0.5.7 和 0.6.0 两份 Python 发行文件，core.aten_embedding_bag 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。onnxscript 0.5.7 → 0.6.0，core.aten_embedding_bag 新增显式参数 padding_idx。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/onnxscript/0.6.0/#files", "publisher": "onnxscript · PyPI"}

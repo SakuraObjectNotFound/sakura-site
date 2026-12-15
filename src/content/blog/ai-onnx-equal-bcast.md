@@ -1,13 +1,13 @@
 ---
 title: "Equal in ONNX — bcast"
-description: "Trace Equal on fixture test_equal_bcast at opset 19. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Yes, the edit went through. Every output difference is within tolerance. Hold the other inputs fixed in test_equal_bcast (opset 19) while flat index 30 of x goes from 1 to 2."
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 19 号算子集中观察相等比较。固定 test_equal_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别怀疑没按保存，差异确实全在容差以内。在 ONNX Equal 的 test_equal_bcast 样例里，x 展平后下标 30 处的值从 1 改为 2，其余输入不动。"
 ---
 
 A perturbation can change truth values only where the comparison crosses equality.

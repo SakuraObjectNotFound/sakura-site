@@ -1,10 +1,10 @@
 import type { CollectionEntry } from 'astro:content';
 
 export const readingShelves = [
-  { id: 'technology', en: 'Technology', zh: '技术研究', enNote: 'Java proposals, internet protocols and AI research', zhNote: 'Java 提案、网络协议与 AI 研究' },
-  { id: 'essays', en: 'Essays', zh: '散文', enNote: 'Su Shi’s notebooks and modern essays', zhNote: '苏轼的笔记与现代散文' },
-  { id: 'short-fiction', en: 'Short fiction', zh: '短篇小说', enNote: 'Strange tales and modern short stories', zhNote: '聊斋志怪与现代短篇' },
-  { id: 'chinese-fables', en: 'Chinese fables', zh: '中国寓言', enNote: 'Liu Ji and classic Chinese fables', zhNote: '刘基《郁离子》与古典寓言' },
+  { id: 'technology', en: 'Technology', zh: '技术研究', enNote: 'Follow a Java proposal, a wandering packet or an AI paper back to the source.', zhNote: '跟一份 Java 提案、一个迷路的数据包或一篇 AI 论文回到现场。' },
+  { id: 'essays', en: 'Essays', zh: '散文', enNote: 'Join Su Shi for a meal, then take the long way home through modern essays.', zhNote: '去苏轼的饭桌旁坐坐，再沿着现代散文里的小路回家。' },
+  { id: 'short-fiction', en: 'Short fiction', zh: '短篇小说', enNote: 'A frog orchestra in one story, a familiar stranger in the next. Strange tales meet modern fiction.', zhNote: '前一篇听青蛙开音乐会，下一篇遇见熟悉的陌生人。从聊斋读到现代短篇。' },
+  { id: 'chinese-fables', en: 'Chinese fables', zh: '中国寓言', enNote: 'A farmer waits for a rabbit. Liu Ji’s animals have opinions too. Who gets the last word?', zhNote: '农夫在等兔子，刘基笔下的鸟兽也各有主意。道理留给你来判。' },
 ] as const;
 
 export type Shelf = (typeof readingShelves)[number];

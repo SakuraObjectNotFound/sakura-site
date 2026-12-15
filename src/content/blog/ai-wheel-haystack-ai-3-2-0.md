@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 3.2.0 · logging.bound_event_dict_values appears in the wheel"
-description: "A comparison of haystack-ai 3.1.1 and 3.2.0 locates a change at logging.bound_event_dict_values. Both original wheels are available to inspect the definition and its arguments."
+description: "haystack-ai 3.2.0 defines logging.bound_event_dict_values. The same path in 3.1.1 has no matching definition. Same address, but only the newer wheel answers the door."
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/haystack-ai/3.2.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 haystack-ai 3.1.1 与 3.2.0 的 Python 源文件，本次记录定位到 logging.bound_event_dict_values。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "haystack-ai 3.1.1 → 3.2.0，新版源码里找到了 logging.bound_event_dict_values，旧包同一路径没有对应定义。同一个门牌，翻到新版才有人应门。"
 updatedDate: 2026-12-12
 ---
 

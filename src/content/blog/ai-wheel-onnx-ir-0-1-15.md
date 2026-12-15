@@ -1,13 +1,13 @@
 ---
 title: "onnx-ir 0.1.15 · AddDefaultAttributesPass.call appears in the wheel"
-description: "A comparison of onnx-ir 0.1.14 and 0.1.15 locates a change at AddDefaultAttributesPass.call. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. onnx-ir 0.1.15 defines AddDefaultAttributesPass.call. The same path in 0.1.14 has no matching definition."
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/project/onnx-ir/0.1.15/#files", "publisher": "onnx-ir · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 onnx-ir 0.1.14 与 0.1.15 的 Python 源文件，本次记录定位到 AddDefaultAttributesPass.call。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。onnx-ir 0.1.14 → 0.1.15，新版源码里找到了 AddDefaultAttributesPass.call，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

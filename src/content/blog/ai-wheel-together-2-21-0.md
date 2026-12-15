@@ -1,13 +1,13 @@
 ---
 title: "together 2.21.0 · FineTuningResource.create adds the named parameter early_stopping_enabled"
-description: "Comparing the 2.20.0 and 2.21.0 Python distributions reveals a change to FineTuningResource.create. The source definitions identify the named parameters and which ones have no default."
+description: "Compare FineTuningResource.create in together 2.20.0 and 2.21.0. The newer signature names early_stopping_enabled explicitly. Overlay both signatures and this name pops out."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/together/2.21.0/#files", "publisher": "together · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 together 的 2.20.0 和 2.21.0 两份 Python 发行文件，FineTuningResource.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 together 2.20.0 升到 2.21.0，early_stopping_enabled 出现在 FineTuningResource.create 的显式形参里。把两版签名叠在一起，这个名字就冒出来了。"
 updatedDate: 2026-12-12
 ---
 

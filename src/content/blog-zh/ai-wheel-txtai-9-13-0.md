@@ -1,6 +1,6 @@
 ---
 title: "txtai 9.13.0 · tqdm 的依赖声明有变化"
-description: "对照 txtai 9.12.0 与 9.13.0 的发行元数据，检查 tqdm 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "包管理器有自己的朋友圈，直接依赖只占一层。txtai 9.12.0 → 9.13.0，tqdm 的声明从「未列入直接依赖」变为「>=4.66.3」。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/txtai/9.13.0/#files", "publisher": "txtai · PyPI"}

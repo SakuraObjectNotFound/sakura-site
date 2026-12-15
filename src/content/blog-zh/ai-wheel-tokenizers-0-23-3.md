@@ -1,6 +1,6 @@
 ---
 title: "tokenizers 0.23.3 · huggingface-hub 的依赖声明有变化"
-description: "对照 tokenizers 0.23.2 与 0.23.3 的发行元数据，检查 huggingface-hub 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "升级前对一遍采购单，免得安装时现场换菜。tokenizers 0.23.2 → 0.23.3，huggingface-hub 的声明从「<2.0,>=0.16.4」变为「<3.0,>=0.16.4」。"
 pubDate: 2026-10-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-09", "source": "https://pypi.org/project/tokenizers/0.23.3/#files", "publisher": "tokenizers · PyPI"}

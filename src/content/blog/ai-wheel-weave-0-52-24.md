@@ -1,13 +1,13 @@
 ---
 title: "weave 0.52.24 · op.setup_dunder_weave_dict adds the named parameter op"
-description: "Comparing the 0.52.23 and 0.52.24 Python distributions reveals a change to op.setup_dunder_weave_dict. The source definitions identify the named parameters and which ones have no default."
+description: "op.setup_dunder_weave_dict names op explicitly in weave 0.52.24. The 0.52.23 signature leaves it off the list. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/project/weave/0.52.24/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.52.23 和 0.52.24 两份 Python 发行文件，op.setup_dunder_weave_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "op.setup_dunder_weave_dict 在 weave 0.52.24 明列了 op，0.52.23 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

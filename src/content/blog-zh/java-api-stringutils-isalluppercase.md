@@ -1,6 +1,6 @@
 ---
 title: "验证全大写字段（StringUtils.isAllUpperCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.isAllUpperCase 验证全大写字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "null 也来参加测试了，给它留个座。用 Apache Commons Lang 3.17.0 试一次，StringUtils.isAllUpperCase(null) 得到 false，StringUtils.isAllUpperCase(\"ABC\") 得到 true。"
 pubDate: 2026-02-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

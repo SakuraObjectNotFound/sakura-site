@@ -1,13 +1,13 @@
 ---
 title: "Tracing a contribution to reciprocal-rank fusion"
-description: "Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank."
+description: "Two rankings disagree. Follow each vote into the final score. Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank."
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
+summaryZh: "两个榜单各有脾气，融合后的分数听谁的？两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
 ---
 
 Archive date 2026-03-29. First published on 2026-12-12.

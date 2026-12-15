@@ -2,7 +2,7 @@
 category: "essays"
 weight: 20
 title: "背影"
-description: "朱自清从浦口车站送别写起，在多年后父亲的来信中再回望那个背影。收录简体原文及英文新译。"
+description: "多年后读父亲的信，浦口站台又近在眼前。陪朱自清再等一等那个买橘子的人。附原文和英文新译。"
 byline: "朱自清"
 signal: "经典散文 · 公版全文"
 sourceLabel: "在维基文库校对公版原文"

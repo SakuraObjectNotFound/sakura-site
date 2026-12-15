@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.0.20 · BulkClient.delete 增加显式参数 all_"
-description: "对照 label-studio-sdk 的 2.0.19 和 2.0.20 两份 Python 发行文件，BulkClient.delete 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "label-studio-sdk 2.0.19 → 2.0.20，BulkClient.delete 新增显式参数 all_。代码评审里的一道眼力题，哪一项刚有了名牌？"
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-13", "source": "https://pypi.org/project/label-studio-sdk/2.0.20/#files", "publisher": "label-studio-sdk · PyPI"}

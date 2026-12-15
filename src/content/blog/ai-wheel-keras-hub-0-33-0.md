@@ -1,13 +1,13 @@
 ---
 title: "keras-hub 0.33.0 · Gemma4TextDecoderBlock.call adds the named parameter attention_mask"
-description: "Comparing the 0.32.0 and 0.33.0 Python distributions reveals a change to Gemma4TextDecoderBlock.call. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. keras-hub 0.33.0 adds attention_mask to the named parameters of Gemma4TextDecoderBlock.call compared with 0.32.0."
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-03", "source": "https://pypi.org/project/keras-hub/0.33.0/#files", "publisher": "keras-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras-hub 的 0.32.0 和 0.33.0 两份 Python 发行文件，Gemma4TextDecoderBlock.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。keras-hub 0.32.0 → 0.33.0，Gemma4TextDecoderBlock.call 新增显式参数 attention_mask。"
 updatedDate: 2026-12-12
 ---
 

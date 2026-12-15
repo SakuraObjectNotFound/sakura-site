@@ -1,6 +1,6 @@
 ---
 title: "gradio-client 2.7.0 · utils.encode_file_path 的新定义"
-description: "逐项比对 gradio-client 2.6.1 与 2.7.0 的 Python 源文件，本次记录定位到 utils.encode_file_path。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "gradio-client 2.6.1 → 2.7.0，新版源码里找到了 utils.encode_file_path，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-11", "source": "https://pypi.org/project/gradio-client/2.7.0/#files", "publisher": "gradio-client · PyPI"}

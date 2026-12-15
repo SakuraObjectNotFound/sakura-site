@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.4.1 · server.responses_endpoint adds the named parameter openai_request"
-description: "Comparing the 0.4.0 and 0.4.1 Python distributions reveals a change to server.responses_endpoint. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? server.responses_endpoint names openai_request explicitly in mlx-vlm 0.4.1. The 0.4.0 signature leaves it off the list."
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-21", "source": "https://pypi.org/project/mlx-vlm/0.4.1/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.4.0 和 0.4.1 两份 Python 发行文件，server.responses_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？server.responses_endpoint 在 mlx-vlm 0.4.1 明列了 openai_request，0.4.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

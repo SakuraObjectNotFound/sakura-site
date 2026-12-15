@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.escapeHtml3 with contrasting Java inputs"
-description: "Trace StringEscapeUtils.escapeHtml3 in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, StringEscapeUtils.escapeHtml3(\"a\") returns a and StringEscapeUtils.escapeHtml3(\"<b>a\") returns &lt;b&gt;a. A two-minute interview for a Java helper."
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeHtml3 为 HTML 3 内容转义。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.escapeHtml3(\"a\") 得到 a，StringEscapeUtils.escapeHtml3(\"<b>a\") 得到 &lt;b&gt;a。给这位工具类同事做个两分钟面试。"
 ---
 
 `StringEscapeUtils.escapeHtml3("a")` yields `a` and `StringEscapeUtils.escapeHtml3("<b>a")` yields `&lt;b&gt;a`. Run both calls again after upgrading the library and check the results against this pair.

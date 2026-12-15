@@ -1,6 +1,6 @@
 ---
 title: "让 AI 写公式，再用三次改值验收"
-description: "让助手生成一条 Excel 或 Sheets 公式，检查普通数值、零数量和新增行。你可以把样本直接打进任意练习工作簿。"
+description: "公式入职第一天，安排三场面试。普通值、零数量、新增行，轮流问问 Excel 或 Sheets 算得对不对。"
 pubDate: 2026-08-18
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}

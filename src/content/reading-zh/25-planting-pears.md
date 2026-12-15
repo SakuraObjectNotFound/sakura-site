@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 25
 title: "种梨"
-description: "在市集上看一棵梨树长成，再回头数数车里的梨。"
+description: "赶个集的工夫，梨树就开花结果了。看热闹之余，别忘了替摊主数数车里的梨。"
 byline: "蒲松龄《聊斋志异》"
 signal: "志怪短篇 · 原文与白话"
 sourceLabel: "阅读《聊斋志异》卷一《种梨》"

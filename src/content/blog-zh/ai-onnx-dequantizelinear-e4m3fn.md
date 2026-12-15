@@ -1,6 +1,6 @@
 ---
 title: "ONNX DequantizeLinear：e4m3fn"
-description: "在 ONNX 23 号算子集中观察线性反量化。固定 test_dequantizelinear_e4m3fn 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX DequantizeLinear 的 test_dequantizelinear_e4m3fn 样例里，x 展平后下标 2 处的值从 56 改为 57，其余输入不动。改一个，动一个。可它们的下标也一样吗？"
 pubDate: 2026-05-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

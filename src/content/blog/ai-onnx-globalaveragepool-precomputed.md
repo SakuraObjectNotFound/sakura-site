@@ -1,13 +1,13 @@
 ---
 title: "GlobalAveragePool in ONNX — precomputed"
-description: "Trace GlobalAveragePool on fixture test_globalaveragepool_precomputed at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. In test_globalaveragepool_precomputed (opset 22), flat index 4 of x goes from 5 to 6."
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察全局平均池化。固定 test_globalaveragepool_precomputed 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。ONNX GlobalAveragePool（opset 22，test_globalaveragepool_precomputed）中，x 展平后下标 4 处的值从 5 改为 6。"
 ---
 
 A small input change can be diluted across the spatial extent of one channel.

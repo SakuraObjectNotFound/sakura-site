@@ -1,6 +1,6 @@
 ---
 title: "trl 0.29.0 · utils.generate_model_card 增加显式参数 trackio_url"
-description: "对照 trl 的 0.28.0 和 0.29.0 两份 Python 发行文件，utils.generate_model_card 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？trl 0.28.0 → 0.29.0，utils.generate_model_card 新增显式参数 trackio_url。"
 pubDate: 2026-02-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-25", "source": "https://pypi.org/project/trl/0.29.0/#files", "publisher": "trl · PyPI"}

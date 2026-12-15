@@ -1,13 +1,13 @@
 ---
 title: "Triangular distribution — Sizing the share above a cutoff"
-description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven (threshold 6). Landing on the line doesn’t count. The chance of going over is about 46.296296%."
 pubDate: 2026-06-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期，阈值为 6。刚好踩在线上不算出界，这次越线概率约为 46.296296%。"
 ---
 
 Probability above the cutoff ≈ **46.296296%**.

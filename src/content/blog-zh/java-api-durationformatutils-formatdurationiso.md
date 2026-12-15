@@ -1,6 +1,6 @@
 ---
 title: "按 ISO 风格输出时长（DurationFormatUtils.formatDurationISO）"
-description: "用 Apache Commons Lang 3.17.0 的 DurationFormatUtils.formatDurationISO 按 ISO 风格输出时长。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "方法名没讲完的故事，让两个输入接着讲。用 Apache Commons Lang 3.17.0 试一次，DurationFormatUtils.formatDurationISO(1L) 得到 P0Y0M0DT0H0M0.001S，DurationFormatUtils.formatDurationISO(0L) 得到 P0Y0M0DT0H0M0.000S。"
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

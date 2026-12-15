@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.29.0 · ConfusionMatrix.evaluate_detection_batch 增加显式参数 metric_target"
-description: "对照 supervision 的 0.28.0 和 0.29.0 两份 Python 发行文件，ConfusionMatrix.evaluate_detection_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这次找不同，从括号里开始。从 supervision 0.28.0 升到 0.29.0，metric_target 出现在 ConfusionMatrix.evaluate_detection_batch 的显式形参里。"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/supervision/0.29.0/#files", "publisher": "supervision · PyPI"}

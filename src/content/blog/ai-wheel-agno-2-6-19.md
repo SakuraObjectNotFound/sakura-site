@@ -1,13 +1,13 @@
 ---
 title: "agno 2.6.19 · router.agent_continue_response_streamer adds the named parameter input"
-description: "Comparing the 2.6.18 and 2.6.19 Python distributions reveals a change to router.agent_continue_response_streamer. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. Compare router.agent_continue_response_streamer in agno 2.6.18 and 2.6.19. The newer signature names input explicitly."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/project/agno/2.6.19/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 2.6.18 和 2.6.19 两份 Python 发行文件，router.agent_continue_response_streamer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。从 agno 2.6.18 升到 2.6.19，input 出现在 router.agent_continue_response_streamer 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Pascal distribution — Probability inside a service window"
-description: "Failures before three successes with per-attempt success probability 0.4. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Failures before three successes with per-attempt success probability 0.4 (window (2, 7]). Past gate one and no farther than gate two. The probability is about 51.527025%."
 pubDate: 2026-11-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数，区间为 (2, 7]。把两个端点当检票口，过了第一关、没超第二关的概率约为 51.527025%。"
 ---
 
 Probability inside the interval ≈ **51.527025%**.

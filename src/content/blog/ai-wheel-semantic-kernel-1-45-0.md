@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.45.0 · CopilotStudioAgent.create_client drops the named parameter client_secret"
-description: "Comparing the 1.44.1 and 1.45.0 Python distributions reveals a change to CopilotStudioAgent.create_client. The source definitions identify the named parameters and which ones have no default."
+description: "From semantic-kernel 1.44.1 to 1.45.0, CopilotStudioAgent.create_client drops client_secret from its explicit parameter list. Search for the old keyword to find callers using yesterday’s list."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/semantic-kernel/1.45.0/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 的 1.44.1 和 1.45.0 两份 Python 发行文件，CopilotStudioAgent.create_client 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "semantic-kernel 1.44.1 → 1.45.0，CopilotStudioAgent.create_client 不再显式列出 client_secret。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 updatedDate: 2026-12-12
 ---
 

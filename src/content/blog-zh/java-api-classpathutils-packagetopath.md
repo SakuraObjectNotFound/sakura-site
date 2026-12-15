@@ -1,6 +1,6 @@
 ---
 title: "把 Java 包名映射为目录（ClassPathUtils.packageToPath）"
-description: "用 Apache Commons Lang 3.17.0 的 ClassPathUtils.packageToPath 把 Java 包名映射为目录。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，ClassPathUtils.packageToPath(\"a\") 得到 a，ClassPathUtils.packageToPath(\"a.b\") 得到 a/b。两条样例，够不够戳破对方法名的第一印象？"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

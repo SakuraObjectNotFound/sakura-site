@@ -2,7 +2,7 @@
 category: "technology"
 weight: 3
 title: "真实环境中的恶意智能体技能"
-description: "2026 年的安全研究调查社区技能库中的恶意技能、凭据窃取与指令劫持。"
+description: "装个技能，怎么多了一位想翻抽屉的助手？一项社区技能库调查追踪凭据窃取与指令劫持。"
 byline: "Yi Liu、Zhihao Chen、Yanjun Zhang、Gelei Deng、Yuekang Li、Jianting Ning、Leo Yu Zhang"
 signal: "智能体安全研究 · 2026-06-10 修订"
 sourceLabel: "阅读 arXiv 论文"

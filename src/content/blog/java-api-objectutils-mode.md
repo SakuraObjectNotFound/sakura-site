@@ -1,13 +1,13 @@
 ---
 title: "Testing ObjectUtils.mode with contrasting Java inputs"
-description: "Trace ObjectUtils.mode in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "At review time, which line earns a place in the regression suite? In Apache Commons Lang 3.17.0, ObjectUtils.mode(\"foo\", \"bar\", \"baz\", \"foo\") returns foo and ObjectUtils.mode(\"foo\", \"bar\", \"baz\", Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(9)) returns 9."
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.mode 查找出现最频繁的值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "代码评审现场，哪一行更值得留作回归测试？用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.mode(\"foo\", \"bar\", \"baz\", \"foo\") 得到 foo，ObjectUtils.mode(\"foo\", \"bar\", \"baz\", Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(9)) 得到 9。"
 ---
 
 `ObjectUtils.mode("foo", "bar", "baz", "foo")` yields `foo` and `ObjectUtils.mode("foo", "bar", "baz", Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(9))` yields `9`. Run both calls again after upgrading the library and check the results against this pair.

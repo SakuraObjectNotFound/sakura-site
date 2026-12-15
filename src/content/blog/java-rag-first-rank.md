@@ -1,10 +1,10 @@
 ---
 title: "Locate the first useful passage in a ranking"
-description: "Both systems return the manual, but one places it fifth. Reciprocal rank rewards an early relevant passage and gives a miss zero credit."
+description: "The right passage showed up. How far down the queue? Both systems return the manual, but one places it fifth. Reciprocal rank rewards an early relevant passage and gives a miss zero credit."
 pubDate: "2026-08-05"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "两个搜索器都命中同一份指南，但一个把它排在第五。记录首个相关段落的倒数排名，缺席时贡献零分。"
+summaryZh: "正确段落确实来了，可它排在第几位？两个搜索器都命中同一份指南，但一个把它排在第五。记录首个相关段落的倒数排名，缺席时贡献零分。"
 ---
 
 > Series date 2026-08-05. Written and first posted on 12 December 2026.

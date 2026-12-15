@@ -1,6 +1,6 @@
 ---
 title: "ONNX Slice：使用默认步长"
-description: "在 ONNX 13 号算子集中观察对轴切片。固定 test_slice_default_steps 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "改动有凭有据，输出却没露出超过容差的破绽。在 ONNX Slice 的 test_slice_default_steps 样例里，x 展平后下标 500 处的值从 0.3827324 改为 1.382732，其余输入不动。"
 pubDate: 2026-10-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

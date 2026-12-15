@@ -1,6 +1,6 @@
 ---
 title: "ONNX Resize：上采样 目标尺寸 最近邻"
-description: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_sizes_nearest 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Resize（opset 19，test_resize_upsample_sizes_nearest）中，X 展平后下标 2 处的值从 3 改为 4。输入只动一格，输出却有 12 处跟着起身。"
 pubDate: 2026-02-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

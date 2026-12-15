@@ -1,6 +1,6 @@
 ---
 title: "组合多个字段为单个文本（StringUtils.join）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.join 组合多个字段为单个文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "轮到 null 露面，先看看哪边接住了它。用 Apache Commons Lang 3.17.0 试一次，StringUtils.join(null, \"\", \"a\") 得到 a，StringUtils.join(\"a\", \"b\", \"c\") 得到 abc。"
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

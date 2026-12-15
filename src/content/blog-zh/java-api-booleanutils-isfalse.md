@@ -1,6 +1,6 @@
 ---
 title: "只匹配明确的假值（BooleanUtils.isFalse）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.isFalse 只匹配明确的假值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "看到 null 就绕道？工具类倒可以先试两次。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.isFalse(null) 得到 false，BooleanUtils.isFalse(Boolean.FALSE) 得到 true。"
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

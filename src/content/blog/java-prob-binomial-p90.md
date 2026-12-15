@@ -1,13 +1,13 @@
 ---
 title: "Binomial distribution — Finding a cutoff for 90% coverage"
-description: "Manual reviews in twelve independent jobs, each with review probability 0.3. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Manual reviews in twelve independent jobs, each with review probability 0.3. Looking for the nine-tenths mark? The P90 signpost stands near 6."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。九成的位置在哪儿？这次 P90 的路标立在约 6。"
 ---
 
 90th percentile ≈ **6**.

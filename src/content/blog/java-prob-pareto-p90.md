@@ -1,13 +1,13 @@
 ---
 title: "Pareto distribution — Finding a cutoff for 90% coverage"
-description: "A heavy-tail model for objects at least 2 MB in size, with shape three. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A heavy-tail model for objects at least 2 MB in size, with shape three. Feed 0.9 to the inverse CDF and collect a threshold of about 4.30886938."
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。把 0.9 塞进逆累计函数，换回来的门槛约为 4.30886938。"
 ---
 
 90th percentile ≈ **4.30886938**.

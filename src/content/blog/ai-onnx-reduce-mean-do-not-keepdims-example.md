@@ -1,13 +1,13 @@
 ---
 title: "ReduceMean in ONNX — do not keepdims"
-description: "Trace ReduceMean on fixture test_reduce_mean_do_not_keepdims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_reduce_mean_do_not_keepdims_example (opset 18), flat index 6 of data goes from 40 to 41. One edit in, exactly one changed value out. A coincidence?"
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察沿轴求均值。固定 test_reduce_mean_do_not_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX ReduceMean（opset 18，test_reduce_mean_do_not_keepdims_example）中，data 展平后下标 6 处的值从 40 改为 41。输入换了个数，输出也恰好只换了一个。巧合吗？"
 ---
 
 The size of the reduced group determines how much a single change is diluted.

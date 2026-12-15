@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.isMixedCase with contrasting Java inputs"
-description: "Trace StringUtils.isMixedCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Take a family photo for the next library upgrade. In Apache Commons Lang 3.17.0, StringUtils.isMixedCase(\"/\") returns false and StringUtils.isMixedCase(\"aBc\") returns true."
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.isMixedCase 识别混合大小写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给旧代码留张合影，升级后照着认人。用 Apache Commons Lang 3.17.0 试一次，StringUtils.isMixedCase(\"/\") 得到 false，StringUtils.isMixedCase(\"aBc\") 得到 true。"
 ---
 
 `StringUtils.isMixedCase("/")` yields `false` and `StringUtils.isMixedCase("aBc")` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

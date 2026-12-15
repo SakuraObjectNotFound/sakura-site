@@ -1,6 +1,6 @@
 ---
 title: "openai 3.66.0 · Images.edit 增加显式参数 moderation"
-description: "对照 openai 的 3.65.0 和 3.66.0 两份 Python 发行文件，Images.edit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。openai 3.65.0 → 3.66.0，Images.edit 新增显式参数 moderation。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-07", "source": "https://pypi.org/project/openai/3.66.0/#files", "publisher": "openai · PyPI"}

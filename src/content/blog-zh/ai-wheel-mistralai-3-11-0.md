@@ -1,6 +1,6 @@
 ---
 title: "mistralai 3.11.0 · Chat.stream 增加显式参数 watermarking"
-description: "对照 mistralai 的 3.10.0 和 3.11.0 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Chat.stream 在 mistralai 3.11.0 明列了 watermarking，3.10.0 的签名没列这一项。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/mistralai/3.11.0/#files", "publisher": "mistralai · PyPI"}

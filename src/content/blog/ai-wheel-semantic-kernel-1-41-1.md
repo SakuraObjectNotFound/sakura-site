@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.41.1 · chat_history_reducer_utils.locate_safe_reduction_index in the release files"
-description: "Comparing the 1.41.0 and 1.41.1 Python distributions reveals a change to chat_history_reducer_utils.locate_safe_reduction_index. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. chat_history_reducer_utils.locate_safe_reduction_index names has_system_message explicitly in semantic-kernel 1.41.1. The 1.41.0 signature leaves it off the list."
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-25", "source": "https://pypi.org/project/semantic-kernel/1.41.1/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 的 1.41.0 和 1.41.1 两份 Python 发行文件，chat_history_reducer_utils.locate_safe_reduction_index 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。chat_history_reducer_utils.locate_safe_reduction_index 在 semantic-kernel 1.41.1 明列了 has_system_message，1.41.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "ark-sdk-python 2.2.0 · pyperclip in the dependency manifest"
-description: "Compare the ark-sdk-python manifests for 2.1.7 and 2.2.0 to see how pyperclip affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In ark-sdk-python, pyperclip went from “no direct entry” in 2.1.7 to “unspecified” in 2.2.0."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-10", "source": "https://pypi.org/project/ark-sdk-python/2.2.0/#files", "publisher": "ark-sdk-python · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 ark-sdk-python 2.1.7 与 2.2.0 的发行元数据，检查 pyperclip 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。ark-sdk-python 2.1.7 → 2.2.0，pyperclip 的声明从「未列入直接依赖」变为「未限定版本」。"
 updatedDate: 2026-12-12
 ---
 

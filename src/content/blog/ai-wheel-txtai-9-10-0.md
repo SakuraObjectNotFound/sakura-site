@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.10.0 · LiteRT.loadmodel appears in the wheel"
-description: "A comparison of txtai 9.9.0 and 9.10.0 locates a change at LiteRT.loadmodel. Both original wheels are available to inspect the definition and its arguments."
+description: "txtai 9.10.0 defines LiteRT.loadmodel. The same path in 9.9.0 has no matching definition. Still searching the old wheel? Try the other release."
 pubDate: 2026-06-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-04", "source": "https://pypi.org/project/txtai/9.10.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 txtai 9.9.0 与 9.10.0 的 Python 源文件，本次记录定位到 LiteRT.loadmodel。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "txtai 9.9.0 → 9.10.0，新版源码里找到了 LiteRT.loadmodel，旧包同一路径没有对应定义。对着旧包找半天？换一份发行文件再试试。"
 updatedDate: 2026-12-12
 ---
 

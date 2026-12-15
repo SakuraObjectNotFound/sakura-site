@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "蛰父不仕"
-description: "辞去官位的人，又收到了一个更高职位的提议。"
+description: "刚辞去官职，又有人送来更大的官。对方听懂了他的辞呈吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

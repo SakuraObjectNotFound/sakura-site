@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.104.0 · common.is_safe_hyperlink 的新定义"
-description: "逐项比对 docling-core 2.103.1 与 2.104.0 的 Python 源文件，本次记录定位到 common.is_safe_hyperlink。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多了一位新面孔，先看看它在源码里怎么自我介绍。docling-core 2.103.1 → 2.104.0，新版源码里找到了 common.is_safe_hyperlink，旧包同一路径没有对应定义。"
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-22", "source": "https://pypi.org/project/docling-core/2.104.0/#files", "publisher": "docling-core · PyPI"}

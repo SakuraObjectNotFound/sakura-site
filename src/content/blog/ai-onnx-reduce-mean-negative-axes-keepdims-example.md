@@ -1,13 +1,13 @@
 ---
 title: "ReduceMean in ONNX — negative axes keepdims"
-description: "Trace ReduceMean on fixture test_reduce_mean_negative_axes_keepdims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A round of spot the difference with exactly one output value to circle. In test_reduce_mean_negative_axes_keepdims_example (opset 18), flat index 6 of data goes from 40 to 41."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察沿轴求均值。固定 test_reduce_mean_negative_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在输出里玩找不同，这局只需圈一处。ONNX ReduceMean（opset 18，test_reduce_mean_negative_axes_keepdims_example）中，data 展平后下标 6 处的值从 40 改为 41。"
 ---
 
 The size of the reduced group determines how much a single change is diluted.

@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.7.0 · Client.update_run adds the named parameter service_key"
-description: "Comparing the 0.6.9 and 0.7.0 Python distributions reveals a change to Client.update_run. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? Compare Client.update_run in langsmith 0.6.9 and 0.7.0. The newer signature names service_key explicitly."
 pubDate: 2026-02-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-09", "source": "https://pypi.org/project/langsmith/0.7.0/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.6.9 和 0.7.0 两份 Python 发行文件，Client.update_run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？从 langsmith 0.6.9 升到 0.7.0，service_key 出现在 Client.update_run 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Ask for a spreadsheet formula and test it with three edits"
-description: "Generate an Excel or Sheets formula and check ordinary values, zero quantity and an added row. A blank practice workbook is enough."
+description: "Three interviews for a spreadsheet formula. Give Excel or Sheets a normal value, a zero quantity and a brand-new row."
 pubDate: 2026-08-18
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "让助手生成一条 Excel 或 Sheets 公式，检查普通数值、零数量和新增行。你可以把样本直接打进任意练习工作簿。"
+summaryZh: "公式入职第一天，安排三场面试。普通值、零数量、新增行，轮流问问 Excel 或 Sheets 算得对不对。"
 ---
 
 ## Prepare the exercise

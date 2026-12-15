@@ -1,13 +1,13 @@
 ---
 title: "langgraph 1.2.23 · langgraph-prebuilt in the dependency manifest"
-description: "Compare the langgraph manifests for 1.2.22 and 1.2.23 to see how langgraph-prebuilt affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask the wheel who’s invited and the lockfile who actually came. In langgraph, langgraph-prebuilt went from “<1.2.0,>=1.1.0” in 1.2.22 to “<1.2.0,>=1.1.3” in 1.2.23."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://pypi.org/project/langgraph/1.2.23/#files", "publisher": "langgraph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph 1.2.22 与 1.2.23 的发行元数据，检查 langgraph-prebuilt 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这趟升级带谁同行，发行包和锁文件得分开问。langgraph 1.2.22 → 1.2.23，langgraph-prebuilt 的声明从「<1.2.0,>=1.1.0」变为「<1.2.0,>=1.1.3」。"
 updatedDate: 2026-12-12
 ---
 

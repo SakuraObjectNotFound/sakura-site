@@ -1,6 +1,6 @@
 ---
 title: "datasets 5.0.1 · xPath.is_dir 的新定义"
-description: "逐项比对 datasets 5.0.0 与 5.0.1 的 Python 源文件，本次记录定位到 xPath.is_dir。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？datasets 5.0.0 → 5.0.1，新版源码里找到了 xPath.is_dir，旧包同一路径没有对应定义。"
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://pypi.org/project/datasets/5.0.1/#files", "publisher": "datasets · PyPI"}

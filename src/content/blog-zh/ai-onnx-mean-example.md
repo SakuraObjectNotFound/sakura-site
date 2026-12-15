@@ -1,6 +1,6 @@
 ---
 title: "ONNX Mean：多张量逐点均值的单点扰动"
-description: "在 ONNX 13 号算子集中观察多张量逐点均值。固定 test_mean_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Mean 的 test_mean_example 样例里，data_0 展平后下标 1 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Unsqueeze in ONNX — unsorted axes"
-description: "Trace Unsqueeze on fixture test_unsqueeze_unsorted_axes at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_unsqueeze_unsorted_axes (opset 23), flat index 30 of x goes from 0.1549474 to 1.154947. Guess how far the change travels. The output count stops at one."
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察插入单例维度。固定 test_unsqueeze_unsorted_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Unsqueeze（opset 23，test_unsqueeze_unsorted_axes）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。先猜变化会传多远。揭晓答案，输出只动了一处。"
 ---
 
 The data retains its order while new unit-length axes shift the coordinate labels.

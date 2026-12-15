@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "僧文荤食名"
-description: "从“般若汤”到“钻篱菜”，好听的菜名藏着什么？"
+description: "般若汤配钻篱菜，光听名字还真猜不出这桌斋饭的底细。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

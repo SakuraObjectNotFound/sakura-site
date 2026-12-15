@@ -1,13 +1,13 @@
 ---
 title: "LogSoftmax in ONNX — default axis"
-description: "Trace LogSoftmax on fixture test_logsoftmax_default_axis at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_logsoftmax_default_axis (opset 13), flat index 30 of x goes from 0.1549474 to 1.154947. One edit in the log, 5 changed output values on the tally."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察对数概率归一化。固定 test_logsoftmax_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX LogSoftmax（opset 13，test_logsoftmax_default_axis）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。输入端只改一笔，输出端的清单却有 5 行变化要记。"
 ---
 
 One changed score affects the shared normalizer along the selected axis.

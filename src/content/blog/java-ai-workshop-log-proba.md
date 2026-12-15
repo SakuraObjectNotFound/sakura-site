@@ -1,13 +1,13 @@
 ---
 title: "Turning mean negative log likelihood into perplexity"
-description: "An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation."
+description: "Perplexed by the perplexity dashboard? An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
+summaryZh: "屏幕上的困惑度把你也看困惑了？评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
 ---
 
 Archive date 2026-07-30. First published on 2026-12-12.

@@ -1,13 +1,13 @@
 ---
 title: "step-5 on stepfun: the input rate record"
-description: "The 2026-11-30 catalog entry for step-5 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.01160636256."
+description: "One exchange, two price tags. Give each a line on the receipt. At stepfun rates in Models.dev on 2026-11-30, step-5 costs about USD 0.01160636256 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://github.com/anomalyco/models.dev/blob/90aa82e0c1dd0993db17f93b663fba09eca72d64/providers/stepfun/models/step-5.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "stepfun"]
 featured: false
 draft: false
-summaryZh: "2026-11-30 的 Models.dev 记录列出了 step-5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.01160636256 美元。"
+summaryZh: "一问一答，两个价签，算钱得分两行。按 Models.dev 2026-11-30 的 stepfun 记录，step-5 输入 8,192、输出 1,000 个 token，基础文本费约 0.01160636256 美元。"
 updatedDate: 2026-12-12
 ---
 

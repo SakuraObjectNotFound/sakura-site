@@ -1,10 +1,10 @@
 ---
 title: "Represent example queries with a centroid"
-description: "Collect examples from one model space and average each coordinate. The fixture computes the first coordinate. A mixed-intent category may put its centre between two clusters."
+description: "A group photo for queries. Where does the centroid stand? Collect examples from one model space and average each coordinate. The fixture computes the first coordinate. A mixed-intent category may put its centre between two clusters."
 pubDate: "2026-09-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
+summaryZh: "一群问法想合影，向量中心站在哪儿？先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
 ---
 
 > Series date 2026-09-29. Written and first posted on 12 December 2026.

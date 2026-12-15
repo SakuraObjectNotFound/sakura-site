@@ -1,6 +1,6 @@
 ---
 title: "llama-stack 0.5.0 · ScoringRouter.score_batch 增加显式参数 request"
-description: "对照 llama-stack 的 0.4.4 和 0.5.0 两份 Python 发行文件，ScoringRouter.score_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "ScoringRouter.score_batch 在 llama-stack 0.5.0 明列了 request，0.4.4 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-02-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-05", "source": "https://pypi.org/project/llama-stack/0.5.0/#files", "publisher": "llama-stack · PyPI"}

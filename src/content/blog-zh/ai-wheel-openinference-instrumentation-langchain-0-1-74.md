@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation-langchain 0.1.74 · openinference-instrumentation 的依赖声明有变化"
-description: "对照 openinference-instrumentation-langchain 0.1.73 与 0.1.74 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "openinference-instrumentation-langchain 0.1.73 → 0.1.74，openinference-instrumentation 的声明从「>=0.1.59」变为「>=0.1.60」。包管理器有自己的朋友圈，直接依赖只占一层。"
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-04", "source": "https://pypi.org/project/openinference-instrumentation-langchain/0.1.74/#files", "publisher": "openinference-instrumentation-langchain · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "mimo-v2.5-pro 在 xiaomi 的输入单价记录"
-description: "2026-04-26 的 Models.dev 记录列出了 mimo-v2.5-pro 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.011192 美元。"
+description: "小数点后面住着几位房客？按 Models.dev 2026-04-26 的 xiaomi 记录，mimo-v2.5-pro 输入 8,192、输出 1,000 个 token，基础文本费约 0.011192 美元。"
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-26", "source": "https://github.com/anomalyco/models.dev/blob/83d15fd756452b5e95b8bd03224eaa574c45f627/providers/xiaomi/models/mimo-v2.5-pro.toml", "publisher": "Models.dev"}

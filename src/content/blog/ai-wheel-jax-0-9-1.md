@@ -1,13 +1,13 @@
 ---
 title: "jax 0.9.1 · collect_profile.collect_profile adds the named parameter xprof_options"
-description: "Comparing the 0.8.3 and 0.9.1 Python distributions reveals a change to collect_profile.collect_profile. The source definitions identify the named parameters and which ones have no default."
+description: "collect_profile.collect_profile names xprof_options explicitly in jax 0.9.1. The 0.8.3 signature leaves it off the list. Meet the new arrival. Did it bring a default?"
 pubDate: 2026-03-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-02", "source": "https://pypi.org/project/jax/0.9.1/#files", "publisher": "jax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 jax 的 0.8.3 和 0.9.1 两份 Python 发行文件，collect_profile.collect_profile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "collect_profile.collect_profile 在 jax 0.9.1 明列了 xprof_options，0.8.3 的签名没列这一项。升级前先认认这位新同事，它有默认值吗？"
 updatedDate: 2026-12-12
 ---
 

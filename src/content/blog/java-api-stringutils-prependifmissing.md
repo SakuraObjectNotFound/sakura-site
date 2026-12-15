@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.prependIfMissing with contrasting Java inputs"
-description: "Trace StringUtils.prependIfMissing in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Curious about null? Give this helper two chances to explain. In Apache Commons Lang 3.17.0, StringUtils.prependIfMissing(\"\", \"xyz\") returns xyz and StringUtils.prependIfMissing(\"abc\", null) returns abc."
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.prependIfMissing 按需添加前缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "看到 null 就绕道？工具类倒可以先试两次。用 Apache Commons Lang 3.17.0 试一次，StringUtils.prependIfMissing(\"\", \"xyz\") 得到 xyz，StringUtils.prependIfMissing(\"abc\", null) 得到 abc。"
 ---
 
 `StringUtils.prependIfMissing("", "xyz")` yields `xyz` and `StringUtils.prependIfMissing("abc", null)` yields `abc`. Run both calls again after upgrading the library and check the results against this pair.

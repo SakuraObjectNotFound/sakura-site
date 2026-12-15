@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.109.0 · HuggingFaceTokenizer.from_pretrained adds the named parameter artifacts_path"
-description: "Comparing the 2.108.0 and 2.109.0 Python distributions reveals a change to HuggingFaceTokenizer.from_pretrained. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? docling-core 2.109.0 adds artifacts_path to the named parameters of HuggingFaceTokenizer.from_pretrained compared with 2.108.0."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/docling-core/2.109.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.108.0 和 2.109.0 两份 Python 发行文件，HuggingFaceTokenizer.from_pretrained 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？docling-core 2.108.0 → 2.109.0，HuggingFaceTokenizer.from_pretrained 新增显式参数 artifacts_path。"
 updatedDate: 2026-12-12
 ---
 

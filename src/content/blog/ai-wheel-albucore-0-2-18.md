@@ -1,13 +1,13 @@
 ---
 title: "albucore 0.2.18 · pad3d.pad3d appears in the wheel"
-description: "A comparison of albucore 0.2.16 and 0.2.18 locates a change at pad3d.pad3d. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? albucore 0.2.18 defines pad3d.pad3d. The same path in 0.2.16 has no matching definition."
 pubDate: 2026-09-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-06", "source": "https://pypi.org/project/albucore/0.2.18/#files", "publisher": "albucore · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 albucore 0.2.16 与 0.2.18 的 Python 源文件，本次记录定位到 pad3d.pad3d。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？albucore 0.2.16 → 0.2.18，新版源码里找到了 pad3d.pad3d，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

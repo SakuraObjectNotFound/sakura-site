@@ -1,6 +1,6 @@
 ---
 title: "ONNX Or：4 维"
-description: "在 ONNX 7 号算子集中观察逻辑或。固定 test_or4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。在 ONNX Or 的 test_or4d 样例里，x 展平后下标 180 处的值从 False 改为 True，其余输入不动。"
 pubDate: 2026-10-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

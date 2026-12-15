@@ -1,6 +1,6 @@
 ---
 title: "deepseek-ai/DeepSeek-V4-Flash 在 siliconflow 的输入单价记录"
-description: "2026-09-21 的 Models.dev 记录列出了 deepseek-ai/DeepSeek-V4-Flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00134496 美元。"
+description: "按 Models.dev 2026-09-21 的 siliconflow 记录，deepseek-ai/DeepSeek-V4-Flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.00134496 美元。这次翻旧账有个好理由，费率得看日期。"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://github.com/anomalyco/models.dev/blob/12465a3b1719412cc202a20b1d02a5f9f61672af/providers/siliconflow/models/deepseek-ai/DeepSeek-V4-Flash.toml", "publisher": "Models.dev"}

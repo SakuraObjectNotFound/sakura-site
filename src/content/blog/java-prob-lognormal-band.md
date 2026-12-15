@@ -1,13 +1,13 @@
 ---
 title: "LogNormal distribution — Probability inside a service window"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale (window (6, 10]). Subtract two cumulative readings and the slice between them weighs in at about 38.893803%."
 pubDate: 2026-03-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5，区间为 (6, 10]。拿两次累计概率做减法，夹在这段区间里的约有 38.893803%。"
 ---
 
 Probability inside the interval ≈ **38.893803%**.

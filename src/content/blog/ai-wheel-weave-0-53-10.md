@@ -1,13 +1,13 @@
 ---
 title: "weave 0.53.10 · agent_signal_filters.build_signal_filter_clause drops the named parameter conversation_col"
-description: "Comparing the 0.53.9 and 0.53.10 Python distributions reveals a change to agent_signal_filters.build_signal_filter_clause. The source definitions identify the named parameters and which ones have no default."
+description: "From weave 0.53.9 to 0.53.10, agent_signal_filters.build_signal_filter_clause drops conversation_col from its explicit parameter list. Search for the old keyword to find callers using yesterday’s list."
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/weave/0.53.10/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.53.9 和 0.53.10 两份 Python 发行文件，agent_signal_filters.build_signal_filter_clause 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "weave 0.53.9 → 0.53.10，agent_signal_filters.build_signal_filter_clause 不再显式列出 conversation_col。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 updatedDate: 2026-12-12
 ---
 

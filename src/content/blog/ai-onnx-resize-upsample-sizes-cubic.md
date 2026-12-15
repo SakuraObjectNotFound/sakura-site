@@ -1,13 +1,13 @@
 ---
 title: "Resize in ONNX — upsample sizes cubic"
-description: "Trace Resize on fixture test_resize_upsample_sizes_cubic at opset 19. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_resize_upsample_sizes_cubic (opset 19), flat index 8 of X goes from 9 to 10. One number edited, 48 output differences to circle."
 pubDate: 2026-10-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_sizes_cubic 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Resize（opset 19，test_resize_upsample_sizes_cubic）中，X 展平后下标 8 处的值从 9 改为 10。只动了一个数，输出却要画 48 个圈才能标完。"
 ---
 
 Coordinate transformation and interpolation determine which outputs depend on one input pixel.

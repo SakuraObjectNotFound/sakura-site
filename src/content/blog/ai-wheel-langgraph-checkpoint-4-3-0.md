@@ -1,13 +1,13 @@
 ---
 title: "langgraph-checkpoint 4.3.0 · base.writes_sort_key appears in the wheel"
-description: "A comparison of langgraph-checkpoint 4.2.0 and 4.3.0 locates a change at base.writes_sort_key. Both original wheels are available to inspect the definition and its arguments."
+description: "langgraph-checkpoint 4.3.0 defines base.writes_sort_key. The same path in 4.2.0 has no matching definition. Found the name. Now read the signatures on the guest book."
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-12", "source": "https://pypi.org/project/langgraph-checkpoint/4.3.0/#files", "publisher": "langgraph-checkpoint · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph-checkpoint 4.2.0 与 4.3.0 的 Python 源文件，本次记录定位到 base.writes_sort_key。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "langgraph-checkpoint 4.2.0 → 4.3.0，新版源码里找到了 base.writes_sort_key，旧包同一路径没有对应定义。名字找到了，接着看看签名里写了谁。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "ONNX Cosh：双曲余弦的单点扰动，输入形状为 [3]"
-description: "在 ONNX 22 号算子集中观察双曲余弦。固定 test_cosh_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在输出里玩找不同，这局只需圈一处。ONNX Cosh（opset 22，test_cosh_example）中，x 展平后下标 1 处的值从 0 改为 1。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

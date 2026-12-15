@@ -11,25 +11,25 @@ export const projects: Project[] = [
   {
     name: 'spring-boot-rag-pgvector',
     description:
-      'A minimal Spring Boot + Spring AI + pgvector example that adds retrieval-augmented answers to an existing service.',
+      'Give the model an open-book exam. Spring Boot and Spring AI ask pgvector for the right tenant’s notes before it answers.',
     descriptionZh:
-      '最小可运行的 Spring Boot + Spring AI + pgvector 示例：给现有服务加上基于检索的回答。',
+      '给模型安排一场开卷考。Spring Boot 和 Spring AI 先让 pgvector 找出当前租户的资料，再请模型作答。',
     status: 'Released',
     tags: ['Spring AI', 'pgvector', 'RAG'],
     href: 'https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector',
   },
   {
     name: 'objectnotfound · site',
-    description: 'The Astro site, bilingual collections, browser tools and games, and the community service.',
-    descriptionZh: 'Astro 主站、中英文内容、浏览器工具和游戏，以及论坛与阅读偏好服务。',
+    description: 'The source of this very page, the forum and a bilingual library. Follow the Astro code far enough and you’ll find an arcade.',
+    descriptionZh: '你正在看的页面就住在这里。顺着 Astro 源码逛一圈，能遇见双语书架、论坛、工具箱，还有一间游戏厅。',
     status: 'Released',
     tags: ['Astro', 'Workers', 'Python', 'SQLite'],
     href: 'https://github.com/SakuraObjectNotFound/sakura-site',
   },
   {
     name: 'objectnotfound · GitHub',
-    description: 'My GitHub profile, with selected writing, example code and contact details.',
-    descriptionZh: 'GitHub 个人主页，整理代表文章、示例代码与联系方式。',
+    description: 'Object found. Meet the person behind the handle, browse selected writing and code, or get in touch.',
+    descriptionZh: '这次 Object 找到了。顺着 GitHub 主页，能找到写这些文章的人、能跑的示例和联系我的办法。',
     status: 'Released',
     tags: ['GitHub', 'Markdown'],
     href: 'https://github.com/SakuraObjectNotFound/SakuraObjectNotFound',

@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 3.5.0 · LLM.run drops the named parameter system_prompt"
-description: "Comparing the 2.31.1 and 3.5.0 Python distributions reveals a change to LLM.run. The source definitions identify the named parameters and which ones have no default."
+description: "The signature dropped a name. Did the wrapper get the memo? From haystack-ai 2.31.1 to 3.5.0, LLM.run drops system_prompt from its explicit parameter list."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-10", "source": "https://pypi.org/project/haystack-ai/3.5.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.31.1 和 3.5.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名划掉一个名字，包装层收到消息了吗？haystack-ai 2.31.1 → 3.5.0，LLM.run 不再显式列出 system_prompt。"
 updatedDate: 2026-12-12
 ---
 

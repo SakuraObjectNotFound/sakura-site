@@ -1,6 +1,6 @@
 ---
 title: "torchao 0.18.0 · api.gptq_quantize 增加显式参数 W_t"
-description: "对照 torchao 的 0.17.0 和 0.18.0 两份 Python 发行文件，api.gptq_quantize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。api.gptq_quantize 在 torchao 0.18.0 明列了 W_t，0.17.0 的签名没列这一项。"
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-03", "source": "https://pypi.org/project/torchao/0.18.0/#files", "publisher": "torchao · PyPI"}

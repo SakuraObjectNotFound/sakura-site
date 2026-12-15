@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.4.1 · langchain-core in the dependency manifest"
-description: "Compare the langchain-google-genai manifests for 4.4.0 and 4.4.1 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In langchain-google-genai, langchain-core went from “<2.0.0,>=1.6.1” in 4.4.0 to “<2.0.0,>=1.6.9” in 4.4.1."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-10", "source": "https://pypi.org/project/langchain-google-genai/4.4.1/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.4.0 与 4.4.1 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？langchain-google-genai 4.4.0 → 4.4.1，langchain-core 的声明从「<2.0.0,>=1.6.1」变为「<2.0.0,>=1.6.9」。"
 updatedDate: 2026-12-12
 ---
 

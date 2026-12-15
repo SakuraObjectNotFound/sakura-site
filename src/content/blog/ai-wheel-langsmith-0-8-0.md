@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.8.0 · Client.pull_prompt adds the named parameter dangerously_pull_public_prompt"
-description: "Comparing the 0.7.38 and 0.8.0 Python distributions reveals a change to Client.pull_prompt. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare Client.pull_prompt in langsmith 0.7.38 and 0.8.0. The newer signature names dangerously_pull_public_prompt explicitly."
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-30", "source": "https://pypi.org/project/langsmith/0.8.0/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.7.38 和 0.8.0 两份 Python 发行文件，Client.pull_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 langsmith 0.7.38 升到 0.8.0，dangerously_pull_public_prompt 出现在 Client.pull_prompt 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

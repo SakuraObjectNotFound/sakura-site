@@ -1,13 +1,13 @@
 ---
 title: "atomic-agents 2.15.0 · llm_attempt_spans.register_client appears in the wheel"
-description: "A comparison of atomic-agents 2.14.0 and 2.15.0 locates a change at llm_attempt_spans.register_client. Both original wheels are available to inspect the definition and its arguments."
+description: "atomic-agents 2.15.0 defines llm_attempt_spans.register_client. The same path in 2.14.0 has no matching definition. Before blaming autocomplete, see which release your editor opened."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/atomic-agents/2.15.0/#files", "publisher": "atomic-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 atomic-agents 2.14.0 与 2.15.0 的 Python 源文件，本次记录定位到 llm_attempt_spans.register_client。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "atomic-agents 2.14.0 → 2.15.0，新版源码里找到了 llm_attempt_spans.register_client，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 updatedDate: 2026-12-12
 ---
 

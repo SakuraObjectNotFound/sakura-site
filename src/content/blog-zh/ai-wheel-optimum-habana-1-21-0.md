@@ -1,6 +1,6 @@
 ---
 title: "optimum-habana 1.21.0 · misc.speed_metrics 增加显式参数 end_time"
-description: "对照 optimum-habana 的 1.20.0 和 1.21.0 两份 Python 发行文件，misc.speed_metrics 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 optimum-habana 1.20.0 升到 1.21.0，end_time 出现在 misc.speed_metrics 的显式形参里。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/optimum-habana/1.21.0/#files", "publisher": "optimum-habana · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Gamma distribution — Sizing the share above a cutoff"
-description: "Time spent in three independent exponential stages, each averaging two seconds. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Time spent in three independent exponential stages, each averaging two seconds (threshold 6). The threshold gets no ticket. The probability above it is about 42.319008%."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒，阈值为 6。门槛自己不买票，越过它的概率约为 42.319008%。"
 ---
 
 Probability above the cutoff ≈ **42.319008%**.

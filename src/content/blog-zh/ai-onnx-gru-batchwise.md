@@ -1,6 +1,6 @@
 ---
 title: "ONNX GRU：按批次"
-description: "在 ONNX 22 号算子集中观察门控循环状态。固定 test_gru_batchwise 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX GRU（opset 22，test_gru_batchwise）中，X 展平后下标 3 处的值从 4 改为 5。这次有连锁反应，12 个输出位置的差异越过了容差。"
 pubDate: 2026-03-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

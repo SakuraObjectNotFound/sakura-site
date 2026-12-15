@@ -1,13 +1,13 @@
 ---
 title: "optimum-intel 2.2.0 · model_patcher.mistral3_vision_embed_forward appears in the wheel"
-description: "A comparison of optimum-intel 2.1.0 and 2.2.0 locates a change at model_patcher.mistral3_vision_embed_forward. Both original wheels are available to inspect the definition and its arguments."
+description: "optimum-intel 2.2.0 defines model_patcher.mistral3_vision_embed_forward. The same path in 2.1.0 has no matching definition. Spot the difference in two wheels. This time it’s a whole definition."
 pubDate: 2026-09-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-17", "source": "https://pypi.org/project/optimum-intel/2.2.0/#files", "publisher": "optimum-intel · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 optimum-intel 2.1.0 与 2.2.0 的 Python 源文件，本次记录定位到 model_patcher.mistral3_vision_embed_forward。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "optimum-intel 2.1.0 → 2.2.0，新版源码里找到了 model_patcher.mistral3_vision_embed_forward，旧包同一路径没有对应定义。两份源码玩找不同，这回多了一整段定义。"
 updatedDate: 2026-12-12
 ---
 

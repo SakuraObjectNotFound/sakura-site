@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceProd：使用默认归约轴 保留归约轴"
-description: "在 ONNX 18 号算子集中观察沿轴求乘积。固定 test_reduce_prod_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？ONNX ReduceProd（opset 18，test_reduce_prod_default_axes_keepdims_example）中，data 展平后下标 6 处的值从 7 改为 8。"
 pubDate: 2026-07-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

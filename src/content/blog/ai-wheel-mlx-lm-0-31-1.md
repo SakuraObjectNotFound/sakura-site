@@ -1,13 +1,13 @@
 ---
 title: "mlx-lm 0.31.1 · sample_utils.make_logits_processors adds the named parameter presence_penalty"
-description: "Comparing the 0.30.7 and 0.31.1 Python distributions reveals a change to sample_utils.make_logits_processors. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? sample_utils.make_logits_processors names presence_penalty explicitly in mlx-lm 0.31.1. The 0.30.7 signature leaves it off the list."
 pubDate: 2026-03-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://pypi.org/project/mlx-lm/0.31.1/#files", "publisher": "mlx-lm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-lm 的 0.30.7 和 0.31.1 两份 Python 发行文件，sample_utils.make_logits_processors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。sample_utils.make_logits_processors 在 mlx-lm 0.31.1 明列了 presence_penalty，0.30.7 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

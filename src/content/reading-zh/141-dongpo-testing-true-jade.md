@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "辩真玉"
-description: "几种辨别真玉的说法，一路问到了宫里的老玉工。"
+description: "辨玉的诀窍传了一圈，终于问到宫里的老行家。他肯点头吗？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

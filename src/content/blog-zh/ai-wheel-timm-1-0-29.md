@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.29 · loader.create_loader 增加显式参数 input_size_choices"
-description: "对照 timm 的 1.0.28 和 1.0.29 两份 Python 发行文件，loader.create_loader 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "timm 1.0.28 → 1.0.29，loader.create_loader 新增显式参数 input_size_choices。代码评审里的一道眼力题，哪一项刚有了名牌？"
 pubDate: 2026-08-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-28", "source": "https://pypi.org/project/timm/1.0.29/#files", "publisher": "timm · PyPI"}

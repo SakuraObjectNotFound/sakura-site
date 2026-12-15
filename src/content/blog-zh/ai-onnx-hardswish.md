@@ -1,6 +1,6 @@
 ---
 title: "ONNX HardSwish：分段门控激活的单点扰动"
-description: "在 ONNX 22 号算子集中观察分段门控激活。固定 test_hardswish 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX HardSwish 的 test_hardswish 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。先猜变化会传多远。揭晓答案，输出只动了一处。"
 pubDate: 2026-09-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

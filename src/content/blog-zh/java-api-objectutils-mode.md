@@ -1,6 +1,6 @@
 ---
 title: "查找出现最频繁的值（ObjectUtils.mode）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.mode 查找出现最频繁的值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "代码评审现场，哪一行更值得留作回归测试？用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.mode(\"foo\", \"bar\", \"baz\", \"foo\") 得到 foo，ObjectUtils.mode(\"foo\", \"bar\", \"baz\", Integer.valueOf(9), Integer.valueOf(10), Integer.valueOf(9)) 得到 9。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

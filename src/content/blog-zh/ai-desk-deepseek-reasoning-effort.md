@@ -1,6 +1,6 @@
 ---
 title: "DeepSeek V4-Pro 正式版公告里的推理强度，怎样用样本选择"
-description: "DeepSeek 公布 V4-Pro 正式版，并列出 V4-Pro 和 V4-Flash 的不同推理强度。已有候选设置的团队，可以按任务收集质量和等待时间两项证据。"
+description: "难题值得多想两分钟，打招呼倒不必。拿一组真实任务试试 DeepSeek V4-Pro 和 V4-Flash 的推理强度该怎么选。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}

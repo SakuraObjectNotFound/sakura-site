@@ -1,13 +1,13 @@
 ---
 title: "SpaceToDepth in ONNX — a one-element change"
-description: "Trace SpaceToDepth on fixture test_spacetodepth_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Who moved? Take attendance and just one output position answers. Hold the other inputs fixed in test_spacetodepth_example (opset 13) while flat index 12 of x goes from 3 to 4."
 pubDate: 2026-03-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察空间位置转为通道。固定 test_spacetodepth_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX SpaceToDepth 的 test_spacetodepth_example 样例里，x 展平后下标 12 处的值从 3 改为 4，其余输入不动。"
 ---
 
 A change moves into the channel axis according to the block layout.

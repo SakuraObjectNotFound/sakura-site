@@ -1,13 +1,13 @@
 ---
 title: "Elu in ONNX — a one-element change"
-description: "Trace Elu on fixture test_elu at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit, one changed output value. Do the indices match too? Hold the other inputs fixed in test_elu (opset 22) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-07-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察ELU 激活。固定 test_elu 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "改一个，动一个。可它们的下标也一样吗？在 ONNX Elu 的 test_elu 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 The two sides of zero use different parts of the activation curve.

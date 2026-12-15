@@ -1,6 +1,6 @@
 ---
 title: "显示字符的 Unicode 转义（CharUtils.unicodeEscaped）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.unicodeEscaped 显示字符的 Unicode 转义。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，CharUtils.unicodeEscaped('L') 得到 \\u004c，CharUtils.unicodeEscaped('A') 得到 \\u0041。先遮住等号右边，考考肌肉记忆。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

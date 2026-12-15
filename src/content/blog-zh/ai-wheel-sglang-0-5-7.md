@@ -1,6 +1,6 @@
 ---
 title: "sglang 0.5.7 · bench_serving.sample_generated_shared_prefix_requests 增加显式参数 range_ratio"
-description: "对照 sglang 的 0.5.6 和 0.5.7 两份 Python 发行文件，bench_serving.sample_generated_shared_prefix_requests 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。bench_serving.sample_generated_shared_prefix_requests 在 sglang 0.5.7 明列了 range_ratio，0.5.6 的签名没列这一项。"
 pubDate: 2026-01-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-01", "source": "https://pypi.org/project/sglang/0.5.7/#files", "publisher": "sglang · PyPI"}

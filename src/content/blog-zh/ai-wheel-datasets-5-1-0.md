@@ -1,6 +1,6 @@
 ---
 title: "datasets 5.1.0 · distributed.split_dataset_by_node 增加显式参数 strategy"
-description: "对照 datasets 的 5.0.1 和 5.1.0 两份 Python 发行文件，distributed.split_dataset_by_node 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？datasets 5.0.1 → 5.1.0，distributed.split_dataset_by_node 新增显式参数 strategy。"
 pubDate: 2026-10-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-05", "source": "https://pypi.org/project/datasets/5.1.0/#files", "publisher": "datasets · PyPI"}

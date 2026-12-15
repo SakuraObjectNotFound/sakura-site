@@ -1,6 +1,6 @@
 ---
 title: "ONNX ThresholdedRelu：把 1.2 改成 2.2，输出是多少？"
-description: "阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
+description: "输入长了一截，过门槛了吗？阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

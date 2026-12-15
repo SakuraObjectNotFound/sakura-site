@@ -1,13 +1,13 @@
 ---
 title: "Binomial distribution — Converting a tail into an expected count"
-description: "Manual reviews in twelve independent jobs, each with review probability 0.3. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Manual reviews in twelve independent jobs, each with review probability 0.3 (cutoff 6). Book a thousand trials. Expect roughly 38.60084306 overruns. Expectations are allowed to use decimals."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核，超限门槛为 6。把机会凑到一千次，预计约有 38.60084306 次超限。期望值允许带小数。"
 ---
 
 Expected count per 1,000 trials ≈ **38.60084306**.

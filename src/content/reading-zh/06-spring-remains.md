@@ -2,7 +2,7 @@
 category: "essays"
 weight: 6
 title: "春天存留"
-description: "沈书枝 2026 年散文集从城市草木、鸟鸣与古典文字中记录一个春天。"
+description: "春天在城市里留了几条口信。沈书枝从草木、鸟鸣和古人的字句里，一条条听出来。"
 byline: "沈书枝 · 散文集"
 signal: "中国作家网 2026 年文学好书第五期入围作品"
 sourceLabel: "中国作家网入围名单与推荐语"

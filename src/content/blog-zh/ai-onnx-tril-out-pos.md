@@ -1,6 +1,6 @@
 ---
 title: "ONNX Trilu：输出 正值"
-description: "在 ONNX 14 号算子集中观察三角矩阵遮罩。固定 test_tril_out_pos 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX Trilu（opset 14，test_tril_out_pos）中，x 展平后下标 10 处的值从 7 改为 8。"
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

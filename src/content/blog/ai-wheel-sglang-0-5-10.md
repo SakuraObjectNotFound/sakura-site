@@ -1,13 +1,13 @@
 ---
 title: "sglang 0.5.10 · bench_one_batch.latency_test_run_once adds the named parameter profile_start_step"
-description: "Comparing the 0.5.9 and 0.5.10 Python distributions reveals a change to bench_one_batch.latency_test_run_once. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? sglang 0.5.10 adds profile_start_step to the named parameters of bench_one_batch.latency_test_run_once compared with 0.5.9."
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-05", "source": "https://pypi.org/project/sglang/0.5.10/#files", "publisher": "sglang · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 sglang 的 0.5.9 和 0.5.10 两份 Python 发行文件，bench_one_batch.latency_test_run_once 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？sglang 0.5.9 → 0.5.10，bench_one_batch.latency_test_run_once 新增显式参数 profile_start_step。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.58.1 · console.get_std_logger 增加显式参数 strip_inplace_updates"
-description: "对照 comet-ml 的 3.58.0 和 3.58.1 两份 Python 发行文件，console.get_std_logger 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。从 comet-ml 3.58.0 升到 3.58.1，strip_inplace_updates 出现在 console.get_std_logger 的显式形参里。"
 pubDate: 2026-06-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-08", "source": "https://pypi.org/project/comet-ml/3.58.1/#files", "publisher": "comet-ml · PyPI"}

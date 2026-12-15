@@ -1,13 +1,13 @@
 ---
 title: "trl 1.17.0 · ChunkedLogProbFunction.backward adds the named parameter _grad_sq"
-description: "Comparing the 1.16.0 and 1.17.0 Python distributions reveals a change to ChunkedLogProbFunction.backward. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. Compare ChunkedLogProbFunction.backward in trl 1.16.0 and 1.17.0. The newer signature names _grad_sq explicitly."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/trl/1.17.0/#files", "publisher": "trl · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 trl 的 1.16.0 和 1.17.0 两份 Python 发行文件，ChunkedLogProbFunction.backward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。从 trl 1.16.0 升到 1.17.0，_grad_sq 出现在 ChunkedLogProbFunction.backward 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Cauchy distribution — Sizing the share above a cutoff"
-description: "A heavy-tailed residual with location zero and scale one for testing a tail budget. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A heavy-tailed residual with location zero and scale one for testing a tail budget (threshold 1). Cross equality off the list. The probability of a strict overrun is about 25%."
 pubDate: 2026-10-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "位置为零、尺度为一的重尾残差，用来检验尾部预算，阈值为 1。把“刚好等于”请出名单，严格超限的概率约为 25%。"
 ---
 
 Probability above the cutoff ≈ **25%**.

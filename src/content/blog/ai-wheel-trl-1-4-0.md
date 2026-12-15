@@ -1,13 +1,13 @@
 ---
 title: "trl 1.4.0 · chat_template_utils.parse_response adds the named parameter tokenizer"
-description: "Comparing the 1.3.0 and 1.4.0 Python distributions reveals a change to chat_template_utils.parse_response. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. chat_template_utils.parse_response names tokenizer explicitly in trl 1.4.0. The 1.3.0 signature leaves it off the list."
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://pypi.org/project/trl/1.4.0/#files", "publisher": "trl · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 trl 的 1.3.0 和 1.4.0 两份 Python 发行文件，chat_template_utils.parse_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。chat_template_utils.parse_response 在 trl 1.4.0 明列了 tokenizer，1.3.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

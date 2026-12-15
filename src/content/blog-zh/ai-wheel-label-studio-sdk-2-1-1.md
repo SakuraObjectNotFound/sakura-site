@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.1.1 · S3Client.create 增加显式参数 regex_filter"
-description: "对照 label-studio-sdk 的 2.1.0 和 2.1.1 两份 Python 发行文件，S3Client.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？从 label-studio-sdk 2.1.0 升到 2.1.1，regex_filter 出现在 S3Client.create 的显式形参里。"
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-10", "source": "https://pypi.org/project/label-studio-sdk/2.1.1/#files", "publisher": "label-studio-sdk · PyPI"}

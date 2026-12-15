@@ -1,13 +1,13 @@
 ---
 title: "xformers 0.0.35 · torch in the dependency manifest"
-description: "Compare the xformers manifests for 0.0.33 and 0.0.35 to see how torch affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In xformers, torch went from “==2.9.0” in 0.0.33 to “>=2.10” in 0.0.35."
 pubDate: 2026-02-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-20", "source": "https://pypi.org/project/xformers/0.0.35/#files", "publisher": "xformers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 xformers 0.0.33 与 0.0.35 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。xformers 0.0.33 → 0.0.35，torch 的声明从「==2.9.0」变为「>=2.10」。"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "卓契顺禅话"
-description: "千里来客，两手空空，却在告别时做出一个负重的动作。"
+description: "来时两手空空，走时却像扛了千斤。卓契顺带走了什么？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

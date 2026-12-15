@@ -1,6 +1,6 @@
 ---
 title: "trl 1.19.0 · tree_gated_delta_rule.tree_chunk_gated_delta_rule 增加显式参数 chunk"
-description: "对照 trl 的 1.18.2 和 1.19.0 两份 Python 发行文件，tree_gated_delta_rule.tree_chunk_gated_delta_rule 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 trl 1.18.2 升到 1.19.0，chunk 出现在 tree_gated_delta_rule.tree_chunk_gated_delta_rule 的显式形参里。"
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://pypi.org/project/trl/1.19.0/#files", "publisher": "trl · PyPI"}

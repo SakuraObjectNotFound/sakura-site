@@ -1,13 +1,13 @@
 ---
 title: "outlines 1.3.3 · jsonpath-ng in the dependency manifest"
-description: "Compare the outlines manifests for 1.3.2 and 1.3.3 to see how jsonpath-ng affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In outlines, jsonpath-ng went from “unspecified” in 1.3.2 to “no direct entry” in 1.3.3."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/outlines/1.3.3/#files", "publisher": "outlines · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 outlines 1.3.2 与 1.3.3 的发行元数据，检查 jsonpath-ng 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？outlines 1.3.2 → 1.3.3，jsonpath-ng 的声明从「未限定版本」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

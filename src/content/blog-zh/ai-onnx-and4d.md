@@ -1,6 +1,6 @@
 ---
 title: "ONNX And：4 维"
-description: "在 ONNX 7 号算子集中观察逻辑与。固定 test_and4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "改动有凭有据，输出却没露出超过容差的破绽。ONNX And（opset 7，test_and4d）中，x 展平后下标 180 处的值从 False 改为 True。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

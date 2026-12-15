@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.endsWithAny with contrasting Java inputs"
-description: "Trace StringUtils.endsWithAny in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Save a seat for null at the test table. In Apache Commons Lang 3.17.0, StringUtils.endsWithAny(\"abcXYZ\", \"\") returns true and StringUtils.endsWithAny(\"abcXYZ\", (CharSequence[]) null) returns false."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.endsWithAny 检查多个候选后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "null 也来参加测试了，给它留个座。用 Apache Commons Lang 3.17.0 试一次，StringUtils.endsWithAny(\"abcXYZ\", \"\") 得到 true，StringUtils.endsWithAny(\"abcXYZ\", (CharSequence[]) null) 得到 false。"
 ---
 
 `StringUtils.endsWithAny("abcXYZ", "")` yields `true` and `StringUtils.endsWithAny("abcXYZ", (CharSequence[]) null)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

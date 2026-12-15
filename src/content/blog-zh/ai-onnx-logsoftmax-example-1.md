@@ -1,6 +1,6 @@
 ---
 title: "ONNX LogSoftmax：1"
-description: "在 ONNX 13 号算子集中观察对数概率归一化。固定 test_logsoftmax_example_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 3 行变化要记。在 ONNX LogSoftmax 的 test_logsoftmax_example_1 样例里，x 展平后下标 1 处的值从 0 改为 1，其余输入不动。"
 pubDate: 2026-05-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Geometric distribution — Checking the coverage of a median cutoff"
-description: "Failures before the first success when each attempt succeeds with probability 0.25. Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage."
+description: "Failures before the first success when each attempt succeeds with probability 0.25. The median takes the stairs. Its cumulative probability lands near 57.8125%, already past halfway."
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
+summaryZh: "单次成功率 0.25 时，第一次成功前累计的失败次数。中位数也会迈大步。这一级台阶上的累计概率约为 57.8125%，已经跨过一半。"
 ---
 
 Cumulative probability at the median ≈ **57.8125%**.

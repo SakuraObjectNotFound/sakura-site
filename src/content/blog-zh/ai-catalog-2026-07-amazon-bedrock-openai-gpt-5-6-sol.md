@@ -1,6 +1,6 @@
 ---
 title: "openai.gpt-5.6-sol 在 amazon-bedrock 的输入单价记录"
-description: "2026-07-31 的 Models.dev 记录列出了 openai.gpt-5.6-sol 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.078056 美元。"
+description: "模型负责接话，这次请计算器负责接账单。2026-07-31 的 Models.dev 给 amazon-bedrock 上的 openai.gpt-5.6-sol 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.078056 美元。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://github.com/anomalyco/models.dev/blob/9e256d7a4e751b5b7e0b1a34d75cb69c7c315230/providers/amazon-bedrock/models/openai.gpt-5.6-sol.toml", "publisher": "Models.dev"}

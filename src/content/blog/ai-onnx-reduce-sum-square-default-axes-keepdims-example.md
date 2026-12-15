@@ -1,13 +1,13 @@
 ---
 title: "ReduceSumSquare in ONNX — default axes keepdims"
-description: "Trace ReduceSumSquare on fixture test_reduce_sum_square_default_axes_keepdims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. In test_reduce_sum_square_default_axes_keepdims_example (opset 18), flat index 6 of data goes from 7 to 8."
 pubDate: 2026-09-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察沿轴求平方和。固定 test_reduce_sum_square_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。ONNX ReduceSumSquare（opset 18，test_reduce_sum_square_default_axes_keepdims_example）中，data 展平后下标 6 处的值从 7 改为 8。"
 ---
 
 The original value matters because squaring magnifies some perturbations more than others.

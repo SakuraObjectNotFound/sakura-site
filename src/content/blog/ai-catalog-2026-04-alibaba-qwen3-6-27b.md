@@ -1,13 +1,13 @@
 ---
 title: "qwen3.6-27b on alibaba: the output rate record"
-description: "The 2026-04-27 catalog entry for qwen3.6-27b records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0085152."
+description: "The model can keep talking. The calculator gets one number. Price 8,192 input and 1,000 output tokens for qwen3.6-27b on alibaba using the 2026-04-27 Models.dev snapshot. Base text cost comes to about USD 0.0085152."
 pubDate: 2026-04-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://github.com/anomalyco/models.dev/blob/fb297153e43f74a75bda866572d8e2c1e7ffe23b/providers/alibaba/models/qwen3.6-27b.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-04-27 的 Models.dev 记录列出了 qwen3.6-27b 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0085152 美元。"
+summaryZh: "模型可以多聊几句，计算器只报一个数。2026-04-27 的 Models.dev 给 alibaba 上的 qwen3.6-27b 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0085152 美元。"
 updatedDate: 2026-12-12
 ---
 

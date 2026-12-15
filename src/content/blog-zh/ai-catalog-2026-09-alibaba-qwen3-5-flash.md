@@ -1,6 +1,6 @@
 ---
 title: "qwen3.5-flash 在 alibaba 的输出单价记录"
-description: "2026-09-28 的 Models.dev 记录列出了 qwen3.5-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0012192 美元。"
+description: "小数点后面住着几位房客？按 Models.dev 2026-09-28 的 alibaba 记录，qwen3.5-flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.0012192 美元。"
 pubDate: 2026-09-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-28", "source": "https://github.com/anomalyco/models.dev/blob/5bb82699001d63ffd26e09b9a40dcea764131a4b/providers/alibaba/models/qwen3.5-flash.toml", "publisher": "Models.dev"}

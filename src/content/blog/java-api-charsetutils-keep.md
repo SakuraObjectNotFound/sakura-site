@@ -1,13 +1,13 @@
 ---
 title: "Testing CharSetUtils.keep with contrasting Java inputs"
-description: "Trace CharSetUtils.keep in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Keep this cheat sheet handy for upgrade day. In Apache Commons Lang 3.17.0, CharSetUtils.keep(\"----\", \"-\") returns ---- and CharSetUtils.keep(\"hello\", \"l\") returns ll."
 pubDate: 2026-03-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharSetUtils.keep 只保留集合内的字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "升级那天，把这份小抄翻出来。用 Apache Commons Lang 3.17.0 试一次，CharSetUtils.keep(\"----\", \"-\") 得到 ----，CharSetUtils.keep(\"hello\", \"l\") 得到 ll。"
 ---
 
 `CharSetUtils.keep("----", "-")` yields `----` and `CharSetUtils.keep("hello", "l")` yields `ll`. Run both calls again after upgrading the library and check the results against this pair.

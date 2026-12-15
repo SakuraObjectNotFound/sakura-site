@@ -1,6 +1,6 @@
 ---
 title: "weave 0.52.33 · api.publish 增加显式参数 tags"
-description: "对照 weave 的 0.52.31 和 0.52.33 两份 Python 发行文件，api.publish 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？api.publish 在 weave 0.52.33 明列了 tags，0.52.31 的签名没列这一项。"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/weave/0.52.33/#files", "publisher": "weave · PyPI"}

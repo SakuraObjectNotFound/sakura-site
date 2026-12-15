@@ -1,10 +1,10 @@
 ---
 title: "Reassemble out-of-order tool results"
-description: "Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
+description: "Tool three handed in first. Which box gets its answer? Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
 pubDate: "2026-07-11"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
+summaryZh: "第三个工具抢先交卷，答案该放哪一格？同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
 ---
 
 > Series date 2026-07-11. Written and first posted on 12 December 2026.

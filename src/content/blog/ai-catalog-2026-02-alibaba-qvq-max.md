@@ -1,13 +1,13 @@
 ---
 title: "qvq-max on alibaba: the output rate record"
-description: "The 2026-02-17 catalog entry for qvq-max records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0146304."
+description: "The prompt is longer than the reply. Is it pricier too? At alibaba rates in Models.dev on 2026-02-17, qvq-max costs about USD 0.0146304 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/alibaba/models/qvq-max.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-02-17 的 Models.dev 记录列出了 qvq-max 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0146304 美元。"
+summaryZh: "这份样例的输入比回答长，贵的也一定是它吗？按 Models.dev 2026-02-17 的 alibaba 记录，qvq-max 输入 8,192、输出 1,000 个 token，基础文本费约 0.0146304 美元。"
 updatedDate: 2026-12-12
 ---
 

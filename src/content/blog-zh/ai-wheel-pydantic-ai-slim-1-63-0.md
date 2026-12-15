@@ -1,6 +1,6 @@
 ---
 title: "pydantic-ai-slim 1.63.0 · Agent.tool 增加显式参数 args_validator"
-description: "对照 pydantic-ai-slim 的 1.62.0 和 1.63.0 两份 Python 发行文件，Agent.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。从 pydantic-ai-slim 1.62.0 升到 1.63.0，args_validator 出现在 Agent.tool 的显式形参里。"
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/pydantic-ai-slim/1.63.0/#files", "publisher": "pydantic-ai-slim · PyPI"}

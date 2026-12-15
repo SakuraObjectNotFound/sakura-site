@@ -1,13 +1,13 @@
 ---
 title: "albucore 0.0.35 · opencv-python-headless in the dependency manifest"
-description: "Compare the albucore manifests for 0.0.34 and 0.0.35 to see how opencv-python-headless affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A package has friends of friends. Direct requirements tell just one layer of the story. In albucore, opencv-python-headless went from “>=4.9.0.80” in 0.0.34 to “no direct entry” in 0.0.35."
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/albucore/0.0.35/#files", "publisher": "albucore · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 albucore 0.0.34 与 0.0.35 的发行元数据，检查 opencv-python-headless 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "包管理器有自己的朋友圈，直接依赖只占一层。albucore 0.0.34 → 0.0.35，opencv-python-headless 的声明从「>=4.9.0.80」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

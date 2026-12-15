@@ -1,6 +1,6 @@
 ---
 title: "ONNX IsNaN：非数值识别的单点扰动"
-description: "在 ONNX 20 号算子集中观察非数值识别。固定 test_isnan 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX IsNaN（opset 20，test_isnan）中，x 展平后下标 3 处的值从 2.8 改为 3.8。给输入留个记号，输出端却找不到超出容差的痕迹。"
 pubDate: 2026-06-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 2.6.13 · decorators.deprecated adds the named parameter api_name"
-description: "Comparing the 2.6.12 and 2.6.13 Python distributions reveals a change to decorators.deprecated. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? pymilvus 2.6.13 adds api_name to the named parameters of decorators.deprecated compared with 2.6.12."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/pymilvus/2.6.13/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 2.6.12 和 2.6.13 两份 Python 发行文件，decorators.deprecated 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？pymilvus 2.6.12 → 2.6.13，decorators.deprecated 新增显式参数 api_name。"
 updatedDate: 2026-12-12
 ---
 

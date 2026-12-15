@@ -1,13 +1,13 @@
 ---
 title: "F distribution — Finding a cutoff for 90% coverage"
-description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom. Line up the distribution. The P90 ticket reads about 2.39402226."
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12。给分布排队，P90 的号码牌约为 2.39402226。"
 ---
 
 90th percentile ≈ **2.39402226**.

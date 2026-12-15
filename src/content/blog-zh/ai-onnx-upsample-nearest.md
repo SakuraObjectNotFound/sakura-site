@@ -1,6 +1,6 @@
 ---
 title: "ONNX Upsample：最近邻"
-description: "在 ONNX 9 号算子集中观察上采样。固定 test_upsample_nearest 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，6 个输出位置的差异越过了容差。在 ONNX Upsample 的 test_upsample_nearest 样例里，X 展平后下标 2 处的值从 3 改为 4，其余输入不动。"
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "milvus-haystack 0.1.0 · the Python installation requirement"
-description: "Compare the milvus-haystack manifests for 0.0.18 and 0.1.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In milvus-haystack, Requires-Python went from “>=3.8” in 0.0.18 to “>=3.10” in 0.1.0. Read the fine print once more from inside the build image."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/milvus-haystack/0.1.0/#files", "publisher": "milvus-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 milvus-haystack 0.0.18 与 0.1.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "milvus-haystack 0.0.18 → 0.1.0，Requires-Python 的声明从「>=3.8」变为「>=3.10」。这个版本号值得在构建镜像里再念一遍。"
 updatedDate: 2026-12-12
 ---
 

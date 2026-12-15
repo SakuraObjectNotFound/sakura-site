@@ -1,6 +1,6 @@
 ---
 title: "ONNX DynamicQuantizeLinear：动态量化的单点扰动"
-description: "在 ONNX 11 号算子集中观察动态量化。固定 test_dynamicquantizelinear 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端只留下一枚超过容差的脚印。ONNX DynamicQuantizeLinear（opset 11，test_dynamicquantizelinear）中，x 展平后下标 3 处的值从 -2.5 改为 -1.5。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

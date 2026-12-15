@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 4.0.0 · Prompts.create adds the named parameter tags"
-description: "Comparing the 3.8.0 and 4.0.0 Python distributions reveals a change to Prompts.create. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. arize-phoenix-client 4.0.0 adds tags to the named parameters of Prompts.create compared with 3.8.0."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/arize-phoenix-client/4.0.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 3.8.0 和 4.0.0 两份 Python 发行文件，Prompts.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。arize-phoenix-client 3.8.0 → 4.0.0，Prompts.create 新增显式参数 tags。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.14.0 · run_helpers.ensure_traceable adds the named parameter agent_id"
-description: "Comparing the 0.13.0 and 0.14.0 Python distributions reveals a change to run_helpers.ensure_traceable. The source definitions identify the named parameters and which ones have no default."
+description: "Compare run_helpers.ensure_traceable in langsmith 0.13.0 and 0.14.0. The newer signature names agent_id explicitly. Another named slot. Does your call actually need to fill it?"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/langsmith/0.14.0/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.13.0 和 0.14.0 两份 Python 发行文件，run_helpers.ensure_traceable 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 langsmith 0.13.0 升到 0.14.0，agent_id 出现在 run_helpers.ensure_traceable 的显式形参里。签名变长了一点，调用时要不要多写一项？"
 updatedDate: 2026-12-12
 ---
 

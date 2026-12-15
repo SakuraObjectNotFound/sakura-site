@@ -1,13 +1,13 @@
 ---
 title: "elasticsearch-haystack 5.0.0 · the Python installation requirement"
-description: "Compare the elasticsearch-haystack manifests for 4.2.0 and 5.0.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In elasticsearch-haystack, Requires-Python went from “>=3.9” in 4.2.0 to “>=3.10” in 5.0.0. Ask both machines for a version number. Who gets an admission ticket?"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/elasticsearch-haystack/5.0.0/#files", "publisher": "elasticsearch-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 elasticsearch-haystack 4.2.0 与 5.0.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "elasticsearch-haystack 4.2.0 → 5.0.0，Requires-Python 的声明从「>=3.9」变为「>=3.10」。电脑和服务器各报一个数，看看谁能拿到安装入场券。"
 updatedDate: 2026-12-12
 ---
 

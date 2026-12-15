@@ -1,6 +1,6 @@
 ---
 title: "用 Java 查一笔订单，读懂 MCP 和 Skill"
-description: "客服问“包裹到哪儿了？”跟着一个订单号走过模型、工具和 Java 服务，看看谁负责查单，谁决定能看哪些字段。"
+description: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "connections"}

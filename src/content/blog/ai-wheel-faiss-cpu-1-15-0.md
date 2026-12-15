@@ -1,13 +1,13 @@
 ---
 title: "faiss-cpu 1.15.0 · swigfaiss.get_extra_distance_computer drops the named parameter nb"
-description: "Comparing the 1.14.3 and 1.15.0 Python distributions reveals a change to swigfaiss.get_extra_distance_computer. The source definitions identify the named parameters and which ones have no default."
+description: "From faiss-cpu 1.14.3 to 1.15.0, swigfaiss.get_extra_distance_computer drops nb from its explicit parameter list. A vacant seat on the parameter list. Look for clues at the call site."
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-03", "source": "https://pypi.org/project/faiss-cpu/1.15.0/#files", "publisher": "faiss-cpu · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 faiss-cpu 的 1.14.3 和 1.15.0 两份 Python 发行文件，swigfaiss.get_extra_distance_computer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "faiss-cpu 1.14.3 → 1.15.0，swigfaiss.get_extra_distance_computer 不再显式列出 nb。参数表上空了个座，往调用处找找线索。"
 updatedDate: 2026-12-12
 ---
 

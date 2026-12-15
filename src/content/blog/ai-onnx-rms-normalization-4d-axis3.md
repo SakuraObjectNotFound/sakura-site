@@ -1,13 +1,13 @@
 ---
 title: "RMSNormalization in ONNX — 4d axis3"
-description: "Trace RMSNormalization on fixture test_rms_normalization_4d_axis3 at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_rms_normalization_4d_axis3 (opset 23) while flat index 60 of X goes from -0.6724604 to 0.3275396. One number edited, 5 output differences to circle."
 pubDate: 2026-01-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察均方根归一化。固定 test_rms_normalization_4d_axis3 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX RMSNormalization 的 test_rms_normalization_4d_axis3 样例里，X 展平后下标 60 处的值从 -0.6724604 改为 0.3275396，其余输入不动。只动了一个数，输出却要画 5 个圈才能标完。"
 ---
 
 The root-mean-square denominator couples values across the normalized axes.

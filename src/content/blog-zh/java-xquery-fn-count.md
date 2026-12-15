@@ -1,6 +1,6 @@
 ---
 title: "数出结果中的条目：Java 查询实验 count"
-description: "在 Java 17 中用 Saxon-HE 12.5 数出结果中的条目。本例并排记录每次查询返回的条目数量和内容，跟踪 count 在不同输入上的结果。"
+description: "单看数量像复制粘贴，展开内容再判断。从 count( (((), (), ()), (), (), (), ()) ) eq 0 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:integer。"
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

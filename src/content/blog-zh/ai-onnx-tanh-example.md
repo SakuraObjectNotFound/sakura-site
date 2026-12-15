@@ -1,6 +1,6 @@
 ---
 title: "ONNX Tanh：双曲正切的单点扰动，输入形状为 [3]"
-description: "在 ONNX 13 号算子集中观察双曲正切。固定 test_tanh_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX Tanh（opset 13，test_tanh_example）中，x 展平后下标 1 处的值从 0 改为 1。"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

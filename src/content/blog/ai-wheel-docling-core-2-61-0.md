@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.61.0 · TableData.get_row_bounding_boxes adds the named parameter minimal"
-description: "Comparing the 2.60.2 and 2.61.0 Python distributions reveals a change to TableData.get_row_bounding_boxes. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. TableData.get_row_bounding_boxes names minimal explicitly in docling-core 2.61.0. The 2.60.2 signature leaves it off the list."
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://pypi.org/project/docling-core/2.61.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.60.2 和 2.61.0 两份 Python 发行文件，TableData.get_row_bounding_boxes 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。TableData.get_row_bounding_boxes 在 docling-core 2.61.0 明列了 minimal，2.60.2 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

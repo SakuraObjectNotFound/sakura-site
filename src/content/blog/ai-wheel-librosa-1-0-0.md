@@ -1,13 +1,13 @@
 ---
 title: "librosa 1.0.0 · audio.stream adds the named parameter sr"
-description: "Comparing the 0.11.0 and 1.0.0 Python distributions reveals a change to audio.stream. The source definitions identify the named parameters and which ones have no default."
+description: "librosa 1.0.0 adds sr to the named parameters of audio.stream compared with 0.11.0. This name now answers roll call in the signature."
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/librosa/1.0.0/#files", "publisher": "librosa · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 librosa 的 0.11.0 和 1.0.0 两份 Python 发行文件，audio.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "librosa 0.11.0 → 1.0.0，audio.stream 新增显式参数 sr。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

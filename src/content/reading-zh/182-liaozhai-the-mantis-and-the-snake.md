@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "螳螂捕蛇"
-description: "循着山崖上的响声走近，巨蛇之外还有另一位主角。"
+description: "山崖上闹出这么大动静，先别只盯着那条大蛇。往小处看。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

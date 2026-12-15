@@ -1,6 +1,6 @@
 ---
 title: "Checking Qianfan-OCR on a two-column page"
-description: "Qianfan-OCR combines layout analysis and transcription and can produce layout information before the final text. On two-column pages, reading order and character recognition deserve separate checks."
+description: "Read across two columns and unrelated paragraphs start a conversation. Check reading order with Qianfan-OCR layout cues."
 pubDate: 2026-03-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://arxiv.org/abs/2603.13398v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "Qianfan-OCR 把版面分析与文档转写放进同一模型，可在给出正文前生成版面信息。对两栏资料，段落先后和单个字的识别准确度应分别核验。"
+summaryZh: "两栏文字被读成一段，相邻两篇文章就开始隔行聊天。用千帆 OCR 的版面信息检查阅读顺序。"
 ---
 
 ## Make an ordering error easy to spot

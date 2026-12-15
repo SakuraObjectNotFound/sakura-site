@@ -1,6 +1,6 @@
 ---
 title: "ultralytics 8.4.43 · utils.convert_ndjson_to_yolo_if_needed 的新定义"
-description: "逐项比对 ultralytics 8.4.42 与 8.4.43 的 Python 源文件，本次记录定位到 utils.convert_ndjson_to_yolo_if_needed。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "先认门牌，再决定要不要把它写进调用代码。ultralytics 8.4.42 → 8.4.43，新版源码里找到了 utils.convert_ndjson_to_yolo_if_needed，旧包同一路径没有对应定义。"
 pubDate: 2026-04-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-28", "source": "https://pypi.org/project/ultralytics/8.4.43/#files", "publisher": "ultralytics · PyPI"}

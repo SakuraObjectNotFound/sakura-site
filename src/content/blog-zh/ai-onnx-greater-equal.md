@@ -1,6 +1,6 @@
 ---
 title: "ONNX GreaterOrEqual：均分"
-description: "在 ONNX 16 号算子集中观察大于等于比较。固定 test_greater_equal 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX GreaterOrEqual 的 test_greater_equal 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。输出集体保密，容差之外找不到一条线索。"
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

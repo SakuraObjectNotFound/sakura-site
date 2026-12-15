@@ -1,6 +1,6 @@
 ---
 title: "agno 2.6.19 · router.agent_continue_response_streamer 增加显式参数 input"
-description: "对照 agno 的 2.6.18 和 2.6.19 两份 Python 发行文件，router.agent_continue_response_streamer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。从 agno 2.6.18 升到 2.6.19，input 出现在 router.agent_continue_response_streamer 的显式形参里。"
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://pypi.org/project/agno/2.6.19/#files", "publisher": "agno · PyPI"}

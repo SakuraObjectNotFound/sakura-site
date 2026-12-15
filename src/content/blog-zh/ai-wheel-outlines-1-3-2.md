@@ -1,6 +1,6 @@
 ---
 title: "outlines 1.3.2 · backends.get_json_schema_logits_processor 增加显式参数 whitespace_pattern"
-description: "对照 outlines 的 1.3.1 和 1.3.2 两份 Python 发行文件，backends.get_json_schema_logits_processor 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。outlines 1.3.1 → 1.3.2，backends.get_json_schema_logits_processor 新增显式参数 whitespace_pattern。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/outlines/1.3.2/#files", "publisher": "outlines · PyPI"}

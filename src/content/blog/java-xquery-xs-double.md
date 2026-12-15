@@ -1,13 +1,13 @@
 ---
 title: "Evaluating double on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine double. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with 1 div xs:double(\"-0\") ne 1 div xs:double(\"0\"). Saxon-HE 12.5 returns one item per query with these types in order — xs:boolean → xs:string. Same headcount. Can one type safely handle every result?"
 pubDate: 2026-05-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 在 Java 中转换双精度数。本例并排记录每次查询返回的条目数量和内容，跟踪 double 在不同输入上的结果。"
+summaryZh: "从 1 div xs:double(\"-0\") ne 1 div xs:double(\"0\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:string。同样的条目数，能放心用同一个类型接吗？"
 ---
 
 The first query is `1 div xs:double("-0") ne 1 div xs:double("0")`.

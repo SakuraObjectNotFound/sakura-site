@@ -1,6 +1,6 @@
 ---
 title: "huggingface-hub 1.12.0 · HfApi.list_buckets 增加显式参数 search"
-description: "对照 huggingface-hub 的 1.11.0 和 1.12.0 两份 Python 发行文件，HfApi.list_buckets 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？从 huggingface-hub 1.11.0 升到 1.12.0，search 出现在 HfApi.list_buckets 的显式形参里。"
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-24", "source": "https://pypi.org/project/huggingface-hub/1.12.0/#files", "publisher": "huggingface-hub · PyPI"}

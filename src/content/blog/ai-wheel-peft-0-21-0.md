@@ -1,13 +1,13 @@
 ---
 title: "peft 0.21.0 · UniLoraLayer.update_layer adds the named parameter config"
-description: "Comparing the 0.20.0 and 0.21.0 Python distributions reveals a change to UniLoraLayer.update_layer. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. UniLoraLayer.update_layer names config explicitly in peft 0.21.0. The 0.20.0 signature leaves it off the list."
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://pypi.org/project/peft/0.21.0/#files", "publisher": "peft · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 peft 的 0.20.0 和 0.21.0 两份 Python 发行文件，UniLoraLayer.update_layer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。UniLoraLayer.update_layer 在 peft 0.21.0 明列了 config，0.20.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

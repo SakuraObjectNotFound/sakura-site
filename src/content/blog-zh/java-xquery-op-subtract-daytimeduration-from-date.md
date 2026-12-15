@@ -1,6 +1,6 @@
 ---
 title: "日时分秒时长与日期求差：Java 查询实验 subtract-dayTimeDuration-from-date"
-description: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长与日期求差。本例并排记录每次查询返回的条目数量和内容，跟踪 subtract-dayTimeDuration-from-date 在不同输入上的结果。"
+description: "从 xs:date(\"2000-10-30\") - xs:dayTimeDuration(\"P3DT1H15M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"2000-10-26\" → \"1983-11-17Z\" → \"1970-01-01Z\"。同样的条目数，能放心用同一个类型接吗？"
 pubDate: 2026-04-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,10 +1,10 @@
 ---
 title: "Break similarity ties deterministically"
-description: "Quantisation can produce equal scores. Use a stable document ID as the secondary key so pagination and regression tests agree across runs."
+description: "Tied results keep swapping seats between page loads. Quantisation can produce equal scores. Use a stable document ID as the secondary key so pagination and regression tests agree across runs."
 pubDate: "2026-09-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
+summaryZh: "同分选手一刷新就换座，翻页的人可要眼花了。量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
 ---
 
 > Series date 2026-09-26. Written and first posted on 12 December 2026.

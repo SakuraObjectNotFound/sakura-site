@@ -1,6 +1,6 @@
 ---
 title: "albucore 0.1.6 · weighted.multiply_add_numkong 的新定义"
-description: "逐项比对 albucore 0.1.5 与 0.1.6 的 Python 源文件，本次记录定位到 weighted.multiply_add_numkong。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "名字找到了，接着看看签名里写了谁。albucore 0.1.5 → 0.1.6，新版源码里找到了 weighted.multiply_add_numkong，旧包同一路径没有对应定义。"
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/albucore/0.1.6/#files", "publisher": "albucore · PyPI"}

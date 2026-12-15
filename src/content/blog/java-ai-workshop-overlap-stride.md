@@ -1,13 +1,13 @@
 ---
 title: "Computing the next chunk start with overlap"
-description: "A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds."
+description: "Two chunks share a few lines. Where should the next cut land? A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
+summaryZh: "两个切片共用一截，下一刀可别照着上一刀的终点切。分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
 ---
 
 Archive date 2026-06-24. First published on 2026-12-12.

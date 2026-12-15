@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.1.9 · BaseChatOpenAI.get_num_tokens_from_messages adds the named parameter allow_fetching_images"
-description: "Comparing the 1.1.8 and 1.1.9 Python distributions reveals a change to BaseChatOpenAI.get_num_tokens_from_messages. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. BaseChatOpenAI.get_num_tokens_from_messages names allow_fetching_images explicitly in langchain-openai 1.1.9. The 1.1.8 signature leaves it off the list."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/langchain-openai/1.1.9/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 的 1.1.8 和 1.1.9 两份 Python 发行文件，BaseChatOpenAI.get_num_tokens_from_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。BaseChatOpenAI.get_num_tokens_from_messages 在 langchain-openai 1.1.9 明列了 allow_fetching_images，1.1.8 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

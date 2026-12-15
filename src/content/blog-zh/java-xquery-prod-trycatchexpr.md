@@ -1,6 +1,6 @@
 ---
 title: "处理查询异常：Java 查询实验 TryCatchExpr"
-description: "在 Java 17 中用 Saxon-HE 12.5 处理查询异常。本例并排记录每次查询返回的条目数量和内容，跟踪 TryCatchExpr 在不同输入上的结果。"
+description: "表格里都像空白，先让 Saxon 数数再说。从 try { 1 div 0 } catch * { \"Division by zero\" } 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、0 项。"
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

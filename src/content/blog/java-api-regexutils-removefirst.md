@@ -1,13 +1,13 @@
 ---
 title: "Testing RegExUtils.removeFirst with contrasting Java inputs"
-description: "Trace RegExUtils.removeFirst in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, RegExUtils.removeFirst(\"any\", \"\") returns any and RegExUtils.removeFirst(\"abc\", \".?\") returns bc. The zero-length string gets a speaking part."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.removeFirst 只去除第一处正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，RegExUtils.removeFirst(\"any\", \"\") 得到 any，RegExUtils.removeFirst(\"abc\", \".?\") 得到 bc。长度为零的字符串也有戏份。"
 ---
 
 `RegExUtils.removeFirst("any", "")` yields `any` and `RegExUtils.removeFirst("abc", ".?")` yields `bc`. Run both calls again after upgrading the library and check the results against this pair.

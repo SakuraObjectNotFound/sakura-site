@@ -1,6 +1,6 @@
 ---
 title: "忽略大小写查找子串（StringUtils.containsIgnoreCase）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.containsIgnoreCase 忽略大小写查找子串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.containsIgnoreCase(\"\", \"\") 得到 true，StringUtils.containsIgnoreCase(\"\", \"a\") 得到 false。别把那对空引号当成排版失误。"
 pubDate: 2026-08-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

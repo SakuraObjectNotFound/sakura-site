@@ -1,6 +1,6 @@
 ---
 title: "从地区标识恢复 Locale（LocaleUtils.toLocale）"
-description: "用 Apache Commons Lang 3.17.0 的 LocaleUtils.toLocale 从地区标识恢复 Locale。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，LocaleUtils.toLocale(\"en_001_US_POSIX\") 得到 en_001_US_POSIX，LocaleUtils.toLocale(Locale.getDefault()) 得到 \"\"。"
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

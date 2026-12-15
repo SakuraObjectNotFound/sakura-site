@@ -1,6 +1,6 @@
 ---
 title: "判断字母数字混合字段（StringUtils.isAlphanumeric）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.isAlphanumeric 判断字母数字混合字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "长度为零的字符串也有戏份。用 Apache Commons Lang 3.17.0 试一次，StringUtils.isAlphanumeric(\"\") 得到 false，StringUtils.isAlphanumeric(\"a\") 得到 true。"
 pubDate: 2026-10-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

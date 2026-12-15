@@ -1,6 +1,6 @@
 ---
 title: "tritonclient 2.70.0 · ml-dtypes 的依赖声明有变化"
-description: "对照 tritonclient 2.69.0 与 2.70.0 的发行元数据，检查 ml-dtypes 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "tritonclient 2.69.0 → 2.70.0，ml-dtypes 的声明从「未列入直接依赖」变为「<=0.5.4」。包管理器有自己的朋友圈，直接依赖只占一层。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/tritonclient/2.70.0/#files", "publisher": "tritonclient · PyPI"}

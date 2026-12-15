@@ -1,6 +1,6 @@
 ---
 title: "从日期时间中取年份：Java 查询实验 year-from-dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 从日期时间中取年份。本例并排记录每次查询返回的条目数量和内容，跟踪 year-from-dateTime 在不同输入上的结果。"
+description: "座位都坐满了，看看每轮坐的是谁。从 fn:year-from-dateTime(xs:dateTime(\"1999-12-31T19:20:00\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"1999\" → \"1996\" → \"1970\"。"
 pubDate: 2026-01-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "keras 3.13.2 · TFSMLayer.from_config appears in the wheel"
-description: "A comparison of keras 3.13.1 and 3.13.2 locates a change at TFSMLayer.from_config. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. keras 3.13.2 defines TFSMLayer.from_config. The same path in 3.13.1 has no matching definition."
 pubDate: 2026-01-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-30", "source": "https://pypi.org/project/keras/3.13.2/#files", "publisher": "keras · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 keras 3.13.1 与 3.13.2 的 Python 源文件，本次记录定位到 TFSMLayer.from_config。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。keras 3.13.1 → 3.13.2，新版源码里找到了 TFSMLayer.from_config，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.3.0 · OpenAIModel.generate_samples 增加显式参数 audio"
-description: "对照 deepeval 的 4.2.9 和 4.3.0 两份 Python 发行文件，OpenAIModel.generate_samples 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。从 deepeval 4.2.9 升到 4.3.0，audio 出现在 OpenAIModel.generate_samples 的显式形参里。"
 pubDate: 2026-10-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-15", "source": "https://pypi.org/project/deepeval/4.3.0/#files", "publisher": "deepeval · PyPI"}

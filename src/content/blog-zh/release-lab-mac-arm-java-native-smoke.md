@@ -1,6 +1,6 @@
 ---
 title: "在 Apple 芯片上检查 ONNX Runtime 的 Java 原生库"
-description: "ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。"
+description: "Java 说跨平台，原生库请你先报一下芯片型号。ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

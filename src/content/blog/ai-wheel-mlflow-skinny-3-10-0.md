@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.10.0 · AbstractStore.link_prompts_to_trace adds the named parameter trace_id"
-description: "Comparing the 3.9.0 and 3.10.0 Python distributions reveals a change to AbstractStore.link_prompts_to_trace. The source definitions identify the named parameters and which ones have no default."
+description: "AbstractStore.link_prompts_to_trace names trace_id explicitly in mlflow-skinny 3.10.0. The 3.9.0 signature leaves it off the list. Give that old call a checkup against the new parameter list."
 pubDate: 2026-02-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-20", "source": "https://pypi.org/project/mlflow-skinny/3.10.0/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.9.0 和 3.10.0 两份 Python 发行文件，AbstractStore.link_prompts_to_trace 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "AbstractStore.link_prompts_to_trace 在 mlflow-skinny 3.10.0 明列了 trace_id，3.9.0 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

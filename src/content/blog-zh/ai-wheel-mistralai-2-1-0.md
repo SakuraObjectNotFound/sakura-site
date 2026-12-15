@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.1.0 · Chat.stream 增加显式参数 additional_properties"
-description: "对照 mistralai 的 2.0.5 和 2.1.0 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Chat.stream 在 mistralai 2.1.0 明列了 additional_properties，2.0.5 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/mistralai/2.1.0/#files", "publisher": "mistralai · PyPI"}

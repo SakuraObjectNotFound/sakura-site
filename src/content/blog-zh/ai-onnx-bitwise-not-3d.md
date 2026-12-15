@@ -1,6 +1,6 @@
 ---
 title: "ONNX BitwiseNot：3 维"
-description: "在 ONNX 18 号算子集中观察按位取反。固定 test_bitwise_not_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX BitwiseNot（opset 18，test_bitwise_not_3d）中，x 展平后下标 30 处的值从 49714 改为 49715。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

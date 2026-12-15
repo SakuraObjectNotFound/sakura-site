@@ -1,13 +1,13 @@
 ---
 title: "tantivy 0.27.0 · the Python installation requirement"
-description: "Compare the tantivy manifests for 0.26.2 and 0.27.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Remember to check the interpreter reading your upgrade list. In tantivy, Requires-Python went from “>=3.10” in 0.26.2 to “>=3.11” in 0.27.0."
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-22", "source": "https://pypi.org/project/tantivy/0.27.0/#files", "publisher": "tantivy · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 tantivy 0.26.2 与 0.27.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "升级清单上，别漏了那位负责念清单的解释器。tantivy 0.26.2 → 0.27.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Google 展示面向团队的 minis，重复工作如何交接"
-description: "Google 在扩展企业版 Gemini agent 时预览了称作 minis 的专用助手，列举入职流程、每周销售进展和发布准备等任务。公告区分了个人使用与团队协作的场景。"
+description: "每周一都要解释一遍的工作，能不能只解释一次？看看 Google 预览的 Gemini minis，交接时别漏了那句「遇到例外找谁」。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "publisher": "Google"}

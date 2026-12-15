@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "魁星"
-description: "房中忽然大亮，持笔的身影让读书人以为前程已定。"
+description: "灯都不用点，屋里亮出一位执笔人。书生的前程这就算落笔了吗？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

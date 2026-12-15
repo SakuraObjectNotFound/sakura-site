@@ -1,13 +1,13 @@
 ---
 title: "Evaluating string on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine string. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with fn:string(xs:nonNegativeInteger(\"0\")). Saxon-HE 12.5 returns one item per query with these values in order — \"0\" → \"65535\" → \"44633\". A tie on count. Values and types get the tiebreaker."
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 读取字符串值。本例并排记录每次查询返回的条目数量和内容，跟踪 string 在不同输入上的结果。"
+summaryZh: "从 fn:string(xs:nonNegativeInteger(\"0\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"0\" → \"65535\" → \"44633\"。数量打成平手，内容和类型还得加赛。"
 ---
 
 The first query is `fn:string(xs:nonNegativeInteger("0"))`.

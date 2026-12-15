@@ -1,13 +1,13 @@
 ---
 title: "moonshotai/Kimi-K3 on togetherai: the output rate record"
-description: "The 2026-07-27 catalog entry for moonshotai/Kimi-K3 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.039576."
+description: "Which line on the bill grows when you ask for more detail? Price 8,192 input and 1,000 output tokens for moonshotai/Kimi-K3 on togetherai using the 2026-07-27 Models.dev snapshot. Base text cost comes to about USD 0.039576."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://github.com/anomalyco/models.dev/blob/236d2dd99aa439e82dce4e375a938f1a473cf5bc/providers/togetherai/models/moonshotai/Kimi-K3.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "togetherai"]
 featured: false
 draft: false
-summaryZh: "2026-07-27 的 Models.dev 记录列出了 moonshotai/Kimi-K3 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.039576 美元。"
+summaryZh: "一句“再详细点”，会让账单的哪一栏长高？2026-07-27 的 Models.dev 给 togetherai 上的 moonshotai/Kimi-K3 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.039576 美元。"
 updatedDate: 2026-12-12
 ---
 

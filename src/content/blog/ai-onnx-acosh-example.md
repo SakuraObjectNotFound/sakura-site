@@ -1,13 +1,13 @@
 ---
 title: "Acosh in ONNX — a one-element change"
-description: "Trace Acosh on fixture test_acosh_example at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_acosh_example (opset 22) while flat index 1 of x goes from 2.718282 to 3.718282. Just one footprint at the output clears the tolerance."
 pubDate: 2026-09-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反双曲余弦。固定 test_acosh_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Acosh 的 test_acosh_example 样例里，x 展平后下标 1 处的值从 2.718282 改为 3.718282，其余输入不动。输出端只留下一枚超过容差的脚印。"
 ---
 
 Real outputs require inputs at least one.

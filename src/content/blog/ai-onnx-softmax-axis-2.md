@@ -1,13 +1,13 @@
 ---
 title: "Softmax in ONNX — axis 2"
-description: "Trace Softmax on fixture test_softmax_axis_2 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A ripple reaches 5 output positions beyond tolerance. In test_softmax_axis_2 (opset 13), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-07-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察归一化概率。固定 test_softmax_axis_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这次有连锁反应，5 个输出位置的差异越过了容差。ONNX Softmax（opset 13，test_softmax_axis_2）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 Changing one logit can move the probabilities of other classes in the same slice.

@@ -1,13 +1,13 @@
 ---
 title: "qwen3.5-flash on alibaba: the output rate record"
-description: "The 2026-09-28 catalog entry for qwen3.5-flash records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0012192."
+description: "How many guests live after the decimal point? At alibaba rates in Models.dev on 2026-09-28, qwen3.5-flash costs about USD 0.0012192 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-09-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-28", "source": "https://github.com/anomalyco/models.dev/blob/5bb82699001d63ffd26e09b9a40dcea764131a4b/providers/alibaba/models/qwen3.5-flash.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-09-28 的 Models.dev 记录列出了 qwen3.5-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0012192 美元。"
+summaryZh: "小数点后面住着几位房客？按 Models.dev 2026-09-28 的 alibaba 记录，qwen3.5-flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.0012192 美元。"
 updatedDate: 2026-12-12
 ---
 

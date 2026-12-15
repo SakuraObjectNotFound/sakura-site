@@ -1,6 +1,6 @@
 ---
 title: "提取文本中的数字字符（StringUtils.getDigits）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.getDigits 提取文本中的数字字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getDigits(\"1000$\") 得到 1000，StringUtils.getDigits(\"(541) 754-3010\") 得到 5417543010。"
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

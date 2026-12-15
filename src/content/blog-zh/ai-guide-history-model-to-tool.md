@@ -1,6 +1,6 @@
 ---
 title: "从 Transformer 到工具调用：同一个请假问题，四种能力"
-description: "用“我周五能请假吗”读懂四个发展节点：建模文字关系、查找外部资料、学习遵循指令和连接业务工具。"
+description: "「周五能请假吗？」一句话从 Transformer 问到工具调用。看看模型什么时候读懂了你，什么时候才查得到假期余额。"
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}

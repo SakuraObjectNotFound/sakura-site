@@ -1,13 +1,13 @@
 ---
 title: "atomic-agents 2.6.0 · SchemaTransformer.create_model_from_schema adds the named parameter is_output_schema"
-description: "Comparing the 2.5.0 and 2.6.0 Python distributions reveals a change to SchemaTransformer.create_model_from_schema. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare SchemaTransformer.create_model_from_schema in atomic-agents 2.5.0 and 2.6.0. The newer signature names is_output_schema explicitly."
 pubDate: 2026-01-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-03", "source": "https://pypi.org/project/atomic-agents/2.6.0/#files", "publisher": "atomic-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 atomic-agents 的 2.5.0 和 2.6.0 两份 Python 发行文件，SchemaTransformer.create_model_from_schema 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 atomic-agents 2.5.0 升到 2.6.0，is_output_schema 出现在 SchemaTransformer.create_model_from_schema 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

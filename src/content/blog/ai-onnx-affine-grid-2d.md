@@ -1,13 +1,13 @@
 ---
 title: "AffineGrid in ONNX — 2d"
-description: "Trace AffineGrid on fixture test_affine_grid_2d at opset 20. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Spot the difference gets busy with 30 changed output values. In test_affine_grid_2d (opset 20), flat index 6 of theta goes from 0.8357884 to 1.835788."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 20 号算子集中观察仿射采样网格。固定 test_affine_grid_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "找不同有点费眼睛，这一轮输出共变了 30 处。ONNX AffineGrid（opset 20，test_affine_grid_2d）中，theta 展平后下标 6 处的值从 0.8357884 改为 1.835788。"
 ---
 
 A single transform coefficient can shift an entire row or column of sampling coordinates.

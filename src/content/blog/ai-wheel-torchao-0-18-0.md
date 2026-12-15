@@ -1,13 +1,13 @@
 ---
 title: "torchao 0.18.0 · api.gptq_quantize adds the named parameter W_t"
-description: "Comparing the 0.17.0 and 0.18.0 Python distributions reveals a change to api.gptq_quantize. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. api.gptq_quantize names W_t explicitly in torchao 0.18.0. The 0.17.0 signature leaves it off the list."
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-03", "source": "https://pypi.org/project/torchao/0.18.0/#files", "publisher": "torchao · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torchao 的 0.17.0 和 0.18.0 两份 Python 发行文件，api.gptq_quantize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。api.gptq_quantize 在 torchao 0.18.0 明列了 W_t，0.17.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

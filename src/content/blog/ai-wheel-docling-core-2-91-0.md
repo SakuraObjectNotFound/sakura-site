@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.91.0 · DoclingDocument.add_list_item adds the named parameter source"
-description: "Comparing the 2.90.0 and 2.91.0 Python distributions reveals a change to DoclingDocument.add_list_item. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. docling-core 2.91.0 adds source to the named parameters of DoclingDocument.add_list_item compared with 2.90.0."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/docling-core/2.91.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.90.0 和 2.91.0 两份 Python 发行文件，DoclingDocument.add_list_item 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。docling-core 2.90.0 → 2.91.0，DoclingDocument.add_list_item 新增显式参数 source。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "还原 HTML 3 字符实体（StringEscapeUtils.unescapeHtml3）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeHtml3 还原 HTML 3 字符实体。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeHtml3(\"Hello&;World\") 得到 Hello&;World，StringEscapeUtils.unescapeHtml3(\"Hello&#;World\") 得到 Hello&#;World。方法名没讲完的故事，让两个输入接着讲。"
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.5.0 · server.responses_endpoint 增加显式参数 request"
-description: "对照 mlx-vlm 的 0.4.4 和 0.5.0 两份 Python 发行文件，server.responses_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。server.responses_endpoint 在 mlx-vlm 0.5.0 明列了 request，0.4.4 的签名没列这一项。"
 pubDate: 2026-05-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-06", "source": "https://pypi.org/project/mlx-vlm/0.5.0/#files", "publisher": "mlx-vlm · PyPI"}

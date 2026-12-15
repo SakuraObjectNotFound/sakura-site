@@ -3,8 +3,8 @@ category: short-fiction
 weight: 12
 titleEn: "The Grove of Birdsong"
 titleZh: "鸟语林"
-descriptionEn: "Chen Xiaoshou’s campus story uses a caged bird sanctuary to reflect on exclusion, loneliness, and belated guilt."
-descriptionZh: "陈小手的校园短篇借鸟语林映照群体排斥、孤独与迟来的愧疚。"
+descriptionEn: "A chorus of birds, a schoolmate nobody heard. Chen Xiaoshou writes about exclusion and the slow arrival of remorse."
+descriptionZh: "鸟语林里有许多声音，也有人没被听见。陈小手写校园里的孤独和迟来的愧疚。"
 bylineEn: "Chen Xiaoshou · short story, October, issue 5 (2026)"
 bylineZh: "陈小手 · 短篇小说，发表于《十月》2026 年第 5 期"
 signalEn: "Selected by China Writers Network’s monthly reading panel"

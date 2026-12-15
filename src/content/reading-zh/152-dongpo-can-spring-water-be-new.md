@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "记梦参寥茶诗"
-description: "梦中的两句茶诗，留下一个关于清明淘井的问题。"
+description: "做梦得了两句茶诗，醒来还得琢磨清明淘井的事。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

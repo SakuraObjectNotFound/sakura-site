@@ -1,6 +1,6 @@
 ---
 title: "年月时长与日期相加：Java 查询实验 add-yearMonthDuration-to-date"
-description: "在 Java 17 中用 Saxon-HE 12.5 年月时长与日期相加。本例并排记录每次查询返回的条目数量和内容，跟踪 add-yearMonthDuration-to-date 在不同输入上的结果。"
+description: "数完条目先别下班，再翻翻每一项的名牌。从 xs:date(\"2000-10-30\") + xs:yearMonthDuration(\"P1Y2M\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"2001-12-30\" → \"2030-12-31Z\" → \"1970-01-01Z\"。"
 pubDate: 2026-01-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

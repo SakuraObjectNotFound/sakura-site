@@ -1,6 +1,6 @@
 ---
 title: "langchain 1.3.0 · factory.create_agent 增加显式参数 transformers"
-description: "对照 langchain 的 1.2.18 和 1.3.0 两份 Python 发行文件，factory.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "两份 wheel 摊在桌上，多出来的座位留给了谁？langchain 1.2.18 → 1.3.0，factory.create_agent 新增显式参数 transformers。"
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/langchain/1.3.0/#files", "publisher": "langchain · PyPI"}

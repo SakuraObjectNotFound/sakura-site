@@ -1,13 +1,13 @@
 ---
 title: "cohere 5.20.6 · Client.embed adds the named parameter output_dimension"
-description: "Comparing the 5.20.5 and 5.20.6 Python distributions reveals a change to Client.embed. The source definitions identify the named parameters and which ones have no default."
+description: "Client.embed names output_dimension explicitly in cohere 5.20.6. The 5.20.5 signature leaves it off the list. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-18", "source": "https://pypi.org/project/cohere/5.20.6/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cohere 的 5.20.5 和 5.20.6 两份 Python 发行文件，Client.embed 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Client.embed 在 cohere 5.20.6 明列了 output_dimension，5.20.5 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

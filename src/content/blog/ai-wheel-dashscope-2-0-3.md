@@ -1,13 +1,13 @@
 ---
 title: "dashscope 2.0.3 · sdk.create_agent adds the named parameter oneshot"
-description: "Comparing the 2.0.2 and 2.0.3 Python distributions reveals a change to sdk.create_agent. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. sdk.create_agent names oneshot explicitly in dashscope 2.0.3. The 2.0.2 signature leaves it off the list."
 pubDate: 2026-10-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-30", "source": "https://pypi.org/project/dashscope/2.0.3/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 2.0.2 和 2.0.3 两份 Python 发行文件，sdk.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。sdk.create_agent 在 dashscope 2.0.3 明列了 oneshot，2.0.2 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

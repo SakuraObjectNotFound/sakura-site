@@ -1,6 +1,6 @@
 ---
 title: "sentence-transformers 5.2.1 · numpy 的依赖声明有变化"
-description: "对照 sentence-transformers 5.2.0 与 5.2.1 的发行元数据，检查 numpy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "sentence-transformers 5.2.0 → 5.2.1，numpy 的声明从「未列入直接依赖」变为「未限定版本」。谁把它带进环境的？先翻发行包的直接依赖。"
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://pypi.org/project/sentence-transformers/5.2.1/#files", "publisher": "sentence-transformers · PyPI"}

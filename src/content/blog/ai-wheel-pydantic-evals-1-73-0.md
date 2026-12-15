@@ -1,13 +1,13 @@
 ---
 title: "pydantic-evals 1.73.0 · Dataset.evaluate adds the named parameter lifecycle"
-description: "Comparing the 1.72.0 and 1.73.0 Python distributions reveals a change to Dataset.evaluate. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? Dataset.evaluate names lifecycle explicitly in pydantic-evals 1.73.0. The 1.72.0 signature leaves it off the list."
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://pypi.org/project/pydantic-evals/1.73.0/#files", "publisher": "pydantic-evals · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-evals 的 1.72.0 和 1.73.0 两份 Python 发行文件，Dataset.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？Dataset.evaluate 在 pydantic-evals 1.73.0 明列了 lifecycle，1.72.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

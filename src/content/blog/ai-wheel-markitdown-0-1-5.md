@@ -1,13 +1,13 @@
 ---
 title: "markitdown 0.1.5 · onnxruntime in the dependency manifest"
-description: "Compare the markitdown manifests for 0.1.4 and 0.1.5 to see how onnxruntime affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In markitdown, onnxruntime went from “<=1.20.1 if sys_platform == \"win32\"” in 0.1.4 to “no direct entry” in 0.1.5."
 pubDate: 2026-02-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-20", "source": "https://pypi.org/project/markitdown/0.1.5/#files", "publisher": "markitdown · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 markitdown 0.1.4 与 0.1.5 的发行元数据，检查 onnxruntime 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。markitdown 0.1.4 → 0.1.5，onnxruntime 的声明从「<=1.20.1 if sys_platform == \"win32\"」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

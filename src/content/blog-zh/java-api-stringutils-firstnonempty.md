@@ -1,6 +1,6 @@
 ---
 title: "选择第一个长度非零的字段（StringUtils.firstNonEmpty）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.firstNonEmpty 选择第一个长度非零的字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.firstNonEmpty(\"abc\") 得到 abc，StringUtils.firstNonEmpty(null, \"a\") 得到 a。看到 null 就绕道？工具类倒可以先试两次。"
 pubDate: 2026-07-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

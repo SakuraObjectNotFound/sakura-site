@@ -1,13 +1,13 @@
 ---
 title: "dashscope 2.1.0 · HttpTts.stream adds the named parameter extra_headers"
-description: "Comparing the 2.0.4 and 2.1.0 Python distributions reveals a change to HttpTts.stream. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Compare HttpTts.stream in dashscope 2.0.4 and 2.1.0. The newer signature names extra_headers explicitly."
 pubDate: 2026-11-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://pypi.org/project/dashscope/2.1.0/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 dashscope 的 2.0.4 和 2.1.0 两份 Python 发行文件，HttpTts.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。从 dashscope 2.0.4 升到 2.1.0，extra_headers 出现在 HttpTts.stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

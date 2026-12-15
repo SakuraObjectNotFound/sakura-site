@@ -1,6 +1,6 @@
 ---
 title: "together 2.21.0 · FineTuningResource.create 增加显式参数 early_stopping_enabled"
-description: "对照 together 的 2.20.0 和 2.21.0 两份 Python 发行文件，FineTuningResource.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 together 2.20.0 升到 2.21.0，early_stopping_enabled 出现在 FineTuningResource.create 的显式形参里。把两版签名叠在一起，这个名字就冒出来了。"
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/together/2.21.0/#files", "publisher": "together · PyPI"}

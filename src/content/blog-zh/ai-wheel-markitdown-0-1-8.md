@@ -1,6 +1,6 @@
 ---
 title: "markitdown 0.1.8 · 安装所需的 Python 版本"
-description: "对照 markitdown 0.1.7 与 0.1.8 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "轮子到了，先看看车轴配不配。markitdown 0.1.7 → 0.1.8，Requires-Python 的声明从「>=3.10」变为「<3.15,>=3.10」。"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://pypi.org/project/markitdown/0.1.8/#files", "publisher": "markitdown · PyPI"}

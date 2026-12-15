@@ -1,13 +1,13 @@
 ---
 title: "Pareto distribution — Probability inside a service window"
-description: "A heavy-tail model for objects at least 2 MB in size, with shape three. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A heavy-tail model for objects at least 2 MB in size, with shape three (window (2.5, 5]). Subtract two cumulative readings and the slice between them weighs in at about 44.8%."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "最低 2 MB、形状参数为 3 的大对象大小模型，区间为 (2.5, 5]。拿两次累计概率做减法，夹在这段区间里的约有 44.8%。"
 ---
 
 Probability inside the interval ≈ **44.8%**.

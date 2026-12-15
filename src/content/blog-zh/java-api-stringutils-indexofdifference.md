@@ -1,6 +1,6 @@
 ---
 title: "返回首个不一致位置（StringUtils.indexOfDifference）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.indexOfDifference 返回首个不一致位置。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，StringUtils.indexOfDifference(\"abc\") 得到 -1，StringUtils.indexOfDifference(\"\", null) 得到 0。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

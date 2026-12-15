@@ -1,13 +1,13 @@
 ---
 title: "Testing RegExUtils.removeAll with contrasting Java inputs"
-description: "Trace RegExUtils.removeAll in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A boundary case hiding between two quotation marks. In Apache Commons Lang 3.17.0, RegExUtils.removeAll(\"any\", \"\") returns any and RegExUtils.removeAll(\"ABCabc123abc\", \"[a-z]\") returns ABC123."
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 RegExUtils.removeAll 去除全部正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，RegExUtils.removeAll(\"any\", \"\") 得到 any，RegExUtils.removeAll(\"ABCabc123abc\", \"[a-z]\") 得到 ABC123。"
 ---
 
 `RegExUtils.removeAll("any", "")` yields `any` and `RegExUtils.removeAll("ABCabc123abc", "[a-z]")` yields `ABC123`. Run both calls again after upgrading the library and check the results against this pair.

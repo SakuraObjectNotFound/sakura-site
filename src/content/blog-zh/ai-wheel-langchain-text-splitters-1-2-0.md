@@ -1,6 +1,6 @@
 ---
 title: "langchain-text-splitters 1.2.0 · 安装所需的 Python 版本"
-description: "对照 langchain-text-splitters 1.1.3 与 1.2.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "安装前的小测验，容器里的 python --version 会答什么？langchain-text-splitters 1.1.3 → 1.2.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。"
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://pypi.org/project/langchain-text-splitters/1.2.0/#files", "publisher": "langchain-text-splitters · PyPI"}

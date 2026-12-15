@@ -1,6 +1,6 @@
 ---
 title: "用一封催办邮件练习写提示词"
-description: "邮件里写了“周五交货”，印刷厂却还没答复。让助手把每项任务和原句放在一起，检查谁真正答应了什么。"
+description: "邮件写着「周五交货」，印刷厂知道吗？拿一封催办邮件练提示词，逐句核对谁承诺了什么。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}

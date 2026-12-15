@@ -1,6 +1,6 @@
 ---
 title: "ONNX BatchNormalization：按通道归一化的单点扰动"
-description: "在 ONNX 15 号算子集中观察按通道归一化。固定 test_batchnorm_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "把两份输出叠起来，容差之外只亮一个点。ONNX BatchNormalization（opset 15，test_batchnorm_example）中，x 展平后下标 60 处的值从 -0.6724604 改为 0.3275396。"
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

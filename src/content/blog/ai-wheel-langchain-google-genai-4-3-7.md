@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.3.7 · ChatGoogleGenerativeAI.aclose appears in the wheel"
-description: "A comparison of langchain-google-genai 4.3.6 and 4.3.7 locates a change at ChatGoogleGenerativeAI.aclose. Both original wheels are available to inspect the definition and its arguments."
+description: "langchain-google-genai 4.3.7 defines ChatGoogleGenerativeAI.aclose. The same path in 4.3.6 has no matching definition. Before blaming autocomplete, see which release your editor opened."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/langchain-google-genai/4.3.7/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langchain-google-genai 4.3.6 与 4.3.7 的 Python 源文件，本次记录定位到 ChatGoogleGenerativeAI.aclose。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "langchain-google-genai 4.3.6 → 4.3.7，新版源码里找到了 ChatGoogleGenerativeAI.aclose，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 updatedDate: 2026-12-12
 ---
 

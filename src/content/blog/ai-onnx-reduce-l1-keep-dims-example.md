@@ -1,13 +1,13 @@
 ---
 title: "ReduceL1 in ONNX — keep dims"
-description: "Trace ReduceL1 on fixture test_reduce_l1_keep_dims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_reduce_l1_keep_dims_example (opset 18), flat index 6 of data goes from 7 to 8. Just one output value breaks ranks beyond tolerance. Guess where."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察绝对值求和。固定 test_reduce_l1_keep_dims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX ReduceL1（opset 18，test_reduce_l1_keep_dims_example）中，data 展平后下标 6 处的值从 7 改为 8。只有一个位置的变化超过了容差。猜猜在哪儿？"
 ---
 
 Signs disappear before summation across the selected axes.

@@ -1,6 +1,6 @@
 ---
 title: "区分假值和未给出的布尔值（BooleanUtils.isNotFalse）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.isNotFalse 区分假值和未给出的布尔值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.isNotFalse(null) 得到 true，BooleanUtils.isNotFalse(Boolean.FALSE) 得到 false。看到 null 就绕道？工具类倒可以先试两次。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

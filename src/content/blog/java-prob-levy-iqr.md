@@ -1,13 +1,13 @@
 ---
 title: "Levy distribution — Measuring the width of the middle half"
-description: "A one-sided heavy-tail waiting model with location zero and scale one. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A one-sided heavy-tail waiting model with location zero and scale one. Give the extremes a break. The middle half spans about 9.09351989."
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "起点 0、尺度 1 的单侧重尾等待模型。两端最抢镜的先歇一会儿，中间那半截跨度约 9.09351989。"
 ---
 
 Interquartile range ≈ **9.09351989**.

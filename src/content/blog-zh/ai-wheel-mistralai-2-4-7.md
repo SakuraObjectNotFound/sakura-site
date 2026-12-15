@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.4.7 · Chat.stream 增加显式参数 reasoning_effort"
-description: "对照 mistralai 的 2.4.5 和 2.4.7 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Chat.stream 在 mistralai 2.4.7 明列了 reasoning_effort，2.4.5 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-25", "source": "https://pypi.org/project/mistralai/2.4.7/#files", "publisher": "mistralai · PyPI"}

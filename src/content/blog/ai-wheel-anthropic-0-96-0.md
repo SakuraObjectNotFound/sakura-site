@@ -1,13 +1,13 @@
 ---
 title: "anthropic 0.96.0 · Messages.parse adds the named parameter user_profile_id"
-description: "Comparing the 0.95.0 and 0.96.0 Python distributions reveals a change to Messages.parse. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? Messages.parse names user_profile_id explicitly in anthropic 0.96.0. The 0.95.0 signature leaves it off the list."
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/anthropic/0.96.0/#files", "publisher": "anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 anthropic 的 0.95.0 和 0.96.0 两份 Python 发行文件，Messages.parse 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？Messages.parse 在 anthropic 0.96.0 明列了 user_profile_id，0.95.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

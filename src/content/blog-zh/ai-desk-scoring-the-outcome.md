@@ -1,6 +1,6 @@
 ---
 title: "一次智能体验收，应该给哪一步打分？"
-description: "Anthropic 发布了智能体评测指南，区分了测试任务、重复试跑和评分器。对于能操作工具的助手，最终留下的工作结果也可以成为评分对象。"
+description: "智能体说「办好了」，验收的人应该去哪里看？按 Anthropic 的指南拆开任务、重复试跑和评分器，查查最后的状态。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}

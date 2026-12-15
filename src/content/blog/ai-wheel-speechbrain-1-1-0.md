@@ -1,13 +1,13 @@
 ---
 title: "speechbrain 1.1.0 · Pretrained.from_hparams drops the named parameter pymodule_file"
-description: "Comparing the 1.0.3 and 1.1.0 Python distributions reveals a change to Pretrained.from_hparams. The source definitions identify the named parameters and which ones have no default."
+description: "From speechbrain 1.0.3 to 1.1.0, Pretrained.from_hparams drops pymodule_file from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/speechbrain/1.1.0/#files", "publisher": "speechbrain · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 speechbrain 的 1.0.3 和 1.1.0 两份 Python 发行文件，Pretrained.from_hparams 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "speechbrain 1.0.3 → 1.1.0，Pretrained.from_hparams 不再显式列出 pymodule_file。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

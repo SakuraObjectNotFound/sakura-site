@@ -1,13 +1,13 @@
 ---
 title: "MiniMax-M4 on minimax: the output rate record"
-description: "The 2026-12-03 catalog entry for MiniMax-M4 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0096536."
+description: "Price 8,192 input and 1,000 output tokens for MiniMax-M4 on minimax using the 2026-12-03 Models.dev snapshot. Base text cost comes to about USD 0.0096536. The model takes the question. The calculator takes the check."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://github.com/anomalyco/models.dev/blob/1da6250c78f3fbc542cae61b172ae63a33dde397/providers/minimax/models/MiniMax-M4.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "minimax"]
 featured: false
 draft: false
-summaryZh: "2026-12-03 的 Models.dev 记录列出了 MiniMax-M4 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0096536 美元。"
+summaryZh: "2026-12-03 的 Models.dev 给 minimax 上的 MiniMax-M4 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0096536 美元。模型负责接话，这次请计算器负责接账单。"
 updatedDate: 2026-12-12
 ---
 

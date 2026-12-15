@@ -1,7 +1,7 @@
 ---
 title: "A Java Developer’s Roadmap to AI Engineering"
-description: "Build an AI engineering learning plan around Java, Spring Boot, retrieval, tool calling, evaluation, and security."
-summaryZh: "用 Java 与 Spring Boot 建立 AI 工程学习路线：模型接口、RAG、工具调用、评估与安全。"
+description: "You already speak Spring Boot. Follow a model call into RAG and turn a Java developer’s AI reading list into a running project."
+summaryZh: "会写 Spring Boot，第一款 AI 应用还缺哪几块？从一次模型调用走到 RAG，把学习路线写成能运行的项目。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]

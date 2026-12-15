@@ -1,6 +1,6 @@
 ---
 title: "flax 0.12.7 · graphlib.merge 增加显式参数 graphdef_or_graphstate"
-description: "对照 flax 的 0.12.6 和 0.12.7 两份 Python 发行文件，graphlib.merge 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "flax 0.12.6 → 0.12.7，graphlib.merge 新增显式参数 graphdef_or_graphstate。这个名字终于能在签名里点到了。"
 pubDate: 2026-04-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-22", "source": "https://pypi.org/project/flax/0.12.7/#files", "publisher": "flax · PyPI"}

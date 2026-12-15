@@ -1,13 +1,13 @@
 ---
 title: "GridSample in ONNX — aligncorners true"
-description: "Trace GridSample on fixture test_gridsample_aligncorners_true at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One number edited, 6 output differences to circle. In test_gridsample_aligncorners_true (opset 22), flat index 3 of X goes from 3 to 4."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察网格采样。固定 test_gridsample_aligncorners_true 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只动了一个数，输出却要画 6 个圈才能标完。ONNX GridSample（opset 22，test_gridsample_aligncorners_true）中，X 展平后下标 3 处的值从 3 改为 4。"
 ---
 
 Interpolation mode and boundary handling select which source pixels reach an output.

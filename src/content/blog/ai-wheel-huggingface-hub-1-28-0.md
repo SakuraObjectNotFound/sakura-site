@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.28.0 · HfApi.update_inference_endpoint adds the named parameter tensor_parallel_size"
-description: "Comparing the 1.27.0 and 1.28.0 Python distributions reveals a change to HfApi.update_inference_endpoint. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. HfApi.update_inference_endpoint names tensor_parallel_size explicitly in huggingface-hub 1.28.0. The 1.27.0 signature leaves it off the list."
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-18", "source": "https://pypi.org/project/huggingface-hub/1.28.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.27.0 和 1.28.0 两份 Python 发行文件，HfApi.update_inference_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。HfApi.update_inference_endpoint 在 huggingface-hub 1.28.0 明列了 tensor_parallel_size，1.27.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

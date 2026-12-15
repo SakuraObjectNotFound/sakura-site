@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "彭二挣"
-description: "禹城的两位同行人，中途只剩下一头看似无人的坐骑。"
+description: "禹城两个人结伴上路，走着走着，怎么只看见一头空坐骑？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

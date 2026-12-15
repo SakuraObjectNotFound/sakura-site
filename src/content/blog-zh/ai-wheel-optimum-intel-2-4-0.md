@@ -1,6 +1,6 @@
 ---
 title: "optimum-intel 2.4.0 · Qwen3DFlashDecoderLayer.forward 增加显式参数 block_tap_masks"
-description: "对照 optimum-intel 的 2.3.0 和 2.4.0 两份 Python 发行文件，Qwen3DFlashDecoderLayer.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Qwen3DFlashDecoderLayer.forward 在 optimum-intel 2.4.0 明列了 block_tap_masks，2.3.0 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/project/optimum-intel/2.4.0/#files", "publisher": "optimum-intel · PyPI"}

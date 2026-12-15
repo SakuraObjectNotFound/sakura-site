@@ -1,6 +1,6 @@
 ---
 title: "ONNX Acos：反余弦的单点扰动"
-description: "在 ONNX 22 号算子集中观察反余弦。固定 test_acos_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Acos（opset 22，test_acos_example）中，x 展平后下标 1 处的值从 0 改为 1。改一个，动一个。可它们的下标也一样吗？"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

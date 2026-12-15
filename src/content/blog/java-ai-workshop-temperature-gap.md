@@ -1,13 +1,13 @@
 ---
 title: "How temperature changes the odds of two candidates"
-description: "Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds."
+description: "Same scores, different odds. Who touched the temperature dial? Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
+summaryZh: "分数没动，赔率怎么变了？找找温度旋钮。固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
 ---
 
 Archive date 2026-01-16. First published on 2026-12-12.

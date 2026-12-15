@@ -1,6 +1,6 @@
 ---
 title: "日时分秒时长与日期相加：Java 查询实验 add-dayTimeDuration-to-date"
-description: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长与日期相加。本例并排记录每次查询返回的条目数量和内容，跟踪 add-dayTimeDuration-to-date 在不同输入上的结果。"
+description: "每轮一样多，下一步该查条目的身份证了。从 xs:date(\"1983-11-17Z\") + xs:dayTimeDuration(\"P0DT0H0M0S\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"1983-11-17Z\" → \"1970-01-01Z\" → \"2030-12-31Z\"。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

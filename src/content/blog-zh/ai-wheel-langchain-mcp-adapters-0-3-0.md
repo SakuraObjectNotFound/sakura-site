@@ -1,6 +1,6 @@
 ---
 title: "langchain-mcp-adapters 0.3.0 · tools.load_mcp_tools 增加显式参数 handle_tool_errors"
-description: "对照 langchain-mcp-adapters 的 0.2.2 和 0.3.0 两份 Python 发行文件，tools.load_mcp_tools 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "tools.load_mcp_tools 在 langchain-mcp-adapters 0.3.0 明列了 handle_tool_errors，0.2.2 的签名没列这一项。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-10", "source": "https://pypi.org/project/langchain-mcp-adapters/0.3.0/#files", "publisher": "langchain-mcp-adapters · PyPI"}

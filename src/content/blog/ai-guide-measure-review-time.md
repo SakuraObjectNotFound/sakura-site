@@ -1,6 +1,6 @@
 ---
 title: "Measure the time an AI-assisted weekly report actually saves"
-description: "Run a small, reproducible comparison from receiving the source material to acceptance of a weekly report. Keep a count of errors alongside elapsed time."
+description: "The AI finished the weekly report in a minute. How long did you spend fixing it? Keep the stopwatch running through review and acceptance."
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Evaluation"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "做一个自己可以复算的小实验，比较同类周报从拿到材料到被接受的总用时，并保留错误记录。"
+summaryZh: "AI 花一分钟写完周报，你又改了多久？把审稿和返工也按下秒表，算到同事真正点头为止。"
 ---
 
 ## Prepare the exercise

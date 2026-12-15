@@ -1,6 +1,6 @@
 ---
 title: "Kandinsky 6.0 的五秒音视频如何验收"
-description: "Kandinsky 6.0 Video 的研究报告介绍了同步生成声音和画面的两个版本。短片很适合逐项检查口型、事件出现的时刻与输出分辨率。"
+description: "五秒视频够看几遍？把 Kandinsky 6.0 的画面和声音拆开验，再合起来找那一拍的偏差。"
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-04", "source": "https://arxiv.org/abs/2610.05608v1", "publisher": "arXiv"}

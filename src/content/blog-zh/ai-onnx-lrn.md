@@ -1,6 +1,6 @@
 ---
 title: "ONNX LRN：局部响应归一化的单点扰动"
-description: "在 ONNX 13 号算子集中观察局部响应归一化。固定 test_lrn 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 3 处变化。在 ONNX LRN 的 test_lrn 样例里，x 展平后下标 312 处的值从 -1.126826 改为 -0.1268258，其余输入不动。"
 pubDate: 2026-01-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

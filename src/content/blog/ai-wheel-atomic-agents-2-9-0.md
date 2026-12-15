@@ -1,13 +1,13 @@
 ---
 title: "atomic-agents 2.9.0 · BaseChatHistory.load appears in the wheel"
-description: "A comparison of atomic-agents 2.8.1 and 2.9.0 locates a change at BaseChatHistory.load. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? atomic-agents 2.9.0 defines BaseChatHistory.load. The same path in 2.8.1 has no matching definition."
 pubDate: 2026-07-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-09", "source": "https://pypi.org/project/atomic-agents/2.9.0/#files", "publisher": "atomic-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 atomic-agents 2.8.1 与 2.9.0 的 Python 源文件，本次记录定位到 BaseChatHistory.load。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？atomic-agents 2.8.1 → 2.9.0，新版源码里找到了 BaseChatHistory.load，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

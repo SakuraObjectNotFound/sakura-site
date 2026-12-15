@@ -1,13 +1,13 @@
 ---
 title: "MaxPool in ONNX — 2d ceil"
-description: "Trace MaxPool on fixture test_maxpool_2d_ceil at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A little commotion at the input. Every output difference stays within tolerance. In test_maxpool_2d_ceil (opset 22), flat index 8 of x goes from 9 to 10."
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察局部最大池化。固定 test_maxpool_2d_ceil 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入这边忙着改数，输出那边全在容差里喝茶。ONNX MaxPool（opset 22，test_maxpool_2d_ceil）中，x 展平后下标 8 处的值从 9 改为 10。"
 ---
 
 A changed value affects a window only if it changes the winning value or index.

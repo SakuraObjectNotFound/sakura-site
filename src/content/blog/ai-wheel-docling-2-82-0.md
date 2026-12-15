@@ -1,13 +1,13 @@
 ---
 title: "docling 2.82.0 · ManagedPdfiumPageBackend.unload appears in the wheel"
-description: "A comparison of docling 2.81.0 and 2.82.0 locates a change at ManagedPdfiumPageBackend.unload. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. docling 2.82.0 defines ManagedPdfiumPageBackend.unload. The same path in 2.81.0 has no matching definition."
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-25", "source": "https://pypi.org/project/docling/2.82.0/#files", "publisher": "docling · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "逐项比对 docling 2.81.0 与 2.82.0 的 Python 源文件，本次记录定位到 ManagedPdfiumPageBackend.unload。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。docling 2.81.0 → 2.82.0，新版源码里找到了 ManagedPdfiumPageBackend.unload，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

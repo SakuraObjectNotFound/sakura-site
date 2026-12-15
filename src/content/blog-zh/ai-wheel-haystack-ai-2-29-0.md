@@ -1,6 +1,6 @@
 ---
 title: "haystack-ai 2.29.0 · LLM.run 移除显式参数 messages"
-description: "对照 haystack-ai 的 2.28.0 和 2.29.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "haystack-ai 2.28.0 → 2.29.0，LLM.run 不再显式列出 messages。形参表里少了个熟人，旧调用还在点它的名吗？"
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/haystack-ai/2.29.0/#files", "publisher": "haystack-ai · PyPI"}

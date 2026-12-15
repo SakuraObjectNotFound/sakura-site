@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.6.8 · convert.convert adds the named parameter quant_method"
-description: "Comparing the 0.6.7 and 0.6.8 Python distributions reveals a change to convert.convert. The source definitions identify the named parameters and which ones have no default."
+description: "Compare convert.convert in mlx-vlm 0.6.7 and 0.6.8. The newer signature names quant_method explicitly. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/mlx-vlm/0.6.8/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.6.7 和 0.6.8 两份 Python 发行文件，convert.convert 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 mlx-vlm 0.6.7 升到 0.6.8，quant_method 出现在 convert.convert 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

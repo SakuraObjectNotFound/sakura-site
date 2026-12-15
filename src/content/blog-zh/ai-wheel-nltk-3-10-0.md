@@ -1,6 +1,6 @@
 ---
 title: "nltk 3.10.0 · TokenSearcher.findall 增加显式参数 timeout"
-description: "对照 nltk 的 3.9.4 和 3.10.0 两份 Python 发行文件，TokenSearcher.findall 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？TokenSearcher.findall 在 nltk 3.10.0 明列了 timeout，3.9.4 的签名没列这一项。"
 pubDate: 2026-07-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-08", "source": "https://pypi.org/project/nltk/3.10.0/#files", "publisher": "nltk · PyPI"}

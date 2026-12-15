@@ -1,13 +1,13 @@
 ---
 title: "Google’s Playground turns a short game description into a playable test"
-description: "Google introduced Playground as an experimental platform for creating, playing and sharing games described in text. A small scoring game offers a visible test of how a written rule becomes behaviour."
+description: "You wrote “stop at the wall.” The character has other plans. Turn a prompt into a playable rule in Google Playground and test the collision."
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-07", "source": "https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/", "publisher": "Google"}
 tags: ["AI News", "Google"]
 featured: false
 draft: false
-summaryZh: "Google 推出实验性平台 Playground，使用者可以用文字描述创建游戏、试玩和分享。一个小型计分游戏适合观察文字要求怎样变成可操作的行为。"
+summaryZh: "你写「碰到墙就停」，角色却还有自己的打算。用 Google Playground 做个小游戏，让每条提示词都能当场试玩。"
 ---
 
 Event date 2026-10-07. First published here on 2026-12-12.

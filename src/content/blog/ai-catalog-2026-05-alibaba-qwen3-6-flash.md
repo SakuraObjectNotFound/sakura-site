@@ -1,13 +1,13 @@
 ---
 title: "qwen3.6-flash on alibaba: the output rate record"
-description: "The 2026-05-22 catalog entry for qwen3.6-flash records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.002661."
+description: "At alibaba rates in Models.dev on 2026-05-22, qwen3.6-flash costs about USD 0.002661 in base text fees for 8,192 tokens in and 1,000 out. If the model ran a copy shop, what would this job cost?"
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://github.com/anomalyco/models.dev/blob/cfbbb55c4d83ec4dd2c298655f2d5cb9ecf022dd/providers/alibaba/models/qwen3.6-flash.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-05-22 的 Models.dev 记录列出了 qwen3.6-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.002661 美元。"
+summaryZh: "按 Models.dev 2026-05-22 的 alibaba 记录，qwen3.6-flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.002661 美元。如果模型开了家复印店，这单该收多少？"
 updatedDate: 2026-12-12
 ---
 

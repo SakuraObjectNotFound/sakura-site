@@ -1,6 +1,6 @@
 ---
 title: "ONNX Flatten：axis = 2 时，索引 60 落在第几行？"
-description: "把 120 个值排成 6 行、20 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+description: "给这组数字换张座位表，先猜坐标再查答案。axis = 2 时，把 120 个值排成 6 行、20 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "openrouter 0.8.0 · Embeddings.list_models 增加显式参数 x_open_router_title"
-description: "对照 openrouter 的 0.7.11 和 0.8.0 两份 Python 发行文件，Embeddings.list_models 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。openrouter 0.7.11 → 0.8.0，Embeddings.list_models 新增显式参数 x_open_router_title。"
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://pypi.org/project/openrouter/0.8.0/#files", "publisher": "openrouter · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "BitwiseOr in ONNX — ui64 bcast 3v1d"
-description: "Trace BitwiseOr on fixture test_bitwise_or_ui64_bcast_3v1d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The outputs keep the secret. No clue lies outside tolerance. In test_bitwise_or_ui64_bcast_3v1d (opset 18), flat index 30 of x goes from 732152370 to 732152371."
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位或。固定 test_bitwise_or_ui64_bcast_3v1d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出集体保密，容差之外找不到一条线索。ONNX BitwiseOr（opset 18，test_bitwise_or_ui64_bcast_3v1d）中，x 展平后下标 30 处的值从 732152370 改为 732152371。"
 ---
 
 Bits already set by the other operand remain set.

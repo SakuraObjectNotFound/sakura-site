@@ -1,13 +1,13 @@
 ---
 title: "Compress in ONNX — default axis"
-description: "Trace Compress on fixture test_compress_default_axis at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "We have a witness to the edit, but no output difference beyond tolerance. Hold the other inputs fixed in test_compress_default_axis (opset 11) while flat index 3 of input goes from 4 to 5."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察按条件压缩。固定 test_compress_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "改动有凭有据，输出却没露出超过容差的破绽。在 ONNX Compress 的 test_compress_default_axis 样例里，input 展平后下标 3 处的值从 4 改为 5，其余输入不动。"
 ---
 
 The condition vector controls which entries survive and whether their positions shift.

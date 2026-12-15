@@ -1,13 +1,13 @@
 ---
 title: "Evaluating timezone-from-dateTime on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine timezone-from-dateTime. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A draw in the counting contest. Keep an eye on the type column. Start with fn:count(fn:timezone-from-dateTime(())). Saxon-HE 12.5 returns one item per query with these types in order — xs:integer → xs:boolean → xs:dayTimeDuration."
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 从日期时间中取时区。本例并排记录每次查询返回的条目数量和内容，跟踪 timezone-from-dateTime 在不同输入上的结果。"
+summaryZh: "计数这场比赛平局，别漏看类型栏。从 fn:count(fn:timezone-from-dateTime(())) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:boolean → xs:dayTimeDuration。"
 ---
 
 The first query is `fn:count(fn:timezone-from-dateTime(()))`.

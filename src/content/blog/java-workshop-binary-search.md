@@ -1,13 +1,13 @@
 ---
 title: "Decoding an insertion point from binary search"
-description: "A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
+description: "A negative search result comes with surprisingly good parking directions. A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "有序索引查不到键时仍需要插入位置，负返回值中已经编码了这个位置。"
+summaryZh: "二分查找回了个负数，里面竟然藏着插队指南。有序索引查不到键时仍需要插入位置，负返回值中已经编码了这个位置。"
 ---
 
 Archive date 2026-10-09. First published on 2026-12-12.

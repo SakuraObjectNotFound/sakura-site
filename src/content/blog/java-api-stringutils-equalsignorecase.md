@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.equalsIgnoreCase with contrasting Java inputs"
-description: "Trace StringUtils.equalsIgnoreCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Those empty quotes are doing real work. In Apache Commons Lang 3.17.0, StringUtils.equalsIgnoreCase(\"\", \"\") returns true and StringUtils.equalsIgnoreCase(\"abcd\", \"abcd \") returns false."
 pubDate: 2026-06-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.equalsIgnoreCase 忽略大小写比较文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "别把那对空引号当成排版失误。用 Apache Commons Lang 3.17.0 试一次，StringUtils.equalsIgnoreCase(\"\", \"\") 得到 true，StringUtils.equalsIgnoreCase(\"abcd\", \"abcd \") 得到 false。"
 ---
 
 `StringUtils.equalsIgnoreCase("", "")` yields `true` and `StringUtils.equalsIgnoreCase("abcd", "abcd ")` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

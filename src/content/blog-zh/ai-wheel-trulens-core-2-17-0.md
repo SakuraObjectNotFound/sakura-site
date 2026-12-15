@@ -1,6 +1,6 @@
 ---
 title: "trulens-core 2.17.0 · Endpoint.track_all_costs 增加显式参数 with_anthropic"
-description: "对照 trulens-core 的 2.16.0 和 2.17.0 两份 Python 发行文件，Endpoint.track_all_costs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 trulens-core 2.16.0 升到 2.17.0，with_anthropic 出现在 Endpoint.track_all_costs 的显式形参里。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/trulens-core/2.17.0/#files", "publisher": "trulens-core · PyPI"}

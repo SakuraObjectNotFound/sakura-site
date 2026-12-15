@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "杨疤眼"
-description: "猎人先听见朋友间的问候，后来才知道杨疤眼是谁。"
+description: "先听见一声老朋友间的招呼，再认认谁是杨疤眼。猎人没白走这一趟。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

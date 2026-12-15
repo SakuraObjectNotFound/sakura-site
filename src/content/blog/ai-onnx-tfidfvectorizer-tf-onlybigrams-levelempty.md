@@ -1,13 +1,13 @@
 ---
 title: "TfIdfVectorizer in ONNX — counting bigrams with an empty unigram list"
-description: "Trace TfIdfVectorizer on fixture test_tfidfvectorizer_tf_onlybigrams_levelempty at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_tfidfvectorizer_tf_onlybigrams_levelempty (opset 9) while flat index 6 of X goes from 8 to 9. One pen, one circle. That covers every changed value in this output."
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_onlybigrams_levelempty 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX TfIdfVectorizer 的 test_tfidfvectorizer_tf_onlybigrams_levelempty 样例里，X 展平后下标 6 处的值从 8 改为 9，其余输入不动。对照表上只需要一支笔、一个圈，输出就这一处变了。"
 ---
 
 Changing a token can affect several n-gram counts before weighting.

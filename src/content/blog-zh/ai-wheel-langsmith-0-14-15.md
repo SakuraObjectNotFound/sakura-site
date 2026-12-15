@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.14.15 · SandboxesResource.list_usage_costs 增加显式参数 include_daily"
-description: "对照 langsmith 的 0.14.14 和 0.14.15 两份 Python 发行文件，SandboxesResource.list_usage_costs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "langsmith 0.14.14 → 0.14.15，SandboxesResource.list_usage_costs 新增显式参数 include_daily。这次找不同，从括号里开始。"
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/langsmith/0.14.15/#files", "publisher": "langsmith · PyPI"}

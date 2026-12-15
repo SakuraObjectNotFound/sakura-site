@@ -1,6 +1,6 @@
 ---
 title: "Using Benchmark Radar to trace a score to its test setup"
-description: "Benchmark Radar connects benchmarks with code, datasets and mentions in model reports. Finding a score becomes a starting point for checking the task version and test conditions."
+description: "What’s a point on a leaderboard worth? Follow Benchmark Radar to the data, code and settings behind the scores."
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://arxiv.org/abs/2609.11115v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "Benchmark Radar 汇集评测资料、代码、数据集及模型报告里的引用。找到一个分数后，读者还可以继续追问用的是哪个版本和哪种设置。"
+summaryZh: "排行榜上的一分有多重？顺着 Benchmark Radar 找回数据、代码和设置，先看看双方答的是不是同一张卷子。"
 ---
 
 ## Find the denominator behind a score

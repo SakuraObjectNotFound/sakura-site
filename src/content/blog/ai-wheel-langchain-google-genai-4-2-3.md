@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.2.3 · langchain-core in the dependency manifest"
-description: "Compare the langchain-google-genai manifests for 4.2.2 and 4.2.3 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Find the seat in your lockfile, then check the new guest list. In langchain-google-genai, langchain-core went from “<2.0.0,>=1.2.29” in 4.2.2 to “<2.0.0,>=1.3.2” in 4.2.3."
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-21", "source": "https://pypi.org/project/langchain-google-genai/4.2.3/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.2.2 与 4.2.3 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "先在锁文件里找座位，再看新版的名单。langchain-google-genai 4.2.2 → 4.2.3，langchain-core 的声明从「<2.0.0,>=1.2.29」变为「<2.0.0,>=1.3.2」。"
 updatedDate: 2026-12-12
 ---
 

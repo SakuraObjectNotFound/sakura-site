@@ -1,6 +1,6 @@
 ---
 title: "gpt-6-luna 在 openai 的输出单价记录"
-description: "2026-09-22 的 Models.dev 记录列出了 gpt-6-luna 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0013192 美元。"
+description: "模型负责接话，这次请计算器负责接账单。2026-09-22 的 Models.dev 给 openai 上的 gpt-6-luna 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0013192 美元。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://github.com/anomalyco/models.dev/blob/67cb71f2b5ea59a6d076a70a509cdbe663e152c7/providers/openai/models/gpt-6-luna.toml", "publisher": "Models.dev"}

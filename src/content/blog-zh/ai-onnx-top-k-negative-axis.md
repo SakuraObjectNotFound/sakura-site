@@ -1,6 +1,6 @@
 ---
 title: "ONNX TopK：负轴"
-description: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX TopK 的 test_top_k_negative_axis 样例里，x 展平后下标 6 处的值从 6 改为 7，其余输入不动。一颗石子落下去，输出里数到了 3 处涟漪。"
 pubDate: 2026-03-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

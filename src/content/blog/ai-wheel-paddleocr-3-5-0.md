@@ -1,13 +1,13 @@
 ---
 title: "paddleocr 3.5.0 · paddleocr.doc2md_convert appears in the wheel"
-description: "A comparison of paddleocr 3.4.1 and 3.5.0 locates a change at paddleocr.doc2md_convert. Both original wheels are available to inspect the definition and its arguments."
+description: "Before blaming autocomplete, see which release your editor opened. paddleocr 3.5.0 defines paddleocr.doc2md_convert. The same path in 3.4.1 has no matching definition."
 pubDate: 2026-04-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-21", "source": "https://pypi.org/project/paddleocr/3.5.0/#files", "publisher": "paddleocr · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "逐项比对 paddleocr 3.4.1 与 3.5.0 的 Python 源文件，本次记录定位到 paddleocr.doc2md_convert。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "别急着怪编辑器没补全，先看它打开的是哪一版。paddleocr 3.4.1 → 3.5.0，新版源码里找到了 paddleocr.doc2md_convert，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

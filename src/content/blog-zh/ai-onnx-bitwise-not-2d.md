@@ -1,6 +1,6 @@
 ---
 title: "ONNX BitwiseNot：2 维"
-description: "在 ONNX 18 号算子集中观察按位取反。固定 test_bitwise_not_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX BitwiseNot（opset 18，test_bitwise_not_2d）中，x 展平后下标 6 处的值从 -848975157 改为 -848975156。把两份输出叠起来，容差之外只亮一个点。"
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

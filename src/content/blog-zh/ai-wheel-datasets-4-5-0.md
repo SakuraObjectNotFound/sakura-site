@@ -1,6 +1,6 @@
 ---
 title: "datasets 4.5.0 · lance.resolve_dataset_uris 的新定义"
-description: "逐项比对 datasets 4.4.2 与 4.5.0 的 Python 源文件，本次记录定位到 lance.resolve_dataset_uris。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "同一个门牌，翻到新版才有人应门。datasets 4.4.2 → 4.5.0，新版源码里找到了 lance.resolve_dataset_uris，旧包同一路径没有对应定义。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/datasets/4.5.0/#files", "publisher": "datasets · PyPI"}

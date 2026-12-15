@@ -1,6 +1,6 @@
 ---
 title: "分开检查 ONNX 的 IR 版本与算子集"
-description: "9 月 18 日的 ONNX 1.23.0 将 IR 从 13 提升到 14，并记录了 SwiGLU 算子。容器格式和算子语义各有版本，部署记录需要两项。"
+description: "模型文件带着两张版本证件。ONNX 1.23.0 把 IR 从 13 升到 14，算子集那张还得单独看。"
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

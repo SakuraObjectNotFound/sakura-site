@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.98.0 · DoclingDocument.save_as_markdown adds the named parameter caption_placement"
-description: "Comparing the 2.97.2 and 2.98.0 Python distributions reveals a change to DoclingDocument.save_as_markdown. The source definitions identify the named parameters and which ones have no default."
+description: "docling-core 2.98.0 adds caption_placement to the named parameters of DoclingDocument.save_as_markdown compared with 2.97.2. Is your wrapper still reading the old script?"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://pypi.org/project/docling-core/2.98.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.97.2 和 2.98.0 两份 Python 发行文件，DoclingDocument.save_as_markdown 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "docling-core 2.97.2 → 2.98.0，DoclingDocument.save_as_markdown 新增显式参数 caption_placement。包装函数还背着旧台词吗？"
 updatedDate: 2026-12-12
 ---
 

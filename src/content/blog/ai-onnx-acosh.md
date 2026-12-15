@@ -1,13 +1,13 @@
 ---
 title: "Acosh in ONNX — a one-element change, input shape [3, 4, 5]"
-description: "Trace Acosh on fixture test_acosh at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_acosh (opset 22) while flat index 30 of x goes from 3.381001 to 4.381001. A solo act at the output. Exactly one position changes."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察反双曲余弦。固定 test_acosh 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Acosh 的 test_acosh 样例里，x 展平后下标 30 处的值从 3.381001 改为 4.381001，其余输入不动。输出端的独角戏，变动只落在一个位置。"
 ---
 
 Real outputs require inputs at least one.

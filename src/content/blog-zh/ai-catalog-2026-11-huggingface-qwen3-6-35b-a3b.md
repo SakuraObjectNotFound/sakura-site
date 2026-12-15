@@ -1,6 +1,6 @@
 ---
 title: "Qwen/Qwen3.6-35B-A3B 在 huggingface 的输入单价记录"
-description: "2026-11-30 的 Models.dev 记录列出了 Qwen/Qwen3.6-35B-A3B 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.001790888 美元。"
+description: "把长串的零排整齐，就知道一次调用值多少。按 Models.dev 2026-11-30 的 huggingface 记录，Qwen/Qwen3.6-35B-A3B 输入 8,192、输出 1,000 个 token，基础文本费约 0.001790888 美元。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://github.com/anomalyco/models.dev/blob/c271f495083ed820f92b98fc24c7bd85aca661ba/providers/huggingface/models/Qwen/Qwen3.6-35B-A3B.toml", "publisher": "Models.dev"}

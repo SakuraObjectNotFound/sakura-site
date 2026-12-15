@@ -1,13 +1,13 @@
 ---
 title: "qdrant-client 1.17.1 · version_check.get_server_version adds the named parameter timeout"
-description: "Comparing the 1.17.0 and 1.17.1 Python distributions reveals a change to version_check.get_server_version. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. version_check.get_server_version names timeout explicitly in qdrant-client 1.17.1. The 1.17.0 signature leaves it off the list."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/qdrant-client/1.17.1/#files", "publisher": "qdrant-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 qdrant-client 的 1.17.0 和 1.17.1 两份 Python 发行文件，version_check.get_server_version 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。version_check.get_server_version 在 qdrant-client 1.17.1 明列了 timeout，1.17.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

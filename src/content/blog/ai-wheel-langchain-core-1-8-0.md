@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.8.0 · the Python installation requirement"
-description: "Compare the langchain-core manifests for 1.7.7 and 1.8.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-core, Requires-Python went from “<4.0.0,>=3.10.0” in 1.7.7 to “<4.0.0,>=3.11.0” in 1.8.0. Ask both machines for a version number. Who gets an admission ticket?"
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-11", "source": "https://pypi.org/project/langchain-core/1.8.0/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 1.7.7 与 1.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-core 1.7.7 → 1.8.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。电脑和服务器各报一个数，看看谁能拿到安装入场券。"
 updatedDate: 2026-12-12
 ---
 

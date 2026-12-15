@@ -1,13 +1,13 @@
 ---
 title: "instructor 1.14.5 · ty in the dependency manifest"
-description: "Compare the instructor manifests for 1.14.4 and 1.14.5 to see how ty affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In instructor, ty went from “>=0.0.1a23” in 1.14.4 to “no direct entry” in 1.14.5."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/instructor/1.14.5/#files", "publisher": "instructor · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 instructor 1.14.4 与 1.14.5 的发行元数据，检查 ty 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。instructor 1.14.4 → 1.14.5，ty 的声明从「>=0.0.1a23」变为「未列入直接依赖」。"
 updatedDate: 2026-12-12
 ---
 

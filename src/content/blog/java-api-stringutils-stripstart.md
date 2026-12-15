@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.stripStart with contrasting Java inputs"
-description: "Trace StringUtils.stripStart in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.stripStart(\"  abc  \", \"\") returns \"  abc  \" and StringUtils.stripStart(\"  abc  \", \" \") returns \"abc  \". An empty string walks in. Does the method name explain what follows?"
 pubDate: 2026-02-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripStart 清理文本开头的指定字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.stripStart(\"  abc  \", \"\") 得到 \"  abc  \"，StringUtils.stripStart(\"  abc  \", \" \") 得到 \"abc  \"。空字符串往这一站，方法名够解释吗？"
 ---
 
 `StringUtils.stripStart("  abc  ", "")` yields `"  abc  "` and `StringUtils.stripStart("  abc  ", " ")` yields `"abc  "`. Run both calls again after upgrading the library and check the results against this pair.

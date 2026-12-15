@@ -1,6 +1,6 @@
 ---
 title: "计算带填充 Base64 的字段宽度"
-description: "固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
+description: "末尾那两个等号也要坐车，字段宽度留够了吗？固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

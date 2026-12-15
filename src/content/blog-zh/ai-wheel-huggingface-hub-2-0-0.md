@@ -1,6 +1,6 @@
 ---
 title: "huggingface-hub 2.0.0 · HfApi.list_models 移除显式参数 model_name"
-description: "对照 huggingface-hub 的 1.33.0 和 2.0.0 两份 Python 发行文件，HfApi.list_models 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名划掉一个名字，包装层收到消息了吗？huggingface-hub 1.33.0 → 2.0.0，HfApi.list_models 不再显式列出 model_name。"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/huggingface-hub/2.0.0/#files", "publisher": "huggingface-hub · PyPI"}

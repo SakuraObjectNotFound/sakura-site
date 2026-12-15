@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation 0.1.53 · 安装所需的 Python 版本"
-description: "对照 openinference-instrumentation 0.1.52 与 0.1.53 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "openinference-instrumentation 0.1.52 → 0.1.53，Requires-Python 的声明从「<3.15,>=3.9」变为「<3.15,>=3.10」。本地说能装，CI 摇摇头。先让两边的 Python 报个版本。"
 pubDate: 2026-06-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-02", "source": "https://pypi.org/project/openinference-instrumentation/0.1.53/#files", "publisher": "openinference-instrumentation · PyPI"}

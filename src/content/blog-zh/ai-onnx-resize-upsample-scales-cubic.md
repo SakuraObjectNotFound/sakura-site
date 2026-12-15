@@ -1,6 +1,6 @@
 ---
 title: "ONNX Resize：上采样 缩放因子 三次插值"
-description: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_scales_cubic 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 35 份回信。ONNX Resize（opset 19，test_resize_upsample_scales_cubic）中，X 展平后下标 8 处的值从 9 改为 10。"
 pubDate: 2026-08-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

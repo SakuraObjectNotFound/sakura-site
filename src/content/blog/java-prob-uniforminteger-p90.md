@@ -1,13 +1,13 @@
 ---
 title: "UniformInteger distribution — Finding a cutoff for 90% coverage"
-description: "A scheduler allocating uniformly across integer slots two through eight. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A scheduler allocating uniformly across integer slots two through eight. Line up the distribution. The P90 ticket reads about 8."
 pubDate: 2026-01-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "调度器在整数槽位 2 到 8 之间等概率分配。给分布排队，P90 的号码牌约为 8。"
 ---
 
 90th percentile ≈ **8**.

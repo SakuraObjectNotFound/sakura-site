@@ -1,6 +1,6 @@
 ---
 title: "将符号复制到另一数值（MathUtils.copySign）"
-description: "用 Apache Commons Math 3.6.1 的 MathUtils.copySign 将符号复制到另一数值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Math 3.6.1 试一次，MathUtils.copySign(1, 0) 得到 1，MathUtils.copySign(1, -2) 得到 -1。"
 pubDate: 2026-03-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

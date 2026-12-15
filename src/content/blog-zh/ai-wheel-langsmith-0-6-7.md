@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.6.7 · Client.create_feedback 增加显式参数 session_id"
-description: "对照 langsmith 的 0.6.6 和 0.6.7 两份 Python 发行文件，Client.create_feedback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Client.create_feedback 在 langsmith 0.6.7 明列了 session_id，0.6.6 的签名没列这一项。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/project/langsmith/0.6.7/#files", "publisher": "langsmith · PyPI"}

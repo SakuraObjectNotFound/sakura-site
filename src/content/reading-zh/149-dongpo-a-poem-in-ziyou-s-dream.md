@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "记子由梦"
-description: "弟弟做梦得诗，哥哥把梦中那顿饭记下来送给孩子。"
+description: "弟弟睡了一觉，梦里有诗还有饭。哥哥醒着，替孩子收下这份家书。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

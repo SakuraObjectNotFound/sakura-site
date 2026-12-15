@@ -3,10 +3,10 @@ import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 const base = zh ? '/zh/play/' : '/play/';
 ---
-<UtilityLayout title={zh ? "扫雷 · objectnotfound 游戏厅" : "Minesweeper · objectnotfound Arcade"} description={zh ? "在浏览器中玩扫雷，选择初级、中级或高级棋盘。" : "Play Minesweeper in your browser on a beginner, intermediate or expert board."} stylesheet="/play/assets/site.css">
+<UtilityLayout title={zh ? "扫雷 · objectnotfound 游戏厅" : "Minesweeper · objectnotfound Arcade"} description={zh ? "八位邻居里藏着几颗雷？让数字带路，标出地雷，翻开安全格。" : "How many mines live next door? Read the eight-neighbor clues, mark mines and uncover safe squares."} stylesheet="/play/assets/site.css">
   <main id="main" class="game-page" data-game="minesweeper">
     <a class="back-link" href={base}>{zh ? "← 返回游戏目录" : "← All games"}</a>
-    <section class="game-title-row"><div><p class="eyebrow">LOGIC · 02</p><h1>{zh ? "扫雷" : "Minesweeper"}</h1><p>{zh ? "找出棋盘上的地雷，数字表示周围八格中的雷数。" : "Find the mines. Each number tells you how many of the eight surrounding squares contain a mine."}</p></div><div class="mine-counter"><span>{zh ? "剩余旗帜" : "Flags left"}</span><strong id="mine-counter">10</strong></div></section>
+    <section class="game-title-row"><div><p class="eyebrow">LOGIC · 02</p><h1>{zh ? "扫雷" : "Minesweeper"}</h1><p>{zh ? "八位邻居里藏着几颗雷？让数字带路，标出地雷，翻开安全格。" : "How many mines live next door? Read the eight-neighbor clues, mark mines and uncover safe squares."}</p></div><div class="mine-counter"><span>{zh ? "剩余旗帜" : "Flags left"}</span><strong id="mine-counter">10</strong></div></section>
     <div class="mine-toolbar">
       <div class="difficulty" role="group" aria-label={zh ? "棋盘难度" : "Difficulty"}>
         <button type="button" data-size="9" data-mines="10" class="selected" aria-pressed="true">{zh ? "初级" : "Beginner"}</button>

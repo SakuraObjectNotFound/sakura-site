@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "白云居士"
-description: "一位父辈故人的诗句，在西湖被重新发现并刻上石头。"
+description: "西湖边找回一位故人的诗，索性给它换张经得起风雨的纸。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

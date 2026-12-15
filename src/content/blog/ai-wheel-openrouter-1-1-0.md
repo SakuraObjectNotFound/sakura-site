@@ -1,13 +1,13 @@
 ---
 title: "openrouter 1.1.0 · BetaResponses.send appears in the wheel"
-description: "A comparison of openrouter 1.0.22 and 1.1.0 locates a change at BetaResponses.send. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. openrouter 1.1.0 defines BetaResponses.send. The same path in 1.0.22 has no matching definition."
 pubDate: 2026-07-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-25", "source": "https://pypi.org/project/openrouter/1.1.0/#files", "publisher": "openrouter · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 openrouter 1.0.22 与 1.1.0 的 Python 源文件，本次记录定位到 BetaResponses.send。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。openrouter 1.0.22 → 1.1.0，新版源码里找到了 BetaResponses.send，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

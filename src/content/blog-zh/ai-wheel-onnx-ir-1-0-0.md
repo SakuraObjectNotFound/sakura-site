@@ -1,6 +1,6 @@
 ---
 title: "onnx-ir 1.0.0 · serde.serialize_graph_into 增加显式参数 model_ir_version"
-description: "对照 onnx-ir 的 0.2.1 和 1.0.0 两份 Python 发行文件，serde.serialize_graph_into 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。onnx-ir 0.2.1 → 1.0.0，serde.serialize_graph_into 新增显式参数 model_ir_version。"
 pubDate: 2026-08-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-11", "source": "https://pypi.org/project/onnx-ir/1.0.0/#files", "publisher": "onnx-ir · PyPI"}

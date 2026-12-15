@@ -1,13 +1,13 @@
 ---
 title: "dspy 3.2.1 · litellm in the dependency manifest"
-description: "Compare the dspy manifests for 3.2.0 and 3.2.1 to see how litellm affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In dspy, litellm went from “<=1.82.6,>=1.64.0” in 3.2.0 to “>=1.64.0” in 3.2.1."
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-05", "source": "https://pypi.org/project/dspy/3.2.1/#files", "publisher": "dspy · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 dspy 3.2.0 与 3.2.1 的发行元数据，检查 litellm 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。dspy 3.2.0 → 3.2.1，litellm 的声明从「<=1.82.6,>=1.64.0」变为「>=1.64.0」。"
 updatedDate: 2026-12-12
 ---
 

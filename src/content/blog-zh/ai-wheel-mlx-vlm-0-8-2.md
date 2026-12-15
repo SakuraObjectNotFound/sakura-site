@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.8.2 · utils.load_model 增加显式参数 trust_remote_code"
-description: "对照 mlx-vlm 的 0.8.1 和 0.8.2 两份 Python 发行文件，utils.load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。utils.load_model 在 mlx-vlm 0.8.2 明列了 trust_remote_code，0.8.1 的签名没列这一项。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/mlx-vlm/0.8.2/#files", "publisher": "mlx-vlm · PyPI"}

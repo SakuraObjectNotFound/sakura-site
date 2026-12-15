@@ -1,6 +1,6 @@
 ---
 title: "用扩展限定名定位元素：Java 查询实验 EQName"
-description: "在 Java 17 中用 Saxon-HE 12.5 用扩展限定名定位元素。本例并排记录每次查询返回的条目数量和内容，跟踪 EQName 在不同输入上的结果。"
+description: "从 for $Q{}T in 1 to 5 return $Q{  }T + $T 开始，Saxon-HE 12.5 在 Java 17 上依次返回 5、1、1 项。结果到底要用几只口袋装？"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

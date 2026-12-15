@@ -1,13 +1,13 @@
 ---
 title: "UniformReal distribution — Finding a cutoff for 90% coverage"
-description: "Retry jitter spread uniformly between two and eight seconds. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Retry jitter spread uniformly between two and eight seconds. Line up the distribution. The P90 ticket reads about 7.4."
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动。给分布排队，P90 的号码牌约为 7.4。"
 ---
 
 90th percentile ≈ **7.4**.

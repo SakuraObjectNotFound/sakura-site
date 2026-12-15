@@ -1,13 +1,13 @@
 ---
 title: "RotaryEmbedding in ONNX — interleaved"
-description: "Trace RotaryEmbedding on fixture test_rotary_embedding_interleaved at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A ripple reaches 2 output positions beyond tolerance. In test_rotary_embedding_interleaved (opset 23), flat index 96 of input goes from 0.5865129 to 1.586513."
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察旋转位置编码。固定 test_rotary_embedding_interleaved 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这次有连锁反应，2 个输出位置的差异越过了容差。ONNX RotaryEmbedding（opset 23，test_rotary_embedding_interleaved）中，input 展平后下标 96 处的值从 0.5865129 改为 1.586513。"
 ---
 
 Pairs of coordinates share a position-dependent rotation.

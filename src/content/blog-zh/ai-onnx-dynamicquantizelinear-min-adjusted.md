@@ -1,6 +1,6 @@
 ---
 title: "ONNX DynamicQuantizeLinear：最小值 调整后"
-description: "在 ONNX 11 号算子集中观察动态量化。固定 test_dynamicquantizelinear_min_adjusted 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在输出里玩找不同，这局只需圈一处。在 ONNX DynamicQuantizeLinear 的 test_dynamicquantizelinear_min_adjusted 样例里，x 展平后下标 6 处的值从 1.5 改为 2.5，其余输入不动。"
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

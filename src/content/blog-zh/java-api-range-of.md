@@ -1,6 +1,6 @@
 ---
 title: "建立取值范围（Range.of）"
-description: "用 Apache Commons Lang 3.17.0 的 Range.of 建立取值范围。比较 2 组实际调用，分清返回值怎样随输入改变。"
+description: "这道题允许开卷，答案就在调用旁边。用 Apache Commons Lang 3.17.0 试一次，Range.of(-20, -10).toString() 得到 [-20..-10]，Range.of(-20d, -10d).toString() 得到 [-20.0..-10.0]。"
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

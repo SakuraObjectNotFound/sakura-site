@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.getFuzzyDistance with contrasting Java inputs"
-description: "Trace StringUtils.getFuzzyDistance in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "The zero-length string gets a speaking part. In Apache Commons Lang 3.17.0, StringUtils.getFuzzyDistance(\"\", \"\", Locale.ENGLISH) returns 0 and StringUtils.getFuzzyDistance(\"Room\", \"o\", Locale.ENGLISH) returns 1."
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.getFuzzyDistance 给顺序字符匹配打分。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "长度为零的字符串也有戏份。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getFuzzyDistance(\"\", \"\", Locale.ENGLISH) 得到 0，StringUtils.getFuzzyDistance(\"Room\", \"o\", Locale.ENGLISH) 得到 1。"
 ---
 
 `StringUtils.getFuzzyDistance("", "", Locale.ENGLISH)` yields `0` and `StringUtils.getFuzzyDistance("Room", "o", Locale.ENGLISH)` yields `1`. Run both calls again after upgrading the library and check the results against this pair.

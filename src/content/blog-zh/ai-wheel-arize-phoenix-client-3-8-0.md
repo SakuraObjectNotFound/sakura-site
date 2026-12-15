@@ -1,6 +1,6 @@
 ---
 title: "arize-phoenix-client 3.8.0 · Secrets.upsert_or_delete 的新定义"
-description: "逐项比对 arize-phoenix-client 3.7.0 与 3.8.0 的 Python 源文件，本次记录定位到 Secrets.upsert_or_delete。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "拿旧版当地图，这一站可能找不到。arize-phoenix-client 3.7.0 → 3.8.0，新版源码里找到了 Secrets.upsert_or_delete，旧包同一路径没有对应定义。"
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://pypi.org/project/arize-phoenix-client/3.8.0/#files", "publisher": "arize-phoenix-client · PyPI"}

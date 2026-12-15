@@ -1,6 +1,6 @@
 ---
 title: "把一次 AI 调用的汇总事件和明细事件对在一起"
-description: "LangChain4j 1.23.0 加入 AiServiceInvocationSummaryEvent，可汇集一次 AI Service 调用的事件。监控同时消费明细与汇总时，同一次动作可能会记两遍。"
+description: "总账和明细账，能拼回同一次 AI 调用吗？LangChain4j 1.23.0 加入 AiServiceInvocationSummaryEvent，可汇集一次 AI Service 调用的事件。监控同时消费明细与汇总时，同一次动作可能会记两遍。"
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

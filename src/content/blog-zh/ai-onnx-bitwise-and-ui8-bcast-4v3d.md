@@ -1,6 +1,6 @@
 ---
 title: "ONNX BitwiseAnd：ui8 广播 4 维与 3 维广播"
-description: "在 ONNX 18 号算子集中观察按位与。固定 test_bitwise_and_ui8_bcast_4v3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。在 ONNX BitwiseAnd 的 test_bitwise_and_ui8_bcast_4v3d 样例里，x 展平后下标 180 处的值从 220 改为 221，其余输入不动。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

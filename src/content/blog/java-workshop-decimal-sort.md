@@ -1,13 +1,13 @@
 ---
 title: "Comparing decimal amounts against a cutoff"
-description: "A shipping cutoff cares about numeric order even when the reconciliation key retains scale."
+description: "A price is a whisker from the cutoff. Give decimal arithmetic the final say. A shipping cutoff cares about numeric order even when the reconciliation key retains scale."
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "运费满额判断只关心金额顺序，对账键可能保留精度。"
+summaryZh: "金额离门槛差一丝，浮点数别急着替它签字。运费满额判断只关心金额顺序，对账键可能保留精度。"
 ---
 
 Archive date 2026-11-05. First published on 2026-12-12.

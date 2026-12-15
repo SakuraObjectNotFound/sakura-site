@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.57.4 · ca_certs.setup_ca_certs_from_dir 的新定义"
-description: "逐项比对 comet-ml 3.57.3 与 3.57.4 的 Python 源文件，本次记录定位到 ca_certs.setup_ca_certs_from_dir。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？comet-ml 3.57.3 → 3.57.4，新版源码里找到了 ca_certs.setup_ca_certs_from_dir，旧包同一路径没有对应定义。"
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/comet-ml/3.57.4/#files", "publisher": "comet-ml · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Unique in ONNX — sorted with negative axis"
-description: "Trace Unique on fixture test_unique_sorted_with_negative_axis at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Check the seating plan before comparing the guests. In test_unique_sorted_with_negative_axis, flat index 4 of X goes from 0 to 1 and the shape of Y goes from [3, 2] to [3, 3]."
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_sorted_with_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别急着逐项找不同，连形状都变了。ONNX Unique 的 test_unique_sorted_with_negative_axis 里，X 展平后下标 4 处的值从 0 改为 1，输出 Y 的形状从 [3, 2] 变成 [3, 3]。"
 ---
 
 A value can alter the number of groups as well as inverse indices and counts.

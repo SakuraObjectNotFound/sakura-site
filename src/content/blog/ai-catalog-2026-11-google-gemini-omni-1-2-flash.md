@@ -1,13 +1,13 @@
 ---
 title: "gemini-omni-1.2-flash on google: the output rate record"
-description: "The 2026-11-23 catalog entry for gemini-omni-1.2-flash records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.021288."
+description: "The model takes the question. The calculator takes the check. At google rates in Models.dev on 2026-11-23, gemini-omni-1.2-flash costs about USD 0.021288 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://github.com/anomalyco/models.dev/blob/48586eb4973b7d053ad67ea3075fe064f6c767a9/providers/google/models/gemini-omni-1.2-flash.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "google"]
 featured: false
 draft: false
-summaryZh: "2026-11-23 的 Models.dev 记录列出了 gemini-omni-1.2-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.021288 美元。"
+summaryZh: "模型负责接话，这次请计算器负责接账单。按 Models.dev 2026-11-23 的 google 记录，gemini-omni-1.2-flash 输入 8,192、输出 1,000 个 token，基础文本费约 0.021288 美元。"
 updatedDate: 2026-12-12
 ---
 

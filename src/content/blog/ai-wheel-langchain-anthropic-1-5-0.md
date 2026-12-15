@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.5.0 · langchain-core in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.4.8 and 1.5.0 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask the wheel who’s invited and the lockfile who actually came. In langchain-anthropic, langchain-core went from “<2.0.0,>=1.4.7” in 1.4.8 to “<2.0.0,>=1.5.0” in 1.5.0."
 pubDate: 2026-07-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-21", "source": "https://pypi.org/project/langchain-anthropic/1.5.0/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.4.8 与 1.5.0 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这趟升级带谁同行，发行包和锁文件得分开问。langchain-anthropic 1.4.8 → 1.5.0，langchain-core 的声明从「<2.0.0,>=1.4.7」变为「<2.0.0,>=1.5.0」。"
 updatedDate: 2026-12-12
 ---
 

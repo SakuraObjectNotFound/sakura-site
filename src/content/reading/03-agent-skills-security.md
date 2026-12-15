@@ -3,8 +3,8 @@ category: technology
 weight: 3
 titleEn: "Malicious Agent Skills in the Wild"
 titleZh: "真实环境中的恶意智能体技能"
-descriptionEn: "A 2026 security study examines malicious skills, credential theft, and instruction hijacking in community registries."
-descriptionZh: "2026 年的安全研究调查社区技能库中的恶意技能、凭据窃取与指令劫持。"
+descriptionEn: "You hired an assistant. Why is it going through the desk drawers? A field study of malicious skills, stolen credentials and hijacked instructions."
+descriptionZh: "装个技能，怎么多了一位想翻抽屉的助手？一项社区技能库调查追踪凭据窃取与指令劫持。"
 bylineEn: "Yi Liu, Zhihao Chen, Yanjun Zhang, Gelei Deng, Yuekang Li, Jianting Ning, and Leo Yu Zhang"
 bylineZh: "Yi Liu、Zhihao Chen、Yanjun Zhang、Gelei Deng、Yuekang Li、Jianting Ning、Leo Yu Zhang"
 signalEn: "Agent security research · revised 10 Jun 2026"

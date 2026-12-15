@@ -1,6 +1,6 @@
 ---
 title: "ONNX TfIdfVectorizer：统计二元组词频，一元组词表为空"
-description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_onlybigrams_levelempty 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX TfIdfVectorizer 的 test_tfidfvectorizer_tf_onlybigrams_levelempty 样例里，X 展平后下标 6 处的值从 8 改为 9，其余输入不动。对照表上只需要一支笔、一个圈，输出就这一处变了。"
 pubDate: 2026-11-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "numpyro 0.20.1 · util.progress_bar_factory adds the named parameter progress_rate"
-description: "Comparing the 0.20.0 and 0.20.1 Python distributions reveals a change to util.progress_bar_factory. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Compare util.progress_bar_factory in numpyro 0.20.0 and 0.20.1. The newer signature names progress_rate explicitly."
 pubDate: 2026-03-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-25", "source": "https://pypi.org/project/numpyro/0.20.1/#files", "publisher": "numpyro · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 numpyro 的 0.20.0 和 0.20.1 两份 Python 发行文件，util.progress_bar_factory 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。从 numpyro 0.20.0 升到 0.20.1，progress_rate 出现在 util.progress_bar_factory 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

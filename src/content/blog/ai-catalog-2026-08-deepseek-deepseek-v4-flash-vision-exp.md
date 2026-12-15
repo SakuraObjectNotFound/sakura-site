@@ -1,13 +1,13 @@
 ---
 title: "deepseek-v4-flash-vision-exp on deepseek: the input rate record"
-description: "The 2026-08-21 catalog entry for deepseek-v4-flash-vision-exp records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.00142688."
+description: "The menu quotes a million tokens. How much for one serving? Price 8,192 input and 1,000 output tokens for deepseek-v4-flash-vision-exp on deepseek using the 2026-08-21 Models.dev snapshot. Base text cost comes to about USD 0.00142688."
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://github.com/anomalyco/models.dev/blob/f531977ba7de896f96b26a83181fa96d625d7de0/providers/deepseek/models/deepseek-v4-flash-vision-exp.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "deepseek"]
 featured: false
 draft: false
-summaryZh: "2026-08-21 的 Models.dev 记录列出了 deepseek-v4-flash-vision-exp 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00142688 美元。"
+summaryZh: "按百万标价，问一次究竟花多少？2026-08-21 的 Models.dev 给 deepseek 上的 deepseek-v4-flash-vision-exp 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.00142688 美元。"
 updatedDate: 2026-12-12
 ---
 

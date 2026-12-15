@@ -1,13 +1,13 @@
 ---
 title: "accelerate 1.15.0 · fsdp_utils.load_fsdp_model adds the named parameter use_dcp"
-description: "Comparing the 1.14.0 and 1.15.0 Python distributions reveals a change to fsdp_utils.load_fsdp_model. The source definitions identify the named parameters and which ones have no default."
+description: "Compare fsdp_utils.load_fsdp_model in accelerate 1.14.0 and 1.15.0. The newer signature names use_dcp explicitly. Pairing old code with new docs? Circle this name."
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-09", "source": "https://pypi.org/project/accelerate/1.15.0/#files", "publisher": "accelerate · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 accelerate 的 1.14.0 和 1.15.0 两份 Python 发行文件，fsdp_utils.load_fsdp_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 accelerate 1.14.0 升到 1.15.0，use_dcp 出现在 fsdp_utils.load_fsdp_model 的显式形参里。老版本和新文档同桌时，这个名字值得圈出来。"
 updatedDate: 2026-12-12
 ---
 

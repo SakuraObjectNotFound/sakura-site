@@ -1,13 +1,13 @@
 ---
 title: "T distribution — Converting a tail into an expected count"
-description: "A reference distribution for a standardised mean error with seven degrees of freedom. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A reference distribution for a standardised mean error with seven degrees of freedom (cutoff 2). Scale the probability up to a thousand trials. Pencil in about 42.80966428 overruns."
 pubDate: 2026-01-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "七个自由度下标准化均值误差的参考分布。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "七个自由度下标准化均值误差的参考分布，超限门槛为 2。把超限概率放大一千倍，就有了每千次约 42.80966428 次的心理准备。"
 ---
 
 Expected count per 1,000 trials ≈ **42.80966428**.

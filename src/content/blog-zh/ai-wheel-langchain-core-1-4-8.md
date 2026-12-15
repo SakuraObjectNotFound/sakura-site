@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.4.8 · BaseTool.model_copy 的新定义"
-description: "逐项比对 langchain-core 1.4.7 与 1.4.8 的 Python 源文件，本次记录定位到 BaseTool.model_copy。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "先认门牌，再决定要不要把它写进调用代码。langchain-core 1.4.7 → 1.4.8，新版源码里找到了 BaseTool.model_copy，旧包同一路径没有对应定义。"
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-18", "source": "https://pypi.org/project/langchain-core/1.4.8/#files", "publisher": "langchain-core · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.log with contrasting Java inputs"
-description: "Trace FastMath.log in Apache Commons Math 3.6.1 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Cover the results and test your muscle memory. In Apache Commons Math 3.6.1, FastMath.log(2, 4) returns 2.0 and FastMath.log(2, 8) returns 3.0."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.log 计算对数。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Math 3.6.1 试一次，FastMath.log(2, 4) 得到 2.0，FastMath.log(2, 8) 得到 3.0。"
 ---
 
 `FastMath.log(2, 4)` yields `2.0` and `FastMath.log(2, 8)` yields `3.0`. Run both calls again after upgrading the library and check the results against this pair.

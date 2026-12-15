@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.27.0 · Agent.add_hook appears in the wheel"
-description: "A comparison of strands-agents 1.26.0 and 1.27.0 locates a change at Agent.add_hook. Both original wheels are available to inspect the definition and its arguments."
+description: "An old map might leave this stop off the route. strands-agents 1.27.0 defines Agent.add_hook. The same path in 1.26.0 has no matching definition."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/strands-agents/1.27.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 strands-agents 1.26.0 与 1.27.0 的 Python 源文件，本次记录定位到 Agent.add_hook。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "拿旧版当地图，这一站可能找不到。strands-agents 1.26.0 → 1.27.0，新版源码里找到了 Agent.add_hook，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

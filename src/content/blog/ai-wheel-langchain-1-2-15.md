@@ -1,13 +1,13 @@
 ---
 title: "langchain 1.2.15 · langgraph in the dependency manifest"
-description: "Compare the langchain manifests for 1.2.14 and 1.2.15 to see how langgraph affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In langchain, langgraph went from “<1.2.0,>=1.1.1” in 1.2.14 to “<1.2.0,>=1.1.5” in 1.2.15."
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-03", "source": "https://pypi.org/project/langchain/1.2.15/#files", "publisher": "langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain 1.2.14 与 1.2.15 的发行元数据，检查 langgraph 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。langchain 1.2.14 → 1.2.15，langgraph 的声明从「<1.2.0,>=1.1.1」变为「<1.2.0,>=1.1.5」。"
 updatedDate: 2026-12-12
 ---
 

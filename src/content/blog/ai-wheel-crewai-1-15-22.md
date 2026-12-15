@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.22 · utils.prompt_user_for_trace_viewing adds the named parameter sharing"
-description: "Comparing the 1.15.21 and 1.15.22 Python distributions reveals a change to utils.prompt_user_for_trace_viewing. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. utils.prompt_user_for_trace_viewing names sharing explicitly in crewai 1.15.22. The 1.15.21 signature leaves it off the list."
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/crewai/1.15.22/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.15.21 和 1.15.22 两份 Python 发行文件，utils.prompt_user_for_trace_viewing 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。utils.prompt_user_for_trace_viewing 在 crewai 1.15.22 明列了 sharing，1.15.21 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

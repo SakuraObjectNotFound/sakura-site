@@ -1,6 +1,6 @@
 ---
 title: "仅替换第一处正则匹配（StringUtils.replaceFirst）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.replaceFirst 仅替换第一处正则匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.replaceFirst(\"\", \"\", \"zzz\") 得到 zzz，StringUtils.replaceFirst(\"any\", \"\", null) 得到 any。这组调用有位特殊嘉宾，名字就叫 null。"
 pubDate: 2026-11-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

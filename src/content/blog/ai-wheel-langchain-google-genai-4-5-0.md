@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.5.0 · the Python installation requirement"
-description: "Compare the langchain-google-genai manifests for 4.4.3 and 4.5.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-google-genai, Requires-Python went from “<4.0.0,>=3.10.0” in 4.4.3 to “<4.0.0,>=3.11.0” in 4.5.0. Measure the interpreter before packing it for deployment."
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-11", "source": "https://pypi.org/project/langchain-google-genai/4.5.0/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.4.3 与 4.5.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-google-genai 4.4.3 → 4.5.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。部署前先给解释器量个身高。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "llama-index-workflows 2.21.0 · control_loop.replay_ticks_stream 增加显式参数 run_id"
-description: "对照 llama-index-workflows 的 2.20.0 和 2.21.0 两份 Python 发行文件，control_loop.replay_ticks_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？从 llama-index-workflows 2.20.0 升到 2.21.0，run_id 出现在 control_loop.replay_ticks_stream 的显式形参里。"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/llama-index-workflows/2.21.0/#files", "publisher": "llama-index-workflows · PyPI"}

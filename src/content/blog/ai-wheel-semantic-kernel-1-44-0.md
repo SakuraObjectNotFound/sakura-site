@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.44.0 · server_url_validator.validate_server_url appears in the wheel"
-description: "A comparison of semantic-kernel 1.43.1 and 1.44.0 locates a change at server_url_validator.validate_server_url. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? semantic-kernel 1.44.0 defines server_url_validator.validate_server_url. The same path in 1.43.1 has no matching definition."
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-07", "source": "https://pypi.org/project/semantic-kernel/1.44.0/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 semantic-kernel 1.43.1 与 1.44.0 的 Python 源文件，本次记录定位到 server_url_validator.validate_server_url。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？semantic-kernel 1.43.1 → 1.44.0，新版源码里找到了 server_url_validator.validate_server_url，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

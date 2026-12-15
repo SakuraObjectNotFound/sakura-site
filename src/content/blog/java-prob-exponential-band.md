@@ -1,13 +1,13 @@
 ---
 title: "Exponential distribution — Probability inside a service window"
-description: "Time between arrivals in a stationary queue with a mean gap of six seconds. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Time between arrivals in a stationary queue with a mean gap of six seconds (window (3, 9]). How much fits through this window? About 38.34005% with the lower end excluded."
 pubDate: 2026-06-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒，区间为 (3, 9]。这扇窗能接住多少概率？按左开右闭来算，约 38.34005%。"
 ---
 
 Probability inside the interval ≈ **38.34005%**.

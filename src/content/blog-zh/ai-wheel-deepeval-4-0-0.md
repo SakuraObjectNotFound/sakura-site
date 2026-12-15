@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.0.0 · otel.instrument_agentcore 移除显式参数 trace_metric_collection"
-description: "对照 deepeval 的 3.9.9 和 4.0.0 两份 Python 发行文件，otel.instrument_agentcore 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "deepeval 3.9.9 → 4.0.0，otel.instrument_agentcore 不再显式列出 trace_metric_collection。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://pypi.org/project/deepeval/4.0.0/#files", "publisher": "deepeval · PyPI"}

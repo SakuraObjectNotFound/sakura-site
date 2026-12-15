@@ -1,13 +1,13 @@
 ---
 title: "Testing Precision.round with contrasting Java inputs"
-description: "Trace Precision.round in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Math 3.6.1, Precision.round(0.0, 2) returns 0.0 and Precision.round(39.245, 2) returns 39.25. An open-book quiz with the answer beside each call."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 Precision.round 对小数按指定位数舍入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Math 3.6.1 试一次，Precision.round(0.0, 2) 得到 0.0，Precision.round(39.245, 2) 得到 39.25。这道题允许开卷，答案就在调用旁边。"
 ---
 
 `Precision.round(0.0, 2)` yields `0.0` and `Precision.round(39.245, 2)` yields `39.25`. Run both calls again after upgrading the library and check the results against this pair.

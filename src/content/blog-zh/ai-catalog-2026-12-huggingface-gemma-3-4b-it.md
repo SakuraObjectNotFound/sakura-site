@@ -1,6 +1,6 @@
 ---
 title: "google/gemma-3-4b-it 在 huggingface 的输入单价记录"
-description: "2026-12-11 的 Models.dev 记录列出了 google/gemma-3-4b-it 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00037768 美元。"
+description: "回答按千算，提问也要过秤。按 Models.dev 2026-12-11 的 huggingface 记录，google/gemma-3-4b-it 输入 8,192、输出 1,000 个 token，基础文本费约 0.00037768 美元。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://github.com/anomalyco/models.dev/blob/400a19baa4425f34e3880e16ed153b30b0857406/providers/huggingface/models/google/gemma-3-4b-it.toml", "publisher": "Models.dev"}

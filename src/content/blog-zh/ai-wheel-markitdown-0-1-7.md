@@ -1,6 +1,6 @@
 ---
 title: "markitdown 0.1.7 · omml.get_char 的新定义"
-description: "逐项比对 markitdown 0.1.6 与 0.1.7 的 Python 源文件，本次记录定位到 omml.get_char。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？markitdown 0.1.6 → 0.1.7，新版源码里找到了 omml.get_char，旧包同一路径没有对应定义。"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/markitdown/0.1.7/#files", "publisher": "markitdown · PyPI"}

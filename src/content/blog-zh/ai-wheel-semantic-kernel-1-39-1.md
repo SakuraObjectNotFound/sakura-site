@@ -1,6 +1,6 @@
 ---
 title: "semantic-kernel 1.39.1 · OracleStore.list_collection_names 的新定义"
-description: "逐项比对 semantic-kernel 1.39.0 与 1.39.1 的 Python 源文件，本次记录定位到 OracleStore.list_collection_names。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "对着旧包找半天？换一份发行文件再试试。semantic-kernel 1.39.0 → 1.39.1，新版源码里找到了 OracleStore.list_collection_names，旧包同一路径没有对应定义。"
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-15", "source": "https://pypi.org/project/semantic-kernel/1.39.1/#files", "publisher": "semantic-kernel · PyPI"}

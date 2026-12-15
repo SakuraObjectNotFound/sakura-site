@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Probability inside a service window"
-description: "Messages per fixed window with a mean of four. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "Messages per fixed window with a mean of four (window (2, 6]). Subtract two cumulative readings and the slice between them weighs in at about 65.122272%."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条，区间为 (2, 6]。拿两次累计概率做减法，夹在这段区间里的约有 65.122272%。"
 ---
 
 Probability inside the interval ≈ **65.122272%**.

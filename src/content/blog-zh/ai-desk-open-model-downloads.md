@@ -1,6 +1,6 @@
 ---
 title: "Hugging Face 发布夏季开放模型观察，下载量该怎么读"
-description: "Hugging Face 发布覆盖年初至八月的开放模型观察，记录 Hub 上模型和数据集数量的变化，以及下载活动集中在少数仓库的现象。"
+description: "下载榜冠军到底赢了什么？读 Hugging Face 的夏季报告，先数清 Hub 记下的下载，再聊谁真的在用。"
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-14", "source": "https://huggingface.co/blog/state-of-open-models-summer-2026", "publisher": "Hugging Face"}

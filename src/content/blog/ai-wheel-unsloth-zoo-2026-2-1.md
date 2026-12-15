@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.2.1 · vllm_utils.load_lora adds the named parameter lora_request_id"
-description: "Comparing the 2026.1.4 and 2026.2.1 Python distributions reveals a change to vllm_utils.load_lora. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? vllm_utils.load_lora names lora_request_id explicitly in unsloth-zoo 2026.2.1. The 2026.1.4 signature leaves it off the list."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/unsloth-zoo/2026.2.1/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.1.4 和 2026.2.1 两份 Python 发行文件，vllm_utils.load_lora 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？vllm_utils.load_lora 在 unsloth-zoo 2026.2.1 明列了 lora_request_id，2026.1.4 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

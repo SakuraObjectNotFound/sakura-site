@@ -1,13 +1,13 @@
 ---
 title: "Counting query-document pairs for a cross-encoder"
-description: "A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
+description: "How many one-on-one interviews are on the reranker’s calendar? A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
+summaryZh: "重排器今天得安排多少场一对一面试？一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
 ---
 
 Archive date 2026-06-18. First published on 2026-12-12.

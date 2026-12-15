@@ -1,6 +1,6 @@
 ---
 title: "Turn four project updates into a weekly report ready for review"
-description: "Give input preparation, drafting, review and publication explicit owners. Paste the four fictional updates into any existing text assistant for a first run."
+description: "Four updates walk into a chat. Before a weekly report walks out, assign the drafting, checking and publishing jobs."
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Workflows"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "把输入、写作、复核和发布分别交给明确的角色。你可以把下列虚构更新贴进现有聊天助手，在本地完成第一次练习。"
+summaryZh: "四条进展进来，一份周报出去。中间谁写、谁核、谁有资格点发布？拿虚构项目排一次班。"
 ---
 
 ## Prepare the exercise

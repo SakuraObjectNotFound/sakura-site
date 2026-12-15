@@ -1,13 +1,13 @@
 ---
 title: "onnxscript 0.7.1 · vision.torchvision_deform_conv2d appears in the wheel"
-description: "A comparison of onnxscript 0.7.0 and 0.7.1 locates a change at vision.torchvision_deform_conv2d. Both original wheels are available to inspect the definition and its arguments."
+description: "onnxscript 0.7.1 defines vision.torchvision_deform_conv2d. The same path in 0.7.0 has no matching definition. Before blaming autocomplete, see which release your editor opened."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/onnxscript/0.7.1/#files", "publisher": "onnxscript · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 onnxscript 0.7.0 与 0.7.1 的 Python 源文件，本次记录定位到 vision.torchvision_deform_conv2d。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "onnxscript 0.7.0 → 0.7.1，新版源码里找到了 vision.torchvision_deform_conv2d，旧包同一路径没有对应定义。别急着怪编辑器没补全，先看它打开的是哪一版。"
 updatedDate: 2026-12-12
 ---
 

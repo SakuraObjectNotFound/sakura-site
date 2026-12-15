@@ -1,6 +1,6 @@
 ---
 title: "ONNX LayerNormalization：沿轴 0 处理 2 维张量"
-description: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_2d_axis0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 14 处变化。在 ONNX LayerNormalization 的 test_layer_normalization_2d_axis0 样例里，X 展平后下标 6 处的值从 0.9500884 改为 1.950089，其余输入不动。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

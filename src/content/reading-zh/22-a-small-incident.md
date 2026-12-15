@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 22
 title: "一件小事"
-description: "鲁迅写一个北风清晨里的车夫、一名跌倒的老妇和重新审视自己的叙述者。收录简体原文及英文新译。"
+description: "北风里，一位车夫停下脚步。多年以后，鲁迅笔下那个坐车的人还在回望这一停。附原文和英文新译。"
 byline: "鲁迅"
 signal: "经典短篇 · 公版全文"
 sourceLabel: "在维基文库校对公版原文"

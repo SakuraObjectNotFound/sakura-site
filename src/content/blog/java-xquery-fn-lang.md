@@ -1,13 +1,13 @@
 ---
 title: "Evaluating lang on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine lang. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Items line up at the exit. Which round needs extra chairs? Start with fn:lang(\"fr\", attribute xml:lang {\"fr\"}) on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 1, 2."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 按语言标记选择内容。本例并排记录每次查询返回的条目数量和内容，跟踪 lang 在不同输入上的结果。"
+summaryZh: "条目排着队出来，哪一轮得加凳子？从 fn:lang(\"fr\", attribute xml:lang {\"fr\"}) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、2 项。"
 ---
 
 The first query is `fn:lang("fr", attribute xml:lang {"fr"})`.

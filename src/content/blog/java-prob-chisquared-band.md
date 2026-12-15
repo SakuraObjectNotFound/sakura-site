@@ -1,13 +1,13 @@
 ---
 title: "ChiSquared distribution — Probability inside a service window"
-description: "The sum of squares of six independent standard normal residuals. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "The sum of squares of six independent standard normal residuals (window (3, 9]). Fence off a window open on the left and closed on the right. It catches about 63.526876%."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "六个独立标准正态残差的平方和。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "六个独立标准正态残差的平方和，区间为 (3, 9]。一段左开右闭的围栏，圈住的概率约为 63.526876%。"
 ---
 
 Probability inside the interval ≈ **63.526876%**.

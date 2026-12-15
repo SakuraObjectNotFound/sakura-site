@@ -1,6 +1,6 @@
 ---
 title: "ONNX Pad：沿负轴作常量填充"
-description: "在 ONNX 23 号算子集中观察边界填充。固定 test_constant_pad_negative_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX Pad（opset 23，test_constant_pad_negative_axes）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。满场输出，只有一处举手说数值变了。"
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

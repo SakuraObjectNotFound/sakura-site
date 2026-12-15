@@ -1,6 +1,6 @@
 ---
 title: "speechbrain 1.1.0 · Pretrained.from_hparams 移除显式参数 pymodule_file"
-description: "对照 speechbrain 的 1.0.3 和 1.1.0 两份 Python 发行文件，Pretrained.from_hparams 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "speechbrain 1.0.3 → 1.1.0，Pretrained.from_hparams 不再显式列出 pymodule_file。签名划掉一个名字，包装层收到消息了吗？"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/speechbrain/1.1.0/#files", "publisher": "speechbrain · PyPI"}

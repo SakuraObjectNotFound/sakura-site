@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.1.1 · S3Client.create adds the named parameter regex_filter"
-description: "Comparing the 2.1.0 and 2.1.1 Python distributions reveals a change to S3Client.create. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? Compare S3Client.create in label-studio-sdk 2.1.0 and 2.1.1. The newer signature names regex_filter explicitly."
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-10", "source": "https://pypi.org/project/label-studio-sdk/2.1.1/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.1.0 和 2.1.1 两份 Python 发行文件，S3Client.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？从 label-studio-sdk 2.1.0 升到 2.1.1，regex_filter 出现在 S3Client.create 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

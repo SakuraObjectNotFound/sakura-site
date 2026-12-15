@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.6.7 · lfm2_moe.patch_lfm2_moe appears in the wheel"
-description: "A comparison of unsloth-zoo 2026.6.6 and 2026.6.7 locates a change at lfm2_moe.patch_lfm2_moe. Both original wheels are available to inspect the definition and its arguments."
+description: "Found the name. Now read the signatures on the guest book. unsloth-zoo 2026.6.7 defines lfm2_moe.patch_lfm2_moe. The same path in 2026.6.6 has no matching definition."
 pubDate: 2026-06-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/project/unsloth-zoo/2026.6.7/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 unsloth-zoo 2026.6.6 与 2026.6.7 的 Python 源文件，本次记录定位到 lfm2_moe.patch_lfm2_moe。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "名字找到了，接着看看签名里写了谁。unsloth-zoo 2026.6.6 → 2026.6.7，新版源码里找到了 lfm2_moe.patch_lfm2_moe，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

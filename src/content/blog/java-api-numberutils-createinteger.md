@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.createInteger with contrasting Java inputs"
-description: "Trace NumberUtils.createInteger in Apache Commons Lang 3.17.0 across 2 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Cover the results and test your muscle memory. In Apache Commons Lang 3.17.0, NumberUtils.createInteger(\"+0xF\") returns 15 and NumberUtils.createInteger(\"12345\") returns 12345."
 pubDate: 2026-01-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.createInteger 解析带进制前缀的整数。比较 2 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Lang 3.17.0 试一次，NumberUtils.createInteger(\"+0xF\") 得到 15，NumberUtils.createInteger(\"12345\") 得到 12345。"
 ---
 
 `NumberUtils.createInteger("+0xF")` yields `15` and `NumberUtils.createInteger("12345")` yields `12345`. Run both calls again after upgrading the library and check the results against this pair.

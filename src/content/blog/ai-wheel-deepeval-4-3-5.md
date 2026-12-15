@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.3.5 · DuplexExchange.run adds the named parameter prepared_barge"
-description: "Comparing the 4.3.4 and 4.3.5 Python distributions reveals a change to DuplexExchange.run. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. deepeval 4.3.5 adds prepared_barge to the named parameters of DuplexExchange.run compared with 4.3.4."
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://pypi.org/project/deepeval/4.3.5/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 4.3.4 和 4.3.5 两份 Python 发行文件，DuplexExchange.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。deepeval 4.3.4 → 4.3.5，DuplexExchange.run 新增显式参数 prepared_barge。"
 updatedDate: 2026-12-12
 ---
 

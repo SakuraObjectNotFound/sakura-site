@@ -1,13 +1,13 @@
 ---
 title: "torchcodec 0.10.0 · the Python installation requirement"
-description: "Compare the torchcodec manifests for 0.9.1 and 0.10.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In torchcodec, Requires-Python went from “>=3.8” in 0.9.1 to “>=3.10” in 0.10.0. Your laptop says yes, CI shakes its head. Ask both interpreters for ID."
 pubDate: 2026-01-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-22", "source": "https://pypi.org/project/torchcodec/0.10.0/#files", "publisher": "torchcodec · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 torchcodec 0.9.1 与 0.10.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "torchcodec 0.9.1 → 0.10.0，Requires-Python 的声明从「>=3.8」变为「>=3.10」。本地说能装，CI 摇摇头。先让两边的 Python 报个版本。"
 updatedDate: 2026-12-12
 ---
 

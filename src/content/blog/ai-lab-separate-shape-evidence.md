@@ -1,13 +1,13 @@
 ---
 title: "Give one extracted JSON record two separate checks"
-description: "Use a note with only a date and an action to see whether an extractor invents an owner."
+description: "The note lists a date and a task. The JSON also names a volunteer. Check the format, then ask where that person came from."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
-summaryZh: "用一张只有日期和事项的便条检查模型是否会补出原文没有的负责人。"
+summaryZh: "便条上只有日期和事项，JSON 里怎么多了个负责人？先验格式，再追问这人从哪儿来的。"
 ---
 
 ## Exercise and reference answer

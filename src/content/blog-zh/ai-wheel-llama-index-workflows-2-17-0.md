@@ -1,6 +1,6 @@
 ---
 title: "llama-index-workflows 2.17.0 · decorators.step 增加显式参数 skip_graph_checks"
-description: "对照 llama-index-workflows 的 2.16.1 和 2.17.0 两份 Python 发行文件，decorators.step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "llama-index-workflows 2.16.1 → 2.17.0，decorators.step 新增显式参数 skip_graph_checks。编辑器的补全名单可以多看一眼了。"
 pubDate: 2026-03-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-17", "source": "https://pypi.org/project/llama-index-workflows/2.17.0/#files", "publisher": "llama-index-workflows · PyPI"}

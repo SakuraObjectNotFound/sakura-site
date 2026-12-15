@@ -1,6 +1,6 @@
 ---
 title: "ONNX NonMaxSuppression：抑制 按 IOU 与 分数"
-description: "在 ONNX 11 号算子集中观察去除重叠检测框。固定 test_nonmaxsuppression_suppress_by_IOU_and_scores 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别急着逐项找不同，连形状都变了。ONNX NonMaxSuppression 的 test_nonmaxsuppression_suppress_by_IOU_and_scores 里，boxes 展平后下标 12 处的值从 0 改为 1，输出 selected_indices 的形状从 [2, 3] 变成 [3, 3]。"
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

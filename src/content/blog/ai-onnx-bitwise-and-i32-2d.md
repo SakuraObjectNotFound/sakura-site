@@ -1,13 +1,13 @@
 ---
 title: "BitwiseAnd in ONNX — i32 2d"
-description: "Trace BitwiseAnd on fixture test_bitwise_and_i32_2d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. In test_bitwise_and_i32_2d (opset 18), flat index 6 of x goes from -848975157 to -848975156."
 pubDate: 2026-05-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位与。固定 test_bitwise_and_i32_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX BitwiseAnd（opset 18，test_bitwise_and_i32_2d）中，x 展平后下标 6 处的值从 -848975157 改为 -848975156。"
 ---
 
 A cleared bit in the mask suppresses that bit in the result.

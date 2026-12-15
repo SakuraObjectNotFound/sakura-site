@@ -1,6 +1,6 @@
 ---
 title: "限制为 ASCII 小写字母（CharUtils.isAsciiAlphaLower）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlphaLower 限制为 ASCII 小写字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两条样例，够不够戳破对方法名的第一印象？用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlphaLower('3') 得到 false，CharUtils.isAsciiAlphaLower('a') 得到 true。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

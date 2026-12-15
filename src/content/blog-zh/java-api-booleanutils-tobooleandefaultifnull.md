@@ -1,6 +1,6 @@
 ---
 title: "给可空开关设置默认值（BooleanUtils.toBooleanDefaultIfNull）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toBooleanDefaultIfNull 给可空开关设置默认值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toBooleanDefaultIfNull(null, true) 得到 true，BooleanUtils.toBooleanDefaultIfNull(null, false) 得到 false。"
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

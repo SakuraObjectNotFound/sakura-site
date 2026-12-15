@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.85.0 · doclang in the dependency manifest"
-description: "Compare the docling-core manifests for 2.84.0 and 2.85.0 to see how doclang affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Check the shopping list before the installer starts swapping ingredients. In docling-core, doclang went from “no direct entry” in 2.84.0 to “<0.8,>=0.7” in 2.85.0."
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/docling-core/2.85.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 2.84.0 与 2.85.0 的发行元数据，检查 doclang 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "升级前对一遍采购单，免得安装时现场换菜。docling-core 2.84.0 → 2.85.0，doclang 的声明从「未列入直接依赖」变为「<0.8,>=0.7」。"
 updatedDate: 2026-12-12
 ---
 

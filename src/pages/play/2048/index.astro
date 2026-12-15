@@ -3,10 +3,10 @@ import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 const base = zh ? '/zh/play/' : '/play/';
 ---
-<UtilityLayout title={zh ? "2048 · objectnotfound 游戏厅" : "2048 · objectnotfound Arcade"} description={zh ? "在浏览器中玩 2048 数字合并游戏，支持键盘和触屏操作。" : "Merge number tiles in 2048 with a keyboard or touchscreen."} stylesheet="/play/assets/site.css">
+<UtilityLayout title={zh ? "2048 · objectnotfound 游戏厅" : "2048 · objectnotfound Arcade"} description={zh ? "同样的数字碰头就翻倍。用键盘或触屏滑到 2048，记得给下一块留座。" : "Slide with a keyboard or touchscreen. Merge equals, aim for 2048 and save a seat for the next tile."} stylesheet="/play/assets/site.css">
   <main id="main" class="game-page" data-game="2048">
     <a class="back-link" href={base}>{zh ? "← 返回游戏目录" : "← All games"}</a>
-    <section class="game-title-row"><div><p class="eyebrow">PUZZLE · 01</p><h1>2048</h1><p>{zh ? "把相同数字合并到一起，试着拼出 2048。" : "Merge matching numbers and try to reach 2048."}</p></div><div class="score-board"><div><span>{zh ? "分数" : "Score"}</span><strong id="score">0</strong></div><div><span>{zh ? "最高分" : "Best"}</span><strong id="best-score">0</strong></div></div></section>
+    <section class="game-title-row"><div><p class="eyebrow">PUZZLE · 01</p><h1>2048</h1><p>{zh ? "同样的数字碰头就翻倍。用键盘或触屏滑到 2048，记得给下一块留座。" : "Slide with a keyboard or touchscreen. Merge equals, aim for 2048 and save a seat for the next tile."}</p></div><div class="score-board"><div><span>{zh ? "分数" : "Score"}</span><strong id="score">0</strong></div><div><span>{zh ? "最高分" : "Best"}</span><strong id="best-score">0</strong></div></div></section>
     <div class="game-controls"><button class="game-button" id="new-game" type="button">{zh ? "新游戏" : "New game"}</button><span>{zh ? "方向键或 WASD 移动；手机上滑动棋盘。" : "Use the arrow keys or WASD. On a phone, swipe across the board."}</span></div>
     <div class="board-2048" id="board-2048" tabindex="0" role="group" aria-label={zh ? "2048 棋盘，使用方向键移动方块" : "2048 board. Move tiles with the arrow keys."}></div>
     <div class="touch-controls" aria-label={zh ? "移动方向" : "Move tiles"}>

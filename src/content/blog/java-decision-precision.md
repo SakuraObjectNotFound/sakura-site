@@ -1,10 +1,10 @@
 ---
 title: "Measure precision among automatically accepted items"
-description: "Operators want to know how many accepted tickets belonged there. Divide verified correct acceptances by audited acceptances and distinguish zero coverage from zero precision."
+description: "Nothing got approved. What goes in the precision column? Operators want to know how many accepted tickets belonged there. Divide verified correct acceptances by audited acceptances and distinguish zero coverage from zero precision."
 pubDate: "2026-11-21"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
+summaryZh: "今天一单都没放行，精确率该给自己打几分？运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
 ---
 
 > Series date 2026-11-21. Written and first posted on 12 December 2026.

@@ -1,6 +1,6 @@
 ---
 title: "衡量相似拼写的匹配程度（StringUtils.getJaroWinklerDistance）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.getJaroWinklerDistance 衡量相似拼写的匹配程度。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getJaroWinklerDistance(\"fly\", \"ant\") 得到 0.0，StringUtils.getJaroWinklerDistance(\"frog\", \"fog\") 得到 0.93。"
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

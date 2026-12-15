@@ -1,6 +1,6 @@
 ---
 title: "为 HTML 3 内容转义（StringEscapeUtils.escapeHtml3）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.escapeHtml3 为 HTML 3 内容转义。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.escapeHtml3(\"a\") 得到 a，StringEscapeUtils.escapeHtml3(\"<b>a\") 得到 &lt;b&gt;a。给这位工具类同事做个两分钟面试。"
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.0.0 · otel.instrument_agentcore drops the named parameter trace_metric_collection"
-description: "Comparing the 3.9.9 and 4.0.0 Python distributions reveals a change to otel.instrument_agentcore. The source definitions identify the named parameters and which ones have no default."
+description: "From deepeval 3.9.9 to 4.0.0, otel.instrument_agentcore drops trace_metric_collection from its explicit parameter list. Search for the old keyword to find callers using yesterday’s list."
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://pypi.org/project/deepeval/4.0.0/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 deepeval 的 3.9.9 和 4.0.0 两份 Python 发行文件，otel.instrument_agentcore 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "deepeval 3.9.9 → 4.0.0，otel.instrument_agentcore 不再显式列出 trace_metric_collection。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 updatedDate: 2026-12-12
 ---
 

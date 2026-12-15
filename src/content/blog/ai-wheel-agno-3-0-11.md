@@ -1,13 +1,13 @@
 ---
 title: "agno 3.0.11 · PageFileSystem.tools adds the named parameter transport"
-description: "Comparing the 3.0.10 and 3.0.11 Python distributions reveals a change to PageFileSystem.tools. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? agno 3.0.11 adds transport to the named parameters of PageFileSystem.tools compared with 3.0.10."
 pubDate: 2026-09-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-23", "source": "https://pypi.org/project/agno/3.0.11/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 3.0.10 和 3.0.11 两份 Python 发行文件，PageFileSystem.tools 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？agno 3.0.10 → 3.0.11，PageFileSystem.tools 新增显式参数 transport。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "ArgMax in ONNX — negative axis keepdims"
-description: "Trace ArgMax on fixture test_argmax_negative_axis_keepdims_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Yes, the edit went through. Every output difference is within tolerance. Hold the other inputs fixed in test_argmax_negative_axis_keepdims_example (opset 13) while flat index 2 of data goes from 3 to 4."
 pubDate: 2026-07-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察最大值的索引。固定 test_argmax_negative_axis_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别怀疑没按保存，差异确实全在容差以内。在 ONNX ArgMax 的 test_argmax_negative_axis_keepdims_example 样例里，data 展平后下标 2 处的值从 3 改为 4，其余输入不动。"
 ---
 
 A score can move while the winning index stays in place. Check ties as well as the selected axis.

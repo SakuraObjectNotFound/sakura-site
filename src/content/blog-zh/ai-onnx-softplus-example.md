@@ -1,6 +1,6 @@
 ---
 title: "ONNX Softplus：平滑正值激活的单点扰动"
-description: "在 ONNX 22 号算子集中观察平滑正值激活。固定 test_softplus_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX Softplus（opset 22，test_softplus_example）中，x 展平后下标 1 处的值从 0 改为 1。"
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "meta-llama/Llama-3.3-70B-Instruct-Turbo 在 togetherai 的输入单价记录"
-description: "2026-07-02 的 Models.dev 记录列出了 meta-llama/Llama-3.3-70B-Instruct-Turbo 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00955968 美元。"
+description: "这次翻旧账有个好理由，费率得看日期。2026-07-02 的 Models.dev 给 togetherai 上的 meta-llama/Llama-3.3-70B-Instruct-Turbo 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.00955968 美元。"
 pubDate: 2026-07-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-02", "source": "https://github.com/anomalyco/models.dev/blob/0c2bad5551c2042230ee69badc0357d24e7eaab8/providers/togetherai/models/meta-llama/Llama-3.3-70B-Instruct-Turbo.toml", "publisher": "Models.dev"}

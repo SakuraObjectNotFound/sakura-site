@@ -1,6 +1,6 @@
 ---
 title: "jax 0.9.0 · collect_profile.main 增加显式参数 known_args"
-description: "对照 jax 的 0.8.2 和 0.9.0 两份 Python 发行文件，collect_profile.main 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "jax 0.8.2 → 0.9.0，collect_profile.main 新增显式参数 known_args。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-01-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-20", "source": "https://pypi.org/project/jax/0.9.0/#files", "publisher": "jax · PyPI"}

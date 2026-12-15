@@ -1,6 +1,6 @@
 ---
 title: "将值转为文本（BooleanUtils.toString）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toString 将值转为文本。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给旧代码留张合影，升级后照着认人。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toString(true, \"Y\", \"N\") 得到 Y，BooleanUtils.toString(false, \"Y\", \"N\") 得到 N。"
 pubDate: 2026-09-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

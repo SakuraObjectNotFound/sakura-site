@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 1.51.0 · Agent.to_web adds the named parameter html_source"
-description: "Comparing the 1.50.0 and 1.51.0 Python distributions reveals a change to Agent.to_web. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Agent.to_web in pydantic-ai-slim 1.50.0 and 1.51.0. The newer signature names html_source explicitly. Calling by name? Check your address book."
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-31", "source": "https://pypi.org/project/pydantic-ai-slim/1.51.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.50.0 和 1.51.0 两份 Python 发行文件，Agent.to_web 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 pydantic-ai-slim 1.50.0 升到 1.51.0，html_source 出现在 Agent.to_web 的显式形参里。按名字传参的朋友，请核对一下通讯录。"
 updatedDate: 2026-12-12
 ---
 

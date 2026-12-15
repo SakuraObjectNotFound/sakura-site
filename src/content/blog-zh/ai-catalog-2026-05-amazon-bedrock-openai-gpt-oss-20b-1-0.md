@@ -1,6 +1,6 @@
 ---
 title: "openai.gpt-oss-20b-1:0 在 amazon-bedrock 的输出上限记录"
-description: "2026-05-13 的 Models.dev 记录列出了 openai.gpt-oss-20b-1:0 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00087344 美元。"
+description: "按 Models.dev 2026-05-13 的 amazon-bedrock 记录，openai.gpt-oss-20b-1:0 输入 8,192、输出 1,000 个 token，基础文本费约 0.00087344 美元。给这次对话打一张带日期的小票。"
 pubDate: 2026-05-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-13", "source": "https://github.com/anomalyco/models.dev/blob/3480bc59928dfa95c36e1b7ef4267e476dafec10/providers/amazon-bedrock/models/openai.gpt-oss-20b-1%3A0.toml", "publisher": "Models.dev"}

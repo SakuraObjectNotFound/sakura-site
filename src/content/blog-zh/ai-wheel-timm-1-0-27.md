@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.27 · naflexvit.batch_patchify 增加显式参数 channels_last"
-description: "对照 timm 的 1.0.26 和 1.0.27 两份 Python 发行文件，naflexvit.batch_patchify 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。timm 1.0.26 → 1.0.27，naflexvit.batch_patchify 新增显式参数 channels_last。"
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://pypi.org/project/timm/1.0.27/#files", "publisher": "timm · PyPI"}

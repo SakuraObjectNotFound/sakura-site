@@ -1,13 +1,13 @@
 ---
 title: "Evaluating duration-equal on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine duration-equal. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Attendance stays steady. Look closer at who showed up. Start with xs:duration(\"PT0S\") eq xs:dayTimeDuration(\"PT0S\"). Saxon-HE 12.5 returns one item per query with these values in order — \"true\" → \"false\"."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 检验时长的相等性。本例并排记录每次查询返回的条目数量和内容，跟踪 duration-equal 在不同输入上的结果。"
+summaryZh: "几轮点名人数没变，细看结果才有意思。从 xs:duration(\"PT0S\") eq xs:dayTimeDuration(\"PT0S\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 ---
 
 The first query is `xs:duration("PT0S") eq xs:dayTimeDuration("PT0S")`.

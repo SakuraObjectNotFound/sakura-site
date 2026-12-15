@@ -1,6 +1,6 @@
 ---
 title: "anthropic 0.83.0 · Messages.stream 增加显式参数 cache_control"
-description: "对照 anthropic 的 0.82.0 和 0.83.0 两份 Python 发行文件，Messages.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。Messages.stream 在 anthropic 0.83.0 明列了 cache_control，0.82.0 的签名没列这一项。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/anthropic/0.83.0/#files", "publisher": "anthropic · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "BitwiseAnd in ONNX — i16 3d"
-description: "Trace BitwiseAnd on fixture test_bitwise_and_i16_3d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "We have a witness to the edit, but no output difference beyond tolerance. Hold the other inputs fixed in test_bitwise_and_i16_3d (opset 18) while flat index 30 of x goes from 16946 to 16947."
 pubDate: 2026-01-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察按位与。固定 test_bitwise_and_i16_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "改动有凭有据，输出却没露出超过容差的破绽。在 ONNX BitwiseAnd 的 test_bitwise_and_i16_3d 样例里，x 展平后下标 30 处的值从 16946 改为 16947，其余输入不动。"
 ---
 
 A cleared bit in the mask suppresses that bit in the result.

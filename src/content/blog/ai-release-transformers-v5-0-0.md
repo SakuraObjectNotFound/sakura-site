@@ -1,6 +1,6 @@
 ---
 title: "A tokenizer regression check for Transformers 5"
-description: "The January 26 release changes tokenization and weight loading. A service can start successfully while handing its model a different sequence of IDs for the same text."
+description: "The service boots. The tokenizer may still have taken up new scissors. Run familiar sentences through Transformers 5 again."
 pubDate: 2026-01-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-01-26", "source": "https://github.com/hu
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
-summaryZh: "1 月 26 日发布的 5.0.0 调整了分词和权重加载接口。一套仍能启动的服务，有可能已经把相同文字切成另一串输入 ID。"
+summaryZh: "服务还活着，分词却可能换了切法。升级 Transformers 5 后，把熟悉的句子再送进去数一次。"
 ---
 
 Archive date 2026-01-27. First published on 2026-12-12.

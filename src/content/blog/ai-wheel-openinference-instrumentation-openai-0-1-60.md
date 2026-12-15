@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-openai 0.1.60 · openinference-semantic-conventions in the dependency manifest"
-description: "Compare the openinference-instrumentation-openai manifests for 0.1.59 and 0.1.60 to see how openinference-semantic-conventions affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In openinference-instrumentation-openai, openinference-semantic-conventions went from “>=0.1.33” in 0.1.59 to “>=0.1.37” in 0.1.60. A direct requirement changed its tune. Ask the lockfile for its side."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://pypi.org/project/openinference-instrumentation-openai/0.1.60/#files", "publisher": "openinference-instrumentation-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-openai 0.1.59 与 0.1.60 的发行元数据，检查 openinference-semantic-conventions 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "openinference-instrumentation-openai 0.1.59 → 0.1.60，openinference-semantic-conventions 的声明从「>=0.1.33」变为「>=0.1.37」。直接依赖改了口风，别忘了问问锁文件。"
 updatedDate: 2026-12-12
 ---
 

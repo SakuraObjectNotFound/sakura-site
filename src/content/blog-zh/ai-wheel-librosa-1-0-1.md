@@ -1,6 +1,6 @@
 ---
 title: "librosa 1.0.1 · effects.pitch_shift 增加显式参数 n_fft"
-description: "对照 librosa 的 1.0.0 和 1.0.1 两份 Python 发行文件，effects.pitch_shift 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。effects.pitch_shift 在 librosa 1.0.1 明列了 n_fft，1.0.0 的签名没列这一项。"
 pubDate: 2026-11-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-12", "source": "https://pypi.org/project/librosa/1.0.1/#files", "publisher": "librosa · PyPI"}

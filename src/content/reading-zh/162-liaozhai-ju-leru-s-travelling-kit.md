@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "鞠乐如"
-description: "鞠乐如回乡只留一宿，亲族却想把他的行李留住。"
+description: "鞠乐如只打算住一晚，亲戚倒想替他的行李多留几天。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

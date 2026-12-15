@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.deleteWhitespace with contrasting Java inputs"
-description: "Trace StringUtils.deleteWhitespace in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.deleteWhitespace(\"\") returns \"\" and StringUtils.deleteWhitespace(null) returns null. Curious about null? Give this helper two chances to explain."
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.deleteWhitespace 删除文本内部空白。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.deleteWhitespace(\"\") 得到 \"\"，StringUtils.deleteWhitespace(null) 得到 null。看到 null 就绕道？工具类倒可以先试两次。"
 ---
 
 `StringUtils.deleteWhitespace("")` yields `""` and `StringUtils.deleteWhitespace(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

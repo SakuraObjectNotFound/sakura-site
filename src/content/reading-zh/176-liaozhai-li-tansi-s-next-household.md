@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "李檀斯"
-description: "一场还未结束的酒席，遇上了村中老妇带来的消息。"
+description: "席还没散，村中老妇捎来一句话，让人得重新打量桌旁的客人。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

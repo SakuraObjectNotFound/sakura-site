@@ -1,6 +1,6 @@
 ---
 title: "ONNX Sinh：双曲正弦的单点扰动"
-description: "在 ONNX 22 号算子集中观察双曲正弦。固定 test_sinh_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "对照表上只需要一支笔、一个圈，输出就这一处变了。ONNX Sinh（opset 22，test_sinh_example）中，x 展平后下标 1 处的值从 0 改为 1。"
 pubDate: 2026-02-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

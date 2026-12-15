@@ -1,6 +1,6 @@
 ---
 title: "混合检索的过滤条件要跑过两条查询路径"
-description: "LangChain4j 1.17.0 修复了 Elasticsearch 混合搜索全文分支的过滤条件。只检查融合后的第一条结果，可能漏掉另一条分支里的错配。"
+description: "两条检索通道都得查票，只查一边会漏掉谁？LangChain4j 1.17.0 修复了 Elasticsearch 混合搜索全文分支的过滤条件。只检查融合后的第一条结果，可能漏掉另一条分支里的错配。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

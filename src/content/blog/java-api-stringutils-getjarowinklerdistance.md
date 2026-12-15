@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.getJaroWinklerDistance with contrasting Java inputs"
-description: "Trace StringUtils.getJaroWinklerDistance in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Guess before you write the assertion. Does the library agree? In Apache Commons Lang 3.17.0, StringUtils.getJaroWinklerDistance(\"fly\", \"ant\") returns 0.0 and StringUtils.getJaroWinklerDistance(\"frog\", \"fog\") returns 0.93."
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.getJaroWinklerDistance 衡量相似拼写的匹配程度。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getJaroWinklerDistance(\"fly\", \"ant\") 得到 0.0，StringUtils.getJaroWinklerDistance(\"frog\", \"fog\") 得到 0.93。"
 ---
 
 `StringUtils.getJaroWinklerDistance("fly", "ant")` yields `0.0` and `StringUtils.getJaroWinklerDistance("frog", "fog")` yields `0.93`. Run both calls again after upgrading the library and check the results against this pair.

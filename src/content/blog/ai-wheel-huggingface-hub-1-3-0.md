@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.3.0 · HfApi.run_uv_job drops the named parameter _repo"
-description: "Comparing the 1.2.4 and 1.3.0 Python distributions reveals a change to HfApi.run_uv_job. The source definitions identify the named parameters and which ones have no default."
+description: "A familiar face left the list. Do old calls still ask for it? From huggingface-hub 1.2.4 to 1.3.0, HfApi.run_uv_job drops _repo from its explicit parameter list."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://pypi.org/project/huggingface-hub/1.3.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.2.4 和 1.3.0 两份 Python 发行文件，HfApi.run_uv_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "形参表里少了个熟人，旧调用还在点它的名吗？huggingface-hub 1.2.4 → 1.3.0，HfApi.run_uv_job 不再显式列出 _repo。"
 updatedDate: 2026-12-12
 ---
 

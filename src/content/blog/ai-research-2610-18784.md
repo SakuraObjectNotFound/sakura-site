@@ -1,6 +1,6 @@
 ---
 title: "How CarryOn represents progress with task objects"
-description: "CarryOn organises information for continuing a long task into reusable objects. A handover can identify verified artifacts, unfinished steps and context that still needs to be read."
+description: "“Carry on” is a terrible handover note. See what CarryOn puts in a reusable task object instead."
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-13", "source": "https://arxiv.org/abs/2610.18784v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "CarryOn 研究把长流程的延续信息组织成可重用的任务对象。交给下一轮的材料可以包含已经核对的产物、尚欠的工作及需要重新读取的上下文。"
+summaryZh: "任务做到一半换人，最怕只留一句「接着做」。看看 CarryOn 给下一轮打包了哪些进展。"
 ---
 
 ## Change one row after a handoff

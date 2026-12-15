@@ -1,13 +1,13 @@
 ---
 title: "onnx-ir 1.1.0 · external_data.unload_from_model adds the named parameter max_workers"
-description: "Comparing the 1.0.0 and 1.1.0 Python distributions reveals a change to external_data.unload_from_model. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. external_data.unload_from_model names max_workers explicitly in onnx-ir 1.1.0. The 1.0.0 signature leaves it off the list."
 pubDate: 2026-10-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-20", "source": "https://pypi.org/project/onnx-ir/1.1.0/#files", "publisher": "onnx-ir · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 onnx-ir 的 1.0.0 和 1.1.0 两份 Python 发行文件，external_data.unload_from_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。external_data.unload_from_model 在 onnx-ir 1.1.0 明列了 max_workers，1.0.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

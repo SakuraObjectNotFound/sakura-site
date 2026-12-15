@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 10
 title: "弥雪"
-description: "包倬 2026 年短篇小说写一名服刑十五年后回家的男人，面对已经变化的家庭生活。"
+description: "十五年后回到家，熟悉的门里，日子已经往前走了很远。跟包倬走到这道门前。"
 byline: "包倬 · 短篇小说，发表于《长江文艺》2026 年第 1 期"
 signal: "中国作家网“优选中短篇”月度推荐"
 sourceLabel: "中国作家网推荐与作品介绍"

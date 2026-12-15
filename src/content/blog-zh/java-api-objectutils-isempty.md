@@ -1,6 +1,6 @@
 ---
 title: "确认空值与长度为零的边界（ObjectUtils.isEmpty）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.isEmpty 确认空值与长度为零的边界。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.isEmpty(\"\") 得到 true，ObjectUtils.isEmpty(\"  \") 得到 false。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "nltk 3.10.4 · toolbox.remove_blanks 增加显式参数 _depth"
-description: "对照 nltk 的 3.10.3 和 3.10.4 两份 Python 发行文件，toolbox.remove_blanks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。nltk 3.10.3 → 3.10.4，toolbox.remove_blanks 新增显式参数 _depth。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/nltk/3.10.4/#files", "publisher": "nltk · PyPI"}

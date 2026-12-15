@@ -1,13 +1,13 @@
 ---
 title: "Gamma distribution — Finding a cutoff for 90% coverage"
-description: "Time spent in three independent exponential stages, each averaging two seconds. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Time spent in three independent exponential stages, each averaging two seconds. Line up the distribution. The P90 ticket reads about 10.64464068."
 pubDate: 2026-11-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "三个独立指数等待阶段，每阶段的平均时长是 2 秒。给分布排队，P90 的号码牌约为 10.64464068。"
 ---
 
 90th percentile ≈ **10.64464068**.

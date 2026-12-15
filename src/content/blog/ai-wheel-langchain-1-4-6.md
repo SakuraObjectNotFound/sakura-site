@@ -1,13 +1,13 @@
 ---
 title: "langchain 1.4.6 · langgraph in the dependency manifest"
-description: "Compare the langchain manifests for 1.4.5 and 1.4.6 to see how langgraph affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain, langgraph went from “<1.3.0,>=1.2.11” in 1.4.5 to “<1.3.0,>=1.2.12” in 1.4.6. Ask the wheel who’s invited and the lockfile who actually came."
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-14", "source": "https://pypi.org/project/langchain/1.4.6/#files", "publisher": "langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain 1.4.5 与 1.4.6 的发行元数据，检查 langgraph 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain 1.4.5 → 1.4.6，langgraph 的声明从「<1.3.0,>=1.2.11」变为「<1.3.0,>=1.2.12」。这趟升级带谁同行，发行包和锁文件得分开问。"
 updatedDate: 2026-12-12
 ---
 

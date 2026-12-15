@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.7.0 · AgentEvaluator.evaluate adds the named parameter artifact_service"
-description: "Comparing the 1.38.0 and 2.7.0 Python distributions reveals a change to AgentEvaluator.evaluate. The source definitions identify the named parameters and which ones have no default."
+description: "Pairing old code with new docs? Circle this name. google-adk 2.7.0 adds artifact_service to the named parameters of AgentEvaluator.evaluate compared with 1.38.0."
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://pypi.org/project/google-adk/2.7.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 1.38.0 和 2.7.0 两份 Python 发行文件，AgentEvaluator.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "老版本和新文档同桌时，这个名字值得圈出来。google-adk 1.38.0 → 2.7.0，AgentEvaluator.evaluate 新增显式参数 artifact_service。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "mistralai 3.6.0 · RealtimeTranscription.transcribe_stream adds the named parameter diarize"
-description: "Comparing the 3.5.0 and 3.6.0 Python distributions reveals a change to RealtimeTranscription.transcribe_stream. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. RealtimeTranscription.transcribe_stream names diarize explicitly in mistralai 3.6.0. The 3.5.0 signature leaves it off the list."
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/mistralai/3.6.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 3.5.0 和 3.6.0 两份 Python 发行文件，RealtimeTranscription.transcribe_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。RealtimeTranscription.transcribe_stream 在 mistralai 3.6.0 明列了 diarize，3.5.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

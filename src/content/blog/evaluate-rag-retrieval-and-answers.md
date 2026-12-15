@@ -1,7 +1,7 @@
 ---
 title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
-description: "Score retrieved document coverage with Recall@k, then check answer relevance against the same context using Spring AI's RelevancyEvaluator."
-summaryZh: "用 Recall@k 统计相关文档覆盖率，再用 Spring AI RelevancyEvaluator 对照实际检索上下文检查回答相关性。"
+description: "Before blaming the writer, check the librarian. Measure coverage with Recall@k, then evaluate the answer separately in Spring AI."
+summaryZh: "答错了，先别让模型独自写检讨。用 Recall@k 查资料有没有找齐，再用 Spring AI 单独验收回答。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 ai: {"kind": "guide", "topic": "evaluation"}

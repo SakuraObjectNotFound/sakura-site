@@ -1,6 +1,6 @@
 ---
 title: "用视频追踪一次变化，而非只看末帧"
-description: "VBVR 收集了需要沿时间追踪关系的视觉推理任务。评卷时可以把“最后出现了什么”和“中途怎样变化”分成两道题。"
+description: "只看大结局，猜不出谁换了座位。跟着 VBVR 一帧帧找变化，检查模型有没有看懂过程。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://arxiv.org/abs/2602.20159v1", "publisher": "arXiv"}

@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.15.1 · Client.evaluate 增加显式参数 upload_runs"
-description: "对照 langsmith 的 0.15.0 和 0.15.1 两份 Python 发行文件，Client.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。langsmith 0.15.0 → 0.15.1，Client.evaluate 新增显式参数 upload_runs。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/langsmith/0.15.1/#files", "publisher": "langsmith · PyPI"}

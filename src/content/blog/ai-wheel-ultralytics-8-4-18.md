@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.18 · executorch.torch2executorch appears in the wheel"
-description: "A comparison of ultralytics 8.4.17 and 8.4.18 locates a change at executorch.torch2executorch. Both original wheels are available to inspect the definition and its arguments."
+description: "Found the name. Now read the signatures on the guest book. ultralytics 8.4.18 defines executorch.torch2executorch. The same path in 8.4.17 has no matching definition."
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/ultralytics/8.4.18/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 ultralytics 8.4.17 与 8.4.18 的 Python 源文件，本次记录定位到 executorch.torch2executorch。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "名字找到了，接着看看签名里写了谁。ultralytics 8.4.17 → 8.4.18，新版源码里找到了 executorch.torch2executorch，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

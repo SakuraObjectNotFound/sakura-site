@@ -1,6 +1,6 @@
 ---
 title: "milvus-haystack 0.1.0 · 安装所需的 Python 版本"
-description: "对照 milvus-haystack 0.0.18 与 0.1.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "milvus-haystack 0.0.18 → 0.1.0，Requires-Python 的声明从「>=3.8」变为「>=3.10」。这个版本号值得在构建镜像里再念一遍。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/milvus-haystack/0.1.0/#files", "publisher": "milvus-haystack · PyPI"}

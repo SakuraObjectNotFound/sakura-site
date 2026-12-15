@@ -2,7 +2,7 @@
 category: "technology"
 weight: 23
 title: "虚拟线程上了线，模型请求在哪里排队？"
-description: "读一篇 JDK 24 之后的生产实践，再算一笔模型接口的并发账。"
+description: "虚拟线程把座位加够了，模型接口前面怎么还排队？拿 JDK 24 之后的实践算一遍并发账。"
 byline: "Sandeep Bharadwaj · InfoQ"
 signal: "Java 并发 · 生产实践"
 sourceLabel: "阅读 InfoQ 技术原文"

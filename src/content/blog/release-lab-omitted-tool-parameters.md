@@ -1,6 +1,6 @@
 ---
 title: "Who supplies an omitted tool argument?"
-description: "LangChain4j 1.15.0 added defaults for tool parameters. A paginated lookup with no limit, an explicit zero and an explicit three gives you three distinct requests to inspect."
+description: "The caller left a blank. Who pencilled in the number? LangChain4j 1.15.0 added defaults for tool parameters. A paginated lookup with no limit, an explicit zero and an explicit three gives you three distinct requests to inspect."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。"
+summaryZh: "参数留白以后，谁在幕后填了那个数字？LangChain4j 1.15.0 支持给 @Tool 参数设置默认值。做分页查询时，省略 limit、显式给出 0 和给出 3 是三份不同的请求。"
 ---
 
 LangChain4j 1.15.0 added defaults for tool parameters. A paginated lookup with no limit, an explicit zero and an explicit three gives you three distinct requests to inspect. [langchain4j/langchain4j 1.15.0 · 2026-05-15](https://github.com/langchain4j/langchain4j/releases/tag/1.15.0)

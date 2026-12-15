@@ -1,13 +1,13 @@
 ---
 title: "onnx-ir 0.2.0 · sympy in the dependency manifest"
-description: "Compare the onnx-ir manifests for 0.1.16 and 0.2.0 to see how sympy affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Find the seat in your lockfile, then check the new guest list. In onnx-ir, sympy went from “no direct entry” in 0.1.16 to “>=1.13” in 0.2.0."
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/onnx-ir/0.2.0/#files", "publisher": "onnx-ir · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 onnx-ir 0.1.16 与 0.2.0 的发行元数据，检查 sympy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "先在锁文件里找座位，再看新版的名单。onnx-ir 0.1.16 → 0.2.0，sympy 的声明从「未列入直接依赖」变为「>=1.13」。"
 updatedDate: 2026-12-12
 ---
 

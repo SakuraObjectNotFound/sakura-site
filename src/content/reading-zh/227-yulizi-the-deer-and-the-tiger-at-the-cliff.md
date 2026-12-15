@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "麋虎"
-description: "一虎一鹿纵身跃崖，相同的动作背后是两种处境。"
+description: "虎和鹿都跳下了山崖。同样的一跃，站在崖边时各有多少选择？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.12.3 · deps.validate_dependencies adds the named parameter kernel_module_name"
-description: "Comparing the 0.12.2 and 0.12.3 Python distributions reveals a change to deps.validate_dependencies. The source definitions identify the named parameters and which ones have no default."
+description: "Compare deps.validate_dependencies in kernels 0.12.2 and 0.12.3. The newer signature names kernel_module_name explicitly. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/kernels/0.12.3/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.12.2 和 0.12.3 两份 Python 发行文件，deps.validate_dependencies 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 kernels 0.12.2 升到 0.12.3，kernel_module_name 出现在 deps.validate_dependencies 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

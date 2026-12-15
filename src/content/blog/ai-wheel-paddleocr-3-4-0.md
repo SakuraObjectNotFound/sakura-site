@@ -1,13 +1,13 @@
 ---
 title: "paddleocr 3.4.0 · paddlex in the dependency manifest"
-description: "Compare the paddleocr manifests for 3.3.3 and 3.4.0 to see how paddlex affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In paddleocr, paddlex went from “<3.4.0,>=3.3.0” in 3.3.3 to “<3.5.0,>=3.4.0” in 3.4.0. A direct requirement changed its tune. Ask the lockfile for its side."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/paddleocr/3.4.0/#files", "publisher": "paddleocr · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 paddleocr 3.3.3 与 3.4.0 的发行元数据，检查 paddlex 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "paddleocr 3.3.3 → 3.4.0，paddlex 的声明从「<3.4.0,>=3.3.0」变为「<3.5.0,>=3.4.0」。直接依赖改了口风，别忘了问问锁文件。"
 updatedDate: 2026-12-12
 ---
 

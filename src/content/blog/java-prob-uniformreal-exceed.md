@@ -1,13 +1,13 @@
 ---
 title: "UniformReal distribution — Sizing the share above a cutoff"
-description: "Retry jitter spread uniformly between two and eight seconds. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Retry jitter spread uniformly between two and eight seconds (threshold 4.5). Take attendance in the right tail. About 58.333333% lies beyond the cutoff."
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "在 2 到 8 秒之间均匀撒开的重试抖动，阈值为 4.5。给分布的右尾点名，超过门槛的概率约 58.333333%。"
 ---
 
 Probability above the cutoff ≈ **58.333333%**.

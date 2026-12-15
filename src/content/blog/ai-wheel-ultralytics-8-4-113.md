@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.113 · BaseModel.predict drops the named parameter visualize"
-description: "Comparing the 8.4.112 and 8.4.113 Python distributions reveals a change to BaseModel.predict. The source definitions identify the named parameters and which ones have no default."
+description: "Pause before pasting that example. One old friend has moved out of the parentheses. From ultralytics 8.4.112 to 8.4.113, BaseModel.predict drops visualize from its explicit parameter list."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/ultralytics/8.4.113/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 ultralytics 的 8.4.112 和 8.4.113 两份 Python 发行文件，BaseModel.predict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "旧示例先别一键复制，括号里有位老朋友搬走了。ultralytics 8.4.112 → 8.4.113，BaseModel.predict 不再显式列出 visualize。"
 updatedDate: 2026-12-12
 ---
 

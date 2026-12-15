@@ -1,6 +1,6 @@
 ---
 title: "mistral-small-latest 在 mistral 的输入单价记录"
-description: "2026-04-02 的 Models.dev 记录列出了 mistral-small-latest 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0018288 美元。"
+description: "回答按千算，提问也要过秤。2026-04-02 的 Models.dev 给 mistral 上的 mistral-small-latest 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0018288 美元。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://github.com/anomalyco/models.dev/blob/ad3305bc084006a87b469102eee7e3596f5c2838/providers/mistral/models/mistral-small-latest.toml", "publisher": "Models.dev"}

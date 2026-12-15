@@ -1,13 +1,13 @@
 ---
 title: "faiss-cpu 1.14.2 · MaskedInvertedLists.prefetch_lists adds the named parameter nlist_in"
-description: "Comparing the 1.13.2 and 1.14.2 Python distributions reveals a change to MaskedInvertedLists.prefetch_lists. The source definitions identify the named parameters and which ones have no default."
+description: "MaskedInvertedLists.prefetch_lists names nlist_in explicitly in faiss-cpu 1.14.2. The 1.13.2 signature leaves it off the list. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://pypi.org/project/faiss-cpu/1.14.2/#files", "publisher": "faiss-cpu · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 faiss-cpu 的 1.13.2 和 1.14.2 两份 Python 发行文件，MaskedInvertedLists.prefetch_lists 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "MaskedInvertedLists.prefetch_lists 在 faiss-cpu 1.14.2 明列了 nlist_in，1.13.2 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

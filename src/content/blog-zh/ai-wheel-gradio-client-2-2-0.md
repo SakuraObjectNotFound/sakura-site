@@ -1,6 +1,6 @@
 ---
 title: "gradio-client 2.2.0 · snippet.generate_js_snippet 的新定义"
-description: "逐项比对 gradio-client 2.1.0 与 2.2.0 的 Python 源文件，本次记录定位到 snippet.generate_js_snippet。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "同一路径两次点名，只有新版答了到。gradio-client 2.1.0 → 2.2.0，新版源码里找到了 snippet.generate_js_snippet，旧包同一路径没有对应定义。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/gradio-client/2.2.0/#files", "publisher": "gradio-client · PyPI"}

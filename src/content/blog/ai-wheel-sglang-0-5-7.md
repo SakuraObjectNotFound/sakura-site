@@ -1,13 +1,13 @@
 ---
 title: "sglang 0.5.7 · bench_serving.sample_generated_shared_prefix_requests adds the named parameter range_ratio"
-description: "Comparing the 0.5.6 and 0.5.7 Python distributions reveals a change to bench_serving.sample_generated_shared_prefix_requests. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. bench_serving.sample_generated_shared_prefix_requests names range_ratio explicitly in sglang 0.5.7. The 0.5.6 signature leaves it off the list."
 pubDate: 2026-01-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-01", "source": "https://pypi.org/project/sglang/0.5.7/#files", "publisher": "sglang · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 sglang 的 0.5.6 和 0.5.7 两份 Python 发行文件，bench_serving.sample_generated_shared_prefix_requests 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。bench_serving.sample_generated_shared_prefix_requests 在 sglang 0.5.7 明列了 range_ratio，0.5.6 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

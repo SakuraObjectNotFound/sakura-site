@@ -1,13 +1,13 @@
 ---
 title: "weave 0.52.29 · ClickHouseTraceServer.call_end drops the named parameter flush_immediately"
-description: "Comparing the 0.52.28 and 0.52.29 Python distributions reveals a change to ClickHouseTraceServer.call_end. The source definitions identify the named parameters and which ones have no default."
+description: "From weave 0.52.28 to 0.52.29, ClickHouseTraceServer.call_end drops flush_immediately from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/weave/0.52.29/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.52.28 和 0.52.29 两份 Python 发行文件，ClickHouseTraceServer.call_end 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "weave 0.52.28 → 0.52.29，ClickHouseTraceServer.call_end 不再显式列出 flush_immediately。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

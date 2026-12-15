@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 2.26.0 · Agent.run makes this parameter optional: messages"
-description: "Comparing the 2.25.2 and 2.26.0 Python distributions reveals a change to Agent.run. The source definitions identify the named parameters and which ones have no default."
+description: "One fewer required field. Who gets a breather? With haystack-ai 2.25.2 → 2.26.0, Agent.run lets you omit messages."
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/project/haystack-ai/2.26.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.25.2 和 2.26.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "必填栏少了一项，谁松了口气？haystack-ai 2.25.2 → 2.26.0，Agent.run 的 messages 可以省略了。"
 updatedDate: 2026-12-12
 ---
 

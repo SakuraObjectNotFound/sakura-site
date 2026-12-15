@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.9.0 · jsonpointer 的依赖声明有变化"
-description: "对照 langchain-core 1.8.5 与 1.9.0 的发行元数据，检查 jsonpointer 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "langchain-core 1.8.5 → 1.9.0，jsonpointer 的声明从「未列入直接依赖」变为「>=1.9」。包管理器有自己的朋友圈，直接依赖只占一层。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/langchain-core/1.9.0/#files", "publisher": "langchain-core · PyPI"}

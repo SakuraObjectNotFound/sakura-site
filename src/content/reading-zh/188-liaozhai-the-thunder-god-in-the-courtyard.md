@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "雷公"
-description: "小雨天闯进屋里的雷公，在院中等来一场救急的大雨。"
+description: "小雨把雷公送进了院子，想要解围，雨还得再大点。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

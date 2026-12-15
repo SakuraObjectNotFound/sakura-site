@@ -1,6 +1,6 @@
 ---
 title: "浏览器推理从 WebGL 迁移时怎样验收"
-description: "8 月 12 日的 ONNX Runtime 1.29.0 记录了 WebGL 和 JSEP 的弃用方向，推荐原生 WebGPU 执行提供方。浏览器支持与模型算子覆盖取决于实际部署环境。"
+description: "浏览器里模型还会跑，换过的后端算得一样吗？用 ONNX Runtime 1.29.0 的发布记录列一张 WebGL 迁移验收单。"
 pubDate: 2026-08-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

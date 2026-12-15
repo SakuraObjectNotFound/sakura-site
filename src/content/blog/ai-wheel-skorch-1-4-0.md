@@ -1,13 +1,13 @@
 ---
 title: "skorch 1.4.0 · NeuralNet.fit_loop adds the named parameter _routing_method"
-description: "Comparing the 1.3.1 and 1.4.0 Python distributions reveals a change to NeuralNet.fit_loop. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? NeuralNet.fit_loop names _routing_method explicitly in skorch 1.4.0. The 1.3.1 signature leaves it off the list."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/skorch/1.4.0/#files", "publisher": "skorch · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 skorch 的 1.3.1 和 1.4.0 两份 Python 发行文件，NeuralNet.fit_loop 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？NeuralNet.fit_loop 在 skorch 1.4.0 明列了 _routing_method，1.3.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

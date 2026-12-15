@@ -1,13 +1,13 @@
 ---
 title: "Unique in ONNX — length 1"
-description: "Trace Unique on fixture test_unique_length_1 at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. Hold the other inputs fixed in test_unique_length_1 (opset 11) while flat index 0 of X goes from 0 to 1."
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察去重并记录索引。固定 test_unique_length_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。在 ONNX Unique 的 test_unique_length_1 样例里，X 展平后下标 0 处的值从 0 改为 1，其余输入不动。"
 ---
 
 A value can alter the number of groups as well as inverse indices and counts.

@@ -1,6 +1,6 @@
 ---
 title: "同一个会话同时收到两条开场白"
-description: "LangChain4j 1.15.1 的发布记录列出 ChatMemoryService.getOrCreateChatMemory 的并发修复。第一次创建会话时，两条消息可能同时抵达。"
+description: "同一扇门同时响了两次「你好」，要开几个会话？LangChain4j 1.15.1 的发布记录列出 ChatMemoryService.getOrCreateChatMemory 的并发修复。第一次创建会话时，两条消息可能同时抵达。"
 pubDate: 2026-05-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "qdrant-client 1.19.1 · sparse.copy_sparse_vector 的新定义"
-description: "逐项比对 qdrant-client 1.19.0 与 1.19.1 的 Python 源文件，本次记录定位到 sparse.copy_sparse_vector。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "qdrant-client 1.19.0 → 1.19.1，新版源码里找到了 sparse.copy_sparse_vector，旧包同一路径没有对应定义。名字找到了，接着看看签名里写了谁。"
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/qdrant-client/1.19.1/#files", "publisher": "qdrant-client · PyPI"}

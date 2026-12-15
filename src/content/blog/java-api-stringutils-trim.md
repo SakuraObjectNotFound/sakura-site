@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.trim with contrasting Java inputs"
-description: "Trace StringUtils.trim in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.trim(\"\") returns \"\" and StringUtils.trim(null) returns null. One guest arrived without quotation marks. Meet null."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.trim 删除两端可裁剪字符。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.trim(\"\") 得到 \"\"，StringUtils.trim(null) 得到 null。测试数据来了位连引号都不带的客人，null。"
 ---
 
 `StringUtils.trim("")` yields `""` and `StringUtils.trim(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

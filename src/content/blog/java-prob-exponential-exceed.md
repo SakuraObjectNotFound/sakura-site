@@ -1,13 +1,13 @@
 ---
 title: "Exponential distribution — Sizing the share above a cutoff"
-description: "Time between arrivals in a stationary queue with a mean gap of six seconds. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Time between arrivals in a stationary queue with a mean gap of six seconds (threshold 5). Landing on the line doesn’t count. The chance of going over is about 43.459821%."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "稳定队列中两次到达的间隔，平均间隔为 6 秒，阈值为 5。刚好踩在线上不算出界，这次越线概率约为 43.459821%。"
 ---
 
 Probability above the cutoff ≈ **43.459821%**.

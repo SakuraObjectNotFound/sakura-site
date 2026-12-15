@@ -1,6 +1,6 @@
 ---
 title: "ONNX Celu：CELU 激活的单点扰动"
-description: "在 ONNX 12 号算子集中观察CELU 激活。固定 test_celu 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端只留下一枚超过容差的脚印。在 ONNX Celu 的 test_celu 样例里，X 展平后下标 13 处的值从 0.01665257 改为 1.016653，其余输入不动。"
 pubDate: 2026-07-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

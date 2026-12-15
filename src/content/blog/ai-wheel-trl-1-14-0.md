@@ -1,13 +1,13 @@
 ---
 title: "trl 1.14.0 · utils.selective_log_softmax adds the named parameter temperature"
-description: "Comparing the 1.13.0 and 1.14.0 Python distributions reveals a change to utils.selective_log_softmax. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? trl 1.14.0 adds temperature to the named parameters of utils.selective_log_softmax compared with 1.13.0."
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-25", "source": "https://pypi.org/project/trl/1.14.0/#files", "publisher": "trl · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 trl 的 1.13.0 和 1.14.0 两份 Python 发行文件，utils.selective_log_softmax 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。trl 1.13.0 → 1.14.0，utils.selective_log_softmax 新增显式参数 temperature。"
 updatedDate: 2026-12-12
 ---
 

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "桃花悟道"
-description: "桃花、担夫与草书，被放在同一则关于学艺的随笔里。"
+description: "看桃花、看人挑担，怎么都能跟学草书坐到一桌？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

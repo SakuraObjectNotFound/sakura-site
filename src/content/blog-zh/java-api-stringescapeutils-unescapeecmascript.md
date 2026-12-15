@@ -1,6 +1,6 @@
 ---
 title: "解开脚本字符串里的转义（StringEscapeUtils.unescapeEcmaScript）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeEcmaScript 解开脚本字符串里的转义。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeEcmaScript(\"8lvc1u+6B#-I\") 得到 8lvc1u+6B#-I，StringEscapeUtils.unescapeEcmaScript(null) 得到 null。"
 pubDate: 2026-02-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.12.1 · pyfunc.save_model adds the named parameter uv_project_path"
-description: "Comparing the 3.8.2 and 3.12.1 Python distributions reveals a change to pyfunc.save_model. The source definitions identify the named parameters and which ones have no default."
+description: "pyfunc.save_model names uv_project_path explicitly in mlflow-skinny 3.12.1. The 3.8.2 signature leaves it off the list. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/mlflow-skinny/3.12.1/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.8.2 和 3.12.1 两份 Python 发行文件，pyfunc.save_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "pyfunc.save_model 在 mlflow-skinny 3.12.1 明列了 uv_project_path，3.8.2 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

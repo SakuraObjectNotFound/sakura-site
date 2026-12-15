@@ -1,6 +1,6 @@
 ---
 title: "Testing hybrid retrieval with a product identifier"
-description: "LangChain4j 1.11.0 added hybrid search to the Elasticsearch integration on February 4. A query combining a model number with a fault description gives the lexical and semantic paths different work to do."
+description: "A product code is one digit away from the wrong toaster. Give hybrid search in LangChain4j 1.11.0 an Elasticsearch identity test."
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://github.com/la
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "2 月 4 日的 LangChain4j 1.11.0 在 Elasticsearch 集成中加入了混合检索。型号与故障描述混在一个问句时，词项和语义两条检索路径各有可观察的贡献。"
+summaryZh: "商品编号只差一位，邻居家的货就来了。给 LangChain4j 1.11.0 的 Elasticsearch 混合检索出一道认货题。"
 ---
 
 Archive date 2026-02-05. First published on 2026-12-12.

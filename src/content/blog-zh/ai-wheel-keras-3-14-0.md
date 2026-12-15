@@ -1,6 +1,6 @@
 ---
 title: "keras 3.14.0 · rnn.lstm 增加显式参数 inputs"
-description: "对照 keras 的 3.12.1 和 3.14.0 两份 Python 发行文件，rnn.lstm 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。rnn.lstm 在 keras 3.14.0 明列了 inputs，3.12.1 的签名没列这一项。"
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-03", "source": "https://pypi.org/project/keras/3.14.0/#files", "publisher": "keras · PyPI"}

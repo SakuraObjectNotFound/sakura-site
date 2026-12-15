@@ -1,13 +1,13 @@
 ---
 title: "cerebras-cloud-sdk 2.0.0 · the Python installation requirement"
-description: "Compare the cerebras-cloud-sdk manifests for 1.91.0 and 2.0.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Read the fine print once more from inside the build image. In cerebras-cloud-sdk, Requires-Python went from “>=3.9” in 1.91.0 to “>=3.10” in 2.0.0."
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://pypi.org/project/cerebras-cloud-sdk/2.0.0/#files", "publisher": "cerebras-cloud-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cerebras-cloud-sdk 1.91.0 与 2.0.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "这个版本号值得在构建镜像里再念一遍。cerebras-cloud-sdk 1.91.0 → 2.0.0，Requires-Python 的声明从「>=3.9」变为「>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

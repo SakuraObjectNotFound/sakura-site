@@ -1,13 +1,13 @@
 ---
 title: "Budgeting candidates for one beam-search step"
-description: "One decoding step has four active hypotheses. Each proposes its top k successors before global pruning."
+description: "Count the crowd before beam search starts sending candidates home. One decoding step has four active hypotheses. Each proposes its top k successors before global pruning."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
+summaryZh: "晋级名单没出来，候选席先挤满了。一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
 ---
 
 Archive date 2026-12-03. First published on 2026-12-12.

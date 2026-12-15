@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "射道"
-description: "云梦的猎场上禽兽齐出，楚王反而迟迟没有作出选择。"
+description: "猎物少了不好射，猎物满眼都是，楚王怎么反而拉不开这一局？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

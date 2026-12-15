@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.6 · spmd.shard_value adds the named parameter out_sharding"
-description: "Comparing the 0.12.5 and 0.12.6 Python distributions reveals a change to spmd.shard_value. The source definitions identify the named parameters and which ones have no default."
+description: "flax 0.12.6 adds out_sharding to the named parameters of spmd.shard_value compared with 0.12.5. Meet the new arrival. Did it bring a default?"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/flax/0.12.6/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.5 和 0.12.6 两份 Python 发行文件，spmd.shard_value 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "flax 0.12.5 → 0.12.6，spmd.shard_value 新增显式参数 out_sharding。升级前先认认这位新同事，它有默认值吗？"
 updatedDate: 2026-12-12
 ---
 

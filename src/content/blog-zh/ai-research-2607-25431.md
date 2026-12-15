@@ -1,6 +1,6 @@
 ---
 title: "CodeNib 怎样让代码检索结果回到某次提交"
-description: "CodeNib 为代码仓库建立词法、向量和结构视图，并把结果对应到源码范围。文件变化以后，可以检查旧索引的命中是否仍指向正确实现。"
+description: "代码找到了，能精确到哪次提交、哪几行？CodeNib 用词法、向量和结构三条线索把结果送回现场。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://arxiv.org/abs/2607.25431v1", "publisher": "arXiv"}

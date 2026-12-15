@@ -1,13 +1,13 @@
 ---
 title: "Resize in ONNX — upsample sizes nearest"
-description: "Trace Resize on fixture test_resize_upsample_sizes_nearest at opset 19. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_resize_upsample_sizes_nearest (opset 19), flat index 2 of X goes from 3 to 4. One input stands up. 12 output positions follow."
 pubDate: 2026-02-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 19 号算子集中观察改变采样分辨率。固定 test_resize_upsample_sizes_nearest 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Resize（opset 19，test_resize_upsample_sizes_nearest）中，X 展平后下标 2 处的值从 3 改为 4。输入只动一格，输出却有 12 处跟着起身。"
 ---
 
 Coordinate transformation and interpolation determine which outputs depend on one input pixel.

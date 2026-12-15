@@ -1,13 +1,13 @@
 ---
 title: "comet-ml 3.58.4 · connection_helpers.get_clientlib_params drops the named parameter api_key"
-description: "Comparing the 3.58.3 and 3.58.4 Python distributions reveals a change to connection_helpers.get_clientlib_params. The source definitions identify the named parameters and which ones have no default."
+description: "A vacant seat on the parameter list. Look for clues at the call site. From comet-ml 3.58.3 to 3.58.4, connection_helpers.get_clientlib_params drops api_key from its explicit parameter list."
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-16", "source": "https://pypi.org/project/comet-ml/3.58.4/#files", "publisher": "comet-ml · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 comet-ml 的 3.58.3 和 3.58.4 两份 Python 发行文件，connection_helpers.get_clientlib_params 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表上空了个座，往调用处找找线索。comet-ml 3.58.3 → 3.58.4，connection_helpers.get_clientlib_params 不再显式列出 api_key。"
 updatedDate: 2026-12-12
 ---
 

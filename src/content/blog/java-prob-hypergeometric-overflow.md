@@ -1,13 +1,13 @@
 ---
 title: "Hypergeometric distribution — Converting a tail into an expected count"
-description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "Marked items in a sample of six drawn without replacement from thirty items, eight of them marked (cutoff 3). Book a thousand trials. Expect roughly 29.35455349 overruns. Expectations are allowed to use decimals."
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "从 30 件库存中不放回抽查 6 件，库存中有 8 件带标记，超限门槛为 3。把机会凑到一千次，预计约有 29.35455349 次超限。期望值允许带小数。"
 ---
 
 Expected count per 1,000 trials ≈ **29.35455349**.

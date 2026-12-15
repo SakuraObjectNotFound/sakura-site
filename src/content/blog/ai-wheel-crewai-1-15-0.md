@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.0 · Flow.from_checkpoint adds the named parameter definition"
-description: "Comparing the 1.14.7 and 1.15.0 Python distributions reveals a change to Flow.from_checkpoint. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Flow.from_checkpoint names definition explicitly in crewai 1.15.0. The 1.14.7 signature leaves it off the list."
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/crewai/1.15.0/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.14.7 和 1.15.0 两份 Python 发行文件，Flow.from_checkpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。Flow.from_checkpoint 在 crewai 1.15.0 明列了 definition，1.14.7 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

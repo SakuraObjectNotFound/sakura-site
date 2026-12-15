@@ -1,6 +1,6 @@
 ---
 title: "ultralytics 8.4.224 · engine.head_output_pattern 的新定义"
-description: "逐项比对 ultralytics 8.4.223 与 8.4.224 的 Python 源文件，本次记录定位到 engine.head_output_pattern。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "先认门牌，再决定要不要把它写进调用代码。ultralytics 8.4.223 → 8.4.224，新版源码里找到了 engine.head_output_pattern，旧包同一路径没有对应定义。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/ultralytics/8.4.224/#files", "publisher": "ultralytics · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "VoiceMem 把事实记忆与对话情绪分开处理"
-description: "VoiceMem 为实时语音对话设计了不同的记忆通道，分别处理信息与情绪线索。评价这类助手时，事实准确与回应是否合宜值得分别打分。"
+description: "记得我点过什么菜，也听得出我今天不高兴吗？VoiceMem 把事实和情绪线索分开记。"
 pubDate: 2026-08-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://arxiv.org/abs/2608.26005v1", "publisher": "arXiv"}

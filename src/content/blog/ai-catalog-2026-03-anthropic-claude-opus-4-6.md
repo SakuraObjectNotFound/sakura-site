@@ -1,13 +1,13 @@
 ---
 title: "claude-opus-4-6 on anthropic: the context limit record"
-description: "The 2026-03-13 catalog entry for claude-opus-4-6 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.06596."
+description: "The output rate steals the show. Keep the input on the ledger too. Price 8,192 input and 1,000 output tokens for claude-opus-4-6 on anthropic using the 2026-03-13 Models.dev snapshot. Base text cost comes to about USD 0.06596."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://github.com/anomalyco/models.dev/blob/ee63449aa5aadb5f2a7cedd28fe1524a12ba76f5/providers/anthropic/models/claude-opus-4-6.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "anthropic"]
 featured: false
 draft: false
-summaryZh: "2026-03-13 的 Models.dev 记录列出了 claude-opus-4-6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.06596 美元。"
+summaryZh: "输出单价抢镜，别让输入悄悄溜出账本。2026-03-13 的 Models.dev 给 anthropic 上的 claude-opus-4-6 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.06596 美元。"
 updatedDate: 2026-12-12
 ---
 

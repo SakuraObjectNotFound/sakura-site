@@ -1,6 +1,6 @@
 ---
 title: "检验月日的相等性：Java 查询实验 gMonthDay-equal"
-description: "在 Java 17 中用 Saxon-HE 12.5 检验月日的相等性。本例并排记录每次查询返回的条目数量和内容，跟踪 gMonthDay-equal 在不同输入上的结果。"
+description: "从 xs:gMonthDay(\"--04-12\") ne xs:gMonthDay(\"--04-11\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。计数器给了同一个答案，换个问题考考它。"
 pubDate: 2026-10-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

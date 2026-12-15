@@ -1,13 +1,13 @@
 ---
 title: "Shrink in ONNX — soft"
-description: "Trace Shrink on fixture test_shrink_soft at opset 9. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The output keeps a straight face. No difference clears the tolerance. Hold the other inputs fixed in test_shrink_soft (opset 9) while flat index 2 of x goes from 0 to 1."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 9 号算子集中观察收缩阈值。固定 test_shrink_soft 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "这回输出很沉得住气，没一个位置超出容差。在 ONNX Shrink 的 test_shrink_soft 样例里，x 展平后下标 2 处的值从 0 改为 1，其余输入不动。"
 ---
 
 Values in the dead zone can map to the same output even after a small change.

@@ -1,6 +1,6 @@
 ---
 title: "What a picture contributes to a table prediction"
-description: "MulTaBench studies tables that include text, images and structured columns. It raises a practical question about whether an image contributes evidence to a prediction."
+description: "Cover the pictures in a table and try again. MulTaBench asks which images did real work and which just posed for the photo."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://arxiv.org/abs/2605.10616v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "MulTaBench 研究含文字、图片和结构化列的表格任务。读评测时值得检查：图片是真能帮助判断，还是只与标签碰巧同时出现。"
+summaryZh: "把表格里的图片遮住，模型还能答对多少？用 MulTaBench 看看图片究竟出了力，还是来合影的。"
 ---
 
 ## Swap two photos in a product table

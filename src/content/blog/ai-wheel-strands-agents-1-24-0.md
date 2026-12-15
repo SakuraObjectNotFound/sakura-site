@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.24.0 · Tracer.end_model_invoke_span drops the named parameter error"
-description: "Comparing the 1.23.0 and 1.24.0 Python distributions reveals a change to Tracer.end_model_invoke_span. The source definitions identify the named parameters and which ones have no default."
+description: "Pause before pasting that example. One old friend has moved out of the parentheses. From strands-agents 1.23.0 to 1.24.0, Tracer.end_model_invoke_span drops error from its explicit parameter list."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/strands-agents/1.24.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.23.0 和 1.24.0 两份 Python 发行文件，Tracer.end_model_invoke_span 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "旧示例先别一键复制，括号里有位老朋友搬走了。strands-agents 1.23.0 → 1.24.0，Tracer.end_model_invoke_span 不再显式列出 error。"
 updatedDate: 2026-12-12
 ---
 

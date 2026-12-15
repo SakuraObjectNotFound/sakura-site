@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 3.5.0 · Traces.get_traces adds the named parameter error"
-description: "Comparing the 3.4.0 and 3.5.0 Python distributions reveals a change to Traces.get_traces. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Traces.get_traces in arize-phoenix-client 3.4.0 and 3.5.0. The newer signature names error explicitly. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-08", "source": "https://pypi.org/project/arize-phoenix-client/3.5.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 3.4.0 和 3.5.0 两份 Python 发行文件，Traces.get_traces 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 arize-phoenix-client 3.4.0 升到 3.5.0，error 出现在 Traces.get_traces 的显式形参里。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

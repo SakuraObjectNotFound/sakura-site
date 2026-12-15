@@ -1,6 +1,6 @@
 ---
 title: "流式回答的最后一个字段也值得写测试"
-description: "Spring AI 1.0.5 修复了流式调用中 finishReason 的传递问题。用户已看到最后一个词时，应用仍可能需要知道回答是自然结束还是达到输出限制。"
+description: "最后一个字到了，结束原因还在路上。Spring AI 1.0.5 修复了流式调用中 finishReason 的传递问题。用户已看到最后一个词时，应用仍可能需要知道回答是自然结束还是达到输出限制。"
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "仅给缺少边界的文本加包裹（StringUtils.wrapIfMissing）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.wrapIfMissing 仅给缺少边界的文本加包裹。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.wrapIfMissing(\"x\", '/') 得到 /x/，StringUtils.wrapIfMissing(\"/\", \"/\") 得到 /。给这位工具类同事做个两分钟面试。"
 pubDate: 2026-07-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

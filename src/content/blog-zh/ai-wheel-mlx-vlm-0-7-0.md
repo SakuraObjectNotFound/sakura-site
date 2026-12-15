@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.7.0 · utils.load_video 增加显式参数 sampling"
-description: "对照 mlx-vlm 的 0.6.17 和 0.7.0 两份 Python 发行文件，utils.load_video 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。mlx-vlm 0.6.17 → 0.7.0，utils.load_video 新增显式参数 sampling。"
 pubDate: 2026-09-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-07", "source": "https://pypi.org/project/mlx-vlm/0.7.0/#files", "publisher": "mlx-vlm · PyPI"}

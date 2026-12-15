@@ -1,13 +1,13 @@
 ---
 title: "LogNormal distribution — Measuring the width of the middle half"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Stretch a tape from the lower quartile to the upper. It reads about 5.07885344."
 pubDate: 2026-10-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。这把尺从下四分位量到上四分位，读数约为 5.07885344。"
 ---
 
 Interquartile range ≈ **5.07885344**.

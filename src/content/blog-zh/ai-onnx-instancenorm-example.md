@@ -1,6 +1,6 @@
 ---
 title: "ONNX InstanceNormalization：实例归一化的单点扰动"
-description: "在 ONNX 22 号算子集中观察实例归一化。固定 test_instancenorm_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 3 处。ONNX InstanceNormalization（opset 22，test_instancenorm_example）中，x 展平后下标 3 处的值从 2 改为 3。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

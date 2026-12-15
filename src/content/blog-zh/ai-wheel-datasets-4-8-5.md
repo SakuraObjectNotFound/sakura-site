@@ -1,6 +1,6 @@
 ---
 title: "datasets 4.8.5 · table.embed_array_storage 增加显式参数 local_files"
-description: "对照 datasets 的 4.8.4 和 4.8.5 两份 Python 发行文件，table.embed_array_storage 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 datasets 4.8.4 升到 4.8.5，local_files 出现在 table.embed_array_storage 的显式形参里。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 pubDate: 2026-04-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://pypi.org/project/datasets/4.8.5/#files", "publisher": "datasets · PyPI"}

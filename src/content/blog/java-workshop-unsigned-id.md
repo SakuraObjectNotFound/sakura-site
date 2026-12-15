@@ -1,13 +1,13 @@
 ---
 title: "Reading unsigned 32-bit IDs from a wire format"
-description: "The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output."
+description: "The ID grew up and Java gave it a minus sign. The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output."
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
+summaryZh: "编号长得太大，Java 读出来怎么还带了负号？协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
 ---
 
 Archive date 2026-01-22. First published on 2026-12-12.

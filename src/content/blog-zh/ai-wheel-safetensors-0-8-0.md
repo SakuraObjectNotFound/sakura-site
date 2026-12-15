@@ -1,6 +1,6 @@
 ---
 title: "safetensors 0.8.0 · torch.load_model 增加显式参数 backend"
-description: "对照 safetensors 的 0.7.0 和 0.8.0 两份 Python 发行文件，torch.load_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "safetensors 0.7.0 → 0.8.0，torch.load_model 新增显式参数 backend。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://pypi.org/project/safetensors/0.8.0/#files", "publisher": "safetensors · PyPI"}

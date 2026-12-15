@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.24.0 · session_persistence.save_resumed_turn_items adds the named parameter held_write"
-description: "Comparing the 0.23.1 and 0.24.0 Python distributions reveals a change to session_persistence.save_resumed_turn_items. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? session_persistence.save_resumed_turn_items names held_write explicitly in openai-agents 0.24.0. The 0.23.1 signature leaves it off the list."
 pubDate: 2026-10-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-15", "source": "https://pypi.org/project/openai-agents/0.24.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.23.1 和 0.24.0 两份 Python 发行文件，session_persistence.save_resumed_turn_items 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？session_persistence.save_resumed_turn_items 在 openai-agents 0.24.0 明列了 held_write，0.23.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

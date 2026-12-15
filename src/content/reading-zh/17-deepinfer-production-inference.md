@@ -2,7 +2,7 @@
 category: "technology"
 weight: 17
 title: "DeepInfer 昇腾推理开源：如何读懂生产推理基准"
-description: "从 DeepSeek 的推理开源说明出发，拆解预填充、解码与端到端延迟，并给出适合业务评测的指标。"
+description: "榜单跑得飞快，用户还在等第一个字。把 DeepInfer 的预填充、解码和整段等待分开计时。"
 byline: "深度求索 · 官方项目与更新说明"
 signal: "截至 2026-12-11，GitHub 约 2.8 万星"
 sourceLabel: "阅读 DeepInfer 官方仓库"

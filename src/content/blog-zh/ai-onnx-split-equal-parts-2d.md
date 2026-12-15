@@ -1,6 +1,6 @@
 ---
 title: "ONNX Split：均分 分段 2 维"
-description: "在 ONNX 18 号算子集中观察按轴拆分张量。固定 test_split_equal_parts_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端只留下一枚超过容差的脚印。ONNX Split（opset 18，test_split_equal_parts_2d）中，input 展平后下标 6 处的值从 7 改为 8。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

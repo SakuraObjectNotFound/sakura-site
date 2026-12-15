@@ -1,13 +1,13 @@
 ---
 title: "Pascal distribution — Sizing the share above a cutoff"
-description: "Failures before three successes with per-attempt success probability 0.4. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Failures before three successes with per-attempt success probability 0.4 (threshold 4). Landing on the line doesn’t count. The chance of going over is about 41.9904%."
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数，阈值为 4。刚好踩在线上不算出界，这次越线概率约为 41.9904%。"
 ---
 
 Probability above the cutoff ≈ **41.9904%**.

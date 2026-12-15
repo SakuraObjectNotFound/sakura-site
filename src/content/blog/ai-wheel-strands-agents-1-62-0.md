@@ -1,13 +1,13 @@
 ---
 title: "strands-agents 1.62.0 · streaming.stream_messages adds the named parameter structured_output_model"
-description: "Comparing the 1.61.1 and 1.62.0 Python distributions reveals a change to streaming.stream_messages. The source definitions identify the named parameters and which ones have no default."
+description: "streaming.stream_messages names structured_output_model explicitly in strands-agents 1.62.0. The 1.61.1 signature leaves it off the list. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/strands-agents/1.62.0/#files", "publisher": "strands-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 strands-agents 的 1.61.1 和 1.62.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "streaming.stream_messages 在 strands-agents 1.62.0 明列了 structured_output_model，1.61.1 的签名没列这一项。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

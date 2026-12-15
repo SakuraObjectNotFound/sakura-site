@@ -1,13 +1,13 @@
 ---
 title: "sglang 0.5.9 · Gemma3ForConditionalGeneration.prepare_attn_masks adds the named parameter forward_batch"
-description: "Comparing the 0.5.8 and 0.5.9 Python distributions reveals a change to Gemma3ForConditionalGeneration.prepare_attn_masks. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. sglang 0.5.9 adds forward_batch to the named parameters of Gemma3ForConditionalGeneration.prepare_attn_masks compared with 0.5.8."
 pubDate: 2026-02-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-23", "source": "https://pypi.org/project/sglang/0.5.9/#files", "publisher": "sglang · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 sglang 的 0.5.8 和 0.5.9 两份 Python 发行文件，Gemma3ForConditionalGeneration.prepare_attn_masks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。sglang 0.5.8 → 0.5.9，Gemma3ForConditionalGeneration.prepare_attn_masks 新增显式参数 forward_batch。"
 updatedDate: 2026-12-12
 ---
 

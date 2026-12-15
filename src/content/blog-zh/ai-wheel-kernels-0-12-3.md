@@ -1,6 +1,6 @@
 ---
 title: "kernels 0.12.3 · deps.validate_dependencies 增加显式参数 kernel_module_name"
-description: "对照 kernels 的 0.12.2 和 0.12.3 两份 Python 发行文件，deps.validate_dependencies 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 kernels 0.12.2 升到 0.12.3，kernel_module_name 出现在 deps.validate_dependencies 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-20", "source": "https://pypi.org/project/kernels/0.12.3/#files", "publisher": "kernels · PyPI"}

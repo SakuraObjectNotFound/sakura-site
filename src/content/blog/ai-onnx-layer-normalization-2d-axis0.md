@@ -1,13 +1,13 @@
 ---
 title: "LayerNormalization in ONNX — 2d axis0"
-description: "Trace LayerNormalization on fixture test_layer_normalization_2d_axis0 at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "So much for bringing just one friend. The edit changes 14 output values. Hold the other inputs fixed in test_layer_normalization_2d_axis0 (opset 17) while flat index 6 of X goes from 0.9500884 to 1.950089."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_2d_axis0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁说一人只能带一位朋友？输出端有 14 处变化。在 ONNX LayerNormalization 的 test_layer_normalization_2d_axis0 样例里，X 展平后下标 6 处的值从 0.9500884 改为 1.950089，其余输入不动。"
 ---
 
 The axis selects the block of dimensions that shares statistics.

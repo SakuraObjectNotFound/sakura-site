@@ -1,6 +1,6 @@
 ---
 title: "flax 0.12.8 · graphlib.clone 增加显式参数 arrays"
-description: "对照 flax 的 0.12.7 和 0.12.8 两份 Python 发行文件，graphlib.clone 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 flax 0.12.7 升到 0.12.8，arrays 出现在 graphlib.clone 的显式形参里。升级前先认认这位新同事，它有默认值吗？"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/flax/0.12.8/#files", "publisher": "flax · PyPI"}

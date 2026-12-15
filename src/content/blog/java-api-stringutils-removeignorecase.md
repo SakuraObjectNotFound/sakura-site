@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.removeIgnoreCase with contrasting Java inputs"
-description: "Trace StringUtils.removeIgnoreCase in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A boundary case hiding between two quotation marks. In Apache Commons Lang 3.17.0, StringUtils.removeIgnoreCase(\"a\", \"\") returns a and StringUtils.removeIgnoreCase(\"queued\", \"zZ\") returns queued."
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.removeIgnoreCase 忽略大小写删除匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，StringUtils.removeIgnoreCase(\"a\", \"\") 得到 a，StringUtils.removeIgnoreCase(\"queued\", \"zZ\") 得到 queued。"
 ---
 
 `StringUtils.removeIgnoreCase("a", "")` yields `a` and `StringUtils.removeIgnoreCase("queued", "zZ")` yields `queued`. Run both calls again after upgrading the library and check the results against this pair.

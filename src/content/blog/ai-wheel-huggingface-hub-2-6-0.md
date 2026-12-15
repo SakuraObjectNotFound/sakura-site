@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 2.6.0 · HfApi.run_job adds the named parameter scheduling_timeout"
-description: "Comparing the 2.5.0 and 2.6.0 Python distributions reveals a change to HfApi.run_job. The source definitions identify the named parameters and which ones have no default."
+description: "huggingface-hub 2.6.0 adds scheduling_timeout to the named parameters of HfApi.run_job compared with 2.5.0. A quick code review puzzle. Which entry just got a name tag?"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/huggingface-hub/2.6.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 2.5.0 和 2.6.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "huggingface-hub 2.5.0 → 2.6.0，HfApi.run_job 新增显式参数 scheduling_timeout。代码评审里的一道眼力题，哪一项刚有了名牌？"
 updatedDate: 2026-12-12
 ---
 

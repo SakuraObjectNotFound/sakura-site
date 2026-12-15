@@ -1,7 +1,7 @@
 ---
 title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
-description: "Add Spring AI RAG to a Spring Boot app with pgvector, JWT-verified tenant filtering, ingestion, retrieval, prompt assembly, and a production checklist."
-summaryZh: "在现有 Spring Boot 服务中接入 Spring AI RAG，配置 pgvector、JWT 租户过滤、文档入库、检索和提示词组装。"
+description: "Give your Spring Boot app a colleague who checks the manual. Index documents with pgvector, retrieve them in Spring AI and check the evidence behind an answer."
+summaryZh: "给现有 Spring Boot 服务添个会翻资料的同事。用 Spring AI 和 pgvector 走通文档入库、检索、回答和出处核对。"
 pubDate: 2026-12-01
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]

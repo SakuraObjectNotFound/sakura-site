@@ -1,6 +1,6 @@
 ---
 title: "空序列、空字符串和零，传回 Java 后还分得清吗？"
-description: "用一笔没有折扣码的订单，检查 XQuery 的条目数、字符串长度和 Java 映射。"
+description: "订单没填折扣码，传到 Java 时怎么有了三个版本？数数 XQuery 的条目和字符，给空序列、空串和零分座。"
 pubDate: "2026-12-12"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false

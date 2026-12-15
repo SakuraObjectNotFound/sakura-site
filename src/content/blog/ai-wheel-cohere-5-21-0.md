@@ -1,13 +1,13 @@
 ---
 title: "cohere 5.21.0 · logging.create_logger appears in the wheel"
-description: "A comparison of cohere 5.20.7 and 5.21.0 locates a change at logging.create_logger. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. cohere 5.21.0 defines logging.create_logger. The same path in 5.20.7 has no matching definition."
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-26", "source": "https://pypi.org/project/cohere/5.21.0/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 cohere 5.20.7 与 5.21.0 的 Python 源文件，本次记录定位到 logging.create_logger。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。cohere 5.20.7 → 5.21.0，新版源码里找到了 logging.create_logger，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

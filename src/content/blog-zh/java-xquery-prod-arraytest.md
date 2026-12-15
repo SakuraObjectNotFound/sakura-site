@@ -1,6 +1,6 @@
 ---
 title: "检查数组类型：Java 查询实验 ArrayTest"
-description: "在 Java 17 中用 Saxon-HE 12.5 检查数组类型。本例并排记录每次查询返回的条目数量和内容，跟踪 ArrayTest 在不同输入上的结果。"
+description: "从 <chapter ref=\"{[1, 5 to 7, 9]}\"/>/@ref/string() 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:boolean → xs:boolean。单看数量像复制粘贴，展开内容再判断。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

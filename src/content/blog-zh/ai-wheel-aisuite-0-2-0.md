@@ -1,6 +1,6 @@
 ---
 title: "aisuite 0.2.0 · Tools.execute_tool 增加显式参数 tool_policy"
-description: "对照 aisuite 的 0.1.14 和 0.2.0 两份 Python 发行文件，Tools.execute_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "aisuite 0.1.14 → 0.2.0，Tools.execute_tool 新增显式参数 tool_policy。复制新版示例之前，先问问旧包认不认这个名字。"
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://pypi.org/project/aisuite/0.2.0/#files", "publisher": "aisuite · PyPI"}

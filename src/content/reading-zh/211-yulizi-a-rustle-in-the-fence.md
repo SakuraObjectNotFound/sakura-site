@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "句章野人"
-description: "草后传来两次相同的声音，伸手的人却得到了完全不同的结果。"
+description: "草丛里响了两次同样的动静。第二回，还敢照着第一回伸手吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

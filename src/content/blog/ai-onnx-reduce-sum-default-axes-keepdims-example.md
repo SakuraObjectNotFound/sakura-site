@@ -1,13 +1,13 @@
 ---
 title: "ReduceSum in ONNX — default axes keepdims"
-description: "Trace ReduceSum on fixture test_reduce_sum_default_axes_keepdims_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. Hold the other inputs fixed in test_reduce_sum_default_axes_keepdims_example (opset 13) while flat index 6 of data goes from 7 to 8."
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察沿轴求和。固定 test_reduce_sum_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？在 ONNX ReduceSum 的 test_reduce_sum_default_axes_keepdims_example 样例里，data 展平后下标 6 处的值从 7 改为 8，其余输入不动。"
 ---
 
 Each changed input belongs to one or more reported reduction coordinates according to the layout.

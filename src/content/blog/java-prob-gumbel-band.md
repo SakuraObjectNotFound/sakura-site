@@ -1,13 +1,13 @@
 ---
 title: "Gumbel distribution — Probability inside a service window"
-description: "A model for block maxima with location ten and scale two. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A model for block maxima with location ten and scale two (window (9, 14]). Past gate one and no farther than gate two. The probability is about 68.112737%."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为 10、尺度为 2 的分块极大值模型。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "位置为 10、尺度为 2 的分块极大值模型，区间为 (9, 14]。把两个端点当检票口，过了第一关、没超第二关的概率约为 68.112737%。"
 ---
 
 Probability inside the interval ≈ **68.112737%**.

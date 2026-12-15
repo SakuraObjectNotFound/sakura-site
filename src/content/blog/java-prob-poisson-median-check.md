@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Checking the coverage of a median cutoff"
-description: "Messages per fixed window with a mean of four. Find the median cutoff and feed it back through the cumulative function. Steps in a discrete distribution can produce more than the requested 0.5 coverage."
+description: "Messages per fixed window with a mean of four. The median lands on a step at about 62.883694% cumulative probability. Stairs rarely pause for 50%."
 pubDate: 2026-11-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。先求中位门槛，再把门槛送回累计函数。离散分布的台阶可以让实际覆盖率大于请求的 0.5。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条。中位数踩中的这一级，累计概率约为 62.883694%。台阶可不会为 50% 特意停一下。"
 ---
 
 Cumulative probability at the median ≈ **62.883694%**.

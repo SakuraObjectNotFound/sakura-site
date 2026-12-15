@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.12.0 · transformers.log_model 增加显式参数 base_model_path"
-description: "对照 mlflow-skinny 的 3.11.1 和 3.12.0 两份 Python 发行文件，transformers.log_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？mlflow-skinny 3.11.1 → 3.12.0，transformers.log_model 新增显式参数 base_model_path。"
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-05", "source": "https://pypi.org/project/mlflow-skinny/3.12.0/#files", "publisher": "mlflow-skinny · PyPI"}

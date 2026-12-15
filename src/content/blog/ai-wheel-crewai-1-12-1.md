@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.12.1 · Memory.remember adds the named parameter root_scope"
-description: "Comparing the 1.11.1 and 1.12.1 Python distributions reveals a change to Memory.remember. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. Compare Memory.remember in crewai 1.11.1 and 1.12.1. The newer signature names root_scope explicitly."
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-26", "source": "https://pypi.org/project/crewai/1.12.1/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.11.1 和 1.12.1 两份 Python 发行文件，Memory.remember 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。从 crewai 1.11.1 升到 1.12.1，root_scope 出现在 Memory.remember 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

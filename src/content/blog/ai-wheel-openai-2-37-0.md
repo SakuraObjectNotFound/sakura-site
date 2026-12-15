@@ -1,13 +1,13 @@
 ---
 title: "openai 2.37.0 · Responses.compact adds the named parameter service_tier"
-description: "Comparing the 2.36.0 and 2.37.0 Python distributions reveals a change to Responses.compact. The source definitions identify the named parameters and which ones have no default."
+description: "Responses.compact names service_tier explicitly in openai 2.37.0. The 2.36.0 signature leaves it off the list. Overlay both signatures and this name pops out."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-15", "source": "https://pypi.org/project/openai/2.37.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 2.36.0 和 2.37.0 两份 Python 发行文件，Responses.compact 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Responses.compact 在 openai 2.37.0 明列了 service_tier，2.36.0 的签名没列这一项。把两版签名叠在一起，这个名字就冒出来了。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "trl 1.14.0 · utils.selective_log_softmax 增加显式参数 temperature"
-description: "对照 trl 的 1.13.0 和 1.14.0 两份 Python 发行文件，utils.selective_log_softmax 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。trl 1.13.0 → 1.14.0，utils.selective_log_softmax 新增显式参数 temperature。"
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-25", "source": "https://pypi.org/project/trl/1.14.0/#files", "publisher": "trl · PyPI"}

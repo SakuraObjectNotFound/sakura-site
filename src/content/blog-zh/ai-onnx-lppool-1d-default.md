@@ -1,6 +1,6 @@
 ---
 title: "ONNX LpPool：1 维输入的默认设置"
-description: "在 ONNX 22 号算子集中观察局部范数池化。固定 test_lppool_1d_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX LpPool（opset 22，test_lppool_1d_default）中，x 展平后下标 48 处的值从 -1.613898 改为 -0.6138978。找不同有点费眼睛，这一轮输出共变了 2 处。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

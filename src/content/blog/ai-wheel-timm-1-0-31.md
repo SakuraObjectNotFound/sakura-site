@@ -1,13 +1,13 @@
 ---
 title: "timm 1.0.31 · vision_transformer.checkpoint_filter_fn adds the named parameter align_corners"
-description: "Comparing the 1.0.30 and 1.0.31 Python distributions reveals a change to vision_transformer.checkpoint_filter_fn. The source definitions identify the named parameters and which ones have no default."
+description: "Compare vision_transformer.checkpoint_filter_fn in timm 1.0.30 and 1.0.31. The newer signature names align_corners explicitly. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-03", "source": "https://pypi.org/project/timm/1.0.31/#files", "publisher": "timm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 timm 的 1.0.30 和 1.0.31 两份 Python 发行文件，vision_transformer.checkpoint_filter_fn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 timm 1.0.30 升到 1.0.31，align_corners 出现在 vision_transformer.checkpoint_filter_fn 的显式形参里。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

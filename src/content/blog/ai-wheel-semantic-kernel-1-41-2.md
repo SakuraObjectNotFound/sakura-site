@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.41.2 · pydantic in the dependency manifest"
-description: "Compare the semantic-kernel manifests for 1.41.1 and 1.41.2 to see how pydantic affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In semantic-kernel, pydantic went from “!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.12,>=2.0” in 1.41.1 to “!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.13,>=2.0” in 1.41.2. A package has friends of friends. Direct requirements tell just one layer of the story."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/semantic-kernel/1.41.2/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 1.41.1 与 1.41.2 的发行元数据，检查 pydantic 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "semantic-kernel 1.41.1 → 1.41.2，pydantic 的声明从「!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.12,>=2.0」变为「!=2.10.0,!=2.10.1,!=2.10.2,!=2.10.3,<2.13,>=2.0」。包管理器有自己的朋友圈，直接依赖只占一层。"
 updatedDate: 2026-12-12
 ---
 

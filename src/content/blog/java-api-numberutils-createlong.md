@@ -1,13 +1,13 @@
 ---
 title: "Testing NumberUtils.createLong with contrasting Java inputs"
-description: "Trace NumberUtils.createLong in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, NumberUtils.createLong(\"12345\") returns 12345 and NumberUtils.createLong(\"+0xFFFFFFFF\") returns 4294967295. Can two examples upend your first impression of a method name?"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 NumberUtils.createLong 解析长整数值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.createLong(\"12345\") 得到 12345，NumberUtils.createLong(\"+0xFFFFFFFF\") 得到 4294967295。两条样例，够不够戳破对方法名的第一印象？"
 ---
 
 `NumberUtils.createLong("12345")` yields `12345` and `NumberUtils.createLong("+0xFFFFFFFF")` yields `4294967295`. Run both calls again after upgrading the library and check the results against this pair.

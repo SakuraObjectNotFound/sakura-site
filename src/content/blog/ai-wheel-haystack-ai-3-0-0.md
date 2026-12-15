@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 3.0.0 · logging.configure_logging adds the named parameter logger_name"
-description: "Comparing the 2.31.0 and 3.0.0 Python distributions reveals a change to logging.configure_logging. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. haystack-ai 3.0.0 adds logger_name to the named parameters of logging.configure_logging compared with 2.31.0."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/haystack-ai/3.0.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.31.0 和 3.0.0 两份 Python 发行文件，logging.configure_logging 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。haystack-ai 2.31.0 → 3.0.0，logging.configure_logging 新增显式参数 logger_name。"
 updatedDate: 2026-12-12
 ---
 

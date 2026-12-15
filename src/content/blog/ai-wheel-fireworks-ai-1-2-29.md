@@ -1,13 +1,13 @@
 ---
 title: "fireworks-ai 1.2.29 · certifi in the dependency manifest"
-description: "Compare the fireworks-ai manifests for 1.2.28 and 1.2.29 to see how certifi affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Find the seat in your lockfile, then check the new guest list. In fireworks-ai, certifi went from “no direct entry” in 1.2.28 to “>=2026.10.19” in 1.2.29."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/fireworks-ai/1.2.29/#files", "publisher": "fireworks-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 fireworks-ai 1.2.28 与 1.2.29 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "先在锁文件里找座位，再看新版的名单。fireworks-ai 1.2.28 → 1.2.29，certifi 的声明从「未列入直接依赖」变为「>=2026.10.19」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.9.0 · anonymizer.create_secret_anonymizer appears in the wheel"
-description: "A comparison of langsmith 0.8.18 and 0.9.0 locates a change at anonymizer.create_secret_anonymizer. Both original wheels are available to inspect the definition and its arguments."
+description: "langsmith 0.9.0 defines anonymizer.create_secret_anonymizer. The same path in 0.8.18 has no matching definition. Check the address before putting this name on speed dial."
 pubDate: 2026-06-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-22", "source": "https://pypi.org/project/langsmith/0.9.0/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langsmith 0.8.18 与 0.9.0 的 Python 源文件，本次记录定位到 anonymizer.create_secret_anonymizer。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "langsmith 0.8.18 → 0.9.0，新版源码里找到了 anonymizer.create_secret_anonymizer，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 updatedDate: 2026-12-12
 ---
 

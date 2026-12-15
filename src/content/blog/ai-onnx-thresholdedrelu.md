@@ -1,13 +1,13 @@
 ---
 title: "ONNX ThresholdedRelu · Why does adding 1 leave the output at zero?"
-description: "The threshold is 2. Both 0.1549474 and the new value 1.154947 fall below it. The output at that position stays at zero."
+description: "One small step for the input. Enough to clear the bar? The threshold is 2. Both 0.1549474 and the new value 1.154947 fall below it. The output at that position stays at zero."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "阈值设为 2。原值 0.1549474 和改后的 1.154947 都在阈值以下，所以这一处的输出始终是 0。"
+summaryZh: "加一是小事，能不能跨过那道线才有悬念。阈值设为 2。原值 0.1549474 和改后的 1.154947 都在阈值以下，所以这一处的输出始终是 0。"
 ---
 
 The operator tests each element separately. It returns `x` when `x > 2` and zero otherwise. Try `1.9`, `2` and `2.1` on paper. The outputs are `0`, `0` and `2.1`. The middle case catches an implementation that treats equality as a pass.

@@ -2,7 +2,7 @@
 category: "technology"
 weight: 27
 title: "从 JDK 28 的十二月来信开始做兼容性测试"
-description: "用同一套模型响应样本，区分 JDK 升级问题和模型输出变化。"
+description: "JDK 升级了，模型回答也变了。先把旧答案存好，看看兼容性测试能少猜几回。"
 byline: "OpenJDK Quality Outreach · 阅读室导读"
 signal: "十二月技术通信"
 sourceLabel: "阅读 Inside Java 发布页"

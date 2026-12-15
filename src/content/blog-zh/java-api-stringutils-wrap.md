@@ -1,6 +1,6 @@
 ---
 title: "包裹文本或按宽度换行（StringUtils.wrap）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.wrap 包裹文本或按宽度换行。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两个调用放到一起，比背签名管用。用 Apache Commons Lang 3.17.0 试一次，StringUtils.wrap(\"ab\", \"x\") 得到 xabx，StringUtils.wrap(\"ab\", \"'\") 得到 'ab'。"
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

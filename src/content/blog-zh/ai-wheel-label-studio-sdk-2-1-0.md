@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.1.0 · PromptsClient.compatible_projects 增加显式参数 archived"
-description: "对照 label-studio-sdk 的 2.0.23 和 2.1.0 两份 Python 发行文件，PromptsClient.compatible_projects 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。label-studio-sdk 2.0.23 → 2.1.0，PromptsClient.compatible_projects 新增显式参数 archived。"
 pubDate: 2026-07-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-15", "source": "https://pypi.org/project/label-studio-sdk/2.1.0/#files", "publisher": "label-studio-sdk · PyPI"}

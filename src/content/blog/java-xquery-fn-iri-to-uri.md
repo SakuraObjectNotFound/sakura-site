@@ -1,13 +1,13 @@
 ---
 title: "Evaluating iri-to-uri on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine iri-to-uri. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A dead heat on numbers. Time for an identity check. Start with iri-to-uri(xs:untypedAtomic(\"a string\")). Saxon-HE 12.5 returns one item per query with these values in order — \"a%20string\" → \"example&example\" → \"example-example\"."
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 把国际化资源标识转为 URI。本例并排记录每次查询返回的条目数量和内容，跟踪 iri-to-uri 在不同输入上的结果。"
+summaryZh: "每轮一样多，下一步该查条目的身份证了。从 iri-to-uri(xs:untypedAtomic(\"a string\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"a%20string\" → \"example&example\" → \"example-example\"。"
 ---
 
 The first query is `iri-to-uri(xs:untypedAtomic("a string"))`.

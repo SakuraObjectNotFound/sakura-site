@@ -1,6 +1,6 @@
 ---
 title: "YuE2 先写乐谱，再生成录音"
-description: "YuE2 把符号化作曲规划与声音生成接在一起。可读乐谱给评审多了一份证据，用来定位旋律、和声或最终声音在哪一步发生了变化。"
+description: "旋律走偏了，先翻乐谱还是先听录音？YuE2 把作曲和声音生成分两步，留了个可检查的中间稿。"
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-27", "source": "https://arxiv.org/abs/2609.33757v1", "publisher": "arXiv"}

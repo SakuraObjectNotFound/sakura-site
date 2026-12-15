@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.3.7 · analysis.frame_samples appears in the wheel"
-description: "A comparison of deepeval 4.3.6 and 4.3.7 locates a change at analysis.frame_samples. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? deepeval 4.3.7 defines analysis.frame_samples. The same path in 4.3.6 has no matching definition."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/deepeval/4.3.7/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 deepeval 4.3.6 与 4.3.7 的 Python 源文件，本次记录定位到 analysis.frame_samples。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？deepeval 4.3.6 → 4.3.7，新版源码里找到了 analysis.frame_samples，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "ArrayFeatureExtractor in ONNX — ai onnx ml array feature extractor"
-description: "Trace ArrayFeatureExtractor on fixture test_ai_onnx_ml_array_feature_extractor at opset 1. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "We marked the input. No trace exceeds tolerance at the output. Hold the other inputs fixed in test_ai_onnx_ml_array_feature_extractor (opset 1) while flat index 6 of x goes from 6 to 7."
 pubDate: 2026-08-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 1 号算子集中观察提取特征列。固定 test_ai_onnx_ml_array_feature_extractor 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "给输入留个记号，输出端却找不到超出容差的痕迹。在 ONNX ArrayFeatureExtractor 的 test_ai_onnx_ml_array_feature_extractor 样例里，x 展平后下标 6 处的值从 6 改为 7，其余输入不动。"
 ---
 
 Indices define the feature order seen by the next stage.

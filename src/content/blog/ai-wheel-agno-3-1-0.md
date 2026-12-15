@@ -1,13 +1,13 @@
 ---
 title: "agno 3.1.0 · DbFileSystem.list adds the named parameter user_id"
-description: "Comparing the 3.0.11 and 3.1.0 Python distributions reveals a change to DbFileSystem.list. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. agno 3.1.0 adds user_id to the named parameters of DbFileSystem.list compared with 3.0.11."
 pubDate: 2026-10-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-01", "source": "https://pypi.org/project/agno/3.1.0/#files", "publisher": "agno · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 agno 的 3.0.11 和 3.1.0 两份 Python 发行文件，DbFileSystem.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。agno 3.0.11 → 3.1.0，DbFileSystem.list 新增显式参数 user_id。"
 updatedDate: 2026-12-12
 ---
 

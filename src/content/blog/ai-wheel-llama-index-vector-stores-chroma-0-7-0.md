@@ -1,13 +1,13 @@
 ---
 title: "llama-index-vector-stores-chroma 0.7.0 · the Python installation requirement"
-description: "Compare the llama-index-vector-stores-chroma manifests for 0.6.0 and 0.7.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop got in. Does the interpreter in the image make the height check? In llama-index-vector-stores-chroma, Requires-Python went from “<4.0,>=3.10” in 0.6.0 to “<4.0,>=3.11” in 0.7.0."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/llama-index-vector-stores-chroma/0.7.0/#files", "publisher": "llama-index-vector-stores-chroma · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-vector-stores-chroma 0.6.0 与 0.7.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "开发机装得欢，镜像里的 Python 也够得着门槛吗？llama-index-vector-stores-chroma 0.6.0 → 0.7.0，Requires-Python 的声明从「<4.0,>=3.10」变为「<4.0,>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

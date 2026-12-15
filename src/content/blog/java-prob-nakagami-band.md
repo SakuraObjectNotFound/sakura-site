@@ -1,13 +1,13 @@
 ---
 title: "Nakagami distribution — Probability inside a service window"
-description: "A nonnegative signal amplitude with shape two and spread three. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A nonnegative signal amplitude with shape two and spread three (window (1, 2]). Past gate one and no farther than gate two. The probability is about 60.092254%."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状 2、展布参数 3 的非负幅度。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "形状 2、展布参数 3 的非负幅度，区间为 (1, 2]。把两个端点当检票口，过了第一关、没超第二关的概率约为 60.092254%。"
 ---
 
 Probability inside the interval ≈ **60.092254%**.

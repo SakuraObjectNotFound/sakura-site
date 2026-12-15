@@ -1,13 +1,13 @@
 ---
 title: "kimi-k2.7-code-highspeed on moonshotai: the output rate record"
-description: "The 2026-06-16 catalog entry for kimi-k2.7-code-highspeed records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0235648."
+description: "The prompt is longer than the reply. Is it pricier too? At moonshotai rates in Models.dev on 2026-06-16, kimi-k2.7-code-highspeed costs about USD 0.0235648 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-16", "source": "https://github.com/anomalyco/models.dev/blob/abb6c053f42506317d33a5e670fbbd80061716a2/providers/moonshotai/models/kimi-k2.7-code-highspeed.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "moonshotai"]
 featured: false
 draft: false
-summaryZh: "2026-06-16 的 Models.dev 记录列出了 kimi-k2.7-code-highspeed 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0235648 美元。"
+summaryZh: "这份样例的输入比回答长，贵的也一定是它吗？按 Models.dev 2026-06-16 的 moonshotai 记录，kimi-k2.7-code-highspeed 输入 8,192、输出 1,000 个 token，基础文本费约 0.0235648 美元。"
 updatedDate: 2026-12-12
 ---
 

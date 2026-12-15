@@ -1,6 +1,6 @@
 ---
 title: "anthropic.claude-sonnet-4-6 在 amazon-bedrock 的上下文上限记录"
-description: "2026-03-18 的 Models.dev 记录列出了 anthropic.claude-sonnet-4-6 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.039576 美元。"
+description: "2026-03-18 的 Models.dev 给 amazon-bedrock 上的 anthropic.claude-sonnet-4-6 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.039576 美元。把上下文往里塞时，记得给账单也留个座。"
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://github.com/anomalyco/models.dev/blob/0527f019af878175cf161af5dfe78c72bb311f50/providers/amazon-bedrock/models/anthropic.claude-sonnet-4-6.toml", "publisher": "Models.dev"}

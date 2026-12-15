@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.52 · runtime.load_checkpoint_isolated appears in the wheel"
-description: "A comparison of crewai 1.15.51 and 1.15.52 locates a change at runtime.load_checkpoint_isolated. Both original wheels are available to inspect the definition and its arguments."
+description: "Check the address before putting this name on speed dial. crewai 1.15.52 defines runtime.load_checkpoint_isolated. The same path in 1.15.51 has no matching definition."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/crewai/1.15.52/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 crewai 1.15.51 与 1.15.52 的 Python 源文件，本次记录定位到 runtime.load_checkpoint_isolated。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "先认门牌，再决定要不要把它写进调用代码。crewai 1.15.51 → 1.15.52，新版源码里找到了 runtime.load_checkpoint_isolated，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

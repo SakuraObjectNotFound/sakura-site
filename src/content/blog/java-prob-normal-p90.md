@@ -1,13 +1,13 @@
 ---
 title: "Normal distribution — Finding a cutoff for 90% coverage"
-description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. Looking for the nine-tenths mark? The P90 signpost stands near 14.56310313."
 pubDate: 2026-07-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。九成的位置在哪儿？这次 P90 的路标立在约 14.56310313。"
 ---
 
 90th percentile ≈ **14.56310313**.

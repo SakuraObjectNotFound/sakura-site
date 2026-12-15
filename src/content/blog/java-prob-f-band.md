@@ -1,13 +1,13 @@
 ---
 title: "F distribution — Probability inside a service window"
-description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom (window (0.7, 2]). Subtract two cumulative readings and the slice between them weighs in at about 48.303601%."
 pubDate: 2026-02-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12，区间为 (0.7, 2]。拿两次累计概率做减法，夹在这段区间里的约有 48.303601%。"
 ---
 
 Probability inside the interval ≈ **48.303601%**.

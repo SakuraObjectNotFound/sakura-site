@@ -1,13 +1,13 @@
 ---
 title: "tritonclient 2.71.0 · InferenceServerClient.load_model appears in the wheel"
-description: "A comparison of tritonclient 2.70.0 and 2.71.0 locates a change at InferenceServerClient.load_model. Both original wheels are available to inspect the definition and its arguments."
+description: "Two roll calls at the same path. Only the new release answers. tritonclient 2.71.0 defines InferenceServerClient.load_model. The same path in 2.70.0 has no matching definition."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/tritonclient/2.71.0/#files", "publisher": "tritonclient · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 tritonclient 2.70.0 与 2.71.0 的 Python 源文件，本次记录定位到 InferenceServerClient.load_model。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一路径两次点名，只有新版答了到。tritonclient 2.70.0 → 2.71.0，新版源码里找到了 InferenceServerClient.load_model，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

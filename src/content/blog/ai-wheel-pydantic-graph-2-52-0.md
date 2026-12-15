@@ -1,13 +1,13 @@
 ---
 title: "pydantic-graph 2.52.0 · anyio in the dependency manifest"
-description: "Compare the pydantic-graph manifests for 1.107.7 and 2.52.0 to see how anyio affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In pydantic-graph, anyio went from “no direct entry” in 1.107.7 to “>=4.7.0” in 2.52.0. Check the shopping list before the installer starts swapping ingredients."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/pydantic-graph/2.52.0/#files", "publisher": "pydantic-graph · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-graph 1.107.7 与 2.52.0 的发行元数据，检查 anyio 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "pydantic-graph 1.107.7 → 2.52.0，anyio 的声明从「未列入直接依赖」变为「>=4.7.0」。升级前对一遍采购单，免得安装时现场换菜。"
 updatedDate: 2026-12-12
 ---
 

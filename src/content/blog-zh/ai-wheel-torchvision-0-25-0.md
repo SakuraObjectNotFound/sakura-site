@@ -1,6 +1,6 @@
 ---
 title: "torchvision 0.25.0 · torch 的依赖声明有变化"
-description: "对照 torchvision 0.24.1 与 0.25.0 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "直接依赖改了口风，别忘了问问锁文件。torchvision 0.24.1 → 0.25.0，torch 的声明从「==2.9.1」变为「==2.10.0」。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/project/torchvision/0.25.0/#files", "publisher": "torchvision · PyPI"}

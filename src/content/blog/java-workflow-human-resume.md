@@ -1,10 +1,10 @@
 ---
 title: "Resume a workflow after a human review"
-description: "Only a waiting instance consumes a review result. Rejection reopens editing, approval releases the deliverable, and a late duplicate leaves a terminal run alone."
+description: "The service restarted while approval was pending. What survives the wait? Only a waiting instance consumes a review result. Rejection reopens editing, approval releases the deliverable, and a late duplicate leaves a terminal run alone."
 pubDate: "2026-12-10"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "只有等待人工的实例才应消费审阅结果。把拒绝送回编辑、通过送到交付，状态已结束时忽略重复通知并保留审计记录。"
+summaryZh: "等审批等到服务重启，签过的字还算数吗？只有等待人工的实例才应消费审阅结果。把拒绝送回编辑、通过送到交付，状态已结束时忽略重复通知并保留审计记录。"
 ---
 
 > Series date 2026-12-10. Written and first posted on 12 December 2026.

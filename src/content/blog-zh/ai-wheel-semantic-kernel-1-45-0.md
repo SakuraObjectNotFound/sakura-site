@@ -1,6 +1,6 @@
 ---
 title: "semantic-kernel 1.45.0 · CopilotStudioAgent.create_client 移除显式参数 client_secret"
-description: "对照 semantic-kernel 的 1.44.1 和 1.45.0 两份 Python 发行文件，CopilotStudioAgent.create_client 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "semantic-kernel 1.44.1 → 1.45.0，CopilotStudioAgent.create_client 不再显式列出 client_secret。搜一搜旧关键字，看看谁还拿着昨天的名单。"
 pubDate: 2026-10-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-06", "source": "https://pypi.org/project/semantic-kernel/1.45.0/#files", "publisher": "semantic-kernel · PyPI"}

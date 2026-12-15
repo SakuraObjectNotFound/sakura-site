@@ -1,13 +1,13 @@
 ---
 title: "zai-org/GLM-5.2 on togetherai: the output rate record"
-description: "The 2026-06-26 catalog entry for zai-org/GLM-5.2 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0158688."
+description: "Line up the zeroes to price a single call. At togetherai rates in Models.dev on 2026-06-26, zai-org/GLM-5.2 costs about USD 0.0158688 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://github.com/anomalyco/models.dev/blob/4f6ec245022a3af781310dcf6c29e033e0578bae/providers/togetherai/models/zai-org/GLM-5.2.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "togetherai"]
 featured: false
 draft: false
-summaryZh: "2026-06-26 的 Models.dev 记录列出了 zai-org/GLM-5.2 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0158688 美元。"
+summaryZh: "把长串的零排整齐，就知道一次调用值多少。按 Models.dev 2026-06-26 的 togetherai 记录，zai-org/GLM-5.2 输入 8,192、输出 1,000 个 token，基础文本费约 0.0158688 美元。"
 updatedDate: 2026-12-12
 ---
 

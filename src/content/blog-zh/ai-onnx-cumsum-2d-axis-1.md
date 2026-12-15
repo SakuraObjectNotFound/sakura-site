@@ -1,6 +1,6 @@
 ---
 title: "ONNX CumSum：沿轴 1 处理 2 维张量"
-description: "在 ONNX 14 号算子集中观察累积和。固定 test_cumsum_2d_axis_1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 3 份回信。在 ONNX CumSum 的 test_cumsum_2d_axis_1 样例里，x 展平后下标 3 处的值从 4 改为 5，其余输入不动。"
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

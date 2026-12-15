@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "琴弦"
-description: "让大小琴弦完全一样，给了乐师一个无从完成的差事。"
+description: "粗弦细弦全得一样，还要弹得好听。乐师该从哪根弦开始犯难？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

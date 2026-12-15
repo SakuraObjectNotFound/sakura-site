@@ -1,13 +1,13 @@
 ---
 title: "How often will a compressed file exceed 8 MiB? A Java example"
-description: "An upload endpoint accepts compressed files up to 8 MiB. Use a lognormal model and Java to estimate how often a file will exceed the limit."
+description: "An upload endpoint accepts compressed files up to 8 MiB (threshold 8). Landing on the line doesn’t count. The chance of going over is about 43.69%."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "上传接口允许单个压缩包最大为 8 MiB。假设文件大小服从对数正态分布，用 Java 估算有多少次上传会超过限制。"
+summaryZh: "上传接口允许单个压缩包最大为 8 MiB，阈值为 8。刚好踩在线上不算出界，这次越线概率约为 43.69%。"
 ---
 
 Let `X` be the compressed file size in MiB. Assume its natural logarithm, `ln(X)`, has a normal distribution with mean 2 and standard deviation 0.5. Under that model, about 44 uploads in every 100 exceed the limit.

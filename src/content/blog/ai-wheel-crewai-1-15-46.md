@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.46 · conversation.agent_flow adds the named parameter state"
-description: "Comparing the 1.15.45 and 1.15.46 Python distributions reveals a change to conversation.agent_flow. The source definitions identify the named parameters and which ones have no default."
+description: "Compare conversation.agent_flow in crewai 1.15.45 and 1.15.46. The newer signature names state explicitly. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/crewai/1.15.46/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.15.45 和 1.15.46 两份 Python 发行文件，conversation.agent_flow 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 crewai 1.15.45 升到 1.15.46，state 出现在 conversation.agent_flow 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

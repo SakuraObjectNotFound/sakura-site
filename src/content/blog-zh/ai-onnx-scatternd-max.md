@@ -1,6 +1,6 @@
 ---
 title: "ONNX ScatterND：最大值"
-description: "在 ONNX 18 号算子集中观察按多维坐标写入。固定 test_scatternd_max 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX ScatterND 的 test_scatternd_max 样例里，data 展平后下标 32 处的值从 8 改为 9，其余输入不动。"
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

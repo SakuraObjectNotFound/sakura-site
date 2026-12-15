@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 1.29.1 · Experiments.delete adds the named parameter delete_project"
-description: "Comparing the 1.29.0 and 1.29.1 Python distributions reveals a change to Experiments.delete. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? Compare Experiments.delete in arize-phoenix-client 1.29.0 and 1.29.1. The newer signature names delete_project explicitly."
 pubDate: 2026-02-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-24", "source": "https://pypi.org/project/arize-phoenix-client/1.29.1/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 1.29.0 和 1.29.1 两份 Python 发行文件，Experiments.delete 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。从 arize-phoenix-client 1.29.0 升到 1.29.1，delete_project 出现在 Experiments.delete 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

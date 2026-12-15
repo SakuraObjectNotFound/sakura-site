@@ -1,6 +1,6 @@
 ---
 title: "langfuse 4.0.0 · HttpClient.stream 增加显式参数 force_multipart"
-description: "对照 langfuse 的 3.14.5 和 4.0.0 两份 Python 发行文件，HttpClient.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "HttpClient.stream 在 langfuse 4.0.0 明列了 force_multipart，3.14.5 的签名没列这一项。老版本和新文档同桌时，这个名字值得圈出来。"
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-10", "source": "https://pypi.org/project/langfuse/4.0.0/#files", "publisher": "langfuse · PyPI"}

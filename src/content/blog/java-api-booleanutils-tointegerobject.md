@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.toIntegerObject with contrasting Java inputs"
-description: "Trace BooleanUtils.toIntegerObject in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, BooleanUtils.toIntegerObject(true) returns 1 and BooleanUtils.toIntegerObject(false) returns 0. Even a familiar helper deserves a two-question pop quiz."
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toIntegerObject 保留空状态的整数映射。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toIntegerObject(true) 得到 1，BooleanUtils.toIntegerObject(false) 得到 0。再熟悉的工具方法，也值得出两道口算题。"
 ---
 
 `BooleanUtils.toIntegerObject(true)` yields `1` and `BooleanUtils.toIntegerObject(false)` yields `0`. Run both calls again after upgrading the library and check the results against this pair.

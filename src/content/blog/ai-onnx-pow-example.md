@@ -1,13 +1,13 @@
 ---
 title: "Pow in ONNX — a one-element change"
-description: "Trace Pow on fixture test_pow_example at opset 15. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_pow_example (opset 15) while flat index 1 of x goes from 2 to 3. A solo act at the output. Exactly one position changes."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 15 号算子集中观察指数幂。固定 test_pow_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Pow 的 test_pow_example 样例里，x 展平后下标 1 处的值从 2 改为 3，其余输入不动。输出端的独角戏，变动只落在一个位置。"
 ---
 
 The sign and magnitude of the base matter when the exponent is fixed.

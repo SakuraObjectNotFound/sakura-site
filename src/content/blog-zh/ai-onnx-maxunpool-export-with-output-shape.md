@@ -1,6 +1,6 @@
 ---
 title: "ONNX MaxUnpool：导出 含 输出 形状"
-description: "在 ONNX 22 号算子集中观察按池化索引还原位置。固定 test_maxunpool_export_with_output_shape 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX MaxUnpool 的 test_maxunpool_export_with_output_shape 样例里，xT 展平后下标 2 处的值从 7 改为 8，其余输入不动。"
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

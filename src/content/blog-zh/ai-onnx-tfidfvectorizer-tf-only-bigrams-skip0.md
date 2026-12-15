@@ -1,6 +1,6 @@
 ---
 title: "ONNX TfIdfVectorizer：统计二元组词频，只取相邻词元"
-description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_only_bigrams_skip0 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "满场输出，只有一处举手说数值变了。ONNX TfIdfVectorizer（opset 9，test_tfidfvectorizer_tf_only_bigrams_skip0）中，X 展平后下标 6 处的值从 8 改为 9。"
 pubDate: 2026-01-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "langgraph-sdk 0.4.15 · the Python installation requirement"
-description: "Compare the langgraph-sdk manifests for 0.4.14 and 0.4.15 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop says yes, CI shakes its head. Ask both interpreters for ID. In langgraph-sdk, Requires-Python went from “>=3.10” in 0.4.14 to “>=3.11” in 0.4.15."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://pypi.org/project/langgraph-sdk/0.4.15/#files", "publisher": "langgraph-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langgraph-sdk 0.4.14 与 0.4.15 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "本地说能装，CI 摇摇头。先让两边的 Python 报个版本。langgraph-sdk 0.4.14 → 0.4.15，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

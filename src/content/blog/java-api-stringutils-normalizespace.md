@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.normalizeSpace with contrasting Java inputs"
-description: "Trace StringUtils.normalizeSpace in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.normalizeSpace(\"  a  \") returns a and StringUtils.normalizeSpace(\"  a  b   c  \") returns a b c. These calls look like twins. Do their results?"
 pubDate: 2026-01-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.normalizeSpace 折叠文本中重复的空白。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.normalizeSpace(\"  a  \") 得到 a，StringUtils.normalizeSpace(\"  a  b   c  \") 得到 a b c。这两个调用看着像双胞胎，返回值也像吗？"
 ---
 
 `StringUtils.normalizeSpace("  a  ")` yields `a` and `StringUtils.normalizeSpace("  a  b   c  ")` yields `a b c`. Run both calls again after upgrading the library and check the results against this pair.

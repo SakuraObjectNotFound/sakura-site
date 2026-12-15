@@ -1,6 +1,6 @@
 ---
 title: "ONNX Or：2 维"
-description: "在 ONNX 7 号算子集中观察逻辑或。固定 test_or2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "动过的输入能躲过检查吗？这次输出差异都在容差内。在 ONNX Or 的 test_or2d 样例里，x 展平后下标 6 处的值从 True 改为 False，其余输入不动。"
 pubDate: 2026-06-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

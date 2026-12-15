@@ -1,13 +1,13 @@
 ---
 title: "TopK in ONNX — a one-element change"
-description: "Trace TopK on fixture test_top_k at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pebble dropped. The ripple reaches 3 output positions. Hold the other inputs fixed in test_top_k (opset 11) while flat index 6 of x goes from 6 to 7."
 pubDate: 2026-02-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "一颗石子落下去，输出里数到了 3 处涟漪。在 ONNX TopK 的 test_top_k 样例里，x 展平后下标 6 处的值从 6 改为 7，其余输入不动。"
 ---
 
 Inspect the values and indices together, especially when scores tie.

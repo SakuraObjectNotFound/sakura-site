@@ -1,13 +1,13 @@
 ---
 title: "anthropic 0.105.0 · AsyncWork.worker adds the named parameter max_file_bytes"
-description: "Comparing the 0.104.1 and 0.105.0 Python distributions reveals a change to AsyncWork.worker. The source definitions identify the named parameters and which ones have no default."
+description: "anthropic 0.105.0 adds max_file_bytes to the named parameters of AsyncWork.worker compared with 0.104.1. Meet the new arrival. Did it bring a default?"
 pubDate: 2026-05-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-28", "source": "https://pypi.org/project/anthropic/0.105.0/#files", "publisher": "anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 anthropic 的 0.104.1 和 0.105.0 两份 Python 发行文件，AsyncWork.worker 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "anthropic 0.104.1 → 0.105.0，AsyncWork.worker 新增显式参数 max_file_bytes。升级前先认认这位新同事，它有默认值吗？"
 updatedDate: 2026-12-12
 ---
 

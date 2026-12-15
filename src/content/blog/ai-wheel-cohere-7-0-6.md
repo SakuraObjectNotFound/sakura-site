@@ -1,13 +1,13 @@
 ---
 title: "cohere 7.0.6 · V2Client.prompt appears in the wheel"
-description: "A comparison of cohere 7.0.5 and 7.0.6 locates a change at V2Client.prompt. Both original wheels are available to inspect the definition and its arguments."
+description: "Before blaming autocomplete, see which release your editor opened. cohere 7.0.6 defines V2Client.prompt. The same path in 7.0.5 has no matching definition."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/cohere/7.0.6/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 cohere 7.0.5 与 7.0.6 的 Python 源文件，本次记录定位到 V2Client.prompt。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "别急着怪编辑器没补全，先看它打开的是哪一版。cohere 7.0.5 → 7.0.6，新版源码里找到了 V2Client.prompt，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

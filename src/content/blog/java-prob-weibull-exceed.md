@@ -1,13 +1,13 @@
 ---
 title: "Weibull distribution — Sizing the share above a cutoff"
-description: "A component lifetime model with shape 1.6 and scale eight hours. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A component lifetime model with shape 1.6 and scale eight hours (threshold 7). The threshold gets no ticket. The probability above it is about 44.591326%."
 pubDate: 2026-03-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型，阈值为 7。门槛自己不买票，越过它的概率约为 44.591326%。"
 ---
 
 Probability above the cutoff ≈ **44.591326%**.

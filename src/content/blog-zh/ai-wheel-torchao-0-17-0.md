@@ -1,6 +1,6 @@
 ---
 title: "torchao 0.17.0 · kernels.triton_fp8_blockwise_act_quant_lhs_kernel 增加显式参数 FP8_MAX"
-description: "对照 torchao 的 0.16.0 和 0.17.0 两份 Python 发行文件，kernels.triton_fp8_blockwise_act_quant_lhs_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。从 torchao 0.16.0 升到 0.17.0，FP8_MAX 出现在 kernels.triton_fp8_blockwise_act_quant_lhs_kernel 的显式形参里。"
 pubDate: 2026-03-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-30", "source": "https://pypi.org/project/torchao/0.17.0/#files", "publisher": "torchao · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "dashscope 1.27.1 · TranslationRecognizerChat.start 增加显式参数 disfluency_removal_enabled"
-description: "对照 dashscope 的 1.27.0 和 1.27.1 两份 Python 发行文件，TranslationRecognizerChat.start 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 dashscope 1.27.0 升到 1.27.1，disfluency_removal_enabled 出现在 TranslationRecognizerChat.start 的显式形参里。如果你手写过参数白名单，现在适合翻出来看看。"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/dashscope/1.27.1/#files", "publisher": "dashscope · PyPI"}

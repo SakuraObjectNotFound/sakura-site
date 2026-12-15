@@ -1,6 +1,6 @@
 ---
 title: "选出一组数的最大值（NumberUtils.max）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.max 选出一组数的最大值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.max(5) 得到 5，NumberUtils.max(5.1f) 得到 5.1。把这两行塞进测试，给未来的自己省一次挠头。"
 pubDate: 2026-06-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

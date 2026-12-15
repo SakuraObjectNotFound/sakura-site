@@ -1,13 +1,13 @@
 ---
 title: "Add in ONNX — a one-element change"
-description: "Trace Add on fixture test_add at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Who moved? Take attendance and just one output position answers. Hold the other inputs fixed in test_add (opset 14) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察广播加法。固定 test_add 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX Add 的 test_add 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 An input dimension of length one can affect several output positions through broadcasting.

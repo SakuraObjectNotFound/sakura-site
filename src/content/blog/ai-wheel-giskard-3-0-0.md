@@ -1,13 +1,13 @@
 ---
 title: "giskard 3.0.0 · the Python installation requirement"
-description: "Compare the giskard manifests for 2.19.2 and 3.0.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Before pip seats the package, it needs the interpreter’s date of birth. In giskard, Requires-Python went from “<3.13,>=3.9” in 2.19.2 to “>=3.12” in 3.0.0."
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/giskard/3.0.0/#files", "publisher": "giskard · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 giskard 2.19.2 与 3.0.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "pip 还没请到包，先得问 Python 今年几岁。giskard 2.19.2 → 3.0.0，Requires-Python 的声明从「<3.13,>=3.9」变为「>=3.12」。"
 updatedDate: 2026-12-12
 ---
 

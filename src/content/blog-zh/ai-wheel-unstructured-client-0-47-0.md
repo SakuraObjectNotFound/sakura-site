@@ -1,6 +1,6 @@
 ---
 title: "unstructured-client 0.47.0 · certifi 的依赖声明有变化"
-description: "对照 unstructured-client 0.46.4 与 0.47.0 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "unstructured-client 0.46.4 → 0.47.0，certifi 的声明从「未列入直接依赖」变为「>=2026.10.19」。谁把它带进环境的？先翻发行包的直接依赖。"
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-05", "source": "https://pypi.org/project/unstructured-client/0.47.0/#files", "publisher": "unstructured-client · PyPI"}

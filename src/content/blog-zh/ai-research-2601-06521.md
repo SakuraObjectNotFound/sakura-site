@@ -1,6 +1,6 @@
 ---
 title: "BabyVision 为什么要考模型看图形"
-description: "BabyVision 用基础视觉题检验多模态模型。题目把注意力放在图形关系上，方便观察模型能否真正分辨眼前的结构。"
+description: "模型能写长文，换成几幅小图还会做题吗？从 BabyVision 看基础视觉关系到底难在哪里。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-10", "source": "https://arxiv.org/abs/2601.06521v1", "publisher": "arXiv"}

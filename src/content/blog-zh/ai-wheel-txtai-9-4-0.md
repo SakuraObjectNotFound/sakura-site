@@ -1,6 +1,6 @@
 ---
 title: "txtai 9.4.0 · Tokenizer.tokenize 增加显式参数 whitespace"
-description: "对照 txtai 的 9.3.0 和 9.4.0 两份 Python 发行文件，Tokenizer.tokenize 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "txtai 9.3.0 → 9.4.0，Tokenizer.tokenize 新增显式参数 whitespace。调用处还没动，形参表已经加了把椅子。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/project/txtai/9.4.0/#files", "publisher": "txtai · PyPI"}

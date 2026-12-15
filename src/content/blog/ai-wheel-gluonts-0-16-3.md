@@ -1,13 +1,13 @@
 ---
 title: "gluonts 0.16.3 · numpy in the dependency manifest"
-description: "Compare the gluonts manifests for 0.16.2 and 0.16.3 to see how numpy affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In gluonts, numpy went from “<2.2,>=1.16” in 0.16.2 to “<2.5,>=1.16” in 0.16.3. Ask the wheel who’s invited and the lockfile who actually came."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/gluonts/0.16.3/#files", "publisher": "gluonts · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 gluonts 0.16.2 与 0.16.3 的发行元数据，检查 numpy 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "gluonts 0.16.2 → 0.16.3，numpy 的声明从「<2.2,>=1.16」变为「<2.5,>=1.16」。这趟升级带谁同行，发行包和锁文件得分开问。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langsmith 0.14.15 · SandboxesResource.list_usage_costs adds the named parameter include_daily"
-description: "Comparing the 0.14.14 and 0.14.15 Python distributions reveals a change to SandboxesResource.list_usage_costs. The source definitions identify the named parameters and which ones have no default."
+description: "langsmith 0.14.15 adds include_daily to the named parameters of SandboxesResource.list_usage_costs compared with 0.14.14. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/langsmith/0.14.15/#files", "publisher": "langsmith · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langsmith 的 0.14.14 和 0.14.15 两份 Python 发行文件，SandboxesResource.list_usage_costs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "langsmith 0.14.14 → 0.14.15，SandboxesResource.list_usage_costs 新增显式参数 include_daily。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

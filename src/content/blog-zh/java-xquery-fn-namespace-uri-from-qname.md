@@ -1,6 +1,6 @@
 ---
 title: "从限定名定位命名空间：Java 查询实验 namespace-uri-from-QName"
-description: "在 Java 17 中用 Saxon-HE 12.5 从限定名定位命名空间。本例并排记录每次查询返回的条目数量和内容，跟踪 namespace-uri-from-QName 在不同输入上的结果。"
+description: "有一条查询空手而归。看看它在哪一步把条目留在了路上。从 empty(namespace-uri-from-QName( () )) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、0 项。"
 pubDate: 2026-08-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "txtai 9.8.0 · application.createmcp 的新定义"
-description: "逐项比对 txtai 9.7.0 与 9.8.0 的 Python 源文件，本次记录定位到 application.createmcp。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "对着旧包找半天？换一份发行文件再试试。txtai 9.7.0 → 9.8.0，新版源码里找到了 application.createmcp，旧包同一路径没有对应定义。"
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/txtai/9.8.0/#files", "publisher": "txtai · PyPI"}

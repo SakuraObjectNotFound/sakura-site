@@ -1,13 +1,13 @@
 ---
 title: "langchain-anthropic 1.3.1 · langchain-core in the dependency manifest"
-description: "Compare the langchain-anthropic manifests for 1.3.0 and 1.3.1 to see how langchain-core affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In langchain-anthropic, langchain-core went from “<2.0.0,>=1.2.0” in 1.3.0 to “<2.0.0,>=1.2.6” in 1.3.1."
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-05", "source": "https://pypi.org/project/langchain-anthropic/1.3.1/#files", "publisher": "langchain-anthropic · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-anthropic 1.3.0 与 1.3.1 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。langchain-anthropic 1.3.0 → 1.3.1，langchain-core 的声明从「<2.0.0,>=1.2.0」变为「<2.0.0,>=1.2.6」。"
 updatedDate: 2026-12-12
 ---
 

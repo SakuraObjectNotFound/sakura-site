@@ -1,13 +1,13 @@
 ---
 title: "Qwen publishes its ASR report on transcription and time alignment"
-description: "The Qwen team submitted its Qwen3-ASR technical report on January 29. It describes two speech recognition models and a separate model for aligning an existing transcript to positions in audio."
+description: "The subtitles are word perfect and the punchline arrives two seconds early. Qwen3-ASR gives us a reason to check words and timing separately."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://arxiv.org/abs/2601.21337v1", "publisher": "Qwen"}
 tags: ["AI News", "Qwen"]
 featured: false
 draft: false
-summaryZh: "Qwen 团队在 1 月 29 日提交了 Qwen3-ASR 技术报告。报告介绍两种语音识别模型，以及一个将已有文字对齐到音频时间位置的模型。"
+summaryZh: "字幕每个字都对，笑点却早到了两秒。读 Qwen3-ASR 的报告，分开检查说了什么、哪一刻说的。"
 ---
 
 Event date 2026-01-29. First published here on 2026-12-12.

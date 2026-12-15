@@ -1,13 +1,13 @@
 ---
 title: "outlines 1.3.2 · backends.get_json_schema_logits_processor adds the named parameter whitespace_pattern"
-description: "Comparing the 1.3.1 and 1.3.2 Python distributions reveals a change to backends.get_json_schema_logits_processor. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. outlines 1.3.2 adds whitespace_pattern to the named parameters of backends.get_json_schema_logits_processor compared with 1.3.1."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/outlines/1.3.2/#files", "publisher": "outlines · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 outlines 的 1.3.1 和 1.3.2 两份 Python 发行文件，backends.get_json_schema_logits_processor 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。outlines 1.3.1 → 1.3.2，backends.get_json_schema_logits_processor 新增显式参数 whitespace_pattern。"
 updatedDate: 2026-12-12
 ---
 

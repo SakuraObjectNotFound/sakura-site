@@ -1,6 +1,6 @@
 ---
 title: "ONNX BatchNormalization：训练时设置稳定项"
-description: "在 ONNX 15 号算子集中观察按通道归一化。固定 test_batchnorm_epsilon_training_mode 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 42 处。ONNX BatchNormalization（opset 15，test_batchnorm_epsilon_training_mode）中，x 展平后下标 60 处的值从 -0.2961004 改为 0.7038996。"
 pubDate: 2026-01-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

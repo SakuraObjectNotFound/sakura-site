@@ -1,6 +1,6 @@
 ---
 title: "用固定地区生成协议键"
-description: "请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
+description: "同一段协议键，换个地区设置竟然有了乡音。请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

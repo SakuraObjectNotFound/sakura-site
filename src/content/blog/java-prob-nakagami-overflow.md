@@ -1,13 +1,13 @@
 ---
 title: "Nakagami distribution — Converting a tail into an expected count"
-description: "A nonnegative signal amplitude with shape two and spread three. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A nonnegative signal amplitude with shape two and spread three (cutoff 2). How many overruns in a thousand trials? About 254.77265448 on average. Individual runs can improvise."
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状 2、展布参数 3 的非负幅度。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "形状 2、展布参数 3 的非负幅度，超限门槛为 2。一千次里能超限几回？平均约 254.77265448 次，单轮账单可不会照抄。"
 ---
 
 Expected count per 1,000 trials ≈ **254.77265448**.

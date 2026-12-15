@@ -1,6 +1,6 @@
 ---
 title: "mlx-lm 0.31.1 · sample_utils.make_logits_processors 增加显式参数 presence_penalty"
-description: "对照 mlx-lm 的 0.30.7 和 0.31.1 两份 Python 发行文件，sample_utils.make_logits_processors 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。sample_utils.make_logits_processors 在 mlx-lm 0.31.1 明列了 presence_penalty，0.30.7 的签名没列这一项。"
 pubDate: 2026-03-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://pypi.org/project/mlx-lm/0.31.1/#files", "publisher": "mlx-lm · PyPI"}

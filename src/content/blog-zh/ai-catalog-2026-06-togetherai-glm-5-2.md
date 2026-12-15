@@ -1,6 +1,6 @@
 ---
 title: "zai-org/GLM-5.2 在 togetherai 的输出单价记录"
-description: "2026-06-26 的 Models.dev 记录列出了 zai-org/GLM-5.2 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0158688 美元。"
+description: "把长串的零排整齐，就知道一次调用值多少。按 Models.dev 2026-06-26 的 togetherai 记录，zai-org/GLM-5.2 输入 8,192、输出 1,000 个 token，基础文本费约 0.0158688 美元。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://github.com/anomalyco/models.dev/blob/4f6ec245022a3af781310dcf6c29e033e0578bae/providers/togetherai/models/zai-org/GLM-5.2.toml", "publisher": "Models.dev"}

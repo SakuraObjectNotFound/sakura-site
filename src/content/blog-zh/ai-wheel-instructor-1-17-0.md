@@ -1,6 +1,6 @@
 ---
 title: "instructor 1.17.0 · cache.load_cached_response 增加显式参数 context"
-description: "对照 instructor 的 1.16.0 和 1.17.0 两份 Python 发行文件，cache.load_cached_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "cache.load_cached_response 在 instructor 1.17.0 明列了 context，1.16.0 的签名没列这一项。这次找不同，从括号里开始。"
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-09", "source": "https://pypi.org/project/instructor/1.17.0/#files", "publisher": "instructor · PyPI"}

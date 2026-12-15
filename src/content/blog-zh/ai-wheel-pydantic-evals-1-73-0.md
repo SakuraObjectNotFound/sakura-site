@@ -1,6 +1,6 @@
 ---
 title: "pydantic-evals 1.73.0 · Dataset.evaluate 增加显式参数 lifecycle"
-description: "对照 pydantic-evals 的 1.72.0 和 1.73.0 两份 Python 发行文件，Dataset.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？Dataset.evaluate 在 pydantic-evals 1.73.0 明列了 lifecycle，1.72.0 的签名没列这一项。"
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-27", "source": "https://pypi.org/project/pydantic-evals/1.73.0/#files", "publisher": "pydantic-evals · PyPI"}

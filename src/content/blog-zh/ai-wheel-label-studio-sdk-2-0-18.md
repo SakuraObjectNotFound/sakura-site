@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.0.18 · TasksClient.create_event 增加显式参数 annotation_draft_id"
-description: "对照 label-studio-sdk 的 2.0.17 和 2.0.18 两份 Python 发行文件，TasksClient.create_event 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。label-studio-sdk 2.0.17 → 2.0.18，TasksClient.create_event 新增显式参数 annotation_draft_id。"
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-03", "source": "https://pypi.org/project/label-studio-sdk/2.0.18/#files", "publisher": "label-studio-sdk · PyPI"}

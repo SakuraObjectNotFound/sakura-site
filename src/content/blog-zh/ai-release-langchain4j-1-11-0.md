@@ -1,6 +1,6 @@
 ---
 title: "用产品编号检验 Elasticsearch 混合检索"
-description: "2 月 4 日的 LangChain4j 1.11.0 在 Elasticsearch 集成中加入了混合检索。型号与故障描述混在一个问句时，词项和语义两条检索路径各有可观察的贡献。"
+description: "商品编号只差一位，邻居家的货就来了。给 LangChain4j 1.11.0 的 Elasticsearch 混合检索出一道认货题。"
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

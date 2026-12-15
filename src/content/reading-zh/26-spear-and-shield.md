@@ -2,7 +2,7 @@
 category: "chinese-fables"
 weight: 26
 title: "矛与盾"
-description: "一个过路人把摊主的两句吆喝接在了一起。"
+description: "这位摊主的两句广告，分开听都很精彩。偏有位顾客想把两件货放在一起试试。"
 byline: "《韩非子·难一》"
 signal: "中国寓言 · 古籍节选"
 sourceLabel: "核对《难一》原文"

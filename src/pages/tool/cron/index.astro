@@ -2,10 +2,10 @@
 import UtilityLayout from '../../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
 ---
-<UtilityLayout title={zh ? "Cron 表达式解析器 · 工具箱" : "Cron expression parser · Toolbox"} description={zh ? "解析五段式 Cron 表达式，查看浏览器本地时区的后续运行时间。" : "Preview upcoming runs of a five-field cron expression in your local time zone."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={zh ? "Cron 表达式解析器 · 工具箱" : "Cron expression parser · Toolbox"} description={zh ? "让定时任务先彩排一次。输入五段式 Cron，查看各字段和接下来五次本地触发时间。" : "Give your job a dress rehearsal. Read the five Cron fields and preview its next five runs in local time."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main" data-tool="cron">
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
-    <section class="page-heading"><p class="eyebrow">02 / SCHEDULE</p><h1>{zh ? "Cron 计划预览" : "Cron schedule"}</h1><p>{zh ? "输入五段式表达式，查看字段含义和接下来五次本地触发时间。" : "Enter a five-field expression to see what each field means and when the next five runs are due."}</p></section>
+    <section class="page-heading"><p class="eyebrow">02 / SCHEDULE</p><h1>{zh ? "Cron 计划预览" : "Cron schedule"}</h1><p>{zh ? "让定时任务先彩排一次。输入五段式 Cron，查看各字段和接下来五次本地触发时间。" : "Give your job a dress rehearsal. Read the five Cron fields and preview its next five runs in local time."}</p></section>
     <section class="cron-card">
       <label class="field-label" for="cron-input">{zh ? "Cron 表达式" : "Cron expression"}</label>
       <div class="cron-entry"><input id="cron-input" type="text" value="*/15 9-17 * * 1-5" spellcheck="false" autocomplete="off"><button class="button button-primary" id="parse-cron" type="button">{zh ? "解析表达式" : "Parse expression"}</button></div>

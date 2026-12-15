@@ -1,6 +1,6 @@
 ---
 title: "多轮应用成组替换规则（StringUtils.replaceEachRepeatedly）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.replaceEachRepeatedly 多轮应用成组替换规则。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，StringUtils.replaceEachRepeatedly(\"aba\", null, null) 得到 aba，StringUtils.replaceEachRepeatedly(\"aba\", new String[]{\"a\"}, new String[]{\"\"}) 得到 b。"
 pubDate: 2026-10-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

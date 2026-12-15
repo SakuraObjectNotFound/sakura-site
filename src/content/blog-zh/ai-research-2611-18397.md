@@ -1,6 +1,6 @@
 ---
 title: "Gamer 的长局游戏测试应该在哪些时点存档"
-description: "Gamer 研究结合感知、记忆与多步决策来玩游戏。长时间任务的最终胜负往往掩盖了哪一步开始偏离目标。"
+description: "输在最后一秒，错可能出在第一回合。给 Gamer 的长局挑几个存档点，把关键决定翻出来。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://arxiv.org/abs/2611.18397v1", "publisher": "arXiv"}

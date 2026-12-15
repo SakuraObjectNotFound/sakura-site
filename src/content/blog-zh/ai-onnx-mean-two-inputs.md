@@ -1,6 +1,6 @@
 ---
 title: "ONNX Mean：双输入"
-description: "在 ONNX 13 号算子集中观察多张量逐点均值。固定 test_mean_two_inputs 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX Mean（opset 13，test_mean_two_inputs）中，data_0 展平后下标 1 处的值从 0 改为 1。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

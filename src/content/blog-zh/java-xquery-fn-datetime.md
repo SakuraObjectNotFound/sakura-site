@@ -1,6 +1,6 @@
 ---
 title: "组合日期与时间：Java 查询实验 dateTime"
-description: "在 Java 17 中用 Saxon-HE 12.5 组合日期与时间。本例并排记录每次查询返回的条目数量和内容，跟踪 dateTime 在不同输入上的结果。"
+description: "从 empty(dateTime(xs:date(\"2004-03-04\"), ())) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:dateTime。数量打成平手，内容和类型还得加赛。"
 pubDate: 2026-02-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

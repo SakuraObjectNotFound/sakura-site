@@ -1,6 +1,6 @@
 ---
 title: "faiss-cpu 1.15.1 · RaBitQDistanceComputer.symmetric_dis 增加显式参数 i"
-description: "对照 faiss-cpu 的 1.15.0 和 1.15.1 两份 Python 发行文件，RaBitQDistanceComputer.symmetric_dis 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？RaBitQDistanceComputer.symmetric_dis 在 faiss-cpu 1.15.1 明列了 i，1.15.0 的签名没列这一项。"
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/faiss-cpu/1.15.1/#files", "publisher": "faiss-cpu · PyPI"}

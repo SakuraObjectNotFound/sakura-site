@@ -1,6 +1,6 @@
 ---
 title: "ONNX MatMul：4 维"
-description: "在 ONNX 13 号算子集中观察矩阵乘法。固定 test_matmul_4d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 3 行变化要记。ONNX MatMul（opset 13，test_matmul_4d）中，a 展平后下标 12 处的值从 1.488252 改为 2.488252。"
 pubDate: 2026-06-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "读一份智能体执行报告，区分画出来的分支和走过的分支"
-description: "LangChain4j 1.12.1 加入智能体拓扑与执行过程的 HTML 报告。一张流程图可以画出三条路，一次调用只走其中一条。"
+description: "流程图上有三条岔路，脚印究竟留在哪条？LangChain4j 1.12.1 加入智能体拓扑与执行过程的 HTML 报告。一张流程图可以画出三条路，一次调用只走其中一条。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

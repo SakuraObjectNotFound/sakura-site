@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "云梦田"
-description: "为穷人借田的提议通过后，朝臣才发现双方谈的受益人不同。"
+description: "满朝都同意把田借给穷人。名单一摊开，原来大家说的是两拨人。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

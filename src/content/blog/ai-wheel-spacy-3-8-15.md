@@ -1,13 +1,13 @@
 ---
 title: "spacy 3.8.15 · click in the dependency manifest"
-description: "Compare the spacy manifests for 3.8.14 and 3.8.15 to see how click affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In spacy, click went from “no direct entry” in 3.8.14 to “<9.0.0,>=8.2.1” in 3.8.15."
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-07", "source": "https://pypi.org/project/spacy/3.8.15/#files", "publisher": "spacy · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 spacy 3.8.14 与 3.8.15 的发行元数据，检查 click 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。spacy 3.8.14 → 3.8.15，click 的声明从「未列入直接依赖」变为「<9.0.0,>=8.2.1」。"
 updatedDate: 2026-12-12
 ---
 

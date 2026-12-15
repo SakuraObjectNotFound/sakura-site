@@ -1,6 +1,6 @@
 ---
 title: "spacy 3.8.15 · click 的依赖声明有变化"
-description: "对照 spacy 3.8.14 与 3.8.15 的发行元数据，检查 click 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "两张配料表摊开，找出那味变了的料。spacy 3.8.14 → 3.8.15，click 的声明从「未列入直接依赖」变为「<9.0.0,>=8.2.1」。"
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-07", "source": "https://pypi.org/project/spacy/3.8.15/#files", "publisher": "spacy · PyPI"}

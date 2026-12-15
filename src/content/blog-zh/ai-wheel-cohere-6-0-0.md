@@ -1,6 +1,6 @@
 ---
 title: "cohere 6.0.0 · FinetuningClient.update_finetuned_model 移除显式参数 status"
-description: "对照 cohere 的 5.21.1 和 6.0.0 两份 Python 发行文件，FinetuningClient.update_finetuned_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "cohere 5.21.1 → 6.0.0，FinetuningClient.update_finetuned_model 不再显式列出 status。旧示例先别一键复制，括号里有位老朋友搬走了。"
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/cohere/6.0.0/#files", "publisher": "cohere · PyPI"}

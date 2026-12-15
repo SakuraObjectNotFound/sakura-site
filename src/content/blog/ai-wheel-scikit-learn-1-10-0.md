@@ -1,13 +1,13 @@
 ---
 title: "scikit-learn 1.10.0 · estimator_checks.check_array_api_input adds the named parameter X_ns_and_device"
-description: "Comparing the 1.9.1 and 1.10.0 Python distributions reveals a change to estimator_checks.check_array_api_input. The source definitions identify the named parameters and which ones have no default."
+description: "Two wheels on the table. Who got the extra seat? Compare estimator_checks.check_array_api_input in scikit-learn 1.9.1 and 1.10.0. The newer signature names X_ns_and_device explicitly."
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/project/scikit-learn/1.10.0/#files", "publisher": "scikit-learn · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 scikit-learn 的 1.9.1 和 1.10.0 两份 Python 发行文件，estimator_checks.check_array_api_input 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "两份 wheel 摊在桌上，多出来的座位留给了谁？从 scikit-learn 1.9.1 升到 1.10.0，X_ns_and_device 出现在 estimator_checks.check_array_api_input 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

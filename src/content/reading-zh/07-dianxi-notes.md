@@ -2,7 +2,7 @@
 category: "essays"
 weight: 7
 title: "滇西笔记"
-description: "杨永康十篇散文取材于十年间四次滇西田野调查，记录山川、草木、生灵与地方生活。"
+description: "十年四访，滇西从地图上的一块地方，长出了草木、山川和邻里的声音。"
 byline: "杨永康 · 散文集"
 signal: "中国作家网 2026 年文学好书第五期入围作品"
 sourceLabel: "中国作家网入围名单与推荐语"

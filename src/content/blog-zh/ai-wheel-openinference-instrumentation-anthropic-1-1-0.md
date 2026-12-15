@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation-anthropic 1.1.0 · openinference-semantic-conventions 的依赖声明有变化"
-description: "对照 openinference-instrumentation-anthropic 1.0.6 与 1.1.0 的发行元数据，检查 openinference-semantic-conventions 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "谁把它带进环境的？先翻发行包的直接依赖。openinference-instrumentation-anthropic 1.0.6 → 1.1.0，openinference-semantic-conventions 的声明从「>=0.1.17」变为「>=0.1.30」。"
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/openinference-instrumentation-anthropic/1.1.0/#files", "publisher": "openinference-instrumentation-anthropic · PyPI"}

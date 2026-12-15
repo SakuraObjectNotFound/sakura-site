@@ -1,6 +1,6 @@
 ---
 title: "还原 HTML 4 实体（StringEscapeUtils.unescapeHtml4）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeHtml4 还原 HTML 4 实体。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "输入换了身衣服，认得出返回值吗？用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeHtml4(\"&zzzz;\") 得到 &zzzz;，StringEscapeUtils.unescapeHtml4(\"&Beta;\") 得到 Β。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

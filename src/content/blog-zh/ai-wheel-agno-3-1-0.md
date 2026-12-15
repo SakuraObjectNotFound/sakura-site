@@ -1,6 +1,6 @@
 ---
 title: "agno 3.1.0 · DbFileSystem.list 增加显式参数 user_id"
-description: "对照 agno 的 3.0.11 和 3.1.0 两份 Python 发行文件，DbFileSystem.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。agno 3.0.11 → 3.1.0，DbFileSystem.list 新增显式参数 user_id。"
 pubDate: 2026-10-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-01", "source": "https://pypi.org/project/agno/3.1.0/#files", "publisher": "agno · PyPI"}

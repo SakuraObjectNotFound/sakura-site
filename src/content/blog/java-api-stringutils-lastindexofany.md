@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.lastIndexOfAny with contrasting Java inputs"
-description: "Trace StringUtils.lastIndexOfAny in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.lastIndexOfAny(null) returns -1 and StringUtils.lastIndexOfAny(\"\", new String[] {\"\"}) returns 0. Here comes null. Which side of the call gets it?"
 pubDate: 2026-10-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.lastIndexOfAny 查出最靠后的候选子串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.lastIndexOfAny(null) 得到 -1，StringUtils.lastIndexOfAny(\"\", new String[] {\"\"}) 得到 0。轮到 null 露面，先看看哪边接住了它。"
 ---
 
 `StringUtils.lastIndexOfAny(null)` yields `-1` and `StringUtils.lastIndexOfAny("", new String[] {""})` yields `0`. Run both calls again after upgrading the library and check the results against this pair.

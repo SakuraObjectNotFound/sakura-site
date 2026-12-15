@@ -1,6 +1,6 @@
 ---
 title: "沿 XML 树选择节点：Java 查询实验 AxisStep"
-description: "在 Java 17 中用 Saxon-HE 12.5 沿 XML 树选择节点。本例并排记录每次查询返回的条目数量和内容，跟踪 AxisStep 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 count(<a><b/><b/></a>/b[1]/preceding-sibling::b) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:integer → xs:boolean。"
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

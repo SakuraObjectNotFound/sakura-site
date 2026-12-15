@@ -1,10 +1,10 @@
 ---
 title: "Project user-visible text from a session log"
-description: "A session log mixes assistant prose with tool diagnostics. Project explicitly supported public parts and keep newly introduced kinds out of the transcript by default."
+description: "The audience can do without a reading of every stage direction. A session log mixes assistant prose with tool diagnostics. Project explicitly supported public parts and keep newly introduced kinds out of the transcript by default."
 pubDate: "2026-10-25"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
+summaryZh: "后台的舞台提示，不必全念给观众听。同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
 ---
 
 > Series date 2026-10-25. Written and first posted on 12 December 2026.

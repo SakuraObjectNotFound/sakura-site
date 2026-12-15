@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "蛤"
-description: "一条红线，连着贝壳和出门觅食的小蟹。"
+description: "小蟹出门找饭吃，身后那根红线，另一头牵在谁手里？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

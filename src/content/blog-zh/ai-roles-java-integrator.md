@@ -1,6 +1,6 @@
 ---
 title: "Java 后端工程师怎样验收一个只读工具"
-description: "交付一份可重放的查库存请求，演示成功、未知商品和服务超时三条路径。"
+description: "库存查不到，可能没这件货，也可能服务还没睡醒。用 Java 重放成功、查无商品和超时三种结果。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}

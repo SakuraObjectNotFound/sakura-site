@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation 0.1.57 · openinference-semantic-conventions 的依赖声明有变化"
-description: "对照 openinference-instrumentation 0.1.56 与 0.1.57 的发行元数据，检查 openinference-semantic-conventions 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "直接依赖改了口风，别忘了问问锁文件。openinference-instrumentation 0.1.56 → 0.1.57，openinference-semantic-conventions 的声明从「>=0.1.30」变为「>=0.1.31」。"
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-07", "source": "https://pypi.org/project/openinference-instrumentation/0.1.57/#files", "publisher": "openinference-instrumentation · PyPI"}

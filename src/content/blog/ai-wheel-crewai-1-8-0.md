@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.8.0 · ConsoleFormatter.handle_knowledge_retrieval_completed adds the named parameter search_query"
-description: "Comparing the 1.7.2 and 1.8.0 Python distributions reveals a change to ConsoleFormatter.handle_knowledge_retrieval_completed. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? crewai 1.8.0 adds search_query to the named parameters of ConsoleFormatter.handle_knowledge_retrieval_completed compared with 1.7.2."
 pubDate: 2026-01-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-08", "source": "https://pypi.org/project/crewai/1.8.0/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.7.2 和 1.8.0 两份 Python 发行文件，ConsoleFormatter.handle_knowledge_retrieval_completed 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？crewai 1.7.2 → 1.8.0，ConsoleFormatter.handle_knowledge_retrieval_completed 新增显式参数 search_query。"
 updatedDate: 2026-12-12
 ---
 

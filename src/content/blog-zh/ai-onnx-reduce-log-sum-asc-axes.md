@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceLogSum：按升序传入归约轴"
-description: "在 ONNX 18 号算子集中观察和的对数。固定 test_reduce_log_sum_asc_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX ReduceLogSum（opset 18，test_reduce_log_sum_asc_axes）中，data 展平后下标 30 处的值从 0.3185689 改为 1.318569。"
 pubDate: 2026-05-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

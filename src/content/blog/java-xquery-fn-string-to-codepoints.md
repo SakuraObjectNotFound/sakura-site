@@ -1,13 +1,13 @@
 ---
 title: "Evaluating string-to-codepoints on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine string-to-codepoints. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with fn:exists(fn:string-to-codepoints(\"A String\")) on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 8, 1. The queue of results keeps changing length."
 pubDate: 2026-03-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 读取文本的码点。本例并排记录每次查询返回的条目数量和内容，跟踪 string-to-codepoints 在不同输入上的结果。"
+summaryZh: "从 fn:exists(fn:string-to-codepoints(\"A String\")) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、8、1 项。同一组实验，返回队伍忽长忽短。"
 ---
 
 The first query is `fn:exists(fn:string-to-codepoints("A String"))`.

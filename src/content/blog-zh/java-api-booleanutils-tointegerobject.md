@@ -1,6 +1,6 @@
 ---
 title: "保留空状态的整数映射（BooleanUtils.toIntegerObject）"
-description: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toIntegerObject 保留空状态的整数映射。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toIntegerObject(true) 得到 1，BooleanUtils.toIntegerObject(false) 得到 0。再熟悉的工具方法，也值得出两道口算题。"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

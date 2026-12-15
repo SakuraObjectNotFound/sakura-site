@@ -1,6 +1,6 @@
 ---
 title: "ONNX AffineGrid：2 维 角点对齐"
-description: "在 ONNX 20 号算子集中观察仿射采样网格。固定 test_affine_grid_2d_align_corners 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一颗石子落下去，输出里数到了 30 处涟漪。在 ONNX AffineGrid 的 test_affine_grid_2d_align_corners 样例里，theta 展平后下标 6 处的值从 0.8357884 改为 1.835788，其余输入不动。"
 pubDate: 2026-03-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "weave 0.52.43 · llm_completion.lite_llm_completion 移除显式参数 return_type"
-description: "对照 weave 的 0.52.42 和 0.52.43 两份 Python 发行文件，llm_completion.lite_llm_completion 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "旧示例先别一键复制，括号里有位老朋友搬走了。weave 0.52.42 → 0.52.43，llm_completion.lite_llm_completion 不再显式列出 return_type。"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/weave/0.52.43/#files", "publisher": "weave · PyPI"}

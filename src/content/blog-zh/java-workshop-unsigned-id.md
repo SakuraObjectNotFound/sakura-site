@@ -1,6 +1,6 @@
 ---
 title: "读取超出有符号上限的 32 位 ID"
-description: "协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
+description: "编号长得太大，Java 读出来怎么还带了负号？协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

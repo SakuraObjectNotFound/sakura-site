@@ -1,13 +1,13 @@
 ---
 title: "docling-core 2.108.0 · DoclingDocument.save_as_doclang_archive adds the named parameter allow_local_media"
-description: "Comparing the 2.107.1 and 2.108.0 Python distributions reveals a change to DoclingDocument.save_as_doclang_archive. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. DoclingDocument.save_as_doclang_archive names allow_local_media explicitly in docling-core 2.108.0. The 2.107.1 signature leaves it off the list."
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/docling-core/2.108.0/#files", "publisher": "docling-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 docling-core 的 2.107.1 和 2.108.0 两份 Python 发行文件，DoclingDocument.save_as_doclang_archive 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。DoclingDocument.save_as_doclang_archive 在 docling-core 2.108.0 明列了 allow_local_media，2.107.1 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

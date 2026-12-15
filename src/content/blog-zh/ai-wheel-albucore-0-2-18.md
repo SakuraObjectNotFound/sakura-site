@@ -1,6 +1,6 @@
 ---
 title: "albucore 0.2.18 · pad3d.pad3d 的新定义"
-description: "逐项比对 albucore 0.2.16 与 0.2.18 的 Python 源文件，本次记录定位到 pad3d.pad3d。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？albucore 0.2.16 → 0.2.18，新版源码里找到了 pad3d.pad3d，旧包同一路径没有对应定义。"
 pubDate: 2026-09-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-06", "source": "https://pypi.org/project/albucore/0.2.18/#files", "publisher": "albucore · PyPI"}

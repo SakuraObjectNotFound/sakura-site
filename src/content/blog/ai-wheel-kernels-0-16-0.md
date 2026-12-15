@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.16.0 · utils.install_kernel adds the named parameter validate_dependencies"
-description: "Comparing the 0.15.2 and 0.16.0 Python distributions reveals a change to utils.install_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. kernels 0.16.0 adds validate_dependencies to the named parameters of utils.install_kernel compared with 0.15.2."
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-26", "source": "https://pypi.org/project/kernels/0.16.0/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.15.2 和 0.16.0 两份 Python 发行文件，utils.install_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。kernels 0.15.2 → 0.16.0，utils.install_kernel 新增显式参数 validate_dependencies。"
 updatedDate: 2026-12-12
 ---
 

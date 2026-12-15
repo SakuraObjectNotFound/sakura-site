@@ -1,13 +1,13 @@
 ---
 title: "Pascal distribution — Finding a cutoff for 90% coverage"
-description: "Failures before three successes with per-attempt success probability 0.4. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Failures before three successes with per-attempt success probability 0.4. Feed 0.9 to the inverse CDF and collect a threshold of about 9."
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "每次成功率为 0.4，直到收集到三次成功前出现的失败次数。把 0.9 塞进逆累计函数，换回来的门槛约为 9。"
 ---
 
 90th percentile ≈ **9**.

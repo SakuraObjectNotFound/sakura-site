@@ -1,6 +1,6 @@
 ---
 title: "voxtral-small-latest 在 mistral 的输入单价记录"
-description: "2026-08-02 的 Models.dev 记录列出了 voxtral-small-latest 的文本费率和长度上限。按 5,333 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0008333 美元。"
+description: "这次翻旧账有个好理由，费率得看日期。2026-08-02 的 Models.dev 给 mistral 上的 voxtral-small-latest 记了价。拿 5,333 个输入和 1,000 个输出 token 试算，基础文本费约 0.0008333 美元。"
 pubDate: 2026-08-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-02", "source": "https://github.com/anomalyco/models.dev/blob/44fecad3ace80862e634faeed501c71159a7d182/providers/mistral/models/voxtral-small-latest.toml", "publisher": "Models.dev"}

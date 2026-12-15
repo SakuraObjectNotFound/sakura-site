@@ -1,13 +1,13 @@
 ---
 title: "openai.gpt-6.1-terra on amazon-bedrock: the output rate record"
-description: "The 2026-10-28 catalog entry for openai.gpt-6.1-terra records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0145112."
+description: "Line up the zeroes to price a single call. At amazon-bedrock rates in Models.dev on 2026-10-28, openai.gpt-6.1-terra costs about USD 0.0145112 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://github.com/anomalyco/models.dev/blob/849623424764ce70c73e5d390cbbcaf527a41354/providers/amazon-bedrock/models/openai.gpt-6.1-terra.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "amazon-bedrock"]
 featured: false
 draft: false
-summaryZh: "2026-10-28 的 Models.dev 记录列出了 openai.gpt-6.1-terra 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0145112 美元。"
+summaryZh: "把长串的零排整齐，就知道一次调用值多少。按 Models.dev 2026-10-28 的 amazon-bedrock 记录，openai.gpt-6.1-terra 输入 8,192、输出 1,000 个 token，基础文本费约 0.0145112 美元。"
 updatedDate: 2026-12-12
 ---
 

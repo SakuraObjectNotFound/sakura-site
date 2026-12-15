@@ -1,13 +1,13 @@
 ---
 title: "arize-phoenix-client 1.28.0 · Datasets.create_dataset adds the named parameter span_id_key"
-description: "Comparing the 1.27.2 and 1.28.0 Python distributions reveals a change to Datasets.create_dataset. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Datasets.create_dataset in arize-phoenix-client 1.27.2 and 1.28.0. The newer signature names span_id_key explicitly. It’s on the nameplate now. Did your old code ever pass it?"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-21", "source": "https://pypi.org/project/arize-phoenix-client/1.28.0/#files", "publisher": "arize-phoenix-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 arize-phoenix-client 的 1.27.2 和 1.28.0 两份 Python 发行文件，Datasets.create_dataset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 arize-phoenix-client 1.27.2 升到 1.28.0，span_id_key 出现在 Datasets.create_dataset 的显式形参里。新版把名字写在明处了，旧代码传过它吗？"
 updatedDate: 2026-12-12
 ---
 

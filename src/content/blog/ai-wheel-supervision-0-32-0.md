@@ -1,13 +1,13 @@
 ---
 title: "supervision 0.32.0 · coco.load_coco_annotations adds the named parameter mask_rasterizer"
-description: "Comparing the 0.31.7 and 0.32.0 Python distributions reveals a change to coco.load_coco_annotations. The source definitions identify the named parameters and which ones have no default."
+description: "coco.load_coco_annotations names mask_rasterizer explicitly in supervision 0.32.0. The 0.31.7 signature leaves it off the list. Calling by name? Check your address book."
 pubDate: 2026-11-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-18", "source": "https://pypi.org/project/supervision/0.32.0/#files", "publisher": "supervision · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 supervision 的 0.31.7 和 0.32.0 两份 Python 发行文件，coco.load_coco_annotations 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "coco.load_coco_annotations 在 supervision 0.32.0 明列了 mask_rasterizer，0.31.7 的签名没列这一项。按名字传参的朋友，请核对一下通讯录。"
 updatedDate: 2026-12-12
 ---
 

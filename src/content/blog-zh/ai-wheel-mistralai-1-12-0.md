@@ -1,6 +1,6 @@
 ---
 title: "mistralai 1.12.0 · Transcriptions.stream 增加显式参数 diarize"
-description: "对照 mistralai 的 1.11.1 和 1.12.0 两份 Python 发行文件，Transcriptions.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？mistralai 1.11.1 → 1.12.0，Transcriptions.stream 新增显式参数 diarize。"
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://pypi.org/project/mistralai/1.12.0/#files", "publisher": "mistralai · PyPI"}

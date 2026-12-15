@@ -1,6 +1,6 @@
 ---
 title: "sacrebleu 2.6.0 · 安装所需的 Python 版本"
-description: "对照 sacrebleu 2.5.1 与 2.6.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "部署前先给解释器量个身高。sacrebleu 2.5.1 → 2.6.0，Requires-Python 的声明从「>=3.8」变为「>=3.9」。"
 pubDate: 2026-01-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-12", "source": "https://pypi.org/project/sacrebleu/2.6.0/#files", "publisher": "sacrebleu · PyPI"}

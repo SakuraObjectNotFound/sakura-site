@@ -1,6 +1,6 @@
 ---
 title: "把国际化资源标识转为 URI：Java 查询实验 iri-to-uri"
-description: "在 Java 17 中用 Saxon-HE 12.5 把国际化资源标识转为 URI。本例并排记录每次查询返回的条目数量和内容，跟踪 iri-to-uri 在不同输入上的结果。"
+description: "每轮一样多，下一步该查条目的身份证了。从 iri-to-uri(xs:untypedAtomic(\"a string\")) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"a%20string\" → \"example&example\" → \"example-example\"。"
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

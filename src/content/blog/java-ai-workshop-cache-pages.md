@@ -1,13 +1,13 @@
 ---
 title: "Allocating whole cache pages for a sequence"
-description: "A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page."
+description: "One more token can put a whole page on the rent bill. A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
+summaryZh: "多写一个字，缓存可能得再租一整页。缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
 ---
 
 Archive date 2026-10-11. First published on 2026-12-12.

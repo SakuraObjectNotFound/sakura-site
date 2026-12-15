@@ -1,13 +1,13 @@
 ---
 title: "Testing FastMath.scalb with contrasting Java inputs"
-description: "Trace FastMath.scalb in Apache Commons Math 3.6.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Take a family photo for the next library upgrade. In Apache Commons Math 3.6.1, FastMath.scalb(-1.1e-7f,         151) returns -3.139945E38 and FastMath.scalb(1.1754944e-38f,    -1) returns 5.877472E-39."
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Math"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Math 3.6.1 的 FastMath.scalb 作二的幂次缩放。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给旧代码留张合影，升级后照着认人。用 Apache Commons Math 3.6.1 试一次，FastMath.scalb(-1.1e-7f,         151) 得到 -3.139945E38，FastMath.scalb(1.1754944e-38f,    -1) 得到 5.877472E-39。"
 ---
 
 `FastMath.scalb(-1.1e-7f,         151)` yields `-3.139945E38` and `FastMath.scalb(1.1754944e-38f,    -1)` yields `5.877472E-39`. Run both calls again after upgrading the library and check the results against this pair.

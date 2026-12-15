@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "钱流"
-description: "杜和先捧住钱，又在钱流上躺了下来。"
+description: "钱像水一样流过来，两只手显然不够用了。杜和另想了一招。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

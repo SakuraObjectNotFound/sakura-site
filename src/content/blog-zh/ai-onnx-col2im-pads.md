@@ -1,6 +1,6 @@
 ---
 title: "ONNX Col2Im：填充"
-description: "在 ONNX 18 号算子集中观察将列块还原到图像。固定 test_col2im_pads 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只有一个位置的变化超过了容差。猜猜在哪儿？ONNX Col2Im（opset 18，test_col2im_pads）中，input 展平后下标 37 处的值从 38 改为 39。"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.toStringOnOff with contrasting Java inputs"
-description: "Trace BooleanUtils.toStringOnOff in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Two inputs finish the story the method name started. In Apache Commons Lang 3.17.0, BooleanUtils.toStringOnOff(true) returns on and BooleanUtils.toStringOnOff(false) returns off."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toStringOnOff 输出开关协议文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "方法名没讲完的故事，让两个输入接着讲。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toStringOnOff(true) 得到 on，BooleanUtils.toStringOnOff(false) 得到 off。"
 ---
 
 `BooleanUtils.toStringOnOff(true)` yields `on` and `BooleanUtils.toStringOnOff(false)` yields `off`. Run both calls again after upgrading the library and check the results against this pair.

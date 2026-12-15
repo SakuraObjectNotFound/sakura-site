@@ -1,13 +1,13 @@
 ---
 title: "Normal distribution — Measuring the width of the middle half"
-description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "Batch duration under steady load, with a mean of 12 ms and a standard deviation of 2 ms. Line up percentiles 25 and 75. They stand about 2.697959 apart."
 pubDate: 2026-01-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "正常负载时一次批处理耗时，均值 12 毫秒，标准差 2 毫秒。第 25 和第 75 百分位站好，两人相距约 2.697959。"
 ---
 
 Interquartile range ≈ **2.697959**.

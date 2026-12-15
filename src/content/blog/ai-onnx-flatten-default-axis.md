@@ -1,13 +1,13 @@
 ---
 title: "Finding index 60 after ONNX Flatten (default axis)"
-description: "Arrange 120 values in a 5 × 24 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+description: "Guess the new coordinates before checking the seating chart. Arrange 120 values in a 5 × 24 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "把 120 个值排成 5 行、24 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "给这组数字换张座位表，先猜坐标再查答案。把 120 个值排成 5 行、24 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
 ---
 
 The model omits the axis attribute, which defaults to 1. The first dimension gives five rows and the other three give 4 × 3 × 2 = 24 columns.

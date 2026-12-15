@@ -1,13 +1,13 @@
 ---
 title: "ReduceL1 in ONNX — default axes keepdims"
-description: "Trace ReduceL1 on fixture test_reduce_l1_default_axes_keepdims_example at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. Hold the other inputs fixed in test_reduce_l1_default_axes_keepdims_example (opset 18) while flat index 6 of data goes from 7 to 8."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察绝对值求和。固定 test_reduce_l1_default_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。在 ONNX ReduceL1 的 test_reduce_l1_default_axes_keepdims_example 样例里，data 展平后下标 6 处的值从 7 改为 8，其余输入不动。"
 ---
 
 Signs disappear before summation across the selected axes.

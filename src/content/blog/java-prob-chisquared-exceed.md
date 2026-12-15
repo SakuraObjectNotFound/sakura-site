@@ -1,13 +1,13 @@
 ---
 title: "ChiSquared distribution — Sizing the share above a cutoff"
-description: "The sum of squares of six independent standard normal residuals. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "The sum of squares of six independent standard normal residuals (threshold 6). Take attendance in the right tail. About 42.319008% lies beyond the cutoff."
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "六个独立标准正态残差的平方和。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "六个独立标准正态残差的平方和，阈值为 6。给分布的右尾点名，超过门槛的概率约 42.319008%。"
 ---
 
 Probability above the cutoff ≈ **42.319008%**.

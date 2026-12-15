@@ -1,6 +1,6 @@
 ---
 title: "haystack-ai 2.28.0 · Agent.run 必填参数调整为包含 messages"
-description: "对照 haystack-ai 的 2.27.0 和 2.28.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这格还能交白卷吗？haystack-ai 2.27.0 → 2.28.0，Agent.run 的无默认值形参里多了 messages。"
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-20", "source": "https://pypi.org/project/haystack-ai/2.28.0/#files", "publisher": "haystack-ai · PyPI"}

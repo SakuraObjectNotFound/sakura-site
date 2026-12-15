@@ -1,13 +1,13 @@
 ---
 title: "Binomial distribution — Estimating a tail after the first cutoff"
-description: "Manual reviews in twelve independent jobs, each with review probability 0.3. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "Manual reviews in twelve independent jobs, each with review probability 0.3 (thresholds 2 → 6). Recalculate the odds for the shortlist and the conditional probability comes to about 5.166172%."
 pubDate: 2026-03-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "12 次独立作业中，每次有 0.3 的概率需要人工复核，两道门槛为 2 → 6。入围以后再算胜率，这道条件概率题约得 5.166172%。"
 ---
 
 Conditional probability ≈ **5.166172%**.

@@ -1,13 +1,13 @@
 ---
 title: "How RAG connects an answer to a passage"
-description: "Retrieval-augmented generation retrieves relevant material and supplies it to a model as it composes an answer. The retrieved passage and the claim in the answer can be checked separately."
+description: "Ask an answer for its papers. Trace a RAG response to the retrieved passages and see which claims the text will vouch for."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "检索增强生成先从资料库取回相关材料，再把材料交给生成模型作答。读者可以分别核对“取到哪一段”和“答案引用了什么”。"
+summaryZh: "给一句回答查户口。沿着 RAG 找到取回的段落，再读一遍，看原文到底认不认这句话。"
 ---
 
 ## Worked example

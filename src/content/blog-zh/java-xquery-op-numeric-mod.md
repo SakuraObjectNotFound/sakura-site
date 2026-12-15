@@ -1,6 +1,6 @@
 ---
 title: "数值余数：Java 查询实验 numeric-mod"
-description: "在 Java 17 中用 Saxon-HE 12.5 数值余数。本例并排记录每次查询返回的条目数量和内容，跟踪 numeric-mod 在不同输入上的结果。"
+description: "从 xs:float(\"-10000000\") mod xs:float(\"-10000000\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:float → xs:double → xs:boolean。数完条目先别下班，再翻翻每一项的名牌。"
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

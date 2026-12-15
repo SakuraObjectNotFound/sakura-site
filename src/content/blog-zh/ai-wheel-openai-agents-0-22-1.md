@@ -1,6 +1,6 @@
 ---
 title: "openai-agents 0.22.1 · pty_output.collect_pty_output 增加显式参数 poll_output"
-description: "对照 openai-agents 的 0.22.0 和 0.22.1 两份 Python 发行文件，pty_output.collect_pty_output 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？从 openai-agents 0.22.0 升到 0.22.1，poll_output 出现在 pty_output.collect_pty_output 的显式形参里。"
 pubDate: 2026-09-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-08", "source": "https://pypi.org/project/openai-agents/0.22.1/#files", "publisher": "openai-agents · PyPI"}

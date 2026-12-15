@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-openai 0.1.76 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-openai manifests for 0.1.75 and 0.1.76 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In openinference-instrumentation-openai, openinference-instrumentation went from “>=0.1.79” in 0.1.75 to “>=0.1.81” in 0.1.76."
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/openinference-instrumentation-openai/0.1.76/#files", "publisher": "openinference-instrumentation-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-openai 0.1.75 与 0.1.76 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。openinference-instrumentation-openai 0.1.75 → 0.1.76，openinference-instrumentation 的声明从「>=0.1.79」变为「>=0.1.81」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "CenterCropPad in ONNX — crop and pad"
-description: "Trace CenterCropPad on fixture test_center_crop_pad_crop_and_pad at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. Hold the other inputs fixed in test_center_crop_pad_crop_and_pad (opset 18) while flat index 240 of x goes from -0.637437 to 0.362563."
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察居中裁剪与填充。固定 test_center_crop_pad_crop_and_pad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。在 ONNX CenterCropPad 的 test_center_crop_pad_crop_and_pad 样例里，x 展平后下标 240 处的值从 -0.637437 改为 0.362563，其余输入不动。"
 ---
 
 A changed target shape can move the boundary between copied and padded data.

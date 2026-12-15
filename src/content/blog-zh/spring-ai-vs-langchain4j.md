@@ -1,6 +1,6 @@
 ---
 title: "Spring AI 还是 LangChain4j：2026 年的 Java LLM 选型"
-description: "给已经在跑 Spring Boot 的团队：Spring AI 与 LangChain4j 的取舍、适用场景和维护成本。"
+description: "两个框架都能聊，选型会上该问什么？把你的 Java 项目摆上桌，逐项比较 Spring AI 和 LangChain4j。"
 pubDate: 2026-11-10
 updatedDate: "2026-12-12"
 tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]

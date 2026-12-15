@@ -1,13 +1,13 @@
 ---
 title: "lightning-fabric 2.6.1 · Fabric.load adds the named parameter weights_only"
-description: "Comparing the 2.6.0 and 2.6.1 Python distributions reveals a change to Fabric.load. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? lightning-fabric 2.6.1 adds weights_only to the named parameters of Fabric.load compared with 2.6.0."
 pubDate: 2026-01-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-30", "source": "https://pypi.org/project/lightning-fabric/2.6.1/#files", "publisher": "lightning-fabric · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 lightning-fabric 的 2.6.0 和 2.6.1 两份 Python 发行文件，Fabric.load 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？lightning-fabric 2.6.0 → 2.6.1，Fabric.load 新增显式参数 weights_only。"
 updatedDate: 2026-12-12
 ---
 

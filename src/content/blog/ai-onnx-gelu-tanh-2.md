@@ -1,13 +1,13 @@
 ---
 title: "Gelu in ONNX — tanh 2"
-description: "Trace Gelu on fixture test_gelu_tanh_2 at opset 20. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_gelu_tanh_2 (opset 20) while flat index 30 of x goes from 0.1549474 to 1.154947. A solo act at the output. Exactly one position changes."
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 20 号算子集中观察GELU 激活。固定 test_gelu_tanh_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Gelu 的 test_gelu_tanh_2 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。输出端的独角戏，变动只落在一个位置。"
 ---
 
 Near zero the gate and the input both affect the slope.

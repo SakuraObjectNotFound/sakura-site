@@ -1,6 +1,6 @@
 ---
 title: "删除文本内部空白（StringUtils.deleteWhitespace）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.deleteWhitespace 删除文本内部空白。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.deleteWhitespace(\"\") 得到 \"\"，StringUtils.deleteWhitespace(null) 得到 null。看到 null 就绕道？工具类倒可以先试两次。"
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

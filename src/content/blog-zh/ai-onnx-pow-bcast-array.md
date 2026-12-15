@@ -1,6 +1,6 @@
 ---
 title: "ONNX Pow：广播 数组"
-description: "在 ONNX 15 号算子集中观察指数幂。固定 test_pow_bcast_array 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "把两份输出叠起来，容差之外只亮一个点。ONNX Pow（opset 15，test_pow_bcast_array）中，x 展平后下标 3 处的值从 4 改为 5。"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

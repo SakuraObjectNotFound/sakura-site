@@ -1,6 +1,6 @@
 ---
 title: "pymilvus 2.6.10 · AsyncGrpcHandler.ensure_channel_ready 增加显式参数 timeout"
-description: "对照 pymilvus 的 2.6.9 和 2.6.10 两份 Python 发行文件，AsyncGrpcHandler.ensure_channel_ready 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。AsyncGrpcHandler.ensure_channel_ready 在 pymilvus 2.6.10 明列了 timeout，2.6.9 的签名没列这一项。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/pymilvus/2.6.10/#files", "publisher": "pymilvus · PyPI"}

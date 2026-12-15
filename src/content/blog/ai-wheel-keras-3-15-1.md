@@ -1,13 +1,13 @@
 ---
 title: "keras 3.15.1 · rnn.gru adds the named parameter inputs"
-description: "Comparing the 3.12.3 and 3.15.1 Python distributions reveals a change to rnn.gru. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. Compare rnn.gru in keras 3.12.3 and 3.15.1. The newer signature names inputs explicitly."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/keras/3.15.1/#files", "publisher": "keras · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras 的 3.12.3 和 3.15.1 两份 Python 发行文件，rnn.gru 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。从 keras 3.12.3 升到 3.15.1，inputs 出现在 rnn.gru 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 2.52.0 · x_search.x_search_tool now requires native_tool"
-description: "Comparing the 1.107.7 and 2.52.0 Python distributions reveals a change to x_search.x_search_tool. The source definitions identify the named parameters and which ones have no default."
+description: "pydantic-ai-slim 1.107.7 → 2.52.0 adds native_tool to the parameters without defaults in x_search.x_search_tool. Can you still hand in a blank here?"
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/pydantic-ai-slim/2.52.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.107.7 和 2.52.0 两份 Python 发行文件，x_search.x_search_tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "pydantic-ai-slim 1.107.7 → 2.52.0，x_search.x_search_tool 的无默认值形参里多了 native_tool。这格还能交白卷吗？"
 updatedDate: 2026-12-12
 ---
 

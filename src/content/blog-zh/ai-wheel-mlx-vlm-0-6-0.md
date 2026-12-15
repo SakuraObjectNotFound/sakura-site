@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.6.0 · BatchQuantizedKVCache.make_mask 增加显式参数 N"
-description: "对照 mlx-vlm 的 0.5.0 和 0.6.0 两份 Python 发行文件，BatchQuantizedKVCache.make_mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "mlx-vlm 0.5.0 → 0.6.0，BatchQuantizedKVCache.make_mask 新增显式参数 N。调用处还没动，形参表已经加了把椅子。"
 pubDate: 2026-06-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-01", "source": "https://pypi.org/project/mlx-vlm/0.6.0/#files", "publisher": "mlx-vlm · PyPI"}

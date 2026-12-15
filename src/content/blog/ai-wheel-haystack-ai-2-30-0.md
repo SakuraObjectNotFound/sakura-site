@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 2.30.0 · CountDocumentsAsyncTest.test_count_not_empty_async appears in the wheel"
-description: "A comparison of haystack-ai 2.29.0 and 2.30.0 locates a change at CountDocumentsAsyncTest.test_count_not_empty_async. Both original wheels are available to inspect the definition and its arguments."
+description: "haystack-ai 2.30.0 defines CountDocumentsAsyncTest.test_count_not_empty_async. The same path in 2.29.0 has no matching definition. Two roll calls at the same path. Only the new release answers."
 pubDate: 2026-06-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-03", "source": "https://pypi.org/project/haystack-ai/2.30.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 haystack-ai 2.29.0 与 2.30.0 的 Python 源文件，本次记录定位到 CountDocumentsAsyncTest.test_count_not_empty_async。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "haystack-ai 2.29.0 → 2.30.0，新版源码里找到了 CountDocumentsAsyncTest.test_count_not_empty_async，旧包同一路径没有对应定义。同一路径两次点名，只有新版答了到。"
 updatedDate: 2026-12-12
 ---
 

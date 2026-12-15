@@ -1,6 +1,6 @@
 ---
 title: "从时刻中取小时：Java 查询实验 hours-from-time"
-description: "在 Java 17 中用 Saxon-HE 12.5 从时刻中取小时。本例并排记录每次查询返回的条目数量和内容，跟踪 hours-from-time 在不同输入上的结果。"
+description: "从 hours-from-time(xs:time(\"23:11:12.43\")) eq 23 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:integer → xs:integer。条目数很有默契，值和类型也这么整齐吗？"
 pubDate: 2026-03-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "别石塔"
-description: "叫作石塔的僧人起了身，送别成了一段机锋。"
+description: "石塔居然站起来送客了。且听苏轼怎样接住这句临别玩笑。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

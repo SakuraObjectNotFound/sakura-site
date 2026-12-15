@@ -1,6 +1,6 @@
 ---
 title: "去掉成对的包裹标记（StringUtils.unwrap）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.unwrap 去掉成对的包裹标记。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "看一眼输入，先别偷看答案。用 Apache Commons Lang 3.17.0 试一次，StringUtils.unwrap(\"a\", \"a\") 得到 a，StringUtils.unwrap(\"#A\", '#') 得到 #A。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

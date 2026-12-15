@@ -1,13 +1,13 @@
 ---
 title: "google-genai 2.21.0 · Files.download adds the named parameter destination"
-description: "Comparing the 2.20.0 and 2.21.0 Python distributions reveals a change to Files.download. The source definitions identify the named parameters and which ones have no default."
+description: "Files.download names destination explicitly in google-genai 2.21.0. The 2.20.0 signature leaves it off the list. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-31", "source": "https://pypi.org/project/google-genai/2.21.0/#files", "publisher": "google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 google-genai 的 2.20.0 和 2.21.0 两份 Python 发行文件，Files.download 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Files.download 在 google-genai 2.21.0 明列了 destination，2.20.0 的签名没列这一项。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

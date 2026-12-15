@@ -1,6 +1,6 @@
 ---
 title: "mercury-2 在 inception 的输入单价记录"
-description: "2026-03-07 的 Models.dev 记录列出了 mercury-2 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.002798 美元。"
+description: "给这次对话打一张带日期的小票。2026-03-07 的 Models.dev 给 inception 上的 mercury-2 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.002798 美元。"
 pubDate: 2026-03-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-07", "source": "https://github.com/anomalyco/models.dev/blob/442afa8c7e0cdd0d4ed8243a904b02e0fa7261d8/providers/inception/models/mercury-2.toml", "publisher": "Models.dev"}

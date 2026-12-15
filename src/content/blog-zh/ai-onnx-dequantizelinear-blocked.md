@@ -1,6 +1,6 @@
 ---
 title: "ONNX DequantizeLinear：分块"
-description: "在 ONNX 23 号算子集中观察线性反量化。固定 test_dequantizelinear_blocked 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只有一个位置的变化超过了容差。猜猜在哪儿？在 ONNX DequantizeLinear 的 test_dequantizelinear_blocked 样例里，x 展平后下标 12 处的值从 5 改为 6，其余输入不动。"
 pubDate: 2026-08-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

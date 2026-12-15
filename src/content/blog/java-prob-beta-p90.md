@@ -1,13 +1,13 @@
 ---
 title: "Beta distribution — Finding a cutoff for 90% coverage"
-description: "A conversion fraction bounded by zero and one, with shape parameters two and five. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Feed 0.9 to the inverse CDF and collect a threshold of about 0.51031631."
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。把 0.9 塞进逆累计函数，换回来的门槛约为 0.51031631。"
 ---
 
 90th percentile ≈ **0.51031631**.

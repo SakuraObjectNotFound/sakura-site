@@ -1,6 +1,6 @@
 ---
 title: "google-adk 2.6.0 · interactions_utils.convert_interaction_event_to_llm_response 增加显式参数 state"
-description: "对照 google-adk 的 1.36.2 和 2.6.0 两份 Python 发行文件，interactions_utils.convert_interaction_event_to_llm_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "interactions_utils.convert_interaction_event_to_llm_response 在 google-adk 2.6.0 明列了 state，1.36.2 的签名没列这一项。老版本和新文档同桌时，这个名字值得圈出来。"
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/google-adk/2.6.0/#files", "publisher": "google-adk · PyPI"}

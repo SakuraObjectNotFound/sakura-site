@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceSum：轴列表为空时保留输入"
-description: "在 ONNX 13 号算子集中观察沿轴求和。固定 test_reduce_sum_empty_axes_input_noop 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "改一个，动一个。可它们的下标也一样吗？ONNX ReduceSum（opset 13，test_reduce_sum_empty_axes_input_noop）中，data 展平后下标 6 处的值从 -1.248256 改为 -0.2482557。"
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

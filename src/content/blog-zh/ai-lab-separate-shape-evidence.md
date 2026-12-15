@@ -1,6 +1,6 @@
 ---
 title: "给一条 JSON 提取结果做两次验收"
-description: "用一张只有日期和事项的便条检查模型是否会补出原文没有的负责人。"
+description: "便条上只有日期和事项，JSON 里怎么多了个负责人？先验格式，再追问这人从哪儿来的。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}

@@ -1,13 +1,13 @@
 ---
 title: "Looking up the configuration effective at a timestamp"
-description: "Configuration changes at discrete times. A lookup needs the last key at or before the request."
+description: "A queue of settings waits backstage. Which one is on duty yet? Configuration changes at discrete times. A lookup needs the last key at or before the request."
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
+summaryZh: "配置排了一长队，先问问谁的生效时间已经到了。版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
 ---
 
 Archive date 2026-01-17. First published on 2026-12-12.

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "临皋闲题"
-description: "江水从故乡来，临皋亭下的日子便有了另一种算法。"
+description: "家乡的水一路流到亭下。苏轼算了算，这日子还有多少好处不用花钱？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "zai-sdk 0.2.3 · Completions.create 增加显式参数 reasoning_effort"
-description: "对照 zai-sdk 的 0.2.2 和 0.2.3 两份 Python 发行文件，Completions.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Completions.create 在 zai-sdk 0.2.3 明列了 reasoning_effort，0.2.2 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-06-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-16", "source": "https://pypi.org/project/zai-sdk/0.2.3/#files", "publisher": "zai-sdk · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "判断节点身份：Java 查询实验 is-same-node"
-description: "在 Java 17 中用 Saxon-HE 12.5 判断节点身份。本例并排记录每次查询返回的条目数量和内容，跟踪 is-same-node 在不同输入上的结果。"
+description: "从 declare variable $var := <elem/>; $var is $var 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、2 项。只拿第一项就走，哪一轮会落下东西？"
 pubDate: 2026-03-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

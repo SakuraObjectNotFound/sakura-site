@@ -1,13 +1,13 @@
 ---
 title: "Testing when an asynchronous Java chat call is complete"
-description: "LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types including CompletionStage. Returning from the Java method and completing the chat result are separately observable events."
+description: "The Future arrived. Hold the victory party until the answer does. LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types including CompletionStage. Returning from the Java method and completing the chat result are separately observable events."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
+summaryZh: "拿到 Future 就宣布完工，庆功宴开早了。LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
 ---
 
 LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types including CompletionStage. Returning from the Java method and completing the chat result are separately observable events. [langchain4j/langchain4j 1.20.0 · 2026-09-04](https://github.com/langchain4j/langchain4j/releases/tag/1.20.0)

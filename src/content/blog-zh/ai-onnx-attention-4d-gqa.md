@@ -1,6 +1,6 @@
 ---
 title: "ONNX Attention：4 维 分组查询注意力"
-description: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_4d_gqa 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 8 处变化。ONNX Attention（opset 23，test_attention_4d_gqa）中，Q 展平后下标 288 处的值从 0.4973914 改为 1.497391。"
 pubDate: 2026-10-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

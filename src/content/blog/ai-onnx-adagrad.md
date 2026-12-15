@@ -1,13 +1,13 @@
 ---
 title: "Adagrad in ONNX — a one-element change"
-description: "Trace Adagrad on fixture test_adagrad at opset 1. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One changed output value is enough for a little index detective work. In test_adagrad (opset 1), flat index 0 of R goes from 0.1 to 1.1."
 pubDate: 2026-07-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 1 号算子集中观察梯度平方累积。固定 test_adagrad 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只揪出一个变化的位置，也值得顺着下标走一遍。ONNX Adagrad（opset 1，test_adagrad）中，R 展平后下标 0 处的值从 0.1 改为 1.1。"
 ---
 
 The accumulator and the updated weight play different roles at the next optimization step.

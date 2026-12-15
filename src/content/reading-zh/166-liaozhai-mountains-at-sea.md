@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "海大鱼"
-description: "海岸忽然多了重叠的山岭，后来又一齐消失。"
+description: "海边一夜添了几重山，转眼又没了。画地图的人可要犯愁了。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

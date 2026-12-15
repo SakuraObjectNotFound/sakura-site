@@ -1,13 +1,13 @@
 ---
 title: "Pow in ONNX — bcast scalar"
-description: "Trace Pow on fixture test_pow_bcast_scalar at opset 15. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Guess how far the change travels. The output count stops at one. Hold the other inputs fixed in test_pow_bcast_scalar (opset 15) while flat index 1 of x goes from 2 to 3."
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 15 号算子集中观察指数幂。固定 test_pow_bcast_scalar 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先猜变化会传多远。揭晓答案，输出只动了一处。在 ONNX Pow 的 test_pow_bcast_scalar 样例里，x 展平后下标 1 处的值从 2 改为 3，其余输入不动。"
 ---
 
 The sign and magnitude of the base matter when the exponent is fixed.

@@ -1,6 +1,6 @@
 ---
 title: "OS-Omni 怎样看待跨应用任务的最后一步"
-description: "OS-Omni 研究跨平台、跨步骤的计算机使用评测。截图显示文件打开，和目标应用里真正保存了修改，是两个不同的终点。"
+description: "文件打开了，活儿就算干完了？沿着 OS-Omni 的跨应用任务，到目标应用里看看最后一步。"
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}

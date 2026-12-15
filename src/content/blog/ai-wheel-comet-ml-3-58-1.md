@@ -1,13 +1,13 @@
 ---
 title: "comet-ml 3.58.1 · console.get_std_logger adds the named parameter strip_inplace_updates"
-description: "Comparing the 3.58.0 and 3.58.1 Python distributions reveals a change to console.get_std_logger. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. Compare console.get_std_logger in comet-ml 3.58.0 and 3.58.1. The newer signature names strip_inplace_updates explicitly."
 pubDate: 2026-06-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-08", "source": "https://pypi.org/project/comet-ml/3.58.1/#files", "publisher": "comet-ml · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 comet-ml 的 3.58.0 和 3.58.1 两份 Python 发行文件，console.get_std_logger 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。从 comet-ml 3.58.0 升到 3.58.1，strip_inplace_updates 出现在 console.get_std_logger 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

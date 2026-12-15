@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "红丝石"
-description: "从骰盆到藏石，同一种石头有两种身价。"
+description: "昨天还在盆里掷骰子，今天就得轻拿轻放。同一块石头，身价怎么变的？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

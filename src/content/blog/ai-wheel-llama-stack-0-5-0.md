@@ -1,13 +1,13 @@
 ---
 title: "llama-stack 0.5.0 · ScoringRouter.score_batch adds the named parameter request"
-description: "Comparing the 0.4.4 and 0.5.0 Python distributions reveals a change to ScoringRouter.score_batch. The source definitions identify the named parameters and which ones have no default."
+description: "ScoringRouter.score_batch names request explicitly in llama-stack 0.5.0. The 0.4.4 signature leaves it off the list. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-02-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-05", "source": "https://pypi.org/project/llama-stack/0.5.0/#files", "publisher": "llama-stack · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-stack 的 0.4.4 和 0.5.0 两份 Python 发行文件，ScoringRouter.score_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "ScoringRouter.score_batch 在 llama-stack 0.5.0 明列了 request，0.4.4 的签名没列这一项。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

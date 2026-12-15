@@ -2,7 +2,7 @@
 category: "chinese-fables"
 weight: 13
 title: "守株待兔"
-description: "《韩非子·五蠹》借一次偶然收获，讨论证据、判断与沿用旧法治理当世。"
+description: "兔子只撞了一回树，农夫却打算跟树桩签长约。韩非子算的是哪笔账？"
 byline: "韩非《韩非子·五蠹》"
 signal: "公版古典寓言"
 sourceLabel: "在维基文库阅读古籍原文"

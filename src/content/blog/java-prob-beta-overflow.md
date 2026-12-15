@@ -1,13 +1,13 @@
 ---
 title: "Beta distribution — Converting a tail into an expected count"
-description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A conversion fraction bounded by zero and one, with shape parameters two and five (cutoff 0.5). Book a thousand trials. Expect roughly 109.375 overruns. Expectations are allowed to use decimals."
 pubDate: 2026-07-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5，超限门槛为 0.5。把机会凑到一千次，预计约有 109.375 次超限。期望值允许带小数。"
 ---
 
 Expected count per 1,000 trials ≈ **109.375**.

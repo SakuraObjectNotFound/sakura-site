@@ -1,13 +1,13 @@
 ---
 title: "langgraph-sdk 0.3.12 · cache.swr appears in the wheel"
-description: "A comparison of langgraph-sdk 0.3.11 and 0.3.12 locates a change at cache.swr. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. langgraph-sdk 0.3.12 defines cache.swr. The same path in 0.3.11 has no matching definition."
 pubDate: 2026-03-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-18", "source": "https://pypi.org/project/langgraph-sdk/0.3.12/#files", "publisher": "langgraph-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph-sdk 0.3.11 与 0.3.12 的 Python 源文件，本次记录定位到 cache.swr。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。langgraph-sdk 0.3.11 → 0.3.12，新版源码里找到了 cache.swr，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langchain-core 1.2.29 · utils.count_tokens_approximately adds the named parameter tokens_per_image"
-description: "Comparing the 0.3.84 and 1.2.29 Python distributions reveals a change to utils.count_tokens_approximately. The source definitions identify the named parameters and which ones have no default."
+description: "Another named slot. Does your call actually need to fill it? langchain-core 1.2.29 adds tokens_per_image to the named parameters of utils.count_tokens_approximately compared with 0.3.84."
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://pypi.org/project/langchain-core/1.2.29/#files", "publisher": "langchain-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-core 的 0.3.84 和 1.2.29 两份 Python 发行文件，utils.count_tokens_approximately 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名变长了一点，调用时要不要多写一项？langchain-core 0.3.84 → 1.2.29，utils.count_tokens_approximately 新增显式参数 tokens_per_image。"
 updatedDate: 2026-12-12
 ---
 

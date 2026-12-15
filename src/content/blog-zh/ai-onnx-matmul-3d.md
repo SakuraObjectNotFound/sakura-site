@@ -1,6 +1,6 @@
 ---
 title: "ONNX MatMul：3 维"
-description: "在 ONNX 13 号算子集中观察矩阵乘法。固定 test_matmul_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "只动了一个数，输出却要画 3 个圈才能标完。在 ONNX MatMul 的 test_matmul_3d 样例里，a 展平后下标 12 处的值从 1.230291 改为 2.230291，其余输入不动。"
 pubDate: 2026-08-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

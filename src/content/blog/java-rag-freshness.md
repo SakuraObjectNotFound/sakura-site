@@ -1,10 +1,10 @@
 ---
 title: "Rebuild the document set visible on an evaluation date"
-description: "Today's manual may reveal a future policy. Apply the evaluation cutoff to snapshots first. For a versioned corpus, then take the latest eligible revision per document."
+description: "Testing yesterday’s search with today’s documents lets the future slip in. Today's manual may reveal a future policy. Apply the evaluation cutoff to snapshots first. For a versioned corpus, then take the latest eligible revision per document."
 pubDate: "2026-08-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
+summaryZh: "拿今天的资料考昨天的检索器，考卷里就藏了答案。用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
 ---
 
 > Series date 2026-08-29. Written and first posted on 12 December 2026.

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "研石"
-description: "洞里能切开的黑石头，带到风里竟成了好砚。"
+description: "洞里切得动，出洞见了风却能拿来磨墨。这石头真会挑时候变硬。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

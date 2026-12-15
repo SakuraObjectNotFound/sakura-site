@@ -1,10 +1,10 @@
 ---
 title: "Preserve an unknown answer in boolean extraction"
-description: "An email can omit renewal altogether. Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
+description: "An illegible field deserves the right to say “unsure.” An email can omit renewal altogether. Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
 pubDate: "2026-06-29"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
+summaryZh: "看不清的那一格，也该有资格说「不知道」。表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
 ---
 
 > Series date 2026-06-29. Written and first posted on 12 December 2026.

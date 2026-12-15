@@ -1,13 +1,13 @@
 ---
 title: "ChiSquared distribution — Estimating a tail after the first cutoff"
-description: "The sum of squares of six independent standard normal residuals. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "The sum of squares of six independent standard normal residuals (thresholds 3 → 9). Recalculate the odds for the shortlist and the conditional probability comes to about 21.459943%."
 pubDate: 2026-07-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "六个独立标准正态残差的平方和。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "六个独立标准正态残差的平方和，两道门槛为 3 → 9。入围以后再算胜率，这道条件概率题约得 21.459943%。"
 ---
 
 Conditional probability ≈ **21.459943%**.

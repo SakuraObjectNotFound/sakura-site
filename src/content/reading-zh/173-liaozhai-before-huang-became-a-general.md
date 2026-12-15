@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "黄将军"
-description: "两位举人进京的盘缠，改变了同行人的前程。"
+description: "进京的路费该够两个人花，怎么连同行者的前程也一起算进去了？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

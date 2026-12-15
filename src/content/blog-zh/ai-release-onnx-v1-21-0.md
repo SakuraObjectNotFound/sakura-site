@@ -1,6 +1,6 @@
 ---
 title: "ONNX Opset 26 中怎样检查整数除法"
-description: "3 月 27 日的 ONNX 1.21.0 将算子集提到 26，发布记录还列出了整数 Div 的向零截断修订。只测正数的导出检查会看不出向下取整和向零截断的区别。"
+description: "除不尽的时候，余下那一点去哪儿了？让 ONNX 1.21.0 的 Opset 26 做几道整数除法题。"
 pubDate: 2026-03-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

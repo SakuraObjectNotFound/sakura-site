@@ -1,6 +1,6 @@
 ---
 title: "从日期中取时区：Java 查询实验 timezone-from-date"
-description: "在 Java 17 中用 Saxon-HE 12.5 从日期中取时区。本例并排记录每次查询返回的条目数量和内容，跟踪 timezone-from-date 在不同输入上的结果。"
+description: "从 empty(timezone-from-date(xs:date(\"2004-10-12\"))) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:dayTimeDuration → xs:dayTimeDuration。数量打成平手，内容和类型还得加赛。"
 pubDate: 2026-01-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

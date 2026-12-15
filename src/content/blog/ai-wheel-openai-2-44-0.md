@@ -1,13 +1,13 @@
 ---
 title: "openai 2.44.0 · BedrockOpenAI.copy adds the named parameter provider"
-description: "Comparing the 2.43.0 and 2.44.0 Python distributions reveals a change to BedrockOpenAI.copy. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? openai 2.44.0 adds provider to the named parameters of BedrockOpenAI.copy compared with 2.43.0."
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-24", "source": "https://pypi.org/project/openai/2.44.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 2.43.0 和 2.44.0 两份 Python 发行文件，BedrockOpenAI.copy 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？openai 2.43.0 → 2.44.0，BedrockOpenAI.copy 新增显式参数 provider。"
 updatedDate: 2026-12-12
 ---
 

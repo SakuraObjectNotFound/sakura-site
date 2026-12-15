@@ -1,6 +1,6 @@
 ---
 title: "pgvector HNSW 调优：召回率、延迟与存储成本"
-description: "建立精确检索基线，用固定问题集调优 HNSW，测量索引体积，并把 token 用量整理成月度成本模型。"
+description: "搜得快、找得准、硬盘还得装得下。用同一套问题给 pgvector HNSW 计时、算召回，再给一个月的 token 算账。"
 pubDate: 2026-12-10
 updatedDate: "2026-12-12"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "性能"]

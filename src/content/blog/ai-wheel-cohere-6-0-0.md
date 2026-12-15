@@ -1,13 +1,13 @@
 ---
 title: "cohere 6.0.0 · FinetuningClient.update_finetuned_model drops the named parameter status"
-description: "Comparing the 5.21.1 and 6.0.0 Python distributions reveals a change to FinetuningClient.update_finetuned_model. The source definitions identify the named parameters and which ones have no default."
+description: "From cohere 5.21.1 to 6.0.0, FinetuningClient.update_finetuned_model drops status from its explicit parameter list. Pause before pasting that example. One old friend has moved out of the parentheses."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/cohere/6.0.0/#files", "publisher": "cohere · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 cohere 的 5.21.1 和 6.0.0 两份 Python 发行文件，FinetuningClient.update_finetuned_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "cohere 5.21.1 → 6.0.0，FinetuningClient.update_finetuned_model 不再显式列出 status。旧示例先别一键复制，括号里有位老朋友搬走了。"
 updatedDate: 2026-12-12
 ---
 

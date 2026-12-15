@@ -1,6 +1,6 @@
 ---
 title: "Turn a follow-up email into an action list"
-description: "Friday appears in the email. Has the printer agreed to deliver that day? Ask the assistant to put the evidence next to each task so you can check."
+description: "The email says delivery is Friday. Has anyone told the printer? Match each promise to the sentence that actually made it."
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Prompting"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "邮件里写了“周五交货”，印刷厂却还没答复。让助手把每项任务和原句放在一起，检查谁真正答应了什么。"
+summaryZh: "邮件写着「周五交货」，印刷厂知道吗？拿一封催办邮件练提示词，逐句核对谁承诺了什么。"
 ---
 
 Read this fictional email once and mark the commitments you could safely put on a calendar.

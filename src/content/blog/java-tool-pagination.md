@@ -1,10 +1,10 @@
 ---
 title: "Return a continuation cursor from a listing tool"
-description: "Give the model a small first page. An offset works for this immutable fixture. For a changing collection, tie the cursor to a snapshot and a stable sort key."
+description: "Slip a bookmark behind the last result before turning the page. Give the model a small first page. An offset works for this immutable fixture. For a changing collection, tie the cursor to a snapshot and a stable sort key."
 pubDate: "2026-07-17"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
+summaryZh: "翻到下一页前，给最后一条记录夹张书签。让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 ---
 
 > Series date 2026-07-17. Written and first posted on 12 December 2026.

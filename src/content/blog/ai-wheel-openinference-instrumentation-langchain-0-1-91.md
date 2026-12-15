@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-langchain 0.1.91 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-langchain manifests for 0.1.90 and 0.1.91 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Who invited it into the environment? Start with the wheel’s guest list. In openinference-instrumentation-langchain, openinference-instrumentation went from “>=0.1.82” in 0.1.90 to “>=0.1.83” in 0.1.91."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/openinference-instrumentation-langchain/0.1.91/#files", "publisher": "openinference-instrumentation-langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-langchain 0.1.90 与 0.1.91 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "谁把它带进环境的？先翻发行包的直接依赖。openinference-instrumentation-langchain 0.1.90 → 0.1.91，openinference-instrumentation 的声明从「>=0.1.82」变为「>=0.1.83」。"
 updatedDate: 2026-12-12
 ---
 

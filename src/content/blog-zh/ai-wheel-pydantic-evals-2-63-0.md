@@ -1,6 +1,6 @@
 ---
 title: "pydantic-evals 2.63.0 · Dataset.evaluate 增加显式参数 task_timeout"
-description: "对照 pydantic-evals 的 2.62.0 和 2.63.0 两份 Python 发行文件，Dataset.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。从 pydantic-evals 2.62.0 升到 2.63.0，task_timeout 出现在 Dataset.evaluate 的显式形参里。"
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/pydantic-evals/2.63.0/#files", "publisher": "pydantic-evals · PyPI"}

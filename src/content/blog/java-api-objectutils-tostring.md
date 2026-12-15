@@ -1,13 +1,13 @@
 ---
 title: "Testing ObjectUtils.toString with contrasting Java inputs"
-description: "Trace ObjectUtils.toString in Apache Commons Lang 3.17.0 across 2 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Today’s special guest goes by the name of null. In Apache Commons Lang 3.17.0, ObjectUtils.toString(Boolean.TRUE) returns true and ObjectUtils.toString(null) returns \"\"."
 pubDate: 2026-07-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.toString 将值转为文本。比较 2 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.toString(Boolean.TRUE) 得到 true，ObjectUtils.toString(null) 得到 \"\"。"
 ---
 
 `ObjectUtils.toString(Boolean.TRUE)` yields `true` and `ObjectUtils.toString(null)` yields `""`. Run both calls again after upgrading the library and check the results against this pair.

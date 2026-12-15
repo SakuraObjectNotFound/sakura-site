@@ -1,6 +1,6 @@
 ---
 title: "ONNX DequantizeLinear：e5m2"
-description: "在 ONNX 23 号算子集中观察线性反量化。固定 test_dequantizelinear_e5m2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX DequantizeLinear（opset 23，test_dequantizelinear_e5m2）中，x 展平后下标 2 处的值从 60 改为 61。"
 pubDate: 2026-07-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

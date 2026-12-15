@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "狮子"
-description: "进贡的狮子一路引人围观，却与人们见惯的绣画很不一样。"
+description: "真狮子一到，围观的人先得把绣花上的那一只请出脑海。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

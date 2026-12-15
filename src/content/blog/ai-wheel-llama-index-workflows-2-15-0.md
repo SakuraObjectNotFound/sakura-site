@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.15.0 · state_store.deserialize_state_from_dict adds the named parameter state_type"
-description: "Comparing the 2.14.2 and 2.15.0 Python distributions reveals a change to state_store.deserialize_state_from_dict. The source definitions identify the named parameters and which ones have no default."
+description: "state_store.deserialize_state_from_dict names state_type explicitly in llama-index-workflows 2.15.0. The 2.14.2 signature leaves it off the list. A quick code review puzzle. Which entry just got a name tag?"
 pubDate: 2026-03-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-28", "source": "https://pypi.org/project/llama-index-workflows/2.15.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.14.2 和 2.15.0 两份 Python 发行文件，state_store.deserialize_state_from_dict 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "state_store.deserialize_state_from_dict 在 llama-index-workflows 2.15.0 明列了 state_type，2.14.2 的签名没列这一项。代码评审里的一道眼力题，哪一项刚有了名牌？"
 updatedDate: 2026-12-12
 ---
 

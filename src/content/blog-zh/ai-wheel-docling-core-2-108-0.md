@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.108.0 · DoclingDocument.save_as_doclang_archive 增加显式参数 allow_local_media"
-description: "对照 docling-core 的 2.107.1 和 2.108.0 两份 Python 发行文件，DoclingDocument.save_as_doclang_archive 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名多了位来客，先别急着给它填值。DoclingDocument.save_as_doclang_archive 在 docling-core 2.108.0 明列了 allow_local_media，2.107.1 的签名没列这一项。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-20", "source": "https://pypi.org/project/docling-core/2.108.0/#files", "publisher": "docling-core · PyPI"}

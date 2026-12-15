@@ -1,6 +1,6 @@
 ---
 title: "Put an assistant into an approval flow with a visible handoff"
-description: "Design a handoff from read-only lookup to human confirmation for a meeting change. A fictional calendar and a local ledger are enough."
+description: "The assistant suggests moving a meeting. Give the team’s calendars a moment to breathe while you rehearse the approval steps on a fictional schedule."
 pubDate: 2026-11-03
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Tools and skills"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "以调换会议时间为例，设计从只读查询到人工确认的流程。整套练习使用虚构日历和本地台账。"
+summaryZh: "助手提议换个开会时间，全组的日历先别急着动。用虚构日程演练查询、预览、确认和提交。"
 ---
 
 ## Prepare the exercise

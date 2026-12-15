@@ -1,6 +1,6 @@
 ---
 title: "在转换前检查类型：Java 查询实验 CastableExpr"
-description: "在 Java 17 中用 Saxon-HE 12.5 在转换前检查类型。本例并排记录每次查询返回的条目数量和内容，跟踪 CastableExpr 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 xs:decimal(\"-1.1234\") castable as xs:hexBinary 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"false\" → \"true\"。"
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

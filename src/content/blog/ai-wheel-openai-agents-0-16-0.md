@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.16.0 · tar_utils.validate_tarfile adds the named parameter allow_external_symlink_targets"
-description: "Comparing the 0.15.3 and 0.16.0 Python distributions reveals a change to tar_utils.validate_tarfile. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. Compare tar_utils.validate_tarfile in openai-agents 0.15.3 and 0.16.0. The newer signature names allow_external_symlink_targets explicitly."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/openai-agents/0.16.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.15.3 和 0.16.0 两份 Python 发行文件，tar_utils.validate_tarfile 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。从 openai-agents 0.15.3 升到 0.16.0，allow_external_symlink_targets 出现在 tar_utils.validate_tarfile 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "haystack-ai 3.0.0 · logging.configure_logging 增加显式参数 logger_name"
-description: "对照 haystack-ai 的 2.31.0 和 3.0.0 两份 Python 发行文件，logging.configure_logging 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。haystack-ai 2.31.0 → 3.0.0，logging.configure_logging 新增显式参数 logger_name。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/haystack-ai/3.0.0/#files", "publisher": "haystack-ai · PyPI"}

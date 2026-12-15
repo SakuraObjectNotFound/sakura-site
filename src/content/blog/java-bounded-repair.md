@@ -1,10 +1,10 @@
 ---
 title: "Stop a structured-output repair loop"
-description: "Allow one repair after validation fails. If the same field and error code return, hand the case to review. Keep that signature small enough to compare across attempts."
+description: "Set a closing time for the JSON repair shop. Allow one repair after validation fails. If the same field and error code return, hand the case to review. Keep that signature small enough to compare across attempts."
 pubDate: "2026-06-28"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
+summaryZh: "修 JSON 修到天亮之前，先规定第几次该收工。第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
 ---
 
 > Series date 2026-06-28. Written and first posted on 12 December 2026.

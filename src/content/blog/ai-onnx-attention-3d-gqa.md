@@ -1,13 +1,13 @@
 ---
 title: "Attention in ONNX — 3d gqa"
-description: "Trace Attention on fixture test_attention_3d_gqa at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_attention_3d_gqa (opset 23), flat index 288 of Q goes from 0.4973914 to 1.497391. A ripple reaches 8 output positions beyond tolerance."
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察注意力权重与输出。固定 test_attention_3d_gqa 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Attention（opset 23，test_attention_3d_gqa）中，Q 展平后下标 288 处的值从 0.4973914 改为 1.497391。这次有连锁反应，8 个输出位置的差异越过了容差。"
 ---
 
 One changed component can affect several positions through the attention weights.

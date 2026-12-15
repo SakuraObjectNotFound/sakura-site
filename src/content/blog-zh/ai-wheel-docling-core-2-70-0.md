@@ -1,6 +1,6 @@
 ---
 title: "docling-core 2.70.0 · LineBasedTokenChunker.prefix_chunks 的新定义"
-description: "逐项比对 docling-core 2.69.0 与 2.70.0 的 Python 源文件，本次记录定位到 LineBasedTokenChunker.prefix_chunks。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "名字找到了，接着看看签名里写了谁。docling-core 2.69.0 → 2.70.0，新版源码里找到了 LineBasedTokenChunker.prefix_chunks，旧包同一路径没有对应定义。"
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-13", "source": "https://pypi.org/project/docling-core/2.70.0/#files", "publisher": "docling-core · PyPI"}

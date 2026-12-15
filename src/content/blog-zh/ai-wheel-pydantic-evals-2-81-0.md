@@ -1,6 +1,6 @@
 ---
 title: "pydantic-evals 2.81.0 · Dataset.evaluate_sync 增加显式参数 task_timeout"
-description: "对照 pydantic-evals 的 1.107.12 和 2.81.0 两份 Python 发行文件，Dataset.evaluate_sync 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？pydantic-evals 1.107.12 → 2.81.0，Dataset.evaluate_sync 新增显式参数 task_timeout。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-evals/2.81.0/#files", "publisher": "pydantic-evals · PyPI"}

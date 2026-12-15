@@ -1,6 +1,6 @@
 ---
 title: "llama-stack 0.7.0 · ToolGroupsRoutingTable.list_tools 增加显式参数 request"
-description: "对照 llama-stack 的 0.6.1 和 0.7.0 两份 Python 发行文件，ToolGroupsRoutingTable.list_tools 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。ToolGroupsRoutingTable.list_tools 在 llama-stack 0.7.0 明列了 request，0.6.1 的签名没列这一项。"
 pubDate: 2026-04-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-01", "source": "https://pypi.org/project/llama-stack/0.7.0/#files", "publisher": "llama-stack · PyPI"}

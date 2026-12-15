@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.26.0 · HfApi.run_job adds the named parameter resource_group_id"
-description: "Comparing the 1.25.1 and 1.26.0 Python distributions reveals a change to HfApi.run_job. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. huggingface-hub 1.26.0 adds resource_group_id to the named parameters of HfApi.run_job compared with 1.25.1."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/huggingface-hub/1.26.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.25.1 和 1.26.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。huggingface-hub 1.25.1 → 1.26.0，HfApi.run_job 新增显式参数 resource_group_id。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "peft 0.22.0 · lorafa.create_lorafa_optimizer 移除显式参数 r"
-description: "对照 peft 的 0.21.3 和 0.22.0 两份 Python 发行文件，lorafa.create_lorafa_optimizer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "peft 0.21.3 → 0.22.0，lorafa.create_lorafa_optimizer 不再显式列出 r。签名划掉一个名字，包装层收到消息了吗？"
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://pypi.org/project/peft/0.22.0/#files", "publisher": "peft · PyPI"}

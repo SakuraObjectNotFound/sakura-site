@@ -1,6 +1,6 @@
 ---
 title: "ONNX GatherND：float32"
-description: "在 ONNX 13 号算子集中观察多维坐标取值。固定 test_gathernd_example_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？ONNX GatherND（opset 13，test_gathernd_example_float32）中，data 展平后下标 4 处的值从 4 改为 5。"
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

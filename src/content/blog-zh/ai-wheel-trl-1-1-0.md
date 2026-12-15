@@ -1,6 +1,6 @@
 ---
 title: "trl 1.1.0 · chat_template_utils.parse_response 增加显式参数 tokenizer_or_processor"
-description: "对照 trl 的 1.0.0 和 1.1.0 两份 Python 发行文件，chat_template_utils.parse_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？trl 1.0.0 → 1.1.0，chat_template_utils.parse_response 新增显式参数 tokenizer_or_processor。"
 pubDate: 2026-04-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-12", "source": "https://pypi.org/project/trl/1.1.0/#files", "publisher": "trl · PyPI"}

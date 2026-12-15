@@ -1,13 +1,13 @@
 ---
 title: "pyannote-audio 4.2.0 · pyannote-metrics in the dependency manifest"
-description: "Compare the pyannote-audio manifests for 4.1.1 and 4.2.0 to see how pyannote-metrics affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Who invited it into the environment? Start with the wheel’s guest list. In pyannote-audio, pyannote-metrics went from “>=4.2.0” in 4.1.1 to “>=4.3.0” in 4.2.0."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/pyannote-audio/4.2.0/#files", "publisher": "pyannote-audio · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pyannote-audio 4.1.1 与 4.2.0 的发行元数据，检查 pyannote-metrics 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "谁把它带进环境的？先翻发行包的直接依赖。pyannote-audio 4.1.1 → 4.2.0，pyannote-metrics 的声明从「>=4.2.0」变为「>=4.3.0」。"
 updatedDate: 2026-12-12
 ---
 

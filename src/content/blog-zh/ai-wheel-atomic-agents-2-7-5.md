@@ -1,6 +1,6 @@
 ---
 title: "atomic-agents 2.7.5 · AtomicAgent.add_tool_result 的新定义"
-description: "逐项比对 atomic-agents 2.7.4 与 2.7.5 的 Python 源文件，本次记录定位到 AtomicAgent.add_tool_result。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "atomic-agents 2.7.4 → 2.7.5，新版源码里找到了 AtomicAgent.add_tool_result，旧包同一路径没有对应定义。名字找到了，接着看看签名里写了谁。"
 pubDate: 2026-04-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-31", "source": "https://pypi.org/project/atomic-agents/2.7.5/#files", "publisher": "atomic-agents · PyPI"}

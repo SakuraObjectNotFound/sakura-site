@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "龙"
-description: "农人从田边抱回的孩子，被一位过路僧认了出来。"
+description: "农人从田边抱回一个孩子，路过的僧人只看一眼就认出了来历。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "agno 2.8.0 · GoogleCalendarTools.list_events 增加显式参数 end_date"
-description: "对照 agno 的 2.7.4 和 2.8.0 两份 Python 发行文件，GoogleCalendarTools.list_events 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 agno 2.7.4 升到 2.8.0，end_date 出现在 GoogleCalendarTools.list_events 的显式形参里。给参数表拍张前后对比照，这个名字很抢镜。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-20", "source": "https://pypi.org/project/agno/2.8.0/#files", "publisher": "agno · PyPI"}

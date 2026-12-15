@@ -1,6 +1,6 @@
 ---
 title: "openai/gpt-oss-120b 在 huggingface 的输入单价记录"
-description: "2026-06-28 的 Models.dev 记录列出了 openai/gpt-oss-120b 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.002738 美元。"
+description: "输出单价抢镜，别让输入悄悄溜出账本。按 Models.dev 2026-06-28 的 huggingface 记录，openai/gpt-oss-120b 输入 8,192、输出 1,000 个 token，基础文本费约 0.002738 美元。"
 pubDate: 2026-06-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-28", "source": "https://github.com/anomalyco/models.dev/blob/06586c19921beb62fbce1a500447a5e9bc85a9c4/providers/huggingface/models/openai/gpt-oss-120b.toml", "publisher": "Models.dev"}

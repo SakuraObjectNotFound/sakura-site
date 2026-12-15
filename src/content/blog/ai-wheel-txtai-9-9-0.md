@@ -1,13 +1,13 @@
 ---
 title: "txtai 9.9.0 · HFModel.load appears in the wheel"
-description: "A comparison of txtai 9.8.0 and 9.9.0 locates a change at HFModel.load. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? txtai 9.9.0 defines HFModel.load. The same path in 9.8.0 has no matching definition."
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/txtai/9.9.0/#files", "publisher": "txtai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 txtai 9.8.0 与 9.9.0 的 Python 源文件，本次记录定位到 HFModel.load。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？txtai 9.8.0 → 9.9.0，新版源码里找到了 HFModel.load，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "读斯坦福 AI Index，先看每个指标在量什么"
-description: "斯坦福 HAI 发布 2026 年 AI Index 的解读，讨论模型能力，也讨论透明度、环境成本和收益如何分布。对要引入 AI 的团队，这些是不同的问题。"
+description: "两张图都在上升，纵轴同意把它们放一起吗？带着这个问题翻斯坦福 2026 AI Index，逐项看指标。"
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-13", "source": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report", "publisher": "Stanford HAI"}

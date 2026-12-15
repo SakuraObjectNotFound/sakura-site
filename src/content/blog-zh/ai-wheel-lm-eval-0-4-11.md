@@ -1,6 +1,6 @@
 ---
 title: "lm-eval 0.4.11 · VLLM_VLM.loglikelihood_rolling 增加显式参数 disable_tqdm"
-description: "对照 lm-eval 的 0.4.10 和 0.4.11 两份 Python 发行文件，VLLM_VLM.loglikelihood_rolling 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "调用处还没动，形参表已经加了把椅子。VLLM_VLM.loglikelihood_rolling 在 lm-eval 0.4.11 明列了 disable_tqdm，0.4.10 的签名没列这一项。"
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-13", "source": "https://pypi.org/project/lm-eval/0.4.11/#files", "publisher": "lm-eval · PyPI"}

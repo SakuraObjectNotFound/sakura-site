@@ -1,13 +1,13 @@
 ---
 title: "optimum-executorch 1.1.0 · quantization.quantize_model_ adds the named parameter qparams_algorithm"
-description: "Comparing the 0.1.0 and 1.1.0 Python distributions reveals a change to quantization.quantize_model_. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. quantization.quantize_model_ names qparams_algorithm explicitly in optimum-executorch 1.1.0. The 0.1.0 signature leaves it off the list."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/optimum-executorch/1.1.0/#files", "publisher": "optimum-executorch · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 optimum-executorch 的 0.1.0 和 1.1.0 两份 Python 发行文件，quantization.quantize_model_ 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。quantization.quantize_model_ 在 optimum-executorch 1.1.0 明列了 qparams_algorithm，0.1.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

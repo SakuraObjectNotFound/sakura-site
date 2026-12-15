@@ -1,6 +1,6 @@
 ---
 title: "langchain-openai 1.2.2 · langchain-core 的依赖声明有变化"
-description: "对照 langchain-openai 1.2.1 与 1.2.2 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "langchain-openai 1.2.1 → 1.2.2，langchain-core 的声明从「<2.0.0,>=1.3.2」变为「<2.0.0,>=1.4.0」。谁把它带进环境的？先翻发行包的直接依赖。"
 pubDate: 2026-05-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-21", "source": "https://pypi.org/project/langchain-openai/1.2.2/#files", "publisher": "langchain-openai · PyPI"}

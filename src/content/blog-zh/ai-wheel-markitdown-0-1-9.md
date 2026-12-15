@@ -1,6 +1,6 @@
 ---
 title: "markitdown 0.1.9 · certifi 的依赖声明有变化"
-description: "对照 markitdown 0.1.8 与 0.1.9 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "直接依赖改了口风，别忘了问问锁文件。markitdown 0.1.8 → 0.1.9，certifi 的声明从「未列入直接依赖」变为「>=2026.10.19」。"
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/markitdown/0.1.9/#files", "publisher": "markitdown · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "年月时长相除：Java 查询实验 divide-yearMonthDuration"
-description: "在 Java 17 中用 Saxon-HE 12.5 年月时长相除。本例并排记录每次查询返回的条目数量和内容，跟踪 divide-yearMonthDuration 在不同输入上的结果。"
+description: "每轮一样多，下一步该查条目的身份证了。从 xs:yearMonthDuration(\"P0Y0M\") div xs:double(\"0.1\") 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:yearMonthDuration → xs:string → xs:yearMonthDuration。"
 pubDate: 2026-05-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

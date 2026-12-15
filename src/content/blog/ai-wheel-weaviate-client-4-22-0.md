@@ -1,13 +1,13 @@
 ---
 title: "weaviate-client 4.22.0 · Boost.blend appears in the wheel"
-description: "A comparison of weaviate-client 4.21.3 and 4.22.0 locates a change at Boost.blend. Both original wheels are available to inspect the definition and its arguments."
+description: "Two roll calls at the same path. Only the new release answers. weaviate-client 4.22.0 defines Boost.blend. The same path in 4.21.3 has no matching definition."
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-18", "source": "https://pypi.org/project/weaviate-client/4.22.0/#files", "publisher": "weaviate-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 weaviate-client 4.21.3 与 4.22.0 的 Python 源文件，本次记录定位到 Boost.blend。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一路径两次点名，只有新版答了到。weaviate-client 4.21.3 → 4.22.0，新版源码里找到了 Boost.blend，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "kernels 0.16.1 · utils.get_kernel 增加显式参数 check_arch"
-description: "对照 kernels 的 0.16.0 和 0.16.1 两份 Python 发行文件，utils.get_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？kernels 0.16.0 → 0.16.1，utils.get_kernel 新增显式参数 check_arch。"
 pubDate: 2026-08-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-24", "source": "https://pypi.org/project/kernels/0.16.1/#files", "publisher": "kernels · PyPI"}

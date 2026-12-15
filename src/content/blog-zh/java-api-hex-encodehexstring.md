@@ -1,6 +1,6 @@
 ---
 title: "将字节显示为十六进制（Hex.encodeHexString）"
-description: "用 Apache Commons Codec 1.17.1 的 Hex.encodeHexString 将字节显示为十六进制。比较 2 组实际调用，分清返回值怎样随输入改变。"
+description: "给旧代码留张合影，升级后照着认人。用 Apache Commons Codec 1.17.1 试一次，Hex.encodeHexString(new byte[] { 10 }, true) 得到 0a，Hex.encodeHexString(new byte[] { 10 }, false) 得到 0A。"
 pubDate: 2026-04-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

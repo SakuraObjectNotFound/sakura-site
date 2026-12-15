@@ -1,6 +1,6 @@
 export const SITE_TITLE = 'objectnotfound';
-export const SITE_DESCRIPTION = 'Java tutorials, AI research and practice, a bilingual reading room, browser tools and games by objectnotfound.';
-export const SITE_DESCRIPTION_ZH = 'objectnotfound 的 Java 教程、AI 专栏、中英文阅读室、浏览器工具箱与游戏厅。';
+export const SITE_DESCRIPTION = 'Come for a Java bug, stay for AI experiments, a bilingual story and the last move that might finally make 2048. A site by objectnotfound.';
+export const SITE_DESCRIPTION_ZH = '在 objectnotfound 查一个 Java 报错，顺便跑个 AI 实验、读篇双语小说，再想想 2048 那一步到底该往哪边滑。';
 
 export const AUTHOR = SITE_TITLE;
 export const GITHUB_URL = 'https://github.com/SakuraObjectNotFound';

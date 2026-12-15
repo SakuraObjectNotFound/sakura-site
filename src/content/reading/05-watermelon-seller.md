@@ -3,8 +3,8 @@ category: essays
 weight: 5
 titleEn: "The Watermelon Seller"
 titleZh: "卖瓜的人"
-descriptionEn: "Hong Ni’s 2026 essay collection traces family memory, coastal Changhua, migration, and the privacy choices behind personal writing."
-descriptionZh: "洪倪 2026 年散文集以彰化海线、家庭记忆、离乡生活与个人写作的隐私边界为线索。"
+descriptionEn: "How much of home belongs on the page? Hong Ni follows the Changhua coast to the private edge of family memory."
+descriptionZh: "离乡以后，家里的事能写到哪一页？洪倪从彰化海线写到记忆里那条看不见的界线。"
 bylineEn: "Hong Ni · essay collection"
 bylineZh: "洪倪 · 散文集"
 signalEn: "Reader poll signal · 2026 Readmoo list"

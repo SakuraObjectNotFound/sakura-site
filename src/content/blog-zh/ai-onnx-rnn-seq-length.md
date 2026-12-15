@@ -1,6 +1,6 @@
 ---
 title: "ONNX RNN：序列 长度"
-description: "在 ONNX 22 号算子集中观察循环隐状态。固定 test_rnn_seq_length 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX RNN（opset 22，test_rnn_seq_length）中，X 展平后下标 9 处的值从 10 改为 11。先别怀疑没按保存，差异确实全在容差以内。"
 pubDate: 2026-06-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

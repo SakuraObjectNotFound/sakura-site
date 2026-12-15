@@ -1,6 +1,6 @@
 ---
 title: "openinference-instrumentation 0.1.56 · TraceConfig.mask 增加显式参数 externalize"
-description: "对照 openinference-instrumentation 的 0.1.55 和 0.1.56 两份 Python 发行文件，TraceConfig.mask 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。openinference-instrumentation 0.1.55 → 0.1.56，TraceConfig.mask 新增显式参数 externalize。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/openinference-instrumentation/0.1.56/#files", "publisher": "openinference-instrumentation · PyPI"}

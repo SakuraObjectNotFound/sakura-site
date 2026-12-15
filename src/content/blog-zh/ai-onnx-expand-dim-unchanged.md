@@ -1,6 +1,6 @@
 ---
 title: "ONNX Expand：维度保持不变"
-description: "在 ONNX 13 号算子集中观察广播扩展。固定 test_expand_dim_unchanged 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 4 行变化要记。ONNX Expand（opset 13，test_expand_dim_unchanged）中，data 展平后下标 1 处的值从 2 改为 3。"
 pubDate: 2026-03-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

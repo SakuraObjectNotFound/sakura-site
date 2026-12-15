@@ -1,13 +1,13 @@
 ---
 title: "LogNormal distribution — Finding a cutoff for 90% coverage"
-description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "Compressed object size, with mean 2 and standard deviation 0.5 on the natural-log scale. Looking for the nine-tenths mark? The P90 signpost stands near 14.02407903."
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "压缩后对象的大小，取自然对数后的均值为 2，标准差为 0.5。九成的位置在哪儿？这次 P90 的路标立在约 14.02407903。"
 ---
 
 90th percentile ≈ **14.02407903**.

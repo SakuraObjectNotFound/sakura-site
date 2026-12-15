@@ -1,13 +1,13 @@
 ---
 title: "ragas 0.4.3 · dspy_adapter.create_dspy_metric appears in the wheel"
-description: "A comparison of ragas 0.4.2 and 0.4.3 locates a change at dspy_adapter.create_dspy_metric. Both original wheels are available to inspect the definition and its arguments."
+description: "ragas 0.4.3 defines dspy_adapter.create_dspy_metric. The same path in 0.4.2 has no matching definition. Check the address before putting this name on speed dial."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-13", "source": "https://pypi.org/project/ragas/0.4.3/#files", "publisher": "ragas · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 ragas 0.4.2 与 0.4.3 的 Python 源文件，本次记录定位到 dspy_adapter.create_dspy_metric。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "ragas 0.4.2 → 0.4.3，新版源码里找到了 dspy_adapter.create_dspy_metric，旧包同一路径没有对应定义。先认门牌，再决定要不要把它写进调用代码。"
 updatedDate: 2026-12-12
 ---
 

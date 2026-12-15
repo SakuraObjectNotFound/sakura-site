@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Sizing the share above a cutoff"
-description: "Messages per fixed window with a mean of four. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "Messages per fixed window with a mean of four (threshold 4). Cross equality off the list. The probability of a strict overrun is about 37.116306%."
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条，阈值为 4。把“刚好等于”请出名单，严格超限的概率约为 37.116306%。"
 ---
 
 Probability above the cutoff ≈ **37.116306%**.

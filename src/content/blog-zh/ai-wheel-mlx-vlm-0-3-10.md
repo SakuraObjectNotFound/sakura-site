@@ -1,6 +1,6 @@
 ---
 title: "mlx-vlm 0.3.10 · chat_ui.chat 增加显式参数 top_p"
-description: "对照 mlx-vlm 的 0.3.9 和 0.3.10 两份 Python 发行文件，chat_ui.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。从 mlx-vlm 0.3.9 升到 0.3.10，top_p 出现在 chat_ui.chat 的显式形参里。"
 pubDate: 2026-01-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-28", "source": "https://pypi.org/project/mlx-vlm/0.3.10/#files", "publisher": "mlx-vlm · PyPI"}

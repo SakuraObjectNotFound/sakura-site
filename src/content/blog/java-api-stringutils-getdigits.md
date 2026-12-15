@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.getDigits with contrasting Java inputs"
-description: "Trace StringUtils.getDigits in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Two rounds for the same helper. How long does intuition hold up? In Apache Commons Lang 3.17.0, StringUtils.getDigits(\"1000$\") returns 1000 and StringUtils.getDigits(\"(541) 754-3010\") returns 5417543010."
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.getDigits 提取文本中的数字字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，StringUtils.getDigits(\"1000$\") 得到 1000，StringUtils.getDigits(\"(541) 754-3010\") 得到 5417543010。"
 ---
 
 `StringUtils.getDigits("1000$")` yields `1000` and `StringUtils.getDigits("(541) 754-3010")` yields `5417543010`. Run both calls again after upgrading the library and check the results against this pair.

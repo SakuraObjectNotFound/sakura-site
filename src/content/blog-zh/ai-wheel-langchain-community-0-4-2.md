@@ -1,6 +1,6 @@
 ---
 title: "langchain-community 0.4.2 · FAISS.load_local 增加显式参数 io_flags"
-description: "对照 langchain-community 的 0.4.1 和 0.4.2 两份 Python 发行文件，FAISS.load_local 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。从 langchain-community 0.4.1 升到 0.4.2，io_flags 出现在 FAISS.load_local 的显式形参里。"
 pubDate: 2026-05-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-22", "source": "https://pypi.org/project/langchain-community/0.4.2/#files", "publisher": "langchain-community · PyPI"}

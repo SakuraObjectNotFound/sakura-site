@@ -1,6 +1,6 @@
 ---
 title: "ONNX Conv：自动填充以保持尺寸"
-description: "在 ONNX 22 号算子集中观察卷积窗口。固定 test_conv_with_autopad_same 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX Conv 的 test_conv_with_autopad_same 样例里，x 展平后下标 12 处的值从 12 改为 13，其余输入不动。只有一个位置的变化超过了容差。猜猜在哪儿？"
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.3.10 · chat_ui.chat adds the named parameter top_p"
-description: "Comparing the 0.3.9 and 0.3.10 Python distributions reveals a change to chat_ui.chat. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? Compare chat_ui.chat in mlx-vlm 0.3.9 and 0.3.10. The newer signature names top_p explicitly."
 pubDate: 2026-01-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-28", "source": "https://pypi.org/project/mlx-vlm/0.3.10/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.3.9 和 0.3.10 两份 Python 发行文件，chat_ui.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。从 mlx-vlm 0.3.9 升到 0.3.10，top_p 出现在 chat_ui.chat 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

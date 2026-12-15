@@ -1,6 +1,6 @@
 ---
 title: "deepeval 4.3.5 · DuplexExchange.run 增加显式参数 prepared_barge"
-description: "对照 deepeval 的 4.3.4 和 4.3.5 两份 Python 发行文件，DuplexExchange.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。deepeval 4.3.4 → 4.3.5，DuplexExchange.run 新增显式参数 prepared_barge。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://pypi.org/project/deepeval/4.3.5/#files", "publisher": "deepeval · PyPI"}

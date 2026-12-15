@@ -1,13 +1,13 @@
 ---
 title: "openrouter 0.10.0 · Models.list adds the named parameter q"
-description: "Comparing the 0.9.2 and 0.10.0 Python distributions reveals a change to Models.list. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. openrouter 0.10.0 adds q to the named parameters of Models.list compared with 0.9.2."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/openrouter/0.10.0/#files", "publisher": "openrouter · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openrouter 的 0.9.2 和 0.10.0 两份 Python 发行文件，Models.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。openrouter 0.9.2 → 0.10.0，Models.list 新增显式参数 q。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Laplace distribution — Converting a tail into an expected count"
-description: "A positional residual centred at zero with scale two pixels. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A positional residual centred at zero with scale two pixels (cutoff 3). Budget for a thousand trials and the expected overrun count lands near 111.56508007."
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "以零为中心、尺度为 2 像素的位置残差。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "以零为中心、尺度为 2 像素的位置残差，超限门槛为 3。给一千次试验备本账，超限次数的期望约为 111.56508007。"
 ---
 
 Expected count per 1,000 trials ≈ **111.56508007**.

@@ -1,13 +1,13 @@
 ---
 title: "openai 3.22.0 · Templates.create adds the named parameter desktop"
-description: "Comparing the 3.21.0 and 3.22.0 Python distributions reveals a change to Templates.create. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Templates.create in openai 3.21.0 and 3.22.0. The newer signature names desktop explicitly. It’s on the nameplate now. Did your old code ever pass it?"
 pubDate: 2026-09-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-29", "source": "https://pypi.org/project/openai/3.22.0/#files", "publisher": "openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 openai 的 3.21.0 和 3.22.0 两份 Python 发行文件，Templates.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 openai 3.21.0 升到 3.22.0，desktop 出现在 Templates.create 的显式形参里。新版把名字写在明处了，旧代码传过它吗？"
 updatedDate: 2026-12-12
 ---
 

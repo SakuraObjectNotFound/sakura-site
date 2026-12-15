@@ -1,6 +1,6 @@
 ---
 title: "Choosing checkpoints for a long game-agent test"
-description: "Gamer studies a game agent that combines perception, memory and multi-step decisions. The outcome of a long session can obscure the moment the agent lost track of its objective."
+description: "A last-second loss may start on turn one. Pick save points in a long Gamer run to recover the decisions that mattered."
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://arxiv.org/abs/2611.18397v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "Gamer 研究结合感知、记忆与多步决策来玩游戏。长时间任务的最终胜负往往掩盖了哪一步开始偏离目标。"
+summaryZh: "输在最后一秒，错可能出在第一回合。给 Gamer 的长局挑几个存档点，把关键决定翻出来。"
 ---
 
 ## Replay the fork in the road

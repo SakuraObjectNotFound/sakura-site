@@ -1,6 +1,6 @@
 ---
 title: "groq 1.1.0 · 安装所需的 Python 版本"
-description: "对照 groq 1.0.0 与 1.1.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "升级清单上，别漏了那位负责念清单的解释器。groq 1.0.0 → 1.1.0，Requires-Python 的声明从「>=3.9」变为「>=3.10」。"
 pubDate: 2026-03-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-08", "source": "https://pypi.org/project/groq/1.1.0/#files", "publisher": "groq · PyPI"}

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "阎罗"
-description: "两位自称夜里做阎罗的人，核对起昨夜的差事。"
+description: "两位阎罗碰面，聊起昨夜值班的事。谁的交班记录对得上？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

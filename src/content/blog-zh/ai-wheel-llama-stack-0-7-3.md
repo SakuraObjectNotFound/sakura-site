@@ -1,6 +1,6 @@
 ---
 title: "llama-stack 0.7.3 · VectorIORouter.openai_attach_file_to_vector_store 增加显式参数 request"
-description: "对照 llama-stack 的 0.4.7 和 0.7.3 两份 Python 发行文件，VectorIORouter.openai_attach_file_to_vector_store 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。VectorIORouter.openai_attach_file_to_vector_store 在 llama-stack 0.7.3 明列了 request，0.4.7 的签名没列这一项。"
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/llama-stack/0.7.3/#files", "publisher": "llama-stack · PyPI"}

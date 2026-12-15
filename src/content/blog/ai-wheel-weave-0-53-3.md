@@ -1,13 +1,13 @@
 ---
 title: "weave 0.53.3 · WeaveClient.add_cost adds the named parameter cache_read_input_token_cost"
-description: "Comparing the 0.53.2 and 0.53.3 Python distributions reveals a change to WeaveClient.add_cost. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. WeaveClient.add_cost names cache_read_input_token_cost explicitly in weave 0.53.3. The 0.53.2 signature leaves it off the list."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/weave/0.53.3/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.53.2 和 0.53.3 两份 Python 发行文件，WeaveClient.add_cost 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。WeaveClient.add_cost 在 weave 0.53.3 明列了 cache_read_input_token_cost，0.53.2 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

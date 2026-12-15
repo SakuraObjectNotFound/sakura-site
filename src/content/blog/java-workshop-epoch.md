@@ -1,13 +1,13 @@
 ---
 title: "Splitting pre-epoch millisecond timestamps"
-description: "An archive partitions records by epoch second, including millisecond values before 1970."
+description: "Turn the clock to a millisecond before the epoch and split the result. An archive partitions records by epoch second, including millisecond values before 1970."
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
+summaryZh: "把时针拨到纪元前一毫秒，秒数和余数怎么分？历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
 ---
 
 Archive date 2026-03-22. First published on 2026-12-12.

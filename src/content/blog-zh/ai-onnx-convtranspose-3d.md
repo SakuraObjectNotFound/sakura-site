@@ -1,6 +1,6 @@
 ---
 title: "ONNX ConvTranspose：3 维"
-description: "在 ONNX 22 号算子集中观察转置卷积。固定 test_convtranspose_3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 54 行变化要记。ONNX ConvTranspose（opset 22，test_convtranspose_3d）中，X 展平后下标 30 处的值从 30 改为 31。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

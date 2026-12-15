@@ -1,13 +1,13 @@
 ---
 title: "google-adk 2.16.0 · google-genai in the dependency manifest"
-description: "Compare the google-adk manifests for 2.15.1 and 2.16.0 to see how google-genai affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In google-adk, google-genai went from “<3,>=2.34” in 2.15.1 to “<4,>=2.34” in 2.16.0."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/google-adk/2.16.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 2.15.1 与 2.16.0 的发行元数据，检查 google-genai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。google-adk 2.15.1 → 2.16.0，google-genai 的声明从「<3,>=2.34」变为「<4,>=2.34」。"
 updatedDate: 2026-12-12
 ---
 

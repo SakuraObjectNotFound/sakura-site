@@ -1,13 +1,13 @@
 ---
 title: "scikit-learn 1.9.1 · linalg.eig appears in the wheel"
-description: "A comparison of scikit-learn 1.9.0 and 1.9.1 locates a change at linalg.eig. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. scikit-learn 1.9.1 defines linalg.eig. The same path in 1.9.0 has no matching definition."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://pypi.org/project/scikit-learn/1.9.1/#files", "publisher": "scikit-learn · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 scikit-learn 1.9.0 与 1.9.1 的 Python 源文件，本次记录定位到 linalg.eig。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。scikit-learn 1.9.0 → 1.9.1，新版源码里找到了 linalg.eig，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

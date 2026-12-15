@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceMin：bool 输入"
-description: "在 ONNX 20 号算子集中观察沿轴取最小值。固定 test_reduce_min_bool_inputs 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX ReduceMin 的 test_reduce_min_bool_inputs 样例里，data 展平后下标 4 处的值从 False 改为 True，其余输入不动。满场输出，只有一处举手说数值变了。"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

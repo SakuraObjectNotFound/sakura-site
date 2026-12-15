@@ -1,6 +1,6 @@
 ---
 title: "ONNX Max：逐元素最大值的单点扰动"
-description: "在 ONNX 13 号算子集中观察逐元素最大值。固定 test_max_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "先别怀疑没按保存，差异确实全在容差以内。ONNX Max（opset 13，test_max_example）中，data_0 展平后下标 1 处的值从 2 改为 3。"
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

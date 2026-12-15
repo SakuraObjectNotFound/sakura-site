@@ -1,6 +1,6 @@
 ---
 title: "判断 ASCII 数字字符（CharUtils.isAsciiNumeric）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiNumeric 判断 ASCII 数字字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两个例子轮番上阵，看看直觉能守住几轮。用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiNumeric('a') 得到 false，CharUtils.isAsciiNumeric('3') 得到 true。"
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

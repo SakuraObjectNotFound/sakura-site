@@ -1,6 +1,6 @@
 ---
 title: "升级 Safetensors 后先核对写入元数据"
-description: "6 月 9 日的 Safetensors 0.8.0 改动了底层 serialize 和 serialize_file 的输入，张量说明改用 TensorSpec；发布说明还记录了写入期间释放 GIL。"
+description: "张量出门要换证件了。Safetensors 0.8.0 改用 TensorSpec 描述元数据，顺带看看写入时 GIL 什么时候松手。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

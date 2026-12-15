@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.0 · BboxLoss.forward adds the named parameter imgsz"
-description: "Comparing the 8.3.253 and 8.4.0 Python distributions reveals a change to BboxLoss.forward. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? BboxLoss.forward names imgsz explicitly in ultralytics 8.4.0. The 8.3.253 signature leaves it off the list."
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/ultralytics/8.4.0/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 ultralytics 的 8.3.253 和 8.4.0 两份 Python 发行文件，BboxLoss.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？BboxLoss.forward 在 ultralytics 8.4.0 明列了 imgsz，8.3.253 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

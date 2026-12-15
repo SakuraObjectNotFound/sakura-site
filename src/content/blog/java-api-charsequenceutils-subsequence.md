@@ -1,13 +1,13 @@
 ---
 title: "Testing CharSequenceUtils.subSequence with contrasting Java inputs"
-description: "Trace CharSequenceUtils.subSequence in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A two-minute interview for a Java helper. In Apache Commons Lang 3.17.0, CharSequenceUtils.subSequence(\"012\", 0) returns 012 and CharSequenceUtils.subSequence(\"012\", 2) returns 2."
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharSequenceUtils.subSequence 截取字符序列的一段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "给这位工具类同事做个两分钟面试。用 Apache Commons Lang 3.17.0 试一次，CharSequenceUtils.subSequence(\"012\", 0) 得到 012，CharSequenceUtils.subSequence(\"012\", 2) 得到 2。"
 ---
 
 `CharSequenceUtils.subSequence("012", 0)` yields `012` and `CharSequenceUtils.subSequence("012", 2)` yields `2`. Run both calls again after upgrading the library and check the results against this pair.

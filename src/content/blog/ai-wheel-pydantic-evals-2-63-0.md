@@ -1,13 +1,13 @@
 ---
 title: "pydantic-evals 2.63.0 · Dataset.evaluate adds the named parameter task_timeout"
-description: "Comparing the 2.62.0 and 2.63.0 Python distributions reveals a change to Dataset.evaluate. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. Compare Dataset.evaluate in pydantic-evals 2.62.0 and 2.63.0. The newer signature names task_timeout explicitly."
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-28", "source": "https://pypi.org/project/pydantic-evals/2.63.0/#files", "publisher": "pydantic-evals · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-evals 的 2.62.0 和 2.63.0 两份 Python 发行文件，Dataset.evaluate 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。从 pydantic-evals 2.62.0 升到 2.63.0，task_timeout 出现在 Dataset.evaluate 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

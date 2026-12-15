@@ -1,13 +1,13 @@
 ---
 title: "F distribution — Estimating a tail after the first cutoff"
-description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A ratio of independent variance estimates with five numerator and twelve denominator degrees of freedom (thresholds 0.7 → 2). Move the starting line up one gate. The conditional chance of clearing the next is about 23.806799%."
 pubDate: 2026-07-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "两个独立方差估计之比，分子与分母自由度为 5 和 12，两道门槛为 0.7 → 2。起跑线往前挪一道，越过下一关的条件概率约为 23.806799%。"
 ---
 
 Conditional probability ≈ **23.806799%**.

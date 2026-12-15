@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.14.0 · run_loop.get_new_response adds the named parameter bindings"
-description: "Comparing the 0.13.6 and 0.14.0 Python distributions reveals a change to run_loop.get_new_response. The source definitions identify the named parameters and which ones have no default."
+description: "run_loop.get_new_response names bindings explicitly in openai-agents 0.14.0. The 0.13.6 signature leaves it off the list. The call site hasn’t moved. The signature pulled up another chair."
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-15", "source": "https://pypi.org/project/openai-agents/0.14.0/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.13.6 和 0.14.0 两份 Python 发行文件，run_loop.get_new_response 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "run_loop.get_new_response 在 openai-agents 0.14.0 明列了 bindings，0.13.6 的签名没列这一项。调用处还没动，形参表已经加了把椅子。"
 updatedDate: 2026-12-12
 ---
 

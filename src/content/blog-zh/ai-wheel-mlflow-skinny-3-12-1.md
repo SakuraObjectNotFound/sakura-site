@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.12.1 · pyfunc.save_model 增加显式参数 uv_project_path"
-description: "对照 mlflow-skinny 的 3.8.2 和 3.12.1 两份 Python 发行文件，pyfunc.save_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "pyfunc.save_model 在 mlflow-skinny 3.12.1 明列了 uv_project_path，3.8.2 的签名没列这一项。签名多了位来客，先别急着给它填值。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/mlflow-skinny/3.12.1/#files", "publisher": "mlflow-skinny · PyPI"}

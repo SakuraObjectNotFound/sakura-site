@@ -1,13 +1,13 @@
 ---
 title: "Hardmax in ONNX — default axis"
-description: "Trace Hardmax on fixture test_hardmax_default_axis at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A single edit gets 2 replies in changed output values. In test_hardmax_default_axis (opset 13), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察最大项独热掩码。固定 test_hardmax_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "一处小改动，在输出端收到了 2 份回信。ONNX Hardmax（opset 13，test_hardmax_default_axis）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 A score can move while the winning position keeps the same one-hot mask.

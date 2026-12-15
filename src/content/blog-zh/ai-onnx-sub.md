@@ -1,6 +1,6 @@
 ---
 title: "ONNX Sub：广播减法的单点扰动，输入形状为 [3, 4, 5]"
-description: "在 ONNX 14 号算子集中观察广播减法。固定 test_sub 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？在 ONNX Sub 的 test_sub 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 pubDate: 2026-09-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

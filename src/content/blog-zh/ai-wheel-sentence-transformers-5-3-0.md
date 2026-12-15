@@ -1,6 +1,6 @@
 ---
 title: "sentence-transformers 5.3.0 · ContrastiveTensionLoss.forward 允许省略 labels"
-description: "对照 sentence-transformers 的 5.2.3 和 5.3.0 两份 Python 发行文件，ContrastiveTensionLoss.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "sentence-transformers 5.2.3 → 5.3.0，ContrastiveTensionLoss.forward 的 labels 可以省略了。必填栏少了一项，谁松了口气？"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/sentence-transformers/5.3.0/#files", "publisher": "sentence-transformers · PyPI"}

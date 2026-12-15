@@ -1,13 +1,13 @@
 ---
 title: "onnxscript 0.7.2 · core.aten_mean adds the named parameter dtype"
-description: "Comparing the 0.7.1 and 0.7.2 Python distributions reveals a change to core.aten_mean. The source definitions identify the named parameters and which ones have no default."
+description: "Give that old call a checkup against the new parameter list. Compare core.aten_mean in onnxscript 0.7.1 and 0.7.2. The newer signature names dtype explicitly."
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-09", "source": "https://pypi.org/project/onnxscript/0.7.2/#files", "publisher": "onnxscript · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 onnxscript 的 0.7.1 和 0.7.2 两份 Python 发行文件，core.aten_mean 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给旧调用做体检，先摸清新版的形参。从 onnxscript 0.7.1 升到 0.7.2，dtype 出现在 core.aten_mean 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

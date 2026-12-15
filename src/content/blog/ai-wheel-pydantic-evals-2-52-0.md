@@ -1,13 +1,13 @@
 ---
 title: "pydantic-evals 2.52.0 · EvaluationReport.console_table adds the named parameter ascii_only"
-description: "Comparing the 1.107.7 and 2.52.0 Python distributions reveals a change to EvaluationReport.console_table. The source definitions identify the named parameters and which ones have no default."
+description: "Zoom past the package name and into the signature to spot this one. EvaluationReport.console_table names ascii_only explicitly in pydantic-evals 2.52.0. The 1.107.7 signature leaves it off the list."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/pydantic-evals/2.52.0/#files", "publisher": "pydantic-evals · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-evals 的 1.107.7 和 2.52.0 两份 Python 发行文件，EvaluationReport.console_table 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "只看包名看不出这点变化，放大到函数签名试试。EvaluationReport.console_table 在 pydantic-evals 2.52.0 明列了 ascii_only，1.107.7 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

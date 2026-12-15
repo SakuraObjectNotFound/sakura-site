@@ -1,13 +1,13 @@
 ---
 title: "keras 3.16.0 · rnn.cudnn_ok adds the named parameter activation"
-description: "Comparing the 3.12.4 and 3.16.0 Python distributions reveals a change to rnn.cudnn_ok. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. Compare rnn.cudnn_ok in keras 3.12.4 and 3.16.0. The newer signature names activation explicitly."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/keras/3.16.0/#files", "publisher": "keras · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras 的 3.12.4 和 3.16.0 两份 Python 发行文件，rnn.cudnn_ok 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。从 keras 3.12.4 升到 3.16.0，activation 出现在 rnn.cudnn_ok 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

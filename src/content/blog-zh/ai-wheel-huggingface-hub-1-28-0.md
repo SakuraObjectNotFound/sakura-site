@@ -1,6 +1,6 @@
 ---
 title: "huggingface-hub 1.28.0 · HfApi.update_inference_endpoint 增加显式参数 tensor_parallel_size"
-description: "对照 huggingface-hub 的 1.27.0 和 1.28.0 两份 Python 发行文件，HfApi.update_inference_endpoint 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。HfApi.update_inference_endpoint 在 huggingface-hub 1.28.0 明列了 tensor_parallel_size，1.27.0 的签名没列这一项。"
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-18", "source": "https://pypi.org/project/huggingface-hub/1.28.0/#files", "publisher": "huggingface-hub · PyPI"}

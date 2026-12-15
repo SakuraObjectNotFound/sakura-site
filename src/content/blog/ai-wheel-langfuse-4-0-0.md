@@ -1,13 +1,13 @@
 ---
 title: "langfuse 4.0.0 · HttpClient.stream adds the named parameter force_multipart"
-description: "Comparing the 3.14.5 and 4.0.0 Python distributions reveals a change to HttpClient.stream. The source definitions identify the named parameters and which ones have no default."
+description: "HttpClient.stream names force_multipart explicitly in langfuse 4.0.0. The 3.14.5 signature leaves it off the list. Pairing old code with new docs? Circle this name."
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-10", "source": "https://pypi.org/project/langfuse/4.0.0/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langfuse 的 3.14.5 和 4.0.0 两份 Python 发行文件，HttpClient.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "HttpClient.stream 在 langfuse 4.0.0 明列了 force_multipart，3.14.5 的签名没列这一项。老版本和新文档同桌时，这个名字值得圈出来。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "label-studio-sdk 2.0.22 · PromptsClient.subset_tasks 增加显式参数 alignment_class"
-description: "对照 label-studio-sdk 的 2.0.21 和 2.0.22 两份 Python 发行文件，PromptsClient.subset_tasks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "只看包名看不出这点变化，放大到函数签名试试。从 label-studio-sdk 2.0.21 升到 2.0.22，alignment_class 出现在 PromptsClient.subset_tasks 的显式形参里。"
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/label-studio-sdk/2.0.22/#files", "publisher": "label-studio-sdk · PyPI"}

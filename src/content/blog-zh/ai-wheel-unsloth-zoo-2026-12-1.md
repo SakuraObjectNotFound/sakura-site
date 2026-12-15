@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.12.1 · matmul.lane_qmm_geometry 增加显式参数 bits"
-description: "对照 unsloth-zoo 的 2026.11.13 和 2026.12.1 两份 Python 发行文件，matmul.lane_qmm_geometry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "这个名字终于能在签名里点到了。从 unsloth-zoo 2026.11.13 升到 2026.12.1，bits 出现在 matmul.lane_qmm_geometry 的显式形参里。"
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-04", "source": "https://pypi.org/project/unsloth-zoo/2026.12.1/#files", "publisher": "unsloth-zoo · PyPI"}

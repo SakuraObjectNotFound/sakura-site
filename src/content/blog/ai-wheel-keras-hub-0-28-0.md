@@ -1,13 +1,13 @@
 ---
 title: "keras-hub 0.28.0 · Gemma4MoEBlock.call adds the named parameter dispatch_weights"
-description: "Comparing the 0.27.1 and 0.28.0 Python distributions reveals a change to Gemma4MoEBlock.call. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare Gemma4MoEBlock.call in keras-hub 0.27.1 and 0.28.0. The newer signature names dispatch_weights explicitly."
 pubDate: 2026-04-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-16", "source": "https://pypi.org/project/keras-hub/0.28.0/#files", "publisher": "keras-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras-hub 的 0.27.1 和 0.28.0 两份 Python 发行文件，Gemma4MoEBlock.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 keras-hub 0.27.1 升到 0.28.0，dispatch_weights 出现在 Gemma4MoEBlock.call 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

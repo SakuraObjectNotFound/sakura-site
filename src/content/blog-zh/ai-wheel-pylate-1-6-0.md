@@ -1,6 +1,6 @@
 ---
 title: "pylate 1.6.0 · ColBERT.encode 增加显式参数 output_value"
-description: "对照 pylate 的 1.5.1 和 1.6.0 两份 Python 发行文件，ColBERT.encode 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？pylate 1.5.1 → 1.6.0，ColBERT.encode 新增显式参数 output_value。"
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://pypi.org/project/pylate/1.6.0/#files", "publisher": "pylate · PyPI"}

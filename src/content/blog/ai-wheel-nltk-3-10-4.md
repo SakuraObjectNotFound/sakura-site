@@ -1,13 +1,13 @@
 ---
 title: "nltk 3.10.4 · toolbox.remove_blanks adds the named parameter _depth"
-description: "Comparing the 3.10.3 and 3.10.4 Python distributions reveals a change to toolbox.remove_blanks. The source definitions identify the named parameters and which ones have no default."
+description: "A new face on the parameter list. Can your wrapper pass it through? nltk 3.10.4 adds _depth to the named parameters of toolbox.remove_blanks compared with 3.10.3."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/nltk/3.10.4/#files", "publisher": "nltk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 nltk 的 3.10.3 和 3.10.4 两份 Python 发行文件，toolbox.remove_blanks 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "参数表有了新面孔，看看封装层能不能把它递进去。nltk 3.10.3 → 3.10.4，toolbox.remove_blanks 新增显式参数 _depth。"
 updatedDate: 2026-12-12
 ---
 

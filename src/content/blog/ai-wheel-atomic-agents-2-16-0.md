@@ -1,13 +1,13 @@
 ---
 title: "atomic-agents 2.16.0 · message_payloads.write_messages appears in the wheel"
-description: "A comparison of atomic-agents 2.15.0 and 2.16.0 locates a change at message_payloads.write_messages. Both original wheels are available to inspect the definition and its arguments."
+description: "atomic-agents 2.16.0 defines message_payloads.write_messages. The same path in 2.15.0 has no matching definition. Found the name. Now read the signatures on the guest book."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/atomic-agents/2.16.0/#files", "publisher": "atomic-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 atomic-agents 2.15.0 与 2.16.0 的 Python 源文件，本次记录定位到 message_payloads.write_messages。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "atomic-agents 2.15.0 → 2.16.0，新版源码里找到了 message_payloads.write_messages，旧包同一路径没有对应定义。名字找到了，接着看看签名里写了谁。"
 updatedDate: 2026-12-12
 ---
 

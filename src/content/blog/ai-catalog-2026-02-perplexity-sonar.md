@@ -1,13 +1,13 @@
 ---
 title: "sonar on perplexity: the input rate record"
-description: "The 2026-02-17 catalog entry for sonar records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.009192."
+description: "A long question and a short answer. Which side runs up the bill? Price 8,192 input and 1,000 output tokens for sonar on perplexity using the 2026-02-17 Models.dev snapshot. Base text cost comes to about USD 0.009192."
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/perplexity/models/sonar.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "perplexity"]
 featured: false
 draft: false
-summaryZh: "2026-02-17 的 Models.dev 记录列出了 sonar 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.009192 美元。"
+summaryZh: "长问题、短回答，账单偏向哪一头？2026-02-17 的 Models.dev 给 perplexity 上的 sonar 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.009192 美元。"
 updatedDate: 2026-12-12
 ---
 

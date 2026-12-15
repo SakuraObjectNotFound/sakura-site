@@ -1,6 +1,6 @@
 ---
 title: "trulens-core 2.7.0 · Metric.on_prompt 的新定义"
-description: "逐项比对 trulens-core 2.6.0 与 2.7.0 的 Python 源文件，本次记录定位到 Metric.on_prompt。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "别急着怪编辑器没补全，先看它打开的是哪一版。trulens-core 2.6.0 → 2.7.0，新版源码里找到了 Metric.on_prompt，旧包同一路径没有对应定义。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/trulens-core/2.7.0/#files", "publisher": "trulens-core · PyPI"}

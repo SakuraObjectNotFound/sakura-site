@@ -1,6 +1,6 @@
 ---
 title: "ONNX Softmax：使用默认轴"
-description: "在 ONNX 13 号算子集中观察归一化概率。固定 test_softmax_default_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 5 处变化。在 ONNX Softmax 的 test_softmax_default_axis 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

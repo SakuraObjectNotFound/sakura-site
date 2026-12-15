@@ -1,6 +1,6 @@
 ---
 title: "用 SSE 在 Spring Boot 里流式返回 LLM 响应"
-description: "用 WebFlux + SSE 把 Spring AI 的 token 流式送到浏览器，并处理 Nginx、Cloudflare、超时和取消。"
+description: "别让用户对着转圈动画练耐心。用 Spring Boot 和 SSE 把模型回复一段段送到页面，看断开连接时谁来收尾。"
 pubDate: 2026-11-24
 updatedDate: "2026-12-12"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]

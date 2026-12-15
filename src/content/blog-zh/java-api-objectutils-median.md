@@ -1,6 +1,6 @@
 ---
 title: "从可排序输入取中间值（ObjectUtils.median）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.median 从可排序输入取中间值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.median(\"foo\") 得到 foo，ObjectUtils.median(\"foo\", \"bar\") 得到 bar。"
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

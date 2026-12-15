@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 2.25.0 · Agent.run adds the named parameter user_prompt"
-description: "Comparing the 2.24.1 and 2.25.0 Python distributions reveals a change to Agent.run. The source definitions identify the named parameters and which ones have no default."
+description: "haystack-ai 2.25.0 adds user_prompt to the named parameters of Agent.run compared with 2.24.1. Overlay both signatures and this name pops out."
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/haystack-ai/2.25.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.24.1 和 2.25.0 两份 Python 发行文件，Agent.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "haystack-ai 2.24.1 → 2.25.0，Agent.run 新增显式参数 user_prompt。把两版签名叠在一起，这个名字就冒出来了。"
 updatedDate: 2026-12-12
 ---
 

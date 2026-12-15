@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceSumSquare：沿负轴归约并保留维度"
-description: "在 ONNX 18 号算子集中观察沿轴求平方和。固定 test_reduce_sum_square_negative_axes_keepdims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端只留下一枚超过容差的脚印。在 ONNX ReduceSumSquare 的 test_reduce_sum_square_negative_axes_keepdims_example 样例里，data 展平后下标 6 处的值从 7 改为 8，其余输入不动。"
 pubDate: 2026-07-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

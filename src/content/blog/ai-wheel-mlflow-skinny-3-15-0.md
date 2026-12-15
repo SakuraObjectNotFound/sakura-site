@@ -1,13 +1,13 @@
 ---
 title: "mlflow-skinny 3.15.0 · api.get_config adds the named parameter request"
-description: "Comparing the 3.14.0 and 3.15.0 Python distributions reveals a change to api.get_config. The source definitions identify the named parameters and which ones have no default."
+description: "Compare api.get_config in mlflow-skinny 3.14.0 and 3.15.0. The newer signature names request explicitly. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/mlflow-skinny/3.15.0/#files", "publisher": "mlflow-skinny · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 mlflow-skinny 的 3.14.0 和 3.15.0 两份 Python 发行文件，api.get_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 mlflow-skinny 3.14.0 升到 3.15.0，request 出现在 api.get_config 的显式形参里。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

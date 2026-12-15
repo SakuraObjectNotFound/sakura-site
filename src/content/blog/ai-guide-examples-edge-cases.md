@@ -1,6 +1,6 @@
 ---
 title: "Teach a prompt the boundary between a fault and a feature request"
-description: "Give an assistant two easily confused ticket examples and check its classifications on unseen sentences. The exercise only needs text chat."
+description: "“Where’s that button?” could be a bug or a wish. Teach three ticket labels with two tricky examples, then try a fresh sentence."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
@@ -8,7 +8,7 @@ tags: ["AI Guide", "Prompting"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "三种工单标签，先给两个容易混淆的例子，再用没有示范过的句子验收。全程只需要文本对话。"
+summaryZh: "「怎么还没有这个按钮」算故障还是建议？给三个工单标签配两道边界题，再换一句没练过的来考。"
 ---
 
 ## Prepare the exercise

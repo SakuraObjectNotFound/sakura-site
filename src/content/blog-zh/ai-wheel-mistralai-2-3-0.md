@@ -1,6 +1,6 @@
 ---
 title: "mistralai 2.3.0 · security.get_security 增加显式参数 allowed_fields"
-description: "对照 mistralai 的 2.2.0 和 2.3.0 两份 Python 发行文件，security.get_security 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？security.get_security 在 mistralai 2.3.0 明列了 allowed_fields，2.2.0 的签名没列这一项。"
 pubDate: 2026-04-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-03", "source": "https://pypi.org/project/mistralai/2.3.0/#files", "publisher": "mistralai · PyPI"}

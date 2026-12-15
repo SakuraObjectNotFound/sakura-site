@@ -1,6 +1,6 @@
 ---
 title: "ONNX TfIdfVectorizer：批量统计一元组和二元组词频，最多跳过 5 个词元"
-description: "在 ONNX 9 号算子集中观察词项权重向量。固定 test_tfidfvectorizer_tf_batch_uniandbigrams_skip5 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出集体保密，容差之外找不到一条线索。在 ONNX TfIdfVectorizer 的 test_tfidfvectorizer_tf_batch_uniandbigrams_skip5 样例里，X 展平后下标 6 处的值从 8 改为 9，其余输入不动。"
 pubDate: 2026-06-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

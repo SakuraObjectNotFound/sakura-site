@@ -1,6 +1,6 @@
 ---
 title: "互换大小写（WordUtils.swapCase）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.swapCase 互换大小写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Text 1.13.0 试一次，WordUtils.swapCase(\"I\") 得到 i，WordUtils.swapCase(\"i\") 得到 I。方法只点一次名，参数轮流上场。"
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

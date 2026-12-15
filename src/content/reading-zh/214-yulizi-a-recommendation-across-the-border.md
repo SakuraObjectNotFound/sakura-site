@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "淳于獝入赵"
-description: "把不合适的人推荐到邻国，是便宜还是耻辱？"
+description: "把自己不想用的人郑重推荐给邻国，这封荐书到底丢了谁的脸？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,13 +1,13 @@
 ---
 title: "google-adk 1.30.0 · AgentRegistry.get_mcp_toolset adds the named parameter continue_uri"
-description: "Comparing the 1.29.0 and 1.30.0 Python distributions reveals a change to AgentRegistry.get_mcp_toolset. The source definitions identify the named parameters and which ones have no default."
+description: "Overlay both signatures and this name pops out. google-adk 1.30.0 adds continue_uri to the named parameters of AgentRegistry.get_mcp_toolset compared with 1.29.0."
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-13", "source": "https://pypi.org/project/google-adk/1.30.0/#files", "publisher": "google-adk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 google-adk 的 1.29.0 和 1.30.0 两份 Python 发行文件，AgentRegistry.get_mcp_toolset 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "把两版签名叠在一起，这个名字就冒出来了。google-adk 1.29.0 → 1.30.0，AgentRegistry.get_mcp_toolset 新增显式参数 continue_uri。"
 updatedDate: 2026-12-12
 ---
 

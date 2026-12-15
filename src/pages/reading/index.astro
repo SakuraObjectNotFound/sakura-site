@@ -5,6 +5,6 @@ import ReadingLayout from '../../layouts/ReadingLayout.astro';
 
 const entries = await getCollection('reading');
 ---
-<ReadingLayout title="Reading selections" description="Explore original articles on technology papers, essays, short fiction, and Chinese fables, with source links and a closing reading reflection." alternatePath="/zh/reading/">
+<ReadingLayout title="Reading selections" description="Su Shi, strange tales and Java proposals share a bilingual reading room. Pick a page, check the sources and see what the closing question brings to mind." alternatePath="/zh/reading/">
   <ReadingIndex entries={entries} />
 </ReadingLayout>

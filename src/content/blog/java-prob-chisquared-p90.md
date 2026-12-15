@@ -1,13 +1,13 @@
 ---
 title: "ChiSquared distribution — Finding a cutoff for 90% coverage"
-description: "The sum of squares of six independent standard normal residuals. The inverse cumulative function converts a probability into the original units. Keep the requested coverage next to the resulting cutoff."
+description: "The sum of squares of six independent standard normal residuals. Feed 0.9 to the inverse CDF and collect a threshold of about 10.64464068."
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "六个独立标准正态残差的平方和。反向累计函数从概率返回原始单位。上报这个门槛时，保留原始单位和覆盖率。"
+summaryZh: "六个独立标准正态残差的平方和。把 0.9 塞进逆累计函数，换回来的门槛约为 10.64464068。"
 ---
 
 90th percentile ≈ **10.64464068**.

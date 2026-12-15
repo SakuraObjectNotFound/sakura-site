@@ -1,13 +1,13 @@
 ---
 title: "Det in ONNX — 2d"
-description: "Trace Det on fixture test_det_2d at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One changed output value is enough for a little index detective work. Hold the other inputs fixed in test_det_2d (opset 22) while flat index 2 of x goes from 2 to 3."
 pubDate: 2026-01-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察矩阵行列式。固定 test_det_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只揪出一个变化的位置，也值得顺着下标走一遍。在 ONNX Det 的 test_det_2d 样例里，x 展平后下标 2 处的值从 2 改为 3，其余输入不动。"
 ---
 
 A one-entry change depends on the rest of the matrix through its cofactor.

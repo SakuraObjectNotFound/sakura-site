@@ -1,13 +1,13 @@
 ---
 title: "Gemm in ONNX — default no bias"
-description: "Trace Gemm on fixture test_gemm_default_no_bias at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "A single edit gets 3 replies in changed output values. In test_gemm_default_no_bias (opset 13), flat index 10 of a goes from 0.791725 to 1.791725."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察矩阵乘积与偏置。固定 test_gemm_default_no_bias 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "一处小改动，在输出端收到了 3 份回信。ONNX Gemm（opset 13，test_gemm_default_no_bias）中，a 展平后下标 10 处的值从 0.791725 改为 1.791725。"
 ---
 
 A changed entry contributes along a row or column through the other matrix.

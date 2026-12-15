@@ -1,13 +1,13 @@
 ---
 title: "qdrant-client 1.19.0 · QdrantFastembedMixin.get_embedding_size now requires model_name"
-description: "Comparing the 1.18.0 and 1.19.0 Python distributions reveals a change to QdrantFastembedMixin.get_embedding_size. The source definitions identify the named parameters and which ones have no default."
+description: "Can you still hand in a blank here? qdrant-client 1.18.0 → 1.19.0 adds model_name to the parameters without defaults in QdrantFastembedMixin.get_embedding_size."
 pubDate: 2026-08-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-04", "source": "https://pypi.org/project/qdrant-client/1.19.0/#files", "publisher": "qdrant-client · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 qdrant-client 的 1.18.0 和 1.19.0 两份 Python 发行文件，QdrantFastembedMixin.get_embedding_size 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这格还能交白卷吗？qdrant-client 1.18.0 → 1.19.0，QdrantFastembedMixin.get_embedding_size 的无默认值形参里多了 model_name。"
 updatedDate: 2026-12-12
 ---
 

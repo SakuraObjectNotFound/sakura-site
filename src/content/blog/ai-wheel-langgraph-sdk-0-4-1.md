@@ -1,13 +1,13 @@
 ---
 title: "langgraph-sdk 0.4.1 · MessagesDecoder.feed appears in the wheel"
-description: "A comparison of langgraph-sdk 0.4.0 and 0.4.1 locates a change at MessagesDecoder.feed. Both original wheels are available to inspect the definition and its arguments."
+description: "langgraph-sdk 0.4.1 defines MessagesDecoder.feed. The same path in 0.4.0 has no matching definition. Spot the difference in two wheels. This time it’s a whole definition."
 pubDate: 2026-06-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-01", "source": "https://pypi.org/project/langgraph-sdk/0.4.1/#files", "publisher": "langgraph-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "逐项比对 langgraph-sdk 0.4.0 与 0.4.1 的 Python 源文件，本次记录定位到 MessagesDecoder.feed。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "langgraph-sdk 0.4.0 → 0.4.1，新版源码里找到了 MessagesDecoder.feed，旧包同一路径没有对应定义。两份源码玩找不同，这回多了一整段定义。"
 updatedDate: 2026-12-12
 ---
 

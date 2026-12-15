@@ -1,6 +1,6 @@
 ---
 title: "Gemini Notebook 更新学习工具，练习题也要能追溯出处"
-description: "Google 介绍了 Gemini Notebook 的学习功能更新，包括围绕笔记对话、录入音频和生成不同形式的练习。各项功能按公告所列范围陆续开放。"
+description: "给出题老师也留一道题。Gemini Notebook 生成练习后，能不能指出答案来自笔记的哪一段？"
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/", "publisher": "Google"}

@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.23 · muon.muon 增加显式参数 scale_eps"
-description: "对照 timm 的 1.0.22 和 1.0.23 两份 Python 发行文件，muon.muon 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "muon.muon 在 timm 1.0.23 明列了 scale_eps，1.0.22 的签名没列这一项。签名变长了一点，调用时要不要多写一项？"
 pubDate: 2026-01-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-05", "source": "https://pypi.org/project/timm/1.0.23/#files", "publisher": "timm · PyPI"}

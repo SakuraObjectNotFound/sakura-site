@@ -1,6 +1,6 @@
 ---
 title: "ONNX Reshape：零 维度"
-description: "在 ONNX 23 号算子集中观察重排形状。固定 test_reshape_zero_dim 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "动过的输入能躲过检查吗？这次输出差异都在容差内。ONNX Reshape（opset 23，test_reshape_zero_dim）中，data 展平后下标 12 处的值从 0.5680445 改为 1.568045。"
 pubDate: 2026-08-31
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

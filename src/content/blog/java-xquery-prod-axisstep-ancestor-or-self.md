@@ -1,13 +1,13 @@
 ---
 title: "Evaluating AxisStep.ancestor-or-self on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine AxisStep.ancestor-or-self. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "How many pockets will these results need? Start with <a> <b c=\"\"> <c/> </b> <d/> </a>//count(ancestor-or-self::*) on Java 17. Saxon-HE 12.5 returns these item counts in order — 4, 1, 3."
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 沿 XML 树选择节点。本例并排记录每次查询返回的条目数量和内容，跟踪 AxisStep.ancestor-or-self 在不同输入上的结果。"
+summaryZh: "结果到底要用几只口袋装？从 <a> <b c=\"\"> <c/> </b> <d/> </a>//count(ancestor-or-self::*) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 4、1、3 项。"
 ---
 
 The first query is `<a> <b c=""> <c/> </b> <d/> </a>//count(ancestor-or-self::*)`.

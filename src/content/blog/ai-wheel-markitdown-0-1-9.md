@@ -1,13 +1,13 @@
 ---
 title: "markitdown 0.1.9 · certifi in the dependency manifest"
-description: "Compare the markitdown manifests for 0.1.8 and 0.1.9 to see how certifi affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In markitdown, certifi went from “no direct entry” in 0.1.8 to “>=2026.10.19” in 0.1.9."
 pubDate: 2026-10-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-21", "source": "https://pypi.org/project/markitdown/0.1.9/#files", "publisher": "markitdown · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 markitdown 0.1.8 与 0.1.9 的发行元数据，检查 certifi 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。markitdown 0.1.8 → 0.1.9，certifi 的声明从「未列入直接依赖」变为「>=2026.10.19」。"
 updatedDate: 2026-12-12
 ---
 

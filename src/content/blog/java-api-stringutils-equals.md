@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.equals with contrasting Java inputs"
-description: "Trace StringUtils.equals in Apache Commons Codec 1.17.1 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Codec 1.17.1, StringUtils.equals(null, null) returns true and StringUtils.equals(null, \"abc\") returns false. Give null a rehearsal before it turns up in production."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Codec"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Codec 1.17.1 的 StringUtils.equals 按库的相等规则比较输入。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Codec 1.17.1 试一次，StringUtils.equals(null, null) 得到 true，StringUtils.equals(null, \"abc\") 得到 false。空值怎么处理？先让 null 在样例里走一趟。"
 ---
 
 `StringUtils.equals(null, null)` yields `true` and `StringUtils.equals(null, "abc")` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

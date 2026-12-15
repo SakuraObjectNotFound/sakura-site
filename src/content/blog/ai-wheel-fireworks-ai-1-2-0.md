@@ -1,13 +1,13 @@
 ---
 title: "fireworks-ai 1.2.0 · the Python installation requirement"
-description: "Compare the fireworks-ai manifests for 0.19.20 and 1.2.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In fireworks-ai, Requires-Python went from “>=3.10” in 0.19.20 to “>=3.9” in 1.2.0. Before pip seats the package, it needs the interpreter’s date of birth."
 pubDate: 2026-07-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-11", "source": "https://pypi.org/project/fireworks-ai/1.2.0/#files", "publisher": "fireworks-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 fireworks-ai 0.19.20 与 1.2.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "fireworks-ai 0.19.20 → 1.2.0，Requires-Python 的声明从「>=3.10」变为「>=3.9」。pip 还没请到包，先得问 Python 今年几岁。"
 updatedDate: 2026-12-12
 ---
 

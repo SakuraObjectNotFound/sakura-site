@@ -1,6 +1,6 @@
 ---
 title: "检验日时分秒时长的大于比较：Java 查询实验 dayTimeDuration-greater-than"
-description: "在 Java 17 中用 Saxon-HE 12.5 检验日时分秒时长的大于比较。本例并排记录每次查询返回的条目数量和内容，跟踪 dayTimeDuration-greater-than 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 xs:dayTimeDuration(\"P0DT0H0M0S\") le xs:dayTimeDuration(\"P0DT0H0M0S\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 pubDate: 2026-02-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

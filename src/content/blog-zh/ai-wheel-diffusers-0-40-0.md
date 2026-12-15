@@ -1,6 +1,6 @@
 ---
 title: "diffusers 0.40.0 · pipeline_loading_utils.load_sub_model 增加显式参数 dtype"
-description: "对照 diffusers 的 0.39.0 和 0.40.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。从 diffusers 0.39.0 升到 0.40.0，dtype 出现在 pipeline_loading_utils.load_sub_model 的显式形参里。"
 pubDate: 2026-08-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-20", "source": "https://pypi.org/project/diffusers/0.40.0/#files", "publisher": "diffusers · PyPI"}

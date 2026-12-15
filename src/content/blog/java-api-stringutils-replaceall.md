@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.replaceAll with contrasting Java inputs"
-description: "Trace StringUtils.replaceAll in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, StringUtils.replaceAll(\"\", \"\", \"zzz\") returns zzz and StringUtils.replaceAll(\"any\", null, \"\") returns any. Here comes null. Which side of the call gets it?"
 pubDate: 2026-10-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.replaceAll 替换正则的全部匹配。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.replaceAll(\"\", \"\", \"zzz\") 得到 zzz，StringUtils.replaceAll(\"any\", null, \"\") 得到 any。轮到 null 露面，先看看哪边接住了它。"
 ---
 
 `StringUtils.replaceAll("", "", "zzz")` yields `zzz` and `StringUtils.replaceAll("any", null, "")` yields `any`. Run both calls again after upgrading the library and check the results against this pair.

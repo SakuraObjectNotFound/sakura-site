@@ -1,6 +1,6 @@
 ---
 title: "How far down the results do readers have to look?"
-description: "Two of three queries find a useful passage in the first five results. Move one hit down two places and calculate the effect on mean reciprocal rank."
+description: "An answer slips from second to fourth. How much does the score hurt? Work out MRR@5 with three searches and two hits."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
@@ -8,7 +8,7 @@ tags: ["AI Practice Lab", "AI"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "只看前五条，三次查询里有两次找到答案。把其中一次的首条命中从第二位挪到第四位，看看分数变了多少。"
+summaryZh: "答案从第二名滑到第四名，分数会心疼多少？三次查询、两次命中，拿张纸算一遍 MRR@5。"
 ---
 
 A colleague asks which receipts to keep for a work trip by train. The first result links to the expense form. The second lists the documents they need. For this question, the first useful result is in second place.

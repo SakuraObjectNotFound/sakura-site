@@ -1,6 +1,6 @@
 ---
 title: "google-genai 2.34.0 · 安装所需的 Python 版本"
-description: "对照 google-genai 2.33.0 与 2.34.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "旧镜像拿着昨天的通行证，今天还能进吗？google-genai 2.33.0 → 2.34.0，Requires-Python 的声明从「>=3.10」变为「>=3.11」。"
 pubDate: 2026-10-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-29", "source": "https://pypi.org/project/google-genai/2.34.0/#files", "publisher": "google-genai · PyPI"}

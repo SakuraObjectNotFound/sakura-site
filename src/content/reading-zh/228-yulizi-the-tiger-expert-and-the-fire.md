@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "冯妇"
-description: "当地人口中“火”与“虎”同音，于是城里请来了一位捕虎高手。"
+description: "城里喊的是救火，赶来的却是打虎高手。方言只省了一个音，差事就全变了。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

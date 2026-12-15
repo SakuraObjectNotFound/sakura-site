@@ -1,6 +1,6 @@
 ---
 title: "ONNX CenterCropPad：裁剪 轴组 hwc"
-description: "在 ONNX 18 号算子集中观察居中裁剪与填充。固定 test_center_crop_pad_crop_axes_hwc 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入换了个数，输出也恰好只换了一个。巧合吗？在 ONNX CenterCropPad 的 test_center_crop_pad_crop_axes_hwc 样例里，x 展平后下标 240 处的值从 -0.637437 改为 0.362563，其余输入不动。"
 pubDate: 2026-05-19
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

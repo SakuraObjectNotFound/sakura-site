@@ -1,13 +1,13 @@
 ---
 title: "What an example communicates in a prompt"
-description: "A prompt can specify a task, its boundaries and its output format. A demonstration can also convey an unstated convention, such as when a field should be left empty."
+description: "You meant to teach the format. The model picked up your catchphrase too. Spot the unwritten rules hiding in a prompt example."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "提示词可以同时交代任务、边界和输出格式。一个例子还会传达没有被明说的习惯，例如什么时候应该留空。"
+summaryZh: "你只想示范输出格式，助手连你的口头禅也学了。拆开一个提示词样例，找出顺手教出去的那些规矩。"
 ---
 
 ## Worked example

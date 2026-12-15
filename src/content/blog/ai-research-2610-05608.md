@@ -1,6 +1,6 @@
 ---
 title: "Reviewing five seconds of sound and picture from Kandinsky 6.0"
-description: "The Kandinsky 6.0 Video report describes two versions for generating synchronised sound and pictures. A short clip permits separate checks of lip movement, event timing and output resolution."
+description: "Five seconds of video can take several viewings. Check Kandinsky 6.0 picture and sound separately, then see if they land on the same beat."
 pubDate: 2026-10-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-04", "source": "https://arxiv.org/abs/2610.05608v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "Kandinsky 6.0 Video 的研究报告介绍了同步生成声音和画面的两个版本。短片很适合逐项检查口型、事件出现的时刻与输出分辨率。"
+summaryZh: "五秒视频够看几遍？把 Kandinsky 6.0 的画面和声音拆开验，再合起来找那一拍的偏差。"
 ---
 
 ## Put two sound sources in five seconds

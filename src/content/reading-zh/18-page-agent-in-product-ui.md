@@ -2,7 +2,7 @@
 category: "technology"
 weight: 18
 title: "阿里 PageAgent：当网页开始接受自然语言指令"
-description: "结合阿里开源项目，看看模型如何操作现有页面，以及应用应在何处让用户确认。"
+description: "说一句话，网页就开始自己点按钮了。跟着 PageAgent 看看哪一步该停下来问你。"
 byline: "阿里 PageAgent 贡献者 · 官方项目文档"
 signal: "截至 2026-12-11，GitHub 约 2.98 万星"
 sourceLabel: "阅读 PageAgent 官方文档"

@@ -1,13 +1,13 @@
 ---
 title: "xgboost 3.2.0 · Booster.boost adds the named parameter fobj"
-description: "Comparing the 3.1.3 and 3.2.0 Python distributions reveals a change to Booster.boost. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Booster.boost in xgboost 3.1.3 and 3.2.0. The newer signature names fobj explicitly. A new face on the parameter list. Can your wrapper pass it through?"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://pypi.org/project/xgboost/3.2.0/#files", "publisher": "xgboost · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 xgboost 的 3.1.3 和 3.2.0 两份 Python 发行文件，Booster.boost 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 xgboost 3.1.3 升到 3.2.0，fobj 出现在 Booster.boost 的显式形参里。参数表有了新面孔，看看封装层能不能把它递进去。"
 updatedDate: 2026-12-12
 ---
 

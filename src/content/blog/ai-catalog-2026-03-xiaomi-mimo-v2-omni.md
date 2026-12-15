@@ -1,13 +1,13 @@
 ---
 title: "mimo-v2-omni on xiaomi: the output rate record"
-description: "The 2026-03-19 catalog entry for mimo-v2-omni records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0052768."
+description: "At xiaomi rates in Models.dev on 2026-03-19, mimo-v2-omni costs about USD 0.0052768 in base text fees for 8,192 tokens in and 1,000 out. Before editing for brevity, check which side costs more per token."
 pubDate: 2026-03-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-19", "source": "https://github.com/anomalyco/models.dev/blob/6d7719a62ae3a6ccd850df9278cb3dd8cbf563ed/providers/xiaomi/models/mimo-v2-omni.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "xiaomi"]
 featured: false
 draft: false
-summaryZh: "2026-03-19 的 Models.dev 记录列出了 mimo-v2-omni 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0052768 美元。"
+summaryZh: "按 Models.dev 2026-03-19 的 xiaomi 记录，mimo-v2-omni 输入 8,192、输出 1,000 个 token，基础文本费约 0.0052768 美元。省字之前，先查查哪一边的字更贵。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "grok-4 on xai: the output rate record"
-description: "The 2026-02-17 catalog entry for grok-4 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.039576."
+description: "At xai rates in Models.dev on 2026-02-17, grok-4 costs about USD 0.039576 in base text fees for 8,192 tokens in and 1,000 out. The menu quotes a million tokens. How much for one serving?"
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-17", "source": "https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/xai/models/grok-4.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "xai"]
 featured: false
 draft: false
-summaryZh: "2026-02-17 的 Models.dev 记录列出了 grok-4 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.039576 美元。"
+summaryZh: "按 Models.dev 2026-02-17 的 xai 记录，grok-4 输入 8,192、输出 1,000 个 token，基础文本费约 0.039576 美元。按百万标价，问一次究竟花多少？"
 updatedDate: 2026-12-12
 ---
 

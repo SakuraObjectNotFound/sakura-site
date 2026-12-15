@@ -1,6 +1,6 @@
 ---
 title: "pydantic-ai-slim 2.81.0 · Agent.from_file 增加显式参数 capability_namespace"
-description: "对照 pydantic-ai-slim 的 1.107.12 和 2.81.0 两份 Python 发行文件，Agent.from_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "Agent.from_file 在 pydantic-ai-slim 2.81.0 明列了 capability_namespace，1.107.12 的签名没列这一项。这个名字终于能在签名里点到了。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/pydantic-ai-slim/2.81.0/#files", "publisher": "pydantic-ai-slim · PyPI"}

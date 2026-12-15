@@ -1,13 +1,13 @@
 ---
 title: "Testing StringUtils.stripToNull with contrasting Java inputs"
-description: "Trace StringUtils.stripToNull in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "A boundary case hiding between two quotation marks. In Apache Commons Lang 3.17.0, StringUtils.stripToNull(\"  ab c  \") returns ab c and StringUtils.stripToNull(\"\") returns null."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 StringUtils.stripToNull 清理后将空结果归为空引用。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Lang 3.17.0 试一次，StringUtils.stripToNull(\"  ab c  \") 得到 ab c，StringUtils.stripToNull(\"\") 得到 null。"
 ---
 
 `StringUtils.stripToNull("  ab c  ")` yields `ab c` and `StringUtils.stripToNull("")` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

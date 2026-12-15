@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 1.20.0 · HfApi.run_job adds the named parameter ssh"
-description: "Comparing the 1.19.0 and 1.20.0 Python distributions reveals a change to HfApi.run_job. The source definitions identify the named parameters and which ones have no default."
+description: "Compare HfApi.run_job in huggingface-hub 1.19.0 and 1.20.0. The newer signature names ssh explicitly. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-06-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-18", "source": "https://pypi.org/project/huggingface-hub/1.20.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 1.19.0 和 1.20.0 两份 Python 发行文件，HfApi.run_job 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 huggingface-hub 1.19.0 升到 1.20.0，ssh 出现在 HfApi.run_job 的显式形参里。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

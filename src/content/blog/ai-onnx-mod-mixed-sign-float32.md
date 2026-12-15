@@ -1,13 +1,13 @@
 ---
 title: "Mod in ONNX — mixed sign float32"
-description: "Trace Mod on fixture test_mod_mixed_sign_float32 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_mod_mixed_sign_float32 (opset 13) while flat index 3 of x goes from 4.3 to 5.3. Guess how far the change travels. The output count stops at one."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察张量求余。固定 test_mod_mixed_sign_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Mod 的 test_mod_mixed_sign_float32 样例里，x 展平后下标 3 处的值从 4.3 改为 5.3，其余输入不动。先猜变化会传多远。揭晓答案，输出只动了一处。"
 ---
 
 Sign and the chosen remainder convention matter around zero.

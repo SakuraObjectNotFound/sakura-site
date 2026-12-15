@@ -1,6 +1,6 @@
 ---
 title: "将值转为文本（CharUtils.toString）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.toString 将值转为文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，CharUtils.toString('a') 得到 a，CharUtils.toString(null) 得到 null。null 也来参加测试了，给它留个座。"
 pubDate: 2026-08-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

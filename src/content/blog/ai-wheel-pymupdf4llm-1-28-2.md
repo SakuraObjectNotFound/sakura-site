@@ -1,13 +1,13 @@
 ---
 title: "pymupdf4llm 1.28.2 · document_layout.parse_document adds the named parameter render_html_tables"
-description: "Comparing the 1.28.0 and 1.28.2 Python distributions reveals a change to document_layout.parse_document. The source definitions identify the named parameters and which ones have no default."
+description: "A new name in the signature. Check the small print before filling it in. Compare document_layout.parse_document in pymupdf4llm 1.28.0 and 1.28.2. The newer signature names render_html_tables explicitly."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/pymupdf4llm/1.28.2/#files", "publisher": "pymupdf4llm · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pymupdf4llm 的 1.28.0 和 1.28.2 两份 Python 发行文件，document_layout.parse_document 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "签名多了位来客，先别急着给它填值。从 pymupdf4llm 1.28.0 升到 1.28.2，render_html_tables 出现在 document_layout.parse_document 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

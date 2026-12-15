@@ -1,13 +1,13 @@
 ---
 title: "Evaluating format-dateTime on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine format-dateTime. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "The counts finish level. Bring on the values. Start with format-dateTime on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 1, 1."
 pubDate: 2026-11-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 格式化日期时间。本例并排记录每次查询返回的条目数量和内容，跟踪 format-dateTime 在不同输入上的结果。"
+summaryZh: "数量这一关没分出胜负。让返回值上台。从 format-dateTime 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、1 项。"
 ---
 
 The first query is `format-dateTime(xs:dateTime('2015-02-15T12:00:00Z'), '[D] [MNn] [Y0001] @ [H01]:[m01] [Z]', 'en', (), 'Europe/Paris')`.

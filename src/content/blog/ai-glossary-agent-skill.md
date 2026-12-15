@@ -1,13 +1,13 @@
 ---
 title: "What belongs in an agent skill"
-description: "An agent skill can package instructions, references and supporting files for a recognisable task."
+description: "Pack an Agent Skill for its first day on the job. Which instructions, references and helper files will it need when the task arrives?"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "Skill 可以把完成某项任务需要的说明、参考资料和辅助文件放在一起，供助手在匹配任务时使用。"
+summaryZh: "给助手写份能用的交接说明。把 Agent Skill 里的步骤、参考材料和辅助文件摆开，看看哪些该随任务一起出现。"
 ---
 
 ## Worked example

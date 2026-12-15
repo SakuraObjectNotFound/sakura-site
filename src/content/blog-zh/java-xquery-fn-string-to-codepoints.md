@@ -1,6 +1,6 @@
 ---
 title: "读取文本的码点：Java 查询实验 string-to-codepoints"
-description: "在 Java 17 中用 Saxon-HE 12.5 读取文本的码点。本例并排记录每次查询返回的条目数量和内容，跟踪 string-to-codepoints 在不同输入上的结果。"
+description: "从 fn:exists(fn:string-to-codepoints(\"A String\")) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、8、1 项。同一组实验，返回队伍忽长忽短。"
 pubDate: 2026-03-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

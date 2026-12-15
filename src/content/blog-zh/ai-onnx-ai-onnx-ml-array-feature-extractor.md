@@ -1,6 +1,6 @@
 ---
 title: "ONNX ArrayFeatureExtractor：按索引提取数组特征"
-description: "在 ONNX 1 号算子集中观察提取特征列。固定 test_ai_onnx_ml_array_feature_extractor 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "给输入留个记号，输出端却找不到超出容差的痕迹。在 ONNX ArrayFeatureExtractor 的 test_ai_onnx_ml_array_feature_extractor 样例里，x 展平后下标 6 处的值从 6 改为 7，其余输入不动。"
 pubDate: 2026-08-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "惜鹳智"
-description: "一只鹳的迁巢给全城提了醒，却没给自己的巢找够高度。"
+description: "全城都从鹳的搬家里读懂了警报。再抬头看看，它把窝筑得够高吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

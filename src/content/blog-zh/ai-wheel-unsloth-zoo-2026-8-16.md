@@ -1,6 +1,6 @@
 ---
 title: "unsloth-zoo 2026.8.16 · utils.save_pretrained_gguf 增加显式参数 token"
-description: "对照 unsloth-zoo 的 2026.8.15 和 2026.8.16 两份 Python 发行文件，utils.save_pretrained_gguf 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。unsloth-zoo 2026.8.15 → 2026.8.16，utils.save_pretrained_gguf 新增显式参数 token。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/unsloth-zoo/2026.8.16/#files", "publisher": "unsloth-zoo · PyPI"}

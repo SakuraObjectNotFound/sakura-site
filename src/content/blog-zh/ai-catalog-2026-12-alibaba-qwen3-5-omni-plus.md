@@ -1,6 +1,6 @@
 ---
 title: "qwen3.5-omni-plus 在 alibaba 的输出单价记录"
-description: "2026-12-01 的 Models.dev 记录列出了 qwen3.5-omni-plus 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0197688 美元。"
+description: "小数点后面住着几位房客？按 Models.dev 2026-12-01 的 alibaba 记录，qwen3.5-omni-plus 输入 8,192、输出 1,000 个 token，基础文本费约 0.0197688 美元。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://github.com/anomalyco/models.dev/blob/3df33489edb1f3b6e820fb155d24961953dd5ed4/providers/alibaba/models/qwen3.5-omni-plus.toml", "publisher": "Models.dev"}

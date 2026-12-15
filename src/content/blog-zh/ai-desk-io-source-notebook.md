@@ -1,6 +1,6 @@
 ---
 title: "Google 把 I/O 大会资料整理成了可提问的笔记本"
-description: "Google 用 NotebookLM 汇集 I/O 2026 的主题演讲、演示视频和博客，读者可以提问，也能从音频概览或幻灯片开始浏览。"
+description: "I/O 2026 的视频太多，午休太短。给 Google 整理的 NotebookLM 笔记本出道题，再回到原演示核对答案。"
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-27", "source": "https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/", "publisher": "Google"}

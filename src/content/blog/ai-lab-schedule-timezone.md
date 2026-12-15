@@ -1,13 +1,13 @@
 ---
 title: "Replay a tool call that crosses midnight"
-description: "A meeting assistant needs the calendar's time zone before it looks up a local date."
+description: "Two time zones both say “tomorrow.” Do they mean the same date? Replay a calendar tool call with pencil and paper."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
-summaryZh: "会议助手查一个本地日期之前，需要先把时刻与日历所属的时区对齐。"
+summaryZh: "两个时区都说「明天」，说的是同一天吗？在纸上重放会议助手的一次日历查询。"
 ---
 
 ## Exercise and reference answer

@@ -1,13 +1,13 @@
 ---
 title: "elasticsearch-haystack 6.4.0 · ElasticsearchDocumentStore.get_metadata_field_unique_values in the release files"
-description: "Comparing the 6.3.0 and 6.4.0 Python distributions reveals a change to ElasticsearchDocumentStore.get_metadata_field_unique_values. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? elasticsearch-haystack 6.4.0 adds from_ to the named parameters of ElasticsearchDocumentStore.get_metadata_field_unique_values compared with 6.3.0."
 pubDate: 2026-09-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-01", "source": "https://pypi.org/project/elasticsearch-haystack/6.4.0/#files", "publisher": "elasticsearch-haystack · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 elasticsearch-haystack 的 6.3.0 和 6.4.0 两份 Python 发行文件，ElasticsearchDocumentStore.get_metadata_field_unique_values 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？elasticsearch-haystack 6.3.0 → 6.4.0，ElasticsearchDocumentStore.get_metadata_field_unique_values 新增显式参数 from_。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "pymilvus 3.0.4 · global_topology.fetch_topology 增加显式参数 cached_version"
-description: "对照 pymilvus 的 3.0.3 和 3.0.4 两份 Python 发行文件，global_topology.fetch_topology 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "升级前先认认这位新同事，它有默认值吗？pymilvus 3.0.3 → 3.0.4，global_topology.fetch_topology 新增显式参数 cached_version。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-30", "source": "https://pypi.org/project/pymilvus/3.0.4/#files", "publisher": "pymilvus · PyPI"}

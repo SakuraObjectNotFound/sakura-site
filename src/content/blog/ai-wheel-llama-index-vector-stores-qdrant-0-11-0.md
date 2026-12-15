@@ -1,13 +1,13 @@
 ---
 title: "llama-index-vector-stores-qdrant 0.11.0 · the Python installation requirement"
-description: "Compare the llama-index-vector-stores-qdrant manifests for 0.10.4 and 0.11.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Ask both machines for a version number. Who gets an admission ticket? In llama-index-vector-stores-qdrant, Requires-Python went from “<4.0,>=3.10” in 0.10.4 to “<4.0,>=3.11” in 0.11.0."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-14", "source": "https://pypi.org/project/llama-index-vector-stores-qdrant/0.11.0/#files", "publisher": "llama-index-vector-stores-qdrant · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-vector-stores-qdrant 0.10.4 与 0.11.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "电脑和服务器各报一个数，看看谁能拿到安装入场券。llama-index-vector-stores-qdrant 0.10.4 → 0.11.0，Requires-Python 的声明从「<4.0,>=3.10」变为「<4.0,>=3.11」。"
 updatedDate: 2026-12-12
 ---
 

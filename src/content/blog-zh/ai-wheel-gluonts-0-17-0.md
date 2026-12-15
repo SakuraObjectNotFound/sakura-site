@@ -1,6 +1,6 @@
 ---
 title: "gluonts 0.17.0 · forecast_generator.log_once 增加显式参数 level"
-description: "对照 gluonts 的 0.16.3 和 0.17.0 两份 Python 发行文件，forecast_generator.log_once 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？forecast_generator.log_once 在 gluonts 0.17.0 明列了 level，0.16.3 的签名没列这一项。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/gluonts/0.17.0/#files", "publisher": "gluonts · PyPI"}

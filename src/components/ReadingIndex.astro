@@ -16,8 +16,8 @@ const shelves = shelf ? [shelf] : readingShelves;
     {shelf && <a href={home + '#' + shelf.id}>← {zh ? '阅读室' : 'Reading Room'}</a>}
     <h1>{shelf?.[lang] ?? (zh ? '阅读室' : 'Reading Room')}</h1>
     <p>{shelf ? shelf[zh ? 'zhNote' : 'enNote'] : zh
-      ? '从苏轼的一顿便饭，读到一个 Java 方法的设计。公版作品附中文原文与英文新译，现代作品附导读与出版出处。'
-      : 'Read a page from Su Shi’s notebooks or trace the design of a Java method. Explore Chinese originals with new English translations, or read guides to contemporary books.'}</p>
+      ? '今天想陪苏轼散步，还是旁听一次 Java 设计讨论？公版作品有中文原文和英文新译，现代作品有导读与出版出处。'
+      : 'A moonlit walk with Su Shi or a seat at a Java design discussion? Read public-domain originals with new English translations, or explore modern works through guides and publication details.'}</p>
   </header>
   <div class="catalogue-search" data-search-box hidden>
     <label for="reading-query">{shelf ? (zh ? '搜索本栏' : 'Search this shelf') : (zh ? '搜索全部选读' : 'Search all selections')}</label>

@@ -1,6 +1,6 @@
 ---
 title: "trl 1.7.0 · utils.patch_chunked_lm_head 增加显式参数 output_router_logits"
-description: "对照 trl 的 1.6.0 和 1.7.0 两份 Python 发行文件，utils.patch_chunked_lm_head 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 trl 1.6.0 升到 1.7.0，output_router_logits 出现在 utils.patch_chunked_lm_head 的显式形参里。把两版签名叠在一起，这个名字就冒出来了。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/trl/1.7.0/#files", "publisher": "trl · PyPI"}

@@ -1,13 +1,13 @@
 ---
 title: "Evaluating AxisStep.following-sibling on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine AxisStep.following-sibling. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Blank on screen? Let Saxon count before you decide. Start with 1, <root> <child/> </root>/following-sibling::node(), 1 on Java 17. Saxon-HE 12.5 returns these item counts in order — 2, 1, 0."
 pubDate: 2026-12-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 沿 XML 树选择节点。本例并排记录每次查询返回的条目数量和内容，跟踪 AxisStep.following-sibling 在不同输入上的结果。"
+summaryZh: "表格里都像空白，先让 Saxon 数数再说。从 1, <root> <child/> </root>/following-sibling::node(), 1 开始，Saxon-HE 12.5 在 Java 17 上依次返回 2、1、0 项。"
 ---
 
 The first query is `1, <root> <child/> </root>/following-sibling::node(), 1`.

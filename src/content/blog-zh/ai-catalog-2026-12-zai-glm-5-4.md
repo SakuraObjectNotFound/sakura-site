@@ -1,6 +1,6 @@
 ---
 title: "glm-5.4 在 zai 的输出单价记录"
-description: "2026-12-02 的 Models.dev 记录列出了 glm-5.4 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0158688 美元。"
+description: "把长串的零排整齐，就知道一次调用值多少。2026-12-02 的 Models.dev 给 zai 上的 glm-5.4 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0158688 美元。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://github.com/anomalyco/models.dev/blob/28290e82a84584aef70965222c1e103e597d698f/providers/zai/models/glm-5.4.toml", "publisher": "Models.dev"}

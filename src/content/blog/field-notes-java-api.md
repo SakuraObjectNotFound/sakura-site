@@ -1,11 +1,11 @@
 ---
 title: "Which addition turned the byte counter negative?"
-description: "Add two valid chunk sizes and reproduce an int overflow. Test three ways of counting bytes with Java 17."
+description: "The upload grows and the counter goes into byte debt. Add two valid lengths in Java 17 and compare three ways of counting."
 pubDate: "2026-12-12"
 tags: ["Java", "Java 17", "Testing"]
 draft: false
 featured: false
-summaryZh: "把两个合法的分片长度相加，先复现 int 溢出，再用 Java 17 对比三种计数方式。"
+summaryZh: "文件越传越大，计数器却欠起了字节。把两个合法长度相加，在 Java 17 里复现溢出并比较三种计法。"
 ---
 
 The last chunk reports 600,000,000 bytes. The upload service has already received 1,800,000,000. Each value looks reasonable in a log. Together they produce a negative total. We can reproduce that failure with two numbers and leave the file system out of the test.

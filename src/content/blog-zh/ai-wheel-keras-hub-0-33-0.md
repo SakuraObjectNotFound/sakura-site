@@ -1,6 +1,6 @@
 ---
 title: "keras-hub 0.33.0 · Gemma4TextDecoderBlock.call 增加显式参数 attention_mask"
-description: "对照 keras-hub 的 0.32.0 和 0.33.0 两份 Python 发行文件，Gemma4TextDecoderBlock.call 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。keras-hub 0.32.0 → 0.33.0，Gemma4TextDecoderBlock.call 新增显式参数 attention_mask。"
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-03", "source": "https://pypi.org/project/keras-hub/0.33.0/#files", "publisher": "keras-hub · PyPI"}

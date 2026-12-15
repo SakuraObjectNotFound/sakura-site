@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.15.1 · utils.load_kernel adds the named parameter revision"
-description: "Comparing the 0.14.1 and 0.15.1 Python distributions reveals a change to utils.load_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "kernels 0.15.1 adds revision to the named parameters of utils.load_kernel compared with 0.14.1. Take a before-and-after photo of the parameter list. This name stands out."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-29", "source": "https://pypi.org/project/kernels/0.15.1/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.14.1 和 0.15.1 两份 Python 发行文件，utils.load_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "kernels 0.14.1 → 0.15.1，utils.load_kernel 新增显式参数 revision。给参数表拍张前后对比照，这个名字很抢镜。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Or in ONNX — bcast4v2d"
-description: "Trace Or on fixture test_or_bcast4v2d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_or_bcast4v2d (opset 7), flat index 180 of x goes from False to True. A round of spot the difference with exactly one output value to circle."
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑或。固定 test_or_bcast4v2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Or（opset 7，test_or_bcast4v2d）中，x 展平后下标 180 处的值从 False 改为 True。在输出里玩找不同，这局只需圈一处。"
 ---
 
 A true value in the unchanged operand can mask a changed bit.

@@ -1,6 +1,6 @@
 ---
 title: "将值转为文本（ObjectUtils.toString）"
-description: "用 Apache Commons Lang 3.17.0 的 ObjectUtils.toString 将值转为文本。比较 2 组实际调用，分清返回值怎样随输入改变。"
+description: "这组调用有位特殊嘉宾，名字就叫 null。用 Apache Commons Lang 3.17.0 试一次，ObjectUtils.toString(Boolean.TRUE) 得到 true，ObjectUtils.toString(null) 得到 \"\"。"
 pubDate: 2026-07-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

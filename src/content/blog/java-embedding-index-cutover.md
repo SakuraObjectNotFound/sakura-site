@@ -1,10 +1,10 @@
 ---
 title: "Check document coverage before switching vector indexes"
-description: "Equal row counts can conceal missing documents. Compare against a frozen manifest of IDs before running nearest-neighbour and latency checks on the replacement index."
+description: "Two indexes can tie on headcount while a document goes missing. Equal row counts can conceal missing documents. Compare against a frozen manifest of IDs before running nearest-neighbour and latency checks on the replacement index."
 pubDate: "2026-09-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
+summaryZh: "文档总数刚好相等，也可能一份重复、一份走失。两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
 ---
 
 > Series date 2026-09-30. Written and first posted on 12 December 2026.

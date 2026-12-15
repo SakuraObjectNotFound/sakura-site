@@ -1,6 +1,6 @@
 ---
 title: "sentence-transformers 5.4.0 · misc.fullname 增加显式参数 obj"
-description: "对照 sentence-transformers 的 5.3.0 和 5.4.0 两份 Python 发行文件，misc.fullname 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。misc.fullname 在 sentence-transformers 5.4.0 明列了 obj，5.3.0 的签名没列这一项。"
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-09", "source": "https://pypi.org/project/sentence-transformers/5.4.0/#files", "publisher": "sentence-transformers · PyPI"}

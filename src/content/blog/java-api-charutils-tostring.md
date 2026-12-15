@@ -1,13 +1,13 @@
 ---
 title: "Testing CharUtils.toString with contrasting Java inputs"
-description: "Trace CharUtils.toString in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Lang 3.17.0, CharUtils.toString('a') returns a and CharUtils.toString(null) returns null. Save a seat for null at the test table."
 pubDate: 2026-08-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharUtils.toString 将值转为文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Lang 3.17.0 试一次，CharUtils.toString('a') 得到 a，CharUtils.toString(null) 得到 null。null 也来参加测试了，给它留个座。"
 ---
 
 `CharUtils.toString('a')` yields `a` and `CharUtils.toString(null)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "google-adk 2.2.0 · interactions_utils.build_interactions_request_log 增加显式参数 input_steps"
-description: "对照 google-adk 的 1.34.3 和 2.2.0 两份 Python 发行文件，interactions_utils.build_interactions_request_log 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "interactions_utils.build_interactions_request_log 在 google-adk 2.2.0 明列了 input_steps，1.34.3 的签名没列这一项。调用处还没动，形参表已经加了把椅子。"
 pubDate: 2026-06-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-04", "source": "https://pypi.org/project/google-adk/2.2.0/#files", "publisher": "google-adk · PyPI"}

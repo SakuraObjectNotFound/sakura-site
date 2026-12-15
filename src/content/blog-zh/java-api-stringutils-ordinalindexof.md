@@ -1,6 +1,6 @@
 ---
 title: "定位第几次出现的子串（StringUtils.ordinalIndexOf）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.ordinalIndexOf 定位第几次出现的子串。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，StringUtils.ordinalIndexOf(\"\", \"\", 2) 得到 0，StringUtils.ordinalIndexOf(\"\", \"\", 0) 得到 -1。"
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

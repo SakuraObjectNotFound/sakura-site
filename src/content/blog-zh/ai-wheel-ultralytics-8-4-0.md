@@ -1,6 +1,6 @@
 ---
 title: "ultralytics 8.4.0 · BboxLoss.forward 增加显式参数 imgsz"
-description: "对照 ultralytics 的 8.3.253 和 8.4.0 两份 Python 发行文件，BboxLoss.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "新版把名字写在明处了，旧代码传过它吗？BboxLoss.forward 在 ultralytics 8.4.0 明列了 imgsz，8.3.253 的签名没列这一项。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-14", "source": "https://pypi.org/project/ultralytics/8.4.0/#files", "publisher": "ultralytics · PyPI"}

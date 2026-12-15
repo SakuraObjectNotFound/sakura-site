@@ -1,13 +1,13 @@
 ---
 title: "LeakyRelu in ONNX — default"
-description: "Trace LeakyRelu on fixture test_leakyrelu_default at opset 16. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one output value breaks ranks beyond tolerance. Guess where. Hold the other inputs fixed in test_leakyrelu_default (opset 16) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-07-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 16 号算子集中观察带负斜率的整流。固定 test_leakyrelu_default 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只有一个位置的变化超过了容差。猜猜在哪儿？在 ONNX LeakyRelu 的 test_leakyrelu_default 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 Check alpha when comparing a negative activation with a deployed model.

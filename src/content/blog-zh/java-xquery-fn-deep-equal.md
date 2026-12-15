@@ -1,6 +1,6 @@
 ---
 title: "按结构比较结果：Java 查询实验 deep-equal"
-description: "在 Java 17 中用 Saxon-HE 12.5 按结构比较结果。本例并排记录每次查询返回的条目数量和内容，跟踪 deep-equal 在不同输入上的结果。"
+description: "数完条目先别下班，再翻翻每一项的名牌。从 fn:deep-equal([map{1:1, 2:2}], [map{2:2, 1:1}]) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"true\" → \"false\"。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

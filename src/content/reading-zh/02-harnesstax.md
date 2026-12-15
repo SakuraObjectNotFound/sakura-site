@@ -2,7 +2,7 @@
 category: "technology"
 weight: 2
 title: "HarnessTax：编码智能体的运行框架有多重要？"
-description: "2026 年 12 月发布的研究，测量生产级编码智能体框架及其组件对成本和成功率的影响。"
+description: "同一个模型，换辆车就能赢？HarnessTax 把框架拆开，分别称称成功率和成本。"
 byline: "Melissa Z. Pan、Shuo Yang、Negar Arabzadeh、Wei-Lin Chiang、Ion Stoica、Matei Zaharia"
 signal: "近期研究 · 2026-12-03 提交"
 sourceLabel: "阅读 arXiv 论文"

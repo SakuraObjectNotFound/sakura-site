@@ -1,13 +1,13 @@
 ---
 title: "Beta distribution — Probability inside a service window"
-description: "A conversion fraction bounded by zero and one, with shape parameters two and five. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A conversion fraction bounded by zero and one, with shape parameters two and five (window (0.2, 0.5]). The lower endpoint waits outside, the upper gets a seat. About 54.5985% of the probability lands inside."
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "取值在 0 到 1 的转化率，形状参数分别为 2 和 5，区间为 (0.2, 0.5]。下界在门外，上界有座位，这段区间分到约 54.5985% 的概率。"
 ---
 
 Probability inside the interval ≈ **54.5985%**.

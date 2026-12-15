@@ -1,13 +1,13 @@
 ---
 title: "keras 3.14.1 · legacy_h5_format.save_optimizer_weights_to_hdf5_group adds the named parameter group"
-description: "Comparing the 3.14.0 and 3.14.1 Python distributions reveals a change to legacy_h5_format.save_optimizer_weights_to_hdf5_group. The source definitions identify the named parameters and which ones have no default."
+description: "legacy_h5_format.save_optimizer_weights_to_hdf5_group names group explicitly in keras 3.14.1. The 3.14.0 signature leaves it off the list. Give that old call a checkup against the new parameter list."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-07", "source": "https://pypi.org/project/keras/3.14.1/#files", "publisher": "keras · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 keras 的 3.14.0 和 3.14.1 两份 Python 发行文件，legacy_h5_format.save_optimizer_weights_to_hdf5_group 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "legacy_h5_format.save_optimizer_weights_to_hdf5_group 在 keras 3.14.1 明列了 group，3.14.0 的签名没列这一项。给旧调用做体检，先摸清新版的形参。"
 updatedDate: 2026-12-12
 ---
 

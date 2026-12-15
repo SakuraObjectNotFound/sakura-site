@@ -1,13 +1,13 @@
 ---
 title: "ArgMax in ONNX — default axis"
-description: "Trace ArgMax on fixture test_argmax_default_axis_example at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "The detective comes back empty-handed. Every difference is within tolerance. In test_argmax_default_axis_example (opset 13), flat index 2 of data goes from 3 to 4."
 pubDate: 2026-03-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察最大值的索引。固定 test_argmax_default_axis_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "数值侦探这次空手而归，逐项检查也没有差异越过容差。ONNX ArgMax（opset 13，test_argmax_default_axis_example）中，data 展平后下标 2 处的值从 3 改为 4。"
 ---
 
 A score can move while the winning index stays in place. Check ties as well as the selected axis.

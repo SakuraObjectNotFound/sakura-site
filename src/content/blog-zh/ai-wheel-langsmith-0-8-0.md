@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.8.0 · Client.pull_prompt 增加显式参数 dangerously_pull_public_prompt"
-description: "对照 langsmith 的 0.7.38 和 0.8.0 两份 Python 发行文件，Client.pull_prompt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "包装函数还背着旧台词吗？从 langsmith 0.7.38 升到 0.8.0，dangerously_pull_public_prompt 出现在 Client.pull_prompt 的显式形参里。"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-30", "source": "https://pypi.org/project/langsmith/0.8.0/#files", "publisher": "langsmith · PyPI"}

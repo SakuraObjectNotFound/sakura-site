@@ -1,6 +1,6 @@
 ---
 title: "ONNX GRU：含 初始 偏置"
-description: "在 ONNX 22 号算子集中观察门控循环状态。固定 test_gru_with_initial_bias 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输入端只改一笔，输出端的清单却有 3 行变化要记。在 ONNX GRU 的 test_gru_with_initial_bias 样例里，X 展平后下标 4 处的值从 5 改为 6，其余输入不动。"
 pubDate: 2026-12-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

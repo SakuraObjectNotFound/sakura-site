@@ -1,13 +1,13 @@
 ---
 title: "librosa 1.0.1 · effects.pitch_shift adds the named parameter n_fft"
-description: "Comparing the 1.0.0 and 1.0.1 Python distributions reveals a change to effects.pitch_shift. The source definitions identify the named parameters and which ones have no default."
+description: "The call site hasn’t moved. The signature pulled up another chair. effects.pitch_shift names n_fft explicitly in librosa 1.0.1. The 1.0.0 signature leaves it off the list."
 pubDate: 2026-11-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-12", "source": "https://pypi.org/project/librosa/1.0.1/#files", "publisher": "librosa · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 librosa 的 1.0.0 和 1.0.1 两份 Python 发行文件，effects.pitch_shift 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "调用处还没动，形参表已经加了把椅子。effects.pitch_shift 在 librosa 1.0.1 明列了 n_fft，1.0.0 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

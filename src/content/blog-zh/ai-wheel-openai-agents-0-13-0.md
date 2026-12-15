@@ -1,6 +1,6 @@
 ---
 title: "openai-agents 0.13.0 · Converter.items_to_messages 增加显式参数 base_url"
-description: "对照 openai-agents 的 0.12.5 和 0.13.0 两份 Python 发行文件，Converter.items_to_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给参数表拍张前后对比照，这个名字很抢镜。从 openai-agents 0.12.5 升到 0.13.0，base_url 出现在 Converter.items_to_messages 的显式形参里。"
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-23", "source": "https://pypi.org/project/openai-agents/0.13.0/#files", "publisher": "openai-agents · PyPI"}

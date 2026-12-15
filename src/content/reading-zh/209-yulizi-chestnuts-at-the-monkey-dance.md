@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "僰人养猴"
-description: "巴童带进宴席的几颗栗子，让猴群的舞蹈变成了另一场戏。"
+description: "猴舞排练得再齐，宴席上临时加了几颗栗子，节目单就得重写。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

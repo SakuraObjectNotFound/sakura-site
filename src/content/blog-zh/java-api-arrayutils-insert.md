@@ -1,6 +1,6 @@
 ---
 title: "按下标插入一段元素（ArrayUtils.insert）"
-description: "用 Apache Commons Lang 3.17.0 的 ArrayUtils.insert 按下标插入一段元素。比较 3 组实际调用，分清返回值怎样随输入改变。"
+description: "测试数据来了位连引号都不带的客人，null。用 Apache Commons Lang 3.17.0 试一次，ArrayUtils.insert(0, new int[0], null) 得到 []，ArrayUtils.insert(42, (int[]) null, null) 得到 null。"
 pubDate: 2026-03-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "txtai 9.15.0 · Vectors.batch 增加显式参数 checksums"
-description: "对照 txtai 的 9.14.0 和 9.15.0 两份 Python 发行文件，Vectors.batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。txtai 9.14.0 → 9.15.0，Vectors.batch 新增显式参数 checksums。"
 pubDate: 2026-11-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-23", "source": "https://pypi.org/project/txtai/9.15.0/#files", "publisher": "txtai · PyPI"}

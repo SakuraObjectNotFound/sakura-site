@@ -1,13 +1,13 @@
 ---
 title: "Clip in ONNX — a one-element change"
-description: "Trace Clip on fixture test_clip at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_clip (opset 13), flat index 30 of x goes from 0.1549474 to 1.154947. Guess how far the change travels. The output count stops at one."
 pubDate: 2026-02-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察数值裁剪。固定 test_clip 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Clip（opset 13，test_clip）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。先猜变化会传多远。揭晓答案，输出只动了一处。"
 ---
 
 Values beyond the same bound can map to an identical output.

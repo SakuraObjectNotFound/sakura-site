@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 231
 title: "孔乙己"
-description: "鲁迅借咸亨酒店伙计的回忆写孔乙己。笑声一阵阵过去，掌柜的粉板上却一直挂着十九文钱。"
+description: "咸亨酒店的笑声早就散了，粉板上那十九文钱却还没擦掉。听小伙计慢慢说起孔乙己。"
 byline: "鲁迅"
 signal: "经典短篇 · 公版全文"
 sourceLabel: "在维基文库校对公版原文"

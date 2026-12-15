@@ -1,13 +1,13 @@
 ---
 title: "Squeeze in ONNX — negative axes"
-description: "Trace Squeeze on fixture test_squeeze_negative_axes at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_squeeze_negative_axes (opset 23), flat index 7 of x goes from -0.1513572 to 0.8486428. Just one output value breaks ranks beyond tolerance. Guess where."
 pubDate: 2026-12-05
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察删除单例维度。固定 test_squeeze_negative_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Squeeze（opset 23，test_squeeze_negative_axes）中，x 展平后下标 7 处的值从 -0.1513572 改为 0.8486428。只有一个位置的变化超过了容差。猜猜在哪儿？"
 ---
 
 A payload change should preserve the axis-removal rule.

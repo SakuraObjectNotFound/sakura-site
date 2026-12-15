@@ -1,13 +1,13 @@
 ---
 title: "mlx-lm 0.30.6 · BatchGenerator.remove adds the named parameter return_prompt_caches"
-description: "Comparing the 0.30.5 and 0.30.6 Python distributions reveals a change to BatchGenerator.remove. The source definitions identify the named parameters and which ones have no default."
+description: "This name now answers roll call in the signature. BatchGenerator.remove names return_prompt_caches explicitly in mlx-lm 0.30.6. The 0.30.5 signature leaves it off the list."
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://pypi.org/project/mlx-lm/0.30.6/#files", "publisher": "mlx-lm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-lm 的 0.30.5 和 0.30.6 两份 Python 发行文件，BatchGenerator.remove 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这个名字终于能在签名里点到了。BatchGenerator.remove 在 mlx-lm 0.30.6 明列了 return_prompt_caches，0.30.5 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

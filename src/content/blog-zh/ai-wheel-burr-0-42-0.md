@@ -1,6 +1,6 @@
 ---
 title: "burr 0.42.0 · apache-burr 的依赖声明有变化"
-description: "对照 burr 0.40.2 与 0.42.0 的发行元数据，检查 apache-burr 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "这趟升级带谁同行，发行包和锁文件得分开问。burr 0.40.2 → 0.42.0，apache-burr 的声明从「未列入直接依赖」变为「==0.42.0」。"
 pubDate: 2026-07-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-18", "source": "https://pypi.org/project/burr/0.42.0/#files", "publisher": "burr · PyPI"}

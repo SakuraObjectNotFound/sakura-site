@@ -1,6 +1,6 @@
 ---
 title: "numpyro 0.20.0 · LeftTruncatedDistribution.cdf 的新定义"
-description: "逐项比对 numpyro 0.19.0 与 0.20.0 的 Python 源文件，本次记录定位到 LeftTruncatedDistribution.cdf。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "拿旧版当地图，这一站可能找不到。numpyro 0.19.0 → 0.20.0，新版源码里找到了 LeftTruncatedDistribution.cdf，旧包同一路径没有对应定义。"
 pubDate: 2026-01-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-30", "source": "https://pypi.org/project/numpyro/0.20.0/#files", "publisher": "numpyro · PyPI"}

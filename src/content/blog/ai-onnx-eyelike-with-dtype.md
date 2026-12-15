@@ -1,13 +1,13 @@
 ---
 title: "EyeLike in ONNX — with dtype"
-description: "Trace EyeLike on fixture test_eyelike_with_dtype at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_eyelike_with_dtype (opset 22), flat index 6 of x goes from 83 to 84. Yes, the edit went through. Every output difference is within tolerance."
 pubDate: 2026-04-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察生成对角张量。固定 test_eyelike_with_dtype 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX EyeLike（opset 22，test_eyelike_with_dtype）中，x 展平后下标 6 处的值从 83 改为 84。先别怀疑没按保存，差异确实全在容差以内。"
 ---
 
 The operator reads shape information and constructs a diagonal pattern.

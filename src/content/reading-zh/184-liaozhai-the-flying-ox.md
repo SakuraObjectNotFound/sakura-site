@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "牛飞"
-description: "一头好牛并未长出翅膀，卖牛的人却真的丢了牛钱。"
+description: "牛好端端没长翅膀，卖牛的钱倒真会飞。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

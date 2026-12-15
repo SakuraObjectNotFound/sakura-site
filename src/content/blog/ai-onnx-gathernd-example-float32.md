@@ -1,13 +1,13 @@
 ---
 title: "GatherND in ONNX — float32"
-description: "Trace GatherND on fixture test_gathernd_example_float32 at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One edit in, exactly one changed value out. A coincidence? In test_gathernd_example_float32 (opset 13), flat index 4 of data goes from 4 to 5."
 pubDate: 2026-10-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察多维坐标取值。固定 test_gathernd_example_float32 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入换了个数，输出也恰好只换了一个。巧合吗？ONNX GatherND（opset 13，test_gathernd_example_float32）中，data 展平后下标 4 处的值从 4 改为 5。"
 ---
 
 The length of each index tuple controls the slice copied into the output.

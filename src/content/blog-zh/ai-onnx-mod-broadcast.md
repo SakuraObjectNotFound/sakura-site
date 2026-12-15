@@ -1,6 +1,6 @@
 ---
 title: "ONNX Mod：广播"
-description: "在 ONNX 13 号算子集中观察张量求余。固定 test_mod_broadcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "输出端的独角戏，变动只落在一个位置。ONNX Mod（opset 13，test_mod_broadcast）中，x 展平后下标 15 处的值从 15 改为 16。"
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

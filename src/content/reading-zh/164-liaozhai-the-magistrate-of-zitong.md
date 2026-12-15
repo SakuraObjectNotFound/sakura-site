@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "梓潼令"
-description: "同一个人两次等候任命，也两次梦见一张名刺。"
+description: "等了两回任命，梦里那张名帖也跟着投递了两次。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

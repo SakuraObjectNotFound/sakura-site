@@ -6,8 +6,8 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const base = zh ? '/zh' : '';
 const intro = zh
-  ? '我写 Java 和 Spring Boot 后端，也在这里记录把模型接进现有服务的过程。阅读室把同一篇作品分成中英文两页，方便对照阅读。'
-  : 'I work on Java and Spring Boot services. Here I write about adding models to those systems. In the Reading Room, each selection has separate Chinese and English pages so you can compare the two readings.';
+  ? '平时写 Java 和 Spring Boot，最近多了份差事，教模型开口前先翻资料。给代码找完出处，我也给喜欢的散文和小说留了个双语书架。'
+  : 'I write Java and Spring Boot services. Lately I’ve been teaching models to look things up before speaking. Somewhere along the way I made room for a bilingual bookshelf.';
 ---
 <BaseLayout title={zh ? '关于' : 'About'} description={intro} lang={lang} rss={base + '/rss.xml'}>
   <section class="shell page-head">
@@ -17,13 +17,13 @@ const intro = zh
   <section class="shell section about-grid">
     <div class="page-prose">
       <h2>{zh ? '从一个工程问题读起' : 'Start with an engineering question'}</h2>
-      <p>{zh ? '如果你维护着一个 Spring Boot 服务，可以从检索增强生成（RAG）、工具调用或流式输出入手。配套示例展示了文档怎样进入 pgvector，又怎样变成带出处的回答。' : 'If you maintain a Spring Boot service, start with retrieval, tool calling or streamed responses. The companion project follows a document into pgvector and back out as a source for an answer.'}</p>
+      <p>{zh ? '给现有服务加 AI，我最爱追问一句，答案是从哪儿来的？跟着示例把文档存进 pgvector，再看检索、工具调用和流式输出怎么把回答送到屏幕上。' : 'When I add AI to a service, my favourite question is “Where did that answer come from?” Follow a document into pgvector, then explore retrieval, tool calls and streaming on the way back to the screen.'}</p>
       <p><a href={base + '/blog/'}>{zh ? '技术文章' : 'Tech articles'}</a> · <a href={base + '/projects/'}>{zh ? '开源项目' : 'Open-source projects'}</a></p>
       <h2>{zh ? '跟一条 AI 消息，再动手试试' : 'Follow a research question into practice'}</h2>
-      <p>{zh ? 'AI 情报按事件日期收录论文与工具更新。遇到生词可以查术语，想试一个工作场景可以去实训室，也可以用岗位能力对标找下一项练习。' : 'The AI Desk indexes papers and tool releases by event date. Look up an unfamiliar term, try a task in the lab or use the role guides to choose a skill to practise.'}</p>
+      <p>{zh ? 'AI 新闻看完记住一串缩写？按日期翻到原始资料，挑个术语拆开，再去实训室试手。岗位练习还备好了验收条件。' : 'If the news left you with a pocketful of acronyms, trace a story back to its source, unpack one term and try it in the lab. The role exercises come with acceptance criteria.'}</p>
       <a href={base + '/ai/'}>{zh ? '进入 AI 专栏' : 'Explore the AI Desk'}</a>
       <h2>{zh ? '把一个问题留给下一位读者' : 'Leave a question for the next reader'}</h2>
-      <p>{zh ? '阅读室收录散文、短篇小说、中国寓言和技术选读。每篇末尾都有「读后有感」和「思考」。你可以切换语言重读，在原文下留言，或到论坛另开话题。' : 'The Reading Room collects essays, short fiction, Chinese fables and technical selections. Each ends with a reflection and a question. Switch languages to reread a passage, leave a comment there or open a topic in the forum.'}</p>
+      <p>{zh ? '苏轼的月夜和 Java 的提案在这里做邻居。中英文可以换着读，篇末有读后有感和思考。想接着聊，页下能留言，论坛也有座。' : 'Su Shi’s moonlit walk shares a shelf with Java proposals here. Switch languages, linger over the closing reflection and questions, or pull up a chair in the forum.'}</p>
       <p><a href={base + '/reading/'}>{zh ? '去阅读室' : 'Visit the Reading Room'}</a> · <a href={base + '/forum/'}>{zh ? '去论坛' : 'Join the forum'}</a></p>
       <h2>{zh ? '文章是怎样整理的' : 'How the articles are prepared'}</h2>
       <p>{zh ? '本站使用 AI 辅助起草和翻译，部分实验记录由脚本从测试数据、发行文件和历史费率表整理而来。教程解释一个完整问题，记录页保留单次实验的输入、结果和出处。涉及版本和费用时，请以对应日期的原始文件为准。' : 'AI assists with drafting and translation. Scripts turn test fixtures, release files and historical price tables into reference records. A tutorial works through a problem, while a record documents the inputs, results and source for a specific case. Check dated sources for version and price details.'}</p>

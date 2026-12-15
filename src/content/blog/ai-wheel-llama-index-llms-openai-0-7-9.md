@@ -1,13 +1,13 @@
 ---
 title: "llama-index-llms-openai 0.7.9 · utils.get_openai_reasoning_content appears in the wheel"
-description: "A comparison of llama-index-llms-openai 0.7.8 and 0.7.9 locates a change at utils.get_openai_reasoning_content. Both original wheels are available to inspect the definition and its arguments."
+description: "Same address, but only the newer wheel answers the door. llama-index-llms-openai 0.7.9 defines utils.get_openai_reasoning_content. The same path in 0.7.8 has no matching definition."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-29", "source": "https://pypi.org/project/llama-index-llms-openai/0.7.9/#files", "publisher": "llama-index-llms-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "逐项比对 llama-index-llms-openai 0.7.8 与 0.7.9 的 Python 源文件，本次记录定位到 utils.get_openai_reasoning_content。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "同一个门牌，翻到新版才有人应门。llama-index-llms-openai 0.7.8 → 0.7.9，新版源码里找到了 utils.get_openai_reasoning_content，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

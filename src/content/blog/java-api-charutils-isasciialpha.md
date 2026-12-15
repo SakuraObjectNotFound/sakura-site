@@ -1,13 +1,13 @@
 ---
 title: "Testing CharUtils.isAsciiAlpha with contrasting Java inputs"
-description: "Trace CharUtils.isAsciiAlpha in Apache Commons Lang 3.17.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Keep this cheat sheet handy for upgrade day. In Apache Commons Lang 3.17.0, CharUtils.isAsciiAlpha('3') returns false and CharUtils.isAsciiAlpha('A') returns true."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlpha 筛选 ASCII 字母。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "升级那天，把这份小抄翻出来。用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlpha('3') 得到 false，CharUtils.isAsciiAlpha('A') 得到 true。"
 ---
 
 `CharUtils.isAsciiAlpha('3')` yields `false` and `CharUtils.isAsciiAlpha('A')` yields `true`. Run both calls again after upgrading the library and check the results against this pair.

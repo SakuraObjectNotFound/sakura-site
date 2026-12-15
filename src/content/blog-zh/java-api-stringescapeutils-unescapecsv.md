@@ -1,6 +1,6 @@
 ---
 title: "读回带引号的 CSV 字段（StringEscapeUtils.unescapeCsv）"
-description: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeCsv 读回带引号的 CSV 字段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "两枚引号中间，藏着一个值得测的边界。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeCsv(\"foo.bar\") 得到 foo.bar，StringEscapeUtils.unescapeCsv(\"\\\"foo,bar\\\"\") 得到 foo,bar。"
 pubDate: 2026-05-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

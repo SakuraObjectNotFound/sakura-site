@@ -1,13 +1,13 @@
 ---
 title: "xgboost 3.1.3 · nvidia-nccl-cu12 in the dependency manifest"
-description: "Compare the xgboost manifests for 3.1.2 and 3.1.3 to see how nvidia-nccl-cu12 affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In xgboost, nvidia-nccl-cu12 went from “ if platform_system == \"Linux\" and platform_machine != \"aarch64\"” in 3.1.2 to “ if platform_system == \"Linux\"” in 3.1.3."
 pubDate: 2026-01-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-10", "source": "https://pypi.org/project/xgboost/3.1.3/#files", "publisher": "xgboost · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 xgboost 3.1.2 与 3.1.3 的发行元数据，检查 nvidia-nccl-cu12 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。xgboost 3.1.2 → 3.1.3，nvidia-nccl-cu12 的声明从「 if platform_system == \"Linux\" and platform_machine != \"aarch64\"」变为「 if platform_system == \"Linux\"」。"
 updatedDate: 2026-12-12
 ---
 

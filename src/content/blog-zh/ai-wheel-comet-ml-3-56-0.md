@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.56.0 · API.set_project_owner 的新定义"
-description: "逐项比对 comet-ml 3.55.0 与 3.56.0 的 Python 源文件，本次记录定位到 API.set_project_owner。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多了一位新面孔，先看看它在源码里怎么自我介绍。comet-ml 3.55.0 → 3.56.0，新版源码里找到了 API.set_project_owner，旧包同一路径没有对应定义。"
 pubDate: 2026-02-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-11", "source": "https://pypi.org/project/comet-ml/3.56.0/#files", "publisher": "comet-ml · PyPI"}

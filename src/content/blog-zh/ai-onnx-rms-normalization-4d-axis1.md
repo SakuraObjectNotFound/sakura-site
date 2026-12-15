@@ -1,6 +1,6 @@
 ---
 title: "ONNX RMSNormalization：沿轴 1 处理 4 维张量"
-description: "在 ONNX 23 号算子集中观察均方根归一化。固定 test_rms_normalization_4d_axis1 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX RMSNormalization 的 test_rms_normalization_4d_axis1 样例里，X 展平后下标 60 处的值从 -0.6724604 改为 0.3275396，其余输入不动。找不同有点费眼睛，这一轮输出共变了 60 处。"
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

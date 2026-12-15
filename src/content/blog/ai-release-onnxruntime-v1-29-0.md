@@ -1,6 +1,6 @@
 ---
 title: "Checking a browser inference migration from WebGL"
-description: "ONNX Runtime 1.29.0 documented the deprecation direction for WebGL and JSEP on August 12 and recommended the native WebGPU execution provider. Browser capabilities and operator coverage depend on the deployment."
+description: "The demo still runs. Does the new backend agree with the old one? Turn the ONNX Runtime 1.29.0 notes into a WebGL migration check."
 pubDate: 2026-08-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-08-12", "source": "https://github.com/mi
 tags: ["AI News", "onnxruntime"]
 featured: false
 draft: false
-summaryZh: "8 月 12 日的 ONNX Runtime 1.29.0 记录了 WebGL 和 JSEP 的弃用方向，推荐原生 WebGPU 执行提供方。浏览器支持与模型算子覆盖取决于实际部署环境。"
+summaryZh: "浏览器里模型还会跑，换过的后端算得一样吗？用 ONNX Runtime 1.29.0 的发布记录列一张 WebGL 迁移验收单。"
 ---
 
 Archive date 2026-08-13. First published on 2026-12-12.

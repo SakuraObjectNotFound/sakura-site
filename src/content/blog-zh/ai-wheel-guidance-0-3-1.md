@@ -1,6 +1,6 @@
 ---
 title: "guidance 0.3.1 · 安装所需的 Python 版本"
-description: "对照 guidance 0.3.0 与 0.3.1 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "guidance 0.3.0 → 0.3.1，Requires-Python 的声明从「>=3.9」变为「>=3.10」。部署前先给解释器量个身高。"
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-03", "source": "https://pypi.org/project/guidance/0.3.1/#files", "publisher": "guidance · PyPI"}

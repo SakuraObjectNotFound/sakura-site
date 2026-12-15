@@ -1,10 +1,10 @@
 ---
 title: "Measure disagreement in a shadow deployment"
-description: "Run a candidate alongside the live router without using its recommendation. Align ticket IDs, count disagreements on paired cases and review those cases blind."
+description: "Two versions grade the work. Only one mails the results. Run a candidate alongside the live router without using its recommendation. Align ticket IDs, count disagreements on paired cases and review those cases blind."
 pubDate: "2026-11-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
+summaryZh: "让新旧版本一起判卷，只让一位真的发成绩单。新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
 ---
 
 > Series date 2026-11-26. Written and first posted on 12 December 2026.

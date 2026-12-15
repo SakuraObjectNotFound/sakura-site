@@ -1,13 +1,13 @@
 ---
 title: "openai-agents 0.21.1 · model_retry.stream_response_with_retry adds the named parameter timeout"
-description: "Comparing the 0.21.0 and 0.21.1 Python distributions reveals a change to model_retry.stream_response_with_retry. The source definitions identify the named parameters and which ones have no default."
+description: "Compare model_retry.stream_response_with_retry in openai-agents 0.21.0 and 0.21.1. The newer signature names timeout explicitly. Start this round of spot the difference inside the parentheses."
 pubDate: 2026-08-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-16", "source": "https://pypi.org/project/openai-agents/0.21.1/#files", "publisher": "openai-agents · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 openai-agents 的 0.21.0 和 0.21.1 两份 Python 发行文件，model_retry.stream_response_with_retry 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 openai-agents 0.21.0 升到 0.21.1，timeout 出现在 model_retry.stream_response_with_retry 的显式形参里。这次找不同，从括号里开始。"
 updatedDate: 2026-12-12
 ---
 

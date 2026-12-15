@@ -1,10 +1,10 @@
 ---
 title: "Keep same-width embeddings from different models apart"
-description: "Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
+description: "Two models can agree on vector length and very little else. Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
 pubDate: "2026-09-26"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
+summaryZh: "两把尺子刻度一样多，量的东西可未必相同。两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
 ---
 
 > Series date 2026-09-26. Written and first posted on 12 December 2026.

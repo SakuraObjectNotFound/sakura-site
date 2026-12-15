@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.7 · graphlib.merge adds the named parameter graphdef_or_graphstate"
-description: "Comparing the 0.12.6 and 0.12.7 Python distributions reveals a change to graphlib.merge. The source definitions identify the named parameters and which ones have no default."
+description: "flax 0.12.7 adds graphdef_or_graphstate to the named parameters of graphlib.merge compared with 0.12.6. This name now answers roll call in the signature."
 pubDate: 2026-04-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-22", "source": "https://pypi.org/project/flax/0.12.7/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.6 和 0.12.7 两份 Python 发行文件，graphlib.merge 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "flax 0.12.6 → 0.12.7，graphlib.merge 新增显式参数 graphdef_or_graphstate。这个名字终于能在签名里点到了。"
 updatedDate: 2026-12-12
 ---
 

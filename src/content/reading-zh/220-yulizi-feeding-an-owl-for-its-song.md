@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "养枭"
-description: "太子想让枭吃出凤鸣，说服他的人自己也面对同一道难题。"
+description: "给枭换份食谱，就能唱出凤凰的嗓子？来劝太子的人也得答这道题。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

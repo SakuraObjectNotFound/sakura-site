@@ -1,13 +1,13 @@
 ---
 title: "numpyro 0.21.0 · calibration.vsbc_diagnostic appears in the wheel"
-description: "A comparison of numpyro 0.20.1 and 0.21.0 locates a change at calibration.vsbc_diagnostic. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. numpyro 0.21.0 defines calibration.vsbc_diagnostic. The same path in 0.20.1 has no matching definition."
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-02", "source": "https://pypi.org/project/numpyro/0.21.0/#files", "publisher": "numpyro · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 numpyro 0.20.1 与 0.21.0 的 Python 源文件，本次记录定位到 calibration.vsbc_diagnostic。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。numpyro 0.20.1 → 0.21.0，新版源码里找到了 calibration.vsbc_diagnostic，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

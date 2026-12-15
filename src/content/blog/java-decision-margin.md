@@ -1,10 +1,10 @@
 ---
 title: "Use a score margin to identify ambiguous cases"
-description: "The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
+description: "A photo finish may deserve a second look. The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
 pubDate: "2026-11-12"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
+summaryZh: "冠军只赢了半个鼻尖，值得直接宣布结果吗？第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 ---
 
 > Series date 2026-11-12. Written and first posted on 12 December 2026.

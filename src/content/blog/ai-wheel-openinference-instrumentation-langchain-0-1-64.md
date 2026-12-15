@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-langchain 0.1.64 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-langchain manifests for 0.1.63 and 0.1.64 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In openinference-instrumentation-langchain, openinference-instrumentation went from “>=0.1.27” in 0.1.63 to “>=0.1.49” in 0.1.64."
 pubDate: 2026-05-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-10", "source": "https://pypi.org/project/openinference-instrumentation-langchain/0.1.64/#files", "publisher": "openinference-instrumentation-langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-langchain 0.1.63 与 0.1.64 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。openinference-instrumentation-langchain 0.1.63 → 0.1.64，openinference-instrumentation 的声明从「>=0.1.27」变为「>=0.1.49」。"
 updatedDate: 2026-12-12
 ---
 

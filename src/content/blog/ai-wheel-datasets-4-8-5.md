@@ -1,13 +1,13 @@
 ---
 title: "datasets 4.8.5 · table.embed_array_storage adds the named parameter local_files"
-description: "Comparing the 4.8.4 and 4.8.5 Python distributions reveals a change to table.embed_array_storage. The source definitions identify the named parameters and which ones have no default."
+description: "Compare table.embed_array_storage in datasets 4.8.4 and 4.8.5. The newer signature names local_files explicitly. Two wheels on the table. Who got the extra seat?"
 pubDate: 2026-04-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://pypi.org/project/datasets/4.8.5/#files", "publisher": "datasets · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 datasets 的 4.8.4 和 4.8.5 两份 Python 发行文件，table.embed_array_storage 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 datasets 4.8.4 升到 4.8.5，local_files 出现在 table.embed_array_storage 的显式形参里。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 updatedDate: 2026-12-12
 ---
 

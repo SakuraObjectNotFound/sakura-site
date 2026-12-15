@@ -1,13 +1,13 @@
 ---
 title: "accelerate 1.16.0 · estimate.estimate_training_usage drops the named parameter msamp_config"
-description: "Comparing the 1.15.0 and 1.16.0 Python distributions reveals a change to estimate.estimate_training_usage. The source definitions identify the named parameters and which ones have no default."
+description: "A familiar face left the list. Do old calls still ask for it? From accelerate 1.15.0 to 1.16.0, estimate.estimate_training_usage drops msamp_config from its explicit parameter list."
 pubDate: 2026-11-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-16", "source": "https://pypi.org/project/accelerate/1.16.0/#files", "publisher": "accelerate · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 accelerate 的 1.15.0 和 1.16.0 两份 Python 发行文件，estimate.estimate_training_usage 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "形参表里少了个熟人，旧调用还在点它的名吗？accelerate 1.15.0 → 1.16.0，estimate.estimate_training_usage 不再显式列出 msamp_config。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "dashscope 2.0.3 · sdk.create_agent 增加显式参数 oneshot"
-description: "对照 dashscope 的 2.0.2 和 2.0.3 两份 Python 发行文件，sdk.create_agent 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。sdk.create_agent 在 dashscope 2.0.3 明列了 oneshot，2.0.2 的签名没列这一项。"
 pubDate: 2026-10-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-30", "source": "https://pypi.org/project/dashscope/2.0.3/#files", "publisher": "dashscope · PyPI"}

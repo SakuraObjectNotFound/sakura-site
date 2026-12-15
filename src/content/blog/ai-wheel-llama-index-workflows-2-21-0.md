@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.21.0 · control_loop.replay_ticks_stream adds the named parameter run_id"
-description: "Comparing the 2.20.0 and 2.21.0 Python distributions reveals a change to control_loop.replay_ticks_stream. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? Compare control_loop.replay_ticks_stream in llama-index-workflows 2.20.0 and 2.21.0. The newer signature names run_id explicitly."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/llama-index-workflows/2.21.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.20.0 和 2.21.0 两份 Python 发行文件，control_loop.replay_ticks_stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？从 llama-index-workflows 2.20.0 升到 2.21.0，run_id 出现在 control_loop.replay_ticks_stream 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

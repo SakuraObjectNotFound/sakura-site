@@ -1,6 +1,6 @@
 ---
 title: "openai-agents 0.25.0 · turn_preparation.get_model_settings 增加显式参数 model"
-description: "对照 openai-agents 的 0.24.0 和 0.25.0 两份 Python 发行文件，turn_preparation.get_model_settings 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "参数表有了新面孔，看看封装层能不能把它递进去。从 openai-agents 0.24.0 升到 0.25.0，model 出现在 turn_preparation.get_model_settings 的显式形参里。"
 pubDate: 2026-11-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-18", "source": "https://pypi.org/project/openai-agents/0.25.0/#files", "publisher": "openai-agents · PyPI"}

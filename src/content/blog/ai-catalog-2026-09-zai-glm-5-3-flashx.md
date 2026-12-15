@@ -1,13 +1,13 @@
 ---
 title: "glm-5.3-flashx on zai: the output rate record"
-description: "The 2026-09-19 catalog entry for glm-5.3-flashx records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.00428104."
+description: "The model takes the question. The calculator takes the check. At zai rates in Models.dev on 2026-09-19, glm-5.3-flashx costs about USD 0.00428104 in base text fees for 8,192 tokens in and 1,000 out."
 pubDate: 2026-09-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-19", "source": "https://github.com/anomalyco/models.dev/blob/ebfeed5f5eb53e48f6fdf659cf9907ee0172ec03/providers/zai/models/glm-5.3-flashx.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "zai"]
 featured: false
 draft: false
-summaryZh: "2026-09-19 的 Models.dev 记录列出了 glm-5.3-flashx 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00428104 美元。"
+summaryZh: "模型负责接话，这次请计算器负责接账单。按 Models.dev 2026-09-19 的 zai 记录，glm-5.3-flashx 输入 8,192、输出 1,000 个 token，基础文本费约 0.00428104 美元。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "claude-sonnet-5 在 anthropic 的输出单价记录"
-description: "2026-06-30 的 Models.dev 记录列出了 claude-sonnet-5 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.026384 美元。"
+description: "如果模型开了家复印店，这单该收多少？按 Models.dev 2026-06-30 的 anthropic 记录，claude-sonnet-5 输入 8,192、输出 1,000 个 token，基础文本费约 0.026384 美元。"
 pubDate: 2026-07-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-30", "source": "https://github.com/anomalyco/models.dev/blob/21b403d71fb606da6336dbc34bbb26e811d1c5db/providers/anthropic/models/claude-sonnet-5.toml", "publisher": "Models.dev"}

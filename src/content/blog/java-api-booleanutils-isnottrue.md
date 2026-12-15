@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.isNotTrue with contrasting Java inputs"
-description: "Trace BooleanUtils.isNotTrue in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Spot the null. Is it coming or going? In Apache Commons Lang 3.17.0, BooleanUtils.isNotTrue(null) returns true and BooleanUtils.isNotTrue(Boolean.TRUE) returns false."
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.isNotTrue 区分真值与未给出的布尔值。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.isNotTrue(null) 得到 true，BooleanUtils.isNotTrue(Boolean.TRUE) 得到 false。"
 ---
 
 `BooleanUtils.isNotTrue(null)` yields `true` and `BooleanUtils.isNotTrue(Boolean.TRUE)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

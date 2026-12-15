@@ -1,13 +1,13 @@
 ---
 title: "cleanlab 2.8.0 · the Python installation requirement"
-description: "Compare the cleanlab manifests for 2.7.1 and 2.8.0 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Before pip seats the package, it needs the interpreter’s date of birth. In cleanlab, Requires-Python went from “>=3.8” in 2.7.1 to “>=3.10” in 2.8.0."
 pubDate: 2026-01-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-08", "source": "https://pypi.org/project/cleanlab/2.8.0/#files", "publisher": "cleanlab · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 cleanlab 2.7.1 与 2.8.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "pip 还没请到包，先得问 Python 今年几岁。cleanlab 2.7.1 → 2.8.0，Requires-Python 的声明从「>=3.8」变为「>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

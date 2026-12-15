@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "晋人"
-description: "一桌原有别意的酒席，到上茶果时便分出了结果。"
+description: "这桌酒席另有盘算。等茶水果子一上来，输赢也跟着上了桌。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

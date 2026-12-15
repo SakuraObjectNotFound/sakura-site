@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "武夷"
-description: "几百人搭了三年的梯子，通往武夷石壁顶上的秘密。"
+description: "几百人，三年工夫，只为搭一架梯子。武夷山那面石壁上到底藏着什么？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

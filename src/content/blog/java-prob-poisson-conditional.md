@@ -1,13 +1,13 @@
 ---
 title: "Poisson distribution — Estimating a tail after the first cutoff"
-description: "Messages per fixed window with a mean of four. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "Messages per fixed window with a mean of four (thresholds 2 → 6). Recalculate the odds for the shortlist and the conditional probability comes to about 14.526113%."
 pubDate: 2026-02-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "固定窗口内的消息条数，平均每窗 4 条。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "固定窗口内的消息条数，平均每窗 4 条，两道门槛为 2 → 6。入围以后再算胜率，这道条件概率题约得 14.526113%。"
 ---
 
 Conditional probability ≈ **14.526113%**.

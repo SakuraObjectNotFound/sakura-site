@@ -1,13 +1,13 @@
 ---
 title: "Zipf distribution — Measuring the width of the middle half"
-description: "A lookup workload over thirty ranked keys with exponent 1.3. Record both quartiles and subtract the lower from the upper. The resulting width retains the measurement unit and can be compared across like batches."
+description: "A lookup workload over thirty ranked keys with exponent 1.3. Give the extremes a break. The middle half spans about 6."
 pubDate: 2026-10-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。分别记录上下四分位点再相减。跨度保留原始量纲，可以与另一个同单位批次比较。"
+summaryZh: "30 个键按热度排名，指数为 1.3 的查找负载。两端最抢镜的先歇一会儿，中间那半截跨度约 6。"
 ---
 
 Interquartile range ≈ **6**.

@@ -1,6 +1,6 @@
 ---
 title: "outlines 1.2.13 · dottxt.from_dottxt 增加显式参数 model"
-description: "对照 outlines 的 1.2.12 和 1.2.13 两份 Python 发行文件，dottxt.from_dottxt 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。dottxt.from_dottxt 在 outlines 1.2.13 明列了 model，1.2.12 的签名没列这一项。"
 pubDate: 2026-05-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-04", "source": "https://pypi.org/project/outlines/1.2.13/#files", "publisher": "outlines · PyPI"}

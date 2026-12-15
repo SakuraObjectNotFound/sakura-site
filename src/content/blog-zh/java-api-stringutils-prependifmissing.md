@@ -1,6 +1,6 @@
 ---
 title: "按需添加前缀（StringUtils.prependIfMissing）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.prependIfMissing 按需添加前缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "看到 null 就绕道？工具类倒可以先试两次。用 Apache Commons Lang 3.17.0 试一次，StringUtils.prependIfMissing(\"\", \"xyz\") 得到 xyz，StringUtils.prependIfMissing(\"abc\", null) 得到 abc。"
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

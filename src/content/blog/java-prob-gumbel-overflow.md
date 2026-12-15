@@ -1,13 +1,13 @@
 ---
 title: "Gumbel distribution — Converting a tail into an expected count"
-description: "A model for block maxima with location ten and scale two. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A model for block maxima with location ten and scale two (cutoff 14). How many overruns in a thousand trials? About 126.57698151 on average. Individual runs can improvise."
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为 10、尺度为 2 的分块极大值模型。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "位置为 10、尺度为 2 的分块极大值模型，超限门槛为 14。一千次里能超限几回？平均约 126.57698151 次，单轮账单可不会照抄。"
 ---
 
 Expected count per 1,000 trials ≈ **126.57698151**.

@@ -1,6 +1,6 @@
 ---
 title: "tencent/Hy4-flash 在 huggingface 的输入单价记录"
-description: "2026-11-29 的 Models.dev 记录列出了 tencent/Hy4-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0006096 美元。"
+description: "2026-11-29 的 Models.dev 给 huggingface 上的 tencent/Hy4-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0006096 美元。长问题、短回答，账单偏向哪一头？"
 pubDate: 2026-11-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-29", "source": "https://github.com/anomalyco/models.dev/blob/d10ce0c5afe34972d33aa5f5dc2b2683389f6fd9/providers/huggingface/models/tencent/Hy4-flash.toml", "publisher": "Models.dev"}

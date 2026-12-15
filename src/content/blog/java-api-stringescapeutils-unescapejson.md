@@ -1,13 +1,13 @@
 ---
 title: "Testing StringEscapeUtils.unescapeJson with contrasting Java inputs"
-description: "Trace StringEscapeUtils.unescapeJson in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "Cover the results and test your muscle memory. In Apache Commons Text 1.13.0, StringEscapeUtils.unescapeJson(\" \") returns \" \" and StringEscapeUtils.unescapeJson(\"a:b\") returns a:b."
 pubDate: 2026-08-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 StringEscapeUtils.unescapeJson 还原 JSON 字符串转义。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "先遮住等号右边，考考肌肉记忆。用 Apache Commons Text 1.13.0 试一次，StringEscapeUtils.unescapeJson(\" \") 得到 \" \"，StringEscapeUtils.unescapeJson(\"a:b\") 得到 a:b。"
 ---
 
 `StringEscapeUtils.unescapeJson(" ")` yields `" "` and `StringEscapeUtils.unescapeJson("a:b")` yields `a:b`. Run both calls again after upgrading the library and check the results against this pair.

@@ -1,6 +1,6 @@
 ---
 title: "检查 Base64 字符表（Base64.isBase64）"
-description: "用 Apache Commons Codec 1.17.1 的 Base64.isBase64 检查 Base64 字符表。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "再熟悉的工具方法，也值得出两道口算题。用 Apache Commons Codec 1.17.1 试一次，Base64.isBase64(new byte[] { 0 }) 得到 false，Base64.isBase64(new byte[] { 'A' }) 得到 true。"
 pubDate: 2026-02-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "ONNX RotaryEmbedding：无 位置 编号 旋转 维度"
-description: "在 ONNX 23 号算子集中观察旋转位置编码。固定 test_rotary_embedding_no_position_ids_rotary_dim 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "一处小改动，在输出端收到了 2 份回信。ONNX RotaryEmbedding（opset 23，test_rotary_embedding_no_position_ids_rotary_dim）中，input 展平后下标 96 处的值从 0.5865129 改为 1.586513。"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

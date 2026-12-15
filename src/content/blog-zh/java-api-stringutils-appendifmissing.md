@@ -1,6 +1,6 @@
 ---
 title: "按需补齐后缀（StringUtils.appendIfMissing）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.appendIfMissing 按需补齐后缀。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "有个 null 混在队伍里，猜猜它站在哪一头。用 Apache Commons Lang 3.17.0 试一次，StringUtils.appendIfMissing(\"\", \"xyz\") 得到 xyz，StringUtils.appendIfMissing(\"abc\", null) 得到 abc。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

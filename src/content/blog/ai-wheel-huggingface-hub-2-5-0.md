@@ -1,13 +1,13 @@
 ---
 title: "huggingface-hub 2.5.0 · HfApi.update_webhook now requires watched"
-description: "Comparing the 2.4.0 and 2.5.0 Python distributions reveals a change to HfApi.update_webhook. The source definitions identify the named parameters and which ones have no default."
+description: "Can you still hand in a blank here? huggingface-hub 2.4.0 → 2.5.0 adds watched to the parameters without defaults in HfApi.update_webhook."
 pubDate: 2026-11-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-26", "source": "https://pypi.org/project/huggingface-hub/2.5.0/#files", "publisher": "huggingface-hub · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 huggingface-hub 的 2.4.0 和 2.5.0 两份 Python 发行文件，HfApi.update_webhook 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这格还能交白卷吗？huggingface-hub 2.4.0 → 2.5.0，HfApi.update_webhook 的无默认值形参里多了 watched。"
 updatedDate: 2026-12-12
 ---
 

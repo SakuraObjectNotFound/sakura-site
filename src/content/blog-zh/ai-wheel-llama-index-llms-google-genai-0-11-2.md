@@ -1,6 +1,6 @@
 ---
 title: "llama-index-llms-google-genai 0.11.2 · utils.chat_message_to_gemini 增加显式参数 tool_id_to_name"
-description: "对照 llama-index-llms-google-genai 的 0.11.1 和 0.11.2 两份 Python 发行文件，utils.chat_message_to_gemini 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。从 llama-index-llms-google-genai 0.11.1 升到 0.11.2，tool_id_to_name 出现在 utils.chat_message_to_gemini 的显式形参里。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-11", "source": "https://pypi.org/project/llama-index-llms-google-genai/0.11.2/#files", "publisher": "llama-index-llms-google-genai · PyPI"}

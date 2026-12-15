@@ -1,13 +1,13 @@
 ---
 title: "langfuse 4.16.0 · opentelemetry-api in the dependency manifest"
-description: "Compare the langfuse manifests for 4.15.6 and 4.16.0 to see how opentelemetry-api affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In langfuse, opentelemetry-api went from “<2,>=1.33.1” in 4.15.6 to “<2,>=1.45.0” in 4.16.0."
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/langfuse/4.16.0/#files", "publisher": "langfuse · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 langfuse 4.15.6 与 4.16.0 的发行元数据，检查 opentelemetry-api 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。langfuse 4.15.6 → 4.16.0，opentelemetry-api 的声明从「<2,>=1.33.1」变为「<2,>=1.45.0」。"
 updatedDate: 2026-12-12
 ---
 

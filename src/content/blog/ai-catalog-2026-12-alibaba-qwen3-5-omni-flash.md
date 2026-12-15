@@ -1,13 +1,13 @@
 ---
 title: "qwen3.5-omni-flash on alibaba: the output rate record"
-description: "The 2026-12-01 catalog entry for qwen3.5-omni-flash records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0054768."
+description: "Wrote a novella for a prompt? Let the calculator read it first. Price 8,192 input and 1,000 output tokens for qwen3.5-omni-flash on alibaba using the 2026-12-01 Models.dev snapshot. Base text cost comes to about USD 0.0054768."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://github.com/anomalyco/models.dev/blob/3df33489edb1f3b6e820fb155d24961953dd5ed4/providers/alibaba/models/qwen3.5-omni-flash.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "alibaba"]
 featured: false
 draft: false
-summaryZh: "2026-12-01 的 Models.dev 记录列出了 qwen3.5-omni-flash 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0054768 美元。"
+summaryZh: "提示词写成小论文，先让计算器读一遍。2026-12-01 的 Models.dev 给 alibaba 上的 qwen3.5-omni-flash 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.0054768 美元。"
 updatedDate: 2026-12-12
 ---
 

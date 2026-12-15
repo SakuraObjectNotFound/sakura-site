@@ -1,6 +1,6 @@
 ---
 title: "faiss-cpu 1.15.0 · swigfaiss.get_extra_distance_computer 移除显式参数 nb"
-description: "对照 faiss-cpu 的 1.14.3 和 1.15.0 两份 Python 发行文件，swigfaiss.get_extra_distance_computer 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "faiss-cpu 1.14.3 → 1.15.0，swigfaiss.get_extra_distance_computer 不再显式列出 nb。参数表上空了个座，往调用处找找线索。"
 pubDate: 2026-08-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-03", "source": "https://pypi.org/project/faiss-cpu/1.15.0/#files", "publisher": "faiss-cpu · PyPI"}

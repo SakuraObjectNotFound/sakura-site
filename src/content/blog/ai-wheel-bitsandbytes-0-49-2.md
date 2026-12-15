@@ -1,13 +1,13 @@
 ---
 title: "bitsandbytes 0.49.2 · kernels_4bit.dequant_fp4_kernel adds the named parameter num_output_elements"
-description: "Comparing the 0.49.1 and 0.49.2 Python distributions reveals a change to kernels_4bit.dequant_fp4_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? Compare kernels_4bit.dequant_fp4_kernel in bitsandbytes 0.49.1 and 0.49.2. The newer signature names num_output_elements explicitly."
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-16", "source": "https://pypi.org/project/bitsandbytes/0.49.2/#files", "publisher": "bitsandbytes · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 bitsandbytes 的 0.49.1 和 0.49.2 两份 Python 发行文件，kernels_4bit.dequant_fp4_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？从 bitsandbytes 0.49.1 升到 0.49.2，num_output_elements 出现在 kernels_4bit.dequant_fp4_kernel 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "取得首项之后的序列：Java 查询实验 tail"
-description: "在 Java 17 中用 Saxon-HE 12.5 取得首项之后的序列。本例并排记录每次查询返回的条目数量和内容，跟踪 tail 在不同输入上的结果。"
+description: "条目排着队出来，哪一轮得加凳子？从 tail((\"a\", \"b\", \"c\")) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 2、1、3 项。"
 pubDate: 2026-10-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

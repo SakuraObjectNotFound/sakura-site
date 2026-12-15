@@ -1,13 +1,13 @@
 ---
 title: "SpaceToDepth in ONNX — a one-element change, input shape [2, 2, 6, 6]"
-description: "Trace SpaceToDepth on fixture test_spacetodepth at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One pen, one circle. That covers every changed value in this output. Hold the other inputs fixed in test_spacetodepth (opset 13) while flat index 72 of x goes from 0.9767611 to 1.976761."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察空间位置转为通道。固定 test_spacetodepth 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "对照表上只需要一支笔、一个圈，输出就这一处变了。在 ONNX SpaceToDepth 的 test_spacetodepth 样例里，x 展平后下标 72 处的值从 0.9767611 改为 1.976761，其余输入不动。"
 ---
 
 A change moves into the channel axis according to the block layout.

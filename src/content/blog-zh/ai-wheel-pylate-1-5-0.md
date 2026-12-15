@@ -1,6 +1,6 @@
 ---
 title: "pylate 1.5.0 · 安装所需的 Python 版本"
-description: "对照 pylate 1.4.0 与 1.5.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "pip 还没请到包，先得问 Python 今年几岁。pylate 1.4.0 → 1.5.0，Requires-Python 的声明从「>=3.9」变为「>=3.10」。"
 pubDate: 2026-05-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-05", "source": "https://pypi.org/project/pylate/1.5.0/#files", "publisher": "pylate · PyPI"}

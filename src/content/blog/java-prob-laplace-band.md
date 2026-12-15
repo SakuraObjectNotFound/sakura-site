@@ -1,13 +1,13 @@
 ---
 title: "Laplace distribution — Probability inside a service window"
-description: "A positional residual centred at zero with scale two pixels. Subtract the cumulative mass at the lower endpoint from that at the upper endpoint. The interval is open on the left and closed on the right."
+description: "A positional residual centred at zero with scale two pixels (window (-2, 3]). Fence off a window open on the left and closed on the right. It catches about 70.44952%."
 pubDate: 2026-06-21
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "以零为中心、尺度为 2 像素的位置残差。先算两个端点左侧的累计概率，再取差。下端点排除，上端点计入。"
+summaryZh: "以零为中心、尺度为 2 像素的位置残差，区间为 (-2, 3]。一段左开右闭的围栏，圈住的概率约为 70.44952%。"
 ---
 
 Probability inside the interval ≈ **70.44952%**.

@@ -3,8 +3,8 @@ category: short-fiction
 weight: 10
 titleEn: "Snowfall"
 titleZh: "弥雪"
-descriptionEn: "Bao Zhuo’s 2026 short story follows a man returning home after fifteen years in prison and finding that family life has moved on."
-descriptionZh: "包倬 2026 年短篇小说写一名服刑十五年后回家的男人，面对已经变化的家庭生活。"
+descriptionEn: "After fifteen years away, a man comes home to a family that has lived every one of them. A story by Bao Zhuo."
+descriptionZh: "十五年后回到家，熟悉的门里，日子已经往前走了很远。跟包倬走到这道门前。"
 bylineEn: "Bao Zhuo · short story, Changjiang Literature, issue 1"
 bylineZh: "包倬 · 短篇小说，发表于《长江文艺》2026 年第 1 期"
 signalEn: "Selected by China Writers Network’s monthly reading panel"

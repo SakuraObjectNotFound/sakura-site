@@ -1,13 +1,13 @@
 ---
 title: "openinference-semantic-conventions 0.1.31 · the Python installation requirement"
-description: "Compare the openinference-semantic-conventions manifests for 0.1.30 and 0.1.31 to see how Requires-Python affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Your laptop got in. Does the interpreter in the image make the height check? In openinference-semantic-conventions, Requires-Python went from “<3.15,>=3.9” in 0.1.30 to “<3.15,>=3.10” in 0.1.31."
 pubDate: 2026-08-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-01", "source": "https://pypi.org/project/openinference-semantic-conventions/0.1.31/#files", "publisher": "openinference-semantic-conventions · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-semantic-conventions 0.1.30 与 0.1.31 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "开发机装得欢，镜像里的 Python 也够得着门槛吗？openinference-semantic-conventions 0.1.30 → 0.1.31，Requires-Python 的声明从「<3.15,>=3.9」变为「<3.15,>=3.10」。"
 updatedDate: 2026-12-12
 ---
 

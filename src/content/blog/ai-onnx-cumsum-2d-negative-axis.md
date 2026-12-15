@@ -1,13 +1,13 @@
 ---
 title: "CumSum in ONNX — 2d negative axis"
-description: "Trace CumSum on fixture test_cumsum_2d_negative_axis at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_cumsum_2d_negative_axis (opset 14) while flat index 3 of x goes from 4 to 5. So much for bringing just one friend. The edit changes 3 output values."
 pubDate: 2026-05-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察累积和。固定 test_cumsum_2d_negative_axis 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX CumSum 的 test_cumsum_2d_negative_axis 样例里，x 展平后下标 3 处的值从 4 改为 5，其余输入不动。谁说一人只能带一位朋友？输出端有 3 处变化。"
 ---
 
 The axis and direction determine which later entries inherit an input change.

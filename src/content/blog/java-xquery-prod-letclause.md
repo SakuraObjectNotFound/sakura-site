@@ -1,13 +1,13 @@
 ---
 title: "Evaluating LetClause on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine LetClause. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with let $var as xs:string := \"A String\" return $var. Saxon-HE 12.5 returns one item per query with these types in order — xs:string → xs:boolean → xs:boolean. The counter has one answer. Give the results a harder question."
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 给中间结果命名。本例并排记录每次查询返回的条目数量和内容，跟踪 LetClause 在不同输入上的结果。"
+summaryZh: "从 let $var as xs:string := \"A String\" return $var 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:string → xs:boolean → xs:boolean。计数器给了同一个答案，换个问题考考它。"
 ---
 
 The first query is `let $var as xs:string := "A String" return $var`.

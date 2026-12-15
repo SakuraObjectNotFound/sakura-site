@@ -1,6 +1,6 @@
 ---
 title: "qwen/qwen3-32b 在 groq 的输出上限记录"
-description: "2026-04-02 的 Models.dev 记录列出了 qwen/qwen3-32b 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00296568 美元。"
+description: "一问一答，两个价签，算钱得分两行。按 Models.dev 2026-04-02 的 groq 记录，qwen/qwen3-32b 输入 8,192、输出 1,000 个 token，基础文本费约 0.00296568 美元。"
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://github.com/anomalyco/models.dev/blob/ad3305bc084006a87b469102eee7e3596f5c2838/providers/groq/models/qwen/qwen3-32b.toml", "publisher": "Models.dev"}

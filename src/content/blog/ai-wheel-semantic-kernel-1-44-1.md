@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.44.1 · mcp in the dependency manifest"
-description: "Compare the semantic-kernel manifests for 1.44.0 and 1.44.1 to see how mcp affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "A direct requirement changed its tune. Ask the lockfile for its side. In semantic-kernel, mcp went from “>=1.26.0” in 1.44.0 to “<2.0,>=1.26.0” in 1.44.1."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-06", "source": "https://pypi.org/project/semantic-kernel/1.44.1/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 1.44.0 与 1.44.1 的发行元数据，检查 mcp 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "直接依赖改了口风，别忘了问问锁文件。semantic-kernel 1.44.0 → 1.44.1，mcp 的声明从「>=1.26.0」变为「<2.0,>=1.26.0」。"
 updatedDate: 2026-12-12
 ---
 

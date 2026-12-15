@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.10.1 · Evaluations.create_pipeline_config adds the named parameter definitions"
-description: "Comparing the 2.10.0 and 2.10.1 Python distributions reveals a change to Evaluations.create_pipeline_config. The source definitions identify the named parameters and which ones have no default."
+description: "Compare Evaluations.create_pipeline_config in mistralai 2.10.0 and 2.10.1. The newer signature names definitions explicitly. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-09-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://pypi.org/project/mistralai/2.10.1/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.10.0 和 2.10.1 两份 Python 发行文件，Evaluations.create_pipeline_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "从 mistralai 2.10.0 升到 2.10.1，definitions 出现在 Evaluations.create_pipeline_config 的显式形参里。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "LTX-2 怎样让敲门声对上画面"
-description: "LTX-2 分别处理声音和画面，让两个分支交换时间信息。做字幕或视频质检时，值得把“声音像敲门”和“正好敲在这一帧”分开评。"
+description: "手还没碰到门，敲门声先响了？沿着 LTX-2 的音画分支找时间线索，给声画同步做个体检。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-06", "source": "https://arxiv.org/abs/2601.03233v1", "publisher": "arXiv"}

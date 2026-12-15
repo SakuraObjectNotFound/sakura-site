@@ -1,6 +1,6 @@
 ---
 title: "openrouter 0.10.0 · Models.list 增加显式参数 q"
-description: "对照 openrouter 的 0.9.2 和 0.10.0 两份 Python 发行文件，Models.list 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "复制新版示例之前，先问问旧包认不认这个名字。openrouter 0.9.2 → 0.10.0，Models.list 新增显式参数 q。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-17", "source": "https://pypi.org/project/openrouter/0.10.0/#files", "publisher": "openrouter · PyPI"}

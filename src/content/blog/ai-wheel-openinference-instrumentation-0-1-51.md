@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation 0.1.51 · wrapt in the dependency manifest"
-description: "Compare the openinference-instrumentation manifests for 0.1.50 and 0.1.51 to see how wrapt affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "An environment is a group photo. Direct dependencies are just the front row. In openinference-instrumentation, wrapt went from “<2,>=1.14.0” in 0.1.50 to “<3,>=1.14.0” in 0.1.51."
 pubDate: 2026-05-15
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-14", "source": "https://pypi.org/project/openinference-instrumentation/0.1.51/#files", "publisher": "openinference-instrumentation · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation 0.1.50 与 0.1.51 的发行元数据，检查 wrapt 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "装好的环境像张合影，直接依赖只是前排。openinference-instrumentation 0.1.50 → 0.1.51，wrapt 的声明从「<2,>=1.14.0」变为「<3,>=1.14.0」。"
 updatedDate: 2026-12-12
 ---
 

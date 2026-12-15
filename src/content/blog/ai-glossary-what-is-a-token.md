@@ -1,13 +1,13 @@
 ---
 title: "What a token counts and why tokenisers can disagree"
-description: "A model receives an encoded sequence. A token can represent part of a word, punctuation or another fragment. The count depends on the tokeniser used for that model."
+description: "Even the punctuation wants a share. Give one sentence to different tokenizers and watch words, fragments and symbols split the bill."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "模型接收的是编码后的序列。一个 token 可以对应词的一部分、标点或其他片段；同一段文字的计数取决于具体的分词器。"
+summaryZh: "标点也来分一杯羹。同一句话换个编码器，看看词、半个词和符号怎么凑成不同的 token 数。"
 ---
 
 ## Worked example

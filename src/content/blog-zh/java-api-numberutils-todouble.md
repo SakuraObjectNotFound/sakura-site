@@ -1,6 +1,6 @@
 ---
 title: "读取浮点字段并观察默认值（NumberUtils.toDouble）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.toDouble 读取浮点字段并观察默认值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，NumberUtils.toDouble(\"\") 得到 0.0，NumberUtils.toDouble(\"\", 5.1d) 得到 5.1。别把那对空引号当成排版失误。"
 pubDate: 2026-04-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

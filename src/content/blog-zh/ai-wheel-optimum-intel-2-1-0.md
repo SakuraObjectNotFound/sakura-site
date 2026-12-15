@@ -1,6 +1,6 @@
 ---
 title: "optimum-intel 2.1.0 · model_configs.get_vlm_text_generation_config 增加显式参数 task"
-description: "对照 optimum-intel 的 2.0.0 和 2.1.0 两份 Python 发行文件，model_configs.get_vlm_text_generation_config 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "编辑器的补全名单可以多看一眼了。model_configs.get_vlm_text_generation_config 在 optimum-intel 2.1.0 明列了 task，2.0.0 的签名没列这一项。"
 pubDate: 2026-08-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-05", "source": "https://pypi.org/project/optimum-intel/2.1.0/#files", "publisher": "optimum-intel · PyPI"}

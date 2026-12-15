@@ -1,13 +1,13 @@
 ---
 title: "Unsqueeze in ONNX — axis 2"
-description: "Trace Unsqueeze on fixture test_unsqueeze_axis_2 at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Just one footprint at the output clears the tolerance. Hold the other inputs fixed in test_unsqueeze_axis_2 (opset 23) while flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-11-13
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察插入单例维度。固定 test_unsqueeze_axis_2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输出端只留下一枚超过容差的脚印。在 ONNX Unsqueeze 的 test_unsqueeze_axis_2 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 ---
 
 The data retains its order while new unit-length axes shift the coordinate labels.

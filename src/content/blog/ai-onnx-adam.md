@@ -1,13 +1,13 @@
 ---
 title: "Adam in ONNX — a one-element change"
-description: "Trace Adam on fixture test_adam at opset 1. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One input stands up. 2 output positions follow. Hold the other inputs fixed in test_adam (opset 1) while flat index 0 of R goes from 0.1 to 1.1."
 pubDate: 2026-11-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 1 号算子集中观察一阶和二阶矩更新。固定 test_adam 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "输入只动一格，输出却有 2 处跟着起身。在 ONNX Adam 的 test_adam 样例里，R 展平后下标 0 处的值从 0.1 改为 1.1，其余输入不动。"
 ---
 
 Keep the updated moments with the weights when checking a resumed optimization step.

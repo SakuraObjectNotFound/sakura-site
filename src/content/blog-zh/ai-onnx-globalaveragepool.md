@@ -1,6 +1,6 @@
 ---
 title: "ONNX GlobalAveragePool：全局平均池化的单点扰动"
-description: "在 ONNX 22 号算子集中观察全局平均池化。固定 test_globalaveragepool 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁跟着变了？逐项点名，输出里只有一个位置应声。ONNX GlobalAveragePool（opset 22，test_globalaveragepool）中，x 展平后下标 37 处的值从 1.20238 改为 2.20238。"
 pubDate: 2026-03-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

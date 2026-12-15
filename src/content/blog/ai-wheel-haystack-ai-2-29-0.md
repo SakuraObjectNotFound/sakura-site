@@ -1,13 +1,13 @@
 ---
 title: "haystack-ai 2.29.0 · LLM.run drops the named parameter messages"
-description: "Comparing the 2.28.0 and 2.29.0 Python distributions reveals a change to LLM.run. The source definitions identify the named parameters and which ones have no default."
+description: "From haystack-ai 2.28.0 to 2.29.0, LLM.run drops messages from its explicit parameter list. A familiar face left the list. Do old calls still ask for it?"
 pubDate: 2026-05-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-12", "source": "https://pypi.org/project/haystack-ai/2.29.0/#files", "publisher": "haystack-ai · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 haystack-ai 的 2.28.0 和 2.29.0 两份 Python 发行文件，LLM.run 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "haystack-ai 2.28.0 → 2.29.0，LLM.run 不再显式列出 messages。形参表里少了个熟人，旧调用还在点它的名吗？"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "langchain-google-genai 4.5.0 · 安装所需的 Python 版本"
-description: "对照 langchain-google-genai 4.4.3 与 4.5.0 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "langchain-google-genai 4.4.3 → 4.5.0，Requires-Python 的声明从「<4.0.0,>=3.10.0」变为「<4.0.0,>=3.11.0」。部署前先给解释器量个身高。"
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-11", "source": "https://pypi.org/project/langchain-google-genai/4.5.0/#files", "publisher": "langchain-google-genai · PyPI"}

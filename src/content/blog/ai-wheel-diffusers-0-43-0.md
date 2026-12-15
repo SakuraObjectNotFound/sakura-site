@@ -1,13 +1,13 @@
 ---
 title: "diffusers 0.43.0 · pipeline_loading_utils.load_sub_model drops the named parameter provider"
-description: "Comparing the 0.42.1 and 0.43.0 Python distributions reveals a change to pipeline_loading_utils.load_sub_model. The source definitions identify the named parameters and which ones have no default."
+description: "From diffusers 0.42.1 to 0.43.0, pipeline_loading_utils.load_sub_model drops provider from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-11-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-12", "source": "https://pypi.org/project/diffusers/0.43.0/#files", "publisher": "diffusers · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 diffusers 的 0.42.1 和 0.43.0 两份 Python 发行文件，pipeline_loading_utils.load_sub_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "diffusers 0.42.1 → 0.43.0，pipeline_loading_utils.load_sub_model 不再显式列出 provider。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

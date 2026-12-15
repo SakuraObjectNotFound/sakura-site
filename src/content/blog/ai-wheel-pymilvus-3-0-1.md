@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 3.0.1 · MilvusClient.search adds the named parameter function_chains"
-description: "Comparing the 2.6.17 and 3.0.1 Python distributions reveals a change to MilvusClient.search. The source definitions identify the named parameters and which ones have no default."
+description: "MilvusClient.search names function_chains explicitly in pymilvus 3.0.1. The 2.6.17 signature leaves it off the list. Zoom past the package name and into the signature to spot this one."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-29", "source": "https://pypi.org/project/pymilvus/3.0.1/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 2.6.17 和 3.0.1 两份 Python 发行文件，MilvusClient.search 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "MilvusClient.search 在 pymilvus 3.0.1 明列了 function_chains，2.6.17 的签名没列这一项。只看包名看不出这点变化，放大到函数签名试试。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "pymupdf4llm 0.2.8 · document_layout.make_page_chunk adds the named parameter string_lengths"
-description: "Comparing the 0.2.7 and 0.2.8 Python distributions reveals a change to document_layout.make_page_chunk. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. document_layout.make_page_chunk names string_lengths explicitly in pymupdf4llm 0.2.8. The 0.2.7 signature leaves it off the list."
 pubDate: 2026-01-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-04", "source": "https://pypi.org/project/pymupdf4llm/0.2.8/#files", "publisher": "pymupdf4llm · PyPI"}
 tags: ["AI News", "AI Tooling", "Documents, speech and images"]
 featured: false
 draft: false
-summaryZh: "对照 pymupdf4llm 的 0.2.7 和 0.2.8 两份 Python 发行文件，document_layout.make_page_chunk 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。document_layout.make_page_chunk 在 pymupdf4llm 0.2.8 明列了 string_lengths，0.2.7 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

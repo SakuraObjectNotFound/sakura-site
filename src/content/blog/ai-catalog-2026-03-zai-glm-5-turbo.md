@@ -1,13 +1,13 @@
 ---
 title: "glm-5-turbo on zai: the output rate record"
-description: "The 2026-03-16 catalog entry for glm-5-turbo records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0138304."
+description: "At zai rates in Models.dev on 2026-03-16, glm-5-turbo costs about USD 0.0138304 in base text fees for 8,192 tokens in and 1,000 out. The model takes the question. The calculator takes the check."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-16", "source": "https://github.com/anomalyco/models.dev/blob/54e04e288a39387c0012e86a3623174128de6a89/providers/zai/models/glm-5-turbo.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "zai"]
 featured: false
 draft: false
-summaryZh: "2026-03-16 的 Models.dev 记录列出了 glm-5-turbo 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0138304 美元。"
+summaryZh: "按 Models.dev 2026-03-16 的 zai 记录，glm-5-turbo 输入 8,192、输出 1,000 个 token，基础文本费约 0.0138304 美元。模型负责接话，这次请计算器负责接账单。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "Testing WordUtils.wrap with contrasting Java inputs"
-description: "Trace WordUtils.wrap in Apache Commons Text 1.13.0 across 4 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "In Apache Commons Text 1.13.0, WordUtils.wrap(\"\", 20) returns \"\" and WordUtils.wrap(null, -1) returns null. Curious about null? Give this helper two chances to explain."
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Text"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Text 1.13.0 的 WordUtils.wrap 包裹文本或按宽度换行。比较 4 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "用 Apache Commons Text 1.13.0 试一次，WordUtils.wrap(\"\", 20) 得到 \"\"，WordUtils.wrap(null, -1) 得到 null。看到 null 就绕道？工具类倒可以先试两次。"
 ---
 
 `WordUtils.wrap("", 20)` yields `""` and `WordUtils.wrap(null, -1)` yields `null`. Run both calls again after upgrading the library and check the results against this pair.

@@ -2,7 +2,7 @@
 category: "technology"
 weight: 1
 title: "Freehand：智能体框架中的苦涩教训"
-description: "2026 年 12 月的研究，比较编码智能体的工具、上下文规则与成本反馈如何影响任务结果。"
+description: "给编码智能体多塞一份说明书，它就更会写代码吗？Freehand 把工具、上下文和账单一起摊开。"
 byline: "微软研究院作者 · arXiv 预印本"
 signal: "近期研究 · 2026-12-09 修订"
 sourceLabel: "阅读 arXiv 论文"

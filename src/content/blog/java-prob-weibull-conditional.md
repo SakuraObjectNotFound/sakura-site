@@ -1,13 +1,13 @@
 ---
 title: "Weibull distribution — Estimating a tail after the first cutoff"
-description: "A component lifetime model with shape 1.6 and scale eight hours. Every observation beyond the upper cut also clears the lower one. Divide the two upper-tail probabilities to condition on the population that qualified."
+description: "A component lifetime model with shape 1.6 and scale eight hours (thresholds 4 → 10). Recalculate the odds for the shortlist and the conditional probability comes to about 33.313705%."
 pubDate: 2026-11-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型。所有已经超过较高门槛的观测也超过较低门槛。用两次上尾之比，分母只统计已经入选的观测。"
+summaryZh: "形状参数 1.6、尺度 8 小时的器件寿命模型，两道门槛为 4 → 10。入围以后再算胜率，这道条件概率题约得 33.313705%。"
 ---
 
 Conditional probability ≈ **33.313705%**.

@@ -1,6 +1,6 @@
 ---
 title: "人工审批等待期间重启，代理从哪里接着跑"
-description: "7 月 17 日发布的 LangChain4j 1.18.0 加入了可在崩溃后恢复的人工审批暂停及续跑。最值得观察的是等待状态、审批决定和后续动作能否一一对应。"
+description: "审批人去喝杯水，进程先重启了。用 LangChain4j 1.18.0 看看回来后谁还记得要批什么。"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

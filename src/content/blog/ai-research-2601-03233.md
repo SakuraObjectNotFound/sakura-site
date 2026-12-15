@@ -1,6 +1,6 @@
 ---
 title: "How LTX-2 keeps sound in time with a picture"
-description: "LTX-2 uses separate sound and picture streams that exchange information about timing. For video quality control, identifying a knock and placing it at the instant a hand meets the door are two distinct checks."
+description: "Did the knock arrive before the knuckles? Follow timing cues between the audio and video branches of LTX-2."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-06", "source": "https://arxiv.org/abs/2601.03233v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "LTX-2 分别处理声音和画面，让两个分支交换时间信息。做字幕或视频质检时，值得把“声音像敲门”和“正好敲在这一帧”分开评。"
+summaryZh: "手还没碰到门，敲门声先响了？沿着 LTX-2 的音画分支找时间线索，给声画同步做个体检。"
 ---
 
 ## What do three frames sound like?

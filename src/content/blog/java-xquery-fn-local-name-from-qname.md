@@ -1,13 +1,13 @@
 ---
 title: "Evaluating local-name-from-QName on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine local-name-from-QName. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "A blank answer. Do you count zero items or one? Start with empty(local-name-from-QName( () )) on Java 17. Saxon-HE 12.5 returns these item counts in order — 1, 0."
 pubDate: 2026-06-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 提取限定名的本地部分。本例并排记录每次查询返回的条目数量和内容，跟踪 local-name-from-QName 在不同输入上的结果。"
+summaryZh: "有人交了空卷，点名时算零项还是一项？从 empty(local-name-from-QName( () )) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、0 项。"
 ---
 
 The first query is `empty(local-name-from-QName( () ))`.

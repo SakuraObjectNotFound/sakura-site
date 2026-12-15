@@ -1,6 +1,6 @@
 ---
 title: "批量聊天结果需要一张请求编号对照表"
-description: "LangChain4j 1.19.0 加入 AnthropicBatchChatModel。批量给三段文字分类时，必须能把一条失败结果也放回原来的位置。"
+description: "一摞回复顺序打乱了，还能把答卷发回本人吗？LangChain4j 1.19.0 加入 AnthropicBatchChatModel。批量给三段文字分类时，必须能把一条失败结果也放回原来的位置。"
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

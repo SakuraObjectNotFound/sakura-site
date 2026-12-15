@@ -1,13 +1,13 @@
 ---
 title: "mlx-lm 0.30.4 · ssm.ssm_attn adds the named parameter lengths"
-description: "Comparing the 0.30.2 and 0.30.4 Python distributions reveals a change to ssm.ssm_attn. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. mlx-lm 0.30.4 adds lengths to the named parameters of ssm.ssm_attn compared with 0.30.2."
 pubDate: 2026-01-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-19", "source": "https://pypi.org/project/mlx-lm/0.30.4/#files", "publisher": "mlx-lm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-lm 的 0.30.2 和 0.30.4 两份 Python 发行文件，ssm.ssm_attn 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。mlx-lm 0.30.2 → 0.30.4，ssm.ssm_attn 新增显式参数 lengths。"
 updatedDate: 2026-12-12
 ---
 

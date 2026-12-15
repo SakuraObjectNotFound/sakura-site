@@ -1,13 +1,13 @@
 ---
 title: "mistralai 3.11.0 · Chat.stream adds the named parameter watermarking"
-description: "Comparing the 3.10.0 and 3.11.0 Python distributions reveals a change to Chat.stream. The source definitions identify the named parameters and which ones have no default."
+description: "Chat.stream names watermarking explicitly in mistralai 3.11.0. The 3.10.0 signature leaves it off the list. Before copying the new example, ask the old wheel if it knows the name."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://pypi.org/project/mistralai/3.11.0/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 3.10.0 和 3.11.0 两份 Python 发行文件，Chat.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Chat.stream 在 mistralai 3.11.0 明列了 watermarking，3.10.0 的签名没列这一项。复制新版示例之前，先问问旧包认不认这个名字。"
 updatedDate: 2026-12-12
 ---
 

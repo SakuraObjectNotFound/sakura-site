@@ -1,6 +1,6 @@
 ---
 title: "构造文档节点：Java 查询实验 CompDocConstructor"
-description: "在 Java 17 中用 Saxon-HE 12.5 构造文档节点。本例并排记录每次查询返回的条目数量和内容，跟踪 CompDocConstructor 在不同输入上的结果。"
+description: "几轮点名人数没变，细看结果才有意思。从 count((document {1, 'string', 1,2e3})/text()) 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:integer → xs:string → xs:boolean。"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

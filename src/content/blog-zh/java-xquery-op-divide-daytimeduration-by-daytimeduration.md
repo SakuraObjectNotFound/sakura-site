@@ -1,6 +1,6 @@
 ---
 title: "日时分秒时长与日时分秒时长相除：Java 查询实验 divide-dayTimeDuration-by-dayTimeDuration"
-description: "在 Java 17 中用 Saxon-HE 12.5 日时分秒时长与日时分秒时长相除。本例并排记录每次查询返回的条目数量和内容，跟踪 divide-dayTimeDuration-by-dayTimeDuration 在不同输入上的结果。"
+description: "单看数量像复制粘贴，展开内容再判断。从 (xs:dayTimeDuration(\"PT8M\") div xs:dayTimeDuration(\"PT2M\")) eq 4 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:boolean → xs:decimal → xs:decimal。"
 pubDate: 2026-09-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

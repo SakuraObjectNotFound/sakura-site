@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "贿亡"
-description: "麝鹿被逼急时的选择，让人重新看待猎者追逐的东西。"
+description: "猎人紧追不放，麝鹿到了绝境。它最想舍掉的，偏是对方最想要的。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

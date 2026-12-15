@@ -1,6 +1,6 @@
 ---
 title: "together 2.32.0 · files.check_file 增加显式参数 progress_callback"
-description: "对照 together 的 2.31.0 和 2.32.0 两份 Python 发行文件，files.check_file 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "files.check_file 在 together 2.32.0 明列了 progress_callback，2.31.0 的签名没列这一项。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://pypi.org/project/together/2.32.0/#files", "publisher": "together · PyPI"}

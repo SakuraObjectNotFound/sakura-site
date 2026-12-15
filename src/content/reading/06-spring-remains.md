@@ -3,8 +3,8 @@ category: essays
 weight: 6
 titleEn: "A Spring Held in Memory"
 titleZh: "春天存留"
-descriptionEn: "Shen Shuzhi’s 2026 essays follow city plants, birds, classical writing, and the small details that give a season meaning."
-descriptionZh: "沈书枝 2026 年散文集从城市草木、鸟鸣与古典文字中记录一个春天。"
+descriptionEn: "Spring left messages all over the city. Shen Shuzhi listens for them in leaves, birdsong and lines of classical prose."
+descriptionZh: "春天在城市里留了几条口信。沈书枝从草木、鸟鸣和古人的字句里，一条条听出来。"
 bylineEn: "Shen Shuzhi · essay collection"
 bylineZh: "沈书枝 · 散文集"
 signalEn: "China Writers literary-book shortlist · 2026"

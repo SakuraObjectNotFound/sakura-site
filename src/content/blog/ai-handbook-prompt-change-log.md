@@ -1,13 +1,13 @@
 ---
 title: "Keep a reviewable record of a one-word prompt change"
-description: "When editing a ticket-classification prompt, keep the input and both outputs so you can identify which tickets changed class."
+description: "One word changed. Which tickets switched queues? Keep the original input and both outputs so you can replay the edit."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "handbook"}
 tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
-summaryZh: "改工单分类提示时，保留原输入、旧输出和新输出，可以知道改动究竟影响了哪类票。"
+summaryZh: "只改了一个词，哪几张工单跟着搬了家？留下输入和前后两份输出，把这次提示词修改复盘清楚。"
 ---
 
 ## A working method

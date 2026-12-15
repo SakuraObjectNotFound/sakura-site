@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "巫鬼"
-description: "里中长者扶起神像时，恰好被寻找肇事者的鬼撞见。"
+description: "长者好心扶起神像，偏在这时，追查肇事者的鬼赶到了。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

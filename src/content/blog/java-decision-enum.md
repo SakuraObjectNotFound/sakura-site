@@ -1,10 +1,10 @@
 ---
 title: "Map a model routing decision to a domain enum"
-description: "Only billing and delivery have automatic queues. Map a model choice to a local enum with a review path, retaining the raw choice for vocabulary analysis."
+description: "The model invented a fourth option. Nobody told the enum. Only billing and delivery have automatic queues. Map a model choice to a local enum with a review path, retaining the raw choice for vocabulary analysis."
 pubDate: "2026-11-10"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
+summaryZh: "模型发明了第四个选项，业务枚举可没收到通知。客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
 ---
 
 > Series date 2026-11-10. Written and first posted on 12 December 2026.

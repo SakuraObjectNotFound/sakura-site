@@ -1,6 +1,6 @@
 ---
 title: "langsmith 0.11.2 · livekit.configure_livekit 增加显式参数 recording_mode"
-description: "对照 langsmith 的 0.11.1 和 0.11.2 两份 Python 发行文件，livekit.configure_livekit 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "langsmith 0.11.1 → 0.11.2，livekit.configure_livekit 新增显式参数 recording_mode。两份 wheel 摊在桌上，多出来的座位留给了谁？"
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/langsmith/0.11.2/#files", "publisher": "langsmith · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "ONNX GridSample：网格采样的单点扰动"
-description: "在 ONNX 22 号算子集中观察网格采样。固定 test_gridsample 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁说一人只能带一位朋友？输出端有 6 处变化。ONNX GridSample（opset 22，test_gridsample）中，X 展平后下标 8 处的值从 8 改为 9。"
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

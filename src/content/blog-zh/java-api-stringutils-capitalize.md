@@ -1,6 +1,6 @@
 ---
 title: "把首字符改为大写（StringUtils.capitalize）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.capitalize 把首字符改为大写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "用 Apache Commons Lang 3.17.0 试一次，StringUtils.capitalize(\"x\") 得到 X，StringUtils.capitalize(\"cAt\") 得到 CAt。升级那天，把这份小抄翻出来。"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

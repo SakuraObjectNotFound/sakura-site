@@ -1,6 +1,6 @@
 ---
 title: "anthropic 2.19.0 · Sessions.create 增加显式参数 async_tools"
-description: "对照 anthropic 的 2.18.0 和 2.19.0 两份 Python 发行文件，Sessions.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 anthropic 2.18.0 升到 2.19.0，async_tools 出现在 Sessions.create 的显式形参里。只看包名看不出这点变化，放大到函数签名试试。"
 pubDate: 2026-12-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://pypi.org/project/anthropic/2.19.0/#files", "publisher": "anthropic · PyPI"}

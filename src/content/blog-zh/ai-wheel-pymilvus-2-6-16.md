@@ -1,6 +1,6 @@
 ---
 title: "pymilvus 2.6.16 · VolumeFileManager.upload_file_to_volume 增加显式参数 upload_concurrency"
-description: "对照 pymilvus 的 2.6.15 和 2.6.16 两份 Python 发行文件，VolumeFileManager.upload_file_to_volume 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "pymilvus 2.6.15 → 2.6.16，VolumeFileManager.upload_file_to_volume 新增显式参数 upload_concurrency。签名多了位来客，先别急着给它填值。"
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/pymilvus/2.6.16/#files", "publisher": "pymilvus · PyPI"}

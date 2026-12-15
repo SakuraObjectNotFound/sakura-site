@@ -1,6 +1,6 @@
 ---
 title: "langchain 1.2.6 · langchain-core 的依赖声明有变化"
-description: "对照 langchain 1.2.4 与 1.2.6 的发行元数据，检查 langchain-core 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "两张配料表摊开，找出那味变了的料。langchain 1.2.4 → 1.2.6，langchain-core 的声明从「<2.0.0,>=1.2.1」变为「<2.0.0,>=1.2.7」。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-16", "source": "https://pypi.org/project/langchain/1.2.6/#files", "publisher": "langchain · PyPI"}

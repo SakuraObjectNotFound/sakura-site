@@ -1,6 +1,6 @@
 ---
 title: "google-adk 1.26.0 · BigQueryAgentAnalyticsPlugin.on_model_error_callback 增加显式参数 llm_request"
-description: "对照 google-adk 的 1.25.1 和 1.26.0 两份 Python 发行文件，BigQueryAgentAnalyticsPlugin.on_model_error_callback 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "签名变长了一点，调用时要不要多写一项？BigQueryAgentAnalyticsPlugin.on_model_error_callback 在 google-adk 1.26.0 明列了 llm_request，1.25.1 的签名没列这一项。"
 pubDate: 2026-02-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-26", "source": "https://pypi.org/project/google-adk/1.26.0/#files", "publisher": "google-adk · PyPI"}

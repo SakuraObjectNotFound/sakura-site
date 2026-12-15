@@ -1,6 +1,6 @@
 ---
 title: "langchain-text-splitters 1.1.3 · TokenTextSplitter.from_tiktoken_encoder 的新定义"
-description: "逐项比对 langchain-text-splitters 1.1.2 与 1.1.3 的 Python 源文件，本次记录定位到 TokenTextSplitter.from_tiktoken_encoder。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "两份源码玩找不同，这回多了一整段定义。langchain-text-splitters 1.1.2 → 1.1.3，新版源码里找到了 TokenTextSplitter.from_tiktoken_encoder，旧包同一路径没有对应定义。"
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-02", "source": "https://pypi.org/project/langchain-text-splitters/1.1.3/#files", "publisher": "langchain-text-splitters · PyPI"}

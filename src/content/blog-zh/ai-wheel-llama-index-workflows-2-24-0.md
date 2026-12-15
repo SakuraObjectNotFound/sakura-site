@@ -1,6 +1,6 @@
 ---
 title: "llama-index-workflows 2.24.0 · SerializedContext.from_dict_auto 增加显式参数 serializer"
-description: "对照 llama-index-workflows 的 2.23.3 和 2.24.0 两份 Python 发行文件，SerializedContext.from_dict_auto 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "从 llama-index-workflows 2.23.3 升到 2.24.0，serializer 出现在 SerializedContext.from_dict_auto 的显式形参里。调用处还没动，形参表已经加了把椅子。"
 pubDate: 2026-09-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-16", "source": "https://pypi.org/project/llama-index-workflows/2.24.0/#files", "publisher": "llama-index-workflows · PyPI"}

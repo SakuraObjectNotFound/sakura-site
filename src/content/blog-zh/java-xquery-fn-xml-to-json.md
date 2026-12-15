@@ -1,6 +1,6 @@
 ---
 title: "将 XML 表示还原为 JSON：Java 查询实验 xml-to-json"
-description: "在 Java 17 中用 Saxon-HE 12.5 将 XML 表示还原为 JSON。本例并排记录每次查询返回的条目数量和内容，跟踪 xml-to-json 在不同输入上的结果。"
+description: "从 xml-to-json(json-to-xml('\"\\\\\\/\\\"\\r\\t\\n\\u0020\"')) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、1、1 项。每轮一样多，下一步该查条目的身份证了。"
 pubDate: 2026-01-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

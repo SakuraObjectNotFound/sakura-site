@@ -1,13 +1,13 @@
 ---
 title: "Div in ONNX — bcast"
-description: "Trace Div on fixture test_div_bcast at opset 14. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Guess how far the change travels. The output count stops at one. In test_div_bcast (opset 14), flat index 30 of x goes from 0.1549474 to 1.154947."
 pubDate: 2026-08-06
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 14 号算子集中观察张量除法。固定 test_div_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先猜变化会传多远。揭晓答案，输出只动了一处。ONNX Div（opset 14，test_div_bcast）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 ---
 
 Operand type and denominator values determine which numerical cases need a tolerance.

@@ -1,6 +1,6 @@
 ---
 title: "orbax-checkpoint 0.11.34 · checkpoint_utils.construct_restore_args 增加显式参数 strict"
-description: "对照 orbax-checkpoint 的 0.11.33 和 0.11.34 两份 Python 发行文件，checkpoint_utils.construct_restore_args 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。orbax-checkpoint 0.11.33 → 0.11.34，checkpoint_utils.construct_restore_args 新增显式参数 strict。"
 pubDate: 2026-04-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-08", "source": "https://pypi.org/project/orbax-checkpoint/0.11.34/#files", "publisher": "orbax-checkpoint · PyPI"}

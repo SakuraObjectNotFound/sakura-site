@@ -1,13 +1,13 @@
 ---
 title: "kernels 0.13.0 · utils.load_kernel adds the named parameter backend"
-description: "Comparing the 0.12.3 and 0.13.0 Python distributions reveals a change to utils.load_kernel. The source definitions identify the named parameters and which ones have no default."
+description: "It’s on the nameplate now. Did your old code ever pass it? utils.load_kernel names backend explicitly in kernels 0.13.0. The 0.12.3 signature leaves it off the list."
 pubDate: 2026-04-11
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-10", "source": "https://pypi.org/project/kernels/0.13.0/#files", "publisher": "kernels · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 kernels 的 0.12.3 和 0.13.0 两份 Python 发行文件，utils.load_kernel 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "新版把名字写在明处了，旧代码传过它吗？utils.load_kernel 在 kernels 0.13.0 明列了 backend，0.12.3 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

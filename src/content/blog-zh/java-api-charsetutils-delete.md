@@ -1,6 +1,6 @@
 ---
 title: "删除集合内的字符（CharSetUtils.delete）"
-description: "用 Apache Commons Lang 3.17.0 的 CharSetUtils.delete 删除集合内的字符。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "猜完再跑，Java 会给几分？用 Apache Commons Lang 3.17.0 试一次，CharSetUtils.delete(\"hello\") 得到 hello，CharSetUtils.delete(\"hello\", \"l\") 得到 heo。"
 pubDate: 2026-04-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

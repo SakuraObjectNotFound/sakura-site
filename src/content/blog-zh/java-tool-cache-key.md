@@ -1,6 +1,6 @@
 ---
 title: "构造跨租户隔离的工具缓存键"
-description: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
+description: "两家公司都叫它订单 42，缓存可得分清东家。两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
 pubDate: "2026-07-30"
 updatedDate: "2026-12-12"
 tags: ["Java", "AI", "Tool Calling"]

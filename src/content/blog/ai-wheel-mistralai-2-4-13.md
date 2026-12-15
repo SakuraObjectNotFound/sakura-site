@@ -1,13 +1,13 @@
 ---
 title: "mistralai 2.4.13 · Runs.list_runs adds the named parameter root_execution_id"
-description: "Comparing the 2.4.12 and 2.4.13 Python distributions reveals a change to Runs.list_runs. The source definitions identify the named parameters and which ones have no default."
+description: "Runs.list_runs names root_execution_id explicitly in mistralai 2.4.13. The 2.4.12 signature leaves it off the list. Wrote your own list of allowed arguments? Time to dust it off."
 pubDate: 2026-06-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-19", "source": "https://pypi.org/project/mistralai/2.4.13/#files", "publisher": "mistralai · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "对照 mistralai 的 2.4.12 和 2.4.13 两份 Python 发行文件，Runs.list_runs 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "Runs.list_runs 在 mistralai 2.4.13 明列了 root_execution_id，2.4.12 的签名没列这一项。如果你手写过参数白名单，现在适合翻出来看看。"
 updatedDate: 2026-12-12
 ---
 

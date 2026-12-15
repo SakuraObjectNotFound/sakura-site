@@ -1,6 +1,6 @@
 ---
 title: "weave 0.53.3 · WeaveClient.add_cost 增加显式参数 cache_read_input_token_cost"
-description: "对照 weave 的 0.53.2 和 0.53.3 两份 Python 发行文件，WeaveClient.add_cost 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "如果你手写过参数白名单，现在适合翻出来看看。WeaveClient.add_cost 在 weave 0.53.3 明列了 cache_read_input_token_cost，0.53.2 的签名没列这一项。"
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-27", "source": "https://pypi.org/project/weave/0.53.3/#files", "publisher": "weave · PyPI"}

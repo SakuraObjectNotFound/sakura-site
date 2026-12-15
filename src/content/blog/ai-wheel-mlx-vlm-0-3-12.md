@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.3.12 · generate.generate_step adds the named parameter sampler"
-description: "Comparing the 0.3.11 and 0.3.12 Python distributions reveals a change to generate.generate_step. The source definitions identify the named parameters and which ones have no default."
+description: "Give your editor’s completion list a second look. generate.generate_step names sampler explicitly in mlx-vlm 0.3.12. The 0.3.11 signature leaves it off the list."
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-16", "source": "https://pypi.org/project/mlx-vlm/0.3.12/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.3.11 和 0.3.12 两份 Python 发行文件，generate.generate_step 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "编辑器的补全名单可以多看一眼了。generate.generate_step 在 mlx-vlm 0.3.12 明列了 sampler，0.3.11 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

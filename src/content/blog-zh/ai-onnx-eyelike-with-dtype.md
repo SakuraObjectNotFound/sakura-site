@@ -1,6 +1,6 @@
 ---
 title: "ONNX EyeLike：含 数据类型"
-description: "在 ONNX 22 号算子集中观察生成对角张量。固定 test_eyelike_with_dtype 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX EyeLike（opset 22，test_eyelike_with_dtype）中，x 展平后下标 6 处的值从 83 改为 84。先别怀疑没按保存，差异确实全在容差以内。"
 pubDate: 2026-04-29
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

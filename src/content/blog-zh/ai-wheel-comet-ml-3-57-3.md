@@ -1,6 +1,6 @@
 ---
 title: "comet-ml 3.57.3 · convert_utils.convert_list_to_string_truncated 的新定义"
-description: "逐项比对 comet-ml 3.57.2 与 3.57.3 的 Python 源文件，本次记录定位到 convert_utils.convert_list_to_string_truncated。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多出来的定义带了哪些形参来报到？comet-ml 3.57.2 → 3.57.3，新版源码里找到了 convert_utils.convert_list_to_string_truncated，旧包同一路径没有对应定义。"
 pubDate: 2026-03-13
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-12", "source": "https://pypi.org/project/comet-ml/3.57.3/#files", "publisher": "comet-ml · PyPI"}

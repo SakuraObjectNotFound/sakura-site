@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation-langchain 0.1.74 · openinference-instrumentation in the dependency manifest"
-description: "Compare the openinference-instrumentation-langchain manifests for 0.1.73 and 0.1.74 to see how openinference-instrumentation affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In openinference-instrumentation-langchain, openinference-instrumentation went from “>=0.1.59” in 0.1.73 to “>=0.1.60” in 0.1.74. A package has friends of friends. Direct requirements tell just one layer of the story."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-04", "source": "https://pypi.org/project/openinference-instrumentation-langchain/0.1.74/#files", "publisher": "openinference-instrumentation-langchain · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 openinference-instrumentation-langchain 0.1.73 与 0.1.74 的发行元数据，检查 openinference-instrumentation 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "openinference-instrumentation-langchain 0.1.73 → 0.1.74，openinference-instrumentation 的声明从「>=0.1.59」变为「>=0.1.60」。包管理器有自己的朋友圈，直接依赖只占一层。"
 updatedDate: 2026-12-12
 ---
 

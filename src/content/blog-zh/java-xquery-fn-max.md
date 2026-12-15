@@ -1,6 +1,6 @@
 ---
 title: "选取最大值：Java 查询实验 max"
-description: "在 Java 17 中用 Saxon-HE 12.5 选取最大值。本例并排记录每次查询返回的条目数量和内容，跟踪 max 在不同输入上的结果。"
+description: "每轮一样多，下一步该查条目的身份证了。从 fn:max((xs:short(\"-32768\"),xs:short(\"-32768\"))) 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"-32768\" → \"-5324\" → \"32767\"。"
 pubDate: 2026-11-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

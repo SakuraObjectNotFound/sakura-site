@@ -1,13 +1,13 @@
 ---
 title: "google/gemma-3-12b-it on huggingface: the input rate record"
-description: "The 2026-12-01 catalog entry for google/gemma-3-12b-it records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.0005596."
+description: "At huggingface rates in Models.dev on 2026-12-01, google/gemma-3-12b-it costs about USD 0.0005596 in base text fees for 8,192 tokens in and 1,000 out. Print a dated receipt for a sample conversation."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://github.com/anomalyco/models.dev/blob/b2131bde438e0f13cd9d4ed7bbe88dab21c334d0/providers/huggingface/models/google/gemma-3-12b-it.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
-summaryZh: "2026-12-01 的 Models.dev 记录列出了 google/gemma-3-12b-it 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0005596 美元。"
+summaryZh: "按 Models.dev 2026-12-01 的 huggingface 记录，google/gemma-3-12b-it 输入 8,192、输出 1,000 个 token，基础文本费约 0.0005596 美元。给这次对话打一张带日期的小票。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "How LocateAnything treats a bounding box as a unit"
-description: "LocateAnything explores parallel decoding of boxes and points, treating the geometry of a location as a unit. Screenshot annotation offers a simple setting in which to examine the result."
+description: "The sides of a bounding box need to agree on what’s inside. See how LocateAnything decodes locations in parallel."
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-26", "source": "https://arxiv.org/abs/2605.27365v1", "publisher": "arXiv"}
@@ -8,7 +8,7 @@ tags: ["AI Research", "AI News"]
 featured: false
 updatedDate: 2026-12-12
 draft: false
-summaryZh: "LocateAnything 研究用并行方式解码框和点，把一个物体的位置当成有内部关系的几何量来处理。页面标注场景尤其容易检查这种差别。"
+summaryZh: "给物体画框，四条边得商量着来。看看 LocateAnything 为什么要并行解码位置。"
 ---
 
 ## One button at two scales

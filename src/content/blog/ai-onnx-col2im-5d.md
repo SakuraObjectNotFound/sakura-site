@@ -1,13 +1,13 @@
 ---
 title: "Col2Im in ONNX — 5d"
-description: "Trace Col2Im on fixture test_col2im_5d at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_col2im_5d (opset 18) while flat index 60 of input goes from 61 to 62. Who moved? Take attendance and just one output position answers."
 pubDate: 2026-11-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察将列块还原到图像。固定 test_col2im_5d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Col2Im 的 test_col2im_5d 样例里，input 展平后下标 60 处的值从 61 改为 62，其余输入不动。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 ---
 
 Overlapping blocks can contribute to the same output pixel.

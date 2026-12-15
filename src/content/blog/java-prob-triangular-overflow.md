@@ -1,13 +1,13 @@
 ---
 title: "Triangular distribution — Converting a tail into an expected count"
-description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven. Sum one exceedance indicator per observation. Common marginal probabilities give an expected count of volume times probability. Day-to-day variation is a separate quantity."
+description: "A lead-time estimate with a minimum of two days, a mode of five and a maximum of eleven (cutoff 8). Book a thousand trials. Expect roughly 166.66666667 overruns. Expectations are allowed to use decimals."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期。把每次超限的指示变量相加。若每次的边际概率相同，期望总数等于规模乘以单次概率，日与日之间的波动另算。"
+summaryZh: "用最短 2 天、最常见 5 天、最长 11 天估计交付周期，超限门槛为 8。把机会凑到一千次，预计约有 166.66666667 次超限。期望值允许带小数。"
 ---
 
 Expected count per 1,000 trials ≈ **166.66666667**.

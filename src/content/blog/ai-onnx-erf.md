@@ -1,13 +1,13 @@
 ---
 title: "Erf in ONNX — a one-element change"
-description: "Trace Erf on fixture test_erf at opset 13. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One changed output value is enough for a little index detective work. In test_erf (opset 13), flat index 1536 of x goes from -1.61936 to -0.61936."
 pubDate: 2026-06-25
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 13 号算子集中观察误差函数。固定 test_erf 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只揪出一个变化的位置，也值得顺着下标走一遍。ONNX Erf（opset 13，test_erf）中，x 展平后下标 1536 处的值从 -1.61936 改为 -0.61936。"
 ---
 
 Large absolute inputs approach saturation, making an absolute tolerance important.

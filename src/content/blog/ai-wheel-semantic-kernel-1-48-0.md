@@ -1,13 +1,13 @@
 ---
 title: "semantic-kernel 1.48.0 · websockets in the dependency manifest"
-description: "Compare the semantic-kernel manifests for 1.47.0 and 1.48.0 to see how websockets affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Roll call for dependencies. Which version is sitting in the lockfile? In semantic-kernel, websockets went from “<17,>=13” in 1.47.0 to “<18,>=13” in 1.48.0."
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-08", "source": "https://pypi.org/project/semantic-kernel/1.48.0/#files", "publisher": "semantic-kernel · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 semantic-kernel 1.47.0 与 1.48.0 的发行元数据，检查 websockets 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "依赖名单重新点名，锁文件里坐着哪一版？semantic-kernel 1.47.0 → 1.48.0，websockets 的声明从「<17,>=13」变为「<18,>=13」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,13 +1,13 @@
 ---
 title: "langchain-openai 1.1.11 · openai in the dependency manifest"
-description: "Compare the langchain-openai manifests for 1.1.10 and 1.1.11 to see how openai affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "In langchain-openai, openai went from “<3.0.0,>=2.20.0” in 1.1.10 to “<3.0.0,>=2.26.0” in 1.1.11. Find the seat in your lockfile, then check the new guest list."
 pubDate: 2026-03-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-09", "source": "https://pypi.org/project/langchain-openai/1.1.11/#files", "publisher": "langchain-openai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-openai 1.1.10 与 1.1.11 的发行元数据，检查 openai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "langchain-openai 1.1.10 → 1.1.11，openai 的声明从「<3.0.0,>=2.20.0」变为「<3.0.0,>=2.26.0」。先在锁文件里找座位，再看新版的名单。"
 updatedDate: 2026-12-12
 ---
 

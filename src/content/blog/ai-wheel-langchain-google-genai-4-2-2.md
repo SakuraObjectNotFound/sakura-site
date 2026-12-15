@@ -1,13 +1,13 @@
 ---
 title: "langchain-google-genai 4.2.2 · google-genai in the dependency manifest"
-description: "Compare the langchain-google-genai manifests for 4.2.1 and 4.2.2 to see how google-genai affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Lay both ingredient labels flat and spot the substitution. In langchain-google-genai, google-genai went from “<2.0.0,>=1.56.0” in 4.2.1 to “<2.0.0,>=1.65.0” in 4.2.2."
 pubDate: 2026-04-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-15", "source": "https://pypi.org/project/langchain-google-genai/4.2.2/#files", "publisher": "langchain-google-genai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 langchain-google-genai 4.2.1 与 4.2.2 的发行元数据，检查 google-genai 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "两张配料表摊开，找出那味变了的料。langchain-google-genai 4.2.1 → 4.2.2，google-genai 的声明从「<2.0.0,>=1.56.0」变为「<2.0.0,>=1.65.0」。"
 updatedDate: 2026-12-12
 ---
 

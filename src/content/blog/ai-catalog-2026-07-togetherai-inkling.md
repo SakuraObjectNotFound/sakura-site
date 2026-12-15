@@ -1,13 +1,13 @@
 ---
 title: "thinkingmachines/Inkling on togetherai: the output rate record"
-description: "The 2026-07-17 catalog entry for thinkingmachines/Inkling records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.012242."
+description: "The output rate steals the show. Keep the input on the ledger too. Price 8,192 input and 1,000 output tokens for thinkingmachines/Inkling on togetherai using the 2026-07-17 Models.dev snapshot. Base text cost comes to about USD 0.012242."
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-17", "source": "https://github.com/anomalyco/models.dev/blob/35709398f33189b70a83f2278738780648b7a85e/providers/togetherai/models/thinkingmachines/Inkling.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "togetherai"]
 featured: false
 draft: false
-summaryZh: "2026-07-17 的 Models.dev 记录列出了 thinkingmachines/Inkling 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.012242 美元。"
+summaryZh: "输出单价抢镜，别让输入悄悄溜出账本。2026-07-17 的 Models.dev 给 togetherai 上的 thinkingmachines/Inkling 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.012242 美元。"
 updatedDate: 2026-12-12
 ---
 

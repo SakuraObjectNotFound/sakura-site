@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.5.5 · utils.save_pretrained_merged adds the named parameter repo_id"
-description: "Comparing the 2026.5.4 and 2026.5.5 Python distributions reveals a change to utils.save_pretrained_merged. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? utils.save_pretrained_merged names repo_id explicitly in unsloth-zoo 2026.5.5. The 2026.5.4 signature leaves it off the list."
 pubDate: 2026-06-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-31", "source": "https://pypi.org/project/unsloth-zoo/2026.5.5/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.5.4 和 2026.5.5 两份 Python 发行文件，utils.save_pretrained_merged 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？utils.save_pretrained_merged 在 unsloth-zoo 2026.5.5 明列了 repo_id，2026.5.4 的签名没列这一项。"
 updatedDate: 2026-12-12
 ---
 

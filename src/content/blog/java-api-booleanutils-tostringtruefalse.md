@@ -1,13 +1,13 @@
 ---
 title: "Testing BooleanUtils.toStringTrueFalse with contrasting Java inputs"
-description: "Trace BooleanUtils.toStringTrueFalse in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "One method, a revolving cast of arguments. In Apache Commons Lang 3.17.0, BooleanUtils.toStringTrueFalse(true) returns true and BooleanUtils.toStringTrueFalse(false) returns false."
 pubDate: 2026-03-31
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 BooleanUtils.toStringTrueFalse 输出布尔协议文本。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "方法只点一次名，参数轮流上场。用 Apache Commons Lang 3.17.0 试一次，BooleanUtils.toStringTrueFalse(true) 得到 true，BooleanUtils.toStringTrueFalse(false) 得到 false。"
 ---
 
 `BooleanUtils.toStringTrueFalse(true)` yields `true` and `BooleanUtils.toStringTrueFalse(false)` yields `false`. Run both calls again after upgrading the library and check the results against this pair.

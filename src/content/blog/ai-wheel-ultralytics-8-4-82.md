@@ -1,13 +1,13 @@
 ---
 title: "ultralytics 8.4.82 · ClassificationDataset.cache_images appears in the wheel"
-description: "A comparison of ultralytics 8.4.81 and 8.4.82 locates a change at ClassificationDataset.cache_images. Both original wheels are available to inspect the definition and its arguments."
+description: "Found the name. Now read the signatures on the guest book. ultralytics 8.4.82 defines ClassificationDataset.cache_images. The same path in 8.4.81 has no matching definition."
 pubDate: 2026-06-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-29", "source": "https://pypi.org/project/ultralytics/8.4.82/#files", "publisher": "ultralytics · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "逐项比对 ultralytics 8.4.81 与 8.4.82 的 Python 源文件，本次记录定位到 ClassificationDataset.cache_images。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "名字找到了，接着看看签名里写了谁。ultralytics 8.4.81 → 8.4.82，新版源码里找到了 ClassificationDataset.cache_images，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

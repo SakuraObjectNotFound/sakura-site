@@ -1,6 +1,6 @@
 ---
 title: "langfuse 4.16.0 · opentelemetry-api 的依赖声明有变化"
-description: "对照 langfuse 4.15.6 与 4.16.0 的发行元数据，检查 opentelemetry-api 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "名字眼熟也得看小字，版本条件就藏在后面。langfuse 4.15.6 → 4.16.0，opentelemetry-api 的声明从「<2,>=1.33.1」变为「<2,>=1.45.0」。"
 pubDate: 2026-10-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-30", "source": "https://pypi.org/project/langfuse/4.16.0/#files", "publisher": "langfuse · PyPI"}

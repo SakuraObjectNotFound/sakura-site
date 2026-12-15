@@ -1,13 +1,13 @@
 ---
 title: "NonMaxSuppression in ONNX — identical boxes"
-description: "Trace NonMaxSuppression on fixture test_nonmaxsuppression_identical_boxes at opset 11. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Check the seating plan before comparing the guests. In test_nonmaxsuppression_identical_boxes, flat index 20 of boxes goes from 0 to 1 and the shape of selected_indices goes from [1, 3] to [2, 3]."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 11 号算子集中观察去除重叠检测框。固定 test_nonmaxsuppression_identical_boxes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "先别急着逐项找不同，连形状都变了。ONNX NonMaxSuppression 的 test_nonmaxsuppression_identical_boxes 里，boxes 展平后下标 20 处的值从 0 改为 1，输出 selected_indices 的形状从 [1, 3] 变成 [2, 3]。"
 ---
 
 Scores and overlaps jointly determine which candidate indices survive.

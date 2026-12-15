@@ -1,6 +1,6 @@
 ---
 title: "keras-hub 0.31.0 · KerasHubTokenizer.from_pretrained 的新定义"
-description: "逐项比对 keras-hub 0.30.0 与 0.31.0 的 Python 源文件，本次记录定位到 KerasHubTokenizer.from_pretrained。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "对着旧包找半天？换一份发行文件再试试。keras-hub 0.30.0 → 0.31.0，新版源码里找到了 KerasHubTokenizer.from_pretrained，旧包同一路径没有对应定义。"
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-08", "source": "https://pypi.org/project/keras-hub/0.31.0/#files", "publisher": "keras-hub · PyPI"}

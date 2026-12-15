@@ -1,13 +1,13 @@
 ---
 title: "RotaryEmbedding in ONNX — a one-element change"
-description: "Trace RotaryEmbedding on fixture test_rotary_embedding at opset 23. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "One number edited, 2 output differences to circle. Hold the other inputs fixed in test_rotary_embedding (opset 23) while flat index 96 of input goes from 0.5865129 to 1.586513."
 pubDate: 2026-11-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 23 号算子集中观察旋转位置编码。固定 test_rotary_embedding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "只动了一个数，输出却要画 2 个圈才能标完。在 ONNX RotaryEmbedding 的 test_rotary_embedding 样例里，input 展平后下标 96 处的值从 0.5865129 改为 1.586513，其余输入不动。"
 ---
 
 Pairs of coordinates share a position-dependent rotation.

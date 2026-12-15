@@ -1,13 +1,13 @@
 ---
 title: "jax 0.11.2 · jaxlib in the dependency manifest"
-description: "Compare the jax manifests for 0.11.1 and 0.11.2 to see how jaxlib affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Recognise the name? Read the fine print beside it too. In jax, jaxlib went from “<=0.11.1,>=0.11.1” in 0.11.1 to “<=0.11.2,>=0.11.2” in 0.11.2."
 pubDate: 2026-09-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-17", "source": "https://pypi.org/project/jax/0.11.2/#files", "publisher": "jax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 jax 0.11.1 与 0.11.2 的发行元数据，检查 jaxlib 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "名字眼熟也得看小字，版本条件就藏在后面。jax 0.11.1 → 0.11.2，jaxlib 的声明从「<=0.11.1,>=0.11.1」变为「<=0.11.2,>=0.11.2」。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "日期时间求差：Java 查询实验 subtract-dateTimes"
-description: "在 Java 17 中用 Saxon-HE 12.5 日期时间求差。本例并排记录每次查询返回的条目数量和内容，跟踪 subtract-dateTimes 在不同输入上的结果。"
+description: "数量这一关没分出胜负。让返回值上台。从 xs:dateTime(\"0001-01-01T01:01:01Z\") - xs:dateTime(\"2005-07-06T12:12:12Z\") 开始，Saxon-HE 12.5 每轮返回一项，值依次为 \"-P732132DT11H11M11S\" → \"P337DT2H12M\" → \"P730D\"。"
 pubDate: 2026-11-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

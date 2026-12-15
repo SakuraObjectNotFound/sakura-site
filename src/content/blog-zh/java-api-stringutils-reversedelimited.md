@@ -1,6 +1,6 @@
 ---
 title: "按分隔符反转字段顺序（StringUtils.reverseDelimited）"
-description: "用 Apache Commons Lang 3.17.0 的 StringUtils.reverseDelimited 按分隔符反转字段顺序。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "输入换了身衣服，认得出返回值吗？用 Apache Commons Lang 3.17.0 试一次，StringUtils.reverseDelimited(\"a b c\", '.') 得到 a b c，StringUtils.reverseDelimited(\"a.b.c\", '.') 得到 c.b.a。"
 pubDate: 2026-02-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

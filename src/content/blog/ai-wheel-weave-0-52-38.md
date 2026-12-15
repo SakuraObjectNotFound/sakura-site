@@ -1,13 +1,13 @@
 ---
 title: "weave 0.52.38 · api.init adds the named parameter postprocess_inputs"
-description: "Comparing the 0.52.37 and 0.52.38 Python distributions reveals a change to api.init. The source definitions identify the named parameters and which ones have no default."
+description: "Meet the new arrival. Did it bring a default? weave 0.52.38 adds postprocess_inputs to the named parameters of api.init compared with 0.52.37."
 pubDate: 2026-04-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-29", "source": "https://pypi.org/project/weave/0.52.38/#files", "publisher": "weave · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 weave 的 0.52.37 和 0.52.38 两份 Python 发行文件，api.init 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "升级前先认认这位新同事，它有默认值吗？weave 0.52.37 → 0.52.38，api.init 新增显式参数 postprocess_inputs。"
 updatedDate: 2026-12-12
 ---
 

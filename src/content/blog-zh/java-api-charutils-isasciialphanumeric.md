@@ -1,6 +1,6 @@
 ---
 title: "识别 ASCII 字母和数字（CharUtils.isAsciiAlphanumeric）"
-description: "用 Apache Commons Lang 3.17.0 的 CharUtils.isAsciiAlphanumeric 识别 ASCII 字母和数字。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "写断言前先猜一次，看看库和你有没有默契。用 Apache Commons Lang 3.17.0 试一次，CharUtils.isAsciiAlphanumeric('3') 得到 true，CharUtils.isAsciiAlphanumeric('-') 得到 false。"
 pubDate: 2026-05-30
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

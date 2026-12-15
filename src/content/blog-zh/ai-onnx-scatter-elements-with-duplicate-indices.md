@@ -1,6 +1,6 @@
 ---
 title: "ONNX ScatterElements：索引重复时如何更新"
-description: "在 ONNX 18 号算子集中观察按轴写入元素。固定 test_scatter_elements_with_duplicate_indices 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ScatterElements（opset 18，test_scatter_elements_with_duplicate_indices）中，data 展平后下标 2 处的值从 3 改为 4。对照表上只需要一支笔、一个圈，输出就这一处变了。"
 pubDate: 2026-09-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

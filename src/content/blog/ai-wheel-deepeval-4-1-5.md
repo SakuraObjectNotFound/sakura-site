@@ -1,13 +1,13 @@
 ---
 title: "deepeval 4.1.5 · api.capture_login_event appears in the wheel"
-description: "A comparison of deepeval 4.1.4 and 4.1.5 locates a change at api.capture_login_event. Both original wheels are available to inspect the definition and its arguments."
+description: "Which parameters did the new definition bring along? deepeval 4.1.5 defines api.capture_login_event. The same path in 4.1.4 has no matching definition."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-31", "source": "https://pypi.org/project/deepeval/4.1.5/#files", "publisher": "deepeval · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 deepeval 4.1.4 与 4.1.5 的 Python 源文件，本次记录定位到 api.capture_login_event。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多出来的定义带了哪些形参来报到？deepeval 4.1.4 → 4.1.5，新版源码里找到了 api.capture_login_event，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

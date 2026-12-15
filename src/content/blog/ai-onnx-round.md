@@ -1,13 +1,13 @@
 ---
 title: "Round in ONNX — a one-element change"
-description: "Trace Round on fixture test_round at opset 22. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Hold the other inputs fixed in test_round (opset 22) while flat index 7 of x goes from 2.5 to 3.5. Who moved? Take attendance and just one output position answers."
 pubDate: 2026-03-03
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 22 号算子集中观察最近整数舍入。固定 test_round 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "在 ONNX Round 的 test_round 样例里，x 展平后下标 7 处的值从 2.5 改为 3.5，其余输入不动。谁跟着变了？逐项点名，输出里只有一个位置应声。"
 ---
 
 Halfway inputs deserve explicit checks alongside values away from ties.

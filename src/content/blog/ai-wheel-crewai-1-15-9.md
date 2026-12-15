@@ -1,13 +1,13 @@
 ---
 title: "crewai 1.15.9 · loader.load_skill adds the named parameter activate"
-description: "Comparing the 1.15.8 and 1.15.9 Python distributions reveals a change to loader.load_skill. The source definitions identify the named parameters and which ones have no default."
+description: "Calling by name? Check your address book. crewai 1.15.9 adds activate to the named parameters of loader.load_skill compared with 1.15.8."
 pubDate: 2026-07-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-30", "source": "https://pypi.org/project/crewai/1.15.9/#files", "publisher": "crewai · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 crewai 的 1.15.8 和 1.15.9 两份 Python 发行文件，loader.load_skill 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "按名字传参的朋友，请核对一下通讯录。crewai 1.15.8 → 1.15.9，loader.load_skill 新增显式参数 activate。"
 updatedDate: 2026-12-12
 ---
 

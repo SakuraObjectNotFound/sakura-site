@@ -1,13 +1,13 @@
 ---
 title: "supervision 0.29.0 · ConfusionMatrix.evaluate_detection_batch adds the named parameter metric_target"
-description: "Comparing the 0.28.0 and 0.29.0 Python distributions reveals a change to ConfusionMatrix.evaluate_detection_batch. The source definitions identify the named parameters and which ones have no default."
+description: "Start this round of spot the difference inside the parentheses. Compare ConfusionMatrix.evaluate_detection_batch in supervision 0.28.0 and 0.29.0. The newer signature names metric_target explicitly."
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-15", "source": "https://pypi.org/project/supervision/0.29.0/#files", "publisher": "supervision · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 supervision 的 0.28.0 和 0.29.0 两份 Python 发行文件，ConfusionMatrix.evaluate_detection_batch 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这次找不同，从括号里开始。从 supervision 0.28.0 升到 0.29.0，metric_target 出现在 ConfusionMatrix.evaluate_detection_batch 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

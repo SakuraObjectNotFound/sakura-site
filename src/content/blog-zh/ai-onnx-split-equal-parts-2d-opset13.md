@@ -1,6 +1,6 @@
 ---
 title: "ONNX Split：算子集 13 中的 2 维等长拆分"
-description: "在 ONNX 13 号算子集中观察按轴拆分张量。固定 test_split_equal_parts_2d_opset13 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "把两份输出叠起来，容差之外只亮一个点。ONNX Split（opset 13，test_split_equal_parts_2d_opset13）中，input 展平后下标 6 处的值从 7 改为 8。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

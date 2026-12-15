@@ -1,6 +1,6 @@
 ---
 title: "MCP 两周年回顾里，稳定扩展和草案为什么要分开读"
-description: "MCP 项目的两周年回顾将企业管理授权列为稳定扩展，也介绍了仍在原型阶段的文件传输工作。这两项内容在同一篇回顾里处于不同阶段。"
+description: "MCP 两岁了，生日愿望和已经交付的功能得分两栏写。拿企业授权和文件传输对一对，看看哪些能排进计划。"
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/", "publisher": "Model Context Protocol"}

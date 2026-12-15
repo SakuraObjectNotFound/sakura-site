@@ -1,6 +1,6 @@
 ---
 title: "通义千问公布 Qwen3-ASR 报告，转写和时间对齐各做什么"
-description: "Qwen 团队在 1 月 29 日提交了 Qwen3-ASR 技术报告。报告介绍两种语音识别模型，以及一个将已有文字对齐到音频时间位置的模型。"
+description: "字幕每个字都对，笑点却早到了两秒。读 Qwen3-ASR 的报告，分开检查说了什么、哪一刻说的。"
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://arxiv.org/abs/2601.21337v1", "publisher": "Qwen"}

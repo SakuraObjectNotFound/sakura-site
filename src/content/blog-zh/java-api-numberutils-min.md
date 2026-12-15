@@ -1,6 +1,6 @@
 ---
 title: "选出一组数的最小值（NumberUtils.min）"
-description: "用 Apache Commons Lang 3.17.0 的 NumberUtils.min 选出一组数的最小值。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "这道题允许开卷，答案就在调用旁边。用 Apache Commons Lang 3.17.0 试一次，NumberUtils.min(5) 得到 5，NumberUtils.min(5.12) 得到 5.12。"
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

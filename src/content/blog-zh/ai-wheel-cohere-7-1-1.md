@@ -1,6 +1,6 @@
 ---
 title: "cohere 7.1.1 · HttpClient.stream 增加显式参数 optional_body"
-description: "对照 cohere 的 7.1.0 和 7.1.1 两份 Python 发行文件，HttpClient.stream 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。从 cohere 7.1.0 升到 7.1.1，optional_body 出现在 HttpClient.stream 的显式形参里。"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-31", "source": "https://pypi.org/project/cohere/7.1.1/#files", "publisher": "cohere · PyPI"}

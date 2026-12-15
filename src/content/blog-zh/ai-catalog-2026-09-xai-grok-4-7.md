@@ -1,6 +1,6 @@
 ---
 title: "grok-4.7 在 xai 的输入单价记录"
-description: "2026-09-21 的 Models.dev 记录列出了 grok-4.7 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.022384 美元。"
+description: "2026-09-21 的 Models.dev 给 xai 上的 grok-4.7 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.022384 美元。这份样例的输入比回答长，贵的也一定是它吗？"
 pubDate: 2026-09-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-21", "source": "https://github.com/anomalyco/models.dev/blob/ce2cb0547484fb62bee8813352123d5a6a5f550b/providers/xai/models/grok-4.7.toml", "publisher": "Models.dev"}

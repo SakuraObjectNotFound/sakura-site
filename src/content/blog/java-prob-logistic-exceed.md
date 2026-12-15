@@ -1,13 +1,13 @@
 ---
 title: "Logistic distribution — Sizing the share above a cutoff"
-description: "A continuous threshold model centred at five with scale 1.5. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A continuous threshold model centred at five with scale 1.5 (threshold 6). Cross equality off the list. The probability of a strict overrun is about 33.924363%."
 pubDate: 2026-05-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "中位数为 5、尺度为 1.5 的连续阈值模型，阈值为 6。把“刚好等于”请出名单，严格超限的概率约为 33.924363%。"
 ---
 
 Probability above the cutoff ≈ **33.924363%**.

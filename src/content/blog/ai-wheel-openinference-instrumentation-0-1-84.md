@@ -1,13 +1,13 @@
 ---
 title: "openinference-instrumentation 0.1.84 · config.get_current_trace_config appears in the wheel"
-description: "A comparison of openinference-instrumentation 0.1.83 and 0.1.84 locates a change at config.get_current_trace_config. Both original wheels are available to inspect the definition and its arguments."
+description: "Spot the difference in two wheels. This time it’s a whole definition. openinference-instrumentation 0.1.84 defines config.get_current_trace_config. The same path in 0.1.83 has no matching definition."
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-03", "source": "https://pypi.org/project/openinference-instrumentation/0.1.84/#files", "publisher": "openinference-instrumentation · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 openinference-instrumentation 0.1.83 与 0.1.84 的 Python 源文件，本次记录定位到 config.get_current_trace_config。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "两份源码玩找不同，这回多了一整段定义。openinference-instrumentation 0.1.83 → 0.1.84，新版源码里找到了 config.get_current_trace_config，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: "Qwen/Qwen3.5-9B 在 siliconflow 的输入单价记录"
-description: "2026-06-27 的 Models.dev 记录列出了 Qwen/Qwen3.5-9B 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.0009692 美元。"
+description: "按 Models.dev 2026-06-27 的 siliconflow 记录，Qwen/Qwen3.5-9B 输入 8,192、输出 1,000 个 token，基础文本费约 0.0009692 美元。一问一答，两个价签，算钱得分两行。"
 pubDate: 2026-06-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-27", "source": "https://github.com/anomalyco/models.dev/blob/521bb2c01f05b42560adfa55d2a8acc9ba0e08ba/providers/siliconflow/models/Qwen/Qwen3.5-9B.toml", "publisher": "Models.dev"}

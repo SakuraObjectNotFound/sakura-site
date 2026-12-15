@@ -1,6 +1,6 @@
 ---
 title: "执行显式类型转换：Java 查询实验 CastExpr.derived"
-description: "在 Java 17 中用 Saxon-HE 12.5 执行显式类型转换。本例并排记录每次查询返回的条目数量和内容，跟踪 CastExpr.derived 在不同输入上的结果。"
+description: "数量打成平手，内容和类型还得加赛。从 xs:NMTOKEN('NMTOKEN') cast as xs:NMTOKEN 开始，Saxon-HE 12.5 每轮返回一项，类型依次为 xs:NMTOKEN → xs:int → xs:language。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

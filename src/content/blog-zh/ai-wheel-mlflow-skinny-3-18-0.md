@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 3.18.0 · mcp_server_api.search_mcp_servers 增加显式参数 request"
-description: "对照 mlflow-skinny 的 3.17.2 和 3.18.0 两份 Python 发行文件，mcp_server_api.search_mcp_servers 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "把两版签名叠在一起，这个名字就冒出来了。mcp_server_api.search_mcp_servers 在 mlflow-skinny 3.18.0 明列了 request，3.17.2 的签名没列这一项。"
 pubDate: 2026-11-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-03", "source": "https://pypi.org/project/mlflow-skinny/3.18.0/#files", "publisher": "mlflow-skinny · PyPI"}

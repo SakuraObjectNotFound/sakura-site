@@ -1,13 +1,13 @@
 ---
 title: "unsloth-zoo 2026.8.16 · utils.save_pretrained_gguf adds the named parameter token"
-description: "Comparing the 2026.8.15 and 2026.8.16 Python distributions reveals a change to utils.save_pretrained_gguf. The source definitions identify the named parameters and which ones have no default."
+description: "Take a before-and-after photo of the parameter list. This name stands out. unsloth-zoo 2026.8.16 adds token to the named parameters of utils.save_pretrained_gguf compared with 2026.8.15."
 pubDate: 2026-08-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-27", "source": "https://pypi.org/project/unsloth-zoo/2026.8.16/#files", "publisher": "unsloth-zoo · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 unsloth-zoo 的 2026.8.15 和 2026.8.16 两份 Python 发行文件，utils.save_pretrained_gguf 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "给参数表拍张前后对比照，这个名字很抢镜。unsloth-zoo 2026.8.15 → 2026.8.16，utils.save_pretrained_gguf 新增显式参数 token。"
 updatedDate: 2026-12-12
 ---
 

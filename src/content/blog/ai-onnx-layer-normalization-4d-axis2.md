@@ -1,13 +1,13 @@
 ---
 title: "LayerNormalization in ONNX — 4d axis2"
-description: "Trace LayerNormalization on fixture test_layer_normalization_4d_axis2 at opset 17. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "So much for bringing just one friend. The edit changes 22 output values. In test_layer_normalization_4d_axis2 (opset 17), flat index 60 of X goes from -0.6724604 to 0.3275396."
 pubDate: 2026-07-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 17 号算子集中观察层归一化。固定 test_layer_normalization_4d_axis2 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁说一人只能带一位朋友？输出端有 22 处变化。ONNX LayerNormalization（opset 17，test_layer_normalization_4d_axis2）中，X 展平后下标 60 处的值从 -0.6724604 改为 0.3275396。"
 ---
 
 The axis selects the block of dimensions that shares statistics.

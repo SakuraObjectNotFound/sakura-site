@@ -1,6 +1,6 @@
 ---
 title: "Checking which columns change during PaCA fine-tuning"
-description: "PEFT 0.22.0 added PaCA on November 19. It adapts selected input columns of pretrained weights. Update locations and memory measurements answer different experimental questions."
+description: "Only a few columns are on duty. Check which weights actually clocked in with PaCA in PEFT 0.22.0."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
@@ -8,7 +8,7 @@ ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://github.com/hu
 tags: ["AI News", "peft"]
 featured: false
 draft: false
-summaryZh: "11 月 19 日的 PEFT 0.22.0 增加了 PaCA，可选择预训练权重的一部分输入列进行适配。做实验时，实际更新位置与内存测量是两条需要分别保留的证据。"
+summaryZh: "这次微调只叫了几列来上班。用 PEFT 0.22.0 的 PaCA 看看被点名的列到底动了没有。"
 ---
 
 Archive date 2026-11-20. First published on 2026-12-12.

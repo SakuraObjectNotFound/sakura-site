@@ -1,6 +1,6 @@
 ---
 title: "spacy 3.8.17 · 安装所需的 Python 版本"
-description: "对照 spacy 3.8.16 与 3.8.17 的发行元数据，检查 Requires-Python 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "安装前的小测验，容器里的 python --version 会答什么？spacy 3.8.16 → 3.8.17，Requires-Python 的声明从「<3.15,>=3.9」变为「<3.16,>=3.9」。"
 pubDate: 2026-10-27
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-26", "source": "https://pypi.org/project/spacy/3.8.17/#files", "publisher": "spacy · PyPI"}

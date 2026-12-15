@@ -1,13 +1,13 @@
 ---
 title: "Gumbel distribution — Sizing the share above a cutoff"
-description: "A model for block maxima with location ten and scale two. A strict exceedance lives to the right of the cutoff. Assign observations exactly on the cutoff before reporting the proportion over budget."
+description: "A model for block maxima with location ten and scale two (threshold 12). How busy is the far side of the threshold? The chance of crossing it is about 30.779937%."
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
-summaryZh: "位置为 10、尺度为 2 的分块极大值模型。上尾由门槛右侧的质量组成。先把恰好落在门槛上的观测归类，再向业务解释超过门槛的比例。"
+summaryZh: "位置为 10、尺度为 2 的分块极大值模型，阈值为 12。阈值右边有多热闹？严格超过它的概率约为 30.779937%。"
 ---
 
 Probability above the cutoff ≈ **30.779937%**.

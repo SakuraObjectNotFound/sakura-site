@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.0.18 · TasksClient.create_event adds the named parameter annotation_draft_id"
-description: "Comparing the 2.0.17 and 2.0.18 Python distributions reveals a change to TasksClient.create_event. The source definitions identify the named parameters and which ones have no default."
+description: "Before copying the new example, ask the old wheel if it knows the name. label-studio-sdk 2.0.18 adds annotation_draft_id to the named parameters of TasksClient.create_event compared with 2.0.17."
 pubDate: 2026-03-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-03", "source": "https://pypi.org/project/label-studio-sdk/2.0.18/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.0.17 和 2.0.18 两份 Python 发行文件，TasksClient.create_event 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "复制新版示例之前，先问问旧包认不认这个名字。label-studio-sdk 2.0.17 → 2.0.18，TasksClient.create_event 新增显式参数 annotation_draft_id。"
 updatedDate: 2026-12-12
 ---
 

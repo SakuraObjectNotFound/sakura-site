@@ -1,13 +1,13 @@
 ---
 title: "flax 0.12.9 · GetVariable.abstract_eval drops the named parameter has_qdd"
-description: "Comparing the 0.12.8 and 0.12.9 Python distributions reveals a change to GetVariable.abstract_eval. The source definitions identify the named parameters and which ones have no default."
+description: "From flax 0.12.8 to 0.12.9, GetVariable.abstract_eval drops has_qdd from its explicit parameter list. The signature dropped a name. Did the wrapper get the memo?"
 pubDate: 2026-08-19
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-18", "source": "https://pypi.org/project/flax/0.12.9/#files", "publisher": "flax · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 flax 的 0.12.8 和 0.12.9 两份 Python 发行文件，GetVariable.abstract_eval 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "flax 0.12.8 → 0.12.9，GetVariable.abstract_eval 不再显式列出 has_qdd。签名划掉一个名字，包装层收到消息了吗？"
 updatedDate: 2026-12-12
 ---
 

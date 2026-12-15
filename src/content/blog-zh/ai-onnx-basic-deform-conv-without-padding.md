@@ -1,6 +1,6 @@
 ---
 title: "ONNX DeformConv：基础输入 可变形 卷积 不填充"
-description: "在 ONNX 22 号算子集中观察可变形卷积。固定 test_basic_deform_conv_without_padding 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "这次有连锁反应，4 个输出位置的差异越过了容差。在 ONNX DeformConv 的 test_basic_deform_conv_without_padding 样例里，X 展平后下标 4 处的值从 4 改为 5，其余输入不动。"
 pubDate: 2026-04-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

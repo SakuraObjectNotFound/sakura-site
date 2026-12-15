@@ -1,6 +1,6 @@
 ---
 title: "ONNX ReduceL1：保留 维度"
-description: "在 ONNX 18 号算子集中观察绝对值求和。固定 test_reduce_l1_keep_dims_example 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX ReduceL1（opset 18，test_reduce_l1_keep_dims_example）中，data 展平后下标 6 处的值从 7 改为 8。只有一个位置的变化超过了容差。猜猜在哪儿？"
 pubDate: 2026-06-16
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

@@ -1,6 +1,6 @@
 ---
 title: "对两个序列做一般比较：Java 查询实验 GeneralComp.ge"
-description: "在 Java 17 中用 Saxon-HE 12.5 对两个序列做一般比较。本例并排记录每次查询返回的条目数量和内容，跟踪 GeneralComp.ge 在不同输入上的结果。"
+description: "有人交了空卷，点名时算零项还是一项？从 (<a>10000</a>,<b>50000</b>) >= (<a>10000</a>) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 1、0、1 项。"
 pubDate: 2026-12-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

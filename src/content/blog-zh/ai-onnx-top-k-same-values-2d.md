@@ -1,6 +1,6 @@
 ---
 title: "ONNX TopK：并列值 2 维"
-description: "在 ONNX 11 号算子集中观察选择前 K 项。固定 test_top_k_same_values_2d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "找不同有点费眼睛，这一轮输出共变了 4 处。在 ONNX TopK 的 test_top_k_same_values_2d 样例里，x 展平后下标 6 处的值从 1 改为 2，其余输入不动。"
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

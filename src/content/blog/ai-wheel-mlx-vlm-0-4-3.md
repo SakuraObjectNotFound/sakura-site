@@ -1,13 +1,13 @@
 ---
 title: "mlx-vlm 0.4.3 · generate.run_image adds the named parameter annotator_name"
-description: "Comparing the 0.4.2 and 0.4.3 Python distributions reveals a change to generate.run_image. The source definitions identify the named parameters and which ones have no default."
+description: "Wrote your own list of allowed arguments? Time to dust it off. mlx-vlm 0.4.3 adds annotator_name to the named parameters of generate.run_image compared with 0.4.2."
 pubDate: 2026-04-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-02", "source": "https://pypi.org/project/mlx-vlm/0.4.3/#files", "publisher": "mlx-vlm · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 mlx-vlm 的 0.4.2 和 0.4.3 两份 Python 发行文件，generate.run_image 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "如果你手写过参数白名单，现在适合翻出来看看。mlx-vlm 0.4.2 → 0.4.3，generate.run_image 新增显式参数 annotator_name。"
 updatedDate: 2026-12-12
 ---
 

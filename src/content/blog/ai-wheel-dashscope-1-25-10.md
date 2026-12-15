@@ -1,13 +1,13 @@
 ---
 title: "dashscope 1.25.10 · SessionManager.reset appears in the wheel"
-description: "A comparison of dashscope 1.25.9 and 1.25.10 locates a change at SessionManager.reset. Both original wheels are available to inspect the definition and its arguments."
+description: "A new face. Read its introduction in the source. dashscope 1.25.10 defines SessionManager.reset. The same path in 1.25.9 has no matching definition."
 pubDate: 2026-01-30
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-29", "source": "https://pypi.org/project/dashscope/1.25.10/#files", "publisher": "dashscope · PyPI"}
 tags: ["AI News", "AI Tooling", "Model APIs"]
 featured: false
 draft: false
-summaryZh: "逐项比对 dashscope 1.25.9 与 1.25.10 的 Python 源文件，本次记录定位到 SessionManager.reset。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "多了一位新面孔，先看看它在源码里怎么自我介绍。dashscope 1.25.9 → 1.25.10，新版源码里找到了 SessionManager.reset，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

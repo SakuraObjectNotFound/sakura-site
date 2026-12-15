@@ -1,6 +1,6 @@
 ---
 title: "mlflow-skinny 2.13.3 · pyfunc.log_model 增加显式参数 code_paths"
-description: "对照 mlflow-skinny 的 2.11.5 和 2.13.3 两份 Python 发行文件，pyfunc.log_model 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "mlflow-skinny 2.11.5 → 2.13.3，pyfunc.log_model 新增显式参数 code_paths。老版本和新文档同桌时，这个名字值得圈出来。"
 pubDate: 2026-09-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-24", "source": "https://pypi.org/project/mlflow-skinny/2.13.3/#files", "publisher": "mlflow-skinny · PyPI"}

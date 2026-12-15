@@ -1,13 +1,13 @@
 ---
 title: "llama-index-workflows 2.23.0 · ExternalAsyncioAdapter.get_state_store adds the named parameter namespace"
-description: "Comparing the 2.22.2 and 2.23.0 Python distributions reveals a change to ExternalAsyncioAdapter.get_state_store. The source definitions identify the named parameters and which ones have no default."
+description: "A quick code review puzzle. Which entry just got a name tag? llama-index-workflows 2.23.0 adds namespace to the named parameters of ExternalAsyncioAdapter.get_state_store compared with 2.22.2."
 pubDate: 2026-08-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-05", "source": "https://pypi.org/project/llama-index-workflows/2.23.0/#files", "publisher": "llama-index-workflows · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 llama-index-workflows 的 2.22.2 和 2.23.0 两份 Python 发行文件，ExternalAsyncioAdapter.get_state_store 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "代码评审里的一道眼力题，哪一项刚有了名牌？llama-index-workflows 2.22.2 → 2.23.0，ExternalAsyncioAdapter.get_state_store 新增显式参数 namespace。"
 updatedDate: 2026-12-12
 ---
 

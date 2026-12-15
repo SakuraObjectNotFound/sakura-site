@@ -1,6 +1,6 @@
 ---
 title: "ONNX QuantizeLinear：分块 对称"
-description: "在 ONNX 23 号算子集中观察线性量化。固定 test_quantizelinear_blocked_symmetric 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX QuantizeLinear（opset 23，test_quantizelinear_blocked_symmetric）中，x 展平后下标 6 处的值从 4 改为 5。数值侦探这次空手而归，逐项检查也没有差异越过容差。"
 pubDate: 2026-07-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

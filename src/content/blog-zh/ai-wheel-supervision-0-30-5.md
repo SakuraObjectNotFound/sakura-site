@@ -1,6 +1,6 @@
 ---
 title: "supervision 0.30.5 · internal.metadata_values_equal 的新定义"
-description: "逐项比对 supervision 0.30.4 与 0.30.5 的 Python 源文件，本次记录定位到 internal.metadata_values_equal。可以用两份原始 wheel 核对定义的位置与参数。"
+description: "多了一位新面孔，先看看它在源码里怎么自我介绍。supervision 0.30.4 → 0.30.5，新版源码里找到了 internal.metadata_values_equal，旧包同一路径没有对应定义。"
 pubDate: 2026-09-23
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-22", "source": "https://pypi.org/project/supervision/0.30.5/#files", "publisher": "supervision · PyPI"}

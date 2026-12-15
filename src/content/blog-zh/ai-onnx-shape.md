@@ -1,6 +1,6 @@
 ---
 title: "ONNX Shape：读取形状的单点扰动"
-description: "在 ONNX 23 号算子集中观察读取形状。固定 test_shape 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "动过的输入能躲过检查吗？这次输出差异都在容差内。ONNX Shape（opset 23，test_shape）中，x 展平后下标 30 处的值从 0.1549474 改为 1.154947。"
 pubDate: 2026-11-14
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

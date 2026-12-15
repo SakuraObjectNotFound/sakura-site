@@ -1,6 +1,6 @@
 ---
 title: "diffusers 0.39.0 · export_utils.encode_video 移除显式参数 video"
-description: "对照 diffusers 的 0.38.0 和 0.39.0 两份 Python 发行文件，export_utils.encode_video 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "diffusers 0.38.0 → 0.39.0，export_utils.encode_video 不再显式列出 video。签名划掉一个名字，包装层收到消息了吗？"
 pubDate: 2026-07-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-03", "source": "https://pypi.org/project/diffusers/0.39.0/#files", "publisher": "diffusers · PyPI"}

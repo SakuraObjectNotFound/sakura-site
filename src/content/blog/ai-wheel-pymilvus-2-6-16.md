@@ -1,13 +1,13 @@
 ---
 title: "pymilvus 2.6.16 · VolumeFileManager.upload_file_to_volume adds the named parameter upload_concurrency"
-description: "Comparing the 2.6.15 and 2.6.16 Python distributions reveals a change to VolumeFileManager.upload_file_to_volume. The source definitions identify the named parameters and which ones have no default."
+description: "pymilvus 2.6.16 adds upload_concurrency to the named parameters of VolumeFileManager.upload_file_to_volume compared with 2.6.15. A new name in the signature. Check the small print before filling it in."
 pubDate: 2026-06-26
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-25", "source": "https://pypi.org/project/pymilvus/2.6.16/#files", "publisher": "pymilvus · PyPI"}
 tags: ["AI News", "AI Tooling", "Search and indexing"]
 featured: false
 draft: false
-summaryZh: "对照 pymilvus 的 2.6.15 和 2.6.16 两份 Python 发行文件，VolumeFileManager.upload_file_to_volume 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "pymilvus 2.6.15 → 2.6.16，VolumeFileManager.upload_file_to_volume 新增显式参数 upload_concurrency。签名多了位来客，先别急着给它填值。"
 updatedDate: 2026-12-12
 ---
 

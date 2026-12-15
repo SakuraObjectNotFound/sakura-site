@@ -1,13 +1,13 @@
 ---
 title: "Adding one calendar month to a billing date"
-description: "A subscription renews by calendar month. Check month-end dates in leap years and ordinary years."
+description: "Walk the same number of days from February and March. Where do you land? A subscription renews by calendar month. Check month-end dates in leap years and ordinary years."
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
+summaryZh: "同样走这么多天，二月和三月给出的答案一样吗？续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
 ---
 
 Archive date 2026-08-11. First published on 2026-12-12.

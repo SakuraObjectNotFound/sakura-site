@@ -1,13 +1,13 @@
 ---
 title: "label-studio-sdk 2.0.17 · TasksClient.create now requires data"
-description: "Comparing the 2.0.16 and 2.0.17 Python distributions reveals a change to TasksClient.create. The source definitions identify the named parameters and which ones have no default."
+description: "Can you still hand in a blank here? label-studio-sdk 2.0.16 → 2.0.17 adds data to the parameters without defaults in TasksClient.create."
 pubDate: 2026-01-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-23", "source": "https://pypi.org/project/label-studio-sdk/2.0.17/#files", "publisher": "label-studio-sdk · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "对照 label-studio-sdk 的 2.0.16 和 2.0.17 两份 Python 发行文件，TasksClient.create 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "这格还能交白卷吗？label-studio-sdk 2.0.16 → 2.0.17，TasksClient.create 的无默认值形参里多了 data。"
 updatedDate: 2026-12-12
 ---
 

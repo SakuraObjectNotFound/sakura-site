@@ -1,6 +1,6 @@
 ---
 title: "jax 0.11.1 · jaxlib 的依赖声明有变化"
-description: "对照 jax 0.11.0 与 0.11.1 的发行元数据，检查 jaxlib 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+description: "名字眼熟也得看小字，版本条件就藏在后面。jax 0.11.0 → 0.11.1，jaxlib 的声明从「<=0.11.0,>=0.11.0」变为「<=0.11.1,>=0.11.1」。"
 pubDate: 2026-08-18
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-17", "source": "https://pypi.org/project/jax/0.11.1/#files", "publisher": "jax · PyPI"}

@@ -1,6 +1,6 @@
 ---
 title: "@cf/meta/llama-4-scout-17b-16e-instruct 在 cloudflare-workers-ai 的上下文上限记录"
-description: "2026-05-20 的 Models.dev 记录列出了 @cf/meta/llama-4-scout-17b-16e-instruct 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.00306184 美元。"
+description: "一句“再详细点”，会让账单的哪一栏长高？按 Models.dev 2026-05-20 的 cloudflare-workers-ai 记录，@cf/meta/llama-4-scout-17b-16e-instruct 输入 8,192、输出 1,000 个 token，基础文本费约 0.00306184 美元。"
 pubDate: 2026-05-21
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-20", "source": "https://github.com/anomalyco/models.dev/blob/5fdcea6b361d67249018f2827da9b7e6bfbd9926/providers/cloudflare-workers-ai/models/%40cf/meta/llama-4-scout-17b-16e-instruct.toml", "publisher": "Models.dev"}

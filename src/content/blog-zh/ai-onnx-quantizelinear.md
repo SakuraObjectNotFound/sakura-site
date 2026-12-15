@@ -1,6 +1,6 @@
 ---
 title: "ONNX QuantizeLinear：线性量化的单点扰动"
-description: "在 ONNX 23 号算子集中观察线性量化。固定 test_quantizelinear 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "ONNX QuantizeLinear（opset 23，test_quantizelinear）中，x 展平后下标 3 处的值从 1000 改为 1001。先别怀疑没按保存，差异确实全在容差以内。"
 pubDate: 2026-05-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

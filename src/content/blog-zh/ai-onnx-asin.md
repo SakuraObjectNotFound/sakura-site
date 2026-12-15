@@ -1,6 +1,6 @@
 ---
 title: "ONNX Asin：反正弦的单点扰动"
-description: "在 ONNX 22 号算子集中观察反正弦。固定 test_asin 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁跟着变了？逐项点名，输出里只有一个位置应声。ONNX Asin（opset 22，test_asin）中，x 展平后下标 30 处的值从 0.2645556 改为 1.264556。"
 pubDate: 2026-07-02
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

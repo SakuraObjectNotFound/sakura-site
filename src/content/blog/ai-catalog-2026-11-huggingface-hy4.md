@@ -1,13 +1,13 @@
 ---
 title: "tencent/Hy4 on huggingface: the input rate record"
-description: "The 2026-11-28 catalog entry for tencent/Hy4 records text rates and token limits. At 8,192 input and 1,000 output tokens, the base text charge works out to USD 0.009333128."
+description: "The model takes the question. The calculator takes the check. Price 8,192 input and 1,000 output tokens for tencent/Hy4 on huggingface using the 2026-11-28 Models.dev snapshot. Base text cost comes to about USD 0.009333128."
 pubDate: 2026-11-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-28", "source": "https://github.com/anomalyco/models.dev/blob/72d915fd8cbed4dec2a0060bcce3c04306825477/providers/huggingface/models/tencent/Hy4.toml", "publisher": "Models.dev"}
 tags: ["AI News", "Model Catalog", "huggingface"]
 featured: false
 draft: false
-summaryZh: "2026-11-28 的 Models.dev 记录列出了 tencent/Hy4 的文本费率和长度上限。按 8,192 个输入 token、1,000 个输出 token 复算一次请求，基础文本费用约为 0.009333128 美元。"
+summaryZh: "模型负责接话，这次请计算器负责接账单。2026-11-28 的 Models.dev 给 huggingface 上的 tencent/Hy4 记了价。拿 8,192 个输入和 1,000 个输出 token 试算，基础文本费约 0.009333128 美元。"
 updatedDate: 2026-12-12
 ---
 

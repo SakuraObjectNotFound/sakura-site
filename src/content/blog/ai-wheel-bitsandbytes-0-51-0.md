@@ -1,13 +1,13 @@
 ---
 title: "bitsandbytes 0.51.0 · torch in the dependency manifest"
-description: "Compare the bitsandbytes manifests for 0.50.2 and 0.51.0 to see how torch affects environment reproduction. The wheel names and inspection steps identify the original evidence."
+description: "Who invited it into the environment? Start with the wheel’s guest list. In bitsandbytes, torch went from “<3,>=2.4” in 0.50.2 to “<3,>=2.6” in 0.51.0."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-11", "source": "https://pypi.org/project/bitsandbytes/0.51.0/#files", "publisher": "bitsandbytes · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 bitsandbytes 0.50.2 与 0.51.0 的发行元数据，检查 torch 如何影响环境复现。两份 wheel 的文件名和复核步骤随文列出。"
+summaryZh: "谁把它带进环境的？先翻发行包的直接依赖。bitsandbytes 0.50.2 → 0.51.0，torch 的声明从「<3,>=2.4」变为「<3,>=2.6」。"
 updatedDate: 2026-12-12
 ---
 

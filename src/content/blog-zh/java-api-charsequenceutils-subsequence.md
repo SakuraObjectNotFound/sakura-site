@@ -1,6 +1,6 @@
 ---
 title: "截取字符序列的一段（CharSequenceUtils.subSequence）"
-description: "用 Apache Commons Lang 3.17.0 的 CharSequenceUtils.subSequence 截取字符序列的一段。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "给这位工具类同事做个两分钟面试。用 Apache Commons Lang 3.17.0 试一次，CharSequenceUtils.subSequence(\"012\", 0) 得到 012，CharSequenceUtils.subSequence(\"012\", 2) 得到 2。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

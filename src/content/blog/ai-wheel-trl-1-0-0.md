@@ -1,13 +1,13 @@
 ---
 title: "trl 1.0.0 · VLLMClient.chat drops the named parameter truncate_prompt_tokens"
-description: "Comparing the 0.29.1 and 1.0.0 Python distributions reveals a change to VLLMClient.chat. The source definitions identify the named parameters and which ones have no default."
+description: "Search for the old keyword to find callers using yesterday’s list. From trl 0.29.1 to 1.0.0, VLLMClient.chat drops truncate_prompt_tokens from its explicit parameter list."
 pubDate: 2026-03-31
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-30", "source": "https://pypi.org/project/trl/1.0.0/#files", "publisher": "trl · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "对照 trl 的 0.29.1 和 1.0.0 两份 Python 发行文件，VLLMClient.chat 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "搜一搜旧关键字，看看谁还拿着昨天的名单。trl 0.29.1 → 1.0.0，VLLMClient.chat 不再显式列出 truncate_prompt_tokens。"
 updatedDate: 2026-12-12
 ---
 

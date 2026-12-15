@@ -1,13 +1,13 @@
 ---
 title: "Einsum in ONNX — sum"
-description: "Trace Einsum on fixture test_einsum_sum at opset 12. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "Overlay the two outputs. Only one spot lights up beyond tolerance. In test_einsum_sum (opset 12), flat index 6 of x goes from 0.9500884 to 1.950088."
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 12 号算子集中观察按下标做张量收缩。固定 test_einsum_sum 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "把两份输出叠起来，容差之外只亮一个点。ONNX Einsum（opset 12，test_einsum_sum）中，x 展平后下标 6 处的值从 0.9500884 改为 1.950088。"
 ---
 
 Repeated and omitted index labels determine which axes are summed.

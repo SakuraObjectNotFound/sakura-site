@@ -1,13 +1,13 @@
 ---
 title: "MatMulInteger in ONNX — a one-element change"
-description: "Trace MatMulInteger on fixture test_matmulinteger at opset 10. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "So much for bringing just one friend. The edit changes 2 output values. In test_matmulinteger (opset 10), flat index 6 of A goes from 9 to 10."
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 10 号算子集中观察整数矩阵乘法。固定 test_matmulinteger 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "谁说一人只能带一位朋友？输出端有 2 处变化。ONNX MatMulInteger（opset 10，test_matmulinteger）中，A 展平后下标 6 处的值从 9 改为 10。"
 ---
 
 Read the integer accumulator and zero points before comparing with a floating-point result.

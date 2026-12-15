@@ -1,6 +1,6 @@
 ---
 title: "timm 1.0.26 · Block.forward 增加显式参数 is_causal"
-description: "对照 timm 的 1.0.25 和 1.0.26 两份 Python 发行文件，Block.forward 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "老版本和新文档同桌时，这个名字值得圈出来。从 timm 1.0.25 升到 1.0.26，is_causal 出现在 Block.forward 的显式形参里。"
 pubDate: 2026-03-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-23", "source": "https://pypi.org/project/timm/1.0.26/#files", "publisher": "timm · PyPI"}

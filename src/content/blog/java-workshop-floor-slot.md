@@ -1,13 +1,13 @@
 ---
 title: "Wrapping a cursor backwards in a ring buffer"
-description: "Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end."
+description: "Step back from seat zero on a circle. Seat minus one is missing. Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
+summaryZh: "从零号座位往后退一步，环形队伍可没有负一号。游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
 ---
 
 Archive date 2026-06-10. First published on 2026-12-12.

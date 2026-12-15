@@ -1,6 +1,6 @@
 ---
 title: "ONNX Add：广播加法的单点扰动"
-description: "在 ONNX 14 号算子集中观察广播加法。固定 test_add 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "谁跟着变了？逐项点名，输出里只有一个位置应声。在 ONNX Add 的 test_add 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。"
 pubDate: 2026-07-24
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

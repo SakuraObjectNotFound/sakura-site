@@ -1,6 +1,6 @@
 ---
 title: "ONNX LessOrEqual：将长度为 5 的向量广播到三维张量"
-description: "在 ONNX 16 号算子集中观察小于等于比较。固定 test_less_equal_bcast 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "在 ONNX LessOrEqual 的 test_less_equal_bcast 样例里，x 展平后下标 30 处的值从 0.1549474 改为 1.154947，其余输入不动。先别怀疑没按保存，差异确实全在容差以内。"
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

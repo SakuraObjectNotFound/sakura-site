@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "鼠戏"
-description: "一个赶集人肩上，架得起一座有演员、有戏服的小楼。"
+description: "戏楼、行头、全班演员，一个肩膀就扛去赶集了。且看老鼠怎么登台。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

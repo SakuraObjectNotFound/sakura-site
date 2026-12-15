@@ -1,6 +1,6 @@
 ---
 title: "ONNX EyeLike：不含 数据类型"
-description: "在 ONNX 22 号算子集中观察生成对角张量。固定 test_eyelike_without_dtype 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+description: "数值侦探这次空手而归，逐项检查也没有差异越过容差。在 ONNX EyeLike 的 test_eyelike_without_dtype 样例里，x 展平后下标 8 处的值从 36 改为 37，其余输入不动。"
 pubDate: 2026-12-04
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

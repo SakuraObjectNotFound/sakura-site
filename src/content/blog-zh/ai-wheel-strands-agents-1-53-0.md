@@ -1,6 +1,6 @@
 ---
 title: "strands-agents 1.53.0 · streaming.stream_messages 增加显式参数 dynamic_trailing_blocks"
-description: "对照 strands-agents 的 1.52.0 和 1.53.0 两份 Python 发行文件，streaming.stream_messages 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "按名字传参的朋友，请核对一下通讯录。strands-agents 1.52.0 → 1.53.0，streaming.stream_messages 新增显式参数 dynamic_trailing_blocks。"
 pubDate: 2026-08-22
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-21", "source": "https://pypi.org/project/strands-agents/1.53.0/#files", "publisher": "strands-agents · PyPI"}

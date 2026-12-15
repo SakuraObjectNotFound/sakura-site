@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "诟食"
-description: "馆主没有当面规劝，而是送给爱骂人的客人一条狗。"
+description: "客人爱骂人，馆主没回嘴，倒送了他一条狗。这份回礼值得琢磨。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -1,6 +1,6 @@
 ---
 title: "onnxscript 0.7.2 · core.aten_mean 增加显式参数 dtype"
-description: "对照 onnxscript 的 0.7.1 和 0.7.2 两份 Python 发行文件，core.aten_mean 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "给旧调用做体检，先摸清新版的形参。从 onnxscript 0.7.1 升到 0.7.2，dtype 出现在 core.aten_mean 的显式形参里。"
 pubDate: 2026-09-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-09", "source": "https://pypi.org/project/onnxscript/0.7.2/#files", "publisher": "onnxscript · PyPI"}

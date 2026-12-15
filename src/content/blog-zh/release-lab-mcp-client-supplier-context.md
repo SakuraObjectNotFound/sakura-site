@@ -1,6 +1,6 @@
 ---
 title: "两个测试目录，检查 MCP 客户端选中了哪一个"
-description: "LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。"
+description: "两个目录长得很像，MCP 客户端到底翻了哪本？LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。"
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

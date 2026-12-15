@@ -1,6 +1,6 @@
 ---
 title: "langchain-core 1.2.6 · convert.tool 增加显式参数 extras"
-description: "对照 langchain-core 的 0.3.81 和 1.2.6 两份 Python 发行文件，convert.tool 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+description: "代码评审里的一道眼力题，哪一项刚有了名牌？convert.tool 在 langchain-core 1.2.6 明列了 extras，0.3.81 的签名没列这一项。"
 pubDate: 2026-01-03
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-02", "source": "https://pypi.org/project/langchain-core/1.2.6/#files", "publisher": "langchain-core · PyPI"}

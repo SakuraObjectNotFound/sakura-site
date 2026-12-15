@@ -1,13 +1,13 @@
 ---
 title: "Evaluating for-each on concrete sequences in Java"
-description: "Use Saxon-HE 12.5 on Java 17 to examine for-each. Record the cardinality and contents of each result sequence, then compare the outcomes against the published QT3 cases."
+description: "Start with for-each((4, 5, 6), [(), (), (), \"four\", \"five\", \"six\"]) on Java 17. Saxon-HE 12.5 returns these item counts in order — 3, 6, 3. Never let the first result count the rest of the queue."
 pubDate: 2026-07-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "XQuery", "Saxon"]
 featured: false
 draft: false
-summaryZh: "在 Java 17 中用 Saxon-HE 12.5 对每一个条目应用函数。本例并排记录每次查询返回的条目数量和内容，跟踪 for-each 在不同输入上的结果。"
+summaryZh: "从 for-each((4, 5, 6), [(), (), (), \"four\", \"five\", \"six\"]) 开始，Saxon-HE 12.5 在 Java 17 上依次返回 3、6、3 项。别让第一条结果替后面的队伍报人数。"
 ---
 
 The first query is `for-each((4, 5, 6), [(), (), (), "four", "five", "six"])`.

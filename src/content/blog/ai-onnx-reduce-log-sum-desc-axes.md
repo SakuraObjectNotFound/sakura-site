@@ -1,13 +1,13 @@
 ---
 title: "ReduceLogSum in ONNX — desc axes"
-description: "Trace ReduceLogSum on fixture test_reduce_log_sum_desc_axes at opset 18. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_reduce_log_sum_desc_axes (opset 18), flat index 30 of data goes from 0.2645556 to 1.264556. One edit, one changed output value. Do the indices match too?"
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 18 号算子集中观察和的对数。固定 test_reduce_log_sum_desc_axes 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX ReduceLogSum（opset 18，test_reduce_log_sum_desc_axes）中，data 展平后下标 30 处的值从 0.2645556 改为 1.264556。改一个，动一个。可它们的下标也一样吗？"
 ---
 
 Summation happens before the logarithm along the selected axes.

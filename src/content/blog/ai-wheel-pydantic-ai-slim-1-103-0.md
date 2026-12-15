@@ -1,13 +1,13 @@
 ---
 title: "pydantic-ai-slim 1.103.0 · ag_ui.run_ag_ui adds the named parameter allowed_file_url_force_download"
-description: "Comparing the 1.102.0 and 1.103.0 Python distributions reveals a change to ag_ui.run_ag_ui. The source definitions identify the named parameters and which ones have no default."
+description: "Is your wrapper still reading the old script? Compare ag_ui.run_ag_ui in pydantic-ai-slim 1.102.0 and 1.103.0. The newer signature names allowed_file_url_force_download explicitly."
 pubDate: 2026-05-28
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-27", "source": "https://pypi.org/project/pydantic-ai-slim/1.103.0/#files", "publisher": "pydantic-ai-slim · PyPI"}
 tags: ["AI News", "AI Tooling", "Prompts and workflows"]
 featured: false
 draft: false
-summaryZh: "对照 pydantic-ai-slim 的 1.102.0 和 1.103.0 两份 Python 发行文件，ag_ui.run_ag_ui 的定义有变化。下面列出显式形参、必填项与用于复核的文件。"
+summaryZh: "包装函数还背着旧台词吗？从 pydantic-ai-slim 1.102.0 升到 1.103.0，allowed_file_url_force_download 出现在 ag_ui.run_ag_ui 的显式形参里。"
 updatedDate: 2026-12-12
 ---
 

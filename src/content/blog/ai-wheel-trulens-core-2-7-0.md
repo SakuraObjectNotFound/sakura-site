@@ -1,13 +1,13 @@
 ---
 title: "trulens-core 2.7.0 · Metric.on_prompt appears in the wheel"
-description: "A comparison of trulens-core 2.6.0 and 2.7.0 locates a change at Metric.on_prompt. Both original wheels are available to inspect the definition and its arguments."
+description: "Before blaming autocomplete, see which release your editor opened. trulens-core 2.7.0 defines Metric.on_prompt. The same path in 2.6.0 has no matching definition."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-19", "source": "https://pypi.org/project/trulens-core/2.7.0/#files", "publisher": "trulens-core · PyPI"}
 tags: ["AI News", "AI Tooling", "Data and evaluation"]
 featured: false
 draft: false
-summaryZh: "逐项比对 trulens-core 2.6.0 与 2.7.0 的 Python 源文件，本次记录定位到 Metric.on_prompt。可以用两份原始 wheel 核对定义的位置与参数。"
+summaryZh: "别急着怪编辑器没补全，先看它打开的是哪一版。trulens-core 2.6.0 → 2.7.0，新版源码里找到了 Metric.on_prompt，旧包同一路径没有对应定义。"
 updatedDate: 2026-12-12
 ---
 

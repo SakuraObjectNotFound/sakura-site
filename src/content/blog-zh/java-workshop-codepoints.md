@@ -1,6 +1,6 @@
 ---
 title: "Java 怎样统计补充平面字符"
-description: "昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
+description: "一个表情算几个字符？先问问 Java 拿的哪把尺。昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

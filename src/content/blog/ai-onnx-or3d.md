@@ -1,13 +1,13 @@
 ---
 title: "Or in ONNX — 3d"
-description: "Trace Or on fixture test_or3d at opset 7. Change one element, hold the other feeds fixed and count the output values that move beyond tolerance."
+description: "In test_or3d (opset 7), flat index 30 of x goes from False to True. A round of spot the difference with exactly one output value to circle."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "在 ONNX 7 号算子集中观察逻辑或。固定 test_or3d 的形状与其他输入，改动一个元素，并逐项统计输出差异。"
+summaryZh: "ONNX Or（opset 7，test_or3d）中，x 展平后下标 30 处的值从 False 改为 True。在输出里玩找不同，这局只需圈一处。"
 ---
 
 A true value in the unchanged operand can mask a changed bit.

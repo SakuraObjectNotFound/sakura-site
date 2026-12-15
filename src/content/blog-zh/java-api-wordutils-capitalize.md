@@ -1,6 +1,6 @@
 ---
 title: "把首字符改为大写（WordUtils.capitalize）"
-description: "用 Apache Commons Text 1.13.0 的 WordUtils.capitalize 把首字符改为大写。比较 4 组实际调用，分清返回值怎样随输入改变。"
+description: "再熟悉的工具方法，也值得出两道口算题。用 Apache Commons Text 1.13.0 试一次，WordUtils.capitalize(\"I\") 得到 I，WordUtils.capitalize(\"  \") 得到 \"  \"。"
 pubDate: 2026-01-09
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12

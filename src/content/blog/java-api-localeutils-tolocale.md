@@ -1,13 +1,13 @@
 ---
 title: "Testing LocaleUtils.toLocale with contrasting Java inputs"
-description: "Trace LocaleUtils.toLocale in Apache Commons Lang 3.17.0 across 3 concrete calls. Compare the observed results and keep the most informative input as a regression check."
+description: "An empty string walks in. Does the method name explain what follows? In Apache Commons Lang 3.17.0, LocaleUtils.toLocale(\"en_001_US_POSIX\") returns en_001_US_POSIX and LocaleUtils.toLocale(Locale.getDefault()) returns \"\"."
 pubDate: 2026-02-17
 firstPublished: 2026-12-12
 updatedDate: 2026-12-12
 tags: ["Java", "Apache Commons Lang"]
 featured: false
 draft: false
-summaryZh: "用 Apache Commons Lang 3.17.0 的 LocaleUtils.toLocale 从地区标识恢复 Locale。比较 3 组实际调用，分清返回值怎样随输入改变。"
+summaryZh: "空字符串往这一站，方法名够解释吗？用 Apache Commons Lang 3.17.0 试一次，LocaleUtils.toLocale(\"en_001_US_POSIX\") 得到 en_001_US_POSIX，LocaleUtils.toLocale(Locale.getDefault()) 得到 \"\"。"
 ---
 
 `LocaleUtils.toLocale("en_001_US_POSIX")` yields `en_001_US_POSIX` and `LocaleUtils.toLocale(Locale.getDefault())` yields `""`. Run both calls again after upgrading the library and check the results against this pair.

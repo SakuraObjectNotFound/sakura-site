@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "龙无目"
-description: "大雨中坠落的龙，引来县令、祭礼和八十张席子。"
+description: "天上掉下一条龙。县令来了，祭礼备了，可那八十张席子是做什么用的？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
