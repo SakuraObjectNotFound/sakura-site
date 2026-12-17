@@ -3,7 +3,7 @@ interface Props { lang: 'zh' | 'en' }
 const zh = Astro.props.lang === 'zh';
 const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articles, AI guides and the Reading Room';
 ---
-<div class="front-search" role="search" hidden>
+<div class="front-search" role="search">
   <label>
     <span class="lens" aria-hidden="true"></span>
     <input id="library-search" type="search" autocomplete="off" maxlength="100" placeholder={zh ? '搜篇名、作者或主题' : 'Search the library'} aria-label={label} aria-controls="library-results"/>

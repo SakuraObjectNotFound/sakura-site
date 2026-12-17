@@ -28,16 +28,14 @@ Near the frontier lived an old man versed in the reading of signs. His horse ran
 
 A year later an invading force crossed the border. The able-bodied men drew their bows and went to fight. Nine men in ten there died. The son, lame as he was, stayed behind. Father and son both lived. Good fortune turning to ill, ill fortune turning to good: who can follow those changes to their end, or sound their depth?
 
-## The repeated question
+## A closer look · The fourth visit never comes
 
-Each turn changes what the neighbors believe an event means. The father responds with a question that keeps the judgment open. The story builds its rhythm through loss, return, injury, and war; a later event gives an earlier one a different place in the sequence.
+A horse strays, the horse comes home, the son falls. Each piece of household news brings the neighbours to the door. Condolences, congratulations, condolences. By the third visit I almost have their next speech ready.
 
-This structure does not require readers to label every outcome as secretly good. It shows how limited a prediction can be when it relies on one moment. The family can respond to what has happened while leaving room for what remains unknown.
+Yet when father and son survive, nobody comes to congratulate them on the page. The preceding sentence has just told us that nine men in ten on the frontier died. Give the earlier visitors familiar faces and it becomes hard to tell the survivors how lucky they are.
 
-## Separate event from forecast
+## How soon can anyone know?
 
-Try writing two sentences about a difficult event. The first states what happened. The second states what you predict will happen next. Keeping them separate can reduce the urge to treat a forecast as a fact.
-
-The story also points to how circumstance shapes a person's options. A single event may close one path and open another, while the wider context continues to change. Readers can notice both the immediate loss and later consequences while accepting that the full course of events remains unknown.
+The old man’s repeated question carries a hint of impatience with the speed of the verdict. Months go by between turns of fortune, then a year. I used “What makes you so sure” to keep his hesitation audible. Try “Why be so quick to call it a blessing?” and listen for the difference. The second version asks the neighbours to wait.
 
 [Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/956859.htm)

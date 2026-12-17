@@ -19,7 +19,7 @@ const shelves = shelf ? [shelf] : readingShelves;
       ? '今天想陪苏轼散步，还是旁听一次 Java 设计讨论？公版作品有中文原文和英文新译，现代作品有导读与出版出处。'
       : 'A moonlit walk with Su Shi or a seat at a Java design discussion? Read public-domain originals with new English translations, or explore modern works through guides and publication details.'}</p>
   </header>
-  <div class="catalogue-search" data-search-box hidden>
+  <div class="catalogue-search" data-search-box>
     <label for="reading-query">{shelf ? (zh ? '搜索本栏' : 'Search this shelf') : (zh ? '搜索全部选读' : 'Search all selections')}</label>
     <div><input id="reading-query" type="search" placeholder={zh ? '篇名、作者或关键词' : 'Title, author or keyword'} /><button type="button" data-clear hidden>{zh ? '清除' : 'Clear'}</button></div>
     <output for="reading-query" aria-live="polite"></output>

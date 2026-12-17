@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (axis = 3)"
-description: "The matrix has reshuffled. Time to take attendance. With axis = 3, arrange 120 values in a 24 × 5 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "What a row sum measures after ONNX Flatten with axis 3"
+description: "Use the integers 0 through 119 to see which pixels a row reduction combines. Compare scanline sums with per-channel totals on the same input."
 pubDate: 2026-07-25
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "矩阵换了队形，点名还得点到同一个数。axis = 3 时，把 120 个值排成 24 行、5 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "把一张特征图的每条扫描线变成一行，检查下游按行求和的含义。用 0 到 119 的整数把分组错误变成可手算的差值。"
 ---
 
-Combine the first three dimensions into 2 × 3 × 4 = 24 rows. Each run of five values along the last dimension fills one row.
+A row sum returns 24 numbers when you expected one per channel. Check the matrix width just before the reduction. Five columns match the width of a scanline.
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 12 × 5 + 0`. The quotient gives the row and the remainder gives the column, so the coordinates are `[12, 0]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+At `axis=3` there are `2 × 3 × 4` scanlines. Offset 60 starts row 12. Use consecutive integers to see how much that row contributes.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,16 +54,31 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Reassemble a channel from four scanlines
+
+Rows 12 through 15 cover the first channel of image two. To get six totals directly, reduce height and width on the original tensor. Both paths preserve the grand total while producing different numbers of individual results.
+
+```python
+import numpy as np
+
+x = np.arange(120).reshape(2, 3, 4, 5)
+lines = x.reshape(24, 5).sum(axis=1)
+channels = x.sum(axis=(2, 3))
+assert lines[12] == sum(range(60, 65)) == 310
+assert lines[12:16].sum() == channels[1, 0] == 1390
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis3](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis3)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
+- [How to test the default axis in ONNX Flatten](/blog/ai-onnx-flatten-default-axis/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[12, 0]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+A correct grand total can hide a grouping error. I like to spell out the exact inputs behind one subtotal.
 
 ## A question to consider
 
-If the two results in `test_flatten_axis3` were swapped, what would a count-only test miss? How would you check both `[12, 0]` and `[0, 0]`?
+How could you change a scanline maximum while leaving its channel maximum untouched?

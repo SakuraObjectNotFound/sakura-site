@@ -3,6 +3,8 @@
    Paper, ink, one vermilion signal. Rules instead of shadows.
    ========================================================================== */
 
+/* Reserve the controls on first paint, with plain links for script-free readers. */
+html:not(.js) :is(.front-search, [data-search-box], [data-article-kind]) { display: none; }
 :root {
   color-scheme: light;
 
@@ -871,6 +873,9 @@ article.large-type .prose h3 { font-size: 1.24em; }
   max-width: var(--measure);
   padding: 1rem 0 4rem;
 }
+
+.about-grid .page-prose > h2:first-child { margin-top: 0; }
+#editorial { scroll-margin-top: 6rem; }
 
 .page-prose h2 {
   margin-top: 2.2em;

@@ -60,6 +60,7 @@ const alternate = new URL(alternatePath, site);
     <footer class="reading-footer">
       <div class="shell reading-footer-inner">
         <p>{isZh ? '阅读室 · 阅读选篇与出处索引' : 'Reading Room · Reading selections and source links'}</p>
+        <p><a href={isZh ? '/zh/contact/' : '/contact/'}>{isZh ? '联系我们' : 'Contact'}</a></p>
         <p><a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私与存储' : 'Privacy and storage'}</a></p>
         <p><a href={isZh ? '/zh/' : '/'}>{isZh ? 'objectnotfound 的主页' : 'objectnotfound home'}</a></p>
       </div>

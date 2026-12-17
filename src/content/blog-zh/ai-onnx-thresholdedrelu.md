@@ -1,17 +1,17 @@
 ---
-title: "ONNX ThresholdedRelu：输入加了 1，输出为什么还是 0？"
-description: "加一是小事，能不能跨过那道线才有悬念。阈值设为 2。原值 0.1549474 和改后的 1.154947 都在阈值以下，所以这一处的输出始终是 0。"
+title: "ONNX ThresholdedRelu 的边界测试，恰好等于 2 会怎样？"
+description: "用 nextafter 找到 2 两侧最近的 float32 值，实测严格大于的判定，再看为什么输入加一有时不改变任何输出。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 ---
 
-这个算子逐个比较元素与阈值。只有 `x > 2` 时才原样输出 `x`，其余情况都输出 0。把 `1.9`、`2` 和 `2.1` 并排写在纸上，对应结果依次是 `0`、`0` 和 `2.1`。中间那个数最能检验代码里比较符有没有写对。
+把阈值设为 2，输入正好是 2，输出应该为零。只测 1.9 和 2.1，哪怕把 `>` 写成 `>=` 也能通过。最小的反例就在两者之间。
 
-把输入 `x` 展平后，将索引 30 处的值从 `0.1549474` 改为 `1.154947`。输出 `y` 的数值都在允许的误差范围内。
+下方的第一个样本从 0.1549474 增到 1.154947，前后都在阈值以下。第二次从 1.764052 增到 2.764052，越过阈值后整个值都被保留。两次都没有命中等号。
 
 ## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
@@ -52,17 +52,35 @@ changed = 1
 first [0, 0, 0]: 0 -> 2.764052
 ```
 
+## 在相邻的浮点数之间找边界
+
+`nextafter` 返回指定方向上紧挨着的可表示数。三次输入在保留两位小数的日志里都显示为 2.00，输出却只有最右侧非零。排错时保留原始精度，直接检查输出数组。
+
+```python
+import numpy as np
+from onnx import helper
+from onnx.reference import ReferenceEvaluator
+
+t = np.float32(2)
+lo = np.nextafter(t, np.float32(0))
+hi = np.nextafter(t, np.float32(3))
+x = np.array([lo, t, hi], dtype=np.float32)
+node = helper.make_node("ThresholdedRelu", ["x"], ["y"], alpha=2.0)
+y = ReferenceEvaluator(node).run(None, {"x": x})[0]
+np.testing.assert_array_equal(y, np.array([0, 0, hi], dtype=x.dtype))
+```
+
 ## 资料与延伸阅读
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX ThresholdedRelu：把 1.2 改成 2.2，输出是多少？](/zh/blog/ai-onnx-thresholdedrelu-example/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
+- [ThresholdedRelu 和先减阈值再做 ReLU，差值在哪里？](/zh/blog/ai-onnx-thresholdedrelu-example/)
 
 ## 读后有感
 
-每次都重新加载 `ThresholdedRelu` 的原始输入。改 `x` 的展平索引 30（`0.1549474` 到 `1.154947`），`y` 没有一项变化。改索引 0（`1.764052` 到 `2.764052`），变化的有 1 项。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+日志里三个相同的数字让我想到，排错时得先确认显示精度。舍入发生在打印的时候，模型比较的是舍入前的值。
 
 ## 思考
 
-在 `test_thresholdedrelu` 中，若把索引 30 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？
+若在调用算子之前先把输入四舍五入到两位小数，最后一项还会通过吗？

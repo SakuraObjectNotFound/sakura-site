@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (axis = 1)"
-description: "Same values, new seating plan. Can you find the old seat? With axis = 1, arrange 120 values in a 2 × 60 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "Testing batch isolation after ONNX Flatten with axis 1"
+description: "Change just one image and check that the other feature row stays intact. A transpose shows why a shape assertion alone can pass with mixed samples."
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "数字重新排队，原来的座位号还认得吗？axis = 1 时，把 120 个值排成 2 行、60 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "用一对样本检查特征矩阵的行与原图是否一一对应。只改第二张图，验证第一行不变，再看转置怎样让形状正确的测试漏报。"
 ---
 
-Keep the first dimension as the row count. The other three give 3 × 4 × 5 = 60 columns. Each row holds one sample.
+The exported graph produces `[2, 60]`. Each image should have a row of its own. Counting rows tells you little about which image supplied the features. Change just the top-left pixel of the second image.
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 1 × 60 + 0`. The quotient gives the row and the remainder gives the column, so the coordinates are `[1, 0]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+With `axis=1`, the first dimension survives as the row count. Each row spans `3 × 4 × 5` values, so flat offset 60 starts row two.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,17 +54,33 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Build a counterexample that passes the shape check
+
+Move the channels ahead of the batch and force the output into two rows. The marker 7 turns up at column 20 of row zero. If a model mixes samples this way, inspect the preceding transpose and the preprocessing layout.
+
+```python
+import numpy as np
+
+x = np.zeros((2, 3, 4, 5))
+x[1, 0, 0, 0] = 7
+right = x.reshape(2, -1)
+wrong = x.transpose(1, 0, 2, 3).reshape(2, -1)
+assert right.shape == wrong.shape == (2, 60)
+assert np.argwhere(right).tolist() == [[1, 0]]
+assert np.argwhere(wrong).tolist() == [[0, 20]]
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [Finding index 60 after ONNX Flatten (default axis)](/blog/ai-onnx-flatten-default-axis/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
+- [Trace a flattened ONNX row back to its image and channel](/blog/ai-onnx-flatten-axis2/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[1, 0]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+A single nonzero pixel distinguishes these matrices. Logging its coordinates saves me from scanning every feature.
 
 ## A question to consider
 
-If the two results in `test_flatten_axis1` were swapped, what would a count-only test miss? How would you check both `[1, 0]` and `[0, 0]`?
+Would this test catch two channels swapped within each image? Where would you put another marker?

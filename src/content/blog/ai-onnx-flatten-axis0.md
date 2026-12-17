@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (axis = 0)"
-description: "Same values, new seating plan. Can you find the old seat? With axis = 0, arrange 120 values in a 1 × 120 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "Why ONNX Flatten can turn a batch of two into one row"
+description: "Mark two images with different values and follow their boundary through Flatten. See how a single-image test can hide an axis error in an ONNX export."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "数字重新排队，原来的座位号还认得吗？axis = 0 时，把 120 个值排成 1 行、120 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "输入有两张图，输出却只有一行。给两张图填上不同的标记值，检查 axis=0 在哪里合并了样本，复现只测单张图发现不了的错误。"
 ---
 
-No dimensions precede axis 0, so the output has one row. All four dimensions contribute to the width, giving 2 × 3 × 4 × 5 = 120 columns.
+Two images enter the model but the classifier receives one feature row. Give each image a recognisable value, then inspect the seam between them.
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 0 × 120 + 60`. The quotient gives the row and the remainder gives the column, so the coordinates are `[0, 60]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+Each image in `[2, 3, 4, 5]` occupies 60 positions. With `axis=0` the product to the left of the split is empty and equals one. All 120 values share a row. In the fixture below the second image begins at `[0, 60]`.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,19 +54,30 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Mark the boundary with two colours
+
+This NumPy check fills the images with 11 and 22. Adjacent columns of one row carry different markers, so a row-wise classifier sees a mixed sample. With `axis=1` the two markers start separate rows.
+
+```python
+import numpy as np
+
+batch = np.repeat([11, 22], 60).reshape(2, 3, 4, 5)
+flat = batch.reshape(1, -1)
+assert flat[0, 59:61].tolist() == [11, 22]
+assert batch.reshape(2, -1)[:, 0].tolist() == [11, 22]
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [Finding index 60 after ONNX Flatten (axis = 1)](/blog/ai-onnx-flatten-axis1/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
+- [Testing batch isolation after ONNX Flatten with axis 1](/blog/ai-onnx-flatten-axis1/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[0, 60]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
-
-Compare this run with [`test_flatten_negative_axis4`](/blog/ai-onnx-flatten-negative-axis4/). Start with `axis` (`0` here, `-4` there). Check shapes separately from values to see where the setting makes a difference.
+Both settings give one row for a single image. A second image makes the mistake visible in the shape alone.
 
 ## A question to consider
 
-If the two results in `test_flatten_axis0` were swapped, what would a count-only test miss? How would you check both `[0, 60]` and `[0, 0]`?
+If the second image is all zeros, what distinguishes a merged image from one discarded during preprocessing?

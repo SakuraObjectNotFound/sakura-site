@@ -25,6 +25,13 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
     <link rel="stylesheet" href={stylesheet} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:locale" content={zh ? 'zh_CN' : 'en_US'} />
+    <meta property="og:site_name" content={AUTHOR} />
+    <meta property="og:image" content={new URL('/og-default.png', Astro.site)} />
     <title>{title}</title>
     <script is:inline src="/assets/theme.js"></script>
   </head>
@@ -32,5 +39,10 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <Header sharedSection />
     <slot />
+    <nav class="utility-info" aria-label={zh ? '站点信息' : 'Site information'}>
+      <a href={zh ? '/zh/about/' : '/about/'}>{zh ? '关于本站' : 'About'}</a>
+      <a href={zh ? '/zh/contact/' : '/contact/'}>{zh ? '联系我们' : 'Contact'}</a>
+      <a href={zh ? '/zh/privacy/' : '/privacy/'}>{zh ? '隐私与存储' : 'Privacy and storage'}</a>
+    </nav>
   </body>
 </html>

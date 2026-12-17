@@ -3,7 +3,7 @@ title: "An order lookup in Java with MCP and skills"
 description: "The parcel shipped. Who promised Friday? Follow order A17 through MCP and a Java service, then see how a skill keeps the reply honest."
 summaryZh: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-17"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
@@ -24,6 +24,44 @@ Take a sample order belonging to the signed-in customer. The warehouse has shipp
 ```
 
 I’d turn this response into a test. “Your parcel has shipped. We’re waiting for the carrier to give us a delivery date” passes. Any reply that names a date fails. That gives the support team a precise way to check what the assistant says about a missing field.
+
+## Two ways to get a missing date in Java 17
+
+Save this example as `OrderReply.java` and run `java OrderReply.java`. The sample contains only shipped orders. The `visible` flag says whether the customer may see this order. The `estimate` field says whether the carrier supplied a date. Both situations can produce a null date, yet the customer needs a different answer in each case.
+
+```java
+import java.time.LocalDate;
+
+class OrderReply {
+    record Shipment(String customerId, LocalDate estimate) {}
+    record Reply(boolean visible, LocalDate estimate) {}
+
+    static Reply lookup(String signedInId, Shipment row) {
+        if (signedInId == null || row == null || !signedInId.equals(row.customerId())) {
+            return new Reply(false, null);
+        }
+        return new Reply(true, row.estimate());
+    }
+
+    public static void main(String[] args) {
+        var date = LocalDate.of(2026, 12, 18);
+        var known = new Shipment("C1", date);
+        var missing = lookup("C1", new Shipment("C1", null));
+        var hidden = lookup("C2", known);
+        if (!missing.equals(new Reply(true, null))
+                || !lookup("C1", known).equals(new Reply(true, date))
+                || !hidden.equals(new Reply(false, null))
+                || !hidden.equals(lookup("C2", null))) {
+            throw new AssertionError();
+        }
+        System.out.println("4 checks passed");
+    }
+}
+```
+
+The program should print `4 checks passed`. Try replacing `row.estimate()` in the final return statement with `LocalDate.now()`. The first check fails. You can now spot a fabricated date in the service before a model ever sees the result.
+
+The example checks the fields passed to the assistant. In a real service, scope the database query to the authenticated customer. An unknown order and another customer’s order should both get “I couldn’t find that order in your account.” Handle a timeout separately so the customer knows to try again.
 
 ## How the model requests a tool call
 

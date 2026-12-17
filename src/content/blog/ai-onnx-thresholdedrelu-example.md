@@ -1,18 +1,18 @@
 ---
-title: "ONNX ThresholdedRelu · What happens when 1.2 becomes 2.2?"
-description: "A taller input steps up to the height check. The threshold is 2. An input of 1.2 produces zero. An input of 2.2 passes through at its full value."
+title: "Why subtracting the threshold changes a ReLU output"
+description: "When 1.2 becomes 2.2, should the output be 2.2 or 0.2? Compare both formulas and see how a nonzero count can conceal a value error."
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "输入长了一截，过门槛了吗？阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
+summaryZh: "把 1.2 提高到 2.2，保留整个 2.2 还是只保留 0.2？比较两段数组运算，找出只数非零元素时会漏掉的错误。"
 ---
 
-The operator tests each element separately. It returns `x` when `x > 2` and zero otherwise. Try `1.9`, `2` and `2.1` on paper. The outputs are `0`, `0` and `2.1`. The middle case catches an implementation that treats equality as a pass.
+A rewrite from `ThresholdedRelu(x, alpha=2)` to `Relu(x - 2)` can slip through a test that only counts nonzero values.
 
-At flat index 2 in `x`, change `1.2` to `2.2`. One value changes in `y`.
+Increase the fixture’s 1.2 by one. ONNX keeps 2.2 while the subtraction leaves about 0.2. A downstream sum accumulates a separate error for each value that passes the threshold.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -53,16 +53,32 @@ y: [5] -> [5]
 changed = 0
 ```
 
+## The same mask, two different sums
+
+This separate six-element NumPy example includes two values above the threshold. The masks match but the sums differ by four. The five-element ONNX fixture above tests the actual operator.
+
+```python
+import numpy as np
+
+x = np.array([-1.5, 0, 1.2, 2, 2.2, 4], dtype=np.float32)
+keep = np.where(x > 2, x, 0)
+shift = np.maximum(x - 2, 0)
+np.testing.assert_array_equal(keep != 0, shift != 0)
+np.testing.assert_allclose(keep - shift, [0, 0, 0, 0, 2, 2])
+assert np.isclose(keep.sum() - shift.sum(), 4)
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
+- [Test ONNX ThresholdedRelu at the exact float32 boundary](/blog/ai-onnx-thresholdedrelu/)
 
 ## Reflections
 
-Each run starts from the original `ThresholdedRelu` fixture. Perturbing `x` at flat index 2 (`1.2` to `2.2`) changes one entry in `y`, compared with 0 at index 0 (`-1.5` to `-0.5`). Both the location and the value at that location can matter. I would isolate them in a third run.
+A matching mask tells me where the activations are. Their magnitudes tell me what reaches the next layer.
 
 ## A question to consider
 
-In `test_thresholdedrelu_example`, use the same starting value at indices 2 and 0 and repeat both runs. Would the counts follow the values or the positions?
+Would max pooling over this array still give a difference of four?

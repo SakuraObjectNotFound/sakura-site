@@ -80,8 +80,7 @@ async function setup(library: HTMLElement) {
   more.addEventListener('click', () => append(true));
   retry.addEventListener('click', filter);
   clear.addEventListener('click', () => { search.value = ''; void filter(); search.focus(); });
-  search.value = new URLSearchParams(location.search).get('q') ?? '';
-  box.hidden = false;
+  if (!search.value) search.value = new URLSearchParams(location.search).get('q') ?? '';
   await filter();
 }
 

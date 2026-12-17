@@ -9,8 +9,9 @@ export async function getStaticPaths() {
 }
 const { month } = Astro.params;
 const { posts } = Astro.props;
+const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
 ---
-<BaseLayout lang="zh" title={month + ' · 教程归档'} rss="/zh/rss.xml">
+<BaseLayout description={month + ' 收录了 ' + posts.length + ' 篇技术文章和实验，主题包括' + topics.join('、') + '。按资料日期查看代码、输出和参考来源。'} lang="zh" title={month + ' · 教程归档'} rss="/zh/rss.xml">
   <section class="shell page-head">
     <a href="/zh/blog/">全部文章</a>
     <h1>{month} 教程与资讯</h1>

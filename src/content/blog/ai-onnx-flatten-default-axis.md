@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (default axis)"
-description: "Guess the new coordinates before checking the seating chart. Arrange 120 values in a 5 × 24 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "How to test the default axis in ONNX Flatten"
+description: "The fixtures have 120 elements each but different leading dimensions. Hold the input fixed and compare an omitted axis with an explicit axis of one."
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "给这组数字换张座位表，先猜坐标再查答案。把 120 个值排成 5 行、24 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "默认轴取 1，同样有 120 个数，为什么两份样本分别输出 5 × 24 和 2 × 60？固定输入排列，用 ONNX 参考实现验证省略属性的行为。"
 ---
 
-The model omits the axis attribute, which defaults to 1. The first dimension gives five rows and the other three give 4 × 3 × 2 = 24 columns.
+One fixture produces five rows. A second fixture with `axis=1` produces only two. Before guessing the default, compare the inputs.
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 2 × 24 + 12`. The quotient gives the row and the remainder gives the column, so the coordinates are `[2, 12]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+The default fixture uses `[5, 4, 3, 2]`. A row holds 24 values and `divmod(60, 24)` gives `(2, 12)`. The explicit fixture starts with `[2, 3, 4, 5]`. We can isolate the effect of the attribute by holding the data and its shape constant.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,17 +54,37 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Run three nodes on one input
+
+Compare the full arrays first. Then set the axis to zero as a control. If the first dimension were one, this shape check could no longer distinguish the two settings.
+
+```python
+import numpy as np
+from onnx import helper
+from onnx.reference import ReferenceEvaluator
+
+x = np.arange(120, dtype=np.float32).reshape(5, 4, 3, 2)
+def run(**attrs):
+    node = helper.make_node("Flatten", ["x"], ["y"], **attrs)
+    return ReferenceEvaluator(node).run(None, {"x": x})[0]
+
+np.testing.assert_array_equal(run(), run(axis=1))
+assert run().shape == (5, 24)
+assert run()[2, 12] == 60
+assert run(axis=0).shape == (1, 120)
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_default_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [Finding index 60 after ONNX Flatten (axis = -4)](/blog/ai-onnx-flatten-negative-axis4/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
+- [Why ONNX Flatten can turn a batch of two into one row](/blog/ai-onnx-flatten-axis0/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[2, 12]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+The first dimension explained the whole discrepancy. I now put the input shape next to any result I plan to compare.
 
 ## A question to consider
 
-If the two results in `test_flatten_default_axis` were swapped, what would a count-only test miss? How would you check both `[2, 12]` and `[0, 0]`?
+If every dimension is one, what could the output shape tell you about the recorded axis?

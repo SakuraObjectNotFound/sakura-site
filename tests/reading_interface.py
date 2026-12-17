@@ -453,6 +453,33 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".reading-returns a").first.click()
         expect(page).to_have_url(self.base + "/reading/shelf/short-fiction/")
 
+    def test_contact_and_corrections_without_a_session(self):
+        page = self.page
+        for prefix in ('', '/zh'):
+            page.goto(self.base + prefix + '/about/')
+            page.locator('.page-head a[href="#editorial"]').click()
+            expect(page.locator('#editorial')).to_be_in_viewport()
+            page.locator('.site-footer a[href$="/contact/"]').click()
+            expect(page).to_have_url(self.base + prefix + '/contact/')
+            expect(page.locator('main a[href^="mailto:"]')).to_have_count(5)
+            page.evaluate("Object.defineProperty(navigator, 'clipboard', {value: {writeText: async t => window.copied=t}})")
+            page.locator('[data-copy-email]').click()
+            self.assertEqual(page.evaluate('window.copied'), page.locator('.address a').inner_text())
+            self.assertEqual(page.evaluate('document.documentElement.scrollWidth - innerWidth'), 0)
+            page.locator('.lang-switch').click()
+            expect(page).to_have_url(self.base + ('' if prefix else '/zh') + '/contact/')
+
+    def test_tool_directory_search_and_favourites(self):
+        page = self.page
+        page.goto(self.base + "/zh/tool/")
+        page.locator("#tool-search-input").fill("JSON")
+        expect(page.locator("[data-tool-card]:visible").first).to_contain_text("JSON")
+        page.locator("[data-tool-card]:visible [data-favorite-button]").first.click()
+        page.reload()
+        expect(page.locator("[data-tool-card]:visible [data-favorite-button]").first).to_have_attribute("aria-pressed", "true")
+        page.locator("#tool-search-input").fill("zz-no-such-tool")
+        expect(page.locator("#empty-tools")).to_be_visible()
+
     def test_bilingual_tools_and_regex_worker(self):
         page = self.page
         for prefix in ("", "/zh"):

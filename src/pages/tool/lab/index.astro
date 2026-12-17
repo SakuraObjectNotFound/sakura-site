@@ -8,12 +8,12 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     <section class="page-heading"><p class="eyebrow">TEXT · CONVERT · GENERATE</p><h1>{zh ? "文本与转换工具" : "Text and conversion tools"}</h1><p>{zh ? "给时间戳找日期，给正则找匹配，给图片减重。编码、文本、密码和 UUID 工具也在这里，输入和输出保留在浏览器内存中。" : "Give a timestamp a date, a regex a match or an image a smaller suitcase. Try encoding, text, password and UUID tools too. Inputs and outputs stay in browser memory."}</p></section>
 
     <nav class="lab-tabs" role="tablist" aria-label={zh ? "工具类别" : "Tool categories"}>
-      <button class="lab-tab active" type="button" role="tab" id="tab-encoding" aria-controls="panel-encoding" aria-selected="true" data-lab-tab="encoding">Base64 / URL</button>
-      <button class="lab-tab" type="button" role="tab" id="tab-timestamp" aria-controls="panel-timestamp" aria-selected="false" data-lab-tab="timestamp">{zh ? "时间戳" : "Timestamps"}</button>
-      <button class="lab-tab" type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" data-lab-tab="text">{zh ? "文本处理" : "Text tools"}</button>
-      <button class="lab-tab" type="button" role="tab" id="tab-generator" aria-controls="panel-generator" aria-selected="false" data-lab-tab="generator">{zh ? "UUID / 密码" : "UUIDs and passwords"}</button>
-      <button class="lab-tab" type="button" role="tab" id="tab-regex" aria-controls="panel-regex" aria-selected="false" data-lab-tab="regex">{zh ? "正则测试" : "Regex tester"}</button>
-      <button class="lab-tab" type="button" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" data-lab-tab="image">{zh ? "图片压缩" : "Image compression"}</button>
+      <button class="lab-tab active" type="button" role="tab" id="tab-encoding" aria-controls="panel-encoding" aria-selected="true" data-lab-tab="encoding"><span id="encoding">Base64 / URL</span></button>
+      <button class="lab-tab" type="button" role="tab" id="tab-timestamp" aria-controls="panel-timestamp" aria-selected="false" data-lab-tab="timestamp"><span id="timestamp">{zh ? "时间戳" : "Timestamps"}</span></button>
+      <button class="lab-tab" type="button" role="tab" id="tab-text" aria-controls="panel-text" aria-selected="false" data-lab-tab="text"><span id="text">{zh ? "文本处理" : "Text tools"}</span></button>
+      <button class="lab-tab" type="button" role="tab" id="tab-generator" aria-controls="panel-generator" aria-selected="false" data-lab-tab="generator"><span id="generator">{zh ? "UUID / 密码" : "UUIDs and passwords"}</span></button>
+      <button class="lab-tab" type="button" role="tab" id="tab-regex" aria-controls="panel-regex" aria-selected="false" data-lab-tab="regex"><span id="regex">{zh ? "正则测试" : "Regex tester"}</span></button>
+      <button class="lab-tab" type="button" role="tab" id="tab-image" aria-controls="panel-image" aria-selected="false" data-lab-tab="image"><span id="image">{zh ? "图片压缩" : "Image compression"}</span></button>
     </nav>
 
     <section class="lab-panel" id="panel-encoding" role="tabpanel" aria-labelledby="tab-encoding" data-lab-panel="encoding">

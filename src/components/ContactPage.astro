@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { AUTHOR, EMAIL, GITHUB_URL } from '../consts';
+interface Props { lang: 'en' | 'zh' }
+const { lang } = Astro.props;
+const zh = lang === 'zh';
+const base = zh ? '/zh' : '';
+const title = zh ? '联系我们' : 'Contact';
+const description = zh
+  ? '直接给 objectnotfound 发邮件。提交文章勘误、翻译建议、版权或隐私请求，也可以反馈工具、游戏和账号问题。无需注册。'
+  : 'Contact objectnotfound about a correction, translation, rights or privacy request, or a problem with a tool, game or account. No sign-in required.';
+const routes = zh ? [
+  ['文章与译文勘误', '请附上文章链接、原句和你建议的改法。代码跑出了不同结果？请写明版本、最小输入和实际输出。'],
+  ['版权与署名', '请标出涉及的段落、原作出处和你希望更正或移除的内容。涉及权利人的资料请用邮件私下沟通。'],
+  ['账号与隐私', '请说明遇到的问题或希望处理的数据。不要发送密码、验证码、令牌或身份证件。'],
+  ['工具和游戏故障', '请写明页面地址、设备和浏览器，按顺序列出复现步骤。示例数据请先脱敏。'],
+] : [
+  ['Articles and translations', 'Include the page URL, the passage and your suggested correction. If code behaved differently, include the version, a minimal input and the actual output.'],
+  ['Copyright and attribution', 'Identify the passage, the original source and what you would like corrected or removed. Send details about the rights holder privately by email.'],
+  ['Accounts and privacy', 'Describe the account issue or the data you want us to address. Leave out passwords, verification codes, access tokens and identity documents.'],
+  ['Tools and games', 'Include the page URL, your device and browser, and the steps to reproduce the issue. Remove personal data from your example.'],
+];
+const schema = { '@context': 'https://schema.org', '@type': 'ContactPage', name: title,
+  url: new URL(Astro.url.pathname, Astro.site), description, inLanguage: zh ? 'zh-CN' : 'en',
+  about: { '@type': 'Person', name: AUTHOR, email: EMAIL, url: new URL(base + '/about/', Astro.site) } };
+---
+<BaseLayout {title} {description} {lang} rss={base + '/rss.xml'}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="shell page-head">
+    <a class="back" href={base + '/about/'}>{zh ? '关于本站' : 'About this site'}</a>
+    <h1>{title}</h1>
+    <p>{zh ? '来信由站长 objectnotfound 查收。无需注册，点击邮箱或下方主题即可用邮件应用写信。' : 'Your message goes to objectnotfound, the site owner. Choose a subject below or email me directly. No account needed.'}</p>
+    <div class="address">
+      <a href={'mailto:' + EMAIL}>{EMAIL}</a>
+      <button type="button" hidden data-copy-email>{zh ? '复制邮箱' : 'Copy address'}</button>
+      <span role="status" data-copy-result></span>
+    </div>
+  </section>
+  <div class="shell section about-grid">
+    <section aria-labelledby="contact-topic">
+      <h2 id="contact-topic">{zh ? '想反馈哪件事？' : 'What can I help with?'}</h2>
+      {routes.map(([heading, note]) => <div class="route">
+        <h3><a href={'mailto:' + EMAIL + '?subject=' + encodeURIComponent('[' + AUTHOR + '] ' + heading)}>{heading} <span aria-hidden="true">↗</span></a></h3>
+        <p>{note}</p>
+      </div>)}
+    </section>
+    <aside class="about-aside">
+      <h2>{zh ? '公开讨论' : 'Public discussions'}</h2>
+      <p>{zh ? '技术问题可以在文章下留言，或到论坛讨论。涉及个人信息时请用邮件。' : 'Post a technical question below an article or in the forum. Use email for anything private.'}</p>
+      <ul>
+        <li><a href={base + '/forum/'}>{zh ? '进入论坛' : 'Visit the forum'}</a></li>
+        <li><a href={GITHUB_URL + '/sakura-site/issues'}>{zh ? 'GitHub 问题追踪' : 'GitHub issues'}</a></li>
+        <li><a href={base + '/privacy/'}>{zh ? '隐私与本机设置' : 'Privacy and local settings'}</a></li>
+      </ul>
+    </aside>
+  </div>
+</BaseLayout>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy-email]');
+  if (button && navigator.clipboard?.writeText) {
+    button.hidden = false;
+    const zh = document.documentElement.lang.startsWith('zh');
+    const result = document.querySelector<HTMLElement>('[data-copy-result]')!;
+    button.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(button.previousElementSibling!.textContent!.trim());
+        result.textContent = zh ? '已复制' : 'Copied';
+      } catch {
+        result.textContent = zh ? '请选中地址手动复制' : 'Select the address and copy it manually.';
+      }
+    };
+  }
+</script>
+<style>
+  .back { display:inline-block; color:var(--muted); margin-bottom:1rem; font-size:.9rem }
+  .address { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1rem; margin-top:1.4rem; min-height:2.7rem }
+  .address a { font:600 clamp(.92rem,3vw,1.25rem) var(--font-mono); overflow-wrap:anywhere; color:var(--accent) }
+  .address button { padding:.55rem .9rem; border-radius:var(--radius); color:var(--ink); background:var(--surface); border:1px solid var(--line-strong); cursor:pointer; font:inherit }
+  .address button:hover { border-color:var(--accent) }
+  .address span, .route p { color:var(--muted) }
+  h2 { margin:0 0 1rem }
+  .route { padding:1.25rem 0; border-top:1px solid var(--line) }
+  .route h3 { font-size:1.16rem; margin:0 }
+  .route p { margin:.4rem 0 0; max-width:64ch }
+  .route a { text-decoration:none }
+  .route a:hover { text-decoration:underline }
+  .route span { color:var(--accent) }
+</style>

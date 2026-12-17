@@ -29,6 +29,8 @@
   backdrop-filter: blur(12px);
 }
 
+.utility-info { display:flex; flex-wrap:wrap; justify-content:center; gap:.25rem 1.25rem; padding:.2rem 1rem 1.5rem; font-size:.9rem }
+.utility-info a { color:inherit; padding:.55rem 0; text-underline-offset:.24em }
 .header-inner {
   width: min(1180px, calc(100% - 3rem));
   margin-inline: auto;

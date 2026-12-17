@@ -892,6 +892,7 @@ textarea[readonly] {
 
 /* Tool panels ------------------------------------------------------------- */
 
+.lab-tab > span[id] { display: inline-block; scroll-margin-top: 6rem; }
 .lab-tabs {
   display: flex;
   gap: 0.4rem;

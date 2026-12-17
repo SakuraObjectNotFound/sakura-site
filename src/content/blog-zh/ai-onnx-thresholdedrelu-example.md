@@ -1,17 +1,17 @@
 ---
-title: "ONNX ThresholdedRelu：把 1.2 改成 2.2，输出是多少？"
-description: "输入长了一截，过门槛了吗？阈值设为 2。输入 1.2 时输出为 0，输入 2.2 时算子保留完整的 2.2。"
+title: "ThresholdedRelu 和先减阈值再做 ReLU，差值在哪里？"
+description: "把 1.2 提高到 2.2，保留整个 2.2 还是只保留 0.2？比较两段数组运算，找出只数非零元素时会漏掉的错误。"
 pubDate: 2026-02-13
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 ---
 
-这个算子逐个比较元素与阈值。只有 `x > 2` 时才原样输出 `x`，其余情况都输出 0。把 `1.9`、`2` 和 `2.1` 并排写在纸上，对应结果依次是 `0`、`0` 和 `2.1`。中间那个数最能检验代码里比较符有没有写对。
+把 `ThresholdedRelu(x, alpha=2)` 简写成 `Relu(x - 2)`，在单元测试里可能看不出问题。如果只统计非零值，两个实现甚至会通过同一套测试。
 
-把输入 `x` 展平后，将索引 2 处的值从 `1.2` 改为 `2.2`。输出 `y` 有 1 个位置的数值发生变化。
+用原始数据中的 1.2 做一次加一操作。ONNX 保留 2.2，而减法版本只剩约 0.2。若后面还要累加，误差会随通过阈值的元素数一起增加。
 
 ## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
@@ -52,16 +52,32 @@ y: [5] -> [5]
 changed = 0
 ```
 
+## 同一张掩码，两种求和结果
+
+在五元素的原始实验之外，再构造一个六元素数组，确保有两个数越过阈值。两个实现激活的位置一样，求和却相差 4。这里的 NumPy 代码只用于比较公式，运行 ONNX 样本的命令见上文。
+
+```python
+import numpy as np
+
+x = np.array([-1.5, 0, 1.2, 2, 2.2, 4], dtype=np.float32)
+keep = np.where(x > 2, x, 0)
+shift = np.maximum(x - 2, 0)
+np.testing.assert_array_equal(keep != 0, shift != 0)
+np.testing.assert_allclose(keep - shift, [0, 0, 0, 0, 2, 2])
+assert np.isclose(keep.sum() - shift.sum(), 4)
+```
+
 ## 资料与延伸阅读
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_example](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_example)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
+- [ONNX ThresholdedRelu 的边界测试，恰好等于 2 会怎样？](/zh/blog/ai-onnx-thresholdedrelu/)
 
 ## 读后有感
 
-每次都重新加载 `ThresholdedRelu` 的原始输入。改 `x` 的展平索引 2（`1.2` 到 `2.2`），`y` 有 1 项变化。改索引 0（`-1.5` 到 `-0.5`），没有一项变化。输入位置和该处的取值都可能影响输出，还得做一组对照，才能分清哪个因素影响更大。
+定位到哪里变了，只完成了一半检查。保留下来的幅度决定了下一层实际拿到的输入。
 
 ## 思考
 
-在 `test_thresholdedrelu_example` 中，若把索引 2 和 0 的初始值设成相同再各跑一次，输出的变化数量会跟着数值走，还是跟着位置走？
+若改用最大值池化，示例中两种公式的输出还相差 4 吗？

@@ -18,6 +18,7 @@ const links = sections.map(item => ({ href: isZh ? item.zhHref : item.href, labe
     <nav class="footer-links" aria-label={isZh ? '页脚导航' : 'Footer'}>
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
       <a href={isZh ? '/zh/projects/' : '/projects/'}>{isZh ? '开源项目' : 'Projects'}</a>
+      <a href={isZh ? '/zh/contact/' : '/contact/'}>{isZh ? '联系我们' : 'Contact'}</a>
       <a href={isZh ? '/zh/privacy/' : '/privacy/'}>{isZh ? '隐私' : 'Privacy'}</a>
       <a href={isZh ? '/zh/rss.xml' : '/rss.xml'}>RSS</a>
     </nav>

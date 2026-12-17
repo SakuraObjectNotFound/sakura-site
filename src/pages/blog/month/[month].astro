@@ -9,8 +9,9 @@ export async function getStaticPaths() {
 }
 const { month } = Astro.params;
 const { posts } = Astro.props;
+const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
 ---
-<BaseLayout lang="en" title={month + ' · Tutorial archive'} rss="/rss.xml">
+<BaseLayout description={'Explore ' + posts.length + ' articles and experiments from ' + month + ', including ' + topics.join(', ') + '. Browse code, results and sources by archive date.'} lang="en" title={month + ' · Tutorial archive'} rss="/rss.xml">
   <section class="shell page-head">
     <a href="/blog/">All articles</a>
     <h1>{month} tutorials and news</h1>

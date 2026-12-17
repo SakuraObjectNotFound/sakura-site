@@ -55,7 +55,7 @@ const title = t('隐私与存储', 'Privacy and storage');
       <p><a href="https://policies.google.com/technologies/partner-sites">{t('Google 如何使用合作网站的数据','How Google uses data from partner sites')}</a></p>
       <h2>{t('联系与数据请求','Contact and data requests')}</h2>
       <p>{t('要查询、更正或删除账号资料，请提供用户名和请求范围。举报侵权时请提供网页地址、原始出处和权利说明。请勿发送密码、验证码或会话标识。','For access, correction or deletion requests, include your username and the data concerned. For copyright concerns, send the page address, source and rights information. Keep passwords, codes and session tokens private.')}</p>
-      <a href={'mailto:' + EMAIL}>{EMAIL}</a>
+      <a href={'mailto:' + EMAIL}>{EMAIL}</a> · <a href={base + '/contact/'}>{t('联系我们', 'Contact')}</a>
     </section>
   </div>
 </BaseLayout>

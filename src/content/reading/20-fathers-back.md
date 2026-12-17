@@ -37,3 +37,11 @@ We crossed the river and entered the station. I bought the ticket while he watch
 In recent years Father and I have both had to go from place to place. The family's circumstances have got worse by the day. He left home as a young man to make a living, stood on his own feet and accomplished much. Who would have thought his later years would be so dispiriting? What he saw around him grieved him, and he could hardly contain it. What weighed on him inside had to come out, so little household matters would often provoke his anger. He came to treat me differently. Yet after these two years apart he has forgotten my faults and now thinks only of me and of my son. After I came north, he wrote to me. “I am well,” the letter said, “except that the pain in my arm is severe. It hurts to lift my chopsticks or take up a pen. I suppose the time of my departure is near.” When I came to those words, through the bright blur of tears I saw again that broad back in its blue padded gown and black jacket. Ah, when will I see him again?
 
 *Beijing, October.*
+
+## A closer look · The moment the oranges touch the ground
+
+On the way out, the son watches his father’s hands grip the platform and his legs draw up under him. On the way back, his eyes follow the oranges. Down they go, one here and one there, until his father can climb down and gather them up again. Only then did I remember that the climb took both hands.
+
+Years later a letter arrives. Even lifting chopsticks or picking up a pen hurts, his father writes. He had to pick up a pen to tell his son that. On a second reading the station seems very far away and the hands very close.
+
+Another figure walks away in Lu Xun’s [A Small Incident](/reading/22-a-small-incident/). What does the person left watching come to see in himself?

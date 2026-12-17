@@ -1,4 +1,5 @@
 export { SakuraBudget } from './sakura-budget.js';
+import { publicRead } from './public-reads.js';
 import { onRequest } from './community.js';
 import { runDaily } from './sakura-daily.js';
 
@@ -14,11 +15,11 @@ export default {
     if (!path.startsWith(communityPrefix)) return env.ASSETS.fetch(request);
 
     const backend = env.COMMUNITY_BACKEND;
-    const response = await onRequest({
+    const response = await publicRead(request, ctx, () => onRequest({
       request,
       env,
       fetchOrigin: backend ? backend.fetch.bind(backend) : fetch,
-    });
+    }));
     // First owner visit after a new installation can seed the report before the first cron.
     if (ctx?.waitUntil && request.method==='GET' && path===communityPrefix+'admin/sakura' &&
         response.ok && env.SAKURA_BUDGET) {

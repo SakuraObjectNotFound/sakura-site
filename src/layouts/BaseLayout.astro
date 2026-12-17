@@ -40,13 +40,13 @@ const ogImage = new URL(image, site);
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {hasLanguagePair && <link rel="canonical" href={canonical} />}
     {hasLanguagePair && (
       <>
         <link rel="alternate" hreflang="en" href={englishAlternate} />
@@ -62,7 +62,7 @@ const ogImage = new URL(image, site);
     <meta property="og:type" content={type} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {hasLanguagePair && <meta property="og:url" content={canonical} />}
     <meta property="og:site_name" content={SITE_TITLE} />
     <meta property="og:locale" content={lang === 'zh' ? 'zh_CN' : 'en_US'} />
     <meta property="og:image" content={ogImage} />

@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (axis = 2)"
-description: "Guess the new coordinates before checking the seating chart. With axis = 2, arrange 120 values in a 6 × 20 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "Trace a flattened ONNX row back to its image and channel"
+description: "Recover image, channel and pixel coordinates from a six-row feature matrix. An off-centre value exposes a width and height mix-up that the first column hides."
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "给这组数字换张座位表，先猜坐标再查答案。axis = 2 时，把 120 个值排成 6 行、20 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "从六行二十列的特征表找回图像、通道和像素坐标。用 divmod 反算位置，并用不在行首的元素检查宽和高有没有写反。"
 ---
 
-The first two dimensions give 2 × 3 = 6 rows and the last two give 4 × 5 = 20 columns. Each 4 × 5 matrix now occupies one row.
+The log gives a single matrix coordinate, `[3, 7]`. The batch contained two images with three channels each. Which pixel should you inspect?
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 3 × 20 + 0`. The quotient gives the row and the remainder gives the column, so the coordinates are `[3, 0]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+Assume NCHW order. At `axis=2` the image and channel form a row, and the spatial dimensions form a column. Each image takes three rows and each channel holds four lines of five pixels. The fixture probes offset 60 at `[3, 0]`. Move seven places into that row to test the inverse mapping.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,17 +54,31 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Recover four coordinates with two divisions
+
+Divide the row by the channel count and the column by image width. Using height instead gives `divmod(7, 4) == (1, 3)`, still a legal pixel. Checking the final pixel exposes the mistake.
+
+```python
+def locate(row, col):
+    n, c = divmod(row, 3)
+    h, w = divmod(col, 5)
+    return n, c, h, w
+
+assert locate(3, 7) == (1, 0, 1, 2)
+assert locate(5, 19) == (1, 2, 3, 4)
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis2](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis2)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [Finding index 60 after ONNX Flatten (axis = 1)](/blog/ai-onnx-flatten-axis1/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
+- [What a row sum measures after ONNX Flatten with axis 3](/blog/ai-onnx-flatten-axis3/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[3, 0]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
+Any positive divisor works at column zero. A rectangular example gives width and height different jobs in the test.
 
 ## A question to consider
 
-If the two results in `test_flatten_axis2` were swapped, what would a count-only test miss? How would you check both `[3, 0]` and `[0, 0]`?
+In NHWC order, what part of an image does one row represent after the first two dimensions are combined?

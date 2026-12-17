@@ -6,32 +6,45 @@ const { lang } = Astro.props;
 const zh = lang === 'zh';
 const base = zh ? '/zh' : '';
 const intro = zh
-  ? '平时写 Java 和 Spring Boot，最近多了份差事，教模型开口前先翻资料。给代码找完出处，我也给喜欢的散文和小说留了个双语书架。'
-  : 'I write Java and Spring Boot services. Lately I’ve been teaching models to look things up before speaking. Somewhere along the way I made room for a bilingual bookshelf.';
+  ? '我用 Java 和 Spring Boot 写服务，在这里记录接入 AI 时遇到的问题，附上能复现的例子和资料出处。阅读室收录我喜欢的散文、小说与寓言。'
+  : 'I build Java and Spring Boot services and write about adding AI to them, with examples and sources you can check. The Reading Room holds essays, stories and fables I enjoy.';
+const schema = {
+  '@context': 'https://schema.org', '@type': 'AboutPage',
+  name: zh ? '关于 objectnotfound' : 'About objectnotfound',
+  description: intro, url: new URL(Astro.url.pathname, Astro.site), inLanguage: zh ? 'zh-CN' : 'en',
+  mainEntity: { '@type': 'Person', name: AUTHOR, url: new URL(base + '/about/', Astro.site), sameAs: [GITHUB_URL] },
+};
 ---
-<BaseLayout title={zh ? '关于' : 'About'} description={intro} lang={lang} rss={base + '/rss.xml'}>
+<BaseLayout title={zh ? '关于本站与作者' : 'About the site and its author'} description={intro} lang={lang} rss={base + '/rss.xml'}>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <section class="shell page-head">
     <h1>{zh ? '关于 objectnotfound' : 'About objectnotfound'}</h1>
-    <p>{zh ? '我是' : 'I’m'} <span class="about-handle">{AUTHOR}</span>{zh ? '。' : '. '}{intro}</p>
+    <p>{zh ? '我是站长 objectnotfound，负责选题、编辑和维护。' : 'I’m objectnotfound. I choose the topics, edit the articles and maintain this site. '}{intro}</p>
+    <p><a href={base + '/contact/'}>{zh ? '联系站长' : 'Contact me'}</a> · <a href="#editorial">{zh ? '来源与勘误' : 'Sources and corrections'}</a></p>
   </section>
   <section class="shell section about-grid">
     <div class="page-prose">
       <h2>{zh ? '从一个工程问题读起' : 'Start with an engineering question'}</h2>
       <p>{zh ? '给现有服务加 AI，我最爱追问一句，答案是从哪儿来的？跟着示例把文档存进 pgvector，再看检索、工具调用和流式输出怎么把回答送到屏幕上。' : 'When I add AI to a service, my favourite question is “Where did that answer come from?” Follow a document into pgvector, then explore retrieval, tool calls and streaming on the way back to the screen.'}</p>
-      <p><a href={base + '/blog/'}>{zh ? '技术文章' : 'Tech articles'}</a> · <a href={base + '/projects/'}>{zh ? '开源项目' : 'Open-source projects'}</a></p>
+      <p><a href={base + '/blog/java-mcp-skills-introduction/'}>{zh ? '用 Java 查订单，弄懂 MCP 和 Skill' : 'Trace an order through Java, MCP and a skill'}</a> · <a href={base + '/projects/'}>{zh ? '开源项目' : 'Open-source projects'}</a></p>
       <h2>{zh ? '跟一条 AI 消息，再动手试试' : 'Follow a research question into practice'}</h2>
       <p>{zh ? 'AI 新闻看完记住一串缩写？按日期翻到原始资料，挑个术语拆开，再去实训室试手。岗位练习还备好了验收条件。' : 'If the news left you with a pocketful of acronyms, trace a story back to its source, unpack one term and try it in the lab. The role exercises come with acceptance criteria.'}</p>
       <a href={base + '/ai/'}>{zh ? '进入 AI 专栏' : 'Explore the AI Desk'}</a>
       <h2>{zh ? '把一个问题留给下一位读者' : 'Leave a question for the next reader'}</h2>
       <p>{zh ? '苏轼的月夜和 Java 的提案在这里做邻居。中英文可以换着读，篇末有读后有感和思考。想接着聊，页下能留言，论坛也有座。' : 'Su Shi’s moonlit walk shares a shelf with Java proposals here. Switch languages, linger over the closing reflection and questions, or pull up a chair in the forum.'}</p>
       <p><a href={base + '/reading/'}>{zh ? '去阅读室' : 'Visit the Reading Room'}</a> · <a href={base + '/forum/'}>{zh ? '去论坛' : 'Join the forum'}</a></p>
-      <h2>{zh ? '文章是怎样整理的' : 'How the articles are prepared'}</h2>
+      <h2 id="editorial">{zh ? '文章是怎样整理的' : 'How the articles are prepared'}</h2>
       <p>{zh ? '本站使用 AI 辅助起草和翻译，部分实验记录由脚本从测试数据、发行文件和历史费率表整理而来。教程解释一个完整问题，记录页保留单次实验的输入、结果和出处。涉及版本和费用时，请以对应日期的原始文件为准。' : 'AI assists with drafting and translation. Scripts turn test fixtures, release files and historical price tables into reference records. A tutorial works through a problem, while a record documents the inputs, results and source for a specific case. Check dated sources for version and price details.'}</p>
-      <p>{zh ? '阅读室标明原作者、底本和导读依据。发现错误或权利问题时，请发来页面地址和相关段落。' : 'Reading Room entries credit the author and identify their source material. To report an error or a rights concern, include the page address and the passage in question.'} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
+      <p>{zh ? '文章页的发布日期指首次上线时间。“资料归档”标出当时可用的资料日期。按月查旧版本时，可以对照原始公告。' : 'The publication date marks the first appearance on this site. The archive date places the sources in time, so you can compare an older version with its release notes.'}</p>
+      <p>{zh ? '想复核一项结论，可以从两篇方法说明开始。' : 'Two worked examples show how to check a result.'} <a href={base + '/blog/field-notes-ai-onnx/'}>{zh ? '复现实验' : 'Reproduce an ONNX result'}</a> · <a href={base + '/blog/field-notes-ai-catalog/'}>{zh ? '核算历史价格' : 'Check historical prices'}</a></p>
+      <h2>{zh ? '发现错误时' : 'Corrections'}</h2>
+      <p>{zh ? '来信请附上出错的段落和可核对的依据。我会比对中英文版本，修订影响结论的内容时更新文章日期。' : 'Please point me to the passage and any evidence I can check. I’ll compare both language versions and update the revision date for corrections that affect the conclusion.'}</p>
+      <p>{zh ? '阅读室标明原作者、底本和导读依据。版权或署名问题请附页面链接和原作出处。' : 'Reading Room entries credit the author and identify their source material. For rights or attribution concerns, send the page URL and a reference to the original work.'} <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
     </div>
     <aside class="about-aside">
       <h2>{zh ? '项目与联系' : 'Projects and contact'}</h2>
       <ul>
+        <li><a href={base + '/contact/'}>{zh ? '联系我们' : 'Contact'}</a></li>
         <li><a href={GITHUB_URL + '/sakura-site'}>{zh ? '主站源码' : 'Site source'}</a></li>
         <li><a href={GITHUB_URL + '/spring-boot-rag-pgvector'}>{zh ? 'Spring Boot RAG 示例' : 'Spring Boot RAG example'}</a></li>
         <li><a href={GITHUB_URL}>{zh ? 'GitHub 主页' : 'GitHub profile'}</a></li>

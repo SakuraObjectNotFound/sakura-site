@@ -15,8 +15,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   let topic = topics.some(b => b.dataset.articleTopic === params.get('topic')) ? params.get('topic')! : '';
   const kind = directory.querySelector<HTMLSelectElement>('[data-article-kind]')!;
   kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? '';
-  kind.hidden = false;
-  search.value = params.get('q') ?? '';
+  if (!search.value) search.value = params.get('q') ?? '';
   const visibleTopics = topics.filter(button => !button.hidden).length;
   let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
   let limit = pageSize;

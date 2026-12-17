@@ -1,20 +1,18 @@
 ---
-title: "Finding index 60 after ONNX Flatten (axis = -4)"
-description: "Same values, new seating plan. Can you find the old seat? With axis = -4, arrange 120 values in a 1 × 120 matrix. Predict the new coordinates of one element and check them against an ONNX test case."
+title: "When does axis −4 mean the same as zero in ONNX Flatten?"
+description: "On a rank-four tensor, −4 and zero split at the same place. Add a time dimension to expose the difference and test invalid axes before exporting."
 pubDate: 2026-08-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "数字重新排队，原来的座位号还认得吗？axis = -4 时，把 120 个值排成 1 行、120 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+summaryZh: "四维输入里 -4 与 0 等价。加一层时间维后再跑一次，检查负轴的相对位置，并用非法输入验证轴范围。"
 ---
 
-The input has four dimensions. Adding the rank to the negative axis gives −4 + 4 = 0. All four dimensions contribute to the width, leaving one row of 2 × 3 × 4 × 5 = 120 values.
+An extra time dimension makes two exports disagree. One specifies `-4`, the other `0`. Earlier tests used rank-four tensors.
 
-Count rows and columns from zero. Divide the flat index by the width of a row. Here `60 = 0 × 120 + 60`. The quotient gives the row and the remainder gives the column, so the coordinates are `[0, 60]`.
-
-At flat index 60 in `a`, change `0.1589696` to `1.15897`. One value changes in `b`.
+For a negative axis the split is `rank + axis`. With four dimensions it lands at the left edge, so offset 60 stays in row zero. At rank five the split moves past the first dimension. Its length now determines the row count.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -56,19 +54,37 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## Keep both endpoints when normalising the axis
+
+Flatten allows a cut after the final dimension. A shortcut such as `axis % rank` maps the right endpoint 4 to zero and turns a column into a row. The function also rejects −5 for rank four, catching that error before export.
+
+```python
+from math import prod
+
+def matrix(shape, axis):
+    rank = len(shape)
+    if not -rank <= axis <= rank:
+        raise ValueError(axis)
+    cut = rank + axis if axis < 0 else axis
+    return prod(shape[:cut]), prod(shape[cut:])
+
+assert matrix((2, 3, 4, 5), -4) == (1, 120)
+assert matrix((7, 2, 3, 4, 5), -4) == (7, 120)
+assert matrix((7, 2, 3, 4, 5), 0) == (1, 840)
+assert matrix((2, 3, 4, 5), 4) == (120, 1)
+```
+
 ## Sources and further reading
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_negative_axis4](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_negative_axis4)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [Finding index 60 after ONNX Flatten (axis = 3)](/blog/ai-onnx-flatten-axis3/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
+- [How to test the default axis in ONNX Flatten](/blog/ai-onnx-flatten-default-axis/)
 
 ## Reflections
 
-Both `Flatten` runs report one change. Editing flat index 60 moves the output at `[0, 60]` from `0.1589696` to `1.15897`. Editing 0 changes `[0, 0]` from `0.5488135` to `1.548814`. A count alone would miss a misplaced value.
-
-Compare this run with [`test_flatten_axis0`](/blog/ai-onnx-flatten-axis0/). Start with `axis` (`-4` here, `0` there). Check shapes separately from values to see where the setting makes a difference.
+Before replacing a negative axis with a constant, I want to know which ranks the service accepts. Rank four alone hides the difference.
 
 ## A question to consider
 
-If the two results in `test_flatten_negative_axis4` were swapped, what would a count-only test miss? How would you check both `[0, 60]` and `[0, 0]`?
+Why would a leading time dimension of length one hide the difference again?

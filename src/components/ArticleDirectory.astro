@@ -36,7 +36,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
     </div>
     <div class="article-filter-row">
       <p class="article-count" data-article-count aria-live="polite">{posts.length} {zh ? '篇文章' : 'articles'}</p>
-      <select data-article-kind hidden aria-label={zh ? '按文章类型筛选' : 'Filter by article type'}>
+      <select data-article-kind aria-label={zh ? '按文章类型筛选' : 'Filter by article type'}>
         <option value="">{zh ? '全部类型' : 'All types'}</option>
         <option value="tutorial">{zh ? '教程与文章' : 'Tutorials and articles'}</option>
         <option value="experiment">{zh ? '实验记录' : 'Experiments'}</option>

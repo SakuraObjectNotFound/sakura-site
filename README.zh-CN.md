@@ -6,6 +6,8 @@
 
 站点地址：**https://objectnotfound.top** · English: [README.md](README.md)
 
+[联系站长](https://objectnotfound.top/zh/contact/) · [2026 年 12 月 17 日全站审核](docs/site-audit-2026-12-17.md) · [30 天推广计划](docs/promotion-plan-2026-12-13.md)
+
 ## 技术栈
 
 - Astro 5 + Markdown content collections
@@ -39,7 +41,7 @@ src/data/arcade.mjs  游戏目录、分类与玩法说明
 public/tool/         工具脚本、样式和静态资源
 public/play/         游戏脚本、样式和静态资源
 public/              favicon、OG 图、robots.txt、实验脚本
-docs/                GitHub 增长计划
+docs/                站点审核报告与推广计划
 ```
 
 ## 内容规范
@@ -79,6 +81,8 @@ Cloudflare Workers 提供站点 `objectnotfound.top`，并通过私有 VPC Servi
 部署到其他域名时，在构建前把 `PUBLIC_SITE_URL` 设为对应的 HTTPS 站点地址。
 
 论坛、文章评论和阅读档案共用账号与社区 API。发言经过文字检查即时公开，作者和站长可以编辑或删除。[站务管理](https://objectnotfound.top/zh/admin/)提供用户管理、邀请码和举报入口。只有站长可以任免管理员和查看操作记录。部署与权限见 [GCP 社区服务说明](backend/community/README.md)。
+
+Worker 在边缘节点为游客缓存公开话题和评论的第一页，最长 10 秒。公开配置缓存 60 秒。登录用户、写入请求和私有接口都跳过缓存。构建末尾由 `scripts/check-rendered.mjs` 检查网页元数据、语言链接、声明的站点地图、联系入口和广告验证标记。
 
 ## AdSense
 

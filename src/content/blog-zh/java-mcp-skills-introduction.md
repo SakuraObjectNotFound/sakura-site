@@ -2,7 +2,7 @@
 title: "用 Java 查一笔订单，读懂 MCP 和 Skill"
 description: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-17"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
@@ -23,6 +23,44 @@ draft: false
 ```
 
 我会先拿这个响应写一个测试。客服可以说“包裹已经发出，快递公司还没给预计送达时间”。如果回答里多了一个日期，测试就该失败。这个用例把“查到了什么”和“允许说什么”连在了一起。
+
+## 用 Java 17 区分两种空值
+
+把下面的例子保存为 `OrderReply.java`，运行 `java OrderReply.java`。这里把样本限定为已发货的订单。`visible` 表示当前顾客能否查看订单，`estimate` 表示承运商有没有给出日期。两种情况都可能得到空日期，客服的回答却完全不同。
+
+```java
+import java.time.LocalDate;
+
+class OrderReply {
+    record Shipment(String customerId, LocalDate estimate) {}
+    record Reply(boolean visible, LocalDate estimate) {}
+
+    static Reply lookup(String signedInId, Shipment row) {
+        if (signedInId == null || row == null || !signedInId.equals(row.customerId())) {
+            return new Reply(false, null);
+        }
+        return new Reply(true, row.estimate());
+    }
+
+    public static void main(String[] args) {
+        var date = LocalDate.of(2026, 12, 18);
+        var known = new Shipment("C1", date);
+        var missing = lookup("C1", new Shipment("C1", null));
+        var hidden = lookup("C2", known);
+        if (!missing.equals(new Reply(true, null))
+                || !lookup("C1", known).equals(new Reply(true, date))
+                || !hidden.equals(new Reply(false, null))
+                || !hidden.equals(lookup("C2", null))) {
+            throw new AssertionError();
+        }
+        System.out.println("4 checks passed");
+    }
+}
+```
+
+运行时应看到 `4 checks passed`。试着把最后一个返回值中的 `row.estimate()` 改成 `LocalDate.now()`，第一条检查就会失败。这样可以在调用模型之前定位一个常见错误，服务层已经替物流公司编了一个日期。
+
+这个例子只检查返回给助手的字段。真实服务还需要用经过验证的身份限定查询范围。对查不到的订单和别人的订单，助手都只说“当前账号下找不到这笔订单”。查询超时要单独处理，让顾客知道可以稍后重试。
 
 ## 模型怎样请求工具调用
 

@@ -112,7 +112,6 @@ document.addEventListener('keydown', event => {
   event.preventDefault();
   search.focus();
 });
-search.closest<HTMLElement>('[role="search"]')!.hidden = false;
-search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
+if (!search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
 if (location.hash === '#library-search') search.focus();
 void update();

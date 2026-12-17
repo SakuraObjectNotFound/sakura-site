@@ -1,18 +1,18 @@
 ---
-title: "ONNX ThresholdedRelu · Why does adding 1 leave the output at zero?"
-description: "One small step for the input. Enough to clear the bar? The threshold is 2. Both 0.1549474 and the new value 1.154947 fall below it. The output at that position stays at zero."
+title: "Test ONNX ThresholdedRelu at the exact float32 boundary"
+description: "Probe the nearest float32 neighbours of 2. Check the strict comparison in ONNX and find out why adding one can leave every output unchanged."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "加一是小事，能不能跨过那道线才有悬念。阈值设为 2。原值 0.1549474 和改后的 1.154947 都在阈值以下，所以这一处的输出始终是 0。"
+summaryZh: "用 nextafter 找到 2 两侧最近的 float32 值，实测严格大于的判定，再看为什么输入加一有时不改变任何输出。"
 ---
 
-The operator tests each element separately. It returns `x` when `x > 2` and zero otherwise. Try `1.9`, `2` and `2.1` on paper. The outputs are `0`, `0` and `2.1`. The middle case catches an implementation that treats equality as a pass.
+At a threshold of 2, an input of exactly 2 must yield zero. Testing 1.9 and 2.1 alone lets an implementation using `>=` pass. The missing counterexample sits between them.
 
-At flat index 30 in `x`, change `0.1549474` to `1.154947`. All values in `y` stay within tolerance.
+The first probe moves from 0.1549474 to 1.154947, both below the threshold. The second goes from 1.764052 to 2.764052 and passes the entire new value. Neither probes equality.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -53,17 +53,35 @@ changed = 1
 first [0, 0, 0]: 0 -> 2.764052
 ```
 
+## Test adjacent representable values
+
+`nextafter` gives the next representable value in a chosen direction. Logs rounded to two decimals show 2.00 for every input, yet only the right neighbour survives. Keep the original precision and check the output array directly.
+
+```python
+import numpy as np
+from onnx import helper
+from onnx.reference import ReferenceEvaluator
+
+t = np.float32(2)
+lo = np.nextafter(t, np.float32(0))
+hi = np.nextafter(t, np.float32(3))
+x = np.array([lo, t, hi], dtype=np.float32)
+node = helper.make_node("ThresholdedRelu", ["x"], ["y"], alpha=2.0)
+y = ReferenceEvaluator(node).run(None, {"x": x})[0]
+np.testing.assert_array_equal(y, np.array([0, 0, hi], dtype=x.dtype))
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX ThresholdedRelu · What happens when 1.2 becomes 2.2?](/blog/ai-onnx-thresholdedrelu-example/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
+- [Why subtracting the threshold changes a ReLU output](/blog/ai-onnx-thresholdedrelu-example/)
 
 ## Reflections
 
-Each run starts from the original `ThresholdedRelu` fixture. Perturbing `x` at flat index 30 (`0.1549474` to `1.154947`) changes 0 entries in `y`, compared with 1 at index 0 (`1.764052` to `2.764052`). Both the location and the value at that location can matter. I would isolate them in a third run.
+Three identical printed numbers can come from different inputs. I check the display precision before investigating the comparison.
 
 ## A question to consider
 
-In `test_thresholdedrelu`, use the same starting value at indices 30 and 0 and repeat both runs. Would the counts follow the values or the positions?
+Would the last value survive if preprocessing rounded all three inputs to two decimal places?

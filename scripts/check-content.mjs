@@ -43,8 +43,19 @@ function checkUnique(field, slug, text) {
   else seen.set(key, slug);
 }
 let sources = 0;
+// Titles, link targets and pasted code should not disguise a duplicated explanation.
+// Compare within a language. Public-domain transcriptions stay outside the prose check.
+function checkProse(field, slug, body) {
+  checkUnique(field, slug, body.replace(/```[\s\S]*?```/g, '')
+    .replace(/^#+ .*$/gm, '').replace(/\]\([^)]+\)/g, ']')
+    .normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''));
+}
 const books = paired('reading', (slug, en, zh) => {
   const a = en.data, b = zh.data;
+  if (!b.publicDomain) {
+    checkProse('reading en prose', slug, en.body);
+    checkProse('reading zh prose', slug, zh.body);
+  }
   for (const key of ['category', 'publicDomain', 'sourceUrl']) {
     check(a[key] === b[key], slug + ' mismatched ' + key);
   }
@@ -108,6 +119,8 @@ function checkClosing(slug, lang, body) {
   checkUnique(lang + ' question', slug, parts.at(-1)?.replace(/^[^\n]+/, ''));
 }
 const posts = paired('blog', (slug, en, zh) => {
+  checkProse('blog en prose', slug, en.body);
+  checkProse('blog zh prose', slug, zh.body);
   checkUnique('en title', slug, en.data.title);
   checkUnique('zh title', slug, zh.data.title);
   checkClosing(slug, 'zh', zh.body);

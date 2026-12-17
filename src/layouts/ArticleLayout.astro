@@ -35,13 +35,13 @@ const jsonLd = {
   '@context': 'https://schema.org', '@type': 'BlogPosting',
   headline: title, description, datePublished: published.toISOString(),
   dateModified: (updatedDate ?? published).toISOString(),
-  author: { '@type': 'Person', name: AUTHOR },
+  author: { '@type': 'Person', name: AUTHOR, url: new URL(base + '/about/', Astro.site) },
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site),
   inLanguage: zh ? 'zh-CN' : 'en', keywords: tags.join(', '),
 };
 ---
 <BaseLayout title={title} description={description} type="article" lang={lang} rss={base + '/rss.xml'} sectionHref={sectionHref}>
-  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
   <article class="post shell">
     <header class="post-header">
       <div class="article-tools">

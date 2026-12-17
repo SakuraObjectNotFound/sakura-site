@@ -52,10 +52,10 @@ const latest = posts.filter(post => post.data.ai?.kind === 'news' && !isRecord(p
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_TITLE,
   url: new URL(base + '/', Astro.site), description, inLanguage: zh ? 'zh-CN' : 'en',
-  author: { '@type': 'Person', name: AUTHOR },
+  author: { '@type': 'Person', name: AUTHOR, url: new URL(base + '/about/', Astro.site) },
 };
 ---
-<BaseLayout description={description} lang={lang} rss={base + '/rss.xml'}>
+<BaseLayout title={zh ? 'Java 与 AI 实战教程、双语阅读和在线工具' : 'Java and AI tutorials, bilingual reading and browser tools'} description={description} lang={lang} rss={base + '/rss.xml'}>
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   <div class="shell front">
     <LibrarySearch lang={lang} />
@@ -67,7 +67,7 @@ const jsonLd = {
           <p>{lead.data.description}</p>
           <span class="lead-link">{zh ? '继续阅读' : 'Read the guide'} <span aria-hidden="true">→</span></span>
         </div>
-        <Image src={dusk} widths={[480, 720, 1080, 1400]} sizes="(max-width: 740px) 95vw, (max-width: 1228px) 52vw, 650px" format="avif" quality={45} loading="eager" fetchpriority="high" alt="" />
+        <Image src={dusk} widths={[400, 640, 768, 1080, 1400]} sizes="(max-width: 740px) calc(100vw - 40px), (max-width: 940px) 46vw, (max-width: 1228px) 52vw, 650px" format="avif" quality={39} loading="eager" fetchpriority="high" alt="" />
       </a>
     </section>
   </div>

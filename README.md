@@ -6,6 +6,8 @@ The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI G
 
 Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
+[Contact the editor](https://objectnotfound.top/contact/) · [Site audit, 17 December 2026](docs/site-audit-2026-12-17.md) · [Publication plan](docs/promotion-plan-2026-12-13.md). Both reports are in Chinese.
+
 ## Stack
 
 - Astro 5 + Markdown content collections
@@ -39,7 +41,7 @@ src/data/arcade.mjs   Game catalog and instructions
 public/tool/          Toolbox scripts, styles and static assets
 public/play/          Game scripts, styles and static assets
 public/               Favicon, OG image, robots.txt and lab scripts
-docs/                 GitHub growth plan + review report
+docs/                 Site audits and publication plans
 scripts/              review metrics
 .claude/skills/       humanizer, content-seo, technical-tutorial-review
 ```
@@ -98,6 +100,8 @@ Run `npm run deploy:workers` to build and publish. GitHub Actions checks the bui
 Set `PUBLIC_SITE_URL` to the canonical HTTPS origin when building for another domain.
 
 The forum, article comments and reading profiles share an account and community API. Messages publish after an automated text check. Authors and the site owner can edit and remove them. The [admin dashboard](https://objectnotfound.top/admin/) provides member controls, single-use invitations and a link to reports. Only the owner can grant administrative rights or read the staff log. See the [GCP service guide](backend/community/README.md).
+
+The Worker caches the first page of public topics and comments for guests for up to 10 seconds and public configuration for 60 seconds. Signed-in visits, writes and private endpoints bypass this cache. After the build, `scripts/check-rendered.mjs` checks HTML metadata, language links, the advertised sitemap, contact links and AdSense verification.
 
 ## AdSense
 

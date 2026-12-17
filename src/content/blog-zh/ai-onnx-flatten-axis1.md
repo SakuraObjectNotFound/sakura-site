@@ -1,19 +1,17 @@
 ---
-title: "ONNX Flatten：axis = 1 时，索引 60 落在第几行？"
-description: "数字重新排队，原来的座位号还认得吗？axis = 1 时，把 120 个值排成 2 行、60 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+title: "用 ONNX Flatten 保留批次，给分类头加一条隔离测试"
+description: "用一对样本检查特征矩阵的行与原图是否一一对应。只改第二张图，验证第一行不变，再看转置怎样让形状正确的测试漏报。"
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 ---
 
-保留第一维作为行数，剩下三维并成 3 × 4 × 5 = 60 列。每一行恰好容纳一个样本。
+导出图给出 `[2, 60]`，每张图应该独占一行。形状检查能数清行，却回答不了第一行究竟装了谁的数据。试着只改第二张图的左上角。
 
-行列从 0 开始编号。把索引 60 除以每行的元素数，得到 `60 = 1 × 60 + 0`。商是行号，余数是列号，所以要找的位置是 `[1, 0]`。
-
-把输入 `a` 展平后，将索引 60 处的值从 `0.1589696` 改为 `1.15897`。输出 `b` 有 1 个位置的数值发生变化。
+这里 `axis=1` 留下第一维，后面的 `3 × 4 × 5` 个值构成一行。从零开始计数，第 60 号元素就是第二行的开头。
 
 ## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
@@ -55,17 +53,33 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## 构造一个形状检查会放过的错误
+
+把通道挪到批次前，再强行重排成两行。标记 7 翻到了第一行第 20 列。若生产模型出现同样的串样本现象，应沿输入方向检查前一个转置节点和预处理布局。
+
+```python
+import numpy as np
+
+x = np.zeros((2, 3, 4, 5))
+x[1, 0, 0, 0] = 7
+right = x.reshape(2, -1)
+wrong = x.transpose(1, 0, 2, 3).reshape(2, -1)
+assert right.shape == wrong.shape == (2, 60)
+assert np.argwhere(right).tolist() == [[1, 0]]
+assert np.argwhere(wrong).tolist() == [[0, 20]]
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis1](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis1)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX Flatten：采用默认轴时，索引 60 落在第几行？](/zh/blog/ai-onnx-flatten-default-axis/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
+- [ONNX Flatten 合并批次和通道后，怎样还原异常值的位置](/zh/blog/ai-onnx-flatten-axis2/)
 
 ## 读后有感
 
-在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[1, 0]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
+一个非零像素就能让两个形状相同的矩阵给出相反的归属。调试时我会先保存标记的坐标，减少翻看整张特征表的时间。
 
 ## 思考
 
-给 `test_flatten_axis1` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[1, 0]` 和 `[0, 0]`？
+如果只交换每张图内部两个通道，这条隔离测试能发现吗？还需要在哪个通道加标记？

@@ -1,19 +1,17 @@
 ---
-title: "ONNX Flatten：axis = 0 时，索引 60 落在第几行？"
-description: "数字重新排队，原来的座位号还认得吗？axis = 0 时，把 120 个值排成 1 行、120 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+title: "ONNX Flatten 把两张图合成了一行，怎么查批次丢失？"
+description: "输入有两张图，输出却只有一行。给两张图填上不同的标记值，检查 axis=0 在哪里合并了样本，复现只测单张图发现不了的错误。"
 pubDate: 2026-12-06
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 ---
 
-轴之前没有维度，行数取 1。四个维度全部并到列上，列数为 2 × 3 × 4 × 5 = 120。
+两张图一起推理，分类头只收到一行特征。要查清第一张图的末尾和第二张图的开头去了哪里，我会先给每张图填一个容易认的数。
 
-行列从 0 开始编号。把索引 60 除以每行的元素数，得到 `60 = 0 × 120 + 60`。商是行号，余数是列号，所以要找的位置是 `[0, 60]`。
-
-把输入 `a` 展平后，将索引 60 处的值从 `0.1589696` 改为 `1.15897`。输出 `b` 有 1 个位置的数值发生变化。
+对形状 `[2, 3, 4, 5]`，每张图占 60 个位置。`axis=0` 左侧没有维度，空乘积为 1，于是 120 个值都进了同一行。看下面的原始样本，第二张图的第一个值落在 `[0, 60]`。
 
 ## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
@@ -55,19 +53,30 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## 用两种填充值检查样本边界
+
+这段 NumPy 对照把两张图分别填成 11 和 22。同一行相邻两列出现不同标记，说明后面的逐行分类器会把两张图当成同一条输入。改用 `axis=1` 后，两个标记分别出现在两行开头。
+
+```python
+import numpy as np
+
+batch = np.repeat([11, 22], 60).reshape(2, 3, 4, 5)
+flat = batch.reshape(1, -1)
+assert flat[0, 59:61].tolist() == [11, 22]
+assert batch.reshape(2, -1)[:, 0].tolist() == [11, 22]
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_axis0](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_axis0)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX Flatten：axis = 1 时，索引 60 落在第几行？](/zh/blog/ai-onnx-flatten-axis1/)
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
+- [用 ONNX Flatten 保留批次，给分类头加一条隔离测试](/zh/blog/ai-onnx-flatten-axis1/)
 
 ## 读后有感
 
-在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[0, 60]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
-
-对照 [`test_flatten_negative_axis4`](/zh/blog/ai-onnx-flatten-negative-axis4/) 时，我会先核对 `axis`。本例中这一项为 `0`，对照例中为 `-4`。把两次运行的输出形状和数值分开比较，才看得出这个选项在哪一步起作用。
+只有一张图时，两种设置都给出一行。把第二张图放进测试，错误就能直接从形状读出来。
 
 ## 思考
 
-给 `test_flatten_axis0` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[0, 60]` 和 `[0, 0]`？
+如果第二张图全是零，怎样区分它被合进了第一行，还是在预处理时被丢掉了？

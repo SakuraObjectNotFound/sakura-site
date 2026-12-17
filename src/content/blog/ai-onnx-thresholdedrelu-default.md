@@ -1,18 +1,18 @@
 ---
-title: "ONNX ThresholdedRelu · What changes when 0.1549474 crosses the default threshold?"
-description: "This gatekeeper cares about height, not persistence. With the default threshold of 1, increasing the input from 0.1549474 to 1.154947 moves the output from 0 to 1.154947."
+title: "Detect an omitted alpha in an ONNX ThresholdedRelu export"
+description: "Run identical inputs through a node with no alpha and nodes with explicit values of 1 and 2. Choose a value between the thresholds to expose a lost attribute."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
-summaryZh: "这位守门员只看数值，来得勤也没用。阈值默认为 1。输入从 0.1549474 增至 1.154947，输出从 0 跳到 1.154947。"
+summaryZh: "固定同一批输入，对比省略 alpha、显式设为 1 和设为 2 的模型。选择落在两个阈值之间的数，定位导出时丢失的属性。"
 ---
 
-The operator tests each element separately. It returns `x` when `x > 1` and zero otherwise. Try `0.9`, `1` and `1.1` on paper. The outputs are `0`, `0` and `1.1`. The middle case catches an implementation that treats equality as a pass.
+An exported model keeps more positive values than the one trained with `alpha=2`. Feed the isolated node 0.5, 1.5 and 2.5. If export dropped the attribute, the default of one lets the middle value through.
 
-At flat index 30 in `x`, change `0.1549474` to `1.154947`. One value changes in `y`.
+The fixture supplies another diagnostic value. Incrementing the element at offset 30 produces roughly 1.155. It survives the default threshold and would vanish with a threshold of two.
 
 ## Inputs and operator settings
 | Input | Type | Shape | First values |
@@ -54,17 +54,36 @@ changed = 1
 first [0, 0, 0]: 1.764052 -> 2.764052
 ```
 
+## Use the outer values as controls
+
+All three nodes zero out 0.5 and retain 2.5. If either control fails, check preprocessing and node selection. The middle value distinguishes these two candidate thresholds. Inspect the attribute list to establish whether export actually omitted one.
+
+```python
+import numpy as np
+from onnx import helper
+from onnx.reference import ReferenceEvaluator
+
+def run(**attrs):
+    node = helper.make_node("ThresholdedRelu", ["v"], ["out"], **attrs)
+    values = np.array([0.5, 1.5, 2.5], dtype=np.float32)
+    return ReferenceEvaluator(node).run(None, {"v": values})[0]
+
+np.testing.assert_array_equal(run(), run(alpha=1.0))
+assert run().tolist() == [0.0, 1.5, 2.5]
+assert run(alpha=2.0).tolist() == [0.0, 0.0, 2.5]
+```
+
 ## Sources and further reading
 - [ONNX ThresholdedRelu · opset 22](https://onnx.ai/onnx/operators/onnx__ThresholdedRelu.html#thresholdedrelu-22)
 - [2025-05-12 · ONNX 1.18.0 · test_thresholdedrelu_default](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_thresholdedrelu_default)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX ThresholdedRelu · Why does adding 1 leave the output at zero?](/blog/ai-onnx-thresholdedrelu/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
+- [Test ONNX ThresholdedRelu at the exact float32 boundary](/blog/ai-onnx-thresholdedrelu/)
 
 ## Reflections
 
-Both `ThresholdedRelu` runs report one change. Editing flat index 30 moves the output at `[1, 2, 0]` from `0` to `1.154947`. Editing 0 changes `[0, 0, 0]` from `1.764052` to `2.764052`. A count alone would miss a misplaced value.
+A node with an explicit one and a node with no attribute can behave identically. Inspecting the export answers a question that a numerical test leaves open.
 
 ## A question to consider
 
-If the two results in `test_thresholdedrelu_default` were swapped, what would a count-only test miss? How would you check both `[1, 2, 0]` and `[0, 0, 0]`?
+Which two inputs would give distinct output pairs for thresholds of 1.0, 1.5 and 2.0?

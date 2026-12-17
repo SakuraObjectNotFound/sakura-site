@@ -1,19 +1,17 @@
 ---
-title: "ONNX Flatten：采用默认轴时，索引 60 落在第几行？"
-description: "给这组数字换张座位表，先猜坐标再查答案。把 120 个值排成 5 行、24 列。先在纸上推算一个元素的新坐标，再用 ONNX 的测试数据验证。"
+title: "ONNX Flatten 省略 axis 时，为什么输出是 5 × 24？"
+description: "默认轴取 1，同样有 120 个数，为什么两份样本分别输出 5 × 24 和 2 × 60？固定输入排列，用 ONNX 参考实现验证省略属性的行为。"
 pubDate: 2026-08-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 ---
 
-模型省略了 axis 属性，默认值是 1。这里第一维是 5，余下三维并成 4 × 3 × 2 = 24 列。
+一份测试把 120 个数排成了五行，另一份指定 `axis=1` 的测试只排了两行。如果先猜默认值，容易漏掉一个更简单的区别。
 
-行列从 0 开始编号。把索引 60 除以每行的元素数，得到 `60 = 2 × 24 + 12`。商是行号，余数是列号，所以要找的位置是 `[2, 12]`。
-
-把输入 `a` 展平后，将索引 60 处的值从 `0.1589696` 改为 `1.15897`。输出 `b` 有 1 个位置的数值发生变化。
+默认轴样本的形状是 `[5, 4, 3, 2]`，每行有 24 个值，所以 `divmod(60, 24)` 得到 `(2, 12)`。另一份样本用 `[2, 3, 4, 5]`，首维已经变了。要验证默认轴，就把这两个变量分开。
 
 ## 输入数据与算子属性
 | 输入名 | 类型 | 形状 | 前几个值 |
@@ -55,17 +53,37 @@ changed = 1
 first [0, 0]: 0.5488135 -> 1.548814
 ```
 
+## 给同一份输入跑三个节点
+
+前两次比较完整数组。最后一次把轴改为 0，确认这组数据能够识别轴的变化。如果试验只用一个样本，第一维等于 1，最后这步就失去了区分力。
+
+```python
+import numpy as np
+from onnx import helper
+from onnx.reference import ReferenceEvaluator
+
+x = np.arange(120, dtype=np.float32).reshape(5, 4, 3, 2)
+def run(**attrs):
+    node = helper.make_node("Flatten", ["x"], ["y"], **attrs)
+    return ReferenceEvaluator(node).run(None, {"x": x})[0]
+
+np.testing.assert_array_equal(run(), run(axis=1))
+assert run().shape == (5, 24)
+assert run()[2, 12] == 60
+assert run(axis=0).shape == (1, 120)
+```
+
 ## 资料与延伸阅读
 - [ONNX Flatten · opset 23](https://onnx.ai/onnx/operators/onnx__Flatten.html#flatten-23)
 - [2025-05-12 · ONNX 1.18.0 · test_flatten_default_axis](https://github.com/onnx/onnx/tree/v1.18.0/onnx/backend/test/data/node/test_flatten_default_axis)
 - [2025-05-12 · ONNX 1.18.0](https://github.com/onnx/onnx/releases/tag/v1.18.0)
-- [ONNX Flatten：axis = -4 时，索引 60 落在第几行？](/zh/blog/ai-onnx-flatten-negative-axis4/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
+- [ONNX Flatten 把两张图合成了一行，怎么查批次丢失？](/zh/blog/ai-onnx-flatten-axis0/)
 
 ## 读后有感
 
-在 `Flatten` 的两次实验里，`changed` 都是 1。改输入索引 60，输出 `[2, 12]` 从 `0.1589696` 变为 `1.15897`。改索引 0，变化移到了 `[0, 0]`，从 `0.5488135` 变为 `1.548814`。只检查变化数量，坐标写错了也察觉不到。
+把两段输出抄到一起很快，花时间找出两次运行究竟改了什么更有用。这里仅仅是输入的第一维，就足以改变结果。
 
 ## 思考
 
-给 `test_flatten_default_axis` 写测试时，如果两个位置的结果恰好对调，只检查变化数量会漏掉什么？怎样同时验证 `[2, 12]` 和 `[0, 0]`？
+如果每一维都等于 1，单靠输出形状能推断模型里写了哪个 axis 吗？

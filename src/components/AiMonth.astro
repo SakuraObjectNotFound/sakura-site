@@ -22,7 +22,7 @@ for (const post of posts) {
   groups.get(day)!.push(post);
 }
 ---
-<BaseLayout title={title} lang={lang} rss={prefix + '/rss.xml'}>
+<BaseLayout description={zh ? month + ' 的 AI 情报，按事件日期整理 ' + posts.length + ' 条资料。可按研究公告、模型变动或软件发行记录筛选，并查看原始来源。' : 'Browse ' + posts.length + ' AI updates from ' + month + ' by event date. Filter research, model changes and software releases, and check their sources.'} title={title} lang={lang} rss={prefix + '/rss.xml'}>
   <div class="shell archive">
     <a href={prefix + '/ai/news/#m-' + month}>{zh ? '全部月份' : 'All months'}</a>
     <h1>{title}</h1>

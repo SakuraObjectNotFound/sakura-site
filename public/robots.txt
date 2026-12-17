@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://objectnotfound.top/sitemap-index.xml
-Sitemap: https://objectnotfound.top/tool/sitemap.xml
-Sitemap: https://objectnotfound.top/play/sitemap.xml
