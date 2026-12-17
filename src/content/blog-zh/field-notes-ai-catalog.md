@@ -2,13 +2,14 @@
 title: "把提示词缩短一半，一个月能省多少钱？"
 description: "提示词瘦了一半，账单也会跟着瘦吗？按同一份历史价目表重算，再请那次失败重试回来结账。"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "Model Catalog", "Evaluation"]
 draft: false
 featured: false
 ai: {"kind": "guide", "topic": "work"}
 ---
 
-假设一项摘要任务每月处理一万份文档。下面用 [2026 年 2 月 17 日 qvq-max 的目录快照](/zh/blog/ai-catalog-2026-02-alibaba-qvq-max/) 练习算账。每百万输入 token 为 1.2 美元，输出为 4.8 美元。这里只计算未缓存的文本费用，实际预算要换成合同里的价格。
+假设一项摘要任务每月处理一万份文档。下面用 [2026 年 2 月 17 日 qvq-max 的目录快照](/zh/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max) 练习算账。每百万输入 token 为 1.2 美元，输出为 4.8 美元。这里只计算未缓存的文本费用，实际预算要换成合同里的价格。
 
 ## 三次计算
 
@@ -28,10 +29,16 @@ ai: {"kind": "guide", "topic": "work"}
 
 [Models.dev · qvq-max · 2026-02-17](https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/alibaba/models/qvq-max.toml)
 
+## 预算省下来了，能容忍多少次重做
+
+每份省下 0.0049152 美元，每次重做花费 0.0146304 美元。两者相除约为 33.60%。做一万份时，最多能负担 3,359 次完整重做，第 3,360 次就会超过原来的预算。这里先只看模型费。
+
+换模型前打开[同一天的两份快照](/zh/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max&with=ai-catalog-2026-02-alibaba-qwen-max#inspect)。固定输入、输出和请求数，再比较两列报价。接下来从实际任务里抽一批重复跑，记录每个模型需要人工重写的份数。
+
 ## 读后有感
 
 我会在成本表旁边放一列“通过复核的份数”。重做过的文档只算一次交付，调用次数却必须全部入账。
 
 ## 思考
 
-每次返工都用原请求时，返工率到多少会刚好抵消输入减半的收益？
+若每份返工还要花 0.05 美元人工复核费，同样的月预算最多能容纳多少份返工？

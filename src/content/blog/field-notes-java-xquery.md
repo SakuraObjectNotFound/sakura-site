@@ -2,6 +2,7 @@
 title: "Can Java distinguish a missing value from an empty string?"
 description: "One missing discount code, three possible arrivals in Java. Count XQuery items and characters to seat an empty sequence, an empty string and zero."
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false
 featured: false
@@ -12,7 +13,7 @@ A support export shows blank discount codes. Some source orders have no `code` e
 
 ## Keep the shape of the result
 
-Put these four expressions into the `queries` array in the [Saxon example](/blog/java-xquery-fn-avg/). Use Java 17 and Saxon-HE 12.5. Keep the loop that prints `size()` and each item separately.
+Put these four expressions into the `queries` array in the [Saxon example](/labs/java-xquery/?case=java-xquery-fn-avg). Use Java 17 and Saxon-HE 12.5. Keep the loop that prints `size()` and each item separately.
 
 ```java
 String[] queries = {
@@ -34,6 +35,12 @@ Wrapping the whole query in `string()` loses information early. In particular, `
 ## Check the evidence
 
 [W3C · fn:count](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-count) · [W3C · fn:string](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-string)
+
+## A single item can still have the wrong type
+
+[Compare sum with average](/labs/java-xquery/?case=java-xquery-fn-avg&with=java-xquery-fn-sum#inspect) on the values −32768 and 32767. The sum is the `xs:integer` −1. The mean is the `xs:decimal` −0.5. A contract that carries just a string and an item count leaves the receiver to infer a type.
+
+Add a column for the atomic type. Run `0`, `"0"` and `false()` separately and check that column before formatting. Even if a report displays all three as zero, the update path can still distinguish a number, a text field and a switch.
 
 ## Reflections
 

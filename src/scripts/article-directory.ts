@@ -14,7 +14,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   const params = new URLSearchParams(location.search);
   let topic = topics.some(b => b.dataset.articleTopic === params.get('topic')) ? params.get('topic')! : '';
   const kind = directory.querySelector<HTMLSelectElement>('[data-article-kind]')!;
-  kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? '';
+  kind.value = Array.from(kind.options).find(item => item.value === params.get('kind'))?.value ?? 'tutorial';
   if (!search.value) search.value = params.get('q') ?? '';
   const visibleTopics = topics.filter(button => !button.hidden).length;
   let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
@@ -59,14 +59,14 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
     const current = ++revision;
     const query = search.value.trim();
     const url = new URL(location.href);
-    for (const [k, v] of [['q', query], ['topic', topic], ['kind', kind.value]]) {
+    for (const [k, v] of [['q', query], ['topic', topic], ['kind', kind.value === 'tutorial' ? '' : kind.value]]) {
       if (v) url.searchParams.set(k, v); else url.searchParams.delete(k);
     }
     if (url.href !== location.href) history.replaceState(history.state, '', url);
     let matching = total;
     let shown = initialCards.length;
     markTopics();
-    if (!query && !topic && !kind.value && limit === pageSize) {
+    if (!query && !topic && kind.value === 'tutorial' && limit === pageSize) {
       grid.replaceChildren(...initialCards);
     } else {
       status.textContent = zh ? '正在读取文章目录…' : 'Loading articles…';
@@ -79,7 +79,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         if (current !== revision) return;
         const words = query.toLowerCase().split(/\s+/).filter(Boolean);
         const results = all.filter(a =>
-          (!kind.value || (kind.value === 'experiment') === Boolean(a.record)) &&
+          (kind.value === 'all' || (kind.value === 'experiment') === Boolean(a.record)) &&
           (!topic || a.tags.includes(topic)) &&
           words.every(word => [a.title, a.description, ...a.tags].join(' ').toLowerCase().includes(word)));
         matching = results.length;
@@ -97,7 +97,7 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
       }
     }
     empty.hidden = matching !== 0;
-    status.textContent = zh ? '已显示 ' + shown + ' / ' + matching + ' 篇' : 'Showing ' + shown + ' of ' + matching;
+    status.textContent = zh ? '已显示 ' + shown + ' / ' + matching + ' 条' : 'Showing ' + shown + ' of ' + matching;
     next.hidden = shown >= matching;
     next.textContent = zh ? '显示更多文章' : 'Show more articles';
   }

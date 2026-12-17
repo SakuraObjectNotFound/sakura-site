@@ -1,7 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { comparePosts } from '../data/series.mjs';
+import LabLinks from './LabLinks.astro';
+import { postSlug } from '../utils';
+import { comparePosts, isRecord } from '../data/series.mjs';
 import PostCard from './PostCard.astro';
 
 interface Props { lang: 'zh' | 'en' }
@@ -13,13 +15,14 @@ const description = zh ? '一边拆开手机定位和视频里的倒转车轮，
 const posts = (await getCollection(zh ? 'blogZh' : 'blog', ({ data }) => !data.draft && !data.ai)).sort(
   comparePosts
 );
+const articles = posts.filter(post => !isRecord(postSlug(post)));
 const months = [...new Set(posts.map(post => post.data.pubDate.toISOString().slice(0, 7)))].sort().reverse();
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].sort((a, b) => a.localeCompare(b));
 const priority = [zh ? '科普' : 'Explainers', zh ? '技术长文' : 'Deep dives', 'Java', 'Spring Boot', 'Spring AI', 'RAG', 'ONNX', 'MCP', 'pgvector'];
 const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ...topics])];
 ---
 <BaseLayout title={title} description={description} lang={lang} rss={prefix + '/rss.xml'}>
-  <section class="shell section article-directory" data-article-directory data-catalogue={prefix + '/blog/catalogue.json'} data-total={posts.length} data-lang={lang}>
+  <section class="shell section article-directory" data-article-directory data-catalogue={prefix + '/blog/catalogue.json'} data-total={articles.length} data-lang={lang}>
     <header class="article-directory-head">
       <h1>{title}</h1>
       <details class="month-menu">
@@ -28,6 +31,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
           <a class="article-topic" href={prefix + '/blog/month/' + month + '/'}>{month}</a>)}</nav>
       </details>
     </header>
+    <LabLinks {lang} {posts} />
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
     <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
@@ -35,15 +39,15 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
       {ordered.length > 7 && <button type="button" class="article-topic-more" data-article-topic-more aria-expanded="false">{zh ? '更多主题 +' : 'More topics +'}</button>}
     </div>
     <div class="article-filter-row">
-      <p class="article-count" data-article-count aria-live="polite">{posts.length} {zh ? '篇文章' : 'articles'}</p>
+      <p class="article-count" data-article-count aria-live="polite">{articles.length} {zh ? '篇文章' : 'articles'}</p>
       <select data-article-kind aria-label={zh ? '按文章类型筛选' : 'Filter by article type'}>
-        <option value="">{zh ? '全部类型' : 'All types'}</option>
-        <option value="tutorial">{zh ? '教程与文章' : 'Tutorials and articles'}</option>
+        <option value="tutorial">{zh ? '文章与教程' : 'Articles and tutorials'}</option>
+        <option value="all">{zh ? '含实验样本' : 'Include samples'}</option>
         <option value="experiment">{zh ? '实验记录' : 'Experiments'}</option>
       </select>
     </div>
     <div class="post-grid" data-article-grid>
-      {posts.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
+      {articles.slice(0, 24).map(post => <div class="article-result"><PostCard post={post} /></div>)}
     </div>
     <button type="button" class="button" data-article-more hidden>{zh ? '显示更多文章' : 'Show more articles'}</button>
     <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'}</p>

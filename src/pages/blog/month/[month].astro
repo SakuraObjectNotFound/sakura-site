@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import LabLinks from '../../../components/LabLinks.astro';
+import { isRecord } from '../../../data/series.mjs';
+import { postSlug } from '../../../utils';
 import PostCard from '../../../components/PostCard.astro';
 export async function getStaticPaths() {
   const posts = (await getCollection('blog', ({ data }) => !data.draft && !data.ai)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
@@ -8,7 +11,8 @@ export async function getStaticPaths() {
   return months.map(month => ({params: {month}, props: {posts: posts.filter(post => post.data.pubDate.toISOString().startsWith(month))}}));
 }
 const { month } = Astro.params;
-const { posts } = Astro.props;
+const { posts: entries } = Astro.props;
+const posts = entries.filter(post => !isRecord(postSlug(post)));
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
 ---
 <BaseLayout description={'Explore ' + posts.length + ' articles and experiments from ' + month + ', including ' + topics.join(', ') + '. Browse code, results and sources by archive date.'} lang="en" title={month + ' · Tutorial archive'} rss="/rss.xml">
@@ -17,5 +21,6 @@ const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
     <h1>{month} tutorials and news</h1>
     <p>{posts.length} articles, ordered by archive date.</p>
   </section>
+  <LabLinks lang="en" posts={entries} month={month} />
   <section class="shell section post-grid">{posts.map(post => <PostCard post={post} />)}</section>
 </BaseLayout>

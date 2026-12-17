@@ -9,7 +9,7 @@
 - 给现有 Java 服务接入 AI 的工程师。先看[用 Java 查订单](https://objectnotfound.top/zh/blog/java-mcp-skills-introduction/)，再运行 [Spring Boot、Spring AI 与 pgvector 示例](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector)。
 - 需要估算模型费用的开发者。先用[提示词成本实验](https://objectnotfound.top/zh/blog/field-notes-ai-catalog/)检查计价单位、重试次数和输出用量。历史价格用来复算当时的决策，实际选型还要核对供应商现行价目表。
 
-本次构建共 2,419 组技术与 AI 内容，其中 277 组为教程、专题与解读，2,142 组为实验和资料记录。模型历史费率占其中 164 组，按快照计数，同一模型可能出现多次。阅读室另有 231 组选读。运行 `npm run audit:content` 复核组数，按 `src/content/blog/ai-catalog-*.md` 统计费率记录。
+本站有 277 组技术与 AI 教程、专题与解读。另有 2,142 组样本合并到[六个实验专题](lab-consolidation-2026-12-17.md)，不计入文章数量。模型历史费率占其中 164 组，按快照计数，同一模型可能出现多次。阅读室另有 231 组选读。运行 `npm run audit:content` 复核组数，按 `src/content/blog/ai-catalog-*.md` 统计费率记录。
 
 ## 审核期间
 
@@ -29,7 +29,7 @@
 
 ### 选题备忘
 
-- **历史价格对照**。按同一天的来源比较输入、输出和缓存计费。如果没有同日数据，明确标出缺口。计划中的在线比价工具仍在评估。
+- **历史价格对照**。按同一天的来源比较输入、输出和缓存计费。如果没有同日数据，明确标出缺口。[在线对照计算器](https://objectnotfound.top/zh/labs/ai-catalog/)使用历史快照，未接入实时报价。
 - **Java 实战**。记录一条查询从 Spring Boot 进入检索再返回回答的过程，保留一条未召回的反例。
 - **建站过程**。用相同设备、网络条件和缓存策略比较首屏资源，公布能复查的方法。
 

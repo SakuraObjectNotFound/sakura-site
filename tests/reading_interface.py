@@ -407,7 +407,7 @@ class ReadingInterface(unittest.TestCase):
         expect(kind).to_have_value("experiment")
         kind.select_option("tutorial")
         expect(cards.first).not_to_contain_text("实验记录")
-        kind.select_option("")
+        kind.select_option("all")
         page.locator('[data-article-topic="Java"]').click()
         page.locator("[data-article-search]").fill("8 MiB")
         expect(cards.filter(has_text="压缩包")).to_have_count(1)
@@ -572,7 +572,7 @@ class ReadingInterface(unittest.TestCase):
         page = self.page
         ads = []
         page.on("request", lambda req: ads.append(req.url) if re.search("doubleclick|googlesyndication", req.url) else None)
-        page.goto(self.base + "/zh/blog/ai-catalog-2026-02-alibaba-qvq-max/")
+        page.goto(self.base + "/zh/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max")
         form = page.locator("[data-cost]")
         expect(form.locator("output")).to_have_text("≈ USD 0.0146304")
         form.locator("input").last.fill("100")
@@ -582,7 +582,7 @@ class ReadingInterface(unittest.TestCase):
         form.locator("button").click()
         expect(form.locator("output")).to_have_text("≈ USD 0.0146304")
         expect(page.locator('meta[name="robots"]')).to_have_attribute('content', 'noindex, follow')
-        page.locator(".case-top a").click()
+        page.locator('.case-top a[href="/zh/blog/field-notes-ai-catalog/"]').click()
         expect(page.locator('meta[name="robots"]')).to_have_attribute('content', 'index, follow')
         expect(page.locator('.post-credit a')).to_have_text('objectnotfound')
         page.goto(self.base + "/zh/reading/05-watermelon-seller/")
@@ -591,6 +591,47 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator(".source-note")).to_contain_text("objectnotfound")
         expect(page.locator(".source-note a[href^='mailto:']")).to_be_visible()
         self.assertFalse(ads)
+
+    def test_directory_styles_under_deployed_policy(self):
+        for path in ["/tool/", "/play/", "/zh/tool/", "/zh/play/"]:
+            with self.subTest(path=path):
+                response = self.page.goto(self.base + path)
+                policy = response.headers['content-security-policy']
+                self.assertIn("style-src 'self' 'sha256-", policy)
+                self.assertNotIn("'unsafe-inline'", policy)
+                self.assertTrue(self.page.evaluate("document.querySelector('style').sheet?.cssRules.length > 0"))
+                self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_choose_compare_and_switch_samples(self):
+        page = self.page
+        for family in ["java-api", "java-xquery", "java-prob", "ai-wheel", "ai-onnx", "ai-catalog"]:
+            with self.subTest(family=family):
+                page.goto(self.base + "/zh/labs/" + family + "/")
+                expect(page.locator("[data-results] section")).to_have_count(1)
+                page.locator("[data-story] a").click()
+                expect(page.locator("[data-results] section")).to_have_count(2)
+                self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+                if family == "ai-catalog":
+                    page.locator("[data-cost] input").last.fill("1000")
+                    expect(page.locator("[data-cost] output")).to_contain_text("4.8768")
+                page.locator("[data-query]").fill("none-404-missing-case")
+                expect(page.locator("[data-picks] .lab-row")).to_have_count(0)
+                page.locator("[data-clear]").click()
+                expect(page.locator("[data-picks] .lab-row")).to_have_count(6)
+        page.goto(self.base + "/zh/labs/java-api/?case=java-api-stringutils-isempty")
+        for lang in ["zh","en"]:
+            expect(page.locator("[data-reader-panel]")).to_have_attribute("data-article","blog:java-api-stringutils-isempty")
+            expect(page.locator("[data-community]")).to_have_attribute("data-thread","blog:java-api-stringutils-isempty")
+            expect(page.locator("[data-results] h3")).to_contain_text("isEmpty")
+            if lang == "zh":
+                page.locator(".lang-switch").click()
+                page.wait_for_url("**/labs/java-api/?case=java-api-stringutils-isempty*")
+                expect(page.locator("html")).to_have_attribute("lang","en")
+        page.goto(self.base + "/zh/ai/month/2026-11/")
+        page.locator('a[href*="/labs/ai-wheel/?month=2026-11"]').click()
+        expect(page.locator("[data-month]")).to_have_value("2026-11")
+        for row in page.locator("[data-picks] small").all_inner_texts():
+            self.assertIn("2026-11-",row)
 
     def test_report_and_review(self):
         page = self.page

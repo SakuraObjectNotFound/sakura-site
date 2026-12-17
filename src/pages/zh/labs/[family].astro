@@ -1,0 +1,9 @@
+---
+import LabPage from '../../../components/LabPage.astro';
+import { labs } from '../../../data/lab-guides';
+
+export function getStaticPaths() {
+  return Object.keys(labs).map(family => ({params: {family}}));
+}
+---
+<LabPage lang="zh" family={Astro.params.family as keyof typeof labs} />

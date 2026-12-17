@@ -111,6 +111,12 @@ Ad delivery is off. For `objectnotfound.top`, `src/data/publisher.mjs` supplies 
 
 `npm run audit:content` runs before each build. It checks bilingual pairs, source records and similar prose in standalone articles. Investigate flagged pages and verify the rights to the underlying work and edition before listing a public-domain source in `scripts/reading-sources.json`. Search and archives include technical reference records. They use `noindex, follow` and stay out of the sitemap and RSS. Members can report messages. The site owner can handle them in the forum moderation panel. The privacy page controls local reading time and draft storage.
 
+## Comparison labs
+
+[Java boundaries](https://objectnotfound.top/labs/java-api/) · [XQuery](https://objectnotfound.top/labs/java-xquery/) · [Probability](https://objectnotfound.top/labs/java-prob/) · [ONNX](https://objectnotfound.top/labs/ai-onnx/) · [Python upgrades](https://objectnotfound.top/labs/ai-wheel/) · [Historical rates](https://objectnotfound.top/labs/ai-catalog/)
+
+The [migration and performance report](docs/lab-consolidation-2026-12-17.md) distinguishes articles, reading selections and samples. Markdown fixtures marked by `isRecord` supply data to the labs. The build omits their standalone HTML and checks paired samples, sources and redirect targets. Use the Worker to test legacy URLs. Static preview serves the new paths directly.
+
 ## Related
 
 - [GitHub profile repository](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — author profile and selected projects.

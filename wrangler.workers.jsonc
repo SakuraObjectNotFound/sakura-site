@@ -28,6 +28,12 @@
     "binding": "ASSETS",
     "html_handling": "force-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/community/*", "/sakura-data/*"]
+    "run_worker_first": [
+      "/api/community/*", "/sakura-data/*",
+      "/blog/java-api-*", "/blog/java-prob-*", "/blog/java-xquery-*",
+      "/blog/ai-catalog-*", "/blog/ai-wheel-*", "/blog/ai-onnx-*",
+      "/zh/blog/java-api-*", "/zh/blog/java-prob-*", "/zh/blog/java-xquery-*",
+      "/zh/blog/ai-catalog-*", "/zh/blog/ai-wheel-*", "/zh/blog/ai-onnx-*"
+    ]
   }
 }

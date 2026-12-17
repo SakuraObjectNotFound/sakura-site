@@ -1,0 +1,105 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ReaderPanel from './ReaderPanel.astro';
+import CommunityPanel from './CommunityPanel.astro';
+import { blogTopics } from '../data/reader';
+import { labs } from '../data/lab-guides';
+import { sampleOf } from '../data/lab-samples.mjs';
+import { series, isRecord, familyOf, labHref } from '../data/series.mjs';
+import { postSlug } from '../utils';
+import '../styles/lab-comparison.css';
+
+interface Props { lang:'zh' | 'en'; family:keyof typeof labs }
+const {lang, family} = Astro.props;
+const zh = lang === 'zh';
+const prefix = zh ? '/zh' : '';
+const t = (cn:string, en:string) => zh ? cn : en;
+const guide = labs[family];
+const [title, heading, result, lead, lesson, method] = guide[lang];
+const posts = await getCollection(zh ? 'blogZh' : 'blog', p => !p.data.draft && isRecord(postSlug(p)) && familyOf(postSlug(p)) === family);
+const rows = posts.map(post => sampleOf(postSlug(post),post).row)
+  .sort((a,b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+const picks = guide.pair.map(suffix => rows.find(r => r.slug === family+'-'+suffix)!);
+if (picks.some(p => !p)) throw Error('Missing comparison in ' + family);
+const ids = picks.map(p => p.slug);
+const data = JSON.stringify(rows).replaceAll('<', '\\u003c');
+const news = family === 'ai-wheel' || family === 'ai-catalog';
+const section = prefix + (news ? '/ai/news/' : '/blog/');
+const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'inspect_ai_wheel.py' : '';
+---
+<BaseLayout {title} description={lead} {lang} sectionHref={section} rss={prefix+'/rss.xml'}>
+  <div class="shell comparison" data-lab={family} data-lang={lang} data-default={ids[0]}>
+    <div class="case-top">
+      <a href={prefix + '/blog/field-notes-' + family + '/'}>← {t('阅读完整教程','Read the full tutorial')}</a>
+      <a href={section}>{news ? t('AI 情报','AI Intelligence') : t('技术文章','Tech articles')}</a>
+    </div>
+    <div class="lab-intro">
+      <p class="lab-kicker">{series[family][zh?0:1]} · {rows.length} {t('个样本','samples')}</p>
+      <h1>{title}</h1>
+      <p>{lead}</p>
+      <details open data-story>
+        <summary>{t('对照这两个样本','Compare the two fixtures')}</summary>
+        <p>{lesson}</p>
+        {family === 'java-api' && <pre><code>{'StringUtils.isBlank("  ")  // true\nStringUtils.isEmpty("  ")  // false'}</code></pre>}
+        <a class="lab-action" href={labHref(ids[0],lang)+'&with='+ids[1]+'#inspect'}>{t('查看两组数据','See the pair')} ↗</a>
+      </details>
+    </div>
+    <nav class="lab-tabs" aria-label={t('切换实验专题','Choose a lab')}>
+      {Object.entries(series).map(([key,labels]) =>
+        <a href={prefix+'/labs/'+key+'/'} aria-current={family === key ? 'page' : undefined}>{labels[zh?0:1]}</a>)}
+    </nav>
+    <section class="lab-picker" aria-labelledby="lab-browse" id="samples">
+      <h2 id="lab-browse">{t('查找样本','Find a sample')}</h2>
+      <div class="lab-controls" hidden>
+        <label>{t('搜索','Search')}<input type="search" data-query placeholder={picks[0].name} /></label>
+        <label>{t('分类','Group')}<select data-group><option value="">{t('全部分类','All groups')}</option></select></label>
+        <label>{t('归档月份','Month')}<select data-month><option value="">{t('全部月份','All months')}</option></select></label>
+        <button data-clear>{t('清除筛选','Reset filters')}</button>
+      </div>
+      <p role="status" data-count></p>
+      <div class="lab-columns" aria-hidden="true"><b>{heading}</b><b>{result}</b></div>
+      <div data-picks>{picks.map(row => <div class="lab-row"><a href={labHref(row.slug,lang)+'#inspect'}>{row.name}</a><span>{row.value}</span></div>)}</div>
+      <button data-next hidden>{t('显示更多','Show more')}</button>
+      <noscript>{t('查看样本数据文件','Read the sample data files')}
+        {picks.map(r => <p><a href={'/labs/samples/'+lang+'/'+r.slug+'.json'}>{r.title}</a></p>)}
+      </noscript>
+    </section>
+    <section id="inspect" aria-labelledby="lab-subtitle">
+      <div class="case-top"><h2 id="lab-subtitle">{t('核对结果','Check the results')}</h2><a href="#samples">{t('换一个样本','Choose a sample')} ↑</a></div>
+      <p>{method}</p>
+      {helper && <a class="lab-action" href={'/labs/'+helper} download>↓ {helper}</a>}
+      {['java-api','java-xquery'].includes(family) && <a href="/labs/fixture-notices.txt">{t('样本来源与许可','Fixture sources and licences')}</a>}
+      <p role="status" data-message></p>
+      {family === 'ai-catalog' && <form data-cost hidden>
+        <label>{t('输入 token','Input tokens')}<input type="number" required min="0" max="1000000000" /></label>
+        <label>{t('输出 token','Output tokens')}<input type="number" required min="0" max="1000000000" /></label>
+        <label>{t('请求次数','Requests')}<input type="number" required min="1" max="100000000" value="1" /></label>
+        <button type="reset">{t('恢复样本','Reset')}</button>
+        <output aria-live="polite"></output>
+      </form>}
+      <div data-results></div>
+      <p data-primary></p>
+      <ReaderPanel view="article" {lang} article={'blog:'+ids[0]} topics={blogTopics(guide.tags)} />
+    </section>
+    <CommunityPanel {lang} thread={'blog:'+ids[0]} board="technology" />
+    <script id="lab-index" type="application/json" set:html={data}></script>
+    <script is:inline>
+      // Bind the primary sample before the account and discussion modules start.
+      (() => {
+        const root = document.querySelector('[data-lab]');
+        const rows = JSON.parse(document.querySelector('#lab-index').textContent);
+        const query = new URLSearchParams(location.search);
+        const month = query.get('month');
+        const pick = rows.find(r => r.slug === query.get('case')) ||
+          (month && rows.find(r => r.date.startsWith(month + '-'))) ||
+          rows.find(r => r.slug === root.dataset.default);
+        root.dataset.primary = pick.slug;
+        root.querySelector('[data-reader-panel]').dataset.article = 'blog:' + pick.slug;
+        root.querySelector('[data-community]').dataset.thread = 'blog:' + pick.slug;
+        if (month || query.has('case')) root.querySelector('[data-story]').open = false;
+      })();
+    </script>
+  </div>
+</BaseLayout>
+<script src="../scripts/lab-comparison.ts"></script>

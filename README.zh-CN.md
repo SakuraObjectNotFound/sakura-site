@@ -92,6 +92,12 @@ Worker 在边缘节点为游客缓存公开话题和评论的第一页，最长 
 
 每次构建先跑 `npm run audit:content`，检查中英文配对、阅读室来源与独立文章正文相似度。增加公版作品前要核对原作与所用版本的权利，再登记到 `scripts/reading-sources.json`。实验记录保留在站内检索与归档中，使用 `noindex, follow`，不进入站点地图和 RSS。会员可举报发言，站长在论坛管理区处理。访客可在隐私页管理本机阅读时长与草稿。
 
+## 实验专题
+
+[Java 边界测试](https://objectnotfound.top/zh/labs/java-api/) · [XQuery](https://objectnotfound.top/zh/labs/java-xquery/) · [概率计算](https://objectnotfound.top/zh/labs/java-prob/) · [ONNX](https://objectnotfound.top/zh/labs/ai-onnx/) · [Python 包升级](https://objectnotfound.top/zh/labs/ai-wheel/) · [历史费率](https://objectnotfound.top/zh/labs/ai-catalog/)
+
+[本次整理与性能复测](docs/lab-consolidation-2026-12-17.md)区分文章、阅读室选篇和可对比的样本。原始 Markdown 保留在仓库。`isRecord` 标记的样本只发布结构化数据，不生成单篇文章。新增实验时，先看能否给现有主题补一个边界条件。每次构建都会核对成对样本、原始链接和旧地址跳转。验证旧网址请使用 Workers 环境，静态文件预览只提供新网址。
+
 ## 相关
 
 - [GitHub 个人主页](https://github.com/SakuraObjectNotFound/SakuraObjectNotFound) — 作者介绍与项目入口。

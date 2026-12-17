@@ -2,6 +2,7 @@
 // Legacy sitemap files may still be served at their old URLs for existing clients.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { isRecord } from '../src/data/series.mjs';
 import { sitePublisher } from '../src/data/publisher.mjs';
 
 const site = new URL(process.env.PUBLIC_SITE_URL || 'https://objectnotfound.top');
@@ -35,7 +36,12 @@ function unique(group, value, path, label) {
 for (const file of readdirSync(root, {recursive:true})) {
   if (!file.endsWith('.html')) continue;
   const path = '/' + file.replaceAll('\\', '/').replace(/index\.html$/, '');
+  const slug = /^\/(?:zh\/)?blog\/([^/]+)\/$/.exec(path)?.[1];
+  check(!slug || !isRecord(slug), path, 'stale standalone record, rebuild into a clean dist');
   const html = read(file);
+  for (const [,target] of html.matchAll(/href="\/(?:zh\/)?blog\/([a-z0-9-]+)\/(?:[?#][^"]*)?"/g)) {
+    check(!isRecord(target),path,'use the sample link for ' + target);
+  }
   const head = html.split('</head>', 1)[0];
   const url = new URL(path, site).href;
   pages.add(url);

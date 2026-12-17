@@ -15,6 +15,7 @@ let revision = 0;
 
 function section(row: ArticleRecord) {
   if (row.id.startsWith('reading:')) return zh ? '阅读室' : 'Reading Room';
+  if (row.record) return zh ? '实验样本' : 'Lab sample';
   if (row.ai) return zh ? 'AI 专栏' : 'AI Desk';
   return zh ? '技术文章' : 'Tech articles';
 }
@@ -32,7 +33,7 @@ function rank(records: ArticleRecord[], query: string) {
       words.some(word => title.includes(word)) ? 1 : 0;
     matches.push({ row, score });
   }
-  return matches.sort((a, b) => b.score - a.score);
+  return matches.sort((a, b) => b.score - a.score || Number(!!a.row.record) - Number(!!b.row.record));
 }
 
 function result(row: ArticleRecord) {

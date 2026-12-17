@@ -1,3 +1,4 @@
+import { isRecord } from './series.mjs';
 import { getCollection } from 'astro:content';
 import { articleHref, type Language } from './reader';
 import { postSlug } from '../utils';
@@ -21,6 +22,7 @@ export async function corpus() {
   return (['en', 'zh'] as const).map((lang: Language) => {
     const rows: Row[] = [];
     for (const post of lang === 'zh' ? translations : posts) {
+      if (isRecord(postSlug(post))) continue;
       const { title, description, pubDate, ai } = post.data;
       rows.push({ title, href: articleHref('blog:' + postSlug(post), lang),
         date: (ai?.kind === 'news' ? ai.eventDate : pubDate).toISOString().slice(0, 10),

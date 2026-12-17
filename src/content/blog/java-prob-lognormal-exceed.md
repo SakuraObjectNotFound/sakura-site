@@ -43,7 +43,7 @@ I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result 
 
 ## Sources and further reading
 - [2016 · Commons Math 3.6.1 · LogNormalDistribution](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/main/java/org/apache/commons/math3/distribution/LogNormalDistribution.java)
-- [LogNormal distribution — Measuring the width of the middle half](/blog/java-prob-lognormal-iqr/)
+- [LogNormal distribution — Measuring the width of the middle half](/labs/java-prob/?case=java-prob-lognormal-iqr)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 
 ## Reflections

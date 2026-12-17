@@ -33,7 +33,6 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <meta property="og:site_name" content={AUTHOR} />
     <meta property="og:image" content={new URL('/og-default.png', Astro.site)} />
     <title>{title}</title>
-    <script is:inline src="/assets/theme.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>

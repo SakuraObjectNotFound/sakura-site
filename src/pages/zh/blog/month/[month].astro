@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../../../layouts/BaseLayout.astro';
+import LabLinks from '../../../../components/LabLinks.astro';
+import { isRecord } from '../../../../data/series.mjs';
+import { postSlug } from '../../../../utils';
 import PostCard from '../../../../components/PostCard.astro';
 export async function getStaticPaths() {
   const posts = (await getCollection('blogZh', ({ data }) => !data.draft && !data.ai)).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
@@ -8,7 +11,8 @@ export async function getStaticPaths() {
   return months.map(month => ({params: {month}, props: {posts: posts.filter(post => post.data.pubDate.toISOString().startsWith(month))}}));
 }
 const { month } = Astro.params;
-const { posts } = Astro.props;
+const { posts: entries } = Astro.props;
+const posts = entries.filter(post => !isRecord(postSlug(post)));
 const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
 ---
 <BaseLayout description={month + ' 收录了 ' + posts.length + ' 篇技术文章和实验，主题包括' + topics.join('、') + '。按资料日期查看代码、输出和参考来源。'} lang="zh" title={month + ' · 教程归档'} rss="/zh/rss.xml">
@@ -17,5 +21,6 @@ const topics = [...new Set(posts.flatMap(post => post.data.tags))].slice(0, 5);
     <h1>{month} 教程与资讯</h1>
     <p>{posts.length} 篇文章，按资料归档日期排列。</p>
   </section>
+  <LabLinks lang="zh" posts={entries} month={month} />
   <section class="shell section post-grid">{posts.map(post => <PostCard post={post} />)}</section>
 </BaseLayout>

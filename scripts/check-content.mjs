@@ -143,7 +143,7 @@ const posts = paired('blog', (slug, en, zh) => {
   checkSimilarity('zh', slug, zh.body);
 });
 
-console.log('Bilingual entries · ' + posts + ' posts (' + records + ' reference records), ' +
+console.log('Bilingual entries · ' + (posts - records) + ' articles, ' + records + ' comparison samples, ' +
   books + ' readings (' + sources + ' original sources listed).');
 if (issues.length) {
   console.error(issues.length + ' content checks failed\n' + issues.slice(0, 30).join('\n'));

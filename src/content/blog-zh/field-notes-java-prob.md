@@ -2,6 +2,7 @@
 title: "同一批样本，为什么两个超限比例都对？"
 description: "100 个请求里，40 个超过 200 毫秒，10 个超过 500 毫秒。值班群里两个比例都对，大家在回答哪道题？"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false
 featured: false
@@ -31,9 +32,15 @@ static java.util.OptionalDouble severeAmongSlow(long[] millis) {
 
 ## 从观测值换成分布
 
-[贝塔分布算例](/zh/blog/java-prob-beta-conditional/) 把条件改为转化率超过 0.2，目标是超过 0.5。设累计概率为 `F`，由于满足后者的样本也满足前者，答案是 `(1-F(0.5))/(1-F(0.2))`。在形状参数 2 和 5 下约为 16.69%。这里的变量是转化率，示例中的毫秒数只用于演示计数。
+[贝塔分布算例](/zh/labs/java-prob/?case=java-prob-beta-conditional) 把条件改为转化率超过 0.2，目标是超过 0.5。设累计概率为 `F`，由于满足后者的样本也满足前者，答案是 `(1-F(0.5))/(1-F(0.2))`。在形状参数 2 和 5 下约为 16.69%。这里的变量是转化率，示例中的毫秒数只用于演示计数。
 
 [Commons Math 3.6.1 · RealDistribution](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/RealDistribution.html)
+
+## 报警条件多一个等号会怎样
+
+看[泊松分布的两个门槛](/zh/labs/java-prob/?case=java-prob-poisson-band&with=java-prob-poisson-conditional#inspect)。每分钟平均 4 次，恰好 6 次的概率是 `exp(-4) × 4⁶ / 6!`，约 10.42%。每一千分钟里，把“超过 6 次”改成“至少 6 次”，就会多出约 104 次报警。
+
+我会给监控代码补三条固定输入，分别是 5、6、7。先看值为 6 的那条在哪张表里，再拿分布估算值班负担。
 
 ## 读后有感
 

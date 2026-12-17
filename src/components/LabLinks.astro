@@ -1,0 +1,29 @@
+---
+import { series, familyOf, isRecord } from '../data/series.mjs';
+import { postSlug } from '../utils';
+import type { CollectionEntry } from 'astro:content';
+interface Props { lang: 'en' | 'zh'; posts: Array<CollectionEntry<'blog'> | CollectionEntry<'blogZh'>>; month?: string }
+const {lang, posts, month} = Astro.props;
+const zh = lang === 'zh';
+const counts = new Map<string, number>();
+for (const post of posts) {
+  const slug = postSlug(post);
+  if (!isRecord(slug)) continue;
+  const family = familyOf(slug)!;
+  counts.set(family, (counts.get(family) ?? 0) + 1);
+}
+---
+{counts.size > 0 && <nav class="lab-links shell" aria-label={zh ? '实验专题' : 'Comparison labs'}>
+  <strong>{zh ? '对比实验' : 'Compare samples'}</strong>
+  {Object.entries(series).filter(([id]) => counts.has(id)).map(([id,labels]) =>
+    <a href={(zh ? '/zh' : '') + '/labs/' + id + '/' + (month ? '?month=' + month : '')}>
+      {labels[zh ? 0 : 1]} <span>{counts.get(id)}</span>
+    </a>)}
+</nav>}
+<style>
+  .lab-links { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; padding-block:.65rem; margin-block:.6rem 1rem; font: .87rem/1.5 var(--font-sans); }
+  .lab-links a { border:1px solid var(--line); border-radius:1.2rem; background:var(--surface); padding:.35rem .75rem; text-decoration:none; color:var(--ink); }
+  .lab-links a:hover, .lab-links a:focus-visible { border-color:var(--accent); color:var(--accent); }
+  span { color:var(--muted); font-variant-numeric:tabular-nums; margin-left:.25rem; }
+  :global(.article-directory) .lab-links, :global(.ai-desk) .lab-links, :global(.archive) .lab-links { width:100%; }
+</style>

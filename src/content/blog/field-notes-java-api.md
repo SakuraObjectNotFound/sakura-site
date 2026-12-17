@@ -2,6 +2,7 @@
 title: "Which addition turned the byte counter negative?"
 description: "The upload grows and the counter goes into byte debt. Add two valid lengths in Java 17 and compare three ways of counting."
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Java", "Java 17", "Testing"]
 draft: false
 featured: false
@@ -46,7 +47,13 @@ For a boundary test, start two independent runs at `Integer.MAX_VALUE - 1`. Add 
 
 ## Check the evidence
 
-[Compare three small Commons Math inputs](/blog/java-api-arithmeticutils-addandcheck/) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+[Compare three small Commons Math inputs](/labs/java-api/?case=java-api-arithmeticutils-addandcheck) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+
+## What should survive a failed addition?
+
+Start with the [three small addAndCheck calls](/labs/java-api/?case=java-api-arithmeticutils-addandcheck). Replace the last one with `ArithmeticUtils.addAndCheck(Long.MAX_VALUE, 1L)`. The argument throws before `show` receives a value. A test that stops at the exception says little about whether an upload can resume.
+
+Start the counter at 10. Try to add `Long.MAX_VALUE`. Catch the exception and read the counter again. It should still say 10. Accept a five-byte chunk and check for 15. The final two reads distinguish an implementation that computes before committing from one that changes state before it notices the overflow.
 
 ## Reflections
 

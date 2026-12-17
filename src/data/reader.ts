@@ -1,3 +1,4 @@
+import { isRecord, labHref } from './series.mjs';
 import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
@@ -25,6 +26,7 @@ export const topics: Record<string, string[]> = topicLabels;
 export const topicName = (id: string, lang: Language) => topics[id]?.[lang === 'zh' ? 0 : 1] ?? id;
 export function articleHref(id: string, lang: Language) {
   const [section, slug] = id.split(':');
+  if (section === 'blog' && isRecord(slug)) return labHref(slug, lang);
   return (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/';
 }
 
@@ -73,10 +75,10 @@ export function recommend(records: ArticleRecord[], profile: ReaderProfile, limi
   const weights = Object.fromEntries(Object.keys(topics).map(topic => [topic,
     (followed.has(topic) ? 12 : 0) + 5 * Math.min(1, (savedWeights.get(topic) ?? 0) / 2) +
     2 * Math.min(1, readWeights.get(topic) ?? 0)]));
-  const candidates = records.filter(record => !seen.has(record.id)).map(record => {
+  const candidates = records.filter(record => !record.record && !seen.has(record.id)).map(record => {
     const matched = [...record.topics].sort((a,b) => weights[b] - weights[a]);
     const topic = matched[0];
-    const score = (weights[topic] + (weights[matched[1]] || 0) * 0.12) * (record.record ? 0.6 : 1);
+    const score = (weights[topic] + (weights[matched[1]] || 0) * 0.12);
     const reason = followed.has(topic) ? 'follow' : savedWeights.has(topic) ? 'save' : 'read';
     return {record, topic, score, reason};
   }).filter(c => c.score > 0)

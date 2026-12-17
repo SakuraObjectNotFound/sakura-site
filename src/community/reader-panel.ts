@@ -172,7 +172,7 @@ export function startReader(root: HTMLElement) {
         : tr('先看看最近的文章。关注主题或收藏一篇文章后，这里会显示相关选读。','Start with the latest articles. Follow a topic or save an article to see related reading here.')));
     }
     const grid=element('div',undefined,'reader-grid');
-    const rows=matches.length ? matches : catalog.slice(0,6).map(record => ({record,reason:'latest',topic:''}));
+    const rows=matches.length ? matches : catalog.filter(item => !item.record).slice(0,6).map(record => ({record,reason:'latest',topic:''}));
     for (const {record,reason,topic} of rows) {
       const card=element('article',undefined,'reader-card');
       const why = reason === 'follow' ? tr('你关注了','You follow') : reason === 'save' ? tr('与你的收藏相关','Related to your saved articles') : tr('根据近期阅读','Based on recent reading');

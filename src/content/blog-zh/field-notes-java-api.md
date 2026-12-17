@@ -2,6 +2,7 @@
 title: "累计字节数突然变成负数，应该查哪次加法？"
 description: "文件越传越大，计数器却欠起了字节。把两个合法长度相加，在 Java 17 里复现溢出并比较三种计法。"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Java", "Java 17", "Testing"]
 draft: false
 featured: false
@@ -45,7 +46,13 @@ overflow
 
 ## 复查材料
 
-[对照 Commons Math 的三个小整数样本](/zh/blog/java-api-arithmeticutils-addandcheck/) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+[对照 Commons Math 的三个小整数样本](/zh/labs/java-api/?case=java-api-arithmeticutils-addandcheck) · [Java 17 · Math.addExact](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html#addExact(int,int))
+
+## 先决定溢出时还能不能重试
+
+拿 [addAndCheck 的三个小整数](/zh/labs/java-api/?case=java-api-arithmeticutils-addandcheck) 做起点，把最后一行改成 `ArithmeticUtils.addAndCheck(Long.MAX_VALUE, 1L)`。原来的 `show` 等不到参数，异常会打断整段程序。想验证失败后能继续上传，就得把断言移到计数器外面。
+
+例如把已接收量设成 10，先尝试加上 `Long.MAX_VALUE`。捕获异常后重新读一次，数值仍应是 10。然后再传 5 个字节，结果必须是 15。这三步能区分两种实现，一种先计算再提交，另一种先改了状态才发现加法失败。
 
 ## 读后有感
 

@@ -1,5 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { isRecord } from '../data/series.mjs';
+import LabLinks from './LabLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { postSlug } from '../utils';
 interface Props { lang: 'en' | 'zh'; month: string; posts: (CollectionEntry<'blog'> | CollectionEntry<'blogZh'>)[] }
@@ -7,29 +9,31 @@ const {lang, month, posts} = Astro.props;
 const zh = lang === 'zh';
 const prefix = zh ? '/zh' : '';
 const title = zh ? month + ' · AI 情报' : month + ' · AI Intelligence';
+const reports = posts.filter(p => !isRecord(postSlug(p)));
 const category = (tags: string[]) => tags.includes('AI Tooling') ? 'software' : tags.includes('Model Catalog') ? 'models' : 'reports';
 const filters = [
   ['all', zh ? '全部' : 'All'],
   ['reports', zh ? '研究与公告' : 'Research and announcements'],
   ['models', zh ? '模型目录变动' : 'Model catalog changes'],
   ['software', zh ? '工具发行记录' : 'Software releases'],
-].map(([key, label]) => ({key, label, count: posts.filter(p => key === 'all' || category(p.data.tags) === key).length}));
+].map(([key, label]) => ({key, label, count: reports.filter(p => key === 'all' || category(p.data.tags) === key).length}));
 const groups = new Map<string, typeof posts>();
-for (const post of posts) {
+for (const post of reports) {
   if (post.data.ai?.kind !== 'news') continue;
   const day = post.data.ai.eventDate.toISOString().slice(0,10);
   if (!groups.has(day)) groups.set(day, []);
   groups.get(day)!.push(post);
 }
 ---
-<BaseLayout description={zh ? month + ' 的 AI 情报，按事件日期整理 ' + posts.length + ' 条资料。可按研究公告、模型变动或软件发行记录筛选，并查看原始来源。' : 'Browse ' + posts.length + ' AI updates from ' + month + ' by event date. Filter research, model changes and software releases, and check their sources.'} title={title} lang={lang} rss={prefix + '/rss.xml'}>
+<BaseLayout description={zh ? month + ' 的 AI 情报，按事件日期整理 ' + posts.length + ' 条资料。查看研究公告、模型变动和软件发行记录的原始来源。' : 'Browse ' + posts.length + ' AI updates from ' + month + ' by event date. Browse research, model changes and software releases, and check their sources.'} title={title} lang={lang} rss={prefix + '/rss.xml'}>
   <div class="shell archive">
     <a href={prefix + '/ai/news/#m-' + month}>{zh ? '全部月份' : 'All months'}</a>
     <h1>{title}</h1>
-    <p>{zh ? '本月共 ' + posts.length + ' 篇，按事件日期排列。' : posts.length + ' articles, ordered by event date.'}</p>
-    <label hidden data-filter-label>{zh ? '按资料类型筛选' : 'Filter by source type'}
+    <p>{zh ? '本月共 ' + posts.length + ' 条资料，含 ' + reports.length + ' 篇报道和 ' + (posts.length - reports.length) + ' 条可对比样本。' : reports.length + ' reports and ' + (posts.length - reports.length) + ' comparison samples.'}</p>
+    <LabLinks {lang} {posts} {month} />
+    {filters.filter(f => f.count).length > 2 && <label hidden data-filter-label>{zh ? '按资料类型筛选' : 'Filter by source type'}
       <select data-news-filter>{filters.filter(f => f.count).map(f => <option value={f.key}>{f.label} ({f.count})</option>)}</select>
-    </label>
+    </label>}
     {Array.from(groups.keys()).sort().reverse().map(day => <section data-news-day>
       <h2><time datetime={day}>{day}</time></h2>
       <ul>{groups.get(day)!.sort((a,b) => a.id.localeCompare(b.id)).map(post => <li data-kind={category(post.data.tags)}>

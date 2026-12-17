@@ -1,2 +1,3 @@
 /manifest_*.mjs
 /chunks/
+/labs/__pycache__/

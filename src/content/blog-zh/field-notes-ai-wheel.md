@@ -2,13 +2,14 @@
 title: "升级 Python 依赖时，怎样查出旧调用会在哪里失败？"
 description: "同一句 Python 调用，三个版本的函数签名，谁先举手说接不住？先验参数绑定，再挑集成测试。"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false
 ai: {"kind": "guide", "topic": "connections"}
 ---
 
-读 [accelerate 的一条版本记录](/zh/blog/ai-wheel-accelerate-1-13-0/) 时，你能确认 `cpu_offload` 出现在了新签名里。要判断自己的任务会不会受影响，还缺两件东西。一个是你实际传入的参数，另一个是省略新参数时使用的默认值。
+读 [accelerate 的一条版本记录](/zh/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) 时，你能确认 `cpu_offload` 出现在了新签名里。要判断自己的任务会不会受影响，还缺两件东西。一个是你实际传入的参数，另一个是省略新参数时使用的默认值。
 
 ## 先做一个只测绑定的小实验
 
@@ -44,6 +45,12 @@ required check arguments
 参数绑定通过后，还要给两个版本相同的测试数据，在隔离环境中比较产物和内存占用。签名本身回答不了这两件事。
 
 [PyPA · Wheel](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) · [Python · Signature.bind](https://docs.python.org/3/library/inspect.html#inspect.Signature.bind)
+
+## 试一次回滚
+
+把 [accelerate 的两次签名变动](/zh/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0&with=ai-wheel-accelerate-1-16-0#inspect)放在一起，分别记下函数路径。1.13.0 的加载函数和 1.16.0 的估算函数属于两条调用链，不能拼成同一函数的一次变更。
+
+回滚时多测一种组合，旧包搭配新配置。先检查新版写入配置的 `cpu_offload` 是否会原样传给旧函数。若包装层过滤了未知参数，调用可能顺利返回，这时还得从设备上的内存占用确认配置是否生效。
 
 ## 读后有感
 

@@ -1,4 +1,5 @@
 export { SakuraBudget } from './sakura-budget.js';
+import { redirectSample } from './redirect-sample.js';
 import { publicRead } from './public-reads.js';
 import { onRequest } from './community.js';
 import { runDaily } from './sakura-daily.js';
@@ -12,7 +13,10 @@ export default {
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
     if (path.startsWith('/sakura-data/')) return new Response(null,{status:404});
-    if (!path.startsWith(communityPrefix)) return env.ASSETS.fetch(request);
+    if (!path.startsWith(communityPrefix)) {
+      const redirect = await redirectSample(request, env.ASSETS);
+      return redirect ?? env.ASSETS.fetch(request);
+    }
 
     const backend = env.COMMUNITY_BACKEND;
     const response = await publicRead(request, ctx, () => onRequest({

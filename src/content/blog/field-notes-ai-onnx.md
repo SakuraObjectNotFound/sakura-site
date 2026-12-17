@@ -2,6 +2,7 @@
 title: "Why do all three probabilities change when one score moves?"
 description: "One contestant earns a point and all three odds move. Work through Softmax twice and compare each value with ONNX."
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false
@@ -32,11 +33,17 @@ The third score also stays fixed. It now ties with the second, so the two probab
 
 ## Match the operator output
 
-Open the [three-value ONNX fixture](/blog/ai-onnx-softmax-example/). The line `x[flat 1]` identifies the edited input. The line `first [0, 0]` identifies the first output difference encountered in array order. The count `changed = 3` covers the entire row.
+Open the [three-value ONNX fixture](/labs/ai-onnx/?case=ai-onnx-softmax-example). The line `x[flat 1]` identifies the edited input. The line `first [0, 0]` identifies the first output difference encountered in array order. The count `changed = 3` covers the entire row.
 
 Duplicate the original row, normalise along the last axis and change only the middle score of the first row. If the second row moves too, inspect the axis and the batch shape. This separates expected coupling within a row from interference across rows.
 
 [ONNX · Softmax](https://onnx.ai/onnx/operators/onnx__Softmax.html)
+
+## What if the log keeps only the winner?
+
+The third score used to win outright. Now the second and third tie. Picking the first maximum moves the zero-based winner from 2 to 1. Picking the last leaves it at 2. Two prediction logs can disagree about whether the result changed.
+
+Check the first row in the [two ArgMax fixtures](/labs/ai-onnx/?case=ai-onnx-argmax-keepdims-example&with=ai-onnx-argmax-keepdims-example-select-last-index#inspect). One has `[2, 1]` and the other `[2, 2]`. To isolate tie handling, use [2, 2] as the first row in both runs, keep axis 1 and toggle `select_last_index`.
 
 ## Reflections
 

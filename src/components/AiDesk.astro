@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { isRecord } from '../data/series.mjs';
+import LabLinks from './LabLinks.astro';
 import AiPractice from './AiPractice.astro';
 import { sections, sectionOf, type Section } from '../data/ai';
 import { postSlug } from '../utils';
@@ -86,6 +87,7 @@ const latest = highlights[0];
     {!view && <section class="desk-shelves">
       {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]}</a></h2><p>{item.intro[lang]}</p></div>)}
     </section>}
+    {(view === 'news' || view === 'lab') && <LabLinks {lang} posts={posts} />}
     {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
       <span class="lab-symbol" aria-hidden="true">{'</>'}</span>
       <span><strong>{label('代码实训','Code playground')}</strong>
@@ -108,11 +110,11 @@ const latest = highlights[0];
       <div class="desk-groups">
         {view === 'news' ? Array.from(byMonth, ([month, entries]) => <section id={'m-' + month}>
           <h2>{monthLabel(month)}</h2>
-          {entries.slice(0, 3).map(item => <article class="desk-item">
+          {entries.filter(item => !item.record).slice(0, 1).map(item => <article class="desk-item">
             <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
             <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
           </article>)}
-          <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 篇情报', 'Read all ' + entries.length + ' briefings')} →</a>
+          <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 条资料', 'Browse all ' + entries.length + ' entries')} →</a>
         </section>) : groups.map(group => <section id={group.key}>
           <h2>{group.title}</h2>
           {group.entries.map(post => <article class="desk-item">

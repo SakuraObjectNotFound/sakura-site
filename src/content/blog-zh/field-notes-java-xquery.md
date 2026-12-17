@@ -2,6 +2,7 @@
 title: "空序列、空字符串和零，传回 Java 后还分得清吗？"
 description: "订单没填折扣码，传到 Java 时怎么有了三个版本？数数 XQuery 的条目和字符，给空序列、空串和零分座。"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false
 featured: false
@@ -11,7 +12,7 @@ featured: false
 
 ## 先保留结果的形状
 
-在 [Saxon 查询样例](/zh/blog/java-xquery-fn-avg/) 的 `queries` 数组里放入下面四条表达式。使用 Java 17 和 Saxon-HE 12.5，保留循环里的 `size()` 以及逐项打印。
+在 [Saxon 查询样例](/zh/labs/java-xquery/?case=java-xquery-fn-avg) 的 `queries` 数组里放入下面四条表达式。使用 Java 17 和 Saxon-HE 12.5，保留循环里的 `size()` 以及逐项打印。
 
 ```java
 String[] queries = {
@@ -33,6 +34,12 @@ String[] queries = {
 ## 复查材料
 
 [W3C · fn:count](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-count) · [W3C · fn:string](https://www.w3.org/TR/2017/REC-xpath-functions-31-20170321/#func-string)
+
+## 只有一项，也可能读错
+
+拿[求和与平均值](/zh/labs/java-xquery/?case=java-xquery-fn-avg&with=java-xquery-fn-sum#inspect)做一次类型检查。两条查询都使用 −32768 和 32767。总和是 `xs:integer` 的 −1，平均数是 `xs:decimal` 的 −0.5。若接口只存一个字符串和一个条目计数，接收端需要凭内容猜类型。
+
+给结果行再加一列原子类型。把 `0`、`"0"` 与 `false()` 各跑一次，在格式化之前核对这一列。即便报表把它们都显示成零，回写层也能决定该用数值、文本还是开关。
 
 ## 读后有感
 

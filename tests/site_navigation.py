@@ -2,6 +2,7 @@
 from functools import partial
 from http.server import ThreadingHTTPServer
 import os
+import re
 from pathlib import Path
 from threading import Thread
 import unittest
@@ -14,7 +15,12 @@ from guest_reading import StaticFiles
 class NavigationFiles(StaticFiles):
     def end_headers(self):
         if self.path.startswith(("/tool/", "/play/", "/zh/tool/", "/zh/play/")):
-            self.send_header("Content-Security-Policy", "script-src 'self'; style-src 'self'; connect-src 'none'")
+            headers = (Path(self.directory) / "_headers").read_text(encoding="utf-8")
+            path = urlsplit(self.path).path
+            rule = next(block for block in re.split(r"\n(?=/)", headers)
+                        if path.startswith(block.splitlines()[0].rstrip("*")))
+            policy = re.search(r"Content-Security-Policy: (.*)", rule)[1]
+            self.send_header("Content-Security-Policy", policy)
         super().end_headers()
 
 

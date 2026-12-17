@@ -15,6 +15,10 @@ const siteHeader = document.querySelector('.site-header');
 const navToggle = document.getElementById('nav-toggle');
 const siteNav = document.getElementById('site-nav');
 if (siteHeader?.hasAttribute('data-shared-section')) {
+  try {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
+  } catch {}
   const link = siteHeader.querySelector('[data-language-switch]');
   link?.addEventListener('click', () => {
     const url = new URL(link.href);

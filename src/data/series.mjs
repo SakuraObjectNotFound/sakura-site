@@ -1,4 +1,8 @@
-// Experimental records remain available in the archive and on-site search.
+// One reader ID per historic sample, one public comparison page per family.
+export function labHref(slug, lang) {
+  return (lang === 'zh' ? '/zh' : '') + '/labs/' + familyOf(slug) + '/?case=' + slug;
+}
+
 export function comparePosts(a, b) {
   const rank = entry => {
     const slug = entry.id.replace(/^(en|zh)\//, '').replace(/\.mdx?$/, '');
@@ -12,7 +16,7 @@ export const series = {
   'java-xquery': ['XQuery 查询结果', 'XQuery results'],
   'java-prob': ['概率计算', 'Probability calculations'],
   'ai-onnx': ['ONNX 算子对照', 'ONNX operators'],
-  'ai-wheel': ['Python 版本变化', 'Python release changes'],
+  'ai-wheel': ['Python 包升级', 'Python package upgrades'],
   'ai-catalog': ['模型历史费率', 'Historical model rates'],
 };
 
@@ -27,5 +31,5 @@ export function isRecord(slug) {
 export function excludedPage(url) {
   const path = new URL(url, 'https://example.org').pathname.replace(/^\/zh(?=\/)/, '');
   const slug = /^\/blog\/([^/]+)\/?$/.exec(path)?.[1];
-  return (slug && isRecord(slug)) || /^\/(?:account|admin|404)\/?$/.test(path);
+  return (slug && isRecord(slug)) || /^\/labs\/[^/]+\/?$/.test(path) || /^\/(?:account|admin|404)\/?$/.test(path);
 }

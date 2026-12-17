@@ -2,6 +2,7 @@
 title: "只改一个数，为什么三个概率都变了？"
 description: "给一位选手加分，另外两位的概率也跟着变。手算两轮 Softmax，再和 ONNX 的输出逐格对账。"
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false
@@ -31,11 +32,17 @@ for scores in [(-1, 0, 1), (-1, 1, 1)]:
 
 ## 对照真实算子
 
-打开 [ONNX 的三项样本](/zh/blog/ai-onnx-softmax-example/)，看 `x[flat 1]` 和 `first [0, 0]` 两行。前者是我们改动的输入，后者是按数组顺序遇到的第一处输出差异。再看 `changed = 3`，这一行的三个值都变了。
+打开 [ONNX 的三项样本](/zh/labs/ai-onnx/?case=ai-onnx-softmax-example)，看 `x[flat 1]` 和 `first [0, 0]` 两行。前者是我们改动的输入，后者是按数组顺序遇到的第一处输出差异。再看 `changed = 3`，这一行的三个值都变了。
 
 把样本扩成两行，第二行复制原始分数。沿最后一维计算，只改第一行的中间值。若第二行也变了，就检查归一化轴和批次形状。这个测试能把同一行内的正常联动和跨行串扰分开。
 
 [ONNX · Softmax](https://onnx.ai/onnx/operators/onnx__Softmax.html)
+
+## 如果日志只保留第一名
+
+原来的最高分在第三列。修改以后第二列和第三列同分。如果取第一个最大值，获胜下标从 2 变成 1。如果取最后一个，仍是 2。两份日志会对“预测有没有改变”给出相反结论。
+
+在[两个 ArgMax 样本](/zh/labs/ai-onnx/?case=ai-onnx-argmax-keepdims-example&with=ai-onnx-argmax-keepdims-example-select-last-index#inspect)里先读第一行输入。一个是 `[2, 1]`，另一个是 `[2, 2]`。要单独验证平局规则，须把两边都固定为第二个输入，保持轴为 1，再切换 `select_last_index`。
 
 ## 读后有感
 

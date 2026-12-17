@@ -2,6 +2,7 @@
 title: "What does halving a prompt save over a month?"
 description: "Halve the prompt and see how much the invoice shrinks. Use one historical price list, then invite a failed retry back onto the bill."
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["AI Engineering", "Model Catalog", "Evaluation"]
 draft: false
 featured: false
@@ -9,7 +10,7 @@ ai: {"kind": "guide", "topic": "work"}
 summaryZh: "提示词瘦了一半，账单也会跟着瘦吗？按同一份历史价目表重算，再请那次失败重试回来结账。"
 ---
 
-Suppose a summarisation job processes 10,000 documents each month. Use this [qvq-max catalogue snapshot from 17 February 2026](/blog/ai-catalog-2026-02-alibaba-qvq-max/) as a worked example. One million input tokens cost $1.20 and one million output tokens cost $4.80 in the snapshot. The example covers uncached text. Use your contract rates for a real budget.
+Suppose a summarisation job processes 10,000 documents each month. Use this [qvq-max catalogue snapshot from 17 February 2026](/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max) as a worked example. One million input tokens cost $1.20 and one million output tokens cost $4.80 in the snapshot. The example covers uncached text. Use your contract rates for a real budget.
 
 ## Three runs on paper
 
@@ -29,10 +30,16 @@ Choose some summaries with known answers and check the dates, amounts and respon
 
 [Models.dev · qvq-max · 2026-02-17](https://github.com/anomalyco/models.dev/blob/128c9ec4696d6afee46f986d2ab43980157dcd9d/providers/alibaba/models/qvq-max.toml)
 
+## How many retries can the savings pay for?
+
+The saving per document is $0.0049152 and a full retry costs $0.0146304. Dividing gives about 33.60%. For 10,000 documents there is room for 3,359 full retries. The 3,360th takes the model bill past the original budget.
+
+Before switching models, open [two snapshots from the same day](/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max&with=ai-catalog-2026-02-alibaba-qwen-max#inspect). Hold input, output and request count fixed while comparing rates. Then replay a batch of real documents and count how many summaries each model sends back for human editing.
+
 ## Reflections
 
 I would add a column for documents that passed review. A document delivered after a retry counts once in that column. Both calls belong on the bill.
 
 ## A question to consider
 
-At what retry rate would full-length retries consume the entire saving from shorter inputs?
+If each retry also costs $0.05 in manual review, how many retries fit in the same monthly budget?

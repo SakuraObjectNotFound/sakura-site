@@ -1,5 +1,7 @@
 # objectnotfound 全站审核 · 2026 年 12 月 17 日
 
+> 当天第二轮已完成[实验专题合并与桌面复测](lab-consolidation-2026-12-17.md)。本报告保留合并前的页面数量和首轮测量。
+
 基线为 [432a4acb](https://github.com/SakuraObjectNotFound/sakura-site/commit/432a4acbf5a2d06187ba5e159dde531bb29805e2)。本次检查覆盖双语构建产物，重点复查重复程度较高的教程、首页推荐和三篇阅读选篇。站内扫描无法证明全网原创性，也无法代替作品权利核查或 Google 审核。
 
 ## 读者可以直接验证的改动

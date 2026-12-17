@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "audit:content": "node scripts/check-content.mjs",
-    "build": "node --test tests/*.test.mjs && npm run audit:content && astro build --force && node scripts/set-static-site-url.mjs && node scripts/check-rendered.mjs",
+    "build": "node --test tests/*.test.mjs && npm run audit:content && astro build --force && node scripts/set-static-site-url.mjs && node scripts/optimize-delivery.mjs && node scripts/check-rendered.mjs && node scripts/check-labs.mjs",
     "deploy:workers": "npm run build && npx --yes wrangler@4.172.1 deploy --config wrangler.workers.jsonc",
     "preview": "astro preview",
     "astro": "astro"
@@ -25,5 +25,8 @@
     "js-yaml": "^4.3.3",
     "quickjs-emscripten-core": "^0.32.0",
     "sucrase": "^3.35.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.7"
   }
 }

@@ -42,7 +42,7 @@ class Demo {
 
 ## 资料与延伸阅读
 - [2016 · Commons Math 3.6.1 · LogNormalDistribution](https://github.com/apache/commons-math/blob/MATH_3_6_1/src/main/java/org/apache/commons/math3/distribution/LogNormalDistribution.java)
-- [对数正态分布实算：计算中间一半的跨度](/zh/blog/java-prob-lognormal-iqr/)
+- [对数正态分布实算：计算中间一半的跨度](/zh/labs/java-prob/?case=java-prob-lognormal-iqr)
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 
 ## 读后有感

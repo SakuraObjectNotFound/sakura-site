@@ -2,6 +2,7 @@
 title: "Test an old Python call against a new signature"
 description: "One Python call auditions for three signatures. Check argument binding first, then decide what needs an integration test."
 pubDate: "2026-12-12"
+updatedDate: "2026-12-17"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false
@@ -9,7 +10,7 @@ ai: {"kind": "guide", "topic": "connections"}
 summaryZh: "同一句 Python 调用，三个版本的函数签名，谁先举手说接不住？先验参数绑定，再挑集成测试。"
 ---
 
-An [accelerate release record](/blog/ai-wheel-accelerate-1-13-0/) shows a new parameter called `cpu_offload`. Two pieces of evidence help you judge the impact on your job. Find the arguments your code actually supplies and the default used when the new parameter is omitted.
+An [accelerate release record](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) shows a new parameter called `cpu_offload`. Two pieces of evidence help you judge the impact on your job. Find the arguments your code actually supplies and the default used when the new parameter is omitted.
 
 ## Start with a binding test
 
@@ -45,6 +46,12 @@ Use the two commands in the release record to inspect the downloaded wheels. Not
 After binding succeeds, give each version the same test input in an isolated environment. Compare the saved artifact and memory use. Both require a run of the real implementation.
 
 [PyPA · Wheel](https://packaging.python.org/en/latest/specifications/binary-distribution-format/) · [Python · Signature.bind](https://docs.python.org/3/library/inspect.html#inspect.Signature.bind)
+
+## Rehearse a rollback
+
+Put [two accelerate signature changes](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0&with=ai-wheel-accelerate-1-16-0#inspect) side by side and copy the fully qualified names. The loader in 1.13.0 and the estimator in 1.16.0 sit on different call paths. They tell two separate upgrade stories.
+
+Add one combination to the rollback test, the old package with the new configuration. Check whether `cpu_offload` saved by the new release reaches the old function. If a wrapper drops unknown arguments, the call may succeed. Measure memory on the device to see whether the setting took effect.
 
 ## Reflections
 
