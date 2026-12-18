@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 2 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "At the first sight of a fine horse comes the advice to give it up. The gift is still on the road when the recipient’s appetite enters the story."
 authorNoteZh: "初见良马，芮季先劝人扔掉。读到末尾再回看，礼物还在路上，收礼者的欲望已经到了。"
 questionEn: "At which retelling does the meaning of the gift change?"
@@ -24,6 +24,12 @@ weight: 219
 
 ## English translation
 
-King Li of Zhou sent the Earl of Rui against the Rong. The earl won a fine horse and meant to offer it to the king. Rui Ji advised him to give it up. “The king is never satisfied and he gives too much credit to what people say. Come back from a campaign with a horse and every courtier will suppose you took more than one. They’ll each want something. When you can’t oblige, they’ll make a noise at court and the king will believe them. You are buying trouble.” The earl presented the horse all the same. Sure enough, Duke Yi of Rong sent a request. Refused, he told the king, “The earl is holding something back.” The king angrily drove the earl out. The gentleman held the earl partly to blame. Knowing the king’s appetite for wealth, he had given it an opening.
+King Li of Zhou sent the Earl of Rui to lead an expedition against the Rong. The earl acquired a fine horse and meant to present it to the king.
 
-[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/972299.htm)
+“Better to let it go,” said Rui Ji. “The king can never have enough, and he believes whatever he hears. Come home from a campaign with a horse for him and every courtier will think you must have more. They’ll all want one. What will you give them? They’ll go crying to the king and he’ll believe them. A high price to pay for trouble.”
+
+The earl gave him the horse all the same. Sure enough, the Duke of Rong sent to ask for a gift. Turned away, he told the king, “The earl has kept something back.” In a rage the king drove the earl out.
+
+In the judgement of the wise, the earl bore some blame himself. Knowing the king’s appetite for wealth, he had whetted it.
+
+**Translator’s note** · The separate text names a different earl in its final clause. Volume two of the collected works repeats the Earl of Rui, the man just discussed. I have followed that reading. [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

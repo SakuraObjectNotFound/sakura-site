@@ -46,8 +46,8 @@ MCP 是应用连接外部工具和资料的协议；Skill 是给智能体使用�
 ## 参考资料
 
 - [Spring AI 1.0 ChatClient](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html)
-- [MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture)
-- [Agent Skills 规范](https://agentskills.io/specification)
+- [MCP 架构](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx)
+- [Agent Skills 规范](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx)
 
 ## 读后有感
 

@@ -76,11 +76,11 @@ class OrderReply {
 
 现在给售后同事再做一个桌面助手。网页和桌面端都要知道工具叫什么、接受什么参数、结果长什么样。可以把查单能力放在一个 MCP 服务端，由两个宿主各自的客户端发现并调用它。服务端仍然调用原来的订单服务，权限检查也留在那里。
 
-MCP 还支持资源和提示模板。具体可用的能力取决于两端协商的结果。这个例子只需要工具。使用 Spring AI 1.0 时，可以先按客户端文档配置一个本地标准输入输出连接。[MCP 架构](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI 1.0 客户端](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
+MCP 还支持资源和提示模板。具体可用的能力取决于两端协商的结果。这个例子只需要工具。使用 Spring AI 1.0 时，可以先按客户端文档配置一个本地标准输入输出连接。[MCP 架构](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx) · [Spring AI 1.0 客户端](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 
 ## 把客服的处理习惯写进 Skill
 
-值班同事最清楚遇到缺失信息该怎么答。可以在 `order-status/SKILL.md` 里写一份简短的操作说明，交给支持 Agent Skills 的宿主加载。下面是示例文件。[Agent Skills 文件规范](https://agentskills.io/specification)
+值班同事最清楚遇到缺失信息该怎么答。可以在 `order-status/SKILL.md` 里写一份简短的操作说明，交给支持 Agent Skills 的宿主加载。下面是示例文件。[Agent Skills 文件规范](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx)
 
 ```markdown
 ---

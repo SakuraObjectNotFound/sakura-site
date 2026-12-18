@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The contemporary Chinese and English translations were prepared for this site directly from the classical passage credited here."
+readBasisZh: "中文原作见所列《窃糟》底本。白话与英文由本站据文言另译。"
 authorNoteEn: "The visitor tastes, spits, then laughs. His tongue delivers the first verdict. The brewer’s knowledge supplies the second."
 authorNoteZh: "来客尝过，先吐，后笑。前一个动作是舌头的判断，后一个才轮到酿酒人的见识。"
 questionEn: "What does the brewer recognise that escapes the neighbours?"
@@ -24,6 +24,12 @@ weight: 224
 
 ## English translation
 
-A guest devoted to Buddhism used its teachings to cap every argument and fairly glowed at what he took for an insight all his own. Yulizi told him, “The people of Lu could not brew good wine. In Zhongshan they made the thousand-day wine, but Lu could never get the recipe. A man of Lu holding office in Zhongshan lodged with a brewer. He took the dregs home, steeped them in Lu wine and called it Zhongshan wine. Everyone who drank it in Lu believed him. One day the brewer himself came by and asked for a taste. He spat it out and laughed. ‘That’s the washings of my lees!’ Talk Buddhism to me as grandly as you please. I only fear the Buddha himself might laugh to find you’ve made off with his dregs.”
+A visitor was devoted to Buddhist teaching. Whenever a point came up for debate he would bring out a doctrine to settle it, immensely pleased with what he took to be a discovery of his own.
 
-[Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/957582.htm)
+Yulizi told him a story. “The people of Lu were poor brewers. The people of Zhongshan made a famous Thousand-Day Wine. Lu wanted the recipe but could never get it. Now a man from Lu held office in Zhongshan and lodged with a brewer. He took some of the spent grain home, steeped it in the local wine and told everyone it was wine from Zhongshan. They tasted it and believed him.
+
+“One day the brewer came to visit. Hearing there was wine, he asked for a taste. He spat it straight out and laughed. ‘Why, that’s the wash off my own lees!’
+
+“By all means impress me with your Buddhism. I’m only afraid the Buddha himself might laugh to see you making off with the lees.”
+
+**Translator’s note** · Lees are what remains after brewing. The traveller brings home something that still smells of the wine. The recipe stays in Zhongshan.

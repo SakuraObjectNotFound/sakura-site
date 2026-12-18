@@ -1,39 +1,46 @@
 ---
 category: "technology"
 weight: 17
-titleEn: "DeepInfer on Ascend: What an Inference Benchmark Actually Measures"
-titleZh: "DeepInfer 昇腾推理开源：如何读懂生产推理基准"
-descriptionEn: "A fast benchmark and a user still waiting for word one. Time prefill, decoding and the full DeepInfer request separately."
-descriptionZh: "榜单跑得飞快，用户还在等第一个字。把 DeepInfer 的预填充、解码和整段等待分开计时。"
-bylineEn: "DeepSeek · official project and release notes"
-bylineZh: "深度求索 · 官方项目与更新说明"
-signalEn: "DeepInfer · benchmark conditions"
-signalZh: "DeepInfer · 推理基准与运行条件"
-sourceLabelEn: "Read the official DeepInfer repository"
-sourceLabelZh: "阅读 DeepInfer 官方仓库"
+titleEn: "Reading a DeepInfer Benchmark While the User Waits for the First Word"
+titleZh: "读 DeepInfer 基准，为什么用户还要等第一个字？"
+descriptionEn: "Four timestamps explain where 1.8 seconds went before the first words appeared on screen."
+descriptionZh: "给一条流式回复记四个时间点，算清第一段文字出现前的 1.8 秒花在哪儿。"
+bylineEn: "objectnotfound · Inference notes"
+bylineZh: "objectnotfound · 推理性能笔记"
+signalEn: "DeepInfer · Offline benchmarks and live latency"
+signalZh: "DeepInfer · 离线基准与在线延迟"
+sourceLabelEn: "Read the DeepInfer project notes"
+sourceLabelZh: "查阅 DeepInfer 项目说明"
 sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
-sourceDate: "2026-12-02"
-readBasisEn: "Based on the official repository benchmark notes and the 2 December mainland release coverage."
-readBasisZh: "依据官方仓库的基准说明与 12 月 2 日国内发布报道。"
-authorNoteEn: "I would ask for latency by workload before asking for a single throughput number. A support bot with long retrieved context and a request that returns a short label make different demands on the same server."
-authorNoteZh: "我会先要按业务负载拆开的延迟数据，再看整体吞吐。一个带长检索上下文的客服机器人，和一个只返回简短标签的分类接口，对同一台服务器的要求不同。"
-questionEn: "Two batches have the same token count. One has long prompts and short answers, the other the reverse. Which timing do you expect to diverge most?"
-questionZh: "两批请求的总词元数相同，一批长输入短回答，另一批恰好相反。你预计哪项耗时差得最多？"
+sourceDate: "2026-11-28"
+readBasisEn: "The date is that of the performance update in the DeepInfer repository. The project describes its scope there. The timing exercise is ours."
+readBasisZh: "日期取自 DeepInfer 仓库的性能更新。项目范围依据官方说明，文中时间线为本站设计的练习。"
+authorNoteEn: "A single tokens-per-second figure leaves out the second someone spent staring at an empty chat bubble. I would record the first visible text in the browser and count the requests that never got that far separately."
+authorNoteZh: "如果只保留每秒生成多少个词元，我会错过用户盯着空白气泡的那一秒。现在我会在页面上记下第一段文字真正画出来的时刻，也把一直没显示出文字的请求单列出来。"
+questionEn: "If halving the output brings the last word forward but leaves the first word just as late, which measurements would help you explain the difference?"
+questionZh: "如果把输出长度减半，最后一个字提前出现，第一个字却没变快，你会保留哪些数据来解释这次变化？"
 publicDomain: false
 ---
 
-## What DeepSeek published
+## The question a throughput table leaves open
 
-DeepSeek's [official repository](https://github.com/deepseek-ai/DeepInfer) describes DeepInfer as the inference framework behind its large-scale services. [TechNode's Chinese coverage](https://cn.technode.com/post/2026-12-02/deepseek-deepinfer-ascend-production-code/) reports the 2 December release of production inference code for Huawei Ascend. The release gives engineers code and documentation they can inspect alongside the performance claims.
+Imagine a team adding a throughput chart to the acceptance report for a customer support chatbot. The person signing off has one question. How long after pressing Send will a customer see the first words of the reply?
 
-## Read prefill and decode separately
+The [DeepInfer project notes](https://github.com/deepseek-ai/DeepInfer) describe what the offline release supports and what a complete service still needs, including a KV cache system for reusing context. When reading a comparison in the [deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md), jot down the input length, concurrent request count and hardware assigned to prefill and decoding. If those conditions change, the chart alone gives you little basis for promising a response time on the support page.
 
-Prefill processes the input context before the first generated token. Decode generates the continuation. A request with a long document puts pressure on prefill, while a long generated reply consumes decode capacity over many steps. The two phases can use different device groups.
+## Follow one message
 
-The project's benchmark notes name the allocation for each phase. For the configurations reported there, prefill uses four SM100 GPUs or eight Ascend 950 NPUs, and decode uses 64 devices of the respective type. A comparison needs to retain that configuration, as well as batch size and prompt and output length. A hardware ratio computed after dropping those details answers a different question.
+These times are invented for the exercise. Assume the events have been aligned to a common clock.
 
-## Replay the calls your application makes
+- 0 ms — the customer presses Send.
+- 350 ms — the application finishes retrieval and sends the request upstream.
+- 1,100 ms — the application receives the first chunk containing reply text.
+- 1,800 ms — the browser paints those words for the first time.
 
-Take a small set of representative, anonymized requests. Separate short questions, long-context retrieval queries and requests that produce long answers. At a fixed concurrency, record time to first token, elapsed time between generated tokens, end-to-end latency and the number of requests completed within your latency target. Repeat at a peak-hour load so queueing and timeouts are visible.
+The first 350 ms pass before the call leaves the application. The next 750 ms include network transit, queuing and model work. An application log alone cannot isolate prefill time. For another 700 ms the application has text that the customer cannot see. Even if we halved the middle interval, with everything else held constant the first words would still take 1,425 ms to appear.
 
-For a Spring Boot service streaming its answers, also measure time to first result at the HTTP client. Retrieval, proxy buffering and the model's own first-token delay all affect when the user sees output. The companion [SSE article](/blog/streaming-llm-responses-spring-boot-sse/) covers the application side of that path.
+## Try a control without a model
+
+Have a test endpoint send three numbered text fragments at fixed intervals down [the same SSE response path](/blog/streaming-llm-responses-spring-boot-sse/). Record when the application writes each fragment, when the browser receives it and when it appears on screen. Ignore heartbeats when timing the first text.
+
+If the application spaces its writes out but the browser receives all three together, check buffering along the route. If the browser receives them separately but paints them together, check when the page schedules a render. A customer would describe both experiences the same way. “I waited, then a whole paragraph appeared at once.”

@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 2 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "The hunters change direction. Once the musk deer discards the thing of value, its pursuers clear the escape route themselves."
 authorNoteZh: "“趋”写追赶的人改了方向。麝扔下最值钱的东西，猎人便亲自让出了逃路。"
 questionEn: "Which part of the episode would the hunter count as a success?"
@@ -24,6 +24,8 @@ weight: 196
 
 ## English translation
 
-Among the treasures of the southeast was musk from the deer of Mount Jing. Hunted hard, a musk deer in that country would tear away its scent pouch and fling it into the brush. The hunter went after the prize and the deer escaped. Ziwen, chief minister of Chu, heard the story. “A mere beast,” he said, “yet some people show less sense. They lose their lives for the sake of property and bring down their families too. How do they come to know less than a deer?”
+Among the treasures of the southeast was musk from the Jing Mountains. A hunter in Jing went after a musk deer. Hard pressed, the deer tore out its musk pouch and flung it into the brush. The hunter darted after it. Away went the deer.
 
-[Companion Chinese translation](https://www.pinshiwen.com/yuexie/yuyan/20190910245851.html)
+When Ziwen, chief minister of Chu, heard the story, he said, “A mere beast, and yet some men have less sense. For the sake of their possessions they bring ruin on themselves and their families. How can they have learnt so little about what to let go?”
+
+**Translator’s note** · The title uses an old word for possessions. The deer’s gesture belongs to the fable and sets up the minister’s judgement about human choices. [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

@@ -14,7 +14,7 @@ updatedDate: "2026-12-18"
 
 输入是 2026-02-03T17:30:00Z，日历使用 UTC+08:00。先独立算出日期，再给查日程工具构造 date 参数。参考答案是 2 月 4 日 01:30，参数值为 2026-02-04。保留原始时刻和时区，让审核人可以从请求重算。第二次练习把时刻换成 15:59Z，日期应回到 2 月 3 日。
 
-[MCP · Tools · 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+[MCP · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 
 [AI 实训室](/zh/ai/lab/)
 

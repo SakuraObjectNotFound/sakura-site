@@ -26,7 +26,7 @@ Try cancellation, an ambiguous reply and an explicit approval. The first two sho
 ## Sources
 
 - [Building effective agents · 2024-12-19](https://www.anthropic.com/research/building-effective-agents)
-- [Model Context Protocol · Tools · 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- [Model Context Protocol · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 - [More guides on this topic](/ai/guides/#connections)
 
 ## Reflections

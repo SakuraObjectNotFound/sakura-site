@@ -14,7 +14,7 @@ updatedDate: "2026-12-18"
 
 给展览馆写一个查开放时间的工具。名称用 lookup_hours，输入要求一个日期字符串。调用者提交 2026-01-08，服务再返回当日的时段。演练时把工具声明、实际请求和真实返回值分三行写下来。声明能帮助填写请求，某天是否闭馆仍由服务记录决定。
 
-[MCP · Tools · 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+[MCP · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 
 [AI 术语学习](/zh/ai/glossary/)
 

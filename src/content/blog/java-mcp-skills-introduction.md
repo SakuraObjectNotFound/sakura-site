@@ -77,11 +77,11 @@ The application gets the customer’s identity from the authenticated session an
 
 Suppose the support team now wants a desktop assistant. Both interfaces need to know the tool’s name, the arguments it accepts and the result it returns. Put the lookup behind an MCP server. Each host can use its own MCP client to discover and call the tool. The same order service still checks access.
 
-MCP also supports resources and prompt templates. The two ends negotiate their capabilities. This example needs only tools. With Spring AI 1.0, a local connection over standard input and output is a convenient starting point. [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture) · [Spring AI 1.0 client](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
+MCP also supports resources and prompt templates. The two ends negotiate their capabilities. This example needs only tools. With Spring AI 1.0, a local connection over standard input and output is a convenient starting point. [MCP architecture](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx) · [Spring AI 1.0 client](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 
 ## Write down the support routine as a skill
 
-The people on the support desk know how to handle missing details. They can keep that routine in `order-status/SKILL.md` for a host that supports Agent Skills. A small example follows. [Agent Skills specification](https://agentskills.io/specification)
+The people on the support desk know how to handle missing details. They can keep that routine in `order-status/SKILL.md` for a host that supports Agent Skills. A small example follows. [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx)
 
 ```markdown
 ---

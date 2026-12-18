@@ -3,14 +3,14 @@ title: "一次智能体验收，应该给哪一步打分？"
 description: "对话结束后，维修单究竟建了几张？用业务记录核对智能体的承诺。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
-ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
+ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
 tags: ["AI 资讯", "Anthropic"]
 featured: false
 draft: false
 updatedDate: "2026-12-18"
 ---
 
-Anthropic 发布了智能体评测指南，区分了测试任务、重复试跑和评分器。对于能操作工具的助手，最终留下的工作结果也可以成为评分对象。 [Anthropic · 2026-01-09](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+Anthropic 发布了智能体评测指南，区分了测试任务、重复试跑和评分器。对于能操作工具的助手，最终留下的工作结果也可以成为评分对象。 [Anthropic · 2026-01-09](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 ## 练习 · 查一张维修单
 

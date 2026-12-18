@@ -58,7 +58,7 @@ For programming I often prefer keeping the editor interface local and the files 
 
 ## Sources and further reading
 
-[IETF on queue management](https://www.rfc-editor.org/rfc/rfc7567.html) · [Tailscale connection types](https://tailscale.com/docs/reference/connection-types)
+[IETF on queue management](https://www.rfc-editor.org/rfc/rfc7567.html) · [IETF · ICE candidates and connectivity checks](https://www.rfc-editor.org/rfc/rfc8445.html) · [IETF · TURN relays](https://www.rfc-editor.org/rfc/rfc8656.html)
 
 [Wheels turning backwards on video](/blog/why-wheels-turn-backwards/) · [Timeouts that disappear from latency statistics](/blog/java-rag-tail-latency/)
 

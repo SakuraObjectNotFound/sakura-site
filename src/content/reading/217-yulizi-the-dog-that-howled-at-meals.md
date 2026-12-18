@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 3 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷三，另译白话和英文。"
 authorNoteEn: "A single character shifts from eating to feeding the dog. With that small grammatical turn the guest gets a host’s duties."
 authorNoteZh: "“食”字连着出现，一会儿读成自己吃，一会儿读成拿东西喂狗。主客的位置也跟着翻了个面。"
 questionEn: "What finally reaches the master, the howling or the servant's laugh?"
@@ -24,6 +24,10 @@ weight: 217
 
 ## English translation
 
-A man of Qi made a practice of abusing his servant at meals. Day after day he broke dishes and flung spoon and chopsticks. The innkeeper was sick of it and held his tongue. At parting he gave the guest a dog. “Good at chasing game. A small present for you.” Twenty li down the road the man stopped to eat and called the dog over for a share. It howled before it ate and howled through the meal. Above the table the master scolded. Below it the dog howled. So it went at every meal until one day the servant burst out laughing and the master understood. Yulizi said, “A man must first demean himself before others demean him.” And again, “One who lives for his belly earns people’s contempt.” He might have had this man in mind.
+A traveller from Qi abused his servant at every meal. He smashed dishes and flung down spoon and chopsticks. Not a day’s peace. His host bit his tongue until the traveller was leaving. Then he gave him a dog. “Good for chasing game. A small parting gift.”
 
-[Companion Chinese translation at Meiri Shici](https://meirishici.com/poetry/Qwjj)
+Twenty li down the road the traveller stopped to eat and called the dog over for its share. It howled before it took a bite, and howled between bites. Up at the table the master scolded. Down on the ground the dog howled. Meal after meal, the same duet. Then one day the servant burst out laughing. At last the master understood.
+
+Yulizi recalled two sayings. A man first makes himself ridiculous and others follow his lead. A man who lives for his meals invites contempt. Here, he thought, was the very fellow.
+
+**Translator’s note** · The title refers to scolding at meals. The Chinese sets the scolding above and the howling below. The servant’s laugh breaks the rhythm. [Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

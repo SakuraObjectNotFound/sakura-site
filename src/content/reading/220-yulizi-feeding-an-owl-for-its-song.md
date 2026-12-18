@@ -3,16 +3,16 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "Feeding an Owl for Its Song"
 titleZh: "养枭"
-descriptionEn: "Can a new diet teach an owl to sing like a phoenix? The prince’s adviser gets the same question."
-descriptionZh: "给枭换份食谱，就能唱出凤凰的嗓子？来劝太子的人也得答这道题。"
+descriptionEn: "Lord Chunshen sees the flaw in the prince’s plan for his owl. Zhu Ying invites him to consider the men who dine at his own table."
+descriptionZh: "春申君一听便知道太子喂错了鸟。朱英却让他回头看看自家门客的饭桌。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 2 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "The fruit of the parasol tree goes in. The cry of a phoenix is expected to come out. Through it all the owl remains an owl."
 authorNoteZh: "“梧桐之实”和“凤鸣”分列在喂养与期望两头。只有中间那只枭，从开头到结尾一直是枭。"
 questionEn: "What makes the speaker's own comparison difficult for him to apply?"
@@ -24,6 +24,10 @@ weight: 220
 
 ## English translation
 
-The crown prince of Chu fed an owl seeds from the parasol tree, hoping for the song of a phoenix. “It’s an owl,” said Lord Chunshen. “Its nature is its own from birth. What can dinner have to do with it?” On hearing this, Zhu Ying said to him, “You understand that no diet turns an owl into a phoenix. Look now at the petty thieves and rogues in your household. You heap honours on them, serve them food precious as jade and dress them in pearl-set slippers. In return you expect the loyalty of the finest men in the land. How is that different from feeding an owl parasol seeds and waiting for a phoenix to sing?” Chunshen never took the point. Li Yuan had him killed and not one of his retainers avenged him.
+The crown prince of Chu fed an owl the seeds of the parasol tree, hoping to hear the song of a phoenix. “It’s an owl,” said Lord Chunshen. “It was born with a nature of its own. What has its dinner to do with that?”
 
-[Companion Chinese translation](https://www.pinshiwen.com/yuexie/yuyan/20190910246187.html)
+Zhu Ying heard him. “My lord, you know you can’t feed an owl into becoming a phoenix. Yet look at the petty thieves and rogues who live under your roof. You lavish honours on them, feed them delicacies and give them shoes set with pearls. In return you expect the loyalty of the finest men in the land. How is that any different from feeding an owl those seeds and waiting for a phoenix to sing?”
+
+Lord Chunshen missed the point. In the end Li Yuan had him killed. Among all his retainers there was nobody to avenge him.
+
+**Translator’s note** · One text has jade and stone. Volume two of the collected works reads “jade food”, an expression for delicacies. That reading pairs fine food with jewelled shoes. [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

@@ -25,7 +25,7 @@ The first answer should give 90 days, T-4 and revision 3. The second should repo
 
 ## Sources
 
-- [MCP specification · Tools, November 2025 · 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+- [MCP specification · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 - [More guides on this topic](/ai/guides/#connections)
 
 ## Reflections

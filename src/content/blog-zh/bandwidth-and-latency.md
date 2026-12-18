@@ -57,7 +57,7 @@ updatedDate: "2026-12-18"
 
 ## 资料与延伸阅读
 
-[IETF 的队列管理建议](https://www.rfc-editor.org/rfc/rfc7567.html) · [Tailscale 连接类型](https://tailscale.com/docs/reference/connection-types)
+[IETF 的队列管理建议](https://www.rfc-editor.org/rfc/rfc7567.html) · [IETF · ICE 的候选路径与连通性检查](https://www.rfc-editor.org/rfc/rfc8445.html) · [IETF · TURN 中继](https://www.rfc-editor.org/rfc/rfc8656.html)
 
 [为什么视频里的车轮会倒转](/zh/blog/why-wheels-turn-backwards/) · [延迟统计里消失的超时](/zh/blog/java-rag-tail-latency/)
 

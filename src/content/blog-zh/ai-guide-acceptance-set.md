@@ -24,7 +24,7 @@ draft: false
 
 ## 参考资料
 
-- [Anthropic · 智能体评测 · 2026-01-09](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Anthropic · 智能体评测 · 2026-01-09](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [同主题教程](/zh/ai/guides/#evaluation)
 
 ## 读后有感

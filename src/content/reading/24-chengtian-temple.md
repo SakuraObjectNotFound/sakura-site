@@ -11,8 +11,8 @@ signalEn: "Northern Song essay"
 signalZh: "北宋散文"
 sourceLabelEn: "Compare the Chinese text at Wikisource"
 sourceLabelZh: "核对维基文库所收《东坡志林》文本"
-readBasisEn: "A new translation following the reading ‘in the water’. The source marks the signature as a supplement from the Yongle Encyclopaedia."
-readBasisZh: "简体转录，采用“水中”。末句题署在所据版本中标为据《永乐大典》补。"
+readBasisEn: "The contemporary Chinese and English translations were prepared for this site directly from the classical passage credited here."
+readBasisZh: "中文原作见所列《记承天寺夜游》底本。白话与英文由本站据文言另译。"
 authorNoteEn: "I linger over “too”. After that walk through the night, Su Shi finds that Huaimin, too, is awake. There is no knock at the door, no greeting, no invitation on the page. The two are already in the courtyard. Only at the last line do I feel how fortunate it is to think of a friend at such an hour, go to him and find him awake."
 authorNoteZh: "我总在“亦”字上慢下来。苏轼走了这一程，原来怀民也没睡。文章省去了叩门、寒暄和邀约，两个人就已经在院子里了。能在夜深时想起一个人，走过去，又恰好见他醒着，这样的运气，读到末句才觉得稀少。"
 questionEn: "If Su Shi had written “I woke Huaimin”, how would that change the sound of “the two of us” at the end?"
@@ -24,12 +24,10 @@ publicDomain: true
 
 ## English translation
 
-On the twelfth night of the tenth month in the sixth year of Yuanfeng, I was loosening my robe for bed when moonlight came in through the door. Glad of it, I got up and went out. Who was there to share the pleasure? I went to Chengtian Temple to find Zhang Huaimin. Huaimin, too, was still awake. We went out together into the courtyard.
+On the twelfth night of the tenth month, in the sixth year of Yuanfeng, I was undressing for bed when moonlight came in at the door. Delighted, I got up to go out. Who was there to share it with? I went over to Chengtian Temple to find Zhang Huaimin. He too was still awake. Together we strolled in the courtyard.
 
-The courtyard lay clear and still as a pool. Under the water, strands of weed crossed and recrossed. They were the shadows of bamboo and cypress. What night has no moon? Where are there no bamboos or cypresses? The rare thing is to find two idlers like us.
+It was as though clear water had pooled there, so limpid you could see the water weeds crossing and recrossing. They were the shadows of bamboo and cypress. What night lacks a moon? Where would you look in vain for bamboo and cypress? All too rare are two men with time on their hands, like the two of us.
 
-Set down by one Su, deputy commissioner of militia at Huangzhou.
+Set down by a certain Su, deputy commissioner of the militia at Huangzhou.
 
-**Translator’s note** · A variant in the source puts the water plants on the surface. I follow the reading that places them in the water, giving the shadows depth.
-
-[Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/956722.htm)
+**Translator’s note** · A variant puts the weeds on the surface. This translation follows the reading that places them in the water, giving the moonlight depth.

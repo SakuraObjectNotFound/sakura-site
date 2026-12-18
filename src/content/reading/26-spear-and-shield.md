@@ -11,8 +11,8 @@ signalEn: "Han Feizi · an excerpt from Difficulties I in translation"
 signalZh: "《韩非子·难一》节选 · 原文与白话"
 sourceLabelEn: "Compare the passage in Han Feizi"
 sourceLabelZh: "核对《难一》原文"
-readBasisEn: "A new translation of the spear-and-shield passage."
-readBasisZh: "简体转录矛楯段，保留底本用字“楯”。"
+readBasisEn: "The contemporary Chinese and English translations were prepared for this site directly from the classical passage credited here."
+readBasisZh: "中文原作见所列《矛与盾》底本。白话与英文由本站据文言另译。"
 authorNoteEn: "I like the fact that the passer-by never picks up the spear. Had he tried it, every eye would have been on the shield, looking for a hole. As it is, nothing happens and the seller already has no answer. All the passer-by does is put two sentences together. The storyteller can stop right there."
 authorNoteZh: "我喜欢买主没有伸手去拿那支矛。真拿起来试，所有人都会盯着盾上有没有破洞。如今什么也没发生，摊主已经答不上话了。把两句话接在一起，是这位路人做的全部工作，也是这则故事最省笔墨的地方。"
 questionEn: "If you could change just one of the salesman's two claims, what words would you give him?"
@@ -24,10 +24,14 @@ publicDomain: true
 
 ## English translation
 
-A man of Chu had shields and spears for sale. “A stout shield, mine. Nothing can pierce it!” Then for the spear. “A keen spear, mine. There’s nothing it won’t pierce!” Someone asked, “And if you put that spear of yours to that shield of yours?” The man had no answer. A shield that nothing can pierce and a spear that can pierce anything cannot both have a place in the same world.
+A man of Chu had shields and spears for sale. “Look at the strength of my shield,” he cried. “Nothing can pierce it.” Then he held up a spear. “See that point? It will pierce anything.”
 
-## Back in the chapter
+“And if you tried that spear of yours on that shield of yours?” someone asked. The seller had no answer.
 
-Each claim reaches beyond the object in the seller's hand. The chapter uses the exchange to ask whether two separate tributes to the rulers Yao and Shun can stand together. Read one tribute alone and it is easy to miss the condition it sets for the other.
+A shield that nothing can pierce and a spear that can pierce anything cannot both exist in the same world.
 
-[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/957243.htm)
+**Translator’s note** · The old text uses a variant character for shield. Both sales pitches turn on the same verb, rendered here as “pierce”.
+
+## Whose spear, whose shield?
+
+The passer-by says “yours” twice. With another maker’s shield the seller could always blame the workmanship. The choice of pronoun leaves him no such opening.

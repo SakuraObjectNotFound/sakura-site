@@ -13,8 +13,8 @@ sourceLabelEn: "Read the source text at Wikisource"
 sourceLabelZh: "在维基文库阅读古籍原文"
 sourceUrl: "https://zh.wikisource.org/zh-hans/韓非子/五蠹"
 sourceDate: "Warring States period"
-readBasisEn: "Classical source text in Han Feizi, Wuzhu; English translation prepared for this reading guide."
-readBasisZh: "依据《韩非子·五蠹》原文；英文为本阅读札记新译。"
+readBasisEn: "The contemporary Chinese and English translations were prepared for this site directly from the classical passage credited here."
+readBasisZh: "中文原作见所列《守株待兔》底本。白话与英文由本站据文言另译。"
 authorNoteEn: "As a child I wanted to hurry the farmer back to work. Only later did it occur to me that on the first day he could have had both a hare and a ploughed field. The story leaves me to picture the harvest he gave up."
 authorNoteZh: "小时候读这篇，我只替农夫着急，想让他赶紧去耕田。后来才觉得，头一回捡到兔子那天，他明明可以既有兔子，又有一块耕过的地。他丢掉的那一半收成，故事里一个字也没写。"
 questionEn: "Suppose a second hare turned up the next morning. On which day would you urge the farmer to pick up his plough?"
@@ -24,18 +24,12 @@ publicDomain: true
 
 ## English translation
 
-A farmer in the state of Song had a stump in his field. A hare ran headlong into it, broke its neck and died. The farmer laid down his plough and took up watch by the stump, hoping for another hare. Another hare he never got. He did, however, become the laughing stock of Song.
+A farmer in the state of Song had a stump in his field. One day a hare came racing along, struck the stump and broke its neck. The farmer laid down his tilling tool. He took up his post by the stump, hoping for another hare. He never got one. What he did get was all Song laughing at him.
 
-Anyone who would govern the people of today by the policies of the kings of old is keeping watch by just such a stump.
+Anyone who would govern the people of today by the measures of the kings of old is keeping much the same watch.
 
-## What went missing from the field
+**Translator’s note** · The verb for the hare’s movement means to run. The faster the hare goes, the more striking the farmer’s long stillness becomes.
 
-Pause at the plough. The first time the hare came along, the farmer had work in hand. The next morning the field was still there, and so was the stump. The plough lay idle.
+## What the farmer changed
 
-Han Fei gives us the movement of the farmer’s hands before he tells us what the man hopes to gain. We see him put the plough down. By the time we learn that he wants another hare, we can already see what waiting costs him. The field will have to wait as well.
-
-## Back at court
-
-Only in the last sentence do the ancient kings enter the story. Suddenly the people listening at court have a place in the field too. A policy may have served an earlier king well. How much of the world that made it work has survived into their own day?
-
-[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/966007.htm)
+On the first day he was tilling the ground when the hare struck. On the next, the stump stood where it had always stood, but the tool was idle. To make the same thing happen twice he first changed what he himself was doing.

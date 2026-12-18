@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 3 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷三，另译白话和英文。"
 authorNoteEn: "The king counts his efforts. Chen Zhen counts the customers who enter in a day. The two accountants stand on opposite sides of the door."
 authorNoteZh: "楚王数自己尽过多少心，陈轸却数一天进店多少客人。两笔账的记账人站在门的两边。"
 questionEn: "If the king asks only those who have already reached him, whose account of the entrance will he never hear?"
@@ -24,6 +24,12 @@ weight: 216
 
 ## English translation
 
-“I have given my whole heart to welcoming men of ability,” the king of Chu told Chen Zhen. “Why will no worthy man from any quarter favour me with a visit?” Chen replied, “As a youth I stayed in the market at Yan. Inns lined both sides of the street and the one to the east was the best. Bedding, food, furnishings, it had everything. Yet it saw at most a guest or two a day, sometimes none at all. I asked why. They kept a fierce dog that rushed out biting at the sound of a voice. Unless someone in the household led the way, who dared set foot in that courtyard? Is there perhaps a biting dog at Your Majesty’s gate? That would explain why men find the approach so difficult.”
+“I’ve gone to considerable trouble to welcome men of talent,” the king of Chu told Chen Zhen. “Why will none of them do me the honour of a visit?”
 
-[Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/970609.htm)
+“As a young man in Yan I lodged in the marketplace. Inns lined both sides of the street. The best was the one on the east, with fine bedding, food and every convenience. One or two guests a day, though. Some days nobody at all.
+
+“I asked around. The inn kept a fierce dog. At the sound of a voice it would rush out and bite. Unless someone from the household came out to show you in, who would set foot in that yard?
+
+“I wonder, Your Majesty, whether there might be a dog like that at your gate. It would explain why those men find it so hard to come.”
+
+**Translator’s note** · The inn needs someone to make an introduction before a guest can enter. At a royal court the same expression would be quite at home. [Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

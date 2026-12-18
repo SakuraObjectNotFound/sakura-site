@@ -3,7 +3,7 @@ title: "Which part of an agent run should earn the score?"
 description: "Count the repair tickets after the conversation ends and compare the ledger with the agent’s promise."
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
-ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
+ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/research/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
 tags: ["AI News", "Anthropic"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ summaryZh: "对话结束后，维修单究竟建了几张？用业务记录核�
 updatedDate: "2026-12-18"
 ---
 
-Anthropic published a guide to evaluating agents that distinguishes a task, an individual trial and the grader. For an assistant that uses tools, the resulting state of the work can be graded directly. [Anthropic · 2026-01-09](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+Anthropic published a guide to evaluating agents that distinguishes a task, an individual trial and the grader. For an assistant that uses tools, the resulting state of the work can be graded directly. [Anthropic · 2026-01-09](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 ## Exercise · Look up a repair ticket
 

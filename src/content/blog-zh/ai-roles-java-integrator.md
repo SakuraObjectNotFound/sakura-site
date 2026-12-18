@@ -14,7 +14,7 @@ updatedDate: "2026-12-18"
 
 任务给定 SKU P-12，演示数据中它有 8 件库存。交付物包含工具声明、一次带请求编号的调用记录和三条测试。验收时检查成功响应里的 8，未知商品返回明确状态，超时保留请求编号并提示稍后再查。基础项是三条分支都能重放；进阶项是别人换一个 SKU 也能沿记录定位数据来源。
 
-[MCP · Tools · 2025-11-25](https://modelcontextprotocol.io/specification/2025-11-25/server/tools)
+[MCP · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 
 [岗位能力对标](/zh/ai/roles/)
 

@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The Chinese transcription follows the separate text. Both site translations also consult volume 2 of Liu Ji’s collected works on Wikisource."
+readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "An official boat sounds ordinary. Keep the adjective and replace the boat with the people. The new expression jars."
 authorNoteZh: "“官舟”是常见的搭配。到结尾把舟换成民，再把两个字连着读，忽然觉得很刺耳。"
 questionEn: "What everyday experience would make the guide so sure of his answer?"
@@ -24,6 +24,12 @@ weight: 207
 
 ## English translation
 
-When Hulizi went home from Wu to Yue, the chief minister sent an escort with orders to let him choose a government boat for the crossing. The escort was late. A thousand boats lay moored and Hulizi could make nothing of them. “How do I choose?” he asked when the man arrived. “Easy. Look for a ragged canopy, broken supports and a battered hull. That’ll be the government boat.” So it proved. Hulizi looked up at the sky and sighed. “Do our rulers think of the people as government people too? Little wonder there are so few to look after them, or that they come to such a pass.”
+Hulizi was going home from Wu to Yue. The chief minister sent an escort with instructions to let him choose his own government boat for the crossing. Hulizi got to the bank first. Boats lay there by the thousand. He could see no way of telling them apart.
 
-[Companion Chinese translation](https://m.cidianwang.com/yuwen/wenyanwen/970362.htm)
+When the escort arrived, he asked, “How am I to choose among so many?”
+
+“Easy. Look for a ragged awning, a broken oar and a torn sail.”
+
+Sure enough, there it was. Hulizi looked up at the sky and sighed. “Do our rulers look upon the people, too, as so much government property? Small wonder so few care for them, and they are in such a sorry state.”
+
+**Translator’s note** · The two texts differ over the damaged fittings. For the three items in the escort’s answer I have followed volume two of Liu Ji’s collected works, which gives an awning, an oar and a sail. [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

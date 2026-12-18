@@ -25,7 +25,7 @@ Run both prompt versions on all five cases before comparing them. If D improves 
 
 ## Sources
 
-- [Anthropic · Agent evaluations · 2026-01-09](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
+- [Anthropic · Agent evaluations · 2026-01-09](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 - [More guides on this topic](/ai/guides/#evaluation)
 
 ## Reflections

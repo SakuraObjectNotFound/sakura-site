@@ -47,8 +47,8 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 ## References
 
 - [Spring AI 1.0 ChatClient](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html)
-- [MCP architecture](https://modelcontextprotocol.io/docs/learn/architecture)
-- [Agent Skills specification](https://agentskills.io/specification)
+- [MCP architecture](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx)
+- [Agent Skills specification](https://github.com/agentskills/agentskills/blob/main/docs/specification.mdx)
 
 ## Reflections
 
