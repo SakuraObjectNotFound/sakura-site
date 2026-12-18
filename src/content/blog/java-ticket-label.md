@@ -1,19 +1,16 @@
 ---
 title: "Give a ticket classifier a closed vocabulary"
-description: "The classifier brought a new label. The filing cabinet has other ideas. A support dashboard counts tickets by label. Normalise case before aggregation, but send an unfamiliar label to review so a new line of business remains visible."
+description: "The filing cabinet has other ideas. A support dashboard counts tickets by label. Normalise case before aggregation, but send an unfamiliar label to review so a new line of business remains visible."
 pubDate: "2026-06-13"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "工单只有几个抽屉，模型却又起了个新标签。客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
+summaryZh: "客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-13. Written and first posted on 12 December 2026.
 
 A label with a little whitespace and a completely new queue name pose different dispatch questions. Normalise the spelling your contract accepts and give an unfamiliar label an explicit review destination.
 
-## Run the experiment
-
-Save the example as `TicketLabel.java` and run `java TicketLabel.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java TicketLabel.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class TicketLabel {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 shipping
@@ -48,7 +45,7 @@ Whitespace and case are resolved before membership is checked. Even a perfectly 
 
 A classifier will move refunds out of general review. Older records contain mixed-case refund labels, an ambiguous return and a blank response. Replay the original labels before changing any assignments.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String raw : List.of(" Refund ", "refund", "return", "", "billing")) {

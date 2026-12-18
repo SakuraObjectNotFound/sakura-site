@@ -1,18 +1,15 @@
 ---
 title: "逐题比较两个检索版本"
-description: "总分打平，两版检索器却可能各错一半。平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
+description: "平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
 pubDate: "2026-08-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-31，实际撰写并上线于 2026-12-12。
 
 两个检索版本都答对两道题，这个总数看不出有人失去了昨天还找得到的答案。把题号放在分数旁边，逐题配对，才能把消失的命中交给同事复查。
 
-## 运行实验
-
-将示例保存为 `RagPairedDelta.java`，用 JDK 17 执行 `java RagPairedDelta.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagPairedDelta.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class RagPairedDelta {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [q1]
@@ -46,7 +43,7 @@ public class RagPairedDelta {
 
 旧版能找到两条退款说明和一条配送说明。新版补齐三条配送问法，却丢掉原来两条退款问题。固定同一套六题，试着从净增益倒推应该交给哪位维护者检查。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var oldSet = Set.of("refund/1","refund/2","ship/1");

@@ -1,16 +1,17 @@
 ---
 title: "Reading an MCP tool definition"
-description: "Read the label before the assistant reaches for a tool. An MCP name, description and input schema tell you what might get sent where."
+description: "Design a read-only opening-hours tool and distinguish date validation from the venue’s calendar."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "助手伸手去拿工具之前，先读一遍标签。从 MCP 的名称、用途和输入结构，看清它打算把什么发给谁。"
+summaryZh: "给场馆写一个只读的开放时间查询，分开验证日期参数和场馆日历。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+A tool’s input schema specifies names, types and required fields. A valid date can still fall on a closure day. The venue supplies that part of the answer.
 
 Consider a museum tool called lookup_hours. Its schema requires a date string. The caller supplies 2026-01-08 and the service returns that day's opening hours. Write the definition, actual arguments and returned hours on separate lines. The definition helps construct the call. The service record determines whether the museum is closed.
 

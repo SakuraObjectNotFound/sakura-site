@@ -1,18 +1,18 @@
 ---
 title: "A Java smoke test for ONNX Runtime on Apple silicon"
-description: "Java travels well. The native library still asks which chip is hosting. ONNX Runtime 1.24.2 includes a fix for Java support and JAR tests on macOS ARM64. The architecture of the running JVM matters as much as the model of the machine."
+description: "Check JVM architecture, native library loading and first inference separately on Apple silicon."
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "onnxruntime"]
 featured: false
 draft: false
-summaryZh: "Java 说跨平台，原生库请你先报一下芯片型号。ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。"
+summaryZh: "在 Apple 芯片上依次核对 JVM 架构、原生库加载和首次推理，分开定位环境与模型问题。"
 ---
 
 ONNX Runtime 1.24.2 includes a fix for Java support and JAR tests on macOS ARM64. The architecture of the running JVM matters as much as the model of the machine. [microsoft/onnxruntime v1.24.2 · 2026-02-19](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.2)
 
-## Try it in your project
+## From native library load to first inference
 
 Start the application’s JDK on the target Mac. Put com.microsoft.onnxruntime:onnxruntime:1.24.2 on the class path and run the probe below. Once the environment opens, create a session for a small model you already ship and record its input names. Loading native code and parsing a particular model exercise two separate boundaries.
 

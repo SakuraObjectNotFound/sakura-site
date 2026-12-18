@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-10", "source": "https://arxiv.org/abs/2602.09856v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 把按钮上的两个字换成长句
+Code2World 用可渲染的代码表示界面变化。把弹窗的外观和它截住下一次点击的能力分别打分，截图只能回答前一个问题。
+
+## 案例 · 把按钮上的两个字换成长句
 
 做一张订单页，点“退货”后弹出确认框。先对照预测画面检查订单号和按钮，再把按钮文案换成“确认退回这两件商品”。
 
 用同一段预测代码分别渲染 360 像素和 1024 像素宽的页面。把按钮是否可见、文字是否完整和弹框是否遮住总价分开记录，能从一次截图差异里找到要修的布局规则。
 
-### 论文原文
+### 研究出处
 
 [Code2World: A GUI World Model via Renderable Code Generation · arXiv v1 · 2026-02-10](https://arxiv.org/abs/2602.09856v1)
 

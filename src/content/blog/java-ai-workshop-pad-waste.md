@@ -1,21 +1,19 @@
 ---
 title: "Counting padding waste in a variable-length batch"
-description: "When every request dresses up to the longest one, count the padding. Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding."
+description: "Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "整批请求向最长那条看齐，空座也要算钱。同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
+summaryZh: "同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
 ---
 
-Archive date 2026-05-16. First published on 2026-12-12.
+Requests of lengths 2, 3 and 9 need 27 slots together. They carry 14 tokens of text, leaving 13 slots of padding.
 
-Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 0
@@ -38,7 +36,7 @@ class Demo {
 
 Four requests have lengths 2, 3, 39 and 40. Each batch seats two requests and pads both to the longer length. Once the extremes are at different tables, does the seating of the other two still matter?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (int[] order : new int[][]{{2,3,39,40}, {2,39,3,40}}) {

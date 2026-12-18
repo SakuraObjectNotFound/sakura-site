@@ -1,18 +1,15 @@
 ---
 title: "让工具确认绑定到具体参数"
-description: "你点头买一杯，工具可不能端来一箱。用户确认的是某一张订单的一次退款金额。执行前重新对照保存的订单与金额；身份、失效时间与防重放需要由外围服务另行校验。"
+description: "用户确认的是某一张订单的一次退款金额。执行前重新对照保存的订单与金额；身份、失效时间与防重放需要由外围服务另行校验。"
 pubDate: "2026-10-24"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-24，实际撰写并上线于 2026-12-12。
 
 用户在确认框里看见的是这张订单、这个金额。若上游后来把金额改大，即使订单号没变，原来的同意也不该替新金额作主。把它们一起写进待确认的数据。
 
-## 运行实验
-
-将示例保存为 `SessionApproval.java`，用 JDK 17 执行 `java SessionApproval.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionApproval.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionApproval {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -47,7 +44,7 @@ false
 
 预览页写着订单 O17、金额 500 分。用户确认后界面没立刻响应，又点了一次。两次参数都完全一致，原来的比较函数都会通过。试着只模拟确认记录的状态变化，全程不调用外部工具。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 long deadline = 30;

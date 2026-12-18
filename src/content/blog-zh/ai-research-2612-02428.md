@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://arxiv.org/abs/2612.02428v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 让同一份分镜生成三遍
+把模型当作渲染器，就得先分清哪些要求由脚本锁定，哪些细节留给画面发挥。下面把方向和时间写成可核对的条件。
+
+## 案例 · 让同一份分镜生成三遍
 
 写一条简单的分镜要求。红伞从画面左侧进入，在第二秒经过路灯，最后从右侧离开。把伞的方向、经过路灯的时刻和离开的位置列成三项验收条件。
 
 连续生成三个版本。按同一时间点截帧，检查必需动作，再单独评价雨量、倒影和光色。下一次改脚本时，就知道哪些位置还需要给出更明确的提示。
 
-### 论文原文
+### 研究出处
 
 [Video Models as Generative Renderers: Foundations, Interfaces, Systems, and Beyond · arXiv v1 · 2026-12-01](https://arxiv.org/abs/2612.02428v1)
 

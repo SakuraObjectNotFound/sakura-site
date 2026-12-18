@@ -1,18 +1,15 @@
 ---
 title: "用分项量表给回答做可解释的验收"
-description: "只写一句「扣两分」，下次该改哪儿？事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
+description: "事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
 pubDate: "2026-11-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-28，实际撰写并上线于 2026-12-12。
 
 一段答复行文顺畅、格式齐整，却把退款日期写错了。如果把三项分数简单相加，日期错误就有可能被措辞上的高分抵消。先把必须过的那一项单独写出来。
 
-## 运行实验
-
-将示例保存为 `DecisionRubric.java`，用 JDK 17 执行 `java DecisionRubric.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionRubric.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class DecisionRubric {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false
@@ -46,7 +43,7 @@ true
 
 试评一条“如何修改地址”的回答。甲只给出入口，文字很顺。乙给出入口、保存和生效条件，句子有点长。假设两条都没有事实错误，完整性和清晰度加起来都得四分。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Grade(boolean fact, int coverage, int clarity) {}

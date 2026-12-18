@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI Guide", "Prompting"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "对话太长，下一轮可没耐心看前情提要。把确认过的事实、仍生效的限制和下一步压成一张交接卡。"
 ---
 
-## Prepare the exercise
+## Should the invitation promise 40 places or 32?
 
 Prepare four notes: H1 originally planned for 40 people; H2 venue confirms capacity of 32; H3 designer suggests moving; H4 owner decides to keep the venue and leaves a waitlist undecided. A colleague drafting invitations from the handover needs the current capacity and the open question.
 

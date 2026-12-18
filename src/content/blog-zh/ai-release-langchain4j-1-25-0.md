@@ -3,22 +3,20 @@ title: "工具调用获批后取消，怎样验证补偿动作"
 description: "刚点同意就想撤回，工具跑到哪一步了？在 LangChain4j 1.25.0 里检查取消后该做的补偿。"
 pubDate: 2026-12-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.25.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-11，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 12 月 10 日的 LangChain4j 1.25.0 为 AI Services 增加工具审批与策略，并记录了在取消或重新抛出错误时执行工具补偿的改动。审批、执行、补偿各有自己的状态。
 
-## 在自己的项目里怎样验证
+## 取消两次，库存加几件
+
 用内存里的一张座位表代替外部订单。分三次运行：审批被拒、审批通过后正常完成、预留后取消。分别核对预留次数、释放次数和最终空位数，并保留同一个调用标识。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+假设预留了三件货。两次取消请求处理完，库存应只补回三件。多补回三件与一次也没补都算失败。
 
 ## 资料与延伸阅读
 - [2026-12-10 · langchain4j 1.25.0](https://github.com/langchain4j/langchain4j/releases/tag/1.25.0)

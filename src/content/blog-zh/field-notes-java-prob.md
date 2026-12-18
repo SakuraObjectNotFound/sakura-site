@@ -1,8 +1,8 @@
 ---
 title: "同一批样本，为什么两个超限比例都对？"
-description: "100 个请求里，40 个超过 200 毫秒，10 个超过 500 毫秒。值班群里两个比例都对，大家在回答哪道题？"
+description: "从一百条请求里筛出超过 200 毫秒的四十条。再问超过 500 毫秒的十条占哪一组的几成。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false
 featured: false

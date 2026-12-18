@@ -1,9 +1,9 @@
 ---
 title: "An order lookup in Java with MCP and skills"
-description: "The parcel shipped. Who promised Friday? Follow order A17 through MCP and a Java service, then see how a skill keeps the reply honest."
-summaryZh: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
+description: "Follow one order lookup through a model request, a Java service, an MCP connection and reusable skill instructions."
+summaryZh: "通过一次订单查询区分模型提出的调用、Java 服务执行的操作、MCP 连接和可复用的技能说明。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false

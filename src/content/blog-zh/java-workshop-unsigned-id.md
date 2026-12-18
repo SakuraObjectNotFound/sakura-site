@@ -1,20 +1,18 @@
 ---
 title: "读取超出有符号上限的 32 位 ID"
-description: "编号长得太大，Java 读出来怎么还带了负号？协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
+description: "协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-01-22，本文首次发布于 2026-12-12。
+把最高位刚亮起的 32 位编号传进 Java，有符号 int 会读成负数。若清单仍按有符号值排序，新编号就会跑到最前面。
 
-协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2147483648
@@ -37,7 +35,7 @@ class Demo {
 
 我把四个相邻区间里的编号一起排序。接口声明它们是无符号数，客户端却把游标存在普通整数里。最容易漏测的就是从最大正数跨向最高位为一的那一步。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int[] ids = {0, Integer.MAX_VALUE, Integer.MIN_VALUE, -1};

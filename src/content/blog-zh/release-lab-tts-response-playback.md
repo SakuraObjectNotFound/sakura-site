@@ -1,9 +1,9 @@
 ---
 title: "验证 Java 语音回复，从响应头一直查到播放器"
-description: "接口说成功，喇叭怎么还没开口？LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。"
+description: "保存一次语音生成的响应头和音频数据，依次检查内容类型、解码和实际播放。"
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。 [langchain4j/langchain4j 1.18.0 · 2026-07-17](https://github.com/langchain4j/langchain4j/releases/tag/1.18.0)
 
-## 在项目里验证
+## 声音可以播放之前
 
 先在本地取一段自己录的短音频当作测试响应，把它送过应用实际的输出路径，记录字节长度、内容类型和播放器读到的时长。再用截去一半的副本试一次，观察界面如何显示解码失败或提前结束。若项目已有获准使用的语音样本，可把同样的检查交给真实响应。文件扩展名本身不能证明编码。
 

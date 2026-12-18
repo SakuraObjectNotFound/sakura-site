@@ -1,11 +1,12 @@
 ---
 title: "How big should a Java thread pool queue be? Start with six jobs"
-description: "Hold two Java workers at a gate, fill three queue slots and submit one more job. Use the refusal to turn a caller’s time budget into a testable queue size."
+description: "Trace the sixth task through two workers and three queue slots, then size the queue from the waiting-time budget."
 pubDate: "2026-12-15"
 tags: ["Deep dives","Java","Concurrency","Latency"]
-summaryZh: "两名工人、三张候车椅，为什么第六位刚进门就被请回去？用 CountDownLatch 把现场固定住，再从用户最多愿等多久倒算队列容量。"
+summaryZh: "给线程池两个工作线程和三个排队位置，跟踪第六个任务的去向，再从等待时限反推队列容量。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 Suppose a summary endpoint takes two seconds per job and the caller can wait three. Does a queue of a thousand make sense? A task may still be waiting politely long after its reader has closed the tab.

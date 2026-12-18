@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 一份测试把 120 个数排成了五行，另一份指定 `axis=1` 的测试只排了两行。如果先猜默认值，容易漏掉一个更简单的区别。

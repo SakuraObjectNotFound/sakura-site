@@ -1,18 +1,15 @@
 ---
 title: "让小语种也进入评测平均数"
-description: "大语种一嗓子，平均数就听不见旁边那桌了。一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
+description: "一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
 pubDate: "2026-08-20"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-20，实际撰写并上线于 2026-12-12。
 
 一组题全答对，另一组一道也没答对。只要第一组题量大，总分仍然可能很好看。把每组自己的分母写出来，就能分清我们是在描述一张随机工单，还是在描述一种语言的体验。
 
-## 运行实验
-
-将示例保存为 `RagMacroAverage.java`，用 JDK 17 执行 `java RagMacroAverage.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagMacroAverage.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class RagMacroAverage {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 0.5
@@ -50,7 +47,7 @@ public class RagMacroAverage {
 
 甲语言有一百题，八十题命中。乙语言只有两题。让乙从一题命中变成两题全中，再模拟乙的样本文件没加载。三份报告中的平均数值得放在一条趋势线上吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var large = new ArrayList<>(Collections.nCopies(80, true));

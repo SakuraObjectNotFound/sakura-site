@@ -1,18 +1,15 @@
 ---
 title: "将离线向量导入拆成可复查的小批次"
-description: "导入跑到一半断了，最好能叫出最后一批的名字。最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
+description: "最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
 pubDate: "2026-09-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-27，实际撰写并上线于 2026-12-12。
 
 五份文档，每批两份，导入日志应该出现三条记录。最后那批只有一份。把交接点写成下标区间，任务中断后便能从日志还原哪一份仍待处理。
 
-## 运行实验
-
-将示例保存为 `EmbeddingBatches.java`，用 JDK 17 执行 `java EmbeddingBatches.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingBatches.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class EmbeddingBatches {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [0..2, 2..4, 4..5]
@@ -50,7 +47,7 @@ public class EmbeddingBatches {
 
 十条记录每四条提交一次。第二批写完编号 4 和 6 后连接断开，编号 5 还在等待。日志最后出现了 6，下一次从 7 开始会发生什么？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var committed = Set.of(0,1,2,3,4,6);

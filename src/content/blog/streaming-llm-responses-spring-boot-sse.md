@@ -1,9 +1,9 @@
 ---
 title: "Streaming LLM Responses in Spring Boot with SSE"
-description: "Spare readers a staring contest with a spinner. Stream replies from Spring Boot over SSE and follow the cleanup when a client leaves."
-summaryZh: "别让用户对着转圈动画练耐心。用 Spring Boot 和 SSE 把模型回复一段段送到页面，看断开连接时谁来收尾。"
+description: "Stream model output over SSE from Spring Boot and follow server cleanup after the browser disconnects."
+summaryZh: "让 Spring Boot 通过 SSE 分段发送模型回复，观察浏览器断开后服务端如何结束处理。"
 pubDate: 2026-11-24
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
 featured: false
 draft: false

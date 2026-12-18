@@ -1,18 +1,15 @@
 ---
 title: "按行号发现重复提取的发票明细"
-description: "发票只买过一次，明细怎么报了两遍？同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
+description: "同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
 pubDate: "2026-06-28"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-28，实际撰写并上线于 2026-12-12。
 
 第二页也有第 2 行，这和第一页第 2 行被抄两次是两件事。把页号写进行标识，一份提取结果里究竟多出哪一行，就有了可回查的依据。
 
-## 运行实验
-
-将示例保存为 `ExtractionDuplicates.java`，用 JDK 17 执行 `java ExtractionDuplicates.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ExtractionDuplicates.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class ExtractionDuplicates {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true

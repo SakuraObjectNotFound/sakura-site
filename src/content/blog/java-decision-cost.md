@@ -1,19 +1,16 @@
 ---
 title: "Compare decision thresholds by error cost"
-description: "Two wrong decisions can have very different price tags. An incorrect approval may cost as much as five mistaken refusals. Count the two errors on the same labelled set and weight them with an agreed cost model."
+description: "An incorrect approval may cost as much as five mistaken refusals. Count the two errors on the same labelled set and weight them with an agreed cost model."
 pubDate: "2026-11-18"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "放错一个和拦错一个，代价可能差好几个零。错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
+summaryZh: "错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-18. Written and first posted on 12 December 2026.
 
 An approval report says the second threshold made more mistakes. Split those mistakes into approvals that should have been declined and declines that should have passed. Put the agreed cost beside each tally before choosing a threshold.
 
-## Run the experiment
-
-Save the example as `DecisionCost.java` and run `java DecisionCost.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionCost.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class DecisionCost {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 7
@@ -48,7 +45,7 @@ One false acceptance and two false refusals cost seven units. Five mistaken refu
 
 On the same labeled cases the lenient policy makes three false accepts and two false rejects. The strict one makes one and eight. It makes more errors overall. At what relative cost does the preferred policy change?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 System.out.println(cost(3, 2) + " " + cost(1, 8));

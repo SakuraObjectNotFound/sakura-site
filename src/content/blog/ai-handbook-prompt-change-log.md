@@ -8,9 +8,10 @@ tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
 summaryZh: "只改了一个词，哪几张工单跟着搬了家？留下输入和前后两份输出，把这次提示词修改复盘清楚。"
+updatedDate: "2026-12-18"
 ---
 
-## A working method
+## Revising the rule for urgent messages
 
 An old prompt labels every follow-up as urgent. A revision requires an explicit service interruption. Gather a polite reminder, a genuine interruption and one message containing both. Ask the process owner to label them. Run both prompts with the same model configuration and mark the changed classifications. Track run-to-run variation separately.
 

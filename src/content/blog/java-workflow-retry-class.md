@@ -1,19 +1,16 @@
 ---
 title: "Choose retry behaviour from a step's side effects"
-description: "A second lookup is quiet. A second submission can get interesting. Scoring a draft is repeatable. A lost receipt after a payment needs reconciliation. Include both operation type and failure kind before spending a retry allowance."
+description: "A second submission can get interesting. Scoring a draft is repeatable. A lost receipt after a payment needs reconciliation. Include both operation type and failure kind before spending a retry allowance."
 pubDate: "2026-12-09"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "再查一次通常没事，再提交一次可就热闹了。草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
+summaryZh: "草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-12-09. Written and first posted on 12 December 2026.
 
 A scoring request and a payment request can both time out. One may be recalculated; the other needs a transaction check first. Give the retry policy the operation’s side effects as well as the failure reason.
 
-## Run the experiment
-
-Save the example as `WorkflowRetryClass.java` and run `java WorkflowRetryClass.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java WorkflowRetryClass.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class WorkflowRetryClass {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 retry

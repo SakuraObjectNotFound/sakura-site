@@ -1,18 +1,15 @@
 ---
 title: "为结构化输出的修复设置停止条件"
-description: "修 JSON 修到天亮之前，先规定第几次该收工。第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
+description: "第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
 pubDate: "2026-06-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-28，实际撰写并上线于 2026-12-12。
 
 模型把金额写成了一串文字。校验器已经指出字段和错误类型，第二次收到同样的结果，该由谁接手？把两次错误放在一起比较，能给自动修复划出一个清楚的终点。
 
-## 运行实验
-
-将示例保存为 `BoundedRepair.java`，用 JDK 17 执行 `java BoundedRepair.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java BoundedRepair.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class BoundedRepair {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 repair
@@ -47,7 +44,7 @@ review
 
 校验器先抱怨缺日期，再抱怨缺币种。重跑之后两条报错顺序颠倒。用整串错误做指纹会让一次宝贵的重试机会花在原地踏步上。把错误拆开再比较一次。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 String before = "date,currency", after = "currency,date";

@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI Guide", "Evaluation"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "AI 花一分钟写完周报，你又改了多久？把审稿和返工也按下秒表，算到同事真正点头为止。"
 ---
 
-## Prepare the exercise
+## Counting review and rework
 
 Researchers have studied productivity after introducing a generative assistant in customer support using defined tasks, workers and outcomes. For a local experiment, select two comparable sets of old project notes and substitute fictional identifiers. Define acceptance in advance: all projects included, evidence for delays, and uncertain dates marked.
 

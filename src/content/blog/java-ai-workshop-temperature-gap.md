@@ -1,21 +1,19 @@
 ---
 title: "How temperature changes the odds of two candidates"
-description: "Same scores, different odds. Who touched the temperature dial? Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds."
+description: "Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "分数没动，赔率怎么变了？找找温度旋钮。固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
+summaryZh: "固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
 ---
 
-Archive date 2026-01-16. First published on 2026-12-12.
+A logit gap of ln 4 gives odds of four to one at temperature 1. Raising the temperature to 2 brings the same pair down to two to one.
 
-Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 54.598
@@ -40,7 +38,7 @@ class Demo {
 
 Candidates A and B score three and one at temperature one. Shift both scores by ten, then introduce C with the same score as A. What change would a display of A versus B odds hide?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {

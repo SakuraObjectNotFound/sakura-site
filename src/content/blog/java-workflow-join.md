@@ -1,19 +1,16 @@
 ---
 title: "Join parallel research tasks by task ID"
-description: "Parallel tasks meet at the bus stop. Can we leave one behind? Two retrievers own different collections. Duplicate completion notices from one retriever cannot stand in for the other. Join by expected task IDs."
+description: "Can we leave one behind? Two retrievers own different collections. Duplicate completion notices from one retriever cannot stand in for the other. Join by expected task IDs."
 pubDate: "2026-12-06"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "几条支线回到集合点，少一个人能发车吗？两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
+summaryZh: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-12-06. Written and first posted on 12 December 2026.
 
 A parallel search expects two sources. Two completion notices in the inbox may both belong to the same retriever. Record which task IDs have finished before releasing the combined result.
 
-## Run the experiment
-
-Save the example as `WorkflowJoin.java` and run `java WorkflowJoin.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java WorkflowJoin.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class WorkflowJoin {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false

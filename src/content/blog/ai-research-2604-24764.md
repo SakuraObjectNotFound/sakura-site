@@ -6,18 +6,20 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://arxiv.org/abs/2604.24764v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "镜头转了半圈，桌腿怎么少了一条？看 World-R1 怎样把三维结构的一致性带进视频训练。"
 ---
 
-## Walk around a mug
+World-R1 studies spatial constraints in video. Align both the handle and the edge of the table at the end of the circuit to control for camera drift.
+
+## Worked example · Walk around a mug
 
 Mark the starting view with the handle facing the camera, then move around the table. Compare the frame just before the handle disappears, the frame where it returns and the final view.
 
 Record the height of the attachment points, the orientation of the opening and the number of handles. If a second handle appears after occlusion, inspect the intervening frames to locate the change.
 
-### Research paper
+### Research reference
 
 [World-R1: Reinforcing 3D Constraints for Text-to-Video Generation · arXiv v1 · 2026-04-27](https://arxiv.org/abs/2604.24764v1)
 

@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "默认轴取 1，同样有 120 个数，为什么两份样本分别输出 5 × 24 和 2 × 60？固定输入排列，用 ONNX 参考实现验证省略属性的行为。"
 ---
 

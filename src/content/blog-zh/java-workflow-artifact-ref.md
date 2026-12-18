@@ -1,18 +1,15 @@
 ---
 title: "通过不可变产物引用传递长文档"
-description: "长文档来回搬太累，给它一个指得准的地址。子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
+description: "子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
 pubDate: "2026-12-10"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-10，实际撰写并上线于 2026-12-12。
 
 长报告写完以后，下一个步骤往往只需要知道去哪里读它。传递地址时也带上修订号，否则稍后重放同一次任务，读到的可能已经是编辑后的另一份报告。
 
-## 运行实验
-
-将示例保存为 `WorkflowArtifactRef.java`，用 JDK 17 执行 `java WorkflowArtifactRef.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowArtifactRef.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowArtifactRef {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true

@@ -1,18 +1,15 @@
 ---
 title: "把部分完成的工作流汇总给用户"
-description: "做完七成，怎样写一封不让人误会的回执？研究助手可能写完两节却漏了一节的资料。将预期章节与实际产物相减，给用户显示缺失清单；列表为空时仍需另做内容验收。"
+description: "研究助手可能写完两节却漏了一节的资料。将预期章节与实际产物相减，给用户显示缺失清单；列表为空时仍需另做内容验收。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-12，实际撰写并上线于 2026-12-12。
 
 风险一节还空着，成本一节已经写完。如果页面只报“任务结束”，读者就不知道哪些内容可以拿走。逐项比对承诺的章节与现有正文，把空缺直接列给读者。
 
-## 运行实验
-
-将示例保存为 `WorkflowTerminalReport.java`，用 JDK 17 执行 `java WorkflowTerminalReport.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowTerminalReport.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowTerminalReport {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [risk]

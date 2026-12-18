@@ -1,20 +1,18 @@
 ---
 title: "统计功能开关位图中的启用项"
-description: "一排开关挤进一个数，数数今天谁亮着。兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
+description: "兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-06-10，本文首次发布于 2026-12-12。
+十六进制 0x81 只有首尾两位亮着。若先把它装入有符号 byte，再提升到 int，记得确认高出的 24 位来自哪里。
 
-兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 0
@@ -37,7 +35,7 @@ class Demo {
 
 设备只发一字节，值为十六进制 80。有人把接收缓冲区的 `byte` 直接交给统计函数。另一份日志先做无符号转换。两个人都坚称自己读的就是那一个字节。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 byte flags = (byte) 0x80;

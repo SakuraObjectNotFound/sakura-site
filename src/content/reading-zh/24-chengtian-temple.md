@@ -30,4 +30,6 @@ publicDomain: true
 
 黄州团练副使苏某记。
 
+**译注**　底本在“水中”的“中”旁注有异文“上”。这里取“中”。一个字就让竹柏的影子有了深浅。
+
 [同篇译文参读](https://www.cidianwang.com/yuwen/wenyanwen/956722.htm)

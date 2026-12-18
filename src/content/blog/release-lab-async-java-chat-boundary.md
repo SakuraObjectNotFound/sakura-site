@@ -1,18 +1,18 @@
 ---
 title: "Testing when an asynchronous Java chat call is complete"
-description: "The Future arrived. Hold the victory party until the answer does. LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types including CompletionStage. Returning from the Java method and completing the chat result are separately observable events."
+description: "Hold a test future open and distinguish method return, result delivery and failure notification."
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "拿到 Future 就宣布完工，庆功宴开早了。LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
+summaryZh: "让测试模型暂时不完成 Future，分别记录调用返回、结果到达和失败通知。"
 ---
 
 LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types including CompletionStage. Returning from the Java method and completing the chat result are separately observable events. [langchain4j/langchain4j 1.20.0 · 2026-09-04](https://github.com/langchain4j/langchain4j/releases/tag/1.20.0)
 
-## Try it in your project
+## Time the return and the completion separately
 
 Have a fake model return an incomplete CompletableFuture. Call the service and pass its returned stage to the UI logic. Complete the fake from the test thread, then check what appears. In a second run use completeExceptionally and inspect the single terminal notification. The standalone JDK probe below isolates the two moments before you wire in the framework.
 

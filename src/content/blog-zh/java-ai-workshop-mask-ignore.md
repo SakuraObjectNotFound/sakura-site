@@ -1,20 +1,18 @@
 ---
 title: "核对损失函数忽略了多少标签"
-description: "有些标签坐满了教室，却不用参加考试。训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
+description: "训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-03，本文首次发布于 2026-12-12。
+三个标签里两个被忽略，剩下那个位置损失为 0.6。求有效位置的均值时，分母只有 1。
 
-训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2
@@ -39,7 +37,7 @@ class Demo {
 
 三批数据分别有两个、零个和一个有效标签。这里用已经计算好的单项损失代替模型前向过程。第一批是 1 和 3，最后一批是 8。中间那批的仪表盘该显示什么？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double total = 0;

@@ -1,20 +1,58 @@
 ---
-title: "Converting an invoice amount into exact cents"
-description: "Every cent counts. What should happen to half of one? A payment endpoint accepts integer cents. Make incompatible precision visible at the conversion boundary."
+title: "From an extracted invoice amount to integer cents in Java"
+description: "Follow an invoice through two Java 17 checks for fractional cents, negative amounts and integer overflow."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "一分钱都不能少，半分钱又该怎么办？支付接口收整数分，解析字符串后应让小数精度不匹配在边界处显形。"
+summaryZh: "用两段 Java 17 程序区分半分、负数和整数越界，检查发票字段进入支付接口时丢失了什么。"
 ---
 
-Archive date 2026-08-20. First published on 2026-12-12.
+<a id="case-java-extract-cents"></a>
 
-A payment endpoint accepts integer cents. Make incompatible precision visible at the conversion boundary.
+## Who decides what to do with half a cent?
 
-## Run the three inputs on Java 17
+An invoice for 19.90 should produce 1,990 cents. A second amount, 0.005, falls between cents. Detect that at conversion time so the caller can apply its own rounding policy.
+
+Save the example as `ExtractCents.java` and run `java ExtractCents.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+
+```java
+import java.math.BigDecimal;
+import java.util.*;
+
+public class ExtractCents {
+  static String cents(String s) {
+    try {
+      var n = new BigDecimal(s);
+      return n.signum() < 0 ? "review" : n.movePointRight(2).toBigIntegerExact().toString();
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      return "review";
+    }
+  }
+
+  public static void main(String[] args) {
+    var actual1 = cents("19.90");
+    if (!Objects.equals(actual1, "1990")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = cents("0.005");
+    if (!Objects.equals(actual2, "review")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+1990
+review
+```
+
+Moving the decimal point gives 1990 in the first case and half a cent in the second. Only the former converts exactly.
+
+Assume the field has passed syntax and length checks. `BigDecimal` also accepts exponents and a null input would throw a NullPointerException. The invoice path flags negatives for review. Reversals need their own policy. Storing approved amounts in a 32-bit column adds a separate range check.
+
+## How many cents fit in the settlement column?
 Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.math.*;
@@ -72,12 +110,11 @@ I also test a negative reversal for sign and unit preservation. A value already 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [Checking halfway cases in decimal rounding](/blog/java-workshop-round-even/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
-- [Adding one calendar month to a billing date](/blog/java-workshop-period/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
 
-Try 0.001 and an amount outside the integer range. Both deserve explicit error handling.
+Even a neat result of 1,990 cents sends me back to the invoice. If the extractor read “1,990 cents” as “1,990 dollars”, both programs would happily return whole numbers. The unit beside the original figure gives a reviewer a way to catch that error.
 
 ## A question to consider
 

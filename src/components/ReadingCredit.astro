@@ -12,6 +12,9 @@ interface Props {
 const { lang, source, title, basis, label, publicDomain, category } = Astro.props;
 const zh = lang === 'zh';
 const wiki = new URL(source).hostname === 'zh.wikisource.org';
+const history = new URL(source);
+history.hash = '';
+history.searchParams.set('action', 'history');
 const scope = publicDomain
   ? (zh ? '中文底本与本站译文' : 'Source text and site translation')
   : category === 'technology' ? (zh ? '技术选读与出处' : 'Technical commentary and source')
@@ -28,7 +31,8 @@ const contact = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent((zh ? '出�
     : 'The public-domain label applies to the original work. Modern annotations, editions and other translations may carry separate rights. The Chinese text may use simplified characters and updated punctuation.'}</p>
     : <p>{zh ? '原作权利由相应权利人保留。此页为本站导读，英文版翻译本站导读。' : 'The underlying work remains with its rights holders. The English edition covers this site’s commentary.'}</p>}
   {wiki && <p>{zh ? '底本由维基文库贡献者整理。涉及其受许可的编辑内容时，按来源页标明的条款及' : 'Transcription by Wikisource contributors. For licensed editorial contributions, see the source page and '}
-    <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>{zh ? ' 处理。' : '.'}</p>}
+    <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>{zh ? ' 处理。' : '. '}
+    <a href={history.href} target="_blank" rel="noopener noreferrer">{zh ? '查看底本修订历史和贡献者' : 'Source history and contributors'} ↗</a></p>}
   <p>{zh ? '本站编写与翻译' : 'Site editing and translation'} · <a href={zh ? '/zh/about/' : '/about/'}>{AUTHOR}</a>　<a href={contact}>{zh ? '纠错或提出权利请求' : 'Report an error or rights concern'}</a></p>
 </details>
 <style>

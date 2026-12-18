@@ -4,7 +4,7 @@ weight: 20
 title: "背影"
 description: "多年后读父亲的信，浦口站台又近在眼前。陪朱自清再等一等那个买橘子的人。附原文和英文新译。"
 byline: "朱自清"
-signal: "经典散文 · 公版全文"
+signal: "朱自清 · 1925 年散文与细读"
 sourceLabel: "在维基文库校对公版原文"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%83%8C%E5%BD%B1"
 sourceDate: "1925-11-22"

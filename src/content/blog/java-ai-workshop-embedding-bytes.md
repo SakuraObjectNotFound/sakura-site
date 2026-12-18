@@ -1,21 +1,19 @@
 ---
 title: "Estimating payload bytes per embedding"
-description: "Weigh the vectors before packing them into an index. Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes."
+description: "Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes."
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "向量还没装进索引，先称一次净重。每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
+summaryZh: "每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
 ---
 
-Archive date 2026-08-27. First published on 2026-12-12.
+One million 768-dimensional vectors at four bytes per value occupy 3,072,000,000 bytes before indexing. Enter about 2.86 if the capacity sheet uses GiB.
 
-Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 512
@@ -38,7 +36,7 @@ class Demo {
 
 I am migrating a million 768-dimensional vectors from four bytes per component to two. A rollback window requires both versions to coexist. Which number should I circle on the capacity sheet?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 long elements = 1_000_000L * 768;

@@ -1,9 +1,9 @@
 ---
 title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
-description: "Before blaming the writer, check the librarian. Measure coverage with Recall@k, then evaluate the answer separately in Spring AI."
-summaryZh: "答错了，先别让模型独自写检讨。用 Recall@k 查资料有没有找齐，再用 Spring AI 单独验收回答。"
+description: "Use Recall@k to check evidence coverage and Spring AI to evaluate claims against the retrieved passages."
+summaryZh: "先用 Recall@k 检查所需证据是否找齐，再用 Spring AI 核对回答中的每条主张。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false

@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-10-13", "source": "https://arxiv.org/abs/2610.18784v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 在交接之后改一行数据
+CarryOn 讨论如何保存任务进展。交接材料里若只记着“已完成”，后来的人难以判断这个勾对应哪一版输入。
+
+## 案例 · 在交接之后改一行数据
 
 假设一份月报已完成清洗和汇总，图还没画。交接时留下输入版本、汇总表位置、核对过的总数以及待画的图。
 
 接手前先改一行原始数据。下一轮应当能找出受影响的汇总，重算后再画图。记录它重复做了哪些步骤，又跳过了哪些依赖已变化的步骤。
 
-### 论文原文
+### 研究出处
 
 [Pack Light, CarryOn: Building Object-Oriented Context for Long-Horizon Agents · arXiv v1 · 2026-10-13](https://arxiv.org/abs/2610.18784v1)
 

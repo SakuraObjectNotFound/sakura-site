@@ -1,19 +1,16 @@
 ---
 title: "Pack passages into a fixed context budget"
-description: "You have one suitcase of context. Which passages get packed? After reserving space for the question and answer, pack pre-tokenised passage lengths in rank order. Skip an oversized passage so a later short one still fits."
+description: "Which passages get packed? After reserving space for the question and answer, pack pre-tokenised passage lengths in rank order. Skip an oversized passage so a later short one still fits."
 pubDate: "2026-08-11"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "上下文只剩一个行李箱，哪几段证据先装？为问题和输出预留空间后，只剩少量 token。例子接收已经分词的长度，跳过装不下的段落，保留原始优先级。"
+summaryZh: "为问题和输出预留空间后，只剩少量 token。例子接收已经分词的长度，跳过装不下的段落，保留原始优先级。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-11. Written and first posted on 12 December 2026.
 
 A long passage will not fit in the space left. Two shorter passages farther down the ranking will fit together. The decision to stop or keep looking determines which evidence the model actually receives.
 
-## Run the experiment
-
-Save the example as `RagContextPack.java` and run `java RagContextPack.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagContextPack.java`
 
 ```java
 import java.util.*;
@@ -42,7 +39,7 @@ public class RagContextPack {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [1, 2]
@@ -55,7 +52,7 @@ Skip eight, then three and two exactly fill the allowance. Returning indexes kee
 
 The first passage gives a return period, the second lists exceptions and the third explains shipping. The first two form a single piece of evidence. With a budget of ten, which packing rule might imply universal eligibility?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var costs = List.of(6, 5, 4);

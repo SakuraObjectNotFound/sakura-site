@@ -1,21 +1,19 @@
 ---
 title: "Computing the effective batch with gradient accumulation"
-description: "The GPU serves small portions. How many make a batch? Two data-parallel replicas process eight examples each and accumulate several microsteps before an update."
+description: "Two data-parallel replicas process eight examples each and accumulate several microsteps before an update."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "显存只装得下一小份，攒几份才算一批？两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
+summaryZh: "两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
 ---
 
-Archive date 2026-02-07. First published on 2026-12-12.
+Two workers each take four microsteps with three examples per step. With distinct inputs and full batches, one update covers 24 examples.
 
-Two data-parallel replicas process eight examples each and accumulate several microsteps before an update.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 16
@@ -38,7 +36,7 @@ class Demo {
 
 A microstep carries sixteen samples across replicas. I planned four steps but only three remain. I use a scalar for each step's mean contribution and make the final step larger to expose the normalization choice.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double[] means = {1, 1, 4};

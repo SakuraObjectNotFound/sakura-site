@@ -4,7 +4,7 @@ weight: 14
 title: "塞翁失马"
 description: "邻居们先别急着道贺，也别忙着安慰。这家人的账，今天还算不完。"
 byline: "《淮南子·人间训》"
-signal: "公版古典寓言"
+signal: "《淮南子》节选 · 原文与白话"
 sourceLabel: "在中国哲学书电子化计划阅读原文"
 sourceUrl: "https://ctext.org/huainanzi/ren-xian-xun/zhs"
 sourceDate: "西汉时期"

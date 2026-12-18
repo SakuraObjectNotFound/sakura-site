@@ -1,18 +1,15 @@
 ---
 title: "衡量自动放行结果的精确率"
-description: "今天一单都没放行，精确率该给自己打几分？运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
+description: "运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
 pubDate: "2026-11-21"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-21，实际撰写并上线于 2026-12-12。
 
 翻开四张已经自动放行的工单，其中三张经核对确实该放行。这次审计能回答一个很具体的问题：交给系统放行的单里，有多少张判对了？先把分母圈出来。
 
-## 运行实验
-
-将示例保存为 `DecisionPrecision.java`，用 JDK 17 执行 `java DecisionPrecision.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionPrecision.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class DecisionPrecision {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 OptionalDouble[0.75]
@@ -49,7 +46,7 @@ OptionalDouble.empty
 
 自动放行的一千单里，九百单来自常规队列，一百单来自特殊队列。每组随机抽十单，分别发现零次和两次错放。把两组直接相加得到九成，这个数适合写进全站报告吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double routine = precision(10, 0).orElseThrow();

@@ -1,18 +1,15 @@
 ---
 title: "按错误成本比较两种审批阈值"
-description: "放错一个和拦错一个，代价可能差好几个零。错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
+description: "错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
 pubDate: "2026-11-18"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-18，实际撰写并上线于 2026-12-12。
 
 审批会上常会听到一句话：第二套规则错得更多。把错放的单和错拒的单分别摊开，如果两种错误的代价不同，这场比较就可能得出另一个结论。
 
-## 运行实验
-
-将示例保存为 `DecisionCost.java`，用 JDK 17 执行 `java DecisionCost.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionCost.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class DecisionCost {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 7
@@ -47,7 +44,7 @@ public class DecisionCost {
 
 同一份人工标注上，宽松策略错放 3 次、错拒 2 次，严格策略错放 1 次、错拒 8 次。产品同学说严格策略总共错得更多。我们能算出在哪个价位该换策略吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 System.out.println(cost(3, 2) + " " + cost(1, 8));

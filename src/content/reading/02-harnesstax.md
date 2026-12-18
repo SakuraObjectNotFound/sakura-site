@@ -17,8 +17,8 @@ readBasisEn: "Paper abstract and public research record; the record describes a 
 readBasisZh: "依据论文摘要与公开记录；研究系统比较了生产级框架及其组件。"
 authorNoteEn: "The useful question here is the size of the harness tax: how much time, money, and reliability change when a model works inside a particular system. I like that the study separates the full harness from individual components. That gives engineering teams a route to test their own tool loop, context handling, and recovery behavior one piece at a time."
 authorNoteZh: "这项研究提出一个实用问题：运行框架会带来多少时间、费用和可靠性变化？我关注到它把完整框架与单个组件分开研究。工程团队可以据此逐项评估自己的工具循环、上下文管理和失败恢复方式。"
-questionEn: "If you removed one layer from your coding-agent setup, which result would you measure first: cost, completion rate, or recovery time?"
-questionZh: "如果从你的编码智能体配置中移除一个环节，你会先测量成本、完成率还是恢复时间？"
+questionEn: "Two agents fix the same bug. One takes three extra attempts and the other needs a human restart. How would you record both costs?"
+questionZh: "两个助手都修好了同一个错误。一个多花了三次尝试，另一个需要人重启一次，怎样记下这两种代价？"
 publicDomain: false
 ---
 

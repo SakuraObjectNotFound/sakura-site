@@ -1,18 +1,15 @@
 ---
 title: "计算一次检索是否命中证据"
-description: "检索带回十份材料，里面有一份能作证吗？工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
+description: "工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
 pubDate: "2026-08-03"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-03，实际撰写并上线于 2026-12-12。
 
 证据排在第二位时，取一段和取两段会给同一道题记出不同结果。发布评测数字时写清取了几段，也保留这道题的证据编号，才能把命中还原出来。
 
-## 运行实验
-
-将示例保存为 `RagUniqueHit.java`，用 JDK 17 执行 `java RagUniqueHit.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagUniqueHit.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class RagUniqueHit {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false
@@ -46,7 +43,7 @@ true
 
 报销问题需要同时查到费用上限 A 和适用部门 B。榜单的前三条都指向 A，第四条才出现 B。把“至少找到一条”和“所需资料齐全”放在同一次循环里计算。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var ranked = List.of("A","A","A","B");

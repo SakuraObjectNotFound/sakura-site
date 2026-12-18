@@ -1,21 +1,19 @@
 ---
 title: "Turning mean negative log likelihood into perplexity"
-description: "Perplexed by the perplexity dashboard? An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation."
+description: "An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "屏幕上的困惑度把你也看困惑了？评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
+summaryZh: "评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
 ---
 
-Archive date 2026-07-30. First published on 2026-12-12.
+Suppose the correct token always has probability one quarter. Its mean negative log likelihood is ln 4. Exponentiating should recover a perplexity of four.
 
-An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1.00
@@ -40,7 +38,7 @@ class Demo {
 
 One passage has one scored token and perplexity eight. Another has three and perplexity two. Five and three and a half are tempting answers for the combined report. I return to the quantity that adds across tokens.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double nll = Math.log(8) + 3 * Math.log(2);

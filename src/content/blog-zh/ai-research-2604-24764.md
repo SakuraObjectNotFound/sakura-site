@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-27", "source": "https://arxiv.org/abs/2604.24764v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 绕杯子走一圈
+World-R1 关注视频里的空间约束。镜头回到出发点时，把杯把和桌边两个参照物一起对齐，能排除一部分相机偏移。
+
+## 案例 · 绕杯子走一圈
 
 在杯把正对镜头时做个标记，让镜头沿桌边绕一周。挑出杯把消失前、重新露出时和回到起点的三帧，按拍摄顺序排开。
 
 记录杯把接在杯身的高度、开口方向和数量。正面看起来合理的杯子，可能在遮挡后多出一个把手。这样的错位尤其值得回看中间几帧。
 
-### 论文原文
+### 研究出处
 
 [World-R1: Reinforcing 3D Constraints for Text-to-Video Generation · arXiv v1 · 2026-04-27](https://arxiv.org/abs/2604.24764v1)
 

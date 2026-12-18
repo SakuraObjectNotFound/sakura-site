@@ -1,9 +1,9 @@
 ---
 title: "给视觉模型的配置做一次往返检查"
-description: "视觉配置出去旅行一圈，回来少带了什么？Transformers 4.57.6 修正了 Qwen2-VL 与 Qwen2.5-VL 配置保存后再读取时的模型类型。准备离线模型包时，权重没动，装载入口也可能已经变了。"
+description: "保存再加载一份视觉模型配置，逐项检查嵌套字段与默认值是否发生变化。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 Transformers 4.57.6 修正了 Qwen2-VL 与 Qwen2.5-VL 配置保存后再读取时的模型类型。准备离线模型包时，权重没动，装载入口也可能已经变了。 [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
 
-## 在项目里验证
+## 比较保存前后的视觉配置
 
 选一份本地已有的配置，记下来源版本和顶层 model_type。用 AutoConfig.from_pretrained 读取本地目录，调用 save_pretrained 写到一个新的空目录，再从新目录读取一次。分别记下两次配置对象的类名、model_type 和保存文件里的对应字段。第二个目录要独立存在，否则旧文件可能替你补全缺项。
 

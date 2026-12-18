@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI 教程", "工作方法"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 把四条更新放回周报
 
 模板只收四项：“U1 搜索索引重建完成；U2 移动端测试仍缺一台设备；U3 负责人周三前确认借机；U4 发布日期尚未决定。”报告读者是项目经理，需要知道完成了什么、被什么卡住、接下来谁应该补信息。发布按钮始终留给人。
 

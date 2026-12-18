@@ -1,20 +1,18 @@
 ---
 title: "交叉编码重排需要多少候选对"
-description: "重排器今天得安排多少场一对一面试？一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
+description: "一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-06-18，本文首次发布于 2026-12-12。
+两个问题各取五篇文档，即使有一篇两边都命中，它也要分别和两个问题配对。送进重排器的仍是十对。
 
-一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 12
@@ -37,7 +35,7 @@ class Demo {
 
 检索器为“怎么退票”和“退款几天到账”分别召回资料。票务说明 A 在第一个问题下被两路检索同时找到，第二个问题也找到了 A。重排之前去重，送给模型的任务还剩几份？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Pair(String query, String doc) {}

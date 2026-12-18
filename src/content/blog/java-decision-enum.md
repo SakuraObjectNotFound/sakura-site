@@ -1,19 +1,16 @@
 ---
 title: "Map a model routing decision to a domain enum"
-description: "The model invented a fourth option. Nobody told the enum. Only billing and delivery have automatic queues. Map a model choice to a local enum with a review path, retaining the raw choice for vocabulary analysis."
+description: "Nobody told the enum. Only billing and delivery have automatic queues. Map a model choice to a local enum with a review path, retaining the raw choice for vocabulary analysis."
 pubDate: "2026-11-10"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "模型发明了第四个选项，业务枚举可没收到通知。客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
+summaryZh: "客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-10. Written and first posted on 12 December 2026.
 
 The model returns D. Dispatch needs a queue with a business name. A small mapping table gives D a destination and gives an unfamiliar answer somewhere to go without silently creating a new queue.
 
-## Run the experiment
-
-Save the example as `DecisionEnum.java` and run `java DecisionEnum.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionEnum.java`
 
 ```java
 import java.util.*;
@@ -43,7 +40,7 @@ public class DecisionEnum {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 DELIVERY
@@ -56,7 +53,7 @@ D maps to the delivery enum. An unknown token reaches review without exposing pr
 
 The review queue grows after a release. Responses contain lowercase letters, padded codes and a recurring `R` that might indicate a new category. A count of fallback decisions alone offers little help in finding the owner.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var unknown = new java.util.TreeMap<String, Integer>();

@@ -1,11 +1,12 @@
 ---
 title: "When a retry posts the same reply twice, keep a receipt"
-description: "Lose the response after a successful commit, then interrupt a write halfway through. A runnable SQLite example shows where an idempotency key earns its keep."
+description: "Replay a forum submission in SQLite and check how to prevent duplicate comments after a connection drops."
 pubDate: "2026-12-15"
 tags: ["Deep dives","SQLite","API","Transactions"]
-summaryZh: "按一次发送，论坛里冒出两条一模一样的留言。给回复配一张能查到的回执，在数据库提交前后各断一次，弄清幂等键究竟保护哪一段。"
+summaryZh: "在 SQLite 里重放一次论坛发帖请求，检查连接中断之后怎样避免同一条留言被保存两次。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 You spend ten minutes writing a forum reply. Send spins, the request times out and you try again. Two identical replies appear. Someone helpfully asks whether the forum has acquired an echo.

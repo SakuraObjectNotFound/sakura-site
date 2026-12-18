@@ -6,18 +6,20 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-06", "source": "https://arxiv.org/abs/2601.03233v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "手还没碰到门，敲门声先响了？沿着 LTX-2 的音画分支找时间线索，给声画同步做个体检。"
 ---
 
-## What do three frames sound like?
+LTX-2 brings audio and video generation together. This exercise isolates one event, the gap between a knuckle touching a door and the sound it makes.
+
+## Worked example · What do three frames sound like?
 
 Take a test clip recorded at 25 frames per second. A knuckle touches the door in frame 40 and the knock lands in frame 43. The three-frame gap is 120 milliseconds. Give late sounds a positive sign.
 
 Now try two knocks. One lands 120 ms late and the other 120 ms early. The signed mean is zero. Keep the individual offsets and their absolute values to see how far each knock missed its cue.
 
-### Research paper
+### Research reference
 
 [LTX-2: Efficient Joint Audio-Visual Foundation Model · arXiv v1 · 2026-01-06](https://arxiv.org/abs/2601.03233v1)
 

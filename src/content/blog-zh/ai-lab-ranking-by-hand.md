@@ -1,12 +1,12 @@
 ---
 title: "搜索结果排到第几条才有用？手算一次 MRR@5"
-description: "答案从第二名滑到第四名，分数会心疼多少？三次查询、两次命中，拿张纸算一遍 MRR@5。"
+description: "三次查询只有两次命中。手算 MRR@5，再把其中一条答案从第二名移到第四名，看总分如何变化。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 

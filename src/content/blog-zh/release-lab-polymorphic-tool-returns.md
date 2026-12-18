@@ -1,9 +1,9 @@
 ---
 title: "两种返回类型，共用一组反序列化验收用例"
-description: "两个子类共用一扇门，出来时还认得自己吗？LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。"
+description: "让同一个工具返回两种类型，沿序列化和反序列化过程核对类型标识与字段。"
 pubDate: 2026-05-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.14.0 增加对多态返回值和工具参数的支持。Java 端有两个子类，并不能单独证明调用方能把两类响应区分开。 [langchain4j/langchain4j 1.14.0 · 2026-04-30](https://github.com/langchain4j/langchain4j/releases/tag/1.14.0)
 
-## 在项目里验证
+## 轮流读取两种返回类型
 
 在自己的序列化约定中给配送和自提分别约定 kind 标签。配送样本只带街道，自提样本只带门店编号。测试先用生产配置逐一解码，检查得到的具体类型及其专属字段；随后送一个陌生标签，确认应用能给出可识别的失败结果。标签名称由应用定义，测试与它保持一致。
 

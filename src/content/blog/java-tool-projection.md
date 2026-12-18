@@ -1,19 +1,16 @@
 ---
 title: "Project a tool reply onto the fields needed for an answer"
-description: "The tool delivered a banquet. The model ordered a side dish. A shipping question needs the parcel status. The service object also contains staff notes. Project known fields and preserve the distinction between absent and blank values."
+description: "The model ordered a side dish. A shipping question needs the parcel status. The service object also contains staff notes. Project known fields and preserve the distinction between absent and blank values."
 pubDate: "2026-07-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "工具回了一大包，模型其实只点了一小份。客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
+summaryZh: "客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-29. Written and first posted on 12 December 2026.
 
 An order lookup can return a dozen fields when a customer reply needs only status and an arrival estimate. Build the tool response from those named fields so internal notes stay at the service boundary.
 
-## Run the experiment
-
-Save the example as `ToolProjection.java` and run `java ToolProjection.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolProjection.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class ToolProjection {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 {status=sent}
@@ -50,7 +47,7 @@ The memo never enters the first projection. An empty ETA remains present in the 
 
 A delivery tool originally returned status and arrival time. Its new version adds a warehouse note, a display color and an internal ID. Include an order without an estimate and test both additions and omissions.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var base = Map.of("status","sent","eta","Friday");

@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "把一张特征图的每条扫描线变成一行，检查下游按行求和的含义。用 0 到 119 的整数把分组错误变成可手算的差值。"
 ---
 

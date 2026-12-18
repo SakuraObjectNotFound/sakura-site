@@ -1,18 +1,18 @@
 ---
 title: "A review band for probabilistic routing"
-description: "Give an indecisive classifier a human review desk. LangChain4j 1.21.0 introduced the experimental DecisionModel for typed answers with probabilities. Routing a support ticket also requires deciding which mistakes are acceptable."
+description: "Use separate calibration and evaluation sets to estimate manual review demand at different confidence thresholds."
 pubDate: 2026-10-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "分类器答得犹犹豫豫，替它留一把人工复核的椅子。LangChain4j 1.21.0 公布了实验性的 DecisionModel，可以返回类型化答案与概率。是否把一条客服请求直接路由出去，还取决于你愿意承担哪种误分。"
+summaryZh: "把校准集和检查集分开，估算调整置信度阈值后还有多少请求要送人工复核。"
 ---
 
 LangChain4j 1.21.0 introduced the experimental DecisionModel for typed answers with probabilities. Routing a support ticket also requires deciding which mistakes are acceptable. [langchain4j/langchain4j 1.21.0 · 2026-10-02](https://github.com/langchain4j/langchain4j/releases/tag/1.21.0)
 
-## Try it in your project
+## A sample on each side of the review band
 
 Split labelled requests into separate calibration and check sets. On the calibration set, group by confidence and count both examples and mistakes in every band. Pick a threshold for review. On the untouched set, count automatic routes, incorrect automatic routes and cases sent to a person. Saved probabilities are sufficient for this exercise.
 

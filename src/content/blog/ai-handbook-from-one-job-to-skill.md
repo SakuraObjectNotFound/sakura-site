@@ -8,9 +8,10 @@ tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
 summaryZh: "上周的周报写得好，别连上周的日期一起复用。把判断步骤、当周材料和验收条件拆成一个 Skill。"
+updatedDate: "2026-12-18"
 ---
 
-## A working method
+## A missing deadline in a two-task fixture
 
 Prepare a blank template, a two-task fixture and a reference report. Specify that tasks with no due date go under “to confirm”. On the next run, inspect that group before checking the totals. Keep sending the report to the team as a separate human action so a draft remains reviewable.
 

@@ -1,20 +1,18 @@
 ---
 title: "纽约换钟日到底有多少小时"
-description: "纽约的钟一拨，今天的工时表就值得再看一眼。日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。"
+description: "日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-21，本文首次发布于 2026-12-12。
+纽约的春季换钟日，从当地零点走到下一个零点只过了 23 小时。若定时任务直接加 24 小时，就会落在次日凌晨一点。
 
-日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.time.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 23
@@ -39,7 +37,7 @@ class Demo {
 
 我给纽约的值班记录排时间，发现两条记录都写着 2024 年 11 月 3 日 01:30。按文本去重会少一条。这个本地时间有两个合法偏移量，把它们都取出来，才知道两次打卡隔了多久。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var zone = ZoneId.of("America/New_York");

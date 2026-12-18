@@ -1,8 +1,8 @@
 ---
 title: "升级 Python 依赖时，怎样查出旧调用会在哪里失败？"
-description: "同一句 Python 调用，三个版本的函数签名，谁先举手说接不住？先验参数绑定，再挑集成测试。"
+description: "把一组 Python 参数分别绑定到三个版本的函数签名上，筛出需要进一步跑集成测试的调用。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false

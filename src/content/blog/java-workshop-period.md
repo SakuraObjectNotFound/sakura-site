@@ -1,21 +1,19 @@
 ---
 title: "Adding one calendar month to a billing date"
-description: "Walk the same number of days from February and March. Where do you land? A subscription renews by calendar month. Check month-end dates in leap years and ordinary years."
+description: "A subscription renews by calendar month. Check month-end dates in leap years and ordinary years."
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "同样走这么多天，二月和三月给出的答案一样吗？续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
+summaryZh: "续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
 ---
 
-Archive date 2026-08-11. First published on 2026-12-12.
+In a common year, 28 days take you from 1 February to 1 March. Another 28 days leave you in March.
 
-A subscription renews by calendar month. Check month-end dates in leap years and ordinary years.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.time.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2024-02-29
@@ -40,7 +38,7 @@ class Demo {
 
 A subscription starts on the final day of January. February looks fine, but the March reminder fires two days early. I compared a schedule advanced from the last run with one recalculated from the original agreement.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var anchor = LocalDate.of(2024, 1, 31);

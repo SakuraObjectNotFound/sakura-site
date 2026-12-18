@@ -3,8 +3,8 @@ category: short-fiction
 weight: 9
 titleEn: "Rebirth"
 titleZh: "再生"
-descriptionEn: "Nine stories, nine chances to look at life again. Liu Tzu-chieh asks where a fresh start might begin."
-descriptionZh: "九篇小说，九次重新打量生活的机会。翻开刘梓洁的《再生》，想想一个人可以从哪里重新开始。"
+descriptionEn: "Read one long title from Liu Zijie’s collection aloud. Pause at a different comma and notice who comes into focus first."
+descriptionZh: "把刘梓洁的一个长篇名分几次念完。停在不同的逗号上，最先浮现的人就会变。"
 bylineEn: "Liu Zijie · short-story collection"
 bylineZh: "刘梓洁 · 短篇小说集"
 signalEn: "2026 Taiwan Literature Award Gold Book grand prize"
@@ -32,8 +32,6 @@ Say the title “Rebirth, Ryoko, and a Stay in Atami with a Ghost” aloud. Paus
 
 Read the opening and note which part of the title comes into focus first. If you have the whole collection, return to that title after the ninth story. What does the word on the cover ask you to carry from one story to the next?
 
-## Keep a story notebook
+## Save “and” for the next breath
 
-For each story, record the narrator, the central choice, one detail that returns, and the point where your understanding changes. Keep the notes short enough to compare across all nine pieces. After finishing the collection, group the stories by repeated questions or images.
-
-Then choose one ending and describe its effect in two versions: what the story explains, and what it leaves for the reader. This exercise helps identify how short fiction controls information. It also gives a reason to return to an earlier passage after the collection has changed your expectations.
+Stop after Ryoko and the short list sounds complete. Draw breath for “and” and Atami arrives with a ghost in tow. The title alone gives us a reason to double back. Does rebirth sound as certain on the second reading?

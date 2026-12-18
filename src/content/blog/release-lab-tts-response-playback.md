@@ -1,18 +1,18 @@
 ---
 title: "Following a Java speech response into the player"
-description: "The API says success. The speaker has yet to comment. LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns?"
+description: "Keep response headers and audio bytes from a speech request to check media type, decoding and playback."
 pubDate: 2026-07-18
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "接口说成功，喇叭怎么还没开口？LangChain4j 1.18.0 增加了 OpenAI 文字转语音支持。HTTP 调用成功之后，仍要查音频字节有没有按正确格式送到播放器。"
+summaryZh: "保存一次语音生成的响应头和音频数据，依次检查内容类型、解码和实际播放。"
 ---
 
 LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns? [langchain4j/langchain4j 1.18.0 · 2026-07-17](https://github.com/langchain4j/langchain4j/releases/tag/1.18.0)
 
-## Try it in your project
+## Before pressing play
 
 Record a short audio clip yourself and use it as a local response fixture. Pass it through the application’s real output path. Record the byte count, content type and duration reported by the player. Try a truncated copy as well and observe whether the UI reports a decode error or simply ends early. Apply the same checks to a saved provider response if one is available. A file extension alone tells you little about the bytes.
 

@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 关闭文件，再打开
+OS-Omni 的跨应用任务让验收多了一步。屏幕上看见一个日期，离指定文件真正保存了它还差一次重新打开。
+
+## 案例 · 关闭文件，再打开
 
 在练习目录里准备两份同名表格，让助手把邮件里的日期填入指定文件的 C4。先看单元格是否正确，再关闭应用，从指定目录重新打开。
 
 记录完整路径、单元格值和另一份表格的状态。这样可以把填错位置、保存到了副本和修改未落盘三种情况分开。
 
-### 论文原文
+### 研究出处
 
 [OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms · arXiv v1 · 2026-11-25](https://arxiv.org/abs/2611.34232v1)
 

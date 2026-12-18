@@ -1,20 +1,18 @@
 ---
 title: "计算无补零音频窗口的帧数"
-description: "音频还剩半个窗口，也想算一帧？窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
+description: "窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-09-03，本文首次发布于 2026-12-12。
+窗口宽 400 个采样点，步长 160。第 559 个点到来时还只有一帧，再收一个就能凑齐第二帧。
 
-窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 0
@@ -37,7 +35,7 @@ class Demo {
 
 我把 560 个采样点从中间切开。每包 280 个，单独处理都够不上 400。整段却能开出两扇窗。流式程序得带走多少旧数据，才能和离线结果一致？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int available = 0, start = 0;

@@ -1,18 +1,15 @@
 ---
 title: "用事件序号识别会话回放的缺口"
-description: "第一、二、四条消息都在，第三条去哪儿了？发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
+description: "发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
 pubDate: "2026-10-25"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-25，实际撰写并上线于 2026-12-12。
 
 屏幕最后显示到第 3 条事件。重连后收到 4，下一条却是 6。此时最有用的信息是缺少 5，知道它的编号，客户端就能向服务端要求补回确定的一段。
 
-## 运行实验
-
-将示例保存为 `SessionSequence.java`，用 JDK 17 执行 `java SessionSequence.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionSequence.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class SessionSequence {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 5
@@ -50,7 +47,7 @@ public class SessionSequence {
 
 客户端已经显示到第十号事件。重连后，服务端有时从十号再发一次，有时直接发十二号。两种情况都会触发顺序检查，哪一种还能继续把文字显示给用户？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (var stream : List.of(List.of(10,11,12), List.of(12,13), List.of(11,11,12))) {

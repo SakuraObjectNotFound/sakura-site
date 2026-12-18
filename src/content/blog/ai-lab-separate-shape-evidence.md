@@ -8,9 +8,10 @@ tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
 summaryZh: "便条上只有日期和事项，JSON 里怎么多了个负责人？先验格式，再追问这人从哪儿来的。"
+updatedDate: "2026-12-18"
 ---
 
-## Exercise and reference answer
+## A record without an assigned owner
 
 The note says “Update the price list on Friday. Owner pending.” Require action and owner, allowing a null owner. Candidate A reads {"action":"update price list","owner":"Lee"} and B reads {"action":"update price list","owner":null}. Check keys and types first, then trace each value to the note. Both pass the first check. Only B is supported by the note. Repeat after adding “Lee confirmed ownership.”
 

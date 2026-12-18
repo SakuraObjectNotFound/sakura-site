@@ -1,21 +1,19 @@
 ---
 title: "Looking up the configuration effective at a timestamp"
-description: "A queue of settings waits backstage. Which one is on duty yet? Configuration changes at discrete times. A lookup needs the last key at or before the request."
+description: "Configuration changes at discrete times. A lookup needs the last key at or before the request."
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "配置排了一长队，先问问谁的生效时间已经到了。版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
+summaryZh: "版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
 ---
 
-Archive date 2026-01-17. First published on 2026-12-12.
+A discount runs throughout May and the next starts in July. A June lookup still finds the May key. Check the expiry date before applying it.
 
-Configuration changes at discrete times. A lookup needs the last key at or before the request.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 null
@@ -40,7 +38,7 @@ null
 
 Rule A starts at minute two and expires at five. Rule B starts at seven. I deliberately left a gap to see whether a nearest-entry lookup would quietly extend A.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Rule(String name, int end) {}

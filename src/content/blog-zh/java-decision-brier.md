@@ -1,18 +1,15 @@
 ---
 title: "给概率预测打 Brier 分数"
-description: "每次都说「九成把握」，月底可以算总账了。概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
+description: "概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
 pubDate: "2026-11-24"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-24，实际撰写并上线于 2026-12-12。
 
 模型给了 0.75 的概率。这行数字记进日志时还不能打分，得等真实结果回来。把同一个预测分别配上一次成功、一次失败，就能看出信心会怎样影响误差。
 
-## 运行实验
-
-将示例保存为 `DecisionBrier.java`，用 JDK 17 执行 `java DecisionBrier.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionBrier.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class DecisionBrier {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 0.0625
@@ -48,7 +45,7 @@ public class DecisionBrier {
 
 十张工单分成两组，五张来自新入口，五张来自旧入口。前一组只有一张确实要升级处理，后一组有四张。模型 A 统一报 0.5，模型 B 在两组分别报 0.8 和 0.2。两者平均都报五成，能拿这件事说明预测一样好吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (double p : new double[]{0.5, 0.8, 0.2}) {

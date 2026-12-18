@@ -1,19 +1,16 @@
 ---
 title: "Detect duplicate invoice lines by source position"
-description: "One purchase, two appearances on the invoice. The same product can legitimately appear twice. Use a unique source position for each line, adding a page number on multi-page invoices."
+description: "The same product can legitimately appear twice. Use a unique source position for each line, adding a page number on multi-page invoices."
 pubDate: "2026-06-28"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "发票只买过一次，明细怎么报了两遍？同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
+summaryZh: "同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-28. Written and first posted on 12 December 2026.
 
 Page two has a second line of its own. Reading that line once is different from reading page one’s second line twice. Keep the page number in the identifier so a reviewer can trace a duplicate to its source.
 
-## Run the experiment
-
-Save the example as `ExtractionDuplicates.java` and run `java ExtractionDuplicates.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ExtractionDuplicates.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ExtractionDuplicates {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true

@@ -1,16 +1,17 @@
 ---
 title: "What belongs in an agent skill"
-description: "Pack an Agent Skill for its first day on the job. Which instructions, references and helper files will it need when the task arrives?"
+description: "Write a skill for a monthly report and test its trigger with an unrelated request."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "给助手写份能用的交接说明。把 Agent Skill 里的步骤、参考材料和辅助文件摆开，看看哪些该随任务一起出现。"
+summaryZh: "用一份月报试写技能说明，再用一个无关请求检查助手能否判断何时该用它。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+An agent skill packages instructions for a recurring task. Its SKILL.md file describes when and how to use it. Examples and scripts can travel alongside it.
 
 For a monthly report, specify when the skill applies, which fields it reads and which table it produces. Include a checked miniature example. Try “summarise April tickets” as a matching request and “what is a ticket?” as a boundary case. Change the example figures to make sure the procedure handles fresh input.
 

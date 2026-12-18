@@ -1,21 +1,19 @@
 ---
 title: "Lowercasing protocol keys with a fixed locale"
-description: "A protocol key picks up a local accent when the locale changes. Two hosts with different regional settings must derive the same ASCII key for a header adapter."
+description: "Two hosts with different regional settings must derive the same ASCII key for a header adapter."
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "同一段协议键，换个地区设置竟然有了乡音。请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
+summaryZh: "请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
 ---
 
-Archive date 2026-04-20. First published on 2026-12-12.
+Lowercasing ID under a Turkish locale can give a dotless ı. For protocol keys defined in English, the server’s default locale should have no say.
 
-Two hosts with different regional settings must derive the same ASCII key for a header adapter.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 id
@@ -40,7 +38,7 @@ index
 
 An indexer writes a product key and a query service recreates it. I supply two locales in one process to isolate the effect of case conversion without changing the host or touching the database.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var tr = Locale.forLanguageTag("tr");

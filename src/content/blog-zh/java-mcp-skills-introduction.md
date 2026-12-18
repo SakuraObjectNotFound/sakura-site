@@ -1,8 +1,8 @@
 ---
 title: "用 Java 查一笔订单，读懂 MCP 和 Skill"
-description: "包裹寄出了，AI 怎么连周五送到都敢保证？跟着订单 A17 走进 Java 服务，看 MCP 查到了什么、Skill 又该教助手怎么说。"
+description: "通过一次订单查询区分模型提出的调用、Java 服务执行的操作、MCP 连接和可复用的技能说明。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false

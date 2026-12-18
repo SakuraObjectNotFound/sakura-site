@@ -1,9 +1,9 @@
 ---
 title: "WeChat Mini Program + Spring Boot AI Backend: Architecture Notes"
-description: "The mini program has one little chat box. Follow a WeChat message backstage to meet the Spring Boot services doing the work."
-summaryZh: "小程序里只有一个对话框，后台却坐了好几位同事。顺着一条微信消息看看 Spring Boot 怎么分工。"
+description: "Trace one WeChat Mini Program message through identity, session handling and a model call in Spring Boot."
+summaryZh: "沿一条微信小程序消息追踪 Spring Boot 后端，区分用户身份、会话状态和模型调用的职责。"
 pubDate: 2026-10-28
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
 draft: false

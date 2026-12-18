@@ -1,19 +1,16 @@
 ---
 title: "Pass immutable artefact references between steps"
-description: "A long document could use a permanent address instead of another moving van. Hand the next node a document key and immutable revision instead of a long draft. Verify both on read so replay does not silently pick up a later edit."
+description: "Hand the next node a document key and immutable revision instead of a long draft. Verify both on read so replay does not silently pick up a later edit."
 pubDate: "2026-12-10"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "长文档来回搬太累，给它一个指得准的地址。子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
+summaryZh: "子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-12-10. Written and first posted on 12 December 2026.
 
 The next step in a workflow often needs a reference to a long report. Carry the revision with its location so replaying the same step later retrieves the document the original run saw.
 
-## Run the experiment
-
-Save the example as `WorkflowArtifactRef.java` and run `java WorkflowArtifactRef.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java WorkflowArtifactRef.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class WorkflowArtifactRef {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true

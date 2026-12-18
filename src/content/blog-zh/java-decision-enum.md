@@ -1,18 +1,15 @@
 ---
 title: "把模型路由结果映射成业务枚举"
-description: "模型发明了第四个选项，业务枚举可没收到通知。客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
+description: "客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
 pubDate: "2026-11-10"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-10，实际撰写并上线于 2026-12-12。
 
 模型回了一个 D，派单系统需要的是一条业务队列。两边的命名可以各自演进，前提是有人把 D 的含义写进映射表，也写清收到陌生值时把工单送到哪里。
 
-## 运行实验
-
-将示例保存为 `DecisionEnum.java`，用 JDK 17 执行 `java DecisionEnum.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionEnum.java`
 
 ```java
 import java.util.*;
@@ -42,7 +39,7 @@ public class DecisionEnum {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 DELIVERY
@@ -55,7 +52,7 @@ REVIEW
 
 上线后复核箱突然拥挤。返回值里既有小写字母，也有带空格的合法代码，还有一串看起来像新增业务的 `R`。只数进入复核箱的总量，找不到应该请谁来修。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var unknown = new java.util.TreeMap<String, Integer>();

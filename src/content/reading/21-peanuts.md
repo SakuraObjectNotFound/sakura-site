@@ -3,15 +3,15 @@ category: "essays"
 weight: 21
 titleEn: "Peanuts"
 titleZh: "落花生"
-descriptionEn: "A family celebrates a crop that keeps its achievements underground. Xu Dishan recalls his father’s words in the pavilion. Chinese original and a new translation."
-descriptionZh: "一家人围坐茅亭，给藏在土里的花生开了场庆功会。许地山记下了父亲的那番话。附原文和英文新译。"
+descriptionEn: "Peanuts yield oil. A few coins will buy a handful. The children give their reasons before their father offers his own."
+descriptionZh: "花生可以榨油，也可以拿几文钱买来解馋。孩子们说完各自的理由，父亲才开口。"
 bylineEn: "Xu Dishan"
 bylineZh: "许地山"
 signalEn: "Classic essay · complete text"
 signalZh: "经典散文 · 公版全文"
-sourceLabelEn: "Compare the public-domain Chinese text at Wikisource"
-sourceLabelZh: "在维基文库校对公版原文"
-sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%90%BD%E8%8A%B1%E7%94%9F"
+sourceLabelEn: "The text and publication details of Xu Dishan’s essay"
+sourceLabelZh: "许地山《落花生》原文与版本资料"
+sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%90%BD%E8%8A%B1%E7%94%9F_%28%E8%A8%B1%E5%9C%B0%E5%B1%B1%29"
 sourceDate: "1922-08-10"
 readBasisEn: "Based on the Wikisource transcription, which retains the historical use of 底. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
@@ -45,3 +45,5 @@ The weather was poor that evening, yet Father came, which was a rare treat. “D
 “Yes,” we said, and Mother nodded too. Father went on. “So be like the peanut. It serves a purpose without being grand or pleasing to look at.” “Then we should be useful people,” I said, “instead of trying to be grand and respectable.” “That is what I hope for you,” Father said.
 
 We talked until late into the night before we parted. The peanut dishes were all gone, but Father's words are still impressed on my heart.
+
+**Translator’s note** · The little word of surprise at harvest is easy to pass over. Until the plants came up, how much faith did these young gardeners have in their farming?

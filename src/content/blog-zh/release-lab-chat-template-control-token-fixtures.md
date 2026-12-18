@@ -1,9 +1,9 @@
 ---
 title: "把控制标记当作普通引文时，聊天模板如何分词"
-description: "文档里引用的一条指令，怎么读着读着就成真了？Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。"
+description: "把聊天模板的控制标记放进普通引文，保存词元序列以便跨版本比较。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。 [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
 
-## 在项目里验证
+## 正文里出现控制标记
 
 固定本地分词器修订版，从它自己的设置中选一个控制标记，再准备一条普通文本和一条在句中引用该标记的文本。把两条都作为单一用户消息交给同一模板，只观察模板输出和 token ID。为应用选用的清理设置保留一份预期结果；真实的消息边界可用另一条包含两个独立消息的样本作对照。
 

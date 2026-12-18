@@ -1,18 +1,15 @@
 ---
 title: "拦截会污染相似度排序的非有限数"
-description: "NaN 一来，排行榜连冠军都不好意思宣布。一个 NaN 就能让后续的点积失去意义。反序列化后立即检查每个坐标，在日志里记录行号和坐标位置，便于追踪生成批次。"
+description: "一个 NaN 就能让后续的点积失去意义。反序列化后立即检查每个坐标，在日志里记录行号和坐标位置，便于追踪生成批次。"
 pubDate: "2026-09-07"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-07，实际撰写并上线于 2026-12-12。
 
 一批向量读到一半，某行第二个坐标成了 NaN。把坏行隔离在导入阶段，日志还能指出原始行和下标；等到排序出现奇怪结果，再往回找就要穿过整条管线。
 
-## 运行实验
-
-将示例保存为 `EmbeddingFinite.java`，用 JDK 17 执行 `java EmbeddingFinite.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingFinite.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class EmbeddingFinite {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 1
@@ -47,7 +44,7 @@ public class EmbeddingFinite {
 
 四行向量里有三行出错，导入日志每行只留第一个异常位置。维护者想知道哪一列最常坏，准备按日志频数排查。把整行扫描的结果放在旁边再决定先查哪列。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double inf = Double.POSITIVE_INFINITY, nan = Double.NaN;

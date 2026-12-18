@@ -1,19 +1,16 @@
 ---
 title: "Give small language groups a voice in evaluation"
-description: "A loud majority can drown out an entire language in the average. One hundred English cases can swamp two Chinese cases. Compute the rate within each language before averaging across languages, and publish group sizes beside it."
+description: "One hundred English cases can swamp two Chinese cases. Compute the rate within each language before averaging across languages, and publish group sizes beside it."
 pubDate: "2026-08-20"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "大语种一嗓子，平均数就听不见旁边那桌了。一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
+summaryZh: "一百道英文题和两道中文题混在一起时，总体分数几乎由英文决定。先算每种语言的命中比例，再计算组间平均，并同时报告组大小。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-20. Written and first posted on 12 December 2026.
 
 One language group gets every answer right and another misses every question. The overall percentage can still look healthy when the first group is larger. Write down each denominator before deciding whose experience the average describes.
 
-## Run the experiment
-
-Save the example as `RagMacroAverage.java` and run `java RagMacroAverage.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagMacroAverage.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class RagMacroAverage {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 0.5
@@ -51,7 +48,7 @@ Pooling three hits and one miss gives 75 percent. Averaging the two group rates 
 
 Language A hits eighty of a hundred queries. Language B has just two. Change one hit in B into two, then simulate a missing sample file. Do these three reports belong on a single trend line?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var large = new ArrayList<>(Collections.nCopies(80, true));

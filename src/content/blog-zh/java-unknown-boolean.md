@@ -1,18 +1,15 @@
 ---
 title: "保留抽取结果中的“不确定”"
-description: "看不清的那一格，也该有资格说「不知道」。表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
+description: "表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
 pubDate: "2026-06-29"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-29，实际撰写并上线于 2026-12-12。
 
 客户明确说“不要续订”，和邮件里根本没谈续订，会触发不同的后续动作。给提取结果留出第三种状态，客服就能区分该办理取消，还是先追问一句。
 
-## 运行实验
-
-将示例保存为 `UnknownBoolean.java`，用 JDK 17 执行 `java UnknownBoolean.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java UnknownBoolean.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class UnknownBoolean {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 declined

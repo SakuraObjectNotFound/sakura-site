@@ -6,18 +6,20 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "文件打开了，活儿就算干完了？沿着 OS-Omni 的跨应用任务，到目标应用里看看最后一步。"
 ---
 
-## Close the file and open it again
+Cross-application work in OS-Omni calls for a persistence check. Reopen the intended file before crediting a date seen on screen.
+
+## Worked example · Close the file and open it again
 
 Place two spreadsheets with the same name in separate practice folders. Ask the assistant to copy a date from an email into C4 of the specified file. Check the cell, quit the app and reopen the file from the requested folder.
 
 Record the full path, cell value and state of the other file. This separates a wrong cell, an edit to a copy and a change that never reached disk.
 
-### Research paper
+### Research reference
 
 [OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms · arXiv v1 · 2026-11-25](https://arxiv.org/abs/2611.34232v1)
 

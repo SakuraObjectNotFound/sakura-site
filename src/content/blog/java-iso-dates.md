@@ -1,19 +1,16 @@
 ---
 title: "Validate dates extracted from appointment emails"
-description: "Three dates in the email. Which one gets a circle? A booking needs a real calendar date. Parse the agreed ISO representation and retain rejected text on the ticket so an operator can resolve it."
+description: "Which one gets a circle? A booking needs a real calendar date. Parse the agreed ISO representation and retain rejected text on the ticket so an operator can resolve it."
 pubDate: "2026-06-18"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "邮件里有三个日期，日历该圈哪一个？正则能检查外形，日历才能检查闰年。约定接口只接收 ISO 日期，把无效文本留在原始工单中，避免替用户猜一个新日期。"
+summaryZh: "正则能检查外形，日历才能检查闰年。约定接口只接收 ISO 日期，把无效文本留在原始工单中，避免替用户猜一个新日期。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-18. Written and first posted on 12 December 2026.
 
 A date extracted from a booking email is about to enter a calendar. A convincing year-month-day shape is only the first check. Run one real date and one date beyond the end of its month through the same parser.
 
-## Run the experiment
-
-Save the example as `IsoDates.java` and run `java IsoDates.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java IsoDates.java`
 
 ```java
 import java.time.*;
@@ -40,7 +37,7 @@ public class IsoDates {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true

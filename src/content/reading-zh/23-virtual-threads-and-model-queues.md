@@ -8,7 +8,7 @@ signal: "Java 并发 · 生产实践"
 sourceLabel: "阅读 InfoQ 技术原文"
 readBasis: "依据作者的实验设计和 JEP 491 撰写。模型服务为本站另举的算例。"
 authorNote: "文章里我最想留下的是实验中的那个慢接口。只要它每次都慢得差不多，改一个参数后，就容易看清等待转移到了哪里。我会给模型客户端的监控加上两个时间点：取得调用名额，以及收到第一段输出。把两段时间混在一起，用户等了十秒，值班的人却连该看哪边都不知道。"
-question: "如果首段输出变慢，哪两个时间点能帮你判断请求在本地还是上游等待？"
+question: "如果 800 毫秒里有 600 毫秒在等连接，换用更多虚拟线程会改变哪一段等待？"
 sourceUrl: "https://www.infoq.com/articles/virtual-threads-after-jdk24/"
 sourceDate: "2026-07-31"
 publicDomain: false

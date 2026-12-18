@@ -1,9 +1,9 @@
 ---
 title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
-description: "Give your Spring Boot app a colleague who checks the manual. Index documents with pgvector, retrieve them in Spring AI and check the evidence behind an answer."
-summaryZh: "给现有 Spring Boot 服务添个会翻资料的同事。用 Spring AI 和 pgvector 走通文档入库、检索、回答和出处核对。"
+description: "Add Spring AI and pgvector to an existing Spring Boot service for ingestion, retrieval, answers and source checks."
+summaryZh: "在已有的 Spring Boot 服务中用 Spring AI 和 pgvector 完成文档入库、检索、回答和出处核对。"
 pubDate: 2026-12-01
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false

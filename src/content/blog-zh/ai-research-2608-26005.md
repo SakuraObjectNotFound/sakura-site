@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://arxiv.org/abs/2608.26005v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 同一句改期请求，听两遍
+VoiceMem 关心语音对话中的记忆。练习只比较说话方式和明确说出的时刻，语气本身无法证明说话人的真实感受。
+
+## 案例 · 同一句改期请求，听两遍
 
 用两种语气录下“把会议改到三点”，一段平静，一段着急。先只看转写，检查两份草稿里的日期、时间和参会人。
 
 再让听过原音的人判断回复的长短和语气是否合适。记录评价分歧，避免把听者的主观感受当成日程里的确定事实。
 
-### 论文原文
+### 研究出处
 
 [VoiceMem: Streaming Dual-Brain Memory for Real-Time Interaction · arXiv v1 · 2026-08-26](https://arxiv.org/abs/2608.26005v1)
 

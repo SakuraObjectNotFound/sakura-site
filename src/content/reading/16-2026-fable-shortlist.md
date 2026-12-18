@@ -1,14 +1,14 @@
 ---
 category: chinese-fables
 weight: 16
-titleEn: "Three Contemporary Fable Entries Recognized in 2026"
-titleZh: "2026 年谢璞儿童文学奖获奖寓言选读"
-descriptionEn: "Looking for a fable a child can enjoy and a grown-up can puzzle over? Start with three picks from the Xie Pu awards."
-descriptionZh: "想找能讲给孩子听、讲完大人还要想一想的故事？从这届谢璞奖的三份寓言入选作品读起。"
+titleEn: "Three fable titles in the Xie Pu Children’s Literature Award notice"
+titleZh: "从谢璞儿童文学奖公示读三个寓言题目"
+descriptionEn: "Why put quotation marks around a dog’s temperament? Listen for a storyteller’s voice in the punctuation and conjunctions of three titles."
+descriptionZh: "一只大黑狗的脾气为何要加引号？从公示里的三个题目出发，试着只凭标点和连词猜一猜讲述的声音。"
 bylineEn: "Li Riwei, Zhang Xianming, and Gui Jianxiong · award entries"
 bylineZh: "李日伟、张贤明、桂剑雄 · 获奖篇目"
-signalEn: "Current literary signal · results announced 8 Dec 2026"
-signalZh: "当年文学线索 · 2026-12-08 公布获奖结果"
+signalEn: "Seventh Xie Pu Children’s Literature Award · final notice"
+signalZh: "第七届谢璞儿童文学奖 · 终评公示"
 sourceLabelEn: "Read the shortlist report at New Hunan"
 sourceLabelZh: "阅读新湖南终评名单报道"
 sourceUrl: "https://m.voc.com.cn/xhn/news/202612/34459913.html"

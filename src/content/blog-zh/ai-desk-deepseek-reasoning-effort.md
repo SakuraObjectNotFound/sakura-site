@@ -1,21 +1,18 @@
 ---
 title: "DeepSeek V4-Pro 正式版公告里的推理强度，怎样用样本选择"
-description: "难题值得多想两分钟，打招呼倒不必。拿一组真实任务试试 DeepSeek V4-Pro 和 V4-Flash 的推理强度该怎么选。"
+description: "抄录姓名和核对互相冲突的条件，值得花同样的推理时间吗？用两组答案比较等待时间和错误。"
 pubDate: 2026-08-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}
 tags: ["AI 资讯", "DeepSeek"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-08-13。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 DeepSeek 公布 V4-Pro 正式版，并列出 V4-Pro 和 V4-Flash 的不同推理强度。已有候选设置的团队，可以按任务收集质量和等待时间两项证据。 [DeepSeek · 2026-08-13](https://api-docs.deepseek.com/news/news260813/)
 
-## 用一个工作场景来看
+## 练习 · 同一组问题跑两遍
 
 选两类练习：一种把姓名从一行文字移进表格，另一种根据三份有日期的记录确定哪项决定仍有效。固定输入和验收条件，分别保存各设置的输出和耗时。对前一种检查拼写，对后一种检查引用和有效日期。这样得到的是两行不同的取舍。
 

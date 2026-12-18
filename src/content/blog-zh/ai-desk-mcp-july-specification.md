@@ -1,21 +1,18 @@
 ---
 title: "MCP 七月规范发布，无状态核心怎样影响工具调用"
-description: "服务器不替你记上回聊到哪儿，下一次工具调用得自己带齐什么？翻开 7 月 28 日的 MCP 规范，顺手检查列表缓存。"
+description: "让两次独立的只读请求先后查同一份资料，检查哪些参数必须随每次 MCP 调用送达。"
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://blog.modelcontextprotocol.io/posts/2026-07-28/", "publisher": "Model Context Protocol"}
 tags: ["AI 资讯", "Model Context Protocol"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-07-28。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 MCP 项目发布 2026-07-28 正式规范，包含无状态协议核心、可缓存的列表结果和更新后的 SDK。应用自己保存的业务状态仍需要有明确的归属。 [Model Context Protocol · 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 
-## 用一个工作场景来看
+## 练习 · 第二次查询还需要什么
 
 假设一个只读工具查找工单。向它请求 A-17 时，把工单号作为这次调用的输入，再用新连接重复查询。两次应定位到同一张工单。工具若需要使用者身份，还要通过服务端核准的身份上下文取数，这项检查与连接是否复用是两件事。
 

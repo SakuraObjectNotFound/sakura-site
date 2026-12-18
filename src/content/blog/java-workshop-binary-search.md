@@ -1,21 +1,19 @@
 ---
 title: "Decoding an insertion point from binary search"
-description: "A negative search result comes with surprisingly good parking directions. A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
+description: "A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "二分查找回了个负数，里面竟然藏着插队指南。有序索引查不到键时仍需要插入位置，负返回值中已经编码了这个位置。"
+summaryZh: "有序索引查不到键时仍需要插入位置，负返回值中已经编码了这个位置。"
 ---
 
-Archive date 2026-10-09. First published on 2026-12-12.
+A search for 30 in 10, 20, 40 returns -3. The insertion point is index 2. The extra offset leaves room to encode a miss at index zero.
 
-A sorted index needs an insertion position for absent keys. The negative search result encodes that position.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 -1
@@ -40,7 +38,7 @@ class Demo {
 
 A cursor stops at timestamp 5. If the next page starts one slot after a search hit, which page owns the other fives? I wrote a lower-bound search and ran it beside the library call.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int[] a = {2, 5, 5, 5, 8};

@@ -1,18 +1,15 @@
 ---
 title: "按文档分组划分检索评测集"
-description: "同一份文档的兄弟切片，别让它们分坐考场内外。同一手册的相邻切片落在训练和测试两边会使结果虚高。用稳定的文档族标识选分组，让重新切片也不会改变归属。"
+description: "同一手册的相邻切片落在训练和测试两边会使结果虚高。用稳定的文档族标识选分组，让重新切片也不会改变归属。"
 pubDate: "2026-08-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-28，实际撰写并上线于 2026-12-12。
 
 一份手册被切成十段，若九段进训练、一段进测试，模型很容易碰到见过的措辞。先给整份文档分组，再让它的切片跟着走，评测双方的边界才清楚。
 
-## 运行实验
-
-将示例保存为 `RagSplitByDoc.java`，用 JDK 17 执行 `java RagSplitByDoc.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagSplitByDoc.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class RagSplitByDoc {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 0
@@ -46,7 +43,7 @@ public class RagSplitByDoc {
 
 同一份退货手册有中文、英文和改版前的旧稿。每篇又派生了十道题。把文件名传给分组函数，看起来每个文件都很稳定，可是测试集里可能有训练集原题的翻译。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var files = List.of("guide-a","guide-b","guide-c");

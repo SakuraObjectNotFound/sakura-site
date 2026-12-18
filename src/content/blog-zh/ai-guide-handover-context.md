@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI 教程", "提示词"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 邀请函该按 40 人还是 32 人写
 
 给任务准备四条记录：“H1 活动原定 40 人；H2 场地方确认上限 32 人；H3 设计师建议换场地；H4 负责人决定留在原场地，候补名单待定。”设想写邀请邮件的同事只能看到你的交接卡，他必须知道容量和哪个问题还没决定。
 

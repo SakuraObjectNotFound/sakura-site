@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "三位数都抄对了，抄到隔壁列也白搭。练习把扫描表上的数字送回它原来的页、行和列。"
 ---
 
-## Prepare the exercise
+## Tracing a cell back to page five
 
 Use the fixture “page 5; item A, quantity 5, unit price 15; item B, quantity 2, unit price 9”. The page does not print a total. Prepare three fields: source value, location and derived value. Some OCR services return boxes. With text input, row and column labels provide a location.
 

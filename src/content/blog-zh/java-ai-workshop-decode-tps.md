@@ -1,20 +1,18 @@
 ---
 title: "从首末词元时间计算解码速度"
-description: "21 个词元只隔了 20 段时间，数栅栏时那道老题又回来了。一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
+description: "一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-07-29，本文首次发布于 2026-12-12。
+从第一个词元到第五个词元正好一秒，秒表跨过了四个间隔。这段解码速度是每秒四个，首个词元之前的等待另计。
 
-一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 20
@@ -37,7 +35,7 @@ class Demo {
 
 我从发送时刻开始记毫秒。两次请求都返回 21 个词元，首尾相隔一秒。第三次只回了一个。报表如果只留一个速度数字，会把哪段体验藏起来？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {

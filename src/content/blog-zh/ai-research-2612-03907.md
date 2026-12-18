@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://arxiv.org/abs/2612.03907v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 同一组权重，数一数用了几次
+Recurloop 提出的计算分配问题有两个计数单位。一份参数可以重复使用许多次，所以先数层调用，再单独量实际耗时。
+
+## 案例 · 同一组权重，数一数用了几次
 
 做一个简化的记账练习。假设生成 100 个 token 时，每个位置调用同一层两次，共有 200 次层调用。改为四次后，权重仍是同一组，调用次数变成 400。
 
 这个算例只统计调用次数。实测时固定输入和输出长度，分别记录首个 token 的等待时间与后续生成耗时，才能看出额外计算落在哪一段。
 
-### 论文原文
+### 研究出处
 
 [Recurloop Transformer: Superposition Across Depth and Tokens · arXiv v1 · 2026-12-02](https://arxiv.org/abs/2612.03907v1)
 

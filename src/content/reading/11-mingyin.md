@@ -32,6 +32,6 @@ Chen Zeyu describes a story that alternates between mother and daughter. The mot
 
 With the magazine to hand, choose a change of viewpoint. Put the last line of one section and the opening of the next at opposite ends of a sheet. How much time separates them? Who already knows the outcome of the procedure and who is still waiting for an answer? The change of speaker gives the reader a different place to stand.
 
-## A question to carry forward
+## An imaginary phone call
 
-If a system preserves a person's memories or response patterns, what should a recipient be told about their origin? The question reaches beyond fiction into consent and data design. A careful answer needs to consider the person represented, the person receiving the record, and the people who may use it later.
+A daughter hears her mother’s familiar cough on the phone and lowers her voice. Play a recording of the cough and she might do it again. I would like to know about the day she learned that gesture. Which of the two carries the memory of their life together?

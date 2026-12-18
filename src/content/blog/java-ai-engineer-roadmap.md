@@ -1,9 +1,9 @@
 ---
 title: "A Java Developer’s Roadmap to AI Engineering"
-description: "You already speak Spring Boot. Follow a model call into RAG and turn a Java developer’s AI reading list into a running project."
-summaryZh: "会写 Spring Boot，第一款 AI 应用还缺哪几块？从一次模型调用走到 RAG，把学习路线写成能运行的项目。"
+description: "Extend a familiar Spring Boot endpoint with a model call, document retrieval and a tool that validates its inputs."
+summaryZh: "从现有的 Spring Boot 接口出发，逐步加入模型调用、文档检索和带参数校验的工具。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false

@@ -32,8 +32,6 @@ Huang Dehai’s recommendation contains an easily missed detail. The man longs f
 
 Pause on the doorstep. As an exercise, write two openings for the father. Begin one with “Do you remember” and the other with “I hear”. Which comes more easily with his wife? Where might he stumble with his son? Take both lines back to the story and listen for the words the characters actually find.
 
-## Reading a difficult reunion
+## Two clocks at the door
 
-Keep a two-column note: remembered relationships on one side, present interactions on the other. Add only details the story provides. This keeps the reader close to the text and avoids turning a premise into a guessed plot.
-
-After reading, ask what a new beginning would require from each person. Time can reopen a relationship, yet the people involved still have separate needs and knowledge. The question makes a return more than a trip home: it becomes a meeting between remembered life and life as it now exists.
+“I’m back.” That is the opening line I would try for this reunion. For the man at the door, the word “back” carries fifteen years. For a son who has never met his father, this is the stranger’s first visit. Their clocks disagree before either gets a second line.

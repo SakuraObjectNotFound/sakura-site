@@ -1,9 +1,9 @@
 ---
 title: "把一次 AI 调用的汇总事件和明细事件对在一起"
-description: "总账和明细账，能拼回同一次 AI 调用吗？LangChain4j 1.23.0 加入 AiServiceInvocationSummaryEvent，可汇集一次 AI Service 调用的事件。监控同时消费明细与汇总时，同一次动作可能会记两遍。"
+description: "用请求编号对应汇总事件与调用明细，避免把同一次模型请求重复计入报表。"
 pubDate: 2026-10-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.23.0 加入 AiServiceInvocationSummaryEvent，可汇集一次 AI Service 调用的事件。监控同时消费明细与汇总时，同一次动作可能会记两遍。 [langchain4j/langchain4j 1.23.0 · 2026-10-28](https://github.com/langchain4j/langchain4j/releases/tag/1.23.0)
 
-## 在项目里验证
+## 给汇总和明细找到同一个请求
 
 构造两次有独立标识的调用：一次直接作答，另一次调用一个本地工具后作答。让测试监听器暂存逐条事件和调用汇总。按运行标识归组后，核对第一组工具执行数为零、第二组为一。分别用两种事件视图做计数，展示层再选定一个来源作为总数。
 

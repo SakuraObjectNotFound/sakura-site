@@ -1,19 +1,16 @@
 ---
 title: "Normalise units in extracted dimensions"
-description: "Ten and a hundred might agree once you introduce their units. A catalogue stores millimetres while suppliers also use centimetres. Carry the unit alongside the number and route unsupported units to a reviewer."
+description: "A catalogue stores millimetres while suppliers also use centimetres. Carry the unit alongside the number and route unsupported units to a reviewer."
 pubDate: "2026-06-26"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "商品尺寸里的 10 和 100，换完单位可能刚好握手。目录一侧用毫米，供应商一侧混用厘米。让单位和值一起进入转换函数，未知单位单独处理，避免把英寸当毫米入库。"
+summaryZh: "目录一侧用毫米，供应商一侧混用厘米。让单位和值一起进入转换函数，未知单位单独处理，避免把英寸当毫米入库。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-26. Written and first posted on 12 December 2026.
 
 The warehouse wants one unit of length. Product pages may use centimetres or millimetres. Read the unit beside the number before choosing a multiplier, and keep the raw measurement available for review.
 
-## Run the experiment
-
-Save the example as `QuantityUnits.java` and run `java QuantityUnits.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java QuantityUnits.java`
 
 ```java
 import java.util.*;
@@ -39,7 +36,7 @@ public class QuantityUnits {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 120

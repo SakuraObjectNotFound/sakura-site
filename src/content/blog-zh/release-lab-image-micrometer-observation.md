@@ -1,9 +1,9 @@
 ---
 title: "让图片请求在 Spring AI 指标中留下可检查的一笔"
-description: "图片到了，监控里却没这笔生意。Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。"
+description: "用独立的 MeterRegistry 记录一次图片生成请求，核对监控指标和实际调用次数。"
 pubDate: 2026-11-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "spring-ai"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 Spring AI 2.0.3 修复了图片请求的 Micrometer 指标缺失。服务能返回图片，只说明用户收到了响应，运维图表还得单独验。 [spring-projects/spring-ai v2.0.3 · 2026-11-20](https://github.com/spring-projects/spring-ai/releases/tag/v2.0.3)
 
-## 在项目里验证
+## 一次图片请求留下什么指标
 
 给测试应用接上独立的 MeterRegistry，并在已有图片模型调用的前后各保存一份表项快照。将远端模型换成返回固定结果的本地测试服务，业务路径仍经过原来的模型客户端。比较变化的仪表名称、标签与计数，再重复一次相同请求。用实际产生的名称写断言，避免把一份旧图表的命名猜测写进代码。
 

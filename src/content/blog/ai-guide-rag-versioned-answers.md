@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI Guide", "AI foundations"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "文件找到了，条款却过期了。拿两份只差一条的文件，看看 RAG 是在哪一步翻到了老黄历。"
 ---
 
-## Prepare the exercise
+## Which version applies?
 
 Prepare two notes: “R1, January: sample loans last seven days” and “R2, September: sample loans last three days and replace the January rule”. Retrieval-augmented generation uses external material during generation. Manually supplying retrieved passages stands in for retrieval here, so the exercise needs no vector database.
 

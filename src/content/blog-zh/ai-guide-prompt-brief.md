@@ -1,12 +1,12 @@
 ---
 title: "用一封催办邮件练习写提示词"
-description: "邮件写着「周五交货」，印刷厂知道吗？拿一封催办邮件练提示词，逐句核对谁承诺了什么。"
+description: "把一封催办邮件整理成待办表，逐项查清周五交货是请求还是已确认的承诺。"
 pubDate: 2026-01-15
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI 教程", "提示词"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 

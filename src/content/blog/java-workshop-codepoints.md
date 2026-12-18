@@ -1,21 +1,19 @@
 ---
 title: "Counting supplementary characters in Java"
-description: "How many characters in a single emoji? Ask Java which ruler it brought. A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
+description: "A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "一个表情算几个字符？先问问 Java 拿的哪把尺。昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
+summaryZh: "昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
 ---
 
-Archive date 2026-12-08. First published on 2026-12-12.
+The string A😀 contains two code points. String.length() returns three because the face takes a surrogate pair in UTF-16.
 
-A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1
@@ -38,7 +36,7 @@ class Demo {
 
 I put a cup, an accented letter and a hand with a skin tone into a search box. A one-code-point avatar would lose part of the last two. These inputs let me measure three different lengths at once.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var cluster = java.util.regex.Pattern.compile("\\X");

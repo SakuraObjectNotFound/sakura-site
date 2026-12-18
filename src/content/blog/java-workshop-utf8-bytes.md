@@ -1,21 +1,19 @@
 ---
 title: "Why a short Java string can exceed a UTF-8 byte limit"
-description: "The message passed the character count and failed the UTF-8 weigh-in. The queue enforces a byte limit while the editor counts each Chinese character as one unit."
+description: "The queue enforces a byte limit while the editor counts each Chinese character as one unit."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-18"
 tags: ["Deep dives", "Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "字符数刚刚好，UTF-8 称重时却超标了。消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
+summaryZh: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 ---
 
-Archive date 2026-10-11. First published on 2026-12-12.
+The editor accepts one more character, 茶, but the message has only two bytes left. In UTF-8 that character requires three.
 
-The queue enforces a byte limit while the editor counts each Chinese character as one unit.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.nio.charset.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2

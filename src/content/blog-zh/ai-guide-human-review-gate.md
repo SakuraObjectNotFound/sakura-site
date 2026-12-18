@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI 教程", "工具与技能"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 先看改期建议，再决定是否通知
 
 练习台账只有“设计会，周二 10 点，参与者甲和乙”。让工具 A 读取记录，让助手生成建议改期，再由人核对日期、时区、收件人和影响范围。工具 B 代表最终写入；练习时只在纸上登记它有没有被调用。
 

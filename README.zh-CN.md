@@ -6,7 +6,7 @@
 
 站点地址：**https://objectnotfound.top** · English: [README.md](README.md)
 
-[联系站长](https://objectnotfound.top/zh/contact/) · [2026 年 12 月 17 日全站审核](docs/site-audit-2026-12-17.md) · [30 天推广计划](docs/promotion-plan-2026-12-13.md)
+[联系站长](https://objectnotfound.top/zh/contact/) · [2026 年 12 月 17 日全站审核](docs/site-audit-2026-12-17.md) · [2026 年 12 月 18 日双语逐篇审核](docs/content-review-2026-12-18.md) · [30 天推广计划](docs/promotion-plan-2026-12-13.md)
 
 ## 技术栈
 

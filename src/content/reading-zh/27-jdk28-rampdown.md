@@ -8,7 +8,7 @@ signal: "十二月技术通信"
 sourceLabel: "阅读 Inside Java 发布页"
 readBasis: "依据十二月 Quality Outreach 通信整理；兼容性实验由阅读室设计。"
 authorNote: "在两个 JDK 上同时调用在线模型，即使结果不一样，我也说不清是谁变了。把一次回复保存下来再重放，就能拿着同一段字节去问一个具体的问题：两个运行时究竟在哪里开始读出不同的东西？这比在升级单上写一句“模型偶尔答错”更容易交接。"
-question: "如果只能保存一条响应作为升级样本，你会挑正常回答、流中断，还是带工具参数的回答？为什么？"
+question: "旧版能通过的样本在新 JDK 上失败了。你会怎样区分运行时差异和同一天更新的依赖？"
 sourceUrl: "https://inside.java/2026/12/09/quality-heads-up/"
 sourceDate: "2026-12-09"
 publicDomain: false

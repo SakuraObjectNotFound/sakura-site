@@ -1,20 +1,18 @@
 ---
 title: "核对银行家舍入的中点"
-description: "恰好卡在正中间，银行家舍入把票投给谁？报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
+description: "报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-09-01，本文首次发布于 2026-12-12。
+把 2.5 和 3.5 都舍入到整数，按就近取偶的规则，前者变成 2，后者变成 4。两次都恰好落在中点。
 
-报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.math.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2
@@ -39,7 +37,7 @@ class Demo {
 
 两行都是 1.005，第三行是 1.015。清单逐行显示两位小数，页脚却对未舍入的总和取两位。我会先让两条计算路径并排出现，再讨论这一分放在哪一行。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var mode = RoundingMode.HALF_EVEN;

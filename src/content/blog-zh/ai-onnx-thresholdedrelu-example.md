@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 把 `ThresholdedRelu(x, alpha=2)` 简写成 `Relu(x - 2)`，在单元测试里可能看不出问题。如果只统计非零值，两个实现甚至会通过同一套测试。

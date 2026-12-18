@@ -1,19 +1,16 @@
 ---
 title: "Find a gap in a session replay"
-description: "Messages one, two and four are here. Anyone seen three? Resume from the last acknowledged event. Stop at the first sequence gap and fetch the missing range from durable storage before assembling the reply."
+description: "Anyone seen three? Resume from the last acknowledged event. Stop at the first sequence gap and fetch the missing range from durable storage before assembling the reply."
 pubDate: "2026-10-25"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "第一、二、四条消息都在，第三条去哪儿了？发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
+summaryZh: "发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-25. Written and first posted on 12 December 2026.
 
 The screen last displayed event 3. After reconnecting it receives 4 and then 6. The missing event is 5. Its number gives the client a precise place to resume.
 
-## Run the experiment
-
-Save the example as `SessionSequence.java` and run `java SessionSequence.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionSequence.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class SessionSequence {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 5
@@ -51,7 +48,7 @@ After three, four is valid but six skips five. A continuous sequence returns the
 
 The client has displayed event ten. On reconnect the server sometimes resends ten and sometimes jumps to twelve. Both violate strict sequencing. Which stream can still be displayed safely after removing confirmed repeats?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (var stream : List.of(List.of(10,11,12), List.of(12,13), List.of(11,11,12))) {

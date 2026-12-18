@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "让 AI 当陪练，也让它带上答案出处。拿一份虚构借阅规则做三道题，看看错题究竟错在哪个字。"
 ---
 
-## Prepare the exercise
+## Can a book on hold be renewed?
 
 Use two lines: “P1 Ordinary books are due in 14 days and may be renewed once. P2 Reserved books must be returned on the due date and cannot be renewed.” Preserve those lines as the source. The exercise concerns decisions a librarian can make from them. Fines and holiday rules remain unspecified.
 

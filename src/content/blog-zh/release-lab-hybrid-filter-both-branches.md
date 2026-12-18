@@ -1,9 +1,9 @@
 ---
 title: "混合检索的过滤条件要跑过两条查询路径"
-description: "两条检索通道都得查票，只查一边会漏掉谁？LangChain4j 1.17.0 修复了 Elasticsearch 混合搜索全文分支的过滤条件。只检查融合后的第一条结果，可能漏掉另一条分支里的错配。"
+description: "两份手册包含相同的型号，却属于不同的集合。验证文本和向量两条路径有没有执行同一过滤条件。"
 pubDate: 2026-06-27
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.17.0 修复了 Elasticsearch 混合搜索全文分支的过滤条件。只检查融合后的第一条结果，可能漏掉另一条分支里的错配。 [langchain4j/langchain4j 1.17.0 · 2026-06-26](https://github.com/langchain4j/langchain4j/releases/tag/1.17.0)
 
-## 在项目里验证
+## 让两条检索路径分别遇到被过滤的文档
 
 在本地索引放两条虚构的产品手册，都含相同的罕见型号，分别标记 A、B。查询该型号并要求只返回 A，先单独查看全文命中，再查看向量候选，最后查看融合列表。把召回上限设得能容纳两条。整张结果中若出现 B，记录它第一次出现在哪份列表。
 

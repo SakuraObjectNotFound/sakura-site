@@ -1,19 +1,16 @@
 ---
 title: "Represent example queries with a centroid"
-description: "A group photo for queries. Where does the centroid stand? Collect examples from one model space and average each coordinate. The fixture computes the first coordinate. A mixed-intent category may put its centre between two clusters."
+description: "Where does the centroid stand? Collect examples from one model space and average each coordinate. The fixture computes the first coordinate. A mixed-intent category may put its centre between two clusters."
 pubDate: "2026-09-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "一群问法想合影，向量中心站在哪儿？先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
+summaryZh: "先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-29. Written and first posted on 12 December 2026.
 
 A single point is convenient to store for a group of example queries. Sketch the examples first. If they form two distant clusters, the average can land in a patch of the page where no query ever appeared.
 
-## Run the experiment
-
-Save the example as `EmbeddingCentroid.java` and run `java EmbeddingCentroid.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingCentroid.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class EmbeddingCentroid {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 2.0
@@ -47,7 +44,7 @@ Three horizontal coordinates average to two. Opposite coordinates average to zer
 
 Two recurring ways of asking for help cluster near minus nine and plus nine on a line. A new question lands at zero. How convincing is its proximity to the average of the whole queue?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var points = List.of(-10.0, -8.0, 8.0, 10.0);

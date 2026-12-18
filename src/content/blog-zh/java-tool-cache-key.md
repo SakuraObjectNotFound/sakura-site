@@ -1,18 +1,15 @@
 ---
 title: "构造跨租户隔离的工具缓存键"
-description: "两家公司都叫它订单 42，缓存可得分清东家。两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
+description: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
 pubDate: "2026-07-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-30，实际撰写并上线于 2026-12-12。
 
 两家店卖同一款商品，报价币种也一样，协议价却可能不同。缓存键里漏了租户，一个完全正常的命中也会把另一家店的价格送给当前用户。
 
-## 运行实验
-
-将示例保存为 `ToolCacheKey.java`，用 JDK 17 执行 `java ToolCacheKey.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolCacheKey.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ToolCacheKey {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -47,7 +44,7 @@ record 的相等判断覆盖全部组件。SKU 与币种相同、租户不同的
 
 租户 A 的商品 17 统一用欧元展示。两位顾客看到的目录相同，一人有会员折扣，另一人没有。试着先缓存第一位的最终报价，再拿另一位的信息去读取。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Quote(String tenant, String sku, String currency, String account, int revision) {}

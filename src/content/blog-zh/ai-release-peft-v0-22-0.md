@@ -3,22 +3,20 @@ title: "PaCA 微调时怎样核对哪些列在更新"
 description: "这次微调只叫了几列来上班。用 PEFT 0.22.0 的 PaCA 看看被点名的列到底动了没有。"
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://github.com/huggingface/peft/releases/tag/v0.22.0", "publisher": "peft"}
 tags: ["AI News", "peft"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-11-20，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 11 月 19 日的 PEFT 0.22.0 增加了 PaCA，可选择预训练权重的一部分输入列进行适配。做实验时，实际更新位置与内存测量是两条需要分别保留的证据。
 
-## 在自己的项目里怎样验证
+## 计算每列权重的变化
+
 在小模型上固定随机种子、目标层和选列预算。保存一步训练前后的目标矩阵，按列统计变化，再用相同批量与序列长度记录峰值显存。复用同一批输入做基准。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+保留更新前后同一层权重的差值。按列求绝对值之和时，冻结列应保持零，选中列则可能因梯度为零而没有变化。
 
 ## 资料与延伸阅读
 - [2026-11-19 · peft v0.22.0](https://github.com/huggingface/peft/releases/tag/v0.22.0)

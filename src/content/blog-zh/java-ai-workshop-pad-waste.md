@@ -1,20 +1,18 @@
 ---
 title: "把变长请求的填充量算成词元"
-description: "整批请求向最长那条看齐，空座也要算钱。同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
+description: "同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-16，本文首次发布于 2026-12-12。
+长度 2、3、9 的三条请求合批后要占 27 格，其中只有 14 格装了正文。剩下 13 格都要算进这次填充。
 
-同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 0
@@ -37,7 +35,7 @@ class Demo {
 
 四条请求分别长 2、3、39、40 个词元。服务一次只能放两条，同批都要补到较长那条的长度。把最长和最短的分开以后，还有必要关心另外两条坐哪桌吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int[] order : new int[][]{{2,3,39,40}, {2,39,3,40}}) {

@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI 教程", "评估"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 把复核和返工算进工时
 
 研究者在客服场景研究过引入生成式助手后的工作效率，用的是特定任务、人员和指标。为自己的团队设计测量时，挑两组规模相近的历史材料，把所有人名替换为虚构代号。先定验收条件：项目齐全、延期原因有出处、未确定日期有标记。
 

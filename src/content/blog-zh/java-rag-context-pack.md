@@ -1,18 +1,15 @@
 ---
 title: "把证据放进固定上下文预算"
-description: "上下文只剩一个行李箱，哪几段证据先装？为问题和输出预留空间后，只剩少量 token。例子接收已经分词的长度，跳过装不下的段落，保留原始优先级。"
+description: "为问题和输出预留空间后，只剩少量 token。例子接收已经分词的长度，跳过装不下的段落，保留原始优先级。"
 pubDate: "2026-08-11"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-11，实际撰写并上线于 2026-12-12。
 
 一段较长的证据放不进剩余上下文，排在它后面的两段短文却刚好放得下。遇到第一段超长时是停下还是继续看，会决定模型最后读到了谁的材料。
 
-## 运行实验
-
-将示例保存为 `RagContextPack.java`，用 JDK 17 执行 `java RagContextPack.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagContextPack.java`
 
 ```java
 import java.util.*;
@@ -41,7 +38,7 @@ public class RagContextPack {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [1, 2]
@@ -54,7 +51,7 @@ public class RagContextPack {
 
 第一段写常规退货期，第二段列例外商品，第三段是独立的寄送说明。前两段合起来才构成完整证据。窗口只有十个单位时，哪种装法会让读者误以为所有商品都能退？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var costs = List.of(6, 5, 4);

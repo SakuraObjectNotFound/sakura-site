@@ -42,7 +42,7 @@ const categoryNames = isZh
   ? { technology: '技术研究', essays: '散文', 'short-fiction': '短篇小说', 'chinese-fables': '中国寓言' }
   : { technology: 'Technology', essays: 'Essay', 'short-fiction': 'Short fiction', 'chinese-fables': 'Chinese fable' };
 const contentType = publicDomain
-  ? (isZh ? '公版原作' : 'Public-domain original')
+  ? (isZh ? '公版原作' : 'English translation of a public-domain work')
   : category === 'technology'
     ? (isZh ? '技术选读' : 'Technical commentary')
     : (isZh ? '作品导读' : 'Reading guide');

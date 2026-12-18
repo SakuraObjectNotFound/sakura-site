@@ -6,12 +6,14 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://arxiv.org/abs/2603.13398v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "两栏文字被读成一段，相邻两篇文章就开始隔行聊天。用千帆 OCR 的版面信息检查阅读顺序。"
 ---
 
-## Make an ordering error easy to spot
+Qianfan-OCR addresses document pages. One incorrect column transition can preserve every recognised character and still change the meaning.
+
+## Worked example · Make an ordering error easy to spot
 
 Put “Your order has shipped” and “The parcel arrives tomorrow” in the left column. Put “Your invoice is ready” and “Check your email” in the right column. Label the sentences A, B, C and D in column order.
 

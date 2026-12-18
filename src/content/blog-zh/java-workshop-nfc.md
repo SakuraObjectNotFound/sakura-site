@@ -1,20 +1,18 @@
 ---
 title: "搜索词中的组合重音如何对齐"
-description: "重音符号有时自己占个座，搜索框能认出老朋友吗？同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
+description: "同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-01-01，本文首次发布于 2026-12-12。
+法语 café 的末尾可以是单个 é，也可以是 e 加一个组合重音。查不到同名条目时，先把两个字符串的码点分别打印出来。
 
-同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.text.Normalizer;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 true
@@ -39,7 +37,7 @@ false
 
 我用两个码点拼出带重音的 e，后面接一个感叹号。索引保存 NFC 形式，前端却在原文上画高亮。搜索正确和高亮正确，在这里是两张不同的验收单。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 String raw = "e\u0301!";

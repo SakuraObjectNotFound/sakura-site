@@ -1,21 +1,19 @@
 ---
 title: "Estimating bytes for one layer of a KV cache"
-description: "The conversation gets longer and GPU memory asks for an itemized bill. Use one sequence, eight KV heads, 64 elements per head and two bytes per element for keys and values. Vary only the retained history length."
+description: "Use one sequence, eight KV heads, 64 elements per head and two bytes per element for keys and values. Vary only the retained history length."
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "聊得越久，显存越想看一眼账单。一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。"
+summaryZh: "一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。"
 ---
 
-Archive date 2026-10-19. First published on 2026-12-12.
+For eight KV heads of width 128 at two bytes per value, one position takes 2,048 bytes for keys and as many for values. That is 4 KiB in one layer.
 
-Use one sequence, eight KV heads, 64 elements per head and two bytes per element for keys and values. Vary only the retained history length.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2048
@@ -38,7 +36,7 @@ class Demo {
 
 Two requests have histories of 512 and 128 tokens. I assume 32 identical layers with no sharing or compression. I compare allocating actual lengths with reserving room for the longer history twice.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 long perToken = 2L * 8 * 64 * 2 * 32;

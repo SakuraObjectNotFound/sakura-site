@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 两张图一起推理，分类头只收到一行特征。要查清第一张图的末尾和第二张图的开头去了哪里，我会先给每张图填一个容易认的数。

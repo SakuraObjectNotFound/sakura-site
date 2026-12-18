@@ -2,7 +2,7 @@
 title: "用两栏文档检查千帆 OCR 的阅读顺序"
 description: "两栏文字被读成一段，相邻两篇文章就开始隔行聊天。用千帆 OCR 的版面信息检查阅读顺序。"
 pubDate: 2026-03-15
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-11", "source": "https://arxiv.org/abs/2603.13398v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
@@ -10,7 +10,9 @@ featured: false
 draft: false
 ---
 
-## 先做一页能看出错序的样稿
+千帆 OCR 处理的是整页文档。假设一页只错了一处换栏，逐字核对甚至可以得满分，读出的意思却已变了。
+
+## 案例 · 先做一页能看出错序的样稿
 
 在左栏写“订单已发出”和“包裹明天到”，右栏写“发票已开具”和“请查收邮件”。这是一张自制测试页，预期读法是先读完左栏，再读右栏。给四句话依次标上 A、B、C、D。
 

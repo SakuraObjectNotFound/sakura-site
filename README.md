@@ -6,7 +6,7 @@ The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI G
 
 Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
-[Contact the editor](https://objectnotfound.top/contact/) · [Site audit, 17 December 2026](docs/site-audit-2026-12-17.md) · [Publication plan](docs/promotion-plan-2026-12-13.md). Both reports are in Chinese.
+[Contact the editor](https://objectnotfound.top/contact/) · [Site audit, 17 December 2026](docs/site-audit-2026-12-17.md) · [Bilingual editorial review, 18 December 2026](docs/content-review-2026-12-18.md) · [Publication plan](docs/promotion-plan-2026-12-13.md). Both reports are in Chinese.
 
 ## Stack
 

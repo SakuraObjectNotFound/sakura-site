@@ -1,9 +1,9 @@
 ---
 title: "用 Java 估算超过 8 MiB 的压缩包占比"
-description: "上传接口允许单个压缩包最大为 8 MiB，阈值为 8。刚好踩在线上不算出界，这次越线概率约为 43.69%。"
+description: "上传上限为 8 MiB，恰好等于上限仍能通过。用对数正态分布模型估计超限比例，并核对模型假设。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false

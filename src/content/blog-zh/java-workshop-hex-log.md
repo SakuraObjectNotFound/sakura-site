@@ -1,20 +1,18 @@
 ---
 title: "用定宽十六进制记录单字节状态"
-description: "一个字节换成十六进制，前导零也要穿戴整齐。状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
+description: "状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-08，本文首次发布于 2026-12-12。
+收到一个字节 0xFF，协议日志里应占两格。若输出八个 F，日志已经把 byte 提升为 int 时补上的位也写进去了。
 
-状态码低于 16 时也要写两位，日志比较器才能按字节对齐。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 00
@@ -39,7 +37,7 @@ ff
 
 我从设备日志读到 `123`，同事说前一字节是 1，我觉得是 12。两人都能写出完全匹配的发送端。问题出在日志丢掉了每个字段原来的宽度。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var hex = HexFormat.of();

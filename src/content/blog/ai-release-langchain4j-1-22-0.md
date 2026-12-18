@@ -3,7 +3,7 @@ title: "Attributing a prompt-cache hit to the right request"
 description: "Which request gets credit for a prompt cache hit? Follow the Anthropic usage figures through LangChain4j 1.22.0."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-10-08", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.22.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
@@ -11,15 +11,13 @@ draft: false
 summaryZh: "提示词缓存省了钱，功劳记在谁头上？沿着 LangChain4j 1.22.0 的 Anthropic 请求逐笔核对。"
 ---
 
-Archive date 2026-10-09. First published on 2026-12-12.
-
-## What changed in this release
 LangChain4j 1.22.0 added automatic prompt caching and cache TTL support to its Anthropic integration on October 8. Similar-looking templates alone do not establish a billed cache hit.
 
-## A check for your own project
+## Change the first character
+
 Send a fixed-prefix request, one that changes only the final question, and one with a changed prefix. Record model, prefix revision, write and read usage, and timestamp. Include elapsed time when testing expiry.
 
-This is a proposed acceptance exercise. Record the result on the model, dependencies and device you deploy.
+Repeat a prefix, then change its first character. Keep provider-reported cache counts. A faster second response alone proves little.
 
 ## Sources and further reading
 - [2026-10-08 · langchain4j 1.22.0](https://github.com/langchain4j/langchain4j/releases/tag/1.22.0)

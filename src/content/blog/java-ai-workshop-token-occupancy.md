@@ -1,21 +1,19 @@
 ---
 title: "Measuring prompt occupancy against a context window"
-description: "The prompt arrived early and saved a few seats. How many are left? A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count."
+description: "A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count."
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "提示词先把座位占了，留给回答的还有多少？同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
+summaryZh: "同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
 ---
 
-Archive date 2026-09-11. First published on 2026-12-12.
+Reserve 2,048 of 8,192 positions for generation. That leaves 6,144 for instructions, conversation history and the new question combined.
 
-A UI shows how much of a 4,096-token window a prompt uses before sending. Start with the actual tokenizer count.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 25
@@ -38,7 +36,7 @@ class Demo {
 
 A 4096-token window has 320 tokens of instructions and formatting, 164 of user input, 1500 of history and a 512-token answer reservation. Retrieval returns three passages in relevance order. Must we discard the last one?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int remaining = 4096 - 320 - 164 - 1500 - 512;

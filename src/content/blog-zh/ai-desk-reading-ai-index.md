@@ -1,21 +1,18 @@
 ---
 title: "读斯坦福 AI Index，先看每个指标在量什么"
-description: "两张图都在上升，纵轴同意把它们放一起吗？带着这个问题翻斯坦福 2026 AI Index，逐项看指标。"
+description: "拿一张 AI Index 图表练习读年份、样本和分母，看看换一个比较范围后原来的判断还成立吗。"
 pubDate: 2026-04-14
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-04-13", "source": "https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report", "publisher": "Stanford HAI"}
 tags: ["AI 资讯", "Stanford HAI"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-04-13。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 斯坦福 HAI 发布 2026 年 AI Index 的解读，讨论模型能力，也讨论透明度、环境成本和收益如何分布。对要引入 AI 的团队，这些是不同的问题。 [Stanford HAI · 2026-04-13](https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report)
 
-## 用一个工作场景来看
+## 练习 · 重读一张统计图
 
 如果要向同事介绍报告，选一张图，先把年份、分母和衡量对象写在图旁。组织采用某项技术的比例、员工实际使用的频率、某道题的模型正确率，三者回答的事情各不相同。再写一句本团队仍需要自己收集的证据，例如本周有几份报告通过了复核。
 

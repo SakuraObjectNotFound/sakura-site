@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "输入有两张图，输出却只有一行。给两张图填上不同的标记值，检查 axis=0 在哪里合并了样本，复现只测单张图发现不了的错误。"
 ---
 

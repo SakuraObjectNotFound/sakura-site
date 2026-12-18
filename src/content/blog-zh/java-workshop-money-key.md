@@ -1,20 +1,18 @@
 ---
 title: "金额作为 Map 键时的尾零"
-description: "两个金额只差一个尾零，Map 给它们开了几间房？账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
+description: "账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-11-07，本文首次发布于 2026-12-12。
+同一张账单的两行分别写着 2.0 和 2.00。以 BigDecimal 作哈希键时，两个写法会分成两组，财务看到的合计也跟着变了。
 
-账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.math.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2
@@ -39,7 +37,7 @@ class Demo {
 
 我给两个尾零不同的金额分别挂上订单 A 和 B。对账时我既要知道买家下了几单，还得知道有几种成交价。如果把第二个数字当成第一个，订单 B 就能把 A 从账本上挤下去。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var raw = new java.util.HashMap<BigDecimal, String>();

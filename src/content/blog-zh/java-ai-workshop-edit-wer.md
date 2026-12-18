@@ -1,20 +1,18 @@
 ---
 title: "从词级编辑错误还原 WER"
-description: "转写稿少听一个词又多送一个词，能抵消吗？一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
+description: "一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-20，本文首次发布于 2026-12-12。
+参考稿只有两个词，识别稿逐字保留后又多写了三个词。三次插入除以两个参考词，错误率会到 150%。
 
-一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 0.00
@@ -39,7 +37,7 @@ class Demo {
 
 一条两词口令错了一个词，一段 98 词的访谈也错一个词。测试同事给出两个错误率，一个超过四分之一，一个只有百分之二。我先分别算出两条录音的分母。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double perClip = (1.0/2 + 1.0/98) / 2;

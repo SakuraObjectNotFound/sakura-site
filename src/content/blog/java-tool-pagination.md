@@ -1,19 +1,16 @@
 ---
 title: "Return a continuation cursor from a listing tool"
-description: "Slip a bookmark behind the last result before turning the page. Give the model a small first page. An offset works for this immutable fixture. For a changing collection, tie the cursor to a snapshot and a stable sort key."
+description: "Give the model a small first page. An offset works for this immutable fixture. For a changing collection, tie the cursor to a snapshot and a stable sort key."
 pubDate: "2026-07-17"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "翻到下一页前，给最后一条记录夹张书签。让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
+summaryZh: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-17. Written and first posted on 12 December 2026.
 
 With five records and a page size of three, the first result needs a continuation. The second page needs a clear end condition so a diligent assistant does not keep requesting empty pages.
 
-## Run the experiment
-
-Save the example as `ToolPagination.java` and run `java ToolPagination.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolPagination.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class ToolPagination {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 3
@@ -49,7 +46,7 @@ Five records read three at a time leave offset three for the second page. That p
 
 A list is ordered by ID with two rows per page. After reading A and B, row A disappears. The next request still starts at offset two. Compare that page with a continuation after the last seen ID.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var original = List.of("A","B","C","D","E");

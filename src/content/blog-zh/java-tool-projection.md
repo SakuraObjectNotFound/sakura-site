@@ -1,18 +1,15 @@
 ---
 title: "只把工具回复中需要的字段送回模型"
-description: "工具回了一大包，模型其实只点了一小份。客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
+description: "客户只问发货进度。服务端对象还含内部批注，直接序列化会扩大上下文。按输出契约挑字段，并区分缺失和空字符串。"
 pubDate: "2026-07-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-29，实际撰写并上线于 2026-12-12。
 
 订单查询一次返回十来个字段，客服回复可能只需要状态和预计到达时间。把要给模型的字段写成一份短清单，内部备注就不会跟着每次查询一路走到答复里。
 
-## 运行实验
-
-将示例保存为 `ToolProjection.java`，用 JDK 17 执行 `java ToolProjection.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolProjection.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class ToolProjection {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 {status=sent}
@@ -49,7 +46,7 @@ public class ToolProjection {
 
 配送工具原本只返回状态和到达时间。新版本加了仓库备注、界面颜色和内部编号。再模拟一个没有预计时间的订单，检查投影能否同时处理新增字段和缺失字段。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var base = Map.of("status","sent","eta","Friday");

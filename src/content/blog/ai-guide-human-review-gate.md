@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "助手提议换个开会时间，全组的日历先别急着动。用虚构日程演练查询、预览、确认和提交。"
 ---
 
-## Prepare the exercise
+## A proposed change before a notification
 
 Start with one entry: design review, Tuesday 10:00, attendees A and B. Tool A reads it. The assistant proposes a change. A person reviews the date, time zone, recipients and affected event. Tool B represents the write. For the exercise, simply record on paper whether it was called.
 

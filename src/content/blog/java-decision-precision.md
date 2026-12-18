@@ -1,19 +1,16 @@
 ---
 title: "Measure precision among automatically accepted items"
-description: "Nothing got approved. What goes in the precision column? Operators want to know how many accepted tickets belonged there. Divide verified correct acceptances by audited acceptances and distinguish zero coverage from zero precision."
+description: "What goes in the precision column? Operators want to know how many accepted tickets belonged there. Divide verified correct acceptances by audited acceptances and distinguish zero coverage from zero precision."
 pubDate: "2026-11-21"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "今天一单都没放行，精确率该给自己打几分？运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
+summaryZh: "运营人员最先看到自动放行的工单。用已核对正确的放行数除以所有已审计的放行数；无人被放行时保留未定义状态。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-21. Written and first posted on 12 December 2026.
 
 Open four tickets the system approved automatically. A reviewer agrees with three decisions. Those four tickets form the denominator for this audit, including the one the system got wrong.
 
-## Run the experiment
-
-Save the example as `DecisionPrecision.java` and run `java DecisionPrecision.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionPrecision.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class DecisionPrecision {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 OptionalDouble[0.75]
@@ -50,7 +47,7 @@ Three correct acceptances out of four yield 0.75. An empty denominator stays und
 
 Of a thousand accepted tickets, nine hundred are routine and one hundred exceptional. A random sample of ten from each finds zero and two mistakes respectively. Can the pooled ninety percent stand in for all accepted tickets?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double routine = precision(10, 0).orElseThrow();

@@ -1,18 +1,15 @@
 ---
 title: "给列表工具生成下一页游标"
-description: "翻到下一页前，给最后一条记录夹张书签。让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
+description: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 pubDate: "2026-07-17"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-17，实际撰写并上线于 2026-12-12。
 
 五条记录每页看三条，拿到第一页时还可以继续查。最后一页只有两条，工具要明确告诉调用方已经读完，否则一个勤快的助手可能会一直翻空页。
 
-## 运行实验
-
-将示例保存为 `ToolPagination.java`，用 JDK 17 执行 `java ToolPagination.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolPagination.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolPagination {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 3
@@ -48,7 +45,7 @@ public class ToolPagination {
 
 列表按编号升序排列，每页两条。读完 A、B 后，A 被移出列表。第二次请求仍然从偏移量二开始，C 还会露脸吗？把固定偏移和从最后一个编号继续的结果摆在一起。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var original = List.of("A","B","C","D","E");

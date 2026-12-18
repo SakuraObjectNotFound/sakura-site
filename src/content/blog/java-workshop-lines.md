@@ -1,21 +1,19 @@
 ---
 title: "Counting lines in a multiline note"
-description: "Those blank lines at the end of a note are excellent at hiding. Editors can append a newline when saving. Check the boundary before charging an import by line count."
+description: "Editors can append a newline when saving. Check the boundary before charging an import by line count."
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "备注最后敲了几次回车，肉眼说了可不算。编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
+summaryZh: "编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
 ---
 
-Archive date 2026-04-21. First published on 2026-12-12.
+One newline terminates a note. A second adds an empty line. Counting separators and counting lines answer different questions.
 
-Editors can append a newline when saving. Check the boundary before charging an import by line count.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1
@@ -38,7 +36,7 @@ class Demo {
 
 An editor sees three rows in a text box but the preview renders two. I marked empty positions with brackets and counted logical lines alongside the slots left by splitting on separators.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : new String[]{"x\r\n", "x\r\n\r\n", "", "\n"}) {

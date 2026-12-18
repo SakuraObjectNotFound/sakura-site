@@ -1,19 +1,16 @@
 ---
 title: "Rebuild the document set visible on an evaluation date"
-description: "Testing yesterday’s search with today’s documents lets the future slip in. Today's manual may reveal a future policy. Apply the evaluation cutoff to snapshots first. For a versioned corpus, then take the latest eligible revision per document."
+description: "Today's manual may reveal a future policy. Apply the evaluation cutoff to snapshots first. For a versioned corpus, then take the latest eligible revision per document."
 pubDate: "2026-08-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "拿今天的资料考昨天的检索器，考卷里就藏了答案。用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
+summaryZh: "用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-29. Written and first posted on 12 December 2026.
 
 Replaying a July question against an August manual gives the system a source its original reader could not have used. Freeze the versions available on the question date before ranking the passages.
 
-## Run the experiment
-
-Save the example as `RagFreshness.java` and run `java RagFreshness.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagFreshness.java`
 
 ```java
 import java.time.*;
@@ -35,7 +32,7 @@ public class RagFreshness {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -48,7 +45,7 @@ The cutoff includes its calendar day. A revision issued the next day is removed 
 
 A notice appears on March 1 and is withdrawn effective March 10. Its replacement arrives on March 12. A reader asks on March 11. Which version can a replay use as evidence that was available then?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 String issued = "2025-03-01", removed = "2025-03-10";

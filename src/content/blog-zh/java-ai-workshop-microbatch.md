@@ -1,20 +1,18 @@
 ---
 title: "梯度累积怎样换算有效批量"
-description: "显存只装得下一小份，攒几份才算一批？两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
+description: "两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-02-07，本文首次发布于 2026-12-12。
+两张卡各跑四个微步，每步每卡放三条样本。假定各卡拿到不同样本且没有短批次，一次更新就看了 24 条。
 
-两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 16
@@ -37,7 +35,7 @@ class Demo {
 
 每个微步合计 16 条样本，原计划攒四步。数据只够再跑三步。我拿一个标量模拟每步的平均贡献，故意让最后一步比前两步大，观察两种归一化的差异。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double[] means = {1, 1, 4};

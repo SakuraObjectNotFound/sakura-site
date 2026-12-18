@@ -4,7 +4,7 @@ weight: 15
 title: "刻舟求剑"
 description: "刻痕倒是没动，可船已经划走了。那把剑到底该听谁的定位？"
 byline: "《吕氏春秋·察今》"
-signal: "公版古典寓言"
+signal: "《吕氏春秋·察今》节选 · 原文与白话"
 sourceLabel: "在中国哲学书电子化计划阅读原文"
 sourceUrl: "https://ctext.org/text.pl?if=gb&node=23676&remap=gb&show=parallel"
 sourceDate: "战国末期"

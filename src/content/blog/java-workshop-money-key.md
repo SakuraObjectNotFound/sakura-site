@@ -1,21 +1,19 @@
 ---
 title: "Trailing zeros in monetary map keys"
-description: "Two prices differ by a trailing zero. How many rooms does the map book? A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns."
+description: "A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns."
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "两个金额只差一个尾零，Map 给它们开了几间房？账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
+summaryZh: "账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
 ---
 
-Archive date 2026-11-07. First published on 2026-12-12.
+Two rows show 2.0 and 2.00. Use the raw BigDecimal values as hash keys and the report acquires two groups for the same amount.
 
-A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.math.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2
@@ -40,7 +38,7 @@ class Demo {
 
 I gave the two prices different order IDs. At reconciliation I need both the number of purchases and the number of distinct prices. A map that answers the second question beautifully can make order A disappear.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var raw = new java.util.HashMap<BigDecimal, String>();

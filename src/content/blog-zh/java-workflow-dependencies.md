@@ -1,18 +1,15 @@
 ---
 title: "找出助手工作流中可以开始的步骤"
-description: "谁在等材料，谁已经可以开工？给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
+description: "给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
 pubDate: "2026-12-05"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-05，实际撰写并上线于 2026-12-12。
 
 撰稿步骤等检索，也可能等去重。只盯着刚刚完成的一项，容易把草稿过早放进队列。把所有前置任务列出来，逐项同完成集合核对。
 
-## 运行实验
-
-将示例保存为 `WorkflowDependencies.java`，用 JDK 17 执行 `java WorkflowDependencies.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowDependencies.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowDependencies {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true

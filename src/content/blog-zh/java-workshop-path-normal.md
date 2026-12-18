@@ -1,20 +1,18 @@
 ---
 title: "归并资源路径中的点段"
-description: "路径拐进两个点，又绕回了哪一层目录？构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。"
+description: "构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。"
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-08，本文首次发布于 2026-12-12。
+把 a/../b 归并成 b，只需要看路径里的名字。若 a 指向别处，真正打开文件时走过的目录还取决于文件系统。
 
-构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.nio.file.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 a/b
@@ -39,7 +37,7 @@ c
 
 构建清单存放在 `book/pages`，图片条目写的是 `../img/a.png`。如果索引器直接拿条目当站点根目录下的路径，归并多少次都找不到预期资源。我把相同的条目放进两份清单试了一次。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 Path ref = Path.of("../img/a.png");

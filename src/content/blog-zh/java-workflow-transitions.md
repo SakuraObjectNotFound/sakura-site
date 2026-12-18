@@ -1,18 +1,15 @@
 ---
 title: "为资料整理助手定义状态转换"
-description: "整理资料也得按顺序来，别让草稿一步跳到归档。搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
+description: "搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
 pubDate: "2026-12-04"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-04，实际撰写并上线于 2026-12-12。
 
 还在搜集资料的时候，一条“批准”通知提前到了。明确定义当前状态能接哪些事件，这条通知就不会越过撰稿和审核，直接把空草稿送去交付。
 
-## 运行实验
-
-将示例保存为 `WorkflowTransitions.java`，用 JDK 17 执行 `java WorkflowTransitions.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowTransitions.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class WorkflowTransitions {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 review

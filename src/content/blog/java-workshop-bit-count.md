@@ -1,21 +1,19 @@
 ---
 title: "Counting switches in a bit mask"
-description: "An entire switchboard fits in one number. Count the lights. A compatibility report needs the number of enabled switches in an integer mask."
+description: "A compatibility report needs the number of enabled switches in an integer mask."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "一排开关挤进一个数，数数今天谁亮着。兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
+summaryZh: "兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
 ---
 
-Archive date 2026-06-10. First published on 2026-12-12.
+Only the outer bits of 0x81 are set. Store it in a signed byte and widen it to int. Which operation supplied those extra 24 high bits?
 
-A compatibility report needs the number of enabled switches in an integer mask.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 0
@@ -38,7 +36,7 @@ class Demo {
 
 A device sends a single byte, hexadecimal 80. One logger feeds the received byte directly to the counter. Another widens it as unsigned first. Both engineers insist they read the same byte. They did.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 byte flags = (byte) 0x80;

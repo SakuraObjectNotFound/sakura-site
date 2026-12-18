@@ -1,19 +1,16 @@
 ---
 title: "Track the range covered by a conversation summary"
-description: "Where does the summary stop? Give it a bookmark. A saved summary covers events through a watermark. Append only raw events beyond that watermark so the next prompt does not pay twice for the same history."
+description: "Give it a bookmark. A saved summary covers events through a watermark. Append only raw events beyond that watermark so the next prompt does not pay twice for the same history."
 pubDate: "2026-10-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "一篇摘要管到第几轮？给它标个页码。摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
+summaryZh: "给它标个页码。摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-27. Written and first posted on 12 December 2026.
 
 A summary includes message ten. Starting the verbatim tail at ten repeats a piece of the conversation. Store the last covered sequence number with the summary and begin the tail at its successor.
 
-## Run the experiment
-
-Save the example as `SessionSummaryRange.java` and run `java SessionSummaryRange.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionSummaryRange.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionSummaryRange {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [11]
@@ -47,7 +44,7 @@ Ten is already summarised, leaving only eleven. The second fixture has no raw su
 
 The current summary ends at three. An update sees four and six and wants to advance the watermark to six. Will a late fifth message reach the next context? Compare maximum and contiguous watermarks.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var available = List.of(4, 6);

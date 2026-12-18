@@ -1,19 +1,16 @@
 ---
 title: "Screen duplicate evaluation questions with token overlap"
-description: "These questions look related. Compare their vocabularies first. Near duplicates give one intent extra weight in an evaluation set. Use Jaccard overlap on token sets to nominate pairs for human review of meaning and negation."
+description: "Compare their vocabularies first. Near duplicates give one intent extra weight in an evaluation set. Use Jaccard overlap on token sets to nominate pairs for human review of meaning and negation."
 pubDate: "2026-08-14"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "两个问题像双胞胎，先把用词摊开比一比。评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
+summaryZh: "评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-14. Written and first posted on 12 December 2026.
 
 Two evaluation questions both contain “fee”. Count the shared words against all distinct words in the pair. Use that ratio to select questions for inspection, where a reader can judge whether their meanings actually coincide.
 
-## Run the experiment
-
-Save the example as `RagTokenOverlap.java` and run `java RagTokenOverlap.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagTokenOverlap.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class RagTokenOverlap {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 0.5
@@ -51,7 +48,7 @@ One shared token divided by two distinct tokens gives one half. The empty-versus
 
 Compare “A sends to B” with “B sends to A” and a paraphrase using “ships to”. Run token overlap as a candidate filter, then compare the ordered sender and recipient.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var base = List.of("A","sends","B");

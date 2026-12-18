@@ -1,20 +1,18 @@
 ---
 title: "切块重叠时算清下一块起点"
-description: "两个切片共用一截，下一刀可别照着上一刀的终点切。分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
+description: "分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-06-24，本文首次发布于 2026-12-12。
+第一块覆盖下标 0 到 99，第二块要沿用末尾 20 个词元。沿着下标往回数，第二块的首项是 80。
 
-分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 128
@@ -37,7 +35,7 @@ class Demo {
 
 索引中有一段重复的页脚，每次检索都占两个名额。先用一篇只有 224 个词元的文档复现。块长 128，重叠 32，试着写出每块的左右边界，右端点不包含在内。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int size = 128, length = 224;

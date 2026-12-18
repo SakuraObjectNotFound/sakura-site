@@ -1,12 +1,12 @@
 ---
 title: "Limit Concurrent Model Calls in Java"
-description: "A queue of model calls and a finite number of chairs. Watch a Java 17 service grant, refuse and release permits."
+description: "Limit in-flight model calls in Java 17 and check permit handling on success, rejection and failure."
 pubDate: 2026-12-12
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "LLM", "Concurrency"]
 featured: false
 draft: false
-summaryZh: "模型请求排起长队，Java 这边到底有几把椅子？用 Java 17 看名额怎样占用、拒绝和归还。"
+summaryZh: "用 Java 17 限制同时发往模型的请求数，验证成功、拒绝和异常路径上的并发名额。"
 ---
 
 Eight replies are already being generated when a ninth reader presses Send. In this example the application returns a busy response immediately and leaves the draft in the input box. That gives us a count of rejected requests and avoids queueing work for readers who have already left.

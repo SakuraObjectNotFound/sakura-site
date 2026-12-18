@@ -1,11 +1,12 @@
 ---
 title: "When combining two search rankings makes one answer worse"
-description: "Run a four-query experiment with keyword and semantic rankings. A better result for ETag hides a worse result for photos, even though the final scores are tied."
+description: "Compare lexical and vector search on four site topics and see where fusion helps or hurts the top result."
 pubDate: "2026-12-15"
 tags: ["Deep dives","Search","RAG","Python"]
-summaryZh: "读者搜“鼠标拖不动”，文章写的却是“网络延迟”。拿本站四个真实选题编一套小考卷，亲手让融合排序救回一道题，再看它怎样丢掉另一道。"
+summaryZh: "用本站四个选题对照文字检索和向量检索，观察融合排序在哪些查询上提高或降低了首条结果的质量。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 One reader asks why dragging a remote window feels like pulling a rubber band. The headline mentions gigabit broadband. Another reader types four characters, ETag. The first would like a search engine that understands a metaphor. The second would appreciate some respect for those four characters.

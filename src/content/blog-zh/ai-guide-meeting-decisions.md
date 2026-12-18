@@ -1,12 +1,12 @@
 ---
 title: "会议纪要里的“周五切换”，到底谁同意了？"
-description: "会议里有人说了「周五」，日历上就多个截止日？翻三段发言，把决议、负责人和还没定的日期一一认领。"
+description: "从三段发言找出决定和建议的区别，核对谁答应做什么、哪些日期仍待确认。"
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI 教程", "工作方法"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 

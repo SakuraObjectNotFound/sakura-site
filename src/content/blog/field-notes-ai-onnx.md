@@ -1,13 +1,13 @@
 ---
 title: "Why do all three probabilities change when one score moves?"
-description: "One contestant earns a point and all three odds move. Work through Softmax twice and compare each value with ONNX."
+description: "Change one of three scores, calculate Softmax twice by hand and compare all three ONNX outputs."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false
 ai: {"kind": "guide", "topic": "evaluation"}
-summaryZh: "给一位选手加分，另外两位的概率也跟着变。手算两轮 Softmax，再和 ONNX 的输出逐格对账。"
+summaryZh: "只改变三个分数中的一个，手算两轮 Softmax，再对照 ONNX 的三个输出。"
 ---
 
 A retriever scores three passages `-1, 0, 1`. After a keyword is added to the middle passage, its score moves from 0 to 1. The regression log flags the first passage first. Write out the denominator before looking for an indexing error.

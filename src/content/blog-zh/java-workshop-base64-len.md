@@ -1,20 +1,18 @@
 ---
 title: "计算带填充 Base64 的字段宽度"
-description: "末尾那两个等号也要坐车，字段宽度留够了吗？固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
+description: "固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-07-14，本文首次发布于 2026-12-12。
+三个字节刚好编码成四个字符。添一个字节就另起一组，结果有八个字符，末尾两个位置是填充。
 
-固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 import java.nio.charset.*;
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 4
@@ -40,7 +38,7 @@ class Demo {
 
 导出器给头像摘要留了 8 个 ASCII 字符。测试用的 `ABCDEF` 正好能放下，换成三个汉字就溢出了。我会把字节数、编码和反推长度并排打印，先排除“字符数就是字节数”的误会。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {

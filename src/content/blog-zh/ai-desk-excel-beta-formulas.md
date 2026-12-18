@@ -1,21 +1,18 @@
 ---
 title: "ChatGPT for Excel 开始测试，工作簿里的公式也需要验收"
-description: "Excel 里的数字个个衣冠楚楚，哪一个偷偷算错了？试用 ChatGPT for Excel 时，改几个单元格，让公式自己交代。"
+description: "在 Excel 副本里改一格单价，观察合计跟不跟着变。静态数字恰好算对时，这一步尤其有用。"
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://openai.com/index/chatgpt-for-excel/", "publisher": "OpenAI"}
 tags: ["AI 资讯", "OpenAI"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-03-05。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 OpenAI 公布 ChatGPT for Excel 测试版，支持直接在工作簿中创建、修改和分析表格。对维护报表的人来说，变化在于建议可以落到实际单元格上。 [OpenAI · 2026-03-05](https://openai.com/index/chatgpt-for-excel/)
 
-## 用一个工作场景来看
+## 练习 · 改动一格单价
 
 先复制一份练习表，填上两项单价 10 和 20，数量分别是 2 和 3。请助手生成按数量计的总额。80 是第一道检查；把第二项数量改为 4，结果应变成 100。第二步能发现单元格里填的是固定数字还是引用原始数据的公式。
 

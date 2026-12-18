@@ -1,21 +1,19 @@
 ---
 title: "Parsing whole counts stored with decimal zeros"
-description: "The trailing zeros got a haircut. Can we recover the exact integer? A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction."
+description: "A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction."
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "尾巴上的零剪掉了，原来的整数还能找回来吗？旧报表把计数写成小数文本，迁移时要接受尾零并拒绝真正的小数。"
+summaryZh: "旧报表把计数写成小数文本，迁移时要接受尾零并拒绝真正的小数。"
 ---
 
-Archive date 2026-02-16. First published on 2026-12-12.
+Two instruments report 7.00 and 7.01. An integer column can store the first reading exactly. Writing seven for the second throws away precision.
 
-A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.math.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 12
@@ -40,7 +38,7 @@ class Demo {
 
 The inventory sheet accepts 12.00, but the downstream counter has only 32 bits. The data team asks why an integer can still fail. I record the fractional and storage checks separately.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : new String[]{"12.00", "12.01", "2147483648", "1E+3"}) {

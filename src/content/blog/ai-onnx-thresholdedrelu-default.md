@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "固定同一批输入，对比省略 alpha、显式设为 1 和设为 2 的模型。选择落在两个阈值之间的数，定位导出时丢失的属性。"
 ---
 

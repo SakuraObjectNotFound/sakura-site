@@ -1,21 +1,19 @@
 ---
 title: "Reading the minute field from a duration"
-description: "Two hours and five minutes. Should a method return 5 or 125? A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour."
+description: "A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour."
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "两小时零五分，到底是 5 分钟还是 125 分钟？播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
+summaryZh: "播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
 ---
 
-Archive date 2026-09-12. First published on 2026-12-12.
+A call lasts 95 minutes. Billing needs the full 95 while a player showing 1:35 needs only 35 in its minutes field.
 
-A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.time.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1
@@ -40,7 +38,7 @@ class Demo {
 
 Our queue reports minutes remaining. Fifty-nine seconds early and fifty-nine seconds late can both appear as zero. I put readings on either side of the deadline next to a wait that crosses an hour.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (long sec : new long[]{-61, -59, 0, 59, 3661}) {

@@ -3,7 +3,7 @@ title: "Checking ONNX IR and operator-set compatibility separately"
 description: "A model carries two version IDs. ONNX 1.23.0 moves IR from 13 to 14. Check the opset on its own merits."
 pubDate: 2026-09-19
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/onnx/onnx/releases/tag/v1.23.0", "publisher": "onnx"}
 tags: ["AI News", "onnx"]
 featured: false
@@ -11,15 +11,13 @@ draft: false
 summaryZh: "模型文件带着两张版本证件。ONNX 1.23.0 把 IR 从 13 升到 14，算子集那张还得单独看。"
 ---
 
-Archive date 2026-09-19. First published on 2026-12-12.
-
-## What changed in this release
 ONNX 1.23.0 advanced the IR from 13 to 14 on September 18 and added SwiGLU. The model container and its operator semantics have separate version numbers.
 
-## A check for your own project
+## Change one version at a time
+
 Read ir_version from the exported artifact, then list every domain and version in opset_import. Record parse, session creation and fixed-input execution as separate steps in a compatibility table. Preserve the first error.
 
-This is a proposed acceptance exercise. Record the result on the model, dependencies and device you deploy.
+Use rows for IR versions and columns for opsets. Move down a single column first to isolate a container change from an operator change.
 
 ## Sources and further reading
 - [2026-09-18 · onnx v1.23.0](https://github.com/onnx/onnx/releases/tag/v1.23.0)

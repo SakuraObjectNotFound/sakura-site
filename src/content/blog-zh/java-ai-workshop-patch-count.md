@@ -1,20 +1,18 @@
 ---
 title: "从图像边长算出视觉 patch 序列长度"
-description: "图片进模型前先切方块，数错一排就少一串。视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。"
+description: "视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。"
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-04-06，本文首次发布于 2026-12-12。
+一张 224 像素见方的图，用互不重叠的 16 像素方块切分，每边有 14 块。数出 196 块后，再看模型是否额外插入分类词元。
 
-视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1
@@ -37,7 +35,7 @@ class Demo {
 
 票据右下角有个小数点。预处理把图像缩到 225 × 225，接下来按 16 × 16 分块。若以左上角为原点，右下角最后一个像素能进入模型吗？再拿一张窄一点的票据对照。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int width : new int[]{224, 225}) {

@@ -1,18 +1,15 @@
 ---
 title: "手算一个二维余弦检索器"
-description: "纸上画两根箭头，今天自己当一回搜索引擎。向量长度不同时，原始点积会偏向大数值。以二维有限小数为教学样本，除以两个范数；零向量没有方向，单列为无分数。"
+description: "向量长度不同时，原始点积会偏向大数值。以二维有限小数为教学样本，除以两个范数；零向量没有方向，单列为无分数。"
 pubDate: "2026-09-12"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-12，实际撰写并上线于 2026-12-12。
 
 查询沿横轴指向右边，候选向量走了三格横向、四格纵向。这个小直角三角形足够手算一遍余弦，也能让你看清零向量为什么需要单独处理。
 
-## 运行实验
-
-将示例保存为 `EmbeddingCosine.java`，用 JDK 17 执行 `java EmbeddingCosine.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingCosine.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class EmbeddingCosine {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 OptionalDouble[0.6]
@@ -49,7 +46,7 @@ OptionalDouble.empty
 
 查询沿横轴向右。甲文档指向正上方，乙文档向左，丙文档在导入时两个坐标都成了零。如果缺失值默认填零分，丙会挤掉哪篇有方向的文档？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (double[] point : new double[][]{{0,3}, {-2,0}, {0,0}, {6,8}}) {

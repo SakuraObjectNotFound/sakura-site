@@ -1,18 +1,15 @@
 ---
 title: "从会话日志投影面向用户的文本"
-description: "后台的舞台提示，不必全念给观众听。同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
+description: "同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
 pubDate: "2026-10-25"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-25，实际撰写并上线于 2026-12-12。
 
 会话日志同时留下了助手的回答和工具的调试信息。页面只该从约定可见的类型里取文字。先决定哪一条属于读者，再把这条记录交给渲染器。
 
-## 运行实验
-
-将示例保存为 `SessionRoles.java`，用 JDK 17 执行 `java SessionRoles.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionRoles.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class SessionRoles {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 Done
@@ -46,7 +43,7 @@ Done
 
 一笔查询产生用户问题、调试行、工具结果和最终答复。读者希望点开公开说明核对答案。我们给最终答复单独关联一个可公开的来源标识，观察渲染时哪些记录会留下来。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Event(String id, String kind, String text) {}

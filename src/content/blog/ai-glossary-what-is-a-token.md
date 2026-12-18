@@ -1,16 +1,17 @@
 ---
 title: "What a token counts and why tokenisers can disagree"
-description: "Even the punctuation wants a share. Give one sentence to different tokenizers and watch words, fragments and symbols split the bill."
+description: "Tokenise “bookshelf” with two small vocabularies to see how identical text can yield different token counts."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "标点也来分一杯羹。同一句话换个编码器，看看词、半个词和符号怎么凑成不同的 token 数。"
+summaryZh: "让两套假想词表分别处理 bookshelf，看看同一行文字为什么会产生不同的词元数。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+A token is a unit produced by a tokenizer. It may be part of a word or include a preceding space. Use the intended model’s tokenizer to estimate a budget.
 
 For a paper exercise, suppose vocabulary A splits bookshelf into book and shelf, while vocabulary B has an entry for bookshelf. A produces two tokens and B produces one. These are invented vocabularies for the exercise. To estimate an actual request, use the target tokeniser and account for the prompt, prior messages and tool definitions.
 

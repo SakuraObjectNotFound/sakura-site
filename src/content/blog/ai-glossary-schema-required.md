@@ -1,16 +1,17 @@
 ---
 title: "What a required field guarantees"
-description: "The JSON has an owner field. Does anybody actually own the ticket? Check presence, value and evidence separately."
+description: "An unassigned task shows why a missing property and an explicit null can lead to different validation results."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "JSON 里有「负责人」，可谁愿意认领这张工单？把必填字段、有效值和原文依据分开验一遍。"
+summaryZh: "负责人尚未确定，字段缺失和明确填入 null 会带来不同的校验结果。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+In JSON Schema, required lists the properties an object must contain. The schema for each property determines what values it may take.
 
 Require an owner key in every record and allow either a string or null. For “scheduled, assignment pending”, {"owner":null} preserves what the ticket says. An empty object misses the field. A made-up name could pass the shape check while contradicting the ticket. Keep all three examples to exercise parsing and evidence review separately.
 

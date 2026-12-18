@@ -1,21 +1,18 @@
 ---
 title: "Mistral OCR 4 给识别结果附上位置，复核一张扫描表更容易了"
-description: "扫描表上一枚小数点搬个家，账就变了。跟着 Mistral OCR 4 的边框、块类型和置信度，回原图找它。"
+description: "扫描表格里的数字识别对了，落在了错误的列。用原图坐标找出数量和单价在哪里换了位置。"
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://mistral.ai/news/ocr-4/", "publisher": "Mistral AI"}
 tags: ["AI 资讯", "Mistral AI"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-06-23。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 Mistral AI 发布 OCR 4，在提取的文字之外提供位置边框、块类型和置信度等信息。复核者可以把一个可疑数值对应到原页上的区域。 [Mistral AI · 2026-06-23](https://mistral.ai/news/ocr-4/)
 
-## 用一个工作场景来看
+## 练习 · 数量和单价换了位置
 
 可以自己做一张扫描练习表：第二列写数量 8，第三列写单价 18，在表尾再放一个页码 8。提取后查看数量来自哪一行、哪一列以及哪个框。文字为 8 并不足以证明它是数量；坐标把第一个 8 与页脚那个 8 区分开来。
 

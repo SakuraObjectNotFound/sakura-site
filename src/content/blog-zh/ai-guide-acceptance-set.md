@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI 教程", "评估"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 四条交接记录，谁接下了任务？
 
 任务是“从交接说明中提取负责人”。准备：A“梅负责校对”；B“负责人待定”；C“原由梅负责，现改为赵”；D“陈建议赵接手，尚待确认”；E“甲负责制图，乙负责校对”。写提示词之前先做答案表：A 梅，B 未定，C 赵，D 尚未批准，E 按任务拆为两行。
 

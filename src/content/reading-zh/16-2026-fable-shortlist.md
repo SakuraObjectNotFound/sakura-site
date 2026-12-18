@@ -1,10 +1,10 @@
 ---
 category: "chinese-fables"
 weight: 16
-title: "2026 年谢璞儿童文学奖获奖寓言选读"
-description: "想找能讲给孩子听、讲完大人还要想一想的故事？从这届谢璞奖的三份寓言入选作品读起。"
+title: "从谢璞儿童文学奖公示读三个寓言题目"
+description: "一只大黑狗的脾气为何要加引号？从公示里的三个题目出发，试着只凭标点和连词猜一猜讲述的声音。"
 byline: "李日伟、张贤明、桂剑雄 · 获奖篇目"
-signal: "当年文学线索 · 2026-12-08 公布获奖结果"
+signal: "第七届谢璞儿童文学奖 · 终评公示"
 sourceLabel: "阅读新湖南终评名单报道"
 sourceUrl: "https://m.voc.com.cn/xhn/news/202612/34459913.html"
 sourceDate: "2026-12-08"

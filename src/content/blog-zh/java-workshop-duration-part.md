@@ -1,20 +1,18 @@
 ---
 title: "区分总分钟与时钟里的分钟位"
-description: "两小时零五分，到底是 5 分钟还是 125 分钟？播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
+description: "播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-09-12，本文首次发布于 2026-12-12。
+一次通话持续 95 分钟。账单要看 95，播放器显示 1:35 时却只要把 35 放在分钟位。
 
-播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.time.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1
@@ -39,7 +37,7 @@ class Demo {
 
 队列面板按分钟显示剩余时间。还有 59 秒和已经超时 59 秒，若都写成 0，值班人根本看不出该处理哪一条。我先把四个零点附近的时长和一个跨小时的时长排在一起。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (long sec : new long[]{-61, -59, 0, 59, 3661}) {

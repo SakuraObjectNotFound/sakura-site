@@ -1,20 +1,18 @@
 ---
 title: "把提示词占用换算成上下文百分比"
-description: "提示词先把座位占了，留给回答的还有多少？同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
+description: "同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-09-11，本文首次发布于 2026-12-12。
+窗口有 8,192 个位置，计划生成 2,048 个词元。先划掉这些位置，系统说明、历史消息和新问题合用余下的 6,144 个。
 
-同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 25
@@ -37,7 +35,7 @@ class Demo {
 
 一个 4096 词元的窗口要装下系统指令和格式开销 320、用户原问 164、历史 1500，还要留出 512 给回答。检索返回三段按相关性排好的证据。最后一段一定要扔掉吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int remaining = 4096 - 320 - 164 - 1500 - 512;

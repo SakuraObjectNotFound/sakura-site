@@ -1,18 +1,18 @@
 ---
 title: "Which MCP client did the supplier select?"
-description: "Two tool directories sit open. Which one did the MCP client actually read? LangChain4j 1.20.1 allowed parameters on methods annotated with @McpClientSupplier. An application that selects a catalogue per tenant can now test how it obtains the client for a particular call."
+description: "Trace MCP client selection with two distinct test directories and verify which context reaches the call."
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "两个目录长得很像，MCP 客户端到底翻了哪本？LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。"
+summaryZh: "用两个可区分的测试目录追踪 MCP 客户端选择，核对调用时实际使用的上下文。"
 ---
 
 LangChain4j 1.20.1 allowed parameters on methods annotated with @McpClientSupplier. An application that selects a catalogue per tenant can now test how it obtains the client for a particular call. [langchain4j/langchain4j 1.20.1 · 2026-09-25](https://github.com/langchain4j/langchain4j/releases/tag/1.20.1)
 
-## Try it in your project
+## Give each directory a distinct marker
 
 Create two in-memory test clients. Have each advertise a single read-only tool under a different name. Request the catalogue with contexts A, B and A again. Record the supplier argument and returned tool name each time. The third result should return to A. Try an empty context separately and assert the behaviour your application promises there. Local fake catalogues suffice for the entire exercise.
 

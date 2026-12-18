@@ -1,11 +1,12 @@
 ---
 title: "Auditing OCR tables when the grand total still adds up"
-description: "Swap two cells in a tiny scanned order and the total still balances. Four Python fixtures show which OCR errors arithmetic can catch and where a person needs the page."
+description: "Use four runnable counterexamples to show which extraction errors can survive a total check on a two-row purchase order."
 pubDate: "2026-12-15"
 tags: ["Deep dives","OCR","Python","Testing"]
-summaryZh: "一张两行的虚构采购单，行小计错位、数字读反，甚至单价和数量交换，都有机会骗过总计。用四组能跑的反例设计一份值得人工检查的清单。"
+summaryZh: "一张两行采购单有四种不同的错法。用可运行的反例检查只核对总额会漏掉什么。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 When choosing a document reader I want to set a tiny exam. Two products on paper add up to 49 yuan. The OCR result also says 49. Is it safe to press Import?

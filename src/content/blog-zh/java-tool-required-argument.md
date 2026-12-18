@@ -1,18 +1,15 @@
 ---
 title: "在调用查询工具前校验订单编号"
-description: "订单号多了个尾巴，先别让查询服务白跑一趟。查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
+description: "查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
 pubDate: "2026-07-05"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-05，实际撰写并上线于 2026-12-12。
 
 订单号末尾是 17，用户也可能恰好输入 17 表示数量。让查询工具只接收系统约定的完整编号，既保存前导零，也给缺少上下文的输入留下追问机会。
 
-## 运行实验
-
-将示例保存为 `ToolRequiredArgument.java`，用 JDK 17 执行 `java ToolRequiredArgument.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolRequiredArgument.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class ToolRequiredArgument {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -46,7 +43,7 @@ O000017 保留了编号的前导零。只给 17 时不能确定应该把它解�
 
 把五条输入交给一个假的订单目录。里面只有 `O000123`，开头是大写字母 O。保留前导零、大小写、全角数字和空格，看看哪些输入真的走到了查询步骤。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var catalog = Set.of("O000123");

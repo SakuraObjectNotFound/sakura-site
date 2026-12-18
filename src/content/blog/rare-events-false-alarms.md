@@ -1,11 +1,12 @@
 ---
 title: "How a 99% accurate filter fills a queue with good comments"
-description: "Put a good spam filter in front of 100,000 comments. Count the false alarms, estimate a moderator’s evening and see how one change in the audience moves the odds."
+description: "With 100 ads among 100,000 comments, use a confusion matrix to estimate how many legitimate posts reach a moderator."
 pubDate: "2026-12-15"
 tags: ["Explainers","Statistics","AI"]
-summaryZh: "十万条留言里藏着一百条广告。让一个很会认广告的模型值一天班，算算管理员要翻几页、多少普通读者得等到明天。"
+summaryZh: "十万条留言中只有一百条广告。用混淆矩阵计算管理员打开待处理列表时，会看到多少普通留言。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 Imagine a virtual doorman for the forum. Give it spam and it catches 99% of it. Give it legitimate comments and it waves 99% through. I am almost ready to hand it the delete button.

@@ -1,21 +1,19 @@
 ---
 title: "Logging byte flags as fixed-width hex"
-description: "Even a byte has a dress code. Keep both hex digits. Status codes below sixteen still need two digits for a byte-aligned log diff."
+description: "Status codes below sixteen still need two digits for a byte-aligned log diff."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "一个字节换成十六进制，前导零也要穿戴整齐。状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
+summaryZh: "状态码低于 16 时也要写两位，日志比较器才能按字节对齐。"
 ---
 
-Archive date 2026-12-08. First published on 2026-12-12.
+A wire byte of 0xFF should occupy two log columns. Eight Fs mean the log includes the extra bits introduced by widening to int.
 
-Status codes below sixteen still need two digits for a byte-aligned log diff.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 00
@@ -40,7 +38,7 @@ ff
 
 A device log contains 123. A colleague reads the first byte as 1 and I read it as 12. We can both produce a matching sender. The log discarded a boundary we needed for reconstruction.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var hex = HexFormat.of();

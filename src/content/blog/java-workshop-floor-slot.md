@@ -1,21 +1,19 @@
 ---
 title: "Wrapping a cursor backwards in a ring buffer"
-description: "Step back from seat zero on a circle. Seat minus one is missing. Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end."
+description: "Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "从零号座位往后退一步，环形队伍可没有负一号。游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
+summaryZh: "游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
 ---
 
-Archive date 2026-06-10. First published on 2026-12-12.
+A ring has eight slots. Step back from zero and your finger lands on seven. That single move tests a case that forward laps miss.
 
-Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 7
@@ -38,7 +36,7 @@ class Demo {
 
 An eight-slot array retains recent messages. A reader asks for sequence two after a full lap, when slot two holds message ten. I keep one extra number per slot to identify the write that produced its contents.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 long[] tag = new long[8];

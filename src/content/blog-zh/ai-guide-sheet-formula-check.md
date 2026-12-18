@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI 教程", "工作方法"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 让公式经受三次改值
 
 在 A1 到 C3 输入三列表头“商品、数量、单价”，再填“本子、2、8”和“笔、3、4”。目标是总金额。先手算 2×8＋3×4＝28。把工作簿复制一份，在副本里测试；只需要把这三列的结构告诉助手。
 

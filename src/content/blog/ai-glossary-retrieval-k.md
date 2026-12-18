@@ -1,16 +1,17 @@
 ---
 title: "What k counts in a retrieval result"
-description: "Two useful passages showed up. Turn k from 2 to 4 and meet the extra guests in the model’s context."
+description: "Compare precision and recall at two and four results for a delivery that attracts a remote-area surcharge."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "两段证据已经到场，k 从 2 调到 4 又请来了谁？看看多出来的上下文里，有几位只是来凑热闹。"
+summaryZh: "把前两条结果扩到四条，分别计算一次召回率和精确率，检查偏远地区运费是否算全。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+Top-k selects the first k ranked candidates. Five chunks from one file can occupy all five places. Identify the unit being ranked before interpreting the score.
 
 Suppose the first four hits are an old price list, current shipping rates, a company profile and a remote-area surcharge. To quote delivery to a remote address you need hits two and four. At k=2 you recover one of two relevant passages. At k=4 recall reaches two out of two, while precision is two out of four.
 

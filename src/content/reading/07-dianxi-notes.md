@@ -32,6 +32,6 @@ Sketch a short route. When a place name recurs, pause before joining the two jou
 
 A path can be quite different in the rainy season. A guide saying that people once went this way would take the route back further still. Such small directions are worth lingering over in a field essay. The contents page orders the ten pieces. A place keeps its own time.
 
-## Returning to a place
+## The second time a name comes up
 
-A return visit can correct the certainty of a first impression. It can also reveal details a brief stop would miss. When reading the collection, look for signs that the writer's understanding has developed across time, then compare them with what remains constant in the description. That is one way to read fieldwork as both a source of knowledge and a form of relationship.
+Imagine seeing Old Ferry on a map. You might draw a river alongside it. On another visit someone says, “I went to school at Old Ferry.” The name now holds classrooms, a walk home and a group of friends. One preposition can make a place worth writing about twice.

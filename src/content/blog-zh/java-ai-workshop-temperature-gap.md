@@ -1,20 +1,18 @@
 ---
 title: "温度如何改变两个候选的赔率"
-description: "分数没动，赔率怎么变了？找找温度旋钮。固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
+description: "固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-01-16，本文首次发布于 2026-12-12。
+两个分数相差 ln 4，温度为 1 时赔率为四比一。把温度调到 2，相同的差距只给出二比一。
 
-固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 54.598
@@ -39,7 +37,7 @@ class Demo {
 
 候选词 A 和 B 的分数分别为 3 和 1，温度固定为 1。先把分数同时加 10，再请来一位与 A 同分的 C。如果界面只展示 A 和 B 的赔率，用户会错过什么变化？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {

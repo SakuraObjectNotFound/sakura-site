@@ -1,21 +1,19 @@
 ---
 title: "Counting ignored labels before reducing a loss"
-description: "Some labels fill a seat without sitting the exam. A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator."
+description: "A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator."
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "有些标签坐满了教室，却不用参加考试。训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
+summaryZh: "训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
 ---
 
-Archive date 2026-05-03. First published on 2026-12-12.
+Ignore two of three labels and give the remaining one a loss of 0.6. The mean over valid positions has a denominator of one.
 
-A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2
@@ -40,7 +38,7 @@ class Demo {
 
 Three batches contain two, zero and one valid labels. I use precomputed individual losses of one and three in the first batch and eight in the last. What should the middle batch contribute?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double total = 0;

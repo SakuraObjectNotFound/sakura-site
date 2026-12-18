@@ -1,21 +1,19 @@
 ---
 title: "Counting query-document pairs for a cross-encoder"
-description: "How many one-on-one interviews are on the reranker’s calendar? A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
+description: "A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "重排器今天得安排多少场一对一面试？一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
+summaryZh: "一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
 ---
 
-Archive date 2026-06-18. First published on 2026-12-12.
+Two questions retrieve five documents each. A shared document is paired with two different questions, so the reranker still sees ten pairs.
 
-A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 12
@@ -38,7 +36,7 @@ class Demo {
 
 Two searches ask how to cancel a ticket and when the refund arrives. Both retrieval channels return policy A for the first question. The second question also returns A. How many scoring jobs can we safely keep after deduplication?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Pair(String query, String doc) {}

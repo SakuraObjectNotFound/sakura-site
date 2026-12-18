@@ -1,20 +1,18 @@
 ---
 title: "逐项读懂倒数名次融合的得分"
-description: "两个榜单各有脾气，融合后的分数听谁的？两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
+description: "两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-29，本文首次发布于 2026-12-12。
+常数取 60，第一名贡献 1/61，第二名贡献 1/62。若第二名同时出现在两张榜上，它就有两笔分数可以加。
 
-两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 0.01639
@@ -39,7 +37,7 @@ class Demo {
 
 关键词榜把 A 排在第一，B 排在第二。向量榜也把 B 排第二，却根本没召回 A。试着把融合常数从 60 改到 0，看看 A 会不会夺回冠军，再给关键词榜加一份副本。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int k : new int[]{60, 0}) {

@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI 教程", "AI 基础"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 从词的预测到一次工具调用
 
 2017 年的 Transformer 论文提出以注意力为核心的架构。2020 年的 RAG 工作把检索到的外部材料用于生成。2022 年的 InstructGPT 论文研究示范与人类反馈怎样影响指令遵循。2024 年公布的 MCP 则为应用连接数据和工具提供通用协议。这些工作关注系统里的不同环节，今天可以同时出现。
 

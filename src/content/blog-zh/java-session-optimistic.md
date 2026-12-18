@@ -1,18 +1,15 @@
 ---
 title: "用版本号发现两个标签页同时写会话"
-description: "左边标签页刚说完，右边已经抢着改结局。两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
+description: "两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
 pubDate: "2026-10-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-26，实际撰写并上线于 2026-12-12。
 
 浏览器的两个标签页都打开了第 7 版会话。第一个标签已经保存，第二个还拿着原来的草稿。把读到的版本随保存请求带回去，服务器就能区分新修改和迟到的覆盖。
 
-## 运行实验
-
-将示例保存为 `SessionOptimistic.java`，用 JDK 17 执行 `java SessionOptimistic.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionOptimistic.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionOptimistic {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -47,7 +44,7 @@ false
 
 两个标签页都读到了第七版。甲改了收货城市，乙还在回答旧城市的配送时间。让甲先落笔，再让乙沿用旧版本提交，最后模拟一次只刷新版本号的重试。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var revision = new AtomicInteger(7);

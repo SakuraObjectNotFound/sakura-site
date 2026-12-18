@@ -1,18 +1,15 @@
 ---
 title: "精确测试会话记忆的到期边界"
-description: "记忆说好十点过期，十点整还记得吗？将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
+description: "将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
 pubDate: "2026-10-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-29，实际撰写并上线于 2026-12-12。
 
 会话记录写着到 100 时过期，前端恰好在 100 来读。比起睡一秒再试，不如把当前时刻作为输入，让测试直接站在到期前和到期的那一刻。
 
-## 运行实验
-
-将示例保存为 `SessionExpiry.java`，用 JDK 17 执行 `java SessionExpiry.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionExpiry.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class SessionExpiry {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -46,7 +43,7 @@ false
 
 临时记忆在第 100 秒到期。请求第 98 秒进入，第 99 秒开始生成，第 101 秒才准备发送。团队如果分别选择请求开始和输出时刻作为检查点，同一轮会得到怎样的决定？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 long expires = 100, arrival = 98;

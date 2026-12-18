@@ -1,21 +1,19 @@
 ---
 title: "Counting complete frames in unpadded audio"
-description: "A half-full window would like credit for a whole frame. The window holds 400 samples with a hop of 160 and keeps complete frames. One extra full hop admits another frame."
+description: "The window holds 400 samples with a hop of 160 and keeps complete frames. One extra full hop admits another frame."
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "音频还剩半个窗口，也想算一帧？窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
+summaryZh: "窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
 ---
 
-Archive date 2026-09-03. First published on 2026-12-12.
+With a 400-sample window and a hop of 160, sample 559 still leaves you one frame. Sample 560 completes the second.
 
-The window holds 400 samples with a hop of 160 and keeps complete frames. One extra full hop admits another frame.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 0
@@ -38,7 +36,7 @@ class Demo {
 
 I split 560 samples into packets of 280. Neither reaches a window of 400 on its own, yet the recording yields two frames. How many old samples should a streaming implementation retain?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int available = 0, start = 0;

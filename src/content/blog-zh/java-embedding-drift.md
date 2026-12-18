@@ -1,18 +1,15 @@
 ---
 title: "从向量范数变化发现导入异常"
-description: "一批向量忽然集体长高，先翻翻导入记录。基线导入使用了单位向量。升级后若大量范数偏离 1，应检查归一化步骤；把这个指标当线索，同时抽样比较检索质量。"
+description: "基线导入使用了单位向量。升级后若大量范数偏离 1，应检查归一化步骤；把这个指标当线索，同时抽样比较检索质量。"
 pubDate: "2026-09-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-27，实际撰写并上线于 2026-12-12。
 
 两条箭头朝向相同，一条刚好一单位长，另一条拉长了五倍。如果导入约定是单位向量，方向检查可能照常通过，长度却已经暴露出预处理发生了变化。
 
-## 运行实验
-
-将示例保存为 `EmbeddingDrift.java`，用 JDK 17 执行 `java EmbeddingDrift.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingDrift.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class EmbeddingDrift {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -46,7 +43,7 @@ false
 
 一次导入改动把两列写反。抽查的每条向量长度都合格，搜索“向东”的固定测试却开始返回北边的地标。用两个坐标轴上的点复原这次变化。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double[][] landmarks = {{1,0}, {0,1}};

@@ -1,9 +1,9 @@
 ---
 title: "在 Apple 芯片上检查 ONNX Runtime 的 Java 原生库"
-description: "Java 说跨平台，原生库请你先报一下芯片型号。ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。"
+description: "在 Apple 芯片上依次核对 JVM 架构、原生库加载和首次推理，分开定位环境与模型问题。"
 pubDate: 2026-02-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "onnxruntime"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 ONNX Runtime 1.24.2 的修复清单里有一项专门针对 macOS ARM64 上的 Java 支持。验证发布包时，进程实际运行的架构和机器型号都要记。 [microsoft/onnxruntime v1.24.2 · 2026-02-19](https://github.com/microsoft/onnxruntime/releases/tag/v1.24.2)
 
-## 在项目里验证
+## 从加载原生库到第一次推理
 
 在准备部署的 Mac 上启动与应用相同的 JDK，输出 os.arch，再把 com.microsoft.onnxruntime:onnxruntime:1.24.2 放入应用类路径。单独运行下方探针。拿到环境后，再用项目已保存的小型模型创建会话，记录模型输入名。第一步查原生库能否加载，第二步把模型解析也纳入检查。
 

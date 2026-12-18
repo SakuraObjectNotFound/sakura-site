@@ -1,19 +1,16 @@
 ---
 title: "Use a score margin to identify ambiguous cases"
-description: "A photo finish may deserve a second look. The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
+description: "The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
 pubDate: "2026-11-12"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "冠军只赢了半个鼻尖，值得直接宣布结果吗？第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
+summaryZh: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-12. Written and first posted on 12 December 2026.
 
 Billing scores 90 and shipping scores 81. A dispatcher shown only the winning score might send the ticket straight through. Pass both scores to the rule, then change 81 to 80 and see exactly where the decision changes.
 
-## Run the experiment
-
-Save the example as `DecisionMargin.java` and run `java DecisionMargin.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionMargin.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class DecisionMargin {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false
@@ -47,7 +44,7 @@ Ninety minus eighty-one misses the margin by one. The exact ten-point boundary d
 
 Two classifiers share a router. One often scores in the nineties, while the other rarely reaches twenty. Both winners lead by ten. Try adding an experimental score floor before trusting both decisions.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (int[] pair : new int[][]{{90,80}, {12,2}, {80,90}, {101,70}}) {

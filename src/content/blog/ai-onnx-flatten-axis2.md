@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "从六行二十列的特征表找回图像、通道和像素坐标。用 divmod 反算位置，并用不在行首的元素检查宽和高有没有写反。"
 ---
 

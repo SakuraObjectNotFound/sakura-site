@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI 教程", "工具与技能"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 从工具列表找到手册查询入口
 
 聊天应用是主机；它通过 MCP 客户端同服务器通信。服务器可以向客户端列出工具定义，包括名称、说明与输入结构。设想手册工具叫 handbook_lookup，接收编号，返回正文和版本。练习输入为 T-4，模拟结果为“第 3 版，报销凭证保留 90 天”。T-9 的结果为“条目未找到”。
 

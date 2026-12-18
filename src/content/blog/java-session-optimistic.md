@@ -1,19 +1,16 @@
 ---
 title: "Detect concurrent edits to a chat session"
-description: "The left tab finishes a sentence. The right tab rewrites the ending. Two tabs read revision seven. Once the first writer advances it, the second must reload. An atomic variable models a database update conditioned on the previous version."
+description: "The right tab rewrites the ending. Two tabs read revision seven. Once the first writer advances it, the second must reload. An atomic variable models a database update conditioned on the previous version."
 pubDate: "2026-10-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "左边标签页刚说完，右边已经抢着改结局。两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
+summaryZh: "两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-26. Written and first posted on 12 December 2026.
 
 Two browser tabs open revision 7. One saves while the other still holds its draft. Send the observed revision with the save so the server can recognise a stale write before it replaces newer text.
 
-## Run the experiment
-
-Save the example as `SessionOptimistic.java` and run `java SessionOptimistic.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionOptimistic.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class SessionOptimistic {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -48,7 +45,7 @@ Revision seven advances to eight. A stale caller expecting seven cannot overwrit
 
 Both tabs read revision seven. A changes the destination city while B prepares a delivery estimate for the old city. Let A save first, then retry B's stale answer after refreshing only its revision.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var revision = new AtomicInteger(7);

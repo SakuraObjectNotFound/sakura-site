@@ -1,8 +1,8 @@
 ---
 title: "用 Java 给模型调用设并发上限"
-description: "模型请求排起长队，Java 这边到底有几把椅子？用 Java 17 看名额怎样占用、拒绝和归还。"
+description: "用 Java 17 限制同时发往模型的请求数，验证成功、拒绝和异常路径上的并发名额。"
 pubDate: 2026-12-12
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "LLM", "Concurrency"]
 featured: false
 draft: false

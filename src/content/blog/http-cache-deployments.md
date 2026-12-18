@@ -1,11 +1,12 @@
 ---
 title: "Why a successful deployment can still serve an old page"
-description: "Run a tiny HTTP server and watch a page go from 200 to 304 and back. Then trace one visible sentence through the build, a shared cache and a reader’s browser."
+description: "Reproduce a 200, 304, 200 sequence and use headers and bytes to distinguish browser caches, shared caches and an old build."
 pubDate: "2026-12-15"
 tags: ["Deep dives","HTTP","Web","Caching"]
-summaryZh: "发布按钮绿了，首页却没换。让两个字节串轮流当主编，跑出 200、304、200 三次响应，再分清浏览器、共享缓存和构建产物各自能证明什么。"
+summaryZh: "复现 200、304、200 三次响应，通过响应头和文件内容区分浏览器缓存、共享缓存与旧构建。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 I once replaced the bilingual introductions on this site. My first public check found the new phrases at thirteen of seventeen addresses. Both home pages and the two language editions of the featured article still showed older text. A later check passed all seventeen. It would have been very easy to write “the cache cleared” in the incident notes.

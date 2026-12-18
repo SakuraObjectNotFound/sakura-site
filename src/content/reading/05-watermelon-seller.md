@@ -7,8 +7,8 @@ descriptionEn: "How much of home belongs on the page? Hong Ni follows the Changh
 descriptionZh: "离乡以后，家里的事能写到哪一页？洪倪从彰化海线写到记忆里那条看不见的界线。"
 bylineEn: "Hong Ni · essay collection"
 bylineZh: "洪倪 · 散文集"
-signalEn: "Reader poll signal · 2026 Readmoo list"
-signalZh: "读者榜单线索 · 入选 Readmoo 2026 年度文学人气名单"
+signalEn: "CNA book selection · author interview and book details"
+signalZh: "中央社每周好书读 · 作者访谈与书介"
 sourceLabelEn: "Publisher and book information"
 sourceLabelZh: "中央社出版信息与书介"
 sourceUrl: "https://www.cna.com.tw/proj_goodbook/literature/4443"
@@ -32,8 +32,6 @@ Try writing two sentences about mending a net. In the first, record only what a 
 
 This exercise grew out of the book description. A person interviewed in the street can see the camera. Someone chatting at home has little reason to expect a casual remark to appear in print. As I read Hong Ni, I want to notice when she hands the telling back to a member of the family.
 
-## A reading practice
+## A question for the net mender
 
-Keep a short list of places, people, and shifts in tone. Beside each entry, mark whether it comes from the book description, an interview, or your own observation of the work. This separation makes interpretation easier to check after reading the collection.
-
-Then write one sentence about a memory you could share and one about a detail you would keep private. The difference can reveal what you consider yours to tell. That question gives the title a second meaning: a person who sells something in public also chooses what stays inside the family home.
+Suppose the boat has to leave at dawn. Writing that Mother could hardly bear to throw the net away would be quite a leap. A hole tells us the net is torn. The person with the shuttle can tell us why it has to be mended tonight.

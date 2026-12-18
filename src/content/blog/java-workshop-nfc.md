@@ -1,21 +1,19 @@
 ---
 title: "Normalising accents before indexing a search term"
-description: "An accent sometimes takes a seat of its own. Will search recognize the word? A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
+description: "A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "重音符号有时自己占个座，搜索框能认出老朋友吗？同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
+summaryZh: "同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
 ---
 
-Archive date 2026-01-01. First published on 2026-12-12.
+The final letter of café can be one é or an e followed by a combining accent. Print the code points on both sides of a failed lookup.
 
-A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.text.Normalizer;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 true
@@ -40,7 +38,7 @@ false
 
 I built an accented e from two code points and added an exclamation mark. The index stores NFC while the viewer highlights the original. A correct match and a correct highlight require separate checks.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 String raw = "e\u0301!";

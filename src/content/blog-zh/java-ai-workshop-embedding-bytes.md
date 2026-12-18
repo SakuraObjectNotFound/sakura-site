@@ -1,20 +1,18 @@
 ---
 title: "给向量索引估算原始载荷"
-description: "向量还没装进索引，先称一次净重。每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
+description: "每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-27，本文首次发布于 2026-12-12。
+一百万条 768 维向量，每个数四字节，光数值就有 3,072,000,000 字节。容量表若用 GiB，填入的数约为 2.86。
 
-每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 512
@@ -37,7 +35,7 @@ class Demo {
 
 我给一百万条 768 维向量做一次精度迁移。旧版每维四字节，新版两字节。为了能回退，两个版本至少要同时存在一段时间。采购表上最应该圈出的究竟是哪一行？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 long elements = 1_000_000L * 768;

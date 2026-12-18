@@ -1,18 +1,15 @@
 ---
 title: "为一次用户请求分配工具次数"
-description: "查一次订单，助手到底可以敲几次门？搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
+description: "搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
 pubDate: "2026-07-20"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-20，实际撰写并上线于 2026-12-12。
 
 两次工具调用几乎同时到达，而本轮只剩一个名额。如果“先读余额、稍后扣减”分两步走，两个调用方都可能看到 1。把领取这个名额写成一次原子操作。
 
-## 运行实验
-
-将示例保存为 `ToolBudget.java`，用 JDK 17 执行 `java ToolBudget.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolBudget.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ToolBudget {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -47,7 +44,7 @@ false
 
 一次回答最多尝试两次外部查询。模型先给了格式不完整的请求，修好后发出一次查询却超时，接着重试成功，最后还想补查详情。把扣减动作放在哪一行会改变结局？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var left = new AtomicInteger(2);

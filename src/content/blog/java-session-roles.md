@@ -1,19 +1,16 @@
 ---
 title: "Project user-visible text from a session log"
-description: "The audience can do without a reading of every stage direction. A session log mixes assistant prose with tool diagnostics. Project explicitly supported public parts and keep newly introduced kinds out of the transcript by default."
+description: "A session log mixes assistant prose with tool diagnostics. Project explicitly supported public parts and keep newly introduced kinds out of the transcript by default."
 pubDate: "2026-10-25"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "后台的舞台提示，不必全念给观众听。同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
+summaryZh: "同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-25. Written and first posted on 12 December 2026.
 
 A conversation log holds the assistant’s reply alongside tool diagnostics. Decide which event types the reader may see while projecting the log, then pass the selected text to the renderer.
 
-## Run the experiment
-
-Save the example as `SessionRoles.java` and run `java SessionRoles.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionRoles.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionRoles {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 Done
@@ -47,7 +44,7 @@ Assistant text is projected while tool diagnostics yield no visible text. A real
 
 One lookup produces a question, a debug line, a tool result and an answer. Readers want a public source they can inspect. Associate a public reference with the answer and see which records survive rendering.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Event(String id, String kind, String text) {}

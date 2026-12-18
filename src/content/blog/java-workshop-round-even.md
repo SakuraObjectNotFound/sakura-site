@@ -1,21 +1,19 @@
 ---
 title: "Checking halfway cases in decimal rounding"
-description: "A perfect tie. Which way does half-even rounding vote? A report uses half-even rounding. Test ties on opposite sides of an even neighbour."
+description: "A report uses half-even rounding. Test ties on opposite sides of an even neighbour."
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "恰好卡在正中间，银行家舍入把票投给谁？报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
+summaryZh: "报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
 ---
 
-Archive date 2026-09-01. First published on 2026-12-12.
+Round 2.5 and 3.5 to whole numbers with half-even rounding. Both are ties, and they land on two and four respectively.
 
-A report uses half-even rounding. Test ties on opposite sides of an even neighbour.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.math.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2
@@ -40,7 +38,7 @@ class Demo {
 
 Two lines are 1.005 and the third is 1.015. Rows display two decimals while the footer rounds the raw sum. I put both calculations side by side before discussing which row might carry a difference.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var mode = RoundingMode.HALF_EVEN;

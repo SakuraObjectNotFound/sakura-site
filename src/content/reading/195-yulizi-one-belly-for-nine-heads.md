@@ -26,4 +26,6 @@ weight: 195
 
 In the wastes of Nieyao lived a bird with one body and nine heads. The moment one head found food, the other eight fought for it. Beaks gaped and snapped. Blood spattered and feathers flew. Not a morsel went down and all nine heads were hurt. A sea duck watched and laughed. “Has it ever occurred to you that whatever those nine mouths eat goes into the same belly? What on earth are you fighting over?”
 
+**Translator’s note** · The duck’s question moves from nine mouths to a single belly. The short journey from mouth to stomach has proved harder than finding the food.
+
 [Parallel text at the Chinese Text Project](https://ctext.org/yulizi/jiutouniao)

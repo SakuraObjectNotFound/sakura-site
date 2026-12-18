@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://arxiv.org/abs/2609.11115v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 沿着分数找回分母
+Benchmark Radar 汇集评测记录。两份 80% 若分别来自五题和五百题，改错一题，前者变动 20 个百分点，后者只动 0.2 个。
+
+## 案例 · 沿着分数找回分母
 
 看到一项 80% 的成绩时，先写出它对应的题目数量。20 题答对 16 题，和 200 题答对 160 题，表里显示的比例相同。
 
 沿引用找到题集版本、抽样方式和重试次数，再看两行数据能否放进同一张比较表。找不到的设置留空，便于下次补查。
 
-### 论文原文
+### 研究出处
 
 [Benchmark Radar: A Living Database and Search Engine for AI Benchmarks and Evaluation · arXiv v1 · 2026-09-10](https://arxiv.org/abs/2609.11115v1)
 

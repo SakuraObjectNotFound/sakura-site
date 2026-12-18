@@ -1,18 +1,15 @@
 ---
 title: "用词集合快速筛查重复问题"
-description: "两个问题像双胞胎，先把用词摊开比一比。评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
+description: "评测集中近似问题会让某类需求获得过高权重。先用两个已分词集合的交并比提出疑似对，再让人判断同义和否定词。"
 pubDate: "2026-08-14"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-14，实际撰写并上线于 2026-12-12。
 
 两道评测题都出现 fee，只能说明它们共享一个词。把共享词数除以两题用过的不同词数，可以先筛出值得一起看的题，再由人判断它们是否真的在问同一件事。
 
-## 运行实验
-
-将示例保存为 `RagTokenOverlap.java`，用 JDK 17 执行 `java RagTokenOverlap.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagTokenOverlap.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class RagTokenOverlap {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 0.5
@@ -50,7 +47,7 @@ public class RagTokenOverlap {
 
 工单里有两句短话，“甲寄给乙”和“乙寄给甲”。另有一句把“寄给”换成“发给”。让词集相似度做一次候选筛查，再加上有顺序的寄件人与收件人检查。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var base = List.of("A","sends","B");

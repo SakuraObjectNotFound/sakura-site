@@ -1,18 +1,15 @@
 ---
 title: "用质心表示一组示例查询"
-description: "一群问法想合影，向量中心站在哪儿？先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
+description: "先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
 pubDate: "2026-09-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-29，实际撰写并上线于 2026-12-12。
 
 把几条示例查询压成一个代表点，可以少保存几组坐标。先把点画在纸上：如果左右两团离得很远，算出来的中心可能落在一处根本没有查询的空白里。
 
-## 运行实验
-
-将示例保存为 `EmbeddingCentroid.java`，用 JDK 17 执行 `java EmbeddingCentroid.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingCentroid.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class EmbeddingCentroid {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 2.0
@@ -46,7 +43,7 @@ public class EmbeddingCentroid {
 
 把两类常见的客服问法投在一条数轴上，左边两条围着负九，右边两条围着正九。现在来了一个位置为零的新问题。仅凭它靠近平均值，就能放心把它归入这个队列吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var points = List.of(-10.0, -8.0, 8.0, 10.0);

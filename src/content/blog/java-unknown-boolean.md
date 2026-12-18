@@ -1,19 +1,16 @@
 ---
 title: "Preserve an unknown answer in boolean extraction"
-description: "An illegible field deserves the right to say “unsure.” An email can omit renewal altogether. Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
+description: "Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
 pubDate: "2026-06-29"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "看不清的那一格，也该有资格说「不知道」。表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
+summaryZh: "表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-29. Written and first posted on 12 December 2026.
 
 A customer explicitly declines renewal. Another email says nothing about renewal at all. A third state in the extraction result lets support distinguish an instruction to stop from a reason to ask a follow-up question.
 
-## Run the experiment
-
-Save the example as `UnknownBoolean.java` and run `java UnknownBoolean.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java UnknownBoolean.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class UnknownBoolean {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 declined

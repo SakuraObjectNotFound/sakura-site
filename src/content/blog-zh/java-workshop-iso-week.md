@@ -1,20 +1,18 @@
 ---
 title: "年末订单怎样落到 ISO 周年"
-description: "十二月底的订单怎么跑进了下一年？翻翻 ISO 周历。周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。"
+description: "周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。"
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-04-07，本文首次发布于 2026-12-12。
+2021 年 1 月 1 日是星期五，仍属 2020 年的第 53 个 ISO 周。把日历年份直接拼到周号前面，会分出一个多余的账期。
 
-周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.time.*;
 import java.time.temporal.*;
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2020
@@ -40,7 +38,7 @@ class Demo {
 
 我把年末的三张单按周装订。财务给我的要求很朴素，周一到周日只能装成一册。先打印错配的键，再把年和周号都交给 ISO 规则。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {

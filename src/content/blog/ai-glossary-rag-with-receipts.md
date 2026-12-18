@@ -1,16 +1,17 @@
 ---
 title: "How RAG connects an answer to a passage"
-description: "Ask an answer for its papers. Trace a RAG response to the retrieved passages and see which claims the text will vouch for."
+description: "Two notices disagree on opening hours. Trace the answer from retrieval through selection to a supporting passage."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
 draft: false
-summaryZh: "给一句回答查户口。沿着 RAG 找到取回的段落，再读一遍，看原文到底认不认这句话。"
+summaryZh: "两份开馆公告给出不同答案。沿检索、筛选和引用三个步骤找出当前有效的依据。"
+updatedDate: "2026-12-18"
 ---
 
-## Worked example
+Retrieval-augmented generation supplies retrieved material to the model for a particular answer. A valid notice number still needs a passage that supports the claim.
 
 Use two fictional museum notices. The old one closes the museum on Mondays. Its replacement opens it on Monday mornings. Save the retrieved notice ID, version and sentence before asking about admission. An old notice points to the index. A wrong answer paired with the current notice calls for inspection of the prompt and response.
 

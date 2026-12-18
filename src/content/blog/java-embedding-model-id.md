@@ -1,19 +1,16 @@
 ---
 title: "Keep same-width embeddings from different models apart"
-description: "Two models can agree on vector length and very little else. Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
+description: "Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
 pubDate: "2026-09-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "两把尺子刻度一样多，量的东西可未必相同。两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
+summaryZh: "两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-26. Written and first posted on 12 December 2026.
 
 Two models each produce three coordinates, and the database will happily accept either triple. Record which model revision encoded the index and check it against the query before interpreting a distance.
 
-## Run the experiment
-
-Save the example as `EmbeddingModelId.java` and run `java EmbeddingModelId.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingModelId.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class EmbeddingModelId {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false
@@ -47,7 +44,7 @@ The first row has the right width and the wrong revision. The second passes both
 
 A retrained catalog model keeps its display name and three dimensions. Query serving switches before the documents are rebuilt. Check two extra fields on requests that already pass the name and width test.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Space(String build, String prep) {}

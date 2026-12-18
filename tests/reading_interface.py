@@ -28,6 +28,26 @@ class ReadingInterface(unittest.TestCase):
         cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
+    def test_merged_sections_keep_bookmarks_and_discussions(self):
+        for width, slug, earlier in [
+            (390, 'ai-onnx-flatten-axis1', 'ai-onnx-flatten-axis2'),
+            (1440, 'java-workshop-money-scale', 'java-extract-cents')
+        ]:
+            self.page.set_viewport_size({"width": width, "height": 850})
+            path = "/blog/" + slug + "/"
+            query = "?from=" + earlier + "#case-" + earlier
+            self.page.goto(self.base + "/zh" + path + query)
+            for prefix in ["/zh", ""]:
+                if not prefix:
+                    self.page.locator("article a[data-language-switch]").click()
+                expect(self.page).to_have_url(self.base + prefix + path + query)
+                expect(self.page.locator("[data-thread]")).to_have_attribute("data-thread", "blog:" + earlier)
+                expect(self.page.locator("[data-article]")).to_have_attribute("data-article", "blog:" + earlier)
+                expect(self.page.locator("#case-" + earlier)).to_have_count(1)
+                self.assertFalse(self.page.evaluate("document.documentElement.scrollWidth > innerWidth + 1"))
+            self.page.goto(self.base + path + "?from=unknown")
+            expect(self.page.locator("[data-thread]")).to_have_attribute("data-thread", "blog:" + slug)
+
     def setUp(self):
         self.page = self.browser.new_page(viewport={"width": 390, "height": 840},
                                           reduced_motion="reduce")

@@ -1,19 +1,16 @@
 ---
 title: "Render interleaved message parts in order"
-description: "Text and tool results arrived interleaved. Resist the urge to sort by height. Text may refer to the image immediately following it. Render parts in sequence so collecting all text first does not move the image away from its caption."
+description: "Resist the urge to sort by height. Text may refer to the image immediately following it. Render parts in sequence so collecting all text first does not move the image away from its caption."
 pubDate: "2026-10-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "文字和工具结果穿插到场，别按身高重新排队。文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
+summaryZh: "文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-31. Written and first posted on 12 December 2026.
 
 A reply contains an introduction, an image reference and a caption. Concatenating all the text first moves the caption above its image. Render the parts in their recorded order so position keeps its meaning.
 
-## Run the experiment
-
-Save the example as `SessionPartOrder.java` and run `java SessionPartOrder.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionPartOrder.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class SessionPartOrder {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 See [image] above
@@ -50,7 +47,7 @@ An image reference becomes a placeholder before the next part is consumed. Input
 
 A message shows an original, a detail view and a request to compare them. An error for the second image arrives before the first image loads. Keep resource state and content order separate.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var parts = List.of("Original ", "img:a", " Detail ", "img:b", " Compare.");

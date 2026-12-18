@@ -1,11 +1,12 @@
 ---
 title: "Why a gigabit link can still feel slow on a remote desktop"
-description: "A fast download and a sluggish remote desktop can share a link. Follow a mouse move to the screen and measure where the milliseconds go, one stage at a time."
+description: "Follow one mouse movement to the next screen update and estimate the time spent in transfer, queues and display refresh."
 pubDate: "2026-12-15"
 tags: ["Explainers","Networking","Latency"]
-summaryZh: "下载一部电影快得来不及泡面，拖一下远程窗口，鼠标却像牵着橡皮筋。跟一帧画面走完往返，算算带宽、排队和屏幕各收走了多少毫秒。"
+summaryZh: "跟踪一次鼠标操作从发送到画面更新的过程，分别估算传输、排队和刷新用了多少毫秒。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 I can type in a remote terminal and get a prompt back almost immediately. Then I drag a browser window on the very same computer and it follows my hand like a suitcase with one stubborn wheel. A speed test reports a gigabit. Ping is under fifty milliseconds. Can all three observations be right?

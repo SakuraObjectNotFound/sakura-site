@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI 教程", "提示词"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 同样提到导出，故障和建议差在哪
 
 自定标签“故障”“功能建议”“信息不足”。“昨天能导出，今天导出报错”属故障；“希望支持导出 PDF”是功能建议。两句都有“导出”，决定类别的是原有能力是否失效。把验收题留到提示词写完之后再打开。
 

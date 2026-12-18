@@ -4,13 +4,13 @@ weight: 18
 title: "阿里 PageAgent：当网页开始接受自然语言指令"
 description: "说一句话，网页就开始自己点按钮了。跟着 PageAgent 看看哪一步该停下来问你。"
 byline: "阿里 PageAgent 贡献者 · 官方项目文档"
-signal: "截至 2026-12-11，GitHub 约 2.98 万星"
+signal: "PageAgent · 网页交互与确认步骤"
 sourceLabel: "阅读 PageAgent 官方文档"
 sourceUrl: "https://alibaba.github.io/page-agent/docs/introduction/overview/"
 sourceDate: "截至 2026-12-11"
 readBasis: "依据官方概览和项目 README。文中的筛选场景是示例。"
 authorNote: "我会先让它帮用户找到某个视图，或者填一个字段很多的筛选表单。这已经足够检验自然语言操作能不能在真实产品里省事。"
-question: "你最常重复的一项网页操作中，哪部分可以交给智能体准备，再由用户确认？"
+question: "表格筛选后只剩一行，页面顶部还写着“已选 36 项”。你希望助手在导出前读回哪几个数？"
 publicDomain: false
 ---
 

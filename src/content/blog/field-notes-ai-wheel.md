@@ -1,13 +1,13 @@
 ---
 title: "Test an old Python call against a new signature"
-description: "One Python call auditions for three signatures. Check argument binding first, then decide what needs an integration test."
+description: "Bind one Python call to three versions of a function signature to decide which upgrades need integration tests."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false
 ai: {"kind": "guide", "topic": "connections"}
-summaryZh: "同一句 Python 调用，三个版本的函数签名，谁先举手说接不住？先验参数绑定，再挑集成测试。"
+summaryZh: "把一组 Python 参数分别绑定到三个版本的函数签名上，筛出需要进一步跑集成测试的调用。"
 ---
 
 An [accelerate release record](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) shows a new parameter called `cpu_offload`. Two pieces of evidence help you judge the impact on your job. Find the arguments your code actually supplies and the default used when the new parameter is omitted.

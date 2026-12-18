@@ -1,18 +1,15 @@
 ---
 title: "用影子路由量化版本间分歧"
-description: "让新旧版本一起判卷，只让一位真的发成绩单。新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
+description: "新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
 pubDate: "2026-11-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-26，实际撰写并上线于 2026-12-12。
 
 新旧路由器同时读一张工单，只有旧版真正派单。到下班时，拿着两份结果按工单号对齐。两边都有答案的部分可以比较，缺了一侧的单要另记。
 
-## 运行实验
-
-将示例保存为 `DecisionShadow.java`，用 JDK 17 执行 `java DecisionShadow.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionShadow.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class DecisionShadow {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 1
@@ -48,7 +45,7 @@ public class DecisionShadow {
 
 线上处理了三张单，影子版本只返回两张，其中一张甚至找不到对应的线上记录。周报写着“零分歧”。我们补上一列覆盖率，再把人工答案放到双方都答过的那一行。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var live = Map.of("a","send", "b","hold", "c","send");

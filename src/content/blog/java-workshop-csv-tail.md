@@ -1,21 +1,19 @@
 ---
 title: "Preserving the final empty field in a delimited row"
-description: "The last column is empty and still expects to be counted. A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes."
+description: "A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "最后一列什么也没填，可它也占一个名额。设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
+summaryZh: "设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
 ---
 
-Archive date 2026-05-02. First published on 2026-12-12.
+A row consists of a name and two commas. Keeping only the name loses the distinction between two empty fields and two missing columns.
 
-A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 3
@@ -38,7 +36,7 @@ class Demo {
 
 My import format carries an ID, a nickname and a note. An explicit empty note clears its old value. A legacy two-column row leaves it alone. Padding short rows on arrival would erase notes during migration.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String row : new String[]{"7,A", "7,A,", "7,,ok", "7,\"A,B\",ok"}) {

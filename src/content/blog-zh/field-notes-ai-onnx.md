@@ -1,8 +1,8 @@
 ---
 title: "只改一个数，为什么三个概率都变了？"
-description: "给一位选手加分，另外两位的概率也跟着变。手算两轮 Softmax，再和 ONNX 的输出逐格对账。"
+description: "只改变三个分数中的一个，手算两轮 Softmax，再对照 ONNX 的三个输出。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false

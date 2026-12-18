@@ -3,22 +3,20 @@ title: "为 ORT 格式模型设计一次冷启动测量"
 description: "第一次启动只有一次机会，别把热身成绩报上去。给 ONNX Runtime 1.26.0 的 ORT 格式设计冷启动计时。"
 pubDate: 2026-05-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-05-08", "source": "https://github.com/microsoft/onnxruntime/releases/tag/v1.26.0", "publisher": "onnxruntime"}
 tags: ["AI News", "onnxruntime"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-09，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 5 月 8 日的 ONNX Runtime 1.26.0 发布记录指向一个可选的 ORT 格式模型内存映射加载改动。部署上最容易混在一起的是文件打开、会话创建和首次推理。
 
-## 在自己的项目里怎样验证
+## 第一次打开文件
+
 保留同一份 .ort 文件，分开记录进程开始、会话就绪和首个结果三个时间点。先在新进程重复，再记录热缓存实验；把模型大小、执行提供方和文件系统也写在表里。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+重启应用只清掉进程里的状态。若文件仍在操作系统缓存里，把这一轮记成“新进程、热文件”。
 
 ## 资料与延伸阅读
 - [2026-05-08 · onnxruntime v1.26.0](https://github.com/microsoft/onnxruntime/releases/tag/v1.26.0)

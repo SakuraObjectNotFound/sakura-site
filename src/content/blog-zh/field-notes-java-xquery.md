@@ -1,8 +1,8 @@
 ---
 title: "空序列、空字符串和零，传回 Java 后还分得清吗？"
-description: "订单没填折扣码，传到 Java 时怎么有了三个版本？数数 XQuery 的条目和字符，给空序列、空串和零分座。"
+description: "把一份缺失折扣码的订单交给 XQuery 和 Java，区分空序列、空字符串和数值零。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false
 featured: false

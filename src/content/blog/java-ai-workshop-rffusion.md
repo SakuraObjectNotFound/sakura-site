@@ -1,21 +1,19 @@
 ---
 title: "Tracing a contribution to reciprocal-rank fusion"
-description: "Two rankings disagree. Follow each vote into the final score. Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank."
+description: "Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank."
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "两个榜单各有脾气，融合后的分数听谁的？两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
+summaryZh: "两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
 ---
 
-Archive date 2026-03-29. First published on 2026-12-12.
+At a constant of 60, first place contributes 1/61 and second place 1/62. A runner-up in two lists gets to add both contributions.
 
-Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 0.01639
@@ -40,7 +38,7 @@ class Demo {
 
 A leads the lexical ranking with B second. Vector search also puts B second and misses A entirely. Move the fusion constant from 60 to zero, then see what happens if a copy of the lexical ranking slips into the input.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (int k : new int[]{60, 0}) {

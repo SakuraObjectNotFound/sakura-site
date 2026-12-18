@@ -1,20 +1,18 @@
 ---
 title: "用十进制数比较金额阈值"
-description: "金额离门槛差一丝，浮点数别急着替它签字。运费满额判断只关心金额顺序，对账键可能保留精度。"
+description: "运费满额判断只关心金额顺序，对账键可能保留精度。"
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-11-05，本文首次发布于 2026-12-12。
+满 50 元免运费，购物车合计 50.00 元。核对资格时可直接比较数值，发票要印几位小数留到展示时决定。
 
-运费满额判断只关心金额顺序，对账键可能保留精度。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.math.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 -1
@@ -39,7 +37,7 @@ class Demo {
 
 我把 10 元及以上的商品放进折扣区。两条价格一个保留一位小数，一个保留两位。先猜一猜，按自然顺序排好再去重，结果会和有序集合一样吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var prices = java.util.List.of(new BigDecimal("10.0"),

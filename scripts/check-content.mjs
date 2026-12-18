@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
-import { familyOf, isRecord } from '../src/data/series.mjs';
+import { familyOf, isRecord, mergedArticles } from '../src/data/series.mjs';
 import { publisherIdentity } from '../src/data/publisher.mjs';
 
 publisherIdentity(process.env.PUBLIC_ADSENSE_CLIENT);
@@ -42,6 +42,12 @@ function checkUnique(field, slug, text) {
   if (previous) issues.push('Repeated ' + field + ' in ' + previous + ' and ' + slug);
   else seen.set(key, slug);
 }
+// Translated prose can use different link labels and local paths, but cite the same external material.
+function checkReferences(slug, en, zh) {
+  const links = body => [...new Set([...body.replace(/```[\s\S]*?```/g, '')
+    .matchAll(/\]\((https:\/\/[^)]+)\)/g)].map(match => match[1]))].sort();
+  check(JSON.stringify(links(en)) === JSON.stringify(links(zh)), slug + ' mismatched reference links');
+}
 let sources = 0;
 // Titles, link targets and pasted code should not disguise a duplicated explanation.
 // Compare within a language. Public-domain transcriptions stay outside the prose check.
@@ -52,6 +58,7 @@ function checkProse(field, slug, body) {
 }
 const books = paired('reading', (slug, en, zh) => {
   const a = en.data, b = zh.data;
+  checkReferences(slug, en.body, zh.body);
   if (!b.publicDomain) {
     checkProse('reading en prose', slug, en.body);
     checkProse('reading zh prose', slug, zh.body);
@@ -73,6 +80,12 @@ const books = paired('reading', (slug, en, zh) => {
   check(/^https:\/\//.test(a.sourceUrl) && a.bylineEn?.trim() && b.byline?.trim() &&
     a.readBasisEn?.trim() && b.readBasis?.trim(), slug + ' needs attribution and a source');
   if (b.publicDomain) {
+    checkProse('reading translation en', slug, en.body.split(/^## (?!English translation)/m)[0]);
+    const modern = zh.body.split(/^## 白话译文\s*$/m)[1];
+    if (modern) checkProse('reading translation zh', slug, modern.split(/^## /m)[0]);
+    if (b.title === '落花生') {
+      check(decodeURIComponent(b.sourceUrl).includes('許地山'), 'Link to the author-specific edition of 落花生');
+    }
     sources++;
     check(originals[slug] === b.sourceUrl, slug + ' requires a source review before publishing the original');
   } else if (b.category !== 'technology') {
@@ -118,7 +131,15 @@ function checkClosing(slug, lang, body) {
   checkUnique(lang + ' reflection', slug, parts.at(-2)?.replace(/^[^\n]+/, ''));
   checkUnique(lang + ' question', slug, parts.at(-1)?.replace(/^[^\n]+/, ''));
 }
+const published = new Set();
 const posts = paired('blog', (slug, en, zh) => {
+  published.add(slug);
+  for (const [from, target] of mergedArticles) {
+    if (slug !== target) continue;
+    for (const {body} of [zh, en]) {
+      check(body.includes('id="case-' + from + '"'), slug + ' missing section for ' + from);
+    }
+  }
   checkProse('blog en prose', slug, en.body);
   checkProse('blog zh prose', slug, zh.body);
   checkUnique('en title', slug, en.data.title);
@@ -128,6 +149,14 @@ const posts = paired('blog', (slug, en, zh) => {
   check(en.data.summaryZh === zh.data.description, slug + ' stale Chinese summary');
   for (const key of ['pubDate', 'updatedDate', 'firstPublished']) {
     check(String(en.data[key]) === String(zh.data[key]), slug + ' inconsistent ' + key);
+  }
+  if (!isRecord(slug)) {
+    checkReferences(slug, en.body, zh.body);
+    const snippets = body => body.match(/```(?:java|python|ts|sql|javascript)\n[\s\S]*?```/g) ?? [];
+    check(JSON.stringify(snippets(en.body)) === JSON.stringify(snippets(zh.body)), slug + ' mismatched runnable examples');
+    for (const {body, data} of [en, zh]) {
+      check(!body.trimStart().startsWith(data.description), slug + ' repeats the summary as the opening');
+    }
   }
   const family = familyOf(slug);
   if (family) {
@@ -142,6 +171,10 @@ const posts = paired('blog', (slug, en, zh) => {
   checkSimilarity('en', slug, en.body);
   checkSimilarity('zh', slug, zh.body);
 });
+
+for (const [from, target] of mergedArticles) {
+  check(!published.has(from) && published.has(target) && !isRecord(target), 'Invalid merger ' + from + ' → ' + target);
+}
 
 console.log('Bilingual entries · ' + (posts - records) + ' articles, ' + records + ' comparison samples, ' +
   books + ' readings (' + sources + ' original sources listed).');

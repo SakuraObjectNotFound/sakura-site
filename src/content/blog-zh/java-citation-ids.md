@@ -1,18 +1,15 @@
 ---
 title: "给回答里的引用编号做范围检查"
-description: "答案引用了第六条，资料一共只有五条。资料库可能有一万份文档，本轮只给模型三份。引用校验要对照本轮的 ID 集合，否则一个真实存在但本轮没见过的文档也会蒙混过关。"
+description: "资料库可能有一万份文档，本轮只给模型三份。引用校验要对照本轮的 ID 集合，否则一个真实存在但本轮没见过的文档也会蒙混过关。"
 pubDate: "2026-06-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-27，实际撰写并上线于 2026-12-12。
 
 回答在句尾标了 p9，看起来像一条正经引用。这次请求实际只附了三段材料。核对引用时，先把这次交给模型的编号摆出来，再逐个看它引用了谁。
 
-## 运行实验
-
-将示例保存为 `CitationIds.java`，用 JDK 17 执行 `java CitationIds.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java CitationIds.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class CitationIds {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -46,7 +43,7 @@ p2 确实在本轮提供的集合里。第二个回答引用 p9，清晰的格�
 
 售后说明改版，原来的第二段讲退货时效，新版第二段讲寄件地址。旧回答还引用 `p2`，用户点开却看不见天数。怎样让一次范围检查发现这次错位？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var oldIds = Set.of("returns@1/p2");

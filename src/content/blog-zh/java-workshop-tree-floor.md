@@ -1,20 +1,18 @@
 ---
 title: "在时间线取最近一条已生效配置"
-description: "配置排了一长队，先问问谁的生效时间已经到了。版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
+description: "版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-01-17，本文首次发布于 2026-12-12。
+五月一日启用的折扣到月底结束，下一条七月才生效。六月查询仍能找到五月的键，使用前还要再看截止日。
 
-版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 null
@@ -39,7 +37,7 @@ null
 
 配置 A 在第 2 分钟生效，第 5 分钟失效。配置 B 到第 7 分钟才接班。我故意留下两分钟空档，看时间线查询会不会悄悄给 A 续期。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Rule(String name, int end) {}

@@ -1,18 +1,15 @@
 ---
 title: "合并多次分类的投票结果"
-description: "三个模型投出了三个答案，谁来宣布散会？三个提示模板给同一问题打标签。只有超过半数才通过；平票或各投一类时进入复核，同时保留每票的模板版本。"
+description: "三个提示模板给同一问题打标签。只有超过半数才通过；平票或各投一类时进入复核，同时保留每票的模板版本。"
 pubDate: "2026-11-15"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-15，实际撰写并上线于 2026-12-12。
 
 三个分类器有两个投给 A，处理起来很直观。麻烦出在两票各执一词的时候：若代码取遍历中最先遇见的类别，换个次序就可能把同一张单派到别处。
 
-## 运行实验
-
-将示例保存为 `DecisionVotes.java`，用 JDK 17 执行 `java DecisionVotes.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionVotes.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class DecisionVotes {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 A
@@ -47,7 +44,7 @@ review
 
 三个分类请求都引用了同一份旧手册，另外两个分别查过新版说明和变更记录。把五次回答并排放好，再试一次每个来源只保留第一票的实验。多数意见会改变吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var votes = List.of("allow","allow","allow","hold","hold");

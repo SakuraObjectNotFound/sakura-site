@@ -1,18 +1,15 @@
 ---
 title: "用行合计交叉检查模型提取的账单"
-description: "总金额和明细分开算，请它们在最后一行碰头。三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
+description: "三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
 pubDate: "2026-06-30"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-30，实际撰写并上线于 2026-12-12。
 
 发票页面同时印着单价、数量和行合计，相当于留下了一次核对机会。先约好金额单位，把乘出来的数同印出来的数摆在一起，再决定这一行能否自动入账。
 
-## 运行实验
-
-将示例保存为 `LineTotal.java`，用 JDK 17 执行 `java LineTotal.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java LineTotal.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class LineTotal {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true

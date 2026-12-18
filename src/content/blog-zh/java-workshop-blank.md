@@ -1,20 +1,18 @@
 ---
 title: "表单怎样处理不换行空格"
-description: "看起来都是空格，有一位坚决不肯换行。粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
+description: "粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-02-11，本文首次发布于 2026-12-12。
+从网页复制一个不换行空格，输入框看着空白，String.isBlank() 却会给出 false。表单需要自己规定哪些空格可以忽略。
 
-粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 true
@@ -37,7 +35,7 @@ false
 
 网页把一串不换行空格粘进必填栏时，红色提示消失了。我会先把第一个码点写成十六进制，再决定哪些空格在这个字段里可以单独算作内容。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String s : new String[]{"\u00a0", "\u2003", "\u200b", "A\u00a0B"}) {

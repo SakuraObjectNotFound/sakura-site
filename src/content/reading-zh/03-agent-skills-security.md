@@ -10,7 +10,7 @@ sourceUrl: "https://arxiv.org/abs/2602.06547"
 sourceDate: "2026-02-06 · revised 2026-06-10"
 readBasis: "依据论文全文与数据集说明；统计数字对应作者检查的两个技能库和行为验证方法。"
 authorNote: "这项研究把软件供应链中的熟悉风险具体带到了智能体使用场景。一个 skill 可以同时包含说明文本和可执行代码，只看 README 无法了解全部行为。我会把 skill 当作拥有权限的代码来审查：检查文件、理解它的网络与文件访问，再在受限环境里运行。"
-question: "在允许社区 skill 访问文件或凭据之前，你希望先看到哪些证据？"
+question: "一个只负责整理 Markdown 标题的技能要求读取项目以外的文件，你会去哪里核对这项要求？"
 publicDomain: false
 ---
 

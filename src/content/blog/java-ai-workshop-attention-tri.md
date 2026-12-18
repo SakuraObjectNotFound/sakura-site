@@ -1,21 +1,19 @@
 ---
 title: "Counting visible pairs in causal attention"
-description: "The first token has a very exclusive view of itself. Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask."
+description: "Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "坐在第一排的词元只能看自己，最后一排倒是全看见了。长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
+summaryZh: "长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
 ---
 
-Archive date 2026-11-11. First published on 2026-12-12.
+A four-token sequence has four visible cells in its last row and six in the rows above. A fifth token adds a whole row of five.
 
-Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1
@@ -38,7 +36,7 @@ class Demo {
 
 I packed two messages of lengths three and two into one row. They belong to different readers. The first token of the second message may see only itself. Which cells must disappear from the usual fifteen-cell triangle?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int[] doc = {0, 0, 0, 1, 1};

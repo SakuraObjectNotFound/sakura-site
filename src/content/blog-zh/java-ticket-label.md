@@ -1,18 +1,15 @@
 ---
 title: "给工单分类器设定允许的标签"
-description: "工单只有几个抽屉，模型却又起了个新标签。客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
+description: "客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
 pubDate: "2026-06-13"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-13，实际撰写并上线于 2026-12-12。
 
 Shipping 两边多了空格，和模型给出一个全新的队列名，需要两种处理。前者可以规范拼写，后者会改变派单范围，应当留下一个明确的复核去处。
 
-## 运行实验
-
-将示例保存为 `TicketLabel.java`，用 JDK 17 执行 `java TicketLabel.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java TicketLabel.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class TicketLabel {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 shipping
@@ -47,7 +44,7 @@ review
 
 分类器准备把退款从人工复核箱里分出来。旧记录里有大小写混用的退款标签、含糊的退货请求和一次空输出。只看旧队列名会把它们全混在一起。用保留的标签试跑新规则。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String raw : List.of(" Refund ", "refund", "return", "", "billing")) {

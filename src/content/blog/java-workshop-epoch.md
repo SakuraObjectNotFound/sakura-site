@@ -1,21 +1,19 @@
 ---
 title: "Splitting pre-epoch millisecond timestamps"
-description: "Turn the clock to a millisecond before the epoch and split the result. An archive partitions records by epoch second, including millisecond values before 1970."
+description: "An archive partitions records by epoch second, including millisecond values before 1970."
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "把时针拨到纪元前一毫秒，秒数和余数怎么分？历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
+summaryZh: "历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
 ---
 
-Archive date 2026-03-22. First published on 2026-12-12.
+One millisecond before the epoch belongs to second -1. Add 999 milliseconds within that second and you recover the original instant.
 
-An archive partitions records by epoch second, including millisecond values before 1970.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.time.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 -1
@@ -40,7 +38,7 @@ class Demo {
 
 An interchange record has a whole second and an offset from zero through 999 milliseconds. I deliberately paired a truncating quotient with a nonnegative remainder to see what that innocent-looking fix changes.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (long ms : new long[]{-1001, -1000, -1, 1}) {

@@ -1,18 +1,15 @@
 ---
 title: "按完整轮次裁剪聊天窗口"
-description: "聊天记录瘦身，别把问题和回答拆散了。截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
+description: "截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
 pubDate: "2026-10-24"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-24，实际撰写并上线于 2026-12-12。
 
 一问一答最好成对留下。窗口要缩小时，从最近一次完整往来向前取，能避免模型只看见一句答复，却猜不出用户当时问的是什么。
 
-## 运行实验
-
-将示例保存为 `SessionTurnWindow.java`，用 JDK 17 执行 `java SessionTurnWindow.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionTurnWindow.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class SessionTurnWindow {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [q2, q3]
@@ -48,7 +45,7 @@ public class SessionTurnWindow {
 
 聊天窗口想保留最近三轮，另外给历史消息留了十个词元单位。三轮开销依次为二、九、三。先从后往前保留连续对话，再把最后一轮换成一份超长附件摘要。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var turns = List.of("first", "middle", "last");

@@ -1,18 +1,18 @@
 ---
 title: "Three queries for a Milvus hybrid retrieval check"
-description: "One question tries on three disguises for Milvus. LangChain4j 1.19.0 updated its Milvus integration and added hybrid search. A single style of question makes it hard to tell what each retriever contributes."
+description: "Test Milvus with a part number, a symptom and a combined query, then compare the contribution of each retrieval path."
 pubDate: 2026-08-15
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
-summaryZh: "同一个问题换三件外套，看看 Milvus 还能不能认出来。LangChain4j 1.19.0 更新了 Milvus 集成并支持混合搜索。只收集一种问法，很难看出文本匹配和向量召回分别贡献了什么。"
+summaryZh: "分别用产品编号、症状和组合问题测试 Milvus，比较每一路检索对最终排名的贡献。"
 ---
 
 LangChain4j 1.19.0 updated its Milvus integration and added hybrid search. A single style of question makes it hard to tell what each retriever contributes. [langchain4j/langchain4j 1.19.0 · 2026-08-14](https://github.com/langchain4j/langchain4j/releases/tag/1.19.0)
 
-## Try it in your project
+## Search by model number and symptom separately
 
 Write three queries for one repair manual: its exact model code, a symptom described without the code, and a request combining both. Hold the index and candidate limit constant. Run the available individual retrievers and the hybrid search separately. Record the target’s rank or absence, along with the strongest false hit. Repeat for a second manual to reduce dependence on one fortunate code.
 

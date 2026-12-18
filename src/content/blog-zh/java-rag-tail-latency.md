@@ -1,18 +1,15 @@
 ---
 title: "p95 快了九倍，怎么反而少了两份回答？"
-description: "超时门槛改小，报表顿时快了九倍。拿二十次请求和两个超时重算 p95，再把两台机器的结果合并，看看消失的等待去了哪儿。"
+description: "拿二十次请求和两个超时重算 p95，再把两台机器的结果合并，看看消失的等待去了哪儿。"
 pubDate: "2026-08-27"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-18"
 tags: ["技术长文", "Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-27，实际撰写并上线于 2026-12-12。
 
 四个请求里，前三个很快，最后一个等了很久。报表上的 p95 应该落在哪一个请求上？先排出四次原始耗时，再按最近秩的约定取值，同事就能从记录重算你的图。
 
-## 运行实验
-
-将示例保存为 `RagTailLatency.java`，用 JDK 17 执行 `java RagTailLatency.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagTailLatency.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class RagTailLatency {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 10

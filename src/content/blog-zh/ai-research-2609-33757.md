@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-27", "source": "https://arxiv.org/abs/2609.33757v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 在第二小节留一个空拍
+YuE2 同时涉及符号音乐和音频。谱上的休止符给了一处明确的核对位置，乐器尾音却可能自然延续到下一拍。
+
+## 案例 · 在第二小节留一个空拍
 
 自己写四小节短句，在第二小节安排一拍休止。先找出乐谱里休止的位置，再听相应的录音，标出下一次起音。
 
 若休止写在谱上，录音里仍能听见声音，先区分前一个音的余响和新起的音符。两种现象需要在不同的环节检查。
 
-### 论文原文
+### 研究出处
 
 [YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality · arXiv v1 · 2026-09-27](https://arxiv.org/abs/2609.33757v1)
 

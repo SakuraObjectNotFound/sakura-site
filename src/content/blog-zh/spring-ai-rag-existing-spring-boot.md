@@ -1,8 +1,8 @@
 ---
 title: "Spring Boot 存量项目接入 Spring AI RAG 与 pgvector"
-description: "给现有 Spring Boot 服务添个会翻资料的同事。用 Spring AI 和 pgvector 走通文档入库、检索、回答和出处核对。"
+description: "在已有的 Spring Boot 服务中用 Spring AI 和 pgvector 完成文档入库、检索、回答和出处核对。"
 pubDate: 2026-12-01
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false

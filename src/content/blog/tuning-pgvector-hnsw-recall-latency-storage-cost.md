@@ -1,9 +1,9 @@
 ---
 title: "Tuning pgvector HNSW: Recall, Latency, and Storage Cost"
-description: "Quick answers, good recall, finite disk. Time pgvector HNSW against exact search, weigh the index and work out a month’s token bill."
-summaryZh: "搜得快、找得准、硬盘还得装得下。用同一套问题给 pgvector HNSW 计时、算召回，再给一个月的 token 算账。"
+description: "Measure pgvector HNSW recall, latency and storage on a fixed query set, then estimate monthly model costs."
+summaryZh: "固定一组查询，测量 pgvector HNSW 的召回、延迟和存储占用，再估算每月模型调用费用。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
 featured: false
 draft: false

@@ -6,18 +6,20 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-08-26", "source": "https://arxiv.org/abs/2608.26005v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "记得我点过什么菜，也听得出我今天不高兴吗？VoiceMem 把事实和情绪线索分开记。"
 ---
 
-## Listen to the same request twice
+VoiceMem studies spoken memory. This example compares delivery with the stated time. A tone of voice alone cannot establish how someone felt.
+
+## Worked example · Listen to the same request twice
 
 Record “Move the meeting to three” twice, once calmly and once in a hurry. Start with the transcripts and compare the date, time and attendees in the draft updates.
 
 Then ask listeners who heard the recordings to assess the length and tone of each reply. Keep disagreements between listeners separate from factual checks on the calendar entry.
 
-### Research paper
+### Research reference
 
 [VoiceMem: Streaming Dual-Brain Memory for Real-Time Interaction · arXiv v1 · 2026-08-26](https://arxiv.org/abs/2608.26005v1)
 

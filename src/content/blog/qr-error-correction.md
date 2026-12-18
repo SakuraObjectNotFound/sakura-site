@@ -1,11 +1,12 @@
 ---
 title: "Why a damaged QR code can still scan and a tidy one fails"
-description: "A scratched label works. A spotless poster fails. Count the squares on a 148-pixel QR code and see what margins, error correction and print size each buy you."
+description: "Start with a 148-pixel QR code and separate module size, quiet zone and error correction."
 pubDate: "2026-12-15"
 tags: ["Explainers","Images","Coding theory"]
-summaryZh: "设计稿上的二维码挺精神，印出来大家却开始集体后退。拿一张 148 像素的图，算一遍留白、格子和纠错究竟谁管什么。"
+summaryZh: "从一张 148 像素的二维码算起，分清每格宽度、周围留白和纠错能力各自影响哪一步。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 A colleague hands you a poster with the highest QR error correction setting. Your phone hunts between the poster and the floor. Meanwhile the crumpled label on a nearby parcel scans immediately.

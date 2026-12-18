@@ -1,19 +1,16 @@
 ---
 title: "Measure whether a search retrieved any evidence"
-description: "Ten documents came back. Can any of them testify? A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
+description: "Can any of them testify? A support question has several equivalent manuals. When any one is sufficient, score a hit in the first k results and retain misses for a coverage review."
 pubDate: "2026-08-03"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "检索带回十份材料，里面有一份能作证吗？工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
+summaryZh: "工单有多份等价手册。只要前 k 条里出现一份就能回答时，用命中标记来评估；保存没命中的问题以便检查索引覆盖率。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-03. Written and first posted on 12 December 2026.
 
 When the evidence ranks second, a cut-off of one and a cut-off of two give the same question different outcomes. Put the retrieval depth beside the score and keep the evidence ID for replay.
 
-## Run the experiment
-
-Save the example as `RagUniqueHit.java` and run `java RagUniqueHit.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagUniqueHit.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class RagUniqueHit {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false
@@ -47,7 +44,7 @@ The same b lies outside rank one but within rank two. A report needs the retriev
 
 An expense question requires a limit in A and eligible departments in B. The first three hits point to A and the fourth finally brings B. Measure any hit and complete coverage in the same pass.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var ranked = List.of("A","A","A","B");

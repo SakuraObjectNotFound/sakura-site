@@ -1,21 +1,19 @@
 ---
 title: "Testing blank form values with nonbreaking spaces"
-description: "One of these innocent-looking spaces refuses to break. Pasted whitespace can change a required-field check. Try three strings that look nearly identical."
+description: "Pasted whitespace can change a required-field check. Try three strings that look nearly identical."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "看起来都是空格，有一位坚决不肯换行。粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
+summaryZh: "粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
 ---
 
-Archive date 2026-02-11. First published on 2026-12-12.
+Paste a non-breaking space from a web page and the field looks empty. String.isBlank() returns false. The form needs an explicit policy for that space.
 
-Pasted whitespace can change a required-field check. Try three strings that look nearly identical.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 true
@@ -38,7 +36,7 @@ false
 
 Paste a nonbreaking space into a required name field and the warning can disappear. I print the first code point in hex before deciding which spacing characters count as a name in this particular form.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : new String[]{"\u00a0", "\u2003", "\u200b", "A\u00a0B"}) {

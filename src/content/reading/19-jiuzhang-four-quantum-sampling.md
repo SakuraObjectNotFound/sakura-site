@@ -17,8 +17,8 @@ readBasisEn: "Based on the CAS research report and the Xinhua award report; spee
 readBasisZh: "依据中国科学院成果报道及新华社获奖报道。速度估算来自团队对高斯玻色采样的比较。"
 authorNoteEn: "When I read a large speedup claim, the first thing I look for is the unit of work. Here it is a sample drawn from a specified photonic system, and that level of detail makes the result easier to interpret."
 authorNoteZh: "看见很大的加速倍数时，我会先找一次计算究竟完成了什么。这里的单位是从指定光学系统中取得的一个样本。有了这个单位，数字才容易理解。"
-questionEn: "How would you summarize the achievement in one sentence that names the task as well as the machine?"
-questionZh: "如果只能用一句话介绍这项成果，你会怎样同时讲清机器的名字和它完成的任务？"
+questionEn: "Without the speed ratio in the headline, how would you describe the task Jiuzhang 4.0 performed in a single sentence?"
+questionZh: "删去新闻标题里的速度倍数，你还能用一句话说明九章四号完成了哪项任务吗？"
 publicDomain: false
 ---
 

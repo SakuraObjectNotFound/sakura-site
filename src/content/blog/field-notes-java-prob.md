@@ -1,12 +1,12 @@
 ---
 title: "Two thresholds, two denominators and one batch of samples"
-description: "Of 100 requests, 40 took over 200 ms and 10 over 500 ms. Both on-call reports are right. Which question did each answer?"
+description: "Of 100 requests, 40 exceed 200 ms and ten exceed 500 ms. Choose the denominator for a conditional probability."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false
 featured: false
-summaryZh: "100 个请求里，40 个超过 200 毫秒，10 个超过 500 毫秒。值班群里两个比例都对，大家在回答哪道题？"
+summaryZh: "从一百条请求里筛出超过 200 毫秒的四十条。再问超过 500 毫秒的十条占哪一组的几成。"
 ---
 
 One dashboard says 10%. Another says 25%. They cover the same minute and even agree on the ID of the slowest request. Start by counting the requests each chart admits.

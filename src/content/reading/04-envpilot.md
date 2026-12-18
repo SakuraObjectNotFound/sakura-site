@@ -17,8 +17,8 @@ readBasisEn: "Published paper abstract and benchmark description; the 75% Pass@1
 readBasisZh: "依据正式论文摘要与基准说明；75% 的 Pass@1 对应作者的 112 个项目 AES-Bench。"
 authorNoteEn: "Environment setup is a practical test of whether an agent can reuse experience. Version conflicts, system packages, and project scripts create small decisions that consume repeated effort. EnvPilot stores patterns from earlier setup trajectories and retrieves them for new tasks. I would study its benchmark and failure cases before deciding which setup notes are safe to reuse across projects."
 authorNoteZh: "环境配置能检验智能体是否会复用经验。版本冲突、系统依赖和项目脚本会带来许多小判断，重复探索会消耗时间。EnvPilot 保存过往配置轨迹中的经验，并在新任务中检索。我会先看它的基准和失败案例，再判断哪些配置记录适合跨项目复用。"
-questionEn: "Which setup failures in your projects repeat often enough to deserve a shared, searchable memory?"
-questionZh: "你的项目里，哪些环境配置错误反复出现，值得整理成团队可检索的经验库？"
+questionEn: "A setup note works only on an older JDK. How would you make that condition visible the next time the note is retrieved?"
+questionZh: "一条安装经验在旧版 JDK 上有效，换了版本就失效。下次检索时，怎样让助手先看见这个条件？"
 publicDomain: false
 ---
 

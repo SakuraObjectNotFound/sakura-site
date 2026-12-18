@@ -1,18 +1,15 @@
 ---
 title: "合并多个分片的候选文档"
-description: "每个分片都选出了冠军，总榜还得再排一次。各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
+description: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 pubDate: "2026-09-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-29，实际撰写并上线于 2026-12-12。
 
 两个分片各自列出最像的文档，合在一起时，同一篇可能占两个位置。先按文档 ID 汇合，并明确重名时保留哪一个分数，再交给后续排序。
 
-## 运行实验
-
-将示例保存为 `EmbeddingShardMerge.java`，用 JDK 17 执行 `java EmbeddingShardMerge.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingShardMerge.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class EmbeddingShardMerge {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 {x=4}
@@ -48,7 +45,7 @@ public class EmbeddingShardMerge {
 
 甲分片的前两名得 99、98 分，乙分片的冠军得 70 分。为了省传输，每个分片先只发冠军。再让甲多发一条，同时模拟乙也有甲的同名副本，看看结果如何变化。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var top = Map.of("a",99);

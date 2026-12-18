@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://arxiv.org/abs/2607.25431v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 给函数换个文件
+CodeNib 研究怎样为编码助手提供仓库上下文。把提交号视作地址的一部分，文件搬家后才能检验旧证据。
+
+## 案例 · 给函数换个文件
 
 在本地示例仓库给一个金额舍入函数做索引。记下命中的提交号、路径和行号。接着把函数移到另一个文件，在原处保留一个调用。
 
 重新检索后，分别点击定义和调用，确认每个命中打开的都是对应版本。旧链接仍能解释旧版本，当前版本的搜索应带你到新位置。
 
-### 论文原文
+### 研究出处
 
 [CodeNib: A Multi-View Data System for Serving Repository Context to Coding Agents · arXiv v1 · 2026-07-28](https://arxiv.org/abs/2607.25431v1)
 

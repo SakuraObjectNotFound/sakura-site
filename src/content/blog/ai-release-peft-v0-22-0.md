@@ -3,7 +3,7 @@ title: "Checking which columns change during PaCA fine-tuning"
 description: "Only a few columns are on duty. Check which weights actually clocked in with PaCA in PEFT 0.22.0."
 pubDate: 2026-11-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-11-19", "source": "https://github.com/huggingface/peft/releases/tag/v0.22.0", "publisher": "peft"}
 tags: ["AI News", "peft"]
 featured: false
@@ -11,15 +11,13 @@ draft: false
 summaryZh: "这次微调只叫了几列来上班。用 PEFT 0.22.0 的 PaCA 看看被点名的列到底动了没有。"
 ---
 
-Archive date 2026-11-20. First published on 2026-12-12.
-
-## What changed in this release
 PEFT 0.22.0 added PaCA on November 19. It adapts selected input columns of pretrained weights. Update locations and memory measurements answer different experimental questions.
 
-## A check for your own project
+## Measure changes by column
+
 Fix the seed, target layer and column budget on a small model. Save the target matrix before and after one step, count changes by column, then measure peak memory at the same batch size and sequence length using identical inputs.
 
-This is a proposed acceptance exercise. Record the result on the model, dependencies and device you deploy.
+Sum absolute weight changes by column. Frozen columns should stay at zero. A selected column can also stay at zero if its gradient vanishes.
 
 ## Sources and further reading
 - [2026-11-19 · peft v0.22.0](https://github.com/huggingface/peft/releases/tag/v0.22.0)

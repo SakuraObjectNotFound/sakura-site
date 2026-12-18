@@ -1,4 +1,4 @@
-import { isRecord, labHref } from './series.mjs';
+import { isRecord, labHref, mergedHref, mergedArticles } from './series.mjs';
 import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
@@ -26,6 +26,8 @@ export const topics: Record<string, string[]> = topicLabels;
 export const topicName = (id: string, lang: Language) => topics[id]?.[lang === 'zh' ? 0 : 1] ?? id;
 export function articleHref(id: string, lang: Language) {
   const [section, slug] = id.split(':');
+  const merged = section === 'blog' && mergedHref(slug, lang);
+  if (merged) return merged;
   if (section === 'blog' && isRecord(slug)) return labHref(slug, lang);
   return (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/';
 }
@@ -53,15 +55,25 @@ export function blogTopics(tags: string[], ai?: { kind: string; topic?: string }
   return result.length ? result : [ai?.kind === 'news' ? 'research' : 'technology'];
 }
 
+// Resolve previous IDs only for existing profiles. Search and suggestions stay canonical.
+export function profileIndex(records: ArticleRecord[]) {
+  const index = new Map(records.map(row => [row.id, row]));
+  for (const [from, to] of mergedArticles) {
+    const current = index.get('blog:' + to);
+    if (current) index.set('blog:' + from, current);
+  }
+  return index;
+}
+
 export function recommend(records: ArticleRecord[], profile: ReaderProfile, limit = 6) {
-  const byId = new Map(records.map(r => [r.id, r]));
+  const byId = profileIndex(records);
   const savedWeights = new Map<string, number>();
   const readWeights = new Map<string, number>();
   const seen = new Set<string>();
   for (const item of profile.items) {
     const record = byId.get(item.article);
     if (!record) continue;
-    if (item.saved || item.seconds >= 12) seen.add(item.article);
+    if (item.saved || item.seconds >= 12) seen.add(record.id);
     for (const topic of record.topics) {
       if (item.saved) savedWeights.set(topic, (savedWeights.get(topic) ?? 0) + 1 / record.topics.length);
       if (profile.tracking && item.seconds >= 12) {

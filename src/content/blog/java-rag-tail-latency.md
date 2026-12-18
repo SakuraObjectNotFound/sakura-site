@@ -1,19 +1,16 @@
 ---
 title: "Why a ninefold drop in p95 can hide two missing answers"
-description: "Change a timeout and watch p95 improve while readers lose answers. Recalculate twenty requests, track retries and see why averaging two server percentiles fails."
+description: "Recalculate twenty requests, track retries and see why averaging two server percentiles fails."
 pubDate: "2026-08-27"
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-18"
 tags: ["Deep dives", "Java", "AI", "RAG Evaluation"]
-summaryZh: "超时门槛改小，报表顿时快了九倍。拿二十次请求和两个超时重算 p95，再把两台机器的结果合并，看看消失的等待去了哪儿。"
+summaryZh: "拿二十次请求和两个超时重算 p95，再把两台机器的结果合并，看看消失的等待去了哪儿。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-27. Written and first posted on 12 December 2026.
 
 Three requests finish quickly and the fourth takes much longer. Which observed time appears at p95? Sort the four measurements and apply the stated nearest-rank rule so someone else can reproduce the chart.
 
-## Run the experiment
-
-Save the example as `RagTailLatency.java` and run `java RagTailLatency.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagTailLatency.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class RagTailLatency {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 10

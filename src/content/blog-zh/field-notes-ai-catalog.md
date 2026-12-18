@@ -1,8 +1,8 @@
 ---
 title: "把提示词缩短一半，一个月能省多少钱？"
-description: "提示词瘦了一半，账单也会跟着瘦吗？按同一份历史价目表重算，再请那次失败重试回来结账。"
+description: "对照同一份历史价目表，分别计算缩短提示词和一次额外重试对账单的影响。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["AI Engineering", "Model Catalog", "Evaluation"]
 draft: false
 featured: false

@@ -1,19 +1,16 @@
 ---
 title: "Validate an order key before dispatch"
-description: "Give the order number a quick inspection before dispatching a lookup. The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
+description: "The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
 pubDate: "2026-07-05"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "订单号多了个尾巴，先别让查询服务白跑一趟。查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
+summaryZh: "查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-05. Written and first posted on 12 December 2026.
 
 An order number can end in 17; a quantity can also be 17. Require the complete identifier your order system recognises, keeping its leading zeros and giving ambiguous input a chance to be clarified.
 
-## Run the experiment
-
-Save the example as `ToolRequiredArgument.java` and run `java ToolRequiredArgument.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolRequiredArgument.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ToolRequiredArgument {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -47,7 +44,7 @@ The full identifier retains its leading zeroes. A bare 17 could mean an identifi
 
 Feed five inputs into a small in-memory catalog containing only `O000123`, beginning with uppercase O. Preserve leading zeros, letter case, fullwidth digits and whitespace to see which inputs reach the lookup.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var catalog = Set.of("O000123");

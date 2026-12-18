@@ -1,21 +1,19 @@
 ---
 title: "Computing WER from word-level edits"
-description: "Can a bonus word make up for one the transcript missed? A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits."
+description: "A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "转写稿少听一个词又多送一个词，能抵消吗？一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
+summaryZh: "一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
 ---
 
-Archive date 2026-08-20. First published on 2026-12-12.
+A transcript keeps both reference words and adds three more. Three insertions divided by two reference words give a word error rate of 150%.
 
-A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 0.00
@@ -40,7 +38,7 @@ class Demo {
 
 A two-word command contains one error. A ninety-eight-word interview also contains one. A reviewer reports more than a quarter while another reports two percent. I start by writing down the two denominators.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double perClip = (1.0/2 + 1.0/98) / 2;

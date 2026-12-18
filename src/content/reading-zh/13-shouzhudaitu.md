@@ -4,7 +4,7 @@ weight: 13
 title: "守株待兔"
 description: "兔子只撞了一回树，农夫却打算跟树桩签长约。韩非子算的是哪笔账？"
 byline: "韩非《韩非子·五蠹》"
-signal: "公版古典寓言"
+signal: "《韩非子·五蠹》节选 · 原文与白话"
 sourceLabel: "在维基文库阅读古籍原文"
 sourceUrl: "https://zh.wikisource.org/zh-hans/韓非子/五蠹"
 sourceDate: "战国时期"

@@ -1,9 +1,9 @@
 ---
 title: "在同一个 Spring AI 客户端上切换结构化输出"
-description: "同一位客户端，一会儿交表格，一会儿交作文。Spring AI 1.1.4 加入动态关闭原生结构化输出的能力。一个接口返回对象、另一个接口写自由文本时，值得检查两个请求的设置是否彼此独立。"
+description: "在同一个 Spring AI 客户端交替请求对象和自由文本，检查单次配置是否影响下一次调用。"
 pubDate: 2026-03-27
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "spring-ai"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 Spring AI 1.1.4 加入动态关闭原生结构化输出的能力。一个接口返回对象、另一个接口写自由文本时，值得检查两个请求的设置是否彼此独立。 [spring-projects/spring-ai v1.1.4 · 2026-03-26](https://github.com/spring-projects/spring-ai/releases/tag/v1.1.4)
 
-## 在项目里验证
+## 对象和自由文本轮流请求
 
 让同一段测试代码发出三次调用：提取姓名与城市、写一句问候、再提取姓名与城市。给项目使用的提供程序接一个本地测试端点，保存序列化后的三份请求。前后两份应带有应用为该提供程序选择的结构化输出配置，中间一份应采用自由文本约定。最后分别检查对象解码和普通文本显示。
 

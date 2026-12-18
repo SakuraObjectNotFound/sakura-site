@@ -1,21 +1,19 @@
 ---
 title: "Sizing a padded Base64 field"
-description: "The trailing equals signs need seats too. A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width."
+description: "A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width."
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "末尾那两个等号也要坐车，字段宽度留够了吗？固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
+summaryZh: "固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
 ---
 
-Archive date 2026-07-14. First published on 2026-12-12.
+Three bytes fill four Base64 characters. One more byte opens a second group and takes the width to eight, including two padding characters.
 
-A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.util.*;
 import java.nio.charset.*;
@@ -29,7 +27,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 4
@@ -41,7 +39,7 @@ class Demo {
 
 An export column allows eight ASCII characters for an encoded thumbnail fragment. ABCDEF fits, yet three Chinese characters overflow it. Printing the byte count beside the encoding lets me see exactly which boundary I crossed.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {

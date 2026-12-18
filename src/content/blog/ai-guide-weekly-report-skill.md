@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "每周都要复制粘贴的交接说明，该有自己的文件了。从一个小小的 SKILL.md 开始，带上样例跑一遍。"
 ---
 
-## Prepare the exercise
+## Keeping this week’s data outside the skill
 
 The prompt carries this week’s material. A skill directory can hold the reusable instructions and reference files. Load it according to the instructions for a client that supports Agent Skills. Pasting the same rules into a regular chat lets you test the wording first.
 

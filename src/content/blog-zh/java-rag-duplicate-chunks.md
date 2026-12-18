@@ -1,18 +1,15 @@
 ---
 title: "别让重叠切片重复占满上下文"
-description: "同一句话戴着三个切片编号来排队了。滑窗索引可能重复返回同一个段落。按稳定段落 ID 保留最靠前的出现，再截取预算，观察多出来的位置能否装入另一份证据。"
+description: "滑窗索引可能重复返回同一个段落。按稳定段落 ID 保留最靠前的出现，再截取预算，观察多出来的位置能否装入另一份证据。"
 pubDate: "2026-08-08"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-08，实际撰写并上线于 2026-12-12。
 
 检索器找回五段文字，最靠前的两段恰好都出自同一份材料。先截取再去重，第二个来源可能永远到不了模型。用一份有重叠的候选列表，把两个操作的顺序验清楚。
 
-## 运行实验
-
-将示例保存为 `RagDuplicateChunks.java`，用 JDK 17 执行 `java RagDuplicateChunks.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagDuplicateChunks.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class RagDuplicateChunks {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [a, b]
@@ -46,7 +43,7 @@ public class RagDuplicateChunks {
 
 一页手册按位置切成三段，检索结果还混入第一段的副本。只按标识去重后，第二段仍有一半与第一段重叠。用小整数代替词元位置，量一量每个名额究竟买到多少新内容。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var spans = Map.of("a", List.of(0,1,2,3), "b", List.of(2,3,4,5),

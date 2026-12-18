@@ -1,18 +1,15 @@
 ---
 title: "把查询为空与服务超时分开回传"
-description: "查无此人和电话没接通，回话可差远了。订单查无记录可以告诉用户核对编号；超时只说明这次查询没完成。保留上游状态，防止助手把临时故障写成业务结论。"
+description: "订单查无记录可以告诉用户核对编号；超时只说明这次查询没完成。保留上游状态，防止助手把临时故障写成业务结论。"
 pubDate: "2026-07-14"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-14，实际撰写并上线于 2026-12-12。
 
 “查不到这张订单”和“还没查清这张订单”会让客服说出两句完全不同的话。为订单工具约定清楚空结果与超时的含义，模型才有机会给出合适的下一步。
 
-## 运行实验
-
-将示例保存为 `ToolOutcomes.java`，用 JDK 17 执行 `java ToolOutcomes.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolOutcomes.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class ToolOutcomes {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 missing
@@ -51,7 +48,7 @@ unavailable
 
 用户问今天有没有快递。列表接口正常返回空数组，另一轮查询却在网关超时。再加一条编号不存在的详情查询。把状态码与结果条数放在一起，试着写出三种用户能理解的回答。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 record Response(int http, int rows) {}

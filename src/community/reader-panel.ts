@@ -1,5 +1,5 @@
 import { api, element, guestReadingAvailable, refreshAccount, watchAccount, RequestError } from './account';
-import { articleHref, loadLibrary, recommend, topics, topicName, type ArticleRecord, type Language, type ReaderProfile } from '../data/reader';
+import { articleHref, loadLibrary, profileIndex, recommend, topics, topicName, type ArticleRecord, type Language, type ReaderProfile } from '../data/reader';
 import { changeGuest, guestProfile, type ReaderChange } from './guest-reader';
 import { startReadingClock } from './reading-clock';
 
@@ -73,7 +73,7 @@ export function startReader(root: HTMLElement) {
         const rows = await loadLibrary(lang);
         loadingCatalog = false;
         if (seq !== revision) return;
-        catalog = rows; index = new Map(rows.map(row => [row.id,row]));
+        catalog = rows; index = profileIndex(rows);
       }
       profile = p;
       if (article && (p.epoch !== clockEpoch || !p.tracking)) {

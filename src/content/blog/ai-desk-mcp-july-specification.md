@@ -1,22 +1,19 @@
 ---
 title: "The July MCP specification moves to a stateless protocol core"
-description: "If the server forgets your last visit, what must the next tool call bring along? Read the July 28 MCP spec with a list cache handy."
+description: "Run two independent lookups on the same document. Find which parameters must travel with each MCP request."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-07-28", "source": "https://blog.modelcontextprotocol.io/posts/2026-07-28/", "publisher": "Model Context Protocol"}
 tags: ["AI News", "Model Context Protocol"]
 featured: false
 draft: false
-summaryZh: "服务器不替你记上回聊到哪儿，下一次工具调用得自己带齐什么？翻开 7 月 28 日的 MCP 规范，顺手检查列表缓存。"
+summaryZh: "让两次独立的只读请求先后查同一份资料，检查哪些参数必须随每次 MCP 调用送达。"
+updatedDate: "2026-12-18"
 ---
-
-Event date 2026-07-28. First published here on 2026-12-12.
-
-## What happened
 
 The MCP project published its July 28 specification with a stateless protocol core, cacheable list results and updated SDKs. Applications still need to decide where their business state belongs. [Model Context Protocol · 2026-07-28](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 
-## A workplace example
+## Exercise · Repeat the lookup
 
 Take a read-only ticket lookup. Pass A-17 as an input to the call and repeat it over a fresh connection. Both requests should identify the same ticket. A lookup scoped to a user still needs the server-approved identity context. Reusing a connection answers a different question.
 

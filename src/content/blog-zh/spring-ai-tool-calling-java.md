@@ -1,8 +1,8 @@
 ---
 title: "Java 里的 Tool Calling：让 LLM 调用你的 Spring 服务"
-description: "模型说它想调用服务，Java 得先看看它填的表。跟一次 Spring 工具调用，核对参数、执行和返回值。"
+description: "沿一次 Spring AI 工具调用，检查模型提出的参数、Java 端的验证和交给模型的返回值。"
 pubDate: 2026-11-18
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
 featured: false
 draft: false

@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://arxiv.org/abs/2611.18397v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 从岔路口重放一次
+Gamer 把测试放进较长的游戏过程。重放同一存档时固定地图和目标，只改先前读到的告示，能单独测出记忆的影响。
+
+## 案例 · 从岔路口重放一次
 
 设计一张小地图。玩家先在起点读到“桥已关闭”，走过两间屋子后才来到岔路口。在读告示前、离开第二间屋子时和选路后各存一次状态。
 
 从第二个存档重放，比较目标、可见地图和下一步选择。若提示仍在记忆里却继续向桥走，就要检查选路时有没有使用那条信息。
 
-### 论文原文
+### 研究出处
 
 [Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent · arXiv v1 · 2026-11-13](https://arxiv.org/abs/2611.18397v1)
 

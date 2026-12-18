@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "给简报里的每个事实都留一条回家的路。两份说明、两个生效日，先排证据表，再动笔写一页。"
 ---
 
-## Prepare the exercise
+## Which Saturday did the notice change?
 
 Create two notes. A says the library opens at 10 on Saturdays from February 1. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
 

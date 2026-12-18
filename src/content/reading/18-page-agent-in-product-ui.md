@@ -7,8 +7,8 @@ descriptionEn: "One sentence gets the page clicking. Follow PageAgent to the mom
 descriptionZh: "说一句话，网页就开始自己点按钮了。跟着 PageAgent 看看哪一步该停下来问你。"
 bylineEn: "Alibaba PageAgent contributors · official project documentation"
 bylineZh: "阿里 PageAgent 贡献者 · 官方项目文档"
-signalEn: "29.8K GitHub stars on 11 Dec 2026"
-signalZh: "截至 2026-12-11，GitHub 约 2.98 万星"
+signalEn: "PageAgent · web interactions and confirmation"
+signalZh: "PageAgent · 网页交互与确认步骤"
 sourceLabelEn: "Read the official PageAgent documentation"
 sourceLabelZh: "阅读 PageAgent 官方文档"
 sourceUrl: "https://alibaba.github.io/page-agent/docs/introduction/overview/"
@@ -17,8 +17,8 @@ readBasisEn: "Based on the official overview and project README; the example wor
 readBasisZh: "依据官方概览和项目 README。文中的筛选场景是示例。"
 authorNoteEn: "I'd start with an agent that can help somebody find a view or fill in a long filter form. That is enough to test whether natural-language control saves effort in a real product."
 authorNoteZh: "我会先让它帮用户找到某个视图，或者填一个字段很多的筛选表单。这已经足够检验自然语言操作能不能在真实产品里省事。"
-questionEn: "Which part of your most repetitive workflow could an in-page agent prepare for a user to confirm?"
-questionZh: "你最常重复的一项网页操作中，哪部分可以交给智能体准备，再由用户确认？"
+questionEn: "A filter leaves one visible row while the toolbar says “36 selected”. Which counts should the assistant read back before export?"
+questionZh: "表格筛选后只剩一行，页面顶部还写着“已选 36 项”。你希望助手在导出前读回哪几个数？"
 publicDomain: false
 ---
 

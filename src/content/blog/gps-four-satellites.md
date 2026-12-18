@@ -1,11 +1,12 @@
 ---
 title: "How GPS finds your phone when mobile data disappears"
-description: "Your map goes blank but the blue dot keeps moving. Follow a clock that runs a microsecond fast and see why a fourth satellite can be so useful to a phone."
+description: "Estimate the range error from a receiver clock one microsecond fast, then see what a fourth GPS satellite contributes."
 pubDate: "2026-12-15"
 tags: ["Explainers","GPS","Physics"]
-summaryZh: "关掉移动数据，地图上的蓝点还在走。跟一只走快了一微秒的钟算笔账，看看第四颗卫星究竟帮手机补上了哪道题。"
+summaryZh: "接收机的钟快一微秒，测距会偏多少？从这个误差理解 GPS 定位为什么需要第四颗卫星。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 On a train in the hills, the web page stops loading but a blue dot on the map keeps moving. Then the train enters an area the phone has never downloaded. The dot sets off across a blank canvas. Exactly how much does the phone know?

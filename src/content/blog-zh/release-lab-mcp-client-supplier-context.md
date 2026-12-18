@@ -1,9 +1,9 @@
 ---
 title: "两个测试目录，检查 MCP 客户端选中了哪一个"
-description: "两个目录长得很像，MCP 客户端到底翻了哪本？LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。"
+description: "用两个可区分的测试目录追踪 MCP 客户端选择，核对调用时实际使用的上下文。"
 pubDate: 2026-09-26
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.20.1 允许带 @McpClientSupplier 的方法接收供应器参数。应用按租户选择工具目录时，可以直接验证选择发生在哪次调用上。 [langchain4j/langchain4j 1.20.1 · 2026-09-25](https://github.com/langchain4j/langchain4j/releases/tag/1.20.1)
 
-## 在项目里验证
+## 两个目录里各放一份辨识标记
 
 建立两个内存测试客户端，各自只公布一个名字不同的只读工具。依次以 A、B、A 三个上下文请求列表，记录供应器收到的参数和返回工具名。预期顺序要回到 A。再用一个空上下文试验应用约定的行为，把它写进测试。整套练习只需要本地假的工具目录。
 

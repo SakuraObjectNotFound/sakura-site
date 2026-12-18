@@ -1,21 +1,19 @@
 ---
 title: "Telling a literal plus from a form-encoded space"
-description: "A plus sign walks into a form and comes out dressed as a space. A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding."
+description: "A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding."
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "加号到了表单里，有时会换装成空格。搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
+summaryZh: "搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
 ---
 
-Archive date 2026-02-02. First published on 2026-12-12.
+A form search for C++ basics contains two plus signs and one space. If the server sees three spaces after the C, trace the form encoding.
 
-A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.net.*;
 import java.nio.charset.*;
@@ -29,7 +27,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 C++
@@ -41,7 +39,7 @@ a b
 
 I entered C++ & Java in a search box. To locate where characters disappear, I sent the value through one form encoding and two decodings, then made spaces visible as underscores.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var utf8 = StandardCharsets.UTF_8;

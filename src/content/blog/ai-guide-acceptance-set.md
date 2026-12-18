@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["AI Guide", "Evaluation"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "别让提示词只会做那道背熟的例题。存下五个输入和验收条件，以后每改一次都能来场小测。"
 ---
 
-## Prepare the exercise
+## Who owns the task in each of four handovers?
 
 The task is extracting ownership. Prepare A: Mei handles proofing; B: owner undecided; C: Zhao replaces Mei; D: Chen suggests Zhao, pending approval; E: A handles diagrams and B handles proofing. Write the key first: Mei, undecided, Zhao, unapproved proposal, and two distinct assignments.
 

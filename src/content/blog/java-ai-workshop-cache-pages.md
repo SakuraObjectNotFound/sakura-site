@@ -1,21 +1,19 @@
 ---
 title: "Allocating whole cache pages for a sequence"
-description: "One more token can put a whole page on the rent bill. A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page."
+description: "A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "多写一个字，缓存可能得再租一整页。缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
+summaryZh: "缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
 ---
 
-Archive date 2026-10-11. First published on 2026-12-12.
+With 16 tokens per page, token 17 opens a second page. At that point another token costs as many extra pages as another fifteen.
 
-A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 1
@@ -38,7 +36,7 @@ class Demo {
 
 Four requests hold one, one, one and thirteen tokens. The scheduler sees sixteen, exactly one page. I recompute the allocation with private pages and then append the same number of tokens to every request.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (int extra : new int[]{0, 1, 3, 4}) {

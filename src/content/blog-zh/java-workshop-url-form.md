@@ -1,20 +1,18 @@
 ---
 title: "看清表单编码中的加号和空格"
-description: "加号到了表单里，有时会换装成空格。搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
+description: "搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-02-02，本文首次发布于 2026-12-12。
+在表单里搜索 C++ 入门，两个加号和中间的空格要分别记账。看到结果变成 C 后面跟三个空格，就能沿编码步骤往回查。
 
-搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.net.*;
 import java.nio.charset.*;
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 C++
@@ -40,7 +38,7 @@ a b
 
 我在搜索框输入 `C++ & Java`。为定位丢字发生在哪一层，我让同一个值走一次表单编码和两次解码，再把空格替换成可见的下划线。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var utf8 = StandardCharsets.UTF_8;

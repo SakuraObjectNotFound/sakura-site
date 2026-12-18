@@ -1,18 +1,15 @@
 ---
 title: "在文本改版后失效向量缓存"
-description: "文字改版了，缓存里的向量还活在昨天。同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
+description: "同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
 pubDate: "2026-09-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-28，实际撰写并上线于 2026-12-12。
 
 编辑刚改过退换货说明，页面上已经是新文字，检索却还把旧意思带回来。沿文档 ID 查缓存时，再核对两件事：当时送去编码的是哪版文字，用的是哪版模型。
 
-## 运行实验
-
-将示例保存为 `EmbeddingCacheRevision.java`，用 JDK 17 执行 `java EmbeddingCacheRevision.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingCacheRevision.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class EmbeddingCacheRevision {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false
@@ -46,7 +43,7 @@ true
 
 编辑只删掉了标题首尾的空格，发布系统把修订号从 7 升到 8。向量服务在送入模型之前一直会做 `strip()`。比较原稿、实际输入和缓存判定，找出这次重算的缘由。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 String oldText = "  Spring guide  ", newText = "Spring guide";

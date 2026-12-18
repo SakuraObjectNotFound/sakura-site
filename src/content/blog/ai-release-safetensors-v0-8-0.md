@@ -3,7 +3,7 @@ title: "Checking tensor metadata after the Safetensors 0.8 upgrade"
 description: "Tensors have new paperwork. Meet TensorSpec in Safetensors 0.8.0 and check when a write lets go of the GIL."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-06-09", "source": "https://github.com/safetensors/safetensors/releases/tag/v0.8.0", "publisher": "safetensors"}
 tags: ["AI News", "safetensors"]
 featured: false
@@ -11,15 +11,13 @@ draft: false
 summaryZh: "张量出门要换证件了。Safetensors 0.8.0 改用 TensorSpec 描述元数据，顺带看看写入时 GIL 什么时候松手。"
 ---
 
-Archive date 2026-06-10. First published on 2026-12-12.
-
-## What changed in this release
 Safetensors 0.8.0 changed the inputs to the low-level serialize and serialize_file APIs on June 9. TensorSpec represents tensor metadata, and these writes now release the GIL.
 
-## A check for your own project
+## Identical tensors, distinct labels
+
 Identify whether each call site uses a low-level function or a framework wrapper. Write a matrix and an empty tensor, reopen the file and compare keys, dtypes, shapes and values. Then test concurrent writes to distinct files.
 
-This is a proposed acceptance exercise. Record the result on the model, dependencies and device you deploy.
+Save identical tensors with experiment labels A and B. On readback assert equal tensor values and distinct experiment IDs.
 
 ## Sources and further reading
 - [2026-06-09 · safetensors v0.8.0](https://github.com/safetensors/safetensors/releases/tag/v0.8.0)

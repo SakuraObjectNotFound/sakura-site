@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 训练时设了 `alpha=2`，导出后正数保留得更多。先从模型里取出这个节点，喂给它 0.5、1.5 和 2.5。若导出时漏掉参数，默认值 1 会放行中间那个数。

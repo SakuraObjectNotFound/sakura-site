@@ -1,19 +1,16 @@
 ---
 title: "Escalate high-impact model decisions"
-description: "Some decisions need a second chair at the table. Refund risk changes with transaction size. Read the amount from the trusted ledger and send large cases for two reviews. Resolve missing amounts before this step."
+description: "Refund risk changes with transaction size. Read the amount from the trusted ledger and send large cases for two reviews. Resolve missing amounts before this step."
 pubDate: "2026-11-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "贵重决定配两把椅子，先看看谁得再请一位同事。退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
+summaryZh: "退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-30. Written and first posted on 12 December 2026.
 
 Two refund requests receive the same recommendation. One amount is small; the other requires two signatures. Read the amount from the order system before consulting the model’s uncertainty flag.
 
-## Run the experiment
-
-Save the example as `DecisionEscalation.java` and run `java DecisionEscalation.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionEscalation.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class DecisionEscalation {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 two-reviewers
@@ -49,7 +46,7 @@ Amount takes precedence. An uncertain case below the high-impact boundary goes t
 
 A teammate wants to check uncertainty first because that reads more naturally. Move the amount to the threshold, flip the uncertainty flag and see which tickets would change queues under that edit.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (long amount : new long[]{99999, 100000, 100001}) {

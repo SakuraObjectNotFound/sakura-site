@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI Guide", "Tools and skills"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "一本手册，一次只读查询，为什么来了四个角色？跟着 MCP 的主机、客户端、服务器和工具走完第一趟。"
 ---
 
-## Prepare the exercise
+## Finding a manual lookup in the tool list
 
 The chat application is the host. Its MCP client communicates with a server, which can advertise tool names, descriptions and input schemas. In this exercise, handbook_lookup takes a section ID and returns text with a revision. For T-4, use the fixture “revision 3, keep receipts for 90 days”. For T-9, use “entry not found”.
 

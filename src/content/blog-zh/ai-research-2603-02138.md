@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-02", "source": "https://arxiv.org/abs/2603.02138v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 改一次颜色，留住原来的节拍
+OmniLottie 以矢量动画为对象。交付给下一位设计师时，能否独立修改颜色和时间，比播放一次更能说明文件还能怎样编辑。
+
+## 案例 · 改一次颜色，留住原来的节拍
 
 给一个会跳动的圆点做交付测试。先把圆点从蓝色改成橙色，再把第二次弹起推迟四帧，保存两份独立的修改记录。
 
 逐帧看第一次弹起能否保持原样。如果改颜色时必须重画轨迹，或者第二次改动把第一次也推迟了，接手的人就得额外花时间拆开这些属性。
 
-### 论文原文
+### 研究出处
 
 [OmniLottie: Generating Vector Animations via Parameterized Lottie Tokens · arXiv v1 · 2026-03-02](https://arxiv.org/abs/2603.02138v1)
 

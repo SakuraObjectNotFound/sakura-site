@@ -1,18 +1,15 @@
 ---
 title: "把需要双人复核的决策分流"
-description: "贵重决定配两把椅子，先看看谁得再请一位同事。退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
+description: "退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
 pubDate: "2026-11-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-30，实际撰写并上线于 2026-12-12。
 
 两笔退款都得到了肯定建议，一笔是零钱，一笔需要两个人签字。先从订单系统取金额，再看模型判断。两项信息来自不同地方，检查的先后会改变工单去向。
 
-## 运行实验
-
-将示例保存为 `DecisionEscalation.java`，用 JDK 17 执行 `java DecisionEscalation.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionEscalation.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class DecisionEscalation {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 two-reviewers
@@ -48,7 +45,7 @@ review
 
 有位同事想把不确定性检查移到金额判断之前，理由是这样读起来更顺。先把金额压到规则边缘，再把置信状态翻转，观察哪几张单子会被这次重排改变。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (long amount : new long[]{99999, 100000, 100001}) {

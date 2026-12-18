@@ -7,8 +7,8 @@ descriptionEn: "In Wang Yao’s essays, turning a page can pull up a chair for a
 descriptionZh: "王尧摊开一本纸上的通讯录。翻到哪位故人，哪段大学时光就跟着坐了下来。"
 bylineEn: "Wang Yao · essay collection"
 bylineZh: "王尧 · 散文集"
-signalEn: "2026 literary-book shortlist and new-book discussion"
-signalZh: "入选中国作家网 2026 年文学好书名单，并举办新书分享会"
+signalEn: "China Writers Network · Shanghai Book Fair discussion"
+signalZh: "中国作家网 · 上海书展新书分享会"
 sourceLabelEn: "China Writers Network book feature"
 sourceLabelZh: "中国作家网新书报道"
 sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html"
@@ -24,7 +24,7 @@ publicDomain: false
 
 ## From a column to a book
 
-Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) says eleven pieces first appeared in a column in *Shanghai Literature* and six were added for the collection. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
+Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) offers a clue to the contents. Readers who followed Wang’s column in *Shanghai Literature* will recognise eleven old acquaintances among six new essays. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
 
 ## Pause before turning the page
 
@@ -32,10 +32,6 @@ Each of the eleven columns once had a deadline. Now, with six other essays among
 
 Lift the paper. If the next essay happens to pick up your question, look for the connection. Is it a book, a person or an ordinary word used twice? A sudden change of subject deserves a pencil mark too. Sometimes the rhythm of a collection is easiest to hear between essays.
 
-## Draw a personal map
+## How long is a page turn?
 
-After reading a section, write down one place, one text, and one conversation connected to it. Add a line that explains how each item changed the narrator's thinking. This small map can reveal recurring subjects across essays.
-
-You can make a second map for your own life: a book that changed how you read, a class that opened a new question, or a conversation you still remember. Use a specific book, classroom, or conversation as each marker. The exercise places “intellectual life” in time and place.
-
-A collection assembled from earlier and newer pieces also gives readers a chance to notice continuity. Repeated questions can return with a different answer because the writer has changed, the context has changed, or the form has changed. That movement is part of the reading experience.
+A newspaper reader had to wait for the next column. A book reader turns a page. If a friend appears in adjacent pieces, pause over the second appearance. What sounds like the next line of a conversation may once have taken months to arrive.

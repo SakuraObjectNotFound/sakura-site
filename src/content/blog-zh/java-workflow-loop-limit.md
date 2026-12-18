@@ -1,18 +1,15 @@
 ---
 title: "检测反复回到同一步的助手"
-description: "助手第三次回到原点，这回认得路标了吗？模型可以合法地回到检索节点补资料。按节点统计访问次数，让第三次回访触发人工检查，并保留此前的查询词方便诊断。"
+description: "模型可以合法地回到检索节点补资料。按节点统计访问次数，让第三次回访触发人工检查，并保留此前的查询词方便诊断。"
 pubDate: "2026-12-11"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-11，实际撰写并上线于 2026-12-12。
 
 助手回到检索步骤补一份材料，很可能是正常行为。第三次、第四次又回来时，值班的人就需要看见这条来回走过的路径。用访问记录给停下交接的时机定个边界。
 
-## 运行实验
-
-将示例保存为 `WorkflowLoopLimit.java`，用 JDK 17 执行 `java WorkflowLoopLimit.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowLoopLimit.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowLoopLimit {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false

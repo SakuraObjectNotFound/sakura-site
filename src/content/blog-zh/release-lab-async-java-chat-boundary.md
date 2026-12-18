@@ -1,9 +1,9 @@
 ---
 title: "Java 聊天接口返回 Future，测试怎样知道它何时结束"
-description: "拿到 Future 就宣布完工，庆功宴开早了。LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。"
+description: "让测试模型暂时不完成 Future，分别记录调用返回、结果到达和失败通知。"
 pubDate: 2026-09-05
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 CompletionStage。调用方法返回、聊天结果完成，是两个可以分别观察的时刻。 [langchain4j/langchain4j 1.20.0 · 2026-09-04](https://github.com/langchain4j/langchain4j/releases/tag/1.20.0)
 
-## 在项目里验证
+## 分别计时方法返回和任务完成
 
 让假的模型返回一个还没完成的 CompletableFuture，先调用服务，把得到的阶段交给界面逻辑。在测试线程手动完成这个 future 后，再检查结果展示。第二次改用 completeExceptionally，检查唯一一次结束通知能否带出错误。下方是可独立运行的 JDK 探针，先把这两个时刻分开，再接入框架。
 

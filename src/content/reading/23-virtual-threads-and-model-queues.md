@@ -15,8 +15,8 @@ readBasisEn: "Based on the author's experiment and JEP 491. The model-service ex
 readBasisZh: "依据作者的实验设计和 JEP 491 撰写。模型服务为本站另举的算例。"
 authorNoteEn: "I'd keep the slow endpoint from the author's experiment as a test fixture. A predictable delay makes it easier to see where waiting moves after a change. For a model client I'd log when a call gets a permit and when its first output arrives. A single ten-second latency measurement gives the person on call very little to investigate."
 authorNoteZh: "文章里我最想留下的是实验中的那个慢接口。只要它每次都慢得差不多，改一个参数后，就容易看清等待转移到了哪里。我会给模型客户端的监控加上两个时间点：取得调用名额，以及收到第一段输出。把两段时间混在一起，用户等了十秒，值班的人却连该看哪边都不知道。"
-questionEn: "Which timestamps would tell you whether a slow first token was delayed locally or upstream?"
-questionZh: "如果首段输出变慢，哪两个时间点能帮你判断请求在本地还是上游等待？"
+questionEn: "Of an 800 ms request, 600 ms elapse waiting for a connection. Which part of the wait would more virtual threads change?"
+questionZh: "如果 800 毫秒里有 600 毫秒在等连接，换用更多虚拟线程会改变哪一段等待？"
 sourceUrl: "https://www.infoq.com/articles/virtual-threads-after-jdk24/"
 sourceDate: "2026-07-31"
 publicDomain: false

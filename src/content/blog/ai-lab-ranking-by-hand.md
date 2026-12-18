@@ -1,14 +1,14 @@
 ---
 title: "How far down the results do readers have to look?"
-description: "An answer slips from second to fourth. How much does the score hurt? Work out MRR@5 with three searches and two hits."
+description: "Calculate MRR@5 for three queries with two hits, then move one answer from second to fourth place."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
-summaryZh: "答案从第二名滑到第四名，分数会心疼多少？三次查询、两次命中，拿张纸算一遍 MRR@5。"
+summaryZh: "三次查询只有两次命中。手算 MRR@5，再把其中一条答案从第二名移到第四名，看总分如何变化。"
 ---
 
 A colleague asks which receipts to keep for a work trip by train. The first result links to the expense form. The second lists the documents they need. For this question, the first useful result is in second place.

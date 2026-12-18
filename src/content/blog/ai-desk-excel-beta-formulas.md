@@ -1,22 +1,19 @@
 ---
 title: "ChatGPT for Excel enters beta inside the workbook"
-description: "Every cell looks respectable. Change a few inputs in a ChatGPT for Excel workbook and see which formula starts sweating."
+description: "Change one price in an Excel copy and watch the total. A correct number can conceal a missing formula."
 pubDate: 2026-03-06
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-03-05", "source": "https://openai.com/index/chatgpt-for-excel/", "publisher": "OpenAI"}
 tags: ["AI News", "OpenAI"]
 featured: false
 draft: false
-summaryZh: "Excel 里的数字个个衣冠楚楚，哪一个偷偷算错了？试用 ChatGPT for Excel 时，改几个单元格，让公式自己交代。"
+summaryZh: "在 Excel 副本里改一格单价，观察合计跟不跟着变。静态数字恰好算对时，这一步尤其有用。"
+updatedDate: "2026-12-18"
 ---
-
-Event date 2026-03-05. First published here on 2026-12-12.
-
-## What happened
 
 OpenAI announced the beta of ChatGPT for Excel for building, updating and analysing spreadsheets inside the workbook. A suggestion can now become a change to the cells that feed a report. [OpenAI · 2026-03-05](https://openai.com/index/chatgpt-for-excel/)
 
-## A workplace example
+## Exercise · Change one unit price
 
 In a practice copy, enter prices of 10 and 20 with quantities of two and three. Ask for the total value. A result of 80 is the first check. Change the second quantity to four and the result should become 100. That edit distinguishes a live formula from a pasted number.
 

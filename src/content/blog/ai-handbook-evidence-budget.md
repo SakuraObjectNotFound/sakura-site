@@ -8,9 +8,10 @@ tags: ["AI Pink Book", "AI"]
 featured: false
 draft: false
 summaryZh: "门店一句「能送吗」，要翻出几条规定才敢答？先列证据清单，再给检索条数定预算。"
+updatedDate: "2026-12-18"
 ---
 
-## A working method
+## Can the cake arrive on Sunday?
 
 A customer asks whether a cake can reach an outlying address on Sunday. The answer needs a delivery zone, a Sunday schedule and a refrigerated-goods rule. Give each one a slot for a passage ID and effective date. With only the first two filled, report those findings and ask the store to verify refrigeration. Sample five answers a week and count which slot is most often empty.
 

@@ -4,13 +4,13 @@ weight: 17
 title: "DeepInfer 昇腾推理开源：如何读懂生产推理基准"
 description: "榜单跑得飞快，用户还在等第一个字。把 DeepInfer 的预填充、解码和整段等待分开计时。"
 byline: "深度求索 · 官方项目与更新说明"
-signal: "截至 2026-12-11，GitHub 约 2.8 万星"
+signal: "DeepInfer · 推理基准与运行条件"
 sourceLabel: "阅读 DeepInfer 官方仓库"
 sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
 sourceDate: "2026-12-02"
 readBasis: "依据官方仓库的基准说明与 12 月 2 日国内发布报道。"
 authorNote: "我会先要按业务负载拆开的延迟数据，再看整体吞吐。一个带长检索上下文的客服机器人，和一个只返回简短标签的分类接口，对同一台服务器的要求不同。"
-question: "用哪类请求做测试，最容易看出公开基准和你业务高峰之间的差距？"
+question: "两批请求的总词元数相同，一批长输入短回答，另一批恰好相反。你预计哪项耗时差得最多？"
 publicDomain: false
 ---
 

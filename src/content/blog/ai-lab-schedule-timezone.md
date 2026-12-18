@@ -8,9 +8,10 @@ tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
 summaryZh: "两个时区都说「明天」，说的是同一天吗？在纸上重放会议助手的一次日历查询。"
+updatedDate: "2026-12-18"
 ---
 
-## Exercise and reference answer
+## One instant on two calendars
 
 The input is 2026-02-03T17:30:00Z and the calendar uses UTC+08:00. Work out the local date, then construct the date argument for a schedule lookup. The local time is 01:30 on 4 February, giving 2026-02-04. Retain the original instant and zone for replay. Try 15:59Z next; the local date returns to 3 February.
 

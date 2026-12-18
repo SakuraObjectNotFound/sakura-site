@@ -1,19 +1,16 @@
 ---
 title: "Compare two retrieval runs question by question"
-description: "A tie on the scoreboard can hide two very different sets of misses. Two releases can have identical aggregate scores and entirely different misses. Align by question ID and inspect cases where a previous hit became a miss."
+description: "Two releases can have identical aggregate scores and entirely different misses. Align by question ID and inspect cases where a previous hit became a miss."
 pubDate: "2026-08-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "总分打平，两版检索器却可能各错一半。平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
+summaryZh: "平均分相同的两个版本可能答对了完全不同的题。按题号对齐，列出从命中变成漏检的样本，先复核这些回退。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-31. Written and first posted on 12 December 2026.
 
 Two retrieval versions both hit on two questions. That total hides a lost result for a reader repeating yesterday’s search. Pair the results by question ID and hand the newly missed cases to the person reviewing the change.
 
-## Run the experiment
-
-Save the example as `RagPairedDelta.java` and run `java RagPairedDelta.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagPairedDelta.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class RagPairedDelta {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [q1]
@@ -47,7 +44,7 @@ Subtracting new hits from old leaves lost q1. Reversing the comparison recovers 
 
 The old version finds two refund answers and one delivery answer. The new version adds three delivery hits and loses both refund hits. On a fixed six-question set, can the net gain tell you which team needs a review?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var oldSet = Set.of("refund/1","refund/2","ship/1");

@@ -32,8 +32,6 @@ After a walk in the park, describe one flower and give it a location you could f
 
 The book description mentions classical poetry and food remembered from home. When a poem appears, I would go back two lines. What smell, colour or sound brought the earlier day into this one? On tomorrow’s walk those two lines may be the first to come back.
 
-## Read slowly, then write locally
+## Put the calendar aside
 
-Try reading one section at a time. Note the concrete object first: a branch, a sound, a patch of soil, or an everyday meal. Then mark the association that follows it. This makes the movement from observation to memory visible.
-
-For your own short field note, return to the same place twice in one week. Record three sensory details each time. Keep the second entry beside the first and describe what changed in the place, what changed in your attention, and what remained. This exercise echoes the collection's interest in sustained noticing while keeping your observations grounded in a place you know.
+Imagine noting three buds on a branch outside the window. A few days later you can find only two. Did the third fall, or has it already opened into a leaf? Before writing that spring has come, I would leave room for that brief search.

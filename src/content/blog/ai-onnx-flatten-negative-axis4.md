@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "四维输入里 -4 与 0 等价。加一层时间维后再跑一次，检查负轴的相对位置，并用非法输入验证轴范围。"
 ---
 

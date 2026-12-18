@@ -1,11 +1,12 @@
 ---
 title: "Why two 12-megapixel photos can be ten times apart in size"
-description: "Point the same phone at a wall and a leafy tree. Follow the pixels through PNG and JPEG, then use a tiny experiment to pick a format for screenshots and photos."
+description: "Compare photos of a wall and a tree at the same resolution to see how repetition and compression affect file size."
 pubDate: "2026-12-15"
 tags: ["Explainers","Images","Compression"]
-summaryZh: "拍一面白墙，再拍一棵榕树。手机数出来的像素一样多，存储空间却有自己的想法。把照片拆成颜色、重复和误差，顺便给聊天截图选个格式。"
+summaryZh: "同样的像素数，白墙和榕树的照片为什么大小不同？比较颜色、重复图案和压缩误差，再给截图选格式。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 Find two photographs with identical dimensions. One shows a whiteboard with the next meeting date in a corner. The other catches a tree in full leaf. Both measure 4000 by 3000 pixels. Why might the tree take several times as much storage?

@@ -1,9 +1,9 @@
 ---
 title: "重启之后，智能体该从哪一步接着做"
-description: "断电重启后，别让助手把做过的事再做一遍。LangChain4j 1.13.0 增加了持久化与恢复智能体执行状态的能力。恢复测试需要看得见的副作用，否则整段重跑也可能得到同一段回答。"
+description: "给稿件分配编号后重启 JVM。核对恢复位置、摘要和台账，判断编号有没有被分配两次。"
 pubDate: 2026-04-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 tags: ["Java", "AI News", "langchain4j"]
 featured: false
 draft: false
@@ -11,7 +11,7 @@ draft: false
 
 LangChain4j 1.13.0 增加了持久化与恢复智能体执行状态的能力。恢复测试需要看得见的副作用，否则整段重跑也可能得到同一段回答。 [langchain4j/langchain4j 1.13.0 · 2026-04-09](https://github.com/langchain4j/langchain4j/releases/tag/1.13.0)
 
-## 在项目里验证
+## 重启后，稿号有没有分配两次
 
 设计三个节点：给样稿分配编号、读稿、输出摘要。让第一个节点把编号写入测试台账，在第二个节点完成之后保存状态并结束进程。另启一个 JVM，恢复这次执行。检查台账只有一条编号，同时第三个节点确实给出摘要。再查台账中编号与最终摘要是不是同一次执行。
 

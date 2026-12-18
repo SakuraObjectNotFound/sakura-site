@@ -1,20 +1,18 @@
 ---
 title: "把上下文长度换算成缓存页数"
-description: "多写一个字，缓存可能得再租一整页。缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
+description: "缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-10-11，本文首次发布于 2026-12-12。
+一页放 16 个词元。第 17 个词元独占第二页，这时多发一个和多发十五个，用掉的页数相同。
 
-缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1
@@ -37,7 +35,7 @@ class Demo {
 
 四个请求分别有 1、1、1、13 个词元。调度器看到总数 16，刚好够一页。我按请求独占页面重新算一遍，再让每条请求分别增长 1、3、4 个词元，观察变化。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int extra : new int[]{0, 1, 3, 4}) {

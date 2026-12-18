@@ -1,19 +1,16 @@
 ---
 title: "Measure disagreement in a shadow deployment"
-description: "Two versions grade the work. Only one mails the results. Run a candidate alongside the live router without using its recommendation. Align ticket IDs, count disagreements on paired cases and review those cases blind."
+description: "Only one mails the results. Run a candidate alongside the live router without using its recommendation. Align ticket IDs, count disagreements on paired cases and review those cases blind."
 pubDate: "2026-11-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "让新旧版本一起判卷，只让一位真的发成绩单。新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
+summaryZh: "新模型先在后台对同一工单给出建议，真实路由仍取现有结果。对齐工单 ID 后统计同一题的分歧，再盲审分歧样本。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-26. Written and first posted on 12 December 2026.
 
 Run the candidate router beside the current one and let the current version dispatch the ticket. At the end of the shift, join their logs by ticket ID. Cases with only one recorded answer need their own count.
 
-## Run the experiment
-
-Save the example as `DecisionShadow.java` and run `java DecisionShadow.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionShadow.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class DecisionShadow {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 1
@@ -49,7 +46,7 @@ Two labels on the same q count as one disagreement. An absent candidate answer i
 
 Production handles three tickets. The shadow returns two, including one without a live counterpart. The report claims zero disagreements. Add coverage and a human label for the single ticket both systems handled.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var live = Map.of("a","send", "b","hold", "c","send");

@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-06-11", "source": "https://arxiv.org/abs/2606.13681v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 把周五的流程改到周三
+EvoArena 关注环境改变后的记忆。最有用的对照是只改一个条件，让另一个旧条件继续有效。
+
+## 案例 · 把周五的流程改到周三
 
 第一轮告诉助手报表周五提交、发给财务组。下一轮只把截止日期改到周三。第三轮请它起草一份提醒，同时写明收件人和日期。
 
 分别给“周三”和“财务组”打分。只改对日期却忘了收件人，说明这次更新还影响了原本应保留的信息。
 
-### 论文原文
+### 研究出处
 
 [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments · arXiv v1 · 2026-06-11](https://arxiv.org/abs/2606.13681v1)
 

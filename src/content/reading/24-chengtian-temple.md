@@ -30,4 +30,6 @@ The courtyard lay clear and still as a pool. Under the water, strands of weed cr
 
 Set down by one Su, deputy commissioner of militia at Huangzhou.
 
+**Translator’s note** · A variant in the source puts the water plants on the surface. I follow the reading that places them in the water, giving the shadows depth.
+
 [Companion Chinese translation](https://www.cidianwang.com/yuwen/wenyanwen/956722.htm)

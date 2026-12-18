@@ -1,19 +1,16 @@
 ---
 title: "Test the exact expiry boundary of session memory"
-description: "Memory expires at ten. What happens at ten on the dot? Pass the observation time into the policy function. Enforce the boundary on reads so delayed cache cleanup does not extend retention."
+description: "What happens at ten on the dot? Pass the observation time into the policy function. Enforce the boundary on reads so delayed cache cleanup does not extend retention."
 pubDate: "2026-10-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "记忆说好十点过期，十点整还记得吗？将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
+summaryZh: "将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-29. Written and first posted on 12 December 2026.
 
 A memory entry expires at time 100 and a reader arrives at exactly 100. Pass the clock value into the check and test the last valid instant and the expiry boundary in consecutive assertions.
 
-## Run the experiment
-
-Save the example as `SessionExpiry.java` and run `java SessionExpiry.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionExpiry.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionExpiry {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -47,7 +44,7 @@ Ninety-nine is before expiry. At exactly one hundred the comparison changes and 
 
 A temporary memory expires at second 100. A request arrives at 98, generation starts at 99 and delivery is ready at 101. Compare a policy evaluated only on entry with one that checks again before delivery.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 long expires = 100, arrival = 98;

@@ -6,17 +6,19 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-05-11", "source": "https://arxiv.org/abs/2605.10616v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 给商品表换一列照片
+MulTaBench 把图像和表格放在同一道题里。若遮去照片仍能答对，行号或价格就可能泄露了答案。
+
+## 案例 · 给商品表换一列照片
 
 做一张只含编号、价格和照片的表格，问哪一行是条纹杯。先遮住照片，再恢复原图，最后只交换条纹杯和纯色杯的照片。
 
 把三次选择的行号并排放好。若交换照片后答案跟着图片走，再换一套随机编号重试，可以进一步检查模型有没有依赖编号规律。
 
-### 论文原文
+### 研究出处
 
 [MulTaBench: Benchmarking Multimodal Tabular Learning with Text and Image · arXiv v1 · 2026-05-11](https://arxiv.org/abs/2605.10616v1)
 

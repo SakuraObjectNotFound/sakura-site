@@ -1,19 +1,16 @@
 ---
 title: "Route a tool request by contract version"
-description: "Two handlers volunteer. Check which contract each one signed. After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
+description: "Check which contract each one signed. After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
 pubDate: "2026-07-08"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "两个版本都举手说能处理，先核对工具契约。报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
+summaryZh: "报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-08. Written and first posted on 12 December 2026.
 
 A pricing tool has a new contract while older requests are still being replayed. Dispatch by name and version together so an old set of arguments reaches the implementation that originally understood it.
 
-## Run the experiment
-
-Save the example as `ToolVersion.java` and run `java ToolVersion.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolVersion.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolVersion {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 legacy
@@ -48,7 +45,7 @@ Version one resolves to the legacy handler. An unregistered third version must n
 
 Live quote traffic has moved to version two and the team is ready to retire version one. A delayed request created yesterday is still waiting. Pass both live and pending work through the same routing table.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var live = List.of(2,2,2);

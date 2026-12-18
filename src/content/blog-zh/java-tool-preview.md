@@ -1,18 +1,15 @@
 ---
 title: "先预览模型建议的清单变更"
-description: "助手说只改了一点点。把前后两张清单摊开看。用户想去掉一份牛奶。预览应复制原清单、只删除一次，再把差异交给用户，避免确认按钮出现前就改动购物车。"
+description: "把前后两张清单摊开看。用户想去掉一份牛奶。预览应复制原清单、只删除一次，再把差异交给用户，避免确认按钮出现前就改动购物车。"
 pubDate: "2026-07-23"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-23，实际撰写并上线于 2026-12-12。
 
 模型建议从购物清单删掉一项。确认框打开时，读者既要看到它打算删什么，也要能按取消回到原清单。在副本上先算一步，便能同时看见这两个状态。
 
-## 运行实验
-
-将示例保存为 `ToolPreview.java`，用 JDK 17 执行 `java ToolPreview.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolPreview.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolPreview {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [milk]
@@ -48,7 +45,7 @@ remove 以对象值为参数时只删第一次匹配。第二个例子找不到 
 
 购物清单里有两杯茶，一杯原味，一杯加糖，界面简写成相同名称。用户想删第二杯。先对名称列表做预览，再给每一行分配编号，比较两种确认画面。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var names = List.of("tea","cake","tea");

@@ -1,18 +1,15 @@
 ---
 title: "为同分检索结果指定稳定顺序"
-description: "同分选手一刷新就换座，翻页的人可要眼花了。量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
+description: "量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
 pubDate: "2026-09-26"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-26，实际撰写并上线于 2026-12-12。
 
 昨天和今天的检索得分一模一样，两篇文章却交换了顺序。复查时先找并列分数；如果没有第二个排序条件，回放也就没有一个固定结果可以核对。
 
-## 运行实验
-
-将示例保存为 `EmbeddingTieOrder.java`，用 JDK 17 执行 `java EmbeddingTieOrder.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingTieOrder.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class EmbeddingTieOrder {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [a, b]
@@ -51,7 +48,7 @@ public class EmbeddingTieOrder {
 
 三篇文档都是九分，搜索每页只显示两条。第一页读完以后新增一篇编号更靠前的同分文章。排序规则一字未改，第二页却可能又见到老朋友。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var first = rank(Map.of("b",9, "c",9, "d",9));

@@ -1,21 +1,19 @@
 ---
 title: "Measuring inter-token decoding throughput"
-description: "Twenty-one tokens and twenty gaps. The fence-post puzzle has found a new job. A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
+description: "A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "21 个词元只隔了 20 段时间，数栅栏时那道老题又回来了。一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
+summaryZh: "一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
 ---
 
-Archive date 2026-07-29. First published on 2026-12-12.
+If one second separates token one and token five, the clock spans four intervals. That gives four tokens per second. Time to first token belongs in a separate column.
 
-A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 20
@@ -38,7 +36,7 @@ class Demo {
 
 I measure milliseconds from dispatch. Two responses contain twenty-one tokens spaced over one second from first to last. A third returns just one. Which part of the wait disappears from a single speed metric?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {

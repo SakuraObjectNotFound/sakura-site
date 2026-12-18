@@ -4,7 +4,7 @@ weight: 22
 title: "一件小事"
 description: "北风里，一位车夫停下脚步。多年以后，鲁迅笔下那个坐车的人还在回望这一停。附原文和英文新译。"
 byline: "鲁迅"
-signal: "经典短篇 · 公版全文"
+signal: "鲁迅 · 小说与细读"
 sourceLabel: "在维基文库校对公版原文"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E4%B8%80%E4%BB%B6%E5%B0%8F%E4%BA%8B"
 sourceDate: "1919-12-01"

@@ -3,22 +3,20 @@ title: "GraLoRA 的分块适配该怎样做对照"
 description: "把权重切小块，实验条件可别跟着碎一地。给 PEFT 0.19.0 的 GraLoRA 找个公平的对照组。"
 pubDate: 2026-04-15
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-04-14", "source": "https://github.com/huggingface/peft/releases/tag/v0.19.0", "publisher": "peft"}
 tags: ["AI News", "peft"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-04-15，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 4 月 14 日的 PEFT 0.19.0 加入 GraLoRA，在基础权重的较小分块上做低秩适配。比较时，同一个秩值可能对应不同的可训练参数预算。
 
-## 在自己的项目里怎样验证
+## 控制可训练参数量
+
 固定底模、训练样本顺序和词元预算。先列每个目标矩阵的尺寸、分块方式与训练参数总数，再做同参数预算的比较。另存峰值显存和每秒训练词元。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+若两组适配器的可训练参数量不同，补一列参数总数。否则分块收益和增加容量的收益很容易混在一起。
 
 ## 资料与延伸阅读
 - [2026-04-14 · peft v0.19.0](https://github.com/huggingface/peft/releases/tag/v0.19.0)

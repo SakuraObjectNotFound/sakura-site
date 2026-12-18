@@ -1,18 +1,15 @@
 ---
 title: "区分提取结果中的空字段与完整记录"
-description: "表格每一栏都有位置，答案却请了假。导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
+description: "导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
 pubDate: "2026-06-25"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-25，实际撰写并上线于 2026-12-12。
 
 表单返回成功，记录里也确实有那个键。打开一看，值只有几个空格。决定一条提取记录能否入库时，要把这种样本与真正有内容的字段放在一起测。
 
-## 运行实验
-
-将示例保存为 `RequiredFields.java`，用 JDK 17 执行 `java RequiredFields.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RequiredFields.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class RequiredFields {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 []

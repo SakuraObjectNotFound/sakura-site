@@ -1,18 +1,15 @@
 ---
 title: "按原顺序渲染交错的消息片段"
-description: "文字和工具结果穿插到场，别按身高重新排队。文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
+description: "文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
 pubDate: "2026-10-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-31，实际撰写并上线于 2026-12-12。
 
 一句说明、一个图片引用、再一句补充，是一条有顺序的回复。若先把所有文字拼完再附图片，补充说明就会出现在错误的一侧。保留片段的到达顺序再渲染。
 
-## 运行实验
-
-将示例保存为 `SessionPartOrder.java`，用 JDK 17 执行 `java SessionPartOrder.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionPartOrder.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class SessionPartOrder {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 See [image] above
@@ -49,7 +46,7 @@ ok
 
 一条消息先给原图，再给局部放大图，最后一句请读者比较两者。网络先返回第二张图的错误，第一张稍后才到。试着把资源状态和内容顺序分开处理。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var parts = List.of("Original ", "img:a", " Detail ", "img:b", " Compare.");

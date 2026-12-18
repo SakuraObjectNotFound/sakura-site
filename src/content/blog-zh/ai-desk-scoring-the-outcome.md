@@ -1,21 +1,18 @@
 ---
 title: "一次智能体验收，应该给哪一步打分？"
-description: "智能体说「办好了」，验收的人应该去哪里看？按 Anthropic 的指南拆开任务、重复试跑和评分器，查查最后的状态。"
+description: "对话结束后，维修单究竟建了几张？用业务记录核对智能体的承诺。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-01-09", "source": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "publisher": "Anthropic"}
 tags: ["AI 资讯", "Anthropic"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
-
-事件日期为 2026-01-09。本站首次发布于 2026-12-12。
-
-## 发生了什么
 
 Anthropic 发布了智能体评测指南，区分了测试任务、重复试跑和评分器。对于能操作工具的助手，最终留下的工作结果也可以成为评分对象。 [Anthropic · 2026-01-09](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)
 
-## 用一个工作场景来看
+## 练习 · 查一张维修单
 
 想象一个替同事登记维修单的助手：对话说“已经登记”，测试系统却仍有零张工单。按回复措辞打分会判通过；查测试台账就会发现漏单。把同一句请求再跑几次，还能看出它是否只在某一次碰巧做对。
 

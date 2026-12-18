@@ -7,8 +7,8 @@ descriptionEn: "A fast benchmark and a user still waiting for word one. Time pre
 descriptionZh: "榜单跑得飞快，用户还在等第一个字。把 DeepInfer 的预填充、解码和整段等待分开计时。"
 bylineEn: "DeepSeek · official project and release notes"
 bylineZh: "深度求索 · 官方项目与更新说明"
-signalEn: "28K GitHub stars on 11 Dec 2026"
-signalZh: "截至 2026-12-11，GitHub 约 2.8 万星"
+signalEn: "DeepInfer · benchmark conditions"
+signalZh: "DeepInfer · 推理基准与运行条件"
 sourceLabelEn: "Read the official DeepInfer repository"
 sourceLabelZh: "阅读 DeepInfer 官方仓库"
 sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
@@ -17,8 +17,8 @@ readBasisEn: "Based on the official repository benchmark notes and the 2 Decembe
 readBasisZh: "依据官方仓库的基准说明与 12 月 2 日国内发布报道。"
 authorNoteEn: "I would ask for latency by workload before asking for a single throughput number. A support bot with long retrieved context and a request that returns a short label make different demands on the same server."
 authorNoteZh: "我会先要按业务负载拆开的延迟数据，再看整体吞吐。一个带长检索上下文的客服机器人，和一个只返回简短标签的分类接口，对同一台服务器的要求不同。"
-questionEn: "What request shape would expose the gap between a benchmark and your busiest production hour?"
-questionZh: "用哪类请求做测试，最容易看出公开基准和你业务高峰之间的差距？"
+questionEn: "Two batches have the same token count. One has long prompts and short answers, the other the reverse. Which timing do you expect to diverge most?"
+questionZh: "两批请求的总词元数相同，一批长输入短回答，另一批恰好相反。你预计哪项耗时差得最多？"
 publicDomain: false
 ---
 

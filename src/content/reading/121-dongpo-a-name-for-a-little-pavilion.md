@@ -26,4 +26,6 @@ weight: 121
 
 Tao Yuanming wrote of leaning at a south window, giving his proud spirit its ease, and finding a room with space for his knees quite roomy enough for peace. Ever since, I have wanted a little pavilion of my own. I would call it Room for Ease.
 
+**Translator’s note** · The pavilion’s name drops the knees. A room first measured against a body takes its name from the ease of sitting there.
+
 [Notes on the line quoted from Tao Yuanming](https://www.gushiwenku.cn/shiwen/8992edc/)

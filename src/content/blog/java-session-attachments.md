@@ -1,19 +1,16 @@
 ---
 title: "Budget attachments in a multimodal session"
-description: "Three messages in, the attachments have brought all their luggage. Compute attachment bytes from the manifest before loading images. Reject negative lengths or an over-budget entry. Token accounting remains a separate step."
+description: "Compute attachment bytes from the manifest before loading images. Reject negative lengths or an over-budget entry. Token accounting remains a separate step."
 pubDate: "2026-10-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "聊天没几句，附件已经带着全套行李来了。图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
+summaryZh: "图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-28. Written and first posted on 12 December 2026.
 
 Either picture fits the allowance on its own. Both together may exceed the limit for one turn. Subtract each size from the remaining allowance in arrival order so a rejection can identify the first picture that did not fit.
 
-## Run the experiment
-
-Save the example as `SessionAttachments.java` and run `java SessionAttachments.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionAttachments.java`
 
 ```java
 import java.util.*;
@@ -39,7 +36,7 @@ public class SessionAttachments {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -52,7 +49,7 @@ Subtracting each length from capacity avoids overflowing a running total. Eight 
 
 Two attachments take four units each in transit and nine each after decoding. The gateway allows ten and the processor has sixteen. Try a pair near the integer limit to test the temptation to sum first.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var wire = List.of(4L, 4L);

@@ -1,16 +1,17 @@
 ---
 title: "A work sample for a Java engineer integrating a read-only tool"
-description: "A missing stock count could mean an unknown item or a sleepy service. Replay success, missing products and timeouts in Java."
+description: "Test a read-only stock tool against a known inventory count and compare tool output, wording and error handling."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}
 tags: ["Role Skills", "AI"]
 featured: false
 draft: false
-summaryZh: "库存查不到，可能没这件货，也可能服务还没睡醒。用 Java 重放成功、查无商品和超时三种结果。"
+summaryZh: "给只读库存工具准备一个已知数量的商品，核对工具返回、模型表述与异常处理。"
+updatedDate: "2026-12-18"
 ---
 
-## Assignment and acceptance criteria
+## A checkable stock record for P-12
 
 The fixture has eight units of SKU P-12. Supply a tool definition, a call record carrying a request ID and three tests. Check the eight-unit result, an explicit unknown-item outcome and a timeout response that retains the request ID. A basic submission replays all three branches. A stronger one lets a colleague trace a different SKU to its source using the same records.
 

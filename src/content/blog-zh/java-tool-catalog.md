@@ -1,18 +1,15 @@
 ---
 title: "按工单阶段缩小模型的工具目录"
-description: "工单还在起草，先把提交按钮收进抽屉。草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
+description: "草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
 pubDate: "2026-07-02"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-02，实际撰写并上线于 2026-12-12。
 
 顾客还在打听库存时，就把“预订”放进可用工具清单，会让模型过早拥有下一步选择。先写出询问和确认两个阶段各自允许什么，再从当前工单生成目录。
 
-## 运行实验
-
-将示例保存为 `ToolCatalog.java`，用 JDK 17 执行 `java ToolCatalog.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolCatalog.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ToolCatalog {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [stock]
@@ -47,7 +44,7 @@ public class ToolCatalog {
 
 用户刚同意预留库存，模型拿到两个可用工具。请求还在队列里，用户又取消了这一步。保留旧目录，模拟执行时重新读取状态，看看查询库存和预留库存会有什么不同。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var offered = tools(true);

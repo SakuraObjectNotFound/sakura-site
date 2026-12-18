@@ -1,21 +1,19 @@
 ---
 title: "Reading unsigned 32-bit IDs from a wire format"
-description: "The ID grew up and Java gave it a minus sign. The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output."
+description: "The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output."
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "编号长得太大，Java 读出来怎么还带了负号？协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
+summaryZh: "协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
 ---
 
-Archive date 2026-01-22. First published on 2026-12-12.
+Set the high bit of a 32-bit ID and a signed Java int reads it as negative. A signed sort can put the newest ID at the front.
 
-The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 2147483648
@@ -38,7 +36,7 @@ class Demo {
 
 The API declares unsigned IDs while the client stores its cursor in an ordinary integer. I chose four values around the sign boundary. A page entirely on one side would conceal the fault.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int[] ids = {0, Integer.MAX_VALUE, Integer.MIN_VALUE, -1};

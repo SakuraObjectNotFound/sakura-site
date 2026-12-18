@@ -1,18 +1,15 @@
 ---
 title: "从指定轮次复制一个会话分支"
-description: "想从第三轮重来，第四轮的剧透怎么办？编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
+description: "编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
 pubDate: "2026-10-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-30，实际撰写并上线于 2026-12-12。
 
 用户回头改了第二句提问，希望看看另一种答案。新分支应该继承第一轮，但旧答案还得留在原来的对话里。先用三条短消息画出分叉点，再写复制范围。
 
-## 运行实验
-
-将示例保存为 `SessionBranch.java`，用 JDK 17 执行 `java SessionBranch.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionBranch.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class SessionBranch {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [a]
@@ -46,7 +43,7 @@ public class SessionBranch {
 
 用户先选城市，再问交通，最后问车费。现在把第二轮改成步行路线。让新分支从同一座城市出发，观察旧车费和刚刚改写的路线会不会互相污染。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var history = new ArrayList<>(List.of("city","bus","fare"));

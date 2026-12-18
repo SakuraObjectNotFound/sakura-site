@@ -1,20 +1,18 @@
 ---
 title: "Java 字符串没超长，UTF-8 消息为什么被退回？"
-description: "字符数刚刚好，UTF-8 称重时却超标了。消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
+description: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-15"
+updatedDate: "2026-12-18"
 tags: ["技术长文", "Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-10-11，本文首次发布于 2026-12-12。
+消息只剩两个字节的额度，编辑器里还能键入一个“茶”字。发送时它需要三个 UTF-8 字节，已经超限。
 
-消息队列按字节限长，界面的字符计数却把汉字记作一个单位。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.nio.charset.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2

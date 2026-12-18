@@ -1,4 +1,5 @@
 ---
+draft: true
 title: "Convert extracted prices to exact cents"
 description: "A cent looks tiny until the ledger refuses to balance. An invoice ledger accepts integer cents in one currency. Start from the decimal string and require an exact integer after scaling. A fraction of a cent needs review."
 pubDate: "2026-06-15"

@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 同一批特征，按行求和后本来预期每个通道出一个数，实际却拿到 24 个。先看求和前矩阵的列数。只有五列，刚好是图像宽度。

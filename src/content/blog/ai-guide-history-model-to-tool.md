@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI Guide", "AI foundations"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "「周五能请假吗？」一句话从 Transformer 问到工具调用。看看模型什么时候读懂了你，什么时候才查得到假期余额。"
 ---
 
-## Prepare the exercise
+## From predicting text to requesting a tool
 
 The 2017 Transformer paper introduced an architecture built around attention. The 2020 RAG paper used retrieved external material during generation. The 2022 InstructGPT paper studied demonstrations and human feedback for instruction following. MCP, introduced in 2024, supplied a shared protocol for connecting applications to data and tools. These developments address different parts of a system that can coexist today.
 

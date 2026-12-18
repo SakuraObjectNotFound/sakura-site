@@ -1,18 +1,15 @@
 ---
 title: "把乱序返回的工具结果放回正确位置"
-description: "第三个工具抢先交卷，答案该放哪一格？同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
+description: "同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
 pubDate: "2026-07-11"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-11，实际撰写并上线于 2026-12-12。
 
 先问的查询最后才返回，在并行调用里很平常。若只按回包顺序拼答案，A 的结果可能贴到 B 的问题下面。把调用编号一路保留到汇总处。
 
-## 运行实验
-
-将示例保存为 `ToolCorrelate.java`，用 JDK 17 执行 `java ToolCorrelate.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolCorrelate.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class ToolCorrelate {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [y, x]
@@ -47,7 +44,7 @@ public class ToolCorrelate {
 
 并行查询价格和库存。库存先到，价格随后连到三次，第二次是重发，第三次给出了不同的值。直接写入字典只会留下最后一个结果。我们在覆盖发生之前识别冲突。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var ids = List.of("price","stock","eta");

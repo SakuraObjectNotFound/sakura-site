@@ -1,8 +1,8 @@
 ---
 title: "Spring AI RAG 评估：分别检查检索与回答"
-description: "答错了，先别让模型独自写检讨。用 Recall@k 查资料有没有找齐，再用 Spring AI 单独验收回答。"
+description: "先用 Recall@k 检查所需证据是否找齐，再用 Spring AI 核对回答中的每条主张。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "评估", "测试", "Java"]
 featured: false

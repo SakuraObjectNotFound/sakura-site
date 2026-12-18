@@ -1,18 +1,15 @@
 ---
 title: "在切换向量索引前核对主键覆盖"
-description: "文档总数刚好相等，也可能一份重复、一份走失。两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
+description: "两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
 pubDate: "2026-09-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-09-30，实际撰写并上线于 2026-12-12。
 
 旧索引有两篇，新索引也有两篇。要是新索引多收了一篇旧草稿，又恰好漏掉一篇已发布的文章，条数会完全对得上。切流量之前，拿发布清单逐项核对。
 
-## 运行实验
-
-将示例保存为 `EmbeddingIndexCutover.java`，用 JDK 17 执行 `java EmbeddingIndexCutover.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java EmbeddingIndexCutover.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class EmbeddingIndexCutover {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [b]
@@ -48,7 +45,7 @@ public class EmbeddingIndexCutover {
 
 待切换的索引应该有 A 的第二版和 B 的第一版。新索引里 A 仍是第一版，还多出一篇已经撤下的 C。先用原来的单向差集验收，再从反方向和版本维度各查一遍。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var plan = Map.of("A",2, "B",1);

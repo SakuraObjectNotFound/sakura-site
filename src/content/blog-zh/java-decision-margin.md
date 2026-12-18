@@ -1,18 +1,15 @@
 ---
 title: "用前两名分差识别难判案例"
-description: "冠军只赢了半个鼻尖，值得直接宣布结果吗？第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
+description: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 pubDate: "2026-11-12"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-11-12，实际撰写并上线于 2026-12-12。
 
 账单得了 90 分，物流得了 81 分。坐在派单台前，光看那个 90 很容易按下确认。把两个分数都交给路由规则，再把 81 改成 80，看哪一次能自动放行。
 
-## 运行实验
-
-将示例保存为 `DecisionMargin.java`，用 JDK 17 执行 `java DecisionMargin.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java DecisionMargin.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class DecisionMargin {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false
@@ -46,7 +43,7 @@ true
 
 把两个分类器接到同一个分流器上。一个经常打九十分，另一个很少超过二十分。两次第一名都恰好领先十分，能据此让工单跳过人工吗？试加一条仅供实验的最低分规则。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (int[] pair : new int[][]{{90,80}, {12,2}, {80,90}, {101,70}}) {

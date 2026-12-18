@@ -1,21 +1,19 @@
 ---
 title: "Comparing decimal amounts against a cutoff"
-description: "A price is a whisker from the cutoff. Give decimal arithmetic the final say. A shipping cutoff cares about numeric order even when the reconciliation key retains scale."
+description: "A shipping cutoff cares about numeric order even when the reconciliation key retains scale."
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "金额离门槛差一丝，浮点数别急着替它签字。运费满额判断只关心金额顺序，对账键可能保留精度。"
+summaryZh: "运费满额判断只关心金额顺序，对账键可能保留精度。"
 ---
 
-Archive date 2026-11-05. First published on 2026-12-12.
+Free shipping starts at 50. A basket totals 50.00. Compare their numeric values for eligibility and decide separately how many places to print.
 
-A shipping cutoff cares about numeric order even when the reconciliation key retains scale.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.math.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 -1
@@ -40,7 +38,7 @@ class Demo {
 
 Items priced at ten or above enter a promotion. Two prices differ only in displayed precision. Will sorting and then removing duplicates give me the same count as inserting them into a sorted set?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var prices = java.util.List.of(new BigDecimal("10.0"),

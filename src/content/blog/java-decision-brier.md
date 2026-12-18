@@ -1,19 +1,16 @@
 ---
 title: "Score binary probability forecasts with the Brier rule"
-description: "“Ninety percent sure” sounds impressive. Time to settle up. A binary probability forecast states both direction and confidence. Square its distance from the observed zero or one, then average over a fixed set. Lower is better."
+description: "Time to settle up. A binary probability forecast states both direction and confidence. Square its distance from the observed zero or one, then average over a fixed set. Lower is better."
 pubDate: "2026-11-24"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "每次都说「九成把握」，月底可以算总账了。概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
+summaryZh: "概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-24. Written and first posted on 12 December 2026.
 
 The log contains a prediction of 0.75. Scoring has to wait until the outcome is known. Pair that one forecast with each possible outcome and the two squared errors show exactly how much confidence cost.
 
-## Run the experiment
-
-Save the example as `DecisionBrier.java` and run `java DecisionBrier.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionBrier.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class DecisionBrier {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 0.0625
@@ -49,7 +46,7 @@ The same forecast of 0.75 scores 0.0625 on a positive outcome and 0.5625 on a ne
 
 I split ten tickets equally between two intake forms. One ticket on the new form and four on the old form actually need escalation. A predicts 0.5 throughout. B gives the groups 0.8 and 0.2 respectively. Both average 50 percent. Would I staff the two queues on that basis?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (double p : new double[]{0.5, 0.8, 0.2}) {

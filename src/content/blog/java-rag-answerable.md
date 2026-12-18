@@ -1,19 +1,16 @@
 ---
 title: "Score abstention on unanswerable questions"
-description: "Sometimes “insufficient evidence” is the answer that earns full marks. Guessing without evidence and declining an answerable question have different costs. Give each combination its own bucket before inspecting answer quality."
+description: "Guessing without evidence and declining an answerable question have different costs. Give each combination its own bucket before inspecting answer quality."
 pubDate: "2026-08-17"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
-summaryZh: "有时候「资料不足」是全卷唯一的满分答案。在没有答案的资料里硬猜，与有证据却拒答，是两种不同的损失。先按人工标注的可回答性和系统是否回答生成四格计数。"
+summaryZh: "在没有答案的资料里硬猜，与有证据却拒答，是两种不同的损失。先按人工标注的可回答性和系统是否回答生成四格计数。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-08-17. Written and first posted on 12 December 2026.
 
 Two failed questions can require quite different repairs. On one, the evidence was present and the assistant declined to answer. On the other, it answered with no supporting passage. Record the availability of evidence alongside the response.
 
-## Run the experiment
-
-Save the example as `RagAnswerable.java` and run `java RagAnswerable.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RagAnswerable.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class RagAnswerable {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 unsupported
@@ -48,7 +45,7 @@ The first case answered without labelled support. The second failed to answer wi
 
 Take five questions. The first three are answerable from the corpus and the last two lack evidence. Each version answers three and abstains twice. Break the tie in answer rate by sorting outcomes into four buckets.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 boolean[] gold = {true,true,true,false,false};

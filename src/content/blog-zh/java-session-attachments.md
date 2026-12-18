@@ -1,18 +1,15 @@
 ---
 title: "控制多模态会话中的附件预算"
-description: "聊天没几句，附件已经带着全套行李来了。图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
+description: "图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
 pubDate: "2026-10-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-28，实际撰写并上线于 2026-12-12。
 
 第一张图单独放得下，第二张也单独放得下，合在同一轮可能就超过了限制。按到达顺序逐张扣剩余额度，日志还能指出从哪张图开始放不下。
 
-## 运行实验
-
-将示例保存为 `SessionAttachments.java`，用 JDK 17 执行 `java SessionAttachments.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionAttachments.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class SessionAttachments {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -51,7 +48,7 @@ false
 
 两张会话附件传输时各占四个单位，解码后各占九个。网关允许十个单位，处理器只留十六个。再加一个接近整数上界的组合，看看先求和再比较有什么隐患。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var wire = List.of(4L, 4L);

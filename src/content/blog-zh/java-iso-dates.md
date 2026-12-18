@@ -1,18 +1,15 @@
 ---
 title: "复核模型从预约邮件提取的日期"
-description: "邮件里有三个日期，日历该圈哪一个？正则能检查外形，日历才能检查闰年。约定接口只接收 ISO 日期，把无效文本留在原始工单中，避免替用户猜一个新日期。"
+description: "正则能检查外形，日历才能检查闰年。约定接口只接收 ISO 日期，把无效文本留在原始工单中，避免替用户猜一个新日期。"
 pubDate: "2026-06-18"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-06-18，实际撰写并上线于 2026-12-12。
 
 预约邮件上的日期要交给日历。字符串长得像年、月、日，还得能落到日历上真实存在的一天。把越过月末的输入与一条有效日期放在同一个测试里。
 
-## 运行实验
-
-将示例保存为 `IsoDates.java`，用 JDK 17 执行 `java IsoDates.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java IsoDates.java`
 
 ```java
 import java.time.*;
@@ -39,7 +36,7 @@ public class IsoDates {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true

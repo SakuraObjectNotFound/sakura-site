@@ -1,19 +1,16 @@
 ---
 title: "Trim a tool summary at a Unicode code-point boundary"
-description: "Shorten the summary without slicing a smile in half. An emoji may occupy two Java chars. Count code points for this preview budget. A grapheme budget or model token budget requires a different counter."
+description: "An emoji may occupy two Java chars. Count code points for this preview budget. A grapheme budget or model token budget requires a different counter."
 pubDate: "2026-07-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "截短摘要时，别把一个笑脸留成半张。订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
+summaryZh: "订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-31. Written and first posted on 12 December 2026.
 
 A short preview ends next to an emoji. Java indexes strings in UTF-16 code units, so a raw substring boundary can split that character. Locate the code-point boundary before taking the prefix.
 
-## Run the experiment
-
-Save the example as `ToolTruncate.java` and run `java ToolTruncate.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolTruncate.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class ToolTruncate {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 A🌸
@@ -49,7 +46,7 @@ Convert the code-point limit to a UTF-16 offset before taking the substring. A z
 
 A preview can begin with an emoji or an accented letter. Encode the same visible é as one code point and as a letter plus a combining mark. Limit the preview to one code point and compare the result.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : List.of("😀!", "\u00e9!", "e\u0301!")) {

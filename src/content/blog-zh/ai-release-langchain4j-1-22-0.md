@@ -3,22 +3,20 @@ title: "把提示词缓存命中记到哪一次请求"
 description: "提示词缓存省了钱，功劳记在谁头上？沿着 LangChain4j 1.22.0 的 Anthropic 请求逐笔核对。"
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-10-08", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.22.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-10-09，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 10 月 8 日的 LangChain4j 1.22.0 在 Anthropic 集成里增加了自动提示词缓存和 TTL 支持。模板相似度不能直接替代服务方返回的用量字段。
 
-## 在自己的项目里怎样验证
+## 改动前缀的第一个字
+
 依次发一个固定前缀请求、一个只改末尾问题的请求、一个改前缀的请求。分别保留模型、前缀版本、写入与读取用量、请求时间。若要观察过期，要把间隔也纳入实验记录。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+先请求两次完全相同的前缀，再改第一个字。保留提供方返回的命中计数，别仅凭第二次较快就判定命中。
 
 ## 资料与延伸阅读
 - [2026-10-08 · langchain4j 1.22.0](https://github.com/langchain4j/langchain4j/releases/tag/1.22.0)

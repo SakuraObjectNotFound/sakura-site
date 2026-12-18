@@ -1,19 +1,16 @@
 ---
 title: "Reject non-finite vector coordinates"
-description: "NaN just entered the race. Good luck declaring a winner. One NaN can invalidate a dot product. Inspect coordinates immediately after decoding and retain row and coordinate positions in diagnostics."
+description: "Good luck declaring a winner. One NaN can invalidate a dot product. Inspect coordinates immediately after decoding and retain row and coordinate positions in diagnostics."
 pubDate: "2026-09-07"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "NaN 一来，排行榜连冠军都不好意思宣布。一个 NaN 就能让后续的点积失去意义。反序列化后立即检查每个坐标，在日志里记录行号和坐标位置，便于追踪生成批次。"
+summaryZh: "一个 NaN 就能让后续的点积失去意义。反序列化后立即检查每个坐标，在日志里记录行号和坐标位置，便于追踪生成批次。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-07. Written and first posted on 12 December 2026.
 
 Halfway through an import, the second coordinate on one row is NaN. At the input boundary the row and coordinate still have names. Preserve them in the error report while the bad value is easy to locate.
 
-## Run the experiment
-
-Save the example as `EmbeddingFinite.java` and run `java EmbeddingFinite.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingFinite.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class EmbeddingFinite {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 1
@@ -48,7 +45,7 @@ Scan left to right. NaN returns index one; a clean row returns minus one, ready 
 
 Three of four vectors contain errors. The importer logs only the first bad index per row. Before using log frequency to pick a column to investigate, compare those counts with a complete scan.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 double inf = Double.POSITIVE_INFINITY, nan = Double.NaN;

@@ -32,4 +32,6 @@ The seller too had been craning his neck in the crowd. He had quite forgotten th
 
 The Historian of the Strange writes: There was reason enough for the market to laugh at the pear seller. The man fairly oozed bewilderment. I have often seen men in the country as rich as lords without the title. Let an old friend ask for rice and one of them scowls and does the sums. “That would keep me for days.” Ask him to help somebody in trouble or give a lonely soul a meal and he reckons up again, indignant. “Enough there for five people, for ten!” Even between father and son, brother and brother, they argue down to the last fraction of a coin. Yet once the gaming table or the brothel has hold of them, out comes the whole purse. Put their necks at the mercy of the law and they cannot pay fast enough to buy their lives back. One could tell such stories all day. What is so extraordinary about one foolish countryman?
 
+**Translator’s note** · The source uses a variant form of the verb for eating. The relish in that first great bite helps draw the crowd’s eyes away from the cart.
+
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/19950.html)

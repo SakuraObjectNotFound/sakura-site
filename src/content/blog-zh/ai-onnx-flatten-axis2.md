@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 日志只记了输出矩阵的 `[3, 7]`。原图有两张、每张三个通道，哪张图的哪个像素值得回看？

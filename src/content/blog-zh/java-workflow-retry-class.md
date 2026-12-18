@@ -1,18 +1,15 @@
 ---
 title: "按步骤副作用决定是否重试"
-description: "再查一次通常没事，再提交一次可就热闹了。草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
+description: "草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
 pubDate: "2026-12-09"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-09，实际撰写并上线于 2026-12-12。
 
 评分请求超时和支付请求超时，在日志里都只有“超时”两个字。前者可以重新算一次，后者得先核对交易是否落账。把步骤的副作用随错误一起交给重试策略。
 
-## 运行实验
-
-将示例保存为 `WorkflowRetryClass.java`，用 JDK 17 执行 `java WorkflowRetryClass.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowRetryClass.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class WorkflowRetryClass {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 retry

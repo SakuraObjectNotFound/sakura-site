@@ -1,19 +1,16 @@
 ---
 title: "Trim chat history by complete turns"
-description: "Trim the chat without leaving an answer looking for its question. A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
+description: "A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
 pubDate: "2026-10-24"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "聊天记录瘦身，别把问题和回答拆散了。截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
+summaryZh: "截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-24. Written and first posted on 12 December 2026.
 
 A reply makes more sense with the question that prompted it. When the input window shrinks, work backwards in complete turns so the first item retained still has its conversational context.
 
-## Run the experiment
-
-Save the example as `SessionTurnWindow.java` and run `java SessionTurnWindow.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionTurnWindow.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class SessionTurnWindow {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [q2, q3]
@@ -49,7 +46,7 @@ The last two of three turns are q2 and q3. A zero budget produces matching slice
 
 The window asks for three recent turns with ten units reserved for history. Their costs are two, nine and three. Keep a contiguous suffix, then replace the last turn with a very long attachment summary.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var turns = List.of("first", "middle", "last");

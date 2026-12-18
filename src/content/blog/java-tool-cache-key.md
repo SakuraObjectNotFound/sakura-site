@@ -1,19 +1,16 @@
 ---
 title: "Build tenant-aware tool cache keys"
-description: "Two tenants both have order 42. The cache needs a surname. Two shops may both stock SKU 17. Include tenant, SKU and currency in the lookup key. A record keeps field boundaries intact."
+description: "The cache needs a surname. Two shops may both stock SKU 17. Include tenant, SKU and currency in the lookup key. A record keeps field boundaries intact."
 pubDate: "2026-07-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "两家公司都叫它订单 42，缓存可得分清东家。两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
+summaryZh: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-30. Written and first posted on 12 December 2026.
 
 Two shops quote the same product in the same currency under different agreements. Include the tenant in the cache key so a perfectly ordinary hit returns a price belonging to the right shop.
 
-## Run the experiment
-
-Save the example as `ToolCacheKey.java` and run `java ToolCacheKey.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolCacheKey.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolCacheKey {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true
@@ -48,7 +45,7 @@ Record equality checks every component. Identical SKU and currency still miss wh
 
 Tenant A displays item 17 in euros. Two shoppers share a catalog, but only one receives a member discount. Cache the first shopper's final quote and attempt a lookup for the other shopper.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Quote(String tenant, String sku, String currency, String account, int revision) {}

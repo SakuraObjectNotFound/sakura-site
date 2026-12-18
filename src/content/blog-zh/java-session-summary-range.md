@@ -1,18 +1,15 @@
 ---
 title: "给会话摘要标明覆盖的消息范围"
-description: "一篇摘要管到第几轮？给它标个页码。摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
+description: "给它标个页码。摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
 pubDate: "2026-10-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-10-27，实际撰写并上线于 2026-12-12。
 
 一份摘要已经讲到第十条消息，重新拼接上下文时若又从第十条抄一遍，模型会读到同一件事两次。给摘要附上覆盖到的序号，原文从下一条接上。
 
-## 运行实验
-
-将示例保存为 `SessionSummaryRange.java`，用 JDK 17 执行 `java SessionSummaryRange.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java SessionSummaryRange.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class SessionSummaryRange {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [11]
@@ -46,7 +43,7 @@ public class SessionSummaryRange {
 
 旧摘要覆盖到第三条。新任务拿到了第四和第六条，想把水位推进到六。若更新成功，迟来的第五条还会进入下一轮上下文吗？比较最大编号和连续编号两种做法。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var available = List.of(4, 6);

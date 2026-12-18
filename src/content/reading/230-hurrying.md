@@ -35,3 +35,5 @@ What can I do in this world of a thousand doors and ten thousand households whil
 You who are wise, tell me why our days never come back once they are gone.
 
 *March 28.*
+
+**Translator’s note** · Time slips, strides and flies. When a hand reaches out to stop it, the hand itself becomes one more place for time to pass through.

@@ -1,20 +1,18 @@
 ---
 title: "把平均负对数似然换为困惑度"
-description: "屏幕上的困惑度把你也看困惑了？评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
+description: "评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-07-30，本文首次发布于 2026-12-12。
+若正确词的预测概率每次都是四分之一，平均负对数似然就是 ln 4。用自然指数把它换回来，预期困惑度为 4。
 
-评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.util.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1.00
@@ -39,7 +37,7 @@ class Demo {
 
 第一段只有一个计分词元，困惑度为 8。第二段有三个，困惑度为 2。把两张报表合成一张，常见的候选答案是 5 或 3.5。我会先回到可以逐项相加的损失。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 double nll = Math.log(8) + 3 * Math.log(2);

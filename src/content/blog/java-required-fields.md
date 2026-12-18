@@ -1,19 +1,16 @@
 ---
 title: "Find missing fields in an extracted record"
-description: "Every field has a seat. A few answers called in sick. Before importing an expense claim, list every missing field in declaration order. A reviewer can request all corrections in one pass."
+description: "A few answers called in sick. Before importing an expense claim, list every missing field in declaration order. A reviewer can request all corrections in one pass."
 pubDate: "2026-06-25"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Structured Output"]
-summaryZh: "表格每一栏都有位置，答案却请了假。导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
+summaryZh: "导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-06-25. Written and first posted on 12 December 2026.
 
 An extraction completes and the expected key is present, but its value is a few spaces. Put that record beside a populated one when testing the point where extracted data becomes eligible for storage.
 
-## Run the experiment
-
-Save the example as `RequiredFields.java` and run `java RequiredFields.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java RequiredFields.java`
 
 ```java
 import java.util.*;
@@ -37,7 +34,7 @@ public class RequiredFields {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 []

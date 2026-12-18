@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "四条进展进来，一份周报出去。中间谁写、谁核、谁有资格点发布？拿虚构项目排一次班。"
 ---
 
-## Prepare the exercise
+## Four updates for the weekly draft
 
 Use four updates: U1 search index rebuild complete; U2 mobile testing lacks one device; U3 the owner will confirm a loan by Wednesday; U4 release date undecided. The project manager needs completed work, the blocker and the next owner of missing information. Leave publication with a person.
 

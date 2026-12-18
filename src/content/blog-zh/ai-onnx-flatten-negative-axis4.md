@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 ---
 
 预处理多加了一个时间维，原本等价的两份模型突然输出不同的行数。配置里一份写 `-4`，一份写 `0`，导出前的测试用的是四维数据。

@@ -1,19 +1,16 @@
 ---
 title: "Merge candidate IDs from separate vector shards"
-description: "Every shard has a winner. Now settle the overall standings. Shards can return duplicate IDs. If their scores share a scale, keep the maximum per ID before global ranking. Calibrate incompatible scales separately."
+description: "Now settle the overall standings. Shards can return duplicate IDs. If their scores share a scale, keep the maximum per ID before global ranking. Calibrate incompatible scales separately."
 pubDate: "2026-09-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "每个分片都选出了冠军，总榜还得再排一次。各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
+summaryZh: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-29. Written and first posted on 12 December 2026.
 
 Two shards can each return the same promising document. Merge their candidates by document ID, decide which score survives for a duplicate, and only then hand the results to the next ranking step.
 
-## Run the experiment
-
-Save the example as `EmbeddingShardMerge.java` and run `java EmbeddingShardMerge.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingShardMerge.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class EmbeddingShardMerge {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 {x=4}
@@ -49,7 +46,7 @@ Duplicate x keeps the larger score of four. A previously unseen ID is inserted d
 
 Shard A has scores of 99 and 98. Shard B's leader scores 70. Save bandwidth by taking one winner per shard, then restore A's runner-up and try a duplicate document on B.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var top = Map.of("a",99);

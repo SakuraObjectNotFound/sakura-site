@@ -17,8 +17,8 @@ readBasisEn: "Version 2 of the full paper; results apply to the task sets, model
 readBasisZh: "依据论文第二版；结果适用于作者测试的任务集、模型和框架配置。"
 authorNoteEn: "The paper made me look at an agent harness as a set of decisions about control: which tools the model can call, how it carries context forward, and how it sees the cost of each move. Those choices belong in an evaluation plan alongside the model itself. I would reproduce one representative workflow before generalizing the paper’s averages to a production codebase."
 authorNoteZh: "这篇论文让我把智能体框架看成一组控制权设计：模型能调用哪些工具、怎样延续上下文、每一步的成本怎样呈现。这些因素应和模型本身一起进入评估计划。我会先在一个有代表性的工作流上复现，再把论文中的平均结果用于判断生产代码库。"
-questionEn: "Which decision in your coding-agent setup should belong to the model, and which should remain a fixed rule?"
-questionZh: "在你的编码智能体配置里，哪些决策适合交给模型，哪些适合设为固定规则？"
+questionEn: "If an agent decides when to run tests, which check would you still require on every change?"
+questionZh: "同一项修改，若助手能自己选择何时跑测试，你会保留哪一条强制执行的检查？"
 publicDomain: false
 ---
 

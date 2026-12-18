@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 updatedDate: "2026-12-17"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
-draft: false
+draft: true
 summaryZh: "把 1.2 提高到 2.2，保留整个 2.2 还是只保留 0.2？比较两段数组运算，找出只数非零元素时会漏掉的错误。"
 ---
 

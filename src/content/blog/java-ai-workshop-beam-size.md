@@ -1,21 +1,19 @@
 ---
 title: "Budgeting candidates for one beam-search step"
-description: "Count the crowd before beam search starts sending candidates home. One decoding step has four active hypotheses. Each proposes its top k successors before global pruning."
+description: "One decoding step has four active hypotheses. Each proposes its top k successors before global pruning."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "晋级名单没出来，候选席先挤满了。一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
+summaryZh: "一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
 ---
 
-Archive date 2026-12-03. First published on 2026-12-12.
+Two live paths with three extensions each give six entries to score. Only then can you select the best two across the whole set.
 
-One decoding step has four active hypotheses. Each proposes its top k successors before global pruning.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 4
@@ -38,7 +36,7 @@ class Demo {
 
 One of four paths has finished. Three active parents each propose four children. I set completed paths aside and keep the global top three. What happens if each parent gets a guaranteed seat first?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int[][] scores = {{98,97,96,20},{90,70,30,10},{85,80,50,40}};

@@ -6,18 +6,20 @@ firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-09-27", "source": "https://arxiv.org/abs/2609.33757v1", "publisher": "arXiv"}
 tags: ["AI Research", "AI News"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "旋律走偏了，先翻乐谱还是先听录音？YuE2 把作曲和声音生成分两步，留了个可检查的中间稿。"
 ---
 
-## Leave a beat of silence in bar two
+YuE2 connects symbolic music with audio. A written rest anchors the comparison even though an instrument’s decay may carry into the beat.
+
+## Worked example · Leave a beat of silence in bar two
 
 Write a four-bar phrase with a one-beat rest in the second bar. Locate the rest in the score, then listen to the recording and mark the next note onset.
 
 If sound carries through the written rest, listen for the difference between a fading note and a fresh attack. Those observations point to different stages of production.
 
-### Research paper
+### Research reference
 
 [YuE2: Unifying Symbolic and Audio Music Generation at Frontier Quality · arXiv v1 · 2026-09-27](https://arxiv.org/abs/2609.33757v1)
 

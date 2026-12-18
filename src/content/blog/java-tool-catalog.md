@@ -1,19 +1,16 @@
 ---
 title: "Expose a stage-specific tool catalogue"
-description: "The ticket is still a draft. Which tools should stay in the drawer? A draft order needs stock lookup. Offer reservation only after confirmation, and check the actual session's authority again at execution time."
+description: "Which tools should stay in the drawer? A draft order needs stock lookup. Offer reservation only after confirmation, and check the actual session's authority again at execution time."
 pubDate: "2026-07-02"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "工单还在起草，先把提交按钮收进抽屉。草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
+summaryZh: "草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-02. Written and first posted on 12 December 2026.
 
 A customer is still asking about availability. If reservation is already in the tool list, the model sees an action intended for a later stage. Build the list from the ticket’s current state and test the enquiry and confirmation stages separately.
 
-## Run the experiment
-
-Save the example as `ToolCatalog.java` and run `java ToolCatalog.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolCatalog.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolCatalog {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [stock]
@@ -48,7 +45,7 @@ Stock lookup is present in both catalogues. The reservation action appears only 
 
 The user confirms a reservation and the model receives two tools. Before the queued request runs, the user cancels. Keep the old catalog and compare it with live state for both stock lookup and reservation.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var offered = tools(true);

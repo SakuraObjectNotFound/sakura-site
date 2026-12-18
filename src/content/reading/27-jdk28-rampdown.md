@@ -15,8 +15,8 @@ readBasisEn: "Based on the December Quality Outreach newsletter. The replay exer
 readBasisZh: "依据十二月 Quality Outreach 通信整理；兼容性实验由阅读室设计。"
 authorNoteEn: "If I ask a live model the same question on two JDKs and get different answers, I still have two moving parts. Saving one response lets me take the same bytes back to both runtimes and ask where their handling first diverges. That gives the next engineer something more specific than a ticket saying the model was occasionally wrong."
 authorNoteZh: "在两个 JDK 上同时调用在线模型，即使结果不一样，我也说不清是谁变了。把一次回复保存下来再重放，就能拿着同一段字节去问一个具体的问题：两个运行时究竟在哪里开始读出不同的东西？这比在升级单上写一句“模型偶尔答错”更容易交接。"
-questionEn: "If you could save only one upgrade fixture, would you choose a normal reply, an interrupted stream or a tool call? Why?"
-questionZh: "如果只能保存一条响应作为升级样本，你会挑正常回答、流中断，还是带工具参数的回答？为什么？"
+questionEn: "An old fixture fails on the new JDK. How would you separate a runtime change from a dependency updated on the same day?"
+questionZh: "旧版能通过的样本在新 JDK 上失败了。你会怎样区分运行时差异和同一天更新的依赖？"
 sourceUrl: "https://inside.java/2026/12/09/quality-heads-up/"
 sourceDate: "2026-12-09"
 publicDomain: false

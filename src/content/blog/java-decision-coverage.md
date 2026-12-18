@@ -1,19 +1,16 @@
 ---
 title: "Estimate reviewer workload from model decisions"
-description: "The model says “refer to a human.” The human checks the clock. A classifier can improve its accepted-case accuracy by deferring difficult cases. Count the work handed to reviewers alongside the automatically resolved volume."
+description: "A classifier can improve its accepted-case accuracy by deferring difficult cases. Count the work handed to reviewers alongside the automatically resolved volume."
 pubDate: "2026-11-22"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "模型说交给人工，人工想知道今天几点能下班。模型可以通过把所有难题送审来提高通过部分的准确率。把送审数和自动处理数一起报告，并换算成当班人员要接的工单。"
+summaryZh: "模型可以通过把所有难题送审来提高通过部分的准确率。把送审数和自动处理数一起报告，并换算成当班人员要接的工单。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-22. Written and first posted on 12 December 2026.
 
 Sending the hardest cases to reviewers can leave the automatic decision figures looking excellent. The person planning tomorrow’s shift needs another number. Count how many cases actually reached the review queue.
 
-## Run the experiment
-
-Save the example as `DecisionCoverage.java` and run `java DecisionCoverage.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionCoverage.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class DecisionCoverage {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 2
@@ -47,7 +44,7 @@ Each review adds one item. The count measures arrivals, leaving review minutes t
 
 Four morning reviews take two minutes each. Only two afternoon reviews arrive, but each requires nine minutes with supporting records. Each shift has twelve reviewer minutes available. Predict the backlog before running the example.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 long backlog = 0;

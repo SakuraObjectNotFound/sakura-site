@@ -1,18 +1,15 @@
 ---
 title: "为并行子任务设置汇合条件"
-description: "几条支线回到集合点，少一个人能发车吗？两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
+description: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
 pubDate: "2026-12-06"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-06，实际撰写并上线于 2026-12-12。
 
 并行检索需要两份材料。收件箱里有两封完成通知，却可能都是同一个检索器发来的。汇合条件应该说清等的是哪两个任务，而不单是还差几封通知。
 
-## 运行实验
-
-将示例保存为 `WorkflowJoin.java`，用 JDK 17 执行 `java WorkflowJoin.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowJoin.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowJoin {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 false

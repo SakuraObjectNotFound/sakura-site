@@ -1,19 +1,16 @@
 ---
 title: "Fork a chat from a selected turn"
-description: "Restart at turn three without spoilers from turn four. Editing an earlier question creates a new branch. Copy the immutable prefix before that question and give subsequent events their own branch identifier."
+description: "Editing an earlier question creates a new branch. Copy the immutable prefix before that question and give subsequent events their own branch identifier."
 pubDate: "2026-10-30"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Chat Sessions"]
-summaryZh: "想从第三轮重来，第四轮的剧透怎么办？编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
+summaryZh: "编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-10-30. Written and first posted on 12 December 2026.
 
 A reader edits the second question to try another answer. The new branch inherits the earlier exchange while the original answer stays where it was. Sketch the fork with three short messages before choosing which prefix to copy.
 
-## Run the experiment
-
-Save the example as `SessionBranch.java` and run `java SessionBranch.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java SessionBranch.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class SessionBranch {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [a]
@@ -47,7 +44,7 @@ Editing index one copies only index zero. An immutable list prevents edits throu
 
 A user selects a city, asks about transit and then asks for a fare. Now edit the transit turn into a walking request. Start a branch from the same city and check which later turns survive.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var history = new ArrayList<>(List.of("city","bus","fare"));

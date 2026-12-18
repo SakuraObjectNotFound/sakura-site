@@ -1,9 +1,9 @@
 ---
 title: "Spring AI vs LangChain4j: Choosing a Java LLM Stack in 2026"
-description: "Both frameworks can chat. Bring your Java project to the interview and put Spring AI and LangChain4j through the same questions."
-summaryZh: "两个框架都能聊，选型会上该问什么？把你的 Java 项目摆上桌，逐项比较 Spring AI 和 LangChain4j。"
+description: "Compare Spring AI and LangChain4j against an existing project’s dependencies, tool calls and testing needs."
+summaryZh: "从项目现有依赖、工具调用和测试需求出发，比较 Spring AI 与 LangChain4j 的集成方式。"
 pubDate: 2026-11-10
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]
 featured: false
 draft: false

@@ -32,6 +32,6 @@ In the story, Sichen often goes up Mount Yuelu to listen to birds. He can identi
 
 Read it again, this time as far as the laughter. How easy would it be to ask those questions now? In a few lines the subject has shifted from the birds to the boy who imitates them. Mark that turn. As you read on, listen for the moment when the narrator takes a side.
 
-## Discussing responsibility
+## After the last laugh
 
-When does a joke become a rule that keeps someone out? What can a bystander do when the pattern feels ordinary to the group? These questions work beyond the story because exclusion often grows through repeated habits. Reading closely can help readers notice how those habits begin and what interrupting them might require.
+I tried two endings for this imagined scene. In one, the room rings with laughter. In the other, a classmate waits for quiet, asks the question again and lets Sichen finish. The extra seconds give a child back the time it takes to speak.

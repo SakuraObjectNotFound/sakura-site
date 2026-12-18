@@ -1,12 +1,12 @@
 ---
 title: "“能寄回去吗”为什么能搜到退货政策？"
-description: "顾客连「退货」两个字都没说，向量却找到了退货政策。用三条问答看懂嵌入，再看看谁有权点头退款。"
+description: "用三条鞋类售后问答演示向量检索，再找出语义接近却不能用来批准退款的那条材料。"
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "glossary"}
 tags: ["AI Glossary", "AI"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 

@@ -1,19 +1,57 @@
 ---
-title: "把结算金额精确转为分"
-description: "一分钱都不能少，半分钱又该怎么办？支付接口收整数分，解析字符串后应让小数精度不匹配在边界处显形。"
+title: "Java 金额换算，从模型提取的发票到整数分结算"
+description: "用两段 Java 17 程序区分半分、负数和整数越界，检查发票字段进入支付接口时丢失了什么。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-20，本文首次发布于 2026-12-12。
+<a id="case-java-extract-cents"></a>
 
-支付接口收整数分，解析字符串后应让小数精度不匹配在边界处显形。
+## 发票上的半分钱由谁处理
 
-## 把三个输入交给 Java 17
+发票上的 19.90 要落库为 1990 分。再来一张写着 0.005 的票，照常四舍五入就等于替业务选了规则。在转换边界识别半分，让调用方决定怎样处理。
+
+将示例保存为 `ExtractCents.java`，用 JDK 17 执行 `java ExtractCents.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+
+```java
+import java.math.BigDecimal;
+import java.util.*;
+
+public class ExtractCents {
+  static String cents(String s) {
+    try {
+      var n = new BigDecimal(s);
+      return n.signum() < 0 ? "review" : n.movePointRight(2).toBigIntegerExact().toString();
+    } catch (IllegalArgumentException | ArithmeticException e) {
+      return "review";
+    }
+  }
+
+  public static void main(String[] args) {
+    var actual1 = cents("19.90");
+    if (!Objects.equals(actual1, "1990")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = cents("0.005");
+    if (!Objects.equals(actual2, "review")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+1990
+review
+```
+
+19.90 移动两位小数得到整数 1990。0.005 移位后仍有半分，因此精确整数转换失败。
+
+这里假定金额字段已经过格式和长度校验。`BigDecimal` 也接受指数写法，`null` 还会触发空指针异常。发票示例把负数交给人工复核，冲正接口需要另订规则。下面把已经确认的金额写入 32 位整数列，还得多过一道范围检查。
+
+## 结算列能装下多少分
 把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.math.*;
@@ -71,12 +109,11 @@ outside int
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [核对银行家舍入的中点](/zh/blog/java-workshop-round-even/)
 - [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
-- [同一天数在日历月份里走多远](/zh/blog/java-workshop-period/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感
 
-可试 0.001 和超出 int 的金额；两者都应该走显式错误处理。
+看见 1990 分，我还想回去看一眼原票。若模型把原票上的“1990 分”抄成“1990 元”，两个程序都能算出漂亮的整数。保留金额旁边那个单位，复核人才找得回这笔差错。
 
 ## 思考
 

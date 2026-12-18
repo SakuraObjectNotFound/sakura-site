@@ -1,13 +1,13 @@
 ---
 title: "What does halving a prompt save over a month?"
-description: "Halve the prompt and see how much the invoice shrinks. Use one historical price list, then invite a failed retry back onto the bill."
+description: "Use one historical price list to separate the effects of a shorter prompt and an extra retry."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-17"
+updatedDate: "2026-12-18"
 tags: ["AI Engineering", "Model Catalog", "Evaluation"]
 draft: false
 featured: false
 ai: {"kind": "guide", "topic": "work"}
-summaryZh: "提示词瘦了一半，账单也会跟着瘦吗？按同一份历史价目表重算，再请那次失败重试回来结账。"
+summaryZh: "对照同一份历史价目表，分别计算缩短提示词和一次额外重试对账单的影响。"
 ---
 
 Suppose a summarisation job processes 10,000 documents each month. Use this [qvq-max catalogue snapshot from 17 February 2026](/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max) as a worked example. One million input tokens cost $1.20 and one million output tokens cost $4.80 in the snapshot. The example covers uncached text. Use your contract rates for a real budget.

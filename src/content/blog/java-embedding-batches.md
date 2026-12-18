@@ -1,19 +1,16 @@
 ---
 title: "Plan auditable batches for embedding imports"
-description: "If an import stops halfway, can you name the last batch? The final import batch is often short. Describe each batch by a half-open row range, check adjacent boundaries, and record how many rows actually succeeded."
+description: "The final import batch is often short. Describe each batch by a half-open row range, check adjacent boundaries, and record how many rows actually succeeded."
 pubDate: "2026-09-27"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "导入跑到一半断了，最好能叫出最后一批的名字。最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
+summaryZh: "最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-27. Written and first posted on 12 December 2026.
 
 Five documents imported two at a time should leave three entries in the batch log. The last covers one document. Recording each interval makes it possible to identify the unfinished input when a job stops midway.
 
-## Run the experiment
-
-Save the example as `EmbeddingBatches.java` and run `java EmbeddingBatches.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingBatches.java`
 
 ```java
 import java.util.*;
@@ -38,7 +35,7 @@ public class EmbeddingBatches {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [0..2, 2..4, 4..5]
@@ -51,7 +48,7 @@ Ranges exclude their end. The last range contains only index four, and zero rows
 
 Ten rows go in groups of four. The second group commits rows 4 and 6 before the connection drops while 5 is pending. The last ID in the log is 6. What happens if the next run starts at 7?
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var committed = Set.of(0,1,2,3,4,6);

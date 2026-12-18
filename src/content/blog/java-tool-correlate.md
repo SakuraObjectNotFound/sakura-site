@@ -1,19 +1,16 @@
 ---
 title: "Reassemble out-of-order tool results"
-description: "Tool three handed in first. Which box gets its answer? Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
+description: "Which box gets its answer? Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
 pubDate: "2026-07-11"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
-summaryZh: "第三个工具抢先交卷，答案该放哪一格？同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
+summaryZh: "同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-07-11. Written and first posted on 12 December 2026.
 
 In a parallel lookup, the first question can easily receive the last reply. Carry each call ID into the result assembly step so the answer for A stays attached to A, whatever order the packets arrive in.
 
-## Run the experiment
-
-Save the example as `ToolCorrelate.java` and run `java ToolCorrelate.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java ToolCorrelate.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolCorrelate {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 [y, x]
@@ -48,7 +45,7 @@ The request places b before a, so y comes first. An absent c leaves a pending ma
 
 Request price and stock concurrently. Stock arrives first. Price is followed by an identical repeat and then a conflicting value. A simple map would keep the final write. Detect the conflict before overwriting anything.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 var ids = List.of("price","stock","eta");

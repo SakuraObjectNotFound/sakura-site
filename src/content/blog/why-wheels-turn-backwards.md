@@ -1,11 +1,12 @@
 ---
 title: "Why wheels spin backwards on video and clocks can too"
-description: "Check a second hand every 59 seconds and watch time run backwards. The same arithmetic explains a wheel on film, a false audio tone and the value of a filter."
+description: "Watch a second hand at 59-second intervals to explain backward wheels on film and the same sampling effect in sound."
 pubDate: "2026-12-15"
 tags: ["Explainers","Physics","Video"]
-summaryZh: "把一只钟的秒针藏起来，每隔 59 秒看一眼，你会看见时间倒流。借这个小把戏，拆开视频倒车轮、录音杂音和采样定理之间的关系。"
+summaryZh: "每隔 59 秒看一次秒针，解释车轮在视频中倒转的错觉，再把同一套采样原理用到声音上。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 Photograph a clock when the second hand is at twelve. Wait 59 seconds and take another picture. Wait another 59 and take a third. Flip through the pictures. The hand steps left, then left again. In under two minutes you have made a short film of time running backwards.

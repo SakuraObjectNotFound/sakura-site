@@ -1,20 +1,18 @@
 ---
 title: "束搜索扩展一步会产生多少候选"
-description: "晋级名单没出来，候选席先挤满了。一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
+description: "一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-03，本文首次发布于 2026-12-12。
+若两条未结束的路径各试三个词，打分表里先有六项。要留两条路径，得等这六项有了可以比较的分数。
 
-一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 4
@@ -37,7 +35,7 @@ class Demo {
 
 四条路径有一条已结束，其余每条提出四个候选。假定结束的结果单独保存，下一轮只保留全局前三名。我想知道，如果先给每个父节点各留一个名额，结果会不会一样。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int[][] scores = {{98,97,96,20},{90,70,30,10},{85,80,50,40}};

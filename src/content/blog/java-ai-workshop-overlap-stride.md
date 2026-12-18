@@ -1,21 +1,19 @@
 ---
 title: "Computing the next chunk start with overlap"
-description: "Two chunks share a few lines. Where should the next cut land? A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds."
+description: "A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
-summaryZh: "两个切片共用一截，下一刀可别照着上一刀的终点切。分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
+summaryZh: "分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
 ---
 
-Archive date 2026-06-24. First published on 2026-12-12.
+A chunk covers indices 0 through 99. To reuse its last 20 tokens, start the next chunk at index 80.
 
-A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 128
@@ -38,7 +36,7 @@ class Demo {
 
 A footer keeps taking two places in the search results. Reproduce the split on a document of 224 tokens. Use a window of 128 with an overlap of 32 and write down each half-open interval.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 int size = 128, length = 224;

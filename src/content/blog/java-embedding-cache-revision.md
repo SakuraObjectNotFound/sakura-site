@@ -1,19 +1,16 @@
 ---
 title: "Invalidate an embedding cache after a text revision"
-description: "The text got a rewrite. Its cached vector missed the memo. A document ID can survive many edits. Reuse an embedding only when both text revision and model revision match. Track misses separately after either changes."
+description: "Its cached vector missed the memo. A document ID can survive many edits. Reuse an embedding only when both text revision and model revision match. Track misses separately after either changes."
 pubDate: "2026-09-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Embeddings"]
-summaryZh: "文字改版了，缓存里的向量还活在昨天。同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
+summaryZh: "同一文档 ID 经常发生修订。缓存命中必须同时满足文本修订号和模型修订号，否则检索到的邻居可能仍对应旧内容。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-09-28. Written and first posted on 12 December 2026.
 
 An editor revises the returns policy. The page changes immediately, while search still retrieves the old meaning. For the cached vector, look up both the text revision that went into it and the model revision that encoded it.
 
-## Run the experiment
-
-Save the example as `EmbeddingCacheRevision.java` and run `java EmbeddingCacheRevision.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java EmbeddingCacheRevision.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class EmbeddingCacheRevision {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false
@@ -47,7 +44,7 @@ A text-only revision change forces recomputation. Matching both revisions permit
 
 An editor removes spaces around a title and the publisher advances revision 7 to 8. The embedding service has always called `strip()` before inference. Compare the text, actual model input and cache decision.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 String oldText = "  Spring guide  ", newText = "Spring guide";

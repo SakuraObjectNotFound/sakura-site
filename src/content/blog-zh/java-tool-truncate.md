@@ -1,18 +1,15 @@
 ---
 title: "按 Unicode 码点截短工具摘要"
-description: "截短摘要时，别把一个笑脸留成半张。订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
+description: "订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
 pubDate: "2026-07-31"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Tool Calling"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-07-31，实际撰写并上线于 2026-12-12。
 
 摘要栏只够显示几个字符，最后一位刚好是一个表情。Java 字符串按 UTF-16 编址，直接按下标截断可能把它切成一半。先找好码点边界再取前缀。
 
-## 运行实验
-
-将示例保存为 `ToolTruncate.java`，用 JDK 17 执行 `java ToolTruncate.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java ToolTruncate.java`
 
 ```java
 import java.util.*;
@@ -35,7 +32,7 @@ public class ToolTruncate {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 A🌸
@@ -48,7 +45,7 @@ A🌸
 
 摘要开头可能是一个表情，也可能是带重音的字母。把两个看起来相同的 é 分别写成单一码点和字母加组合符，再把预算压到一个码点。读者看到的首字符还一样吗？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String s : List.of("😀!", "\u00e9!", "e\u0301!")) {

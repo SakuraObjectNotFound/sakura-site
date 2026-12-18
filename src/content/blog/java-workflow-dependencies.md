@@ -1,19 +1,16 @@
 ---
 title: "Find workflow steps whose prerequisites are complete"
-description: "Who has the ingredients to start, and who’s waiting for delivery? A briefing waits for retrieval and deduplication. Check prerequisite membership and exclude completed nodes. In a live scheduler, follow the query with an atomic claim."
+description: "A briefing waits for retrieval and deduplication. Check prerequisite membership and exclude completed nodes. In a live scheduler, follow the query with an atomic claim."
 pubDate: "2026-12-05"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
-summaryZh: "谁在等材料，谁已经可以开工？给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
+summaryZh: "给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-12-05. Written and first posted on 12 December 2026.
 
 Drafting may depend on both retrieval and deduplication. Receiving a completion notice for one prerequisite is a good moment to check the entire dependency set before releasing the draft job.
 
-## Run the experiment
-
-Save the example as `WorkflowDependencies.java` and run `java WorkflowDependencies.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java WorkflowDependencies.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class WorkflowDependencies {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 true

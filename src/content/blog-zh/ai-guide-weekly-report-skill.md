@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["AI 教程", "工具与技能"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 把本周的材料留在技能目录外
 
 提示词负责这一次的具体材料。技能目录可以保存跨周通用的写法和参照材料。使用支持 Agent Skills 的客户端时，按其说明载入目录。在普通聊天里也可以直接粘贴同一份规则，先验证它写得是否够清楚。
 

@@ -1,16 +1,17 @@
 ---
 title: "A product manager’s acceptance test for AI summaries"
-description: "How many points is “pretty good”? Turn three user needs into a one-page test that someone outside the meeting can score."
+description: "Evaluate a meeting summary against decisions, owners and deadlines, including how omissions should be handled."
 pubDate: 2026-12-12
 firstPublished: 2026-12-12
 ai: {"kind": "roles"}
 tags: ["Role Skills", "AI"]
 featured: false
 draft: false
-summaryZh: "「摘要写得挺好」值几分？把三条用户需求改成一页验收样例，交给没参加会议的人独立打分。"
+summaryZh: "用决定、负责人和截止时间三类信息验收会议摘要，约定缺失项如何处理。"
+updatedDate: "2026-12-18"
 ---
 
-## Assignment and acceptance criteria
+## Whose name is missing from the minutes?
 
 A meeting summary must retain a decision, an owner and a deadline. Prepare one complete note, one with an unassigned owner and one disagreement with no decision. Give each a reference answer and acceptable wording. Ask two reviewers to score independently. If one treats a suggestion as a decision, define what counts as adoption. A basic submission includes the three cases. A stronger one retains reviewer disagreements and rubric revisions.
 

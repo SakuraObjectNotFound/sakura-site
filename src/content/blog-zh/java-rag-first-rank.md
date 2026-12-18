@@ -1,18 +1,15 @@
 ---
 title: "找出正确段落第一次出现的位置"
-description: "正确段落确实来了，可它排在第几位？两个搜索器都命中同一份指南，但一个把它排在第五。记录首个相关段落的倒数排名，缺席时贡献零分。"
+description: "两个搜索器都命中同一份指南，但一个把它排在第五。记录首个相关段落的倒数排名，缺席时贡献零分。"
 pubDate: "2026-08-05"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-05，实际撰写并上线于 2026-12-12。
 
 同一段正确材料出现在第二位和第十位，对翻阅结果的人是两种体验。给每道题记下第一条有关证据的名次，能看见“找到了”这三个字藏住的差距。
 
-## 运行实验
-
-将示例保存为 `RagFirstRank.java`，用 JDK 17 执行 `java RagFirstRank.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagFirstRank.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class RagFirstRank {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 0.5
@@ -47,7 +44,7 @@ public class RagFirstRank {
 
 读者问展览在哪天开放、需要什么证件。日期在 A，证件在 B。两个检索版本都把 A 摆在最前面。给首个命中再配一个指标，数清看完全部必需资料要翻到第几条。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var required = Set.of("A", "B");

@@ -6,11 +6,11 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI 教程", "AI 基础"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 ---
 
-## 准备这次练习
+## 两版条款只能用一版
 
 准备两条练习资料：“R1，1 月版，样品可借 7 天”和“R2，9 月版，样品可借 3 天，取代 1 月版”。检索增强生成（RAG）让生成过程利用取回的外部资料。这里用手工挑选的材料模拟检索步骤，所以不需要搭向量库。
 

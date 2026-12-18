@@ -1,11 +1,12 @@
 ---
 title: "SQLite pagination under inserts, tested on 100,000 rows"
-description: "Two indexed queries agree on the next three posts until a writer publishes one more. Reproduce the duplicate in SQLite, then count the work saved by a cursor."
+description: "Compare pagination on 100,000 posts and insert a record between page reads to test for repeats and gaps."
 pubDate: "2026-12-15"
 tags: ["Deep dives","SQLite","SQL","Pagination"]
-summaryZh: "一张十万行的文章表，两种查询都命中索引。先数数据库走了多少步，再趁读者翻页时偷偷发一篇新稿，看看哪种分页把旧文章又端了上来。"
+summaryZh: "在十万行文章表上比较两种分页查询，再在翻页时插入一条记录，检查重复和漏读。"
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
 The last post on a page has ID 10001. A reader taps Next and meets 10001 again. I love a reader who revisits a good article, but this feels a little desperate.

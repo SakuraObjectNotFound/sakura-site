@@ -1,22 +1,19 @@
 ---
 title: "Reading stable extensions and drafts in MCP’s two-year review"
-description: "MCP turns two. Sort the birthday wishes from the shipped extensions by checking the status of enterprise authorization and file transfers."
+description: "Separate the dates of a demonstration, a specification and working client support on an MCP timeline."
 pubDate: 2026-11-25
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/", "publisher": "Model Context Protocol"}
 tags: ["AI News", "Model Context Protocol"]
 featured: false
 draft: false
-summaryZh: "MCP 两岁了，生日愿望和已经交付的功能得分两栏写。拿企业授权和文件传输对一对，看看哪些能排进计划。"
+summaryZh: "把功能首次演示、写入规范和客户端支持的日期分开，读一份普通团队也能用的 MCP 时间线。"
+updatedDate: "2026-12-18"
 ---
-
-Event date 2026-11-24. First published here on 2026-12-12.
-
-## What happened
 
 The MCP project’s two-year review described enterprise-managed authorization as a stable extension and file-transfer work as a prototype. The two items carried different maturity labels in the same announcement. [Model Context Protocol · 2026-11-24](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)
 
-## A workplace example
+## Exercise · Three dates on a timeline
 
 For a team technology review, record the date, maturity and support in your own client alongside each feature name. “Stable extension, client support to be checked” points the next reader to release notes. A separate entry for a prototype keeps the project schedule from treating it as a delivery commitment.
 

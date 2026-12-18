@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "prompts"}
 tags: ["AI Guide", "Prompting"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "「怎么还没有这个按钮」算故障还是建议？给三个工单标签配两道边界题，再换一句没练过的来考。"
 ---
 
-## Prepare the exercise
+## Two export tickets with different diagnoses
 
 Define three labels: fault, feature request and insufficient information. “Export worked yesterday and fails today” is a fault. “Please add PDF export” is a feature request. Both mention export. The distinction is whether a capability expected to work has failed. Set aside your check cases until the prompt is ready.
 

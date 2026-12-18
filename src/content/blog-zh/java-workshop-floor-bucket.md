@@ -1,20 +1,18 @@
 ---
 title: "把负数事件时间放入正确的桶"
-description: "时间戳往零左边迈一步，该坐进哪个时间桶？重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
+description: "重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-07-21，本文首次发布于 2026-12-12。
+每十秒开一个窗口，第 -1 秒属于从 -10 开始的那一组。若把商直接截成零，它就会和第 1 秒混到一起。
 
-重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 -1
@@ -37,7 +35,7 @@ class Demo {
 
 按整分钟聚合时，零点恰好是分界线。把采样器换成每分钟第 15 秒启动，分界线也要一起移动。我用 14 和 15 这两个邻居检查实现。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (long t : new long[]{-46, -45, 14, 15, 74, 75}) {

@@ -1,20 +1,18 @@
 ---
 title: "为单层注意力缓存估算字节数"
-description: "聊得越久，显存越想看一眼账单。一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。"
+description: "一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。"
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-10-19，本文首次发布于 2026-12-12。
+一个位置有 8 个键值头，每头 128 维，每个数两字节。键和值各占 2,048 字节，单层合计 4 KiB。
 
-一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2048
@@ -37,7 +35,7 @@ class Demo {
 
 两条请求的历史长度分别是 512 和 128。假设 32 层配置相同，缓存既不共享也不压缩。我分别按真实长度分配和按最长长度给两条都留足空间。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 long perToken = 2L * 8 * 64 * 2 * 32;

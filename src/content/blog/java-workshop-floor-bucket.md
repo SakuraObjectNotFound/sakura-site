@@ -1,21 +1,19 @@
 ---
 title: "Bucketing negative event offsets"
-description: "One step left of zero, which time bucket catches the event? Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left."
+description: "Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "时间戳往零左边迈一步，该坐进哪个时间桶？重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
+summaryZh: "重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
 ---
 
-Archive date 2026-07-21. First published on 2026-12-12.
+With ten-second windows, second -1 belongs in the interval starting at -10. Truncating the quotient to zero puts it beside second 1.
 
-Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -26,7 +24,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 -1
@@ -38,7 +36,7 @@ class Demo {
 
 An ordinary minute bucket starts at second zero. Our sampler starts fifteen seconds later. Shifting the labels on a chart leaves the underlying groups unchanged, so I check which side contains seconds fourteen and fifteen.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (long t : new long[]{-46, -45, 14, 15, 74, 75}) {

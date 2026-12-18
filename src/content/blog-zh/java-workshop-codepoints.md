@@ -1,20 +1,18 @@
 ---
 title: "Java 怎样统计补充平面字符"
-description: "一个表情算几个字符？先问问 Java 拿的哪把尺。昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
+description: "昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-12-08，本文首次发布于 2026-12-12。
+字母 A 后跟一个笑脸 😀，光标经过两个码点，String.length() 却报 3。笑脸在 UTF-16 里占一对代理项。
 
-昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1
@@ -37,7 +35,7 @@ class Demo {
 
 我把咖啡、带重音的字母和一个带肤色的手势放进搜索框。截取首字符做头像时，按一个码点切，最后两项都会丢东西。用同一批输入可以把三种长度一次量清。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var cluster = java.util.regex.Pattern.compile("\\X");

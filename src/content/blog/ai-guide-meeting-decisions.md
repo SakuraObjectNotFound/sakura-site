@@ -1,14 +1,14 @@
 ---
 title: "Did anyone actually agree to a Friday switch?"
-description: "Someone mentioned Friday and a deadline appeared. Revisit three meeting turns to see who agreed, who owns the work and what is still open."
+description: "Compare three meeting turns to see who committed to an action and which dates remain tentative."
 pubDate: 2026-01-28
 firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
-summaryZh: "会议里有人说了「周五」，日历上就多个截止日？翻三段发言，把决议、负责人和还没定的日期一一认领。"
+summaryZh: "从三段发言找出决定和建议的区别，核对谁答应做什么、哪些日期仍待确认。"
 ---
 
 On Monday morning a message arrives. “As agreed last week, we’ll switch on Friday.” You open the meeting notes and find three remarks.

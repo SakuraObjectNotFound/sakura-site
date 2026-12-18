@@ -51,3 +51,5 @@ After that I did not see Kong Yiji for a long time. At New Year the proprietor t
 I have never seen him since. Kong Yiji, I suppose, is surely dead.
 
 *March 1919.*
+
+**Translator’s note** · He lays out nine coins. Later he feels about for four. The distance between those gestures is much greater than five coins.

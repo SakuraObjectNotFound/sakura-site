@@ -1,20 +1,18 @@
 ---
 title: "因果注意力实际允许多少位置对"
-description: "坐在第一排的词元只能看自己，最后一排倒是全看见了。长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
+description: "长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-11-11，本文首次发布于 2026-12-12。
+长度为 4 的序列，最后一行有 4 格可见，前面三行合计 6 格。把序列从 4 延长到 5，新增的恰好是一整行。
 
-长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 1
@@ -37,7 +35,7 @@ class Demo {
 
 我把长度为 3 和 2 的两封短信拼成一行送进模型。两封信属于不同读者，第二封的第一个词元只能看自己。普通的五阶下三角有 15 个格子，哪几个应该被涂掉？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 int[] doc = {0, 0, 0, 1, 1};

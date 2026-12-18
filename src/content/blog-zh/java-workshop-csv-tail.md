@@ -1,20 +1,18 @@
 ---
 title: "保留导入行末尾的空列"
-description: "最后一列什么也没填，可它也占一个名额。设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
+description: "设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-05-02，本文首次发布于 2026-12-12。
+一行记录只有姓名和两个逗号。若导入器只看切分后剩下的姓名，就分不清“两个字段留空”和“根本没发这两列”。
 
-设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 3
@@ -37,7 +35,7 @@ class Demo {
 
 导入约定里三列依次是编号、昵称和备注。空备注表示清除原值，旧版本只有两列，沿用原备注。如果读入时立刻给短行补空，升级当天就可能把老客户的备注一起擦掉。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String row : new String[]{"7,A", "7,A,", "7,,ok", "7,\"A,B\",ok"}) {

@@ -1,20 +1,18 @@
 ---
 title: "从下载地址保留原始转义"
-description: "下载地址里的百分号身负重任，先别急着解码。对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
+description: "对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-17，本文首次发布于 2026-12-12。
+文件名里的斜杠写作 %2F。先解码再切分路径，就会平白多出一级目录。先看原始路径里真正的分隔符在哪里。
 
-对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.net.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 /x%2Fy
@@ -39,7 +37,7 @@ class Demo {
 
 相册里有一张图，文件名本身包含斜杠这个业务分隔符。另一张图确实放在子目录里。日志只记解码后的路径，两次请求看起来就像重放了同一条记录。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {

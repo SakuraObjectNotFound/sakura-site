@@ -1,21 +1,19 @@
 ---
 title: "Keeping escaped path data in a download URL"
-description: "The percent signs in a download URL have a job to finish. An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends."
+description: "An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
-summaryZh: "下载地址里的百分号身负重任，先别急着解码。对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
+summaryZh: "对象存储键里允许编码后的斜杠，读路径时需要知道分隔符是否原本就是斜杠。"
 ---
 
-Archive date 2026-03-17. First published on 2026-12-12.
+A slash inside a filename is encoded as %2F. Decode the whole path before splitting it and an extra directory appears. Locate the literal separators first.
 
-An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends.
+## Java 17 · `java Demo.java`
 
-## Run the three inputs on Java 17
-Save this as `Demo.java` and run `java Demo.java`. Each output line corresponds to the input in the same array position.
 ```java
 import java.net.*;
 
@@ -28,7 +26,7 @@ class Demo {
 }
 ```
 
-## Check the output
+**Output**
 
 ```text
 /x%2Fy
@@ -40,7 +38,7 @@ class Demo {
 
 An album uses a slash within one logical image name. Another image lives under an actual subdirectory. A log containing only decoded paths makes the requests look like duplicates.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {

@@ -1,19 +1,16 @@
 ---
 title: "Apply an explicit rubric to an answer"
-description: "“Two points off” leaves the author guessing where they went. Grade factuality, completeness and clarity separately. Make factual correctness a prerequisite, then check the softer scores against a documented threshold."
+description: "Grade factuality, completeness and clarity separately. Make factual correctness a prerequisite, then check the softer scores against a documented threshold."
 pubDate: "2026-11-28"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Decision Models"]
-summaryZh: "只写一句「扣两分」，下次该改哪儿？事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
+summaryZh: "事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
+firstPublished: 2026-12-12
 ---
-
-> Series date 2026-11-28. Written and first posted on 12 December 2026.
 
 A refund reply reads well and covers every requested point, yet gives the wrong date. A single total score can hide that mistake. Give factual accuracy its own condition before scoring completeness and wording.
 
-## Run the experiment
-
-Save the example as `DecisionRubric.java` and run `java DecisionRubric.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
+## Java 17 · `java DecisionRubric.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class DecisionRubric {
 }
 ```
 
-## Interpret the results
+**Output**
 
 ```text
 false
@@ -47,7 +44,7 @@ A factual error fails the first fixture despite two perfect subscores. All condi
 
 Review two answers about updating an address. One elegantly names the settings page. The other covers navigation, saving and when the change takes effect in a long sentence. Both are accurate and each earns four points across two dimensions.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+[Code and expected output](/downloads/sakura-java-labs-20261215.zip) · Add the following lines at the end of `main`.
 
 ```java
 record Grade(boolean fact, int coverage, int clarity) {}

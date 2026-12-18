@@ -1,18 +1,15 @@
 ---
 title: "从已提交的检查点恢复草稿生成"
-description: "草稿写到哪儿算数？问最后一个存盘成功的检查点。每步产物写入成功后再记录完成标记。恢复时沿固定流程寻找第一个未完成阶段；中途写坏的产物应在记录标记前被检测出来。"
+description: "问最后一个存盘成功的检查点。每步产物写入成功后再记录完成标记。恢复时沿固定流程寻找第一个未完成阶段；中途写坏的产物应在记录标记前被检测出来。"
 pubDate: "2026-12-07"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-07，实际撰写并上线于 2026-12-12。
 
 资料抓取已经提交，草稿还没写完，服务便重启了。恢复器要找的是第一项没有可靠产物的工作。把“已开始”和“已提交”在记录里分清，就能少做一次重复调用。
 
-## 运行实验
-
-将示例保存为 `WorkflowCheckpoint.java`，用 JDK 17 执行 `java WorkflowCheckpoint.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowCheckpoint.java`
 
 ```java
 import java.util.*;
@@ -36,7 +33,7 @@ public class WorkflowCheckpoint {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 draft

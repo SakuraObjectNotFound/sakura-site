@@ -3,22 +3,20 @@ title: "用产品编号检验 Elasticsearch 混合检索"
 description: "商品编号只差一位，邻居家的货就来了。给 LangChain4j 1.11.0 的 Elasticsearch 混合检索出一道认货题。"
 pubDate: 2026-02-05
 firstPublished: 2026-12-12
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 ai: {"kind": "news", "eventDate": "2026-02-04", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.11.0", "publisher": "langchain4j"}
 tags: ["AI News", "langchain4j"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-02-05，本文首次发布于 2026-12-12。
-
-## 这次发布改了什么
 2 月 4 日的 LangChain4j 1.11.0 在 Elasticsearch 集成中加入了混合检索。型号与故障描述混在一个问句时，词项和语义两条检索路径各有可观察的贡献。
 
-## 在自己的项目里怎样验证
+## 型号只差一位
+
 准备三份维修笔记，其中一份精确包含型号，一份只描述相同症状，一份是外观相似的另一型号。对精确型号、症状改写和两者组合各跑一次，记录召回列表、合并名次和文档 ID。
 
-这是为本篇设计的升级验收练习。结果需以你使用的模型、依赖和设备为准。
+只改型号中的一位数，保留故障描述。若两次第一名完全相同，回看词项检索有没有把型号切碎。
 
 ## 资料与延伸阅读
 - [2026-02-04 · langchain4j 1.11.0](https://github.com/langchain4j/langchain4j/releases/tag/1.11.0)

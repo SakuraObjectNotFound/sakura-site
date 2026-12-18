@@ -6,14 +6,14 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "二十秒够把小王听成小黄，也够把十听成四。用一段获准使用的录音，逐项核对人名、数字和说话人。"
 ---
 
-## Prepare the exercise
+## How many copies were finally ordered?
 
-Speaker A says, “I’m Jilin. Order 15 copies.” B corrects them: “Fifteen was the original plan. The final order is 12.” Deliberately use “Gillian ordered 15, final order 12” as the candidate transcript and omit the turn boundary. Keep the script separate from the candidate. Identify uncertainties, then listen back. For the text exercise, mark the fictional speaker turns by hand.
+Speaker A says, “I’m Qi Lin. Order 15 copies.” B corrects them: “Fifteen was the original plan. The final order is 12.” Deliberately use “Qilin ordered 15, final order 12” as the candidate transcript and omit the turn boundary. Keep the script separate from the candidate. Identify uncertainties, then listen back. For the text exercise, mark the fictional speaker turns by hand.
 
 ## Try it
 

@@ -1,18 +1,15 @@
 ---
 title: "把文档扇出任务控制在剩余配额内"
-description: "文档一拆十，今天的配额还够几份？一次输入五十份文档可能触发五十次模型调用。先按稳定顺序去重并截取本轮名额，把剩余文档留在未处理清单中。"
+description: "一次输入五十份文档可能触发五十次模型调用。先按稳定顺序去重并截取本轮名额，把剩余文档留在未处理清单中。"
 pubDate: "2026-12-08"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-08，实际撰写并上线于 2026-12-12。
 
 资料清单里重复出现同一份文档，而这一轮只有几个处理名额。先去重，再按原顺序分配额度，才能解释为什么某份文件进了队列、另一份还在等。
 
-## 运行实验
-
-将示例保存为 `WorkflowFanout.java`，用 JDK 17 执行 `java WorkflowFanout.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowFanout.java`
 
 ```java
 import java.util.*;
@@ -33,7 +30,7 @@ public class WorkflowFanout {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 [a, b]

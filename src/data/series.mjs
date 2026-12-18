@@ -33,3 +33,20 @@ export function excludedPage(url) {
   const slug = /^\/blog\/([^/]+)\/?$/.exec(path)?.[1];
   return (slug && isRecord(slug)) || /^\/labs\/[^/]+\/?$/.test(path) || /^\/(?:account|admin|404)\/?$/.test(path);
 }
+
+// Historical article IDs remain valid for bookmarks and their discussion threads.
+export const mergedArticles = new Map([
+  ['ai-onnx-flatten-axis0', 'ai-onnx-flatten-axis1'],
+  ['ai-onnx-flatten-axis2', 'ai-onnx-flatten-axis1'],
+  ['ai-onnx-flatten-axis3', 'ai-onnx-flatten-axis1'],
+  ['ai-onnx-flatten-default-axis', 'ai-onnx-flatten-axis1'],
+  ['ai-onnx-flatten-negative-axis4', 'ai-onnx-flatten-axis1'],
+  ['ai-onnx-thresholdedrelu-default', 'ai-onnx-thresholdedrelu'],
+  ['ai-onnx-thresholdedrelu-example', 'ai-onnx-thresholdedrelu'],
+  ['java-extract-cents', 'java-workshop-money-scale'],
+]);
+
+export function mergedHref(slug, lang) {
+  const target = mergedArticles.get(slug);
+  if (target) return (lang === 'zh' ? '/zh' : '') + '/blog/' + target + '/?from=' + slug + '#case-' + slug;
+}

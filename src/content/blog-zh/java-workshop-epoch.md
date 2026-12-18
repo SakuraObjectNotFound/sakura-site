@@ -1,20 +1,18 @@
 ---
 title: "把负时间戳拆成秒与毫秒"
-description: "把时针拨到纪元前一毫秒，秒数和余数怎么分？历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
+description: "历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-03-22，本文首次发布于 2026-12-12。
+纪元前一毫秒还在上一秒内。把它记成第 -1 秒的第 999 毫秒，两部分相加就能还原原始时间戳。
 
-历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.time.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 -1
@@ -39,7 +37,7 @@ class Demo {
 
 历史事件的交换格式有两个字段，整秒和 0 到 999 的毫秒偏移。我故意把向零取整的商与非负余数拼在一起，看看一次看似无害的修正会丢掉什么。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 for (long ms : new long[]{-1001, -1000, -1, 1}) {

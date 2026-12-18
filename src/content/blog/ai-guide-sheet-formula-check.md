@@ -6,12 +6,12 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "work"}
 tags: ["AI Guide", "Workflows"]
 featured: false
-updatedDate: 2026-12-12
+updatedDate: "2026-12-18"
 draft: false
 summaryZh: "公式入职第一天，安排三场面试。普通值、零数量、新增行，轮流问问 Excel 或 Sheets 算得对不对。"
 ---
 
-## Prepare the exercise
+## Three edits that test the formula
 
 Enter headers Item, Quantity and Price in A1:C1. The next rows are Notebook, 2, 8 and Pen, 3, 4. Calculate the expected total first: two times eight plus three times four equals 28. Work in a copy and give the assistant just this column layout.
 

@@ -7,9 +7,10 @@ ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
+updatedDate: "2026-12-18"
 ---
 
-## 练习与核对
+## 负责人待定时怎样填表
 
 便条写着“周五更新价格表，负责人待定”。约定 action 和 owner 两个键都必填，owner 可为空。候选 A 为 {"action":"更新价格表","owner":"Lee"}，候选 B 为 {"action":"更新价格表","owner":null}。先只检查键与类型，再逐值找证据。两条都能通过第一关，第二关只有 B 有依据。把便条改成“Lee 确认负责”后重新评分。
 

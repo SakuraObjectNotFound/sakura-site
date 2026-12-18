@@ -1,18 +1,15 @@
 ---
 title: "给子步骤传递剩余时间预算"
-description: "总共只剩两秒，每个子任务都想再要两秒。父请求只剩两秒时，给检索步骤配置十秒超时会拖住整条链。用同一单调时钟的毫秒值比较局部上限和剩余时间，零表示跳过。"
+description: "父请求只剩两秒时，给检索步骤配置十秒超时会拖住整条链。用同一单调时钟的毫秒值比较局部上限和剩余时间，零表示跳过。"
 pubDate: "2026-12-08"
-updatedDate: "2026-12-12"
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "Agent Workflows"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-12-08，实际撰写并上线于 2026-12-12。
 
 用户请求只剩两秒，下一个检索步骤却默认能等十秒。开工前重新算一次剩余额度，把较短的时限传下去，子任务才会和调用它的人在同一刻收手。
 
-## 运行实验
-
-将示例保存为 `WorkflowStepDeadline.java`，用 JDK 17 执行 `java WorkflowStepDeadline.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java WorkflowStepDeadline.java`
 
 ```java
 import java.util.*;
@@ -34,7 +31,7 @@ public class WorkflowStepDeadline {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 20

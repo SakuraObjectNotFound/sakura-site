@@ -1,18 +1,15 @@
 ---
 title: "在检索评测里还原当时可见的版本"
-description: "拿今天的资料考昨天的检索器，考卷里就藏了答案。用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
+description: "用今天的手册回答去年的问题会泄露未来信息。固定评测截止日，筛选已发布的快照；多版本文档还应按文档 ID 取当时最新版本。"
 pubDate: "2026-08-29"
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "AI", "RAG Evaluation"]
+firstPublished: 2026-12-12
 ---
-
-> 系列编排日期为 2026-08-29，实际撰写并上线于 2026-12-12。
 
 用七月的问题回放检索时，八月才补进手册的一条说明很容易让系统答得格外好。先冻结答题当天可见的版本，再比较候选段落，分数才对应当时能做的判断。
 
-## 运行实验
-
-将示例保存为 `RagFreshness.java`，用 JDK 17 执行 `java RagFreshness.java`。两个样例在本地运行，断言失败时程序会报出实际值。
+## Java 17 · `java RagFreshness.java`
 
 ```java
 import java.time.*;
@@ -34,7 +31,7 @@ public class RagFreshness {
 }
 ```
 
-## 检查结果
+**输出**
 
 ```text
 true
@@ -47,7 +44,7 @@ false
 
 站内公告在三月一日发布，三月十日起撤回，替代公告要到三月十二日才出现。有人在十一日问了问题。今天重跑检索时，哪一版可以当作当时可见的证据？
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 String issued = "2025-03-01", removed = "2025-03-10";

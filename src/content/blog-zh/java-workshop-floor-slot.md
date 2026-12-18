@@ -1,20 +1,18 @@
 ---
 title: "环形缓冲区向后移动一格"
-description: "从零号座位往后退一步，环形队伍可没有负一号。游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
+description: "游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-06-10，本文首次发布于 2026-12-12。
+八个槽位排成一圈。从下标 0 后退一步，手指会落在 7。把这一格写成测试，比只测向前绕圈更容易发现负余数。
 
-游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 class Demo {
     public static void main(String[] args) {
@@ -25,7 +23,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 7
@@ -37,7 +35,7 @@ class Demo {
 
 最近八条消息放在固定数组里。读者晚到一圈，请求序号 2，此时槽 2 的内容早已变成 10。我在槽位旁多保存一个数，看看究竟是哪一次写入。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 long[] tag = new long[8];

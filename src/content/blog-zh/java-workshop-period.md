@@ -1,20 +1,18 @@
 ---
 title: "同一天数在日历月份里走多远"
-description: "同样走这么多天，二月和三月给出的答案一样吗？续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
+description: "续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
-updatedDate: 2026-12-15
+updatedDate: "2026-12-18"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
 ---
 
-资料归档日为 2026-08-11，本文首次发布于 2026-12-12。
+从平年的 2 月 1 日算起，28 天后正好是 3 月 1 日。从 3 月 1 日再走 28 天，日期却还留在三月。
 
-续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。
+## Java 17 · `java Demo.java`
 
-## 把三个输入交给 Java 17
-把代码保存为 `Demo.java`，运行 `java Demo.java`。每一行输出对应数组里同一位置的输入。
 ```java
 import java.time.*;
 
@@ -27,7 +25,7 @@ class Demo {
 }
 ```
 
-## 核对输出
+**输出**
 
 ```text
 2024-02-29
@@ -39,7 +37,7 @@ class Demo {
 
 订阅从一月最后一天开始。二月如期收到提醒，三月却提前两天响了。我把“从上次继续”和“从签约日重算”写成两条并行时间线。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+[完整代码与输出](/downloads/sakura-java-labs-20261215.zip) · 以下片段放在 `main` 末尾。
 
 ```java
 var anchor = LocalDate.of(2024, 1, 31);
