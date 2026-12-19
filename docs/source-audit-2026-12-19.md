@@ -23,6 +23,6 @@
 
 ## 上线内容
 
-- [Codex 重置追踪](https://objectnotfound.top/zh/ai/codex-reset/)位于 AI 专栏。公开事件来自 [Codex Reset Radar](https://codexreset.today/zh/) 的[开发者接口](https://codexreset.today/reset-events.json)，为第三方整理，与 OpenAI 无关。另提供[独立时间线](https://codex-reset.com/zh/)供读者复查。Worker 只拉取固定公开地址，筛选事件类型、时间与来源并缓存 5 分钟。页面只在可见时定期刷新，离线可读最近缓存或带日期的内置快照。手填用量只留在浏览器，日历文件在本地生成。
+- [Codex 重置追踪](https://objectnotfound.top/zh/ai/codex-reset/)位于 AI 专栏。公开时间线和预测来自 [codex-reset.com](https://codex-reset.com/) 的[开发者接口](https://codex-reset.com/developers/)，由第三方整理。本站 <code>GET /api/codex-reset</code> 在返回值中保留 <code>source</code>。Worker 按需读取 <code>/api/timeline</code> 和 <code>/api/forecast</code>，全站共用五分钟缓存。只统计已确认的常规重置，储备额度与预告单列。页面只在可见时定期刷新，离线可读最近缓存或带日期的内置快照。手填用量只留在浏览器，日历文件在本地生成。
 - [Gemini Helium](https://objectnotfound.top/zh/blog/gemini-helium-free-tier/)分别引用[英文公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/)、[中文公告](https://china.googleblog.com/2026/12/gemini-helium.html)和[开发者价目表](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium)。[Gemini Decision 2](https://objectnotfound.top/zh/blog/gemini-decision-2-document-checks/)依据[项目公告](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/)和[接口说明](https://ai.google.dev/gemini-api/docs/decisions-api)，使用虚构单据。发布日期为本站撰写日，情报时间线使用官方事件日期。
 - 本地构建生成 1,191 页，站点地图收录 1,174 个地址。78 项 Node 测试、30 项浏览器测试通过。逐页检查 956 个页面，主出处、外部链接与内容文件一致。

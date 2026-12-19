@@ -197,6 +197,9 @@ class ReadingInterface(unittest.TestCase):
                   "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
                                               "review":{"choices":["glm"],"next":["glm","local"]}},
                   "models":{"glm":"GLM", "zai":"glm-4.7-flash", "silicon":"Qwen/Qwen3-8B","sfZ1":"THUDM/GLM-Z1-9B-0414"},
+                  "inbox":{"sources":{"OpenAI":{"status":"ok","checked":1797320918417}},
+                           "items":[{"title":"<b>New model</b>","date":1797320918417,"source":"OpenAI",
+                                     "url":"https://openai.com/index/example","topic":"模型"}]},
                   "daily":{"day":"2026-12-15","status":"done","last":{
                       "date":"2026-12-15","total":85,"checkedAt":1797320918417,"zero":["Qwen/Qwen3-8B"],
                       "promo":[],"review":[],"comparedWith":"2026-12-14","added":[],"removed":["A/B"],
@@ -229,6 +232,10 @@ class ReadingInterface(unittest.TestCase):
         page.route("**/api/community/**", respond)
         page.goto(self.base + "/zh/admin/#staff-sakura")
         expect(page.locator("#sakura-usage")).to_contain_text("7,200")
+        page.locator("#sakura-total").click()
+        page.locator("#sakura-inbox select").select_option("模型")
+        expect(page.locator("#sakura-inbox a")).to_contain_text("<b>New model</b>")
+        expect(page.locator("#sakura-inbox b")).to_have_count(0)
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
         expect(page.locator("#sakura-models")).to_contain_text("站内检索")

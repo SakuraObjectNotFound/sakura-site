@@ -3,17 +3,19 @@ import { redirectSample } from './redirect-sample.js';
 import { publicRead } from './public-reads.js';
 import { onRequest } from './community.js';
 import { codexEvents } from './codex-events.js';
+import { runCollection } from './news-inbox.js';
 import { runDaily } from './sakura-daily.js';
 
 const communityPrefix = '/api/community/';
 
 export default {
-  async scheduled(_controller, env) {
-    await runDaily(env);
+  async scheduled(controller, env) {
+    if (controller.cron === '45 * * * *') return runCollection(env.NEWS_INBOX,controller.scheduledTime);
+    if (controller.cron === '15 0 * * *') await runDaily(env);
   },
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
-    if (path === '/api/codex-reset') return codexEvents(request, ctx);
+    if (path === '/api/codex-reset') return codexEvents(request, ctx, env);
     if (path.startsWith('/sakura-data/')) return new Response(null,{status:404});
     if (!path.startsWith(communityPrefix)) {
       const redirect = await redirectSample(request, env.ASSETS);

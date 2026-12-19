@@ -8,6 +8,8 @@ Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.z
 
 [Contact the editor](https://objectnotfound.top/contact/) · [Site audit, 17 December 2026](docs/site-audit-2026-12-17.md) · [Bilingual editorial review, 18 December 2026](docs/content-review-2026-12-18.md) · [Publication plan](docs/promotion-plan-2026-12-13.md). Both reports are in Chinese.
 
+[Codex reset tracker](https://objectnotfound.top/ai/codex-reset/) uses data from [codex-reset.com](https://codex-reset.com/). The [private story inbox](docs/news-inbox.md) collects links only. Drafting begins on the owner’s request.
+
 ## Stack
 
 - Astro 5 + Markdown content collections

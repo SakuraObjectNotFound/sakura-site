@@ -19,17 +19,25 @@ const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
       <div class="lead">
         <h2 id="signal-title">{t('最近一次公开重置记录','Latest public reset record')}</h2>
         <strong id="elapsed">—</strong>
-        <a id="event-link" href="https://codexreset.today/">{t('查看数据源','View feed source')} ↗</a>
+        <a id="event-link" href="https://codex-reset.com/">{t('查看数据源','View feed source')} ↗</a>
       </div>
       <div class="counts">
         <div><span>{t('近 30 天重置日','Reset days in 30 days')}</span><b id="days">—</b></div>
         <div><span>{t('近 6 次间隔中位数','Median of last 6 gaps')}</span><b id="gap">—</b></div>
+      </div>
+      <div class="outlook" id="outlook" hidden>
+        <div id="prediction" hidden>
+          <span>{t('公开重置概率估计','Estimated reset probability')}</span>
+          <strong id="prediction-values"></strong>
+        </div>
+        <a id="deadline" hidden target="_blank" rel="noreferrer"></a>
       </div>
       <div class="sync">
         <span id="feed-state" role="status">{t('正在读取公开数据…','Loading public data…')}</span>
         <button id="refresh" type="button">{t('刷新','Refresh')} ↻</button>
       </div>
     </section>
+    <small class="credit">{t('数据','Data')} · <a href="https://codex-reset.com/">codex-reset.com</a></small>
     <p class="note">{t('统计只计数据源标为已确认的常规重置，按 UTC 日期去重。间隔仅供回顾。你的额度和下次恢复时间以账号面板为准。','Counts use distinct UTC dates marked as confirmed cycle resets by the feed. Past gaps describe history. Check your account for actual availability and timing.')}</p>
     <section class="personal">
       <h2>{t('我的额度窗口','My usage windows')}</h2>
@@ -65,7 +73,7 @@ const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
           <option value="all">{t('全部记录','All records')}</option>
           <option value="cycle">{t('常规重置','Cycle resets')}</option>
           <option value="banked">{t('储备重置','Banked resets')}</option>
-          <option value="report">{t('社区报告','Community reports')}</option>
+          <option value="notice">{t('储备预告','Banked notices')}</option>
         </select>
       </div>
       <ol id="events"></ol>
@@ -73,9 +81,8 @@ const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
     </section>
     <footer>
       <h2>{t('怎样读这张表','How to read this page')}</h2>
-      <p>{t('储备重置指可留待使用的权益，具体期限请查账号。社区报告尚待核实。这里不会根据发布预告提前认定额度已经恢复。','A banked reset can be saved for later. Check your account for expiry. Community reports are unverified. Announcements alone do not count as completed resets.')}</p>
-      <p>{t('来源','Source')} · <a href="https://codexreset.today/">Codex Reset Radar (codexreset.today)</a> · {t('非官方，与 OpenAI 无关。打开页面后每 5 分钟尝试刷新。','Unofficial and unaffiliated with OpenAI. Refreshes every five minutes while the page is visible.')}</p>
-      <p><a href="https://codex-reset.com/">{t('对照另一条时间线','Compare another timeline')} ↗</a>　<a href="https://developers.openai.com/codex/cli/slash-commands">{t('Codex 命令说明','Codex CLI commands')} ↗</a>　<a href="https://status.openai.com/">{t('服务状态','Service status')} ↗</a></p>
+      <p>{t('储备重置指可留待使用的权益，具体期限请查账号。预告和概率不计入重置次数。页面可见时每 5 分钟检查更新。','A banked reset can be saved for later. Check your account for expiry. Notices and estimates do not count as resets. Updates every five minutes while visible.')}</p>
+      <p><a href="https://developers.openai.com/codex/cli/slash-commands">{t('Codex 命令说明','Codex CLI commands')} ↗</a>　<a href="https://status.openai.com/">{t('服务状态','Service status')} ↗</a></p>
     </footer>
   </div>
 </BaseLayout>
@@ -101,6 +108,10 @@ const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
   .dial::after{transform:rotate(90deg)}
   .dial span{position:absolute;top:28%;right:28%;width:9px;aspect-ratio:1;border-radius:50%;background:#ffe3a4;box-shadow:0 0 12px #e6db8c}
   .counts{display:flex;justify-content:space-around;gap:1rem}.counts b{display:block;font-size:1.55rem}
+  .outlook:not([hidden]){grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.6rem 1.5rem;flex-wrap:wrap;border-top:1px solid #ffffff38;padding-top:1rem}
+  .outlook span{font-size:.88rem;color:#d4e7df;margin-right:1rem}
+  .outlook strong{font-variant-numeric:tabular-nums;display:inline-block}
+  #deadline{color:#ffe3a4}.credit{display:block;color:var(--muted);font-size:.82rem}
   .sync{grid-column:1/-1;border-top:1px solid #ffffff38;padding-top:.8rem;font-size:.82rem}
   .sync button{background:transparent;color:inherit;border-color:#ffffff69;padding:.25rem .8rem;min-height:36px}
   .note,footer p{font-size:.88rem;color:var(--muted)}

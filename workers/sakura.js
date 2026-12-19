@@ -1,3 +1,4 @@
+import { inboxKey } from './news-inbox.js';
 import { budget } from './sakura-budget.js';
 import { directAnswer } from './sakura-tools.js';
 import { byTask, planQuestion, orderFor, routeSummary, validChanges } from './sakura-routing.js';
@@ -66,13 +67,14 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
     }
     const state = await budget(env,post ? {op:'mode',mode:input.mode,version:input.version,changes:input.changes} : {op:'status'});
     if (state.error) return json(state,409);
-    const [service,report]=await Promise.all([
-      backend('/assistant').catch(()=>null),budget(env,{op:'priceRead'}).catch(()=>null)
+    const [service,report,inbox]=await Promise.all([
+      backend('/assistant').catch(()=>null),budget(env,{op:'priceRead'}).catch(()=>null),
+      env.NEWS_INBOX?.get(inboxKey,'json').catch(()=>null)
     ]);
     const local=service?.available === true;
     const daily=report?.day && typeof report.day==='string' ? report : {};
     const locked = env.SEARCH_AI === 'off';
-    return json({...state,daily,models,tools:toolCatalog(env),local,locked,routes:routeSummary(models,state,local,locked),
+    return json({...state,daily,inbox,models,tools:toolCatalog(env),local,locked,routes:routeSummary(models,state,local,locked),
       issues:providerIssues(env,country),deployment:env.CF_VERSION_METADATA?.id?.slice(0,8)});
   }
   if (!post) {

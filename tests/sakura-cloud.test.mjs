@@ -63,6 +63,19 @@ function fixture(account = owner) {
   return f;
 }
 
+test('story leads stay private even from invited readers and delegated moderators',async()=>{
+  for(const user of [member,{...member,moderator:1,delegated:1},owner]){
+    const f=fixture(user);
+    let reads=0;
+    f.env.NEWS_INBOX={get:async()=>{reads++;return {items:['private lead']};}};
+    assert.equal((await f.run()).inbox,undefined);
+    const result=await f.run(null,true);
+    if(user===owner) assert.deepEqual(result.inbox.items,['private lead']);
+    else assert.equal(result.code,403);
+    assert.equal(reads,user===owner?1:0);
+  }
+});
+
 test('Sakura admits owner without invite and invited reader, never forwards credentials or raw excerpts', async () => {
   for (const user of [owner,member]) {
     const f = fixture(user);

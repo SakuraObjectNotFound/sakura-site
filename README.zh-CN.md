@@ -8,6 +8,8 @@
 
 [联系站长](https://objectnotfound.top/zh/contact/) · [2026 年 12 月 17 日全站审核](docs/site-audit-2026-12-17.md) · [2026 年 12 月 18 日双语逐篇审核](docs/content-review-2026-12-18.md) · [30 天推广计划](docs/promotion-plan-2026-12-13.md)
 
+[Codex 重置追踪](https://objectnotfound.top/zh/ai/codex-reset/) 使用 [codex-reset.com](https://codex-reset.com/) 公开数据。[站长选题库](docs/news-inbox.md)只收集订阅线索，写稿须等站长明确提出。
+
 ## 技术栈
 
 - Astro 5 + Markdown content collections

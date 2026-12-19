@@ -17,11 +17,13 @@ function save(name, value) {
   } catch { return false; }
 }
 
-const labels = {cycle:t('常规重置','Cycle reset'),banked:t('储备重置','Banked reset'),report:t('社区报告 · 待核实','Community · unverified')};
-const verified = data => data?.events?.length && Number.isFinite(data.generated) &&
+const labels = {cycle:t('常规重置','Cycle reset'),banked:t('储备重置','Banked reset'),notice:t('储备预告','Banked notice')};
+const safeLink = url => typeof url === 'string' && /^https:\/\/(?:x\.com|codex-reset\.com|(?:status\.)?openai\.com)\//.test(url);
+const verified = data => data?.source === 'https://codex-reset.com/' && Array.isArray(data.events) &&
+  Number.isFinite(data.generated) && data.generated <= Date.now()+300000 &&
   data.events.some(e => e?.kind === 'cycle') && data.events.every(e =>
-    Object.hasOwn(labels,e.kind) && Number.isFinite(e.time) && e.time <= data.generated &&
-    /^https:\/\/(?:x\.com|codex-resets\.com|www\.linkedin\.com|openai\.com)\//.test(e.url));
+    e && Object.hasOwn(labels,e.kind) && e.time >= Date.UTC(2024,0,1) && Number.isFinite(e.time) && e.time <= data.generated &&
+    safeLink(e.url));
 let feed, count = 6;
 function historyList() {
   const kind = el('kind').value;
@@ -46,6 +48,22 @@ function historyList() {
   if (!entries.length) list.textContent = t('暂无可显示的记录','No records available');
   el('more').hidden = entries.length <= count;
 }
+function forecast(value) {
+  const card = el('outlook'), prediction = el('prediction'), deadline = el('deadline');
+  card.hidden = prediction.hidden = deadline.hidden = true;
+  deadline.removeAttribute('href');
+  if (!Number.isFinite(value?.at) || value.at > Date.now()+300000 || Date.now()-value.at > 3600000) return;
+  if ([value.day,value.twoDays].every(p=>Number.isInteger(p) && p>=0 && p<=100)) {
+    el('prediction-values').textContent = '24h '+value.day+'%  ·  48h '+value.twoDays+'%';
+    card.hidden = prediction.hidden = false;
+  }
+  const end = value.deadline?.end;
+  if (Number.isFinite(end) && end>Date.now() && end<8640000000000000 && safeLink(value.deadline.url)) {
+    deadline.textContent = t('预告最晚时间 · 尚待确认','Announced deadline · pending')+'  '+fmt.format(end)+' ↗';
+    deadline.href = value.deadline.url;
+    card.hidden = deadline.hidden = false;
+  }
+}
 function render(data, cached) {
   feed = data;
   const cycles = data.events.filter(e=>e.kind === 'cycle');
@@ -62,6 +80,7 @@ function render(data, cached) {
   const stale = Date.now() - data.generated > 3600000;
   el('feed-state').textContent = (cached ? t('离线记录','Saved copy') : stale ? t('数据可能已过时','Possibly stale') : t('来源更新','Feed updated'))+
     ' · '+fmt.format(data.generated)+' · '+fmt.resolvedOptions().timeZone;
+  forecast(cached || stale ? null : data.outlook);
   historyList();
 }
 async function refresh() {
@@ -74,7 +93,7 @@ async function refresh() {
     const data = await response.json();
     if (!verified(data) || (feed && feed.generated>data.generated)) throw Error();
     render(data,false);
-    save('events',data);
+    save('events-v2',data);
   } catch {
     if (feed) render(feed,true);
     else {
@@ -86,11 +105,12 @@ async function refresh() {
 el('refresh').onclick = refresh;
 el('kind').onchange = () => { count=6;historyList(); };
 el('more').onclick = () => { count+=12;historyList(); };
-const cached = load('events');
+const cached = load('events-v2');
 render(verified(cached) && cached.generated > snapshot.generated ? cached : snapshot,true);
 refresh();
 let lastPoll = Date.now();
 function poll() {
+  if (!el('outlook').hidden) forecast(feed.outlook);
   if (!document.hidden && Date.now()-lastPoll >= 300000) {
     lastPoll=Date.now();refresh();
   }

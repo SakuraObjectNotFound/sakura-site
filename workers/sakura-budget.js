@@ -1,3 +1,4 @@
+import { pollResets } from './codex-events.js';
 import { siliconModels, tools, activeTool, isSilicon, tokenReserve } from './sakura-models.js';
 
 // One object for the whole production Worker, including all languages and both model tasks.
@@ -117,6 +118,11 @@ export function transition(previous, input, now) {
 export class SakuraBudget {
   constructor(ctx) { this.storage = ctx.storage; }
   async fetch(request) {
+    if (request.method === 'GET' && new URL(request.url).pathname === '/signals') {
+      // Share a single in-flight poll across data centres without blocking account requests.
+      this.poll ??= pollResets(this.storage).finally(() => { this.poll = null; });
+      return Response.json(await this.poll);
+    }
     const input = await request.json();
     const result = await this.storage.transaction(async txn => {
       if (input.op === 'priceRead' || input.op === 'priceClaim' || input.op === 'priceSave') {

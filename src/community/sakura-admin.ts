@@ -2,6 +2,10 @@ import { api } from './account';
 import { sakuraLabels, type SakuraRoute } from './sakura-labels';
 
 type Overview = {
+  inbox?: {
+    items:Array<{title:string;url:string;date:number;updatedOnly:boolean;source:string;topic:string}>;
+    sources:Record<string,{status:string;checked:number;ok?:number}>;
+  };
   daily?: {day?:string;status?:string;started?:number;last?:{
     date:string;total:number;checkedAt:number;zero:string[];promo:string[];review:string[];
     comparedWith?:string;added:string[];removed:string[];risks:Array<{name:string;status:string}>;
@@ -46,6 +50,56 @@ export function setupSakuraAdmin(zh:boolean) {
   };
   const explain = (s:string) => issues[s] || s;
   let version = 0, epoch = 0, savedMode = '';
+  function displayInbox(data:Overview['inbox']) {
+    const out=el('inbox');
+    out.replaceChildren();
+    el('total').textContent=data ? t(data.items.length+' 条',data.items.length+' links') : '—';
+    if(!data) {
+      out.textContent=t('选题库暂不可用。','Inbox unavailable.');
+      return;
+    }
+    const topics:Record<string,string>={'研究':'Research','模型':'Models','应用':'Applications','实训':'Practice','编程助手':'Coding assistants'};
+    const label=(key:string)=>zh ? key : topics[key] || key;
+    const checks=Object.entries(data.sources);
+    const errors=checks.filter(([,state])=>state.status==='error').map(([name])=>name);
+    const fmt=new Intl.DateTimeFormat(zh?'zh-CN':'en-GB',{dateStyle:'medium',timeStyle:'short'});
+    if(checks.length) {
+      const status=document.createElement('p');
+      status.textContent=t('最近检查 ','Last checked ')+fmt.format(Math.max(...checks.map(([,s])=>s.checked)))+
+        ' · '+checks.length+t(' 个订阅源',' feeds')+(errors.length?t(' · 待重试 ',' · Retrying ')+errors.join(', '):'');
+      out.append(status);
+    }
+    const filter=document.createElement('select');
+    filter.setAttribute('aria-label',t('选题分类','Filter by topic'));
+    filter.add(new Option(t('全部主题','All topics'),''));
+    for(const key of new Set(data.items.map(i=>i.topic))) filter.add(new Option(label(key),key));
+    const list=document.createElement('ol');
+    const more=document.createElement('button');
+    more.type='button';
+    more.textContent=t('再看 15 条','Show 15 more');
+    out.append(filter,list,more);
+    function draw() {
+      const rows=data!.items.filter(i=>!filter.value || i.topic===filter.value);
+      const start=list.childElementCount;
+      for(const item of rows.slice(start,start+15)) {
+        const line=document.createElement('li');
+        const meta=document.createElement('small');
+        meta.textContent=[label(item.topic),item.source,
+          (item.updatedOnly?t('更新 ','Updated '):'')+fmt.format(item.date)].join(' · ');
+        const a=document.createElement('a');
+        if(/^https:\/\//.test(item.url)) a.href=item.url;
+        a.rel='noreferrer';
+        a.target='_blank';
+        a.textContent=item.title+' ↗';
+        line.append(meta,document.createElement('br'),a);
+        list.append(line);
+      }
+      more.hidden=list.childElementCount>=rows.length;
+    }
+    filter.onchange=()=>{list.replaceChildren();draw();};
+    more.onclick=draw;
+    draw();
+  }
   function displayDaily(state:Overview['daily']) {
     const out=el('daily');
     out.replaceChildren();
@@ -89,6 +143,7 @@ export function setupSakuraAdmin(zh:boolean) {
     out.append(more);
   }
   function display(s:Overview) {
+    displayInbox(s.inbox);
     displayDaily(s.daily);
     version = s.version;
     for (const key of Object.keys(changes)) delete changes[key];
@@ -239,7 +294,7 @@ export function setupSakuraAdmin(zh:boolean) {
       epoch++;
       panel.open = false;
       input.value = '';
-      for (const id of ['health','models','routes','result','usage','mode','probe','daily']) el(id).replaceChildren();
+      for (const id of ['health','models','routes','result','usage','mode','probe','daily','inbox','total']) el(id).replaceChildren();
     }
   };
 }

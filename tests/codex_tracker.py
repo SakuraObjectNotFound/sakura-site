@@ -20,9 +20,11 @@ class CodexTracker(unittest.TestCase):
                     browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
                     base = f'http://127.0.0.1:{server.server_port}'
                     now = int(time.time() * 1000)
-                    data = {'generated': now, 'events': [
+                    data = {'source': 'https://codex-reset.com/', 'generated': now,
+                            'outlook': {'at': now, 'day': 0, 'twoDays': 20,
+                                        'deadline': {'end': now + 300000, 'url': 'https://x.com/example'}}, 'events': [
                         {'kind': kind, 'time': now - 86400000 * (n+1), 'url': 'https://x.com/example/status/1'}
-                        for n, kind in enumerate(['cycle', 'report', 'banked'] + ['cycle'] * 8)
+                        for n, kind in enumerate(['cycle', 'notice', 'banked'] + ['cycle'] * 8)
                     ]}
                     for width, prefix in [(320, '/zh'), (1320, '')]:
                         with self.subTest(width=width):
@@ -32,7 +34,10 @@ class CodexTracker(unittest.TestCase):
                             expect(page.locator('#events li')).to_have_count(6)
                             page.locator('#more').click()
                             expect(page.locator('#events li')).to_have_count(11)
-                            page.locator('#kind').select_option('report')
+                            expect(page.locator('.credit a')).to_be_visible()
+                            expect(page.locator('#prediction')).to_contain_text('24h 0%')
+                            expect(page.locator('#deadline')).to_be_visible()
+                            page.locator('#kind').select_option('notice')
                             expect(page.locator('#events li')).to_have_count(1)
                             page.locator('[data-start]').first.click()
                             used = page.locator('input[type=number]').first
@@ -47,6 +52,7 @@ class CodexTracker(unittest.TestCase):
                             page.route('**/api/codex-reset', lambda route: route.fulfill(status=503))
                             page.reload()
                             expect(page.locator('#feed-state')).to_contain_text('离线' if prefix else 'Saved')
+                            expect(page.locator('#outlook')).to_be_hidden()
                             expect(used).to_have_value('45')
                             page.locator('[data-clear]').first.click()
                             expect(page.locator('[data-ics]').first).to_be_hidden()

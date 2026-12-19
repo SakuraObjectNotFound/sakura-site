@@ -1,0 +1,137 @@
+// One fixed feed per hour. Never send a reader's request or follow an article link.
+export const feeds = [
+  ['OpenAI', 'https://openai.com/news/rss.xml', '研究'],
+  ['Gemini', 'https://blog.google/innovation-and-ai/models-and-research/gemini-models/rss/', '模型'],
+  ['DeepMind', 'https://deepmind.google/blog/rss.xml', '研究'],
+  ['Hugging Face', 'https://huggingface.co/blog/feed.xml', '实训'],
+  ['Google AI', 'https://blog.google/innovation-and-ai/technology/ai/rss/', '应用'],
+  ['Spring AI', 'https://github.com/spring-projects/spring-ai/releases.atom', 'Java'],
+  ['LangChain4j', 'https://github.com/langchain4j/langchain4j/releases.atom', 'Java'],
+  ['MCP', 'https://github.com/modelcontextprotocol/modelcontextprotocol/releases.atom', 'MCP'],
+  ['Codex', 'https://github.com/openai/codex/releases.atom', '编程助手'],
+  ['Claude Code', 'https://github.com/anthropics/claude-code/releases.atom', '编程助手'],
+  ['Inside Java', 'https://inside.java/feed.xml', 'Java'],
+  ['Gemini CLI', 'https://github.com/google-gemini/gemini-cli/releases.atom', '编程助手'],
+].map(([name,url,topic])=>({name,url,topic}));
+export const inboxKey = 'inbox:v1';
+const day = 86400000;
+const lifetime = 60*day;
+// Suppress previously covered leads by canonical URL, not approximate topic.
+const covered = new Set([
+  'https://deepmind.google/blog/introducing-gemini-helium/',
+  'https://deepmind.google/blog/gemini-decision-2/',
+  'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
+  'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
+]);
+
+// Small multinomial Naive Bayes classifier trained on hand-labelled phrases.
+// Feed topic breaks ties. No model API, private prompts or access to publishing.
+const examples = {
+  '研究': 'research reasoning oversight science evaluation safety benchmark evaluating agents safety research paper researchers alignment interpretability experiments measuring',
+  '模型': 'introducing model gemini release gpt preview models audio introducing gemma voice open weights model qwen image video live embedding',
+  '实训': 'how to build tutorial guide training inference prompt deploying how fine tuning prompting optimization faster quantization serving using building',
+  '应用': 'customers business education students product using search android workspace teams teachers company tools enterprise everyday work app',
+  '编程助手': 'coding assistant code agent codex claude developers github coding cli terminal harness editor sdk',
+  'Java': 'java jdk spring jvm langchain4j java openjdk graalvm runtimes',
+  'MCP': 'model context protocol mcp mcp servers tools connectors',
+};
+const tokens = text => text.toLowerCase().match(/[a-z][a-z0-9]+/g) || [];
+const vocab = new Set();
+const classes = Object.entries(examples).map(([name,phrase])=>{
+  const counts = new Map(), words = tokens(phrase);
+  for (const w of words) {
+    vocab.add(w);
+    counts.set(w,(counts.get(w)||0)+1);
+  }
+  return {name,counts,n:words.length};
+});
+function classify(text,topic) {
+  const words = tokens(text).filter(w=>vocab.has(w));
+  let best=-Infinity, choice=topic;
+  for (const c of classes) {
+    let score = c.name===topic ? 0.5 : 0;
+    for (const word of words) score += Math.log((1+(c.counts.get(word)||0))/(c.n+vocab.size));
+    if (score>best) { best=score; choice=c.name; }
+  }
+  return choice;
+}
+
+function clean(s='') {
+  const entities = {amp:'&',apos:"'",quot:'"',lt:'<',gt:'>',nbsp:' '};
+  return s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1').replace(/<[^>]*>/g,' ')
+    .replace(/&(amp|apos|quot|lt|gt|nbsp|#\d{1,7}|#x[\da-f]{1,6});/gi,(_,entity)=>{
+      if (entity[0]!=='#') return entities[entity.toLowerCase()] || '';
+      const code = entity[1].toLowerCase()==='x' ? parseInt(entity.slice(2),16) : Number(entity.slice(1));
+      return code>0 && code<=0x10ffff ? String.fromCodePoint(code) : '';
+    }).replace(/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim();
+}
+
+function canonical(link,base) {
+  try {
+    const u = new URL(link);
+    if (u.origin!==base.origin || u.protocol!=='https:' || u.username || u.password ||
+        u.pathname==='/' || u.href.length>700) return;
+    if (u.hostname==='github.com' && !u.pathname.startsWith(base.pathname.replace(/\.atom$/,'/tag/'))) return;
+    // All supported feeds use path-based permalinks.
+    return u.origin+u.pathname;
+  } catch { return; }
+}
+
+// Only RSS/Atom metadata from our allowlist. No DTD, description or full text.
+export function headlines(xml,feed,now) {
+  if (xml.length>2000000 || !/<(?:rss|feed)\b/i.test(xml) || /<!DOCTYPE/i.test(xml)) throw Error('format');
+  const base = new URL(feed.url);
+  const release = base.hostname==='github.com';
+  const records = [];
+  let parsed=0, valid=0;
+  for (const match of xml.matchAll(/<(item|entry)\b[^>]*>([\s\S]*?)<\/\1>/gi)) {
+    if (++parsed>50) break;
+    const item = match[2].replace(/<(description|content|summary)\b[^>]*?(?:\/>|>[\s\S]*?<\/\1>)/gi,'');
+    const title = clean(item.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1]);
+    const link = clean(item.match(/<link\s+[^>]*?\bhref=["']([^"']+)["']/i)?.[1] ??
+                       item.match(/<link\b[^>]*>([^<]+)<\/link>/i)?.[1]);
+    const url = canonical(link,base);
+    const published = item.match(/<(?:pubDate|published)>([^<]+)</i)?.[1];
+    const date = Date.parse(published || item.match(/<updated>([^<]+)</i)?.[1]);
+    if (!url || !title || title.length>280 || !Number.isFinite(date) || date>now) continue;
+    valid++;
+    if (date<now-lifetime || (release && /(?:alpha|nightly|canary|snapshot)/i.test(title))) continue;
+    records.push({title,url,date,updatedOnly:!published,source:feed.name,
+      topic:release ? feed.topic : classify(title,feed.topic), collected:now});
+  }
+  if (!valid) throw Error('metadata');
+  return records;
+}
+
+const signature = item => (item.url.startsWith('https://github.com/') ? item.source+' '+item.title : item.title).toLowerCase().replace(/\s+/g,' ');
+export function merge(previous,incoming,now) {
+  const records = new Map(), titles = new Set(), counts = new Map();
+  for (const item of [...previous,...incoming]) {
+    if (item.date<now-lifetime || covered.has(item.url) || records.has(item.url) || titles.has(signature(item))) continue;
+    records.set(item.url,item);
+    titles.add(signature(item));
+  }
+  return [...records.values()].sort((a,b)=>b.date-a.date).filter(item=>{
+    const count = (counts.get(item.source)||0)+1;
+    counts.set(item.source,count);
+    return count<=30;
+  }).slice(0,240);
+}
+
+export async function runCollection(kv,now,send=fetch) {
+  const feed=feeds[Math.floor(now/3600000)%feeds.length];
+  const state=await kv.get(inboxKey,'json') || {items:[],sources:{}};
+  const prior=state.sources[feed.name];
+  if (prior?.checked>=now) return;
+  let added=[],status='ok';
+  try {
+    const res=await send(feed.url,{redirect:'error',signal:AbortSignal.timeout(14000),
+      headers:{Accept:'application/atom+xml, application/rss+xml, application/xml, text/xml',
+        'User-Agent':'objectnotfound-news/1.0 (+https://objectnotfound.top/contact/)'}});
+    if (!res.ok || Number(res.headers.get('content-length'))>2000000) throw Error('feed');
+    added=headlines(await res.text(),feed,now);
+  } catch { status='error'; }
+  state.items=merge(state.items,added,now);
+  state.sources[feed.name]={checked:now,status,ok:status==='ok'?now:prior?.ok||null};
+  await kv.put(inboxKey,JSON.stringify(state),{expirationTtl:61*86400});
+}
