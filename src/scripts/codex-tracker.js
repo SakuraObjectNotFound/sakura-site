@@ -48,26 +48,68 @@ function historyList() {
   if (!entries.length) list.textContent = t('暂无可显示的记录','No records available');
   el('more').hidden = entries.length <= count;
 }
-function forecast(value) {
-  const card = el('outlook'), prediction = el('prediction'), deadline = el('deadline');
-  card.hidden = prediction.hidden = deadline.hidden = true;
-  deadline.removeAttribute('href');
-  if (!Number.isFinite(value?.at) || value.at > Date.now()+300000 || Date.now()-value.at > 3600000) return;
+const nextTime = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {
+  month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23',
+});
+const zone = nextTime.resolvedOptions().timeZone;
+const by = end => t(nextTime.format(end)+' 前','By '+nextTime.format(end));
+const state = el('next-state');
+const countdown = el('public-clock');
+let target = null, validUntil = 0;
+function resetNext(label) {
+  target = null;
+  el('deadline').hidden = el('remaining').hidden = true;
+  el('announcement').removeAttribute('href');
+  countdown.textContent = '';
+  state.textContent = label;
+  state.hidden = false;
+}
+function clockTick() {
+  const now = Date.now();
+  if (validUntil && now>validUntil) {
+    validUntil = 0;
+    el('outlook').hidden = true;
+    resetNext(t('等待更新','Waiting for an update'));
+  }
+  if (!target) return;
+  if (target<=now) {
+    resetNext(t('预告时间已到，等待确认','Deadline reached · awaiting confirmation'));
+    return;
+  }
+  const seconds = Math.ceil((target-now)/1000);
+  countdown.textContent = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60]
+    .map(n=>String(n).padStart(2,'0')).join(':');
+}
+function forecast(value, loading=false) {
+  validUntil = 0;
+  const card = el('outlook');
+  card.hidden = true;
+  if (!Number.isFinite(value?.at) || value.at > Date.now()+300000 || Date.now()-value.at > 3600000) {
+    resetNext(loading ? t('正在核对预告…','Checking announcements…') : t('暂时无法核实','Unable to verify'));
+    return;
+  }
+  validUntil = value.at+3600000;
   if ([value.day,value.twoDays].every(p=>Number.isInteger(p) && p>=0 && p<=100)) {
     el('prediction-values').textContent = '24h '+value.day+'%  ·  48h '+value.twoDays+'%';
-    card.hidden = prediction.hidden = false;
+    card.hidden = false;
   }
   const end = value.deadline?.end;
-  if (Number.isFinite(end) && end>Date.now() && end<8640000000000000 && safeLink(value.deadline.url)) {
-    const time = document.createElement('time');
-    time.dateTime = new Date(end).toISOString();
-    time.textContent = fmt.format(end)+'\u00a0↗';
-    deadline.replaceChildren(t('预告截止（待确认）','Announced deadline · pending')+' ',time);
-    deadline.href = value.deadline.url;
-    card.hidden = deadline.hidden = false;
+  if (!Number.isFinite(end) || end<=0 || end>=8640000000000000 || !safeLink(value.deadline.url)) {
+    resetNext(t('时间暂未公布','Time not yet announced'));
+    return;
   }
+  target = end;
+  const time = el('deadline').querySelector('time');
+  time.dateTime = new Date(end).toISOString();
+  time.textContent = by(end);
+  time.title = fmt.format(end);
+  el('local-zone').textContent = zh && zone==='Asia/Shanghai' ? '北京时间' : zone;
+  el('announcement').href = value.deadline.url;
+  state.hidden = true;
+  el('remaining').hidden = el('deadline').hidden = false;
+  clockTick();
 }
-function render(data, cached) {
+function render(data, cached, loading=false) {
   feed = data;
   const cycles = data.events.filter(e=>e.kind === 'cycle');
   const latest = cycles[0];
@@ -83,7 +125,7 @@ function render(data, cached) {
   const stale = Date.now() - data.generated > 3600000;
   el('feed-state').textContent = (cached ? t('离线记录','Saved copy') : stale ? t('数据可能已过时','Possibly stale') : t('来源更新','Feed updated'))+
     ' · '+fmt.format(data.generated)+' · '+fmt.resolvedOptions().timeZone;
-  forecast(cached || stale ? null : data.outlook);
+  forecast(cached || stale ? null : data.outlook,loading);
   historyList();
 }
 async function refresh() {
@@ -109,15 +151,16 @@ el('refresh').onclick = refresh;
 el('kind').onchange = () => { count=6;historyList(); };
 el('more').onclick = () => { count+=12;historyList(); };
 const cached = load('events-v2');
-render(verified(cached) && cached.generated > snapshot.generated ? cached : snapshot,true);
+render(verified(cached) && cached.generated > snapshot.generated ? cached : snapshot,true,true);
 refresh();
 let lastPoll = Date.now();
 function poll() {
-  if (!el('outlook').hidden) forecast(feed.outlook);
+  clockTick();
   if (!document.hidden && Date.now()-lastPoll >= 300000) {
     lastPoll=Date.now();refresh();
   }
 }
+setInterval(()=>{if (!document.hidden) clockTick();},1000);
 setInterval(poll,30000);
 document.addEventListener('visibilitychange',poll);
 
