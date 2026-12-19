@@ -17,12 +17,32 @@ export const inboxKey = 'inbox:v1';
 const day = 86400000;
 const lifetime = 60*day;
 // Suppress previously covered leads by canonical URL, not approximate topic.
+const storyUrl = url => url.replace(/\/+$/, '');
 const covered = new Set([
+  'https://openai.com/index/how-much-water-and-electricity-does-ai-use',
   'https://deepmind.google/blog/introducing-gemini-helium/',
   'https://deepmind.google/blog/gemini-decision-2/',
+  'https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/',
+  'https://openai.com/index/human-oversight-of-ai-research',
+  'https://openai.com/index/introducing-gpt-live-1-2',
+  'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/',
+  'https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/',
+  'https://huggingface.co/blog/recall-eval',
+  'https://huggingface.co/blog/voice-code-bench',
+  'https://openai.com/index/introducing-gpt-6-3-astra',
+  'https://github.com/spring-projects/spring-ai/releases/tag/v2.1.1',
+  'https://inside.java/2026/12/08/quality-heads-up/',
+  'https://inside.java/2026/12/04/jep548-target-jdk28/',
+  'https://huggingface.co/blog/tokenizers-v1-release',
+  'https://openai.com/index/how-we-built-intelligent-ui',
+  'https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/',
+  'https://github.com/langchain4j/langchain4j/releases/tag/1.25.0',
+  'https://inside.java/2026/12/09/quality-heads-up/',
+  'https://github.com/spring-projects/spring-ai/releases/tag/v2.0.3',
+  'https://github.com/langchain4j/langchain4j/releases/tag/1.24.0',
   'https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/',
   'https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/',
-]);
+].map(storyUrl));
 
 // Small multinomial Naive Bayes classifier trained on hand-labelled phrases.
 // Feed topic breaks ties. No model API, private prompts or access to publishing.
@@ -107,7 +127,7 @@ const signature = item => (item.url.startsWith('https://github.com/') ? item.sou
 export function merge(previous,incoming,now) {
   const records = new Map(), titles = new Set(), counts = new Map();
   for (const item of [...previous,...incoming]) {
-    if (item.date<now-lifetime || covered.has(item.url) || records.has(item.url) || titles.has(signature(item))) continue;
+    if (item.date<now-lifetime || covered.has(storyUrl(item.url)) || records.has(item.url) || titles.has(signature(item))) continue;
     records.set(item.url,item);
     titles.add(signature(item));
   }

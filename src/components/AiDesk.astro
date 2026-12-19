@@ -52,6 +52,8 @@ const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => 
 }));
 const shelf = learning.find(item => item.key === view);
 const highlights = news.filter(item => !item.record);
+const latestMonth = highlights[0]?.day.slice(0, 7);
+const otherHeadlines = highlights.filter(item => item.day.startsWith(latestMonth ?? '')).slice(1, 10);
 const latest = highlights[0];
 ---
 <BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
@@ -115,6 +117,9 @@ const latest = highlights[0];
             <p class="desk-meta"><time datetime={item.day}>{item.day}</time> · <a href={item.source}>{item.publisher} ↗</a></p>
             <h3><a href={item.href}>{item.title}</a></h3><p>{item.description}</p>
           </article>)}
+          {month === latestMonth && otherHeadlines.map(item =>
+            <p class="desk-brief"><time datetime={item.day}>{item.day}</time><a href={item.href}>{item.title}</a></p>
+          )}
           <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 条资料', 'Browse all ' + entries.length + ' entries')} →</a>
         </section>) : groups.map(group => <section id={group.key}>
           <h2>{group.title}</h2>

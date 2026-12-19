@@ -43,6 +43,13 @@ test('bounded queue deduplicates titles across blogs, preserves distinct project
   assert.deepEqual(merge([item],[],now+61*86400000),[]);
 });
 
+test('remove reviewed stories from both prior and fresh items, including alternate publisher URLs',()=>{
+  const [item]=headlines(rss,feeds[0],now);
+  const prior={...item,url:'https://openai.com/index/human-oversight-of-ai-research/'};
+  const mirror={...item,url:'https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model'};
+  assert.deepEqual(merge([prior],[mirror,item],now),[item]);
+});
+
 test('cron rotates through all feeds, keeps previous items on failure and never invokes a writer',async()=>{
   let body, writes=0;
   const kv={get:async(key)=>{assert.equal(key,inboxKey);return body && JSON.parse(body);},

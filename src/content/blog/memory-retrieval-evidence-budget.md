@@ -1,0 +1,52 @@
+---
+title: "An agent found the old decision and still got it wrong"
+description: "Four fictional engineering notes and a short Python exercise measure evidence retrieval, ranking and the cost of reading each result."
+pubDate: "2026-12-20"
+firstPublished: "2026-12-20"
+ai: {"kind":"lab"}
+tags: ["Applied AI","Hugging Face","Retrieval","Python"]
+featured: false
+draft: false
+summaryZh: "用四条虚构的工程记录和一段 Python，分开测量证据命中、证据顺序和阅读成本。"
+---
+
+The person taking over on Friday asks how long product pages stay in cache. A search for “cache” brings up Monday’s discussion. Seven days, in plain text. The team changed its mind on Tuesday.
+
+Hugging Face’s [recall-eval](https://huggingface.co/blog/recall-eval) locates evidence in individual messages. A decision can appear in its original thread and again in a later summary. This exercise also accepts two pieces of evidence for one question. The wording of the question matters.
+
+## Label the notes before you score the search
+
+The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. First ask which duration the team adopted for product pages. Both the approval and deployment name 24 hours, so both go into `gold`.
+
+Run this small exercise in Python 3. Each ranking contains two messages. The first number after the list is the position of the earliest valid hit, with zero for a miss. The last number counts the characters in the two messages combined.
+
+```python
+notes = {
+    "m1": "Mon: propose a seven-day cache.",
+    "m2": "Tue: approve 24 hours for product pages.",
+    "m3": "Wed: deploy 24 hours for product pages.",
+    "m4": "Thu: seven days for icons only."
+}
+gold = {"m2", "m3"}
+for ranking in [["m1", "m3"], ["m2", "m4"], ["m4", "m1"]]:
+    rank = next((r for r, k in enumerate(ranking, 1) if k in gold), 0)
+    print(ranking, rank, sum(len(notes[k]) for k in ranking))
+```
+
+## Read the results as a handover
+
+In the first pair you need the second message to find 24 hours. The second pair opens with the approval. Both hits in the third pair mention seven days. One covers icons and the other was a proposal. Two out of three rankings include evidence in the first two slots. Only one puts it first.
+
+Character count is a rough measure of reading effort. A model’s token count uses a different unit. Combining a whole week into a single result could earn a hit every time and still leave the next engineer reading the entire week.
+
+## Change one verb and score again
+
+Now ask which message proves that the change **shipped**. Reduce `gold` to just `m3` and rerun the same rankings. The second pair now misses too. Evidence of approval and evidence of deployment answer different questions.
+
+## Reflection
+
+Thursday’s note about icons is the one I would keep in a larger test set. It has the newest timestamp and an eye-catching number. Its subject is wrong. That makes it a useful probe of what the search engine actually values.
+
+## A question to consider
+
+Suppose the team rolled back the change on Friday. Which timestamps would you need to decide what counts as current evidence?
