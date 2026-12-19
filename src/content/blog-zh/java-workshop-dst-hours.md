@@ -3,7 +3,7 @@ title: "纽约换钟日到底有多少小时"
 description: "日配额在当地午夜重置，两个相邻午夜之间的实际时长可能改变。"
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ System.out.println(zone.getRules().getValidOffsets(gap).size());
 
 - [Java SE 17 · ZonedDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/ZonedDateTime.html)
 - [同一天数在日历月份里走多远](/zh/blog/java-workshop-period/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [从下载地址保留原始转义](/zh/blog/java-workshop-uri-raw/)
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 

@@ -2,7 +2,7 @@
 title: "Test the exact expiry boundary of session memory"
 description: "What happens at ten on the dot? Pass the observation time into the policy function. Enforce the boundary on reads so delayed cache cleanup does not extend retention."
 pubDate: "2026-10-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
 firstPublished: 2026-12-12
@@ -70,7 +70,7 @@ Specify whether expiry controls reading, display or both. For continuous validit
 ## Dated sources
 
 - [Bind tool approval to the proposed arguments](/blog/java-session-approval/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

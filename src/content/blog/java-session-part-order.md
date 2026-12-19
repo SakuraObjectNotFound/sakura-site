@@ -2,7 +2,7 @@
 title: "Render interleaved message parts in order"
 description: "Resist the urge to sort by height. Text may refer to the image immediately following it. Render parts in sequence so collecting all text first does not move the image away from its caption."
 pubDate: "2026-10-31"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "文本、图片占位符和后续文字可能属于同一条消息。逐段渲染可以保留指代关系；先收集所有文本再附图会改变阅读顺序。"
 firstPublished: 2026-12-12
@@ -72,7 +72,8 @@ Update just the failed slot on retry and keep a readable description. When a res
 ## Dated sources
 
 - [Project user-visible text from a session log](/blog/java-session-roles/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

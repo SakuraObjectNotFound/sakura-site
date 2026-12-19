@@ -3,7 +3,7 @@ title: "用固定地区生成协议键"
 description: "请求头适配器要在两台地区设置不同的机器上生成相同的 ASCII 键。"
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ false
 
 - [Java SE 17 · Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
 - [搜索词中的组合重音如何对齐](/zh/blog/java-workshop-nfc/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [年末订单怎样落到 ISO 周年](/zh/blog/java-workshop-iso-week/)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 

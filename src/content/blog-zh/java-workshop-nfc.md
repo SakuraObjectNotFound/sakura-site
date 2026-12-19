@@ -3,7 +3,7 @@ title: "搜索词中的组合重音如何对齐"
 description: "同一个咖啡店名有两种 Unicode 拼法，作为键保存前先比较规范化结果。"
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ false true
 
 - [Java SE 17 · Normalizer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/Normalizer.html)
 - [Java 怎样统计补充平面字符](/zh/blog/java-workshop-codepoints/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感

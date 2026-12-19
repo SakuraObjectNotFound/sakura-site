@@ -25,5 +25,3 @@ weight: 132
 ## English translation
 
 Physician Zhang passed on a prescription for eating silk. A sovereign remedy for an immortal, surely! Silk once served to keep out the cold. If we eat it, we shall have to pull a straw mat over ourselves when winter comes. People speak of wearing clothes and eating food. Are we to eat our clothes and wear our food?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

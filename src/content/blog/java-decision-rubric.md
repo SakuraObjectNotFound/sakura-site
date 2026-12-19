@@ -2,7 +2,7 @@
 title: "Apply an explicit rubric to an answer"
 description: "Grade factuality, completeness and clarity separately. Make factual correctness a prerequisite, then check the softer scores against a documented threshold."
 pubDate: "2026-11-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
 firstPublished: 2026-12-12
@@ -71,7 +71,7 @@ Have two reviewers independently grade the same examples and examine splits betw
 ## Dated sources
 
 - [Escalate high-impact model decisions](/blog/java-decision-escalation/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- Release context · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## Reflection
 

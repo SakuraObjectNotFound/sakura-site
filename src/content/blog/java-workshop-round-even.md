@@ -3,7 +3,7 @@ title: "Checking halfway cases in decimal rounding"
 description: "A report uses half-even rounding. Test ties on opposite sides of an even neighbour."
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ Remove the third line. The displayed rows total 2.00 and the rounded raw sum bec
 ## Sources and further reading
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Converting an invoice amount into exact cents](/blog/java-workshop-money-scale/)
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 

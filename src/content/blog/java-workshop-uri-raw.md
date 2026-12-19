@@ -3,7 +3,7 @@ title: "Keeping escaped path data in a download URL"
 description: "An object key can contain an encoded slash. Its spelling matters when deciding where a path segment ends."
 pubDate: 2026-03-17
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ I split the raw path before interpreting each segment. For integration testing I
 
 - [Java SE 17 · URI](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URI.html)
 - [Telling a literal plus from a form-encoded space](/blog/java-workshop-url-form/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Parsing whole counts stored with decimal zeros](/blog/java-workshop-decimal-exact/)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 

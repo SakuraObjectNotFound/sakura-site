@@ -2,7 +2,7 @@
 title: "找出助手工作流中可以开始的步骤"
 description: "给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
 pubDate: "2026-12-05"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 firstPublished: 2026-12-12
 ---
@@ -41,7 +41,8 @@ find 已完成时可以释放只依赖它的 draft。增加尚未完成的 clean
 
 ## 参考资料
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- 版本背景 · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## 读后有感
 

@@ -3,7 +3,7 @@ title: "How temperature changes the odds of two candidates"
 description: "Fix a logit gap of two between two tokens. Temperature rescales that gap before exponentiation and changes their odds."
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -64,7 +64,7 @@ The first score is deliberately maximal here. Find the maximum explicitly for ar
 ## Sources and further reading
 
 - [Budgeting candidates for one beam-search step](/blog/java-ai-workshop-beam-size/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Math.exp](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections

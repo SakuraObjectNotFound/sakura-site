@@ -3,7 +3,7 @@ title: "把上下文长度换算成缓存页数"
 description: "缓存以每页 16 个词元分配，相邻长度在页边界上可能相差整页。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -65,7 +65,7 @@ for (int extra : new int[]{0, 1, 3, 4}) {
 
 - [PagedAttention · Kwon et al.](https://arxiv.org/abs/2309.06180)
 - [为单层注意力缓存估算字节数](/zh/blog/java-ai-workshop-kv-size/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [把提示词占用换算成上下文百分比](/zh/blog/java-ai-workshop-token-occupancy/)
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 

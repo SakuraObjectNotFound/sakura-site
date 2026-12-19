@@ -3,7 +3,7 @@ title: "Java 字符串没超长，UTF-8 消息为什么被退回？"
 description: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["技术长文", "Java", "JDK 17"]
 featured: false
 draft: false
@@ -79,7 +79,6 @@ class Wire {
 [Java 17 字符串](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode 字素边界](https://www.unicode.org/reports/tr29/) · [JSON 字符串规则](https://www.rfc-editor.org/rfc/rfc8259.html) · [搜索词里的组合重音](/zh/blog/java-workshop-nfc/)
 
 ## 资料与延伸阅读
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [从二分查找的负值还原插入点](/zh/blog/java-workshop-binary-search/)
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 

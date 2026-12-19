@@ -2,7 +2,7 @@
 title: "为并行子任务设置汇合条件"
 description: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
 pubDate: "2026-12-06"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 firstPublished: 2026-12-12
 ---
@@ -41,7 +41,8 @@ true
 
 ## 参考资料
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · HashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
+- 版本背景 · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## 读后有感
 

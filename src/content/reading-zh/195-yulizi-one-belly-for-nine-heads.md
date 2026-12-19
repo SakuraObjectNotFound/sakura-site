@@ -24,4 +24,4 @@ weight: 195
 
 **译注**　海凫问的是一只肚子，前面写的却是九张嘴。食物从嘴到肚子的这段路，竟比找食物还难走。
 
-[同篇对读 · 中国哲学书电子化计划](https://ctext.org/yulizi/jiutouniao)
+[对读《刘基集》卷三 · 维基文库](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

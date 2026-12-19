@@ -3,7 +3,7 @@ title: "Budgeting candidates for one beam-search step"
 description: "One decoding step has four active hypotheses. Each proposes its top k successors before global pruning."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -65,7 +65,7 @@ I trace parent IDs, expansions, completions and winning IDs. For near-identical 
 ## Sources and further reading
 
 - [Counting query-document pairs for a cross-encoder](/blog/java-ai-workshop-rerank-pairs/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [Counting visible pairs in causal attention](/blog/java-ai-workshop-attention-tri/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 

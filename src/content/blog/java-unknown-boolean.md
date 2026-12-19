@@ -2,7 +2,7 @@
 title: "Preserve an unknown answer in boolean extraction"
 description: "Keep a third state for missing evidence and reserve automatic renewal for an explicit affirmative answer."
 pubDate: "2026-06-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "表单问“是否同意续订”，邮件可能根本没有提到续订。把未表态作为第三种状态保存，让自动续订流程只消费明确的同意。"
 firstPublished: 2026-12-12
@@ -46,7 +46,8 @@ A negative answer is explicit. An empty field leaves evidence missing, allowing 
 
 ## Dated sources
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
+- Release context · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## Reflection
 

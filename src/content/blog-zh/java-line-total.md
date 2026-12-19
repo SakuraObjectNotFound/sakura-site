@@ -2,7 +2,7 @@
 title: "用行合计交叉检查模型提取的账单"
 description: "三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
 pubDate: "2026-06-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -43,7 +43,8 @@ false
 
 ## 参考资料
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## 读后有感
 

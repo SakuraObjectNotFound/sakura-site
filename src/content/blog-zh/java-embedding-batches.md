@@ -2,7 +2,7 @@
 title: "将离线向量导入拆成可复查的小批次"
 description: "最后一个批次常常比其他批次短。用半开区间描述每批覆盖的记录，检查相邻边界是否衔接，并给每批保存实际成功条数。"
 pubDate: "2026-09-27"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 firstPublished: 2026-12-12
 ---
@@ -75,7 +75,8 @@ System.out.println(batches(retry.size(), 3));
 ## 参考资料
 
 - [在切换向量索引前核对主键覆盖](/zh/blog/java-embedding-index-cutover/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- 版本背景 · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感
 

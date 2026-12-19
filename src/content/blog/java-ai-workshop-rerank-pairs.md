@@ -3,7 +3,7 @@ title: "Counting query-document pairs for a cross-encoder"
 description: "A batch contains twelve queries, each retaining the same number of candidates. A cross-encoder scores each query-document pair."
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -64,7 +64,7 @@ Question numbers are local to this request. For reuse across requests include qu
 ## Sources and further reading
 
 - [Merge candidate IDs from separate vector shards](/blog/java-embedding-shard-merge/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [Counting padding waste in a variable-length batch](/blog/java-ai-workshop-pad-waste/)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 

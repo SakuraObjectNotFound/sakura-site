@@ -2,7 +2,7 @@
 title: "用质心表示一组示例查询"
 description: "先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
 pubDate: "2026-09-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 firstPublished: 2026-12-12
 ---
@@ -70,7 +70,8 @@ for (double q : new double[]{0, 9}) {
 ## 参考资料
 
 - [手算一个二维余弦检索器](/zh/blog/java-embedding-cosine/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感
 

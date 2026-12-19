@@ -25,5 +25,3 @@ weight: 122
 ## English translation
 
 There have been quite a few thieves about. Two nights running they have called at my room. I did receive several thousand strings of cash for overseeing the Prince of Wei’s burial. By now I have given nearly all of it away. Word of this, I take it, has yet to reach the gentlemen in the rafters.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

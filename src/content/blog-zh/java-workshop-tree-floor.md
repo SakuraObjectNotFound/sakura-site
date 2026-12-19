@@ -3,7 +3,7 @@ title: "在时间线取最近一条已生效配置"
 description: "版本只在几个离散时刻切换，查询时取不晚于请求时刻的最后一个键。"
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -72,7 +72,6 @@ for (int t : new int[]{1, 2, 4, 5, 6, 7, 10}) {
 
 - [Java SE 17 · TreeSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeSet.html)
 - [在检索评测里还原当时可见的版本](/zh/blog/java-rag-freshness/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [搜索词中的组合重音如何对齐](/zh/blog/java-workshop-nfc/)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 

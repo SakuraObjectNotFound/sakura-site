@@ -3,7 +3,7 @@ title: "环形缓冲区向后移动一格"
 description: "游标从槽位零向后移动会产生负索引，八槽环需要把它折回尾部。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ for (long wanted : new long[]{2, 10, 11, 18}) {
 
 - [Java SE 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [用事件序号识别会话回放的缺口](/zh/blog/java-session-sequence/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [归并资源路径中的点段](/zh/blog/java-workshop-path-normal/)
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 

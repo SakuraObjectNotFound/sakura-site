@@ -25,5 +25,3 @@ weight: 200
 ## English translation
 
 Fleeing raiders, Zishu of Zheng took refuge in the fields. A countryman made him bean-leaf soup. Delicious! Back home he longed for it, gathered leaves and tried them again. All the savour had gone. Yulizi said, “Did the leaves taste different? Human feeling accounts for it. A man grows rich and casts off his wife, or rises high and forgets his kin. His circumstances have changed his taste for people. King Zhao of Chu once lost a shoe in flight and offered a hundred pieces of gold for its return. ‘I remember,’ he said, ‘that it went with me through trouble.’ When he rewarded service, even those whose turn had yet to come bore him no grudge. No clever management there. They felt his sincerity.”
-
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/genghuo/ens)

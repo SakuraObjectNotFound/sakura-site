@@ -2,7 +2,7 @@
 title: "Project user-visible text from a session log"
 description: "A session log mixes assistant prose with tool diagnostics. Project explicitly supported public parts and keep newly introduced kinds out of the transcript by default."
 pubDate: "2026-10-25"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "同一日志里可以同时出现助手正文和工具调试消息。以消息类型为投影条件，明确选择对用户展示的文本，新增类型默认留在内部。"
 firstPublished: 2026-12-12
@@ -74,7 +74,8 @@ Filter the source table for the reader as well. Reuse the public view for transc
 ## Dated sources
 
 - [Project a tool reply onto the fields needed for an answer](/blog/java-tool-projection/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

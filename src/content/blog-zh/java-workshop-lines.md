@@ -3,7 +3,7 @@ title: "多行备注末尾有几个空行"
 description: "编辑器保存时可能带上结尾换行，导入器按行数收费前要核对边界。"
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ for (String s : new String[]{"x\r\n", "x\r\n\r\n", "", "\n"}) {
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [保留导入行末尾的空列](/zh/blog/java-workshop-csv-tail/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [用固定地区生成协议键](/zh/blog/java-workshop-locale-key/)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 

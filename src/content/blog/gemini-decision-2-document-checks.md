@@ -1,0 +1,39 @@
+---
+title: "Gemini Decision 2 and the blank signature line"
+description: "Test a document routing rule on three purchase orders, including one with a missing page."
+pubDate: "2026-12-19"
+firstPublished: "2026-12-19"
+ai: {"kind": "news", "eventDate": "2026-12-15", "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/", "publisher": "Google"}
+tags: ["AI News", "Google", "Gemini"]
+featured: false
+draft: false
+summaryZh: "把一份采购单拆成三个判断，用缺页和空白页检验自动分流的可靠性。"
+---
+
+A purchase order arrives by email. Page one says it takes effect once both parties sign. Page two is missing. A confident answer to “Has this been signed?” could send the buyer on a needless errand.
+
+In its [15 December announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/), Google introduced Gemini Decision 2 for decisions over PDFs, images, audio, video and text. The [Decisions API](https://ai.google.dev/gemini-api/docs/decisions-api) supports yes/no questions, choices and scores. That makes it possible to ask several narrow questions about one document.
+
+## Check visibility first
+
+Prepare three fictional orders with identical first pages. Vary the second page. First check the page numbers, then visibility of the designated box, then the presence of handwriting in that box.
+
+| Order | Evidence | Next step |
+| --- | --- | --- |
+| A | Both pages, handwriting visible in the box | Send for signature verification |
+| B | Both pages, entire box visible and empty | Ask for a signature |
+| C | Only page one arrived | Ask for the missing page |
+
+Crop the bottom right corner from the second page of A and try again. The page count still passes. If the box has disappeared, route the file to the insufficient-evidence queue. A visible mark alone cannot establish authenticity.
+
+## The cost of asking three questions
+
+The [launch pricing notes](https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2) count shared input once within a request. Each question adds its own instructions. With an 8,000-token document and three 100-token questions, that is roughly 8,300 input tokens together versus 24,300 separately, before formatting overhead. Check free-tier access and limits for the project.
+
+## Reflections
+
+The practical decision is what the next email should say. Telling the sender of C that they forgot to sign could make them recheck a perfectly good document. Asking for page two gets both sides closer to an answer.
+
+## A question to consider
+
+If you could add just one count to the acceptance report, how would you track cases where missing evidence was mistaken for a missing signature?

@@ -3,13 +3,13 @@ title: "训练脚本还没开始跑，先验证适配器依赖的最低版本"
 description: "从空环境起步，逐步核对 PEFT 的依赖版本与导入结果，先排除训练开始前的失败。"
 pubDate: 2026-01-10
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["AI News", "peft"]
 featured: false
 draft: false
 ---
 
-PEFT 0.18.1 修正了一项回归：此前意外要求 Transformers 至少为 4.52。打算支持旧训练环境时，需要知道依赖求解、导入模块和装载适配器分别能走多远。 [huggingface/peft v0.18.1 · 2026-01-09](https://github.com/huggingface/peft/releases/tag/v0.18.1)
+给一台保留旧版 Transformers 的训练机装 PEFT，可能在任何训练代码运行之前就失败。0.18.1 的发行记录提到了意外引入的 4.52 版本门槛。把安装、模块导入和装载适配器各留一份日志，就能分清是哪一步拦住了旧环境。 [huggingface/peft v0.18.1 · 2026-01-09](https://github.com/huggingface/peft/releases/tag/v0.18.1)
 
 ## 记录依赖解析和导入各自的结果
 

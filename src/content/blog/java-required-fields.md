@@ -2,7 +2,7 @@
 title: "Find missing fields in an extracted record"
 description: "A few answers called in sick. Before importing an expense claim, list every missing field in declaration order. A reviewer can request all corrections in one pass."
 pubDate: "2026-06-25"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "导入报销单前逐项列出缺失值。业务人员一次看到需要补的所有字段，修复提示也可以只要求模型重读这些位置。"
 firstPublished: 2026-12-12
@@ -45,7 +45,8 @@ Contract order determines the report order. A blank vendor and an absent amount 
 
 ## Dated sources
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- Release context · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## Reflection
 

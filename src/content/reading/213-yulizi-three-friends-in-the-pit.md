@@ -26,4 +26,4 @@ weight: 213
 
 Ziqiao of the western district used to slip out with Guisui and Shexu and climb a neighbour’s wall after dark. The neighbour, tired of them, dug a pit on their usual path and made a privy of it. The next time they came, Ziqiao fell in first. Without a word he beckoned Guisui, who tumbled in and was about to cry out. Ziqiao covered his mouth. “Quiet.” Along came Shexu and fell in too. Only then did Ziqiao speak. “I wanted to make sure none of us could laugh at the others.” The gentleman’s judgement was that Ziqiao had acted inhumanly. His own carelessness had brought him filth and disgrace. What cruelty to nurse a plan to land his friends in it too.
 
-[Companion Chinese translation](https://www.guoxuedashi.com/yiwen/132853plij/)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

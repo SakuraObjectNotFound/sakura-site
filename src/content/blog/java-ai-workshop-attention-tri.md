@@ -3,7 +3,7 @@ title: "Counting visible pairs in causal attention"
 description: "Each position in a causal sequence can see itself and preceding tokens. Count the allowed pairs to check a small mask."
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -71,7 +71,7 @@ With one-based coordinates I check that (4,1) is closed and (5,4) is open. A swa
 ## Sources and further reading
 
 - [Allocating whole cache pages for a sequence](/blog/java-ai-workshop-cache-pages/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Estimating bytes for one layer of a KV cache](/blog/java-ai-workshop-kv-size/)
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 

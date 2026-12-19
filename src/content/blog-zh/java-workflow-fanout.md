@@ -2,7 +2,7 @@
 title: "把文档扇出任务控制在剩余配额内"
 description: "一次输入五十份文档可能触发五十次模型调用。先按稳定顺序去重并截取本轮名额，把剩余文档留在未处理清单中。"
 pubDate: "2026-12-08"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 firstPublished: 2026-12-12
 ---
@@ -41,7 +41,8 @@ public class WorkflowFanout {
 
 ## 参考资料
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## 读后有感
 

@@ -25,5 +25,3 @@ weight: 124
 ## English translation
 
 Dongpo ate meat and chanted scripture. “You can’t chant after that,” someone said. Dongpo fetched water and rinsed his mouth. “What can one bowl of water possibly wash away?” “You put me to shame, master,” said Dongpo. “You do understand!”
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

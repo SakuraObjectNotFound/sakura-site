@@ -3,13 +3,13 @@ title: "把控制标记当作普通引文时，聊天模板如何分词"
 description: "把聊天模板的控制标记放进普通引文，保存词元序列以便跨版本比较。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
 ---
 
-Transformers 5.25.1 修复了聊天模板对分词器控制标记清理设置的处理。把文档中的一个标记名放进用户引文，就能构造一个小型回归样本。 [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
+用户在聊天框里引用一个特殊标记，究竟会在消息中留下几个字，还是会让模板提前换角色？用同一份分词器配置保存升级前后的渲染结果，检查 Transformers 5.25.1 涉及的清理逻辑。 [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
 
 ## 正文里出现控制标记
 

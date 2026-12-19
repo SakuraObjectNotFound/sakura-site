@@ -25,5 +25,3 @@ weight: 140
 ## English translation
 
 I was talking with Zhu Bo, called Xunzhi, at Ying. Someone spoke of the grafting done at Luoyang, fresh varieties every year, chrysanthemums above all. “A chrysanthemum ought properly to be yellow,” said Xunzhi. “I have little time for the rest.” Long ago Shuxiang heard one remark from Zong Mie and knew his man. One remark from Xunzhi did much the same for me.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

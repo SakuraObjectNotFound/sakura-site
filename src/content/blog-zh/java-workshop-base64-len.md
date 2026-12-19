@@ -3,7 +3,7 @@ title: "计算带填充 Base64 的字段宽度"
 description: "固定宽度导出字段存入 Base64 前要考虑三字节分组和填充。"
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {
 
 - [Java SE 17 · Base64](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Base64.html)
 - [Java 怎样统计补充平面字符](/zh/blog/java-workshop-codepoints/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [环形缓冲区向后移动一格](/zh/blog/java-workshop-floor-slot/)
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 

@@ -3,7 +3,7 @@ title: "把平均负对数似然换为困惑度"
 description: "评估器输出每个计分词元的平均自然对数损失。取指数后可以核对困惑度面板的变换方向。"
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ System.out.printf(Locale.ROOT, "%.4f%n", Math.pow(2, mean / Math.log(2)));
 
 - [Transformers · Perplexity](https://huggingface.co/docs/transformers/en/perplexity)
 - [核对损失函数忽略了多少标签](/zh/blog/java-ai-workshop-mask-ignore/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Math.exp](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [从首末词元时间计算解码速度](/zh/blog/java-ai-workshop-decode-tps/)
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 

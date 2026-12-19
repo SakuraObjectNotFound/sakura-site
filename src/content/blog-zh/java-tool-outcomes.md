@@ -2,7 +2,7 @@
 title: "把查询为空与服务超时分开回传"
 description: "订单查无记录可以告诉用户核对编号；超时只说明这次查询没完成。保留上游状态，防止助手把临时故障写成业务结论。"
 pubDate: "2026-07-14"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 firstPublished: 2026-12-12
 ---
@@ -76,7 +76,8 @@ unavailable
 ## 参考资料
 
 - [为一次用户请求分配工具次数](/zh/blog/java-tool-budget/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- 版本背景 · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感
 

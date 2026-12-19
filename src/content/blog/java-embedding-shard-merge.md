@@ -2,7 +2,7 @@
 title: "Merge candidate IDs from separate vector shards"
 description: "Now settle the overall standings. Shards can return duplicate IDs. If their scores share a scale, keep the maximum per ID before global ranking. Calibrate incompatible scales separately."
 pubDate: "2026-09-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 firstPublished: 2026-12-12
@@ -76,7 +76,8 @@ With exact ranking and unique IDs inside each shard, allow up to k candidates pe
 ## Dated sources
 
 - [Break similarity ties deterministically](/blog/java-embedding-tie-order/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

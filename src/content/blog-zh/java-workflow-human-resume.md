@@ -2,7 +2,7 @@
 title: "恢复人工确认中的工作流"
 description: "只有等待人工的实例才应消费审阅结果。把拒绝送回编辑、通过送到交付，状态已结束时忽略重复通知并保留审计记录。"
 pubDate: "2026-12-10"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 firstPublished: 2026-12-12
 ---
@@ -42,7 +42,7 @@ done
 
 ## 参考资料
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- 版本背景 · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## 读后有感
 

@@ -2,7 +2,7 @@
 title: "Validate an order key before dispatch"
 description: "The lookup contract takes a capital O and six ASCII digits. Exact matching prevents an incomplete identifier from turning into an ambiguous search."
 pubDate: "2026-07-05"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "查询工具约定编号是大写 O 加六位 ASCII 数字。把缺位、空格和随手补的前缀挡在执行端，避免模糊查询命中另一张订单。"
 firstPublished: 2026-12-12
@@ -78,7 +78,7 @@ Keep IDs as strings throughout. If surrounding whitespace from pasted text is al
 ## Dated sources
 
 - [Distinguish a missing item from a timed-out lookup](/blog/java-tool-outcomes/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

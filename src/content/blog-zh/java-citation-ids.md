@@ -2,7 +2,7 @@
 title: "给回答里的引用编号做范围检查"
 description: "资料库可能有一万份文档，本轮只给模型三份。引用校验要对照本轮的 ID 集合，否则一个真实存在但本轮没见过的文档也会蒙混过关。"
 pubDate: "2026-06-27"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -71,7 +71,8 @@ false
 ## 参考资料
 
 - [在检索评测里还原当时可见的版本](/zh/blog/java-rag-freshness/)
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- 版本背景 · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## 读后有感
 

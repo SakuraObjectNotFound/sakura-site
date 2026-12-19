@@ -3,7 +3,7 @@ title: "切块重叠时算清下一块起点"
 description: "分块器每块放 128 个词元。重叠配置会改变每个新块真正增加的词元数。"
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -67,7 +67,7 @@ invalid
 ## 资料与延伸阅读
 
 - [别让重叠切片重复占满上下文](/zh/blog/java-rag-duplicate-chunks/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.18](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18)
 - [交叉编码重排需要多少候选对](/zh/blog/java-ai-workshop-rerank-pairs/)
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 

@@ -2,7 +2,7 @@
 title: "Check document coverage before switching vector indexes"
 description: "Equal row counts can conceal missing documents. Compare against a frozen manifest of IDs before running nearest-neighbour and latency checks on the replacement index."
 pubDate: "2026-09-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "两份索引条数相同也可能漏了不同的文档。以冻结的清单为参照，比较主键集合；覆盖检查通过后才继续评估近邻和延迟。"
 firstPublished: 2026-12-12
@@ -75,7 +75,8 @@ Freeze both manifests at the same cutoff and replay later changes separately. Wh
 ## Dated sources
 
 - [Invalidate an embedding cache after a text revision](/blog/java-embedding-cache-revision/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

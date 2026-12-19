@@ -3,7 +3,7 @@ title: "用十进制数比较金额阈值"
 description: "运费满额判断只关心金额顺序，对账键可能保留精度。"
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -68,7 +68,6 @@ for (var p : prices) {
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [金额作为 Map 键时的尾零](/zh/blog/java-workshop-money-key/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [UTF-8 消息按字节限长](/zh/blog/java-workshop-utf8-bytes/)
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 

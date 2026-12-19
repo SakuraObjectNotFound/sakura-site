@@ -2,6 +2,7 @@ export { SakuraBudget } from './sakura-budget.js';
 import { redirectSample } from './redirect-sample.js';
 import { publicRead } from './public-reads.js';
 import { onRequest } from './community.js';
+import { codexEvents } from './codex-events.js';
 import { runDaily } from './sakura-daily.js';
 
 const communityPrefix = '/api/community/';
@@ -12,6 +13,7 @@ export default {
   },
   async fetch(request, env, ctx) {
     const path = new URL(request.url).pathname;
+    if (path === '/api/codex-reset') return codexEvents(request, ctx);
     if (path.startsWith('/sakura-data/')) return new Response(null,{status:404});
     if (!path.startsWith(communityPrefix)) {
       const redirect = await redirectSample(request, env.ASSETS);

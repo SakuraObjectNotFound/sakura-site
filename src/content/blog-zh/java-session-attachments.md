@@ -2,7 +2,7 @@
 title: "控制多模态会话中的附件预算"
 description: "图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
 pubDate: "2026-10-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 firstPublished: 2026-12-12
 ---
@@ -75,7 +75,8 @@ true false
 ## 参考资料
 
 - [按完整轮次裁剪聊天窗口](/zh/blog/java-session-turn-window/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感
 

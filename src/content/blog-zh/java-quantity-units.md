@@ -2,7 +2,7 @@
 title: "统一商品尺寸的计量单位"
 description: "目录一侧用毫米，供应商一侧混用厘米。让单位和值一起进入转换函数，未知单位单独处理，避免把英寸当毫米入库。"
 pubDate: "2026-06-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -46,7 +46,8 @@ review
 
 ## 参考资料
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+- 版本背景 · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## 读后有感
 

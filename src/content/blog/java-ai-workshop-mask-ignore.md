@@ -3,7 +3,7 @@ title: "Counting ignored labels before reducing a loss"
 description: "A training pipeline marks unscored positions with -100. Count scored labels before interpreting the loss denominator."
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -67,9 +67,9 @@ If the entire window is empty I report missing scored labels and inspect splitti
 
 ## Sources and further reading
 
-- [PyTorch · CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
+- [PyTorch 2.10 · CrossEntropyLoss](https://docs.pytorch.org/docs/2.10/generated/torch.nn.CrossEntropyLoss.html)
 - [Computing the effective batch with gradient accumulation](/blog/java-ai-workshop-microbatch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Arrays.stream](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
 - [Counting non-overlapping square image patches](/blog/java-ai-workshop-patch-count/)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 

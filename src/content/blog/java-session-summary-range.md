@@ -2,7 +2,7 @@
 title: "Track the range covered by a conversation summary"
 description: "Give it a bookmark. A saved summary covers events through a watermark. Append only raw events beyond that watermark so the next prompt does not pay twice for the same history."
 pubDate: "2026-10-27"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "给它标个页码。摘要已经涵盖前十条事件。构造下一轮提示时只附上序号更大的原始事件，避免同一轮既以摘要出现又以原文重复。"
 firstPublished: 2026-12-12
@@ -72,7 +72,8 @@ Summarize only the continuous range and save its text and endpoint together. If 
 ## Dated sources
 
 - [Find a gap in a session replay](/blog/java-session-sequence/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

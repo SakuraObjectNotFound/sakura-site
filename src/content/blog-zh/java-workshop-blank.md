@@ -3,7 +3,7 @@ title: "表单怎样处理不换行空格"
 description: "粘贴的空格会改变必填字段的结果，先用三个肉眼相似的字符串测一次。"
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -62,7 +62,6 @@ U+0041 false false
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [搜索词中的组合重音如何对齐](/zh/blog/java-workshop-nfc/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [看清表单编码中的加号和空格](/zh/blog/java-workshop-url-form/)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 

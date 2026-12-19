@@ -3,7 +3,7 @@ title: "Trailing zeros in monetary map keys"
 description: "A billing aggregator receives both 2.0 and 2.00. Display precision and group identity are separate concerns."
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ Deliver A again and the list grows to three. Deduplicate by order ID before grou
 ## Sources and further reading
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Comparing decimal amounts against a cutoff](/blog/java-workshop-decimal-sort/)
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 

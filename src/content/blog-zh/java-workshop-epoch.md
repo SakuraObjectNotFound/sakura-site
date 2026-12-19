@@ -3,7 +3,7 @@ title: "把负时间戳拆成秒与毫秒"
 description: "历史索引按秒分区，毫秒为负时仍需保留正确的 Unix 秒。"
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ for (long ms : new long[]{-1001, -1000, -1, 1}) {
 
 - [Java SE 17 · Instant](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html)
 - [把负数事件时间放入正确的桶](/zh/blog/java-workshop-floor-bucket/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [纽约换钟日到底有多少小时](/zh/blog/java-workshop-dst-hours/)
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 

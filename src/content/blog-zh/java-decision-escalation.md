@@ -2,7 +2,7 @@
 title: "把需要双人复核的决策分流"
 description: "退款建议的错误成本随金额变化。让策略读取系统中的可信金额，超过业务上限时进入双人复核；缺失金额在进入此步骤之前就要补录。"
 pubDate: "2026-11-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 firstPublished: 2026-12-12
 ---
@@ -73,7 +73,7 @@ for (long amount : new long[]{99999, 100000, 100001}) {
 ## 参考资料
 
 - [按错误成本比较两种审批阈值](/zh/blog/java-decision-cost/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- 版本背景 · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## 读后有感
 

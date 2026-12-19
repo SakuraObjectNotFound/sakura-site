@@ -9,12 +9,12 @@ bylineEn: "Alibaba PageAgent contributors · official project documentation"
 bylineZh: "阿里 PageAgent 贡献者 · 官方项目文档"
 signalEn: "PageAgent · web interactions and confirmation"
 signalZh: "PageAgent · 网页交互与确认步骤"
-sourceLabelEn: "Read the official PageAgent documentation"
-sourceLabelZh: "阅读 PageAgent 官方文档"
-sourceUrl: "https://alibaba.github.io/page-agent/docs/introduction/overview/"
+sourceLabelEn: "Read the PageAgent repository"
+sourceLabelZh: "查看 PageAgent 官方仓库"
+sourceUrl: "https://github.com/alibaba/page-agent"
 sourceDate: "2026-12-11 · reviewed"
-readBasisEn: "Based on the official overview and project README; the example workflow is illustrative."
-readBasisZh: "依据官方概览和项目 README。文中的筛选场景是示例。"
+readBasisEn: "Capabilities are checked against Alibaba’s PageAgent repository. The report filter is our own example."
+readBasisZh: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
 authorNoteEn: "I'd start with an agent that can help somebody find a view or fill in a long filter form. That is enough to test whether natural-language control saves effort in a real product."
 authorNoteZh: "我会先让它帮用户找到某个视图，或者填一个字段很多的筛选表单。这已经足够检验自然语言操作能不能在真实产品里省事。"
 questionEn: "A filter leaves one visible row while the toolbar says “36 selected”. Which counts should the assistant read back before export?"
@@ -26,7 +26,7 @@ publicDomain: false
 
 Picture asking a reporting page to show last week's failed imports. The product already has a date selector, a status filter and an Apply button. A natural-language layer could set those controls and leave the resulting query visible. The person still has the familiar page to inspect and adjust.
 
-Alibaba's [PageAgent documentation](https://alibaba.github.io/page-agent/docs/introduction/overview/) describes an agent embedded in the application page. The [project README](https://github.com/alibaba/page-agent) says it represents the DOM as text for its core flow. The project also offers an optional browser extension for workflows that span tabs.
+The [PageAgent repository](https://github.com/alibaba/page-agent) explains how the application describes its controls to a model using text derived from the DOM. For a workflow that crosses tabs, check the capabilities of the optional browser extension as well.
 
 ## Give read and write actions different stopping points
 

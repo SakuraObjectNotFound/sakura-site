@@ -2,7 +2,7 @@
 title: "Pass immutable artefact references between steps"
 description: "Hand the next node a document key and immutable revision instead of a long draft. Verify both on read so replay does not silently pick up a later edit."
 pubDate: "2026-12-10"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "子助手交回一份十万字草稿时，只把对象标识和修订号传给下一节点。读取时同时核对两者，避免重跑时静默拿到作者后改的版本。"
 firstPublished: 2026-12-12
@@ -42,7 +42,7 @@ Key and revision must both match. A revision change alone makes drift visible on
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

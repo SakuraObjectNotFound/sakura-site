@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The separate text is the basis for both site translations. Volume three of Liu Ji’s collected works is linked for comparison."
+readBasisZh: "文言依单篇底本，另列《刘基集》卷三供对读。白话与英文由本站另译。"
 authorNoteEn: "“Enough” sounds like a call to halt from the storyteller. Wu Zixu goes on, leaving us to notice the turn he could have taken."
 authorNoteZh: "“足矣”像是讲故事的人替伍子胥喊停。纸上的人没有停，读者却知道哪儿曾经有条岔路。"
 questionEn: "How might the king give the builder a chance to demonstrate his second skill?"
@@ -24,6 +24,10 @@ weight: 222
 
 ## English translation
 
-A boatbuilder of Yue built so well that the king ordered him the best rations. Other craftsmen looked to him as their master. A year or so later he told the king, “I can steer a boat as well as build one.” The king believed him. During the campaign at Zuili the wind rose on the Five Lakes and he drowned. All Yue pitied him. Yulizi said, “Here is another man who draws a snake and adds legs to it. Clever or foolish, a person preserves an achievement by knowing where to stop. Even Zixu, for all his worth, came to grief. He had gone to Wu to avenge his father and brother. Once he had entered Ying and taken the lash to King Ping, that was enough. What further end had he to serve? He stayed, and his own body ended in the water. He had not known when to stop.”
+There was a fine boatbuilder in Yue. The king was so pleased with his boats that he ordered the keeper of the granary to send him the best provisions. The other builders looked up to him as their master.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/zhizhi)
+A year or so passed. “I can take the helm as well as build a boat,” he told the king. The king took him at his word. During the fighting at Zuili a storm blew up on the Five Lakes and the builder drowned. All Yue mourned him.
+
+“Feet added to a finished drawing of a snake,” said Yulizi. “Clever or foolish, a man keeps his achievement intact by knowing where to stop. Even a man of Wu Zixu’s gifts fell short there. He had gone to Wu to avenge his father and brother. Once he had entered Ying and taken his whip to King Ping, what more could he want? Yet he stayed, and in the end his own body sank beneath the water. He had missed his moment to leave.”
+
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

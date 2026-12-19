@@ -26,4 +26,4 @@ weight: 197
 
 Duke Ping of Jin had a zither made with its thick and thin strings all of one gauge. He asked Shi Kuang to tune it. The musician worked all day and could get no proper sound. The duke wondered why. “The thick string stands for the ruler, the thin one for his minister. Each does a different job. Together they make music. When neither takes the other’s place, yin and yang are in accord. Your Grace has made them identical and undone the order of the instrument. How is a blind musician to tune that?”
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/qinxian)
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

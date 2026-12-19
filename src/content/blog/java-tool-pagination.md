@@ -2,7 +2,7 @@
 title: "Return a continuation cursor from a listing tool"
 description: "Give the model a small first page. An offset works for this immutable fixture. For a changing collection, tie the cursor to a snapshot and a stable sort key."
 pubDate: "2026-07-17"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 firstPublished: 2026-12-12
@@ -73,7 +73,7 @@ Offsets work for a frozen export. Bind a live continuation to the original filte
 ## Dated sources
 
 - [Break similarity ties deterministically](/blog/java-embedding-tie-order/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

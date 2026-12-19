@@ -3,7 +3,7 @@ title: "Java 金额换算，从模型提取的发票到整数分结算"
 description: "用两段 Java 17 程序区分半分、负数和整数越界，检查发票字段进入支付接口时丢失了什么。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -108,7 +108,6 @@ outside int
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [核对银行家舍入的中点](/zh/blog/java-workshop-round-even/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感

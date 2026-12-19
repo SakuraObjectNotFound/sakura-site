@@ -3,7 +3,7 @@ title: "Normalising accents before indexing a search term"
 description: "A café name arrives with two Unicode spellings. Compare their normal forms before storing either as a key."
 pubDate: 2026-01-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ For short titles I can search and render the same normalized string. For verbati
 
 - [Java SE 17 · Normalizer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/text/Normalizer.html)
 - [Counting supplementary characters in Java](/blog/java-workshop-codepoints/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 
 ## Reflections

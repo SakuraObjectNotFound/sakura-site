@@ -25,5 +25,3 @@ weight: 148
 ## English translation
 
 After surrendering to Shi Le, Wang Yifu argued his own innocence and urged his conqueror to take the imperial title. His daughter Huifeng had been the wife of Crown Prince Minhuai. When Liu Yao took Luoyang he gave her to his officer Qiao Shu. Qiao would have made her his wife. Sword in hand, she cursed him and died defying him. When Yifu himself died he had the ministers of Jin to face. There was someone else before whom he had better blush: his daughter.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

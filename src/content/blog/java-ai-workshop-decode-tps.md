@@ -3,7 +3,7 @@ title: "Measuring inter-token decoding throughput"
 description: "A stream of 21 tokens has 20 intervals between its first and last tokens. Match the numerator to the timing window."
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ I report time to first output, completion time and the count of usable rate samp
 ## Sources and further reading
 
 - [Why a ninefold drop in p95 can hide two missing answers](/blog/java-rag-tail-latency/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Computing the next chunk start with overlap](/blog/java-ai-workshop-overlap-stride/)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 

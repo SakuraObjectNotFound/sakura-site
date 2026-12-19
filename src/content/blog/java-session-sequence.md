@@ -2,7 +2,7 @@
 title: "Find a gap in a session replay"
 description: "Anyone seen three? Resume from the last acknowledged event. Stop at the first sequence gap and fetch the missing range from durable storage before assembling the reply."
 pubDate: "2026-10-25"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "发出的消息有连续序号。重连时从上次确认的位置开始，只要序号跳跃就暂停拼接，向持久化日志补读缺失段。"
 firstPublished: 2026-12-12
@@ -77,7 +77,8 @@ Skip repeats only within a turn whose IDs guarantee identical payloads. Fetch a 
 ## Dated sources
 
 - [Track the range covered by a conversation summary](/blog/java-session-summary-range/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

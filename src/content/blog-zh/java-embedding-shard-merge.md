@@ -2,7 +2,7 @@
 title: "合并多个分片的候选文档"
 description: "各分片可能同时返回同一篇文档。在使用相同打分规则的前提下，按 ID 取最高分，再交给统一排序；不同分数尺度需要先校准。"
 pubDate: "2026-09-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 firstPublished: 2026-12-12
 ---
@@ -75,7 +75,8 @@ for (var pool : List.of(merge(top, other), merge(two, other),
 ## 参考资料
 
 - [为同分检索结果指定稳定顺序](/zh/blog/java-embedding-tie-order/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- 版本背景 · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感
 

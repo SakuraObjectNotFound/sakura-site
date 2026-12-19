@@ -3,7 +3,7 @@ title: "Counting non-overlapping square image patches"
 description: "A vision encoder cuts a square image into 16-by-16 patches. Use divisible dimensions to check how many image entries its position table needs."
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ Mark the four corners in distinct colors and inspect the processed image. These 
 
 - [Vision Transformer · Dosovitskiy et al.](https://arxiv.org/abs/2010.11929)
 - [Counting visible pairs in causal attention](/blog/java-ai-workshop-attention-tri/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Tracing a contribution to reciprocal-rank fusion](/blog/java-ai-workshop-rffusion/)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 

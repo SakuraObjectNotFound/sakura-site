@@ -2,7 +2,7 @@
 title: "精确测试会话记忆的到期边界"
 description: "将当前时间作为参数传入，便于复现到期前一秒与恰好到期的区别。在应用读取层使用同一规则，缓存清理可以稍后执行。"
 pubDate: "2026-10-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 firstPublished: 2026-12-12
 ---
@@ -69,7 +69,7 @@ for (long event : new long[]{99,100,101}) {
 ## 参考资料
 
 - [让工具确认绑定到具体参数](/zh/blog/java-session-approval/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- 版本背景 · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感
 

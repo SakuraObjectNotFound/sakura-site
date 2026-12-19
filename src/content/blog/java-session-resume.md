@@ -2,7 +2,7 @@
 title: "Resume only unfinished generation turns"
 description: "Does it owe us an encore? Refreshing the page can race with answer persistence. Inspect durable turn status and replay a completed result instead of paying for a second generation."
 pubDate: "2026-10-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "用户刷新页面后，服务端可能已保存最终答案。先看持久化状态，为已完成轮次回放结果，避免重新付费生成同一条回复。"
 firstPublished: 2026-12-12
@@ -80,7 +80,8 @@ Use the turn ID to check the last event, job state and saved terminal marker. Ch
 ## Dated sources
 
 - [Find a gap in a session replay](/blog/java-session-sequence/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

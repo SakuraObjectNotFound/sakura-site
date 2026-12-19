@@ -3,7 +3,7 @@ title: "Java 怎样统计补充平面字符"
 description: "昵称里的茶杯会占用两个 UTF-16 单元，校验时需要先选定长度单位。"
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [按 Unicode 码点截短工具摘要](/zh/blog/java-tool-truncate/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [金额作为 Map 键时的尾零](/zh/blog/java-workshop-money-key/)
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 

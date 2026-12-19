@@ -3,7 +3,7 @@ title: "计算无补零音频窗口的帧数"
 description: "窗口长 400 个采样点、步长 160，只保留完整窗口。边界正好多出一个步长时，帧数才会再增加。"
 pubDate: 2026-09-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -68,7 +68,7 @@ keep 240
 ## 资料与延伸阅读
 
 - [切块重叠时算清下一块起点](/zh/blog/java-ai-workshop-overlap-stride/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [给向量索引估算原始载荷](/zh/blog/java-ai-workshop-embedding-bytes/)
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 

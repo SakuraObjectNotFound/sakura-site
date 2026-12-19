@@ -3,7 +3,7 @@ title: "Estimating bytes for one layer of a KV cache"
 description: "Use one sequence, eight KV heads, 64 elements per head and two bytes per element for keys and values. Vary only the retained history length."
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -60,7 +60,7 @@ I vary only the shorter history. Stair steps in measured memory suggest checking
 
 ## Sources and further reading
 
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [Allocating whole cache pages for a sequence](/blog/java-ai-workshop-cache-pages/)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 

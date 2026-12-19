@@ -3,7 +3,7 @@ title: "Grouping December orders by ISO week-based year"
 description: "A weekly report can assign late-December orders to the next week-based year. Use the week calendar for both parts of the key."
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ I keep the actual Monday date in the exported ledger. If another system displays
 
 - [Java SE 17 · IsoFields](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/temporal/IsoFields.html)
 - [Measuring a local day across a clock change](/blog/java-workshop-dst-hours/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Splitting pre-epoch millisecond timestamps](/blog/java-workshop-epoch/)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 

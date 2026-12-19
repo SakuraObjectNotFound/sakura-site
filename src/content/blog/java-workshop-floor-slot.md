@@ -3,7 +3,7 @@ title: "Wrapping a cursor backwards in a ring buffer"
 description: "Moving backwards from slot zero produces a negative index. An eight-slot ring must wrap it to the end."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ I initialize empty slots to an invalid sequence so default zeros cannot imperson
 
 - [Java SE 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [Find a gap in a session replay](/blog/java-session-sequence/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Collapsing dot segments in resource paths](/blog/java-workshop-path-normal/)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 

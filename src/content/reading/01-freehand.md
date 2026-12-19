@@ -3,8 +3,8 @@ category: technology
 weight: 1
 titleEn: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
 titleZh: "Freehand：智能体框架中的苦涩教训"
-descriptionEn: "Does a coding agent need another manual? Freehand puts tools, context rules and the bill on the same desk."
-descriptionZh: "给编码智能体多塞一份说明书，它就更会写代码吗？Freehand 把工具、上下文和账单一起摊开。"
+descriptionEn: "Does an agent editing its own history keep the filename that explains a failed test? Start with a missing fixture."
+descriptionZh: "让助手自己整理工作记忆，能否留住失败日志里的关键文件名？从一个缺失的样例开始。"
 bylineEn: "Microsoft Research authors · arXiv preprint"
 bylineZh: "微软研究院作者 · arXiv 预印本"
 signalEn: "Revised research · 9 Dec 2026"
@@ -40,8 +40,10 @@ The authors compare Freehand with established harnesses across software, science
 
 The paper's results depend on benchmark tasks, model versions, tool access, timeout rules, pricing, and scoring. A team should reproduce the comparison with its own repository and controls. A benchmark average can identify a promising design; it cannot predict every workflow in production.
 
-## A practical evaluation
+## Let a failed test change the route
 
-Choose one workflow that matters to the team, then record a baseline with the current agent. Keep the model, task set, and verification steps fixed. Change one harness choice at a time: tool inventory, context handling, or progress feedback. Track completed tasks, review corrections, time, token cost, and unsafe actions.
+Give two coding assistants the same small project. A missing local fixture makes the test command fail before the underlying business bug can surface. Hold the model, permissions and time budget fixed. In one run prescribe the steps. In the other let the assistant decide when to inspect the fixture directory.
 
-The useful result may be a division of responsibility. Stable safety boundaries can remain explicit. The model can choose a route within those boundaries. This makes the design question concrete: which decisions need a rule, and which decisions benefit from task-specific judgment?
+Log the next three actions after the first failure. Did it look up the filename in the error? Could it restore the fixture from the project instructions? Did it return to the original test command? Check the diff to rule out a pass achieved by removing a test.
+
+I would keep a copy of the context just before the second attempt. An assistant that drops the missing filename while tidying its history may have to rediscover a clue it already had.

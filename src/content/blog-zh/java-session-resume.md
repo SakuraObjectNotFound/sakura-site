@@ -2,7 +2,7 @@
 title: "重连时识别已经结束的生成轮次"
 description: "用户刷新页面后，服务端可能已保存最终答案。先看持久化状态，为已完成轮次回放结果，避免重新付费生成同一条回复。"
 pubDate: "2026-10-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 firstPublished: 2026-12-12
 ---
@@ -79,7 +79,8 @@ failed 20 show-error
 ## 参考资料
 
 - [用事件序号识别会话回放的缺口](/zh/blog/java-session-sequence/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- 版本背景 · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感
 

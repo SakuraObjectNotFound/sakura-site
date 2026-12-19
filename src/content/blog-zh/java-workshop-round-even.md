@@ -3,7 +3,7 @@ title: "核对银行家舍入的中点"
 description: "报表四舍六入五成双时，碰到末位 5 要让相邻两格都进测试。"
 pubDate: 2026-09-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ System.out.println(shown + " " + raw + " " + raw.setScale(2, mode));
 ## 资料与延伸阅读
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [把结算金额精确转为分](/zh/blog/java-workshop-money-scale/)
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 

@@ -2,7 +2,7 @@
 title: "Cross-check extracted invoice totals"
 description: "Individually valid numbers can still disagree. For a fixture with no tax or discount, sum the line amounts in cents and compare with the printed total."
 pubDate: "2026-06-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "三个字段各自通过类型校验仍可能对不上账。这里限定为不含税费和折扣的分币行项目，逐行加总后与票面合计核对。"
 firstPublished: 2026-12-12
@@ -44,7 +44,8 @@ The line amounts total 400 cents. Changing only the printed total isolates the c
 
 ## Dated sources
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## Reflection
 

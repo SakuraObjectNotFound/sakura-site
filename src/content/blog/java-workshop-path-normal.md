@@ -3,7 +3,7 @@ title: "Collapsing dot segments in resource paths"
 description: "A build manifest refers to the same resource with different relative paths. Collapse dot segments before comparing keys."
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ No file was opened. That makes the test useful before a build creates its assets
 
 - [Java SE 17 · Path](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Path.html)
 - [Keeping escaped path data in a download URL](/blog/java-workshop-uri-raw/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Preserving the final empty field in a delimited row](/blog/java-workshop-csv-tail/)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 

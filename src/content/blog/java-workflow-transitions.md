@@ -2,7 +2,7 @@
 title: "Define transitions for a research assistant"
 description: "Collection, drafting and review consume different artefacts. Encode allowed transitions explicitly and let the caller log an unrecognised event while preserving state."
 pubDate: "2026-12-04"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "搜集、起草和审核各自读取不同产物。把可达的下一状态写成显式表，遇到未知事件保留原状态并由调用方记录，便于重放。"
 firstPublished: 2026-12-12
@@ -47,7 +47,8 @@ Submitting a draft enters review. Approval during collection leaves state unchan
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

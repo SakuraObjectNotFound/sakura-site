@@ -26,4 +26,4 @@ weight: 214
 
 Gongyi governed Wei. A man of Wei named Chunyu Xu offered his intelligence and talents. Gongyi tried him, judged him unequal to the work and dismissed him. In Xihe the governor arranged an introduction to Zhao, where Chunyu was made a general. “He is bound to cause Zhao grief,” the governor told Gongyi. “Zhao’s grief is Wei’s gain.” Gongyi’s face fell. “On your own account this is cause for Wei to feel shame. You Yu came from the Rong. Duke Mu of Qin employed him, and his ability taught the people of Qin to respect the Rong. I fear the people of Zhao will judge Wei by the man you have sent.”
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/chunyuyuru/zhs)
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

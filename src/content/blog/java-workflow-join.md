@@ -2,7 +2,7 @@
 title: "Join parallel research tasks by task ID"
 description: "Can we leave one behind? Two retrievers own different collections. Duplicate completion notices from one retriever cannot stand in for the other. Join by expected task IDs."
 pubDate: "2026-12-06"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "两个检索器各负责一个资料库。重复完成通知不应代替另一侧的完成事件，使用任务标识集合判断是否可以开始合稿。"
 firstPublished: 2026-12-12
@@ -42,7 +42,8 @@ Two notices for a still represent one task. Notices for b followed by a satisfy 
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · HashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

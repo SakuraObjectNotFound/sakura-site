@@ -26,4 +26,4 @@ weight: 211
 
 A countryman of Gouzhang laid grass over his fence. Hearing a little chirring sound, he lifted the grass and found a pheasant. He put the cover back in hopes of another. Next day he heard the same sound. Under the grass was a snake. It bit his hand and he died. Yulizi said, “A small incident can carry a large warning. There is unlooked-for good fortune and unlooked-for disaster too. Someone who cannot see how one may lurk behind the other takes a lucky chance for a rule. Often what undoes him springs from the very thing he was pleased about. He sees the gain and overlooks the danger. Alive today, he cannot imagine his own end.”
 
-[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63269.html)
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

@@ -3,7 +3,7 @@ title: "Computing WER from word-level edits"
 description: "A reference transcript contains twenty words. Each substitution, deletion and insertion counts once. The input is the total word-level edits."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -63,7 +63,7 @@ For command-driven products I also track exact command matches. A long interview
 
 - [Hugging Face · Word error rate](https://huggingface.co/learn/audio-course/en/chapter5/evaluation)
 - [Give small language groups a voice in evaluation](/blog/java-rag-macro-average/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Turning mean negative log likelihood into perplexity](/blog/java-ai-workshop-log-proba/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 

@@ -25,5 +25,3 @@ weight: 137
 ## English translation
 
 Ears like plantain leaves, a heart like a lotus. Every joint free, every opening clear. One at the coming, eighty-four thousand at the going. The sense of this lies in the Śūraṅgama Sutra. The world has yet to take it in. Written for the Taoist Shao of Mount Dujiao, twenty-first day of the ninth month, Yuanfu 3.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

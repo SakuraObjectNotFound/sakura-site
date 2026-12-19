@@ -3,7 +3,7 @@ title: "Testing blank form values with nonbreaking spaces"
 description: "Pasted whitespace can change a required-field check. Try three strings that look nearly identical."
 pubDate: 2026-02-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ I test a field containing only separators separately from a name with an interna
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [Normalising accents before indexing a search term](/blog/java-workshop-nfc/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Telling a literal plus from a form-encoded space](/blog/java-workshop-url-form/)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 

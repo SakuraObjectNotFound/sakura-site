@@ -3,7 +3,7 @@ title: "Allocating whole cache pages for a sequence"
 description: "A cache allocates pages of sixteen tokens. Adjacent sequence lengths can differ by a whole allocated page."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -66,7 +66,7 @@ I retain both the length distribution and active request count. With shared pref
 
 - [PagedAttention · Kwon et al.](https://arxiv.org/abs/2309.06180)
 - [Estimating bytes for one layer of a KV cache](/blog/java-ai-workshop-kv-size/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Measuring prompt occupancy against a context window](/blog/java-ai-workshop-token-occupancy/)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 

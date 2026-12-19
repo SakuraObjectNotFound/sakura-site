@@ -25,5 +25,3 @@ weight: 149
 ## English translation
 
 On New Year’s Day, Yuanfeng 8, Ziyou dreamed that Li Shining had called. He hurried to get a meal together and in the dream offered his guest this verse. “Sir, how kind of you to come! / Chicken and pork, straight from the market to the fire. / Bear with the wine we drink down here. / Back on immortal Penglai, where will you get a bite?” On the sixth day of the leap second month the following year he told me the dream. I have written it down for my son Guo.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

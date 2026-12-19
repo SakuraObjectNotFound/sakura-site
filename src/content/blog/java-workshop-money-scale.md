@@ -3,7 +3,7 @@ title: "From an extracted invoice amount to integer cents in Java"
 description: "Follow an invoice through two Java 17 checks for fractional cents, negative amounts and integer overflow."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -109,7 +109,6 @@ I also test a negative reversal for sign and unit preservation. A value already 
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [Checking halfway cases in decimal rounding](/blog/java-workshop-round-even/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections

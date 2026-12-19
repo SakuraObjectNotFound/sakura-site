@@ -3,7 +3,7 @@ title: "看清表单编码中的加号和空格"
 description: "搜索表单同时能输入 C++ 和带空格的词组，服务端要在正确的层解码。"
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ C___&_Java
 
 - [Java SE 17 · URLDecoder](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URLDecoder.html)
 - [从下载地址保留原始转义](/zh/blog/java-workshop-uri-raw/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [读取超出有符号上限的 32 位 ID](/zh/blog/java-workshop-unsigned-id/)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 

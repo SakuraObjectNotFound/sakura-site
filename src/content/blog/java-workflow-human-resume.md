@@ -2,7 +2,7 @@
 title: "Resume a workflow after a human review"
 description: "What survives the wait? Only a waiting instance consumes a review result. Rejection reopens editing, approval releases the deliverable, and a late duplicate leaves a terminal run alone."
 pubDate: "2026-12-10"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "只有等待人工的实例才应消费审阅结果。把拒绝送回编辑、通过送到交付，状态已结束时忽略重复通知并保留审计记录。"
 firstPublished: 2026-12-12
@@ -43,7 +43,7 @@ A rejection while waiting reopens editing. Approval on an already completed run 
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

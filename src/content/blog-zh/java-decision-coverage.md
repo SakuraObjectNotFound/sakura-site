@@ -2,7 +2,7 @@
 title: "计算人工复核队列的实际负担"
 description: "模型可以通过把所有难题送审来提高通过部分的准确率。把送审数和自动处理数一起报告，并换算成当班人员要接的工单。"
 pubDate: "2026-11-22"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 firstPublished: 2026-12-12
 ---
@@ -70,7 +70,8 @@ for (int[] shift : new int[][]{{4,2}, {2,9}, {1,3}}) {
 ## 参考资料
 
 - [按模型结论分层抽取审查样本](/zh/blog/java-decision-stratify/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## 读后有感
 

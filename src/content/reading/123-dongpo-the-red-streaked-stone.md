@@ -25,5 +25,3 @@ weight: 123
 ## English translation
 
 Tang Yanyou put the red-thread inkstone of Qingzhou first. Some say the stone is fit for a dice tray. Presumably they have never seen a fine specimen. Today I saw the one Xue’an keeps. Now I know that the old admirer knew what he was praising.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

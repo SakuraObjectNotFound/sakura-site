@@ -25,5 +25,3 @@ weight: 130
 ## English translation
 
 The breathing masters say, “Keep the mind in its field and the hand in its dwelling.” There is sense in that. They also say, “The mind of one who has attained the Way is a pearl in the depths. The ordinary mind is a bubble on the water.” Now there is someone who knows how to make a comparison.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

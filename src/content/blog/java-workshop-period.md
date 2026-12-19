@@ -3,7 +3,7 @@ title: "Adding one calendar month to a billing date"
 description: "A subscription renews by calendar month. Check month-end dates in leap years and ordinary years."
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ Try an April 30 start. Day thirty and the last day of the month diverge in May. 
 
 - [Java SE 17 · Period](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Period.html)
 - [Measuring a local day across a clock change](/blog/java-workshop-dst-hours/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Bucketing negative event offsets](/blog/java-workshop-floor-bucket/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 

@@ -3,7 +3,7 @@ title: "归并资源路径中的点段"
 description: "构建清单里出现了指向同一资源的相对路径，先归并点段再比较键。"
 pubDate: 2026-05-08
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ true
 
 - [Java SE 17 · Path](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/file/Path.html)
 - [从下载地址保留原始转义](/zh/blog/java-workshop-uri-raw/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [保留导入行末尾的空列](/zh/blog/java-workshop-csv-tail/)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 

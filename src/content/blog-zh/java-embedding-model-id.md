@@ -2,7 +2,7 @@
 title: "阻止同维度不同模型的向量混查"
 description: "两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
 pubDate: "2026-09-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 firstPublished: 2026-12-12
 ---
@@ -70,7 +70,7 @@ true false
 ## 参考资料
 
 - [从向量范数变化发现导入异常](/zh/blog/java-embedding-drift/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- 版本背景 · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感
 

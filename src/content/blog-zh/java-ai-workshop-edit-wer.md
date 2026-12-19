@@ -3,7 +3,7 @@ title: "从词级编辑错误还原 WER"
 description: "一段参考转写有 20 个词。替换、删除和插入各算一次，输入是这些词级错误的总数。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ System.out.println((20 + inserted) + " " + inserted/20.0);
 
 - [Hugging Face · Word error rate](https://huggingface.co/learn/audio-course/en/chapter5/evaluation)
 - [让小语种也进入评测平均数](/zh/blog/java-rag-macro-average/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [把平均负对数似然换为困惑度](/zh/blog/java-ai-workshop-log-proba/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 

@@ -2,7 +2,7 @@
 title: "为一次用户请求分配工具次数"
 description: "搜索工具如果一直返回“换个词试试”，模型可能不断重问。把预算绑在用户轮次上，扣费点选在真正发出调用之前。"
 pubDate: "2026-07-20"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 firstPublished: 2026-12-12
 ---
@@ -74,7 +74,7 @@ details false 0
 ## 参考资料
 
 - [把查询为空与服务超时分开回传](/zh/blog/java-tool-outcomes/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- 版本背景 · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感
 

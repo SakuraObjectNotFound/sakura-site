@@ -2,7 +2,7 @@
 title: "用版本号发现两个标签页同时写会话"
 description: "两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
 pubDate: "2026-10-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 firstPublished: 2026-12-12
 ---
@@ -72,7 +72,7 @@ false
 ## 参考资料
 
 - [从指定轮次复制一个会话分支](/zh/blog/java-session-branch/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- 版本背景 · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感
 

@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 draft: false
 ---
 
@@ -28,7 +28,7 @@ draft: false
 
 先自己算一遍，再核对。乙的得分降到 `1/4`，新的平均分是 `1.25 / 3 ≈ 0.417`。两次实验都命中了三题中的两题。平均分下降，反映的是读者得多翻两条。
 
-[TREC-8 问答任务报告 · 1999](https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf) · [回到 AI 实训室](/zh/ai/lab/)
+[TREC-8 问答任务报告 · 第 9 页](https://trec.nist.gov/pubs/trec8/papers/qa8.pdf#page=9) · [回到 AI 实训室](/zh/ai/lab/)
 
 ## 读后有感
 

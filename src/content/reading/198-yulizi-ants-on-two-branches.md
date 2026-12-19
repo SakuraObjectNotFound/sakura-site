@@ -26,4 +26,4 @@ weight: 198
 
 In a fold of South Mountain stood a great tree full of ants. They tunnelled through its heart and piled the earth outside. The tree rotted and the ants multiplied, spreading to the boughs on its north and south sides, their mounds rising in lumps. One day a wildfire reached the tree. The southern ants ran north and the northern ants ran south. Those that could scarcely move crept to whatever patch the flames had yet to reach. Soon the whole tree burned. Not one ant survived.
 
-[Yu Debei on the anthill story](https://www.szduzhe.com/shenghuoxiangqing.html?article_id=3596)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

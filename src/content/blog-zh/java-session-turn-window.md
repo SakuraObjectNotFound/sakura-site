@@ -2,7 +2,7 @@
 title: "按完整轮次裁剪聊天窗口"
 description: "截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
 pubDate: "2026-10-24"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 firstPublished: 2026-12-12
 ---
@@ -74,7 +74,8 @@ for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
 ## 参考资料
 
 - [控制多模态会话中的附件预算](/zh/blog/java-session-attachments/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- 版本背景 · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## 读后有感
 

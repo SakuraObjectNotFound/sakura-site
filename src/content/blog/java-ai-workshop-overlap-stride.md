@@ -3,7 +3,7 @@ title: "Computing the next chunk start with overlap"
 description: "A chunker admits 128 tokens per chunk. The overlap determines how many fresh tokens each following chunk adds."
 pubDate: 2026-06-24
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -68,7 +68,7 @@ Change the length to 225 and the third window earns its place. I check for gaps,
 ## Sources and further reading
 
 - [Deduplicate overlapping retrieval results](/blog/java-rag-duplicate-chunks/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.18](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18)
 - [Counting query-document pairs for a cross-encoder](/blog/java-ai-workshop-rerank-pairs/)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 

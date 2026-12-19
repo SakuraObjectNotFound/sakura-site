@@ -3,7 +3,7 @@ title: "同一天数在日历月份里走多远"
 description: "续费在每个自然月执行，月末生成的日期要同时覆盖闰年和普通年份。"
 pubDate: 2026-08-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ for (int month = 1; month <= 4; month++) {
 
 - [Java SE 17 · Period](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Period.html)
 - [纽约换钟日到底有多少小时](/zh/blog/java-workshop-dst-hours/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [把负数事件时间放入正确的桶](/zh/blog/java-workshop-floor-bucket/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 

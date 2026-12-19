@@ -25,5 +25,3 @@ weight: 210
 ## English translation
 
 Between Jin and Zheng lived a man of violent impatience. Miss a shot and he smashed the target. Lose a board game and he bit the pieces. “What have the target and the pieces done wrong?” someone asked. “Have you thought of looking to yourself?” He never did understand and died sick of his own temper. Yulizi said, “There is a mirror here for us. The people are like the target. I am the archer, and the shot depends on me. Soldiers are like pieces. I make the moves and success depends on my play. Bring men together without skill, use them without order, then rage at being outdone and blame the very things that deserve no blame. What other end could you expect?”
-
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/zaoren/ens)

@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The classical text follows the linked edition. Both translations were made for this site from the original."
+readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "A well can be cleaned out, giving the water a claim to freshness. A seasonal chore lies just under the adjective."
 authorNoteZh: "井可以淘洗，泉水便也能说“新”。一个看似写景的字，下面压着一件清明时要做的家务。"
 questionEn: "Would “clear water” have prompted the same conversation?"
@@ -24,6 +24,14 @@ weight: 152
 
 ## English translation
 
-Last night I dreamed that the monk Canliao brought me a scroll of his poems. On waking I could still remember two lines on tea. “Cold Food and Clear Brightness both gone by, / spring from the rock and fire from the locust tree, both fresh today.” In the dream I asked, “New fire, certainly. But what makes the spring new?” “People clean out their wells at Clear Brightness.” I must finish the poem and keep the dream that way.
+The monk Canliao came visiting in my sleep last night, a scroll of poems in his arms. When I woke, two lines on drinking tea were still with me.
 
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)
+Cold Food gone, Clear Brightness gone as well,
+
+new fire from the locust tree, new water from the rock.
+
+In the dream I had a question. “Fresh fire, certainly. But how can a spring be new?”
+
+“Don’t we clean out the wells at Clear Brightness?” he said.
+
+I ought to finish the poem and put the dream on record.

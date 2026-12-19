@@ -3,14 +3,14 @@ title: "When a user quotes a control token in a chat template"
 description: "Place a chat control token in ordinary quoted text and keep its token sequence as an upgrade fixture."
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["AI News", "transformers"]
 featured: false
 draft: false
 summaryZh: "把聊天模板的控制标记放进普通引文，保存词元序列以便跨版本比较。"
 ---
 
-Transformers 5.25.1 fixed handling of tokenizer-configured control-token sanitization in chat templates. A user quoting a token name from documentation makes a small regression fixture. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
+Suppose a customer quotes a special token in a chat message. Does it remain visible text or unexpectedly start a new turn? Render the same conversation with one tokenizer configuration on both sides of the Transformers 5.25.1 update. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
 
 ## A control token inside quoted text
 

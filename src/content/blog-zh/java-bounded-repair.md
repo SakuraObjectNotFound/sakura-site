@@ -2,7 +2,7 @@
 title: "为结构化输出的修复设置停止条件"
 description: "第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
 pubDate: "2026-06-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -72,7 +72,7 @@ accept
 ## 参考资料
 
 - [用分项量表给回答做可解释的验收](/zh/blog/java-decision-rubric/)
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- 版本背景 · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## 读后有感
 

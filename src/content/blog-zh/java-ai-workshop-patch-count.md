@@ -3,7 +3,7 @@ title: "从图像边长算出视觉 patch 序列长度"
 description: "视觉编码器把正方形图像切成 16×16 的块。先用整除尺寸验证位置编码表应有多少图像条目。"
 pubDate: 2026-04-06
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -61,7 +61,7 @@ for (int width : new int[]{224, 225}) {
 
 - [Vision Transformer · Dosovitskiy et al.](https://arxiv.org/abs/2010.11929)
 - [因果注意力实际允许多少位置对](/zh/blog/java-ai-workshop-attention-tri/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [逐项读懂倒数名次融合的得分](/zh/blog/java-ai-workshop-rffusion/)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 

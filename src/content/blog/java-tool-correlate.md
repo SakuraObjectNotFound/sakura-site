@@ -2,7 +2,7 @@
 title: "Reassemble out-of-order tool results"
 description: "Which box gets its answer? Balance and shipping lookups finish at different times. Restore request order using unique call IDs and preserve a pending marker for a missing reply."
 pubDate: "2026-07-11"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "同时查余额和运费时，回包顺序取决于网络。按发出时的调用 ID 重排；缺少响应应留下待处理标记。生产中为每轮生成唯一 ID。"
 firstPublished: 2026-12-12
@@ -72,7 +72,8 @@ Give each invocation its own ID and accept replies only for the current turn. St
 ## Dated sources
 
 - [Find a gap in a session replay](/blog/java-session-sequence/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

@@ -1,0 +1,174 @@
+import snapshot from '../data/codex-snapshot.json';
+const root = document.getElementById('quota-radar');
+const zh = document.documentElement.lang.startsWith('zh');
+const t = (cn, en) => zh ? cn : en;
+const el = id => document.getElementById(id);
+const day = 86400000;
+const key = 'onf:codex:';
+const fmt = new Intl.DateTimeFormat(zh ? 'zh-CN' : 'en-GB', {dateStyle:'medium',timeStyle:'short'});
+function load(name) {
+  try { return JSON.parse(localStorage.getItem(key+name)); } catch { return null; }
+}
+function save(name, value) {
+  try {
+    if (value === null) localStorage.removeItem(key+name);
+    else localStorage.setItem(key+name,JSON.stringify(value));
+    return true;
+  } catch { return false; }
+}
+
+const labels = {cycle:t('常规重置','Cycle reset'),banked:t('储备重置','Banked reset'),report:t('社区报告 · 待核实','Community · unverified')};
+const verified = data => data?.events?.length && Number.isFinite(data.generated) &&
+  data.events.some(e => e?.kind === 'cycle') && data.events.every(e =>
+    Object.hasOwn(labels,e.kind) && Number.isFinite(e.time) && e.time <= data.generated &&
+    /^https:\/\/(?:x\.com|codex-resets\.com|www\.linkedin\.com|openai\.com)\//.test(e.url));
+let feed, count = 6;
+function historyList() {
+  const kind = el('kind').value;
+  const entries = (feed?.events || []).filter(e => kind === 'all' || e.kind === kind);
+  const list = el('events');
+  list.replaceChildren();
+  for (const event of entries.slice(0,count)) {
+    const li = document.createElement('li');
+    const time = document.createElement('time');
+    time.dateTime = new Date(event.time).toISOString();
+    time.textContent = fmt.format(event.time);
+    const badge = document.createElement('strong');
+    badge.textContent = labels[event.kind];
+    const link = document.createElement('a');
+    link.href = event.url;
+    link.textContent = t('来源 ↗','Source ↗');
+    link.rel = 'noreferrer';
+    link.target = '_blank';
+    li.append(time,badge,link);
+    list.append(li);
+  }
+  if (!entries.length) list.textContent = t('暂无可显示的记录','No records available');
+  el('more').hidden = entries.length <= count;
+}
+function render(data, cached) {
+  feed = data;
+  const cycles = data.events.filter(e=>e.kind === 'cycle');
+  const latest = cycles[0];
+  const dates = [...new Set(cycles.map(e => Math.floor(e.time/day)))];
+  const gaps = dates.slice(1,7).map((v,i)=>dates[i]-v).sort((a,b)=>a-b);
+  const mid = Math.floor(gaps.length/2);
+  const days = Math.floor((Date.now()-latest.time)/day);
+  el('elapsed').textContent = days < 1 ? t('过去 24 小时内','Within 24 hours') : t(days+' 天前',days+(days===1?' day ago':' days ago'));
+  el('event-link').textContent = fmt.format(latest.time)+' ↗';
+  el('event-link').href = latest.url;
+  el('days').textContent = dates.filter(d=>d>Math.floor(Date.now()/day)-30).length;
+  el('gap').textContent = gaps.length === 6 ? (gaps[mid-1]+gaps[mid])/2 + t(' 天',' d') : '—';
+  const stale = Date.now() - data.generated > 3600000;
+  el('feed-state').textContent = (cached ? t('离线记录','Saved copy') : stale ? t('数据可能已过时','Possibly stale') : t('来源更新','Feed updated'))+
+    ' · '+fmt.format(data.generated)+' · '+fmt.resolvedOptions().timeZone;
+  historyList();
+}
+async function refresh() {
+  const button = el('refresh');
+  if (button.disabled) return;
+  button.disabled = true;
+  try {
+    const response = await fetch('/api/codex-reset',{credentials:'omit',signal:AbortSignal.timeout(8500),cache:'no-store'});
+    if (!response.ok) throw Error();
+    const data = await response.json();
+    if (!verified(data) || (feed && feed.generated>data.generated)) throw Error();
+    render(data,false);
+    save('events',data);
+  } catch {
+    if (feed) render(feed,true);
+    else {
+      el('feed-state').textContent = t('数据源暂不可用，个人计时仍可使用。','Feed unavailable. Personal timers still work.');
+      historyList();
+    }
+  } finally { button.disabled = false; }
+}
+el('refresh').onclick = refresh;
+el('kind').onchange = () => { count=6;historyList(); };
+el('more').onclick = () => { count+=12;historyList(); };
+const cached = load('events');
+render(verified(cached) && cached.generated > snapshot.generated ? cached : snapshot,true);
+refresh();
+let lastPoll = Date.now();
+function poll() {
+  if (!document.hidden && Date.now()-lastPoll >= 300000) {
+    lastPoll=Date.now();refresh();
+  }
+}
+setInterval(poll,30000);
+document.addEventListener('visibilitychange',poll);
+
+const pad = n => String(n).padStart(2,'0');
+function calendar(end, hours) {
+  const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d+Z/,'Z');
+  const title = t('核对 Codex 额度','Check Codex usage')+' · '+hours+'h';
+  const data = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//objectnotfound//Codex//EN',
+    'BEGIN:VEVENT','UID:'+hours+'-'+end+'@objectnotfound.top','DTSTAMP:'+stamp(Date.now()),
+    'DTSTART:'+stamp(end),'DTEND:'+stamp(end+600000),'SUMMARY:'+title,'BEGIN:VALARM',
+    'ACTION:DISPLAY','DESCRIPTION:'+title,'TRIGGER:-PT10M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([data],{type:'text/calendar;charset=utf-8'}));
+  a.download = 'codex-'+hours+'h.ics';
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+for (const form of root.querySelectorAll('.window')) {
+  const hours = Number(form.dataset.hours);
+  const span = hours*3600000;
+  const [date, usage] = form.querySelectorAll('input');
+  const part = name => form.querySelector('[data-'+name+']');
+  const bars = form.querySelector('.compare');
+  const storage = 'window:'+hours;
+  let record = load(storage), localOnly = false;
+  if (!Number.isFinite(record?.end) || Math.abs(record.end)>8640000000000000 || (record.used!==null &&
+      (!Number.isFinite(record.used) || record.used<0 || record.used>100))) record = null;
+  function fill() {
+    date.value = record ? new Date(record.end-new Date(record.end).getTimezoneOffset()*60000).toISOString().slice(0,16) : '';
+    usage.value = record?.used ?? '';
+  }
+  function tick() {
+    const left = record ? Math.max(0, record.end-Date.now()) : 0;
+    const seconds = Math.ceil(left/1000);
+    const clock = [Math.floor(seconds/3600),Math.floor(seconds/60)%60,seconds%60].map(pad).join(':');
+    part('clock').textContent = !record ? '—' : left ? clock : t('时间已到','Time reached');
+    part('clear').hidden = !record;
+    part('ics').hidden = left<=0;
+    bars.hidden = !left || record.used===null;
+    let message = !record ? t('保存后可下载日历提醒。','Save to download a calendar reminder.') :
+      !left ? t('请核对账号，再填写新的时间。','Check your account and enter the next time.') :
+      t('恢复时间 ','Reset ')+fmt.format(record.end);
+    if (!bars.hidden) {
+      const elapsed = Math.max(0,100-left/span*100);
+      const delta = Math.round(record.used-elapsed);
+      bars.querySelectorAll('label').forEach((label,i)=>{
+        const v = i ? elapsed : record.used;
+        label.querySelector('progress').value = v;
+        label.querySelector('span').textContent = Math.round(v)+'%';
+      });
+      message += ' · '+(delta===0 ? t('进度相当','On pace') :
+        t('用量比时间进度'+(delta>0?'快':'慢')+Math.abs(delta)+' 个百分点',
+          Math.abs(delta)+' pp '+(delta>0?'ahead of':'behind')+' elapsed time'));
+    }
+    if (localOnly) message += t(' · 仅本页有效',' · This tab only');
+    if (part('advice').textContent!==message) part('advice').textContent=message;
+  }
+  function update(next) {
+    record = next;
+    localOnly = !save(storage,next);
+    date.setCustomValidity('');fill();tick();
+  }
+  date.oninput = () => date.setCustomValidity('');
+  form.onsubmit = e => {
+    e.preventDefault();
+    const end = new Date(date.value).valueOf();
+    if (!Number.isFinite(end) || end<=Date.now() || end>Date.now()+span+60000) {
+      date.setCustomValidity(t('请输入窗口内将来的本地时间。','Enter a future local time within this window.'));
+      date.reportValidity();return;
+    }
+    update({end,used:usage.value==='' ? null : usage.valueAsNumber});
+  };
+  part('start').onclick = () => update({end:Date.now()+span,used:0});
+  part('clear').onclick = () => update(null);
+  part('ics').onclick = () => calendar(record.end,hours);
+  fill();tick();setInterval(tick,1000);
+}

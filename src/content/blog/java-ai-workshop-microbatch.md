@@ -3,7 +3,7 @@ title: "Computing the effective batch with gradient accumulation"
 description: "Two data-parallel replicas process eight examples each and accumulate several microsteps before an update."
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ I log the actual example count per update and locate averaging in the training s
 ## Sources and further reading
 
 - [Counting padding waste in a variable-length batch](/blog/java-ai-workshop-pad-waste/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [How temperature changes the odds of two candidates](/blog/java-ai-workshop-temperature-gap/)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 

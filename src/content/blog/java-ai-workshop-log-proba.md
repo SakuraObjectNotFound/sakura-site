@@ -3,7 +3,7 @@ title: "Turning mean negative log likelihood into perplexity"
 description: "An evaluator emits mean negative natural-log likelihood per scored token. Exponentiation checks the direction of the perplexity transformation."
 pubDate: 2026-07-30
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -63,7 +63,7 @@ I save total loss, scored token count, tokenizer revision and masking policy. Ro
 
 - [Transformers · Perplexity](https://huggingface.co/docs/transformers/en/perplexity)
 - [Counting ignored labels before reducing a loss](/blog/java-ai-workshop-mask-ignore/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Math.exp](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [Measuring inter-token decoding throughput](/blog/java-ai-workshop-decode-tps/)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 

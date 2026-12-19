@@ -3,7 +3,7 @@ title: "金额作为 Map 键时的尾零"
 description: "账单聚合器会同时收到 2.0 和 2.00。金额显示精度和分组键需要分别考虑。"
 pubDate: 2026-11-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ System.out.println(raw.size() + " " + last + " " + groups);
 ## 资料与延伸阅读
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [用十进制数比较金额阈值](/zh/blog/java-workshop-decimal-sort/)
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 

@@ -2,7 +2,7 @@
 title: "Detect concurrent edits to a chat session"
 description: "The right tab rewrites the ending. Two tabs read revision seven. Once the first writer advances it, the second must reload. An atomic variable models a database update conditioned on the previous version."
 pubDate: "2026-10-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "两个浏览器同时读到版本 7。第一个写入后推进版本，第二个需要重新读取。示例用原子变量模拟数据库里的带版本条件更新。"
 firstPublished: 2026-12-12
@@ -73,7 +73,7 @@ After a conflict, read intervening turns and recheck the city, item and question
 ## Dated sources
 
 - [Fork a chat from a selected turn](/blog/java-session-branch/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

@@ -2,7 +2,7 @@
 title: "构造跨租户隔离的工具缓存键"
 description: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
 pubDate: "2026-07-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 firstPublished: 2026-12-12
 ---
@@ -72,7 +72,7 @@ false
 ## 参考资料
 
 - [只把工具回复中需要的字段送回模型](/zh/blog/java-tool-projection/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- 版本背景 · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 - 2026-07-28 · [MCP · The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 
 ## 读后有感

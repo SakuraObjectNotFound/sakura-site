@@ -3,7 +3,7 @@ title: "Reading unsigned 32-bit IDs from a wire format"
 description: "The wire format uses the high bit for an identifier. A Java int retains those bits and needs unsigned formatting on output."
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ I widen the IDs to positive longs before sorting and use that same domain for pa
 
 - [Java SE 17 · Integer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
 - [Decoding an insertion point from binary search](/blog/java-workshop-binary-search/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Looking up the configuration effective at a timestamp](/blog/java-workshop-tree-floor/)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 

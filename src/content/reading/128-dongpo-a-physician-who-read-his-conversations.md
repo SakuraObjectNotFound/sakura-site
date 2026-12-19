@@ -25,5 +25,3 @@ weight: 128
 ## English translation
 
 Pang Anchang of Qizhou is a fine physician and deaf. To make yourself understood you write down what you want to say. Dongpo laughed. “What an extraordinary pair we are! I use my hand for a mouth and you use your eyes for ears. Aren’t we extraordinary?”
-
-[The same conversation in Luo Ning’s translation of the Shahu visit](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=5&rentId=105712)

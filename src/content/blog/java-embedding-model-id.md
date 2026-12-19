@@ -2,7 +2,7 @@
 title: "Keep same-width embeddings from different models apart"
 description: "Matching dimensions do not imply a shared embedding space. Store the versioned model ID with the index width and compare both before querying."
 pubDate: "2026-09-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "两个模型都输出三维向量，也可能使用完全不同的空间。在索引清单里存储版本化模型标识与维度，查询时同时比对。"
 firstPublished: 2026-12-12
@@ -71,7 +71,7 @@ Write immutable revisions into the index manifest. For separate query and docume
 ## Dated sources
 
 - [Spot a change in embedding norms](/blog/java-embedding-drift/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

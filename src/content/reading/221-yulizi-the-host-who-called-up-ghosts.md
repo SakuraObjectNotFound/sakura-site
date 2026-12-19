@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The separate text is the basis for both site translations. Volume three of Liu Ji’s collected works is linked for comparison."
+readBasisZh: "文言依单篇底本，另列《刘基集》卷三供对读。白话与英文由本站另译。"
 authorNoteEn: "Fish, beasts, birds, then flies. The list suddenly acquires a smell. A crowd begins to sound like an ambiguous compliment."
 authorNoteZh: "从鱼、兽、鸟一路数到苍蝇，这串排比忽然有了气味。读到这里，很难再把“多”当作一句夸奖。"
 questionEn: "When is it easiest to mistake an invitation for an ability to host?"
@@ -24,6 +24,12 @@ weight: 221
 
 ## English translation
 
-Asked how to draw people to oneself, Yulizi said, “Principle draws the worthy, food draws the people. Deep pools draw fish, marshes beasts, woods birds, smells flies and profit merchants. Offer each what it likes and there is nothing you cannot attract. The worry is whether it can settle down once it arrives. If you can bring people in and have no way to keep them well, it does less harm to leave them where they are. A man of Yue spent three years learning to summon ghosts. He built an altar in the north corner of his room. Ghosts came in such numbers that he had nothing to feed them. Together they raised disturbances audible out in the street. One night the man died and his house burned. The whole neighbourhood laughed at him.”
+How do you draw people to you? Someone put the question to Yulizi.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/zhirenzhidao)
+“Integrity brings the worthy. Food brings the people. Deep pools draw fish, thickets draw beasts and woods draw birds. A bad smell will bring you flies, a profit merchants. Once you know what each wants, you can summon almost anything.
+
+“The difficulty comes when your guests arrive. Can you make a place for them? Better to spare yourself the trouble of calling them if you cannot see to them afterwards.
+
+“A man in Yue spent three years learning to summon ghosts. He built an altar in the north corner of his house and in they came, in droves. He had nothing to feed them. They made common cause and created such a disturbance it could be heard outside. By the end of one night he was dead and his house burnt down. The neighbours all had a laugh at his expense.”
+
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

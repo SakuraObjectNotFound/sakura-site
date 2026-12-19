@@ -3,7 +3,7 @@ title: "Reading the minute field from a duration"
 description: "A player renders duration as hours, minutes and seconds. The minute field diverges from total minutes after an hour."
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ I decide expiry before formatting. With an exclusive deadline, zero and negative
 
 - [Java SE 17 · Duration](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html)
 - [Splitting pre-epoch millisecond timestamps](/blog/java-workshop-epoch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Checking halfway cases in decimal rounding](/blog/java-workshop-round-even/)
 - [2026-09 tutorial archive](/blog/month/2026-09/)
 

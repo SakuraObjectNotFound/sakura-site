@@ -2,7 +2,7 @@
 title: "合并多次分类的投票结果"
 description: "三个提示模板给同一问题打标签。只有超过半数才通过；平票或各投一类时进入复核，同时保留每票的模板版本。"
 pubDate: "2026-11-15"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 firstPublished: 2026-12-12
 ---
@@ -73,7 +73,8 @@ review
 ## 参考资料
 
 - [用前两名分差识别难判案例](/zh/blog/java-decision-margin/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## 读后有感
 

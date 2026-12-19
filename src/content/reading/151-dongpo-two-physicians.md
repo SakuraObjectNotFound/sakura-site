@@ -25,5 +25,3 @@ weight: 151
 ## English translation
 
 The late physician Qiu Ding had no equal in his day in treating abscesses. When he died there was nobody to take his place. Zhang Junyi now seems very nearly his match. Ding was no model of kindliness, and some people were afraid of him. Zhang has a gentle temper and gives his whole mind to helping the sick. In this he has surely gone a good deal further than Ding. Seventh day of the fourth month, Yuanfeng 7.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

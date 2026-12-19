@@ -3,7 +3,7 @@ title: "Why a short Java string can exceed a UTF-8 byte limit"
 description: "The queue enforces a byte limit while the editor counts each Chinese character as one unit."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Deep dives", "Java", "JDK 17"]
 featured: false
 draft: false
@@ -80,7 +80,6 @@ I keep three families of input. One fits exactly, one adds one ASCII byte, and t
 [Java 17 String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode segmentation](https://www.unicode.org/reports/tr29/) · [JSON strings](https://www.rfc-editor.org/rfc/rfc8259.html) · [Combining accents in search](/blog/java-workshop-nfc/)
 
 ## Sources and further reading
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Decoding an insertion point from binary search](/blog/java-workshop-binary-search/)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 

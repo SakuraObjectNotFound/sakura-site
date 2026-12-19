@@ -2,7 +2,7 @@
 title: "Bound document fan-out by the remaining allowance"
 description: "How many fit today’s allowance? One upload can otherwise trigger fifty model calls. Deduplicate document IDs in input order, allocate only the remaining allowance and retain the rest for a later batch."
 pubDate: "2026-12-08"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "一次输入五十份文档可能触发五十次模型调用。先按稳定顺序去重并截取本轮名额，把剩余文档留在未处理清单中。"
 firstPublished: 2026-12-12
@@ -42,7 +42,8 @@ Document a occupies one slot and leaves room for b. Zero allowance produces no w
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

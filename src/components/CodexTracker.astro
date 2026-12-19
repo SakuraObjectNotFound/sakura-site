@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+interface Props { lang: 'zh' | 'en' }
+const {lang} = Astro.props;
+const t = (zh:string, en:string) => lang === 'zh' ? zh : en;
+const title = t('Codex 重置追踪', 'Codex reset tracker');
+const description = t('核对公开的重置信号，记录你的 5 小时和每周窗口，按剩余额度规划下一次任务。','Check public reports, track your five-hour and weekly windows, and plan your next coding session.');
+const desk = lang === 'zh' ? '/zh/ai/' : '/ai/';
+---
+<BaseLayout {title} {description} {lang}>
+  <div class="shell radar" id="quota-radar">
+    <a href={desk}>← {t('AI 专栏','AI Desk')}</a>
+    <header>
+      <div><h1>{title}</h1><p>{description}</p></div>
+      <a class="account" href="https://chatgpt.com/codex/settings/usage" target="_blank" rel="noreferrer">{t('核对个人用量','Check my usage')} ↗</a>
+    </header>
+    <section class="signal" aria-labelledby="signal-title">
+      <div class="dial" aria-hidden="true"><span></span></div>
+      <div class="lead">
+        <h2 id="signal-title">{t('最近一次公开重置记录','Latest public reset record')}</h2>
+        <strong id="elapsed">—</strong>
+        <a id="event-link" href="https://codexreset.today/">{t('查看数据源','View feed source')} ↗</a>
+      </div>
+      <div class="counts">
+        <div><span>{t('近 30 天重置日','Reset days in 30 days')}</span><b id="days">—</b></div>
+        <div><span>{t('近 6 次间隔中位数','Median of last 6 gaps')}</span><b id="gap">—</b></div>
+      </div>
+      <div class="sync">
+        <span id="feed-state" role="status">{t('正在读取公开数据…','Loading public data…')}</span>
+        <button id="refresh" type="button">{t('刷新','Refresh')} ↻</button>
+      </div>
+    </section>
+    <p class="note">{t('统计只计数据源标为已确认的常规重置，按 UTC 日期去重。间隔仅供回顾。你的额度和下次恢复时间以账号面板为准。','Counts use distinct UTC dates marked as confirmed cycle resets by the feed. Past gaps describe history. Check your account for actual availability and timing.')}</p>
+    <section class="personal">
+      <h2>{t('我的额度窗口','My usage windows')}</h2>
+      <p>{t('从用量页面或 Codex CLI 的 /status 读取恢复时间，按本地时间填写。若显示剩余 70%，已用就填 30%。只保存在此浏览器。','Read the reset time on your usage page or in Codex CLI with /status. Enter local time. If 70% remains, enter 30% used. Saved in this browser only.')}</p>
+      <div class="pair">
+        {[[5,t('5 小时','5 hours')],[168,t('每周','Weekly')]].map(([hours,name]) =>
+          <form class="window" data-hours={hours} method="dialog">
+            <h3>{name}<span data-clock>—</span></h3>
+            <div class="inputs">
+              <label>{t('下次恢复','Next reset')}<input type="datetime-local" required /></label>
+              <label>{t('已用 %','Used %')}<input type="number" min="0" max="100" step="any" placeholder="0–100" /></label>
+            </div>
+            <div class="actions">
+              <button type="submit">{t('保存时间','Save time')}</button>
+              <button data-start type="button">{t('刚刚重置','Just reset')}</button>
+              <button data-clear type="button" hidden>{t('清除','Clear')}</button>
+            </div>
+            <div class="compare" hidden>
+              <label>{t('额度已用','Usage')}<progress max="100" value="0"></progress><span></span></label>
+              <label>{t('时间已过','Elapsed')}<progress max="100" value="0"></progress><span></span></label>
+            </div>
+            <p data-advice role="status">{t('保存后可下载日历提醒。','Save to download a calendar reminder.')}</p>
+            <button data-ics type="button" hidden>＋ {t('加入日历 · 提前 10 分钟提醒','Calendar · 10 min reminder')}</button>
+          </form>
+        )}
+      </div>
+      <p class="note">{t('节奏按窗口内均匀使用估算。请在用量变化后手动更新。导入日历文件后由日历应用提醒。','Pace assumes even use across a window. Update usage manually. Import the calendar file to receive a reminder in your calendar app.')}</p>
+    </section>
+    <section>
+      <div class="history-head">
+        <h2>{t('信号时间线','Signal history')}</h2>
+        <select aria-label={t('记录类型','Record type')} id="kind">
+          <option value="all">{t('全部记录','All records')}</option>
+          <option value="cycle">{t('常规重置','Cycle resets')}</option>
+          <option value="banked">{t('储备重置','Banked resets')}</option>
+          <option value="report">{t('社区报告','Community reports')}</option>
+        </select>
+      </div>
+      <ol id="events"></ol>
+      <button id="more" hidden>{t('查看更多','Show more')}</button>
+    </section>
+    <footer>
+      <h2>{t('怎样读这张表','How to read this page')}</h2>
+      <p>{t('储备重置指可留待使用的权益，具体期限请查账号。社区报告尚待核实。这里不会根据发布预告提前认定额度已经恢复。','A banked reset can be saved for later. Check your account for expiry. Community reports are unverified. Announcements alone do not count as completed resets.')}</p>
+      <p>{t('来源','Source')} · <a href="https://codexreset.today/">Codex Reset Radar (codexreset.today)</a> · {t('非官方，与 OpenAI 无关。打开页面后每 5 分钟尝试刷新。','Unofficial and unaffiliated with OpenAI. Refreshes every five minutes while the page is visible.')}</p>
+      <p><a href="https://codex-reset.com/">{t('对照另一条时间线','Compare another timeline')} ↗</a>　<a href="https://developers.openai.com/codex/cli/slash-commands">{t('Codex 命令说明','Codex CLI commands')} ↗</a>　<a href="https://status.openai.com/">{t('服务状态','Service status')} ↗</a></p>
+    </footer>
+  </div>
+</BaseLayout>
+<script>
+  import '../scripts/codex-tracker.js';
+</script>
+<style>
+  .radar{max-width:1050px;margin-block:2.5rem 5rem;line-height:1.65;font-family:var(--font-sans)}
+  header,.sync,.history-head,.window h3{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+  h1,h2,h3,p,ol{margin:0}h1,h2{font-family:var(--font-display)}
+  h1{font-size:clamp(2rem,4.5vw,3.35rem);line-height:1.25;margin:.7rem 0}
+  h2{font-size:1.42rem}h3{font-size:1.1rem}
+  p{color:var(--ink-soft);max-width:76ch;margin:.4rem 0}
+  button,.account,select,input{font:inherit;font-size:.9rem;border:1px solid var(--line-strong);border-radius:6px;padding:.48rem .8rem;color:var(--ink);background:var(--surface);min-height:42px}
+  button,.account,select{cursor:pointer;text-decoration:none}
+  button:hover,.account:hover{outline:2px solid var(--gold);outline-offset:1px}
+  button[type=submit],.account{background:var(--accent);color:var(--surface);border-color:var(--accent);font-weight:600}
+  .signal{display:grid;grid-template-columns:auto 1fr 1fr;gap:1.35rem 1.65rem;align-items:center;background:#173c34;color:#fffaf0;border-radius:12px;padding:clamp(1.15rem,3vw,2.1rem);margin:1.4rem 0 .65rem}
+  .signal a,.signal h2,.counts span,.sync{color:#d4e7df;font:inherit;font-size:.9rem}
+  .lead strong{display:block;font:600 clamp(1.8rem,4.7vw,3.2rem)/1.25 var(--font-display);margin:.27rem 0}
+  .dial{position:relative;width:100px;aspect-ratio:1;border:1px solid #92c9ad;border-radius:50%;background:repeating-radial-gradient(transparent 0 15px,#90d9b94f 16px 17px),conic-gradient(from 38deg,#82d9a873,transparent 31%)}
+  .dial::before,.dial::after{content:'';position:absolute;width:100%;top:50%;height:1px;background:#8fd5b466}
+  .dial::after{transform:rotate(90deg)}
+  .dial span{position:absolute;top:28%;right:28%;width:9px;aspect-ratio:1;border-radius:50%;background:#ffe3a4;box-shadow:0 0 12px #e6db8c}
+  .counts{display:flex;justify-content:space-around;gap:1rem}.counts b{display:block;font-size:1.55rem}
+  .sync{grid-column:1/-1;border-top:1px solid #ffffff38;padding-top:.8rem;font-size:.82rem}
+  .sync button{background:transparent;color:inherit;border-color:#ffffff69;padding:.25rem .8rem;min-height:36px}
+  .note,footer p{font-size:.88rem;color:var(--muted)}
+  .personal,footer{margin:2.1rem 0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+  .window{min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:clamp(1rem,2.2vw,1.5rem)}
+  [data-clock]{font-variant-numeric:tabular-nums;color:var(--pine)}
+  .inputs{display:grid;grid-template-columns:minmax(0,1fr) 5.6rem;gap:.65rem;margin:1rem 0}
+  label,.window p{font-size:.9rem}.inputs label{min-width:0}
+  input{display:block;margin-top:.3rem;width:100%;min-width:0;box-sizing:border-box;padding-inline:.45rem;font-size:1rem}
+  .actions{display:flex;gap:.45rem;flex-wrap:wrap}.window p{margin:.8rem 0 0}
+  .compare{margin-top:1rem}.compare label{display:grid;grid-template-columns:5em 1fr 4em;align-items:center;text-align:end;gap:.6rem}
+  progress{width:100%;accent-color:var(--accent)}label+label progress{accent-color:var(--pine)}
+  [data-ics],#more{margin-top:.75rem;border:0;background:var(--surface-2);color:var(--accent)}
+  ol{list-style:none;padding:0;margin-top:1rem}ol :global(li){display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:.6rem;padding:.8rem .25rem;border-top:1px solid var(--line);font-size:.94rem}
+  ol :global(time){font-variant-numeric:tabular-nums;color:var(--ink-soft)}
+  footer{padding-top:1rem;border-top:1px solid var(--line)}
+  @media(max-width:820px){.pair{grid-template-columns:1fr}.signal{grid-template-columns:auto 1fr}.counts{grid-column:1/-1;justify-content:start;gap:2rem}.dial{width:70px}}
+  @media(max-width:520px){.dial{display:none}.signal{grid-template-columns:1fr}.inputs{grid-template-columns:1fr}.inputs input{max-width:100%}ol :global(li){grid-template-columns:1fr auto;font-size:.86rem}ol :global(time){grid-column:1/-1}.lead strong{font-size:2rem}}
+</style>

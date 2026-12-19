@@ -2,7 +2,7 @@
 title: "按工单阶段缩小模型的工具目录"
 description: "草稿阶段只需要查询库存。确认阶段才把预订工具加入候选列表，执行端还要根据真实会话重新检查权限。"
 pubDate: "2026-07-02"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 firstPublished: 2026-12-12
 ---
@@ -71,7 +71,8 @@ ship false false
 ## 参考资料
 
 - [让工具确认绑定到具体参数](/zh/blog/java-session-approval/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- 版本背景 · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感
 

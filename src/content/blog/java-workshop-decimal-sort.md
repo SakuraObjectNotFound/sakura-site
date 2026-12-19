@@ -3,7 +3,7 @@ title: "Comparing decimal amounts against a cutoff"
 description: "A shipping cutoff cares about numeric order even when the reconciliation key retains scale."
 pubDate: 2026-11-05
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -69,7 +69,6 @@ I put 9.999 in the acceptance test and ask which price governs the offer. Switch
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [Trailing zeros in monetary map keys](/blog/java-workshop-money-key/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Budgeting UTF-8 messages in bytes](/blog/java-workshop-utf8-bytes/)
 - [2026-11 tutorial archive](/blog/month/2026-11/)
 

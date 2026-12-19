@@ -3,7 +3,7 @@ title: "统计功能开关位图中的启用项"
 description: "兼容性报表只要开启项数量，一个整数位图可以在解码边界完成统计。"
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -62,7 +62,6 @@ ffffff80 25
 
 - [Java SE 17 · Integer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
 - [用定宽十六进制记录单字节状态](/zh/blog/java-workshop-hex-log/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [归并资源路径中的点段](/zh/blog/java-workshop-path-normal/)
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 

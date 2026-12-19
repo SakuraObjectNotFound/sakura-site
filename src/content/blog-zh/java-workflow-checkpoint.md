@@ -2,7 +2,7 @@
 title: "从已提交的检查点恢复草稿生成"
 description: "问最后一个存盘成功的检查点。每步产物写入成功后再记录完成标记。恢复时沿固定流程寻找第一个未完成阶段；中途写坏的产物应在记录标记前被检测出来。"
 pubDate: "2026-12-07"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 firstPublished: 2026-12-12
 ---
@@ -44,7 +44,8 @@ done
 
 ## 参考资料
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- 版本背景 · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## 读后有感
 

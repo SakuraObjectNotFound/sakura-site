@@ -25,5 +25,3 @@ weight: 150
 ## English translation
 
 In the leap ninth month of the jimao year, my friend Jiang of Qiong came to Dan’er. We spent every day together until he left in the third month of the following year. I have nothing for a parting gift. I have copied out Liu Zongyuan’s two poems, “Drinking” and “Reading”, to speak my farewell. Once you go home, how shall I pass my days? Drink and books: these two alone will call on me daily. Written on the twenty-first.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

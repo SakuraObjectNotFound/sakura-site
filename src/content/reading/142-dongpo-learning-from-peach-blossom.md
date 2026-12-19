@@ -25,5 +25,3 @@ weight: 142
 ## English translation
 
 An old master once saw peach blossom and awakened to the Way. People heard the story and fell to praising peach blossom. They could make their dinner of it for fifty years and be no nearer. Zhang Xu caught the energy of cursive script from a porter and a princess disputing the right of way. Would you learn his hand by calling on the porter every day?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

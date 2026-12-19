@@ -2,7 +2,7 @@
 title: "Detect a workflow repeatedly revisiting one step"
 description: "A model may revisit retrieval to fill a gap. Count visits per node and flag a third revisit for inspection, retaining the earlier queries as evidence."
 pubDate: "2026-12-11"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "模型可以合法地回到检索节点补资料。按节点统计访问次数，让第三次回访触发人工检查，并保留此前的查询词方便诊断。"
 firstPublished: 2026-12-12
@@ -42,7 +42,8 @@ The first arrival plus three revisits gives four visits. Three and four entries 
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

@@ -2,7 +2,7 @@
 title: "检查摘录是否真的出现在原材料里"
 description: "摘要里的“免费退换”可能比原文多一个字。把引文按原样与当前文档版本匹配；这个检查只能证明文字出现过，语境还要另审。"
 pubDate: "2026-06-24"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -41,7 +41,7 @@ false
 
 ## 参考资料
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- 版本背景 · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## 读后有感
 

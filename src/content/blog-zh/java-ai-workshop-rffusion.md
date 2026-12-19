@@ -3,7 +3,7 @@ title: "逐项读懂倒数名次融合的得分"
 description: "两条检索路径的原始分数不可直接比较。这个练习固定融合常数 60，单独查看每个名次的贡献。"
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -64,7 +64,7 @@ for (int k : new int[]{60, 0}) {
 ## 资料与延伸阅读
 
 - [为同分检索结果指定稳定顺序](/zh/blog/java-embedding-tie-order/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [梯度累积怎样换算有效批量](/zh/blog/java-ai-workshop-microbatch/)
 - [2026-03 教程归档](/zh/blog/month/2026-03/)
 

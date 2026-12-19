@@ -2,7 +2,7 @@
 title: "Route a tool request by contract version"
 description: "Check which contract each one signed. After a quote API changes, old arguments still belong to the old contract. Look up a handler by name and version together so an outdated prompt is observable."
 pubDate: "2026-07-08"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "报价接口升级后，旧参数的含义仍属于旧版本。把名字和版本组合为查找键，对未知组合返回明确结果，便于定位旧提示词。"
 firstPublished: 2026-12-12
@@ -73,7 +73,8 @@ Check retention for delayed jobs, retries and historical replay before retiremen
 ## Dated sources
 
 - [Give a ticket classifier a closed vocabulary](/blog/java-ticket-label/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

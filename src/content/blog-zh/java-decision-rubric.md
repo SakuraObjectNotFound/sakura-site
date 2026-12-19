@@ -2,7 +2,7 @@
 title: "用分项量表给回答做可解释的验收"
 description: "事实、完整性与措辞可以分开打分。这个验收规则把事实正确设为硬条件，再检查两项软分；上线前要用人工样本验证规则是否过严。"
 pubDate: "2026-11-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 firstPublished: 2026-12-12
 ---
@@ -70,7 +70,7 @@ for (Grade g : List.of(new Grade(true,1,3), new Grade(true,2,2),
 ## 参考资料
 
 - [把需要双人复核的决策分流](/zh/blog/java-decision-escalation/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- 版本背景 · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## 读后有感
 

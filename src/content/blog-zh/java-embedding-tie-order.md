@@ -2,7 +2,7 @@
 title: "为同分检索结果指定稳定顺序"
 description: "量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
 pubDate: "2026-09-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 firstPublished: 2026-12-12
 ---
@@ -74,7 +74,8 @@ System.out.println(later.stream().filter(k -> k.compareTo(cursor) > 0).toList())
 ## 参考资料
 
 - [给列表工具生成下一页游标](/zh/blog/java-tool-pagination/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Comparator](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Comparator.html)
+- 版本背景 · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## 读后有感
 

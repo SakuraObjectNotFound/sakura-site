@@ -25,5 +25,3 @@ weight: 144
 ## English translation
 
 Ouyang Xiu once told me, “A monk read my face when I was young. ‘Ears fairer than the face: fame throughout the land. Lips that fail to meet the teeth: blame without cause.’ He came remarkably close.” The ears were fairer than the face, as anyone could see. As for the lips and the teeth, I never quite dared put the question to him. There I cannot say.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

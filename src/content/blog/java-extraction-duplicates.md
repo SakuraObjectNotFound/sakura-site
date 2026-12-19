@@ -2,7 +2,7 @@
 title: "Detect duplicate invoice lines by source position"
 description: "The same product can legitimately appear twice. Use a unique source position for each line, adding a page number on multi-page invoices."
 pubDate: "2026-06-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "同一商品可合法地出现在两行。用页内唯一行号检查重复，给跨页资料再加页号；用商品名去重会吞掉真实购买记录。"
 firstPublished: 2026-12-12
@@ -42,7 +42,8 @@ Line two on two different pages has two origins. Repeating p1:2 shrinks the set 
 
 ## Dated sources
 
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · HashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
+- Release context · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## Reflection
 

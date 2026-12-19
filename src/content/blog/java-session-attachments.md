@@ -2,7 +2,7 @@
 title: "Budget attachments in a multimodal session"
 description: "Compute attachment bytes from the manifest before loading images. Reject negative lengths or an over-budget entry. Token accounting remains a separate step."
 pubDate: "2026-10-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "图片说明和原图可能需要不同的传输预算。先从附件清单计算实际字节数，遇到溢出或负长度就拒绝该清单。模型 token 预算另计。"
 firstPublished: 2026-12-12
@@ -76,7 +76,8 @@ Track transfer bytes, decoded pixels or bytes, and concurrent attachment count s
 ## Dated sources
 
 - [Trim chat history by complete turns](/blog/java-session-turn-window/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

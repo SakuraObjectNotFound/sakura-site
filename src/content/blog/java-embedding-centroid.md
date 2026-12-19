@@ -2,7 +2,7 @@
 title: "Represent example queries with a centroid"
 description: "Where does the centroid stand? Collect examples from one model space and average each coordinate. The fixture computes the first coordinate. A mixed-intent category may put its centre between two clusters."
 pubDate: "2026-09-29"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "先在同一模型空间中收集同类查询，再对每个坐标取均值。二维例子计算第一个坐标；若类别包含两种互斥意图，中心点可能落在两者之间。"
 firstPublished: 2026-12-12
@@ -71,7 +71,8 @@ The groups were supplied in advance. Inspect true examples missed by one center 
 ## Dated sources
 
 - [Build a two-dimensional cosine scorer](/blog/java-embedding-cosine/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

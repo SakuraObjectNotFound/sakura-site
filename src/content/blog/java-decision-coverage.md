@@ -2,7 +2,7 @@
 title: "Estimate reviewer workload from model decisions"
 description: "A classifier can improve its accepted-case accuracy by deferring difficult cases. Count the work handed to reviewers alongside the automatically resolved volume."
 pubDate: "2026-11-22"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "模型可以通过把所有难题送审来提高通过部分的准确率。把送审数和自动处理数一起报告，并换算成当班人员要接的工单。"
 firstPublished: 2026-12-12
@@ -71,7 +71,8 @@ This estimate allows work to carry over. If each case needs uninterrupted attent
 ## Dated sources
 
 - [Sample decision audits by outcome](/blog/java-decision-stratify/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## Reflection
 

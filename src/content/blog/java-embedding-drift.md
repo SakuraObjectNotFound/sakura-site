@@ -2,7 +2,7 @@
 title: "Spot a change in embedding norms"
 description: "Check the import. An index expects unit-length rows. A change in the norm distribution can reveal a missing normalisation step. Sample retrieval quality alongside this diagnostic."
 pubDate: "2026-09-27"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "基线导入使用了单位向量。升级后若大量范数偏离 1，应检查归一化步骤；把这个指标当线索，同时抽样比较检索质量。"
 firstPublished: 2026-12-12
@@ -70,7 +70,8 @@ Keep fixed queries and expected first hits for every import. Replay query and do
 ## Dated sources
 
 - [Keep same-width embeddings from different models apart](/blog/java-embedding-model-id/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

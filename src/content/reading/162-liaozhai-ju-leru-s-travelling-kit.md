@@ -26,6 +26,4 @@ weight: 162
 
 After his wife died, Ju Leru of Qingzhou left home. Years later he appeared in a Daoist’s robe with a rush mat on his back. He stayed the night and meant to leave. His relatives kept hold of his clothes and staff. Ju said he would take a stroll. As he reached the edge of the village, his things rose gently from the room and floated out after him.
 
-The companion edition calls him Ju Yaoru. His name here follows the source printed on the Chinese page.
-
-[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20252.html)
+**Translation note**　The linked edition gives the name as Ju Leru. Another reading is Ju Yaoru. The travelling kit that follows its owner identifies the story in either version.

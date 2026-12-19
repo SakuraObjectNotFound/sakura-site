@@ -3,7 +3,7 @@ title: "Preserving the final empty field in a delimited row"
 description: "A device export has three fixed columns. The last column keeps its position when empty. Fields in this format contain neither commas nor quotes."
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ I use this splitter only when the format forbids embedded commas. For quoted or 
 ## Sources and further reading
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Counting lines in a multiline note](/blog/java-workshop-lines/)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 

@@ -2,7 +2,7 @@
 title: "Use a score margin to identify ambiguous cases"
 description: "The runner-up can sit close to a high-scoring winner. Require a ten-point gap on a shared integer scale, then tune that illustrative threshold on labelled cases."
 pubDate: "2026-11-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 firstPublished: 2026-12-12
@@ -70,7 +70,7 @@ Count malformed inputs separately. Group valid examples by model version, top sc
 ## Dated sources
 
 - [Score binary probability forecasts with the Brier rule](/blog/java-decision-brier/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- Release context · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## Reflection
 

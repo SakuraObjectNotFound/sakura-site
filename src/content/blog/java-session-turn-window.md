@@ -2,7 +2,7 @@
 title: "Trim chat history by complete turns"
 description: "A message-count window can separate a tool result from the question that produced it. Group completed turns in chronological order before taking the last k."
 pubDate: "2026-10-24"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "截取最后几条消息容易把工具结果和发起它的问题拆散。先将消息归入有序且已完成的轮次，再取最后 k 轮。"
 firstPublished: 2026-12-12
@@ -75,7 +75,8 @@ Reserve space separately for the current question. For an oversized prior turn, 
 ## Dated sources
 
 - [Budget attachments in a multimodal session](/blog/java-session-attachments/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

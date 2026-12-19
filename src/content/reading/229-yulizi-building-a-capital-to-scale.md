@@ -25,5 +25,3 @@ weight: 229
 ## English translation
 
 Duke Beili of Ju wanted walls to match Jiang, the capital of Jin. His officer Zhengyu remonstrated. “Jin is a great state. Its people barely stood the three years it took to build Jiang. We have less than a hundredth of its strength. To make one do the work of a hundred is to hitch a lamb to an elephant’s carriage. And who will defend the walls? All Ju has fewer people than one town in Jin. In an emergency we could crowd them into one corner. What about the other three?” The duke cut the plan to a third. Even with the old and young put to work, it was unfinished five years later. Chu attacked and the people scattered before a battle was fought. The gentleman said, “The duke had less sense than ants. They size the nest to their numbers. At an alarm they move, each with its task, the egg carriers bearing their eggs. A ruler who never reckons his strength has little to look forward to but ruin.”
-
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/chengju/ens)

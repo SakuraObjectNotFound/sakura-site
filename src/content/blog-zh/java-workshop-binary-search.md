@@ -3,7 +3,7 @@ title: "从二分查找的负值还原插入点"
 description: "有序索引查不到键时仍需要插入位置，负返回值中已经编码了这个位置。"
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -68,7 +68,6 @@ for (int key : new int[]{4, 5, 9}) {
 
 - [Java SE 17 · Arrays](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
 - [在时间线取最近一条已生效配置](/zh/blog/java-workshop-tree-floor/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [区分总分钟与时钟里的分钟位](/zh/blog/java-workshop-duration-part/)
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 

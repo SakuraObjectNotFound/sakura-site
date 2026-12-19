@@ -1,0 +1,56 @@
+"""Local-only checks for the bilingual usage tracker and its offline mode."""
+import time
+import unittest
+from pathlib import Path
+from functools import partial
+from http.server import ThreadingHTTPServer
+from threading import Thread
+import os
+from playwright.sync_api import expect, sync_playwright
+from site_navigation import NavigationFiles
+
+
+class CodexTracker(unittest.TestCase):
+    def test_windows_history_and_calendar(self):
+        site = Path(__file__).resolve().parents[1] / 'dist'
+        with ThreadingHTTPServer(('127.0.0.1', 0), partial(NavigationFiles, directory=site)) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                with sync_playwright() as pw:
+                    browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+                    base = f'http://127.0.0.1:{server.server_port}'
+                    now = int(time.time() * 1000)
+                    data = {'generated': now, 'events': [
+                        {'kind': kind, 'time': now - 86400000 * (n+1), 'url': 'https://x.com/example/status/1'}
+                        for n, kind in enumerate(['cycle', 'report', 'banked'] + ['cycle'] * 8)
+                    ]}
+                    for width, prefix in [(320, '/zh'), (1320, '')]:
+                        with self.subTest(width=width):
+                            page = browser.new_page(viewport={'width': width, 'height': 830})
+                            page.route('**/api/codex-reset', lambda route: route.fulfill(json=data))
+                            page.goto(base + prefix + '/ai/codex-reset/')
+                            expect(page.locator('#events li')).to_have_count(6)
+                            page.locator('#more').click()
+                            expect(page.locator('#events li')).to_have_count(11)
+                            page.locator('#kind').select_option('report')
+                            expect(page.locator('#events li')).to_have_count(1)
+                            page.locator('[data-start]').first.click()
+                            used = page.locator('input[type=number]').first
+                            used.fill('45')
+                            page.locator('.window button[type=submit]').first.click()
+                            expect(page.locator('.compare').first).to_be_visible()
+                            expect(page.locator('.compare').last).to_be_hidden()
+                            self.assertTrue(page.evaluate('document.documentElement.scrollWidth <= innerWidth+1'))
+                            with page.expect_download() as download:
+                                page.locator('[data-ics]').first.click()
+                            self.assertIn('TRIGGER:-PT10M', download.value.path().read_text('utf-8'))
+                            page.route('**/api/codex-reset', lambda route: route.fulfill(status=503))
+                            page.reload()
+                            expect(page.locator('#feed-state')).to_contain_text('离线' if prefix else 'Saved')
+                            expect(used).to_have_value('45')
+                            page.locator('[data-clear]').first.click()
+                            expect(page.locator('[data-ics]').first).to_be_hidden()
+                            page.close()
+                    browser.close()
+            finally:
+                server.shutdown()

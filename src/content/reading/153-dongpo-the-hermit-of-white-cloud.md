@@ -25,5 +25,3 @@ weight: 153
 ## English translation
 
 Zhang Yu, a recluse of western Shu, was a friend of my late father. He lived by White Cloud Brook below the Min Mountains and called himself the Recluse of the White Clouds. He had ambitions for the government of the world. His self-respect made it hard for him to come to terms with others, and he grew old and died in the country. He was far removed from those who starve themselves gaunt and yellow for the name of hermit. At the Quiet Pavilion by West Lake I happened on some lines he had left there. Remembering him with affection and respect, I asked the monks to cut them in stone.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

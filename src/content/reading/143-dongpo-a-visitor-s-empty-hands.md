@@ -25,5 +25,3 @@ weight: 143
 ## English translation
 
 Zhuo Qishun, a lay attendant at Dinghui Monastery in Suzhou, crossed mountains and sea and thought nothing of the thousands of miles between us, just to ask how I was. “What local delicacy have you brought me?” I asked. He spread his hands. “All that way, and empty-handed. What a pity.” He bent his shoulder as though he bore a heavy load, and sauntered off.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

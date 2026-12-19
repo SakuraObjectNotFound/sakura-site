@@ -3,7 +3,7 @@ title: "Sizing a padded Base64 field"
 description: "A fixed-width export stores Base64 text. Account for three-byte groups and padding before choosing the width."
 pubDate: 2026-07-14
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -68,7 +68,6 @@ I test payloads of five, six and seven bytes, expecting widths of eight, eight a
 
 - [Java SE 17 · Base64](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Base64.html)
 - [Counting supplementary characters in Java](/blog/java-workshop-codepoints/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Wrapping a cursor backwards in a ring buffer](/blog/java-workshop-floor-slot/)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 

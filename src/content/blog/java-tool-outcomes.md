@@ -2,7 +2,7 @@
 title: "Distinguish a missing item from a timed-out lookup"
 description: "An absent order calls for checking the identifier. A timeout leaves the order's existence unresolved. Carry that distinction into the next model turn."
 pubDate: "2026-07-14"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "订单查无记录可以告诉用户核对编号；超时只说明这次查询没完成。保留上游状态，防止助手把临时故障写成业务结论。"
 firstPublished: 2026-12-12
@@ -77,7 +77,8 @@ Validate the payload against each endpoint's contract before producing a public 
 ## Dated sources
 
 - [Budget tool invocations per user turn](/blog/java-tool-budget/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

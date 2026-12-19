@@ -2,7 +2,7 @@
 title: "Compare decision thresholds by error cost"
 description: "An incorrect approval may cost as much as five mistaken refusals. Count the two errors on the same labelled set and weight them with an agreed cost model."
 pubDate: "2026-11-18"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "错误放行一次昂贵请求可能抵得上五次误拒。在同一标注集上把两种错误分别计数，乘以事先约定的成本，再比较候选阈值。"
 firstPublished: 2026-12-12
@@ -72,7 +72,8 @@ Ask each team for a plausible cost range and replay the same cases. If the range
 ## Dated sources
 
 - [Measure precision among automatically accepted items](/blog/java-decision-precision/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- [Google · Precision & recall](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
+- Release context · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## Reflection
 

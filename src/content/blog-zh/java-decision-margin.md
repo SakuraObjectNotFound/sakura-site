@@ -2,7 +2,7 @@
 title: "用前两名分差识别难判案例"
 description: "第一名得分很高时，第二名也可能紧追。这里使用可比较的整数评分，让第一名至少领先 10 分才自动决策。阈值需要在标注集上重选。"
 pubDate: "2026-11-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 firstPublished: 2026-12-12
 ---
@@ -69,7 +69,7 @@ false false
 ## 参考资料
 
 - [给概率预测打 Brier 分数](/zh/blog/java-decision-brier/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- 版本背景 · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## 读后有感
 

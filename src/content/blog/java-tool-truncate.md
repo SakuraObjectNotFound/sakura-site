@@ -2,7 +2,7 @@
 title: "Trim a tool summary at a Unicode code-point boundary"
 description: "An emoji may occupy two Java chars. Count code points for this preview budget. A grapheme budget or model token budget requires a different counter."
 pubDate: "2026-07-31"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "订单备注含表情时，按 char 截断可能留下半个代理对。用码点计数限制预览；组合字形和模型 token 仍有各自的计数规则。"
 firstPublished: 2026-12-12
@@ -72,7 +72,8 @@ For display previews use grapheme boundaries and test combining marks and multi-
 
 - [Unicode · Text Segmentation](https://www.unicode.org/reports/tr29/)
 - [Normalising accents before indexing a search term](/blog/java-workshop-nfc/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 - 2026-07-28 · [MCP · The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 
 ## Reflection

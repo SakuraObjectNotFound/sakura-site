@@ -3,7 +3,7 @@ title: "把提示词占用换算成上下文百分比"
 description: "同一个 4096 词元窗口，界面需要在用户发送前展示已用百分比。例子只接收分词器给出的实际计数。"
 pubDate: 2026-09-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -64,7 +64,7 @@ left 100
 ## 资料与延伸阅读
 
 - [把证据放进固定上下文预算](/zh/blog/java-rag-context-pack/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [计算无补零音频窗口的帧数](/zh/blog/java-ai-workshop-audio-frames/)
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 

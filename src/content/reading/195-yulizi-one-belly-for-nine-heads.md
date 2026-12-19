@@ -28,4 +28,4 @@ In the wastes of Nieyao lived a bird with one body and nine heads. The moment on
 
 **Translator’s note** · The duck’s question moves from nine mouths to a single belly. The short journey from mouth to stomach has proved harder than finding the food.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/jiutouniao)
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

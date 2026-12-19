@@ -25,5 +25,3 @@ weight: 134
 ## English translation
 
 Liu Zhongju came from Gongcheng and fed me rice of the grade they serve at court. He told me of the wonders of Hundred Springs and urged me to come and be his neighbour. My heart is already off and away to the foot of the Taihang hills. Written by the Recluse of the Eastern Slope, seventh day of the ninth month, Yuanyou 3.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -3,8 +3,8 @@ category: technology
 weight: 2
 titleEn: "HarnessTax: How Much Does the Harness Matter for Coding Agents?"
 titleZh: "HarnessTax：编码智能体的运行框架有多重要？"
-descriptionEn: "Same driver, different car. HarnessTax takes the harness apart and measures what each component buys in solved tasks."
-descriptionZh: "同一个模型，换辆车就能赢？HarnessTax 把框架拆开，分别称称成功率和成本。"
+descriptionEn: "Twenty repair tickets and two denominators. A comparison by accepted fixes can reverse the ranking by cost per attempt."
+descriptionZh: "二十张修复单，按尝试和验收分别算账。两种算法会让同一对框架交换位置。"
 bylineEn: "Melissa Z. Pan, Shuo Yang, Negar Arabzadeh, Wei-Lin Chiang, Ion Stoica, and Matei Zaharia"
 bylineZh: "Melissa Z. Pan、Shuo Yang、Negar Arabzadeh、Wei-Lin Chiang、Ion Stoica、Matei Zaharia"
 signalEn: "New research · submitted 3 Dec 2026"
@@ -40,8 +40,10 @@ The study points to repeated system prompts, tool definitions, and growing conte
 
 Teams can measure input and output tokens per task, repeated context, tool-call count, retries, wall-clock time, and accepted completion. A component-level experiment can then show whether an added tool or subagent changes results enough to justify its cost.
 
-## Reproducing the comparison
+## Charge the failed runs to the experiment
 
-Use a fixed task set and a common verifier. Record the model version, reasoning setting, harness release, tool permissions, and pricing. Run repeated trials to capture variation. Report success and cost together, then inspect cases where the harness changed what the model could do.
+Imagine a trial with twenty comparable repair tickets. Harness A costs ¥24 and passes twelve tickets. Harness B costs ¥30 and passes eighteen. These are example figures.
 
-This turns “Which agent is best?” into a question a team can answer for its own work. A small tool set may suit short maintenance tasks. A richer setup may help with visual input, delegation, or long experiments. Measure the configuration against the work the team runs.
+Per attempt, A costs ¥1.20 against B’s ¥1.50. Divide by accepted repairs and the order reverses. A costs ¥2 per accepted ticket and B about ¥1.67. Keep the expense of failed runs in both numerators.
+
+Now take a ticket that only B solved and locate the first difference between the traces. If B caught an omission by running an extra test, itemise the cost of that tool output before deciding which parts of the prompt to trim.

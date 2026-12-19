@@ -25,5 +25,3 @@ weight: 131
 ## English translation
 
 Liu Bolun always had a spade carried after him. “When I die, bury me on the spot.” Bolun had some distance yet to go, I think, before he could claim perfect detachment. A coffin and its casing, grave clothes and a coverlet need weigh nothing on a free mind. And if he could truly dispense with the lot, death would settle the matter. Why insist on the burial?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -2,7 +2,7 @@
 title: "给工单分类器设定允许的标签"
 description: "客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
 pubDate: "2026-06-13"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 firstPublished: 2026-12-12
 ---
@@ -69,7 +69,8 @@ for (String raw : List.of(" Refund ", "refund", "return", "", "billing")) {
 ## 参考资料
 
 - [把模型路由结果映射成业务枚举](/zh/blog/java-decision-enum/)
-- 2026-06-12 · [Spring AI 2.0.0 GA](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- 版本背景 · 2026-06-12 · [Spring AI 2.0.0 GA](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)
 
 ## 读后有感
 

@@ -3,7 +3,7 @@ title: "区分总分钟与时钟里的分钟位"
 description: "播放时长显示成时分秒，超过一小时后，分钟位和总分钟会出现分歧。"
 pubDate: 2026-09-12
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ for (long sec : new long[]{-61, -59, 0, 59, 3661}) {
 
 - [Java SE 17 · Duration](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html)
 - [把负时间戳拆成秒与毫秒](/zh/blog/java-workshop-epoch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [核对银行家舍入的中点](/zh/blog/java-workshop-round-even/)
 - [2026-09 教程归档](/zh/blog/month/2026-09/)
 

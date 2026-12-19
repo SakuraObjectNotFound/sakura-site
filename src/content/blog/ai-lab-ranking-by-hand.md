@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 ai: {"kind": "lab"}
 tags: ["AI Practice Lab", "AI"]
 featured: false
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 draft: false
 summaryZh: "三次查询只有两次命中。手算 MRR@5，再把其中一条答案从第二名移到第四名，看总分如何变化。"
 ---
@@ -29,7 +29,7 @@ The mean is `(1 + 0.5 + 0) / 3 = 0.5`. Query C still counts in the denominator. 
 
 Try the calculation before reading on. B now earns `1/4`, giving a mean of `1.25 / 3 ≈ 0.417`. In both runs, two queries out of three found a useful result. The lower score captures the two extra entries someone had to scan.
 
-[TREC-8 Question Answering Track · 1999](https://trec.nist.gov/pubs/trec8/papers/qa_report.pdf) · [Back to the AI Practice Lab](/ai/lab/)
+[TREC-8 Question Answering Track · p. 9](https://trec.nist.gov/pubs/trec8/papers/qa8.pdf#page=9) · [Back to the AI Practice Lab](/ai/lab/)
 
 ## Reflections
 

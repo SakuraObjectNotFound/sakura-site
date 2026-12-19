@@ -2,7 +2,7 @@
 title: "Score binary probability forecasts with the Brier rule"
 description: "Time to settle up. A binary probability forecast states both direction and confidence. Square its distance from the observed zero or one, then average over a fixed set. Lower is better."
 pubDate: "2026-11-24"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "概率预测要同时看方向和信心。对单个二分类样本计算预测概率与 0 或 1 的平方差，在固定样本集上取均值，越低越好。"
 firstPublished: 2026-12-12
@@ -75,7 +75,7 @@ The third row deliberately borrows the observed rates from this batch. For a rea
 
 - [scikit-learn · Brier score loss](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)
 - [Measure precision among automatically accepted items](/blog/java-decision-precision/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- Release context · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## Reflection
 

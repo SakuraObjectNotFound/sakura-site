@@ -3,7 +3,7 @@ title: "Splitting pre-epoch millisecond timestamps"
 description: "An archive partitions records by epoch second, including millisecond values before 1970."
 pubDate: 2026-03-22
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -68,7 +68,6 @@ I check both round-trip equality and the offset range. A permissive consumer can
 
 - [Java SE 17 · Instant](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html)
 - [Bucketing negative event offsets](/blog/java-workshop-floor-bucket/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Measuring a local day across a clock change](/blog/java-workshop-dst-hours/)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 

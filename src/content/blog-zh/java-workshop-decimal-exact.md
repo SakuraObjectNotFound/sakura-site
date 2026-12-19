@@ -3,7 +3,7 @@ title: "将带尾零的整数精确还原"
 description: "旧报表把计数写成小数文本，迁移时要接受尾零并拒绝真正的小数。"
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -68,7 +68,6 @@ outside int
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [把结算金额精确转为分](/zh/blog/java-workshop-money-scale/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [表单怎样处理不换行空格](/zh/blog/java-workshop-blank/)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 

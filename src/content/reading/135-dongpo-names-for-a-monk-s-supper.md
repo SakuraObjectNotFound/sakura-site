@@ -25,5 +25,3 @@ weight: 135
 ## English translation
 
 Some monks call their wine “wisdom broth”, their fish “water-shuttle blossoms” and their chickens “hedge-boring greens”. The pretty names serve to fool the monks themselves, a joke the world much enjoys. When people give an act of injustice a handsome name, what exactly makes them different?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

@@ -26,4 +26,4 @@ weight: 226
 
 Late in the reign of Emperor Min of Han, drought scorched the eastern capital. The wild grass shrivelled and Kunming Pool ran dry. A shaman of Luo told the elders, “Something numinous in a deep pool on South Mountain can be roused.” “A flood dragon,” they replied. “Leave it alone. Even if rain comes, trouble will follow.” The people said, “We’re sitting on hot coals. We can hardly see our way from morning to evening. Who has time for what comes later?” They took the shaman to the pool to pray. Before the third libation a dragon wound its way out. Wind went roaring through the valleys. Thunder and rain followed, uprooting trees. For three days it poured. The Yi, Luo, Chan and Jian rivers all overflowed and the eastern capital was in dire straits. Only then did the people wish they had heard the elders out.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/dongduhan/ens)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

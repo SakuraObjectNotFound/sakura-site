@@ -3,7 +3,7 @@ title: "给向量索引估算原始载荷"
 description: "每个维度以 float32 表示，先算单个向量的数值载荷，再去比较索引占用。"
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ System.out.println(1_000_000 * 768 * 4);
 ## 资料与延伸阅读
 
 - [在切换向量索引前核对主键覆盖](/zh/blog/java-embedding-index-cutover/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [从词级编辑错误还原 WER](/zh/blog/java-ai-workshop-edit-wer/)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 

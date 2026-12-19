@@ -2,7 +2,7 @@
 title: "Find workflow steps whose prerequisites are complete"
 description: "A briefing waits for retrieval and deduplication. Check prerequisite membership and exclude completed nodes. In a live scheduler, follow the query with an atomic claim."
 pubDate: "2026-12-05"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "给助手排个早班。生成简报要等检索和去重完成。用依赖集合判断就绪，并把已完成节点排除；生产调度还要用原子认领取代单纯查询。"
 firstPublished: 2026-12-12
@@ -42,7 +42,8 @@ Completed retrieval releases a draft depending on retrieval alone. Adding unfini
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

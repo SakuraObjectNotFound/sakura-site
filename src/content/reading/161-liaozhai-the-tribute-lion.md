@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The classical text follows the linked edition. Both translations were made for this site from the original."
+readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "The crowd stands as thick as a wall. The description starts with embroidery, inviting everyone to bring along a lion remembered from home."
 authorNoteZh: "看狮子的人密得像堵墙。描写却从人人见过的绣像起笔，先请大家把记忆里的狮子拿出来比一比。"
 questionEn: "Which detail sounds most like something a spectator actually saw?"
@@ -24,6 +24,6 @@ weight: 161
 
 ## English translation
 
-Siam sent a lion as tribute. Wherever it stopped, the spectators stood like a wall. It looked quite unlike the lions people knew from paintings and embroidery. Its coat was black and yellow and several inches long. Someone threw it a chicken. The lion gathered it in its paws and blew. At one puff every feather fell, as cleanly as if swept away. Another thing I cannot explain.
+A lion came as tribute from Siam. At every halt a wall of people sprang up around it. What a long way this animal was from the lions we knew in silk embroidery and on painted scrolls. Its coat was yellow mixed with black, the hairs several inches long.
 
-[Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20124.html)
+Someone tossed it a chicken. The lion caught it between its paws, bent over it and blew. One puff, and the feathers were all gone, swept clean away. What a curious way the world has of working.

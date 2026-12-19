@@ -3,7 +3,7 @@ title: "Lowercasing protocol keys with a fixed locale"
 description: "Two hosts with different regional settings must derive the same ASCII key for a header adapter."
 pubDate: 2026-04-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ I rebuild protocol keys from original identifiers and list collisions before swi
 
 - [Java SE 17 · Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
 - [Normalising accents before indexing a search term](/blog/java-workshop-nfc/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Grouping December orders by ISO week-based year](/blog/java-workshop-iso-week/)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 

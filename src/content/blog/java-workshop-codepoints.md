@@ -3,7 +3,7 @@ title: "Counting supplementary characters in Java"
 description: "A teacup in a display name occupies two UTF-16 units. Pick the unit before validating the name."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ For the avatar I cut at the end of the first match and check encoded bytes separ
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [Trim a tool summary at a Unicode code-point boundary](/blog/java-tool-truncate/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Trailing zeros in monetary map keys](/blog/java-workshop-money-key/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 

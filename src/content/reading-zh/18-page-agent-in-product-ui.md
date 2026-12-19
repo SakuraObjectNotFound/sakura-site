@@ -5,10 +5,10 @@ title: "阿里 PageAgent：当网页开始接受自然语言指令"
 description: "说一句话，网页就开始自己点按钮了。跟着 PageAgent 看看哪一步该停下来问你。"
 byline: "阿里 PageAgent 贡献者 · 官方项目文档"
 signal: "PageAgent · 网页交互与确认步骤"
-sourceLabel: "阅读 PageAgent 官方文档"
-sourceUrl: "https://alibaba.github.io/page-agent/docs/introduction/overview/"
+sourceLabel: "查看 PageAgent 官方仓库"
+sourceUrl: "https://github.com/alibaba/page-agent"
 sourceDate: "截至 2026-12-11"
-readBasis: "依据官方概览和项目 README。文中的筛选场景是示例。"
+readBasis: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
 authorNote: "我会先让它帮用户找到某个视图，或者填一个字段很多的筛选表单。这已经足够检验自然语言操作能不能在真实产品里省事。"
 question: "表格筛选后只剩一行，页面顶部还写着“已选 36 项”。你希望助手在导出前读回哪几个数？"
 publicDomain: false
@@ -18,7 +18,7 @@ publicDomain: false
 
 试着对报表页面说一句「显示过去一周导入失败的记录」。系统已经有日期选择器、状态筛选和应用按钮。自然语言入口可以帮用户设置筛选条件，再把查询结果留在页面上。用户随后还可以在熟悉的界面里检查和调整。
 
-阿里的 [PageAgent 官方文档](https://alibaba.github.io/page-agent/docs/introduction/overview/)介绍了嵌入应用页面的智能体。[项目 README](https://github.com/alibaba/page-agent)说明，它的核心流程把 DOM 表示成文本供模型使用。项目也提供可选浏览器扩展，处理跨标签页的任务。
+阿里在 [PageAgent 开源仓库](https://github.com/alibaba/page-agent) 中说明了页面如何向模型描述可操作的元素。模型读到的是从 DOM 整理出的文字。若要让操作跨过标签页，还得看浏览器扩展提供了哪些能力。
 
 ## 给查询和写入设置不同的停止点
 

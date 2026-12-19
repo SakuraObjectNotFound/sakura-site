@@ -3,7 +3,7 @@ title: "因果注意力实际允许多少位置对"
 description: "长度为 n 的因果序列，每个位置能看见自己和前面的词元。这里计算可见位置对数，用来核对小型掩码。"
 pubDate: 2026-11-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -70,7 +70,7 @@ System.out.println(visible);
 ## 资料与延伸阅读
 
 - [把上下文长度换算成缓存页数](/zh/blog/java-ai-workshop-cache-pages/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [为单层注意力缓存估算字节数](/zh/blog/java-ai-workshop-kv-size/)
 - [2026-11 教程归档](/zh/blog/month/2026-11/)
 

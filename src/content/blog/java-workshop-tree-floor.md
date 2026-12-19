@@ -3,7 +3,7 @@ title: "Looking up the configuration effective at a timestamp"
 description: "Configuration changes at discrete times. A lookup needs the last key at or before the request."
 pubDate: 2026-01-17
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -73,7 +73,6 @@ This assumes disjoint intervals. Extend A to twelve and let B end at ten. At ele
 
 - [Java SE 17 · TreeSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/TreeSet.html)
 - [Rebuild the document set visible on an evaluation date](/blog/java-rag-freshness/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Normalising accents before indexing a search term](/blog/java-workshop-nfc/)
 - [2026-01 tutorial archive](/blog/month/2026-01/)
 

@@ -26,4 +26,4 @@ weight: 208
 
 Ziyou was magistrate of Wucheng. A stork moved its nest from a mound at the outer gate to the marker at a tomb gate. The old keeper came to tell him. “Storks know when rain is coming. Would it move so suddenly unless the town was going to flood?” Ziyou took his word and had everyone get boats ready. In a few days a great flood covered the mound. Still it rained. The water was nearly level with the tomb marker. Above it the nest hung precariously, and the stork circled, crying, with nowhere to settle. “Poor thing,” said Ziyou. “It saw what was coming. If only it had seen a little further.”
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/xiguanzhi/ens)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

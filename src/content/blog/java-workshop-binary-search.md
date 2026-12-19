@@ -3,7 +3,7 @@ title: "Decoding an insertion point from binary search"
 description: "A sorted index needs an insertion position for absent keys. The negative search result encodes that position."
 pubDate: 2026-10-09
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -69,7 +69,6 @@ Change the comparison to include equality and the boundary moves to index four. 
 
 - [Java SE 17 · Arrays](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
 - [Looking up the configuration effective at a timestamp](/blog/java-workshop-tree-floor/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Reading the minute field from a duration](/blog/java-workshop-duration-part/)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 

@@ -3,7 +3,7 @@ title: "Telling a literal plus from a form-encoded space"
 description: "A search form accepts both C++ and phrases with spaces. Decode at the layer that owns the form encoding."
 pubDate: 2026-02-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ There is a second trap. Decoding a whole query before splitting on ampersands ca
 
 - [Java SE 17 · URLDecoder](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/net/URLDecoder.html)
 - [Keeping escaped path data in a download URL](/blog/java-workshop-uri-raw/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Reading unsigned 32-bit IDs from a wire format](/blog/java-workshop-unsigned-id/)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 

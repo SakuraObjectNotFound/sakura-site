@@ -3,7 +3,7 @@ title: "把变长请求的填充量算成词元"
 description: "同一批有 3 条序列，最长的长 40。输入是批内真实词元总数，差额就是这次补齐的槽位。"
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -61,7 +61,7 @@ for (int[] order : new int[][]{{2,3,39,40}, {2,39,3,40}}) {
 ## 资料与延伸阅读
 
 - [梯度累积怎样换算有效批量](/zh/blog/java-ai-workshop-microbatch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.18](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18)
 - [核对损失函数忽略了多少标签](/zh/blog/java-ai-workshop-mask-ignore/)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 

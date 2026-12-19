@@ -3,7 +3,7 @@ title: "梯度累积怎样换算有效批量"
 description: "两个数据并行副本各处理 8 个样本，再累计若干微步才更新一次参数。"
 pubDate: 2026-02-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -61,7 +61,7 @@ System.out.println((16 + 16 + 4 * 4) / 36.0);
 ## 资料与延伸阅读
 
 - [把变长请求的填充量算成词元](/zh/blog/java-ai-workshop-pad-waste/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [温度如何改变两个候选的赔率](/zh/blog/java-ai-workshop-temperature-gap/)
 - [2026-02 教程归档](/zh/blog/month/2026-02/)
 

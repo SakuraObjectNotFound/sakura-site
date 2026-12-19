@@ -3,7 +3,7 @@ title: "把负数事件时间放入正确的桶"
 description: "重放任务的时间原点可以晚于首条事件，整除时负偏移也要落到左侧桶。"
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ for (long t : new long[]{-46, -45, 14, 15, 74, 75}) {
 
 - [Java SE 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [环形缓冲区向后移动一格](/zh/blog/java-workshop-floor-slot/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [计算带填充 Base64 的字段宽度](/zh/blog/java-workshop-base64-len/)
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 

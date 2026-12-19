@@ -2,7 +2,7 @@
 title: "Break similarity ties deterministically"
 description: "Quantisation can produce equal scores. Use a stable document ID as the secondary key so pagination and regression tests agree across runs."
 pubDate: "2026-09-26"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Embeddings"]
 summaryZh: "量化后相同分数并不少见。若只按分数排序，分页和回归测试可能摇摆。在分数相同时使用稳定文档编号作为第二排序键。"
 firstPublished: 2026-12-12
@@ -75,7 +75,8 @@ An ID alone works here because all scores tie. Across score bands keep both scor
 ## Dated sources
 
 - [Return a continuation cursor from a listing tool](/blog/java-tool-pagination/)
-- 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
+- [Java 17 · Comparator](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Comparator.html)
+- Release context · 2026-09-25 · [Spring AI 2.1.0-M1 · Release notes](https://spring.io/blog/2026/09/25/spring-ai-2-1-0-M1-available-now/)
 
 ## Reflection
 

@@ -26,4 +26,4 @@ weight: 212
 
 The king of Yan loved crows. Every tree at court held a nest that no one dared disturb. Crows were said to know good and evil omens and to govern fortune, so affairs of state waited upon their cawing. Spoilt by favour, they clamoured at visitors and kept every other bird away. Ministers and townspeople alike attended them. They brought back carrion to eat and the courtyard stank. The king was sick of them. “The late king loved them,” his attendants observed. One evening an owl alighted. The crows eyed it sidelong, then welcomed it as one of their own. It flew into the palace and cried out. At the king’s order it was shot. At once the crows gathered, cawing and pecking at it. Everyone found them odious.
 
-[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63260.html)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

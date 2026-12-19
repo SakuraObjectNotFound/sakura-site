@@ -2,7 +2,7 @@
 title: "Sample decision audits by outcome"
 description: "A random handful can miss minority outcomes. Cap the number drawn per category from a shuffled stream, then restore population weights for overall metrics."
 pubDate: "2026-11-25"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "随机抽十张工单可能全是多数类。对已经洗牌的序列按类别限额抽取；如果用这些样本估算整体指标，还要恢复各类的真实权重。"
 firstPublished: 2026-12-12
@@ -74,7 +74,8 @@ To estimate an error rate, randomize within each stratum and retain ticket IDs, 
 ## Dated sources
 
 - [Measure precision among automatically accepted items](/blog/java-decision-precision/)
-- 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- Release context · 2026-11-20 · [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
 
 ## Reflection
 

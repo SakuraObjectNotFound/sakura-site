@@ -25,5 +25,3 @@ weight: 146
 ## English translation
 
 On the fifteenth day of the fifth month, Shaosheng 2, I finished preparing the ritual wine of the True One and invited Deng Shou’an, a Taoist from Mount Luofu, to offer it to the Lord of the Northern Dipper. As the offering was about to begin, rain came. Then a solemn, clear breeze. The clouds broke apart, moon and stars appeared, and the bowl and handle of the Dipper stood out bright. When the offerings were removed the rainy darkness closed in as before. I bow my head to the ground and record it.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

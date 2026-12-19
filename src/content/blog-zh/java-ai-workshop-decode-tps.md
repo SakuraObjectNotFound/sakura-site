@@ -3,7 +3,7 @@ title: "从首末词元时间计算解码速度"
 description: "一次流式输出有 21 个词元，从首个到末个之间只有 20 个间隔，计时窗口要与分子对应。"
 pubDate: 2026-07-29
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -61,7 +61,7 @@ for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
 ## 资料与延伸阅读
 
 - [p95 快了九倍，怎么反而少了两份回答？](/zh/blog/java-rag-tail-latency/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [切块重叠时算清下一块起点](/zh/blog/java-ai-workshop-overlap-stride/)
 - [2026-07 教程归档](/zh/blog/month/2026-07/)
 

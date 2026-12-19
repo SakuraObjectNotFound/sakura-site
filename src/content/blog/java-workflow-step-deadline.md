@@ -2,7 +2,7 @@
 title: "Pass a remaining deadline to each workflow step"
 description: "Every subtask would like both of them. A ten-second retrieval timeout makes little sense with two seconds left on the parent. Use readings from one monotonic clock and cap the step by the remaining budget."
 pubDate: "2026-12-08"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "父请求只剩两秒时，给检索步骤配置十秒超时会拖住整条链。用同一单调时钟的毫秒值比较局部上限和剩余时间，零表示跳过。"
 firstPublished: 2026-12-12
@@ -43,7 +43,8 @@ Twenty units remain on the parent, constraining a step capped at fifty. Equality
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

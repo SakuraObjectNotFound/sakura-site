@@ -3,7 +3,7 @@ title: "Counting lines in a multiline note"
 description: "Editors can append a newline when saving. Check the boundary before charging an import by line count."
 pubDate: 2026-04-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -64,7 +64,6 @@ I use logical lines for the preview and preserve original separators for export.
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
 - [Preserving the final empty field in a delimited row](/blog/java-workshop-csv-tail/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Lowercasing protocol keys with a fixed locale](/blog/java-workshop-locale-key/)
 - [2026-04 tutorial archive](/blog/month/2026-04/)
 

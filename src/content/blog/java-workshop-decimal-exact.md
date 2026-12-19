@@ -3,7 +3,7 @@ title: "Parsing whole counts stored with decimal zeros"
 description: "A legacy report stores counts as decimal strings. A migration should accept trailing zeros and reject a genuine fraction."
 pubDate: 2026-02-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -69,7 +69,6 @@ For a digits-only file I check the spelling before parsing. Recording the row nu
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
 - [Converting an invoice amount into exact cents](/blog/java-workshop-money-scale/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Testing blank form values with nonbreaking spaces](/blog/java-workshop-blank/)
 - [2026-02 tutorial archive](/blog/month/2026-02/)
 

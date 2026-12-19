@@ -2,7 +2,7 @@
 title: "Choose retry behaviour from a step's side effects"
 description: "A second submission can get interesting. Scoring a draft is repeatable. A lost receipt after a payment needs reconciliation. Include both operation type and failure kind before spending a retry allowance."
 pubDate: "2026-12-09"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "草稿评分超时通常可以重新计算，已提交付款但回执丢失则要先查账。把步骤性质和失败原因一起纳入策略，重试次数由外层预算限制。"
 firstPublished: 2026-12-12
@@ -43,7 +43,7 @@ Both failures are transient. The read can retry while the write first enters rec
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

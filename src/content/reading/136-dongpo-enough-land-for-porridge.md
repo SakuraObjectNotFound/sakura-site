@@ -25,5 +25,3 @@ weight: 136
 ## English translation
 
 I have finished asking things of the world. Two qing of land to keep me in porridge would do. Wherever I go, I ask. I have yet to find them. Is my way so rough just now that there is nowhere I can go? Or does each of us have an allotted share, and is even a full belly as hard to come by as fame or fortune?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

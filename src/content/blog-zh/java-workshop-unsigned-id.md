@@ -3,7 +3,7 @@ title: "读取超出有符号上限的 32 位 ID"
 description: "协议把最高位也用于编号，Java int 容器保留位模式，显示时需要无符号解释。"
 pubDate: 2026-01-22
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ System.out.println(Integer.compareUnsigned(Integer.MIN_VALUE, Integer.MAX_VALUE)
 
 - [Java SE 17 · Integer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
 - [从二分查找的负值还原插入点](/zh/blog/java-workshop-binary-search/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [在时间线取最近一条已生效配置](/zh/blog/java-workshop-tree-floor/)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 

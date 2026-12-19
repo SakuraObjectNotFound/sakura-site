@@ -26,4 +26,4 @@ weight: 201
 
 When Master Sun came from Wei to Qi, Tian Ji went outside the city to meet him and treated him as a teacher. He lifted the covers from Sun’s dishes himself and called in person to ask how he had slept. Whatever Sun liked, Tian liked. Whatever Sun wanted nothing to do with, neither did Tian. Zou Shi said to Sun, “You know the long-legged beast that carries the little *jue* on its back? The little one can gnaw sweet grass to feed its carrier. Concern that somebody might catch the *jue* has little to do with it. You are the *jue* and Master Tian the beast that gives you a ride. Bear it in mind.” “I shall,” said Sun.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/qiongqiongjuxu/ens)
+[Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

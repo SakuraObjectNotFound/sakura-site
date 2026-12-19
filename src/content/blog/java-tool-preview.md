@@ -2,7 +2,7 @@
 title: "Preview a proposed shopping-list change"
 description: "Put the two lists side by side. Removing one carton of milk should leave the other carton in the basket. Work on a copy to keep the live list intact until confirmation."
 pubDate: "2026-07-23"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "把前后两张清单摊开看。用户想去掉一份牛奶。预览应复制原清单、只删除一次，再把差异交给用户，避免确认按钮出现前就改动购物车。"
 firstPublished: 2026-12-12
@@ -73,7 +73,8 @@ Show the removed line, options and quantity. Explicitly flag a missing target. A
 ## Dated sources
 
 - [Bind tool approval to the proposed arguments](/blog/java-session-approval/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- [Java 17 · ArrayList](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/ArrayList.html)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## Reflection
 

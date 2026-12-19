@@ -2,7 +2,7 @@
 title: "给列表工具生成下一页游标"
 description: "让模型先读一小页。数据集在查询期间固定时，可以用偏移量演示续页；真实的变化列表应改用排序键和快照。"
 pubDate: "2026-07-17"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 firstPublished: 2026-12-12
 ---
@@ -72,7 +72,7 @@ System.out.println(nextOffset(offset, 2, changed.size()));
 ## 参考资料
 
 - [为同分检索结果指定稳定顺序](/zh/blog/java-embedding-tie-order/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- 版本背景 · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 
 ## 读后有感
 

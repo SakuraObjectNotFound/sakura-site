@@ -2,7 +2,7 @@
 title: "Combine repeated classification votes"
 description: "Who calls the meeting? Three prompt variants vote on the same case. Require a strict majority and retain each prompt version so disagreement can be inspected later."
 pubDate: "2026-11-15"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "三个提示模板给同一问题打标签。只有超过半数才通过；平票或各投一类时进入复核，同时保留每票的模板版本。"
 firstPublished: 2026-12-12
@@ -74,7 +74,8 @@ Send reversals to a reviewer with revisions, effective dates and supporting line
 ## Dated sources
 
 - [Use a score margin to identify ambiguous cases](/blog/java-decision-margin/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## Reflection
 

@@ -26,4 +26,4 @@ weight: 204
 
 Yulizi said to Ji Xian, “Between the Ru and Si rivers I saw a cluster of shrines. A heavenly immortal stood in the centre, spirit lords on either side. Before the immortal there was incense and little else. At the other shrines bells rang, meat boiled and oil lamps burned all day and all night. Look at your courtyard. Rain or shine, heat or cold, it is a marketplace. Geese, sheep, ducks and chickens make such a din you cannot hear people speak. I fear I know which of those shrines is yours.” The following year Ji Xian was defeated at Paogua and died there.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/guijixian/ens)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

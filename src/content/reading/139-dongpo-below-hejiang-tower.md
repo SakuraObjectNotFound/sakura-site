@@ -25,5 +25,3 @@ weight: 139
 ## English translation
 
 Below the Tower of Meeting Rivers, autumn blue floats into the sky. Light trembles across my table and mat. Down by the steps seven or eight thatched shops and cottages sit every which way. Twice this year the flood came up. The people had scarcely time to scatter. Is there really not an inch of land to move to? Why cling to this spot and go on being grit in somebody’s eye?
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

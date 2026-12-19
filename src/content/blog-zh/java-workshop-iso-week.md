@@ -3,7 +3,7 @@ title: "年末订单怎样落到 ISO 周年"
 description: "周报在跨年时可能把十二月底的订单放进下一周年，分组键要从同一套周规则取年份。"
 pubDate: 2026-04-07
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
 
 - [Java SE 17 · IsoFields](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/temporal/IsoFields.html)
 - [纽约换钟日到底有多少小时](/zh/blog/java-workshop-dst-hours/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [把负时间戳拆成秒与毫秒](/zh/blog/java-workshop-epoch/)
 - [2026-04 教程归档](/zh/blog/month/2026-04/)
 

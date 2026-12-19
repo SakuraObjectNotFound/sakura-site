@@ -3,7 +3,7 @@ title: "保留导入行末尾的空列"
 description: "设备导出行有固定三列，最后一列空值也要占位。本例约定字段中没有逗号或引号。"
 pubDate: 2026-05-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ for (String row : new String[]{"7,A", "7,A,", "7,,ok", "7,\"A,B\",ok"}) {
 ## 资料与延伸阅读
 
 - [Java SE 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [多行备注末尾有几个空行](/zh/blog/java-workshop-lines/)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 

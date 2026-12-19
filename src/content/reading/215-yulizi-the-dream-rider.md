@@ -25,5 +25,3 @@ weight: 215
 ## English translation
 
 A grasscutter went to market and admired the fine figure the townsmen cut on horseback. He could get no horse and came home wearing his disappointment on his face. One night he rode in a dream. Delighted, he told a friend, who took pity and hired him a horse in town to ride out along the field paths. At the sight of green grass it took the bit, neighed and raced away, rearing high, skimming the ground like a wild duck. The grasscutter clung to the saddle and yelled. He swung under the horse’s belly. It leapt over him and his head went a foot and more into the mud. His friend ran up and saved him. At home he told his son, “A man who knows his fate observes one great commandment. Whatever you do, never get on a horse.”
-
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/mengqi/ens)

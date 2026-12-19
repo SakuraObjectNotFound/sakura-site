@@ -3,7 +3,7 @@ title: "Estimating payload bytes per embedding"
 description: "Each dimension uses float32. Calculate the numeric payload of one vector before comparing index sizes."
 pubDate: 2026-08-27
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -63,7 +63,7 @@ I measure IDs, index structures and temporary build files separately on a repres
 ## Sources and further reading
 
 - [Check document coverage before switching vector indexes](/blog/java-embedding-index-cutover/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [Computing WER from word-level edits](/blog/java-ai-workshop-edit-wer/)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 

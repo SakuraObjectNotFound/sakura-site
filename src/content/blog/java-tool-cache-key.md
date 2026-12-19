@@ -2,7 +2,7 @@
 title: "Build tenant-aware tool cache keys"
 description: "The cache needs a surname. Two shops may both stock SKU 17. Include tenant, SKU and currency in the lookup key. A record keeps field boundaries intact."
 pubDate: "2026-07-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Tool Calling"]
 summaryZh: "两家店都可能有 SKU 17。缓存键要包括租户、商品和币种；用 record 保留各字段边界，避免拼接字符串时产生碰撞。"
 firstPublished: 2026-12-12
@@ -73,7 +73,7 @@ Cache shared catalog prices separately from personal adjustments. Derive account
 ## Dated sources
 
 - [Project a tool reply onto the fields needed for an answer](/blog/java-tool-projection/)
-- 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
+- Release context · 2026-06-15 · [Spring AI · A Composable Tool-Calling Architecture](https://spring.io/blog/2026/06/15/spring-ai-composable-tool-calling/)
 - 2026-07-28 · [MCP · The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28/)
 
 ## Reflection

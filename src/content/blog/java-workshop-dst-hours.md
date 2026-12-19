@@ -3,7 +3,7 @@ title: "Measuring a local day across a clock change"
 description: "A daily quota resets at local midnight. Elapsed time between consecutive midnights changes around clock transitions."
 pubDate: 2026-03-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -65,7 +65,6 @@ For an event that already happened I keep the instant and original zone. For a b
 
 - [Java SE 17 · ZonedDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/ZonedDateTime.html)
 - [Adding one calendar month to a billing date](/blog/java-workshop-period/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Keeping escaped path data in a download URL](/blog/java-workshop-uri-raw/)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 

@@ -3,7 +3,7 @@ title: "Counting padding waste in a variable-length batch"
 description: "Three sequences share a batch of width 40. Subtract the genuine token count from allocated slots to measure padding."
 pubDate: 2026-05-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -62,7 +62,7 @@ Set a waiting limit on length buckets. Replay the same arrivals and plot both th
 ## Sources and further reading
 
 - [Computing the effective batch with gradient accumulation](/blog/java-ai-workshop-microbatch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.18](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18)
 - [Counting ignored labels before reducing a loss](/blog/java-ai-workshop-mask-ignore/)
 - [2026-05 tutorial archive](/blog/month/2026-05/)
 

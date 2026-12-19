@@ -25,5 +25,3 @@ weight: 133
 ## English translation
 
 At Shi Chong’s house Wang Dun went to the privy, took off his own clothes and put on the fresh set provided. Not a trace of embarrassment. “There goes a man quite capable of rebellion,” said the maid who attended the privy. She knew how to read a man. Shi Chong had set her to work in the lavatory. A poor judge of people there certainly was in that house.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

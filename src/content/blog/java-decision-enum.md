@@ -2,7 +2,7 @@
 title: "Map a model routing decision to a domain enum"
 description: "Nobody told the enum. Only billing and delivery have automatic queues. Map a model choice to a local enum with a review path, retaining the raw choice for vocabulary analysis."
 pubDate: "2026-11-10"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Decision Models"]
 summaryZh: "客服路由只开放账单与物流两条自动队列。把模型结果映射到本地枚举，第三种结果交人工；记录原始值以跟进词表演变。"
 firstPublished: 2026-12-12
@@ -79,7 +79,8 @@ Count only short code candidates and group free text into an error category. Com
 ## Dated sources
 
 - [Give a ticket classifier a closed vocabulary](/blog/java-ticket-label/)
-- 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- [Java 17 · JLS 14.11](https://docs.oracle.com/javase/specs/jls/se17/html/jls-14.html#jls-14.11)
+- Release context · 2026-11-09 · [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
 
 ## Reflection
 

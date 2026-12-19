@@ -3,7 +3,7 @@ title: "Bucketing negative event offsets"
 description: "Replay offsets can precede the chosen origin. Negative offsets must land in the bucket to its left."
 pubDate: 2026-07-21
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -66,7 +66,6 @@ I give neighboring buckets inclusive starts and exclusive ends and check that 75
 
 - [Java SE 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [Wrapping a cursor backwards in a ring buffer](/blog/java-workshop-floor-slot/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Sizing a padded Base64 field](/blog/java-workshop-base64-len/)
 - [2026-07 tutorial archive](/blog/month/2026-07/)
 

@@ -2,7 +2,7 @@
 title: "Give a ticket classifier a closed vocabulary"
 description: "The filing cabinet has other ideas. A support dashboard counts tickets by label. Normalise case before aggregation, but send an unfamiliar label to review so a new line of business remains visible."
 pubDate: "2026-06-13"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "客服看板按标签聚合工单。模型写出 Shipping 和 shipping 会制造两列，未知标签却可能代表新业务。先做大小写归一，再把词表外的值送人工队列。"
 firstPublished: 2026-12-12
@@ -70,7 +70,8 @@ Measure transitions on an authorized historical sample and manually inspect mist
 ## Dated sources
 
 - [Map a model routing decision to a domain enum](/blog/java-decision-enum/)
-- 2026-06-12 · [Spring AI 2.0.0 GA](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- Release context · 2026-06-12 · [Spring AI 2.0.0 GA](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)
 
 ## Reflection
 

@@ -3,7 +3,7 @@ title: "Counting switches in a bit mask"
 description: "A compatibility report needs the number of enabled switches in an integer mask."
 pubDate: 2026-06-10
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -63,7 +63,6 @@ The last line measures change. XOR of 80 and 81 leaves only the low bit. To coun
 
 - [Java SE 17 · Integer](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Integer.html)
 - [Logging byte flags as fixed-width hex](/blog/java-workshop-hex-log/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Collapsing dot segments in resource paths](/blog/java-workshop-path-normal/)
 - [2026-06 tutorial archive](/blog/month/2026-06/)
 

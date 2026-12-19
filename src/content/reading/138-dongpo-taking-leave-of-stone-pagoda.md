@@ -25,5 +25,3 @@ weight: 138
 ## English translation
 
 The monk Stone Pagoda came to take leave. “Such a hurried visit,” I said. “A pity I never set eyes on Stone Pagoda.” He stood up. “And what have you here, a tower of bricks?” “This one has cracks.” “If there were no cracks, where would the ants and little creatures of this world find room?” I nodded.
-
-[Companion reading from the same book: Luo Ning’s annotated translations of the historical sketches](https://s.zhangyue.com/read?appId=088f282a&bid=13258347&cid=6&rentId=105712)

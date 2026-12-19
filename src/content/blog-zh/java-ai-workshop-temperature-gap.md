@@ -3,7 +3,7 @@ title: "温度如何改变两个候选的赔率"
 description: "固定两个词元的 logit 差值为 2。温度改变差值进入指数前的缩放，从而改变两者的赔率。"
 pubDate: 2026-01-16
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -63,7 +63,7 @@ for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {
 ## 资料与延伸阅读
 
 - [束搜索扩展一步会产生多少候选](/zh/blog/java-ai-workshop-beam-size/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Math.exp](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
 - [2026-01 教程归档](/zh/blog/month/2026-01/)
 
 ## 读后有感

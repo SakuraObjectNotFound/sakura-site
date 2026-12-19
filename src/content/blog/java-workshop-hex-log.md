@@ -3,7 +3,7 @@ title: "Logging byte flags as fixed-width hex"
 description: "Status codes below sixteen still need two digits for a byte-aligned log diff."
 pubDate: 2026-12-08
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -67,7 +67,6 @@ My replay test checks both double-length output and byte equality after parsing.
 
 - [Java SE 17 · HexFormat](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HexFormat.html)
 - [Counting switches in a bit mask](/blog/java-workshop-bit-count/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
 - [Trailing zeros in monetary map keys](/blog/java-workshop-money-key/)
 - [2026-12 tutorial archive](/blog/month/2026-12/)
 

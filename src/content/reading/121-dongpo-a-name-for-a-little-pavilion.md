@@ -28,4 +28,4 @@ Tao Yuanming wrote of leaning at a south window, giving his proud spirit its eas
 
 **Translator’s note** · The pavilion’s name drops the knees. A room first measured against a body takes its name from the ease of sitting there.
 
-[Notes on the line quoted from Tao Yuanming](https://www.gushiwenku.cn/shiwen/8992edc/)
+[The words behind the name · Tao Yuanming, Returning Home](https://zh.wikisource.org/zh-hans/%E6%AD%B8%E5%8E%BB%E4%BE%86%E8%BE%AD)

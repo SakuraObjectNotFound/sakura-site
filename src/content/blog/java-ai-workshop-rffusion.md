@@ -3,7 +3,7 @@ title: "Tracing a contribution to reciprocal-rank fusion"
 description: "Two retrievers return scores on different scales. Fix the fusion constant at 60 and inspect the contribution from a single rank."
 pubDate: 2026-03-29
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -65,7 +65,7 @@ Log the rank and contribution per document and channel. Give missing hits zero c
 ## Sources and further reading
 
 - [Break similarity ties deterministically](/blog/java-embedding-tie-order/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
 - [Computing the effective batch with gradient accumulation](/blog/java-ai-workshop-microbatch/)
 - [2026-03 tutorial archive](/blog/month/2026-03/)
 

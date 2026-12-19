@@ -2,7 +2,7 @@
 title: "Fork a chat from a selected turn"
 description: "Editing an earlier question creates a new branch. Copy the immutable prefix before that question and give subsequent events their own branch identifier."
 pubDate: "2026-10-30"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Chat Sessions"]
 summaryZh: "编辑早先的问题时，复制分叉点之前的历史。让两条分支共享不可变的历史内容，并为后续消息使用不同的分支 ID。"
 firstPublished: 2026-12-12
@@ -73,7 +73,8 @@ Strings are immutable here. For messages with mutable attachment lists, copy nes
 ## Dated sources
 
 - [Detect concurrent edits to a chat session](/blog/java-session-optimistic/)
-- 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- Release context · 2026-10-23 · [Spring AI 2.1.0-RC1 · Release notes](https://spring.io/blog/2026/10/23/spring-ai-2-1-0-RC1-available-now/)
 
 ## Reflection
 

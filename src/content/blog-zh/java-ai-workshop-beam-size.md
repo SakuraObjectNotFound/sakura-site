@@ -3,7 +3,7 @@ title: "束搜索扩展一步会产生多少候选"
 description: "一步解码保留 4 条活跃假设，每条只取前 k 个后继。排序剪枝之前先数这批候选。"
 pubDate: 2026-12-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -64,7 +64,7 @@ local 85
 ## 资料与延伸阅读
 
 - [交叉编码重排需要多少候选对](/zh/blog/java-ai-workshop-rerank-pairs/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [因果注意力实际允许多少位置对](/zh/blog/java-ai-workshop-attention-tri/)
 - [2026-12 教程归档](/zh/blog/month/2026-12/)
 

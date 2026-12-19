@@ -2,7 +2,7 @@
 title: "Stop a structured-output repair loop"
 description: "Allow one repair after validation fails. If the same field and error code return, hand the case to review. Keep that signature small enough to compare across attempts."
 pubDate: "2026-06-28"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Structured Output"]
 summaryZh: "第一次校验失败后给模型一次修复机会。若错误签名原样回来，应交人工；记录路径和错误类型能让日志反映是否真的取得进展。"
 firstPublished: 2026-12-12
@@ -73,7 +73,7 @@ Build fingerprints from field paths and error codes and sort both sides. If only
 ## Dated sources
 
 - [Apply an explicit rubric to an answer](/blog/java-decision-rubric/)
-- 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- Release context · 2026-06-23 · [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
 
 ## Reflection
 

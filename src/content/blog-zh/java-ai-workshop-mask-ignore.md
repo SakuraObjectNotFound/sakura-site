@@ -3,7 +3,7 @@ title: "核对损失函数忽略了多少标签"
 description: "训练管线用 -100 标记无需计分的位置。先数可计分标签，再解释一批损失的分母。"
 pubDate: 2026-05-03
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -66,9 +66,9 @@ empty
 
 ## 资料与延伸阅读
 
-- [PyTorch · CrossEntropyLoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html)
+- [PyTorch 2.10 · CrossEntropyLoss](https://docs.pytorch.org/docs/2.10/generated/torch.nn.CrossEntropyLoss.html)
 - [梯度累积怎样换算有效批量](/zh/blog/java-ai-workshop-microbatch/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · Arrays.stream](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
 - [从图像边长算出视觉 patch 序列长度](/zh/blog/java-ai-workshop-patch-count/)
 - [2026-05 教程归档](/zh/blog/month/2026-05/)
 

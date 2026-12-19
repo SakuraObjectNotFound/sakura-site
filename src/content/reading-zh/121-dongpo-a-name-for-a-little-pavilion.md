@@ -24,4 +24,4 @@ weight: 121
 
 **译注**　亭名里省了“膝”字。原句用身体量屋子，到了匾上，剩下的是坐定以后的感觉。
 
-[引句译注 · 陶渊明《归去来兮辞》](https://www.gushiwenku.cn/shiwen/8992edc/)
+[亭名的出处 · 陶渊明《归去来辞》](https://zh.wikisource.org/zh-hans/%E6%AD%B8%E5%8E%BB%E4%BE%86%E8%BE%AD)

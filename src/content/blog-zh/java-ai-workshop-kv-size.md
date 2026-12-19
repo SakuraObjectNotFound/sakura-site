@@ -3,7 +3,7 @@ title: "为单层注意力缓存估算字节数"
 description: "一个序列、8 个 KV 头、每头 64 个元素，键和值都用两字节元素。变的只有历史长度。"
 pubDate: 2026-10-19
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -59,7 +59,7 @@ for (long b : new long[]{packed, rectangle, rectangle - packed})
 
 ## 资料与延伸阅读
 
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [把上下文长度换算成缓存页数](/zh/blog/java-ai-workshop-cache-pages/)
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 

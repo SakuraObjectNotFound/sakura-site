@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The classical text follows the linked edition. Both translations were made for this site from the original."
+readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "The word for red in the opening knife returns as a verb of destruction at the end. An English reader can easily miss that echo."
 authorNoteZh: "开头“赤刀”的赤是颜色，结尾“赤其族”的赤已成了动词。英文很难把这一下回声也带过去。"
 questionEn: "What could one performance tell a spectator about the knife's part in it?"
@@ -24,6 +24,6 @@ weight: 202
 
 ## English translation
 
-Anqi Sheng mastered the Way on Mount Zhifu. Red knife in hand, he could send tigers right or left, forward or back, like so many children. The Yellow Elder of the Eastern Sea envied him. Convinced the power lay in the knife, he stole it and wore it. On meeting a tiger he drew the knife to stand it off. The tiger ate him. Yulizi said, “There are plenty like him today. A man of Cai fishing the Huai hauled up a jade inscribed with signs. Heaven had given him a mandate, he decided. Off he went into the marshes and gathered followers for a grand design. The design failed and his clan was wiped out. Another of the same kind.”
+On Mount Zhifu, Anqi Sheng attained the Way. A flick of his red blade sent a tiger left or right. It came and went as obediently as a child. Old Huang of the Eastern Sea watched with envy. Surely the blade held the secret. He slipped it away and hung it at his own belt. When a tiger crossed his path he drew the blade to fend it off. The tiger ate him.
 
-[Parallel text at the Chinese Text Project](https://ctext.org/yulizi/anqisheng/ens)
+“There’s no shortage of men like that,” Yulizi said. “A fisherman from Cai hauled a piece of jade out of the Huai. It bore mysterious marks. Convinced that Heaven had chosen him, he gathered followers in the marshes for a great undertaking. When it failed, his entire clan perished with him. Much the same business.”

@@ -11,8 +11,8 @@ signalEn: "Literary translation"
 signalZh: "文言原文与白话译文"
 sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
-readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
-readBasisZh: "白话与英文按本页所收的文言段落翻译。"
+readBasisEn: "The classical text follows the linked edition. Both translations were made for this site from the original."
+readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "The verb means to disburse. For a moment even the maker of the world appears to keep a storehouse and a ledger."
 authorNoteZh: "“支”是从账上拨付。读到这里，造物者仿佛也有一间管口粮的库房。"
 questionEn: "Without the last few words about what Yan Hui might refuse, who would have the last word?"
@@ -24,6 +24,8 @@ weight: 145
 
 ## English translation
 
-A basket of rice and a gourd of water kept Yan Hui going. A cheap enough charge on the Maker, one would think, yet he died young. Had he eaten two baskets more and drunk another half-gourd, would even twenty-nine years have proved too expensive? Two days’ allowance from Robber Zhi’s account would have fed Hui for seventy years. I rather fear Hui would have declined it.
+A basket of rice and a gourd of water for Yan Hui. A modest item indeed in the Maker’s accounts, yet even he died young. Had he eaten two baskets more and drunk another half gourd, would he have missed even his twenty-ninth birthday?
 
-[A Chinese commentary on Yan Hui’s rations](https://wapbaike.baidu.com/tashuo/browse/content?id=936cd571171f42d061412a2a)
+Just two days of the allowance Heaven pays out to Robber Zhi would keep Yan Hui in grain for seventy years. The one difficulty, I fear, is getting Yan Hui to accept it.
+
+**Translation note**　The verb for paying out belongs in an account book. After all the arithmetic, Su Shi gives Yan Hui the last word over whether to accept the grain.

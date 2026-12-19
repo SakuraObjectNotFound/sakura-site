@@ -63,6 +63,7 @@ const latest = highlights[0];
     </header>
     <nav class="desk-tabs" aria-label={desk}>
       {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}>{tab.title}</a>)}
+      <a href={base + "codex-reset/"}>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
     {!view && <div class="desk-overview">
       <section>

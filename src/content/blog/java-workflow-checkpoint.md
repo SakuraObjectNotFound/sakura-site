@@ -2,7 +2,7 @@
 title: "Resume drafting from a committed checkpoint"
 description: "Ask the last committed checkpoint. Commit the output before marking a step complete. On recovery, find the first unfinished stage in a fixed pipeline and verify the persisted output before trusting its marker."
 pubDate: "2026-12-07"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI", "Agent Workflows"]
 summaryZh: "问最后一个存盘成功的检查点。每步产物写入成功后再记录完成标记。恢复时沿固定流程寻找第一个未完成阶段；中途写坏的产物应在记录标记前被检测出来。"
 firstPublished: 2026-12-12
@@ -45,7 +45,8 @@ With only fetch committed, drafting is next. A fully committed pipeline returns 
 
 ## Dated sources
 
-- 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+- Release context · 2026-12-03 · [Spring AI Agent · Type-safe agentic foundations](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/)
 
 ## Reflection
 

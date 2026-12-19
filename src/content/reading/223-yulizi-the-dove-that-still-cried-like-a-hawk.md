@@ -25,5 +25,3 @@ weight: 223
 ## English translation
 
 Once an eagle of Mount Wen had turned into a dove, feathers, talons and beak were all a dove’s. Flying among the trees, it saw birds flocking together. With a start it forgot what it had become and gave an eagle’s cry. Every bird cowered. After a while a crow stole a look from cover. Those were a dove’s claws, beak and feathers. Out it came, scolding. The dove flustered. Beak and claws were no use in a fight, and it dived into the scrub. The crow called its friends to chase it, and it was hard put to escape. Yulizi said, “The eagle is a fierce bird. Changed into a dove, it had lost what once it could rely on. Yet it brought trouble upon itself with a cry. So a wise person makes peace with what has been allotted and has a great capacity to forbear.”
-
-[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63271.html)

@@ -3,7 +3,7 @@ title: "交叉编码重排需要多少候选对"
 description: "一个搜索批次有 12 个查询，每个查询独立保留相同数量的候选；重排器必须为每一对打分。"
 pubDate: 2026-06-18
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-19"
 tags: ["Java", "AI Engineering"]
 featured: false
 draft: false
@@ -63,7 +63,7 @@ q1/C
 ## 资料与延伸阅读
 
 - [合并多个分片的候选文档](/zh/blog/java-embedding-shard-merge/)
-- [Java SE 17 · 2021-09-14](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/module-summary.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
 - [把变长请求的填充量算成词元](/zh/blog/java-ai-workshop-pad-waste/)
 - [2026-06 教程归档](/zh/blog/month/2026-06/)
 

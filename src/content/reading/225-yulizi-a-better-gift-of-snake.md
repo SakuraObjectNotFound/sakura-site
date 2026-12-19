@@ -26,4 +26,4 @@ weight: 225
 
 The king of Song offered Xiong Zhefu command of the army. Xiong declined. “Too small a post?” the king asked Qi Li. “I could make him chief minister.” Qi Li offered to sound him out. Next day Xiong was away, but Qi Li met his servant on the highway and told him what the king proposed. “How should a servant like me know?” said the man. “I have heard of an islander from the Southern Sea who ate snakes and hunted them for food on his travels north. A host in Qi entertained him splendidly. Delighted, he offered some dried patterned snake. His host stuck out his tongue and fled. The guest supposed his present too modest and told his attendants to find a great viper for him. Does any of this sound a little like the king and your good self?” Qi Li withdrew in embarrassment.
 
-[A modern Chinese rendering of the story](https://yuyan.5000yan.com/63262.html)
+[Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)
