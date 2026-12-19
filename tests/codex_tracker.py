@@ -36,7 +36,9 @@ class CodexTracker(unittest.TestCase):
                             expect(page.locator('#events li')).to_have_count(11)
                             expect(page.locator('.credit a')).to_be_visible()
                             expect(page.locator('#prediction')).to_contain_text('24h 0%')
-                            expect(page.locator('#deadline')).to_be_visible()
+                            expect(page.locator('#deadline time')).to_be_visible()
+                            self.assertTrue(page.locator('#deadline time').evaluate(
+                                '(t) => t.offsetHeight <= parseFloat(getComputedStyle(t).lineHeight) + 1'))
                             page.locator('#kind').select_option('notice')
                             expect(page.locator('#events li')).to_have_count(1)
                             page.locator('[data-start]').first.click()

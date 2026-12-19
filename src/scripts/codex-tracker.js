@@ -59,7 +59,10 @@ function forecast(value) {
   }
   const end = value.deadline?.end;
   if (Number.isFinite(end) && end>Date.now() && end<8640000000000000 && safeLink(value.deadline.url)) {
-    deadline.textContent = t('预告最晚时间 · 尚待确认','Announced deadline · pending')+'  '+fmt.format(end)+' ↗';
+    const time = document.createElement('time');
+    time.dateTime = new Date(end).toISOString();
+    time.textContent = fmt.format(end)+'\u00a0↗';
+    deadline.replaceChildren(t('预告截止（待确认）','Announced deadline · pending')+' ',time);
     deadline.href = value.deadline.url;
     card.hidden = deadline.hidden = false;
   }
