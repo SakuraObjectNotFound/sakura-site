@@ -1,0 +1,73 @@
+---
+title: "Two limits for a Java document importer, one for a page and one for the book"
+description: "Reproduce two parser limits with a Java Reader. Locate the offending page and check that rejected documents leave the index unchanged."
+pubDate: "2026-12-20"
+firstPublished: "2026-12-20"
+tags: ["Engineering","Java","LangChain4j","RAG"]
+featured: false
+draft: false
+summaryZh: "把 LangChain4j 三个维护分支的解析更新合在一起，用 Reader 逐块计数，定位触发上限的页码，再验证整本回滚。"
+---
+
+An import fails on page two. Before retrying, you look in the index and find page one already available to the question-answering system. At what point should a document become searchable?
+
+LangChain4j’s [1.11.14](https://github.com/langchain4j/langchain4j/releases/tag/1.11.14), [1.19.7](https://github.com/langchain4j/langchain4j/releases/tag/1.19.7) and [1.24.1](https://github.com/langchain4j/langchain4j/releases/tag/1.24.1) releases describe limits on text extracted by Tika and PDFBox, including early failure on oversized PDFBox pages. One acceptance fixture can exercise the shared concern across the three maintenance branches.
+
+## Make the numbers small enough to count
+
+Save `PageBudget.java` and run it on Java 17. The exercise allows six Java `char` units per page and ten per document. Strings stand in for extracted pages. The units and thresholds belong to this exercise. Check the configuration of your parser version separately.
+
+```java
+import java.io.*;
+import java.util.*;
+
+public class PageBudget {
+    static void load(List<String> pages, List<String> index) throws IOException {
+        var staged = new ArrayList<String>();
+        char[] buf = new char[3];
+        int total = 0;
+        for (String page : pages) {
+            int used = 0, number = staged.size() + 1;
+            try (Reader in = new StringReader(page)) {
+                for (int n; (n = in.read(buf)) != -1; ) {
+                    if (n > 6 - used) throw new IOException("page " + number);
+                    if (n > 10 - total) throw new IOException("total " + number);
+                    used += n;
+                    total += n;
+                }
+            }
+            staged.add(page);
+        }
+        index.addAll(staged);
+    }
+
+    public static void main(String[] args) throws IOException {
+        var index = new ArrayList<String>();
+        for (var pages : List.of(List.of("123456", "abcd"),
+                                 List.of("A", "1234567"),
+                                 List.of("123456", "abcde"))) {
+            try { load(pages, index); }
+            catch (IOException e) { System.out.println(e.getMessage()); }
+            System.out.println("stored " + index.size());
+        }
+    }
+}
+```
+
+The first document lands exactly on both limits and stores two pages. The second produces `page 2`. Every page in the third document fits individually, yet the total reaches eleven and produces `total 2`. All three lines beginning with `stored` end in 2. Pages read before a failure stay in the staging list for that call.
+
+## Move the buffer boundary
+
+Change the buffer size from three to one, then eight. The error categories and stored counts should stay the same. Next, replace `abcd` in the first input with four grinning face emoji. Java uses UTF-16 and each of those emoji takes two `char` units. A product that counts visible symbols needs its own definition of length.
+
+Apply resource limits early in a real parser. Our program receives extracted text and checks downstream behaviour. For large imports, stage chunks under a batch identifier. Keep searches pointed at the completed version until the new batch is ready. Clean up a failed batch separately.
+
+[Download the practice files](/downloads/java-ai-practice-20261220.zip) · `PageBudget.java`
+
+## Reflection
+
+The most useful output here is the repeated 2. An error message tells me the parser noticed a problem. The index count tells me whether readers might encounter part of a book. I want to check both.
+
+## A question to consider
+
+An old manual has ten pages. Its replacement fails on page nine. Which version of page ten should a query return, and how could your index prove it?

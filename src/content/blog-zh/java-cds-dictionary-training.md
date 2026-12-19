@@ -1,0 +1,70 @@
+---
+title: "Java 启动训练漏跑了一步，怎么从日志里找到它？"
+description: "用 JDK 21 生成两份动态 CDS 归档，比较同一个词典类从共享归档和 JAR 加载时留下的日志。"
+pubDate: "2026-12-20"
+firstPublished: "2026-12-20"
+tags: ["技术长文","Java","JVM","CDS"]
+featured: false
+draft: false
+---
+
+同一个词典小程序，两次都打印 3。只看这行结果，猜不出上一次启动训练有没有碰过词典。要找到证据，得把日志里的类名和来源一起留下。
+
+[Project Leyden 的一次进展介绍](https://inside.java/2026/12/14/training-java-ahead-of-time-updates/)谈到把类加载、链接和方法分析等工作提前。这里用 JDK 21 的[动态类数据共享归档](https://docs.oracle.com/en/java/javase/21/vm/class-data-sharing.html)做一个范围更小的实验，只观察某个类从哪里加载。下面没有用到新版 JDK 的 AOT 缓存选项。
+
+## 保持 JAR 不变，只改训练路径
+
+新建一个目录，把程序存为 `WarmTerms.java`。在 PowerShell 中执行下面的命令。打包时用单引号保护内部类名中的美元符号。两次建立归档的命令中，只有第二次给程序传入了 `skip`，让它在调用词典之前退出。
+
+```java
+import java.util.List;
+
+public class WarmTerms {
+    static final class Dictionary {
+        static int count() {
+            return List.of("invoice", "credit", "receipt").size();
+        }
+    }
+
+    public static void main(String[] args) {
+        if (args.length > 0 && args[0].equals("skip")) return;
+        System.out.println(Dictionary.count());
+    }
+}
+```
+
+```powershell
+javac WarmTerms.java
+jar --create --file terms.jar WarmTerms.class 'WarmTerms$Dictionary.class'
+java -XX:ArchiveClassesAtExit=terms.jsa -cp terms.jar WarmTerms
+java -Xshare:on -XX:SharedArchiveFile=terms.jsa -Xlog:class+load=info:file=classes.log -cp terms.jar WarmTerms
+Select-String -Path classes.log -Pattern 'WarmTerms'
+java -XX:ArchiveClassesAtExit=skip.jsa -cp terms.jar WarmTerms skip
+java -Xshare:on -XX:SharedArchiveFile=skip.jsa -Xlog:class+load=info:file=skip.log -cp terms.jar WarmTerms
+Select-String -Path skip.log -Pattern 'WarmTerms'
+```
+
+## 对照内部类那一行
+
+这次在 HotSpot 21.0.10 上，两个日志中的主类都来自共享归档。差别出现在 `WarmTerms$Dictionary`。
+
+| 日志 | 词典类来源中可见的文字 |
+| --- | --- |
+| classes.log | `shared objects file (top)` |
+| skip.log | 文件路径以 `terms.jar` 结尾 |
+
+如果只搜主类，就会误判两次训练覆盖面相同。复现时保留同一个 JDK、JAR 和工作目录。改过源码或重新打包后，重新生成两份归档。`-Xshare:on` 很适合这次诊断，归档无法使用时应先看启动错误。
+
+## 用到自己的服务上
+
+挑一条启动后才会走的业务路径，例如加载商品同义词。把测试词表放在本地，训练时执行一次查询，再从类加载日志里找实际解析词表的类。拿掉这条查询，做一份对照。两组都能出结果之后，再分多次新进程测首个请求耗时。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261220.zip) · `WarmTerms.java`
+
+## 读后有感
+
+我以前看预热脚本，总先去数它发了几次请求。这个实验让我更想读一遍请求内容。健康检查跑一百次，词典类也可能一直留在 JAR 里。
+
+## 思考
+
+如果服务按语言懒加载不同词典，你会根据什么来挑选训练输入？哪几个类名可以证明这些输入真的走过了目标路径？

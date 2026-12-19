@@ -1,0 +1,59 @@
+---
+title: "用 jlink 裁剪 Java 运行时，星期一怎么变成了 Mon？"
+description: "同一个 class 在两套 JDK 21 运行时里给出了两种星期名称。用 jdeps、jlink 和一条中文断言找出缺失的区域数据。"
+pubDate: "2026-12-20"
+firstPublished: "2026-12-20"
+tags: ["技术长文","Java","JDK 21","jlink"]
+featured: false
+draft: false
+---
+
+这次打包实验最小的验收样本只有三个汉字。把机器的默认语言换成英文，程序仍应按调用者指定的中文输出“星期一”。开发机上通过了，交给只有基础模块的运行时，控制台却印出 `Mon`。
+
+[Inside Java 关于运行时的演讲简介](https://inside.java/2026/12/10/devoxxbelgium-big-runtimes-efficient-program/)把应用随身带的运行时代码也算进了讨论。自己做一次镜像，就会遇到一个具体取舍。哪些数据虽然在源码里没有对应的 import，交付时却必须带上？
+
+## 在空目录里做两套镜像
+
+下面用 Windows PowerShell 和 JDK 21。确保 `java`、`javac`、`jdeps` 和 `jlink` 来自同一套 JDK，源文件保存为 UTF-8。第一次运行前，当前目录应当还没有 `lean` 和 `local` 这两个输出目录。
+
+```java
+import java.time.DayOfWeek;
+import java.time.format.TextStyle;
+import java.util.Locale;
+
+public class DayLabel {
+    public static void main(String[] args) {
+        String label = DayOfWeek.MONDAY.getDisplayName(
+            TextStyle.FULL, Locale.SIMPLIFIED_CHINESE);
+        System.out.println(label);
+        if (!label.equals("星期一")) throw new AssertionError(label);
+    }
+}
+```
+
+```powershell
+javac -encoding UTF-8 DayLabel.java
+jdeps --print-module-deps DayLabel.class
+jlink --add-modules java.base --strip-debug --output lean
+jlink --add-modules java.base,jdk.localedata --include-locales=zh --strip-debug --output local
+.\lean\bin\java.exe DayLabel
+.\local\bin\java.exe DayLabel
+```
+
+`jdeps` 找到的静态依赖是 `java.base`。两套镜像都能加载程序。第一套在中文断言处失败，第二套通过。按照 [jlink 的区域筛选说明](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html)，`--include-locales` 要与 `jdk.localedata` 搭配。若终端字符显示异常，可以用 PowerShell 的 `$LASTEXITCODE` 检查上一个程序的退出状态。
+
+## 这三个字带来了多少额外文件
+
+本次在 Windows 的 Oracle JDK 21.0.10 上，逐个文件累加长度，精简版共 44,617,809 字节，中文版共 45,439,535 字节，增加 821,726 字节。这个差值包含区域模块和它带入的数据。文件长度之和与压缩包大小、磁盘分配空间各有不同。
+
+要复算第二个数字，执行 `(Get-ChildItem local -File -Recurse | Measure-Object Length -Sum).Sum`。换 JDK 发行版后，把新的文件总量和断言结果并排记录。[JDK 28 的一项调整](https://inside.java/2026/11/30/quality-heads-up/)还改变了 `--strip-debug` 对外部调试符号文件的处理。跨版本比较时要把这项变化也记进去。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261220.zip) · `DayLabel.java`
+
+## 读后有感
+
+把镜像做小很容易看出进展，每次构建都能给出字节数。少掉一种语言却很安静，程序甚至愿意给出一个看起来挺像答案的缩写。以后我会让安装包先打印用户明天会看到的那一行字。
+
+## 思考
+
+如果产品同时生成中文发票、德语日期和英文邮件，你会选哪三条固定输入来验收每一次打包？
