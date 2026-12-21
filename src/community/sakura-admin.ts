@@ -3,7 +3,8 @@ import { sakuraLabels, type SakuraRoute } from './sakura-labels';
 
 type Overview = {
   inbox?: {
-    items:Array<{title:string;url:string;date:number;updatedOnly:boolean;source:string;topic:string}>;
+    items:Array<{title:string;url:string;date:number;updatedOnly:boolean;source:string;topic:string;reason?:string}>;
+    months?:string[];
     sources:Record<string,{status:string;checked:number;ok?:number}>;
   };
   daily?: {day?:string;status?:string;started?:number;last?:{
@@ -69,22 +70,35 @@ export function setupSakuraAdmin(zh:boolean) {
         ' · '+checks.length+t(' 个订阅源',' feeds')+(errors.length?t(' · 待重试 ',' · Retrying ')+errors.join(', '):'');
       out.append(status);
     }
+    const month=document.createElement('select');
+    month.setAttribute('aria-label',t('选题记录','Story history'));
+    month.add(new Option(t('待选素材','Current leads'),''));
+    for(const key of data.months || []) month.add(new Option(t('归档 ','Archive ')+key,key));
     const filter=document.createElement('select');
     filter.setAttribute('aria-label',t('选题分类','Filter by topic'));
-    filter.add(new Option(t('全部主题','All topics'),''));
-    for(const key of new Set(data.items.map(i=>i.topic))) filter.add(new Option(label(key),key));
+    const count=document.createElement('small');
+    count.setAttribute('role','status');
+    const reasons:Record<string,string>={
+      covered:t('已采用','Covered'),expired:t('已过期','Expired'),
+      duplicate:t('重复来源','Duplicate'),capacity:t('超出容量','Displaced')
+    };
+    let items=data.items;
     const list=document.createElement('ol');
     const more=document.createElement('button');
     more.type='button';
     more.textContent=t('再看 15 条','Show 15 more');
-    out.append(filter,list,more);
+    const tools=document.createElement('div');
+    tools.className='inbox-tools';
+    tools.append(month,filter,count);
+    out.append(tools,list,more);
     function draw() {
-      const rows=data!.items.filter(i=>!filter.value || i.topic===filter.value);
+      const rows=items.filter(i=>!filter.value || i.topic===filter.value);
+      count.textContent=t(rows.length+' 条',rows.length+' links');
       const start=list.childElementCount;
       for(const item of rows.slice(start,start+15)) {
         const line=document.createElement('li');
         const meta=document.createElement('small');
-        meta.textContent=[label(item.topic),item.source,
+        meta.textContent=[...(item.reason?[reasons[item.reason] || item.reason]:[]),label(item.topic),item.source,
           (item.updatedOnly?t('更新 ','Updated '):'')+fmt.format(item.date)].join(' · ');
         const a=document.createElement('a');
         if(/^https:\/\//.test(item.url)) a.href=item.url;
@@ -98,7 +112,35 @@ export function setupSakuraAdmin(zh:boolean) {
     }
     filter.onchange=()=>{list.replaceChildren();draw();};
     more.onclick=draw;
-    draw();
+    function reset() {
+      filter.replaceChildren(new Option(t('全部主题','All topics'),''));
+      for(const key of new Set(items.map(i=>i.topic))) filter.add(new Option(label(key),key));
+      list.replaceChildren();
+      draw();
+    }
+    let serial=0;
+    month.onchange=async()=>{
+      const token=++serial;
+      const value=month.value;
+      filter.disabled=more.hidden=true;
+      list.replaceChildren();
+      count.textContent=t('读取中…','Loading…');
+      try {
+        const batch=value ? await api<{items:typeof items}>('admin/sakura?archive='+encodeURIComponent(value)) : data;
+        if(token!==serial) return;
+        items=batch.items;
+        reset();
+      } catch {
+        if(token!==serial) return;
+        month.value='';
+        items=data.items;
+        reset();
+        count.textContent=t('归档加载失败，已显示待选素材。','Archive unavailable. Showing current leads.');
+      } finally {
+        if(token===serial) filter.disabled=false;
+      }
+    };
+    reset();
   }
   function displayDaily(state:Overview['daily']) {
     const out=el('daily');

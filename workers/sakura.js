@@ -1,4 +1,4 @@
-import { inboxKey } from './news-inbox.js';
+import { archiveKey, inboxKey } from './news-inbox.js';
 import { budget } from './sakura-budget.js';
 import { directAnswer } from './sakura-tools.js';
 import { byTask, planQuestion, orderFor, routeSummary, validChanges } from './sakura-routing.js';
@@ -59,6 +59,13 @@ export async function sakura({request, env, origin, headers, fetchOrigin, body, 
   const owner = account.moderator === 2;
   if (admin) {
     if (!owner) return denied();
+    const month=new URL(request.url).searchParams.get('archive');
+    if (month!==null) {
+      const key=archiveKey(month);
+      if (!key || post) return json({error:'invalid'},400);
+      const history=await env.NEWS_INBOX?.get(key,'json');
+      return history ? json(history) : json({error:'missing'},404);
+    }
     const models = providers(env,country);
     const input = parse(body);
     if (post && (!input || !['auto','rules','local','off',...Object.keys(models)].includes(input.mode) ||

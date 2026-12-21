@@ -197,7 +197,7 @@ class ReadingInterface(unittest.TestCase):
                   "preferences":{}, "routes":{"chat":{"choices":["glm","zai"],"next":["glm","zai"]},
                                               "review":{"choices":["glm"],"next":["glm","local"]}},
                   "models":{"glm":"GLM", "zai":"glm-4.7-flash", "silicon":"Qwen/Qwen3-8B","sfZ1":"THUDM/GLM-Z1-9B-0414"},
-                  "inbox":{"sources":{"OpenAI":{"status":"ok","checked":1797320918417}},
+                  "inbox":{"months":["2026-12"],"sources":{"OpenAI":{"status":"ok","checked":1797320918417}},
                            "items":[{"title":"<b>New model</b>","date":1797320918417,"source":"OpenAI",
                                      "url":"https://openai.com/index/example","topic":"模型"}]},
                   "daily":{"day":"2026-12-15","status":"done","last":{
@@ -212,6 +212,9 @@ class ReadingInterface(unittest.TestCase):
             path = route.request.url.split("/api/community/")[1]
             if path == "session":
                 return route.fulfill(json={"member":9, "name":"Owner", "moderator":2, "invited":0, "setup":0})
+            if path == "admin/sakura?archive=2026-12":
+                return route.fulfill(json={"items":[{"title":"Voyager","source":"OpenAI","topic":"研究",
+                                        "date":1797320918417,"url":"https://openai.com/index/voyager","reason":"covered"}]})
             if path == "admin/sakura":
                 if route.request.method == "POST":
                     if not status["version"]:
@@ -233,9 +236,20 @@ class ReadingInterface(unittest.TestCase):
         page.goto(self.base + "/zh/admin/#staff-sakura")
         expect(page.locator("#sakura-usage")).to_contain_text("7,200")
         page.locator("#sakura-total").click()
-        page.locator("#sakura-inbox select").select_option("模型")
+        page.get_by_label("选题分类").select_option("模型")
         expect(page.locator("#sakura-inbox a")).to_contain_text("<b>New model</b>")
         expect(page.locator("#sakura-inbox b")).to_have_count(0)
+        month = page.get_by_label("选题记录")
+        month.select_option("2026-12")
+        expect(page.locator("#sakura-inbox a")).to_contain_text("Voyager")
+        expect(page.locator("#sakura-inbox li")).to_contain_text("已采用")
+        page.get_by_label("选题分类").select_option("研究")
+        initial_viewport = page.viewport_size
+        page.set_viewport_size({"width":360,"height":860})
+        self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"),360)
+        month.select_option("")
+        expect(page.locator("#sakura-inbox a")).to_contain_text("<b>New model</b>")
+        page.set_viewport_size(initial_viewport)
         expect(page.locator("#sakura-models")).to_contain_text("0 / 30")
         expect(page.locator("#sakura-routes")).to_contain_text("日常问答")
         expect(page.locator("#sakura-models")).to_contain_text("站内检索")

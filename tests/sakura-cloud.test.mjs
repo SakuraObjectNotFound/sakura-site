@@ -52,8 +52,8 @@ function fixture(account = owner) {
     if (f.localOffline) throw Error('offline');
     return Response.json({available:true,answer:'本地',sources:[]});
   }
-  f.run = async (data, admin = false, origin = site) => {
-    const request = new Request(site + '/api/community/' + (admin ? 'admin/sakura':'assistant'),{
+  f.run = async (data, admin = false, origin = site, query = "") => {
+    const request = new Request(site + '/api/community/' + (admin ? 'admin/sakura':'assistant')+query,{
       method:data ? 'POST':'GET', headers:{Cookie:'__Host-sakura-community=' + 'x'.repeat(43),
         Origin:origin,'Content-Type':'application/json',...(data?.attachment ? {'X-Sakura-Media':'1'} : {})},body:data ? JSON.stringify(data) : undefined,
     });
@@ -954,4 +954,17 @@ test('only reorder retrieved sources, select one bilingual specialist and cite t
   assert.equal(fallback.helper,undefined);
   assert.equal(fallback.sources[0].url,site+'/0');
   assert.equal(f.state().usage.silicon,2);
+});
+
+test('only the owner can read a validated month in the story archive',async()=>{
+  for(const user of [member,{...member,moderator:1},owner]) {
+    const f=fixture(user);
+    const reads=[];
+    f.env.NEWS_INBOX={get:async key=>{reads.push(key);return {items:['private history']};}};
+    const get=month=>f.run(null,true,site,'?archive='+encodeURIComponent(month));
+    assert.equal((await get('2026-13')).code,user===owner?400:403);
+    assert.equal((await get('../inbox:v1')).code,user===owner?400:403);
+    assert.equal((await get('2026-12')).code,user===owner?200:403);
+    assert.deepEqual(reads,user===owner?['archive:v1:2026-12']:[]);
+  }
 });

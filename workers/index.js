@@ -10,7 +10,7 @@ const communityPrefix = '/api/community/';
 
 export default {
   async scheduled(controller, env) {
-    if (controller.cron === '45 * * * *') return runCollection(env.NEWS_INBOX,controller.scheduledTime);
+    if (controller.cron === '5,20,35,50 * * * *') return runCollection(env.NEWS_INBOX,controller.scheduledTime);
     if (controller.cron === '15 0 * * *') await runDaily(env);
   },
   async fetch(request, env, ctx) {

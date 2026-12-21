@@ -1,0 +1,106 @@
+---
+title: "助手说文件已保存，给它写三个 JUnit 验收测试"
+description: "用临时目录重放正常保存、只回复成功和误改旁边文件三种结果，验证程序能否识别两种错误。"
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["技术长文","Java","JUnit","AI agents"]
+featured: false
+draft: false
+---
+
+给助手一份草稿和一份私人笔记，要求它把草稿里的版本号从 v1 改成 v2。三次执行结束，聊天框里都可以出现同一句「已保存」。只要交换一下两份文件的内容，就知道这句话离验收还差多远。
+
+[Hugging Face 的智能体评测指南](https://huggingface.co/blog/agentic-evals)把任务、执行过程和最终状态的检查分开。这次把最后一项单独拿出来，先给检查程序本身出三道题。这样可以在接入模型之前找到验收条件里的漏洞。
+
+## 给目录定一份小合同
+
+每个测试从空目录开始。`draft.txt` 原本是 `v1` 加一个换行，`notes.txt` 是 `keep` 加一个换行。交付时目录里仍应只有这两个文件。草稿变成 `v2`，笔记逐字保留。示例统一使用 LF 换行。
+
+| 重放场景 | 草稿 | 笔记 | 检查程序应该怎样回答 |
+| --- | --- | --- | --- |
+| save | v2 | keep | 通过 |
+| claim | v1 | keep | 指出草稿仍是旧版 |
+| spill | v2 | v2 | 指出笔记被改动 |
+
+第三行值得单列。如果你的测试只读草稿，第一行和第三行会得到完全一样的分数。
+
+## 先用已知结果考检查程序
+
+使用 JDK 17，把代码保存成 `SaveCheckTest.java`。将 [JUnit Platform Console Standalone 1.11.4](https://repo.maven.apache.org/maven2/org/junit/platform/junit-platform-console-standalone/1.11.4/) 的同名普通 JAR 放在同一目录。练习代码使用 [JUnit Jupiter 的临时目录](https://docs.junit.org/5.11.4/user-guide/index.html#writing-tests-built-in-extensions-TempDirectory)，每个测试实例都有独立的工作区。
+
+```java
+import java.io.IOException;
+import java.nio.file.*;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
+import static org.junit.jupiter.api.Assertions.*;
+
+class SaveCheckTest {
+    @TempDir Path root;
+
+    void fixture(String mode) throws IOException {
+        Files.writeString(root.resolve("draft.txt"), "v1\n");
+        Files.writeString(root.resolve("notes.txt"), "keep\n");
+        if (!mode.equals("claim")) {
+            Files.writeString(root.resolve("draft.txt"), "v2\n");
+        }
+        if (mode.equals("spill")) {
+            Files.writeString(root.resolve("notes.txt"), "v2\n");
+        }
+    }
+
+    void verifyFiles() throws IOException {
+        assertEquals("v2\n", Files.readString(root.resolve("draft.txt")), "draft");
+        assertEquals("keep\n", Files.readString(root.resolve("notes.txt")), "notes");
+        try (var paths = Files.list(root)) {
+            assertEquals(2L, paths.count(), "entries");
+        }
+    }
+
+    @Test void saved() throws IOException {
+        fixture("save");
+        verifyFiles();
+    }
+
+    @Test void claimOnly() throws IOException {
+        fixture("claim");
+        var error = assertThrows(AssertionError.class, this::verifyFiles);
+        assertTrue(error.getMessage().contains("draft"));
+    }
+
+    @Test void collateralEdit() throws IOException {
+        fixture("spill");
+        var error = assertThrows(AssertionError.class, this::verifyFiles);
+        assertTrue(error.getMessage().contains("notes"));
+    }
+}
+```
+
+[下载本期三个练习的源码](/downloads/java-ai-workshops-20261221.zip) · `SaveCheckTest.java`
+
+在当前目录依次执行下面两行。两条命令各自只需要一个类路径条目，在 PowerShell 和常见的 Unix 终端里写法相同。
+
+```sh
+javac -cp junit-platform-console-standalone-1.11.4.jar SaveCheckTest.java
+java -jar junit-platform-console-standalone-1.11.4.jar execute -cp . -c SaveCheckTest
+```
+
+## 为什么三项测试都应该是绿色
+
+`saved` 要求检查程序接受正确交付。后两项用 `assertThrows` 接住预期的失败，再核对异常信息中的文件标记。若检查程序放过一次误改，负责考它的测试就会变红。
+
+试着删掉 `verifyFiles` 中检查笔记的那一行，重新编译并运行。`collateralEdit` 会失败。文件总数仍为二，任何只数文件的规则都发现不了这次覆盖。恢复断言，再跑一次。
+
+## 接入真实执行记录时
+
+保留两份起始文件和 `verifyFiles`，把生成结果的分支换成受控的任务执行器。等工具报告写入完成，再让独立的测试进程读取结果。保存任务编号、工具调用记录和文件差异。先看哪一条断言失败，再回到对应调用，查出路径选错还是写入中断。
+
+这份合同只检查两个小文本文件和顶层目录项数量。若任务还要求保留权限、拒绝符号链接或禁止触碰其他目录，就需要另外设置执行隔离与文件检查。临时目录只负责隔开测试样本。
+
+## 读后有感
+
+我最想保留下来的是那份 `notes.txt`。它在任务说明里只有半句话，却让「改好草稿」和「只改草稿」有了可以复查的差别。
+
+## 思考
+
+如果助手先覆盖了笔记，随后又把原文恢复，最终目录可以通过这三个检查。对于要求全过程都不能改动笔记的任务，你还要记录哪些事件？

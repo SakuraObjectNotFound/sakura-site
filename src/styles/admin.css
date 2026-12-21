@@ -50,5 +50,6 @@
 .sakura-daily a, .sakura-daily summary { color:var(--accent); cursor:pointer; }
 #sakura-inbox li { padding:.6rem 0; border-bottom:1px solid var(--line); line-height:1.55; }
 #sakura-inbox small { color:var(--muted); }
-#sakura-inbox select { padding:.4rem; background:var(--surface); color:var(--ink); }
+#sakura-inbox .inbox-tools { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+#sakura-inbox select { max-width:100%; padding:.4rem; background:var(--surface); color:var(--ink); }
 .sakura-daily details { font-size:.87rem; }
