@@ -56,7 +56,7 @@ updatedDate: "2026-12-18"
 
 [Google 分类指标](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) · [阈值与混淆矩阵](https://developers.google.com/machine-learning/crash-course/classification/thresholding)
 
-[人工复核量怎么算](/zh/blog/java-decision-coverage/) · [给难判断的样本留出复核区](/zh/blog/release-lab-decision-threshold-review/)
+[人工复核量怎么算](/zh/blog/java-classifier-operating-point/#case-java-decision-coverage) · [给难判断的样本留出复核区](/zh/blog/java-classifier-operating-point/#case-release-lab-decision-threshold-review)
 
 ## 读后有感
 

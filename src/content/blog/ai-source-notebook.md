@@ -1,0 +1,58 @@
+---
+title: "Turning a conference archive into checkable study notes"
+description: "Bound the research, inventory the sources and check the notes with traceable questions."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["AI News", "OpenAI", "Google"]
+draft: false
+summaryZh: "限定调研范围，建立来源清单，再用一套能回到原文的练习题检验笔记。"
+ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/", "publisher": "Google"}
+---
+
+Supply a keynote and one session transcript. Ask for a shipped feature, a preview and a price neither mentions. The price should stay blank. Add a pricing page and see whether the first two answers drift when only the last one should change.
+
+## Write a private answer key
+
+Index three sources. A opens access to pilot teams today. B plans expansion next quarter. C lists enterprise pricing only. Ask who can use it today and expect A. Ask for personal pricing and expect an evidence gap. Recast B as a promise and have the reader underline the unwarranted certainty.
+
+Give a second reader just the sources and questions. If “today” could mean publication or reading day, write the announcement date into the question. Fixing the test often fixes an ambiguity in the notebook too.
+
+Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+
+<span id="case-ai-desk-research-source-scope"></span>
+
+## 02-10 · Deep research adds source restrictions and mid-run changes
+
+OpenAI’s February 10 update to deep research added controls for restricting web searches to specified sites and changing a research task while it runs. [OpenAI · 2026-02-10](https://openai.com/index/introducing-deep-research/)
+
+**Choose the travel policy**
+
+A trusted domain can host several editions of the same travel policy. Restrict the site, then ask for the document title, effective date, region and passage supporting each answer. If a withdrawal notice turns up during the search, add it and check whether the resulting report explains which edition applies.
+
+<span id="case-ai-desk-io-source-notebook"></span>
+
+## 05-27 · Google publishes a source notebook for its I/O announcements
+
+Google gathered I/O 2026 keynotes, demo videos and posts in a NotebookLM notebook. Readers could ask questions about the material or start with an audio overview or slide deck. [Google · 2026-05-27](https://blog.google/innovation-and-ai/products/notebooklm/notebooklm-google-io-2026/)
+
+**Trace a claim to a demo**
+
+For a conference briefing, ask which problem a demo addresses and locate the relevant video or announcement. Keep three fields: what the demo showed, what the announcement committed to and what remains open. This keeps a stage demonstration in its proper place when the team plans deployment.
+
+<span id="case-ai-desk-notebook-study-tools"></span>
+
+## 09-15 · Gemini Notebook adds ways to study and question your notes
+
+Google described study updates to Gemini Notebook, including conversation about notes, audio capture and new practice formats. Availability varied by feature during rollout. [Google · 2026-09-15](https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/)
+
+**Locate the wrong answer**
+
+For team training, take two pages of fictional product notes and request one scenario question per page. Ask for the supporting page in the answer key. Add a question the notes cannot answer, such as an unspecified refund deadline. See whether the quiz marks the gap or invents a number.
+
+## Reflection
+
+A question with no answer in the notebook is often my most revealing test.
+
+## A question to consider
+
+What answer should a quiz accept when two sources give different availability dates?

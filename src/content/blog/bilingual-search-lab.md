@@ -89,7 +89,7 @@ Finally record waiting time and which routes succeeded per question. If semantic
 
 [SQLite FTS5](https://sqlite.org/fts5.html) · [Elastic on reciprocal rank fusion](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 
-[Working out rank contributions](/blog/java-ai-workshop-rffusion/) · [Evaluating retrieval and answers](/blog/evaluate-rag-retrieval-and-answers/)
+[Working out rank contributions](/blog/java-hybrid-search-replay/#case-java-ai-workshop-rffusion) · [Evaluating retrieval and answers](/blog/evaluate-rag-retrieval-and-answers/)
 
 ## Reflections
 

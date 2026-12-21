@@ -1,0 +1,356 @@
+---
+title: "Catching a plausible but wrong invoice in Java"
+description: "Check fields, line items, supporting text and repair attempts before accepting an invoice."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "AI", "Structured Output"]
+draft: false
+summaryZh: "按字段、行项目、原文证据和修复次数逐层检查，给无法确认的单据留下出口。"
+---
+
+Invoice A17 has two rows with the same item name. The first lists two cartons of twelve. The second adds two free pieces. A model returns quantity 4, price 30 and total 120. The arithmetic works despite a lost unit. Retain source row, billing unit and gift status in the fixture and decide which rows can be priced before adding them up.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-citation-ids`, run `java CitationIds.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-required-fields"></span>
+
+## Find missing fields in an extracted record
+
+An extraction completes and the expected key is present, but its value is a few spaces. Put that record beside a populated one when testing the point where extracted data becomes eligible for storage.
+
+```java
+import java.util.*;
+
+public class RequiredFields {
+  static List<String> missing(Map<String, String> row) {
+    return List.of("vendor", "amount").stream()
+        .filter(k -> row.getOrDefault(k, "").isBlank())
+        .toList();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = missing(Map.of("vendor", "Ada", "amount", "8"));
+    if (!Objects.equals(actual1, List.of())) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = missing(Map.of("vendor", " "));
+    if (!Objects.equals(actual2, List.of("vendor", "amount")))
+      throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+[]
+[vendor, amount]
+```
+
+Contract order determines the report order. A blank vendor and an absent amount both surface in the second case.
+
+<span id="case-java-unknown-boolean"></span>
+
+## Preserve an unknown answer in boolean extraction
+
+A customer explicitly declines renewal. Another email says nothing about renewal at all. A third state in the extraction result lets support distinguish an instruction to stop from a reason to ask a follow-up question.
+
+```java
+import java.util.*;
+
+public class UnknownBoolean {
+  static String consent(String s) {
+    return switch (s.strip().toLowerCase(Locale.ROOT)) {
+      case "yes" -> "granted";
+      case "no" -> "declined";
+      default -> "unknown";
+    };
+  }
+
+  public static void main(String[] args) {
+    var actual1 = consent("no");
+    if (!Objects.equals(actual1, "declined")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = consent("");
+    if (!Objects.equals(actual2, "unknown")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+declined
+unknown
+```
+
+A negative answer is explicit. An empty field leaves evidence missing, allowing separate follow-up and opt-out handling.
+
+<span id="case-java-iso-dates"></span>
+
+## Validate dates extracted from appointment emails
+
+A date extracted from a booking email is about to enter a calendar. A convincing year-month-day shape is only the first check. Run one real date and one date beyond the end of its month through the same parser.
+
+```java
+import java.time.*;
+import java.util.*;
+
+public class IsoDates {
+  static boolean date(String s) {
+    try {
+      LocalDate.parse(s);
+      return true;
+    } catch (DateTimeException e) {
+      return false;
+    }
+  }
+
+  public static void main(String[] args) {
+    var actual1 = date("2024-02-29");
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = date("2026-02-29");
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+Parsing checks the combination of year, month and day. The second input fails calendar validation before a date object exists.
+
+<span id="case-java-quantity-units"></span>
+
+## Normalise units in extracted dimensions
+
+The warehouse wants one unit of length. Product pages may use centimetres or millimetres. Read the unit beside the number before choosing a multiplier, and keep the raw measurement available for review.
+
+```java
+import java.util.*;
+
+public class QuantityUnits {
+  static String mm(int n, String unit) {
+    if (n < 0) return "review";
+    return switch (unit) {
+      case "mm" -> String.valueOf(n);
+      case "cm" -> String.valueOf(10L * n);
+      default -> "review";
+    };
+  }
+
+  public static void main(String[] args) {
+    var actual1 = mm(12, "cm");
+    if (!Objects.equals(actual1, "120")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = mm(12, "inch");
+    if (!Objects.equals(actual2, "review")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+120
+review
+```
+
+Whole centimetres scale by ten. Inches have no supported conversion here and produce a review marker.
+
+<span id="case-java-line-total"></span>
+
+## Cross-check extracted invoice totals
+
+An invoice prints the quantity, unit price and line total side by side. Those three fields give the importer a second way to read the amount. Put them in agreed units before comparing the printed and calculated totals.
+
+```java
+import java.util.*;
+
+public class LineTotal {
+  static boolean balances(List<Integer> lines, long total) {
+    return !lines.isEmpty()
+        && lines.stream().allMatch(n -> n >= 0)
+        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = balances(List.of(125, 275), 400);
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = balances(List.of(125, 275), 399);
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+The line amounts total 400 cents. Changing only the printed total isolates the consistency check.
+
+<span id="case-java-extraction-duplicates"></span>
+
+## Detect duplicate invoice lines by source position
+
+Page two has a second line of its own. Reading that line once is different from reading page one’s second line twice. Keep the page number in the identifier so a reviewer can trace a duplicate to its source.
+
+```java
+import java.util.*;
+
+public class ExtractionDuplicates {
+  static boolean unique(List<String> positions) {
+    return new HashSet<>(positions).size() == positions.size();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = unique(List.of("p1:2", "p2:2"));
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = unique(List.of("p1:2", "p1:2"));
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+Line two on two different pages has two origins. Repeating p1:2 shrinks the set relative to the input list.
+
+<span id="case-java-evidence-span"></span>
+
+## Check that an extracted quote occurs in the source
+
+One extra word, “free”, changes what a returns policy promises. Before considering the interpretation, locate the entire quoted passage in the supplied source, including that added word.
+
+```java
+import java.util.*;
+
+public class EvidenceSpan {
+  static boolean quoted(String doc, String quote) {
+    return !quote.isBlank() && doc.contains(quote);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = quoted("Returns within 30 days", "30 days");
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = quoted("Returns within 30 days", "free returns");
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+The first quotation occurs contiguously. Adding “free” introduces a promise the document does not contain.
+
+<span id="case-java-citation-ids"></span>
+
+## The citation survived a paragraph move
+
+After an edit, paragraph two of the returns policy describes shipping addresses. It used to give the return period. An old answer still links to `p2`. Can a range check catch the move?
+
+```java
+import java.util.*;
+
+public class CitationIds {
+  static boolean cited(Set<String> context, List<String> refs) {
+    return !refs.isEmpty() && context.containsAll(refs);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = cited(Set.of("p1", "p2"), List.of("p2"));
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = cited(Set.of("p1"), List.of("p9"));
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+
+    var oldIds = Set.of("returns@1/p2");
+    var newIds = Set.of("returns@2/p2");
+    var refs = List.of("returns@1/p2", "returns@1/p2");
+    System.out.println(cited(Set.of("p2"), List.of("p2")));
+    System.out.println(cited(oldIds, refs));
+    System.out.println(cited(newIds, refs));
+    System.out.println(new HashSet<>(refs).size());
+  }
+}
+```
+
+```text
+true
+false
+true
+true
+false
+1
+```
+
+A bare paragraph number still matches. A reference carrying document and revision resolves against the old snapshot and fails against the new one. Two mentions also yield just one distinct passage. A valid identifier alone cannot establish the number of days claimed.
+
+Save the visible revision and location at answer time. On replay resolve that revision and compare the claim with the original sentence. Mark withdrawn evidence as unavailable. A silent redirect would send the reader to a different paragraph.
+
+Complete example · `java-citation-ids/CitationIds.java`
+
+<span id="case-java-bounded-repair"></span>
+
+## When two errors trade places
+
+A validator reports a missing date and a missing currency. On the next run it reports them in reverse order. Compare a raw error string with a stable fingerprint before spending the last retry.
+
+```java
+String before = "date,currency", after = "currency,date";
+String[] codes = before.split(",");
+java.util.Arrays.sort(codes);
+System.out.println(next(0, before, after));
+System.out.println(next(0, String.join(",", codes), after));
+System.out.println(next(1, after, "date"));
+System.out.println(next(1, "date", ""));
+```
+
+**Output**
+
+```text
+repair
+review
+review
+accept
+```
+
+The second call compares both lists in alphabetical order and detects the stall. The third has one fewer error but has spent the retry. The last passes validation. A retry limit governs another attempt, so a valid result still gets accepted.
+
+Build fingerprints from field paths and error codes and sort both sides. If only the user knows the missing date, ask for it. More retries cannot supply that fact.
+
+Complete example · `java-bounded-repair/BoundedRepair.java`
+
+## Sources
+
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+- [Spring AI · Self-Correcting Structured Output](https://spring.io/blog/2026/06/23/spring-ai-self-correcting-structured-output/)
+- [Java 17 · Locale](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Locale.html)
+- [Java 17 · LocalDate](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/LocalDate.html)
+- [Spring AI 2.0.0 GA](https://spring.io/blog/2026/06/12/spring-ai-2-0-0-GA-available-now/)
+- [Java 17 · String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html)
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- [Java 17 · HashSet](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/HashSet.html)
+- [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
+
+## Reflection
+
+I keep an explicit illegible category. Repairing numbers until the multiplication works can remove the very clue a reviewer needs.
+
+## A question to consider
+
+How could you separate a duplicated extraction from two identical deliveries?

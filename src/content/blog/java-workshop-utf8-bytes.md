@@ -77,10 +77,10 @@ Ask a second question at the broker. Does its limit include the key, headers, ba
 
 I keep three families of input. One fits exactly, one adds one ASCII byte, and the third looks identical with a different Unicode representation. Run each through the actual serialiser configuration. Check and send the very same byte array. A library upgrade that enables non-ASCII escaping can then tell you exactly which message gained weight before it leaves the build.
 
-[Java 17 String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode segmentation](https://www.unicode.org/reports/tr29/) · [JSON strings](https://www.rfc-editor.org/rfc/rfc8259.html) · [Combining accents in search](/blog/java-workshop-nfc/)
+[Java 17 String](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode segmentation](https://www.unicode.org/reports/tr29/) · [JSON strings](https://www.rfc-editor.org/rfc/rfc8259.html) · [Combining accents in search](/blog/java-text-import/#case-java-workshop-nfc)
 
 ## Sources and further reading
-- [Decoding an insertion point from binary search](/blog/java-workshop-binary-search/)
+- [Decoding an insertion point from binary search](/blog/java-lookup-boundaries/#case-java-workshop-binary-search)
 - [2026-10 tutorial archive](/blog/month/2026-10/)
 
 ## Reflections

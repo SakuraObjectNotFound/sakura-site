@@ -22,13 +22,13 @@ const [posts, books] = await Promise.all([
   getCollection(zh ? 'readingZh' : 'reading'),
 ]);
 const articles = new Map(posts.map(post => [postSlug(post), post]));
-const lead = articles.get('java-mcp-skills-introduction') ?? posts.find(post => post.data.featured) ?? posts[0];
+const lead = articles.get('java-hybrid-search-replay') ?? posts.find(post => post.data.featured) ?? posts[0];
 const columns = [
   { label: zh ? '技术文章' : 'Tech articles', path: '/blog/', entries: [
-    'bandwidth-and-latency', 'java-bounded-queue', 'spring-ai-rag-existing-spring-boot',
+    'java-retry-capacity', 'java-classifier-operating-point', 'java-mcp-skills-introduction',
   ] },
   { label: zh ? 'AI 专栏' : 'AI Desk', path: '/ai/', entries: [
-    'ai-guide-prompt-brief', 'ai-glossary-what-is-an-embedding', 'field-notes-ai-onnx',
+    'ai-prompt-acceptance', 'ai-search-to-answer', 'ai-weekly-handover',
   ] },
 ];
 const picks = columns.map(column => ({

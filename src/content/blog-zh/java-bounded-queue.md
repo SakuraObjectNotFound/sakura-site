@@ -98,7 +98,7 @@ rejected=6
 
 [Java 17 线程池策略](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [计数门闩](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CountDownLatch.html)
 
-[跨步骤传递截止时间](/zh/blog/java-workflow-step-deadline/) · [端到端 p95 的口径](/zh/blog/java-rag-tail-latency/)
+[跨步骤传递截止时间](/zh/blog/java-retry-capacity/#case-java-workflow-step-deadline) · [端到端 p95 的口径](/zh/blog/java-rag-tail-latency/)
 
 ## 读后有感
 

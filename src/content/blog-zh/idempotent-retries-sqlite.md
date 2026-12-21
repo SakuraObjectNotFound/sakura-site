@@ -106,7 +106,7 @@ key reused with different content
 
 [SQLite 事务](https://www.sqlite.org/lang_transaction.html) · [Python 3.12 数据库接口](https://docs.python.org/3.12/library/sqlite3.html)
 
-[并发发稿与分页](/zh/blog/sqlite-seek-pagination/) · [按副作用决定重试策略](/zh/blog/java-workflow-retry-class/)
+[并发发稿与分页](/zh/blog/sqlite-seek-pagination/) · [按副作用决定重试策略](/zh/blog/java-retry-capacity/#case-java-workflow-retry-class)
 
 ## 读后有感
 

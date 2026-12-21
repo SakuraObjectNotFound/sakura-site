@@ -1,0 +1,255 @@
+---
+title: "检索改版真的找对了更多资料吗"
+description: "从按文档拆样本到逐题配对，找出重复片段和平均数掩盖的退步。"
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "AI", "RAG Evaluation"]
+draft: false
+---
+
+旧系统答对了甲乙丙丁，新系统答对了丙丁戊己庚。总数从四变五，回归清单上却有两道丢掉的题。把七题按来源归档，若戊己庚只是同一手册同一页的三种问法，这一分的增益就特别值得复查。
+
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-rag-split-by-doc`，运行 `java RagSplitByDoc.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+
+<span id="case-java-rag-split-by-doc"></span>
+
+## 一份手册的翻译件，抽签时算几份
+
+同一份退货手册有中文、英文和改版前的旧稿。每篇又派生了十道题。把文件名传给分组函数，看起来每个文件都很稳定，可是测试集里可能有训练集原题的翻译。
+
+```java
+import java.util.*;
+
+public class RagSplitByDoc {
+  static int fold(String family, int count) {
+    return Math.floorMod(family.hashCode(), count);
+  }
+
+  public static void main(String[] args) {
+    var actual1 = fold("A", 5);
+    if (!Objects.equals(actual1, 0)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = fold("B", 5);
+    if (!Objects.equals(actual2, 1)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+
+    var files = List.of("guide-a","guide-b","guide-c");
+    var byFile = new TreeSet<Integer>();
+    var byFamily = new TreeSet<Integer>();
+    for (String file : files) {
+        byFile.add(fold(file, 5));
+        byFamily.add(fold("returns", 5));
+    }
+    System.out.println(byFile.size());
+    System.out.println(byFamily.size());
+  }
+}
+```
+
+```text
+0
+1
+3
+1
+```
+
+三个相邻文件名分到了三组，统一使用手册族标识后只占一组。哈希函数保证相同键得到相同结果，翻译和修订之间的关系必须由数据清单提供。把题号拼进键里会再次打散同源问题。
+
+若目标恰好是评测从中文迁移到英文的效果，可以另设跨语言测试。把同源迁移和全新手册的泛化能力分开报告，别让一种成绩替另一种作答。
+
+完整示例 · `java-rag-split-by-doc/RagSplitByDoc.java`
+
+<span id="case-java-rag-answerable"></span>
+
+## 两套系统都回答了三次，谁在硬猜
+
+准备五个问题，前三题在资料里有答案，后两题没有。两个版本都回答三次、拒答两次。单看回答率完全打平，换成四个格子再看哪个版本值得进入内容复核。
+
+```java
+boolean[] gold = {true,true,true,false,false};
+boolean[][] runs = {{true,true,true,false,false}, {true,false,false,true,true}};
+for (boolean[] run : runs) {
+    var counts = new TreeMap<String,Integer>();
+    for (int j = 0; j < gold.length; j++) {
+        counts.merge(bucket(gold[j], run[j]), 1, Integer::sum);
+    }
+    System.out.println(counts);
+}
+```
+
+**输出**
+
+```text
+{abstained=2, check-content=3}
+{check-content=1, missed=2, unsupported=2}
+```
+
+第一个版本把三道有依据的题都送到了内容检查，答案是否正确还要另验。第二个版本漏掉两道有依据的题，同时对两道缺资料的题给出断言。相同的回答率掩盖了两种方向相反的失败。
+
+给拒答也写验收样例。比如缺少适用地区时，明确指出缺哪条信息并请用户补充地区。若文档本身缺页，就告诉用户当前能查到哪一版。
+
+完整示例 · `java-rag-answerable/RagAnswerable.java`
+
+<span id="case-java-rag-first-rank"></span>
+
+## 第一条一直命中，读者要翻几条才够
+
+读者问展览在哪天开放、需要什么证件。日期在 A，证件在 B。两个检索版本都把 A 摆在最前面。给首个命中再配一个指标，数清看完全部必需资料要翻到第几条。
+
+```java
+var required = Set.of("A", "B");
+for (var ids : List.of(List.of("A","B","x","y"), List.of("A","x","y","B"),
+                       List.of("A","x","y","z"))) {
+    int depth = 0;
+    for (int j = 1; j <= ids.size(); j++) {
+        if (ids.subList(0, j).containsAll(required)) { depth = j; break; }
+    }
+    System.out.println(reciprocal(ids, "A") + " " + depth);
+}
+```
+
+**输出**
+
+```text
+1.0 2
+1.0 4
+1.0 0
+```
+
+三次首条的倒数名次都为一。第二列从二增加到四，第三次用零表示整页都没凑齐。若把这个零直接并入平均阅读深度，漏掉关键资料反而会拉低均值，让失败看起来更省力。
+
+并列报告凑齐资料的题目比例和成功题目的阅读深度。给界面设定只展示前三条的限制再测一次，第二个版本就会从“读得慢”变成“看不全”。
+
+完整示例 · `java-rag-first-rank/RagFirstRank.java`
+
+<span id="case-java-rag-unique-hit"></span>
+
+## 命中三次，为什么还缺一份证据
+
+报销问题需要同时查到费用上限 A 和适用部门 B。榜单的前三条都指向 A，第四条才出现 B。把“至少找到一条”和“所需资料齐全”放在同一次循环里计算。
+
+```java
+var ranked = List.of("A","A","A","B");
+var gold = Set.of("A","B");
+for (int k : new int[]{1, 3, 4}) {
+    var found = new HashSet<>(ranked.subList(0, k));
+    found.retainAll(gold);
+    System.out.println(hit(ranked, gold, k) + " " + found.size() + " " + found.equals(gold));
+}
+```
+
+**输出**
+
+```text
+true 1 false
+true 1 false
+true 2 true
+```
+
+第一列从头到尾都为真。中间一列只统计不同的必要证据，第三个位置仍然只有一份。直到第四条才有足够资料回答两个条件。若界面最多展示三条，离线评测就该保留这个截断点。
+
+标注时写清证据之间的关系。两篇可互换的操作指南只要找到一篇即可，互相补充的条件则要分组逐项命中。空标注单独列为待审题。
+
+完整示例 · `java-rag-unique-hit/RagUniqueHit.java`
+
+<span id="case-java-rag-macro-average"></span>
+
+## 只改一道题，宏平均跳了二十五个百分点
+
+甲语言有一百题，八十题命中。乙语言只有两题。让乙从一题命中变成两题全中，再模拟乙的样本文件没加载。三份报告中的平均数值得放在一条趋势线上吗？
+
+```java
+var large = new ArrayList<>(Collections.nCopies(80, true));
+large.addAll(Collections.nCopies(20, false));
+for (var small : List.of(List.of(true,false), List.of(true,true), List.<Boolean>of())) {
+    int correct = 80 + Collections.frequency(small, true);
+    double pooled = (double) correct / (100 + small.size());
+    System.out.printf(Locale.ROOT, "%d %.3f %.3f%n",
+        small.size(), macro(List.of(large, small)), pooled);
+}
+```
+
+**输出**
+
+```text
+2 0.650 0.794
+2 0.900 0.804
+0 0.800 0.800
+```
+
+每种语言各占一半时，乙的一道题就占总分四分之一。按题汇总则只移动约一个百分点。第三行的 0.800 看起来很正常，实际只剩甲参与计算，乙的变化已经无从得知。
+
+趋势图旁列出各语言题数和参与计算的语言清单。优先给乙补充独立问题，同时保留旧题复测，区分新增题的难度与系统本身的变化。
+
+完整示例 · `java-rag-macro-average/RagMacroAverage.java`
+
+<span id="case-java-rag-paired-delta"></span>
+
+## 多答对一道题，失守的却是整类问题
+
+旧版能找到两条退款说明和一条配送说明。新版补齐三条配送问法，却丢掉原来两条退款问题。固定同一套六题，试着从净增益倒推应该交给哪位维护者检查。
+
+```java
+var oldSet = Set.of("refund/1","refund/2","ship/1");
+var newSet = Set.of("ship/1","ship/2","ship/3","ship/4");
+var lost = losses(oldSet, newSet);
+var gained = losses(newSet, oldSet);
+System.out.println(gained.size() - lost.size());
+System.out.println(lost);
+System.out.println(gained);
+```
+
+**输出**
+
+```text
+1
+[refund/1, refund/2]
+[ship/2, ship/3, ship/4]
+```
+
+同一个差集函数交换两次参数，就能取回退步与进步两张清单。净增一题等于新增三题减去丢掉两题，退款组却从两题全中掉到零。只要把编号保留下来，就能直接重跑那两次失败。
+
+确认两版确实跑过相同题目，再把漏跑和超时单列。逐题对比第一处差异发生在召回、重排还是证据裁剪，才能把问题送到对应环节。
+
+完整示例 · `java-rag-paired-delta/RagPairedDelta.java`
+
+<span id="case-java-rag-token-overlap"></span>
+
+## 把寄件人和收件人交换，词集完全没变
+
+工单里有两句短话，“甲寄给乙”和“乙寄给甲”。另有一句把“寄给”换成“发给”。让词集相似度做一次候选筛查，再加上有顺序的寄件人与收件人检查。
+
+```java
+var base = List.of("A","sends","B");
+for (var row : List.of(List.of("B","sends","A"), List.of("A","ships","B"))) {
+    double similarity = overlap(new HashSet<>(base), new HashSet<>(row));
+    boolean roles = base.get(0).equals(row.get(0)) && base.get(2).equals(row.get(2));
+    System.out.println(similarity + " " + roles);
+}
+```
+
+**输出**
+
+```text
+1.0 false
+0.5 true
+```
+
+第一句把人物角色整个调换，相似度反而满分。第二句保留方向，只换了一个动词，交集两个词、并集四个词，得分只有一半。若用 0.8 直接合并，就会把这两个例子都处理反。
+
+把高重叠结果留给下一步核对角色、否定词和数量。这里固定位置只适合三词样例。真实句子若无法稳定识别方向，保留两条原始问题更便于追查。
+
+完整示例 · `java-rag-token-overlap/RagTokenOverlap.java`
+
+## 参考资料
+
+- [MLCommons · End-to-End RAG Inference Benchmark](https://mlcommons.org/2026/08/endtoend-inference/)
+- [RAG Repo · Evaluating your RAG system](https://rag-repo.org/blog/evaluating-your-rag-system/)
+
+## 读后有感
+
+我会先翻两道退步题的原文。只要有一题涉及关键操作，平均数就无法替读者决定这次发布值不值得。
+
+## 思考
+
+原文已经删除的问题，在前后两版里分别该怎么算？

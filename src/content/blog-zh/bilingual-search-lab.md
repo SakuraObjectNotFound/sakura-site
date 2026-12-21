@@ -88,7 +88,7 @@ both 3 / 4
 
 [SQLite FTS5 文档](https://sqlite.org/fts5.html) · [Elastic 倒数排名融合](https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion)
 
-[手算名次贡献](/zh/blog/java-ai-workshop-rffusion/) · [分开验收检索与回答](/zh/blog/evaluate-rag-retrieval-and-answers/)
+[手算名次贡献](/zh/blog/java-hybrid-search-replay/#case-java-ai-workshop-rffusion) · [分开验收检索与回答](/zh/blog/evaluate-rag-retrieval-and-answers/)
 
 ## 读后有感
 

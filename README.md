@@ -113,6 +113,10 @@ Ad delivery is off. For `objectnotfound.top`, `src/data/publisher.mjs` supplies 
 
 `npm run audit:content` runs before each build. It checks bilingual pairs, source records and similar prose in standalone articles. Investigate flagged pages and verify the rights to the underlying work and edition before listing a public-domain source in `scripts/reading-sources.json`. Search and archives include technical reference records. They use `noindex, follow` and stay out of the sitemap and RSS. Members can report messages. The site owner can handle them in the forum moderation panel. The privacy page controls local reading time and draft storage.
 
+## Bilingual field guides
+
+The [guide index](docs/guides-2026-12-22.md) lists the consolidated articles and their Chinese and English editions. Each chapter keeps a stable fragment, searchable former title and a link to its original discussion. When adding a chapter, maintain the alias in `src/data/guides.mjs`, the two former titles in `src/data/guide-titles.json` and the matching anchors in both editions. The redirect tests exercise the Worker routing rules.
+
 ## Comparison labs
 
 [Java boundaries](https://objectnotfound.top/labs/java-api/) · [XQuery](https://objectnotfound.top/labs/java-xquery/) · [Probability](https://objectnotfound.top/labs/java-prob/) · [ONNX](https://objectnotfound.top/labs/ai-onnx/) · [Python upgrades](https://objectnotfound.top/labs/ai-wheel/) · [Historical rates](https://objectnotfound.top/labs/ai-catalog/)

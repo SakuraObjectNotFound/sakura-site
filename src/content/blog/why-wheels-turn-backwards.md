@@ -52,7 +52,7 @@ When diagnosing actual footage, distinguish frame rate from exposure time. Short
 
 [Illustrated sampling theorem](https://www.dspguide.com/ch3/2.htm) · [Choosing an antialias filter](https://www.dspguide.com/ch3/5.htm)
 
-[What happens to image pixels](/blog/pixels-and-photo-size/) · [Counting audio windows](/blog/java-ai-workshop-audio-frames/)
+[What happens to image pixels](/blog/pixels-and-photo-size/) · [Counting audio windows](/blog/java-speech-pipeline-ledger/#case-java-ai-workshop-audio-frames)
 
 ## Reflections
 

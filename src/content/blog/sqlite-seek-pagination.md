@@ -85,7 +85,7 @@ I would bind the filters, sort version and boundary together in the interface. R
 
 [SQLite row values](https://www.sqlite.org/rowvalue.html) · [Query planning](https://www.sqlite.org/queryplanner.html) · [Reading plans](https://www.sqlite.org/eqp.html)
 
-[Retries after a commit](/blog/idempotent-retries-sqlite/) · [Passing a cursor to a tool](/blog/java-tool-pagination/)
+[Retries after a commit](/blog/idempotent-retries-sqlite/) · [Passing a cursor to a tool](/blog/java-tool-result-delivery/#case-java-tool-pagination)
 
 ## Reflections
 

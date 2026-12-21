@@ -57,7 +57,7 @@ I would start in suggestion mode, sample some of the comments that passed and re
 
 [Google on classification metrics](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall) · [Thresholds and confusion matrices](https://developers.google.com/machine-learning/crash-course/classification/thresholding)
 
-[Workload in a review queue](/blog/java-decision-coverage/) · [Reserving a review band](/blog/release-lab-decision-threshold-review/)
+[Workload in a review queue](/blog/java-classifier-operating-point/#case-java-decision-coverage) · [Reserving a review band](/blog/java-classifier-operating-point/#case-release-lab-decision-threshold-review)
 
 ## Reflections
 

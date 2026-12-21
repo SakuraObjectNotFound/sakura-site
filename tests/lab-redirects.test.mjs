@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { redirectSample } from '../workers/redirect-sample.js';
-import { mergedArticles, excludedPage } from '../src/data/series.mjs';
+import { readFileSync } from 'node:fs';
+import { blogGuides, readingGuides } from '../src/data/guides.mjs';
+import { mergedArticles, mergedReadings, excludedPage } from '../src/data/series.mjs';
 
 test('old sample links move to the right language and keep the sample ID', async () => {
   for(const prefix of ['', '/zh']) {
@@ -41,6 +43,28 @@ test('merged articles keep their section, language and prior thread without redi
       assert.equal(response.status, 301);
       assert.equal(response.headers.get('Location'), site + target + '/?from=' + from + '#case-' + from);
       assert.equal(await redirectSample(new Request(url, {method: 'POST'}), {}), undefined);
+    }
+  }
+});
+
+test('every guide alias is unique and routed by the Worker in both languages', async () => {
+  const config = readFileSync(new URL('../wrangler.workers.jsonc', import.meta.url), 'utf8');
+  const patterns = [...config.matchAll(/"([^"]+)\*"/g)].map(m => m[1]);
+  for (const [area, guides, aliases] of [['blog', blogGuides, mergedArticles], ['reading', readingGuides, mergedReadings]]) {
+    const all = Object.values(guides).flat();
+    assert.equal(new Set(all).size, all.length);
+    for (const [id, target] of aliases) {
+      assert.ok(!aliases.has(target));
+      for (const prefix of ['', '/zh']) {
+        const base = prefix + '/' + area + '/';
+        const path = base + id;
+        assert.ok(patterns.some(rule => path.startsWith(rule)), path);
+        for (const [method, suffix] of [['HEAD','/'],['GET',''],['GET','/index.html']]) {
+          const response = await redirectSample(new Request('https://test.invalid' + path + suffix, { method }), {});
+          assert.equal(response.status, 301);
+          assert.equal(response.headers.get('Location'), 'https://test.invalid' + base + target + '/?from=' + id + '#case-' + id);
+        }
+      }
     }
   }
 });

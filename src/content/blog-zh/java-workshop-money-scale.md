@@ -107,7 +107,7 @@ outside int
 ## 资料与延伸阅读
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [核对银行家舍入的中点](/zh/blog/java-workshop-round-even/)
+- [核对银行家舍入的中点](/zh/blog/java-decimal-billing/#case-java-workshop-round-even)
 - [2026-08 教程归档](/zh/blog/month/2026-08/)
 
 ## 读后有感

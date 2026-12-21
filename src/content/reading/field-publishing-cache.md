@@ -1,0 +1,109 @@
+---
+category: "technology"
+weight: 72
+publicDomain: false
+sourceUrl: "https://www.rfc-editor.org/rfc/rfc9111.html"
+sourceDate: "2026-12-22"
+titleZh: "文章更新了，读者为什么还看到旧稿"
+descriptionZh: "从缓存变体和登录状态追到抓取规则、异常响应与重试时间。"
+bylineZh: "objectnotfound"
+signalZh: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 · RFC 8470"
+sourceLabelZh: "对照文档 · RFC 9111"
+readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
+authorNoteZh: "清缓存很快，却也会带走最有用的差异。我会在刷新之前先保存两份响应头。"
+questionZh: "如果只有一个语言版本滞后，怎样缩小缓存和构建两边的排查范围？"
+titleEn: "Why a reader still sees yesterday’s article"
+descriptionEn: "Trace cache variants and login state through crawler rules, error responses and retry timing."
+bylineEn: "objectnotfound"
+signalEn: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 · RFC 8470"
+sourceLabelEn: "Reference · RFC 9111"
+readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
+authorNoteEn: "Purging is quick and can destroy the most useful comparison. I save both sets of headers first."
+questionEn: "How would you separate build and cache causes when only one language lags?"
+---
+
+An editor sees a correction while anonymous readers see the old figure. Save both responses for one path with time, language, cache age, validator and status. Determine which variant each received before checking for an origin outage. Keep the suggested retry time if requests were limited.
+
+<span id="case-072-rfc-9111"></span>
+
+## RFC 9111 · HTTP Caching
+
+A language-negotiated page also needs the right Vary information. Request two languages through the same cache and compare the actual entity and response headers on the second visit.
+
+For a response that varies on Accept-Language, send zh and then en through the same intermediary. Verify the language in the body as well as the Vary field. A second successful 200 alone cannot tell you which representation was reused.
+
+Request French, then English, then French again. The third read tells you whether the second write displaced the first language.
+
+[RFC 9111 §4.1](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.1)
+
+<span id="case-113-rfc-5861"></span>
+
+## RFC 5861 · HTTP Cache-Control Extensions for Stale Content
+
+Give a news response `max-age=60, stale-while-revalidate=30, stale-if-error=300`. All three values are seconds. Both grace periods start at expiry.
+
+At age 75 seconds a cache may serve the old copy while checking for an update in the background. Suppose no check succeeds. By age 120 the background grace period has ended, but a 503 from the origin can still allow reuse under the error allowance.
+
+At age 361 both allowances have expired. Record any successful revalidation separately. It changes the basis for calculating the age of the copy you test next.
+
+[RFC 5861 §3](https://www.rfc-editor.org/rfc/rfc5861.html#section-3)
+
+<span id="case-112-rfc-6265"></span>
+
+## RFC 6265 · HTTP State Management Mechanism
+
+Compare a cookie scoped to a path with one scoped more broadly, inspecting which requests include each. This historical specification supplies the underlying domain and path model.
+
+Compare requests for /forum/thread and /reading/book after storing a cookie scoped to /forum. Also check the Domain, Secure and expiration conditions in the actual session; path alone does not explain every missing cookie.
+
+A cookie path of /forum matches /forum/topics. Sharing the same initial letters does not bring /forums into scope.
+
+[RFC 6265 §5.1.4](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.1.4)
+
+<span id="case-111-rfc-9309"></span>
+
+## RFC 9309 · Robots Exclusion Protocol
+
+Evaluate two sample paths against one user-agent group, including a more specific rule for a subdirectory. A compliant crawler's decision and the server's access-control decision are separate events.
+
+Suppose the site disallows /archive/ but allows /archive/public/. Test /archive/public/book next to /archive/private/book with the same user agent. The more specific matching path determines the relevant decision in the first case.
+
+A public sitemap can list an address whose crawling is restricted by robots.txt. The address remains visible.
+
+[RFC 9309 §2.2.2](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2)
+
+<span id="case-114-rfc-9116"></span>
+
+## RFC 9116 · A File Format to Aid in Security Vulnerability Disclosure
+
+Read a site's published file as a reporter would. Check whether the listed contact is monitored and whether the expiry date gives the maintaining team enough time to refresh the information.
+
+Use an address routed to a maintained team mailbox and check it after staffing changes. A scheduled review before the Expires date helps keep the public record aligned with the people actually handling reports.
+
+Set a reminder a month before Expires. A document can go stale even when the mailbox is still staffed.
+
+[RFC 9116 §2.5](https://www.rfc-editor.org/rfc/rfc9116.html#section-2.5)
+
+<span id="case-115-rfc-6585"></span>
+
+## RFC 6585 · Additional HTTP Status Codes
+
+A response to throttling can include Retry-After. Give a client a synthetic 429 response and check both the retry schedule and the message the user sees.
+
+If a fixture specifies Retry-After: 60, observe the client's behaviour over a controlled clock interval. Ensure that the countdown offered to a reader corresponds to the retry policy and any longer local backoff.
+
+Two tabs are each told to wait 60 seconds. If they share a quota, watch their combined request rate when they resume.
+
+[RFC 6585 §4](https://www.rfc-editor.org/rfc/rfc6585.html#section-4)
+
+<span id="case-116-rfc-8470"></span>
+
+## RFC 8470 · Using Early Data in HTTP
+
+The client can then retry without early data as specified. Use a saved response in a client test and verify both the retry mode and the number of application operations reported.
+
+Give the test client two recorded responses, a 425 followed by success on a normal handshake. Have it report both attempts and exactly one successful application result. This shows the transport retry and keeps a single user confirmation.
+
+After a 425, retry after the handshake without early data. Recording the handshake phase tells you more than counting retries.
+
+[RFC 8470 §5.2](https://www.rfc-editor.org/rfc/rfc8470.html#section-5.2)

@@ -1,0 +1,254 @@
+---
+title: "Defining a reporting day across clock changes and New Year"
+description: "Recover local dates from timestamps and test hourly buckets, months and reporting weeks with half-open ranges."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "JDK 17"]
+draft: false
+summaryZh: "从时间戳还原本地日期，用半开区间检查小时桶、自然月和周报。"
+---
+
+Place orders one millisecond before local midnight, exactly at midnight and a millisecond later. Yesterday gets one and today gets two. Repeat across a clock change, New Year and a pre-epoch date. Derive both boundaries from consecutive local dates so a change in day length cannot hide a boundary error.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-epoch`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-workshop-epoch"></span>
+
+## A millisecond lands in the wrong second
+
+An interchange record has a whole second and an offset from zero through 999 milliseconds. I deliberately paired a truncating quotient with a nonnegative remainder to see what that innocent-looking fix changes.
+
+```java
+import java.time.*;
+
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"-1","0","1001"}) {
+            System.out.println(Instant.ofEpochMilli(Long.parseLong(s)).getEpochSecond());
+        }
+
+        for (long ms : new long[]{-1001, -1000, -1, 1}) {
+            long s = Math.floorDiv(ms, 1000);
+            long r = Math.floorMod(ms, 1000);
+            long mixed = ms / 1000 * 1000 + r;
+            System.out.println(s + " " + r + " " + (mixed - ms));
+            if (Instant.ofEpochSecond(s, r * 1000000).toEpochMilli() != ms)
+                throw new AssertionError(ms);
+        }
+    }
+}
+```
+
+```text
+-1
+0
+1
+-2 999 1000
+-1 0 0
+-1 999 1000
+0 1 0
+```
+
+The third column measures the error of the mixed convention. Both fractional negative times jump forward one second. Exactly minus one second passes, which makes it a poor sole regression test. Moving the remainder to 999 also requires borrowing a second from the quotient.
+
+I check both round-trip equality and the offset range. A permissive consumer can normalize negative offsets and pass a round trip even though the next system refuses that representation.
+
+Complete example · `java-workshop-epoch/Demo.java`
+
+<span id="case-java-workshop-duration-part"></span>
+
+## When a countdown reaches zero
+
+Our queue reports minutes remaining. Fifty-nine seconds early and fifty-nine seconds late can both appear as zero. I put readings on either side of the deadline next to a wait that crosses an hour.
+
+```java
+for (long sec : new long[]{-61, -59, 0, 59, 3661}) {
+    var d = Duration.ofSeconds(sec);
+    System.out.println(sec + " " + d.toMinutes() + " "
+        + d.toMinutesPart() + " " + d.isNegative());
+}
+```
+
+**Output**
+
+```text
+-61 -1 -1 true
+-59 0 0 true
+0 0 0 false
+59 0 0 false
+3661 61 1 false
+```
+
+Whole minutes truncate toward zero, dropping the direction of subminute waits. The last row keeps the sign but separates 61 elapsed minutes from minute one of the current hour. A field named minutes alone invites the next maintainer to guess.
+
+I decide expiry before formatting. With an exclusive deadline, zero and negative durations both count as expired. The display can then distinguish less than a minute remaining from an overdue ticket.
+
+Complete example · `java-workshop-duration-part/Demo.java`
+
+<span id="case-java-workshop-dst-hours"></span>
+
+## Putting two identical clock readings in order
+
+Two entries on the New York duty sheet both say 01:30 on November 3, 2024. Deduplicating their labels loses an event. I asked the zone rules for every valid offset at that wall time and placed both entries on a timeline.
+
+```java
+var zone = ZoneId.of("America/New_York");
+var wall = LocalDateTime.parse("2024-11-03T01:30");
+for (var offset : zone.getRules().getValidOffsets(wall))
+    System.out.println(offset + " " + wall.toInstant(offset));
+var gap = LocalDateTime.parse("2024-03-10T02:30");
+System.out.println(zone.getRules().getValidOffsets(gap).size());
+```
+
+**Output**
+
+```text
+-04:00 2024-11-03T05:30:00Z
+-05:00 2024-11-03T06:30:00Z
+0
+```
+
+The two autumn readings are an hour apart in UTC. The spring entry lies in the skipped interval and has zero valid offsets. A date and a clock reading can describe two instants, or none.
+
+For an event that already happened I keep the instant and original zone. For a booking I offer both offsets during a repeat and request a different time in a gap. I bound daily reports by consecutive local midnights and assign the end boundary to the next day.
+
+Complete example · `java-workshop-dst-hours/Demo.java`
+
+<span id="case-java-workshop-period"></span>
+
+## Where did the March reminder go?
+
+A subscription starts on the final day of January. February looks fine, but the March reminder fires two days early. I compared a schedule advanced from the last run with one recalculated from the original agreement.
+
+```java
+var anchor = LocalDate.of(2024, 1, 31);
+var cursor = anchor;
+for (int month = 1; month <= 4; month++) {
+    cursor = cursor.plusMonths(1);
+    System.out.println(cursor + " " + anchor.plusMonths(month));
+}
+```
+
+**Output**
+
+```text
+2024-02-29 2024-02-29
+2024-03-29 2024-03-31
+2024-04-29 2024-04-30
+2024-05-29 2024-05-31
+```
+
+February has no thirty-first, so both paths land on the twenty-ninth. When March arrives, the moving cursor has lost all memory of day thirty-one. April and May demonstrate that the drift persists.
+
+Try an April 30 start. Day thirty and the last day of the month diverge in May. I retain the start date, cycle number and an explicit end-of-month flag so a missed run can be reconstructed.
+
+Complete example · `java-workshop-period/Demo.java`
+
+<span id="case-java-workshop-iso-week"></span>
+
+## December closes in next year's ledger
+
+I need one ledger for every Monday-to-Sunday run of orders. I printed a mixed key beside a key whose year and week both follow ISO rules. The first Monday exposed an entire year's worth of ambiguity.
+
+```java
+for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
+    var date = LocalDate.parse(s);
+    int week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+    int year = date.get(IsoFields.WEEK_BASED_YEAR);
+    System.out.printf("%d-W%02d %d-W%02d%n", date.getYear(), week, year, week);
+}
+```
+
+**Output**
+
+```text
+2018-W01 2019-W01
+2019-W01 2019-W01
+2019-W01 2020-W01
+```
+
+The first column splits two adjacent days and combines two dates nearly a year apart. The second fixes both failures. A useful manual check is to locate Thursday in the relevant week. Its calendar year is the ISO week-based year.
+
+I keep the actual Monday date in the exported ledger. If another system displays a different week number, we can still reconcile the seven local dates covered.
+
+Complete example · `java-workshop-iso-week/Demo.java`
+
+<span id="case-java-workshop-floor-bucket"></span>
+
+## The first service starts at second fifteen
+
+An ordinary minute bucket starts at second zero. Our sampler starts fifteen seconds later. Shifting the labels on a chart leaves the underlying groups unchanged, so I check which side contains seconds fourteen and fifteen.
+
+```java
+for (long t : new long[]{-46, -45, 14, 15, 74, 75}) {
+    long relative = t - 15;
+    long id = Math.floorDiv(relative, 60);
+    long start = id * 60 + 15;
+    System.out.println(t + " " + start + " " + (t - start));
+}
+```
+
+**Output**
+
+```text
+-46 -105 59
+-45 -45 0
+14 -45 59
+15 15 0
+74 15 59
+75 75 0
+```
+
+Each row contains the event, the start and the offset. Fourteen still belongs to the bucket beginning at minus forty-five. Subtract the origin before taking the floor, then add it back. Every start now precedes or equals the event and every offset is below sixty.
+
+I give neighboring buckets inclusive starts and exclusive ends and check that 75 appears once. For extreme timestamps I also check subtraction overflow. Floor division cannot repair a wrapped input.
+
+Complete example · `java-workshop-floor-bucket/Demo.java`
+
+<span id="case-java-workshop-floor-slot"></span>
+
+## Three occupants of the same slot
+
+An eight-slot array retains recent messages. A reader asks for sequence two after a full lap, when slot two holds message ten. I keep one extra number per slot to identify the write that produced its contents.
+
+```java
+long[] tag = new long[8];
+for (long seq = 0; seq <= 18; seq++)
+    tag[Math.floorMod(seq, tag.length)] = seq;
+for (long wanted : new long[]{2, 10, 11, 18}) {
+    int slot = Math.floorMod(wanted, tag.length);
+    System.out.println(wanted + " " + slot + " " + (tag[slot] == wanted));
+}
+```
+
+**Output**
+
+```text
+2 2 false
+10 2 false
+11 3 true
+18 2 true
+```
+
+After writes zero through eighteen, only eleven through eighteen survive. Two, ten and eighteen share remainder two. Only the last tag matches. Modulo chooses an address and the tag tells us whether that address still holds the requested generation.
+
+I initialize empty slots to an invalid sequence so default zeros cannot impersonate message zero. This example finishes writing before reading. Concurrent readers need the tag and payload published together.
+
+Complete example · `java-workshop-floor-slot/Demo.java`
+
+## Sources
+
+- [Java SE 17 · Instant](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html)
+- [Java SE 17 · Duration](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Duration.html)
+- [Java SE 17 · ZonedDateTime](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/ZonedDateTime.html)
+- [Java SE 17 · Period](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Period.html)
+- [Java SE 17 · IsoFields](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/temporal/IsoFields.html)
+- [Java SE 17 · Math](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+
+## Reflection
+
+A single year in a weekly filename can cause one report to overwrite another. I test the output name alongside the assigned date.
+
+## A question to consider
+
+If one instant falls in different months in two cities, whose time zone governs settlement?

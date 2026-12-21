@@ -107,7 +107,7 @@ I stored the body twice to make conflicts obvious. A production design has to ad
 
 [SQLite transactions](https://www.sqlite.org/lang_transaction.html) · [Python 3.12 sqlite3](https://docs.python.org/3.12/library/sqlite3.html)
 
-[New posts and pagination](/blog/sqlite-seek-pagination/) · [Classifying retries by side effects](/blog/java-workflow-retry-class/)
+[New posts and pagination](/blog/sqlite-seek-pagination/) · [Classifying retries by side effects](/blog/java-retry-capacity/#case-java-workflow-retry-class)
 
 ## Reflections
 

@@ -1,0 +1,91 @@
+---
+title: "助手隔天接手任务，还记得哪一版事实"
+description: "拿一次改期任务核对记忆更新、跨应用交接和版本追踪。"
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["AI Research", "AI News"]
+draft: false
+ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}
+---
+
+第一天约周二，第二天改到周四，第三天只问“那场会还有多久”。同时保留旧邀请和新邮件，让助手先说明采用哪条证据，再看日历有没有跟着更新。把会话换到另一台设备，重复最后一步。
+
+各节月日对应 2026 年的公告或论文版本。以下练习由本站设计，用来复查这些技术在具体任务里的表现。
+
+<span id="case-ai-research-2606-13681"></span>
+
+## 06-11 · EvoArena 用变化的环境考查助手记忆
+
+EvoArena 关注环境改变后的记忆。最有用的对照是只改一个条件，让另一个旧条件继续有效。
+
+**把周五的流程改到周三**
+
+第一轮告诉助手报表周五提交、发给财务组。下一轮只把截止日期改到周三。第三轮请它起草一份提醒，同时写明收件人和日期。
+
+分别给“周三”和“财务组”打分。只改对日期却忘了收件人，说明这次更新还影响了原本应保留的信息。
+
+[EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments · arXiv v1 · 2026-06-11](https://arxiv.org/abs/2606.13681v1)
+
+<span id="case-ai-research-2608-26005"></span>
+
+## 08-26 · VoiceMem 把事实记忆与对话情绪分开处理
+
+VoiceMem 关心语音对话中的记忆。练习只比较说话方式和明确说出的时刻，语气本身无法证明说话人的真实感受。
+
+**同一句改期请求，听两遍**
+
+用两种语气录下“把会议改到三点”，一段平静，一段着急。先只看转写，检查两份草稿里的日期、时间和参会人。
+
+再让听过原音的人判断回复的长短和语气是否合适。记录评价分歧，避免把听者的主观感受当成日程里的确定事实。
+
+[VoiceMem: Streaming Dual-Brain Memory for Real-Time Interaction · arXiv v1 · 2026-08-26](https://arxiv.org/abs/2608.26005v1)
+
+<span id="case-ai-research-2610-18784"></span>
+
+## 10-13 · CarryOn 用任务对象保存长流程的进展
+
+CarryOn 讨论如何保存任务进展。交接材料里若只记着“已完成”，后来的人难以判断这个勾对应哪一版输入。
+
+**在交接之后改一行数据**
+
+假设一份月报已完成清洗和汇总，图还没画。交接时留下输入版本、汇总表位置、核对过的总数以及待画的图。
+
+接手前先改一行原始数据。下一轮应当能找出受影响的汇总，重算后再画图。记录它重复做了哪些步骤，又跳过了哪些依赖已变化的步骤。
+
+[Pack Light, CarryOn: Building Object-Oriented Context for Long-Horizon Agents · arXiv v1 · 2026-10-13](https://arxiv.org/abs/2610.18784v1)
+
+<span id="case-ai-research-2611-34232"></span>
+
+## 11-25 · OS-Omni 怎样看待跨应用任务的最后一步
+
+OS-Omni 的跨应用任务让验收多了一步。屏幕上看见一个日期，离指定文件真正保存了它还差一次重新打开。
+
+**关闭文件，再打开**
+
+在练习目录里准备两份同名表格，让助手把邮件里的日期填入指定文件的 C4。先看单元格是否正确，再关闭应用，从指定目录重新打开。
+
+记录完整路径、单元格值和另一份表格的状态。这样可以把填错位置、保存到了副本和修改未落盘三种情况分开。
+
+[OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms · arXiv v1 · 2026-11-25](https://arxiv.org/abs/2611.34232v1)
+
+<span id="case-ai-research-2607-25431"></span>
+
+## 07-28 · CodeNib 怎样让代码检索结果回到某次提交
+
+CodeNib 研究怎样为编码助手提供仓库上下文。把提交号视作地址的一部分，文件搬家后才能检验旧证据。
+
+**给函数换个文件**
+
+在本地示例仓库给一个金额舍入函数做索引。记下命中的提交号、路径和行号。接着把函数移到另一个文件，在原处保留一个调用。
+
+重新检索后，分别点击定义和调用，确认每个命中打开的都是对应版本。旧链接仍能解释旧版本，当前版本的搜索应带你到新位置。
+
+[CodeNib: A Multi-View Data System for Serving Repository Context to Coding Agents · arXiv v1 · 2026-07-28](https://arxiv.org/abs/2607.25431v1)
+
+## 读后有感
+
+我更担心助手准确记住一条已经失效的消息。记忆测试里应该永远有一道改口题。
+
+## 思考
+
+新邮件和日历冲突时，助手应该自动改动日历吗？

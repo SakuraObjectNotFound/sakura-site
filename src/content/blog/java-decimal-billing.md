@@ -1,0 +1,163 @@
+---
+title: "Tracing a one-cent discrepancy through a decimal bill"
+description: "Reconcile construction, sorting, key equality and rounding in one billing exercise."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "JDK 17"]
+draft: false
+summaryZh: "把构造、排序、键的相等性和舍入时点放进同一份对账练习。"
+---
+
+Three charges of 0.005 each round individually to 0.00 under HALF_EVEN at two places. Sum first and 0.015 rounds to 0.02. Change the last line to 0.010 and the line-first total becomes 0.01 while the other stays 0.02. One changed row produces a one-cent gap. Establish the contractual rule before inspecting Java.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-decimal-exact`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-workshop-decimal-exact"></span>
+
+## Two ways to fail an integer import
+
+The inventory sheet accepts 12.00, but the downstream counter has only 32 bits. The data team asks why an integer can still fail. I record the fractional and storage checks separately.
+
+```java
+import java.math.*;
+
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"12.00","0.0","-9.000"}) {
+            System.out.println(new BigDecimal(s).toBigIntegerExact());
+        }
+
+        for (String s : new String[]{"12.00", "12.01", "2147483648", "1E+3"}) {
+            try {
+                var n = new BigDecimal(s).toBigIntegerExact();
+                try { System.out.println(n.intValueExact()); }
+                catch (ArithmeticException e) { System.out.println("outside int"); }
+            } catch (ArithmeticException e) {
+                System.out.println("fraction");
+            }
+        }
+    }
+}
+```
+
+```text
+12
+0
+-9
+12
+fraction
+outside int
+1000
+```
+
+Row two would lose 0.01 if truncated. Row three is integral but exceeds the signed 32-bit maximum by one. Row four uses exponent notation and still represents exactly one thousand. Integrality, range and input spelling are independent.
+
+For a digits-only file I check the spelling before parsing. Recording the row number and the reason lets someone distinguish a data correction from a request to widen a column.
+
+Complete example · `java-workshop-decimal-exact/Demo.java`
+
+<span id="case-java-workshop-decimal-sort"></span>
+
+## Can a discount threshold deduplicate prices?
+
+Items priced at ten or above enter a promotion. Two prices differ only in displayed precision. Will sorting and then removing duplicates give me the same count as inserting them into a sorted set?
+
+```java
+var prices = java.util.List.of(new BigDecimal("10.0"),
+    new BigDecimal("10.00"), new BigDecimal("9.999"));
+System.out.println(prices.stream().sorted().distinct().count());
+System.out.println(new java.util.TreeSet<>(prices).size());
+for (var p : prices) {
+    var shown = p.setScale(2, RoundingMode.HALF_UP);
+    System.out.println(shown + " " + (p.compareTo(BigDecimal.TEN) >= 0));
+}
+```
+
+**Output**
+
+```text
+3
+2
+10.00 true
+10.00 true
+10.00 false
+```
+
+Stream distinct uses equality. The sorted set treats a comparison of zero as a matching entry. The bigger surprise is the third label. All three print identically, yet the last one fails because the threshold saw the original value before display rounding.
+
+I put 9.999 in the acceptance test and ask which price governs the offer. Switching the comparison to the displayed value flips the third decision. Store the chosen basis with the result so a later reconciliation can repeat it.
+
+Complete example · `java-workshop-decimal-sort/Demo.java`
+
+<span id="case-java-workshop-money-key"></span>
+
+## Two payments land in one drawer
+
+I gave the two prices different order IDs. At reconciliation I need both the number of purchases and the number of distinct prices. A map that answers the second question beautifully can make order A disappear.
+
+```java
+var raw = new java.util.HashMap<BigDecimal, String>();
+var last = new java.util.HashMap<BigDecimal, String>();
+var groups = new java.util.HashMap<BigDecimal, java.util.List<String>>();
+for (String id : java.util.List.of("A", "B")) {
+    var price = new BigDecimal(id.equals("A") ? "2.0" : "2.00");
+    var key = price.stripTrailingZeros();
+    raw.put(price, id);
+    last.put(key, id);
+    groups.computeIfAbsent(key, k -> new java.util.ArrayList<>()).add(id);
+}
+System.out.println(raw.size() + " " + last + " " + groups);
+```
+
+**Output**
+
+```text
+2 {2=B} {2=[A, B]}
+```
+
+The first map uses BigDecimal equality, which includes scale. The second normalizes both keys to 2. Its second put finds an occupied slot and replaces the value. The third uses the price to select a list, then appends each order to it. All three results follow their respective contracts. Only the last preserves the two receipts under one price.
+
+Deliver A again and the list grows to three. Deduplicate by order ID before grouping. In a multi-currency file I also include currency in the key, or two receipts denominated in different units end up sharing a drawer.
+
+Complete example · `java-workshop-money-key/Demo.java`
+
+<span id="case-java-workshop-round-even"></span>
+
+## Remove the third line and a cent goes missing
+
+Two lines are 1.005 and the third is 1.015. Rows display two decimals while the footer rounds the raw sum. I put both calculations side by side before discussing which row might carry a difference.
+
+```java
+var mode = RoundingMode.HALF_EVEN;
+BigDecimal raw = BigDecimal.ZERO, shown = BigDecimal.ZERO;
+for (String s : new String[]{"1.005", "1.005", "1.015"}) {
+    var v = new BigDecimal(s);
+    raw = raw.add(v);
+    shown = shown.add(v.setScale(2, mode));
+}
+System.out.println(shown + " " + raw + " " + raw.setScale(2, mode));
+```
+
+**Output**
+
+```text
+3.02 3.025 3.02
+```
+
+This time both paths agree. Each 1.005 loses half a cent, 1.015 gains half a cent, and the exact 3.025 also rounds down to an even final digit. A balanced fixture can accidentally protect a faulty assumption.
+
+Remove the third line. The displayed rows total 2.00 and the rounded raw sum becomes 2.01. I keep both batches in the tests and record the rounding stage on export so readers know which figures can be added directly.
+
+Complete example · `java-workshop-round-even/Demo.java`
+
+## Sources
+
+- [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
+
+## Reflection
+
+I keep input precision for reconciliation. The two digits printed on an invoice can be too little to reconstruct the charge.
+
+## A question to consider
+
+If line two is refunded, should its original allocation survive or should the rest be recalculated?

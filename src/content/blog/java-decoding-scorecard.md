@@ -1,0 +1,191 @@
+---
+title: "Shorter generations can fool a decoding benchmark"
+description: "Follow candidate scores to the last useful token and compare two timing conventions."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "AI Engineering"]
+draft: false
+summaryZh: "从候选概率追到最后一个有效词元，用两条长度不同的输出检验计时方式。"
+---
+
+One run takes two seconds for 40 tokens. Another takes one second for 15. The second finishes a second earlier, yet its end-to-end rate falls from 20 to 15 tokens per second. Pin the stopping rules and prompts, then compare candidate scores on a shared prefix to find the first fork.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-log-proba`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-ai-workshop-log-proba"></span>
+
+## Pooling two perplexities
+
+One passage has one scored token and perplexity eight. Another has three and perplexity two. Five and three and a half are tempting answers for the combined report. I return to the quantity that adds across tokens.
+
+```java
+import java.util.*;
+
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"0","0.69314718056","1.38629436112"}) {
+            System.out.println(String.format(Locale.ROOT,"%.2f",Math.exp(Double.parseDouble(s))));
+        }
+
+        double nll = Math.log(8) + 3 * Math.log(2);
+        double mean = nll / 4;
+        System.out.printf(Locale.ROOT, "%.4f %.4f %.4f%n",
+            (8 + 2) / 2.0, (8 + 3 * 2) / 4.0, Math.exp(mean));
+        System.out.printf(Locale.ROOT, "%.4f%n", Math.pow(2, mean / Math.log(2)));
+    }
+}
+```
+
+```text
+1.00
+2.00
+4.00
+5.0000 3.5000 2.8284
+2.8284
+```
+
+A simple average weights passages equally. The second answer weights tokens but adds after exponentiation. Pooling the losses gives the fourth root of eight times two cubed, approximately 2.8284. Expressing loss in bits requires the matching base when converting back.
+
+I save total loss, scored token count, tokenizer revision and masking policy. Rounded perplexity alone makes precise aggregation difficult and hides whether the two runs scored comparable units.
+
+Complete example · `java-ai-workshop-log-proba/Demo.java`
+
+<span id="case-java-ai-workshop-temperature-gap"></span>
+
+## Same odds, different chance of winning
+
+Candidates A and B score three and one at temperature one. Shift both scores by ten, then introduce C with the same score as A. What change would a display of A versus B odds hide?
+
+```java
+for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {
+    double sum = 0;
+    for (double x : scores) sum += Math.exp(x - scores[0]);
+    double odds = Math.exp(scores[0] - scores[1]);
+    System.out.printf(Locale.ROOT, "%.3f %.3f%n", odds, 1 / sum);
+}
+```
+
+**Output**
+
+```text
+7.389 0.881
+7.389 0.881
+7.389 0.468
+```
+
+A leads B by two throughout, preserving the odds. In the last row the denominator gains another candidate with A's weight, taking A from about 88 percent to less than half. Subtracting the maximum also keeps every exponent nonpositive.
+
+The first score is deliberately maximal here. Find the maximum explicitly for arbitrary input. To reproduce the denominator across runs record both temperature and the set of candidates left after filtering.
+
+Complete example · `java-ai-workshop-temperature-gap/Demo.java`
+
+<span id="case-java-ai-workshop-beam-size"></span>
+
+## Twelve expansions for three surviving paths
+
+One of four paths has finished. Three active parents each propose four children. I set completed paths aside and keep the global top three. What happens if each parent gets a guaranteed seat first?
+
+```java
+int[][] scores = {{98,97,96,20},{90,70,30,10},{85,80,50,40}};
+var all = new java.util.ArrayList<Integer>();
+for (var row : scores) {
+    for (int x : row) all.add(x);
+    System.out.println("local " + row[0]);
+}
+all.sort(java.util.Comparator.reverseOrder());
+System.out.println(all.size() + " " + all.subList(0,3));
+```
+
+**Output**
+
+```text
+local 98
+local 90
+local 85
+12 [98, 97, 96]
+```
+
+The scores already include parent contributions and each row is sorted. Reserving seats drops 97 and 96. Global ranking keeps them but chooses three siblings. The example exposes a concrete tension between parent diversity and cumulative score.
+
+I trace parent IDs, expansions, completions and winning IDs. For near-identical answers I first locate the step at which diversity vanished, then decide whether to widen the search or change selection.
+
+Complete example · `java-ai-workshop-beam-size/Demo.java`
+
+<span id="case-java-ai-workshop-mask-ignore"></span>
+
+## Should an empty batch vote for zero loss?
+
+Three batches contain two, zero and one valid labels. I use precomputed individual losses of one and three in the first batch and eight in the last. What should the middle batch contribute?
+
+```java
+double total = 0;
+int count = 0;
+for (double[] values : new double[][]{{1,3},{},{8}}) {
+    double sum = Arrays.stream(values).sum();
+    System.out.println(values.length == 0 ? "empty" : sum / values.length);
+    total += sum;
+    count += values.length;
+}
+System.out.println(total / count);
+```
+
+**Output**
+
+```text
+2.0
+empty
+8.0
+4.0
+```
+
+Averaging the two nonempty batch means gives five. Inserting a zero gives about 3.33. Equal weight per valid label gives twelve divided by three, or four. An empty batch contributes no observations and earns no vote in the denominator.
+
+If the entire window is empty I report missing scored labels and inspect splitting and masking. For weighted examples I accumulate the appropriate sum of weights in the denominator instead.
+
+Complete example · `java-ai-workshop-mask-ignore/Demo.java`
+
+<span id="case-java-ai-workshop-decode-tps"></span>
+
+## Equal decode rates, five extra seconds of waiting
+
+I measure milliseconds from dispatch. Two responses contain twenty-one tokens spaced over one second from first to last. A third returns just one. Which part of the wait disappears from a single speed metric?
+
+```java
+for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
+    int gaps = r[2] - 1;
+    String rate = r[1] > r[0] && gaps > 0
+        ? Double.toString(1000.0 * gaps / (r[1] - r[0])) : "n/a";
+    System.out.println(r[0] + " " + rate + " " + r[1]);
+}
+```
+
+**Output**
+
+```text
+100 20.0 1100
+5100 20.0 6100
+300 n/a 300
+```
+
+After the first token there are twenty gaps. Counting twenty-one overstates speed by five percent. All five extra seconds in row two precede the first token. Row three has no observable interval, so entering zero would distort the average.
+
+I report time to first output, completion time and the count of usable rate samples. If several tokens arrive together, label timestamps as network chunks or model emissions before comparing intervals.
+
+Complete example · `java-ai-workshop-decode-tps/Demo.java`
+
+## Sources
+
+- [Transformers · Perplexity](https://huggingface.co/docs/transformers/en/perplexity)
+- [Java 17 · Math.exp](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Math.html)
+- [Java 17 · JLS 15.17.1](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.1)
+- [PyTorch 2.10 · CrossEntropyLoss](https://docs.pytorch.org/docs/2.10/generated/torch.nn.CrossEntropyLoss.html)
+- [Java 17 · Arrays.stream](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
+
+## Reflection
+
+I want both endings next to the benchmark. A full stop and a length cap tell very different stories about that saved second.
+
+## A question to consider
+
+For equal output lengths but very different first-token delays, where should the decoding clock start?

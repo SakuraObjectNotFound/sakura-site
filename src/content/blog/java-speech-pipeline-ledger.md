@@ -1,0 +1,144 @@
+---
+title: "From a recording to a reply you can play"
+description: "Trace a repeated or clipped word through framing, overlapping chunks, transcription and playback."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "AI Engineering", "AI News", "langchain4j"]
+draft: false
+summaryZh: "把切帧、分段、转写和播放串在一起，查清一句话在哪一步被重复或截断。"
+---
+
+Record ten seconds of counting with “seven” at second five. Transcribe the first six seconds and the last six separately. The recogniser processes twelve seconds of a ten-second recording. If two sevens come back, put both local offsets on the recording clock and save the raw transcripts before deduplication.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-audio-frames`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-ai-workshop-audio-frames"></span>
+
+## Two short packets make two complete windows
+
+I split 560 samples into packets of 280. Neither reaches a window of 400 on its own, yet the recording yields two frames. How many old samples should a streaming implementation retain?
+
+```java
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"399","400","560"}) {
+            System.out.println(Math.max(0, Integer.parseInt(s)<400 ? 0 : 1+(Integer.parseInt(s)-400)/160));
+        }
+
+        int available = 0, start = 0;
+        for (int packet : new int[]{280, 280, 160}) {
+            available += packet;
+            while (available >= 400) {
+                System.out.println("frame " + start);
+                start += 160;
+                available -= 160;
+            }
+            System.out.println("keep " + available);
+        }
+    }
+}
+```
+
+```text
+0
+1
+2
+keep 280
+frame 0
+frame 160
+keep 240
+frame 320
+keep 240
+```
+
+Emitting a frame advances by 160. After the second packet the next start is 320, so samples 320 through 559 remain useful. The third packet completes that window. Discarding 400 after every frame gets the first frame right and then shifts the timeline.
+
+I vary packet boundaries and compare all frame starts with an offline pass. Under the stated no-padding policy the final 240 samples do not form a frame. A padded tail would need its own marker.
+
+Complete example · `java-ai-workshop-audio-frames/Demo.java`
+
+<span id="case-java-ai-workshop-overlap-stride"></span>
+
+## When the last window fits exactly
+
+A footer keeps taking two places in the search results. Reproduce the split on a document of 224 tokens. Use a window of 128 with an overlap of 32 and write down each half-open interval.
+
+```java
+int size = 128, length = 224;
+for (int overlap : new int[]{32, 128}) {
+    if (overlap < 0 || overlap >= size) {
+        System.out.println("invalid");
+        continue;
+    }
+    for (int start = 0; start < length; start += size - overlap) {
+        int end = Math.min(start + size, length);
+        System.out.println(start + ".." + end);
+        if (end == length) break;
+    }
+}
+```
+
+**Output**
+
+```text
+0..128
+96..224
+invalid
+```
+
+Window two starts at 96 and reaches the end. Testing only the start would produce a third window from 192 to 224, entirely inside the second one. In the other run the stride would be zero. Validation stops the loop before it starts.
+
+Change the length to 225 and the third window earns its place. I check for gaps, at least one fresh token per window and zero windows for an empty document.
+
+Complete example · `java-ai-workshop-overlap-stride/Demo.java`
+
+<span id="case-java-ai-workshop-edit-wer"></span>
+
+## One error in a very short recording
+
+A two-word command contains one error. A ninety-eight-word interview also contains one. A reviewer reports more than a quarter while another reports two percent. I start by writing down the two denominators.
+
+```java
+double perClip = (1.0/2 + 1.0/98) / 2;
+double pooled = (1.0+1) / (2+98);
+System.out.printf(Locale.ROOT, "%.2f%% %.2f%%%n", perClip*100, pooled*100);
+int inserted = 25;
+System.out.println((20 + inserted) + " " + inserted/20.0);
+```
+
+**Output**
+
+```text
+25.51% 2.00%
+45 1.25
+```
+
+A clip average gives the short command half the weight. Pooling edits gives it only two percent of the reference words. In the last example all twenty reference words survive and twenty-five more appear. Edit counts can exceed reference length, which allows WER above one.
+
+For command-driven products I also track exact command matches. A long interview cannot press the right button for a failed command. Freeze punctuation, number handling and tokenization before comparing either aggregate.
+
+Complete example · `java-ai-workshop-edit-wer/Demo.java`
+
+<span id="case-release-lab-tts-response-playback"></span>
+
+## Following a Java speech response into the player
+
+LangChain4j 1.18.0 added OpenAI text-to-speech support. A successful HTTP call leaves open a practical question: can the player decode the bytes your Java service returns? [langchain4j/langchain4j 1.18.0 · 2026-07-17](https://github.com/langchain4j/langchain4j/releases/tag/1.18.0)
+
+### Before pressing play
+
+Record a short audio clip yourself and use it as a local response fixture. Pass it through the application’s real output path. Record the byte count, content type and duration reported by the player. Try a truncated copy as well and observe whether the UI reports a decode error or simply ends early. Apply the same checks to a saved provider response if one is available. A file extension alone tells you little about the bytes.
+
+## Sources
+
+- [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
+- [Java 17 · JLS 15.18](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.18)
+- [Hugging Face · Word error rate](https://huggingface.co/learn/audio-course/en/chapter5/evaluation)
+
+## Reflection
+
+My second clip would contain two deliberate sevens. A text-only deduplicator can ace the first clip and erase a real word in the second.
+
+## A question to consider
+
+What else would you check if the two onset estimates differed by 80 milliseconds?

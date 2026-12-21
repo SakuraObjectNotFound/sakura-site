@@ -2,7 +2,8 @@
 import { getEntry, type CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
-import { familyOf, mergedArticles, mergedHref } from '../data/series.mjs';
+import { familyOf } from '../data/series.mjs';
+import ArticleThreads from '../components/ArticleThreads.astro';
 import CasePanel from '../components/CasePanel.astro';
 import ScienceLab from '../components/ScienceLab.astro';
 import TOC from '../components/TOC.astro';
@@ -24,7 +25,6 @@ const lang = zh ? 'zh' : 'en';
 const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
-const sources = [...mergedArticles].filter(([, target]) => target === slug).map(([id]) => id);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
 const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
 const showDate = zh ? formatDateZh : formatDate;
@@ -71,7 +71,7 @@ const jsonLd = {
           <TOC headings={headings} lang={lang} compact />
         </details>}
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
-        {tags.includes(zh ? '科普' : 'Explainers') && <ScienceLab lang={lang} slug={slug} />}
+        <ScienceLab lang={lang} slug={slug} />
         <div class="prose"><slot /></div>
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>
@@ -80,39 +80,11 @@ const jsonLd = {
       </div>
       {hasToc && <aside class="post-aside"><TOC headings={headings} lang={lang} /></aside>}
     </div>
-    {sources.length > 0 && <details class="older-threads">
-      <summary>{zh ? '合并前的评论与收藏' : 'Earlier discussions and bookmarks'}</summary>
-      <ul>
-        <li><a href={Astro.url.pathname + '#community'}>{zh ? '本篇讨论' : 'Current discussion'}</a></li>
-        {sources.map(id => <li><a href={mergedHref(id, lang)?.split('#')[0] + '#community'} data-previous={id}>
-          {id === 'java-extract-cents' ? (zh ? '发票金额提取' : 'Invoice extraction') : id.replace('ai-onnx-', '').replaceAll('-', ' ')}
-        </a></li>)}
-      </ul>
-    </details>}
-    <CommunityPanel lang={lang} thread={'blog:' + slug} board="technology" />
-    {sources.length > 0 && <script is:inline>
-      (() => {
-        const from = new URLSearchParams(location.search).get('from');
-        const link = [...document.querySelectorAll('[data-previous]')].find(a => a.dataset.previous === from);
-        if (!link) return;
-        const article = link.closest('article');
-        article.querySelector('[data-thread]').dataset.thread = 'blog:' + from;
-        article.querySelector('[data-article]').dataset.article = 'blog:' + from;
-        link.setAttribute('aria-current', 'page');
-        link.closest('details').open = true;
-        for (const toggle of document.querySelectorAll('a[data-language-switch]')) {
-          const target = new URL(toggle.href);
-          target.searchParams.set('from', from);
-          target.hash = 'case-' + from;
-          toggle.href = target.href;
-        }
-      })();
-    </script>}
+    <ArticleThreads section="blog" slug={slug} lang={lang}>
+      <CommunityPanel lang={lang} thread={'blog:' + slug} board="technology" />
+    </ArticleThreads>
   </article>
   <style>
-    .older-threads { margin-block: 1.5rem; }
-    .older-threads summary { cursor: pointer; }
-    .older-threads [aria-current] { font-weight: bold; text-decoration: underline; }
     .post :global([id^="case-"]) { display: block; scroll-margin-top: 6rem; }
   </style>
 </BaseLayout>

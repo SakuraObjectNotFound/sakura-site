@@ -99,7 +99,7 @@ I would graph rejection count, queue-wait percentiles and completed work separat
 
 [Java 17 pool policies](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.html) · [CountDownLatch](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/concurrent/CountDownLatch.html)
 
-[Passing deadlines between steps](/blog/java-workflow-step-deadline/) · [Defining end-to-end p95](/blog/java-rag-tail-latency/)
+[Passing deadlines between steps](/blog/java-retry-capacity/#case-java-workflow-step-deadline) · [Defining end-to-end p95](/blog/java-rag-tail-latency/)
 
 ## Reflections
 

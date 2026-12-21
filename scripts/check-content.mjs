@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { load } from 'js-yaml';
-import { familyOf, isRecord, mergedArticles } from '../src/data/series.mjs';
+import { familyOf, isRecord, mergedArticles, mergedReadings } from '../src/data/series.mjs';
 import { publisherIdentity } from '../src/data/publisher.mjs';
 
 publisherIdentity(process.env.PUBLIC_ADSENSE_CLIENT);
@@ -56,7 +56,19 @@ function checkProse(field, slug, body) {
     .replace(/^#+ .*$/gm, '').replace(/\]\([^)]+\)/g, ']')
     .normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''));
 }
+const formerTitles = JSON.parse(readFileSync(new URL('../src/data/guide-titles.json', import.meta.url), 'utf8'));
+for (const [id, pair] of Object.entries(formerTitles)) {
+  check((mergedArticles.has(id) || mergedReadings.has(id)) && pair.length === 2 && pair.every(s => s.trim()),
+    'Invalid search alias ' + id);
+}
+
+const readingIds = new Set();
 const books = paired('reading', (slug, en, zh) => {
+  readingIds.add(slug);
+  for (const [id, guide] of mergedReadings) {
+    if (guide !== slug) continue;
+    check([zh, en].every(entry => entry.body.includes('id="case-' + id + '"')), slug + ' missing section for ' + id);
+  }
   const a = en.data, b = zh.data;
   checkReferences(slug, en.body, zh.body);
   if (!b.publicDomain) {
@@ -131,6 +143,10 @@ function checkClosing(slug, lang, body) {
   checkUnique(lang + ' reflection', slug, parts.at(-2)?.replace(/^[^\n]+/, ''));
   checkUnique(lang + ' question', slug, parts.at(-1)?.replace(/^[^\n]+/, ''));
 }
+for (const [id, guide] of mergedReadings) {
+  check(!readingIds.has(id) && readingIds.has(guide), 'Invalid reading merger ' + id + ' → ' + guide);
+}
+
 const published = new Set();
 const posts = paired('blog', (slug, en, zh) => {
   published.add(slug);

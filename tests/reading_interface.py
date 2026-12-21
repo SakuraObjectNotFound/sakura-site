@@ -60,6 +60,41 @@ class ReadingInterface(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def test_guide_search_and_old_reading_links(self):
+        page = self.page
+        page.goto(self.base + "/zh/")
+        search = page.locator("#library-search")
+        results = page.locator("#library-results li a")
+        search.fill("一个包为什么不能被别的模块访问")
+        expect(results.first).to_have_attribute("href", "/zh/reading/field-jdk-runtime/#case-028-jep-261")
+        search.fill("java-ai-workshop-rffusion")
+        expect(results.first).to_have_attribute("href", "/zh/blog/java-hybrid-search-replay/#case-java-ai-workshop-rffusion")
+        page.goto(self.base + "/zh/reading/field-publishing-cache/?from=072-rfc-9111#case-072-rfc-9111")
+        expect(page.locator("[data-thread]")).to_have_attribute("data-thread", "reading:072-rfc-9111")
+        expect(page.locator("[data-article]")).to_have_attribute("data-article", "reading:072-rfc-9111")
+        expect(page.locator("[data-previous][aria-current]")).to_contain_text("RFC 9111")
+        expect(page.locator("a[data-language-switch]").first).to_have_attribute(
+            "href", re.compile(r"/reading/field-publishing-cache/\?from=072-rfc-9111#case-072-rfc-9111$"))
+
+    def test_interactive_guide_boundaries(self):
+        page = self.page
+        for slug, initial, key, expected in [
+            ("java-inference-batch-budget", "11 pages", "ArrowLeft", "10 pages"),
+            ("java-hybrid-search-replay", "B leads", "ArrowLeft", "Tie"),
+            ("java-retry-capacity", "360 attempts", "ArrowLeft", "240 attempts"),
+            ("java-classifier-operating-point", "B saves 20", "ArrowRight", "Tie"),
+            ("ai-context-and-examples", "Over by 60", "ArrowLeft", "Over by 59"),
+            ("ai-joint-review", "Shortfall 7", "ArrowLeft", "Shortfall 6"),
+        ]:
+            page.goto(self.base + "/blog/" + slug + "/")
+            lab = page.locator("[data-lab]")
+            output = lab.locator("output")
+            expect(output).to_contain_text(initial)
+            lab.locator("input").first.press(key)
+            expect(output).to_contain_text(expected)
+            lab.locator("button").click()
+            expect(output).to_contain_text(initial)
+
     def test_search_and_retry(self):
         page = self.page
         requests = []

@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import ReadingLayout from './ReadingLayout.astro';
 import ReadingOutline from '../components/ReadingOutline.astro';
+import ArticleThreads from '../components/ArticleThreads.astro';
 import CommunityPanel from '../components/CommunityPanel.astro';
 import { readingTime, readingTimeZh } from '../utils';
 import '../styles/reading-article.css';
@@ -93,5 +94,12 @@ const contentType = publicDomain
       </nav>
     </div>
   </article>
-  <div class="shell"><CommunityPanel lang={lang} thread={'reading:' + entry.id} board={category} /></div>
+  <div class="shell">
+    <ArticleThreads section="reading" slug={entry.id} lang={lang}>
+      <CommunityPanel lang={lang} thread={'reading:' + entry.id} board={category} />
+    </ArticleThreads>
+  </div>
 </ReadingLayout>
+<style>
+  .reading-content :global([id^="case-"]) { display: block; scroll-margin-top: 6rem; }
+</style>

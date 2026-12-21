@@ -1,0 +1,48 @@
+---
+import { mergedArticles, mergedReadings, mergedHref } from '../data/series.mjs';
+
+interface Props { section: 'blog' | 'reading'; slug: string; lang: 'en' | 'zh' }
+const { section, slug, lang } = Astro.props;
+const zh = lang === 'zh';
+const aliases = section === 'reading' ? mergedReadings : mergedArticles;
+const sources = [...aliases].filter(([, target]) => target === slug).map(([id]) => id);
+---
+{sources.length > 0 && <details class="older-threads">
+  <summary>{zh ? '合并前的评论与收藏' : 'Earlier discussions and bookmarks'}</summary>
+  <ul>
+    <li><a href={Astro.url.pathname + '#community'}>{zh ? '本篇讨论' : 'Current discussion'}</a></li>
+    {sources.map(id => <li><a href={mergedHref(id, lang, section)?.split('#')[0] + '#community'} data-previous={id} data-section={section}>
+      {id === 'java-extract-cents' ? (zh ? '发票金额提取' : 'Invoice extraction') : id.replace('ai-onnx-', '').replaceAll('-', ' ')}
+    </a></li>)}
+  </ul>
+</details>}
+<slot />
+{sources.length > 0 && <script is:inline>
+  (() => {
+    const from = new URLSearchParams(location.search).get('from');
+    const links = [...document.querySelectorAll('[data-previous]')];
+    for (const anchor of links) {
+      const marker = document.getElementById('case-' + anchor.dataset.previous);
+      const heading = marker?.nextElementSibling ?? marker?.parentElement?.nextElementSibling;
+      if (heading?.tagName === 'H2') anchor.textContent = heading.textContent;
+    }
+    const link = links.find(a => a.dataset.previous === from);
+    if (!link) return;
+    const previous = link.dataset.section + ':' + from;
+    document.querySelector('[data-thread]').dataset.thread = previous;
+    document.querySelector('[data-article]').dataset.article = previous;
+    link.setAttribute('aria-current', 'page');
+    link.closest('details').open = true;
+    for (const toggle of document.querySelectorAll('a[data-language-switch]')) {
+      const target = new URL(toggle.href);
+      target.searchParams.set('from', from);
+      target.hash = 'case-' + from;
+      toggle.href = target.href;
+    }
+  })();
+</script>}
+<style>
+    .older-threads { margin-block: 1.5rem; overflow-wrap: anywhere; }
+    .older-threads summary { cursor: pointer; }
+    .older-threads [aria-current] { font-weight: bold; text-decoration: underline; }
+</style>

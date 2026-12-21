@@ -1,5 +1,5 @@
 import { attachAssistant } from './library-assistant';
-import { articleHref, loadLibrary, topicName, type ArticleRecord } from '../data/reader';
+import { articleHref, loadLibrary, topicName, type ArticleRecord, type Chapter } from '../data/reader';
 
 const search = document.querySelector<HTMLInputElement>('#library-search')!;
 const results = document.querySelector<HTMLElement>('#library-results')!;
@@ -28,22 +28,34 @@ function rank(records: ArticleRecord[], query: string) {
     const title = normalize(row.title);
     const fields = [title, row.id.split(':')[1], row.byline, section(row),
       ...row.topics.map(id => topicName(id, lang))].join(' ').toLowerCase();
-    if (!words.every(word => fields.includes(word))) continue;
-    const score = title === query ? 4 : title.startsWith(query) ? 3 : title.includes(query) ? 2 :
+    const direct = words.every(word => fields.includes(word));
+    let score = title === query ? 6 : title.startsWith(query) ? 4 : title.includes(query) ? 3 :
       words.some(word => title.includes(word)) ? 1 : 0;
-    matches.push({ row, score });
+    let chapter: Chapter | undefined;
+    for (const section of row.chapters ?? []) {
+      const names = normalize(section.join(' '));
+      if (!words.every(word => fields.includes(word) || names.includes(word))) continue;
+      const exact = section.some(value => value && normalize(value) === query);
+      const weight = exact ? 5 : names.includes(query) ? 2 : 0;
+      if (direct && score >= weight) continue;
+      if (!chapter || weight > score) {
+        chapter = section;
+        score = weight;
+      }
+    }
+    if (direct || chapter) matches.push({ row, score, chapter });
   }
   return matches.sort((a, b) => b.score - a.score || Number(!!a.row.record) - Number(!!b.row.record));
 }
 
-function result(row: ArticleRecord) {
+function result(row: ArticleRecord, chapter?: Chapter) {
   const li = document.createElement('li');
   const link = document.createElement('a');
-  link.href = articleHref(row.id, lang);
+  link.href = articleHref(row.id, lang) + (chapter ? '#case-' + chapter[0] : '');
   const name = document.createElement('span');
   name.textContent = row.title;
   const meta = document.createElement('small');
-  meta.textContent = row.byline || section(row);
+  meta.textContent = chapter ? section(row) + ' · ' + chapter[1] : row.byline || section(row);
   link.append(name, meta);
   li.append(link);
   return li;
@@ -69,7 +81,7 @@ async function update() {
     summary.textContent = matches.length
       ? (zh ? '找到 ' + matches.length + ' 篇' : matches.length + (matches.length === 1 ? ' result' : ' results'))
       : (zh ? '没有找到文章，试试篇名、作者或主题。' : 'No matches. Try a title, author or topic.');
-    list.replaceChildren(...matches.slice(0, limit).map(({ row }) => result(row)));
+    list.replaceChildren(...matches.slice(0, limit).map(({ row, chapter }) => result(row, chapter)));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
   } catch {

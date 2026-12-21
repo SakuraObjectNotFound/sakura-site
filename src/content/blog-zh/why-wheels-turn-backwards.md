@@ -51,7 +51,7 @@ updatedDate: "2026-12-18"
 
 [采样定理图解](https://www.dspguide.com/ch3/2.htm) · [如何选择抗混叠滤波器](https://www.dspguide.com/ch3/5.htm)
 
-[照片里的像素去了哪里](/zh/blog/pixels-and-photo-size/) · [计算音频窗口数](/zh/blog/java-ai-workshop-audio-frames/)
+[照片里的像素去了哪里](/zh/blog/pixels-and-photo-size/) · [计算音频窗口数](/zh/blog/java-speech-pipeline-ledger/#case-java-ai-workshop-audio-frames)
 
 ## 读后有感
 

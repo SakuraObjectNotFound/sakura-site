@@ -1,0 +1,75 @@
+---
+title: "AI 做出的表格和小应用，交给下一位同事还能用吗"
+description: "从可改的公式到可恢复的交互状态，给生成界面设计第二次使用测试。"
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["AI 资讯", "OpenAI", "Google", "AI Research", "AI News"]
+draft: false
+ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "publisher": "Google"}
+---
+
+生成一个按部门汇总支出的工具。交给另一名同事加一行退款、改一个部门名、刷新页面。先记录每一步前后的原表，再看图表和操作区。静态截图里永远看不出新增行有没有进入汇总范围。
+
+各节月日对应 2026 年的公告或论文版本。以下练习由本站设计，用来复查这些技术在具体任务里的表现。
+
+<span id="case-ai-desk-excel-beta-formulas"></span>
+
+## 03-05 · ChatGPT for Excel 开始测试，工作簿里的公式也需要验收
+
+OpenAI 公布 ChatGPT for Excel 测试版，支持直接在工作簿中创建、修改和分析表格。对维护报表的人来说，变化在于建议可以落到实际单元格上。 [OpenAI · 2026-03-05](https://openai.com/index/chatgpt-for-excel/)
+
+**改动一格单价**
+
+先复制一份练习表，填上两项单价 10 和 20，数量分别是 2 和 3。请助手生成按数量计的总额。80 是第一道检查；把第二项数量改为 4，结果应变成 100。第二步能发现单元格里填的是固定数字还是引用原始数据的公式。
+
+<span id="case-ai-desk-sheets-canvas"></span>
+
+## 08-13 · Google Sheets 推出可交互的 Canvas，原表仍是核对起点
+
+Google 公布 Sheets canvas，使用者可以描述想要的界面，从表中数据生成交互应用。公告列出了当时的英文及账户范围，适用资格以各自账户为准。 [Google · 2026-08-13](https://blog.google/products-and-platforms/products/workspace/sheets-canvas-for-google-sheets-spreadsheets/)
+
+**两位同名来宾**
+
+给活动做座位表时，先在测试表放入两位同名来宾，另给各自不同的报名编号。拖动其中一人到另一桌，再回到原表，按编号检查两条记录。用姓名当唯一标识的界面，很容易在同名时改错行。
+
+<span id="case-ai-desk-business-agent-minis"></span>
+
+## 12-09 · Google 展示面向团队的 minis，重复工作如何交接
+
+Google 在扩展企业版 Gemini agent 时预览了称作 minis 的专用助手，列举入职流程、每周销售进展和发布准备等任务。公告区分了个人使用与团队协作的场景。 [Google · 2026-12-09](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/)
+
+**重放上周的周报**
+
+每周进展汇报是个容易看清边界的例子。先选一份获准共享的状态表，写明谁维护、何时截止、谁审核初稿。测试时故意留一项状态为空，观察助手能否把它留给负责人确认。一个固定的复核人能决定这份报告何时值得交给全组。
+
+<span id="case-ai-desk-playground-game-prototype"></span>
+
+## 10-07 · Google 发布 Playground 实验平台，用游戏规则检验提示词
+
+Google 推出实验性平台 Playground，使用者可以用文字描述创建游戏、试玩和分享。一个小型计分游戏适合观察文字要求怎样变成可操作的行为。 [Google · 2026-10-07](https://blog.google/innovation-and-ai/technology/ai/playground-experimental-gaming-platform/)
+
+**蓝、灰、蓝之后**
+
+试着把需求写成三条：“点蓝块加一分，点灰块不计分，达到 30 分就结束这一局。”试玩时依次点蓝、灰、蓝，核对分数是否为 1、1、2。再连续点到结束，记录比赛结束之后能否继续改变分数。三步操作就覆盖了正确输入、无效输入和终局。
+
+<span id="case-ai-research-2602-09856"></span>
+
+## 02-10 · Code2World 把下一屏写成可渲染的代码
+
+Code2World 用可渲染的代码表示界面变化。把弹窗的外观和它截住下一次点击的能力分别打分，截图只能回答前一个问题。
+
+**把按钮上的两个字换成长句**
+
+做一张订单页，点“退货”后弹出确认框。先对照预测画面检查订单号和按钮，再把按钮文案换成“确认退回这两件商品”。
+
+用同一段预测代码分别渲染 360 像素和 1024 像素宽的页面。把按钮是否可见、文字是否完整和弹框是否遮住总价分开记录，能从一次截图差异里找到要修的布局规则。
+
+[Code2World: A GUI World Model via Renderable Code Generation · arXiv v1 · 2026-02-10](https://arxiv.org/abs/2602.09856v1)
+
+## 读后有感
+
+我会让接手人做一次需求里没写明的小改动。能不能自己找到账目和规则，决定了工具下周还有没有人用。
+
+## 思考
+
+如果界面重建后丢失筛选条件，哪些数据还应该保持原样？

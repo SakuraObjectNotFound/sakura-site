@@ -1,0 +1,238 @@
+---
+title: "自动处理多少才划算？用错判代价挑分类阈值"
+description: "把精确率、覆盖率、校准和人审成本放进同一份影子评估。"
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["Java", "AI", "Decision Models", "AI News", "langchain4j"]
+draft: false
+---
+
+一百单里，方案甲放行 80 单，错 4 单。乙放行 60 单，错 1 单。若每次复核花 2 元，每次错放损失 20 元，甲花 120 元，乙花 100 元。两者的差额来自少犯三次错、多审二十单。把错放代价调到 10 元，顺序就会反过来。这里先假定复核能纠正全部错误。
+
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-decision-coverage`，运行 `java DecisionCoverage.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+
+<span id="case-java-decision-coverage"></span>
+
+## 复核单少了，为什么还要多排一个班
+
+上午有四件复核单，每件看两分钟。下午只有两件，但每件要调出原始凭证，平均九分钟。假设每个时段只安排了十二分钟的人工容量，先估算哪个时段会积压。
+
+```java
+import java.util.*;
+
+public class DecisionCoverage {
+  static long workload(List<String> decisions) {
+    return decisions.stream().filter("review"::equals).count();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = workload(List.of("review", "accept", "review"));
+    if (!Objects.equals(actual1, 2L)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = workload(List.of("accept"));
+    if (!Objects.equals(actual2, 0L)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+
+    long backlog = 0;
+    for (int[] shift : new int[][]{{4,2}, {2,9}, {1,3}}) {
+        long count = workload(java.util.Collections.nCopies(shift[0], "review"));
+        long minutes = count * shift[1];
+        backlog = Math.max(0, backlog + minutes - 12);
+        System.out.println(count + " " + minutes + " " + backlog);
+    }
+  }
+}
+```
+
+```text
+2
+0
+4 8 0
+2 18 6
+1 3 0
+```
+
+三列依次是件数、新增工作分钟和剩余工作分钟。上午闲下来的四分钟无法搬到下午，下午结束还差六分钟。第三班把积压与新来的三分钟一起做完。全天容量 36 分钟大于需求 29 分钟，中途依然有人等。
+
+这是允许工作跨班接续的估算。若一单必须由同一人连续处理，就得保留每单时长和到达时刻，按先后顺序排一次班，再看最老那单等了多久。
+
+完整示例 · `java-decision-coverage/DecisionCoverage.java`
+
+<span id="case-java-decision-precision"></span>
+
+## 各抽十单，为什么九成准确还会低估
+
+自动放行的一千单里，九百单来自常规队列，一百单来自特殊队列。每组随机抽十单，分别发现零次和两次错放。把两组直接相加得到九成，这个数适合写进全站报告吗？
+
+```java
+double routine = precision(10, 0).orElseThrow();
+double special = precision(8, 2).orElseThrow();
+double estimate = (900 * routine + 100 * special) / 1000;
+System.out.println(precision(18, 2).orElseThrow());
+System.out.println(estimate);
+System.out.println(precision(0, 0).isPresent());
+```
+
+**输出**
+
+```text
+0.9
+0.98
+false
+```
+
+抽样表里特殊单占一半，实际放行中只占一成。按队列规模还原，预计常规单有 900 单正确，特殊单有 80 单正确。98% 是按样本推算的点估计，十单全对仍可能来自有错误的队列。
+
+同时报告每层的放行量、抽样量和错放数。某层一单没审时，保留缺失状态并追加样本，别把它填成满分。被拒绝的单子要另抽，才能研究漏放。
+
+完整示例 · `java-decision-precision/DecisionPrecision.java`
+
+<span id="case-java-decision-cost"></span>
+
+## 多拦下六个好请求，能换回多少损失
+
+同一份人工标注上，宽松策略错放 3 次、错拒 2 次，严格策略错放 1 次、错拒 8 次。产品同学说严格策略总共错得更多。我们能算出在哪个价位该换策略吗？
+
+```java
+System.out.println(cost(3, 2) + " " + cost(1, 8));
+for (long price : new long[]{2, 3, 4}) {
+    long loose = 3 * price + 2;
+    long strict = price + 8;
+    System.out.println(price + " " + (loose - strict));
+}
+```
+
+**输出**
+
+```text
+17 13
+2 -2
+3 0
+4 2
+```
+
+把错拒一次的代价定为一个单位。变严格能省两次错放，却多付六次错拒。差额等于两倍错放单价减六，单价为三时正好抵消。原函数采用五倍，严格策略因此省四个单位。
+
+先让各业务组分别填出能接受的成本区间，再在同一批样本上重放。区间跨过三时，把两边的错误单列给决策人看，一张总分表会遮住这次翻转。
+
+完整示例 · `java-decision-cost/DecisionCost.java`
+
+<span id="case-java-decision-brier"></span>
+
+## 平均都报五成，哪一个更值得信任？
+
+十张工单分成两组，五张来自新入口，五张来自旧入口。前一组只有一张确实要升级处理，后一组有四张。模型 A 统一报 0.5，模型 B 在两组分别报 0.8 和 0.2。两者平均都报五成，能拿这件事说明预测一样好吗？
+
+```java
+for (double p : new double[]{0.5, 0.8, 0.2}) {
+    double loss = 0;
+    for (int i = 0; i < 5; i++) {
+        loss += brier(p, i == 0);
+        loss += brier(1 - p, i < 4);
+    }
+    System.out.printf(Locale.ROOT, "%.1f %.2f%n", p, loss / 10);
+}
+```
+
+**输出**
+
+```text
+0.5 0.25
+0.8 0.52
+0.2 0.16
+```
+
+第一列只列新入口的概率。第二行把高信心给错了组，十张中有八张各罚 0.64，两张各罚 0.04，合计 5.2。把两组的概率交换，损失立刻降到 1.6。三行的总体预测均值完全相同，差别全在概率跟谁配对。
+
+这里故意借用了本批的真实比例构造第三行。上线前我会先冻结概率，再用下周工单重算，并把没有回传结果的数量单列。拿答案调好概率再用同十张单宣布胜利，未免太照顾选手了。
+
+完整示例 · `java-decision-brier/DecisionBrier.java`
+
+<span id="case-java-decision-stratify"></span>
+
+## 每类取前两条，午后的故障就消失了
+
+上午和下午各有四张工单，类别顺序完全一致。设想新版本在午休时上线，下午的所有决定都需要回看。只保存类别计数的周报能告诉你样本跨过了发布时间吗？
+
+```java
+var am = List.of("yes","no","yes","no");
+var day = new ArrayList<>(am);
+day.addAll(am);
+System.out.println(sample(day, 2));
+System.out.println(sample(am, 2));
+for (int start : new int[]{0, 4}) {
+    System.out.println(start + " " + sample(day.subList(start, start + 4), 1));
+}
+```
+
+**输出**
+
+```text
+[yes, no, yes, no]
+[yes, no, yes, no]
+0 [yes, no]
+4 [yes, no]
+```
+
+按输入顺序取满每类配额，前四条已经把座位坐完。前两行一模一样，哪怕删掉整个下午也不会引起报表变化。按半天各取一条每类，总预算仍是四条，两个版本都留下了样本。
+
+若目标是估算错误率，还应在层内随机抽取并保存工单编号、抽样种子和各层总量。这里按时段切开只保证覆盖，仍会偏向每个时段较早到达的单子。
+
+完整示例 · `java-decision-stratify/DecisionStratify.java`
+
+<span id="case-java-decision-shadow"></span>
+
+## 影子版本零分歧，少处理了哪几单
+
+线上处理了三张单，影子版本只返回两张，其中一张甚至找不到对应的线上记录。周报写着“零分歧”。我们补上一列覆盖率，再把人工答案放到双方都答过的那一行。
+
+```java
+var live = Map.of("a","send", "b","hold", "c","send");
+var shadow = Map.of("a","send", "d","hold");
+var common = new TreeSet<>(live.keySet());
+common.retainAll(shadow.keySet());
+System.out.println(disagree(live, shadow));
+System.out.println(common.size() + "/" + live.size());
+System.out.println(disagree(Map.of("a","hold"), shadow));
+```
+
+**输出**
+
+```text
+0
+1/3
+1
+```
+
+可比较的只有 a，线上和影子都选择发送，人工却要求暂缓。b 和 c 在影子侧缺失，d 在生产侧没有配对。分歧计数为零同时遮住了两个问题，只有三分之一的数据可比，唯一可比的决定还一起错了。
+
+上线评审我会分列未配对原因、配对后的分歧率和抽审正确率。两边完全没有交集时标为不可比较，并核对请求编号与采集时间范围。
+
+完整示例 · `java-decision-shadow/DecisionShadow.java`
+
+<span id="case-release-lab-decision-threshold-review"></span>
+
+## 给带概率的分类结果留出人工复核区
+
+LangChain4j 1.21.0 公布了实验性的 DecisionModel，可以返回类型化答案与概率。是否把一条客服请求直接路由出去，还取决于你愿意承担哪种误分。 [langchain4j/langchain4j 1.21.0 · 2026-10-02](https://github.com/langchain4j/langchain4j/releases/tag/1.21.0)
+
+### 在复核区的两端各放一个样本
+
+从已经人工标注的请求中分出互不重叠的校准集和检查集。在校准集里按置信度分段，数清每段的样本数和判错数。先选一个人工复核门槛，再到检查集统计自动处理数、其中的错分数和留给人工的数量。文中门槛练习用预先记录的概率即可完成。
+
+## 参考资料
+
+- [Java 17 · List](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html)
+- [Spring AI 2.1.0 · Decision models and sessions](https://spring.io/blog/2026/11/20/spring-ai-2-1-0-GA-available-now/)
+- [Google · Precision & recall](https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall)
+- [Spring AI 2.1.0-RC2](https://spring.io/blog/2026/11/09/spring-ai-2-1-0-RC2-available-now/)
+- [scikit-learn · Brier score loss](https://scikit-learn.org/stable/modules/generated/sklearn.metrics.brier_score_loss.html)
+- [Java 17 · Map](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Map.html)
+
+## 读后有感
+
+我会先和复核人员谈一谈每天能接多少单。即使乙成本更低，四十单积压到第二天也会改变账本。
+
+## 思考
+
+如果退款和地址修改的错判损失差十倍，怎样拆分这张表？

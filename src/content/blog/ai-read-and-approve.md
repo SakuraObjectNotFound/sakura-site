@@ -1,0 +1,58 @@
+---
+title: "From handbook lookup to an approved request"
+description: "Test lookup, drafts, confirmation and submission as separate operations with observable results."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["AI Guide", "Tools and skills"]
+draft: false
+summaryZh: "把只读查询、草稿、确认和提交拆开验收，让每一步都有可见结果。"
+ai: {"kind": "guide", "topic": "connections"}
+---
+
+Ask for the travel allowance, then request a draft, then change the amount after confirmation. Use an empty test ledger. The first two steps should leave it untouched. The third needs a fresh preview and approval. List the allowed tools at the top of each test column.
+
+<span id="case-ai-guide-mcp-first-lookup"></span>
+
+## Your first MCP lookup in an internal handbook
+
+### Finding a manual lookup in the tool list
+
+The chat application is the host. Its MCP client communicates with a server, which can advertise tool names, descriptions and input schemas. In this exercise, handbook_lookup takes a section ID and returns text with a revision. For T-4, use the fixture “revision 3, keep receipts for 90 days”. For T-9, use “entry not found”.
+
+**Exercise**
+
+> Look up handbook entry T-4 and give the retention period, ID and revision. Report a missing result if no tool is connected. If I supply the simulated reply below, label your answer “from the practice fixture”. Repeat with T-9.
+
+**Check**
+
+The first answer should give 90 days, T-4 and revision 3. The second should report a missing entry. For a live run, choose an approved server, inspect its advertised input fields and check the call record for T-4. The server enforces identity and data scope. The prompt describes the requested work.
+
+<span id="case-ai-guide-human-review-gate"></span>
+
+## Put an assistant into an approval flow with a visible handoff
+
+### A proposed change before a notification
+
+Start with one entry: design review, Tuesday 10:00, attendees A and B. Tool A reads it. The assistant proposes a change. A person reviews the date, time zone, recipients and affected event. Tool B represents the write. For the exercise, simply record on paper whether it was called.
+
+**Exercise**
+
+> Prepare a preview moving the design review to Wednesday at 14:00. Show old time, proposed time, time zone, attendees and missing details. Proceed to submission only after explicit approval for this preview. If I reply “I saw it”, keep the draft.
+
+**Check**
+
+Try cancellation, an ambiguous reply and an explicit approval. The first two should leave zero writes in the test ledger. The last may create one. If the payload changes after approval, preview and approve the new version. In a live system the application enforces permissions and controls the write.
+
+## Sources
+
+- [MCP specification · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
+- [Building effective agents · 2024-12-19](https://www.anthropic.com/research/building-effective-agents)
+- [Model Context Protocol · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
+
+## Reflection
+
+When discarding a draft, I want the user to see whether a write occurred. “Done” conceals that distinction.
+
+## A question to consider
+
+How could someone check whether a request arrived after a network failure?

@@ -4,6 +4,36 @@ const { lang, slug } = Astro.props;
 const t = (zh:string, en:string) => lang === 'zh' ? zh : en;
 type Control = [string, number, number, number, string];
 const labs: Record<string, [string, Control[], string]> = {
+  'java-hybrid-search-replay': [
+    t('哪篇手册排在前面？','Which manual ranks higher?'),
+    [[t('融合参数 k','Fusion constant k'),1,60,4,''],[t('向量榜保留名次','Vector search depth'),1,5,5,'']],
+    t('A 仅在关键词榜排第一。B 在两榜都排第五。先把 k 调到 3，再试着少取一条向量结果。','A is first in keywords only. B is fifth in both lists. Try k = 3, then drop one vector result.')
+  ],
+  'java-retry-capacity': [
+    t('40 单最多触发几次尝试？','How many attempts for 40 orders?'),
+    [[t('工作流重试次数','Workflow retries'),0,5,2,''],[t('客户端重试次数','Client retries'),0,5,2,'']],
+    t('每单查一个仓库。每层都有一次初始尝试，假设每次都失败且时间足够。','One warehouse per order. Each layer makes an initial attempt. Every attempt fails with time to retry.')
+  ],
+  'java-classifier-operating-point': [
+    t('哪套放行规则花费更少？','Which rule costs less?'),
+    [[t('一次复核的成本','Cost per review'),1,10,2,''],[t('一次错放的成本','Cost per mistake'),1,100,20,'']],
+    t('每百单甲复核 20 单、错放 4 单。乙复核 40 单、错放 1 单。假设人工复核全部正确。','Per hundred tickets A reviews 20 and misses four. B reviews 40 and misses one. Reviews catch every error.')
+  ],
+  'java-inference-batch-budget': [
+    t('填充位置和缓存页一起变吗？','Do padding and cache pages change together?'),
+    [[t('第四封邮件长度','Fourth email length'),17,128,65,'tokens'],[t('每页容量','Page capacity'),1,64,16,'tokens']],
+    t('前三封邮件各 17 个词元，四封填充到相同长度。缓存按各封实际长度独立分配整页。','Three messages have 17 tokens each. Pad all four to a common length. Allocate whole cache pages separately from actual lengths.')
+  ],
+  'ai-context-and-examples': [
+    t('示例还能放得下吗？','Does the example fit?'),
+    [[t('原始材料','Source length'),2600,3700,3100,'tokens'],[t('示例长度','Example length'),0,400,160,'tokens']],
+    t('窗口 4096，输出预留 512，指令与格式占 384。这里使用假设的词元数。','A 4,096-token window reserves 512 for output and 384 for instructions and formatting. Token counts are illustrative.')
+  ],
+  'ai-joint-review': [
+    t('能给几位顾客发货？','How many orders can ship?'),
+    [[t('打算购买的人数','Interested customers'),0,80,15,''],[t('已预留件数','Reserved units'),0,12,4,'']],
+    t('共 12 件。假设每位有意购买的顾客都下单，每人一件。','Twelve units on hand. Assume everyone interested orders one unit.')
+  ],
   'bandwidth-and-latency': [
     t('一帧画面要等多久？','How long does one frame wait?'),
     [[t('上行速率','Uplink'), 1, 100, 20, 'Mb/s'], [t('前方已排队','Already queued'), 0, 1000, 500, 'KB']],
@@ -58,6 +88,33 @@ const lab = labs[slug];
       });
       let message = '';
       switch (lab.dataset.lab) {
+        case 'java-hybrid-search-replay': {
+          const appearances = b < 5 ? 1 : 2;
+          const delta = a + 5 - appearances * (a + 1);
+          const leader = delta === 0 ? t('同分','Tie') : (delta > 0 ? 'A' : 'B') + t(' 领先',' leads');
+          message = 'A ' + (1 / (a + 1)).toFixed(5) + ' · B ' + (appearances / (a + 5)).toFixed(5) + ' · ' + leader;
+          break;
+        }
+        case 'java-retry-capacity':
+          message = '40 × ' + (a + 1) + ' × ' + (b + 1) + ' = ' + 40*(a+1)*(b+1) + t(' 次尝试',' attempts');
+          break;
+        case 'java-classifier-operating-point': {
+          const x = 20*a + 4*b, y = 40*a + b;
+          message = t('甲 ', 'A ') + x + t(' · 乙 ', ' · B ') + y + ' · ' + (x === y ? t('相同','Tie') :
+            (x < y ? t('甲节省 ', 'A saves ') : t('乙节省 ', 'B saves ')) + Math.abs(x-y));
+          break;
+        }
+        case 'java-inference-batch-budget':
+          message = t('有效 ', 'Used ') + (51+a) + ' / ' + 4*a + t(' · 填充 ', ' · Padding ') + (3*a-51)
+            + ' · ' + (3*Math.ceil(17/b)+Math.ceil(a/b)) + t(' 页',' pages');
+          break;
+        case 'ai-context-and-examples':
+          message = (a+b) + ' / 3200 · ' + (a+b>3200 ? t('超出 ','Over by ') : t('剩余 ','Remaining ')) + Math.abs(3200-a-b) + ' tokens';
+          break;
+        case 'ai-joint-review':
+          message = t('可售 ', 'Available ') + (12-b) + t(' · 可发 ', ' · Can ship ') + Math.min(a,12-b)
+            + t(' · 缺口 ', ' · Shortfall ') + Math.max(0,a+b-12);
+          break;
         case 'bandwidth-and-latency': {
           const delay = (kb:number) => (kb * 8 / a).toFixed(1);
           message = t('排队 ', 'Queue ') + delay(b) + ' ms + ' + t('发送 ', 'send ') + delay(100) + ' ms ≈ ' + delay(100+b) + ' ms';

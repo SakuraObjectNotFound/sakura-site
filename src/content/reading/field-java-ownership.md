@@ -1,0 +1,133 @@
+---
+category: "technology"
+weight: 31
+publicDomain: false
+sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.html"
+sourceDate: "2026-12-22"
+titleZh: "谁还能改这份数据，谁负责关掉资源"
+descriptionZh: "从输入过滤、记录类和集合视图读到请求上下文与堆外内存的生命周期。"
+bylineZh: "objectnotfound"
+signalZh: "JEP 290 · JEP 415 · JEP 395 · JEP 431 · JEP 485 · JEP 390 · JEP 506 · JEP 421 · JEP 454"
+sourceLabelZh: "对照文档 · JEP 290"
+readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
+authorNoteZh: "接口写着只读时，我仍会问上游有没有保留另一条写入路径。拿到一个视图，下一秒看见的内容就可能变了。"
+questionZh: "若摘要程序改成异步，哪部分数据要在交接前做快照？"
+titleEn: "Who can mutate the data and who closes the resource?"
+descriptionEn: "Follow ownership from input filters and record fields to request scope and off-heap memory."
+bylineEn: "objectnotfound"
+signalEn: "JEP 290 · JEP 415 · JEP 395 · JEP 431 · JEP 485 · JEP 390 · JEP 506 · JEP 421 · JEP 454"
+sourceLabelEn: "Reference · JEP 290"
+readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
+authorNoteEn: "Even for a read-only interface I ask whether the producer still holds a writer. A view can change under a reader’s feet."
+questionEn: "What needs a snapshot before handing the work to an asynchronous summariser?"
+---
+
+A request reads rows into a record, gives a reversed sequence to a summariser and closes the file. Append a row after handoff and try a read after close. Predict which values must stay fixed and which operations must fail explicitly. Visibility and lifetime need separate columns.
+
+<span id="case-031-jep-290"></span>
+
+## JEP 290 · Filter Incoming Serialization Data
+
+ObjectInputFilter can examine class information and limits such as depth, references and array length as reading proceeds. Try a normal saved document against the proposed limits before enabling them for old archives.
+
+A snapshot containing a thousand small rows and another containing one deeply nested row can be almost the same size on disk. Run both fixtures through the filter and record which limit determined each result.
+
+Two graphs can have the same depth. Add a thousand siblings to one and compare the reference count with the depth reading.
+
+[Oracle · JDK 17 · ObjectInputFilter.checkInput](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.html)
+
+<span id="case-057-jep-415"></span>
+
+## JEP 415 · Context-Specific Deserialization Filters
+
+A filter factory can select or combine filters according to context when a stream is created or its filter changes. Keep a test fixture for each origin, including an object accepted only in the internal format.
+
+Send a valid snapshot fixture through both entry points. Keep separate assertions for the internal accept and external reject, alongside a partner document both parties agree should pass the external policy.
+
+Use the same small fixture in import and cache reads. Record both the filter selected and its verdict to distinguish selection errors from rule errors.
+
+[Oracle · JDK 17 · ObjectInputFilter.Config · serialFilterFactory](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.Config.html)
+
+<span id="case-052-jep-395"></span>
+
+## JEP 395 · Records
+
+A final component can still refer to a mutable list. Construct a record, modify the caller's list, and decide whether its constructor should take a defensive copy.
+
+For a record containing `List<String>`, create it from a mutable list and append a tag to the original. If the record must represent a snapshot, copying with `List.copyOf` in the constructor fixes this particular source of change.
+
+After List.copyOf, mutate a field of an element. A stable list of references can still expose changes to the objects it contains.
+
+[Oracle · JDK 17 · Record Classes](https://docs.oracle.com/en/java/javase/17/language/records.html)
+
+<span id="case-060-jep-431"></span>
+
+## JEP 431 · Sequenced Collections
+
+Take a modifiable list, get its reversed view and change the original. Compare what a caller sees through that view with what it sees through a separately copied list.
+
+Begin with A and B and obtain a reversed view, then append C to the original. The first element of the view becomes C, while an earlier independent copy still begins with B.
+
+For a mutable list, add C at the front of its reversed view and inspect the original tail. Keep a List.copyOf snapshot for comparison.
+
+[Oracle · JDK 21 · SequencedCollection.reversed](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/SequencedCollection.html)
+
+<span id="case-068-jep-485"></span>
+
+## JEP 485 · Stream Gatherers
+
+Feed five numbered items into fixed windows of two and inspect the final, shorter window. Then decide whether the next stage should keep it, pad it or wait for more data elsewhere.
+
+For input 1, 2, 3, 4, 5, fixed windows of two produce [1, 2], [3, 4] and [5]. Send that last window through the actual writer; a writer expecting pairs may require an explicit flush rule.
+
+Switch to sliding windows of width two. Five numbers now make four pairs. Summing all windows counts the middle values twice.
+
+[Oracle · JDK 24 · Gatherers.windowFixed / windowSliding](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/stream/Gatherers.html)
+
+<span id="case-050-jep-390"></span>
+
+## JEP 390 · Warnings for Value-Based Classes
+
+Synchronising on instances such as boxed primitives can trigger warnings under the changes in this JEP. Give a shared counter an explicitly owned lock and compare how easy it is to describe who shares it.
+
+Give each counter a private final Object used only for locking. Two counters initialised to the same numeric value now have an explicit and testable decision about whether they may run concurrently.
+
+Use a private final Object as the lock and check that reads and writes take that same lock. Equal values can have distinct identities.
+
+[Oracle · JDK 17 · Value-based Classes](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/doc-files/ValueBased.html)
+
+<span id="case-069-jep-506"></span>
+
+## JEP 506 · Scoped Values
+
+A request handler can bind a trace identifier for callees to read. Their method signatures stay the same. Nest a second binding and check which identifier is visible before, during and after that inner call.
+
+Bind outer at the request boundary and inner around one nested operation. A reader immediately before, inside and after that operation should see outer, inner and outer in that order, including when control leaves the inner scope by an exception that the caller handles.
+
+Throw inside a nested binding and read again after catching the exception outside it. The outer value should be visible again.
+
+[Oracle · JDK 25 · ScopedValue.where](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)
+
+<span id="case-059-jep-421"></span>
+
+## JEP 421 · Deprecate Finalization for Removal
+
+A resource holder can expose close and be used in try-with-resources. Test both the normal return and an exception halfway through processing, checking that the underlying resource is released in both cases.
+
+Inject a parser failure immediately after opening a small file. A test double that counts close calls can verify ownership immediately.
+
+If reading and closing both fail, inspect the primary exception and getSuppressed(). Keep the close failure in the test evidence too.
+
+[Oracle · JDK 21 · Object.finalize](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html)
+
+<span id="case-064-jep-454"></span>
+
+## JEP 454 · Foreign Function & Memory API
+
+Allocate two small segments in one confined arena, close it and observe what later access reports. A native call receiving an address also needs an agreement about how long it may keep it.
+
+Two segments allocated from one arena share a lifetime even when their lengths differ. A test that closes the arena and then attempts to read either segment makes that relationship observable directly.
+
+A slice changes the visible range. To keep four bytes beyond the arena’s lifetime, copy them to independent storage before closing it.
+
+[Oracle · JDK 22 · Arena.close](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/Arena.html)

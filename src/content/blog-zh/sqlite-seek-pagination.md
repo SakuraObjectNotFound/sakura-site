@@ -84,7 +84,7 @@ print(measure(seek, last)[0])
 
 [SQLite 行值比较](https://www.sqlite.org/rowvalue.html) · [查询规划](https://www.sqlite.org/queryplanner.html) · [读执行计划](https://www.sqlite.org/eqp.html)
 
-[提交后重试为何重复发帖](/zh/blog/idempotent-retries-sqlite/) · [给工具列表传递游标](/zh/blog/java-tool-pagination/)
+[提交后重试为何重复发帖](/zh/blog/idempotent-retries-sqlite/) · [给工具列表传递游标](/zh/blog/java-tool-result-delivery/#case-java-tool-pagination)
 
 ## 读后有感
 

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { mergedHref } from '../data/series.mjs';
 import { discussions } from '../community/discussions';
 import CommunityPanel from './CommunityPanel.astro';
 import { communityCopy } from '../community/copy';
@@ -33,7 +34,7 @@ const t = communityCopy[lang];
           <small><time datetime={d.date}>{d.date}</time> · arXiv</small>
           <h3><a href={forumHref(lang, 'technology') + '&discuss=' + d.slug + '#community'}>{d[lang].title}</a></h3>
           <p>{d[lang].detail}</p>
-          <a href={(lang === 'zh' ? '/zh' : '') + '/blog/' + d.slug + '/'}>{lang === 'zh' ? '站内解读' : 'Read the article'}</a>
+          <a href={mergedHref(d.slug, lang) ?? (lang === 'zh' ? '/zh' : '') + '/blog/' + d.slug + '/'}>{lang === 'zh' ? '站内解读' : 'Read the article'}</a>
           <a href={d.source}>{lang === 'zh' ? '论文原文' : 'Read the paper'}</a>
         </article>
       ))}</div>

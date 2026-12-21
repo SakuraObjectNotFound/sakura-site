@@ -76,10 +76,10 @@ class Wire {
 
 我会留下三类输入。第一类刚好等于边界，第二类只多一个 ASCII 字节，第三类显示相同但采用不同的 Unicode 表示。再给每一类套上真正的序列化配置，用同一份待发送字节数组做检查和发送。这样，以后有人升级库、打开非 ASCII 转义，测试会在发布前准确指出哪条消息长胖了。
 
-[Java 17 字符串](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode 字素边界](https://www.unicode.org/reports/tr29/) · [JSON 字符串规则](https://www.rfc-editor.org/rfc/rfc8259.html) · [搜索词里的组合重音](/zh/blog/java-workshop-nfc/)
+[Java 17 字符串](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html) · [Unicode 字素边界](https://www.unicode.org/reports/tr29/) · [JSON 字符串规则](https://www.rfc-editor.org/rfc/rfc8259.html) · [搜索词里的组合重音](/zh/blog/java-text-import/#case-java-workshop-nfc)
 
 ## 资料与延伸阅读
-- [从二分查找的负值还原插入点](/zh/blog/java-workshop-binary-search/)
+- [从二分查找的负值还原插入点](/zh/blog/java-lookup-boundaries/#case-java-workshop-binary-search)
 - [2026-10 教程归档](/zh/blog/month/2026-10/)
 
 ## 读后有感

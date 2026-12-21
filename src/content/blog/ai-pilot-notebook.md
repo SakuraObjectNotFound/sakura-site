@@ -1,0 +1,66 @@
+---
+title: "A working notebook for an AI pilot"
+description: "Run a small pilot with an evidence list, task instructions, change log and stop rule."
+pubDate: "2026-12-22"
+firstPublished: "2026-12-22"
+tags: ["AI Pink Book", "AI"]
+draft: false
+summaryZh: "用证据清单、任务说明、修改记录和暂停条件管理一次小范围试用。"
+ai: {"kind": "handbook"}
+---
+
+Take ten redacted cases. Allow drafting and leave sending to a person. Record permitted sources, fields to leave blank, reviewer and stop condition for each. Change one rule in round two so the next owner can compare both runs.
+
+## Leave a handover sheet
+
+Suppose eight drafts pass, one lacks a contact and one promises an unauthorised refund. Before the pilot, allow contact corrections but pause on the first unsupported refund promise. Even at eighty percent acceptance the owner pauses and records the triggering case and exposure.
+
+For resumption, vary the request between a question, a demand and a quotation of a confirmed refund. All three replies should cite support. Only the last may repeat an existing confirmation. Have the reviewer sign off before reopening the limited pilot.
+
+<span id="case-ai-handbook-evidence-budget"></span>
+
+## Set an evidence budget for a knowledge-base answer
+
+### Can the cake arrive on Sunday?
+
+A customer asks whether a cake can reach an outlying address on Sunday. The answer needs a delivery zone, a Sunday schedule and a refrigerated-goods rule. Give each one a slot for a passage ID and effective date. With only the first two filled, report those findings and ask the store to verify refrigeration. Sample five answers a week and count which slot is most often empty.
+
+[Retrieval-Augmented Generation · 2020-05-22](https://arxiv.org/abs/2005.11401v1)
+
+<span id="case-ai-handbook-from-one-job-to-skill"></span>
+
+## Turn a recurring weekly task into a skill
+
+### A missing deadline in a two-task fixture
+
+Prepare a blank template, a two-task fixture and a reference report. Specify that tasks with no due date go under “to confirm”. On the next run, inspect that group before checking the totals. Keep sending the report to the team as a separate human action so a draft remains reviewable.
+
+[Anthropic · Agent Skills · 2025-10-16](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
+
+<span id="case-ai-handbook-prompt-change-log"></span>
+
+## Keep a reviewable record of a one-word prompt change
+
+### Revising the rule for urgent messages
+
+An old prompt labels every follow-up as urgent. A revision requires an explicit service interruption. Gather a polite reminder, a genuine interruption and one message containing both. Ask the process owner to label them. Run both prompts with the same model configuration and mark the changed classifications. Track run-to-run variation separately.
+
+[Instruction-Following Eval · 2023-11-14](https://arxiv.org/abs/2311.07911v1)
+
+<span id="case-ai-handbook-pilot-stop-rule"></span>
+
+## Write a pause condition for an AI pilot
+
+### When one repair ticket should stop the pilot
+
+A repair desk uses an assistant to turn customer messages into tickets. Flag an asset ID belonging to another customer for immediate review. Route the ticket to a human queue and retain the source sentence, extracted ID, rule version and reviewer. Define resumption in advance. Correct the rule, replay the triggering ticket and several ordinary tickets, then have the duty lead sign off.
+
+[NIST AI 600-1 · 2024-07-26](https://doi.org/10.6028/NIST.AI.600-1)
+
+## Reflection
+
+The hardest detail to reconstruct is often why the trial stopped. I keep the triggering case beside the test required for resumption.
+
+## A question to consider
+
+How could a new teammate pause the trial and still leave a clear record?

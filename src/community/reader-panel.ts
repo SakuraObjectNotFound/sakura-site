@@ -206,7 +206,7 @@ export function startReader(root: HTMLElement) {
       const cap=saved ? bookmarkLimit : historyLimit;
       for (const item of rows.slice(0,cap)) {
         const rec=index.get(item.article); const li=element('li'); const details=element('div');
-        details.append(rec ? link(articleHref(rec.id,lang),rec.title) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
+        details.append(rec ? link(articleHref(item.article,lang),rec.chapters?.find(([id]) => item.article.endsWith(':' + id))?.[1] ?? rec.title) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
         if (item.seconds) details.append(element('small',tr('累计阅读 ','Active reading · ')+duration(item.seconds)));
         li.append(details);
         if (saved) li.append(button(tr('取消收藏','Remove bookmark'),() => void change({action:'bookmark',article:item.article,enabled:false})));

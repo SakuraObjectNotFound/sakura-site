@@ -1,3 +1,11 @@
+import { blogGuides, readingGuides } from './guides.mjs';
+
+function aliases(guides) {
+  return Object.entries(guides).flatMap(([slug, former]) => former.map(id => [id, slug]));
+}
+
+export const mergedReadings = new Map(aliases(readingGuides));
+
 // One reader ID per historic sample, one public comparison page per family.
 export function labHref(slug, lang) {
   return (lang === 'zh' ? '/zh' : '') + '/labs/' + familyOf(slug) + '/?case=' + slug;
@@ -36,6 +44,7 @@ export function excludedPage(url) {
 
 // Historical article IDs remain valid for bookmarks and their discussion threads.
 export const mergedArticles = new Map([
+  ...aliases(blogGuides),
   ['ai-onnx-flatten-axis0', 'ai-onnx-flatten-axis1'],
   ['ai-onnx-flatten-axis2', 'ai-onnx-flatten-axis1'],
   ['ai-onnx-flatten-axis3', 'ai-onnx-flatten-axis1'],
@@ -46,7 +55,8 @@ export const mergedArticles = new Map([
   ['java-extract-cents', 'java-workshop-money-scale'],
 ]);
 
-export function mergedHref(slug, lang) {
-  const target = mergedArticles.get(slug);
-  if (target) return (lang === 'zh' ? '/zh' : '') + '/blog/' + target + '/?from=' + slug + '#case-' + slug;
+export function mergedHref(slug, lang, section = 'blog') {
+  const aliases = section === 'blog' ? mergedArticles : section === 'reading' ? mergedReadings : null;
+  const target = aliases?.get(slug);
+  if (target) return (lang === 'zh' ? '/zh' : '') + '/' + section + '/' + target + '/?from=' + slug + '#case-' + slug;
 }

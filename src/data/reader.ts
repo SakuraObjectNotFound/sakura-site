@@ -1,8 +1,9 @@
-import { isRecord, labHref, mergedHref, mergedArticles } from './series.mjs';
+import { isRecord, labHref, mergedHref, mergedArticles, mergedReadings } from './series.mjs';
 import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
-export type ArticleRecord = { id: string; title: string; ai?: boolean; record?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
+export type Chapter = [id: string, title: string, formerTitle?: string];
+export type ArticleRecord = { id: string; chapters?: Chapter[]; title: string; ai?: boolean; record?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
 export type ReaderItem = { article: string; saved: number; seconds: number; last_read: number };
 export type ReaderProfile = { member: number; topics: string[]; tracking: boolean; epoch: number; now: number; items: ReaderItem[] };
 
@@ -26,7 +27,7 @@ export const topics: Record<string, string[]> = topicLabels;
 export const topicName = (id: string, lang: Language) => topics[id]?.[lang === 'zh' ? 0 : 1] ?? id;
 export function articleHref(id: string, lang: Language) {
   const [section, slug] = id.split(':');
-  const merged = section === 'blog' && mergedHref(slug, lang);
+  const merged = mergedHref(slug, lang, section);
   if (merged) return merged;
   if (section === 'blog' && isRecord(slug)) return labHref(slug, lang);
   return (lang === 'zh' ? '/zh/' : '/') + section + '/' + slug + '/';
@@ -61,6 +62,10 @@ export function profileIndex(records: ArticleRecord[]) {
   for (const [from, to] of mergedArticles) {
     const current = index.get('blog:' + to);
     if (current) index.set('blog:' + from, current);
+  }
+  for (const [from, to] of mergedReadings) {
+    const current = index.get('reading:' + to);
+    if (current) index.set('reading:' + from, current);
   }
   return index;
 }

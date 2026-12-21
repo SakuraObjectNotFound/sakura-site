@@ -108,7 +108,7 @@ I also test a negative reversal for sign and unit preservation. A value already 
 ## Sources and further reading
 
 - [Java SE 17 · BigDecimal](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/math/BigDecimal.html)
-- [Checking halfway cases in decimal rounding](/blog/java-workshop-round-even/)
+- [Checking halfway cases in decimal rounding](/blog/java-decimal-billing/#case-java-workshop-round-even)
 - [2026-08 tutorial archive](/blog/month/2026-08/)
 
 ## Reflections
