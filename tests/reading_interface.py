@@ -431,7 +431,16 @@ class ReadingInterface(unittest.TestCase):
                 button.click()
                 self.page.reload()
                 expect(button).to_have_attribute("aria-pressed", "true")
-                expect(self.page.locator(f'[data-article-grid] a[href$="/{slug}/"]')).to_be_visible()
+                target = self.page.locator(f'[data-article-grid] a[href$="/{slug}/"]')
+                count = self.page.locator("[data-article-count]")
+                expect(count).to_contain_text("已显示" if prefix else "Showing")
+                more = self.page.locator("[data-article-more]")
+                cards = self.page.locator("[data-article-grid] .post-card-link")
+                while not target.count() and more.is_visible():
+                    previous = cards.count()
+                    more.click()
+                    expect(cards.nth(previous)).to_be_visible()
+                expect(target).to_be_visible()
 
     def test_directory(self):
         page = self.page

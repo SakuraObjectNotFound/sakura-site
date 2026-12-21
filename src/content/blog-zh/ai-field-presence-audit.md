@@ -1,0 +1,60 @@
+---
+title: "AI 抄表时，空白、零和没找到这一栏该怎么存？"
+description: "用七条 JSON 检查报名表里的剩余名额，找出 Python 默认值吞掉零的那一步。"
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+ai: {"kind":"lab"}
+tags: ["AI 实践","Python","JSON","Document AI"]
+featured: false
+draft: false
+---
+
+报名表上写着「剩余名额 0」。助手把它读成了数字零，网页却显示「待确认」。查到最后，模型、接口和数据库都给了同一个答案，最后一行显示代码把它换掉了。
+
+[Dharma Field Extractor 的介绍](https://huggingface.co/blog/Dharma-AI/dharma-field-extractor)讨论了开放抽取和按指定结构填写字段两种方式。用指定结构接收结果时，先给每个状态一个处理办法。下面是这张报名表自己的约定。
+
+## 一列数据的四个去处
+
+- 缺少 `seats` 键，回头检查是否拿到了正确版本的表。
+- 有键且值为 `null`，保留未知，等工作人员补录。
+- 非负整数是有效名额，零表示满员。
+- 布尔值、空字符串、数字字符串和负数进入复核。
+
+保存为 `field_states.py`，执行 `python field_states.py`。
+
+```python
+import json
+
+def inspect(row):
+    if "seats" not in row:
+        return "missing"
+    v = row["seats"]
+    if v is None:
+        return "unknown"
+    if type(v) is int and v >= 0:
+        return "known:" + str(v)
+    return "review"
+
+for raw in ['{}', '{"seats":null}', '{"seats":0}', '{"seats":false}',
+            '{"seats":""}', '{"seats":"0"}', '{"seats":4}']:
+    row = json.loads(raw)
+    print(repr(row.get("seats") or "?"), inspect(row))
+```
+
+前四行左侧全部打印问号。`or` 用真值决定是否取备用值，缺键、空值、零和 False 在这里走了同一条路。看右侧，第三行已经恢复了 `known:0`，第四行进入 review。
+
+## 为什么要专门测 false
+
+[Python 的 JSON 解码表](https://docs.python.org/3/library/json.html)列出了数字和布尔值对应的 Python 类型。试着把 `type(v) is int` 改为 `isinstance(v, int)`。由于 bool 是 int 的子类，False 会通过类型和非负检查。恢复原来的判断，再给样本加上 `{"seats":-1}`，预期要复核。
+
+如果上游明确允许数字字符串，先单独写转换规则，保留原始值和转换记录。导出前再统计一次满员、未知和缺栏的数量。这样能定位零是在哪一层消失的。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261221.zip) · `field_states.py`
+
+## 读后有感
+
+我会把已满员的活动放在第一张验收表里。零是这张表最有用的一条消息，丢掉它会让读者白跑一趟。
+
+## 思考
+
+如果旧版报名表压根没有名额栏，新版却要求必填，同一个 missing 状态要怎样结合表单版本分流？

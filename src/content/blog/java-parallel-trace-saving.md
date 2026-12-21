@@ -1,0 +1,61 @@
+---
+title: "Why a 40 ms search improvement saves the user only 20 ms"
+description: "Redraw a parallel request timeline and calculate the visible savings from two proposed changes."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["Engineering","Java","Latency","Tracing"]
+featured: false
+draft: false
+summaryZh: "重画一条并行请求的时间线，算出两种优化各自影响的等待时间。"
+---
+
+An assistant spends 10 ms preparing a question, then starts a knowledge search and a profile lookup together. Once both finish, it takes 20 ms to render a card. Two proposals each cut 40 ms from one step. Which would you try first?
+
+[OpenAI’s performance engineering account](https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast) describes putting traces and deployment changes on a timeline. We can practise with a fictional pair of branches.
+
+## Mark the finish times
+
+Search takes 90 ms and the profile lookup takes 70 ms. Starting at 10 ms, they finish at 100 and 80 respectively. The later finish sets the start of rendering. The user sees a card at 120 ms.
+
+Save as `TraceSaving.java` and run `java TraceSaving.java` with JDK 17.
+
+```java
+public class TraceSaving {
+    record Run(int setup, int search, int profile, int render) {
+        int elapsed() { return setup + Math.max(search, profile) + render; }
+        int work() { return setup + search + profile + render; }
+    }
+    public static void main(String[] args) {
+        Run base = new Run(10, 90, 70, 20);
+        for (Run run : new Run[]{base, new Run(10, 90, 30, 20),
+                                 new Run(10, 50, 70, 20)}) {
+            System.out.printf("work=%d elapsed=%d saved=%d%n",
+                run.work(), run.elapsed(), base.elapsed() - run.elapsed());
+        }
+    }
+}
+```
+
+| Change | Sum of durations | Elapsed | User saving |
+| --- | ---: | ---: | ---: |
+| Original | 190 | 120 | 0 |
+| Cut profile time by 40 | 150 | 120 | 0 |
+| Cut search time by 40 | 150 | 100 | 20 |
+
+The `work` column adds stage durations, including any waits. CPU consumption needs its own measurement. The second change brings search down to 50 ms. The 70 ms profile lookup now determines when rendering begins.
+
+## Check a real trace
+
+Locate each start and finish and the instant the consumer actually reads both results. If the profile request queues for 30 ms before starting, it finishes at 110 ms. Comparing raw durations would omit the 30 ms offset on that branch. Compare finish times instead.
+
+Replay both changes on the same requests and compute each request’s saving before summarising the distribution. If profile details can arrive later, try displaying the search card first. Record time to first use and time to completion separately.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `TraceSaving.java`
+
+## Reflection
+
+I would keep the zero in the table. Reducing backend load and getting a result to this particular reader sooner deserve separate acceptance criteria.
+
+## A question to consider
+
+With the profile branch starting 30 ms late, which single change would deliver the card earlier?

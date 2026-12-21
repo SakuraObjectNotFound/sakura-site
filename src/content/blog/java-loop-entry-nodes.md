@@ -1,0 +1,61 @@
+---
+title: "Two incoming edges can share one loop entry in a Java compiler"
+description: "Move one edge in a four-node control-flow graph and trace the path that bypasses the loop header."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["Engineering","Java","JIT","Control flow"]
+featured: false
+draft: false
+summaryZh: "用四个节点画出两张控制流图。只移动一条边，看看哪一次可以绕过循环头。"
+---
+
+While reading [Inside Java’s account of irreducible control flow](https://inside.java/2026/12/03/irreducibility-in-jit/), draw four nodes labelled X, Y, A and B. Circle A and B. Add `A → B` and `B → A`. Each node in the circle can reach the other.
+
+Assume execution can reach X and Y independently from outside the circle. Draw X to A and Y to A. Cover A with a finger. Every route from outside to B is now blocked.
+
+## Move the second arrow to B
+
+Keep X pointing to A. Move the end of the arrow from Y to B. Cover A again and you can still reach B from Y. Cover B and X still leads to A. The two diagrams have the same number of incoming edges and different numbers of entry nodes.
+
+Save as `LoopDoors.java` and run `java LoopDoors.java` with JDK 17.
+
+```java
+import java.util.*;
+
+public class LoopDoors {
+    record Edge(String from, String to) {}
+    static Set<String> entries(List<Edge> edges, Set<String> loop) {
+        var result = new TreeSet<String>();
+        for (var e : edges)
+            if (!loop.contains(e.from()) && loop.contains(e.to()))
+                result.add(e.to());
+        return result;
+    }
+    public static void main(String[] args) {
+        var region = Set.of("A", "B");
+        for (String target : List.of("A", "B")) {
+            var graph = List.of(new Edge("X","A"), new Edge("Y",target),
+                                new Edge("A","B"), new Edge("B","A"));
+            System.out.println(entries(graph, region));
+        }
+    }
+}
+```
+
+The output is `[A]` and `[A, B]`. The set records destinations. Collect the origins in place of `result.add(e.to())` and both runs give X and Y. The distinction disappears.
+
+## Entry nodes and dominance
+
+A dominates a node if every path from the program entry to that node passes through A. In the first graph A dominates B. In the second, `Y → B` supplies a counterexample. An analysis built around a single loop header now needs extra work.
+
+We supplied the region and the reachability assumptions. A full analysis must establish reachability and examine cycles, dominance and nesting. This small function checks external entries into a given region. Timing a Java program is a separate experiment.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `LoopDoors.java`
+
+## Reflection
+
+My first instinct was to count arrows. Covering A exposed the bypass in seconds and gave the definition of dominance a physical meaning.
+
+## A question to consider
+
+Suppose execution can never reach Y. What does the second result tell you now, and when should the analysis discard Y?

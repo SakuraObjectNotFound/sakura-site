@@ -1,0 +1,55 @@
+---
+title: "智能体改完购物篮，为什么总行数和商品集合都对，订单仍然错？"
+description: "在内存 SQLite 里把两只杯子换成两个盖子，练习用行频次找出数据库验收的盲点。"
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+ai: {"kind":"lab"}
+tags: ["AI 实践","Python","SQLite","Agent evaluation"]
+featured: false
+draft: false
+---
+
+给一位同事下单，两只杯子，一个杯盖。系统按单件记行。助手回来报告，购物篮里有三行，商品包括杯子和杯盖。听起来全对，拿到手里却只有一只杯子。
+
+[ThinkingBox 的训练记录](https://huggingface.co/blog/microsoft/thinkingbox-training)把数据库最终状态和预期结果的比较用于评估。沿用这个思路，先设计一份能骗过两项普通检查的错误订单。
+
+## 让两个错误互相抵消
+
+在这张小表里，每行的数量都是 1。正确的行依次是 cup、cup、lid。错误订单里第二个 cup 被换成了 lid。两边总计都是 3，去重后都是 cup、lid。
+
+保存为 `order_rows.py`，执行 `python order_rows.py`。 只用 Python 标准库。数据库存在于这次运行的内存里。
+
+```python
+import sqlite3
+from collections import Counter
+
+db = sqlite3.connect(":memory:")
+db.execute("create table basket (sku text, qty integer)")
+want = [("cup", 1), ("cup", 1), ("lid", 1)]
+for rows in (want, [("cup", 1), ("lid", 1), ("lid", 1)]):
+    db.execute("delete from basket")
+    db.executemany("insert into basket values (?, ?)", rows)
+    got = db.execute("select sku, qty from basket").fetchall()
+    print(len(got) == len(want), set(got) == set(want), Counter(got) == Counter(want))
+    print("missing", dict(Counter(want) - Counter(got)))
+    print("extra", dict(Counter(got) - Counter(want)))
+db.close()
+```
+
+第二次出现 `True True False`。再往下，`missing` 列出少掉的一行杯子，`extra` 列出多出来的一行杯盖。`Counter` 把整行当成键，重复几次就累计几次。调换输入顺序，结果不变。
+
+## 为什么双向差集也可能放过它
+
+按 [SQLite 的复合查询规则](https://www.sqlite.org/lang_select.html)，`EXCEPT` 的输出会去重。直接对这两张表互做差集，两边都能找到每一种行。如果需要用 SQL 做，可以先按 `sku, qty` 分组并带上 `count(*)`，再比较两个方向。
+
+最后把真实需求问清。允许把两个杯子合成 `("cup", 2)` 一行吗？若允许，应该按商品汇总数量再比。若每行还绑定不同的礼品卡，就得把礼品卡标识也纳入检查。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261221.zip) · `order_rows.py`
+
+## 读后有感
+
+我会把少了什么和多了什么同时交给排查的人。只给一个失败标记，他还得自己猜，到底是助手漏了一步，还是改错了一行。
+
+## 思考
+
+如果同一商品允许分两批发货，收货人和发货日期要怎样进入比较键，才能既允许拆单又发现错寄？

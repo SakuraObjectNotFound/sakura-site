@@ -1,0 +1,62 @@
+---
+title: "Map a model’s point back through a padded image"
+description: "Place a 640 × 320 image on a square canvas and test the edges where padding can be mistaken for a product location."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["Engineering","Java","Vision","Coordinates"]
+featured: false
+draft: false
+summaryZh: "把 640 × 320 的原图放进方形画布，检查上下边缘，找出被误当成商品位置的空白。"
+---
+
+A warehouse photo shows two rows of boxes. A model returns a point, yet the circle on the original photo lands between the rows. A square photo works perfectly. The change in aspect ratio is a useful clue.
+
+[The Molmo 3 integration notes](https://huggingface.co/blog/allenai/molmo3-vllm) describe pointing and segmentation outputs. Our application uses a deliberately simple convention. Coordinates are continuous pixel positions measured from the top left of the model canvas. Check the units at your adapter boundary.
+
+## Start with a wide image
+
+Scale a 640 × 320 image to 320 × 160. Centre it on a 320 × 320 canvas, adding 80 units above and below. Valid vertical coordinates occupy `[80, 240)`. Subtract the padding first, then divide by 0.5.
+
+Save as `ImagePoint.java` and run `java ImagePoint.java` with JDK 17.
+
+```java
+public class ImagePoint {
+    static String original(double x, double y, int w, int h, int side) {
+        double scale = Math.min((double) side / w, (double) side / h);
+        double left = (side - w * scale) / 2;
+        double top = (side - h * scale) / 2;
+        double u = (x - left) / scale;
+        double v = (y - top) / scale;
+        if (!(u >= 0 && u < w && v >= 0 && v < h)) return "padding";
+        return (int) u + "," + (int) v;
+    }
+    public static void main(String[] args) {
+        for (int y : new int[]{79, 80, 160, 239, 240})
+            System.out.println(y + " -> " + original(160, y, 640, 320, 320));
+    }
+}
+```
+
+## Move to the edge
+
+| Canvas y | Original position |
+| ---: | --- |
+| 79 | Top padding |
+| 80 | Row 0 |
+| 160 | Row 160 |
+| 239 | Row 318 |
+| 240 | Bottom padding |
+
+Why does the last valid integer reach only row 318? Each whole unit on the canvas spans two original rows. Try `original(160, 239.5, 640, 320, 320)` and you get `320,319`. Casting the model coordinate to an integer early loses that half unit.
+
+Portrait images put the padding on the sides. Store the actual resized dimensions and top-left offset with the image. Odd padding can leave an extra pixel on one side. Check the bounds before clipping to keep predictions in blank space from snapping to the outermost box.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `ImagePoint.java`
+
+## Reflection
+
+A centre-point test makes a convincing screenshot. Rows 79 and 80 tell me whether the application understands where the photograph begins.
+
+## A question to consider
+
+If the website also crops the original to fill a centred card, which additional scale and offset do you need before drawing the circle?

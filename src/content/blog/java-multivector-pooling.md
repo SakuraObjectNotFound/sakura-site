@@ -1,0 +1,64 @@
+---
+title: "Averaging two document vectors changes the winner"
+description: "Work through MaxSim with two query tokens and three document vectors, then reproduce a ranking reversal in Java."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["Engineering","Java","Retrieval","MaxSim"]
+featured: false
+draft: false
+summaryZh: "用两个查询词、三条文档向量手算 MaxSim，再用 Java 复现池化带来的排序翻转。"
+---
+
+Two repair notes match a query about a hot battery. In A, one passage matches “battery” and another matches “hot”. A single passage in B helps a little with both. Could we save space by averaging A’s vectors?
+
+[Research on token pooling for multi-vector retrieval](https://huggingface.co/blog/token-pooling) examines how document compression affects matching. The invented coordinates below isolate the order of two operations, taking a maximum and taking a mean.
+
+## Give each query token a choice
+
+Use query vectors `(1,0)` and `(0,1)` with raw dot products. The first token reads column one and the second reads column two. Take a maximum for each token and add the two results.
+
+| Document | Vectors | First maximum | Second maximum | Total |
+| --- | --- | ---: | ---: | ---: |
+| A | (1,0) and (0,1) | 1 | 1 | 2 |
+| B | (0.6,0.6) | 0.6 | 0.6 | 1.2 |
+
+Storing a single mean for A leaves `(0.5,0.5)`. It scores half a point in each column. B keeps its 1.2 points and moves into first place.
+
+Save as `PoolRank.java` and run `java PoolRank.java` with JDK 17.
+
+```java
+public class PoolRank {
+    static double score(double[][] doc) {
+        double sum = 0;
+        for (int feature = 0; feature < 2; feature++) {
+            double best = Double.NEGATIVE_INFINITY;
+            for (double[] token : doc) best = Math.max(best, token[feature]);
+            sum += best;
+        }
+        return sum;
+    }
+    public static void main(String[] args) {
+        double[][] a = {{1,0},{0,1}};
+        double[][] b = {{0.6,0.6}};
+        double[][] mean = {{(a[0][0]+a[1][0])/2, (a[0][1]+a[1][1])/2}};
+        System.out.println(score(a) + " " + score(b));
+        System.out.println(score(mean) + " " + score(b));
+    }
+}
+```
+
+## Keep the counterexample in your compression tests
+
+The program prints `2.0 1.2` and `1.0 1.2`. Change both components of B to 0.4 and repeat. A still loses a point and keeps first place. Record score changes and the IDs of the top results together.
+
+Our two queries lie on the coordinate axes. For general queries, compute every query-token to document-token dot product first. Match the normalisation order of your production system. Normalising the mean changes the arithmetic in this table.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `PoolRank.java`
+
+## Reflection
+
+I would save a few long documents where the supporting passages are far apart. Pooling can dilute both of the strong matches those passages used to supply.
+
+## A question to consider
+
+If you built one vector by taking each column maximum, how would a query with a negative component behave?

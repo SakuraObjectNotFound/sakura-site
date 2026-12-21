@@ -1,0 +1,59 @@
+---
+title: "Accuracy rose in every ticket category. Why did the overall score fall?"
+description: "Reweight two weeks of tickets to separate a change in model quality from a change in traffic."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+ai: {"kind":"lab"}
+tags: ["Applied AI","Python","Evaluation","Data distribution"]
+featured: false
+draft: false
+summaryZh: "用两周不同的工单比例重算准确率，分开观察模型变化和任务分布变化。"
+---
+
+Two tables arrive at a weekly review. One says the model improved in every category. The other shows overall accuracy dropping from 93.4% to 78.8% after deployment. A dashboard with room for one number could start quite an argument.
+
+[IBM Research’s work on tabular models](https://huggingface.co/blog/ibm-research/rad-tfm) explores the relationship between training distributions and real tasks. We will look at a related deployment question using two fictional weeks of support tickets.
+
+## Recover the counts
+
+| Version | Easy tickets | Hard tickets | Total correct |
+| --- | --- | --- | ---: |
+| A | 864 of 900 | 70 of 100 | 934 |
+| B | 196 of 200 | 592 of 800 | 788 |
+
+Easy accuracy rises from 96% to 98%. Hard accuracy rises from 70% to 74%. Hard tickets account for four fifths of the second week. The model can improve while the team handles a tougher mix.
+
+Save as `traffic_mix.py` and run `python traffic_mix.py`.
+
+```python
+rates = {"A": (0.96, 0.70), "B": (0.98, 0.74)}
+def score(model, easy_share):
+    easy, hard = rates[model]
+    return round(100 * (easy_share * easy + (1 - easy_share) * hard), 2)
+
+for model, share in (("A", .9), ("B", .2)):
+    print(model, score(model, share), score(model, .5))
+
+for share in (0, .2, .5, .9, 1):
+    assert score("B", share) > score("A", share)
+```
+
+## Give each model half hard tickets
+
+The last column assigns each category a 50% share. A scores 83% and B scores 86%. If next month’s expected easy share is 20%, try `score("A", .2)` and `score("B", .2)`. They give 75.2% and 78.8%. With that mix, B leads by 3.6 percentage points.
+
+Equal weights are a choice that makes both categories easy to see. Use forecast traffic for staffing. Keep 934 and 788 to describe the experience in each week. The actual tickets may also differ within categories. To isolate the effect of changing models, replay a common held-out set on both versions.
+
+## Fix the categories early
+
+Define difficulty before seeing the answers. A ticket might require a lookup across systems, for example. Calling every mistake a hard case lets the categories change whenever the model does.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `traffic_mix.py`
+
+## Reflection
+
+I would put the raw counts beside the reweighted score. One helps the shift lead anticipate the queue. The other helps engineers pick a version for the next replay.
+
+## A question to consider
+
+If each error on a hard ticket adds ten minutes of handling time, how would you extend this table to estimate the human work required this week?

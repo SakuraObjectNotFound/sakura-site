@@ -1,0 +1,66 @@
+---
+title: "让三个智能体分别改三个仓库，谁先上线？"
+description: "把接口字段改名拆成四次部署。检查每一步还有哪些客户端读不到所需字段，并演练一次回退。"
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+ai: {"kind":"roles"}
+tags: ["岗位能力对标","Engineering","Agents","API design"]
+featured: false
+draft: false
+---
+
+面试题只有一个字段。订单服务准备把 `id` 改成 `code`。网页和每晚运行的批处理各有一个仓库。三位助手已经分别交了代码，三个仓库的单元测试都是绿色。你负责签字上线。
+
+[iFood 的工程实践](https://openai.com/business/customer-stories/ifood)描述了把多仓库任务交给远程智能体的过程。[Google 的协作工具介绍](https://blog.google/innovation-and-ai/technology/developers-tools/google-antigravity-varun-mohan/)也把跨仓库的计划、执行和测试列在一起。把规模缩到三个仓库，先看看候选人怎样安排中间状态。
+
+## 第一问，绿色测试漏掉了谁
+
+假设接口只返回旧字段，两个客户端也都读取旧字段。现在网页先上线，改读 code。接口还没动，网页马上读不到值。反过来先删掉接口的 id，则两个旧客户端同时受影响。
+
+下面让一个集合表示服务提供的字段，另两个集合表示客户端必需的字段。客户端允许出现额外字段，两个名字表达同一个值。
+
+保存为 `repo_wave.py`，执行 `python repo_wave.py`。
+
+```python
+before = {"api": {"id"}, "web": {"id"}, "batch": {"id"}}
+after = {"api": {"code"}, "web": {"code"}, "batch": {"code"}}
+
+def check(state):
+    return sorted(name for name in ("batch", "web")
+                  if not state[name] <= state["api"])
+
+for bridge in (False, True):
+    state = before.copy()
+    if bridge:
+        state["api"] = {"id", "code"}
+    for name in ("web", "batch", "api"):
+        state[name] = after[name]
+        print(bridge, name, check(state))
+```
+
+第一轮输出的受影响名单依次是 web、batch 与 web、空。最后全绿，途中已有两次不兼容。第二轮先让服务同时提供两个名字，再切换网页和批处理，最后收回旧字段。每次检查都应得到空名单。
+
+## 第二问，给发布单加四行
+
+| 顺序 | 变更 | 放行前要看什么 |
+| --- | --- | --- |
+| 1 | 服务同时返回 id 和 code | 抽查同一订单的两个值相等，旧客户端接受额外字段 |
+| 2 | 网页开始读 code | 新旧前端各打开一笔订单 |
+| 3 | 批处理改读 code | 等待一次完整的定时执行并核对输出 |
+| 4 | 服务撤下 id | 旧客户端和重放任务都已退出回退窗口 |
+
+模拟回退时，在程序最后追加 `state["web"] = before["web"]`，再打印 `check(state)`。名单里会重新出现 web。要恢复旧网页，先把服务切回双字段版本。
+
+## 第三问，谁能宣布完成
+
+可以让三个助手各自提交变更和测试证据。签字人还需要一份跨仓库的版本清单，写明当前线上版本、下一步依赖、验证人和停止条件。若夜间任务还没跑过，就把第三步标成等待验证。集合模型只检查字段存在性，值的类型、含义和空值规则还需要真实响应样本。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261221.zip) · `repo_wave.py`
+
+## 读后有感
+
+这道题里最容易漏掉的是那台白天没有动静的批处理。只看实时流量，它像是早已下线。等到夜里，旧字段还得再用一次。
+
+## 思考
+
+如果还有一批无法强制升级的离线客户端，你会怎样决定旧字段的保留期，又怎样证明哪些客户端还在使用它？

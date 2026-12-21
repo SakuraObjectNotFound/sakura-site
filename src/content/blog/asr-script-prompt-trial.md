@@ -1,0 +1,58 @@
+---
+title: "Does a change of prompt language preserve the door number?"
+description: "Score script choice and digits separately, then design a paired prompt test with fixed recordings."
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+ai: {"kind":"lab"}
+tags: ["Applied AI","Python","ASR","Prompting"]
+featured: false
+draft: false
+summaryZh: "把转录结果中的书写体系和数字分开打分，再设计一组固定录音的提示词对照实验。"
+---
+
+A warehouse operator calls in an update over the radio in Arabic. The transcript should spell the word for door as `باب` and use digits 0 through 9 for the number. One transcript says “door 9”. Another says `باب 11` when the speaker said ten. Which error is more likely to send a driver to the wrong place?
+
+[NVIDIA’s transcription study](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts) explores how prompt language relates to the script used in the output. [The addition of two English accents to the Open ASR leaderboard](https://huggingface.co/blog/open-asr-leaderboard-liva) also raises a sampling question. Whose voices are represented? We start by testing a scoring method on four invented outputs.
+
+## Give each error a column
+
+The reference door numbers are 7, 8, 9 and 10. The first check flags English letters. The second requires exactly the expected digit sequence. The repairs are quite different.
+
+Save as `script_trial.py` and run `python script_trial.py`.
+
+```python
+import re
+
+def count(text):
+    return len(re.findall(r"[A-Za-z]", text))
+
+outputs = {
+    "A": ["باب 7", "باب 8", "door 9", "باب 10"],
+    "B": ["باب 7", "باب 8", "باب 9", "باب 11"],
+}
+for key, lines in outputs.items():
+    script_flags = [i for i, s in enumerate(lines, 1) if count(s)]
+    number_flags = [i for i, s in enumerate(lines, 1)
+                    if re.findall(r"[0-9]+", s) != [str(i + 6)]]
+    print(key, script_flags, number_flags)
+```
+
+`A [3] []` flags English letters on clip three and accepts all four numbers. `B [] [4]` flags the wrong door on clip four. Counting clips with any defect gives one in four for each run. A dispatch team would check clip four first.
+
+The script detects English letters and a specified digit format. A misspelt Arabic word can still pass. A fluent reviewer should assess the wording.
+
+## Try your own recordings
+
+Use recordings you made or have permission to use. Prepare a reference sheet with clip IDs, speaker groups and door numbers. Ask a bilingual colleague to write the same transcription instructions in two languages. Check the digit policy and whether translation is permitted. Run both prompts on every recording with the model, decoding settings and audio preprocessing held fixed.
+
+Pair the results by clip ID. List clips that fail only under A and only under B. Check the breakdown by speaker so that repeated clips from one voice do not inflate the evidence about different speakers.
+
+[Download the practice files](/downloads/java-ai-practice-20261221.zip) · `script_trial.py`
+
+## Reflection
+
+When two error rates match, I want to see the two faulty tickets. One calls for a text edit. The other might mean calling a driver back.
+
+## A question to consider
+
+If the system accepts numbers written as Arabic words, where would you convert them and how would you retain the original transcript for review?

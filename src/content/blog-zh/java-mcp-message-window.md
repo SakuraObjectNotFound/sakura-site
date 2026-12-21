@@ -1,0 +1,66 @@
+---
+title: "MCP 消息分两次送达，5 字节的上限该在哪里查？"
+description: "把一个汉字拆到两个片段中，检查消息总长度、UTF-8 解码时机和恰好等于上限的情况。"
+pubDate: "2026-12-21"
+firstPublished: "2026-12-21"
+tags: ["技术长文","Java","MCP","UTF-8"]
+featured: false
+draft: false
+---
+
+把 `A猫B` 发给同事，对方说中间的字变成了几个问号。看发送日志，原始字节一个也没少。问题可能出在读端把两次收到的数据分别转成了字符串。
+
+LangChain4j 的 [1.11.13](https://github.com/langchain4j/langchain4j/releases/tag/1.11.13) 和 [1.19.6](https://github.com/langchain4j/langchain4j/releases/tag/1.19.6) 都记录了 MCP 传输层的消息大小限制。为了观察边界，这里把练习上限缩到 5 字节。这个数字只用于测试。
+
+## 一条消息有三种长度
+
+这里有三个 Unicode 码点、五个 UTF-8 字节。按十六进制把字节列出来，得到 `41 E7 8C AB 42`。在第二个字节后拆开，左边长 2，右边长 3。猫字占了中间三个字节，任何一边单独解码都得不到完整的字。
+
+保存为 `MessageWindow.java`，用 JDK 17 运行 `java MessageWindow.java`。
+
+```java
+import java.io.*;
+import java.nio.*;
+import static java.nio.charset.StandardCharsets.UTF_8;
+
+public class MessageWindow {
+    static String join(int limit, byte[]... pieces) throws IOException {
+        var buffer = new ByteArrayOutputStream();
+        for (byte[] p : pieces) {
+            if (p.length > limit - buffer.size()) throw new IOException("limit");
+            buffer.writeBytes(p);
+        }
+        return UTF_8.newDecoder().decode(ByteBuffer.wrap(buffer.toByteArray())).toString();
+    }
+    public static void main(String[] args) throws IOException {
+        byte[] b = "A猫B".getBytes(UTF_8);
+        byte[] left = java.util.Arrays.copyOf(b, 2);
+        byte[] right = java.util.Arrays.copyOfRange(b, 2, b.length);
+        System.out.println(join(5, left, right).equals("A猫B"));
+        try {
+            join(4, left, right);
+            throw new AssertionError();
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+}
+```
+
+第一行应为 `true`。第二行应为 `limit`。第一次合计正好 5，允许通过。第二次把上限调到 4，两块各自都放得下，合起来却超了一字节。先比较剩余空间再追加，也避免先把超限内容写进缓冲区。
+
+## 换一个切口再试
+
+把两个数组切分位置同时改成 1、3、4，结果应该相同。接着在第一次调用前把 `right[0]` 改成 `(byte) 0xff`。此时长度检查仍通过，[严格解码器](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CharsetDecoder.html)会报告编码错误。
+
+这个函数接收的是已识别为同一条消息的片段。接入具体传输时，先让协议层确定边界。对长连接，按消息释放缓冲区，每次网络读取都要计入当前消息的累计值。
+
+[下载本期练习源码](/downloads/java-ai-practice-20261221.zip) · `MessageWindow.java`
+
+## 读后有感
+
+我会把「恰好装满」单列成一条测试。正常样本和超大样本都对的时候，它能查出一个写反的等号。
+
+## 思考
+
+若连接同时有一百个未完成的消息，每条都低于各自的上限，还需要给整个接收器设置怎样的预算？
