@@ -18,6 +18,18 @@
 #lab-solution summary{padding:.9rem 1rem}
 #lab-solution .lab-bar{border-top:1px solid var(--line)}
 #lab-reference {margin:0;padding:1rem;font: .93rem/1.65 Consolas,monospace;overflow:auto;max-width:100%;background:#162722;color:#d8f0de}
+#lab-prompt,#lab-walk {white-space:pre-line;overflow-wrap:anywhere}
+#lab-related {margin-top:.5rem;font-size:.88rem;color:var(--muted)}
+#lab-practice {margin-inline-start:.25rem;color:var(--pine)}
+#lab-rule,#lab-language-note {font-size:.87rem;color:var(--muted)}
+.lab-notes {display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1.4rem;line-height:1.7;padding:0 1.1rem 1rem;font-size:.94rem}
+.lab-notes h3 {margin:.8rem 0 .3rem;color:var(--pine);font:600 1.05rem var(--font-display)}
+.lab-notes p,.lab-notes ol,.lab-notes dl {margin:.35rem 0}
+.lab-notes ol {padding-left:1.3rem}
+.lab-cost {display:grid;grid-template-columns:auto minmax(0,1fr);gap:.2rem .9rem;align-items:baseline}
+.lab-cost dd {margin:0;font:600 .95rem/1.65 Consolas,monospace;overflow-wrap:anywhere}
+#lab-walk {padding:.65rem .85rem;background:var(--surface-2);border-left:3px solid var(--pine)}
+@media(max-width:760px){.lab-notes{grid-template-columns:1fr;gap:.25rem}}
 #lab-copy-status {font-size:.87rem;color:var(--muted)}
 #lab-examples table {width:100%;table-layout:fixed;border-collapse:collapse;font-size:.85rem}
 #lab-examples caption {font-weight:600;color:var(--pine);text-align:left;padding:0 0 .5rem}

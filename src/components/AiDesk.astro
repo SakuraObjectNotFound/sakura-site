@@ -1,4 +1,5 @@
 ---
+import { problemCount } from '../lab/problems';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { isRecord } from '../data/series.mjs';
@@ -98,7 +99,7 @@ const latest = highlights[0];
       <span>{label('开始编程','Open editor')} →</span>
     </a>}
     {view === 'lab' && <nav class="lab-paths" aria-label={label('选择练习','Choose a practice mode')}>
-      <a href={base + 'lab/algorithms/'}>{label('算法题库 · 16 题','Algorithms · 16 problems')} →</a>
+      <a href={base + 'lab/algorithms/'}>{label('算法题库 · '+problemCount+' 题','Algorithms · '+problemCount+' problems')} →</a>
       <a href={base + 'lab/code/#scratch/py'}>{label('运行 Python','Run Python')} →</a>
       <a href={base + 'lab/code/#scratch/java'}>{label('运行 Java','Run Java')} →</a>
     </nav>}

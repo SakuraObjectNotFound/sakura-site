@@ -1,0 +1,23 @@
+scan|n|1|每项只处理常数次，循环之间只保留几个标量。|Each entry costs a bounded number of operations. Only scalar state survives between steps.
+hash|n|n|哈希表的单次查询和更新平均为常数时间，最多保留线性数量的键。|Lookups and updates take constant time on average. The table can hold a linear number of keys.
+residue|n + k|k|先初始化 k 个余数桶，再对每项查一次桶。|Initialize k remainder buckets and access one per element.
+prefix|n|n|顺序计算并保存每个位置的中间结果，之后可以直接按下标读取。|Store one running result per position so later passes can look it up directly.
+sort|n log n|n|排序副本耗时最多，扫描有序数据只需线性时间。|Sorting a copy dominates the linear passes over the ordered data.
+sort2|n²|n|固定一项后双指针最多走完整个有序副本，至多重复 n 轮。|After sorting a copy, at most n choices of a fixed item each require a single sweep.
+stack|n|n|每个下标或值至多入栈或入队一次、移出一次，最坏会同时保留所有项。|Each item enters and leaves the buffer at most once. In the worst case it holds the entire sequence.
+distance|n log n + n log(R + 2)|n|对副本排序后在距离范围内二分，每轮线性扫描。R 为最大值与最小值之差。|Sort a copy. Each probe scans it once. R is the difference between the largest and smallest values.
+capacity|n log(U + 2)|1|在大小上限内二分，每轮只用计数器遍历一遍。U 是最大绝对值。|Binary search up to the largest magnitude U. Each probe uses a single scan and a few counters.
+binary|n log(n + 2)|1|答案在 0 到序列长度之间，每次二分只需一个计数器做线性检查。|Search between zero and the sequence length. Each probe scans the sequence with a counter.
+nlog|n log n|n|每项只在有序末尾表中二分一次，末尾表最多与输入等长。|Each item needs one binary search in a sorted tails array with at most n entries.
+square|n²|n|最多检查平方级别的下标对，只保留一维状态表。|Check up to a quadratic number of index pairs. Store only one-dimensional tables.
+jump|n min(n, k)|n|每个位置检查至多 k 个已有位置，所有位置各存一个最优值。|Store one optimum per position and inspect up to k earlier positions for each.
+capacitydp|n × k|k|逐项检查容量，复用含 k + 1 个位置的数组。|Scan capacities per item, reusing the same k + 1 slots.
+bits|n|1|每项最多检查 16 位，位宽固定，计数器数量不随序列长度增长。|At most 16 bits per entry. The fixed width keeps the number of counters constant.
+gcd|n log(U + 2)|1|每项与当前公约数做辗转相除，只存一对余数。U 是最大绝对值。|Apply Euclid’s algorithm per item with a pair of remainders. U is the largest magnitude.
+linear|n|n|处理输入时每项最多访问常数次，为结果序列预留线性空间。|Each input position is visited a bounded number of times. The output buffer takes linear space.
+map|n|n|每次平均用常数时间读写哈希表，表和记录序列均为线性空间。|Hash access takes constant time on average. Both the table and the output occupy linear space.
+mono|n|n|每个下标入栈一次，最多弹出一次，栈和结果表至多各占 n 项。|Each index is pushed once and popped at most once. The stack and output each hold at most n entries.
+matrix|n|√n|边长是 √n，最多做 √n 轮，每轮扫描至多 √n 个位置，额外存储量与边长成正比。|The side is √n. Work is at most quadratic in the side, and the saved state is linear in the side.
+quadratic|n²|n|每个中心最坏要向两侧扩展到边界，每个中心只存一个长度。|Expansion can reach the boundary at every center. Only one length per center is stored.
+kmp|n|n|每次回退都抵消至少一次长度增长，所有回退合计不超过 n 次。前缀表占 n 项。|Each fallback undoes a previous extension, so at most n fallbacks occur. The prefix table holds n entries.
+factors|n √V|n|V 是输入最大值。每项试除到平方根，每个位置存一个计数。|V is the largest input value. Test divisors up to its square root and save one count per entry.

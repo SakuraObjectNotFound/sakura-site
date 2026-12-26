@@ -1,3 +1,4 @@
+import snippets from './references.json';
 import { template, type Challenge, type Mode } from './problems';
 
 // Bodies use the same signatures as the starter code. Loading a solution never edits the draft.
@@ -50,7 +51,7 @@ return -1;`
   'best-hour': [
     `if len(values) < k:
     return 0
-best = current = sum(values[:k])
+best = current = sum(values[i] for i in range(k))
 for i in range(k, len(values)):
     current += values[i] - values[i - k]
     best = max(best, current)
@@ -326,7 +327,8 @@ return count;`
     `if not values:
     return 0
 ending = best = values[0]
-for x in values[1:]:
+for i in range(1, len(values)):
+    x = values[i]
     ending = max(x, ending + x)
     best = max(best, ending)
 return best`,
@@ -390,7 +392,54 @@ return dp[k] <= k ? dp[k] : -1;`
   ]
 };
 
+function compiled(p: Challenge, mode: Mode) {
+  const sources: Record<string,string[]> = snippets;
+  const column = {py:0,java:1,js:2,ts:3}[mode];
+  let source = sources[p.query][column];
+  if (p.stage) {
+    const k = p.examples[0][2] !== undefined;
+    const call = 'evaluate(prepare(values)' + (k ? ', k' : '') + ')';
+    const entry = template(p,mode).replace('return 0', 'return ' + call);
+    const methods = [sources[p.stage][column], source.replace('solve(', 'evaluate(')];
+    if (mode === 'java') {
+      const helpers = methods.join('\n\n').split('\n').map(s => s ? '    '+s : '').join('\n');
+      return entry.slice(0,-2) + '\n\n' + helpers + '\n}';
+    }
+    source = [...methods,entry].join('\n\n');
+  }
+  if (mode === 'java') return 'import java.util.*;\n\nclass Solution {\n    ' + source.replaceAll('\n','\n    ') + '\n}';
+  return source;
+}
+
+export function usage(p:Challenge, mode:Mode, source:string, zh:boolean) {
+  const pick = (cn:string, en:string) => zh ? cn : en;
+  const label = {py:'Python', java:'Java', js:'JavaScript', ts:'TypeScript'}[mode];
+  const note = (python:string,java:string,script:string) => label + ' · ' +
+    (mode==='py' ? python : mode==='java' ? java : script);
+  if (p.stringInput) return note(
+    pick('用 ord 读取单个字符的编码。','Use ord to read one character code.'),
+    pick('用 length() 和 charAt(i) 遍历 String。','Use length() and charAt(i) on the String.'),
+    pick('输入只含 ASCII 字符，可以按下标调用 charCodeAt。','Input is ASCII, so charCodeAt uses the same indices as the exercise.'));
+  if (/HashMap|new Map|\.get\(/.test(source)) return note(
+    pick('用 dict.get 给首次出现的键提供初值。','Use dict.get to handle a key on its first appearance.'),
+    pick('用 Integer 作为映射键，查值时注意不存在的键。','Use Integer keys and handle missing entries explicitly.'),
+    pick('用 Map 存数值键，读取时区分 0 和 undefined。','Use numeric Map keys and distinguish zero from undefined.'));
+  if (source.includes('sort')) return note(
+    pick('sorted 会返回新列表。','sorted produces a fresh list.'),
+    pick('Arrays.sort 会修改传入的数组。','Arrays.sort modifies its argument in place.'),
+    pick('sort 要传数值比较器，避免按字符串顺序排列。','Give sort a numeric comparator to avoid lexicographic order.'));
+  if (p.stage) return note(
+    pick('先单独调用 prepare，对照样例再把列表交给 evaluate。','Test prepare against the intermediate list before calling evaluate.'),
+    pick('可以用 Arrays.toString 查看 prepare 产生的数组，提交前去掉调试输出。','Inspect prepare with Arrays.toString and remove debug output before checking.'),
+    pick('先检查 prepare 返回的数组，再跟踪 evaluate 的下标变化。','Check the array from prepare before tracing indices in evaluate.'));
+  return note(
+    pick('range 的右端不包含在遍历范围内。','The stop index of range is exclusive.'),
+    pick('本题结果在 int 范围内。扩展数据范围时要检查中间运算是否溢出。','The result fits int here. Check intermediate values before using larger inputs.'),
+    pick('用 number 计算本题整数，按位运算会将操作数转成 32 位整数。','Use number for these integers. Bitwise operators convert their operands to 32-bit integers.'));
+}
+
 export function solution(p: Challenge, mode: Mode) {
+  if (p.query) return compiled(p, mode);
   const column = mode === 'py' ? 0 : mode === 'java' ? 1 : 2;
   const indent = ['    ','        ','  '][column];
   let body = bodies[p.id][column].replaceAll('\n', '\n' + indent);

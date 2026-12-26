@@ -1,4 +1,4 @@
-import { args, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
+import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { port } from './ports';
 import { exercises } from './exercises';
@@ -18,6 +18,8 @@ export function mountLab() {
   const challenges = tasks.filter(ex => ex.target);
   const passed = new Set<string>();
   const bank = problems(zh);
+  const options = new URLSearchParams(location.search);
+  const selection = bank.filter(p=>matchesProblem(p,options));
   let completed = solved();
   const titles = new Map([...tasks,...bank].map(ex => [ex.id,ex.title]));
   const reference = get<HTMLDetailsElement>('solution');
@@ -80,7 +82,8 @@ export function mountLab() {
     get('progress').hidden = task.value === 'scratch';
     for (const option of task.options) {
       const done = passed.has(option.value) || completed.has(option.value);
-      option.text = (done ? '✓ ' : '') + titles.get(option.value);
+      const label = (done ? '✓ ' : '') + titles.get(option.value);
+      if (option.text !== label) option.text = label;
     }
   }
   function edited() {
@@ -198,7 +201,9 @@ export function mountLab() {
         progress();
         finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + elapsed);
         state.dataset.status = 'pass';
-        next.hidden = challenge ? completed.size === bank.length : passed.size === challenges.length;
+        next.hidden = challenge ? !remaining() : passed.size === challenges.length;
+        if (challenge) next.title = matchesProblem(challenge,options)
+          ? t('继续当前筛选中的未完成题目','Continue with unsolved problems in this selection') : '';
       });
       worker = w;
     } catch { finish(t('当前浏览器无法启动运行器。','Could not start the browser worker.'), true); }
@@ -221,7 +226,9 @@ export function mountLab() {
     const suffix = lang === 'js' ? '' : '/' + lang;
     get<HTMLAnchorElement>('ai').href = '#cosine' + suffix;
     get<HTMLAnchorElement>('free').href = '#scratch' + suffix;
-    get<HTMLAnchorElement>('bank').href = (zh?'/zh':'') + '/ai/lab/algorithms/?lang=' + lang;
+    const filters = new URLSearchParams(location.search);
+    filters.set('lang',lang);
+    get<HTMLAnchorElement>('bank').href = (zh?'/zh':'') + '/ai/lab/algorithms/?' + filters;
     for (const tab of ['ai','bank','free']) {
       if (tab === (challenge ? 'bank' : scratch ? 'free' : 'ai')) get(tab).setAttribute('aria-current','page');
       else get(tab).removeAttribute('aria-current');
@@ -259,6 +266,18 @@ export function mountLab() {
       : t('编写含 main 方法的类，用 System.out.println 输出。可在下方填写 args 参数，当前类库不含 Scanner。','Write a class with a main method and use System.out.println. Supply args below the editor. Scanner is unavailable.');
     if (lang === 'java') prompt = prompt.replace('[3, 4]', '{3, 4}');
     get('prompt').textContent = prompt;
+    get('rule').hidden = !challenge?.rule;
+    get('rule').textContent = challenge?.rule ?? '';
+    const current = challenge;
+    const related = current?.query && bank.find(p=>current.stage
+      ? p.id === current.query : p.stage && p.query === current.id);
+    get('related').hidden = !related;
+    if (related && current) {
+      get('path').textContent = current.stage ? t('单项练习','Practise the core skill') : t('综合练习','Apply this skill');
+      const link = get<HTMLAnchorElement>('practice');
+      link.href = '#' + related.id + suffix;
+      link.textContent = related.title;
+    }
     get('target').textContent = target;
     get('expected').hidden = !target;
     get('hint').textContent = challenge?.guide ?? alternative?.hint ?? exercise?.hint ?? '';
@@ -274,12 +293,29 @@ export function mountLab() {
   reference.ontoggle = async () => {
     if (!challenge || !reference.open) return;
     const before = key;
-    get('reference-title').textContent = mode.selectedOptions[0].text + ' · ' + challenge.time;
+    get('reference-title').textContent = mode.selectedOptions[0].text + t(' 参考代码',' reference code');
+    get('steps').replaceChildren(...challenge.steps.map(step => {
+      const item = document.createElement('li');
+      item.textContent = step;
+      return item;
+    }));
+    const example = challenge.examples[0];
+    get('walk').textContent = [
+      'solve(' + args(example) + ')',
+      challenge.stage ? t('中间序列 ','Intermediate sequence ') + JSON.stringify(challenge.trace) : '',
+      challenge.worked, t('返回 ','Return ') + example[1]
+    ].filter(Boolean).join('\n');
+    get('time').textContent = challenge.time;
+    get('space').textContent = challenge.space;
+    get('why').textContent = challenge.reason;
+    get('language-note').textContent = '';
     get<HTMLButtonElement>('copy').disabled = true;
     try {
-      const {solution} = await import('./solutions');
+      const {solution, usage} = await import('./solutions');
       if (key !== before || !challenge) return;
-      get('reference').textContent = solution(challenge, language());
+      const code = solution(challenge, language());
+      get('reference').textContent = code;
+      get('language-note').textContent = usage(challenge, language(), code, zh);
       get<HTMLButtonElement>('copy').disabled = false;
     } catch {
       if (key === before) get('reference').textContent = t('加载失败，请重新展开。','Close and reopen to retry.');
@@ -323,11 +359,14 @@ export function mountLab() {
     open();
   }
   task.onchange = mode.onchange = select;
-  next.onclick = () => {
-    const items = challenge ? bank : challenges;
+  function remaining() {
+    const items = challenge ? (selection.includes(challenge) ? selection : bank) : challenges;
     const done = challenge ? completed : passed;
     const start = items.findIndex(ex=>ex.id===task.value) + 1;
-    const upcoming = [...items.slice(start), ...items.slice(0,start)].find(ex => !done.has(ex.id));
+    return [...items.slice(start), ...items.slice(0,start)].find(ex => !done.has(ex.id));
+  }
+  next.onclick = () => {
+    const upcoming = remaining();
     if (!upcoming) return;
     task.value = upcoming.id;
     select();

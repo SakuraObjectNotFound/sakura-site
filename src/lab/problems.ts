@@ -1,9 +1,15 @@
+import catalog from './catalog.json';
+
 export type Mode = 'js'|'ts'|'py'|'java';
-export type Example = [values: number[], answer: number, k?: number];
+export type Example = [values: number[] | string, answer: number, k?: number];
 type Pair = [string,string];
 const topics = {
   scan: ['数组扫描','Arrays'], hash: ['哈希表','Hash tables'], window: ['双指针与窗口','Two pointers & windows'],
-  search: ['二分查找','Binary search'], stack: ['栈与队列','Stacks & queues'], dp: ['动态规划','Dynamic programming']
+  search: ['二分查找','Binary search'], stack: ['栈与队列','Stacks & queues'], dp: ['动态规划','Dynamic programming'],
+  prefix:['前缀和与差分','Prefix sums & differences'], sort:['排序','Sorting'], greedy:['贪心','Greedy'],
+  math:['数学与计数','Math & counting'], bits:['位运算','Bit manipulation'], simulation:['模拟','Simulation'],
+  tree:['树','Trees'], links:['链表与环','Linked lists & cycles'], graph:['图','Graphs'],
+  grid:['矩阵与网格','Matrices & grids'], string:['字符串','Strings']
 } as const;
 type Problem = {
   id: string, topic: keyof typeof topics, level: 1|2|3, time: string,
@@ -101,7 +107,7 @@ const bank: Problem[] = [
     examples:[[[2,1,3],3],[[1,1,2],3],[[5,4,3],0],[[1,2,3,4],3],[[4,3,2,5],6],[[],0],[[1,3,2,4],4]]
   },
   {
-    id:'pack-limit',topic:'search',level:3,time:'O(n log S)',
+    id:'pack-limit',topic:'search',level:3,time:'O(n log(S + 2))',
     name:['按顺序分批','Shipping in order'],
     prompt:['按给定顺序将正整数重量拆成至多 k 个连续批次，k 为正数。最重批次的总重量最小能是多少？空数组返回 0。S 表示总重量。',
       'Divide positive weights in their given order into at most k contiguous batches, with k positive. Minimize the heaviest batch total. Return 0 for no items. S is the total weight.'],
@@ -156,15 +162,94 @@ const bank: Problem[] = [
   }
 ];
 
-export function problems(zh: boolean) {
+const worked: Record<string,Pair> = {
+  'net-change':['先算 4 − 1 得到 3，再加 3。','Start with 4 − 1, then add 3.'],
+  uptime:['0 把记录分成长度 2 和 3 的两段。','The zero splits the log into runs of two and three.'],
+  'first-repeat':['第二个 4 的下标是 2，早于第二个 9。','The second 4 at index 2 comes before the second 9.'],
+  'best-hour':['三个窗口的总量依次为 10、9、7。','Window totals in order are 10, 9 and 7.'],
+  'lower-bound':['两个 4 位于下标 1 和 2，要取靠左的 1。','The two fours are at indices 1 and 2. Choose the left one.'],
+  'pair-count':['下标对为 (0,1)、(0,4)、(2,3)。','Index pairs are (0,1), (0,4) and (2,3).'],
+  'unique-run':['遇到第二个 2 后，保留 [5,2,7,3]。','After the second 2, keep [5,2,7,3].'],
+  'boat-count':['3 单独乘船，2 和 1 同船，另一位 2 单独乘船。','Seat 3 alone, pair 2 with 1, then seat the other 2 alone.'],
+  'balanced-stream':['0 撤销 3，剩下 4 和 8。','Zero undoes the 3, leaving 4 and 8.'],
+  'next-higher':['三个位置的等待时间是 2、1、0。','Wait times are 2, 1 and 0.'],
+  'pack-limit':['分为 [7,2,5] 与 [10,8]。若上限降到 17，后两件必须拆开，至少要三批。','Use [7,2,5] and [10,8]. At 17 the final two have to split, forcing three batches.'],
+  'peak-profit':['在 1 买入，之后在 6 卖出。','Buy at 1 and sell later at 6.'],
+  'exact-sum':['三个相邻数对都凑成 3。','All three adjacent pairs sum to 3.'],
+  'best-segment':['保留连续片段 [4,−1,3]。','Keep [4,−1,3] together.'],
+  'spaced-picks':['取首尾两场，4 + 4 大于中间一场的 5。','Take both ends. Their 4 + 4 beats the middle 5.'],
+  'fewest-coins':['用 3 + 3 只需两枚。先拿 4 则还要两枚 1。','Use 3 + 3. Starting with 4 costs two more coins of 1.']
+};
+
+const oldCosts: Record<string,string> = {
+  'first-repeat':'hash', 'pair-count':'hash', 'unique-run':'hash','exact-sum':'hash','boat-count':'sort',
+  'balanced-stream':'stack','next-higher':'stack','fewest-coins':'capacitydp'
+};
+type Table = Record<string,string[]>;
+const { queries, stages, costs, inputs }: {queries:Table,stages:Table,costs:Table,inputs:Table} = catalog;
+const records = catalog.exercises as [string,string,Example[],number[],Pair,Pair][];
+const cat = (s: string) => s as keyof typeof topics;
+const order = (s: string) => 'O(' + s + ')';
+const sizes = (s: string) => s.replaceAll(/\bn\b/g,'m');
+
+function localize(zh: boolean) {
   const i = zh ? 0 : 1;
-  return bank.map((p, index) => ({
-    ...p, title: String(index + 1).padStart(2,'0') + '   ' + p.name[i],
-    text:p.prompt[i], guide:p.hint[i], category:topics[p.topic][i],
-    difficulty:(zh ? ['入门','进阶','挑战'] : ['Easy','Medium','Hard'])[p.level - 1]
+  const t = (a:string,b:string) => zh ? a : b;
+  const original = bank.map(p => {
+    const cost = costs[oldCosts[p.id] ?? 'scan'];
+    let reason = cost[2+i];
+    if (p.id === 'pack-limit') reason = t('S 是总重量。每次二分扫描所有货物，只需记录当前重量和批数。','S is the total weight. Each probe scans the loads, retaining only counters and the current weight.');
+    if (p.id === 'lower-bound') reason = t('每步把待查区间至少减半，只存两个边界和中点。','Halve the remaining interval each step, storing two bounds and a midpoint.');
+    return { ...p, worked:worked[p.id][i], domain:'', query:'', stage:'', trace:[] as number[], secondary:p.topic,
+      text:p.prompt[i], brief:p.prompt[i], guide:p.hint[i], steps:[p.hint[i]], rule:'',
+      space:order(cost[1]), reason, stringInput:false };
+  });
+  const additions = records.map(([query, stage, examples, trace, proof, name]) => {
+    const q = queries[query], s = stages[stage];
+    const kind = s?.[3] ?? 'ints';
+    const selected = costs[q[2]], initial = s && costs[s[2]];
+    const topic = cat(s ? s[0] : q[0]), secondary = cat(q[0]);
+    const level = Math.max(+q[1], s ? +s[1] : 1, s && +s[1] >= 2 && +q[1] >= 2 ? 3 : 1) as 1|2|3;
+    const domain = s ? s[4+i] : '';
+    const first = s ? s[6+i] : '';
+    const text = s ? first + '\n' + q[5+i] : q[5+i];
+    const rule = [
+      t('输入长度 n 为 0 到 100。','Input length n ranges from 0 to 100.'),
+      catalog.matrices.includes(kind) ? t('正方形矩阵按行展开，n 是格数，编号从 0 开始。','The square matrix is flattened row by row. Count all cells in n. Indices start at zero.') : '',
+      inputs[kind][i], examples[0][2] !== undefined ? '1 ≤ k ≤ 12.' : ''
+    ].filter(Boolean).join(' ');
+    const steps = s ? [s[8+i],q[7+i]] : [q[7+i]];
+    const time = initial ? order(initial[0] + ' + ' + sizes(selected[0])) : order(selected[0]);
+    const space = initial ? order(initial[1] + (selected[1]==='1'?'':' + ' + sizes(selected[1]))) : order(selected[1]);
+    const reason = initial ? [t('n 是原输入长度，m 是中间序列长度。','n counts input entries and m counts intermediate entries.'),
+      initial[2+i], sizes(selected[2+i])].join(' ') : selected[2+i];
+    return {id:stage ? stage + '-' + query : query, query, stage, name, text, brief:q[5+i],
+      rule, domain, steps, worked:proof[i], guide:steps.join(' '), time, space, reason, trace,
+      stringInput:catalog.strings.includes(kind), examples, topic, secondary, level};
+  });
+  return [...original, ...additions].map((p, index) => ({
+    ...p, title: String(index + 1).padStart(3,'0') + '   ' + p.name[i],
+    primary:topics[p.topic][i], category:[...new Set([p.topic,p.secondary])].map(k=>topics[k][i]).join(' · '),
+    difficulty:t('入门 进阶 挑战','Easy Medium Hard').split(' ')[p.level - 1]
   }));
 }
+
+export const problemCount = bank.length + records.length;
+export const pageSize = 20;
+export function problems(zh: boolean) {
+  return localize(zh);
+}
 export type Challenge = ReturnType<typeof problems>[number];
+export function matchesProblem(p:Challenge, filters:URLSearchParams) {
+  const topic = filters.get('topic'), level = filters.get('level'), track = filters.get('track');
+  const needle = (filters.get('q') ?? '').trim().toLowerCase();
+  return (!topic || p.topic === topic || p.secondary === topic) &&
+    (!level || String(p.level) === level) &&
+    (!track || (track === 'applied') === !!p.stage) &&
+    (!needle || (/^\d{1,3}$/.test(needle) ? Number(p.title.slice(0,3)) === Number(needle) :
+      [p.title, ...p.name, p.domain, p.category, p.text, p.id].join(' ').toLowerCase().includes(needle)));
+}
+
 export function args([a, , k]: Example) {
   return JSON.stringify(a) + (k === undefined ? '' : ', ' + k);
 }
@@ -173,9 +258,9 @@ export function template(p: Challenge, mode: Mode) {
   const k = p.examples[0][2] !== undefined;
   const params = 'values' + (k ? ', k' : '');
   if (mode === 'py') return 'def solve(' + params + '):\n    return 0';
-  if (mode === 'java') return 'import java.util.*;\n\nclass Solution {\n    static int solve(int[] values' +
+  if (mode === 'java') return 'import java.util.*;\n\nclass Solution {\n    static int solve(' + (p.stringInput ? 'String' : 'int[]') + ' values' +
     (k ? ', int k' : '') + ') {\n        return 0;\n    }\n}';
-  return 'function solve(' + (mode === 'ts' ? 'values: number[]' + (k ? ', k: number' : '') + '): number' :
+  return 'function solve(' + (mode === 'ts' ? (p.stringInput ? 'values: string' : 'values: number[]') + (k ? ', k: number' : '') + '): number' :
     params + ')') + ' {\n  return 0;\n}';
 }
 
@@ -184,7 +269,7 @@ export function withTests(source: string, p: Challenge, mode: Mode) {
   const calls = p.examples.map(example => {
     if (mode === 'java') {
       const [a,,k] = example;
-      const values = 'new int[]{' + a.join(',') + '}' + (k === undefined ? '' : ', ' + k);
+      const values = (typeof a === 'string' ? JSON.stringify(a) : 'new int[]{' + a.join(',') + '}') + (k === undefined ? '' : ', ' + k);
       return '    System.out.println(Solution.solve(' + values + '));';
     }
     return (mode === 'py' ? 'print' : 'console.log') + '(solve(' + args(example) + '))';
@@ -197,6 +282,8 @@ export const progressKey = 'sakura:algorithms:v1';
 export function solved() {
   try {
     const ids: unknown = JSON.parse(localStorage.getItem(progressKey) ?? '[]');
-    return new Set<string>(Array.isArray(ids) ? bank.map(p=>p.id).filter(id=>ids.includes(id)) : []);
+    const wanted = new Set(Array.isArray(ids) ? ids : []);
+    const known = bank.map(p=>p.id).concat(records.map(([q,s])=>s ? s+'-'+q : q));
+    return new Set(known.filter(id=>wanted.has(id)));
   } catch { return new Set<string>(); }
 }

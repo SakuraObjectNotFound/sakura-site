@@ -1,0 +1,17 @@
+ints|输入为 −20 到 20 的整数。|Inputs are integers from −20 to 20.
+runs|信号或编号为 0 到 9 的整数。|IDs are integers from 0 to 9.
+actions|操作码为 −20 到 20 的整数。|Action codes range from −20 to 20.
+orders|每轮收到 0 到 9 单。|Each round brings 0 to 9 orders.
+nonnegative|各项为 0 到 20 的整数。|Each entry is an integer from 0 to 20.
+parents|非空时 0 为根，values[0] = 0。对 i > 0，values[i] 是小于 i 的非负父节点编号。|If nonempty, node 0 is the root and values[0] = 0. For i > 0 the parent ID satisfies 0 ≤ values[i] < i.
+links|values[i] 为节点 i 的后继编号，取 −1 或 0 到 n−1。|values[i] is the successor of node i, either −1 or an ID from 0 to n−1.
+permutation|输入是 0 到 n−1 的一个排列，下标为节点编号。|Input is a permutation of 0 through n−1 indexed by node ID.
+directed|元素为 0 或 1。|Entries are zero or one.
+dag|元素为 0 或 1。|Entries are zero or one.
+weighted|费用为 0 到 20 的整数。|Costs are integers from 0 to 20.
+binary|元素为 0 或 1。|Entries are zero or one.
+cost|费用为 0 到 20 的整数。|Costs are integers from 0 to 20.
+square|元素为 −20 到 20 的整数。|Entries are integers from −20 to 20.
+text|输入是只含 a 到 z 的字符串。|Input is a string of lowercase English letters.
+brackets|输入是仅含 ( 和 ) 的字符串。|Input is a string of opening and closing parentheses.
+positive|各项为 1 到 100 的整数。|Entries are integers from 1 to 100.

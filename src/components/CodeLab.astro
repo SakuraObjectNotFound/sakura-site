@@ -37,6 +37,10 @@ const title = t('代码实训','Code playground');
       <div class="lab-question">
         <span id="lab-meta" hidden></span>
         <p id="lab-prompt">{first.prompt}</p>
+        <p id="lab-rule" hidden></p>
+        <div id="lab-related" hidden>
+          <span id="lab-path"></span> <a id="lab-practice"></a>
+        </div>
         <a id="lab-article" hidden target="_blank" rel="noopener">{t('在新标签页阅读配套文章','Open the article in a new tab')} ↗</a>
       </div>
     </div>
@@ -91,6 +95,23 @@ const title = t('代码实训','Code playground');
     </div>
     <details id="lab-solution" hidden>
       <summary>{t('展开参考解法','Show reference solution')}</summary>
+      <div class="lab-notes">
+        <div>
+          <h3>{t('解题思路','Approach')}</h3>
+          <ol id="lab-steps"></ol>
+          <p id="lab-language-note"></p>
+          <h3>{t('样例推演','Walkthrough')}</h3>
+          <p id="lab-walk"></p>
+        </div>
+        <div>
+          <h3>{t('复杂度分析','Complexity')}</h3>
+          <dl class="lab-cost">
+            <dt>{t('时间','Time')}</dt><dd id="lab-time"></dd>
+            <dt>{t('辅助空间','Auxiliary space')}</dt><dd id="lab-space"></dd>
+          </dl>
+          <p id="lab-why"></p>
+        </div>
+      </div>
       <div class="lab-bar">
         <strong id="lab-reference-title"></strong>
         <button id="lab-copy">{t('复制代码','Copy code')}</button>

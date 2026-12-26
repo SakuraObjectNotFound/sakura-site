@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { problems } from '../lab/problems';
+import { problems, pageSize } from '../lab/problems';
 import '../styles/code-lab.css';
 
 interface Props {lang: 'zh'|'en'}
@@ -10,9 +10,10 @@ const t = (a:string,b:string) => zh ? a : b;
 const base = (zh?'/zh':'') + '/ai/lab/';
 const title = t('算法题库','Algorithm practice');
 const tasks = problems(zh);
-const groups = new Map(tasks.map(p => [p.topic,p.category]));
+const groups = new Map(tasks.map(p => [p.topic,p.primary]));
 const levels = new Map(tasks.map(p => [p.level,p.difficulty]));
-const intro = t('从一段书架出入记录开始，练习数组、哈希表、双指针、二分查找、栈和动态规划。每道题都可以在浏览器里直接验证。','Start with a shelf of books. Practise arrays, hash tables, two pointers, binary search, stacks and dynamic programming. Check your answers in the browser.');
+const intro = t('从单项题入手，再挑战树、图、网格和字符串综合题。每题配四种语言的参考代码、样例推演和复杂度分析。',
+  'Start with a single technique or combine trees, graphs, grids and strings with other algorithms. Every problem includes a walkthrough, complexity analysis and code in four languages.');
 ---
 <BaseLayout {lang} {title} description={intro}>
   <div class="shell code-lab bank" data-bank={lang}>
@@ -47,8 +48,15 @@ const intro = t('从一段书架出入记录开始，练习数组、哈希表、
           {Array.from(levels, ([id,label]) => <option value={id}>{label}</option>)}
         </select>
       </label>
+      <label>{t('练习类型','Practice')}
+        <select id="bank-track">
+          <option value="">{t('全部练习','All exercises')}</option>
+          <option value="core">{t('单项题','Single skill')}</option>
+          <option value="applied">{t('综合题','Combined skills')}</option>
+        </select>
+      </label>
       <label class="bank-query">{t('搜索','Search')}
-        <input type="search" id="bank-find" maxlength="64" placeholder={t('搜索题名或关键字','Find a problem')} />
+        <input type="search" id="bank-find" maxlength="64" placeholder={t('题号、题名或关键字','Number, title or keyword')} />
       </label>
     </div>
     <div class="bank-actions">
@@ -57,16 +65,21 @@ const intro = t('从一段书架出入记录开始，练习数组、哈希表、
       <button id="bank-reset">{t('重置筛选','Reset filters')}</button>
     </div>
     <div class="bank-list">
-      {tasks.map(p => <a data-ex={p.id} data-topic={p.topic} data-level={p.level}
+      {tasks.slice(0,pageSize).map(p => <a data-ex={p.id} data-topic={p.topic} data-level={p.level}
         href={base+'code/#'+p.id+'/py'}>
-        <span class="serial">{p.title.slice(0,2)}</span>
-        <div class="bank-question"><strong>{p.name[zh?0:1]}</strong><span>{p.text}</span></div>
+        <span class="serial">{p.title.slice(0,3)}</span>
+        <div class="bank-question"><strong>{p.name[zh?0:1]}</strong><span>{p.brief}</span></div>
         <span class="topic">{p.category}</span>
         <span class="level">{p.difficulty}</span>
         <span class="count">{p.examples.length} {t('组用例','cases')}</span>
         <span class="status" aria-hidden="true">→</span>
       </a>)}
     </div>
+    <nav id="bank-pages" hidden aria-label={t('题库分页','Problem pages')}>
+      <button id="bank-prev">{t('上一页','Previous')}</button>
+      <select id="bank-page" aria-label={t('切换页码','Go to page')}></select>
+      <button id="bank-next">{t('下一页','Next')}</button>
+    </nav>
     <p id="bank-none" hidden>{t('没有符合条件的题目。可以重置筛选，或换个关键字。','No problems match. Reset the filters or try another word.')}</p>
     <div class="bank-actions">
       <span id="bank-storage" role="status">{t('通过的题号保存在当前浏览器，四种语言共用进度。','This browser remembers solved problems across all four languages.')}</span>
@@ -75,58 +88,105 @@ const intro = t('从一段书架出入记录开始，练习数组、哈希表、
   </div>
 </BaseLayout>
 <script>
-  import { solved, progressKey } from '../lab/problems';
+  import { solved, progressKey, problems, pageSize, matchesProblem } from '../lab/problems';
   const bank = document.querySelector<HTMLElement>('[data-bank]')!;
   const zh = bank.dataset.bank === 'zh';
   const tr = (a:string,b:string) => zh ? a:b;
   const node = (id:string) => bank.querySelector<HTMLInputElement>('#bank-'+id)!;
   const mode = node('mode'), topic = node('topic'), level = node('level'), find = node('find'), todo = node('todo');
-  const rows = [...bank.querySelectorAll<HTMLAnchorElement>('.bank-list a')];
+  const track = node('track');
+  const list = bank.querySelector<HTMLElement>('.bank-list')!;
+  const row = list.querySelector<HTMLAnchorElement>('a')!;
+  const pagePicker = bank.querySelector<HTMLSelectElement>('#bank-page')!;
+  const tasks = problems(zh);
   const params = new URLSearchParams(location.search);
+  const base = (zh ? '/zh' : '') + '/ai/lab/code/';
+  let page = Math.max(1, Math.trunc(Number(params.get('page')) || 1));
   mode.value = params.get('lang') ?? 'py';
   if (!mode.value) mode.value = 'py';
   topic.value = params.get('topic') ?? '';
   level.value = params.get('level') ?? '';
+  track.value = params.get('track') ?? '';
   todo.checked = params.get('todo') === '1';
+  find.value = (params.get('q') ?? '').slice(0,64);
 
   function refresh() {
     const ids = solved();
     const needle = find.value.trim().toLowerCase();
-    let count = 0;
-    for (const link of bank.querySelectorAll<HTMLAnchorElement>('[data-ex]')) {
-      link.hash = link.dataset.ex + '/' + mode.value;
-    }
-    for (const row of rows) {
-      const passed = ids.has(row.dataset.ex!);
-      const marker = row.querySelector<HTMLElement>('.status')!;
-      marker.textContent = passed ? '✓':'→';
-      marker.setAttribute('aria-hidden','false');
-      marker.setAttribute('aria-label', passed ? tr('已通过','Solved') : tr('开始练习','Start'));
-      row.dataset.solved = String(passed);
-      row.hidden = !!((topic.value && row.dataset.topic !== topic.value) ||
-        (level.value && row.dataset.level !== level.value) || (passed && todo.checked) ||
-        !row.textContent!.toLowerCase().includes(needle));
-      if (!row.hidden) count++;
-    }
-    node('count').textContent = ids.size + ' / ' + rows.length;
+    const filters = new URLSearchParams();
+    if (topic.value) filters.set('topic',topic.value);
+    if (level.value) filters.set('level',level.value);
+    if (track.value) filters.set('track',track.value);
+    if (todo.checked) filters.set('todo','1');
+    if (needle) filters.set('q',find.value.trim());
+    const results = tasks.filter(p=>matchesProblem(p,filters) && (!todo.checked || !ids.has(p.id)));
+    const count = results.length;
+    const pages = Math.max(1,Math.ceil(count/pageSize));
+    page = Math.min(Math.max(1,page),pages);
+    const start = pageSize*(page-1);
+    node('count').textContent = ids.size + ' / ' + tasks.length;
     bank.querySelector('progress')!.value = ids.size;
     node('total').textContent = zh ? count + ' 道题' : count + (count===1 ? ' problem':' problems');
     node('none').hidden = count > 0;
     node('clear').disabled = !ids.size;
+    node('pages').hidden = pages === 1;
+    node('prev').disabled = page===1;
+    node('next').disabled = page===pages;
+    if (pages !== pagePicker.length) {
+      pagePicker.replaceChildren(...Array.from({length:pages},(_,i)=>
+        new Option(tr('第 '+(i+1)+' 页','Page '+(i+1))+' / '+pages,String(i+1))));
+    }
+    pagePicker.value = String(page);
+
+    if (page>1) filters.set('page',String(page));
+    const url = base + (filters.size ? '?' + filters : '');
+    if (mode.value !== 'py') filters.set('lang', mode.value);
+    const path = location.pathname + (filters.size ? '?' + filters : '');
+    if (path !== location.pathname + location.search) history.replaceState(null,'',path);
+
+    for (const link of bank.querySelectorAll<HTMLAnchorElement>('.lab-tabs [data-ex]')) {
+      link.hash = link.dataset.ex + '/' + mode.value;
+    }
+    list.replaceChildren(...results.slice(start,start+pageSize).map(p=>{
+      const link = row.cloneNode(true) as HTMLAnchorElement;
+      link.dataset.ex = p.id;
+      link.dataset.topic = p.topic;
+      link.dataset.level = String(p.level);
+      link.href = url + '#' + p.id + '/' + mode.value;
+      link.querySelector('.serial')!.textContent = p.title.slice(0,3);
+      link.querySelector('strong')!.textContent = p.name[zh ? 0 : 1];
+      link.querySelector('.bank-question span')!.textContent = p.brief;
+      link.querySelector('.topic')!.textContent = p.category;
+      link.querySelector('.level')!.textContent = p.difficulty;
+      link.querySelector('.count')!.textContent = p.examples.length + tr(' 组用例',' cases');
+      const passed = ids.has(p.id);
+      const marker = link.querySelector<HTMLElement>('.status')!;
+      marker.textContent = passed ? '✓':'→';
+      marker.setAttribute('aria-hidden','false');
+      marker.setAttribute('aria-label', passed ? tr('已通过','Solved') : tr('开始练习','Start'));
+      link.dataset.solved = String(passed);
+      return link;
+    }));
   }
   function update() {
-    const params = new URLSearchParams();
-    if (mode.value !== 'py') params.set('lang', mode.value);
-    if (topic.value) params.set('topic',topic.value);
-    if (level.value) params.set('level',level.value);
-    if (todo.checked) params.set('todo','1');
-    history.replaceState(null,'',location.pathname + (params.size ? '?' + params : ''));
+    page = 1;
     refresh();
   }
-  for (const el of [mode, topic, level, todo]) el.onchange = update;
-  find.oninput = refresh;
+  function changePage(next:number) {
+    page = next;
+    refresh();
+    const head = bank.querySelector<HTMLElement>('.bank-actions')!;
+    head.scrollIntoView({block:'start'});
+    list.querySelector('a')?.focus({preventScroll:true});
+  }
+  node('prev').onclick = () => changePage(page-1);
+  node('next').onclick = () => changePage(page+1);
+  pagePicker.onchange = () => changePage(Number(pagePicker.value));
+  mode.onchange = refresh;
+  for (const el of [topic, level, track, todo]) el.onchange = update;
+  find.oninput = update;
   node('reset').onclick = () => {
-    topic.value = level.value = find.value = '';
+    track.value = topic.value = level.value = find.value = '';
     todo.checked = false;
     update();
   };
@@ -146,15 +206,18 @@ const intro = t('从一段书架出入记录开始，练习数组、哈希表、
   .bank-progress {min-width:14rem;color:var(--muted);font-size:.9rem}
   .bank-progress strong {color:var(--pine);font:700 1.3rem var(--font-display);margin-right:.4rem}
   progress {accent-color:var(--pine);display:block;width:100%;height:.55rem;margin-top:.5rem}
-  .bank-filters {display:grid;grid-template-columns:1fr 1.45fr 1fr 1.6fr;gap:1rem;padding:1rem;background:var(--surface-2);border-radius:.5rem}
+  .bank-filters {display:grid;grid-template-columns:1fr 1.42fr 1fr 1.12fr 1.55fr;gap:1rem;padding:1rem;background:var(--surface-2);border-radius:.5rem}
   .bank-filters label {display:grid;font-size:.89rem;gap:.35rem;min-width:0}
   .bank-filters :is(input, select){min-width:0;width:100%;box-sizing:border-box;border:1px solid var(--line-strong);color:var(--ink);background:var(--surface);font:inherit;padding:.5rem;border-radius:5px;min-height:42px}
   .bank-actions{justify-content:start;font-size:.88rem;color:var(--muted);margin:1rem 0}
   .bank-actions input{accent-color:var(--pine)}
   .bank-actions button {margin-left:auto;background:transparent;border:none;color:var(--accent);font-size:inherit}
   .bank-actions button:disabled{opacity:.55;cursor:default}
+  .bank-actions {scroll-margin-top:6rem}
+  #bank-pages {display:flex;align-items:center;justify-content:center;gap:.7rem;margin:1.4rem 0}
+  #bank-pages :disabled {opacity:.48;cursor:default}
   .bank-list {border-top:2px solid var(--line-strong)}
-  .bank-list a{display:grid;grid-template-columns:2.2rem minmax(0,1fr) 9rem 4.4rem 4.6rem 1.6rem;align-items:center;gap:1rem;padding:1rem .5rem;color:var(--ink);border-bottom:1px solid var(--line);text-decoration:none}
+  .bank-list a{display:grid;grid-template-columns:2.5rem minmax(0,1fr) 10.5rem 4.4rem 4.6rem 1.6rem;align-items:center;gap:1rem;padding:1rem .5rem;color:var(--ink);border-bottom:1px solid var(--line);text-decoration:none}
   .bank-list a:hover{background:var(--surface-2)}
   .bank-list a:hover strong {color:var(--accent)}
   .bank-list span {color:var(--muted);font-size:.88rem}
@@ -167,11 +230,15 @@ const intro = t('从一段书架出入记录开始，练习数组、哈希表、
   .bank-question span {display:block;line-height:1.6;margin-top:.2rem}
   @media(max-width:820px){
     .bank-filters {grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;padding:.7rem}
-    .bank-list a {grid-template-columns:1.5rem 1fr auto auto 1.2rem;gap:.55rem .6rem;padding:.9rem 0}
-    .bank-question {grid-column:2/5}
+    .bank-list a {grid-template-columns:2.1rem minmax(0,1fr) auto auto 1.2rem;gap:.55rem .6rem;padding:.9rem 0}
+    .bank-query {grid-column:1/-1}
+    .bank-filters select {font-size:.82rem;padding-inline:.34rem}
+    .bank-question {grid-column:2/5;overflow-wrap:anywhere}
+    #bank-pages {gap:.35rem}
+    #bank-pages :is(button,select){padding-inline:.48rem;font-size:.82rem}
     .serial,.status {align-self:start}
     .status{grid-area:1/5}
-    .topic {grid-column:2}
+    .topic {grid-column:2;overflow-wrap:anywhere}
     .bank-list :is(.topic,.level,.count){font-size:.76rem}
     .bank-actions{gap:.5rem}
   }

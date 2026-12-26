@@ -14,14 +14,25 @@ const {problems, solution, template, withTests} = await import('data:text/javasc
 
 test('English and Chinese share exercise identities, inputs and return values', () => {
   const bank = problems(false);
-  assert.equal(bank.length,16);
+  assert.equal(bank.length,316);
   assert.equal(new Set(bank.map(p=>p.id)).size,bank.length);
-  assert.equal(new Set(bank.map(p=>p.topic)).size,6);
+  assert.equal(new Set(bank.map(p=>p.topic)).size,17);
+  assert.equal(bank.filter(p=>p.stage).length,240);
+  assert.equal(bank.reduce((n,p)=>n+p.examples.length,0),3102);
+  const chinese = problems(true);
   for (const [i,p] of bank.entries()) {
-    const zh = problems(true)[i];
+    const zh = chinese[i];
     assert.equal(zh.id, p.id);
     assert.deepEqual(zh.examples,p.examples);
     assert.notEqual(zh.text,p.text);
+    assert.ok(p.reason && zh.reason !== p.reason);
+    assert.ok(p.space.startsWith('O(') && p.time.startsWith('O('));
+    if (p.query) {
+      assert.equal(p.examples.length,10);
+      assert.ok(new Set(p.examples.map(row=>row[1])).size >= 3);
+      assert.equal(p.steps.length, p.stage ? 2 : 1);
+      assert.ok(p.steps.every((step,j)=>step && step !== zh.steps[j]));
+    }
     assert.notEqual(zh.guide,p.guide);
     assert.ok(p.examples.length >= 6);
     assert.ok(p.examples.some(row=>row[1] !== 0));

@@ -1,0 +1,240 @@
+ledger-shelves|日终余额的局部峰顶|Local peaks in closing balances
+ledger-zerosum|余额相抵的最长账期|Longest stretch of offsetting balances
+ledger-fromstart|按日终余额结算的备用金|Reserve for settling daily balances
+ledger-radius|余额波动最大的对称窗口|Largest absolute sum around a closing date
+ledger-deleteone|跳过一次结算的最大收益|Best return with one settlement skipped
+ledger-variety|滑动账期里的余额种类|Balance diversity across billing windows
+ledger-twins|收益最高的两段账期|Two most profitable settlement periods
+ledger-seam|账本的高低余额分界|Separating low and high balances
+changes-pivots|哪天的温差能平衡前后两段|Balance points in daily temperature changes
+changes-drift|离首日温度最远的读数|Largest departure from the first reading
+changes-climb|升温幅度连续走高|Longest rise in daily changes
+changes-cuts|把总温差平分到三个时段|Three periods of equal net change
+changes-divisor|测温仪的公用刻度|Common tick size for a thermometer
+changes-stacks|一次降温与两次回暖|One drop followed by two rises
+changes-color|校正温差传感器的极性|Calibrating temperature sensor polarity
+changes-nearpairs|相隔数日的相同温差|Nearby days with matching changes
+packets-distinct|辨认不同脉冲宽度|Distinct pulse widths
+packets-rectangle|连续信号的最大矩形|Largest rectangle under a pulse train
+packets-cancel|成对抵消等宽脉冲|Cancel adjacent pulses of equal width
+packets-pack|缓存能装下多少完整信号段|Packing whole runs in a buffer
+packets-speed|有限次切分后的最宽脉冲|Narrowing pulses with a cut budget
+packets-palindrome|恢复对称脉冲序列|Restoring pulse symmetry
+packets-harmonic|等差变化的信号段|Arithmetic runs of pulse widths
+packets-crossings|短脉冲、标准脉冲和长脉冲|Short, standard and long pulses
+records-exactgap|相差恰好 k 的两次纪录|Record highs exactly k apart
+records-spacing|挑选间隔尽量大的里程碑|Widely spaced milestones
+records-nearest|两次纪录之和接近目标|Record pair closest to a target sum
+records-clusters|给历史纪录划分等级|Grouping records into narrow bands
+records-spread|历次破纪录的两两差距|Total gaps between record highs
+records-take|从两端轮流领取纪录分|Drafting record scores from the ends
+records-kthgap|历次纪录之间的第 k 小差距|The kth smallest record gap
+records-triangles|用三次纪录搭三角架|Tripods from three record highs
+revisit-patches|覆盖所有回访时刻|Covering return visits
+revisit-bounded|最长回访间隔恰好为 k 的时段|Windows with a maximum return gap of k
+revisit-exactgap|两次回访周期相差 k|Return periods k apart
+revisit-ranked|第 k 长的不同回访周期|The kth longest distinct return period
+revisit-zigzag|忽长忽短的回访周期|Alternating return periods
+revisit-radius|回访间隔的邻域总量|Neighborhood sums of return gaps
+revisit-atmost|限制回访周期种类的窗口|Windows with limited return patterns
+revisit-minsum|所有时段的最短回访间隔之和|Sum of minimum visit gaps over all periods
+votes-lonely|只出现一次的累计票数|First unique running vote total
+votes-parity|奇数票与偶数票势均力敌|Balancing odd and even vote totals
+votes-quorum|累计票数能达到的门槛|A threshold for live vote counts
+votes-nearpairs|相邻轮次里的同票记录|Matching vote totals in nearby rounds
+votes-zigzag|票数高低交替的最长子序列|Longest alternating sequence of vote totals
+votes-cover|集齐多种票数的最短直播片段|Shortest broadcast with varied vote totals
+votes-mountain|先升后降的票数轨迹|A rise and fall in live vote totals
+votes-sumall|逐票统计的全时段总账|Sum of running votes over all intervals
+undo-cooldown|撤回后还需发送几次通知|Notifications after undo and cooldown
+undo-repeatspan|撤回后相同操作的最远跨度|Farthest matching actions left in the log
+undo-routes|回滚后的环线起点|First viable circuit after rollback
+undo-jumps|操作日志的跳读成本|Least cost to skip through an edited log
+undo-xorzero|撤销后的异或校验|Zero XOR intervals after rollback
+undo-divisible|撤回后仍可整批结算的片段|Divisible totals after undo
+undo-stacks|一笔扣款与两笔入账|One debit and two credits after rollback
+undo-splitcost|回滚日志的分段存档费用|Archiving an edited log in segments
+backlog-light|积压总量受限的最长时段|Longest period within a backlog budget
+backlog-shelves|识别订单积压高峰|Finding plateaus in the queue
+backlog-bitcost|排队显示屏的开关次数|Bit flips on the queue display
+backlog-runningmax|滚动统计每班最多积压量|Rolling peaks of unfilled orders
+backlog-repaint|按排队压力分配值班星级|Allocating stars by queue pressure
+backlog-speed|拆分积压批次的最小上限|Smallest batch limit for queued work
+backlog-twins|增派人手的两个繁忙班次|Two busy shifts for extra staff
+backlog-patches|覆盖所有积压轮次|Covering every round with pending orders
+span-repeatspan|相同历史跨度的最远两天|Farthest days with the same span
+span-quorum|跨度达标的最高门槛|Highest sustainable span threshold
+span-minsum|所有时段的最小跨度之和|Minimum spans across all intervals
+span-zigzag|上下交替的历史跨度|Alternating trailing spans
+span-divisible|总跨度能整除的时间段|Periods with a divisible span sum
+span-triangles|三段跨度能搭几种三角架|Counting tripods made of trailing spans
+span-bitcost|切换跨度计数器|Switching a span counter
+span-seam|分隔短跨度与长跨度|Separating short and long spans
+rebound-patches|覆盖全部回升信号|Covering all rebound signals
+rebound-center|抹平回升差值的最少改动|Equalizing rebound sizes
+rebound-water|用回升幅度重建蓄水地形|Water trapped between rebound heights
+rebound-leap|利用回升差跨越读数|Jumping between readings on rebounds
+rebound-xorall|回升数据的位差总量|Pairwise bit differences in rebounds
+rebound-ranked|第 k 大回升幅度|Kth largest distinct rebound
+rebound-lis|持续扩大的回升幅度|A subsequence of growing rebounds
+rebound-light|回升总量不超预算的最长窗口|Longest interval within a rebound budget
+basin-rectangle|水下能放多大的矩形|Largest rectangle below the waterline
+basin-bounded|最大水深恰好为 k 的区间|Stretches with a maximum depth of k
+basin-pack|挑选整列水装满水箱|Filling a tank from whole columns
+basin-runningmax|逐窗统计最高水深|Rolling maximum water depths
+basin-splitcost|分段测绘水深的费用|Surveying the riverbed in segments
+basin-pivots|平衡左右蓄水量的水柱|Columns balancing water on both sides
+basin-shelves|水深的局部峰顶|Plateaus of maximum local depth
+basin-atmost|限制水深种类的观测区间|Survey intervals with limited depth values
+duels-climb|连续扩大的对阵分差|Longest run of increasing margins
+duels-drift|累计分差偏离零点的最远距离|Largest absolute running margin
+duels-color|交换对阵方向的费用|Cost of reversing match results
+duels-take|轮流取走首尾场次的分差|Drafting match margins from either end
+duels-fromstart|维持对阵积分非负的底分|Starting points to survive every round
+duels-sumall|全部连续赛程的总分差|Total margin over every stretch of play
+duels-routes|从哪一场开始能守住积分|First viable starting match
+duels-deleteone|允许一场作废的最佳战绩|Best streak with one match voided
+depth-shelves|汇报层级的局部高点|Local peaks in reporting depth
+depth-nearpairs|附近工位中有几对同级员工|Nearby desks at the same depth
+depth-lis|逐级深入的最长汇报链|Longest subsequence of increasing depth
+depth-bounded|最深层级恰为 k 的编号段|ID ranges with maximum depth k
+depth-parity|奇偶层人数相等的工位段|Desk ranges balanced by depth parity
+depth-xorzero|层级编码的异或校验|Zero XOR intervals of reporting levels
+depth-jumps|沿编号跳转的最少跨层费用|Minimum cost of changing levels between IDs
+depth-seam|浅层与深层节点的编号分界|Separating shallow and deep nodes by ID
+mass-distinct|组织树里有多少种团队规模|Distinct team sizes in a hierarchy
+mass-ranked|第 k 大的不同团队规模|Kth largest distinct team size
+mass-quorum|有多少支团队能同时达标|A shared size threshold for teams
+mass-spread|团队规模的两两差距|Total size differences across subtrees
+mass-triangles|用团队人数搭三角阵|Triangle triples of team sizes
+mass-variety|工位窗口里的团队规模种类|Team size diversity across ID windows
+mass-bitcost|显示各团队人数的位切换|Bit flips on a team roster display
+mass-jumps|跳转团队目录的最小代价|Cheapest jumps through a team directory
+layers-atmost|层宽种类有限的连续楼层|Consecutive levels with limited widths
+layers-mountain|先扩展再收缩的层宽序列|Tree widths that grow then shrink
+layers-water|把树的各层宽度看成堤坝|Water between tree levels
+layers-cancel|相邻等宽层的成对消除|Eliminating adjacent levels of equal width
+layers-repaint|按各层人数分配星级|Rating levels by population
+layers-speed|逐层拆分讲解小组|Splitting large groups by tree level
+layers-divisible|连续若干层能整队的方案数|Counting levels that form complete teams
+layers-nearest|选两层凑齐参会名额|Two levels closest to the attendance target
+walk-climb|接力顺序的连续升号段|Increasing IDs along a relay
+walk-zigzag|高低编号交替的接力队|Alternating relay IDs
+walk-sumall|所有接力片段的编号总和|Total IDs over all relay segments
+walk-seam|接力路线的编号分界|Separating lower and higher relay IDs
+walk-jumps|跳过部分接力点的最小费用|Cheapest shortcuts along a relay
+walk-mountain|先升号后降号的接力路线|A relay with one ID peak
+walk-water|把接力编号当作柱高|Water between relay markers
+walk-minsum|全部接力片段的最小编号之和|Sum of minimum IDs across relay segments
+rings-exactgap|人数相差 k 的轮转小组|Rotation groups differing by k members
+rings-pack|让完整轮转小组入座|Seating whole rotation groups
+rings-repeatspan|相同环长能隔多远|Farthest cycles of equal length
+rings-take|轮流挑选两端的轮转小组|Drafting rotation groups from either end
+rings-nearest|两个环的人数接近目标|Two cycles closest to a target size
+rings-parity|奇环与偶环数量相等的区间|Balancing odd and even cycles
+rings-divisor|所有轮转小组的公用节拍|A common rhythm for every cycle
+rings-light|人数受限的连续轮转组|Consecutive cycles within a headcount limit
+network-fromstart|抵消不可达节点扣分的初始值|Starting credit for unreachable nodes
+network-stacks|一次失联后的两个可达点|One unreachable ID followed by two reachable IDs
+network-cooldown|相同跳数的转发冷却|Cooldown for equal hop counts
+network-zerosum|转发得分相抵的最长编号段|Longest zero-sum run of hop scores
+network-distinct|消息能产生多少种跳数标记|Distinct hop labels in a network
+network-cancel|消除相邻的相同距离标记|Canceling identical neighboring hop labels
+network-splitcost|按跳数分段维护路由表|Segmenting a routing table by hop count
+network-deleteone|允许剔除一项的最高转发得分|Best hop score with one omission
+release-pivots|平衡两侧开工日总和的任务|Tasks balancing start-day totals
+release-repaint|按开工先后分配星级|Rating tasks by earliest start
+release-bounded|最晚开工日为 k 的任务段|Task blocks with latest start day k
+release-cover|涵盖多种开工日的最短任务段|Shortest task block with varied start days
+release-rectangle|排期图下的最大矩形|Largest rectangle under a schedule
+release-crossings|提前、准时与延后开工|Early, on-time and late starts
+release-harmonic|等间隔开工的任务段|Equally spaced start days
+release-xorall|排期编码的两两位差|Pairwise bit differences in start days
+roads-nearest|两处送达费用之和接近预算|Two destination fares near a budget
+roads-center|统一各站报价的最小改动|Equalizing destination fares
+roads-clusters|按最低路费给站点分区|Grouping destinations into fare bands
+roads-kthgap|第 k 小的站点路费差|Kth smallest gap between fares
+roads-spread|各站最低路费的差距总量|Total gaps between minimum fares
+roads-variety|滚动统计路线价格种类|Rolling diversity of route costs
+roads-color|路线报价的正负号校正|Correcting signs on route prices
+roads-jumps|沿站点目录跳转的最小价差|Cheapest jumps through a fare directory
+squares-cancel|相邻同尺寸瓷砖的消除|Cancel neighboring tile sizes
+squares-parity|奇偶边长平衡的行段|Row ranges balanced by side parity
+squares-exactgap|边长相差 k 的两行|Row pairs with a side gap of k
+squares-rectangle|用瓷砖边长绘制矩形|Drawing a rectangle under tile sizes
+squares-runningmax|窗口内最大的瓷砖边长|Rolling peaks of tile side lengths
+squares-xorzero|边长异或为零的连续行|Consecutive rows with zero side-length XOR
+squares-lis|逐渐变大的瓷砖序列|Increasing tile sizes by row
+squares-nearpairs|邻近行里的同规格瓷砖|Matching tile sizes in nearby rows
+islands-lonely|第一座面积独一无二的岛|First island with a unique area
+islands-repeatspan|同面积岛屿的最远编号差|Farthest survey IDs with equal areas
+islands-pack|勘测预算内能覆盖的最大岛屿面积|Most land within a survey budget
+islands-speed|分割岛屿测绘工作量|Splitting the island survey workload
+islands-center|统一岛屿面积的最少调整|Equalizing island areas
+islands-quorum|大岛数量与面积的共同门槛|A shared threshold for island size and count
+islands-minsum|所有测绘片段中的最小岛面积之和|Minimum island areas across survey segments
+islands-palindrome|保留对称的群岛面积序列|Restoring symmetry in island areas
+gridpath-spacing|挑选运费差距尽量大的出口|Exits with widely separated fares
+gridpath-spread|出口运费的两两差距|Total differences between exit costs
+gridpath-lis|一路变贵的出口序列|Exits with increasing minimum fares
+gridpath-splitcost|按运费给出口分段报价|Quoting adjacent groups of exits
+gridpath-exactgap|运费恰好相差 k 的出口|Exit pairs with fare difference k
+gridpath-twins|运费最高的两组相邻出口|Two disjoint blocks of expensive exits
+gridpath-divisor|各出口运费的公用面额|Common denomination for exit fares
+gridpath-zigzag|运费高低交替的最长出口序列|Longest alternating sequence of exit fares
+spiral-drift|螺旋读数的累计偏移|Maximum drift in a spiral scan
+spiral-cuts|把螺旋路线均分成三份收益|Three spiral sectors with equal totals
+spiral-stacks|螺旋读数先负后两正|A loss and two gains along a spiral
+spiral-radius|沿螺旋路径计算邻域强度|Neighborhood strength on a spiral
+spiral-harmonic|螺旋线上等差的连续格子|Arithmetic runs along a spiral
+spiral-routes|从螺旋路径哪一格开始|A viable start on a spiral circuit
+spiral-take|从螺旋线两端轮流取分|Drafting points from the spiral ends
+spiral-minsum|螺旋片段的最低读数之和|Sum of minimum spiral readings
+letters-lonely|第一个只出现一次的字母|First letter that occurs once
+letters-cooldown|重复字母的输出冷却|A cooldown for repeated letters
+letters-variety|滑动词窗的字母种类总数|Letter diversity over sliding text windows
+letters-parity|奇偶字母位次平衡的子串|Substrings balanced by alphabet parity
+letters-palindrome|删掉最少字母组成回文|Fewest letter deletions for a palindrome
+letters-xorall|字母序号的两两位差|Bit differences between alphabet positions
+letters-exactgap|字母表中相隔 k 位的配对|Letter pairs k places apart
+letters-harmonic|字母等距变化的子串|Substrings with a constant letter step
+mirrors-shelves|最长回文的局部峰顶|Local peaks in palindrome lengths
+mirrors-water|回文轮廓里的蓄水量|Water under a palindrome profile
+mirrors-clusters|按回文长度给中心分组|Grouping centers by palindrome length
+mirrors-minsum|各区间的最小回文长度之和|Sum of shortest palindromes by center range
+mirrors-cancel|相邻等长回文的消除|Canceling neighboring palindrome lengths
+mirrors-repaint|按回文跨度分配星级|Rating centers by palindrome span
+mirrors-cover|集齐不同回文长度的最短区间|Shortest span with varied palindrome lengths
+mirrors-pack|挑选回文长度装入预算|Packing palindrome lengths into a budget
+borders-bounded|最大重合长度为 k 的区间|Ranges with maximum border length k
+borders-patches|覆盖全部有重合的前缀|Covering all prefixes with a border
+borders-nearpairs|相邻前缀里的等长重合|Matching border lengths in nearby prefixes
+borders-sumall|重合长度的全区间总和|Border-length sums across all intervals
+borders-twins|重合总量最高的两个前缀窗口|Two windows with the greatest border sums
+borders-rectangle|前缀表下的最大矩形|Largest rectangle under a prefix table
+borders-variety|滚动统计前缀重合长度种类|Distinct border lengths by window
+borders-bitcost|前缀长度计数器的位切换|Flips on a border-length display
+brackets-fromstart|平衡括号水位总账的起始金|Starting credit for a bracket balance ledger
+brackets-zerosum|累计水位之和为零的最长片段|Longest substring whose running levels sum to zero
+brackets-stacks|负水位之后的两次正水位|Two positive levels after a negative one
+brackets-drift|累计括号水位偏离原点的峰值|Peak drift of cumulative bracket levels
+brackets-atmost|括号水位种类受限的区间|Ranges with limited bracket levels
+brackets-deleteone|忽略一次读数的最大水位和|Largest level sum with one omission
+brackets-color|修正括号水位的极性|Correcting the polarity of bracket levels
+brackets-cuts|将水位总和平分成三段|Three blocks of equal total bracket level
+gaps-divisor|相邻站距的公用刻度|Common unit of station spacing
+gaps-nearest|两段站距接近行程目标|Two station gaps near a target distance
+gaps-pack|挑选完整站距拼出最长里程|Packing whole gaps into a distance limit
+gaps-jumps|跨越站距序列的最小费用|Cheapest jumps through station gaps
+gaps-patches|覆盖有间距的路段|Covering nonzero station gaps
+gaps-speed|增设站点后的最大间距|Minimizing the largest gap with extra stops
+gaps-triangles|用三段站距搭三角形|Triangles from three station gaps
+gaps-runningmax|滑动路段的最大间距总和|Rolling maximum gaps on a route
+factors-distinct|质因子种类数能取多少种值|Distinct counts of prime factors
+factors-cancel|相邻同类因子计数的消除|Cancel adjacent equal factor counts
+factors-bounded|质因子种类峰值恰为 k 的区间|Intervals peaking at k distinct primes
+factors-nearpairs|近邻整数中有几对质因子计数相同|Matching factor counts at nearby indices
+factors-crossings|按质因子个数分三档抽样|Sampling three bands of factor counts
+factors-quorum|质因子数量的达标门槛|Threshold for distinct prime counts
+factors-parity|质因子计数奇偶平衡的区间|Ranges balanced by factor-count parity
+factors-palindrome|把质因子计数修成回文|Restoring a palindrome of factor counts

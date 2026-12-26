@@ -1,4 +1,5 @@
 """Run real offline exercise programs through the built, bilingual site."""
+import os
 import unittest
 
 from playwright.sync_api import expect
@@ -23,7 +24,7 @@ class LocalRuntimes(unittest.TestCase):
         expect(p.locator("#lab-run")).to_be_visible(timeout=20000)
         expect(p.locator("iframe[sandbox]")).to_have_count(0)
 
-    def test_all_solutions(self):
+    def test_reference_solutions(self):
         p = self.page
         for mode in ("java", "py", "ts", "js"):
             prefix = "/zh" if mode in ("py", "js") else ""
@@ -31,13 +32,19 @@ class LocalRuntimes(unittest.TestCase):
             expect(p.locator("#lab-mode")).to_have_value(mode)
             ids = p.locator("#lab-task optgroup:nth-of-type(2) option").evaluate_all(
                 "nodes=>nodes.map(n=>n.value)")
-            self.assertEqual(len(ids), 16)
-            for name in ids:
+            self.assertEqual(len(ids), 316)
+            sample = ids if os.getenv("LAB_ALL") else ids[:16] + [
+                "runningmax", "release-crossings", "letters-palindrome", "islands-speed",
+                "borders-variety", "depth-nearpairs", "walk-jumps", "roads-kthgap", "factors-palindrome"]
+            for name in sample:
                 with self.subTest(mode=mode, task=name):
                     p.select_option("#lab-task", name)
                     before = p.locator(".cm-content").inner_text()
                     p.click("#lab-solution summary")
                     expect(p.locator("#lab-reference")).to_contain_text("solve")
+                    expect(p.locator("#lab-time")).to_contain_text("O(")
+                    expect(p.locator("#lab-space")).to_contain_text("O(")
+                    expect(p.locator("#lab-walk")).to_contain_text("solve(")
                     self.assertEqual(before, p.locator(".cm-content").inner_text())
                     self.write_code(p.locator("#lab-reference").text_content())
                     self.run_code()
@@ -45,8 +52,11 @@ class LocalRuntimes(unittest.TestCase):
                                      p.inner_text("#lab-output")[:300])
                     self.assertGreaterEqual(p.locator("#lab-rows tr[data-result=pass]").count(), 6)
                     expect(p.locator("#lab-rows tr[data-result=miss]")).to_have_count(0)
-            expect(p.locator("#lab-progress")).to_contain_text("16 / 16")
-            expect(p.locator("#lab-next")).to_be_hidden()
+            expect(p.locator("#lab-progress")).to_contain_text(f"{len(sample)} / {len(ids)}")
+            if sample == ids:
+                expect(p.locator("#lab-next")).to_be_hidden()
+            else:
+                expect(p.locator("#lab-next")).to_be_visible()
 
     def test_bank_filter_navigation_and_progress(self):
         p = self.page
@@ -57,9 +67,31 @@ class LocalRuntimes(unittest.TestCase):
         p.select_option("#bank-mode", "java")
         p.select_option("#bank-topic", "search")
         p.select_option("#bank-level", "3")
-        expect(p.locator(".bank-list a:visible")).to_have_count(1)
+        expect(p.locator(".bank-list a:visible").first).to_be_visible()
+        p.select_option("#bank-track", "applied")
+        p.fill("#bank-find", "快递路费")
+        expect(p.locator("[data-ex=roads-kthgap]")).to_be_visible()
         p.fill("#bank-find","不存在的题名")
         expect(p.locator("#bank-none")).to_be_visible()
+        p.click("#bank-reset")
+        expect(p.locator(".bank-list a")).to_have_count(20)
+        p.fill("#bank-find", "316")
+        expect(p.locator(".bank-list a")).to_have_count(1)
+        expect(p.locator("a[data-ex=factors-palindrome]")).to_be_visible()
+        p.fill("#bank-find","")
+        p.click("#bank-next")
+        expect(p.locator("#bank-page")).to_have_value("2")
+        p.select_option("#bank-page","16")
+        expect(p.locator(".bank-list a")).to_have_count(16)
+        p.click("a[data-ex=factors-palindrome]")
+        expect(p.locator("#lab-task")).to_have_value("factors-palindrome")
+        p.click("#lab-practice")
+        expect(p.locator("#lab-task")).to_have_value("palindrome")
+        expect(p.locator("#lab-mode")).to_have_value("java")
+        p.go_back()
+        expect(p.locator("#lab-task")).to_have_value("factors-palindrome")
+        p.click("#lab-bank")
+        expect(p.locator("#bank-page")).to_have_value("16")
         p.click("#bank-reset")
         p.click("a[data-ex=net-change]")
         expect(p.locator("#lab-mode")).to_have_value("java")
@@ -75,12 +107,14 @@ class LocalRuntimes(unittest.TestCase):
         expect(p.locator("#lab-mode")).to_have_value("py")
         expect(p.locator(".cm-content")).to_contain_text("sum(values)")
         p.click("#lab-bank")
-        expect(p.locator("#bank-count")).to_have_text("1 / 16")
+        expect(p.locator("#bank-count")).to_have_text("1 / 316")
         p.check("#bank-todo")
-        expect(p.locator(".bank-list a:visible")).to_have_count(15)
+        expect(p.locator("#bank-total")).to_have_text("315 problems")
+        expect(p.locator("a[data-ex=net-change]")).to_have_count(0)
         p.on("dialog",lambda dialog:dialog.accept())
         p.click("#bank-clear")
-        expect(p.locator(".bank-list a:visible")).to_have_count(16)
+        expect(p.locator("#bank-total")).to_have_text("316 problems")
+        expect(p.locator("a[data-ex=net-change]")).to_be_visible()
         self.assertIn("sum(values)", p.evaluate("localStorage.getItem('sakura:code:v1:net-change:py')"))
 
     def test_input_errors_deadline_and_stop(self):
