@@ -56,8 +56,8 @@ To test execution in a later round, connect mock tools, reset the order for each
 
 ## Reflection
 
-Both scorecards say 75%. I’d still pull out order C. The customer asked about return postage and the Chinese reply chose cancel. I’m glad this run only asked for a label. Next time I try a different dialect, I’ll keep the same ID so I can find C again.
+On the English scorecard, C gets a quote. In Chinese the order nearly disappears. Good thing this time we only asked for action labels. When we try the same request in a local dialect, I want that C on the record so I can recognise the order.
 
 ## A question to consider
 
-You want a price for return postage and you’re still deciding whether to send the item back. How would you say that to an agent so they know all you want for now is a quote?
+Try C again. “If I send it back, who pays the postage? Leave the order alone for now.” Which of the four existing labels is the closest fit? Can that label alone tell you who pays?

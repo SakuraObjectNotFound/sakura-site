@@ -43,4 +43,4 @@ Replace every 72 with 76 and the slides will finally agree with the speaker. Las
 
 ## A question to consider
 
-Last quarter’s completion rate counted everyone who enrolled. This quarter’s counted only those who attended the first class. Which group would you use for both quarters, and what counts would you ask the registrar for before plotting the comparison?
+Try a different pair of reports. Last quarter’s completion rate covered everyone enrolled. This quarter’s covered only those who attended the first class. Which group will you use for both quarters, and what counts will you need from the registrar?

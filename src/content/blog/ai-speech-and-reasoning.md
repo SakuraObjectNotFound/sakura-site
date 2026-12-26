@@ -66,8 +66,8 @@ Use two fixtures: copy a name from a sentence into a table, then reconcile a dec
 
 ## Reflection
 
-“Leave the outbound leg alone” takes a moment to say. I wouldn’t trade those words for half a second. Once both runs change only the return trip, I’m ready to time the silence between the first words on the screen and the first sound in my headphones.
+What good is saving half a second if I have to talk my way through changing the outbound ticket back? Once both previews get the return trip right, I’m interested in those timestamps. The text was ready at 650 ms both times. Why did my headphones get an extra half-second off on one of them?
 
 ## A question to consider
 
-The preview moves both tickets even though “leave the outbound leg alone” survived transcription. Which two records would you request next to find where the instruction stopped having an effect?
+The transcript includes “leave the outbound leg alone”, but both tickets move in the preview. Which incoming message and outgoing change request could tell you whether the assistant missed the instruction or acted on it incorrectly?

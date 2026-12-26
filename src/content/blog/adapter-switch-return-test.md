@@ -51,7 +51,7 @@ A production key may also need the base model, prompt template, tool revision an
 
 ## Reflection
 
-I’d be tempted to check B’s rules when I switch from A to B and hear hold again. Give B a fresh cache and the first word out of its mouth is send. I’d save the order of the calls. That one hold could have sent me looking for a bug in the wrong place.
+B says hold, and I’m all set to rewrite its rule. Clear the cache and let B speak first. Out comes a brisk send. Poor parcel. Whether it goes out today depends on who got to work first.
 
 ## A question to consider
 

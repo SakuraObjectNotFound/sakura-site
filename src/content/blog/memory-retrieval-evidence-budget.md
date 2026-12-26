@@ -46,8 +46,8 @@ Now ask which message proves that the change **shipped**. Reduce `gold` to just 
 
 ## Reflection
 
-I would keep Thursday’s note about icons in the test. It is fresh, and “seven days” catches the eye. Friday’s question concerns product pages, though. Before putting 24 hours in the handover I would turn one page past Tuesday’s approval and find Wednesday’s deployment.
+Thursday. Seven days. Just enough information to fill in my handover quickly and get it wrong. Then come the words “icons only”. Even the little icon on a product page can hang around for six days longer than the page itself.
 
 ## A question to consider
 
-The product-page cache setting was rolled back at 3 p.m. on Friday. To report what was in effect at noon and again that evening, what message would you put beside Wednesday’s deployment record?
+At 3 p.m. on Friday someone posts “Changed to seven days” in the team chat. No other record has changed. Which record covers the product page at noon? What evidence is missing before the evening handover can say seven days too?

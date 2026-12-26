@@ -11,7 +11,7 @@ draft: false
 summaryZh: "用一段读取文件的 Java 程序练习展开终端命令、提取失败证据和重新执行，让交接记录保留真实的工作目录与退出码。"
 ---
 
-A colleague says the tests passed in Codex. You pull the latest code and immediately get a missing file error. Eventually you discover that the successful run used a different directory containing an input left over from yesterday.
+Suppose a colleague sends you a message. “The tests passed in Codex.” You pull the latest code and immediately get a missing file error. Eventually you discover that the successful run used a different directory containing an input left over from yesterday.
 
 The [Codex 0.179.0 release notes](https://github.com/openai/codex/releases/tag/rust-v0.179.0) describe expanding individual commands in grouped terminal entries and copying transcript text in selection mode. Use the following local exercise to practise a handover. An ordinary terminal can produce the same evidence.
 
@@ -50,8 +50,8 @@ Move to another empty directory with only the source file and the handover. Foll
 
 ## Reflection
 
-When the terminal prints 2, I would leave the window open a moment longer. Save the earlier missing-file message and the steps that created the two lines of text. A successful command travels quite happily in a chat message. Its input file rarely comes along for the ride.
+My colleague is looking for the 2. I’d ask them to scroll up a bit. Sandwiched between the failure and the successful run are the lines that created `rows.txt`. It takes a second to paste the final command into chat. The file doesn’t come along for the ride.
 
 ## A question to consider
 
-Your colleague used the editor’s Run button and you used a terminal. When the results differ, which directory name would you ask them to send first?
+Both developers run the same command from their respective project roots. A gets 2 and B gets 3. B has an empty directory and only the handover notes. Which lines does B need to recreate A’s test with a small sample?

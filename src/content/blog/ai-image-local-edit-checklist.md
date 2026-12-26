@@ -39,7 +39,7 @@ The failures are illustrative. Give A, B and C separate columns for your observa
 
 ## Reflection
 
-I can tell from across the room whether the mug turned blue. If “Stand 17” quietly turns into “Stand 71,” someone carrying the poster has quite a walk ahead. I’d read the card and trace the handle back to the grid line I picked in the original. Pick the nearest line afresh and the handle could move a whole square without my noticing.
+That’s a lovely blue mug. I’m less keen to put up the poster. The card that used to say “Stand 17” now reads “Stand 71”. Somebody in the next hall could spend the whole morning giving directions to my stand.
 
 ## A question to consider
 

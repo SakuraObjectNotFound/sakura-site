@@ -52,7 +52,7 @@ The ledger lacks exact dates and a time zone. First reply “approved” and che
 
 ## Reflection
 
-“Done” saves a remarkable amount of space. Did the app finish withdrawing my draft, or did it finish submitting the request? I would spend another line on whether anything reached the ledger, with a request number if it did.
+“Done” takes up so little room. Preview ready? Done. Request delivered? Done. Now I need a whole afternoon to hunt for a request number just to find out if I can close the window. I can spare another line.
 
 ## A question to consider
 

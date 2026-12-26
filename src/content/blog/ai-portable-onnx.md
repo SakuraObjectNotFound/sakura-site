@@ -88,4 +88,4 @@ I’d pack minus seven for the trip to a new device. Seven divided by three give
 
 ## A question to consider
 
-A friend wants to know how long it takes to get the first result on first launch. When would you start your stopwatch, which milestone would you mark along the way, and when would you stop it?
+Start both clocks at process launch. On A the session is ready at two seconds and the first result arrives at three. On B it’s ready at one second but the result takes four. A friend needs an answer fast. Which device do you lend them, and could session timing alone steer you wrong?

@@ -86,8 +86,8 @@ Repeat the search and open the definition and the call separately. The old link 
 
 ## Reflection
 
-There’s a troublesome kind of perfect recall. Every detail of Tuesday’s invitation survives, including the date that moved to Thursday. I’d add one more test. If the original invitation went to Finance and the follow-up changed only the date, who’s still on the guest list?
+A remarkable memory. It can recite Sunday’s invitation down to the last detail and forget the whole email moving the meeting to Thursday. Still, I need that old invitation. If the update only changed the date, where else am I going to check who from Finance was invited?
 
 ## A question to consider
 
-The new email says Thursday and your calendar still says Tuesday. Which message would you want the assistant to show you, and what should it ask before changing the event?
+It’s Tuesday morning. The email says Thursday but your calendar insists the meeting starts in an hour. Once the assistant has shown you both records, which step needs your go-ahead?

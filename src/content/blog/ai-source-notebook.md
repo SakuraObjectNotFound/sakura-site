@@ -52,8 +52,8 @@ For team training, take two pages of fictional product notes and request one sce
 
 ## Reflection
 
-I would open this notebook at the unanswered question. Even a beautifully itemized enterprise quote leaves the individual price unknown. A blank in that cell is a handy reminder that I owe the reader another source.
+That empty cell for the personal plan bothers me. Put a zero in it and the table looks tidy. Then somebody’s bound to ask me where to sign up for the free plan. We’d have to go back to the price list together. The only prices we’ve got are for enterprise customers.
 
 ## A question to consider
 
-Source B says there are plans to expand access next quarter. The notes say, “Everyone will have access next quarter.” Which words would you circle and ask the writer to check?
+It’s October 1. All you have are A and B from June 30 and the enterprise price list. Your notes said “Expansion planned for next quarter”. Someone changes that to “Opened to everyone last quarter”. Which part of the new wording can the dates support? Which part still needs evidence?

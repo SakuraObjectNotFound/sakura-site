@@ -11,7 +11,7 @@ draft: false
 summaryZh: "用十个数复算均值、中位数和 P90，再看 OpenAI 的七月样本能回答哪些用电和用水问题。"
 ---
 
-A colleague proofreading a table circles 2.9 and 2.7. Could the columns be reversed? Electricity use averages 2.9 watt-hours per request, yet the 90th percentile is only 2.7. Where did the extra electricity go?
+You’re proofreading a table. The mean is 2.9 watt-hours per request and the 90th percentile is only 2.7. Before you swap the columns, suppose both numbers are right. Which requests could be pulling the average up?
 
 Both figures come from [OpenAI’s estimates of water and electricity use](https://openai.com/index/how-much-water-and-electricity-does-ai-use), published on 9 December. The same table gives a median of just 0.33 watt-hours per request.
 
@@ -39,7 +39,7 @@ The study separates water consumed at data centres from water consumed in electr
 
 ## Reflection
 
-The slip marked 30 takes up one place out of ten and accounts for three quarters of the electricity. I would turn it over and write down what that request was doing. Two more decimal places on the mean seem unlikely to tell me why it used so much.
+Change the 60 on the slip back to 30. It takes one place out of ten and accounts for three quarters of the electricity. If I ever get a bill like that, leave room on the back for what the request was doing. Two more decimal places won’t tell me.
 
 ## A question to consider
 

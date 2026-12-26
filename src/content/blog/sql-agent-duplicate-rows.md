@@ -50,8 +50,8 @@ Ask whether the shop accepts a single `("cup", 2)` row. If so, compare quantitie
 
 ## Reflection
 
-Two cups and one lid can turn into one cup and two lids without disturbing the tidy count of three rows. Ask whether the basket contains cups and lids and it can honestly say yes. I would send the warehouse the shorter, more useful note, “One cup short, one spare lid.”
+One cup and two lids. If the warehouse ships that basket, the spare lid can break the news to my colleague that their cup isn’t coming. The assistant answers every question truthfully. Cups? Yes. Lids? Yes. Three items? Yes.
 
 ## A question to consider
 
-The two cups are going to different addresses on different days. What would you check on each dispatch slip?
+One cup should go home on Monday and one to the office on Tuesday. The dispatch slips swap the addresses. The dates, addresses and cup count all check out separately. What must you compare together on each line to catch the swap?

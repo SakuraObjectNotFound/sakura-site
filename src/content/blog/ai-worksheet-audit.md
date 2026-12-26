@@ -58,7 +58,7 @@ In E2 try `=SUMPRODUCT(B2:B100,C2:C100)`. Leave rows 4 through 100 blank and ver
 
 ## Reflection
 
-My favourite test for this sheet sounds gloriously irrelevant. Change the source page from 5 to 6 and the corrected total should stay at 93. If it goes up by one, check which column slipped into the sum. The reversed digits still need fixing in the input cell.
+The total is off by 63. I could rub out 156, write in 93 and hand it in early. Then somebody opens the ledger and asks how I got 93 by adding 81 to 75. Now I owe my maths teacher an explanation.
 
 ## A question to consider
 

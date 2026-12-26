@@ -75,8 +75,8 @@ Render the same predicted code at widths of 360 and 1,024 pixels. Track the butt
 
 ## Reflection
 
-I’d check Operations first. Nobody touched that department. If its 20 yuan became five, the grand total could still be a very convincing 85 while the refund went to the wrong team.
+Visuals is 15 yuan up, Operations is 15 down. Add them up and there’s the promised 85. I nearly signed off. Then I remembered nobody had touched the 20 yuan in Operations. Try telling the team their missing money is quite safe in the department next door.
 
 ## A question to consider
 
-After a reload the total is still 85 yuan. Visuals shows 80 and Operations shows five. Which entry would you open first, and which field would you check?
+After a reload, row R1 still shows a 15-yuan refund for Visuals, but the chart shows 80 for Visuals and 5 for Operations. Change the name back to Design and reload. Which two views are worth checking side by side?

@@ -144,4 +144,4 @@ The example totals are 25 and 20 minutes. The difference is five minutes, or 20%
 
 ## A question to consider
 
-Your report is due in five minutes. The transcript says “Qilin ordered 15, final order 12” and has no speaker labels. Which words would you replay, and what else would you consult to check the spelling, the final quantity and who made the correction?
+Five minutes to deadline. You can hear A say 15 copies and B correct the number to 12, but the reference for the speakers’ names won’t open. The transcript spells the name 麒麟. Which sentence can go in the report now, and which two characters should wait?

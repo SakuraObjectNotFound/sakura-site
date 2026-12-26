@@ -72,7 +72,7 @@ Finally, keep four search hits but drop B from the text you send. Write down thr
 
 ## Reflection
 
-When I see “seven days” in the cited passage, I’m ready to move on to the next ticket. Half a sentence later, “see the appendix” brings me straight back. I’d leave a space on the review sheet for the words that made me stop.
+By the time I see “seven days”, my cursor is hovering over the next ticket. Then I catch the end of the line about custom goods. The customer’s name is engraved on that mug. However well I know the seven-day rule, I still have to turn to the appendix.
 
 ## A question to consider
 

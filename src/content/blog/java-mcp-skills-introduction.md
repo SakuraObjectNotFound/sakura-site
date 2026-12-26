@@ -109,8 +109,8 @@ Finally, simulate a timeout. Read the answer as a customer. Can you tell whether
 
 ## Reflections
 
-When the delivery estimate is blank, I’d check whether this customer can view the order. If they can see A17 and the carrier hasn’t given a date, I can say it has shipped and the estimate is pending. If they have no access, even “it has shipped” gives too much away.
+No estimate from the carrier, so I cross out “due Friday”. My pen stops at “shipped”. A stranger could have typed somebody else’s order number perfectly. There goes the first half of the sentence too.
 
 ## A question to consider
 
-The carrier moves the estimate for A17 from Friday to the following Monday. How would you tell the customer in one sentence that the date has changed for the same parcel?
+You’ve checked that the customer can view A17. The carrier first estimated Friday and now expects delivery the following Monday. Can one message make it clear this is the same parcel with a revised estimate, leaving room for the date to change again?

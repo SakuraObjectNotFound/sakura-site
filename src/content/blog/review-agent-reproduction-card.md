@@ -51,8 +51,8 @@ Try `return order.get("alias", order["name"])` for the new function body. All th
 
 ## Reflection
 
-Giving `get` a default gets us through the first three orders. It’s the fourth one that gives me pause. The alias L is right there, yet Python has to evaluate the default `order["name"]` first, and this order has no name. If that’s a valid order, I’d keep the extra check and look up the name only when the alias is missing.
+The alias L is standing right at the counter, but the code insists on calling up its understudy as well. This order has no name on file. That `KeyError` is a fine illustration of the difference between “didn’t need it” and “never went looking for it”.
 
 ## A question to consider
 
-Both senders supplied a name. One deliberately left the display name blank and the other never set an alias. How would you represent `alias` in each order, and what should appear on each label?
+Suppose an order containing only `{"alias":""}` is valid, with no name on file. Of the original function and the two shorter versions, which one prints a blank label as required? At what point does each of the others look for the name?

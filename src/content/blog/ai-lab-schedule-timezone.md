@@ -66,4 +66,4 @@ A date-only lookup for the fourth misses sixteen hours. If each date returns all
 
 ## A question to consider
 
-Your meeting is on the evening of the fourth and it is already the fifth for your colleague. Which date would you put in the invitation title, and what would you add beside it?
+Keep the two fixed offsets. Your colleague at UTC−08:00 schedules a meeting for 8 p.m. on February 4, their time. You’re sending the invitation from UTC+08:00. Could “See you on the evening of the 4th” get both of you there on time? Write the date and time for each of you.

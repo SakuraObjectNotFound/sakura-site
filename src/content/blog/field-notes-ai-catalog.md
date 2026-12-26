@@ -38,7 +38,7 @@ Before switching models, open [two snapshots from the same day](/labs/ai-catalog
 
 ## Reflections
 
-At 33.60%, it looks as if I can afford 3,360 retries on 10,000 summaries. Multiply by the full price and that last retry puts me over budget. I’d keep all the digits until I had a retry count to round down, and track deliveries in a separate column. Redoing one summary twice adds two charges to the bill. I still deliver one summary.
+Retry number 3,360 puts me $0.006144 over budget. Back I go to check the arithmetic, all for a fraction of a cent. I was feeling generous when I rounded up that percentage. Send one summary back twice and I get two extra charges and still only one summary to hand over.
 
 ## A question to consider
 
