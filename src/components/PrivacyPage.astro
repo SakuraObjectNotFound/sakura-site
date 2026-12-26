@@ -1,8 +1,11 @@
 ---
+import AdSettings from './AdSettings.astro';
+import { advertising } from '../data/advertising.mjs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { AUTHOR, EMAIL } from '../consts';
 interface Props { lang: 'en' | 'zh' }
 const { lang } = Astro.props;
+const plan = advertising(Astro.site, import.meta.env);
 const zh = lang === 'zh';
 const t = (cn:string, en:string) => zh ? cn : en;
 const base = zh ? '/zh' : '';
@@ -19,8 +22,10 @@ const title = t('隐私与存储', 'Privacy and storage');
       <h2 id="local-title">{t('本机设置','On this device')}</h2>
       <div class="setting"><div>
         <h3>{t('广告与广告 Cookie','Advertising and ad cookies')}</h3>
-        <p>{t('本站当前不加载广告脚本，不设置广告 Cookie，也不向广告商发送阅读记录。','This site currently loads no ad scripts, sets no ad cookies and shares no reading history with advertisers.')}</p>
-      </div><strong>{t('已关闭','Off')}</strong></div>
+        <p>{plan
+          ? t('仅在部分技术文章试用非个性化广告。是否展示取决于这台设备上的同意状态。','Selected technical articles can show non-personalized ads, subject to consent on this device.')
+          : t('本站当前不加载广告脚本，不设置广告 Cookie，也不向广告商发送阅读记录。','This site currently loads no ad scripts, sets no ad cookies and shares no reading history with advertisers.')}</p>
+      </div>{plan ? <a href={base + '/privacy/#advertising'}>{t('管理偏好','Manage choices')}</a> : <strong>{t('已关闭','Off')}</strong>}</div>
       <div class="setting"><div>
         <h3>{t('访客阅读计时','Guest reading timer')}</h3>
         <p>{t('默认开启。只记录文章在前台且你近期有操作的时间。暂停后保留历史记录。','On by default. Counts active time with an article in focus. Pausing keeps existing history.')}</p>
@@ -51,9 +56,16 @@ const title = t('隐私与存储', 'Privacy and storage');
       <p>{t('管理员能看到用户编号、昵称、权限、账号状态、邀请标记和公开发言数。站务记录保存操作者编号、操作类型、相关用户编号及时间，由站长查看。注册邀请码只保存哈希、随机编号、签发账号和到期时间。','Administrators can see member IDs, display names, roles, account status, invitation badges and public post counts. The owner can review staff actions by operator ID, action, affected member ID and time. Registration invitations store a code hash, random reference, issuer and expiry.')}</p>
       <p>{t('账号的关注、收藏可跨设备使用。账号计时默认关闭，开启后保存文章标识、有效阅读秒数和最近阅读时间。','Follows and saved articles sync across devices. Account timing is off by default. Enabling it stores the article ID, active seconds and latest reading time.')} <a href={base + '/account/#reader'}>{t('管理我的阅读','Manage my reading')}</a></p>
       <h2>{t('请求、日志和服务商','Requests, logs and providers')}</h2>
-      <p>{t('Cloudflare 提供页面与网络防护。请求可能包含 IP 地址、浏览器信息、访问时间、来源和网址。搜索词会进入网址，复制链接时也会带上。社区服务用连接地址生成的带密钥标识限制频繁请求。托管日志保留期由服务商及其配置决定。','Cloudflare serves the pages and provides network protection. Requests can include an IP address, browser, time, referrer and URL. Search terms appear in the URL and in shared links. The community service uses a keyed identifier derived from the connection address for rate limiting. Hosting log retention depends on provider settings.')}</p>
-      <h2>{t('广告授权','Advertising consent')}</h2>
-      <p>{t('目前没有广告授权需要你同意。将来如果启用 Google AdSense，Google 及合作方可能使用 Cookie、IP 地址和其他标识符来投放广告、衡量效果及防范欺诈。本站会先更新说明，在适用地区提供同意、拒绝和撤回入口。','There is currently no ad consent to grant. If Google AdSense is introduced, Google and partners may use cookies, IP addresses and other identifiers to serve and measure ads and prevent fraud. We will update this notice and provide controls for consent, refusal and withdrawal where applicable before activation.')}</p>
+      <p>{t('Cloudflare 提供页面与网络防护。页面可能加载 Cloudflare Insights，用于统计访问和页面加载性能。请求可能包含 IP 地址、浏览器信息、访问时间、来源和网址。搜索词会进入网址，复制链接时也会带上。社区服务用连接地址生成的带密钥标识限制频繁请求。托管日志保留期由服务商及其配置决定。','Cloudflare serves the pages and provides network protection. Pages may load Cloudflare Insights to measure traffic and loading performance. Requests can include an IP address, browser, time, referrer and URL. Search terms appear in the URL and in shared links. The community service uses a keyed identifier derived from the connection address for rate limiting. Hosting log retention depends on provider settings.')}</p>
+      <h2 id="advertising">{t('广告与选择','Ads and your choices')}</h2>
+      {plan ? <>
+        <p>{t('你可以拒绝广告并继续阅读。Cookiebot 在试点文章和本页提供同意管理，通过 Cookie 记住选择。下方的撤回按钮会在本机存储关闭标记，并请求撤回本网站的同意。重新允许时请打开偏好并确认新选择。','You can decline ads and keep reading. Cookiebot manages consent on pilot articles and this page and remembers your choices in a cookie. Withdrawal saves a local opt-out and requests withdrawal for this site. To opt in again, open settings and confirm your new choices.')}</p>
+        <AdSettings {lang} {plan} />
+        <noscript>{t('启用 JavaScript 后可管理广告偏好。','Enable JavaScript to manage ad preferences.')}</noscript>
+        <p>{t('本站只有在获得所需授权后才请求非个性化展示广告。Google 及广告合作方可能使用 Cookie、IP 地址、浏览器信息、网页地址和设备标识符展示广告、控制次数、统计效果及防范欺诈。第三方广告服务商可能根据你先前访问本站或其他网站的记录使用 Cookie。本站不把账号资料、草稿或练习输入作为广告参数。','After the required permissions are confirmed, this site requests non-personalized display ads. Google and its advertising partners may use cookies, IP addresses, browser details, page URLs and device identifiers for delivery, frequency limits, measurement and fraud prevention. Third-party vendors may use cookies based on previous visits to this and other sites. We keep account details, drafts and exercise inputs out of ad parameters.')}</p>
+        <p>{t('偏好面板列出参与服务商。你也可以在浏览器中清除 Cookie，或使用下面的外部设置管理其他网站上的个性化广告。','The settings panel lists participating vendors. You can also clear cookies in your browser or manage personalized ads on other sites through the links below.')}</p>
+        <p><a href="https://myadcenter.google.com/">{t('Google 广告中心','My Ad Center')}</a> · <a href="https://www.aboutads.info/choices/">{t('第三方广告选择','Third-party ad choices')}</a> · <a href="https://www.cookiebot.com/en/privacy-policy/">{t('Cookiebot 隐私说明','Cookiebot privacy')}</a></p>
+      </> : <p>{t('目前没有广告授权需要你同意。用于验证发布商的网页标记和 ads.txt 文件不会请求广告。将来若投放广告，这里会提供同意、拒绝和撤回入口。','There is currently no ad consent to grant. The publisher verification tag and ads.txt file do not request ads. This page will offer consent, refusal and withdrawal controls if advertising starts.')}</p>}
       <p><a href="https://policies.google.com/technologies/partner-sites">{t('Google 如何使用合作网站的数据','How Google uses data from partner sites')}</a></p>
       <h2>{t('联系与数据请求','Contact and data requests')}</h2>
       <p>{t('要查询、更正或删除账号资料，请提供用户名和请求范围。举报侵权时请提供网页地址、原始出处和权利说明。请勿发送密码、验证码或会话标识。','For access, correction or deletion requests, include your username and the data concerned. For copyright concerns, send the page address, source and rights information. Keep passwords, codes and session tokens private.')}</p>

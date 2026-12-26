@@ -7,6 +7,8 @@ import { getEntry, type CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import { familyOf } from '../data/series.mjs';
+import { advertising, placementFor } from '../data/advertising.mjs';
+import AdSettings from '../components/AdSettings.astro';
 import ArticleThreads from '../components/ArticleThreads.astro';
 import CasePanel from '../components/CasePanel.astro';
 import { exercises } from '../lab/exercises';
@@ -31,6 +33,8 @@ const lang = zh ? 'zh' : 'en';
 const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
+const plan = advertising(Astro.site, import.meta.env);
+const placement = placementFor(plan, Astro.url.pathname);
 const retrieval=slug==='ai-search-to-answer';
 const tool=workbenches.find(item=>item.article===slug);
 const matched = exercises(zh, false).filter(item => item.article === slug);
@@ -115,6 +119,7 @@ const jsonLd = {
     <ArticleThreads section="blog" slug={slug} lang={lang}>
       <CommunityPanel lang={lang} thread={'blog:' + slug} board="technology" />
     </ArticleThreads>
+    {plan && placement && <AdSettings {lang} {plan} {placement} />}
   </article>
   <style>
     .post-practice { display:block; margin:1.5rem 0; padding:1rem; background:var(--surface-2); border-left:3px solid var(--pine); color:var(--pine); font-weight:600; }

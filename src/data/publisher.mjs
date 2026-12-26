@@ -1,4 +1,4 @@
-// This public identifier is also published verbatim in ads.txt. No ad loader is enabled.
+// This public identifier is also published verbatim in ads.txt. Delivery is controlled separately in advertising.mjs.
 export const productionSeller = 'pub-2732386501523887';
 
 export function sitePublisher(site, override) {

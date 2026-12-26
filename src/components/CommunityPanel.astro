@@ -106,6 +106,10 @@ const t = communityCopy[lang];
     }
     retry.addEventListener('click', mount);
     if (panel.dataset.thread) {
+      if (location.hash === '#community' && new URLSearchParams(location.search).get('discussion') === '1') {
+        onOpen();
+        continue;
+      }
       let near = !('IntersectionObserver' in window);
       let signedIn = false;
       if (!near) {

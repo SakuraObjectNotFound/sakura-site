@@ -7,6 +7,9 @@ import { sitePublisher } from '../src/data/publisher.mjs';
 
 const site = new URL(process.env.PUBLIC_SITE_URL || 'https://objectnotfound.top');
 const publisher = sitePublisher(site, process.env.PUBLIC_ADSENSE_CLIENT);
+import { advertising, placementFor, placements } from '../src/data/advertising.mjs';
+const plan = advertising(site, process.env);
+let units = 0;
 const root = 'dist';
 const read = file => readFileSync(join(root, file), 'utf8');
 const errors = [];
@@ -56,7 +59,20 @@ for (const file of readdirSync(root, {recursive:true})) {
   const canonical = head.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
   const tags = [...head.matchAll(/<meta name="google-adsense-account" content="([^"]+)"/g)];
   check(publisher ? tags.length === 1 && tags[0][1] === publisher.client : !tags.length, path, 'publisher');
-  check(!/adsbygoogle\.js/.test(html), path, 'ad loading has not been enabled');
+  // No static ad or CMP request, even during the pilot. Only the consent
+  // controller may create these scripts after inspecting the current page.
+  check(!/adsbygoogle\.js|consent\.cookiebot\.com\/uc\.js|<ins\b[^>]*adsbygoogle/i.test(html),path,'unconditional ad or consent script');
+  const anchor = placementFor(plan, path);
+  const settings = Boolean(anchor || (plan && /^\/(?:zh\/)?privacy\/$/.test(path)));
+  check((html.match(/<div\b[^>]*\sdata-ad-policy\b/g) || []).length === Number(settings), path, 'unexpected ad controls');
+  check((html.match(/<section\b[^>]*\sdata-ad-placement=/g) || []).length === Number(!!anchor), path, 'unexpected ad placement');
+  if (settings) check(html.includes('data-consent-id="'+plan.cmp+'"') && html.includes('data-ad-withdraw'),path,'consent configuration');
+  if (anchor) {
+    units++;
+    check(html.includes('data-ad-placement="'+anchor+'"') && html.includes('id="'+anchor+'"') &&
+      html.includes('data-slot="'+plan.slot+'"') && html.includes('data-client="'+plan.client+'"') &&
+      html.includes('?discussion=1#community'), path, 'missing placement or ad-free discussion');
+  }
   check((html.match(/<h1(?:\s|>)/g) || []).length === 1, path, 'expected one h1');
   check(!/<img\b(?![^>]*\salt(?:\s|=|\/?>))/.test(html), path, 'image without alt');
   for (const [, data] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
@@ -97,6 +113,8 @@ for (const [source, href] of contentLinks) {
 }
 for (const url of indexed) check(urls.has(url), url, 'absent from sitemap');
 for (const url of urls) check(indexed.has(url), url, 'missing or excluded sitemap target');
+check(units === (plan ? Object.keys(placements).length * plan.languages.length : 0), '/', 'pilot article count');
+console.log('Consent-gated placements:', units);
 if (publisher) check(read('ads.txt').trim() === publisher.seller, '/ads.txt', 'wrong seller');
 console.log('Rendered audit:', pages.size, 'pages,', indexed.size, 'indexable,', urls.size, 'sitemap URLs.');
 if (!pages.size || !indexed.size || errors.length) throw Error(errors.length + ' rendered checks failed\n' + errors.slice(0, 12).join('\n'));

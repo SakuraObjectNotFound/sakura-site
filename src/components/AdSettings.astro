@@ -1,0 +1,68 @@
+---
+interface Props {
+  lang: 'zh' | 'en';
+  plan: { client:string; slot:string; cmp:string };
+  placement?: string;
+}
+const { lang, plan, placement } = Astro.props;
+const zh = lang === 'zh';
+const policy = (zh ? '/zh' : '') + '/privacy/#advertising';
+---
+<div class="ad-settings" data-ad-policy data-consent-id={plan.cmp} data-page={Astro.url.pathname} hidden>
+  {placement && <>
+    <section data-ad-placement={placement} data-client={plan.client} data-slot={plan.slot}
+      aria-label={zh ? '广告' : 'Advertisement'} hidden>
+      <span>{zh ? '广告' : 'Advertisement'}</span>
+    </section>
+    <a class="discussion" data-ad-discussion href="?discussion=1#community">
+      {zh ? '查看评论或引用文章提问' : 'Read comments or quote the article'} →
+    </a>
+  </>}
+  <div class="preferences">
+    <button type="button" data-ad-manage>{zh ? '管理广告偏好' : 'Manage ad choices'}</button>
+    <button type="button" data-ad-withdraw>{zh ? '撤回同意并关闭广告' : 'Withdraw consent and turn off ads'}</button>
+    {placement && <a href={policy}>{zh ? '广告与隐私' : 'Advertising and privacy'}</a>}
+    <span role="status" data-ad-status></span>
+  </div>
+</div>
+<script is:inline>
+  // Before account observers or draft restoration can start, separate the
+  // public article from the original thread. With JS off the thread remains.
+  (() => {
+    const root = document.currentScript.previousElementSibling;
+    if (!root?.hasAttribute('data-ad-policy') || location.origin !== 'https://objectnotfound.top' ||
+        location.pathname !== root.dataset.page || location.search) return;
+    const slot = root.querySelector('[data-ad-placement]');
+    if (slot) {
+      if (location.hash === '#community') return;
+      const panel = document.querySelector('#community[data-community]');
+      const discussion = root.querySelector('[data-ad-discussion]');
+      if (!panel || !discussion) return;
+      panel.remove();
+      document.querySelector('[data-draft-mode="article"]')?.remove();
+      discussion.id = 'community';
+      for (const link of document.querySelectorAll('a[href$="#community"]')) {
+        if (link.pathname === location.pathname && !link.search) link.href = discussion.href;
+      }
+    }
+    root.hidden = false;
+  })();
+</script>
+<script>
+  const settings = document.querySelector<HTMLElement>('[data-ad-policy]:not([hidden])');
+  if (settings) import('../scripts/ad-preferences').then(({ start }) => start(settings)).catch(() => {
+    settings.querySelector('[data-ad-status]')!.textContent = document.documentElement.lang.startsWith('zh')
+      ? '广告设置暂时不可用，广告已关闭。' : 'Ad settings are unavailable. Ads are off.';
+  });
+</script>
+<style>
+  .preferences { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.25rem; font-size:.9rem; margin-block:1rem; }
+  .preferences button { font:inherit; color:var(--accent); cursor:pointer; padding:.55rem 0; background:none; border:0; text-decoration:underline; text-underline-offset:.2rem; }
+  .preferences [role="status"]:not(:empty) { flex-basis:100%; color:var(--muted); }
+  .discussion { display:inline-block; margin-top:1rem; padding:.75rem 1rem; border:1px solid var(--line); border-radius:.5rem; }
+  [data-ad-placement]:not([hidden]) { display:block; margin:3rem auto; padding-block:1rem; text-align:center; color:var(--muted); font: .8rem/1.6 var(--desk-sans); border-block:1px solid var(--line); }
+  [data-ad-placement] span { display:block; margin-bottom:.6rem; }
+  [data-ad-placement] :global(ins.adsbygoogle) { display:inline-block; width:250px; height:250px; background:transparent; }
+  [data-ad-placement][hidden], [data-ad-policy][hidden] { display:none!important; }
+  @media print { [data-ad-policy],[data-ad-placement] { display:none!important; } }
+</style>
