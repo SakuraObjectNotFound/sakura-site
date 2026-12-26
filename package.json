@@ -26,11 +26,16 @@
     "@jitl/quickjs-wasmfile-release-sync": "^0.32.0",
     "astro": "^7.5.3",
     "codemirror": "^6.0.2",
+    "diff": "10.0.1",
     "js-yaml": "^4.3.3",
+    "papaparse": "5.7.2",
+    "pdf-lib": "1.17.1",
+    "qr": "0.7.2",
     "quickjs-emscripten-core": "^0.32.0",
     "sucrase": "^3.35.1"
   },
   "devDependencies": {
+    "@types/papaparse": "5.5.3",
     "esbuild": "^0.28.2"
   },
   "overrides": {

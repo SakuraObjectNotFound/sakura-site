@@ -1,0 +1,143 @@
+---
+import { getEntry } from 'astro:content';
+import type { Workbench } from '../data/tool-workbenches';
+import UtilityLayout from '../layouts/UtilityLayout.astro';
+import Icon from './Icon.astro';
+
+interface Props { tool: Workbench }
+const {tool} = Astro.props;
+const zh = Astro.url.pathname.startsWith('/zh/');
+const t = (a:string,b:string)=>zh?a:b;
+const {id,title,description} = tool;
+const reading=await getEntry(zh?'blogZh':'blog',(zh?'zh/':'en/')+tool.article);
+if(!reading || reading.data.draft) throw new Error('Missing article for '+id);
+const locale = zh?0:1;
+const inputTitles = {
+  diff: [t('原始版本','Original'), t('新版本','Revised')],
+  csv: [t('输入','Input')], qr: [t('网址或文字','Link or text')], pdf: [],
+};
+const labels = {
+  pdf:t('生成 PDF','Create PDFs'), csv:t('转换','Convert'),
+  diff:t('比较差异','Compare'), qr:t('生成二维码','Generate QR'),
+};
+---
+<UtilityLayout title={title[locale]+t(' · 工具箱',' · Toolbox')} description={description[locale]} stylesheet="/tool/assets/site.css">
+  <main id="main" class="page-main workbench" data-workbench={id}>
+    <div class="wb-nav">
+      <a class="back-link" href="../">{t('← 工具箱','← All tools')}</a>
+      <button id="wb-star" type="button" aria-pressed="false"><Icon name="star" size={17}/><span>{t('收藏工具','Star tool')}</span></button>
+    </div>
+    <section class="page-heading">
+      <h1>{title[locale]}</h1>
+      <p>{description[locale]}</p>
+    </section>
+    <section class="wb-panel" aria-label={t('操作区','Workspace')}>
+      <div class="wb-options">
+        {id==='pdf' && <label>{t('输出方式','Output')}
+          <select id="wb-mode">
+            <option value="merge">{t('合并为一份 PDF','Merge into one PDF')}</option>
+            <option value="split">{t('按逗号拆分为多份 PDF','Split at each comma')}</option>
+            <option value="pages">{t('每页一份 PDF','One PDF per page')}</option>
+          </select>
+        </label>}
+        {id==='diff' && <>
+          <label>{t('比较方式','Compare as')}
+            <select id="wb-mode">
+              <option value="text">{t('逐行比较','Plain text')}</option>
+              <option value="json">{t('JSON 对象键排序','JSON with sorted keys')}</option>
+            </select>
+          </label>
+          <label><input type="checkbox" id="wb-trim" />{t('忽略行首尾空白','Ignore outer whitespace')}</label>
+        </>}
+        {id==='csv' && <>
+          <label>{t('转换方向','Direction')}
+            <select id="wb-mode">
+              <option value="csv">CSV → JSON</option>
+              <option value="json">JSON → CSV</option>
+            </select>
+          </label>
+          <label>{t('分隔符','Delimiter')}
+            <select id="wb-separator">
+              <option value=",">{t('逗号','Comma')}</option>
+              <option value=";">{t('分号','Semicolon')}</option>
+              <option value="tab">{t('制表符 (TSV)','Tab (TSV)')}</option>
+            </select>
+          </label>
+        </>}
+        {id==='qr' && <>
+          <label>{t('容错等级','Error correction')}
+            <select id="wb-ecc">
+              <option value="medium">{t('标准 M','Standard M')}</option>
+              <option value="quartile">{t('较高 Q','Enhanced Q')}</option>
+              <option value="high">{t('高 H','High H')}</option>
+            </select>
+          </label>
+          <label>{t('PNG 尺寸','PNG size')}
+            <select id="wb-size">{[512,1024,2048].map(n=><option value={n}>{n} × {n}</option>)}</select>
+          </label>
+        </>}
+        <button type="button" id="wb-sample">{t('使用示例','Try sample')}</button>
+      </div>
+      {id==='pdf' ? <>
+        <div class="wb-drop" id="wb-drop">
+          <label class="wb-file">
+            <Icon name="folder-open" size={19}/>{t('添加 PDF 文件','Add PDF files')}
+            <input type="file" id="wb-pdf" accept=".pdf,application/pdf" multiple />
+          </label>
+          <p>{t('也可拖到这里。最多 8 份文件、300 页，合计不超过 30 MB。','Or drop files here. Up to 8 files, 300 pages and 30 MB total.')}</p>
+        </div>
+        <ol id="wb-files"></ol>
+        <p class="wb-note">{t('页码按文件内的顺序从 1 起算。留空选全部，输入 3,1-2 可调整页序。拆分时每段单独下载，最多 20 份。','Pages start at 1 in each file. Leave blank for all pages or try 3,1-2 to reorder them. Split into up to 20 separate downloads.')}</p>
+      </> : <div class="wb-grid">
+        {inputTitles[id].map((heading,index)=>(
+          <div class="wb-field">
+            <div class="wb-row">
+              <label for={'wb-input-'+index}>{heading}</label>
+              {id!=='qr' && <label class="wb-file">
+                {t('打开文件','Open file')}
+                <input type="file" data-open={index} aria-label={heading+' · '+t('打开文件','Open file')} />
+              </label>}
+            </div>
+            <textarea id={'wb-input-'+index} rows={10} spellcheck="false" autocomplete="off" autocapitalize="off"
+              placeholder={id==='qr'?t('输入文字或完整网址，例如 https://example.org','Enter text or a full URL such as https://example.org'):t('粘贴内容或打开 UTF-8 文件','Paste text or open a UTF-8 file')}></textarea>
+          </div>
+        ))}
+        {id==='csv' && <div class="wb-field">
+          <div class="wb-row"><label for="wb-output">{t('转换结果','Output')}</label></div>
+          <textarea id="wb-output" rows={10} readonly spellcheck="false" placeholder={t('转换后可复制或下载','Convert to copy or download the result')}></textarea>
+        </div>}
+        {id==='qr' && <div class="wb-code">
+          <p id="wb-placeholder">{t('二维码预览','QR code preview')}</p>
+          <canvas id="wb-canvas" aria-label={t('生成的二维码','Generated QR code')} hidden></canvas>
+        </div>}
+      </div>}
+      <div class="wb-actions">
+        <button type="button" class="wb-primary" id="wb-run">{labels[id]}</button>
+        {id==='diff' && <button type="button" id="wb-swap">{t('交换两侧','Swap sides')}</button>}
+        <button type="button" id="wb-clear">{t('清空','Clear')}</button>
+        {id!=='pdf' && <button type="button" id="wb-copy" disabled>{id==='qr'?t('复制图片','Copy image'):t('复制结果','Copy result')}</button>}
+        <div id="wb-downloads"></div>
+      </div>
+      <p role="status" aria-live="polite" id="wb-status"></p>
+      {id==='diff' && <div id="wb-diff" hidden>
+        <label><input type="checkbox" id="wb-changes"/>{t('只看变化','Changes only')}</label>
+        <pre id="wb-lines" tabindex="0" aria-label={t('逐行差异','Line differences')}></pre>
+      </div>}
+    </section>
+    <aside class="wb-info">
+      <Icon name="circle-check-big" size={18}/>
+      <div>
+        <strong>{t('仅在本机处理','Processed on this device')}</strong>
+        {id==='pdf' && <p>{t('请使用普通、未加密的 PDF。表单、书签和数字签名可能丢失或失效。保存原件，下载后核对页数与方向。','Use ordinary, unencrypted PDFs. Forms, bookmarks and digital signatures may be lost or invalidated. Keep the originals and check the downloaded pages.')}</p>}
+        {id==='diff' && <p>{t('每份最多 512 KB、5000 行。JSON 模式保留数组顺序，重复键只取最后一项。要核对数字原文、空格或重复键，请选逐行比较。','Up to 512 KB and 5,000 lines per side. JSON mode keeps array order and the last occurrence of duplicate keys. Use plain text for exact numeric spelling, spaces or duplicate keys.')}</p>}
+        {id==='csv' && <p>{t('上限 1 MB、5000 行数据、100 列。首行为列名，CSV 单元格按文本保留。JSON 需为扁平对象数组，缺失或 null 输出为空。疑似公式前会加单引号。','Limit of 1 MB, 5,000 records and 100 columns. CSV headers come first and cells remain strings. Use a flat JSON object array. Missing and null values become blank. Formula-like text gets a leading apostrophe.')}</p>}
+        {id==='qr' && <p>{t('支持 1200 个 UTF-8 字节。图片本身包含输入内容，扫码者可直接读取。分享前请试扫，不要放入密码或私密信息。','Up to 1,200 UTF-8 bytes. Anyone who scans the image can read the contents. Test it before sharing and keep private information out.')}</p>}
+        <p><a href={(zh?'/zh/':'/')+'blog/'+tool.article+'/'}>{t('延伸阅读','Read more')} · {reading.data.title} →</a></p>
+        <a href="../privacy/">{t('隐私说明','Privacy')}</a>
+      </div>
+    </aside>
+  </main>
+</UtilityLayout>
+<script>
+  import '../scripts/tools/workbench';
+</script>

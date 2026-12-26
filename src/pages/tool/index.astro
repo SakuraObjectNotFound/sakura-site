@@ -1,17 +1,19 @@
 ---
 import Icon from '../../components/Icon.astro';
+import { workbenches } from '../../data/tool-workbenches';
 import { AUTHOR } from '../../consts';
 import UtilityLayout from '../../layouts/UtilityLayout.astro';
 const zh = Astro.url.pathname.startsWith('/zh/');
+const locale = zh ? 0 : 1;
 ---
-<UtilityLayout title={(zh ? '工具箱 · ' : 'Toolbox · ') + AUTHOR} description={zh ? "给一行 JSON 松松绑，替 Cron 对对表。在浏览器本地查看 JWT、转换编码、调试正则、处理文本和图片。" : "Untangle JSON and set your watch by Cron. Inspect JWTs, convert text, test regex and shrink images locally in your browser."} stylesheet="/tool/assets/site.css">
+<UtilityLayout title={(zh ? '工具箱 · ' : 'Toolbox · ') + AUTHOR} description={zh ? "在浏览器本地整理 PDF、比较文本、转换 CSV 和 JSON、生成二维码。另有编码、时间、正则和图片工具。" : "Organise PDFs, compare text, convert CSV and JSON, create QR codes and process images locally in your browser."} stylesheet="/tool/assets/site.css">
   <main id="main" data-tool="directory">
     <section class="hero">
       <h1><span class="section-mark" aria-hidden="true"><Icon name="blocks" size={23}/></span>{zh ? "工具箱" : "Toolbox"}</h1>
       <p class="hero-copy">{zh ? "输入与文件由当前浏览器处理。点星标把常用工具保存在本机。" : "Inputs and files are processed in your browser. Star tools to save them on this device."}</p>
       <label class="tool-search" for="tool-search-input">
         <Icon name="search" size={18}/>
-        <input id="tool-search-input" type="search" placeholder={zh ? "搜索 JSON、Base64 等" : "Search tools…"} autocomplete="off">
+        <input id="tool-search-input" type="search" aria-label={zh ? '搜索工具' : 'Search tools'} placeholder={zh ? "搜索 PDF、文本对比、二维码…" : "Search PDF, JSON, QR codes…"} autocomplete="off">
         <kbd>/</kbd>
       </label>
     </section>
@@ -32,6 +34,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
       <div class="directory-heading">
         <div class="tool-filters" role="group" aria-label={zh ? "按类别筛选" : "Filter by category"}>
           <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true"><Icon name="blocks" size={15}/>{zh ? "全部" : "All"}</button>
+          <button class="filter-chip" type="button" data-filter="files" aria-pressed="false"><Icon name="folder-open" size={15}/>{zh ? "文件" : "Files"}</button>
           <button class="filter-chip" type="button" data-filter="dev" aria-pressed="false"><Icon name="code-xml" size={15}/>{zh ? "开发" : "Developer"}</button>
           <button class="filter-chip" type="button" data-filter="text" aria-pressed="false"><Icon name="case-sensitive" size={15}/>{zh ? "文本" : "Text"}</button>
           <button class="filter-chip" type="button" data-filter="convert" aria-pressed="false"><Icon name="binary" size={15}/>{zh ? "转换" : "Conversion"}</button>
@@ -51,6 +54,19 @@ const zh = Astro.url.pathname.startsWith('/zh/');
           </a>
           <button class="favorite-button" type="button" data-favorite-button="json" aria-label={zh ? "收藏 JSON 工作台" : "Save JSON workspace to favorites"} aria-pressed="false">☆</button>
         </article>
+        {workbenches.map(tool=>(
+          <article class="directory-card" data-tool-card data-id={tool.id} data-category={tool.categories} data-search={tool.keywords}>
+            <a class="directory-card-link" href={tool.id+'/'}>
+              <span class="card-meta">
+                <span class="category-tag">{tool.group[locale]}</span>
+                <span class="card-symbol"><svg width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8" fill="none" aria-hidden="true"><path d={tool.symbol}/></svg></span>
+              </span>
+              <h2>{tool.title[locale]}</h2><p>{tool.description[locale]}</p>
+              <span class="card-action">{zh?'打开工具':'Open tool'} <span aria-hidden="true">↗</span></span>
+            </a>
+            <button class="favorite-button" type="button" data-favorite-button={tool.id} aria-label={(zh?'收藏 ':'Save ')+tool.title[locale]} aria-pressed="false">☆</button>
+          </article>
+        ))}
         <article class="directory-card" data-tool-card data-id="cron" data-category="dev time" data-search={zh ? "cron 计划 任务 定时 执行时间 schedule" : "cron schedule task timer run times"}>
           <a class="directory-card-link" href="cron/">
             <span class="card-meta"><span class="category-tag">{zh ? "开发 · 时间" : "Developer · Time"}</span><span class="card-symbol"><Icon name="calendar-clock" size={21}/></span></span>
@@ -116,7 +132,8 @@ const zh = Astro.url.pathname.startsWith('/zh/');
           <button class="favorite-button" type="button" data-favorite-button="image" aria-label={zh ? "收藏图片缩放与压缩" : "Save image tools to favorites"} aria-pressed="false">☆</button>
         </article>
       </div>
-      <p id="empty-tools" class="empty-tools" hidden>{zh ? "没有符合筛选条件的工具。" : "No tools match these filters."}</p>
+      <p id="empty-tools" class="empty-tools" hidden><span></span> <button type="button" class="text-button">{zh ? '显示全部工具' : 'Show all tools'}</button></p>
+      <p id="tool-save-error" role="status" hidden>{zh ? '本机存储不可用，星标仅在当前页面有效。' : 'Local storage is unavailable. Stars only last on this page.'}</p>
     </section>
 
     <section class="privacy-note">

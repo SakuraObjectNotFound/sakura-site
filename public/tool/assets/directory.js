@@ -9,15 +9,21 @@ if (page === 'directory') {
   const url = new URL(location.href);
   let activeFilter = filters.find(button => button.dataset.filter === url.searchParams.get('filter'))?.dataset.filter || 'all';
   search.value = url.searchParams.get('q') || '';
-  const searchTerms = new Map(cards.map(card => [card, (card.dataset.search + ' ' + card.textContent).toLocaleLowerCase()]));
+  const compact = value => value.toLocaleLowerCase().replace(/[^\p{Letter}\p{Number}]+/gu,'');
+  const searchTerms = new Map(cards.map(card => [card, compact(card.dataset.search + ' ' + card.textContent)]));
   let favorites = new Set();
-  try {
-    const stored = JSON.parse(localStorage.getItem('sakura-toolbox-favorites') || '[]');
-    if (Array.isArray(stored)) favorites = new Set(stored.filter((id) => typeof id === 'string'));
-  } catch {}
+  const storageKey = 'sakura-toolbox-favorites';
+  function readStars() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      favorites = new Set(Array.isArray(stored) ? stored.filter(id => typeof id === 'string') : []);
+    } catch {}
+  }
+  readStars();
 
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();
+    const words = query.split(/\s+/).map(compact).filter(Boolean);
     for (const [key, value] of [['q', search.value.trim()], ['filter', activeFilter === 'all' ? '' : activeFilter]]) {
       if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
     }
@@ -31,7 +37,7 @@ if (page === 'directory') {
     for (const card of cards) {
       const categoryMatch = activeFilter === 'all'
         || (activeFilter === 'favorites' ? favorites.has(card.dataset.id) : card.dataset.category.split(' ').includes(activeFilter));
-      const searchMatch = !query || searchTerms.get(card).includes(query);
+      const searchMatch = !query || (words.length && words.every(word => searchTerms.get(card).includes(word)));
       const show = categoryMatch && searchMatch;
       card.hidden = !show;
       if (show) visible += 1;
@@ -46,7 +52,22 @@ if (page === 'directory') {
     }
     count.textContent = visible + (zh ? ' 项工具' : visible === 1 ? ' tool' : ' tools');
     empty.hidden = visible > 0;
+    empty.querySelector('span').textContent = activeFilter === 'favorites' && !query
+      ? (zh ? '还没有星标。点工具右上角的星星即可收藏。' : 'Star a tool to find it here.')
+      : (zh ? '没有符合筛选条件的工具。' : 'No tools match these filters.');
   }
+  empty.querySelector('button').onclick = () => {
+    search.value = '';
+    activeFilter = 'all';
+    renderDirectory();
+    search.focus();
+  };
+  window.addEventListener('storage', event => {
+    if (!event.key || event.key === storageKey) { readStars(); renderDirectory(); }
+  });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) { readStars(); renderDirectory(); }
+  });
 
   filters.forEach((button) => button.addEventListener('click', () => {
     activeFilter = button.dataset.filter;
@@ -55,7 +76,8 @@ if (page === 'directory') {
   cards.forEach((card) => card.querySelector('[data-favorite-button]')?.addEventListener('click', () => {
     const id = card.dataset.id;
     favorites.has(id) ? favorites.delete(id) : favorites.add(id);
-    try { localStorage.setItem('sakura-toolbox-favorites', JSON.stringify([...favorites])); } catch {}
+    try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); }
+    catch { document.getElementById('tool-save-error').hidden = false; }
     renderDirectory();
   }));
   search.addEventListener('input', renderDirectory);

@@ -1,0 +1,9 @@
+---
+import ToolWorkbench from '../../../components/ToolWorkbench.astro';
+import { workbenches } from '../../../data/tool-workbenches';
+
+export function getStaticPaths() {
+  return workbenches.map(tool => ({params:{workbench:tool.id}, props:{tool}}));
+}
+---
+<ToolWorkbench tool={Astro.props.tool} />

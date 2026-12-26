@@ -1,4 +1,5 @@
 ---
+import { workbenches } from '../data/tool-workbenches';
 import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
 import Icon from '../components/Icon.astro';
@@ -31,6 +32,7 @@ const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
 const retrieval=slug==='ai-search-to-answer';
+const tool=workbenches.find(item=>item.article===slug);
 const matched = exercises(zh, false).filter(item => item.article === slug);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
 const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
@@ -88,6 +90,7 @@ const jsonLd = {
         {matched.map(exercise=><a class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
           {zh ? '动手练习' : 'Try the exercise'} · {exercise.title.replace(/^\d+\s+/, '')} →
         </a>)}
+        {tool && <a class="post-practice" href={base+'/tool/'+tool.id+'/'}>{zh?'打开工具':'Open tool'} · {tool.title[zh?0:1]} →</a>}
         <LessonLink {lang} href={'blog/'+slug+'/'} practice={matched.length>0}/>
         <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">

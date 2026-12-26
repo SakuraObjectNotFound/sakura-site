@@ -11,6 +11,8 @@ const zh = Astro.url.pathname.startsWith('/zh/');
       <p>{zh ? "JSON、Cron、JWT、编码、时间戳、文本、正则、密码和图片都由当前浏览器中的页面脚本处理。图片缩放通过 Canvas 完成；正则表达式在可终止的 Web Worker 中计算。页面脚本不调用业务 API、统计或广告服务。" : "Your browser processes JSON, cron expressions, JWTs, encoded text, timestamps, text, regexes, passwords and images. Image resizing uses Canvas and regex tests run in a separate worker. Tool scripts do not call application APIs, analytics or advertising services."}</p>
       <h2>{zh ? "JWT 解码" : "JWT decoding"}</h2>
       <p>{zh ? "JWT 页面解码 header 和 payload，并显示 signature 片段。页面不验证签名、issuer 或 audience；身份真实性需要由对应服务端验证。" : "The JWT inspector decodes the header and payload and shows the signature segment. It does not verify the signature, issuer or audience. The relevant server must verify the token."}</p>
+      <h2>{zh ? "文档与二维码" : "Documents and QR codes"}</h2>
+      <p>{zh ? "PDF 整理、文本对比、CSV 转换和二维码生成均在本机进行。输入和结果不会写入网址或收藏。下载的文件与复制的内容由设备保存。二维码可被扫码者直接读出，请勿放入密码或私密信息。" : "PDF editing, text comparison, CSV conversion and QR generation run locally. Inputs and results stay out of URLs and favorites. Your device manages files you download and content you copy. Anyone scanning a QR code can read it. Keep secrets out of it."}</p>
       <h2>{zh ? "本地数据" : "Local data"}</h2>
       <p>{zh ? "收藏工具的 ID 保存在浏览器 localStorage。输入文本、JWT、生成的密码和图片不会写入 localStorage。" : "Your browser stores the IDs of your favorite tools in localStorage. The tools do not save input text, tokens, generated passwords or images there."}</p>
       <h2>{zh ? "剪贴板" : "Clipboard"}</h2>
