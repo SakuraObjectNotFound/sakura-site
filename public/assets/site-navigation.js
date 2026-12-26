@@ -53,6 +53,22 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('click', (event) => {
   if (siteHeader && !siteHeader.contains(event.target)) setMenu(false);
 });
-window.matchMedia('(min-width: 1081px)').addEventListener('change', (event) => {
+window.matchMedia('(min-width: 1021px)').addEventListener('change', (event) => {
   if (event.matches) setMenu(false);
+});
+
+// A collapsed rail must never prevent mobile navigation.
+const rail = document.getElementById('rail-toggle');
+function compact(value) {
+  document.documentElement.classList.toggle('compact-rail',value);
+  rail?.setAttribute('aria-expanded', String(!value));
+}
+try { compact(localStorage.getItem('desk-rail')==='compact'); } catch {}
+rail?.addEventListener('click',()=>{
+  const next=!document.documentElement.classList.contains('compact-rail');
+  compact(next);
+  try { localStorage.setItem('desk-rail',next?'compact':'full'); } catch {}
+});
+document.addEventListener('focusin',e=>{
+  if (!siteHeader?.contains(e.target)) setMenu(false);
 });

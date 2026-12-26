@@ -1,76 +1,81 @@
 ---
-import { GITHUB_URL, sections, SITE_TITLE } from '../consts';
 import '../styles/header.css';
 import AccountNav from './AccountNav.astro';
-
-const path = Astro.url.pathname;
+import Icon from './Icon.astro';
+import LibrarySearch from './LibrarySearch.astro';
+import { SITE_TITLE } from '../consts';
+import { problemCount } from '../lab/problems';
 interface Props { sectionHref?: string; sharedSection?: boolean; alternatePath?: string }
-const { sectionHref, sharedSection = false, alternatePath } = Astro.props;
-const sectionPath = sectionHref ?? path;
-const isZh = path === '/zh' || path.startsWith('/zh/');
-const nav = sections.map(item => ({
-  href: isZh ? item.zhHref : item.href,
-  label: isZh ? item.zh : item.en,
-}));
-const home = isZh ? '/zh/' : '/';
-const rss = isZh ? '/zh/rss.xml' : '/rss.xml';
-
-let switchHref = isZh ? '/' : '/zh/';
-if (isZh) {
-  switchHref = path.replace(/^\/zh/, '') || '/';
-} else if (path !== '/') {
-  switchHref = `/zh${path}`;
-}
+const {sectionHref, sharedSection=false, alternatePath}=Astro.props;
+const path=Astro.url.pathname;
+const zh=path.startsWith('/zh/');
+const lang=zh?'zh':'en';
+const t=(a:string,b:string)=>zh?a:b;
+const home=zh?'/zh/':'/';
+const active=(sectionHref??path).replace(/^\/zh\//,'/').slice(1);
+const groups=[
+  ['', [
+    ['','house',t('首页','Home')], ['account/#reader','bookmark',t('我的收藏','Saved')],
+    ['account/#recent','history',t('最近浏览','Recent')],
+  ]],
+  [t('阅读','Explore'),[
+    ['blog/','newspaper',t('技术文章','Tech articles')],['ai/','sparkles',t('AI 专栏','AI Desk')],
+    ['reading/','book-open',t('阅读室','Reading Room')],
+  ]],
+  [t('动手练习','Practice'),[
+    ['ai/lab/algorithms/','code-xml',t('算法题库','Algorithms')],['ai/lab/code/','square-terminal',t('代码实训','Code lab')],
+    ['labs/','flask-conical',t('对比实验','Experiments')],['tool/','blocks',t('工具箱','Toolbox')],
+  ]],
+  [t('社区','Community'),[
+    ['forum/','messages-square',t('论坛','Forum')],['play/','gamepad-2',t('游戏厅','Arcade')],
+    ['projects/','folder-git-2',t('开源项目','Projects')],
+  ]]
+] as const;
+const items=groups.flatMap(([,rows])=>[...rows] as (readonly string[])[]);
+const selected=items.filter(([href])=>href?active.startsWith(href):!active).sort((a,b)=>b[0].length-a[0].length)[0];
+const current=selected?.[2]??(active.startsWith('account/')?t('个人中心','Account'):active.startsWith('admin/')?t('管理','Admin'):SITE_TITLE);
+const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
-
-<header class="site-header" data-shared-section={sharedSection || undefined}>
-  <div class="header-inner">
-    <a class="brand" href={home} aria-label={SITE_TITLE + (isZh ? ' 首页' : ' home')}>
-      <span class="brand-mark" aria-hidden="true">404</span>
-      <span class="brand-text">{SITE_TITLE}</span>
-    </a>
-
-    <nav class="site-nav" id="site-nav" aria-label={isZh ? '主导航' : 'Main'}>
-      {nav.map((item) => (
-        <a
-          href={item.href}
-          class:list={['nav-link', { active: sectionPath.startsWith(item.href) }]}
-          aria-current={path === item.href ? 'page' : sectionPath.startsWith(item.href) ? 'location' : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-      {!sharedSection && <a data-admin-link hidden href={home + 'admin/'}
-        class:list={['nav-link', { active: path === home + 'admin/' }]}
-        aria-current={path === home + 'admin/' ? 'page' : undefined}>{isZh ? '管理' : 'Admin'}</a>}
-    </nav>
-
-    <div class="header-actions">
-      <a class="header-home" href={home} aria-current={path === home ? 'page' : undefined}>{isZh ? '首页' : 'Home'}</a>
-      <a class="icon-link lang-switch" href={alternatePath ?? switchHref} data-language-switch data-language-target={isZh ? 'en' : 'zh'}>{isZh ? 'EN' : '中文'}</a>
-      {!sharedSection && path !== home && <a class="site-search-link" href={home + '#library-search'} aria-label={isZh ? '搜索全站文章' : 'Search all articles'}><span class="lens" aria-hidden="true"></span></a>}
-      <a class="icon-link" href={rss} aria-label={isZh ? 'RSS 订阅' : 'RSS feed'}>RSS</a>
-      <a class="icon-link" href={GITHUB_URL} rel="me" aria-label="GitHub">GitHub</a>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label={isZh ? '切换明暗主题' : 'Toggle color theme'}>
-        <span aria-hidden="true">◐</span>
-      </button>
-      {sharedSection
-        ? <a class="header-account" href={home + 'account/'}>{isZh ? '个人中心' : 'Account'}</a>
-        : <AccountNav lang={isZh ? 'zh' : 'en'} />}
-      <button
-        id="nav-toggle"
-        class="nav-toggle"
-        type="button"
-        aria-expanded="false"
-        aria-controls="site-nav"
-        aria-label={isZh ? '打开菜单' : 'Open menu'}
-        data-label-open={isZh ? '关闭菜单' : 'Close menu'}
-        data-label-close={isZh ? '打开菜单' : 'Open menu'}
-      >
-        <span class="nav-toggle-icon" aria-hidden="true"></span>
-      </button>
-    </div>
+<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-1">
+ <a class="brand header-home" href={home} aria-label={SITE_TITLE+' '+t('首页','home')}><span class="brand-mark" aria-hidden="true">404</span><span class="brand-text">{SITE_TITLE}</span></a>
+ <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
+  {groups.map(([title,rows])=><div class="nav-group">
+    {title&&<p>{title}</p>}
+    {rows.map(([href,icon,label])=><a class="nav-link" title={label} href={home+href} aria-current={selected?.[0]===href?active===href?'page':'location':undefined}>
+      <Icon name={icon}/><span>{label}</span>{href==='ai/lab/algorithms/'&&<small>{problemCount}</small>}
+    </a>)}
+  </div>)}
+  <div class="nav-group nav-end">
+   {!sharedSection&&<a class="nav-link" data-admin-link hidden href={home+'admin/'} title={t('管理','Admin')}><Icon name="settings-2"/><span>{t('管理','Admin')}</span></a>}
+   <a class="nav-link" href={home+'account/'} title={t('个人中心','Account')}><Icon name="user-round"/><span>{t('个人中心','Account')}</span></a>
   </div>
+ </nav>
+ <div class="desk-bar">
+  <div class="desk-location">
+   <button type="button" id="rail-toggle" aria-expanded="true" aria-controls="site-nav" aria-label={t('收放侧栏','Toggle sidebar')}><Icon name="panel-left"/></button>
+   <span>{current}</span>
+  </div>
+  <div class="desk-search">
+   <div role="search" class="front-search">
+    <label class="site-search-link" for="library-search">
+      <Icon name="search" size={18}/>
+      <input type="search" id="library-search" maxlength="100" autocomplete="off" aria-label={t('搜索全站','Search site')} aria-controls="library-results" placeholder={t('搜索文章、题目、工具…','Find articles, problems, tools…')}/>
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <button type="button" data-search-close aria-label={t('关闭搜索','Close search')}><Icon name="x"/></button>
+    {path===home&&<a class="quick-saved" href={home+'account/#reader'} aria-label={t('我的收藏','Saved articles')} title={t('我的收藏','Saved articles')}><Icon name="bookmark" size={17}/></a>}
+   </div>
+   {path!==home&&<LibrarySearch lang={lang}/>}
+  </div>
+  <div class="header-actions">
+   <a class="lang-switch" href={alternate} data-language-switch data-language-target={zh?'en':'zh'}>{t('EN','中文')}</a>
+   <button id="theme-toggle" type="button" aria-label={t('切换明暗主题','Toggle color theme')}><Icon name="moon"/><Icon name="sun"/></button>
+   {sharedSection?<a class="header-account" href={home+'account/'} aria-label={t('个人中心','Account')}><Icon name="user-round"/></a>:<AccountNav lang={lang}/>}
+  </div>
+ </div>
+ <div class="phone-bar">
+  {[items[0],items[5],items[6],items[9]].map(([href,icon],i)=><a href={home+href} aria-current={selected?.[0]===href?'page':undefined}><Icon name={icon} size={21}/>{[t('首页','Home'),t('阅读','Read'),t('练习','Practice'),t('工具','Tools')][i]}</a>)}
+  <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t('打开菜单','Open menu')} data-label-open={t('关闭菜单','Close menu')} data-label-close={t('打开菜单','Open menu')}><Icon name="menu" size={21}/>{t('更多','More')}</button>
+ </div>
 </header>
-
 <script is:inline type="module" src="/assets/site-navigation.js"></script>

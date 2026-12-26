@@ -59,3 +59,11 @@ for (const prefix of ['', 'zh/']) {
 }
 writeFileSync(join(dir,'_headers'),policies);
 console.log('Screen styles:', bundles.size, 'combinations');
+
+// Utilities forbid fetch (connect-src 'none'). Their on-demand search uses a
+// same-origin static module containing only the two public catalogue files.
+for (const lang of ['en','zh']) {
+  const records=load('reader-index/'+lang+'.json');
+  const extras=load('discovery/'+lang+'.json');
+  writeFileSync(join(dir,'discovery',lang+'.js'), 'export default ['+records+','+extras+'];');
+}

@@ -41,7 +41,21 @@ export function startReader(root: HTMLElement) {
   };
   const actions = () => element('div', undefined, 'reader-actions');
   const duration = (seconds:number) => seconds < 60 ? tr(seconds+' 秒',seconds+' s') : tr(Math.floor(seconds/60)+' 分钟',Math.floor(seconds/60)+' min');
+  const quick = view==='home' ? document.querySelectorAll<HTMLButtonElement>('[data-quick-save]') : [];
+  function syncBookmarks(p?:ReaderProfile) {
+    quick.forEach(b=>{
+      const id=b.dataset.quickSave!;
+      const saved=!!p?.items.some(i=>i.article===id && i.saved);
+      b.hidden=!p;
+      b.setAttribute('aria-pressed',String(saved));
+      b.title=saved?tr('取消收藏','Remove bookmark'):tr('收藏文章','Save article');
+      b.setAttribute('aria-label',b.title);
+      b.onclick=()=>void change({action:'bookmark',article:id,enabled:!saved});
+    });
+  }
   function fallback() {
+    syncBookmarks();
+    if(view==='home') document.dispatchEvent(new CustomEvent('desk-reading'));
     body.replaceChildren();
     if (login) login.hidden = !!member;
     root.hidden = view !== 'article';
@@ -62,6 +76,7 @@ export function startReader(root: HTMLElement) {
         message.textContent = '';
         fallback();
         root.hidden = false;
+        syncBookmarks(p);
         const preferences = link(accountHref, member ? tr('管理阅读兴趣','Manage interests') : tr('本机阅读偏好','Reading preferences on this device'));
         preferences.className = 'reader-device-link';
         body.append(preferences);
@@ -152,13 +167,17 @@ export function startReader(root: HTMLElement) {
     const recommended = mode === 'recommended';
     const matches = recommended ? recommend(catalog,p) : [];
     const heading = recommended ? tr('为你推荐','For you') : tr('最新文章','Latest articles');
-    body.append(element('h1',heading));
+    syncBookmarks(p);
+    body.append(element('h2',heading));
     const recent = p.items.filter(item => item.seconds > 0 && index.has(item.article))
       .sort((a, b) => b.last_read - a.last_read)[0];
+    if (!recent || !p.tracking) document.dispatchEvent(new CustomEvent('desk-reading'));
     if (recent && p.tracking) {
       const resume = link(articleHref(recent.article, lang), tr('接着读 · ', 'Continue reading · ') + index.get(recent.article)!.title);
       resume.className = 'resume-reading';
-      body.append(resume);
+      document.dispatchEvent(new CustomEvent('desk-reading',{detail:{
+        title:index.get(recent.article)!.title,href:resume.href,when:recent.last_read
+      }}));
     }
     const switcher=actions();
     switcher.append(button(tr('为你推荐','For you'),() => {mode='recommended';render();},recommended),
@@ -180,7 +199,7 @@ export function startReader(root: HTMLElement) {
       grid.append(card);
     }
     body.append(grid);
-    publicFeed.forEach(s => s.hidden = true);
+    publicFeed.forEach(s => s.hidden = false);
   }
   function renderAccount(p:ReaderProfile) {
     body.append(element('h2',member ? tr('我的阅读','My reading') : tr('本机阅读','Reading on this device')));
@@ -199,6 +218,7 @@ export function startReader(root: HTMLElement) {
       element('p',tr('开启后，文章在前台且近期有操作时才计时。首页会参考近期阅读；你可以暂停计时或清除记录。','When enabled, the timer counts time on a focused article while you are recently active. Recent reading helps order your home feed. You can pause the timer or clear your history.')),a);
     for (const saved of [true,false]) {
       const sec=element('section');
+      sec.id=saved?'saved':'recent';
       const rows=p.items.filter(i => saved ? i.saved>0 : i.seconds>0)
         .sort((a,b) => (saved ? b.saved-a.saved : b.last_read-a.last_read) || a.article.localeCompare(b.article));
       sec.append(element('h3',(saved ? tr('收藏列表','Saved articles') : tr('最近阅读','Recently read'))+' ('+rows.length+')'));
@@ -227,7 +247,9 @@ export function startReader(root: HTMLElement) {
     else if (view==='home') renderHome(profile);
     else {
       renderAccount(profile);
-      if (!openedLibrary && location.hash === '#reader') root.scrollIntoView({block:'start'});
+      if (!openedLibrary && ['#reader','#recent','#saved'].includes(location.hash)) {
+        (document.getElementById(location.hash.slice(1))??root).scrollIntoView({block:'start'});
+      }
       openedLibrary = true;
     }
   }

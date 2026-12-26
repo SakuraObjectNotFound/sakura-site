@@ -1,17 +1,10 @@
 ---
 interface Props { lang: 'zh' | 'en' }
 const zh = Astro.props.lang === 'zh';
-const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articles, AI guides and the Reading Room';
+const home = Astro.url.pathname===(zh?'/zh/':'/');
+const scopes=zh?['全部','文章','阅读室','题目','工具','游戏','样本']:['All','Articles','Reading','Practice','Tools','Games','Samples'];
 ---
-<div class="front-search" role="search">
-  <label>
-    <span class="lens" aria-hidden="true"></span>
-    <input id="library-search" type="search" autocomplete="off" maxlength="100" placeholder={zh ? '搜篇名、章节、作者或主题' : 'Search the library'} aria-label={label} aria-controls="library-results"/>
-    <kbd aria-hidden="true">/</kbd>
-  </label>
-  <a href={(zh ? '/zh' : '') + '/account/#reader'}>{zh ? '我的收藏' : 'Saved articles'} <span aria-hidden="true">↗</span></a>
-</div>
-<div data-sakura-intro hidden>
+{home && <><div data-sakura-intro hidden>
   <button type="button" aria-controls="sakura-question">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
   <span>{zh ? '查文章、翻译、写代码，或问「深圳今天天气怎么样」。' : 'Search the site, translate, write code or ask about city weather.'}</span>
 </div>
@@ -41,10 +34,14 @@ const label = zh ? '搜索技术文章、AI 专栏和阅读室' : 'Search articl
     <p id="library-answer" role="status"></p>
     <div></div>
   </aside>
+</>}
 <section id="library-results" hidden aria-label={zh ? '搜索结果' : 'Search results'}>
   <div class="result-summary">
     <output for="library-search" aria-live="polite"></output>
     <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
+  </div>
+  <div class="result-tabs">
+    {['all','articles','reading','problems','tools','games','samples'].map((key,i)=><button type="button" data-scope={key} aria-pressed={i===0?'true':'false'}>{scopes[i]}</button>)}
   </div>
   <ul></ul>
   <button type="button" class="button" data-more-results hidden></button>

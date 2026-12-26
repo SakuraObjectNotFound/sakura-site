@@ -771,6 +771,29 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-community-review-status]")).to_contain_text("没有待处理")
         self.assertEqual(sent[-1], ("entry/resolve", {"id": 72, "revision": 3, "through": 11}))
 
+    def test_desk_quick_links_and_search(self):
+        page = self.page
+        for prefix in ['/zh', '']:
+            page.goto(self.base + prefix + '/')
+            page.locator('.phone-bar a[href$="/algorithms/"]').click()
+            first = page.locator('.bank-list [data-solved] .bank-question strong').first
+            expect(first).to_be_visible()
+            self.assertLess(first.bounding_box()['y'], 440)
+            page.locator('#bank-find').fill('002')
+            page.locator('.site-search-link').click()
+            field = page.locator('#library-search')
+            field.fill('JSON')
+            expect(page.locator('#library-results a').first).to_have_attribute('href', prefix + '/tool/json/')
+            page.keyboard.press('Escape')
+            self.assertIn('q=002', page.url)
+            page.goto(self.base + prefix + '/tool/')
+            page.locator('.site-search-link').click()
+            field.fill('002')
+            expect(page.locator('#library-results a').first).to_have_attribute('href', prefix + '/ai/lab/code/#uptime/py')
+            page.locator('[data-scope="games"]').click()
+            field.fill('2048')
+            expect(page.locator('#library-results a').first).to_have_attribute('href', prefix + '/play/2048/')
+
     def test_responsive_navigation(self):
         page = self.page
         page.goto(self.base + "/blog/java-mcp-skills-introduction/")

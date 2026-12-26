@@ -8,7 +8,36 @@ const list = results.querySelector('ul')!;
 const more = results.querySelector<HTMLButtonElement>('[data-more-results]')!;
 const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
 const zh = lang === 'zh';
-const updateAssistant = attachAssistant(search, lang);
+const home = location.pathname===(zh?'/zh/':'/');
+const shared = document.documentElement.classList.contains('utility-page');
+const updateAssistant = home ? attachAssistant(search, lang) : () => {};
+const labels:Record<string,string> = zh ? {tools:'工具箱',games:'游戏厅',problems:'练习',samples:'对比实验'} :
+  {tools:'Toolbox',games:'Arcade',problems:'Practice',samples:'Experiments'};
+type Extra = [string,string,string,string];
+type Data = [ArticleRecord[],Extra[]];
+let pending: Promise<Data>|undefined;
+function catalogue(){
+  if (!pending) {
+    const path='/discovery/'+lang;
+    const request: Promise<Data> = shared ? import(/* @vite-ignore */ path+'.js').then(m=>m.default) :
+      Promise.all([loadLibrary(lang),fetch(path+'.json').then(res=>{
+        if(!res.ok) throw Error('catalogue');
+        return res.json() as Promise<Extra[]>;
+      })]);
+    pending=request.catch(e=>{pending=undefined;throw e});
+  }
+  return pending;
+}
+let scope='all';
+function resource([title,href,kind]:Extra){
+  const li=document.createElement('li'),link=document.createElement('a');
+  const name=document.createElement('span'),meta=document.createElement('small');
+  link.href=(zh?'/zh/':'/')+href;
+  name.textContent=title;
+  meta.textContent=labels[kind];
+  link.append(name,meta);li.append(link);
+  return li;
+}
 const batch = 8;
 let limit = batch;
 let revision = 0;
@@ -67,7 +96,7 @@ async function update() {
   const url = new URL(location.href);
   if (query) url.searchParams.set('q', query);
   else url.searchParams.delete('q');
-  if (url.href !== location.href) history.replaceState(history.state, '', url);
+  if (home && url.href !== location.href) history.replaceState(history.state, '', url);
   results.hidden = !query;
   updateAssistant();
   more.hidden = true;
@@ -75,13 +104,30 @@ async function update() {
   if (!query) return;
   summary.textContent = zh ? '正在搜索…' : 'Searching…';
   try {
-    const rows = await loadLibrary(lang);
+    const [rows,extras] = await catalogue();
     if (seq !== revision) return;
-    const matches = rank(rows, normalize(query));
+    const needle=normalize(query);
+    const words=needle.split(/\s+/);
+    const matches=rank(rows,needle).flatMap(({row,score,chapter})=>{
+      const group=row.record?'samples':row.id.startsWith('reading:')?'reading':'articles';
+      return scope==='all'||scope===group ? [{score,group,create:()=>result(row,chapter)}] : [];
+    });
+    for(const item of extras){
+      const [title,,group,keys]=item;
+      if(scope!=='all'&&scope!==group)continue;
+      const label=normalize(title);
+      const number=group==='problems' && /^\d{1,3}$/.test(needle) && label.startsWith(needle.padStart(3,'0')+' ');
+      const fields=normalize([title,keys,labels[group]].join(' '));
+      if(number||words.every(w=>fields.includes(w)))matches.push({
+        score:number || label===needle || label.replace(/^\d+\s+/,'')===needle?8:label.startsWith(needle)?5:label.includes(needle)?3:1,
+        group,create:()=>resource(item)
+      });
+    }
+    matches.sort((a,b)=>Number(a.group==='samples')-Number(b.group==='samples')||b.score-a.score);
     summary.textContent = matches.length
-      ? (zh ? '找到 ' + matches.length + ' 篇' : matches.length + (matches.length === 1 ? ' result' : ' results'))
-      : (zh ? '没有找到文章，试试篇名、作者或主题。' : 'No matches. Try a title, author or topic.');
-    list.replaceChildren(...matches.slice(0, limit).map(({ row, chapter }) => result(row, chapter)));
+      ? (zh ? '找到 ' + matches.length + ' 项' : matches.length + (matches.length === 1 ? ' result' : ' results'))
+      : (zh ? '没有找到结果，换个关键词或选择全部。' : 'No matches. Try a title, author or topic.');
+    list.replaceChildren(...matches.slice(0, limit).map(entry=>entry.create()));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
   } catch {
@@ -92,12 +138,24 @@ async function update() {
   }
 }
 
+for (const tab of results.querySelectorAll<HTMLButtonElement>('[data-scope]')){
+  tab.onclick=()=>{
+    scope=tab.dataset.scope!;
+    results.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b===tab)));
+    limit=batch;
+    void update();
+  };
+}
 function clear() {
   search.value = '';
   limit = batch;
   void update();
   search.focus();
 }
+document.querySelector('[data-search-close]')?.addEventListener('click',()=>{
+  clear();
+  search.blur();
+});
 results.querySelector('[data-clear-query]')!.addEventListener('click', clear);
 more.addEventListener('click', async () => {
   const before = list.children.length;
@@ -113,18 +171,33 @@ search.addEventListener('input', event => {
 search.addEventListener('compositionend', () => { limit = batch; void update(); });
 search.addEventListener('keydown', event => {
   if (event.isComposing) return;
-  if (event.key === 'Escape') clear();
+  if (event.key === 'Escape') { event.preventDefault();clear(); }
   if (event.key === 'ArrowDown' || event.key === 'Enter') {
     event.preventDefault();
-    list.querySelector('a')?.focus();
+    const first=list.querySelector('a');
+    if(event.key==='Enter') first?.click();else first?.focus();
   }
 });
 document.addEventListener('keydown', event => {
-  if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+  if (event.isComposing || event.altKey || (event.ctrlKey || event.metaKey ? event.key.toLowerCase()!=='k' : event.key!=='/')) return;
   if ((event.target as Element).closest('input,textarea,select,[contenteditable]')) return;
   event.preventDefault();
   search.focus();
 });
-if (!search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
+results.addEventListener('keydown',event=>{
+  if(event.key==='Escape') {event.preventDefault(); clear();return;}
+  const links=[...list.querySelectorAll('a')],i=links.indexOf(document.activeElement as HTMLAnchorElement);
+  if(i<0||!['ArrowUp','ArrowDown'].includes(event.key)) return;
+  event.preventDefault();
+  const next=i+(event.key==='ArrowDown'?1:-1);
+  (next<0?search:links[next]??links[i]).focus();
+});
+if (!home) {
+  document.addEventListener('pointerdown',e=>{
+    if (!(e.target as Element).closest('.desk-search')) {revision++;results.hidden=true;}
+  });
+  search.addEventListener('focus',()=>{if(search.value)void update()});
+}
+if (home && !search.value) search.value = new URLSearchParams(location.search).get('q')?.slice(0, 100) ?? '';
 if (location.hash === '#library-search') search.focus();
 void update();

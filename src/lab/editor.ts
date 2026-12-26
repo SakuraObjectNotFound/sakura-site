@@ -344,6 +344,7 @@ export function mountLab() {
       const value = read();
       localStorage.setItem(key, value);
       committed = value;
+      try { localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000})); } catch {}
       saved.textContent=t('已保存到本机','Saved locally');
     } catch {saved.textContent=t('浏览器未允许保存。','Storage unavailable.');}
   };
