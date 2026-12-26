@@ -152,3 +152,9 @@
 
 .lab-out .question-draft:not([hidden]){margin:8px 0}
 .lab-out .question-draft [data-prepare]{font-size:13px;padding:6px 10px}
+
+#lab-course{color:var(--desk-green);font-size:14px;font-weight:650}
+#lab-lesson{border-inline-start:3px solid var(--desk-green);padding:12px 15px;background:var(--desk-soft);color:var(--desk-ink);overflow-wrap:anywhere}
+#lab-lesson p{line-height:1.75}
+#lab-lesson summary{font-size:14px;color:var(--desk-green);padding:9px 0 4px;cursor:pointer}
+#lab-snippet{font:14px/1.6 Consolas,monospace;max-width:100%;overflow:auto}

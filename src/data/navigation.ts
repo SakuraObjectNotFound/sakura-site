@@ -4,8 +4,10 @@ export function navigation(zh: boolean) {
     ({href, icon, label:zh ? cn : en, keys:[cn,en,keys].join(' ')});
   return {
     learn:item('learn/','list-checks','学习路线','Learn','学习 路线 零基础 入门 新手 初学者 从哪开始 教程 roadmap paths beginner start here'),
+    javaStart:item('learn/#java','code-xml','Java 起步','Java basics','Java Java入门 Java入門 java basics java for beginners Java零基础 学Java Java教程 Java学习路线 Java新手 Java初学者 学习 路线 新手 入门 beginner first steps start learn programming'),
+    aiStart:item('learn/#ai','sparkles','初识 AI','AI basics','AI AI入门 AI入門 ai basics ai for beginners AI零基础 学AI AI教程 AI学习路线 人工智能入门 学习 路线 新手 入门 beginner first steps start learn without code'),
     aiPractice:item('learn/#practice','square-terminal','AI 专项练习','AI practice','AI练习 AI专项练习 AI专项 AI 实训 练习 coding exercises'),
-    firstCode:item('learn/#coding','code-xml','编程入门','First code','学编程 Python 入门 编程起步 coding basics'),
+    firstCode:item('learn/#coding','code-xml','Python 起步','Python basics','学编程 Python 入门 编程起步 coding basics'),
     science:item('learn/#science','flask-conical','生活实验','Everyday labs','科普 手机 照片 定位 science'),
     bookclub:item('learn/#reading','book-open','共读与讨论','Read together','故事 共读 读后有感 reading club'),
     blog:item('blog/','newspaper','技术文章','Tech','博客 技术 Java blog articles'),

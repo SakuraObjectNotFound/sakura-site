@@ -1,6 +1,7 @@
+import { codePaths } from './code-paths';
 export type Step = {
   id:string; title:string; task:string; check:string; href:string;
-  lab?:string; article?:string; topic?:string; stage?:string; code?:string
+  lab?:string; article?:string; topic?:string; stage?:string; code?:string; starter?:string
 };
 export type Path = {
   id:string; name:string; icon:string; level:string; title:string; intro:string;
@@ -27,23 +28,7 @@ export function paths(zh:boolean):Path[] {
           check:t('能找出偏远地区附加费，也能解释为什么四条结果里仍有两条用不上。','You can point to the surcharge and explain why two of the four results are still irrelevant.')}
       ],next:'learn/#coding',nextLabel:t('第一次写代码','Try your first program')
     },
-    {
-      id:'coding',name:t('编程起步','First code'),icon:'code-xml',level:t('入门 · Python','Beginner · Python'),
-      title:t('写下第一行，看看电脑怎么算','See what one line of code can do'),
-      intro:t('打开练习，保留函数开头那一行。把下面的代码放进函数里，行首保留四个空格，点击运行。先猜一个结果，再看测试。','Keep the function header in the editor. Replace its body with the lines below, indented by four spaces. Predict the result, then press Run.'),
-      steps:[
-        {id:'net-change',href:'ai/lab/code/#net-change/py',title:t('书架多了几本书？','Count the books'),
-          task:t('把每次变化放在列表里。加四本、拿走一本、再加三本。sum 把整列数加起来，return 把答案交回去。','A list stores each change. Add four, remove one, add three. sum adds up the list. return hands back the result.'),
-          code:'    return sum(values)',check:t('得到 6。再看空列表为什么是 0。','Expect 6. Check why an empty list gives 0.')},
-        {id:'uptime',href:'ai/lab/code/#uptime/py',title:t('断线以后，从头计数','Start again after an outage'),
-          task:t('for 每次取出一分钟。看到 1 就加一，看到 0 就清零。best 留住到目前为止最长的一段。','The loop reads one minute at a time. A 1 extends the run. A 0 resets it. best remembers the longest run so far.'),
-          code:'    run = best = 0\n    for minute in values:\n        run = run + 1 if minute == 1 else 0\n        best = max(best, run)\n    return best',
-          check:t('最后三分钟都在线。把更新 best 的行移到循环外，哪组测试先失败？','The final three minutes are online. Which test breaks if you update best only after the loop?')},
-        {id:'first-repeat',href:'ai/lab/code/#first-repeat/py',title:t('自己找出第一次重复','Find the first repeat yourself'),
-          task:t('换你来写。用 seen = set() 建一个空集合。遍历编号时先用 in 查有没有见过，再用 add 记下新编号。','Your turn. Start with seen = set(). For each ID, check membership with in before using add to remember it.'),
-          check:t('能区分重复的编号和它出现的位置。想不通时先看提示，再展开参考解。','You return a position, not the repeated ID. Try the hint before opening the solution.')}
-      ],next:'learn/#practice',nextLabel:t('开始 AI 专项','Start AI practice')
-    },
+    ...codePaths(zh),
     {
       id:'science',name:t('生活实验','Everyday labs'),icon:'flask-conical',level:t('零基础 · 动手试','No code needed'),
       title:t('给手机里的三个现象做实验','Try three experiments about your phone'),

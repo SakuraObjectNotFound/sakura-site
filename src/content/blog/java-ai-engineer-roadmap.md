@@ -3,18 +3,54 @@ title: "A Java Developer’s Roadmap to AI Engineering"
 description: "Extend a familiar Spring Boot endpoint with a model call, document retrieval and a tool that validates its inputs."
 summaryZh: "从现有的 Spring Boot 接口出发，逐步加入模型调用、文档检索和带参数校验的工具。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
 “Why can’t I find my order?”
 
-Save that question exactly as written. Leave out the order number and resist the temptation to seed the database with a shipped order. Four weeks from now, ask a colleague to try the same question. See what your assistant looks up first and what it says.
+The ticket has no order number. Tell the customer “I couldn’t find it” and they’ll assume you looked. What would you have looked up?
 
-Pick a Java order endpoint you can run locally. There are two assistants in this exercise. In the first week, a coding assistant helps you read the implementation and add tests. Over the next three weeks you build the assistant that will answer your colleague’s ticket.
+The four-week project uses a Spring Boot order endpoint you can run and test locally. If you have one, skip to the first stage. New to Java? Start with the [Java learning path](/learn/#java). You can try the ticket below in a browser even if you have no project yet.
 
-Keep the ticket. Each week, give the assistant a little more evidence to work with.
+## How many lookups separate a missing number from a missing order?
+
+Copy the entire example and open the [Java scratchpad](/ai/lab/code/#scratch/java). If the editor contains your work, keep a separate copy first. Click in the editor, select all and paste. Leave the arguments blank and click Run. This program knows one fictitious order, A17. You need neither a database nor a model account.
+
+```java
+public class Main {
+    static int queries = 0;
+
+    static String lookup(String id) {
+        queries++;
+        return "A17".equals(id) ? "shipped" : "unknown order";
+    }
+
+    static String reply(String id) {
+        if (id == null || id.trim().isEmpty()) return "missing orderId";
+        return lookup(id);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reply(null) + " | queries=" + queries);
+        System.out.println(reply("A17") + " | queries=" + queries);
+    }
+}
+```
+
+Check the two lines in the console.
+
+```text
+missing orderId | queries=0
+shipped | queries=1
+```
+
+Start with the two calls to `reply` in `main`. The first passes `null`, meaning the customer supplied no number. The program returns before it reaches `lookup`. The second passes A17 and gets a shipping status. Each time the program enters `lookup`, `queries++` adds one to the running count.
+
+Change `reply(null)` in the first print statement to `reply("A71")` and run again. Notice the 7 and the 1 have traded places. The first line now reads `unknown order | queries=1` and the second brings the total to 2. This time you really did look.
+
+Back in the project, save the original question as a test and leave the order number blank. In week one a coding assistant helps you read the implementation and add tests. Over the next three weeks you build a different assistant, the one that will handle this ticket. Ask it the same question after four weeks and see what it looks up first.
 
 ## Start with AI-assisted development
 

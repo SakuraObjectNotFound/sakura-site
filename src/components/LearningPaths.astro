@@ -5,7 +5,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from './Icon.astro';
 import { paths, type Path } from '../data/paths';
 import { aiProgressKey, exercises } from '../lab/exercises';
-import { progressKey } from '../lab/problems';
+import { codeStepKey } from '../data/code-paths';
 import '../styles/learn.css';
 interface Props {lang:'zh'|'en'}
 const {lang}=Astro.props;
@@ -29,11 +29,11 @@ const practice:Path={
   }),
   next:'ai/lab/algorithms/',nextLabel:t('去算法题库','Open problem bank')
 };
-lessons.splice(2,0,practice);
+lessons.splice(lessons.findIndex(p=>p.id==='science'),0,practice);
 const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
 ---
 <BaseLayout {lang} {title} {description}>
- <div class="shell learning" data-ai-key={aiProgressKey} data-code-key={progressKey}>
+ <div class="shell learning" data-ai-key={aiProgressKey} data-code-key={codeStepKey}>
   <header class="learn-intro">
    <div><h1>{title}</h1><p>{description}</p></div>
    <svg class="flight" viewBox="0 0 318 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
@@ -56,12 +56,13 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
    </aside>
    <div class="learn-detail">
    {lessons.map(item=>{
-     const graded=item.id==='practice'||item.id==='coding';
+     const graded=item.id==='practice'||item.id==='coding'||item.id==='java';
      return <section id={item.id} data-path={item.id} aria-labelledby={'title-'+item.id} data-mark={graded?'graded':'self'}>
        <header class="path-lead">
         <div class="path-summary"><span>{item.level}</span><span data-count aria-live="polite"></span></div>
         <h2 tabindex="-1" id={'title-'+item.id}>{item.title}</h2>
         <p>{item.intro}</p>
+        {(item.id==='coding'||item.id==='java')&&<p class="course-note">{t('每种语言分开计进度。通过会记题号，想留下代码请点保存。','Each language has its own progress. Passing records the problem. Use Save to keep your code.')}</p>}
         <div class="study-track"><progress value="0" max={item.steps.length} aria-label={item.name}></progress>
           <a data-continue href={root+item.steps[0].href}>{t('开始第一步','Start here')} →</a>
         </div>
@@ -92,6 +93,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
          </div>
        </li>)}
        </ol>
+       {item.id==='java'&&<a class="java-bridge" href={root+'blog/java-ai-engineer-roadmap/'}><Icon name="book-open" size={18}/>{t('再写一个 Java 小程序 · 没有订单号，查几次数据库？','Try a Java order check · How many lookups if the order ID is missing?')}</a>}
        <div class="learn-next"><span>{t('接下来','Up next')}</span><a data-next href={root+item.next}>{item.nextLabel} →</a></div>
      </section>
    })}

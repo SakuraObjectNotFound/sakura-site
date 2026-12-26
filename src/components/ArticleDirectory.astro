@@ -34,6 +34,10 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
           <a class="article-topic" href={prefix + '/blog/month/' + month + '/'}>{month}</a>)}</nav>
       </details>
     </header>
+    <nav class="directory-start" aria-label={zh?'入门学习':'Beginner paths'}>
+      <a href={prefix+'/learn/#java'}><Icon name="code-xml" size={18}/>{zh?'Java 起步 · 免安装':'Java basics · No installation'}</a>
+      <a href={prefix+'/learn/#ai'}><Icon name="sparkles" size={18}/>{zh?'初识 AI · 不用编程':'AI basics · No code'}</a>
+    </nav>
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
     <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>

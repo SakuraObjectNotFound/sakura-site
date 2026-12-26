@@ -18,7 +18,14 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
   if (!search.value) search.value = params.get('q') ?? '';
   const visibleTopics = topics.filter(button => !button.hidden).length;
   let expanded = topics.slice(visibleTopics).some(b => b.dataset.articleTopic === topic);
-  let limit = pageSize;
+  // Keep the expanded list on this history entry only. New searches start at page one.
+  const restored = history.state?.articleList;
+  let limit = restored?.url === location.href ? restored.limit : pageSize;
+  let resumeAt = restored?.url === location.href ? restored.position : null;
+  grid.addEventListener('click', event => {
+    if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+    history.replaceState({...history.state, articleList:{url:location.href,limit,position:window.scrollY}}, '');
+  });
   let catalogue: Promise<Article[]> | undefined;
   let revision = 0;
   let searchTimer: number;
@@ -95,6 +102,10 @@ document.querySelectorAll<HTMLElement>('[data-article-directory]').forEach(direc
         next.textContent = zh ? '重试' : 'Retry';
         return;
       }
+    }
+    if (resumeAt != null) {
+      window.scrollTo({top:resumeAt, behavior:'instant'});
+      resumeAt = null;
     }
     empty.hidden = matching !== 0;
     status.textContent = zh ? '已显示 ' + shown + ' / ' + matching + ' 条' : 'Showing ' + shown + ' of ' + matching;

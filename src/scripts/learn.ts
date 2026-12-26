@@ -29,12 +29,13 @@ function sync(){
   const ai=values(hub.dataset.aiKey!);
   for(const [i,section] of paths.entries()){
     const id=section.id;
-    const completed=id==='practice'?ai:id==='coding'?code:manual;
+    const mode=id==='java'?'java':id==='coding'?'py':'';
+    const completed=id==='practice'?ai:mode?code:manual;
     const steps=[...section.querySelectorAll<HTMLElement>('[data-step]')];
     let count=0;
     let next:HTMLElement|undefined;
     for(const row of steps){
-      const done=completed.has(row.dataset.step!);
+      const done=completed.has((mode?mode+':':'')+row.dataset.step!);
       if(done)count++;else next??=row;
       row.classList.toggle('done',done);
       const box=row.querySelector('input');
@@ -65,7 +66,7 @@ function select(focus=false){
   else if(focus){
     selected.querySelector('h2')!.focus({preventScroll:true});
     selected.scrollIntoView({block:'start'});
-  }else if(hash===selected.id)window.scrollTo(0,0);
+  }else if(hash===selected.id && window.matchMedia('(min-width:821px)').matches)window.scrollTo(0,0);
 }
 hub.addEventListener('change',event=>{
   const box=event.target;

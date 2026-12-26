@@ -2,18 +2,54 @@
 title: "Java 开发者转 AI 工程：从辅助编程到第一个应用"
 description: "从现有的 Spring Boot 接口出发，逐步加入模型调用、文档检索和带参数校验的工具。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
 “我的订单怎么查不到？”
 
-先把这句话原样存进测试。别替提问的人补订单号，也别先往数据库里塞一笔已发货的订单。四周以后，请同事照着这句话再问一遍，看看你做的助手先去查了什么，回了哪一句。
+这张工单没写订单号。客服回一句“查不到”，顾客多半会以为你查过了。可你拿什么查的？
 
-找一个自己能跑起来的 Java 订单接口。练习里有两位助手。第一周用编程助手读代码、补测试。往后三周要做的，是让同事能在工单里提问的那个。
+接下来的四周要用到一个能在本机启动、能跑测试的 Spring Boot 订单接口。手头已有项目，可以直接从第一阶段开始。第一次见 Java，先走一遍 [Java 入门路线](/zh/learn/#java)。还没搭好项目，也能在浏览器里把这张工单试一遍。
 
-工单只有一张，每周给它添一点能查证的材料。
+## 没填单号和查无此单，差几次查询？
+
+复制下面整段，打开 [Java 自由编程](/zh/ai/lab/code/#scratch/java)。编辑器里若有自己的代码，先另存一份。点进编辑器，全选，粘贴，参数栏留空，点“运行”。这个小程序只认识一张模拟订单 A17，不连数据库，也用不上模型账号。
+
+```java
+public class Main {
+    static int queries = 0;
+
+    static String lookup(String id) {
+        queries++;
+        return "A17".equals(id) ? "shipped" : "unknown order";
+    }
+
+    static String reply(String id) {
+        if (id == null || id.trim().isEmpty()) return "missing orderId";
+        return lookup(id);
+    }
+
+    public static void main(String[] args) {
+        System.out.println(reply(null) + " | queries=" + queries);
+        System.out.println(reply("A17") + " | queries=" + queries);
+    }
+}
+```
+
+看控制台里的两行。
+
+```text
+missing orderId | queries=0
+shipped | queries=1
+```
+
+从 `main` 里的两次 `reply` 看起。第一次传入 `null`，表示没给单号。程序当场返回，没走到查单的 `lookup`。第二次给了 A17，查到已发货。每进一次 `lookup`，`queries++` 就给查询总数加一。
+
+把第一行打印语句里的 `reply(null)` 换成 `reply("A71")`，再运行。看清楚，7 和 1 换了个位。第一行变成 `unknown order | queries=1`，第二行的总数累到 2。现在才有底气说“查过了，没这单”。
+
+回到项目，把开头那句提问原样存进测试，订单号留空。第一周请编程助手帮忙读代码、补测试。往后三周，你要做出能接这张工单的另一个助手。四周后再问同一句，看看它先去查了什么。
 
 ## 第一阶段：用 AI 辅助 Java 开发
 

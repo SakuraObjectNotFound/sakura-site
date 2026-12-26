@@ -37,3 +37,7 @@ html .ai-desk .desk-tabs [aria-current]{font-weight:650;border-width:2px}
 .topic-path a{display:inline-block;color:var(--desk-ink);font-weight:600;text-decoration:none;padding-block:4px}
 .topic-path a:is(:focus-visible,:hover){color:var(--desk-red);text-decoration:underline}
 @media(max-width:650px){.topic-path>div{gap:4px 12px}.ai-desk .topic-path{font-size:13px;gap:5px;padding:11px 13px}}
+
+.directory-start{display:flex;align-items:center;flex-wrap:wrap;gap:0 24px;margin:-10px 0 12px}
+.directory-start a{display:inline-flex;align-items:center;gap:7px;min-height:40px;color:var(--desk-green);font:600 15px/1.4 var(--desk-sans);text-decoration:none}
+.directory-start a:hover{text-decoration:underline}

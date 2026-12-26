@@ -49,6 +49,7 @@ const title = t('代码实训','Code playground');
             </select></label>
             <div class="lab-progress-row">
               <span id="lab-progress" role="status"></span>
+              <a id="lab-course" hidden></a>
               <a id="lab-all" href={(zh?'/zh':'')+'/learn/#practice'}>{t('全部 AI 练习','All AI exercises')} · {lessons.length} →</a>
             </div>
           </div>
@@ -56,6 +57,11 @@ const title = t('代码实训','Code playground');
             <span id="lab-meta" hidden></span>
             <h2 id="lab-goal">{first.goal}</h2>
             <p id="lab-prompt">{first.prompt}</p>
+            <div id="lab-lesson" hidden>
+              <p id="lab-coach"></p>
+              <pre id="lab-snippet" tabindex="0" hidden></pre>
+              <details><summary>{t('检查思路','Check your reasoning')}</summary><p id="lab-explain"></p></details>
+            </div>
             <p id="lab-rule" hidden></p>
             <details id="lab-checks" hidden>
               <summary>{t('查看另外两组输入和预期输出','See both extra inputs and expected outputs')}</summary>
@@ -133,8 +139,8 @@ const title = t('代码实训','Code playground');
           <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
           <div class="lab-check">
             <p id="lab-state" role="status"></p>
-            <QuestionDraft lang={lang} mode="lab"/>
             <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
+            <QuestionDraft lang={lang} mode="lab"/>
             <div id="lab-expected">
               <div id="lab-examples" hidden>
                 <table>

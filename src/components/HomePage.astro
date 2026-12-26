@@ -32,17 +32,18 @@ const news=list.filter(p=>p.data.ai).slice(0,4);
 const tech=list.filter(p=>!p.data.ai).slice(0,4);
 const recent=[news[0],tech[0],tech[1],news[1],...news.slice(2),...tech.slice(2)].filter(Boolean);
 const handpicked=readingPicks.map(id=>books.find(b=>b.id===id)!);
+const aiCount=exercises(zh,false).filter(q=>q.target).length;
 const shortcuts=[
+ ['square-terminal','learn/#practice',t('AI 专项练习','AI practice'),t(aiCount+' 道配套练习',aiCount+' coding exercises')],
  ['code-xml','ai/lab/algorithms/',t('算法题库','Algorithms'),t(problemCount+' 道题 · 17 种题型',problemCount+' problems · 17 topics')],
  ['square-terminal','ai/lab/code/#scratch/py',t('写一段代码','Open a scratchpad'),t('Python、Java 等四种语言','Four languages, including Java')],
  ['flask-conical','labs/',t('对比实验','Compare samples'),t('6 个专题 · '+(posts.length-list.length-1).toLocaleString('en-US')+' 条样本','6 collections · '+(posts.length-list.length-1).toLocaleString('en-US')+' samples')],
 ];
 const toolCount=(await catalog(zh)).length;
 const quick=[['braces','json/','JSON'],['calendar-clock','cron/','Cron'],['clock-3','lab/#timestamp',t('时间戳','Time')],['regex','lab/#regex',t('正则测试','Regex')],['image','lab/#image',t('图片压缩','Images')]];
-const aiCount=exercises(zh,false).filter(q=>q.target).length;
 const routes=[
- ['read','learn/',t('学习路线','Start here'),t('零基础也能学','For beginners')],
- ['practice','learn/#practice',t('AI 专项','AI practice'),t(aiCount+' 道配套练习',aiCount+' exercises')],
+ ['practice','learn/#java',t('Java 起步','Java basics'),t('在线写第一段程序','Write your first loop')],
+ ['read','learn/#ai',t('初识 AI','AI basics'),t('不用编程，试读一封信','No coding required')],
  ['discuss','forum/',t('交流讨论','Discuss'),t('提问与分享','Ask and share')],
  ['create','tool/',t('用工具','Tools'),t(toolCount+' 款本地工具',toolCount+' utilities')],
 ];
