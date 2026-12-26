@@ -165,3 +165,35 @@ class BeginnerPaths(unittest.TestCase):
 
     def test_ai_zh(self):
         self.study_ai("/zh", 360)
+
+    def test_practice_language_and_return_from_reading(self):
+        p = self.page
+        p.goto(self.base + "/zh/learn/#practice")
+        menu = p.locator("[data-practice-language]")
+        for mode in ("py", "ts", "js", "java"):
+            menu.select_option(mode)
+            suffix = "" if mode == "js" else "/" + mode
+            expect(p.locator("#practice [data-continue]")).to_have_attribute(
+                "href", "/zh/ai/lab/code/#cosine" + suffix)
+            self.assertEqual(p.locator("#practice [data-open-step]").count(), 17)
+            for href in p.locator("#practice [data-open-step]").evaluate_all(
+                    "links => links.map(link=>link.hash)"):
+                self.assertEqual(href.partition("/")[2], suffix.lstrip("/"))
+        p.locator("#practice .lesson-reading").first.click()
+        link = p.locator(".post-practice").first
+        expect(link).to_have_attribute("href", "/zh/ai/lab/code/#cosine/java")
+        link.click()
+        expect(p.locator("#lab-mode")).to_have_value("java")
+        expect(p.locator(".cm-content")).to_contain_text("class", timeout=15000)
+        p.click("#lab-solution summary")
+        expect(p.locator("#lab-reference")).to_contain_text("main(")
+        p.click("#lab-demo")
+        expect(p.locator("#lab-state")).to_have_attribute("data-status", "preview", timeout=65000)
+        expect(p.locator("#lab-progress")).to_contain_text("0 / 17")
+        p.click("#lab-all")
+        expect(menu).to_have_value("java")
+        p.click("a.lang-switch")
+        expect(menu).to_have_value("java")
+        expect(p.locator("#practice [data-continue]")).to_have_attribute(
+            "href", "/ai/lab/code/#cosine/java")
+        self.width_ok()

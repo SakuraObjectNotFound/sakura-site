@@ -2,7 +2,7 @@
 title: "Did retrieval actually find more of the right documents?"
 description: "Split by document and pair results by question to expose regressions hidden by duplicated chunks and averages."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "RAG Evaluation"]
 draft: false
@@ -158,6 +158,8 @@ true 2 true
 ```
 
 The first column stays true. The middle one counts distinct required items and remains at one through rank three. Only rank four covers both conditions. A three-item interface should keep that cutoff in offline evaluation.
+
+Suppose the expense claim now needs four pages, A, B, C and D. Search returns A, F and D. How many of the three results can you use? Two of three gives you precision. Now Finance wants the paperwork. How much of the required set have you found? That denominator is four, so recall is 2/4, or 50%. Each page appears once in this exercise. If a second copy of A turns up, you still owe Finance B and C.
 
 Specify the relationship between sources during labeling. Interchangeable guides need one hit, while complementary conditions each need support. Route empty labels to review before scoring.
 

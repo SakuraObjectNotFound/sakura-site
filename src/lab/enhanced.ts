@@ -27,6 +27,14 @@ export function enhance(parent: HTMLElement, label: string, onEdit: () => void) 
         EditorView.updateListener.of(change => { if (change.docChanged) onEdit(); })
       ]
     }));
+    // A fresh state shares the scroller with the last exercise.
+    if (!anchor && !head) {
+      editor.scrollDOM.scrollTo(0,0);
+      editor.requestMeasure({
+        read:()=>version===current && editor.state.selection.main.head===0,
+        write:reset=>{ if (reset) editor.scrollDOM.scrollTo(0,0); }
+      });
+    }
     ready = (async () => {
       if (js) return;
       const language = mode === 'java' ? (await import('@codemirror/lang-java')).java() :

@@ -88,3 +88,7 @@ li:has(+ li:not(:has(.stage-name))) .lesson-card::before{content:"";position:abs
 
 .learning .path-fork{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding-block:6px}
 .path-fork a{color:var(--desk-green);padding-block:10px;font-weight:600}
+
+.practice-language{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;margin:16px 0;font-size:14px;color:var(--desk-dim)}
+.practice-language label{display:flex;gap:10px;align-items:center;color:var(--desk-ink);font-weight:600}
+.practice-language select{padding:9px 12px;font:inherit;min-height:44px;border:1px solid var(--desk-line);background:var(--desk-side);color:inherit;border-radius:8px}

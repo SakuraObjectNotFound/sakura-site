@@ -65,8 +65,18 @@ class AdminAndLab(unittest.TestCase):
                 self.assertEqual(page.inner_text("#lab-state").split(" · ")[0], "已达到目标输出",
                                  page.inner_text("#lab-output"))
         expect(page.locator("#lab-progress")).to_contain_text("17 / 17")
-        expect(page.locator("#lab-next")).to_be_hidden()
+        # The last button returns to the completed path instead of cycling to a solved task.
+        expect(page.locator("#lab-next")).to_contain_text("AI 专项已全部通过")
+        page.click("#lab-next")
+        expect(page.locator("#practice [data-count]")).to_contain_text("17 / 17")
+        expect(page.locator("[data-practice-language]")).to_have_value("ts")
+        expect(page.locator("#practice [data-continue]")).to_have_attribute(
+            "href", self.base + "/zh/ai/lab/algorithms/?lang=ts")
+        page.go_back()
+        expect(page.locator("#lab-task")).to_have_value("retry")
+        expect(page.locator("#lab-mode")).to_have_value("ts")
         page.select_option("#lab-task", "scratch")
+        expect(page.locator("#lab-next")).to_be_hidden()
         fill("console.")
         page.locator("#lab-complete").click()
         expect(page.locator(".cm-tooltip-autocomplete")).to_contain_text("log")

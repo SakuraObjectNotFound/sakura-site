@@ -2,7 +2,7 @@
 title: "Why do all three probabilities change when one score moves?"
 description: "Change one of three scores, calculate Softmax twice by hand and compare all three ONNX outputs."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false
@@ -37,6 +37,8 @@ for scores in [(-1, 0, 1), (-1, 1, 1)]:
 ```
 
 The third score also stays fixed. It now ties with the second, so the two probabilities should match. That gives us a check independent of how many decimal places the log prints.
+
+The exercise adds a temperature setting. Start with fresh scores of 3, 2 and 1. Subtract the largest, 3, to get 0, −1 and −2. Divide each number by the temperature before taking its exponential. At a temperature of 1, the first candidate gets about 66.5%. At 0.5 the numbers going into `exp` become 0, −2 and −4. The first weight stays at 1 while the others shrink to about 0.135 and 0.018. Same winner, now with 86.7% of the total.
 
 ## Match the operator output
 

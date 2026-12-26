@@ -1,5 +1,6 @@
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
+import { rememberLanguage } from './practice-language';
 import { port } from './ports';
 import { codePaths, codeSteps, codeStepKey } from '../data/code-paths';
 import { aiProgressKey, exercises, failedCheck, passedExercises } from './exercises';
@@ -163,7 +164,7 @@ export function mountLab() {
   }
   function finish(message: string, error = false) {
     end(message, error);
-    if (!course && !window.matchMedia('(max-width:820px)').matches) return;
+    if (challenge && !course && !window.matchMedia('(max-width:820px)').matches) return;
     // Keep the stop button within reach until the worker has actually finished.
     requestAnimationFrame(() => {
       if (state.textContent !== message) return;
@@ -279,6 +280,7 @@ export function mountLab() {
             progressLocal = true;
           } catch { progressLocal = false; }
         } else {
+          rememberLanguage(language());
           passed.add(task.value);
           try {
             for (const id of passedExercises()) passed.add(id);
@@ -291,6 +293,7 @@ export function mountLab() {
         state.dataset.status = 'pass';
         const upcoming = remaining();
         if (course) {
+          rememberLanguage(language());
           if (read() !== committed) {
             saved.textContent = t('保留这份解法，请点“保存到本机”。','Use Save locally to keep this solution.');
           }
@@ -298,6 +301,12 @@ export function mountLab() {
           next.title = '';
           next.textContent = upcoming ? t('下一步 · ','Next · ')+upcoming.title+' →'
             : course.name+t('已完成，查看下一站',' complete · See what’s next')+' →';
+          return;
+        }
+        if (!challenge && !upcoming) {
+          next.hidden = false;
+          next.title = '';
+          next.textContent = t('AI 专项已全部通过 · 查看路线和下一站','AI practice complete · Review progress and next steps')+' →';
           return;
         }
         next.hidden = !upcoming;
@@ -372,6 +381,7 @@ export function mountLab() {
     get('complexity').hidden = !challenge;
     get('walk-title').textContent = challenge ? t('样例推演','Walkthrough') : t('再试一个边界','Try a boundary case');
     get('copy-status').textContent = '';
+    get<HTMLButtonElement>('copy').disabled = true;
     get('reference').textContent = '';
     get('examples').hidden = !challenge;
     get('target-label').hidden = get('target').hidden = !!challenge;
@@ -436,10 +446,12 @@ export function mountLab() {
     get<HTMLDetailsElement>('help').open = false;
     output.textContent = t('运行代码，在此查看输出。','Run your code to see its output.');
     progress();
+    root.querySelector<HTMLElement>('.lab-material')!.scrollTop = 0;
     if (editor) editor.load(source, lang);
     else {
       native.value = source;
       native.setSelectionRange(0, 0);
+      native.scrollTop = 0;
     }
   }
   reference.ontoggle = async () => {
@@ -527,7 +539,11 @@ export function mountLab() {
     history.replaceState(null, '', '#' + task.value + (mode.value === 'js' ? '' : '/' + mode.value));
     open();
   }
-  task.onchange = mode.onchange = select;
+  task.onchange = select;
+  mode.onchange = () => {
+    if (challenges.some(item=>item.id===task.value)) rememberLanguage(language());
+    select();
+  };
   function remaining() {
     if (course) {
       const steps = course.steps;
@@ -543,6 +559,7 @@ export function mountLab() {
     const upcoming = remaining();
     if (!upcoming) {
       if (course) location.assign(get<HTMLAnchorElement>('course').href);
+      else if (!challenge) location.assign(get<HTMLAnchorElement>('all').href);
       return;
     }
     task.value = upcoming.id;

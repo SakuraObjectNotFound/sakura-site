@@ -2,6 +2,7 @@
 title: "How one redirect can stall an entire search update on this site"
 description: "A reader catalogue held 2,427 records and only 285 standalone pages. Reproduce the mismatch locally, then try a resumable SQLite refresh."
 pubDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-26"
 tags: ["SQLite", "Search", "Python", "Engineering"]
 featured: false
@@ -20,6 +21,8 @@ Open an old sample link in a browser. The site replies with the lab’s address 
 I supplied a fictional sample marked `record: true` followed by a standalone reading. A test double raised an exception representing the first URL’s 301 and supplied normal HTML for the second. Starting with an empty in-memory database, the earlier sync function indexed zero articles. Filtering the sample and replaying the same input produced one.
 
 This demonstrates a failed refresh. An existing index can keep returning old articles and make the service look healthy. A more revealing check is to query a distinctive phrase from a newly published title.
+
+Another omission leaves the fetch log perfectly clean. In the practice catalogue, the older article `intro` predates the `record` field. The entry `sample` sets it to `true` and the new article `guide` sets it to `false`. Require an explicit `false` and the old article vanishes. This catalogue skips only entries marked `true`. Print the list again and you should see `intro, guide`.
 
 ## A real network failure can still happen
 

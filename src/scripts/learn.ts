@@ -1,3 +1,5 @@
+import { practiceHref, practiceLanguage, rememberLanguage } from '../lab/practice-language';
+
 const hub=document.querySelector<HTMLElement>('.learning')!;
 const paths=[...hub.querySelectorAll<HTMLElement>('[data-path]')];
 const choices=[...hub.querySelectorAll<HTMLAnchorElement>('[data-path-choice]')];
@@ -23,7 +25,17 @@ function values(key:string){
   }catch{}
   return new Set<string>();
 }
+const picker=hub.querySelector<HTMLSelectElement>('[data-practice-language]')!;
+picker.addEventListener('change',()=>{
+  rememberLanguage(picker.value);
+  sync();
+});
 function sync(){
+  const practiceMode=practiceLanguage();
+  picker.value=practiceMode;
+  hub.querySelector('#practice-checks')!.textContent=practiceMode==='java'||practiceMode==='py'
+    ? t('检查示例输出。通过后可再试下方的边界情况。','Checks the sample output. Try the boundary case afterwards.')
+    : t('检查示例和另外两组输入。','Checks the sample and two extra inputs.');
   const manual=values(marks);
   const code=values(hub.dataset.codeKey!);
   const ai=values(hub.dataset.aiKey!);
@@ -35,6 +47,10 @@ function sync(){
     let count=0;
     let next:HTMLElement|undefined;
     for(const row of steps){
+      if (id==='practice') {
+        row.dataset.href=practiceHref(row.dataset.href!,practiceMode);
+        row.querySelector<HTMLAnchorElement>('[data-open-step]')!.href=row.dataset.href;
+      }
       const done=completed.has((mode?mode+':':'')+row.dataset.step!);
       if(done)count++;else next??=row;
       row.classList.toggle('done',done);
@@ -48,6 +64,11 @@ function sync(){
     section.querySelector('[data-count]')!.textContent=(section.dataset.mark==='graded'?t('已通过 ','Passed '):t('已学完 ','Completed '))+count+' / '+steps.length;
     const link=section.querySelector<HTMLAnchorElement>('[data-continue]')!;
     const end=section.querySelector<HTMLAnchorElement>('[data-next]')!;
+    if (id==='practice') {
+      const destination=new URL(end.href);
+      destination.searchParams.set('lang',practiceMode);
+      end.href=destination.href;
+    }
     link.href=next?.dataset.href??end.href;
     link.textContent=next?(count?t('继续 · ','Resume · ')+next.querySelector('strong')!.textContent:t('开始第一步','Start here'))+' →':end.textContent;
   }

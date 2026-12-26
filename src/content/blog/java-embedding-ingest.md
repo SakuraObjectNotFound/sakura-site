@@ -2,7 +2,7 @@
 title: "Before the first vector batch reaches the index"
 description: "Size the batch, validate shape and finite values, then test similarity with vectors small enough to check by hand."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering", "AI", "Embeddings"]
 draft: false
@@ -181,6 +181,8 @@ missing 0.0
 With a query pointing right, divide the horizontal coordinate by the arrow’s length. The upward arrow scores 0, the leftward arrow −1. The last arrow (6,8) has length 10, giving 6 ÷ 10 = 0.6. Now look at the only row where the two columns differ. We can’t divide by a length of zero. Giving C a default score of 0 puts it level with A and ahead of B.
 
 Separate directionless candidates before ranking and trace their document IDs back to empty text or preprocessing. A zero query makes the entire comparison undefined regardless of the candidates.
+
+Let the last arrow, (6, 8), be the query. The other arrow in the exercise is (4, 3). Multiply the two horizontal coordinates, do the same for the vertical ones and add. That gives the dot product, 6 × 4 + 8 × 3 = 48. Pythagoras gives lengths of 10 and 5. Divide the dot product by the product of the lengths to get 48 ÷ 50 = 0.96. Swap the coordinates of (4, 3). The length stays at 5 but the dot product rises to 50, giving a cosine of 1. Now (3, 4) is exactly halfway from the origin to (6, 8).
 
 Complete example · `java-embedding-cosine/EmbeddingCosine.java`
 

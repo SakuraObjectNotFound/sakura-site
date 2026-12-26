@@ -2,7 +2,7 @@
 title: "Choosing a classifier threshold when mistakes have a price"
 description: "Read precision, coverage, calibration and review cost from one shadow evaluation."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Decision Models", "AI News", "langchain4j"]
 draft: false
@@ -229,6 +229,8 @@ LangChain4j 1.21.0 introduced the experimental DecisionModel for typed answers w
 Saved predictions will do. Divide tickets with human labels into two groups. In the first group, sort by the probability assigned to the selected destination. Count tickets and mistakes in each band and choose a cutoff. Reserve the second group for testing.
 
 Suppose the rule is “route automatically at 0.80 or higher”. Try two test tickets scoring 0.79 and 0.80. The first goes to a reviewer and the second just qualifies. Raise the cutoff slightly and 0.80 needs review too. Check its human label. Did that extra review catch a mistake? Count reviews and incorrect automatic decisions across the whole test group to fill in the opening calculation.
+
+The coding exercise puts a price on alarms. A score at or above the cutoff triggers one. A false alarm costs 1 and a missed alarm costs 4. Watch the two middle cases. The 0.5 case is harmless and the 0.4 case needs an alarm. Set the cutoff to 0.5 and you pay for both mistakes. Lower it to 0.4 and both alarms sound, leaving just the false alarm to pay for. The other two cases are correct both times. If your first total is 4, check which side of the line got the score of exactly 0.5.
 
 ## Sources
 

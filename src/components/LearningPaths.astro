@@ -20,7 +20,7 @@ const tasks=exercises(zh,false).filter(q=>q.target);
 const practice:Path={
   id:'practice',name:t('AI 专项练习','AI practice'),icon:'square-terminal',level:t('进阶 · 会读简单代码','Some coding needed'),
   title:t('从相似度到可靠的 AI 应用','From similarity scores to reliable AI apps'),
-  intro:t('每一题都能先读文章，再运行代码。遇到困难先看提示。四种语言任选一种通过即可。','Read the companion article, then run the code. Try the hint if you get stuck. Pass in any one of the four languages.'),
+  intro:t('先试跑原来的代码，找出实际和预期差在哪。每题附一篇文章。任选一种语言改对即可，试跑参考解不计进度。','Run the starter and compare its output with the target. Each task has a reading. Pass in any one language. A reference preview keeps your progress unchanged.'),
   steps:tasks.map(q=>{
     const article=posts.get(q.article!);
     if(!article)throw new Error('Missing reading for '+q.id);
@@ -63,6 +63,15 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
         <h2 tabindex="-1" id={'title-'+item.id}>{item.title}</h2>
         <p>{item.intro}</p>
         {(item.id==='coding'||item.id==='java')&&<p class="course-note">{t('每种语言分开计进度。通过会记题号，想留下代码请点保存。','Each language has its own progress. Passing records the problem. Use Save to keep your code.')}</p>}
+        {item.id==='practice'&&<div class="practice-language">
+          <label>{t('练习语言','Code language')}
+            <select data-practice-language aria-describedby="practice-checks">
+              <option value="js">JavaScript</option><option value="ts">TypeScript</option>
+              <option value="java">Java</option><option value="py">Python</option>
+            </select>
+          </label>
+          <span id="practice-checks" aria-live="polite"></span>
+        </div>}
         <div class="study-track"><progress value="0" max={item.steps.length} aria-label={item.name}></progress>
           <a data-continue href={root+item.steps[0].href}>{t('开始第一步','Start here')} →</a>
         </div>
@@ -84,7 +93,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
            {step.code&&<pre><code>{step.code}</code></pre>}
            {step.topic&&<a class="lesson-reading" href={root+step.topic}><Icon name="book-open" size={16}/>{t('配套文章','Reading')} · {step.article}</a>}
            <div class="step-actions">
-            <a href={root+step.href}>{graded?t('打开练习','Open exercise'):step.href.startsWith('tool/')?t('打开工具','Open tool'):t('读文章','Read')} <Icon name="arrow-right" size={15}/></a>
+            <a data-open-step href={root+step.href}>{graded?t('打开练习','Open exercise'):step.href.startsWith('tool/')?t('打开工具','Open tool'):t('读文章','Read')} <Icon name="arrow-right" size={15}/></a>
             {step.lab&&<a href={root+step.href+step.lab}>{step.lab==='#reading-question'?t('看思考题','See question'):t('动手试试','Try the lab')}</a>}
             {(step.topic||step.href.startsWith('blog/')||step.href.startsWith('reading/'))&&<a href={root+(step.topic||step.href)+'#community'}><Icon name="messages-square" size={15}/>{t('讨论','Discuss')}</a>}
            </div>
