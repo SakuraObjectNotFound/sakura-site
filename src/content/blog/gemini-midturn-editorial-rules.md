@@ -51,8 +51,8 @@ For a four-word limit, add another system step. Google says a newer conflicting 
 
 ## Reflection
 
-I’d slip the six-word headline into the pile too. If I only tested five and seven, both “fewer than six” and “at most six” would pass my test.
+Five words in the headline? In it goes. Seven? Back it comes. Two correct calls, but the editor can’t go home yet. I’ve been saving a six-word headline for whoever read “at most” as “fewer than”.
 
 ## A question to consider
 
-A headline has six words, but the lead changes nine to 9. Under the second turn’s rules, which part passes and which needs editing? Where would you check which instructions this draft inherited?
+The headline has exactly six words. In the lead, nine becomes 9 inside the librarian’s direct quote. Under the second round’s rules, what passes and what needs another edit? Which request field points back to the previous turn?

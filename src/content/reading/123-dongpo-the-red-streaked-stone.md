@@ -13,10 +13,10 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
-authorNoteEn: "Only good for a dice tray? I almost bought that. One mention of the fine specimen in Xue’an’s collection and I’m ready to rank the stone first. Hang on. At least Dongpo saw the stone. I haven’t even seen the dice tray."
-authorNoteZh: "说它只配做骰子盘，我差点就信了。听说雪庵有块好的，我又恨不得马上替它排第一。且慢，东坡好歹见过那块石头，我连骰子盘也没见过。"
-questionEn: "A shop wants a sign saying “Tang Yanyou and Su Shi both ranked Qingzhou’s red-streaked stone first.” Given the final sentence, how much of that claim would you let stand in Su Shi’s name?"
-questionZh: "店里想挂块牌子，写“唐彦猷和苏轼都把青州红丝石排在第一”。读完末句，哪几个字是你肯替东坡认下的？"
+authorNoteEn: "Only fit for a dice tray? Sounds authoritative. I nearly nodded along. Then I heard about Xue’an’s fine specimen and was ready to put the stone in first place. Dongpo had at least seen the stone. I haven’t even seen the dice tray."
+authorNoteZh: "只配做骰子盘？听着挺像内行，我差点跟着点头。读到雪庵藏着一块好的，又恨不得马上替红丝石排第一。东坡好歹见过那块石头，我呢，连那只骰子盘都没见过。"
+questionEn: "A shop sign says, “Tang Yanyou and Su Shi both ranked Qingzhou’s red-streaked stone first.” Read the last sentence again. How much of that sign can you keep if you’re speaking for Dongpo?"
+questionZh: "店家要挂牌子，写“唐彦猷和苏轼都把青州红丝石排在第一”。对照末句，替东坡把牌子改一改，哪几个字还留得住？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E5%9B%9B#%E7%B4%85%E7%B5%B2%E7%9F%B3"
 weight: 123
@@ -24,3 +24,5 @@ weight: 123
 ## English translation
 
 Tang Yanyou ranked the red-streaked inkstone of Qingzhou first. Someone remarked, “Only good for a dice tray. Perhaps no fine specimen had come to hand.” Today I saw the one Xue’an keeps. Now I know that the old admirer knew what he was praising.
+
+**A reading note** · The source edition keeps “Perhaps no fine specimen had come to hand” inside the quotation. Try pausing after “dice tray”. Whose voice do you hear picking up the thought?

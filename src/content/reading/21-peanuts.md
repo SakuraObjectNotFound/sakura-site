@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%90%BD%E8%8A%B1%E7%94%9F_%28%E8
 sourceDate: "1922-08-10"
 readBasisEn: "Based on the Wikisource transcription, which retains the historical use of 底. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
-authorNoteEn: "Father wants the children to learn from the peanut. I’d like another word with the child who mentions the price. Lovely flavour, plenty of oil, but who gets a taste if it costs a fortune? That child has thought a little further than I had. I’ve picked a favourite answer before Father has finished."
-authorNoteZh: "父亲要孩子学花生，我倒想跟那个说“无论何等人”的孩子多聊两句。好吃，能榨油，这两样都占了，贵到买不起又怎么办？说到谁能吃上，孩子比我想得周到。难怪父亲还没讲完，我已经偏心这一句。"
-questionEn: "Suppose there’s enough of the harvest left for one last bag. Would you save it for someone who helped grow the peanuts or give it to a neighbour reluctant to spend even those few coins?"
-questionZh: "收成只够再包一份。这一包，留给一起种花生的人，还是送给连这点钱也舍不得花的邻居？"
+authorNoteEn: "While Father is talking, I keep thinking about the child who said “anyone”. Good to eat, good for oil. I might have thought of those two. But what if the peanuts cost a fortune? There’s a child at the table already thinking of people who aren’t sitting there."
+authorNoteZh: "父亲讲花生的好处，我却老想回头找那个说“无论何等人”的孩子。好吃，能榨油，这两样我也想得到。要是贵到买不起呢？小小一桌人吃着花生，他倒先替没坐上桌的也想了一遍。"
+questionEn: "Suppose Father asks you to put a price on the peanuts. The people who helped grow them are listening. Which two costs or sums would you ask about first, to keep the peanuts within “anyone’s” reach and still be fair to the growers?"
+questionZh: "假如父亲请你给花生开个价，帮忙种的人也在旁边听着。开口前，想先问清哪两笔账，才能顾到“无论何等人”，也顾到出力的人？"
 publicDomain: true
 ---
 ## English translation

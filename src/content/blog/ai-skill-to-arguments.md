@@ -57,8 +57,8 @@ Require an `owner` key and allow a string or `null`. For “scheduled, assignmen
 
 ## Reflection
 
-“East warehouse” sounds specific enough to me until two sites share that name. I’d ask the sender and the recipient of the P7 request to write down the warehouse ID independently. If they come up with different IDs, a faster lookup won’t help.
+“East warehouse.” My finger’s already on Enter. I nearly forgot to ask which branch. Have the sender and receiver write down the warehouse ID independently. Turn the slips over and see what that one skipped question was worth.
 
 ## A question to consider
 
-Both records say “assignment pending.” One extraction gives `{}` and the other `{"owner":null}`. Under the rules in this exercise, which one would you send back, and what would you ask for?
+Each full record must include `owner`. Lin had the job, but the assignment has been withdrawn and nobody has taken over. What value belongs in `owner` now? If the receiver only overwrites fields it gets, whose name might survive an omission?

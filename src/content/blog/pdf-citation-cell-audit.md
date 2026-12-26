@@ -1,5 +1,5 @@
 ---
-title: "Trace an AI claim of a 40% saving to a single PDF cell"
+title: "A 40% saving? Check the PDF footnote for which stores qualify and for how long"
 description: "Use a fictional purchasing table to retain page references, follow a footnote and calculate exactly which saving a source supports."
 pubDate: "2026-12-20"
 updatedDate: "2026-12-26"
@@ -40,8 +40,8 @@ An editor could write, “With one parcel per shop, delivery charges across the 
 
 ## Reflection
 
-One little asterisk has quite a say in the next eleven months of the budget. It limits the city’s 40% discount to the first month. I would copy that footnote into the same row as the unit price so the expiry date travels with the saving.
+I’d copy the old rate of 10 yuan and the new one of 6 down to the last digit. The asterisk is the bit I might leave behind. Without it, a one-month discount could settle into my annual budget for eleven extra months.
 
 ## A question to consider
 
-You know the city and outlying rates but have no shipment counts. What claim about savings would you feel comfortable printing in the weekly report?
+The stores sent rates but no parcel counts. Which stores and dates does the 40% figure cover? Work both limits into the sentence.

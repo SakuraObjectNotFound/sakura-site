@@ -52,8 +52,8 @@ Pair the results by clip ID. List clips that fail only under A and only under B.
 
 ## Reflection
 
-Each batch has one error in four. In A, I’d change door to `باب` and leave the 9 alone. In B, the driver is due at door 10. The slip would send them to door 11. That’s the slip I’d check first. I’d keep the raw transcript too, in case we need to trace the error.
+Both transcripts lose a quarter of their marks. Change `door` back to `باب` in A and the driver is still at gate 9. Change 11 to 10 in B and that single character costs the driver another trip. B goes to the front of my queue.
 
 ## A question to consider
 
-The driver says door ten and the transcript reads `باب ١٠`. Given the warehouse rules, what did the system hear correctly, and what needs changing before you save the record?
+This warehouse has a gate 01 and a gate 1. The transcript says `باب ٠١`, where `٠١` stands for `01`. If the system stores that number as an integer and then turns it back into text, which gate will the driver see? How could you keep the leading zero?

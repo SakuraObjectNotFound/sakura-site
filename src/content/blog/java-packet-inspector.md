@@ -153,8 +153,8 @@ Complete example · `java-workshop-base64-len/Demo.java` In that folder run `jav
 
 ## Reflection
 
-One light stays on and the packet length looks fine while device 255 turns into 65280. Suddenly those two zeroes look like a good use of log space. I’d give every byte two digits so a swap is easy to spot.
+One light is still on. The packet hasn’t lost a byte. Yet the device ID jumps from 255 to 65280. I used to begrudge those zeroes the space in the log. Put `00 FF` next to `FF 00` and they’ve earned it.
 
 ## A question to consider
 
-You have three byte cards marked 00, 01 and FF. Which two would you pick, and in what order, to spot both a reversal and an FF treated as negative?
+Both `hi` and `lo` are Java `byte` values in a big-endian ID. Someone writes `((hi & 0xff) << 8) | lo`, masking only the high byte. Try `01 FF` and `FF 01`. Which pair exposes sign extension of the low byte? What would reading the bytes in reverse do instead?

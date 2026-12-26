@@ -49,8 +49,8 @@ Check the first row in the [two ArgMax fixtures](/labs/ai-onnx/?case=ai-onnx-arg
 
 ## Reflections
 
-I’d pause over a log that flagged the first probability when I’d only changed the second score. I’d add a column for the two denominators, about 4.08616 and 5.80444. The first numerator stays put. With more to divide it by, its share drops from about 0.090 to 0.063.
+I almost sent the first passage back for another check. Its score was right and its numerator hadn’t budged. How did its share shrink? I followed the denominator and found the extra point next door. Lucky I checked before blaming the first passage in line.
 
 ## A question to consider
 
-Go back to the original scores of −1, 0 and 1. Add 10 to each. Which score leads now? Does its share of the probability change?
+Start again from −1, 0, 1 and add 10 to every score. Which passage wins? Before reaching for decimals, find the common factor in the numerator and denominator. Does the winning probability change?

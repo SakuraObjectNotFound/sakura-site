@@ -227,8 +227,8 @@ Complete example · `java-tool-truncate/ToolTruncate.java` In that folder run `j
 
 ## Reflection
 
-“Another page available” and “three rows missing” almost fit on the same button. The second claim gets shaky if someone adds a row midstream or a familiar ID turns up on both pages. I’d show Purchasing the count we’ve actually verified.
+“Three rows left” was such an easy label to write. Subtract 20 from 23 and I’m done. Then a familiar face turns up again on page two, and the warehouse adds another record. Back to “Continue” for that button.
 
 ## A question to consider
 
-Two pages give you 20 rows and 19 distinct records. Someone added a record between pages, and the first page still says 23 in total. Which figures can you report to Purchasing with confidence? Can you say how many records are missing?
+Page one reports a total of 23. Two pages deliver 20 rows with 19 distinct IDs. You’ve heard about one addition in between but have no complete log of additions or deletions. Write a receipt for purchasing. Which counts are certain? Can you say how many rows are still missing?

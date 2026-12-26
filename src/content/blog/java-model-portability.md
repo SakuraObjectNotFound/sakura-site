@@ -136,8 +136,8 @@ The probe compiles with Java 17 and this JAR. A Windows x64 comparison run print
 
 ## Reflection
 
-Both “model loaded” messages can be perfectly honest. I’d put a pair of thumbnails beside them, one divided into four squares and the other into nine. That makes it easier to pick the first setting to check.
+Both loaders report success. One hands me a four-piece puzzle, the other a nine-piece one. Two small previews in the report could save me a long afternoon wondering what the model saw in the top left.
 
 ## A question to consider
 
-Both sides now produce four patches, yet the model still misreads the top left. Where would you put an unmistakable mark on the original picture? What would you check first in the resulting patches?
+Both systems now produce four tiles. Mark the four corners of the original red, yellow, blue and green and keep each tile’s export index. How could the position of each mark within its tile and the order of the tiles distinguish a vertical flip of the image from a change in tile order?

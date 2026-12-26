@@ -64,8 +64,8 @@ For programming I often prefer keeping the editor interface local and the files 
 
 ## Reflections
 
-The pointer has gone home for the day and the window is still on its way. I’d pause the photo upload for a minute and drag again. Another impressive speed test won’t move that window any faster.
+I could pay for faster downloads at this end. The 500 KB ahead of me on the uplink at home still won’t let me cut in. If I buy that upgrade, I owe my wallet an apology.
 
 ## A question to consider
 
-Try one minute with photo uploads running and one with them paused. The speed tests look much the same. How would you drag the same window in both runs, and which pauses would you record to see how well it follows the pointer?
+Assume a first-come, first-served home uplink with no priority queue. Run a photo upload for a minute, then pause it for a minute. Speed tests look similar. How can you repeat the same window drag and time the mouse and screen to estimate the delay those 500 KB might add?

@@ -57,8 +57,8 @@ For a team technology review, record the date, maturity and support in your own 
 
 ## Reflection
 
-Recognising A-17 after a disconnect gets me halfway there. I’d be less impressed if the phone asked for the receipt I just supplied. I’d put the two replies side by side in time order to see where the old status lingered.
+The connection drops, but the client still remembers A-17. If my phone asked for a receipt I’d just handed in, I’d be more interested in the time of the lookup. Put it next to the time the clerk logged the receipt and both accounts might well be true.
 
 ## A question to consider
 
-Suppose the application has now passed review and the next step is to collect the item at reception on Friday. The form won’t open. How would you fit the update into one text message?
+A-17 has passed review. Collection is at the front desk on Friday. The form won’t open, and you can send just one text to someone with several applications pending. What goes in the message?

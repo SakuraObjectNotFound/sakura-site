@@ -358,8 +358,8 @@ Complete example · `java-bounded-repair/BoundedRepair.java`
 
 ## Reflection
 
-I’d show the receiving clerk 26 pieces and give accounts the two original rows. With a single green tick for the whole screen, someone in accounts might take a verified delivery count as approval of the bill.
+Receiving ticks off 26 pieces. Someone from accounts walks past, sees a screen full of green and might wave through 120 as well. I’d draw a little fence around that tick and keep it in the quantity column.
 
 ## A question to consider
 
-A clearer scan shows that 30 is the price per carton and the two gifts are free. For these two rows alone, how many pieces should go on the delivery record and what amount should go to accounts? Which entry had to wait for the new scan?
+All 26 pieces are in stock. A clearer scan shows 30 yuan per carton and two free gifts. How many cartons should accounts pay for and how much is due? Point to two bits of evidence on the invoice, leaving out that green tick.

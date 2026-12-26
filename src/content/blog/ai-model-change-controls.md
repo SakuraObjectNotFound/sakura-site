@@ -87,8 +87,8 @@ These counts describe calls alone. In a timing test, fix the input and output le
 
 ## Reflection
 
-A column that stays put through one update looks frozen. Under the conditions in this example, plain gradient descent could also leave a selected column alone if its gradient was zero. I’d save the list of selected columns. There’s only so much I can learn by staring at two identical screenshots.
+Looking at the two snapshots, I nearly put the unchanged column on the frozen list. But it could have been called up for work and found its gradient was zero that step. The screenshots alone can’t give it an alibi.
 
 ## A question to consider
 
-After removing the trailing space, both versions give `[2, 31, 47, 9]`. Which version changed, and at which position? What else would you inspect to find out what 88 represents?
+Keep the same single step of plain gradient descent, with no momentum or weight decay. You can ask for one more record. What will tell you whether an unchanged column was passed over or selected?

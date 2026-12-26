@@ -221,8 +221,8 @@ Complete example · `java-decision-escalation/DecisionEscalation.java`
 
 ## Reflection
 
-I’d give “Please don’t charge me again” a field of its own. Even if all three votes go to billing, the person who picks up the ticket needs to see that line. If the ticket moves on to refunds, I’d check that the instruction went with it.
+“Please don’t charge me again.” If that reaches payments but arrives at refunds as just “payment issue,” the ticket has made the trip for nothing. The one person who didn’t get a vote has supplied the sentence I most want to keep.
 
 ## A question to consider
 
-If the review queue is full, which requests could get a progress update right away, and which actions should still wait for a person?
+The human queue is full. The customer reports a charge, the order still says unpaid and the bank receipt is unavailable. What status can you give the customer now? What should happen to the “Pay again” button, and why?

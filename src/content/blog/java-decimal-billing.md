@@ -1,5 +1,5 @@
 ---
-title: "Tracing a one-cent discrepancy through a decimal bill"
+title: "Why does a three-line bill change when you round at a different step?"
 description: "Reconcile construction, sorting, key equality and rounding in one billing exercise."
 pubDate: "2026-12-22"
 updatedDate: "2026-12-26"
@@ -157,8 +157,8 @@ Complete example · `java-workshop-round-even/Demo.java`
 
 ## Reflection
 
-Three charges of 0.005 each round to zero on their own, yet together they can put two cents on the bill. Hand me only the printed decimals and half the puzzle is missing. I’d keep the original amounts and the step at which rounding took place.
+Three zeroes on the receipt and two cents out of my pocket. It’s only when I go back to return the second item that I miss the half-cent the receipt never printed.
 
 ## A question to consider
 
-Three items cost 0.005 yuan each and the final bill is 0.02 yuan. You return just the second item. How should the receipt show the way those two fen were split so you can work out the refund?
+Three lines of 0.005 each cost two cents in total after rounding. Tomorrow the customer returns only the second item. Choose an allocation rule and write the cents beside each line on today’s receipt. If the items come back separately in a different order, do the refunds still add up?

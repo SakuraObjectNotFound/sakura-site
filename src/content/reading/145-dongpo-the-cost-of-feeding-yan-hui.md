@@ -13,10 +13,10 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The classical text follows the linked edition. Both translations were made for this site from the original."
 readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
-authorNoteEn: "Two days of a robber’s allowance would keep Yan Hui for seventy years. I’m so busy accepting on Yan’s behalf I nearly miss the last line. Would he take it? In my eagerness to see him fairly treated I’ve helped myself to his say in the matter."
-authorNoteZh: "盗跖两天的俸粮，拨出来够颜回过七十年。账算到这儿，我忙着替颜回点头，险些把最后一句挤掉了。他肯不肯领，原该先问他。嘴上替人抱不平，手上倒把人家作主的份也一块儿拿走了。"
-questionEn: "An offer of funding expires today. You could reserve a place for a friend. He could still decide later whether to take the money. You know he objects to its source, and you can’t reach him. Would you put his name down?"
-questionZh: "资助名额今天就到期，先留个名额，收不收钱还可以另说。明知朋友介意钱的来路，一时又联系不上他，你会替他留着吗？"
+authorNoteEn: "Two days of Zhi’s allowance would feed Yan Hui for seventy years. I’ve practically signed the receipt for him when I reach the last line. He might turn it down. So much for my indignation on his behalf. I nearly took the choice away from him too."
+authorNoteZh: "盗跖两天的俸粮，够颜回吃七十年。账算到这儿，笔都替他拿好了，恨不得赶紧签个字。偏偏末了还有一句，颜回恐怕不要。好嘛，替他抱了半天不平，差点连主也替他作了。"
+questionEn: "An offer of funding expires today. Your friend objects to the source of the money and you can’t reach him. If you put his name down now and leave him free to decline later, have you kept his options open or already made a decision for him?"
+questionZh: "资助名额今天到期，钱可以往后再领。朋友介意这笔钱的来路，一时又联系不上。先替他报个名，算替他留条路，还是已经替他作了主？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E5%9B%9B#%E6%88%B2%E6%9B%B8%E9%A1%8F%E5%9B%9E%E4%BA%8B"
 weight: 145
@@ -28,4 +28,4 @@ A basket of rice and a gourd of water for Yan Hui. A modest item indeed in the M
 
 Just two days of the allowance Heaven pays out to Robber Zhi would keep Yan Hui in grain for seventy years. I fear Yan Hui might not want it, though.
 
-**Translation note**　The verb for paying out belongs in an account book. After all the arithmetic, Su Shi gives Yan Hui the last word over whether to accept the grain.
+**Translation note**　“Pays out” translates 支, a verb from the account books.

@@ -43,8 +43,8 @@ In a trial that starts at 10:00, a first draft at 10:20 and an independent compl
 
 ## Reflection
 
-I would linger over the route map drawn before the demo began. Someone had already thought through the player’s journey before the player took a step. I would keep those starting materials with the playtest record so anyone trying to reproduce that hour could start in the same place.
+Start the stopwatch when the map arrives and the person who drew it gets a raw deal. Where does the player turn? How do they get back if they go wrong? Those decisions came before the clock started. Next time I estimate the work, the map gets a row of its own.
 
 ## A question to consider
 
-You’re estimating work on a similar quest. The team can share just one item, either the original route map, the first playable build or a recording of someone completing the quest unaided. Which would you choose, and which part of the schedule would it help you check?
+All you have is the first playable build, stamped 10:20. Someone claims it took just an hour from submitting the map to a second person completing the task. Which two timestamps are missing, and who could supply them?

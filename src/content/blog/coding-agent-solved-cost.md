@@ -1,5 +1,5 @@
 ---
-title: "A coding agent writes fewer tokens per success. Why does each fix cost more?"
+title: "How many output tokens per fix, 500 or 1,300?"
 description: "Add failed attempts back to a coding trial and compare successful runs, total output and the break-even point."
 pubDate: "2026-12-21"
 updatedDate: "2026-12-26"
@@ -53,8 +53,8 @@ Another option is to raise the pass rate. Three fixes for the same 2,600 would c
 
 ## Reflection
 
-Five hundred tokens per successful ticket makes B look wonderfully thrifty. Someone still has to pay for the 1,600 tokens spent on its two failures. I would leave both rows in the budget and put the resulting 1,300 per delivery right beside that attractive 500.
+B averaged 500 output tokens on the two fixes it delivered. Sounds economical. The other two tickets kept it busy to the tune of another 1,600 tokens. If only I could roll back the budget along with the failed fixes.
 
 ## A question to consider
 
-One of the four tickets absolutely has to be fixed today. Beyond the two averages, what would you like to know about that particular ticket?
+One of the four tickets absolutely has to be fixed today. Beyond the averages, which two test results could help you decide which agent to try on that ticket?

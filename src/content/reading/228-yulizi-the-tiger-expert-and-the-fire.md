@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A place of honour is waiting for Feng Fu in the carriage. Nobody has taken him aside to ask how big his last tiger was. A word or two about claws or fur might have kept him out of the flames. The grander the welcome, the more anxious I get."
 authorNoteZh: "车上的尊位都替冯妇空出来了，却没一个人拉着他到路边问，您上回除了虎，那头虎有多大？随便让他说两句爪子、皮毛，这一趟也许就走不到火里。大家越客气，我读着越着急。"
-questionEn: "The carriage is at the gate. You have time for one question. What could you ask to show both sides that one expects a fire put out and the other expects a tiger?"
-questionZh: "车已到国门外，你只有一句话的工夫。怎么问，才能让双方听出一个要灭火，一个要打虎？"
+questionEn: "In Eastern Ou, “fire” and “tiger” sound alike. If the merchant could bring one thing home with his news, what might show the ruler exactly what Feng Fu deals with?"
+questionZh: "在东瓯，“火”和“虎”念起来一样。商人回去报信，若能捎回一件东西，带什么才能叫国君看明白冯妇平日对付的是什么？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%A6%AE%E5%A9%A6"
 weight: 228

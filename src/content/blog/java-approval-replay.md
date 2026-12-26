@@ -54,6 +54,10 @@ The set models sequential execution in one process. A service must verify actor 
 
 Complete example · `java-session-approval/SessionApproval.java`
 
+Back to the refund. Suppose A succeeds and the right tab reloads revision 8. The service allows a new edit and saves it. The left tab retrieves A’s receipt for 500 cents. The right tab shows 800 cents awaiting confirmation. A bare “Confirmed” in both tabs would leave the customer guessing which amount they had approved.
+
+That closes the refund example. The next exercise takes just the revision check into a different setting, two people editing a conversation.
+
 <span id="case-java-session-optimistic"></span>
 
 ## Can a stale reply be retried with a fresh revision?
@@ -205,8 +209,8 @@ Complete example · `java-session-resume/SessionResume.java`
 
 ## Reflection
 
-A disabled button in the left tab has no say over an edit in the right one. If the record shows that A confirmed 500 cents, I’d give the user the missing receipt. I’d need separate evidence to say whether the money arrived.
+The left tab is still spinning and the right one already has a new amount. A grey button won’t stop me wondering whether to click again. Show me the receipt for those 500 cents, and make it clear what I approved. I still need to check whether the money arrived.
 
 ## A question to consider
 
-Suppose A succeeded, then a separate edit changed the amount to 800 cents. A is retried after its receipt was lost. Which two details should the screen show separately so it never looks as if you approved 800 cents?
+A’s confirmation was saved but its receipt was lost. The other tab then saved a fresh edit for 800 cents. When A retries, support has only a screenshot of the latest revision. Does that prove the customer approved 800 cents? Which record is missing?

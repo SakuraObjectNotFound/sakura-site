@@ -13,10 +13,10 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
-authorNoteEn: "Pang reads, Dongpo writes, and in the space of one note both have changed how they talk. I like that “both.” Without it I might stand around marvelling at how the doctor listens and forget the man with the pen has a job too. Legible handwriting would be a start."
-authorNoteZh: "庞先生看字，东坡写字，纸上来回一趟，两个人都换了说话的法子。我最喜欢这个“皆”。少了它，很容易站在旁边光看庞先生怎么听，忘了拿笔的那位也得练练，别把字写得连自己都认不出。"
-questionEn: "Suppose Dr Pang asks a companion to write down his reply. Halfway through, the companion jumps to a conclusion on his behalf. Would you ask the companion to check with him or pass the half-written note to Dr Pang yourself?"
-questionZh: "假如庞先生请同伴代写回话，写到一半，同伴先替他下了结论。此时该请同伴再问一遍，还是把写好的半张纸递给庞先生看？"
+authorNoteEn: "My favourite word in “We’re both extraordinary” is “both”. I’d been admiring the way Dr Pang listens with his eyes. Then I looked at the hand holding the pen. If it were mine, I’d have to slow down and write legibly. The doctor shouldn’t have to guess what I’ve said."
+authorNoteZh: "读到“吾与君皆异人也”，我喜欢那个“皆”。本来光顾着看庞先生拿眼睛当耳朵。再看看握笔的这只手，换我去写，得先把字写端正了。别叫人家看了半天，最后还得猜我说了什么。"
+questionEn: "Copy Dongpo’s joke for Dr Pang. Write “We’re both extraordinary” first, then try “You’re extraordinary” on its own. Is the doctor still reading the same joke?"
+questionZh: "替东坡誊这句玩笑。先抄“吾与君皆异人也”，再试着只留“君异人也”。庞先生读到的，还是刚才那句玩笑吗？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E9%BE%90%E5%AE%89%E5%B8%B8%E8%80%B3%E8%81%B5"
 weight: 128
@@ -24,4 +24,4 @@ weight: 128
 
 ## English translation
 
-Pang Anchang of Qizhou is a fine physician and deaf. To make yourself understood you write down what you want to say. Dongpo laughed. “What an extraordinary pair we are! I use my hand for a mouth and you use your eyes for ears. Aren’t we extraordinary?”
+Pang Anchang of Qizhou is a fine physician and deaf. To make yourself understood you write down what you want to say. Dongpo laughed. “We’re both extraordinary! I use my hand for a mouth and you use your eyes for ears. Aren’t we extraordinary?”

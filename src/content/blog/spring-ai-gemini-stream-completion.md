@@ -60,8 +60,8 @@ Append each piece to a draft. On normal completion, check the finish reason befo
 
 ## Reflection
 
-A station display that stops at “train” leaves me guessing which train to meet. I’d also keep the last test case, with text delivered, a clean close and no finish reason. Leaving that field empty lets the interface tell me what arrived and what remains unconfirmed.
+If I were meeting someone at the station, “train” alone wouldn’t tell me where to go. The last sample is more convincing. Every word arrives and the connection closes cleanly. But who actually said the answer was complete?
 
 ## A question to consider
 
-The final words appear and you press Stop before the completion signal arrives. After a reload, which words should remain in the history and what status should sit beside them?
+The last few words are on screen when you press Stop, before a completion signal arrives. After a refresh, what text should the history retain? Which label would keep the next reader from mistaking it for a confirmed complete reply?

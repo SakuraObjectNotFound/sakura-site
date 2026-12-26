@@ -57,8 +57,8 @@ Our two queries lie on the coordinate axes. For general queries, compute every q
 
 ## Reflection
 
-I can flip back a page to connect “battery” and “overheating”. Once the two pages are averaged, A falls from 2 points to 1 and loses first place. I’d also try 0.4 for each component of B. How much can the score slip while the ranking looks fine?
+With both components of B down to 0.4, A holds on to first place. A might be quite pleased with a report card that showed only the ranking. Turn it over and the score has fallen from two points to one.
 
 ## A question to consider
 
-Try storing only the larger value in each column. A’s first column contains 1 and 0. With a query of (−1,0), what do you get if you score each row and keep the best dot product? How does the score change when you take the column maxima first?
+Switch from column means to column maxima. Keep the larger number in each column. A’s first column holds 1 and 0. Try the query (−1, 0). What do you get if you take the best row dot product, then if you take the dot product with the column maxima? Did you need the discarded zero?

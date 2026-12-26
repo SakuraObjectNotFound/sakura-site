@@ -57,8 +57,8 @@ Real speech crosses zero frequently. A continuous amplitude threshold can miss a
 
 ## Reflection
 
-I’d keep the click. It gives a sound detector something to celebrate at 1 millisecond, while the sustained signal starts at 200. The player took another 150 milliseconds to start up. With uninterrupted playback, that puts the first sustained sound about 350 milliseconds after the request.
+In a race to trip the detector, the little click at 1 ms wins hands down. Now ask what the speaker said. Even the sustained signal can’t supply a single word. These samples were made up for a timing test.
 
 ## A question to consider
 
-A sentence stalls for half a beat. How would you replay a downloaded copy to tell whether the pause was in the recording or the player ran out of audio?
+Now try real speech. You hear a pause halfway through. With the entire file downloaded and the network off, how can you replay the same spot? What other evidence could distinguish a pause in the file from a player falling behind?

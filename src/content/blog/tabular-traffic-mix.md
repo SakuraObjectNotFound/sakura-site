@@ -55,8 +55,8 @@ Define difficulty before seeing the answers. A ticket might require a lookup acr
 
 ## Reflection
 
-Both groups improved and the combined score still fell from 93.4% to 78.8%. I’d put one more figure beside each week’s score. One ticket in ten was difficult in week one. In week two it was eight in ten. I’d give the staffing team the actual error counts and use the same mix of cases to compare the two versions.
+If a colleague asked how many people to put on the weekend shift and I handed over a table of percentages, I’d be hearing from them again. Hard tickets went from one in ten to eight in ten. On my shift I’d want to know how many hard ones we have to answer all over again.
 
 ## A question to consider
 
-Each mistake on a difficult ticket takes an extra ten minutes to fix on average. What would you add to the daily report to work out how many hours that rework took over the week?
+Each wrong answer on a hard ticket costs another ten minutes on average. Add one column to the daily report so you can total those hours at the weekend. What goes in it, and how many hours does week one come to?

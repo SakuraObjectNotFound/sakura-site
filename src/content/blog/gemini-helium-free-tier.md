@@ -11,7 +11,7 @@ draft: false
 summaryZh: "在 Gemini 应用里等系统选模型，还是在 API 里指定模型？用一张退款工单算清两种入口的区别。"
 ---
 
-A colleague sees that Google’s new model is free and wants to send it a backlog of support tickets. Before touching the backlog, try one fictional ticket. The word *free* describes two different routes to the model.
+“Free” sounds promising when you imagine thousands of support tickets waiting to be sorted. Start with one fictional ticket. Will you paste it into a chat window or send it from an application?
 
 [Google’s English announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) is dated 18 December. The [Chinese edition](https://china.googleblog.com/2026/12/gemini-helium.html) carries the following day’s date. Google positions Gemini Helium for high volumes of work, including tasks delegated by coding assistants.
 
@@ -33,8 +33,8 @@ Now price the same test on the standard paid tier. Assume 2,000 input tokens and
 
 ## Reflections
 
-In this example, 2,000 input tokens and 400 billable output tokens each account for half the bill. Those 400 include thinking. I’d run the same tickets with shorter explanations to see how much that actually saves. The first thing I’d check is whether the instruction “Please leave my order in place” survived.
+At launch rates, the 2,000 input tokens and the 400 billable output tokens split the bill right down the middle. Those 400 include thinking. I’m all for a shorter classification, so long as “Please leave my order in place” survives the edit.
 
 ## A question to consider
 
-The customer changes the request to “Cancel only if you can’t match the price.” What would you record now, and what should wait until you have checked the policy?
+The buyer adds, “Cancel only if you can’t match the price.” The price protection policy is still missing. What condition goes on the ticket, and which action has to wait?

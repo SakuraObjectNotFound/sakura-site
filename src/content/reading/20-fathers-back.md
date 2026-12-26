@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%83%8C%E5%BD%B1"
 sourceDate: "1925-11-22"
 readBasisEn: "Chinese text from the Wikisource transcription of the essay. The English translation is new to the Reading Room."
 readBasisZh: "中文据维基文库所收《背影》简体版转录。英文为阅读室新译。"
-authorNoteEn: "When Father sets the oranges down on the platform, I worry one will roll away. Then his son hurries over to steady him, and I breathe out. After all that time watching from across the tracks, at last he can lend a hand."
-authorNoteZh: "父亲把橘子散放在地上，我先替他着急，万一滚下去一个呢？读到“我赶紧去搀他”，我也跟着松了口气。隔着铁道看了这么久，儿子总算能搭把手了。"
-questionEn: "Father has asked you to stay put. As he turns to buy the oranges, would you stay where you are as he asked or go after him to help?"
-questionZh: "父亲已经说了“不要走动”。在他转身去买橘子时，你会照他说的留在原处，还是追过去接他一程？"
+authorNoteEn: "The moment Father sets the oranges down, I start worrying one might roll away. I can breathe again when his son hurries over to help. After all that watching from across the tracks, the hands that had just been wiping away tears can finally lend a hand."
+authorNoteZh: "父亲把橘子散放在地上，我先替他急了，万一滚下去一个呢？读到“我赶紧去搀他”，才松了一口气。隔着铁道看了这么久，那双刚才还忙着擦眼泪的手，总算能帮父亲一把了。"
+questionEn: "Start with Father telling his son to stay put and stop when the son hurries over to help him. Sketch the movements in between. Where does your pencil linger longest?"
+questionZh: "从父亲吩咐“不要走动”，读到儿子“赶紧去搀他”。若把中间的动作一笔一笔画下来，画到哪一下，你的笔会停得最久？"
 publicDomain: true
 ---
 

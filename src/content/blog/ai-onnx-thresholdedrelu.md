@@ -203,8 +203,8 @@ assert np.isclose(keep.sum() - shift.sum(), 4)
 
 ## Reflections
 
-I’d keep exactly 2 in the test. Slip an extra bar under the greater-than sign and the neighbors on either side won’t say a word. Counting raised hands won’t tell me how much of each value survived, either.
+Only one of the three cells lit up, in exactly the right place. I nearly called it a day. Then I looked closer. How did the 2.5 I sent in come out as 0.5? Apparently the threshold of two doubles as an entrance fee.
 
 ## A question to consider
 
-The threshold is 2. An implementation returns 1 for every passing value and gets the nonzero count right. Which input and expected output would expose it?
+Keep the threshold at 2. Another implementation writes 1 for every passing value and still gets the nonzero count right. You get a single test. Which input and expected output would catch it?

@@ -51,8 +51,8 @@ An unusually fast first chunk deserves a check for prefix reuse. Log actual outp
 
 ## Reflection
 
-I’d give the tie a prominent place in the table. With 1,000 input tokens and 120 out, both machines take four seconds. Double the reply and the tie moves to 2,000 input tokens. The next time someone asks which machine is faster, I’d ask how much they want it to read and how long a reply they expect.
+At 1,000 tokens in and 120 out, both machines hit the finish line in four seconds. Just as I’m about to take a screenshot of the tie, I realise the finish line moves. Double the reply length and it takes 2,000 input tokens to get another tie.
 
 ## A question to consider
 
-Two requests start with the same policy text. The second can reuse the computation for that prefix. Besides total time, which moment would you record to see where the saving occurred?
+Run the same request twice on one machine with a fixed output length. Only the second run can reuse the computation for the policy text at the start. Between sending the request and finishing the reply, when should you take one more time reading to see where the saving came from?

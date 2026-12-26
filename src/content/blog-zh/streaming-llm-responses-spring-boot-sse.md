@@ -131,6 +131,8 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 想试中断，先按 Ctrl+C 停下程序，改用 `java "-Dlab.mode=cut" -jar target/spring-labs-1.0.0.jar` 启动，再刷新页面。保留下来的文字应是 `Spring AI`，后面会多一行 `[answer interrupted]`。用 `java "-Dlab.mode=long" -jar target/spring-labs-1.0.0.jar` 重启，文字还在增加时关闭页面，再到终端找 `UPSTREAM_CANCEL`。这只验证取消到达了本地模拟流。
 
+做个旁路观察。在消息回调入口和 `output.textContent` 更新后各记一次 `performance.now()`，并带上同一片段的序号。再录一次屏，用发送动作对齐日志和画面，逐帧找第一个看得见的字。日志能告诉你文字何时写进 DOM。录屏的帧率会限制估算上屏时间的精度。
+
 ## 如果必须留在 Spring MVC
 
 已有 Spring MVC 服务可以保留上面的 `Flux<ServerSentEvent<Fragment>>` 和 `text/event-stream` 声明。Spring MVC 会把多值流适配成异步响应，无需在 Controller 里手动 `subscribe()`。确保已有的 Web 栈与 Reactor 依赖可用。
@@ -188,8 +190,8 @@ SSE 能过 Cloudflare，但要确保响应不被缓存、`Content-Type` 正确�
 
 ## 读后有感
 
-服务端说“早发了”，浏览器说“早收了”，屏幕上那个光标倒是不慌不忙，还在闪。验收流式回复，我想把第一个字真正出现在眼前的那一刻也记下来。
+服务端说早发了，浏览器说早收了。轮到屏幕作证，只有光标在那儿一闪一闪。还得请它旁边那个字露个面，读者才知道自己等了多久。
 
 ## 思考
 
-浏览器每秒收到一段，三段文字却同时出现在屏幕上。在哪两处记下时间，能分清是页面攒着没更新，还是文字已经写进页面、浏览器却迟迟没画出来？
+三段消息一秒来一段，画面上却一起冒出来。你有每次接收和写入文字的日志，还有一段带时间的录屏。对齐同一次发送后，哪种时间分布说明页面攒着没写？哪种值得接着查绘制环节？

@@ -4,13 +4,13 @@ weight: 28
 publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Module.html"
 sourceDate: "2026-12-22"
-title: "Java 程序在开发机能跑，交付后为什么打不开"
+title: "Java 报表预览有十二行，交付后为什么导不出来？"
 description: "预览能跑，导出缺组件。拿一张验收单分清运行时缺模块、应用包缺文件和访问限制，最后再量启动时间。"
 byline: "objectnotfound"
 signal: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP 350 · JEP 483 · JEP 514"
 sourceLabel: "对照文档 · JEP 261"
 readBasis: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
-authorNote: "要验收这个包，我想抢在演示的人点第二张报表之前，先按一下“导出”。等到下班要交表了，才知道导出用的组件还留在开发机上。首页倒是开得飞快，可当初替我省下的那点体积，能把这张表换回来吗？"
+authorNote: "演示的人还想再开一张报表，鼠标能不能借我一下？就点一下“导出”。预览里齐齐整整十二行，下了班等着交表，才知道负责导出的那位还留在开发机上。早知道该请它也来参加验收。"
 question: "假设精简包能快几秒启动，导出却要另装组件。什么样的使用记录，足以让你决定把导出装回默认包？"
 ---
 演示的人打开第一张报表，又打开第二张。轮到你验收，直接按“导出”。这份练习约定预览只需标准库，导出还得加载一个随应用交付的提供者。

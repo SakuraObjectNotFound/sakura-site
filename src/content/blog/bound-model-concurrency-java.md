@@ -9,7 +9,7 @@ draft: false
 summaryZh: "用 Java 17 限制同时发往模型的请求数，验证成功、拒绝和异常路径上的并发名额。"
 ---
 
-Eight replies are already being generated when a ninth reader presses Send. In this example the application returns a busy response immediately and leaves the draft in the input box. That gives us a count of rejected requests and avoids queueing work for readers who have already left.
+Eight replies are already being generated when a ninth reader presses Send. The goal is an immediate busy response with the draft still in the input box. First try a single slot in the terminal and check that the second request is rejected and the third gets in. Keeping the draft is a separate check once the page is wired up. That gives us a count of rejected requests and avoids queueing work for readers who have already left.
 
 ## Make one slot busy
 
@@ -83,8 +83,8 @@ Count arrivals, admissions and rejections per minute. For admitted calls, plot t
 
 ## Reflection
 
-I’d invite the third request back just after an earlier call throws. It can tell me whether the slot was returned. Sending it only at peak load tells me how well we turn people away.
+The third request is late, which makes its timing perfect. Have the first one throw an exception after the second has been turned away. If number three still can’t get in, just who is sitting in that empty seat?
 
 ## A question to consider
 
-Suppose you add a waiting queue in front of the gate. One slot opens up, with a batch of summaries first in line and a live chat request behind it. Who gets the slot? How long would you let the other wait before changing the order?
+Add a waiting queue. A batch summary arrived before a chat request and one slot opens up. Who gets this turn? If chats keep coming, what rule keeps the summary from waiting until tomorrow?

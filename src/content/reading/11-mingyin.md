@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html"
 sourceDate: "2026-09-02"
 readBasisEn: "The guide draws on the editorial recommendation and the published story overview."
 readBasisZh: "导读依据文学推荐及公开的故事介绍。"
-authorNoteEn: "I got so caught up in whether the operation could transfer the mother’s cough that I nearly marked my imaginary experiment a success when the daughter lowered her voice. But why would the daughter’s half of that exchange have to wait for an operation? She’d learnt it long ago."
-authorNoteZh: "我光顾着琢磨母亲的那声咳嗽能不能移过去。等女儿压低了嗓门，我差点就给这场假想的试验记了个“成功”。可女儿那一半反应，哪儿用得着等手术？她早学会了。"
-questionEn: "Suppose the recipient recalls a private conversation between mother and daughter. The daughter wants to stay in touch but won’t say “Mum.” Writing up their meeting, would you open with “mother and daughter” or ask the daughter what she’d like to call the person opposite her?"
-questionZh: "假如受体记得母女俩私下说过的话，女儿也愿意继续来往，偏偏不肯叫“妈”。要替她们把这次会面写下来，第一句就用“母女俩”，还是得先问女儿愿意怎么称呼眼前这个人？"
+authorNoteEn: "I was so busy wondering if the mother’s cough could be transferred that I nearly ticked the box for success when the daughter lowered her voice. Hang on. She’s listening to a recording. Her half of that understanding was there long before the operation."
+authorNoteZh: "光顾着琢磨母亲那声轻咳能不能移过去，听见女儿把嗓门一压低，我手里的勾差一点就打下去了。慢着，这个电话放的还是录音呢。女儿这一半的默契，哪儿用得着等手术？"
+questionEn: "Suppose the recipient remembers a private conversation. The daughter wants to meet again but won’t say “Mum”. Write the first line of their meeting. Which small detail they both remember could carry them past that awkward greeting?"
+questionZh: "假设受体记得两人私下说过的话，女儿也愿意再来，偏偏不肯叫“妈”。试写见面时的第一句话，不替女儿定下这个称呼，能从哪件两人都记得的小事说起？"
 publicDomain: false
 ---
 ## A future told in alternating voices
@@ -37,4 +37,4 @@ Check the timing too. When the first speaker made her decision, did she know wha
 
 Back to that little cough. Suppose what the daughter hears over the phone is a recording. She lowers her voice all the same.
 
-Before writing “she remembers,” give that “she” a name. It’s the daughter’s voice we’ve heard change. The call has yet to tell us what the recipient retained.
+Write down “She remembers.” Who is “she”?

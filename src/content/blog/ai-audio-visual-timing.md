@@ -86,8 +86,8 @@ Inspect the first bounce frame by frame. If recolouring requires redrawing the p
 
 ## Reflection
 
-All I asked for was a half-second delay on the light. The first thing I’d check is the two knocks. If one comes 120 milliseconds late and the other 120 milliseconds early, the report can give me a lovely round zero. I’d check each knock before signing off.
+The first knock is 120 milliseconds late, the second 120 early. On average, impeccable timing. I’d love to hear what that zero sounds like. Best give each knock its own row.
 
 ## A question to consider
 
-Freeze the frame where the hand touches the door. Which point on the waveform would you mark to tell whether the knock came early or late?
+At 25 frames per second the finger touches the door at frame 40. The sound starts at 43 and peaks at 45. By how many milliseconds would using the peak overstate the delay?

@@ -125,7 +125,7 @@ first [0, 0]: 0.5488135 -> 1.548814
 
 ### Build a counterexample that passes the shape check
 
-Move the channels ahead of the batch and force the output into two rows. The marker 7 turns up at zero-based index [0, 20]. If a model mixes samples this way, inspect the preceding transpose and the preprocessing layout.
+Start a separate experiment here. The earlier `probe` added 1 to one input to see which output position changed. Now start with an array of zeroes and write 7 only at the first position of the second image. Move the channels ahead of the batch and force the output into two rows. The marker 7 turns up at zero-based index [0, 20]. If a model mixes samples this way, inspect the preceding transpose and the preprocessing layout.
 
 ```python
 import numpy as np
@@ -372,8 +372,8 @@ assert run(axis=0).shape == (1, 120)
 
 ## Reflections
 
-Two images in, two rows out. Everyone seems to be in the right place until the 7 at offset 60 takes a seat at index [0, 20]. Next time I get a shape check, I’ll ask where the 7 went too.
+Two images in, two rows out. Everyone seems to be in the right place until the 7 at offset 60 in the zero-filled array takes a seat at `[0, 20]`. Next time someone checks the shape, could they find that 7 for me too?
 
 ## A question to consider
 
-You can mark two more pixels. Where would you put them to tell a channel swap from a mix-up between images?
+Keep the 7 in the otherwise zero-filled array and mark two more positions with 8 and 9. Which images and channels would you choose? Predict the row for each marker, then try swapping channels and mixing images.

@@ -48,8 +48,8 @@ To finish a claim, B needs both the list and the form. Move the form out of the 
 
 ## Reflections
 
-I’d give C’s zero a big cell of its own. Leave it blank and the average can jump from 0.5 to 0.75 while the person asking about the fee is still waiting. Next time I see a mean, I’ll count how many people made it into the calculation.
+Make that zero for query C nice and big. Skip it and the average leaps from 0.5 to 0.75. The reimbursement limit is still a mystery. Next time I see a mean like that, I’ll count the queries and check how many came up empty in the first five results.
 
 ## A question to consider
 
-Return to the original table and move C’s sixth result up to fifth place. How many queries now have an answer in the top five? What is the new MRR@5?
+Swap the fifth and sixth results for query C. Leave A and B alone. How many queries now have an answer in the top five? Put the new MRR@5 next to 0.5. How much has it gained?

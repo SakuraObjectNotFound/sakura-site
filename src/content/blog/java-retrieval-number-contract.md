@@ -52,8 +52,8 @@ A store limited to floating-point metadata needs a different field design. One o
 
 ## Reflection
 
-Sequence numbers, measurements and shelf codes all look comfortably numeric in a spreadsheet. One has to find its successor, one needs a magnitude comparison and one wants every leading zero back. I’d give each its own test before going hunting for a missing digit.
+Serial number, size, shelf code. Three columns that look equally numeric. Drop a leading zero from a shelf code and I’ll notice when I go looking for the box. Alter the last digit of a serial number and the next page might skip an item and still look perfectly full.
 
 ## A question to consider
 
-After import, the last digit of a product ID looks wrong. You have the original export, the resaved spreadsheet and the raw text Java read. In what order would you compare them to find where the digit changed?
+The two adjacent IDs are intact in the export, the resaved sheet and the strings read by Java. The program then converts the strings to `double` and writes the numbers into a search filter. Which two before-and-after pairs would pinpoint where the IDs first became indistinguishable?

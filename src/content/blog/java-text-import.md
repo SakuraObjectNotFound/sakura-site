@@ -210,8 +210,8 @@ Complete example · `java-workshop-locale-key/Demo.java`
 
 ## Reflection
 
-I appreciate an address book that finds both ways of writing é. I’m less keen on one that also respells a name and combines two business cards. I’d keep a separate search key alongside the original row and display name.
+Finding both spellings of é is a kindness. Merging the two business cards for me is a kindness too far. When I write back tomorrow I still want to copy the name exactly as the person gave it to me.
 
 ## A question to consider
 
-Two contacts match by name and employer. What else would you check before letting the address book merge them?
+Two records share a name, an employer and even a phone number. It turns out both cards list the company switchboard. What else on the original cards might help? Without that evidence, should the contacts app go ahead and merge them?

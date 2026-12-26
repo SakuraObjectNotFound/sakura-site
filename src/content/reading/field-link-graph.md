@@ -11,7 +11,7 @@ signalZh: "RFC 8288 · RFC 6570 · RFC 3986 · RFC 3987 · RFC 6596 · RFC 5005 
 sourceLabelZh: "对照文档 · RFC 8288"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "第一页读完，队首添了一篇，第二页把刚读过的末篇又送到面前。我随手按编号去个重，页面顿时清爽了。可要问中间有没有漏掉一篇，我就答不出来了。真要漏了，恰好少的那一行可不会站出来喊我。"
-questionZh: "读者正翻到第三页，这时又发布十篇新稿。你会固定他开始时的列表，还是让新稿立刻挤进来？怎样让他找回原先读到的位置？"
+questionZh: "我把第三页的链接发给朋友。等他打开，前头已经多了十篇。想让他紧接着我刚读完的那篇往下看，除了页码，这条链接还得记住什么？"
 titleEn: "Where a link leads and how a client finds the next page"
 descriptionEn: "Resolve a relative link against two base URLs, then trace duplicate and missing posts as a feed changes between page requests."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 8288 · RFC 6570 · RFC 3986 · RFC 3987 · RFC 6596 · RFC 5005 
 sourceLabelEn: "Reference · RFC 8288"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "A new article goes to the top as I turn the page and there’s the last piece I read, back for an encore. Deduplicate by ID and the list looks lovely. Have I skipped a piece? That’s harder. The one row that could tell me is precisely the one that wouldn’t be there."
-questionEn: "Ten articles arrive while a reader is on page three. Would you hold the list still or bring the new work straight in? How would the reader find their place again?"
+questionEn: "I send a friend the link to page three. Ten new posts arrive before she opens it. What else must the link remember so she can start with the post immediately after the one I just finished?"
 ---
 A reader clicked Next twice. One link led up a directory. The other reached the right URL but repeated the last item on the previous page. Two addresses and five IDs are enough to separate the problems.
 

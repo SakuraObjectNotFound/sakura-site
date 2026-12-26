@@ -82,8 +82,8 @@ The original four samples also make a good check on the algorithm name. We use n
 
 ## Reflection
 
-For successful replies, p95 drops from 900 milliseconds to 100, a ninth of its old value. Then I look at the sample count. Twenty has become eighteen. I’d like to see the two people who waited until timeout back on that chart.
+Take a screenshot of that 100 ms p95, then widen the crop by one column. The celebration can wait. Only eighteen of twenty answers came back. The two readers with the strongest case for complaining about speed didn’t even make the statistics.
 
 ## A question to consider
 
-You have one line of space beside p95. What would you put there so two timeouts don’t get credit for speeding things up?
+There’s one p95 cell on the new report. Successful requests took 100 ms at p95, all requests to termination took 500 ms at p95. Which belongs in a report for someone asking how long they’ll wait to know the outcome? Give it a heading that makes the treatment of timeouts clear.

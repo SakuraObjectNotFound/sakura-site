@@ -68,8 +68,8 @@ The initial `shutdown()` gives the task a chance to exit on its own. Starting wi
 
 ## Reflection
 
-A retry promised in ten seconds is one appointment I’m happy to break when the reader leaves. I’d line up the stop signal with the last actual dispatch. Their order tells me more about that extra call than a grey button does.
+“Retry in ten seconds.” Admirably reliable, right up to the moment I hit Stop, close the tab and discover the program still intends to keep its promise. The button might go grey before the meter stops running.
 
 ## A question to consider
 
-You press Stop just after the retry check but before dispatch. Would you want one more check at the point of sending? How should a call already in flight be counted?
+The last retry check passes. The stop signal arrives. Only then does the request go out. Which three timestamps would establish that order in a log? Can the page promise the user that nothing was sent?

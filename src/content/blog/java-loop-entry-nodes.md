@@ -55,8 +55,8 @@ We supplied the region and the reachability assumptions. A full analysis must es
 
 ## Reflection
 
-Two paths to the same door still take two arrows to draw. Covering A with a finger makes it easy to see why A controls access to B. Move Y’s arrow over to B and a detour appears without my finger moving an inch.
+I nearly counted two doors just because I’d drawn two arrows. Cover A with a finger and move the tip of the arrow from Y over to B. My finger hasn’t moved, yet there’s suddenly a way around it.
 
 ## A question to consider
 
-Erase the route to Y but leave its arrow into B. Starting at the program entry, can you still use that second door? What would you cross out before counting entrances?
+Erase the route from the start to Y. Leave Y → B and X → A → B on the page. Starting at the entry, can you still get into B directly from outside the loop along a route that bypasses A? Which arrow should you cross out before counting entrances?

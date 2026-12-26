@@ -15,10 +15,10 @@ sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
 sourceDate: "2026-11-28"
 readBasisEn: "The date is that of the performance update in the DeepInfer repository. The project describes its scope there. The timing exercise is ours."
 readBasisZh: "日期取自 DeepInfer 仓库的性能更新。项目范围依据官方说明，文中时间线为本站设计的练习。"
-authorNoteEn: "I can happily spend an afternoon with a throughput chart. Put me in the customer’s seat and I have a different question. The app had text at 1,100 ms. Why was I staring at a blank bubble for another 700? I’d put those 700 ms right beside the tokens per second."
-authorNoteZh: "跑分表上多一列吞吐量，我能看得津津有味。换我在客服框里等，第一千一百毫秒正文都到应用了，怎么还要盯着空白再坐七百毫秒？这七百毫秒我也想写进表里，跟每秒多少词元坐一排。"
-questionEn: "You have just those four timestamps. Before choosing between speeding up the model and updating the page chunk by chunk, which extra timestamp would you record? What result would change your mind?"
-questionZh: "手头只有这四个时刻。要在模型提速和页面逐段刷新之间先选一项，还缺哪个时刻？看到什么结果才值得改主意？"
+authorNoteEn: "I could happily spend all afternoon studying tokens per second. Put me in the customer’s seat and I want to know why the app got the text at 1,100 ms and I still had a blank bubble for the next 700. Those 700 ms deserve a column of their own."
+authorNoteZh: "看跑分，我能对着每秒多少词元琢磨半天。换我在客服框里等，正文第 1100 毫秒就到应用了，怎么还得盯着空白过完接下来的 700 毫秒？这 700 毫秒也配在表里占一格。"
+questionEn: "Add one measurement to the experiment. Suppose the browser receives the text at 1,120 ms and paints it at 1,800 ms. How much of the final 700 ms passed after the text reached the browser? Which log or trace is worth opening first?"
+questionZh: "给这次实验多记一笔。假设浏览器第 1120 毫秒收到正文，第 1800 毫秒才画出来。最后这 700 毫秒里，有多少花在浏览器收到正文以后？先去哪儿翻记录？"
 publicDomain: false
 ---
 

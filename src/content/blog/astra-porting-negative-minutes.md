@@ -1,5 +1,5 @@
 ---
-title: "Give GPT-6.3 Astra a minus-one-minute test before porting a rota"
+title: "Which shift gets 23:59 when you port the scheduling code?"
 description: "A shift starting one minute before midnight exposes a rounding decision in a Java to Python port. Try both implementations against the same examples."
 pubDate: "2026-12-20"
 updatedDate: "2026-12-26"
@@ -47,8 +47,8 @@ For acceptance, save each program’s output and split each line into three inte
 
 ## Reflection
 
-The 23:59 punch is a minute shy of midnight, yet a change in rounding moves it from slot 0 to slot −1. I’d keep the old result. If the scheduling lead approves the change, I’d record when it takes effect so that looking up last month’s attendance won’t quietly rewrite it.
+A punch entered a day late lands right on a software change. The old code puts 23:59 in slot 0 and the new code puts it in −1. Time to dig out the memo. Does the switch depend on when I clocked in or when somebody keyed it in?
 
 ## A question to consider
 
-Suppose the new rule took effect at midnight on the first of this month and applies by the time of the punch. A punch at 23:59 on the last day of last month is entered today. Using that midnight as the origin, which slot should it go in?
+The new rule takes effect at midnight on the first of this month, based on the time of the punch. A punch at 23:59 on the last day of last month is entered today. With midnight on the first as the reference, which slot gets it?

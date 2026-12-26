@@ -55,6 +55,8 @@ For an event that already happened I keep the instant and original zone. For a b
 
 Complete example · `java-workshop-dst-hours/Demo.java`
 
+Test a new order placed at 23:30 local time against two exclusive end times. Adding 24 hours to midnight closes the books at 23:00, too early to include it. The following local midnight still lets it in. Use that same instant to start the next report so there’s no gap at the handover.
+
 <span id="case-java-workshop-iso-week"></span>
 
 ## December closes in next year's ledger
@@ -221,7 +223,7 @@ Complete example · `java-workshop-floor-bucket/Demo.java`
 
 <span id="case-java-workshop-floor-slot"></span>
 
-## Three occupants of the same slot
+## Further practice · Three occupants of the same slot
 
 An eight-slot array retains recent messages. A reader asks for sequence two after a full lap, when slot two holds message ten. I keep one extra number per slot to identify the write that produced its contents.
 
@@ -261,8 +263,8 @@ Complete example · `java-workshop-floor-slot/Demo.java`
 
 ## Reflection
 
-A report that drops an hour can still arrive right on schedule. If the shop had no late orders, even the totals would look fine. I’d reserve a test order at 11:30 p.m. that day and see which file claims it.
+The daily report can lose an hour and still arrive bang on time. On a quiet night even the total looks right. My test shop needs one dependable night owl with strict instructions to turn up at 23:30.
 
 ## A question to consider
 
-Start the November 3 report at midnight in New York and end it 24 hours later. The next report still starts at local midnight on November 4. How many reports contain the 11:30 p.m. order? Which boundary would you change?
+In New York the report for November 3, 2024 starts at local midnight and closes 24 hours later. The next report starts at local midnight on November 4. How many reports include the 23:30 order? Once you fix the boundary, how can you make sure an order exactly on it appears only in the later report?

@@ -15,8 +15,8 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E5%AD%94%E4%B9%99%E5%B7%B1"
 sourceDate: "1919-03"
 readBasisEn: "The simplified Chinese transcription of the Call to Arms version, with the original closing date. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库所录《呐喊》本简体版，保留正文和写作落款。英文为阅读室新译。"
-authorNoteEn: "The first time through I’m sick of the proprietor. After all that’s happened to the man, must he keep bringing up those nineteen coins? Then Mid-Autumn comes and he says nothing. I supply the line in my head, right down to the last coin. When did I start helping him keep the books?"
-authorNoteZh: "头一遍读，我嫌掌柜烦，人都那样了，还惦记那十九文。再往下读，到了中秋，他没提。我倒替他在心里把那句话接上了，一文都没记差。酒钱这笔账，怎么读着读着，连我也帮着记了？"
+authorNoteEn: "I was getting sick of the proprietor. After everything that had happened to the man, did we have to hear about those nineteen coins again? At Mid-Autumn he fell silent. I supplied the line for him, right down to the last coin. When did he put me in charge of the books?"
+authorNoteZh: "头一遍读，我嫌掌柜烦，人都那样了，还惦记那十九文。再往下读，到了中秋，他没提。我倒替他在心里接了下去，一文都没记差。掌柜的账，几时交到我手里来了？"
 questionEn: "“Kong Yiji, I suppose, is surely dead.” Read it once without “I suppose,” then once without “surely.” Which sounds more like the waiter who still remembers those nineteen coins years later?"
 questionZh: "“大约孔乙己的确死了。”先删掉“大约”读一遍，再换成只删“的确”。哪一遍更像那个隔了这么多年还记得十九文的小伙计？"
 publicDomain: true
@@ -45,7 +45,7 @@ One day, two or three days before the Mid-Autumn Festival, the proprietor took d
 
 After the festival the autumn wind turned colder every day. Early winter drew near. Even sitting next to the fire all day, I needed a padded jacket. One afternoon there were no customers. I was sitting with my eyes closed when I heard a voice. “Warm a bowl of wine.” It was scarcely audible but familiar. When I looked, I could see no one. I stood and looked over the counter. There was Kong Yiji on the ground below it, facing the threshold. His face was dark and thin, almost beyond recognition. He wore a torn jacket and sat with his legs crossed on a rush sack, which hung from his shoulders on a straw rope. Seeing me, he repeated, “Warm a bowl of wine.” The proprietor craned his head out. “Kong Yiji? You still owe nineteen coins!” He looked up dejectedly. “I'll pay next time. I have cash today. Give me good wine.” The proprietor laughed as usual. “Kong Yiji, you've been stealing again!” This time he hardly defended himself. “Don't make fun of me.” “Make fun? How could your legs be broken if you hadn't stolen anything?” He answered quietly, “A fall. I… fell…” His eyes seemed to plead with the proprietor to say no more. A few people had gathered and they all laughed along with the proprietor. I warmed the wine, carried it out and set it on the threshold. He fished four large copper coins from his torn pocket and put them in my hand. His hands were covered in mud. He had come all that way on them. Before long he finished his wine. Still seated, he slowly edged away on his hands as the people around him talked and laughed.
 
-After that I did not see Kong Yiji for a long time. At New Year the proprietor took down the board. “Kong Yiji still owes nineteen coins!” At the Dragon Boat Festival the following year he said it again. At Mid-Autumn he said nothing about it. By the next New Year I still had not seen him.
+After that I did not see Kong Yiji for a long time. At New Year the proprietor took down the board. “Kong Yiji still owes nineteen coins!” At the Dragon Boat Festival the following year, there it was again. “Kong Yiji still owes nineteen coins!” At Mid-Autumn he said nothing about it. By the next New Year I still had not seen him.
 
 I have never seen him since. Kong Yiji, I suppose, is surely dead.
 

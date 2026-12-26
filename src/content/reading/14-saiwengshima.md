@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/淮南子/人間訓"
 sourceDate: "Western Han period"
 readBasisEn: "The transcription was first checked against the Chinese Text Project and then against Huainanzi, Lessons from the Human World on Wikisource. Both translations were made for this site from the classical text."
 readBasisZh: "简体转录曾据中国哲学书电子化计划，现与维基文库《淮南子·人间训》核对。本站据古文另译白话和英文。"
-authorNoteEn: "I’d probably have been among the neighbours offering congratulations when the horse came home. By the time nine in ten are dead, I can barely imagine putting a hand on the old man’s shoulder. I’m glad father and son survived. Which of those neighbours is still waiting for a son to come home?"
-authorNoteZh: "马回来那回，我大概也在道贺的人里。读到“死者十九”，再想去拍一拍老人的肩，手就有些抬不起来了。父子俩保住了命，当然值得庆幸。可先前登门的那些人，眼下哪一家正等着儿子回家？"
-questionEn: "Suppose you visit after the fighting and the son says, “Thank goodness I fell.” Would you share his relief out loud or mention the neighbours who never came home?"
-questionZh: "战后去探望这家人，若是儿子先说了句“幸亏那一跤”，你会顺着他的话庆幸，还是提起没能回来的邻人？"
+authorNoteEn: "When the horse came home, I’d probably have squeezed in with the neighbours offering congratulations. Father and son survive, and in my relief I reach out to pat the old man’s shoulder. My eyes slip back a line. Nine in ten died. My hand stops in midair."
+authorNoteZh: "马回来的时候，我大概也挤在道贺的人堆里。后来读到“父子相保”，心里一松，正想伸手拍拍老人的肩。眼睛却往前倒了一行。“死者十九”。这只手，就这么悬在了半空。"
+questionEn: "You visit after the fighting. The son murmurs, “Thank goodness I fell.” The room goes quiet. Is there half a sentence you could offer him? You can leave the silence alone, too."
+questionZh: "战后去看这家人，假如儿子低声说了句“幸亏那一跤”，屋里一下静了。你想接上哪半句话？也可以先不说话。"
 publicDomain: true
 ---
 

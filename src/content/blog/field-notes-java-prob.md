@@ -55,8 +55,8 @@ I would feed counts of five, six and seven into the monitor. Check which table r
 
 ## Reflections
 
-I’d keep two screenshots, one for a single 200 ms request and one for a single 500 ms request. Neither has a severe delay. One has no slow requests at all, the other has one. Show 0% on both screens and I’ll have to dig through the logs to tell them apart.
+Two neat little 0% labels would save room. But one chart has only a 200 ms request and the other only a 500 ms request. Ask how many slow requests each chart has and it turns out one doesn’t even have a group to measure.
 
 ## A question to consider
 
-Three requests take 200, 500 and 501 milliseconds. Change “over 200” to “at least 200” for slow requests and keep “over 500” for severe delays. What are the two denominators? The percentage changed. Did any request actually get faster?
+Among slow requests, what fraction exceed 500 ms? The observations are 200, 500 and 501 ms. Change the definition of slow from “over 200 ms” to “at least 200 ms.” How many requests are in the denominator before and after? The fraction fell. Which request got faster?

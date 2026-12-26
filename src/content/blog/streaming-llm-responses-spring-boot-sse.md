@@ -132,6 +132,8 @@ Use `curl.exe` if PowerShell resolves `curl` to an alias. `-N` disables curl's b
 
 For an interruption, stop the app with Ctrl+C, restart with `java "-Dlab.mode=cut" -jar target/spring-labs-1.0.0.jar` and reload the page. Expect `Spring AI` followed by `[answer interrupted]` on the next line. Restart with `java "-Dlab.mode=long" -jar target/spring-labs-1.0.0.jar`, close the page while the output is growing and look for `UPSTREAM_CANCEL` in the terminal. That signal only confirms cancellation reached the local stub.
 
+For a timing check, log `performance.now()` on entry to the message handler and just after updating `output.textContent`. Include the same fragment number in both entries. Record the screen, line up the send action with its log entry, then step through the frames to find the first visible letter. The log measures DOM updates. The recording’s frame rate limits the precision of the visibility estimate.
+
 ## If you must stay on Spring MVC
 
 An existing Spring MVC application can keep the `Flux<ServerSentEvent<Fragment>>` return type and `text/event-stream` mapping above. With Reactor available, Spring MVC adapts the multi-value stream to an asynchronous response. Let the framework manage the subscription.
@@ -191,8 +193,8 @@ The next step is usually tool calling: letting the model query your Spring servi
 
 ## Reflections
 
-The server says it sent the reply ages ago. The browser says it arrived ages ago. The cursor keeps blinking at me. I’d add a timestamp for the moment the first letter actually appears.
+The server says it sent the text ages ago. The browser says it arrived just as early. On screen the cursor blinks away, the only witness so far. The reader’s still waiting for the first letter beside it.
 
 ## A question to consider
 
-The browser receives one chunk per second, but all three appear on screen together. Where would you take two timestamps to tell whether the page waited to update the text or the browser waited to paint it?
+Three messages arrive a second apart but appear together. You have a log of arrivals and text updates plus a timestamped screen recording. Align them at the same send action. What timing pattern points to delayed DOM writes? Which pattern warrants a closer look at painting?

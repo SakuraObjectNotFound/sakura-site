@@ -1,5 +1,5 @@
 ---
-title: "Spring AI vs LangChain4j: Choosing a Java LLM Stack in 2026"
+title: "Spring AI or LangChain4j? A Java comparison exercise with one return ticket"
 description: "Compare Spring AI and LangChain4j against an existing project’s dependencies, tool calls and testing needs."
 summaryZh: "从项目现有依赖、工具调用和测试需求出发，比较 Spring AI 与 LangChain4j 的集成方式。"
 pubDate: 2026-11-10
@@ -10,7 +10,7 @@ draft: false
 ---
 Give two Java services the same sanitized ticket. A customer asks, “Can I still return this order?” One service promptly says yes. The other says it can’t verify the delivery date. Which would you choose?
 
-Set the answer key first. For this test policy, delivery counts as day one and returns are allowed through day seven. Set today to June 7 and delivery to June 1. On the first run, expect “Today is day seven” with the delivery record and the policy passage. On the second run, make the order lookup time out. With only the policy available, the assistant can explain the calculation but has no basis for a verdict on this order.
+Set the answer key first. For this test policy, delivery counts as day one and returns are allowed through day seven. Set today to June 7 and delivery to June 1. On the first run, expect “Today is day seven” with the delivery record and the policy passage. For the second run, start a fresh conversation and disable result caching. Supply only the ticket ID, question and policy. Keep the delivery date and previous answer out of the prompt. Make the order lookup time out. With only the policy available, the assistant can explain the calculation but has no basis for a verdict on this order.
 
 Use those two runs to compare Spring AI and LangChain4j. The dates and rules are test data. Give both sides the same model settings, document and tool, then see where a new maintainer can find out what happened on the second run.
 
@@ -70,8 +70,8 @@ Keep the version numbers, failure cases and debugging times behind the decision.
 
 ## Reflections
 
-Once both services get day seven right, I’d go straight to the second trace. It takes a little too much confidence to promise a return when the delivery date never came back.
+June 7, still eligible. If the assistant sounds just as confident after a lookup timeout, I’d slide the blank comparison sheet across the table. Could it fill in the source of that delivery date too?
 
 ## A question to consider
 
-The first lookup gets a delivery date. The second times out, yet the answer still says “You can return it today.” Which two records would you check first to tell a reused result from an invented date?
+Run two requires a fresh conversation and no cache. The lookup times out but the assistant says “Delivered June 1.” Inspect the actual messages sent to the model and the tool and cache logs. What evidence could show that an old date slipped through? What can you conclude if you find none?

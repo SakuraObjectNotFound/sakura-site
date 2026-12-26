@@ -58,8 +58,8 @@ Look in the destination. The annotation in `notes.txt` survives because the plan
 
 ## Reflection
 
-Only one letter separates cat from car, but replacing the whole file still costs three bytes. At 99% I’d happily trade the progress bar for “a.txt, 3 bytes remaining”. At least I know what’s keeping the cat.
+The source says cat. The destination says car. Changing a single letter gets my cat back, but a whole-file transfer still costs three bytes. When the bar sticks at 99%, show me “a.txt, 3 bytes remaining.” At least I know where to look for the cat.
 
 ## A question to consider
 
-Someone is editing source files while you prepare the manifest. What would you record so tomorrow’s comparison uses the same batch of samples as today’s?
+The source is changing while you build the manifest. How could you tell tomorrow that a.txt has changed since today’s read? If you need to inspect today’s cat again, what must you keep besides the manifest?

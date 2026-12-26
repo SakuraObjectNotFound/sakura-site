@@ -15,10 +15,10 @@ sourceUrl: "https://github.com/alibaba/page-agent"
 sourceDate: "2026-12-11 · reviewed"
 readBasisEn: "Capabilities are checked against Alibaba’s PageAgent repository. The report filter is our own example."
 readBasisZh: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
-authorNoteEn: "I meant to test whether the agent understood “the past week.” I came unstuck on “these.” With just one row in front of me I could say it with complete confidence. Scroll up a little, show me those 36 ticks and I’ll need to start my sentence again."
-authorNoteZh: "我本来想考助手认不认得“过去一周”，结果自己先栽在“这些”两个字上。盯着表里唯一的一行，我敢说得特别响亮。把屏幕往上挪一点，瞧见那 36 个勾，我就得把话收回来重说。"
-questionEn: "The user clarifies, “Just the one row I can see,” but wants to keep the earlier selection of 36. If the export button only works on ticked rows, what change to that selection should the assistant explain before acting?"
-questionZh: "用户补了一句“就要眼前这一行”，又怕丢了先前勾好的 36 项。如果导出按钮只认勾选，助手动手前该说明哪一步会改变原来的选择？"
+authorNoteEn: "I meant to test the agent on “the past week”. Then I tripped over “these”. With one row on screen, “Export these” came out so easily. I looked up at the toolbar. “36 selected.” Could I have that last sentence back, please?"
+authorNoteZh: "本来想考考助手认不认得“过去一周”，结果我先栽在“这些”两个字上。表里就一行，“导出这些”说得多顺口。抬头一看，工具栏上明明白白写着“已选 36 项”。劳驾，刚才那句让我重说。"
+questionEn: "The visible row isn’t among the 36 selected items. The user wants to export that row alone and keep the earlier selection. The button only exports ticked rows. Before acting, which change to the selection must the agent make sure it can undo?"
+questionZh: "眼前这一行不在勾好的 36 项里。用户只想导出它，旧勾选也想保留。按钮偏偏只认勾选。动手之前，助手得先问清哪一步能不能做完再还原？"
 publicDomain: false
 ---
 ## A setting where the interface already exists

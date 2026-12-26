@@ -85,34 +85,7 @@ Set a waiting limit on length buckets. Replay the same arrivals and plot both th
 
 Complete example · `java-ai-workshop-pad-waste/Demo.java`
 
-<span id="case-java-ai-workshop-microbatch"></span>
-
-## The last three microsteps
-
-A microstep carries sixteen samples across replicas. I planned four steps but only three remain. I use a scalar for each step's mean contribution and make the final step larger to expose the normalization choice.
-
-```java
-double[] means = {1, 1, 4};
-double sum = 0;
-for (double g : means) sum += g;
-System.out.println(16 * means.length);
-System.out.println(sum / 4 + " " + sum / means.length);
-System.out.println((16 + 16 + 4 * 4) / 36.0);
-```
-
-**Lines 4–6 of the full output**
-
-```text
-48
-1.5 2.0
-1.3333333333333333
-```
-
-With forty-eight examples, dividing by four scales the intended mean down to three quarters. The last line shrinks the third step to four examples. Equal step weighting now fails too. Each step contributes sixteen to the numerator, and the total count is thirty-six.
-
-I log the actual example count per update and locate averaging in the training stack. This scalar experiment isolates the denominator. It makes no claim of bitwise equivalence for runs with stochastic layers.
-
-Complete example · `java-ai-workshop-microbatch/Demo.java`
+Save the [training exercise](#case-java-ai-workshop-microbatch) for the end. For now, draw two pages of 16 slots each. Once a short message fills all 32 slots, which page takes its 33rd token?
 
 <span id="case-java-ai-workshop-attention-tri"></span>
 
@@ -212,6 +185,35 @@ I retain both the length distribution and active request count. With shared pref
 
 Complete example · `java-ai-workshop-cache-pages/Demo.java`
 
+<span id="case-java-ai-workshop-microbatch"></span>
+
+## Training exercise · The last three microsteps
+
+A microstep carries sixteen samples across replicas. I planned four steps but only three remain. I use a scalar for each step's mean contribution and make the final step larger to expose the normalization choice.
+
+```java
+double[] means = {1, 1, 4};
+double sum = 0;
+for (double g : means) sum += g;
+System.out.println(16 * means.length);
+System.out.println(sum / 4 + " " + sum / means.length);
+System.out.println((16 + 16 + 4 * 4) / 36.0);
+```
+
+**Lines 4–6 of the full output**
+
+```text
+48
+1.5 2.0
+1.3333333333333333
+```
+
+With forty-eight examples, dividing by four scales the intended mean down to three quarters. The last line shrinks the third step to four examples. Equal step weighting now fails too. Each step contributes sixteen to the numerator, and the total count is thirty-six.
+
+I log the actual example count per update and locate averaging in the training stack. This scalar experiment isolates the denominator. It makes no claim of bitwise equivalence for runs with stochastic layers.
+
+Complete example · `java-ai-workshop-microbatch/Demo.java`
+
 ## Sources
 
 - [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
@@ -221,8 +223,8 @@ Complete example · `java-ai-workshop-cache-pages/Demo.java`
 
 ## Reflection
 
-Running the long email separately frees 144 padded slots and leaves the cache at exactly 11 pages. Token 65 is the one to watch there. I’d also time the first short email while it waits for company.
+Running the long message separately saves 144 padding slots. I ask the cache for a refund. Eleven pages, same as before. Take away token 65, though, and I get a whole page back. Meanwhile, how long has the first message been waiting for a batch?
 
 ## A question to consider
 
-Add 15 tokens to just one of the 17-token emails. Will the original 11 pages still cover the whole batch? Where would one more token in that email go?
+Return to the four messages at the start. Each has its own pages of 16 slots. Add 15 tokens to one of the 17-token messages and circle its last slot on paper. Add one more. Do the original 11 pages suffice? Can a gap in another message’s page help?

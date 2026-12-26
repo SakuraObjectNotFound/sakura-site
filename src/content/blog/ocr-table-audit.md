@@ -95,8 +95,8 @@ For real documents, agree which fields may go to an external service, which must
 
 ## Reflections
 
-Two wrong cells have done each other a favor and the total is spot on. I’d show those cells beside the scan. The green check next to the total can vouch for its own row.
+Three items at eight yuan become eight at three. For once, commutative multiplication is doing me no favours. The books balance at 24 yuan and I’m about to ask the driver which van has my other five folders.
 
 ## A question to consider
 
-Two unit prices trade places and the quantities happen to match. Which cells in the original would tell you which item got charged what?
+Take a different order with equal quantities and different unit prices. OCR swaps the two prices. The total stays the same. Circle the cells on the original that identify which price belongs to which item. Would a crop showing just the two prices suffice?

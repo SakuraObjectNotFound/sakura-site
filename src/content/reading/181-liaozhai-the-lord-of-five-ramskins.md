@@ -13,10 +13,10 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
-authorNoteEn: "I’d have taken “Lord of the Five Ram Skins” as a promise of high office too. In that freezing room I’d be too busy wrapping up to count anything. It takes daylight, and a count all the way to five, before the joke feels safe to laugh at."
-authorNoteZh: "梦见“五羖大夫”，我也会先往功名上想。真关进那间黑屋，摸到羊皮，哪还顾得上数，先裹严实了再说。等到天亮，一张两张地数到第五张，这个玩笑总算能笑得出来了。"
-questionEn: "Telling this dream to a student preparing for exams, would you end with the counting of the sheepskins or go on to his appointment as magistrate?"
-questionZh: "给还在备考的孩子讲这个梦，讲到天亮数羊皮就收住，还是得把后来当县令的事也讲完？"
+authorNoteEn: "I’d have been pleased just to hear myself called “Lord.” Once locked in that freezing room, who’s going to stop and count the skins? Wrap up tight. Then daylight comes. One, two… By the time you get to five, you’ve lived to laugh about it."
+authorNoteZh: "“五羖大夫”，光听后两个字，我也要高兴。真关进那间黑屋，摸到羊皮，谁还顾得上数？赶紧裹严实了。挨到天亮，一张，两张，数到第五张，这才有命笑出声。"
+questionEn: "Telling this to a child studying for an exam, do you stop at the fifth skin or go on to the appointment as magistrate? What might the child hope for in each telling?"
+questionZh: "给还在备考的孩子讲这个梦，讲到天亮数完羊皮就收住，还是把后来当县令那句也讲了？两种讲法，孩子盼的是同一件事吗？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC03%E5%8D%B7#%E4%BA%94%E7%BE%96%E5%A4%A7%E5%A4%AB"
 weight: 181
@@ -24,6 +24,8 @@ weight: 181
 
 ## English translation
 
-As a student, Chang Tiyuan of Hejin, courtesy name Ruyu, dreamt he was addressed as the “Lord of the Five Ram Skins.” He took the ancient title for a fine omen. It recalled Baili Xi, whom Duke Mu of Qin was said to have ransomed for five ram skins. Later, raiders stripped him and shut him in an empty room on a bitter winter night. Groping in the dark, he found enough sheepskins to wrap himself in and barely escaped freezing. At first light he counted them. Five exactly. He had to laugh at the spirit’s little joke. He later qualified through the classics and became magistrate of Luonan. Mr Bi Zaiji set the incident down.
+As a student, Chang Tiyuan of Hejin, courtesy name Ruyu, dreamt he was addressed as the “Lord of the Five Ram Skins.” He took the ancient title for a fine omen. Later, raiders stripped him and shut him in an empty room on a bitter winter night. Groping in the dark, he found enough sheepskins to wrap himself in and barely escaped freezing. At first light he counted them. Five exactly. He had to laugh at the spirit’s little joke. He later qualified through the classics and became magistrate of Luonan. Mr Bi Zaiji set the incident down.
+
+**Translator’s note** · The second character in 五羖大夫 is pronounced *gǔ*. In the [Records of the Grand Historian, Annals of Qin](https://zh.wikisource.org/zh-hans/史記/卷005), Duke Mu of Qin ransoms Baili Xi for five sheepskins and later entrusts him with affairs of state, giving him the title “Lord of the Five Ram Skins.”
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20060.html)

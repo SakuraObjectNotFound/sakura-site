@@ -84,34 +84,7 @@ for (int[] order : new int[][]{{2,3,39,40}, {2,39,3,40}}) {
 
 完整示例 · `java-ai-workshop-pad-waste/Demo.java`
 
-<span id="case-java-ai-workshop-microbatch"></span>
-
-## 最后三个微步到底该除以几
-
-每个微步合计 16 条样本，原计划攒四步。数据只够再跑三步。我拿一个标量模拟每步的平均贡献，故意让最后一步比前两步大，观察两种归一化的差异。
-
-```java
-double[] means = {1, 1, 4};
-double sum = 0;
-for (double g : means) sum += g;
-System.out.println(16 * means.length);
-System.out.println(sum / 4 + " " + sum / means.length);
-System.out.println((16 + 16 + 4 * 4) / 36.0);
-```
-
-**完整程序输出的第 4 至 6 行**
-
-```text
-48
-1.5 2.0
-1.3333333333333333
-```
-
-三步齐整时有 48 条样本，继续除以 4 会把平均贡献压到应有的四分之三。末行再把第三步改成只剩 4 条，按三步等权也错了。此时前两步各贡献 16，最后一步贡献 16，总共除以 36。
-
-我会把每次参数更新对应的实际样本数写进日志，并查清框架在哪一层做了平均。这个标量试验只解释分母，不能证明带随机层的两次训练会逐位一致。
-
-完整示例 · `java-ai-workshop-microbatch/Demo.java`
+把训练时的分母问题留到文末的[微步练习](#case-java-ai-workshop-microbatch)。眼下先在纸上画两页，每页 16 格。第一封短邮件写满 32 格后，它的第 33 个词元该落在哪一页？
 
 <span id="case-java-ai-workshop-attention-tri"></span>
 
@@ -211,6 +184,35 @@ for (int extra : new int[]{0, 1, 3, 4}) {
 
 完整示例 · `java-ai-workshop-cache-pages/Demo.java`
 
+<span id="case-java-ai-workshop-microbatch"></span>
+
+## 训练延伸练习 · 最后三个微步到底该除以几
+
+每个微步合计 16 条样本，原计划攒四步。数据只够再跑三步。我拿一个标量模拟每步的平均贡献，故意让最后一步比前两步大，观察两种归一化的差异。
+
+```java
+double[] means = {1, 1, 4};
+double sum = 0;
+for (double g : means) sum += g;
+System.out.println(16 * means.length);
+System.out.println(sum / 4 + " " + sum / means.length);
+System.out.println((16 + 16 + 4 * 4) / 36.0);
+```
+
+**完整程序输出的第 4 至 6 行**
+
+```text
+48
+1.5 2.0
+1.3333333333333333
+```
+
+三步齐整时有 48 条样本，继续除以 4 会把平均贡献压到应有的四分之三。末行再把第三步改成只剩 4 条，按三步等权也错了。此时前两步各贡献 16，最后一步贡献 16，总共除以 36。
+
+我会把每次参数更新对应的实际样本数写进日志，并查清框架在哪一层做了平均。这个标量试验只解释分母，不能证明带随机层的两次训练会逐位一致。
+
+完整示例 · `java-ai-workshop-microbatch/Demo.java`
+
 ## 参考资料
 
 - [Java 17 · JLS 15.17.2](https://docs.oracle.com/javase/specs/jls/se17/html/jls-15.html#jls-15.17.2)
@@ -220,8 +222,8 @@ for (int extra : new int[]{0, 1, 3, 4}) {
 
 ## 读后有感
 
-把长邮件单独跑，填充位置一下少了 144 个，缓存占用却还是 11 页。真想腾出一页，得盯着第 65 个词元。我还会给队列放块表，看看为了凑齐短邮件，第一封等了多久。
+长邮件单独跑，省下 144 个填充位置。去缓存那儿一问，十一页，一页也没退。倒是把第 65 个词元挪走，立马能退一页。凑批前还得看眼表，第一封信在队里等多久了？
 
 ## 思考
 
-只给其中一封 17 个词元的邮件添 15 个词元，原来预留的 11 页还够吗？再给它添一个呢？
+回到开头的四封邮件。每页 16 格，各封独占。挑一封 17 个词元的，加 15 个，在纸上圈出最后一格。再加 1 个，原先那 11 页还够吗？别的邮件有空位能帮上忙吗？

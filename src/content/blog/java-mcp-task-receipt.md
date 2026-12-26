@@ -96,8 +96,8 @@ I ran the seven assertions on JDK 17. They cover local routing. Reconnection, ex
 
 ## Reflection
 
-That green tick could use a noun. “Check complete” beside “December is still open” would spare last month’s report a surprise encore. I’d enable the download once the file matches the month requested.
+That green tick is quick off the mark. It lights up when the check finishes. Only when I reach for the file do I find out December’s books are still open. Even with two December reports on my laptop, which one has E42 on it?
 
 ## A question to consider
 
-You request a fresh December report on your phone. Your laptop still shows the old download button for the same month. Which two details would you compare on the new receipt and the file manifest before trusting the download?
+You rerun the December report on your phone. The export ID, month and row count match the manifest on your laptop, but the file won’t open. What can the tick honestly say? What should happen to the download button?

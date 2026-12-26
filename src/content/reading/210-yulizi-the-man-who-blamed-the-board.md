@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "He bites a game piece and my teeth ache for him. Then I reach the line about soldiers being pieces and stop laughing. The hand that made the move belongs to the man in a temper. The one who gets punished can’t even choose which way to step."
 authorNoteZh: "一看他咬棋子，我先替他的牙发酸。读到后面，说士兵就像棋子，我笑不出来了。伸手走错这一步的人还在发脾气，挨罚的那一个，连往哪儿挪半步都由不得自己。"
-questionEn: "You can hear one person first after a defeat. Would you ask the commander to explain the order or the soldier to explain what it took to carry it out?"
-questionZh: "复盘只能先听一个人说，你想听下令的人解释当初怎么想，还是听执行的人说那步棋有多难走？"
+questionEn: "The battle is lost. Whose account do you want to hear first? Where might the commander and the soldier at the very front tell quite different stories?"
+questionZh: "这一仗败了。头一个想听谁讲经过？下令的人和走在最前头的士兵，哪件事兴许会讲得很不一样？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%BA%81%E4%BA%BA"
 weight: 210

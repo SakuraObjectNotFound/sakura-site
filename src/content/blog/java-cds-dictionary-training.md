@@ -66,8 +66,8 @@ Pick a path used after startup, such as a product synonym lookup. Supply a local
 
 ## Reflection
 
-The main class checks in on both logs and the console prints 3 both times. I could easily stop there and miss the dictionary class waiting one line down. I’d put its name and load source together in the warm-up report.
+The main class signed in on both runs, and the console handed out a 3 to each. On that evidence alone, the dictionary class gets credit for warming up even when it had to come straight from the JAR.
 
 ## A question to consider
 
-Both runs of the same JAR print 3. One loads the dictionary class from the shared archive, the other from a path ending in `terms.jar`. Which argument differs between the training commands? If you remove it and rebuild the archive, which log entry will you check?
+All you kept from two runs after archiving were the two main-class load records and a pair of threes. To tell which run used the archived dictionary class, what extra line should you save from each class-loading log? Which field on that line settles it?

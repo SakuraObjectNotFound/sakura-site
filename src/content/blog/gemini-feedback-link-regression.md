@@ -55,8 +55,8 @@ This was a navigation regression test. A comparison between two coding assistant
 
 ## Reflection
 
-An old bookmark can land me under exactly the right Java heading with the wrong conversation below it. All six links could pass a page-load check. I would put a distinctive line in the test discussion and look for it on my return. Even the right heading can be a poor seat number.
+I’d leave a message in the test copy of the old thread. “We’re one pair of chopsticks short at the window table.” My bookmark opens the right Java section with the right heading, but where are the chopsticks? Before I give all six links full marks, I’d better check which table I’m at.
 
 ## A question to consider
 
-You saved an article to revisit a particular reply. After switching languages and opening the bookmark, what would tell you that you were back in the right place?
+Switch languages on the test site and reopen the old bookmark. The section is right but the reply is missing. Apart from the fragment after the hash sign, which part of the address needs checking?

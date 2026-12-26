@@ -67,8 +67,8 @@ Apply resource limits early in a real parser. Our program receives extracted tex
 
 ## Reflection
 
-Three identical counts of 2 look like a good excuse to trim the log. Here the second and third are the reassuring ones. The next two imports failed in different ways and readers can still find only the two pages of the first, complete document.
+Three twos in a row. I almost deleted the last two as duplicate log entries. Even together they vouch only for the page count. Before telling a reader the old manual is still searchable, I’d try a phrase found only in that edition.
 
 ## A question to consider
 
-The old manual has ten pages. Its replacement fails on page nine. Which version should you see when searching for page ten, and what label would let you verify that?
+The old manual has ten pages. Its replacement fails on page nine, and publication requires a complete import. What should a search for a phrase from page ten of the old edition return? Which two labels would help someone check the result against the source?

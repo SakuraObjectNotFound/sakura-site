@@ -11,7 +11,7 @@ draft: false
 summaryZh: "从 2.1.353 到 2.1.358，检查实际模型、工作强度、后台任务结果和 Windows 上的操作范围。附一份可以复制进项目的升级记录。"
 ---
 
-“It caught this last week. Why did it miss it today?” A colleague hands me two review summaries. Same prompt, same branch name. Both say Sonnet. Nobody can identify the actual model behind either run or tell me whether the background checks had finished when the first summary was saved.
+Imagine a colleague handing you two review summaries. “It caught this last week. Why did it miss it today?” Same prompt, same branch name. Both say Sonnet. Nobody can identify the actual model behind either run or tell me whether the background checks had finished when the first summary was saved.
 
 This is a rehearsal I designed. Three Claude Code releases between December 18 and 24 suggest useful fields for that incomplete record.
 
@@ -63,8 +63,8 @@ Keep the original as a reproduction. Its assertion expects the ticket check to b
 
 ## Reflection
 
-If we scored reviews by the number of suggestions, the perfectly good `validIndex` would be in trouble. One tiny edit admits a 121st position. I’d give “checked and left alone” a box on the scorecard. It could spare a colleague a trip back through the issue tracker to confirm that the index was out of bounds all along.
+Pay reviewers by the comment and `validIndex` is in trouble. One extra equals sign and the waiting room has a brand-new seat. Easy enough to type. Who’s going to carry the chair in? “Checked, leave as is” deserves credit too.
 
 ## A question to consider
 
-A waiting room has 120 seats. Tickets start at 1 and the seat list starts at index 0, in the same order. What number goes on the last ticket, and which index should the program look up?
+There are 120 seats. Tickets start at 1 and the seat array starts at 0, both in the same order. What number goes on the last ticket, and which index does the scanner need?

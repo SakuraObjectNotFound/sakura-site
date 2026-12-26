@@ -13,10 +13,10 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
-authorNoteEn: "If Xunzhi simply said he liked yellow chrysanthemums, I’d nod along. Once he dismisses all the others I want to take him round the latest grafts from Luoyang. He might still pick yellow. Fair enough. At least the gardeners and their flowers would have had a hearing."
-authorNoteZh: "倘若逊之只说爱黄菊，我听了准会点头。再添一句别的都瞧不上，我倒想拉他去看一圈洛阳花匠刚接出来的新枝。也许看完他还挑黄的。那我服气，至少这回花匠和菊花都得了个露面的机会。"
-questionEn: "The flower show has a class for new yellow chrysanthemums. If Xunzhi were asked to judge just that class, would his insistence that only yellow is proper still give you pause?"
-questionZh: "花展里也有一组新育的黄菊。若只请逊之评这一组，他认定黄色才正宗的那句话，还会让你犹豫吗？"
+authorNoteEn: "Halfway through that remark I was ready to go and see the flowers with Xunzhi. By the end I felt sorry for the gardeners. A year’s work and he might never look in. Suppose they’d just grafted a brand-new yellow chrysanthemum. Might that get him through the gate?"
+authorNoteZh: "光听前半句，我和逊之还能一块儿去赏花。等他把后半句说完，洛阳花匠辛苦一年，门都不用开了。我有点替花匠不值。也许人家刚好接出了一种从没见过的黄菊呢？"
+questionEn: "Dongpo reckons one remark tells him all he needs to know. Cover up “I have little time for the rest.” Is the man who likes yellow chrysanthemums still quite the same man?"
+questionZh: "东坡听一句就认准了这个人。若把“馀可鄙也”四个字遮住，光凭爱黄菊这一点，还认得出同一个逊之吗？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E5%9B%9B#%E5%8B%83%E9%81%9C%E4%B9%8B"
 weight: 140
@@ -24,3 +24,5 @@ weight: 140
 ## English translation
 
 I was talking with Zhu Bo, called Xunzhi, at Ying. Someone spoke of the grafting done at Luoyang, fresh varieties every year, chrysanthemums above all. “A chrysanthemum ought properly to be yellow,” said Xunzhi. “I have little time for the rest.” Long ago Shuxiang heard one remark from Zong Mie and knew his man. One remark from Xunzhi did much the same for me.
+
+**Translator’s note** · In the [Zuo Commentary](https://zh.wikisource.org/zh-hans/春秋左氏傳/昭公), Zong Mie makes one apt remark from below the hall. Shuxiang comes down, takes him by the hand and leads him up. Dongpo leaves us to guess what struck him about Xunzhi’s words.

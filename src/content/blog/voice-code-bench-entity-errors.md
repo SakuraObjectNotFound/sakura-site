@@ -38,8 +38,8 @@ For another batch, ask several speakers to read out buildings B, D and P. Identi
 
 ## Reflection
 
-Hearing kindly instead of please costs one word, just like hearing eleven instead of seven. I doubt a courier would call it a tie. I would keep that first row and add a practical question to each transcript. Can someone deliver the parcel using these details?
+The first line turns please into kindly and loses none of the good manners. I’m ready to hand the slip to the courier. Hang on, though. If there’s a 007 on the shelf as well, keep the caller on the line. I have a question about that seven.
 
 ## A question to consider
 
-Two parcels on the shelf are labelled 7 and 007. The caller says only “seven.” How would you read the two labels back so the caller can confirm which parcel to pick up?
+You’re on the phone. There’s a parcel marked 7 and another marked 007. All you hear is “seven”. How can you read both labels aloud so the caller can confirm which one to collect?

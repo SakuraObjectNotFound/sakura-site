@@ -54,8 +54,8 @@ A screen handling several searches also needs a query ID. Once a passenger switc
 
 ## Reflection
 
-I’d slow the replay down for the half-second after the click on R7. T3 has every right to take first place on price, but the blue tick belongs on the train I chose. Wait for the list to settle before clicking and you miss the whole seat swap.
+I could run this test a hundred times and miss the seat swap if I waited for the list to settle. Pick R7 first, then let cheaper T3 arrive. T3 can have first place. It can’t have my tick.
 
 ## A question to consider
 
-You choose R7 at 80. The fare drops to 75 and returns to 80 under a new offer revision. What would you like to confirm again before buying the ticket?
+Try a separate run. You select R7 at 80. Its price drops to 75 and returns to 80 under a new quote version. Before paying, how can you check that the cart still holds the train and the exact offer you approved?

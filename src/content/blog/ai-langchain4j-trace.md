@@ -81,8 +81,8 @@ Start each run with ten free seats and request three. Denial should leave ten fr
 
 ## Reflection
 
-I would press Cancel twice to see whether a ten-seat room suddenly acquires three extra chairs. After reserving three and cancelling, ten free seats will do nicely. The number of times the screen says “Cancelled” can go in a different column.
+Reserve three chairs and cancel once. Ten available again. Cancel a second time and, if the screen says thirteen, I’d love to know where they were hiding the extras. The screen can tell me “cancelled” twice. The warehouse only needs to put the chairs back once.
 
 ## A question to consider
 
-The reviewer clicks once, but a network retry delivers two approvals. The screen shows only four chairs left. Which two records would you compare first to trace the missing stock?
+Order O7 requests three of the ten chairs. The reviewer clicked once, but a retry delivered the approval twice. Before any cancellation, O7 shows just four chairs left. Which two records could distinguish two effective approvals from two reservations on a single approval?

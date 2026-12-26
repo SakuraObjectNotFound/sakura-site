@@ -15,10 +15,10 @@ sourceUrl: "https://www.cna.com.tw/news/acul/202611020032.aspx"
 sourceDate: "2026-11-02"
 readBasisEn: "The guide draws on CNA's award report and judges' comments."
 readBasisZh: "导读依据中央社的获奖报道和评审介绍。"
-authorNoteEn: "By the time I’ve said “Rebirth, Ryoko,” I’ve arranged seats for two. Along comes “and,” so I fetch another chair. In come Atami and a ghost. Hang on. I haven’t even worked out whether the first chair is taken by a person or an event."
-authorNoteZh: "“再生，凉子”，念到这儿，我已经给两位排好了座次。“以及”一来，我赶紧又搬了把椅子，等来的却是热海和幽灵。好么，连第一把椅子上坐的是人还是一件事，我都还没弄清楚。"
-questionEn: "A bookshop wants a fragment of that long title for its window. Which words might stop a passer-by without choosing the protagonist for them?"
-questionZh: "书店要从这个长题目里挑几个字写到橱窗上。留下哪一截，能叫路过的人停步又不替他认定主角？"
+authorNoteEn: "“Rebirth, Ryoko.” I’ve found seats for two. Then I hear “and” and hurry off for another chair. In come Atami and a ghost. Come to think of it, I still haven’t worked out whether I’ve seated a person or an event in chair number one."
+authorNoteZh: "“再生，凉子”，念到这儿，我已经给两位排好了座次。“以及”一来，我赶紧又搬了把椅子。好么，等来的却是热海和幽灵。回头一看，头一把椅子上坐的是个人，还是一件事，我都没弄清楚。"
+questionEn: "There’s room for only a scrap of that long title in the bookshop window. Which words might stop a passer-by? Whose entrance could wait until they open the book?"
+questionZh: "书店的橱窗只够写下长题目里的一截。你想让路人在哪几个字前停下脚，又想把谁的出场留到他翻开书时？"
 publicDomain: false
 ---
 
@@ -31,7 +31,3 @@ Liu Zijie's *Rebirth* is a collection of nine short stories and received the 202
 Say the title “Rebirth, Ryoko, and a Stay in Atami with a Ghost” aloud. Pause after “Rebirth”. Does it sound like an event, a name or possibly both? When Ryoko arrives, the first word may shift in your ear. By the time you reach Atami, the title has given you a place you can find on a map.
 
 Read the opening and note which part of the title comes into focus first. If you have the whole collection, return to that title after the ninth story. What does the word on the cover ask you to carry from one story to the next?
-
-## Save “and” for the next breath
-
-Stop after Ryoko and the short list sounds complete. Draw breath for “and” and Atami arrives with a ghost in tow. The title alone gives us a reason to double back. Does rebirth sound as certain on the second reading?

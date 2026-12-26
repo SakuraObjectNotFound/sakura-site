@@ -18,7 +18,9 @@ The handbook promises Saturday opening, a notice closes the building this Saturd
 
 ### Which Saturday did the notice change?
 
-Create two notes. A says the library opens at 10 on Saturdays from February 1, 2026. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
+For a separate exercise, try a different library. It still opens this Saturday, just two hours late. Write two practice notices.
+
+A says the library opens at 10 on Saturdays from February 1, 2026. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
 
 **Exercise**
 
@@ -69,8 +71,8 @@ A question about renewing a reserved book should cite P2. A question about a one
 
 ## Reflection
 
-Noon on February 14, back to ten on February 21. That notice has a shelf life of one Saturday. I would give the date I checked it and the date it applies to separate spaces on the page. Next week’s visitor might like those first two hours in the library.
+That library notice is good for exactly one Saturday. On February 14, “opens at noon” saves me two hours out in the cold. Follow it a week later and everyone else has had two hours with a book by the time I reach the door.
 
 ## A question to consider
 
-You can still book a ticket for this Saturday, but the venue has posted a notice saying it will be closed that day. What would you ask the organizer to confirm about your visit before you set out?
+Back at the original venue, the notice says it’s closed this Saturday but the booking page still offers slots for that day. In one sentence, ask the organiser whether your reservation will get you through the door.

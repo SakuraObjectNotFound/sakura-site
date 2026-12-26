@@ -138,8 +138,8 @@ Record a short audio clip yourself and use it as a local response fixture. Pass 
 
 ## Reflection
 
-When one “seven” lands in both transcripts, the recording clock can help settle it. But a speaker is perfectly entitled to say “seven, seven”. I’d test a single seven and a genuine repeat together before trusting the cleanup.
+My test speaker gets two lines. First “seven,” then “seven seven.” I’d worry if the transcripts came back beautifully consistent, with a single “seven” on each line.
 
 ## A question to consider
 
-Once you line up both transcripts with the original recording, their start times for “seven” differ by 80 milliseconds. Which words on either side would you replay to tell how many times the speaker actually said it?
+Two transcript segments put the start of “seven” just 80 ms apart on the original timeline. Clip that span with a second on either side. What would you need to hear before deleting the second “seven”? If noise covers the crucial bit, what should you save for the next reviewer?

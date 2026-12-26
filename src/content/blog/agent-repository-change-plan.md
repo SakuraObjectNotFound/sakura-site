@@ -61,8 +61,8 @@ Each assistant can deliver its own patch and tests. The release owner also needs
 
 ## Reflection
 
-A day with no sign of anyone reading the old field is a little early for a retirement party. The overnight batch hasn’t run yet. I’d keep both `id` and `code` until morning and check which field the job actually read when it ran.
+The old `id` field sat idle all day. I nearly signed its retirement papers. Then I remembered the night shift. Once the batch job has read the orders, we can check whether it used `id` or `code`. The paperwork can wait till morning.
 
 ## A question to consider
 
-An older device connects only occasionally. Before retiring the old field, what would you want to see that device do successfully?
+A device that rarely connects synced successfully last night. The log shows it read `id`. Is it safe to drop that field today? Which entry would count as good news the next time it connects?

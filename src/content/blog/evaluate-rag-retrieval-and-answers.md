@@ -129,8 +129,8 @@ The first useful result is a failure map: cases with missing source IDs point to
 
 ## Reflections
 
-Seeing A twice makes me want to check whether B reached the prompt. Increasing the result count from three to four just gets us the appendix. If the request builder trims the list back to three, the customer still won’t hear about the exception.
+A customer asks about an engraved mug and the retriever serves up the standard returns policy twice. Generous of it. The bit that catches my ear is “See the appendix.” Across the counter, my next question would be simple. Where is it?
 
 ## A question to consider
 
-The retrieval log shows X, A, A, B. The outgoing request contains only X, A, A. The customer gets “Yes, within seven days.” Where would you restore the evidence first, and which sentence would you use to check the next reply?
+Retrieval returns X, A, A, B. The request can carry at most three passages. The reply must cover the usual return period and the engraved mug exception. Which two passages are essential? Must you fill the third slot? Which sentence should you check the answer against?

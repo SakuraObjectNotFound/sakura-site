@@ -220,8 +220,8 @@ Complete example · `java-embedding-centroid/EmbeddingCentroid.java`
 
 ## Reflection
 
-Remove bad row 2 and you’re left with 1 and 3. Hand out results by seat number and document 2 gets vector 3. I’d carry the original ID through the batch. It saves a lot of detective work over one empty chair.
+Take out row 2 and I’m left with 1 and 3. Renumber them 1 and 2. Much tidier. Then I use the new numbers to post the results back to the original list, and the absent student gets row 3’s grade.
 
 ## A question to consider
 
-One row in a hundred is unreadable. Tomorrow morning one colleague needs a preview and another needs to reconcile the batch total. Who could use the 99 good rows now? What would you put on the receipt for the other person?
+One row in a hundred is quarantined. One colleague needs a preview tomorrow morning, another needs to reconcile the entire batch. Who can use the 99 rows now? What must the receipt preserve so the repaired row goes back in the right place?

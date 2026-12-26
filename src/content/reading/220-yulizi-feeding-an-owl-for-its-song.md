@@ -15,8 +15,8 @@ readBasisEn: "The Chinese transcription follows the separate text. Both site tra
 readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "Lord Chunshen sees at once that an owl’s supper won’t change its song. At his own table, fine food and pearl-studded shoes ought to buy heroic loyalty. I have to stop laughing there. How good am I at spotting the little favour I secretly expect in return for a meal?"
 authorNoteZh: "春申君的眼力好得很，太子换了饲料也换不来凤鸣，他一眼就明白了。换到自家饭桌上，添了好菜，又送珠履，回报得按国士算。我笑到这里也得停一停。请人吃顿饭，心里偷偷等着人家帮个忙的念头，我能认出几回？"
-questionEn: "Suppose Chunshen can keep just one retainer. What past act would you ask that person to describe before trusting him?"
-questionZh: "假如听了朱英的话，春申君只肯再留一位门客，你会请他拿哪件做过的事来证明自己靠得住？"
+questionEn: "You’ve ordered dinner and just learned that your guest can’t do you that favour. The waiter comes over. Shall he bring out the showpiece dish?"
+questionZh: "这一桌菜刚点完，忽然听说客人帮不上你那个忙。伙计过来问，压轴的好菜还上吗？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%A4%8A%E6%A2%9F"
 weight: 220
