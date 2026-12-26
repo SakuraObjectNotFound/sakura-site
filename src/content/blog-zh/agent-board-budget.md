@@ -2,6 +2,7 @@
 title: "让四个智能体开会，先给它们一张运费单"
 description: "同一笔预算分给单人、独立投票和共享留言板三组。用一次虚构的邮费核算检查信息传递和集体误判。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"lab"}
 tags: ["AI 实践","Multi-agent","Python","Evaluation"]
@@ -44,7 +45,7 @@ for name, (answers, budget) in trials.items():
     print(name, budget, result, result == expected)
 ```
 
-单人报 23，独立投票选出 18，留言板组选出 23。最后一行故意做成平票，返回 `None`，留给人检查。这里的答案是为了检验计分器而设，比较真实效果时要换多组重量和地址，把错误附加费也放进干扰材料中。
+单人报 23，独立投票选出 18，留言板组选出 23。最后一行故意做成平票，返回 `None`，留给人检查。这里的答案是为了检验计分器而设，比较真实效果时要换多组重量和地址，把错误附加费也放进干扰材料中。这里的 1,200 是每组允许生成的 token 总量。留言板组还要读其他人的消息，比较费用时，别忘了另计这些输入。
 
 [下载本期练习源码](/downloads/java-ai-practice-20261220.zip) · `board_score.py`
 

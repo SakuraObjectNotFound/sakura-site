@@ -2,6 +2,7 @@
 title: "How ten seconds of audio can contain twelve seconds of speech"
 description: "Turn speaker timestamps into half-open intervals. Merge overlaps in Java and measure how much of a recording contains speech."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","Java","Gemini","Speech recognition"]
 featured: false
@@ -54,7 +55,7 @@ public class SpeechUnion {
 
 Sort by start time. The variable `right` holds the furthest endpoint reached. A segment enclosed by earlier coverage adds zero. Taking the maximum when updating the endpoint keeps a short nested segment from pulling the boundary backwards.
 
-The program prints `12000 8000 2000`. These are cumulative speaker milliseconds, milliseconds with at least one active speaker and milliseconds of silence. Give B a duplicate interval from 3 to 4 seconds. All three results should stay fixed. An endpoint of 10001 milliseconds should trigger the bounds check.
+The program prints `12000 8000 2000`. These are cumulative speaker milliseconds, milliseconds with at least one active speaker and milliseconds of silence. Both speakers are active in [2, 4) and [6, 8), for four seconds in total. Give B a duplicate interval from 3 to 4 seconds. All three results should stay fixed. An endpoint of 10001 milliseconds should trigger the bounds check.
 
 For two speakers, subtracting the second number from the first gives their overlap. Three people speaking together for one second contribute two seconds to that difference. To measure time with at least two active speakers in larger meetings, sweep through start and end events and track the active count.
 

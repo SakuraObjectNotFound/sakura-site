@@ -2,7 +2,7 @@
 title: "Two thresholds, two denominators and one batch of samples"
 description: "Of 100 requests, 40 exceed 200 ms and ten exceed 500 ms. Choose the denominator for a conditional probability."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false
 featured: false
@@ -39,7 +39,7 @@ In the [beta example](/labs/java-prob/?case=java-prob-beta-conditional), the con
 
 ## One extra equals sign on the alert rule
 
-In the [Poisson threshold comparison](/labs/java-prob/?case=java-prob-poisson-band&with=java-prob-poisson-conditional#inspect) the mean is four events per minute. Exactly six events have probability `exp(-4) × 4⁶ / 6!`, about 10.42%. Changing “more than six” to “at least six” adds roughly 104 alerts per thousand minutes.
+In the [Poisson threshold comparison](/labs/java-prob/?case=java-prob-poisson-band&with=java-prob-poisson-conditional#inspect) the mean is four events per minute. Exactly six events have probability `exp(-4) × 4⁶ / 6!`, about 10.42%. With one check per minute, changing “more than six” to “at least six” yields about 104 additional minutes above the threshold per thousand minutes on average. That translates to 104 extra alerts only if the monitor sends one per qualifying minute without grouping or suppression.
 
 I would feed counts of five, six and seven into the monitor. Check which table receives the six before using the distribution to plan staffing.
 

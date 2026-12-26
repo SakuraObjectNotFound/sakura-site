@@ -2,6 +2,7 @@
 title: "Keeping blanks, zeros and missing fields distinct in AI extraction"
 description: "Try seven JSON records for seats remaining and catch the Python fallback that erases a valid zero."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","JSON","Document AI"]
@@ -42,7 +43,7 @@ for raw in ['{}', '{"seats":null}', '{"seats":0}', '{"seats":false}',
     print(repr(row.get("seats") or "?"), inspect(row))
 ```
 
-The left side shows a question mark for each of the first four rows. The `or` expression chooses a fallback by truth value. An absent key, null, zero and False all take that branch. On the right, row three restores `known:0` and row four goes to review.
+The first five rows print a question mark on the left, including the empty string in row five. The nonempty string `"0"` survives the fallback in row six and still goes to review. The `or` expression chooses a fallback by truth value. An absent key, null, zero and False all take that branch. On the right, row three restores `known:0` and row four goes to review.
 
 ## Give false its own test
 

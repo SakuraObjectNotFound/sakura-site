@@ -2,6 +2,7 @@
 title: "Three frames late in a generated video"
 description: "Line up sound, score, scene instructions and editable layers on a common timeline."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News"]
 draft: false
@@ -23,7 +24,7 @@ LTX-2 brings audio and video generation together. This exercise isolates one eve
 
 Take a test clip recorded at 25 frames per second. A knuckle touches the door in frame 40 and the knock lands in frame 43. The three-frame gap is 120 milliseconds. Give late sounds a positive sign.
 
-Now try two knocks. One lands 120 ms late and the other 120 ms early. The signed mean is zero. Keep the individual offsets and their absolute values to see how far each knock missed its cue.
+Now try two knocks. One lands 120 ms late and the other 120 ms early. The signed mean is zero. The mean absolute offset is still `(120 + 120) / 2 = 120` ms. Keep the individual signs to see the shift from late to early.
 
 [LTX-2: Efficient Joint Audio-Visual Foundation Model · arXiv v1 · 2026-01-06](https://arxiv.org/abs/2601.03233v1)
 

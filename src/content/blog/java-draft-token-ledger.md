@@ -28,7 +28,7 @@ Separate proposed, accepted and committed tokens. For this exercise every round 
 | B1 | 6 | 4 | 5 | 60 ms |
 | B2 | 6 | 4 | 5 | 100 ms |
 
-A runs at 200 tokens per second in the first round and about 26.7 in the second. Their arithmetic mean is 113.3. Round two occupies three quarters of elapsed time. Giving the rounds equal weight understates those 75 milliseconds of waiting. Seven committed tokens divided by 0.1 seconds gives 70.
+A runs at 200 tokens per second in the first round and about 26.7 in the second. The unrounded rates have an arithmetic mean of about 113.3. Round two takes 75 of the 100 milliseconds, so it deserves three quarters of the weight when estimating overall throughput. Seven committed tokens divided by 0.1 seconds gives 70.
 
 ## Print both averages
 

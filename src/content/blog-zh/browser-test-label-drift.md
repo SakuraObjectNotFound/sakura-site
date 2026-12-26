@@ -2,6 +2,7 @@
 title: "网页多了一个下拉框，怎样让 AI 修好测试又点对地方？"
 description: "用 Playwright 重现后台筛选器变成两个的故障，分别检查主题是否更新、月份是否保持原值。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"guide","topic":"evaluation"}
 tags: ["使用教程","Playwright","Testing","Python"]
@@ -50,7 +51,7 @@ with sync_playwright() as pw:
 
 ## 再给补丁出两道题
 
-把 HTML 里的两行 label 整行互换，脚本仍应通过。如果助手用第几个元素来定位，这一步就可能选错控件。
+把 HTML 里的两行 label 整行互换，脚本仍应通过。如果助手用第几个元素来定位，这一步就可能选错控件。再把 Topic 的标签改成 Category，测试应在定位时失败。先确认产品是否真的改名，再决定要不要更新断言。
 
 恢复原顺序后，把事件处理函数最后的 `topic.value` 改成固定的 `"All"`。下拉框仍然会选中 Java，状态区域却没有更新，第一条断言应当超时。还原后再跑一次。
 

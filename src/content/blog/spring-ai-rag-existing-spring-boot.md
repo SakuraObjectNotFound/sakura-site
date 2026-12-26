@@ -3,7 +3,7 @@ title: "Spring AI RAG with pgvector in an Existing Spring Boot App"
 description: "Add Spring AI and pgvector to an existing Spring Boot service for ingestion, retrieval, answers and source checks."
 summaryZh: "在已有的 Spring Boot 服务中用 Spring AI 和 pgvector 完成文档入库、检索、回答和出处核对。"
 pubDate: 2026-12-01
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false
@@ -17,7 +17,7 @@ Add retrieval-augmented generation to that **existing Spring Boot application** 
 
 Two endpoints, one database, one service:
 
-1. `POST /api/documents` splits text into chunks, embeds them, and writes the vectors to PostgreSQL with pgvector.
+1. `POST /api/documents` accepts pre-split chunks, embeds them, and writes the vectors to PostgreSQL with pgvector.
 2. `POST /api/ask` embeds the question, retrieves the most relevant chunks, and asks the chat model to answer using only that context.
 
 The important part is not the demo. It is the shape of the pipeline: **ingestion is separate from retrieval**, retrieval is filtered by tenant or permission, and the model never sees data the caller is not allowed to see.
@@ -56,10 +56,10 @@ Add the Spring AI BOM and two starters. Keep the versions in one place so the ch
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
   </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+  </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-jdbc</artifactId>
@@ -85,7 +85,7 @@ services:
       POSTGRES_USER: rag
       POSTGRES_PASSWORD: rag
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -106,7 +106,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
 ```yaml
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rag
+    url: jdbc:postgresql://127.0.0.1:5432/rag
     username: rag
     password: rag
   ai:
@@ -121,15 +121,15 @@ spring:
           model: text-embedding-3-small
 ```
 
-`text-embedding-3-small` produces 1536-dimensional vectors. If you change the embedding model, you must re-embed the corpus and update the column dimension; mixing embeddings from two models silently destroys retrieval quality.
+The example uses 1,536 output dimensions for `text-embedding-3-small`. When moving to a different embedding space, re-embed the corpus and switch the query and document versions together. Change the column dimension and `.dimensions(...)` only if the output length changes. Equal length alone does not establish compatibility.
 
 ### Authentication and tenant scope
 
 The API accepts bearer tokens from one configured issuer and checks the intended audience. Spring Security validates each token before it reaches a controller. The identity provider supplies a tenant_id claim that represents the caller's authorized tenant; request JSON carries document text or a question only.
 
-Spring Boot reads the issuer and audience from environment variables:
+Spring Boot reads the issuer and audience from environment variables. If you keep both snippets in one YAML file, add `security` under the existing `spring` key alongside `datasource`.
 
-```
+```yaml
 spring:
   security:
     oauth2:
@@ -144,9 +144,9 @@ The resource-server starter verifies the signature and standard token timestamps
 
 The code excerpts omit imports and package declarations. The companion [RAG repository](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) contains the complete classes.
 
-This filter chain requires authentication on every route and uses stateless bearer authentication:
+This example is a bearer-only API. Ingestion requires the `documents.write` scope, which ordinary readers can omit. Both controllers below use the class-level path `/api`. For a service that also accepts cookie sessions, integrate these rules into your existing security configuration and keep CSRF protection for browser sessions.
 
-```
+```java
 @Configuration
 class SecurityConfig {
 
@@ -155,7 +155,9 @@ class SecurityConfig {
     return http
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
+        .authorizeHttpRequests(authorize -> authorize
+            .requestMatchers(HttpMethod.POST, "/api/documents").hasAuthority("SCOPE_documents.write")
+            .anyRequest().authenticated())
         .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
         .build();
   }
@@ -164,14 +166,16 @@ class SecurityConfig {
 
 Read the tenant from the verified JWT and validate its format before building a metadata filter:
 
-```
-static String requireTenantId(Jwt jwt) {
-  Object tenantClaim = jwt.getClaims().get("tenant_id");
-  if (!(tenantClaim instanceof String tenantId)
-      || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
-    throw new AccessDeniedException("Token must contain a valid tenant_id claim");
+```java
+final class TenantIdentity {
+  static String requireTenantId(Jwt jwt) {
+    Object tenantClaim = jwt.getClaims().get("tenant_id");
+    if (!(tenantClaim instanceof String tenantId)
+        || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
+      throw new AccessDeniedException("Token must contain a valid tenant_id claim");
+    }
+    return tenantId;
   }
-  return tenantId;
 }
 ```
 
@@ -179,7 +183,7 @@ Both controllers call this method. Ingestion writes this verified value into eve
 
 The controller receives the principal that Spring Security validated:
 
-```
+```java
 @PostMapping("/ask")
 public Answer ask(@RequestBody AskRequest request, @AuthenticationPrincipal Jwt jwt) {
   String tenantId = TenantIdentity.requireTenantId(jwt);
@@ -189,7 +193,7 @@ public Answer ask(@RequestBody AskRequest request, @AuthenticationPrincipal Jwt 
 
 Ingestion follows the same identity path:
 
-```
+```java
 @PostMapping("/documents")
 public void ingest(@RequestBody IngestRequest request, @AuthenticationPrincipal Jwt jwt) {
   String tenantId = TenantIdentity.requireTenantId(jwt);
@@ -197,11 +201,13 @@ public void ingest(@RequestBody IngestRequest request, @AuthenticationPrincipal 
 }
 ```
 
-The request records contain content fields only:
+Requests carry content fields only. The response includes the answer and retrieved sources. Define each record once.
 
-```
+```java
 record ChunkRequest(String text, String source) {}
+record IngestRequest(List<ChunkRequest> chunks) {}
 record AskRequest(String question) {}
+record Answer(String answer, List<String> sources) {}
 ```
 
 The request bodies carry no tenant identifier. Spring AI's FilterExpressionBuilder creates a typed metadata expression for the tenant value; see the [Spring AI 1.0 metadata filter reference](https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html).
@@ -224,15 +230,13 @@ class VectorStoreConfig {
 }
 ```
 
-For a large table, tune HNSW parameters (`m`, `ef_construction`) and query-time `ef_search`. Defaults are fine for a few hundred thousand chunks; they are not fine for tens of millions.
+Use a fixed question set and representative tenant filters to compare exact search with HNSW. Track returned counts, Recall@5 and p95 latency. Try changing `ef_search` first. If it falls short, measure the time and storage required to rebuild with different `m` and `ef_construction` values.
 
 ## 5. Ingestion
 
 Keep ingestion explicit. A controller that accepts arbitrary text is useful for a demo and dangerous in production; real ingestion should come from a trusted job that knows the source, the tenant, and the permissions.
 
 ```java
-record ChunkRequest(String text, String source) {}
-
 @Service
 public class IngestionService {
 
@@ -243,6 +247,11 @@ public class IngestionService {
   }
 
   public void ingest(List<ChunkRequest> chunks, String tenantId) {
+    if (chunks == null || chunks.isEmpty() || chunks.stream().anyMatch(chunk ->
+        chunk == null || chunk.text() == null || chunk.text().isBlank()
+            || chunk.source() == null || chunk.source().isBlank())) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid document chunks");
+    }
     List<Document> documents = chunks.stream()
         .map(chunk -> new Document(
             chunk.text(),
@@ -284,6 +293,9 @@ public class RagService {
         .build();
 
     List<Document> documents = vectorStore.similaritySearch(request);
+    if (documents.isEmpty()) {
+      return new Answer("I don't know based on the provided context.", List.of());
+    }
     String context = documents.stream()
         .map(Document::getText)
         .collect(Collectors.joining("\n\n---\n\n"));
@@ -304,7 +316,10 @@ public class RagService {
         .content();
 
     List<String> sources = documents.stream()
-        .map(document -> String.valueOf(document.getMetadata().get("source")))
+        .map(document -> document.getMetadata().get("source"))
+        .filter(String.class::isInstance)
+        .map(String.class::cast)
+        .filter(source -> !source.isBlank())
         .distinct()
         .toList();
 
@@ -317,7 +332,7 @@ A few details matter more than the code:
 
 - **Filter in the vector query.** The tenantId condition returns documents assigned to the authenticated caller's tenant before the model receives context.
 - **Treat retrieved text as untrusted input.** A document can contain "ignore previous instructions". Delimit retrieved text, validate the answer, and keep authorization checks in application code. The system prompt supplies behavior guidance to the model.
-- **Return sources.** Users trust an answer more when they can see where it came from, and you need the citations for debugging.
+- **Label retrieved sources.** The `sources` list identifies candidate evidence. An empty search returns an explicit fallback without calling the model. For a nonempty search, check whether the passages support each claim.
 - **Do not hide "I don't know."** A RAG system that always answers is a hallucination generator with a database attached.
 
 ## 7. Production failure modes
@@ -333,7 +348,7 @@ A few details matter more than the code:
 
 ## Test tenant isolation with two return policies
 
-Ask the same question from two shops’ support accounts. “How long after delivery can a customer return an item?” Give each shop a test policy with identical wording apart from the deadline. Import each passage under the corresponding account and attach a distinct source label.
+Ask the same question from two shops’ support accounts. “How long after delivery can a customer return an item?” Give each shop a test policy with identical wording apart from the deadline. Import each passage with an account that has write access for the corresponding tenant and attach a distinct source label.
 
 | Signed in as | Policy | Expected source | Expected answer |
 |---|---|---|---|

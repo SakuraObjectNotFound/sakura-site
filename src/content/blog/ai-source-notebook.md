@@ -2,6 +2,7 @@
 title: "Turning a conference archive into checkable study notes"
 description: "Bound the research, inventory the sources and check the notes with traceable questions."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "OpenAI", "Google"]
 draft: false
@@ -15,7 +16,7 @@ Supply a keynote and one session transcript. Ask for a shipped feature, a previe
 
 Index three sources. A opens access to pilot teams today. B plans expansion next quarter. C lists enterprise pricing only. Ask who can use it today and expect A. Ask for personal pricing and expect an evidence gap. Recast B as a promise and have the reader underline the unwarranted certainty.
 
-Give a second reader just the sources and questions. If “today” could mean publication or reading day, write the announcement date into the question. Fixing the test often fixes an ambiguity in the notebook too.
+Give A and B a fictional publication date of June 30, 2026 and use calendar quarters. Ask a colleague to read the questions on July 1. “Today” in A still refers to June 30. “Next quarter” in B runs from July through September. Reaching July alone gives no evidence that the planned expansion happened.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 

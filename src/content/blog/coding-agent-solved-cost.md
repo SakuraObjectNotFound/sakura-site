@@ -2,6 +2,7 @@
 title: "A coding agent writes fewer tokens per success. Why does each fix cost more?"
 description: "Add failed attempts back to a coding trial and compare successful runs, total output and the break-even point."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","Coding agents","Evaluation"]
@@ -40,7 +41,7 @@ for name, rows in runs.items():
 print("B at break-even", 2 * 1000 - 1000)
 ```
 
-A spends 3,000 to deliver three fixes, or 1,000 each. B spends 2,600 to deliver two, or 1,300 each. B generates less across the batch and delivers one fewer fix. Looking solely at successful runs loses the 1,600 spent on its other two tickets.
+A spends 3,000 to deliver three fixes, or 1,000 each. B spends 2,600 to deliver two, or 1,300 each. B generates less across the batch and delivers one fewer fix. Looking solely at successful runs loses the 1,600 spent on its other two tickets. The ranking flips. On successful tickets alone, B uses 37.5% fewer output tokens. Including failed attempts, B uses 30% more per delivered fix.
 
 ## Find the break-even point
 

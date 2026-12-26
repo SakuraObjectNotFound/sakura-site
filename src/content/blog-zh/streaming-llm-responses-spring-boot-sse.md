@@ -2,7 +2,7 @@
 title: "用 SSE 在 Spring Boot 里流式返回 LLM 响应"
 description: "让 Spring Boot 通过 SSE 分段发送模型回复，观察浏览器断开后服务端如何结束处理。"
 pubDate: 2026-11-24
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
 featured: false
 draft: false
@@ -10,11 +10,11 @@ draft: false
 
 用户按下发送，模型要八秒才能写完。让第一段文字先出现在屏幕上，读者就能先读；窗口关掉时，也要把取消传回正在生成的那一端。把这两个时刻一起纳入流式接口的设计。
 
-在 Spring Boot 里，最顺手的做法是 **WebFlux + `Flux<String>` + SSE**。这篇给 WebFlux 版本、MVC 兜底方案，以及那些会悄悄把流缓冲成一大块的代理配置。
+这个 Spring Boot 示例把 Spring AI 的 `Flux<String>` 转成 SSE 事件。浏览器既要显示回答片段，也要能区分正常结束和中途断线。
 
 ## 整体形状
 
-浏览器发一个请求，服务端保持连接，模型每吐一个 token，就写一个事件：
+浏览器发出一次请求，服务器保持响应打开。模型客户端每交付一段文本，就发送一个事件。片段不保证对应单个 token。下面只展示前几个事件。
 
 ```text
 data: Spring
@@ -59,6 +59,9 @@ class ChatConfig {
 ## 流式 Controller
 
 ```java
+import java.time.Duration;
+import org.springframework.http.codec.ServerSentEvent;
+
 @RestController
 class ChatController {
 
@@ -69,17 +72,20 @@ class ChatController {
   }
 
   @GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-  public Flux<String> stream(@RequestParam String q) {
+  public Flux<ServerSentEvent<String>> stream(@RequestParam String q) {
     return chatClient.prompt()
         .system("You are a concise Java backend assistant.")
         .user(q)
         .stream()
-        .content();
+        .content()
+        .timeout(Duration.ofMinutes(2))
+        .map(text -> ServerSentEvent.builder(text).build())
+        .concatWithValues(ServerSentEvent.builder("ok").event("done").build());
   }
 }
 ```
 
-`produces` 是关键：告诉 Spring 把每个元素按 SSE 事件写出去。
+`produces` 让 Spring 用 SSE 格式写响应。普通消息携带文本片段，只有上游正常完成才会追加 `event: done`。这个事件标记传输完成，模型是否因长度限制而截断还要查看服务商的结束原因。
 
 不用浏览器也能测：
 
@@ -101,45 +107,22 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
     output.textContent += event.data;
   };
 
+  source.addEventListener("done", () => source.close());
+
   source.onerror = () => {
     source.close();
-    output.textContent += '\n[stream closed]';
+    output.textContent += '\n[answer interrupted]';
   };
 </script>
 ```
 
-`EventSource` 某些失败会自动重连。对聊天请求来说，这通常不是你想要的：用户不想让服务端重答一遍。出错就关掉，或者用 `fetch` + `ReadableStream` 自己控制 `AbortController`。
+`EventSource` 在响应体读完后也可能重连。收到 `done` 就关闭连接，提前断线则保留已有文字并提示回答中断。用这两种情况分别测试，确认网络面板里没有第二次生成请求。示例只用公开测试问题，真实聊天内容放入 POST 请求体更合适，避免让问题出现在 URL 日志里。可用 `fetch` 读取流，配合 `AbortController` 取消。
 
 ## 如果必须留在 Spring MVC
 
-WebFlux 最省事。已有 MVC 应用不想加 WebFlux，可以用 `SseEmitter` 订阅同一个 `Flux`：
+已有 Spring MVC 服务可以保留上面的 `Flux<ServerSentEvent<String>>` 和 `text/event-stream` 声明。Spring MVC 会把多值流适配成异步响应，无需在 Controller 里手动 `subscribe()`。确保已有的 Web 栈与 Reactor 依赖可用。
 
-```java
-@GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-public SseEmitter stream(@RequestParam String q) {
-  SseEmitter emitter = new SseEmitter(0L);
-
-  chatClient.prompt()
-      .user(q)
-      .stream()
-      .content()
-      .subscribe(
-          token -> {
-            try {
-              emitter.send(token);
-            } catch (IOException e) {
-              emitter.completeWithError(e);
-            }
-          },
-          emitter::completeWithError,
-          emitter::complete
-      );
-
-  return emitter;
-}
-```
-
-能用，但每个流占一个 servlet 线程。并发一高，WebFlux 更合适。
+等待下一片文本时，Servlet 请求线程可以释放。实际响应写操作仍然可能阻塞，Spring MVC 通过 `AsyncTaskExecutor` 执行这些写操作。用慢速客户端压测执行器的队列、并发上限和异步超时。
 
 ## 会让流“消失”的代理
 
@@ -155,11 +138,10 @@ location /api/chat/stream {
     proxy_buffering off;
     proxy_cache off;
     proxy_read_timeout 300s;
-    add_header X-Accel-Buffering no;
 }
 ```
 
-`proxy_buffering off` 是重点；`X-Accel-Buffering: no` 防止全局规则又把缓冲打开。
+这里用 `proxy_buffering off` 关闭这一层的响应缓冲。另一种控制方式是让上游应用返回 `X-Accel-Buffering: no`，前提是代理配置允许处理该响应头。
 
 ### Cloudflare
 
@@ -171,17 +153,9 @@ SSE 能过 Cloudflare，但要确保响应不被缓存、`Content-Type` 正确�
 
 ## 错误、取消、超时
 
-- **上游报错**：流会结束；给用户一个友好的结束事件，同时记录 provider 错误。
-- **客户端断开**：订阅会被取消；确保上游流也取消。Reactor 一般会处理，前提是你没把取消信号吞掉。
-- **超时**：给单个回答设最大时长。永不结束的流比超时更糟。
-
-```java
-return chatClient.prompt()
-    .user(q)
-    .stream()
-    .content()
-    .timeout(Duration.ofMinutes(2));
-```
+- **上游报错**。保留已收到的部分，标明未完成，不发送 `done`。记录错误类型和请求 ID。
+- **客户端断开**。确认取消信号能到达模型客户端，并检查服务商侧的生成是否随之停止。
+- **超时**。上面的 Controller 把 `.timeout(Duration.ofMinutes(2))` 放在 `.content()` 和 `.map(...)` 之间，限制首段等待时间和相邻文本片段的间隔。超时会使流以错误结束，跳过 `done` 事件。每分钟来一个片段时，两分钟的空闲超时永远不会触发。要限制整个回答的时长，还需另设请求截止时间并在到期时取消生成。
 
 ## 流式解决不了什么
 

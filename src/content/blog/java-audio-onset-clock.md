@@ -2,6 +2,7 @@
 title: "Measuring the quiet gap at the start of a generated voice clip"
 description: "Build a small PCM signal with a click and a quiet lead-in. Separate first-packet latency, silence in the clip and audible playback."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","Java","TTS","Audio"]
 featured: false
@@ -48,7 +49,7 @@ One sample over the threshold produces 1 millisecond. Requiring 80 consecutive s
 
 ## Keep three timestamps for a listening test
 
-Use the same monotonic clock for the request, the arrival of the first audio packet and the player consuming its first frame. Measure the first useful sound within the stream separately. If playback begins 150 milliseconds after the request and the clip contains 200 milliseconds of leading silence, uninterrupted playback reaches the main signal about 350 milliseconds after the request.
+Use the same monotonic clock for the request, the arrival of the first audio packet and the player consuming its first frame. Measure the first useful sound within the stream separately. If playback begins 150 milliseconds after the request and the main signal begins 200 milliseconds into the clip, excluding the isolated click at 1 millisecond, uninterrupted playback reaches the main signal about 350 milliseconds after the request.
 
 Real speech crosses zero frequently. A continuous amplitude threshold can miss a whole sentence. Use this fixture to test the time conversion. For recordings, try root mean square energy over short windows and check soft openings, background noise and silence by ear. Keep the exercise threshold out of any automatic trimming step.
 

@@ -2,6 +2,7 @@
 title: "What changed in a model upgrade, from tokens to reused computation"
 description: "Control tokenisation, trainable parameters and inference work in separate experiments."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "transformers", "peft", "AI Research"]
 draft: false
@@ -17,7 +18,7 @@ Section dates refer to the 2026 announcement or paper version. The exercises are
 
 ## 01-26 · A tokenizer regression check for Transformers 5
 
-The January 26 release changes tokenization and weight loading. A service can start successfully while handing its model a different sequence of IDs for the same text.
+The January 26 release of version 5.0.0 changed tokenization and weight loading. A service can start successfully while handing its model a different sequence of IDs for the same text.
 
 ### A trailing space
 
@@ -47,7 +48,7 @@ PEFT 0.22.0 added PaCA on November 19. It adapts selected input columns of pretr
 
 Fix the seed, target layer and column budget on a small model. Save the target matrix before and after one step, count changes by column, then measure peak memory at the same batch size and sequence length using identical inputs.
 
-Sum absolute weight changes by column. Frozen columns should stay at zero. A selected column can also stay at zero if its gradient vanishes.
+Sum absolute weight changes by column. Frozen columns should stay at zero. A selected column can show zero change too. In one step of plain gradient descent with no momentum or weight decay, a zero gradient leaves the column unchanged. Check the recorded selection before inferring which columns were eligible.
 
 <span id="case-ai-research-2606-13392"></span>
 

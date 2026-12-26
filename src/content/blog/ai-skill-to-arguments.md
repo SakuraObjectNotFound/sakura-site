@@ -2,6 +2,7 @@
 title: "From a skill to a checked tool call"
 description: "Trace a missing warehouse ID through instructions, a tool contract and required fields."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -50,7 +51,7 @@ Consider a museum tool called lookup_hours. Its schema requires a date string. T
 
 In JSON Schema, required lists the properties an object must contain. The schema for each property determines what values it may take.
 
-Require an owner key in every record and allow either a string or null. For “scheduled, assignment pending”, {"owner":null} preserves what the ticket says. An empty object misses the field. A made-up name could pass the shape check while contradicting the ticket. Keep all three examples to exercise parsing and evidence review separately.
+Require an `owner` key and allow a string or `null`. For “scheduled, assignment pending”, use `{"owner":null}`. An empty object `{}` omits the field. `{"owner":""}` satisfies the string constraint here but misses the agreed representation of a pending assignment. Try a made-up name too. Only a comparison with the source exposes that error. All four examples parse as JSON. Check field constraints and evidence separately.
 
 [OpenAI · 2024-08-06](https://openai.com/index/introducing-structured-outputs-in-the-api/)
 

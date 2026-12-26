@@ -2,6 +2,7 @@
 title: "Defining a reporting day across clock changes and New Year"
 description: "Recover local dates from timestamps and test hourly buckets, months and reporting weeks with half-open ranges."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "从时间戳还原本地日期，用半开区间检查小时桶、�
 ---
 
 Place orders one millisecond before local midnight, exactly at midnight and a millisecond later. Yesterday gets one and today gets two. Repeat across a clock change, New Year and a pre-epoch date. Derive both boundaries from consecutive local dates so a change in day length cannot hide a boundary error.
+
+Use a half-open interval. An order at midnight passes the inclusive lower bound for the new date and fails the exclusive upper bound for the previous date. This works whether the database stores milliseconds, microseconds or nanoseconds.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-epoch`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

@@ -3,14 +3,14 @@ title: "Six ONNX Flatten tests that follow one pixel through a batch"
 description: "Follow offset 60 across positive, negative and default axes. See how a transpose can mix images while preserving the output shape."
 pubDate: 2026-08-09
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
 summaryZh: "把同一批图排成两行，仍有可能串样本。沿着偏移量 60 比较不同轴、负轴和默认值，反查异常坐标。"
 ---
 
-Each image holds 60 numbers. A transpose can mix two images without disturbing the total of 120. Add one to the first pixel of the second image and follow it through the graph.
+Each image holds 60 numbers. A transpose can mix two images in a later reshape while preserving the total of 120. Add one to the first value in the first channel of the second image and follow it through the graph. A misplaced marker exposes an error. A correctly placed one checks only that position.
 
 Start with `[2, 3, 4, 5]` in batch, channel, height, width order. Flatten splits the dimension list at `axis` and multiplies the dimensions on each side. An empty product is 1. Here is where offset 60 lands, using zero-based coordinates.
 
@@ -21,6 +21,8 @@ Start with `[2, 3, 4, 5]` in batch, channel, height, width order. Flatten splits
 | 2 | 6 × 20 | [3, 0] | One channel |
 | 3 | 24 × 5 | [12, 0] | One scanline |
 | 4 | 120 × 1 | [60, 0] | One value |
+
+For a concrete failure, transpose `[N,C,H,W]` to `[C,N,H,W]`, flatten in that new order and reshape into two rows of 60. Only the first channel of the first image now precedes the marker, a total of 20 values. The marker lands at `[0,20]` instead of `[1,0]` even though the final shape is identical.
 
 The final fixture uses a different input shape and omits the axis. Work out a fresh row for it before reading the output.
 

@@ -3,7 +3,7 @@ title: "A Java Developer’s Roadmap to AI Engineering"
 description: "Extend a familiar Spring Boot endpoint with a model call, document retrieval and a tool that validates its inputs."
 summaryZh: "从现有的 Spring Boot 接口出发，逐步加入模型调用、文档检索和带参数校验的工具。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
@@ -22,6 +22,8 @@ Keep secrets, production data, and private user information out of prompts unles
 Select a model provider and store its key in environment variables or a secret manager. Use Spring AI `ChatClient` to send a question and return an answer. Record latency, failure type, model version, and cost. Set timeouts and retry limits. Starter dependencies and configuration vary across releases; use the [documentation for your version](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html).
 
 Try an endpoint that explains Java exceptions. Prepare ten sanitized logs and expected points. Check whether each answer identifies a plausible cause, proposes diagnostic steps, and states uncertainty. Validate the response in your service: models can produce convincing errors.
+
+For example, show a `NullPointerException` with one stack frame and no message. A useful answer locates the failure and identifies the missing values needed to diagnose it. It should avoid guessing which reference was null. Then supply the matching source and sanitized inputs. Check whether the answer narrows the cause and keep both inputs with the scoring criteria.
 
 ## Add your own documents
 

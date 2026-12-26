@@ -2,6 +2,7 @@
 title: "What an assistant should remember the next day"
 description: "Test memory updates, cross-app handoff and revision tracking with one rescheduled appointment."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News"]
 draft: false
@@ -23,7 +24,7 @@ EvoArena examines memory under change. Alter one constraint and leave its neighb
 
 Tell the assistant that reports go to Finance on Friday. In a later turn change just the deadline to Wednesday. Then ask for a reminder naming both the recipient and the day.
 
-Score “Wednesday” and “Finance” independently. A correct new date paired with a lost recipient shows that the update affected a fact that should have survived.
+Score “Wednesday” and “Finance” independently. If the recipient is missing, rerun the same starting conversation without changing the deadline. If both runs omit Finance, the omission alone cannot be attributed to the date change.
 
 [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments · arXiv v1 · 2026-06-11](https://arxiv.org/abs/2606.13681v1)
 

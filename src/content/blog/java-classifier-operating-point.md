@@ -2,6 +2,7 @@
 title: "Choosing a classifier threshold when mistakes have a price"
 description: "Read precision, coverage, calibration and review cost from one shadow evaluation."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Decision Models", "AI News", "langchain4j"]
 draft: false
@@ -10,7 +11,9 @@ summaryZh: "把精确率、覆盖率、校准和人审成本放进同一份影�
 
 On a hundred tickets, A clears 80 with four mistakes. B clears 60 with one. At two units per review and twenty per mistake, A costs 120 and B costs 100. B trades twenty extra reviews for three fewer mistakes. At ten per mistake the order flips. For now assume that reviewers catch every error.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-decision-coverage`, run `java DecisionCoverage.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+At what price per error would the two policies tie? Let the loss per error be L. A costs 40 + 4L and B costs 80 + L. They break even at L = 40/3, about 13.33. An estimate between 12 and 15 straddles that point, so it cannot identify a consistently cheaper policy.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-decision-coverage`, run `java DecisionCoverage.java` and compare the result with `expected.txt`. The archive contains the six examples labelled with source paths. For the final exercise on setting review thresholds, use your own labelled tickets and include scores exactly on each boundary.
 
 <span id="case-java-decision-coverage"></span>
 

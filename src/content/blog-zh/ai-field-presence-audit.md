@@ -2,6 +2,7 @@
 title: "AI 抄表时，空白、零和没找到这一栏该怎么存？"
 description: "用七条 JSON 检查报名表里的剩余名额，找出 Python 默认值吞掉零的那一步。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["AI 实践","Python","JSON","Document AI"]
@@ -41,7 +42,7 @@ for raw in ['{}', '{"seats":null}', '{"seats":0}', '{"seats":false}',
     print(repr(row.get("seats") or "?"), inspect(row))
 ```
 
-前四行左侧全部打印问号。`or` 用真值决定是否取备用值，缺键、空值、零和 False 在这里走了同一条路。看右侧，第三行已经恢复了 `known:0`，第四行进入 review。
+前五行左侧都打印问号，第五行输入的是空字符串。第六行的字符串 `"0"` 非空，左侧原样打印，右侧仍会要求复核。`or` 用真值决定是否取备用值，缺键、空值、零和 False 在这里走了同一条路。看右侧，第三行已经恢复了 `known:0`，第四行进入 review。
 
 ## 为什么要专门测 false
 

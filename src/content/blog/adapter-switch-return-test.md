@@ -2,6 +2,7 @@
 title: "Why does the previous adapter’s answer survive a switch?"
 description: "Run a message through A–B–A and B–A–B to expose a cache that leaks decisions across revisions."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","Adapters","Caching"]
@@ -38,7 +39,7 @@ for shared in (True, False):
 
 The first two lines use a faulty shared key. ABA returns hold three times. BAB returns send three times. Including the revision in the key restores the expected sequences in the last two lines.
 
-Order matters. If B returns hold during ABA, a faulty B implementation could explain it. Let B go first and the same explanation becomes much harder to defend.
+Order matters. If B returns hold during ABA, a faulty B implementation could explain it. Starting with B and getting send rules out a B that always returns hold. Use hit logs to locate the layer reusing the answer.
 
 ## Investigate a service
 

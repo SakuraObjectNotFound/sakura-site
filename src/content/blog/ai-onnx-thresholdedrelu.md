@@ -3,7 +3,7 @@ title: "Three inputs that distinguish four ThresholdedRelu behaviours"
 description: "Test equality, missing attributes and output magnitude, then probe the adjacent float32 values at the threshold."
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
@@ -19,7 +19,7 @@ Three inputs can help diagnose a faulty activation. Assume a threshold of 2 and 
 | Allow equality | 0 | 2 | 2.5 |
 | Subtract 2 before ReLU | 0 | 0 | 0.5 |
 
-Read across. A 1.5 in the first column suggests checking the exported attributes. A 2 in the middle points to the comparison. A final value of 0.5 calls for a look at the arithmetic.
+Read across. A 1.5 in the first column suggests checking the exported attributes. If the first column is zero and the middle value is 2, check the comparison operator. A final value of 0.5 calls for a look at the arithmetic.
 
 ## Running the tests
 

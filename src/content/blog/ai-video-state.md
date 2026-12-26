@@ -2,6 +2,7 @@
 title: "What the last frame leaves out of a long video"
 description: "Test occlusion, viewpoint changes and live questions by recording when each answer first becomes possible."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News"]
 draft: false
@@ -65,7 +66,7 @@ VideoChat3 covers long and streaming video. Mark the earliest answerable time fo
 
 Film a parcel being opened. Only the box is visible for ten seconds. A book appears at second twelve. Ask what is inside at seconds eight and fifteen.
 
-Supply only the first eight seconds for the first question and accept “I can’t tell yet”. Extend the clip for the second question. Save each reply with the last frame supplied to show when the evidence became available.
+At eight seconds, expect “I can’t tell yet”. At fifteen seconds, expect “a book”. Save each reply with the last frame supplied. Even a correct guess in the first round lacks visual support.
 
 [VideoChat3: Fully Open Video MLLM for Efficient and Generalist Video Understanding · arXiv v1 · 2026-07-16](https://arxiv.org/abs/2607.14935v1)
 

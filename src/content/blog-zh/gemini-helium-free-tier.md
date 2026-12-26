@@ -2,6 +2,7 @@
 title: "Gemini Helium 发布，免费用户能在哪里用？"
 description: "在 Gemini 应用里等系统选模型，还是在 API 里指定模型？用一张退款工单算清两种入口的区别。"
 pubDate: "2026-12-19"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-19"
 ai: {"kind": "news", "eventDate": "2026-12-18", "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/", "publisher": "Google"}
 tags: ["AI 资讯", "Google", "Gemini"]
@@ -27,7 +28,7 @@ draft: false
 
 [Gemini API 价目表](https://ai.google.dev/gemini-api/docs/pricing#gemini-helium)在发布时把 `gemini-helium` 的标准输入和输出列入免费层。先在 AI Studio 查看项目能否选到这个模型、当前计费层级和[实际限额](https://ai.google.dev/gemini-api/docs/rate-limits)。限额按项目计算，给同一项目再建一个密钥不会多出一份额度。免费层的 Google 搜索增强另有限制，价目表还标明免费层数据可用于改进产品。练习请用虚构数据。
 
-假设改用标准付费层，输入 2,000 个 token，计费输出共 400 个 token，已包含思考用量。按公告中每百万输入 1.50 美元、输出 7.50 美元计算，单次费用为 `0.003 + 0.003 = 0.006` 美元。一千次约 6 美元。这里没有计入重试、附加工具或折扣。
+假设改用标准付费层，输入 2,000 个 token，计费输出共 400 个 token，已包含思考用量。按公告中每百万输入 1.50 美元、输出 7.50 美元计算，单次费用为 `0.003 + 0.003 = 0.006` 美元。一千次约 6 美元。这里没有计入重试、附加工具或折扣。若预算只有 3 美元，按同样的单次用量最多支持 500 次付费调用。这个数只估算费用，实际能在一分钟内完成多少次还要查项目限额。
 
 ## 读后有感
 

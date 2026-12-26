@@ -2,6 +2,7 @@
 title: "工具接口升级时，旧版助手还能安全调用吗"
 description: "从工具清单、缺省参数和缓存键一直查到用户确认的预览。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Tool Calling", "AI News", "langchain4j"]
 draft: false
@@ -9,7 +10,7 @@ draft: false
 
 给查询库存的接口增加一个可选仓库参数。旧调用省略它，新调用明确传入东仓，第三条请求传入空字符串。让东仓有 8 件、西仓有 3 件。先写清省略时查哪个范围，清空缓存做三次调用，再倒序重放一次。若第二轮突然全变成 8，检查参数解析和缓存键各自合并了哪些情况。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-tool-catalog`，运行 `java ToolCatalog.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-tool-catalog`，运行 `java ToolCatalog.java`，把结果和 `expected.txt` 比对。包里的五段完整程序演示本地规则。注解发现、参数默认值和 MCP 客户端选路要通过实际的接口做集成测试。
 
 <span id="case-java-tool-catalog"></span>
 

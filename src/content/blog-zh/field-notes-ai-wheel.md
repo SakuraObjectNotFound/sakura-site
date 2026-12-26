@@ -2,7 +2,7 @@
 title: "升级 Python 依赖时，怎样查出旧调用会在哪里失败？"
 description: "把一组 Python 参数分别绑定到三个版本的函数签名上，筛出需要进一步跑集成测试的调用。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false
@@ -50,7 +50,7 @@ required check arguments
 
 把 [accelerate 的两次签名变动](/zh/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0&with=ai-wheel-accelerate-1-16-0#inspect)放在一起，分别记下函数路径。1.13.0 的加载函数和 1.16.0 的估算函数属于两条调用链，不能拼成同一函数的一次变更。
 
-回滚时多测一种组合，旧包搭配新配置。先检查新版写入配置的 `cpu_offload` 是否会原样传给旧函数。若包装层过滤了未知参数，调用可能顺利返回，这时还得从设备上的内存占用确认配置是否生效。
+回滚时多测一种组合，旧包搭配新配置。先检查新版写入配置的 `cpu_offload` 是否会原样传给旧函数。若包装层过滤了未知参数，调用可能顺利返回，这时还得从设备上的内存占用确认配置是否生效。还可让同一个测试先调用 `signature(old).bind("demo/", cache=True)`。旧签名会拒绝这个关键字。反方向的调用也测过，才能判断回滚时是否需要同步还原配置。
 
 ## 读后有感
 

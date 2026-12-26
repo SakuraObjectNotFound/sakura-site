@@ -2,6 +2,7 @@
 title: "Downloads, rankings and productivity under six different lenses"
 description: "Separate popularity, benchmark performance and delivery outcomes before a team chooses a model."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "Hugging Face", "Stanford HAI", "AI Research", "Anthropic"]
 draft: false
@@ -41,7 +42,7 @@ Benchmark Radar collects evaluation records. At 80% on five and five hundred que
 
 **Find the denominator behind a score**
 
-For an 80% score, start by locating the question count. Sixteen correct answers out of twenty and 160 out of 200 produce the same percentage.
+For an 80% score, start by locating the question count. Sixteen correct answers out of twenty and 160 out of 200 produce the same percentage. Reclassify one correct answer as wrong in each set. The smaller set drops to 75%, the larger one to 79.5%.
 
 Follow the citation to the dataset version, sampling method and retry count before putting two scores in the same comparison table. Leave gaps visible where the report omits a setting.
 

@@ -2,6 +2,7 @@
 title: "Give GPT-6.3 Astra a minus-one-minute test before porting a rota"
 description: "A shift starting one minute before midnight exposes a rounding decision in a Java to Python port. Try both implementations against the same examples."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"handbook"}
 tags: ["Applied AI","GPT-6.3 Astra","Java","Python"]
@@ -36,7 +37,7 @@ for m in [-31, -30, -1, 0, 29, 30]:
 
 Java integer division truncates towards zero. Python’s `//` rounds these integer quotients down. Dividing the magnitude and restoring the sign reproduces the legacy calculation in Python. Java’s `Math.floorDiv` implements the interval rule.
 
-Look at two rows. At −30 both answers are −1. At −31 they are −1 and −2. For half-hour slots that include the left endpoint and exclude the right, −31 belongs in [−60, −30).
+Look at two rows. At −30 both answers are −1. At −31 they are −1 and −2. For half-hour slots that include the left endpoint and exclude the right, −31 belongs in [−60, −30). For offset `m` and slot `b`, check `30 * b <= m < 30 * (b + 1)` on each row. With `m = -1`, the legacy slot 0 violates the lower bound.
 
 ## A brief for the coding assistant
 

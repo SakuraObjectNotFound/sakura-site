@@ -2,6 +2,7 @@
 title: "Can a live video assistant follow a correction mid-sentence?"
 description: "A three-round test for GPT-Live and Gemini Live separates interruption handling, visual updates and references to earlier objects."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"news","eventDate":"2026-12-18","source":"https://openai.com/index/introducing-gpt-live-1-2","publisher":"OpenAI · Google"}
 tags: ["AI News","GPT-Live","Gemini","Multimodal"]
@@ -30,7 +31,7 @@ Frame the paper and coin tightly. Start each round with the coin in A and use th
 | Picture only | Move the coin silently to B. After the answer, ask “And now?” | Is B the first answer? |
 | Both | Slide the coin into B as you say “First the old position, then the new one.” | Does it give A and B in that order? |
 
-Give the first answer its own column. Put corrections after a follow-up in another. The extra prompt is part of the cost of using the tool. Repeat each round three times and note the device, connection, model and date.
+Return the coin to A and repeat the same opening prompt before every trial. In the silent-move round, score the first reply after asking where the coin is now. Give the first answer its own column. Put corrections after a follow-up in another. The extra prompt is part of the cost of using the tool. Repeat each round three times and note the device, connection, model and date.
 
 ## Making sense of a puzzling result
 

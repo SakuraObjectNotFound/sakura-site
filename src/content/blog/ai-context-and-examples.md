@@ -2,6 +2,7 @@
 title: "Why moving an example can change the answer"
 description: "Explore tokens, context windows and demonstrations in a repeatable prompt experiment."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -15,7 +16,7 @@ Put “leave absent dates blank” at the top of a page and ask about an undated
 
 With one tokenizer, assume a 4,096-token window, 512 reserved for output and 384 for instructions and message formatting. That leaves 3,200 for material. A 3,100-token source plus a 160-token demonstration exceeds the allowance by 60. A service may reject the request or an application may trim the input.
 
-Substitute equal-length filler to test rule placement. Fix placement and replace the filler with a correct demonstration. Then fit the input within budget and check one marker at each end. Save what was sent before diagnosing instruction following.
+Trim the source to at most 3,040 tokens first, leaving 160 tokens free in both conditions. Use equal-length filler and vary only the rule position. Then fix the position and swap the filler for the demonstration. Retokenize each complete request to check the budget and verify that both end markers were sent.
 
 <span id="case-ai-glossary-what-is-a-token"></span>
 

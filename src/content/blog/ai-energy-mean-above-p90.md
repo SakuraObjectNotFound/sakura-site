@@ -2,6 +2,7 @@
 title: "How can average electricity use per AI request exceed the 90th percentile?"
 description: "Ten observations explain the gap between the mean, median and P90 in OpenAI’s July sample of electricity and water use."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"news","eventDate":"2026-12-09","source":"https://openai.com/index/how-much-water-and-electricity-does-ai-use","publisher":"OpenAI"}
 tags: ["AI News","OpenAI","Statistics","Inference"]
@@ -24,7 +25,7 @@ Write 1 on each of eight slips. Put 2 and 30 on the remaining two. Treat the num
 | P90 | Take the ninth slip using the nearest-rank method | 2 |
 | Mean | Divide the total of 40 by 10 | 4 |
 
-Change the last slip from 30 to 60. The ninth slip stays put while the mean rises to 7. One large job can pull the two measures apart. Some spreadsheet functions interpolate between ranks. Small samples make that choice particularly visible, so label the method in the sheet.
+Change the last slip from 30 to 60. The ninth slip stays put while the mean rises to 7. One large job can pull the two measures apart. Some spreadsheet functions interpolate between ranks. Small samples make that choice particularly visible, so label the method in the sheet. For example, one linear convention locates P90 at position `1 + (10 − 1) × 0.9 = 9.1`. Before the change, it gives `2 + 0.1 × (30 − 2) = 4.8` watt-hours. Compare rank conventions before questioning the data.
 
 ## Check the units before estimating a total
 

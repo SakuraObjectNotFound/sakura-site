@@ -2,6 +2,7 @@
 title: "Map a model’s point back through a padded image"
 description: "Place a 640 × 320 image on a square canvas and test the edges where padding can be mistaken for a product location."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["Engineering","Java","Vision","Coordinates"]
 featured: false
@@ -47,7 +48,7 @@ public class ImagePoint {
 | 239 | Row 318 |
 | 240 | Bottom padding |
 
-Why does the last valid integer reach only row 318? Each whole unit on the canvas spans two original rows. Try `original(160, 239.5, 640, 320, 320)` and you get `320,319`. Casting the model coordinate to an integer early loses that half unit.
+The largest valid integer y on the canvas is 239. The corresponding row index in the original is (239 − 80) ÷ 0.5 = 318. Each whole unit on the canvas spans two original rows. Try `original(160, 239.5, 640, 320, 320)` and you get `320,319`. Casting the model coordinate to an integer early loses that half unit.
 
 Portrait images put the padding on the sides. Store the actual resized dimensions and top-left offset with the image. Odd padding can leave an extra pixel on one side. Check the bounds before clipping to keep predictions in blank space from snapping to the outermost box.
 

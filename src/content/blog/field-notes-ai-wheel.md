@@ -2,7 +2,7 @@
 title: "Test an old Python call against a new signature"
 description: "Bind one Python call to three versions of a function signature to decide which upgrades need integration tests."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Python", "AI Tooling", "Testing"]
 draft: false
 featured: false
@@ -51,7 +51,7 @@ After binding succeeds, give each version the same test input in an isolated env
 
 Put [two accelerate signature changes](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0&with=ai-wheel-accelerate-1-16-0#inspect) side by side and copy the fully qualified names. The loader in 1.13.0 and the estimator in 1.16.0 sit on different call paths. They tell two separate upgrade stories.
 
-Add one combination to the rollback test, the old package with the new configuration. Check whether `cpu_offload` saved by the new release reaches the old function. If a wrapper drops unknown arguments, the call may succeed. Measure memory on the device to see whether the setting took effect.
+Add one combination to the rollback test, the old package with the new configuration. Check whether `cpu_offload` saved by the new release reaches the old function. If a wrapper drops unknown arguments, the call may succeed. Measure memory on the device to see whether the setting took effect. Also try `signature(old).bind("demo/", cache=True)`. The old signature rejects the keyword. Testing in this direction tells you whether a rollback needs to revert the configuration too.
 
 ## Reflections
 

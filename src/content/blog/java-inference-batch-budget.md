@@ -2,6 +2,7 @@
 title: "How many requests will fit? From padding to the KV cache"
 description: "Work through a mixed batch and account for useful tokens, attention, cache pages and a memory floor."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "用同一批长短请求，分别算出有效词元、注意力范�
 ---
 
 Four emails of 17, 17, 17 and 65 tokens occupy 116 of 260 slots in a rectangular batch. Run the longest on its own and the other three together and you need just 116 slots. Give each email private 16-token cache pages, though, and both schedules need eleven pages. Shorten the last email by one token and see which bill falls by a whole page.
+
+Keep two calculations side by side. The padded batch occupies 4 × 65 = 260 slots. For private cache pages, round each request up separately. The three short emails take two pages each and the long one takes five, for 11 in total. Shortening the long email from 65 to 64 tokens releases its entire fifth page.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-token-occupancy`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

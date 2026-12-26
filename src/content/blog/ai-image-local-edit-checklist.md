@@ -2,6 +2,7 @@
 title: "Change the mug colour and check what else moved"
 description: "Use a photograph you own, three editing instructions and two comparison crops to check lettering, outlines and framing after a local edit."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"prompts"}
 tags: ["Applied AI","Google","Image editing","Prompting"]
@@ -26,7 +27,7 @@ For C, describe the surface. “Keep the reflection along the upper left of the 
 
 ## Inspect two small crops
 
-Align each output with the original, preserving aspect ratio. Record any change in framing before comparing objects. Enlarge the card and check each character of “Stand 17”. Then enlarge the handle against the grid and measure the distance from its rightmost edge to the nearest line.
+Align each output with the original, preserving aspect ratio. Record any change in framing before comparing objects. Enlarge the card and check each character of “Stand 17”. Then enlarge the handle against the grid and measure the displacement of its rightmost edge against the same grid line in both images. Choosing the nearest line afresh could hide a shift of one whole square.
 
 | Check | Acceptance condition | Example failure |
 | --- | --- | --- |

@@ -2,6 +2,7 @@
 title: "Codex 改了统计口径，审核人看得出来吗？"
 description: "读 OpenAI 的研究员问卷，用一张配送报表复算两种准时率，找出代码审核中最容易漏掉的决定。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"news","eventDate":"2026-12-18","source":"https://openai.com/index/human-oversight-of-ai-research","publisher":"OpenAI"}
 tags: ["AI 资讯","OpenAI","Codex","Evaluation"]
@@ -17,7 +18,7 @@ draft: false
 
 12 月 18 日，OpenAI 发表了[一项内部研究](https://openai.com/index/human-oversight-of-ai-research)。研究人员针对自己最近一段 Codex 会话作答，从三个选项中找出助手实际做出的决定，也可以表示拿不准或没看懂题目。
 
-94 人共回答了 540 道理解题。研究团队单独拿出 266 次实际尝试作答的记录，其中约 45% 答对了。另一个值得注意的数字来自受访者认为最重要的决定。对这些题目，他们较少表示犹豫，尝试作答时的正确率约为 51%。
+94 人留下 540 条理解题记录。剔除拿不准、看不懂和跳过的记录，剩下 266 次明确选择，其中约 45% 答对了。另一个值得注意的数字来自受访者认为最重要的决定。对这些题目，他们较少表示犹豫，尝试作答时的正确率约为 51%。
 
 这两个比例衡量的是人在特定问卷里辨认助手行为的能力。要评估代码本身的正确率，还得拿到任务要求和实际结果。把 45% 写成“Codex 写对了多少代码”，就已经换了一道题。
 

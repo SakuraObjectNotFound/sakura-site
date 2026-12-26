@@ -2,7 +2,7 @@
 title: "Java 开发者转 AI 工程：从辅助编程到第一个应用"
 description: "从现有的 Spring Boot 接口出发，逐步加入模型调用、文档检索和带参数校验的工具。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
@@ -21,6 +21,8 @@ draft: false
 选一个模型服务商，将 API 密钥放在环境变量或密钥管理服务中。用 Spring AI 的 `ChatClient` 接收问题并返回结果。先记录请求耗时、失败类型和模型版本，再为超时、重试和调用费用设置边界。不同 Spring AI 版本的 starter 与配置可能不同，参考对应版本的[官方文档](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html)。
 
 练习任务：做一个“解释 Java 异常”的接口。准备十条脱敏异常日志和预期要点，比较模型回答是否包含正确原因、排查步骤和不确定性。模型输出需要服务端校验；它可能给出看似合理的错误结论。
+
+例如，先给出一段只有 `NullPointerException` 和一行调用栈的日志。合格的回答应指出出错位置，说明还缺哪些变量值，避免断言某个对象一定为空。再补上对应源码和脱敏输入，检查回答能否据此缩小范围。把两次输入和评分标准一起保存。
 
 ## 第三阶段：加入自己的资料
 

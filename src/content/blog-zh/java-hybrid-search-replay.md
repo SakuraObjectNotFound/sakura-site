@@ -2,6 +2,7 @@
 title: "混合检索复盘，为什么两份榜单都没排第一的文档赢了"
 description: "手算倒数排名融合，再沿过滤、去重、重排与上下文预算追一遍证据。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI News", "langchain4j", "AI Engineering", "AI"]
 draft: false
@@ -23,7 +24,7 @@ draft: false
 
 设 k=4，两张榜都取前五时，B 得到 2/9，超过各自的第一名。若只把向量候选数降到四，B 的总分变成 1/9。A 和 F 同得 1/5。这里还要指定同分时的次序，例如按文档编号升序。调大 k 无法补回没进榜的那份证据。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-rffusion`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-rffusion`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。包里提供五个标有源码路径的本地算例。前面的双榜表格可手算，涉及 Milvus 的两节需要另备索引和查询环境。
 
 <span id="case-release-lab-hybrid-filter-both-branches"></span>
 

@@ -2,7 +2,7 @@
 title: "用 Java 查一笔订单，读懂 MCP 和 Skill"
 description: "通过一次订单查询区分模型提出的调用、Java 服务执行的操作、MCP 连接和可复用的技能说明。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
@@ -26,7 +26,7 @@ draft: false
 
 ## 用 Java 17 区分两种空值
 
-把下面的例子保存为 `OrderReply.java`，运行 `java OrderReply.java`。这里把样本限定为已发货的订单。`visible` 表示当前顾客能否查看订单，`estimate` 表示承运商有没有给出日期。两种情况都可能得到空日期，客服的回答却完全不同。
+使用 JDK 17 或更新版本。把下面的例子保存为 `OrderReply.java`，运行 `java OrderReply.java`。这里把样本限定为已发货的订单。`visible` 表示当前顾客能否查看订单，`estimate` 表示承运商有没有给出日期。两种情况都可能得到空日期，客服的回答却完全不同。
 
 ```java
 import java.time.LocalDate;

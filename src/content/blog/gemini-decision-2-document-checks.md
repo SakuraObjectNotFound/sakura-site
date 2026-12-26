@@ -2,6 +2,7 @@
 title: "Gemini Decision 2 and the blank signature line"
 description: "Test a document routing rule on three purchase orders, including one with a missing page."
 pubDate: "2026-12-19"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-19"
 ai: {"kind": "news", "eventDate": "2026-12-15", "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/", "publisher": "Google"}
 tags: ["AI News", "Google", "Gemini"]
@@ -16,7 +17,7 @@ In its [15 December announcement](https://blog.google/innovation-and-ai/models-a
 
 ## Check visibility first
 
-Prepare three fictional orders with identical first pages. Vary the second page. First check the page numbers, then visibility of the designated box, then the presence of handwriting in that box.
+Prepare three fictional orders with identical first pages. Attach a signed second page to A and an unsigned one to B. Submit only the first page for C. First check the page numbers, then visibility of the designated box, then the presence of handwriting in that box.
 
 | Order | Evidence | Next step |
 | --- | --- | --- |
@@ -24,7 +25,7 @@ Prepare three fictional orders with identical first pages. Vary the second page.
 | B | Both pages, entire box visible and empty | Ask for a signature |
 | C | Only page one arrived | Ask for the missing page |
 
-Crop the bottom right corner from the second page of A and try again. The page count still passes. If the box has disappeared, route the file to the insufficient-evidence queue. A visible mark alone cannot establish authenticity.
+Crop the bottom right corner from the second page of A and try again. The page count still passes. If the box has disappeared, route the file to the insufficient-evidence queue. A visible mark alone cannot establish authenticity. For the cropped A, score page completeness, box visibility and handwriting as “yes, no, unknown”. Recording “no” in the last field could trigger a needless request for a signature.
 
 ## The cost of asking three questions
 

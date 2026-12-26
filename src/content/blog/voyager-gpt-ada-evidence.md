@@ -2,6 +2,7 @@
 title: "What did GPT-Ada contribute to the first Voyager projects?"
 description: "Read the physics and game projects side by side. Track the inputs, the work attributed to GPT-Ada and the tests that still belong to people."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"news","eventDate":"2026-12-21","source":"https://openai.com/index/voyager","publisher":"OpenAI"}
 tags: ["AI News","OpenAI","Voyager","GPT-Ada"]
@@ -38,7 +39,7 @@ I would keep the word *preprint* in a headline or opening paragraph. It tells re
 
 Suppose a team asks an assistant to turn a flowchart into an interactive screen. Record how long it took to prepare the flowchart. Then log three times. When did the model receive it? When could someone first click through the screen? When did a colleague first complete the flow independently? Count the revisions too.
 
-In a trial that starts at 10:00, a first draft at 10:20 and an independent completion at 11:05 give us two useful measurements. Generation took 20 minutes. Getting the result into someone else’s hands took another 45. Start a second tool with the same flowchart to make the comparison meaningful.
+In a trial that starts at 10:00, a first draft at 10:20 and an independent completion at 11:05 give us two useful measurements. Time to first draft was 20 minutes. Time to an independent completion was 65 minutes, including a further 45 that may cover waiting, handover and revisions. Start a second tool with the same flowchart to make the comparison meaningful.
 
 ## Reflection
 

@@ -2,6 +2,7 @@
 title: "助手隔天接手任务，还记得哪一版事实"
 description: "拿一次改期任务核对记忆更新、跨应用交接和版本追踪。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News"]
 draft: false
@@ -22,7 +23,7 @@ EvoArena 关注环境改变后的记忆。最有用的对照是只改一个条�
 
 第一轮告诉助手报表周五提交、发给财务组。下一轮只把截止日期改到周三。第三轮请它起草一份提醒，同时写明收件人和日期。
 
-分别给“周三”和“财务组”打分。只改对日期却忘了收件人，说明这次更新还影响了原本应保留的信息。
+分别给“周三”和“财务组”打分。若收件人缺失，再用同一份初始记录跑一轮，这次不改截止日期。两轮都漏掉财务组，就还不能把遗漏归因于日期更新。
 
 [EvoArena: Tracking Memory Evolution for Robust LLM Agents in Dynamic Environments · arXiv v1 · 2026-06-11](https://arxiv.org/abs/2606.13681v1)
 

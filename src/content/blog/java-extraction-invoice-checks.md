@@ -2,6 +2,7 @@
 title: "Catching a plausible but wrong invoice in Java"
 description: "Check fields, line items, supporting text and repair attempts before accepting an invoice."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Structured Output"]
 draft: false
@@ -10,7 +11,7 @@ summaryZh: "按字段、行项目、原文证据和修复次数逐层检查，�
 
 Invoice A17 has two rows with the same item name. The first lists two cartons of twelve. The second adds two free pieces. A model returns quantity 4, price 30 and total 120. The arithmetic works despite a lost unit. Retain source row, billing unit and gift status in the fixture and decide which rows can be priced before adding them up.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-citation-ids`, run `java CitationIds.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-citation-ids`, run `java CitationIds.java` and compare the result with `expected.txt`. The two archive directories for this article are `java-citation-ids` and `java-bounded-repair`. The first seven listings are self-contained. Save each in a separate `.java` file named after its class.
 
 <span id="case-java-required-fields"></span>
 

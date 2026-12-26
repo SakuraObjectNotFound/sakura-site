@@ -2,6 +2,7 @@
 title: "Three agents, three repositories. Which change ships first?"
 description: "Plan a field rename in four deployments, identify stranded clients after each change and rehearse a rollback."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"roles"}
 tags: ["Role Skills","Engineering","Agents","API design"]
@@ -39,7 +40,7 @@ for bridge in (False, True):
         print(bridge, name, check(state))
 ```
 
-In the first run the affected lists contain web, then batch and web, then nobody. Two incompatible states precede the green finish. The second run makes the service supply both names first. It upgrades the website and the batch job before withdrawing the old name. Every check should return an empty list.
+In the first run, the web release breaks web alone. The batch release leaves both batch and web missing a field. Only the API release clears the list. Two incompatible states precede the green finish. The second run makes the service supply both names first. It upgrades the website and the batch job before withdrawing the old name. Every check should return an empty list.
 
 ## Add four rows to the release plan
 

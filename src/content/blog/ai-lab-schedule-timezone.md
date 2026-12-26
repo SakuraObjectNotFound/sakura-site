@@ -8,7 +8,7 @@ tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
 summaryZh: "两个时区都说「明天」，说的是同一天吗？在纸上重放会议助手的一次日历查询。"
-updatedDate: "2026-12-22"
+updatedDate: "2026-12-26"
 ---
 
 ## One instant on two calendars
@@ -52,7 +52,7 @@ The first two instants differ by one second and the arguments differ by a day. R
 
 At 17:30 UTC on 3 February, a colleague at UTC+8 has passed midnight. The requester at UTC−8 is still on 3 February. For that requester, all of tomorrow runs from midnight on 4 February to midnight on the fifth. The target calendar sees 16:00 on the fourth through 16:00 on the fifth.
 
-A date-only lookup for the fourth misses sixteen hours. Query both days and select events overlapping the requested interval, including its start and excluding its end. Retain the wording, chosen zone and interval for confirmation. Derive both boundaries in a named zone for cities with clock changes. Fixed offsets serve this fixture.
+A date-only lookup for the fourth misses sixteen hours. If each date returns all events overlapping that day, query both dates and deduplicate by occurrence ID. Keep events with positive duration when `eventStart < queryEnd` and `eventEnd > queryStart`. A start-date-only API also needs a way to find events that began on earlier days. Retain the wording, chosen zone and interval for confirmation. Derive both boundaries in a named zone for cities with clock changes. Fixed offsets serve this fixture.
 
 [Python date and time types](https://docs.python.org/3.13/library/datetime.html)
 

@@ -2,6 +2,7 @@
 title: "同一份模型换环境，第一处分歧在哪里"
 description: "沿依赖、原生库、图像切块、模板和数值输出排查迁移故障。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "peft", "Java", "onnxruntime", "transformers"]
 draft: false
@@ -9,7 +10,7 @@ draft: false
 
 固定一张 32 × 32 的图，配一句“读出左上角”。先让原环境导出依赖版本、处理器配置、切块数和词元序列，再在目标环境逐项对照。若按边长 16 且无重叠切出四块，而另一边先缩放到了 48 × 48，就该从预处理开始排查。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-patch-count`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-patch-count`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。本文在包里用到的是图像分块示例。Python 依赖、ONNX Runtime 原生库和 WebGPU 行为要在目标环境中分别验证。
 
 <span id="case-release-lab-peft-dependency-floor"></span>
 

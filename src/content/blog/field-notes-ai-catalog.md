@@ -2,7 +2,7 @@
 title: "What does halving a prompt save over a month?"
 description: "Use one historical price list to separate the effects of a shorter prompt and an extra retry."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["AI Engineering", "Model Catalog", "Evaluation"]
 draft: false
 featured: false
@@ -32,7 +32,7 @@ Choose some summaries with known answers and check the dates, amounts and respon
 
 ## How many retries can the savings pay for?
 
-The saving per document is $0.0049152 and a full retry costs $0.0146304. Dividing gives about 33.60%. For 10,000 documents there is room for 3,359 full retries. The 3,360th takes the model bill past the original budget.
+The saving per document is $0.0049152 and a full retry costs $0.0146304. Dividing gives about 33.5958%. Multiply by 10,000 before rounding down. Rounding the percentage to 33.60% first would allow one retry too many. For 10,000 documents there is room for 3,359 full retries. The 3,360th takes the model bill past the original budget.
 
 Before switching models, open [two snapshots from the same day](/labs/ai-catalog/?case=ai-catalog-2026-02-alibaba-qvq-max&with=ai-catalog-2026-02-alibaba-qwen-max#inspect). Hold input, output and request count fixed while comparing rates. Then replay a batch of real documents and count how many summaries each model sends back for human editing.
 

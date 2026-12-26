@@ -2,6 +2,7 @@
 title: "Reconstructing a missing turn in a chat history"
 description: "Rebuild a question with attachments from roles, ordered parts and summary boundaries."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Chat Sessions", "AI News", "langchain4j"]
 draft: false
@@ -10,7 +11,7 @@ summaryZh: "沿着消息角色、部件顺序和摘要边界，重建一次带�
 
 An image is followed by “old price on the left” and “quote the right one”. Concatenating the text and moving the image last preserves every word but can change the reference. Number turns, messages and parts separately. Start replay at the summary boundary and inspect the first raw message the model receives.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-roles`, run `java SessionRoles.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-roles`, run `java SessionRoles.java` and compare the result with `expected.txt`. The six sections with source paths have runnable examples in the archive. To reproduce the two simultaneous opening messages, use your own session store and two writers.
 
 <span id="case-java-session-roles"></span>
 

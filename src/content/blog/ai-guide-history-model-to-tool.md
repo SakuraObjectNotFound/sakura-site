@@ -6,7 +6,7 @@ firstPublished: 2026-12-12
 ai: {"kind": "guide", "topic": "history"}
 tags: ["AI Guide", "AI foundations"]
 featured: false
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 draft: false
 summaryZh: "「周五能请假吗？」一句话从 Transformer 问到工具调用。看看模型什么时候读懂了你，什么时候才查得到假期余额。"
 ---
@@ -21,7 +21,7 @@ The 2017 Transformer paper introduced an architecture built around attention. Th
 
 ## Check the result
 
-Put the policy in the evidence box and source the balance from an authorised lookup. An answer can use conclusion, supporting text and missing facts as its format. You still need the submission date and applicable policy. The organisation’s approval process decides whether leave is granted.
+Put the policy in the evidence box and source the balance from an authorised lookup. An answer can use conclusion, supporting text and missing facts as its format. Ask which Friday the user means and when they plan to submit the request. Check whether the policy counts business days or calendar days. The organisation’s approval process decides whether leave is granted.
 
 ## Sources
 

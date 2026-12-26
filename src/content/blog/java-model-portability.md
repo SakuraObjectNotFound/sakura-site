@@ -2,6 +2,7 @@
 title: "Finding the first divergence after a model move"
 description: "Compare dependencies, native libraries, image patches, templates and numeric outputs in order."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "peft", "Java", "onnxruntime", "transformers"]
 draft: false
@@ -10,7 +11,7 @@ summaryZh: "沿依赖、原生库、图像切块、模板和数值输出排查�
 
 Pair a 32 × 32 image with “read the top left”. Export dependencies, processor configuration, patch count and token IDs in the original environment. Compare them in order. Non-overlapping patches of side 16 give four patches, but resizing to 48 × 48 first gives nine. Start with preprocessing in that case.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-patch-count`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-patch-count`, run `java Demo.java` and compare the result with `expected.txt`. The archive covers the patch-count example in this article. Check Python dependencies, the ONNX Runtime native library and WebGPU behaviour separately in your target environments.
 
 <span id="case-release-lab-peft-dependency-floor"></span>
 

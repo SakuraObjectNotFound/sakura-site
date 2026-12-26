@@ -2,6 +2,7 @@
 title: "When a tool returns half a table"
 description: "Match asynchronous results and track terminal state, pagination and truncation before reporting totals."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Tool Calling"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "给异步结果配对，区分终态、分页和截断，避免把�
 ---
 
 A warehouse has 23 rows at ten per page. The call budget buys two pages. Page two arrives first and page one succeeds later. Calling the subtotal for twenty rows the inventory total would mislead a buyer even with perfect transcription. Return call IDs, covered range, continuation cursor and stop reason alongside the figures.
+
+Try a second replay in which one primary key occurs on both pages. You received 20 rows but only 19 distinct records. You can report four missing records only if the total of 23 and both pages refer to the same snapshot.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-tool-budget`, run `java ToolBudget.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

@@ -29,7 +29,7 @@ Google 在 12 月 22 日刊出的访谈里，请 Melvin Johnson 介绍 Gemini �
 | 中文岗位页 | 直达中文专题的岗位章节 | 专题 |
 | 英文岗位页 | 直达英文专题的岗位章节 | 专题 |
 
-以 Java 岗位为例，章节标识是 `#case-ai-roles-java-integrator`。旧收藏要多带 `?from=ai-roles-java-integrator`。这个参数会影响页面选择的讨论和收藏记录。对一个只检查 HTTP 200 的评分器，三条路径看起来完全相同。
+以 Java 岗位为例，章节标识是 `#case-ai-roles-java-integrator`。旧收藏要多带 `?from=ai-roles-java-integrator`。这个参数会影响页面选择的讨论和收藏记录。对一个只检查 HTTP 200 的评分器，三条路径看起来完全相同。要复测旧收藏，请看跳转后的完整地址，查询参数应放在章节标识前面，即 `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`。
 
 ## 隐去作者，给两份补丁评分
 

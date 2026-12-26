@@ -2,6 +2,7 @@
 title: "How to tell whether a prompt revision helped"
 description: "Build boundary cases and a held-out set around a delivery email."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Prompting", "Evaluation"]
 draft: false
@@ -37,7 +38,7 @@ The next meeting is when the team will choose a signer. The email leaves the sig
 
 ### Change a single sentence
 
-Replace the second sentence with “The printer has confirmed Friday delivery in writing.” Run the prompt again. Only the status and evidence in the delivery row should change. Keep both emails as test cases for your next revision.
+Replace the second sentence with “The printer has confirmed Friday delivery in writing.” Run the prompt again. Keep the printer and Friday in the delivery row. Change the status to “confirmed” and quote “confirmed Friday delivery in writing” as evidence. The other two rows should remain unchanged. Keep both emails as test cases for your next revision.
 
 <span id="case-ai-guide-examples-edge-cases"></span>
 

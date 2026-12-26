@@ -2,6 +2,7 @@
 title: "An agent found the old decision and still got it wrong"
 description: "Four fictional engineering notes and a short Python exercise measure evidence retrieval, ranking and the cost of reading each result."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Hugging Face","Retrieval","Python"]
@@ -16,7 +17,7 @@ Hugging Face’s [recall-eval](https://huggingface.co/blog/recall-eval) locates 
 
 ## Label the notes before you score the search
 
-The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. First ask which duration the team adopted for product pages. Both the approval and deployment name 24 hours, so both go into `gold`.
+The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. First ask what cache duration the notes specify for product pages. Both the approval and deployment name 24 hours, so both go into `gold`.
 
 Run this small exercise in Python 3. Each ranking contains two messages. The first number after the list is the position of the earliest valid hit, with zero for a miss. The last number counts the characters in the two messages combined.
 
@@ -41,7 +42,7 @@ Character count is a rough measure of reading effort. A model’s token count us
 
 ## Change one verb and score again
 
-Now ask which message proves that the change **shipped**. Reduce `gold` to just `m3` and rerun the same rankings. The second pair now misses too. Evidence of approval and evidence of deployment answer different questions.
+Now ask which message proves that the change **shipped**. Reduce `gold` to just `m3` and rerun the same rankings. The second pair now misses too. Evidence of approval and evidence of deployment answer different questions. The first ranking still hits at 2. The other two return 0. The number of rankings with a hit fell from two to one even though the retriever moved no messages.
 
 ## Reflection
 

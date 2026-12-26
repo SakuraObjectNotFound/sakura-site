@@ -2,6 +2,7 @@
 title: "Two limits for a Java document importer, one for a page and one for the book"
 description: "Reproduce two parser limits with a Java Reader. Locate the offending page and check that rejected documents leave the index unchanged."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","Java","LangChain4j","RAG"]
 featured: false
@@ -58,7 +59,7 @@ The first document lands exactly on both limits and stores two pages. The second
 
 ## Move the buffer boundary
 
-Change the buffer size from three to one, then eight. The error categories and stored counts should stay the same. Next, replace `abcd` in the first input with four grinning face emoji. Java uses UTF-16 and each of those emoji takes two `char` units. A product that counts visible symbols needs its own definition of length.
+Change the buffer size from three to one, then eight. The error categories and stored counts should stay the same. Next, replace `abcd` in the first document with four copies of `😀`. Those eight UTF-16 code units exceed both the six-unit page limit and the four units left in the document budget. With a three-unit buffer, the second read of page two trips `total 2`. With an eight-unit buffer, both budgets fail on one read and the first check reports `page 2`. Both runs reject the document and print `stored 0` three times. For a stable error label, compare the positions of the first violations and specify how to break ties.
 
 Apply resource limits early in a real parser. Our program receives extracted text and checks downstream behaviour. For large imports, stage chunks under a batch identifier. Keep searches pointed at the completed version until the new batch is ready. Clean up a failed batch separately.
 

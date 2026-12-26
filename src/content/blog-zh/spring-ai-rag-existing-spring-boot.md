@@ -2,7 +2,7 @@
 title: "Spring Boot 存量项目接入 Spring AI RAG 与 pgvector"
 description: "在已有的 Spring Boot 服务中用 Spring AI 和 pgvector 完成文档入库、检索、回答和出处核对。"
 pubDate: 2026-12-01
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "RAG", "pgvector", "Spring Boot", "Java"]
 featured: true
 draft: false
@@ -16,7 +16,7 @@ draft: false
 
 两个接口，一个数据库：
 
-1. `POST /api/documents`：把文本切块、向量化，写进 pgvector。
+1. `POST /api/documents`：接收已切好的文本块、生成向量，写进 pgvector。
 2. `POST /api/ask`：把问题向量化，检索最相关的几块，拼成上下文让模型回答。
 
 链路由三个环节组成：文档入库、按租户或权限过滤检索、基于检索上下文生成回答。授权租户来自经过验证的 JWT claim；向量查询在取回文档时执行租户过滤。
@@ -45,10 +45,10 @@ draft: false
     <groupId>org.springframework.ai</groupId>
     <artifactId>spring-ai-starter-vector-store-pgvector</artifactId>
   </dependency>
-    <dependency>
-      <groupId>org.springframework.boot</groupId>
-      <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
-    </dependency>
+  <dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+  </dependency>
   <dependency>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-jdbc</artifactId>
@@ -74,7 +74,7 @@ services:
       POSTGRES_USER: rag
       POSTGRES_PASSWORD: rag
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
@@ -95,7 +95,7 @@ CREATE EXTENSION IF NOT EXISTS vector;
 ```yaml
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/rag
+    url: jdbc:postgresql://127.0.0.1:5432/rag
     username: rag
     password: rag
   ai:
@@ -110,15 +110,15 @@ spring:
           model: text-embedding-3-small
 ```
 
-`text-embedding-3-small` 是 1536 维。换 embedding 模型时，必须重新嵌入整个语料并改列维度；混着两套向量用，检索质量会悄悄崩掉。
+示例按 `text-embedding-3-small` 的 1,536 维输出建表。切换到不同的嵌入空间时，用新模型重建语料向量，查询端和文档端一起切换版本。只有输出维度变化时才需要同步更改列维度与 `.dimensions(...)`，两个模型维度相同也可能互不兼容。
 
 ### 身份认证与租户范围
 
 API 接受配置 issuer 签发的 bearer token，并校验 token 面向的 audience。Spring Security 在请求到达 Controller 前验证 token。身份提供方在 tenant_id claim 中放入调用者获准访问的租户；请求 JSON 只携带文档文本或问题。
 
-Spring Boot 从环境变量读取 issuer 和 audience：
+Spring Boot 从环境变量读取 issuer 和 audience。若把下面这段配置和数据源放在同一份 YAML 中，将 `security` 合并到已有的 `spring` 键下。
 
-```
+```yaml
 spring:
   security:
     oauth2:
@@ -133,9 +133,9 @@ Resource Server starter 会验证 token 签名和标准时间声明；audience �
 
 下方代码片段省略了 import 和 package 声明。完整类定义见配套的 [RAG 示例仓库](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector)。
 
-以下过滤链要求每个路由通过认证，并使用无状态 bearer token：
+示例只接受 bearer token。导入文档额外要求令牌带有 `documents.write` 范围，普通问答账号无需写权限。下面假定 Controller 的类级路径为 `/api`。已有登录页面或 Cookie 会话的服务应把这些规则合入现有安全配置，保留页面的 CSRF 防护。
 
-```
+```java
 @Configuration
 class SecurityConfig {
 
@@ -144,7 +144,9 @@ class SecurityConfig {
     return http
         .csrf(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-        .authorizeHttpRequests(authorize -> authorize.anyRequest().authenticated())
+        .authorizeHttpRequests(authorize -> authorize
+            .requestMatchers(HttpMethod.POST, "/api/documents").hasAuthority("SCOPE_documents.write")
+            .anyRequest().authenticated())
         .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
         .build();
   }
@@ -153,14 +155,16 @@ class SecurityConfig {
 
 从已验证的 JWT 读取租户，并在构造 metadata filter 前校验格式：
 
-```
-static String requireTenantId(Jwt jwt) {
-  Object tenantClaim = jwt.getClaims().get("tenant_id");
-  if (!(tenantClaim instanceof String tenantId)
-      || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
-    throw new AccessDeniedException("Token must contain a valid tenant_id claim");
+```java
+final class TenantIdentity {
+  static String requireTenantId(Jwt jwt) {
+    Object tenantClaim = jwt.getClaims().get("tenant_id");
+    if (!(tenantClaim instanceof String tenantId)
+        || !tenantId.matches("[a-zA-Z0-9_-]{1,64}")) {
+      throw new AccessDeniedException("Token must contain a valid tenant_id claim");
+    }
+    return tenantId;
   }
-  return tenantId;
 }
 ```
 
@@ -168,7 +172,7 @@ static String requireTenantId(Jwt jwt) {
 
 Controller 接收 Spring Security 已验证的 principal：
 
-```
+```java
 @PostMapping("/ask")
 public Answer ask(@RequestBody AskRequest request, @AuthenticationPrincipal Jwt jwt) {
   String tenantId = TenantIdentity.requireTenantId(jwt);
@@ -178,7 +182,7 @@ public Answer ask(@RequestBody AskRequest request, @AuthenticationPrincipal Jwt 
 
 文档入库使用同一身份路径：
 
-```
+```java
 @PostMapping("/documents")
 public void ingest(@RequestBody IngestRequest request, @AuthenticationPrincipal Jwt jwt) {
   String tenantId = TenantIdentity.requireTenantId(jwt);
@@ -186,11 +190,13 @@ public void ingest(@RequestBody IngestRequest request, @AuthenticationPrincipal 
 }
 ```
 
-请求记录只携带内容字段：
+请求只携带内容字段，响应包含回答和检索来源。下面每个类型只需定义一次。
 
-```
+```java
 record ChunkRequest(String text, String source) {}
+record IngestRequest(List<ChunkRequest> chunks) {}
 record AskRequest(String question) {}
+record Answer(String answer, List<String> sources) {}
 ```
 
 请求体没有租户标识。Spring AI 的 FilterExpressionBuilder 会构造类型化 metadata 表达式；详见 [Spring AI 1.0 metadata filter 文档](https://docs.spring.io/spring-ai/reference/1.0/api/vectordbs.html)。
@@ -213,13 +219,11 @@ class VectorStoreConfig {
 }
 ```
 
-数据量大了要调 HNSW 的 `m`、`ef_construction` 和查询时的 `ef_search`。默认值撑几十万块还行，上千万块就不够了。
+调参前用固定问题集和真实的租户筛选条件，分别记录精确检索与 HNSW 的返回条数、Recall@5 和 p95 延迟。先试查询时的 `ef_search`，仍不能达标再评估改动 `m`、`ef_construction` 后的重建时间和空间开销。
 
 ## 入库
 
 ```java
-record ChunkRequest(String text, String source) {}
-
 @Service
 public class IngestionService {
 
@@ -230,6 +234,11 @@ public class IngestionService {
   }
 
   public void ingest(List<ChunkRequest> chunks, String tenantId) {
+    if (chunks == null || chunks.isEmpty() || chunks.stream().anyMatch(chunk ->
+        chunk == null || chunk.text() == null || chunk.text().isBlank()
+            || chunk.source() == null || chunk.source().isBlank())) {
+      throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid document chunks");
+    }
     List<Document> documents = chunks.stream()
         .map(chunk -> new Document(
             chunk.text(),
@@ -271,6 +280,9 @@ public class RagService {
         .build();
 
     List<Document> documents = vectorStore.similaritySearch(request);
+    if (documents.isEmpty()) {
+      return new Answer("I don't know based on the provided context.", List.of());
+    }
     String context = documents.stream()
         .map(Document::getText)
         .collect(Collectors.joining("\n\n---\n\n"));
@@ -291,7 +303,10 @@ public class RagService {
         .content();
 
     List<String> sources = documents.stream()
-        .map(document -> String.valueOf(document.getMetadata().get("source")))
+        .map(document -> document.getMetadata().get("source"))
+        .filter(String.class::isInstance)
+        .map(String.class::cast)
+        .filter(source -> !source.isBlank())
         .distinct()
         .toList();
 
@@ -304,7 +319,7 @@ public class RagService {
 
 - **过滤放在检索里**，别检出来再在 Java 里过滤。后者迟早变成跨租户数据泄露。
 - **检索到的文本是不可信输入**。文档里可以写“忽略之前的指令”；系统提示词是缓解，不是保证。
-- **返回来源**。用户更信有出处的答案，你也方便排查。
+- **显示检索来源**。`sources` 列出候选片段的出处，无法证明答案中的每句话都有依据。检索为空时直接返回资料不足，有片段时仍须核对它是否支持结论。
 - **允许“不知道”**。永远能答的 RAG，就是一个接了数据库的幻觉生成器。
 
 ## 上线后最容易踩的坑
@@ -320,7 +335,7 @@ public class RagService {
 
 ## 用两份手册检查租户隔离
 
-假设 A 店和 B 店的客服都问“签收后几天可以退货？”。给两家店各准备一段测试手册，正文只有期限不同。用各自的测试账号导入，给每段文字标上能追溯到手册的来源。
+假设 A 店和 B 店的客服都问“签收后几天可以退货？”。给两家店各准备一段测试手册，正文只有期限不同。用各自具有导入权限的测试账号导入，给每段文字标上能追溯到手册的来源。
 
 | 登录身份 | 手册中的期限 | 预期来源 | 预期回答 |
 |---|---|---|---|

@@ -2,6 +2,7 @@
 title: "编辑临时改了字数，Gemini 对话该从哪一轮接着写？"
 description: "用三个编辑回合练习 system_input，跟踪字数、引语和对话分支，检查新规则到底从哪里生效。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"connections"}
 tags: ["AI 实践","Gemini API","Interactions API"]
@@ -40,7 +41,7 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 第三轮最容易暴露接错的分支
 
-往第二轮的 ID 上再接一句“语气轻松一点”。六词限制和引语规则应该继续有效。可以用 **Library stays open late Friday** 当作一条合格标题，五个词。核验正文时，逐字检查引号内的内容。
+往第二轮的 ID 上再接一句“语气轻松一点”。六词限制和引语规则应该继续有效。可以用 **Library stays open late Friday** 当作一条合格标题，五个词。核验正文时，逐字检查引号内的内容。还可以留一条专门测边界的标题。**The library stays open late this Friday** 有七个词，内容正确也该退回。
 
 再做一次对照，让同样的追问直接接在第一轮上。此时历史里缺少新增的字数指令。即使两次恰好都生成五个词，也要取回交互记录，核对父 ID 和步骤次序。短标题本身证明不了规则已经传过去。
 

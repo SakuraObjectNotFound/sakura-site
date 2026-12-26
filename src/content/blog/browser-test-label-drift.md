@@ -2,6 +2,7 @@
 title: "An extra dropdown broke the browser test. Did the assistant fix the right control?"
 description: "Recreate a two-filter regression in Playwright. Verify both the change of topic and the month that should stay untouched."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"guide","topic":"evaluation"}
 tags: ["AI Guide","Playwright","Testing","Python"]
@@ -51,7 +52,7 @@ The terminal reports `matches 2`. The selection uses [role and accessible name](
 
 ## Give the patch two extra trials
 
-Swap the two complete label lines in the HTML. The script should still pass. A patch based on the position of the control can now pick the wrong one.
+Swap the two complete label lines in the HTML. The script should still pass. A patch based on the position of the control can now pick the wrong one. Now rename the Topic label to Category. Expect the lookup to fail. Confirm the intended product wording before updating the test.
 
 Restore the order, then replace `topic.value` at the end of the event handler with the constant `"All"`. The dropdown still selects Java, yet the status stays unchanged. Expect the first assertion to time out. Restore the handler and run once more.
 

@@ -2,6 +2,7 @@
 title: "How long will fine-tuning take? Finding 104 missing seconds in a log"
 description: "Use four synthetic log entries to time training, evaluation, checkpointing and waits. Then forecast the effect of moving from 20 to 40 steps between evaluations."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Fine-tuning","Python","Performance"]
@@ -81,7 +82,7 @@ assert (eta(20), eta(40)) == (264, 232)
 
 [Download the three examples](/downloads/java-ai-workshops-20261221.zip) · `training_eta.py`
 
-The first line reports 132 seconds elapsed. The next two give 264 and 232 seconds remaining. Moving to a 40-step interval leaves evaluations at 80 and 120, saving 32 seconds. There is a cost. If the loss starts to drift at step 51, your next chance to check the validation set moves from step 60 to step 80.
+The first line reports 132 seconds elapsed. The next two give 264 and 232 seconds remaining. Moving to a 40-step interval leaves evaluations at 80 and 120, saving 32 seconds. There is a cost. If the loss starts to drift at step 51, your next chance to check the validation set moves from step 60 to step 80. There is only one checkpoint in the log. The 12 seconds per future checkpoint are an assumption. If the checkpoint at step 80 blocks training for 19 seconds, revisit the allowance for the final one.
 
 ## Try a completed job first
 

@@ -2,6 +2,7 @@
 title: "Java 即时编译里的循环入口，为什么两条箭头只算一个？"
 description: "用四个节点画出两张控制流图。只移动一条边，看看哪一次可以绕过循环头。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["技术长文","Java","JIT","Control flow"]
 featured: false
@@ -10,7 +11,7 @@ draft: false
 
 读 [Inside Java 关于不可归约控制流的研究记录](https://inside.java/2026/12/03/irreducibility-in-jit/)时，可以先拿一张纸写下 X、Y、A、B。把 A 和 B 圈起来，画上 `A → B` 和 `B → A`。两个点可以互相到达，这个圈就是今天要观察的区域。
 
-假定程序从圈外出发，可以分别到达 X 和 Y。先从 X 画一条边到 A，再从 Y 画一条边到 A。用手挡住 A，试着从圈外走到 B。路全断了。
+假定从程序入口到 X、Y 各有一条不经过 A 或 B 的路径，而且圈外没有其他边直接进入这个圈。先从 X 画一条边到 A，再从 Y 画一条边到 A。用手挡住 A，试着从圈外走到 B。路全断了。
 
 ## 把第二条线移到 B
 

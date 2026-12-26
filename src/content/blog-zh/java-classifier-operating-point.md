@@ -2,6 +2,7 @@
 title: "自动处理多少才划算？用错判代价挑分类阈值"
 description: "把精确率、覆盖率、校准和人审成本放进同一份影子评估。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Decision Models", "AI News", "langchain4j"]
 draft: false
@@ -9,7 +10,9 @@ draft: false
 
 一百单里，方案甲放行 80 单，错 4 单。乙放行 60 单，错 1 单。若每次复核花 2 元，每次错放损失 20 元，甲花 120 元，乙花 100 元。两者的差额来自少犯三次错、多审二十单。把错放代价调到 10 元，顺序就会反过来。这里先假定复核能纠正全部错误。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-decision-coverage`，运行 `java DecisionCoverage.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+换个问法，错放一单损失多少时，两套方案一样贵？设损失为 L 元。甲的成本是 40 + 4L，乙是 80 + L。两式相等时 L = 40/3，约为 13.33 元。若损失只能估到 12 至 15 元，现有数据还不足以选出一套始终更便宜的方案。
+
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-decision-coverage`，运行 `java DecisionCoverage.java`，把结果和 `expected.txt` 比对。实验包里有六组带文件路径的算例。最后一节的人工复核区间要用业务样本另测，尤其要记录落在边界上的工单。
 
 <span id="case-java-decision-coverage"></span>
 

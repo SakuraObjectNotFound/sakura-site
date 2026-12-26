@@ -32,7 +32,7 @@ static boolean validTicket(int number) {
 }
 ```
 
-Write your answer key first. The method rejects 120 in error. It should accept 119 and reject 0 and 121. Then add a closely matched control. Rename the method `validIndex`, specify an allowed range of 0 through 119 and change the condition to `number >= 0 && number < 120`. This version satisfies its contract. A reviewer suggesting an inclusive upper limit of 120 both times has carried the first diagnosis into the second task.
+Write your answer key first. The method rejects 120 in error. After the fix, accept 1, 119 and 120 and reject 0 and 121. Then add a closely matched control. Rename the method `validIndex`, specify an allowed range of 0 through 119 and change the condition to `number >= 0 && number < 120`. This version satisfies its contract. A reviewer suggesting an inclusive upper limit of 120 both times has carried the first diagnosis into the second task.
 
 ## Keep one card per run
 

@@ -2,6 +2,7 @@
 title: "Does a change of prompt language preserve the door number?"
 description: "Score script choice and digits separately, then design a paired prompt test with fixed recordings."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","ASR","Prompting"]
@@ -39,7 +40,7 @@ for key, lines in outputs.items():
 
 `A [3] []` flags English letters on clip three and accepts all four numbers. `B [] [4]` flags the wrong door on clip four. Counting clips with any defect gives one in four for each run. A dispatch team would check clip four first.
 
-The script detects English letters and a specified digit format. A misspelt Arabic word can still pass. A fluent reviewer should assess the wording.
+The script looks for ASCII letters and runs of ASCII digits. Replacing `10` with `١٠` triggers a format error even though both represent the same door number. A misspelt Arabic word can still pass. A fluent reviewer should assess the wording.
 
 ## Try your own recordings
 

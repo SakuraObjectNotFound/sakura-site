@@ -2,6 +2,7 @@
 title: "A faster generator can take longer to summarise a report"
 description: "Use two fictional throughput profiles to calculate a short reply, a long summary and the input length where the ranking changes."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"lab"}
 tags: ["Applied AI","llama.cpp","Inference","Python"]
@@ -35,7 +36,7 @@ for n in (100, 1000, 5000):
 | 1000 | 4 | 4 |
 | 5000 | 14 | 8 |
 
-A saves 1.5 seconds on generation and spends an extra 0.0015 seconds per input token. The savings disappear at 1,000 input tokens. Double the output to 240 and try 2,000 input tokens to find the new crossing.
+A saves 1.5 seconds on generation and spends an extra 0.0015 seconds per input token. The savings disappear at 1,000 input tokens. Double the output to 240 and try 2,000 input tokens to find the new crossing. To check the result, let `n` be input length and `m` output length. The time on A minus the time on B is `0.0015 × n − 0.0125 × m` seconds. At `n = 2000` and `m = 240`, both take 8 seconds.
 
 ## Repeat on your machine
 

@@ -2,6 +2,7 @@
 title: "Give four agents a shipping quote and a shared budget"
 description: "Try one agent, four independent votes and a shared message board on the same shipping problem. Inspect the errors that survive a majority vote."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Multi-agent","Python","Evaluation"]
@@ -45,7 +46,7 @@ for name, (answers, budget) in trials.items():
     print(name, budget, result, result == expected)
 ```
 
-The solo answer is 23. Independent voting selects 18. The board selects 23. The last row forces a tie and returns `None` for human inspection. These answers test the scorer. To compare actual systems, vary the weights and addresses and include irrelevant surcharges among the documents.
+The solo answer is 23. Independent voting selects 18. The board selects 23. The last row forces a tie and returns `None` for human inspection. These answers test the scorer. To compare actual systems, vary the weights and addresses and include irrelevant surcharges among the documents. Here 1,200 is the generation allowance per group. The board also requires participants to read each other’s messages. Include that input when comparing cost.
 
 [Download the practice files](/downloads/java-ai-practice-20261220.zip) · `board_score.py`
 

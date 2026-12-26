@@ -2,6 +2,7 @@
 title: "Accuracy rose in every ticket category. Why did the overall score fall?"
 description: "Reweight two weeks of tickets to separate a change in model quality from a change in traffic."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","Evaluation","Data distribution"]
@@ -21,7 +22,7 @@ Two tables arrive at a weekly review. One says the model improved in every categ
 | A | 864 of 900 | 70 of 100 | 934 |
 | B | 196 of 200 | 592 of 800 | 788 |
 
-Easy accuracy rises from 96% to 98%. Hard accuracy rises from 70% to 74%. Hard tickets account for four fifths of the second week. The model can improve while the team handles a tougher mix.
+Easy accuracy rises from 96% to 98%. Hard accuracy rises from 70% to 74%. Hard tickets account for four fifths of the second week. The observed rates within both groups rose as the mix got harder. Replay the same tickets to separate a model change from differences between weeks.
 
 Save as `traffic_mix.py` and run `python traffic_mix.py`.
 

@@ -2,6 +2,7 @@
 title: "Will an AI-built worksheet or mini app survive the handover?"
 description: "Test second use, from editable formulas to recoverable interface state."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "OpenAI", "Google", "AI Research"]
 draft: false
@@ -51,7 +52,7 @@ Google introduced Playground as an experimental platform for creating, playing a
 
 **After blue, grey, blue**
 
-Try three rules: a blue tile earns a point, a grey tile earns none, and the round ends at thirty. Tap blue, grey and blue. Check for scores of one, one and two. Play to the end and see whether another tap still changes the score. These actions cover a valid input, a neutral input and a terminal state.
+Try three rules: a blue tile earns a point, a grey tile earns none, and the round ends at thirty. Tap blue, grey and blue. Check for scores of one, one and two. Play to the end and see whether another tap still changes the score. Check that the score is 30 both before and after that last tap.
 
 <span id="case-ai-research-2602-09856"></span>
 
@@ -63,7 +64,7 @@ Code2World represents interface changes in renderable code. Score a dialog’s a
 
 Start with an order page that opens a confirmation dialog when someone chooses “Return”. Check the order number and buttons in the predicted screen. Then change the label to “Confirm return of both items”.
 
-Render the same predicted code at widths of 360 and 1,024 pixels. Track the button’s visibility, label clipping and any overlap with the total separately. Those checks point to layout rules worth inspecting.
+Render the same predicted code at widths of 360 and 1,024 pixels. Track the button’s visibility, label clipping and any overlap with the total separately. Those checks point to layout rules worth inspecting. Finally, change the selection from two items to one. If the button still says “both”, trace how its label gets the item count.
 
 [Code2World: A GUI World Model via Renderable Code Generation · arXiv v1 · 2026-02-10](https://arxiv.org/abs/2602.09856v1)
 

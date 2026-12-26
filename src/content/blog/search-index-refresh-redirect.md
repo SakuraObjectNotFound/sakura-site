@@ -87,7 +87,7 @@ The log shows one fetch for intro, two for guide and none for sample. The old ed
 
 The exercise holds its input fixed, so a record ID is sufficient to reuse a staged page. The site also checks revisions. An editor can correct an equation while keeping the title, author and publication date intact. The build fingerprints the description and body. The fetcher combines that revision with the title, byline and date.
 
-Each language gets five fetches per round. A full refresh of 285 articles takes at least 57 rounds. At five-minute intervals that is a rough budget of four hours and 45 minutes plus execution and retries. Keeping the old edition visible means one persistent failure can delay the rest of the batch. Investigate the publication state of a repeatedly failing URL.
+Each language gets five fetches per round. A full refresh of 285 articles takes at least 57 rounds. At five-minute intervals, 56 gaps separate the first and last starts, a span of 280 minutes. An article published just after a tick can wait almost five more minutes for the first run. Allow time for the final run and any retries. Keeping the old edition visible means one persistent failure can delay the rest of the batch. Investigate the publication state of a repeatedly failing URL.
 
 One more guard matters. Folding 324 entries into 58 guides legitimately shrinks the directory. The synchroniser accounts for former IDs listed by the guides before testing the remaining catalogue for an unexpected drop. Relaxing all shrinkage checks would let a truncated directory replace good data.
 

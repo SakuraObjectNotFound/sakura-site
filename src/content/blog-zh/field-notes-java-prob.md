@@ -2,7 +2,7 @@
 title: "同一批样本，为什么两个超限比例都对？"
 description: "从一百条请求里筛出超过 200 毫秒的四十条。再问超过 500 毫秒的十条占哪一组的几成。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "Probability", "Commons Math"]
 draft: false
 featured: false
@@ -38,7 +38,7 @@ static java.util.OptionalDouble severeAmongSlow(long[] millis) {
 
 ## 报警条件多一个等号会怎样
 
-看[泊松分布的两个门槛](/zh/labs/java-prob/?case=java-prob-poisson-band&with=java-prob-poisson-conditional#inspect)。每分钟平均 4 次，恰好 6 次的概率是 `exp(-4) × 4⁶ / 6!`，约 10.42%。每一千分钟里，把“超过 6 次”改成“至少 6 次”，就会多出约 104 次报警。
+看[泊松分布的两个门槛](/zh/labs/java-prob/?case=java-prob-poisson-band&with=java-prob-poisson-conditional#inspect)。每分钟平均 4 次，恰好 6 次的概率是 `exp(-4) × 4⁶ / 6!`，约 10.42%。假设每分钟独立判断一次，触发后不合并也不静默。把“超过 6 次”改成“至少 6 次”，每千分钟预计多约 104 个触发报警的分钟。
 
 我会给监控代码补三条固定输入，分别是 5、6、7。先看值为 6 的那条在哪张表里，再拿分布估算值班负担。
 

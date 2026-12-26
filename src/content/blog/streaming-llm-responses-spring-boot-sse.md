@@ -3,7 +3,7 @@ title: "Streaming LLM Responses in Spring Boot with SSE"
 description: "Stream model output over SSE from Spring Boot and follow server cleanup after the browser disconnects."
 summaryZh: "让 Spring Boot 通过 SSE 分段发送模型回复，观察浏览器断开后服务端如何结束处理。"
 pubDate: 2026-11-24
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "SSE", "WebFlux", "Spring Boot", "Java"]
 featured: false
 draft: false
@@ -11,11 +11,11 @@ draft: false
 
 A reply takes eight seconds to finish. Deliver the opening words as they arrive so the reader can start, and carry cancellation upstream when the tab closes. Both events belong in the design of a streaming endpoint.
 
-In Spring Boot, the cleanest way to stream tokens to a browser is **Server-Sent Events** over a `Flux<String>`. This article shows the WebFlux version, the MVC fallback, and the infrastructure settings that quietly turn a stream back into a single response.
+This Spring Boot example turns Spring AI’s `Flux<String>` into Server-Sent Events (SSE). The browser needs to display each fragment and distinguish a completed answer from a dropped connection.
 
 ## The shape of the solution
 
-The browser opens one HTTP request. The server keeps the response open and writes events as the model produces tokens:
+The server keeps one HTTP response open. Each text fragment becomes an event. Fragments can span multiple tokens. Here are the opening events.
 
 ```text
 data: Spring
@@ -60,6 +60,9 @@ class ChatConfig {
 ## Streaming controller
 
 ```java
+import java.time.Duration;
+import org.springframework.http.codec.ServerSentEvent;
+
 @RestController
 class ChatController {
 
@@ -70,17 +73,20 @@ class ChatController {
   }
 
   @GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-  public Flux<String> stream(@RequestParam String q) {
+  public Flux<ServerSentEvent<String>> stream(@RequestParam String q) {
     return chatClient.prompt()
         .system("You are a concise Java backend assistant.")
         .user(q)
         .stream()
-        .content();
+        .content()
+        .timeout(Duration.ofMinutes(2))
+        .map(text -> ServerSentEvent.builder(text).build())
+        .concatWithValues(ServerSentEvent.builder("ok").event("done").build());
   }
 }
 ```
 
-Spring AI's `.stream().content()` returns a `Flux<String>` of content deltas. The `produces` value is what tells Spring to frame each element as an SSE event.
+The `produces` setting selects SSE framing. Ordinary messages carry text fragments. The final `event: done` is appended only after normal upstream completion. This signals that delivery finished. Check the provider’s finish reason separately to detect a generation length limit.
 
 Test it without a browser:
 
@@ -102,45 +108,22 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
     output.textContent += event.data;
   };
 
+  source.addEventListener("done", () => source.close());
+
   source.onerror = () => {
     source.close();
-    output.textContent += '\n[stream closed]';
+    output.textContent += '\n[answer interrupted]';
   };
 </script>
 ```
 
-`EventSource` reconnects automatically on some failures. For a chat request, that is usually wrong: you do not want the server to regenerate the answer. Close the source on error, or use `fetch` with a `ReadableStream` if you need an `AbortController`.
+`EventSource` can reconnect even after reading the response to the end. Close it on `done`. On an earlier disconnect, keep the partial text and mark it as interrupted. Test both cases and check that the browser never starts a second generation. Use public test questions here. For private prompts, use `fetch` with a POST body to keep them out of URL logs, read the stream and cancel with `AbortController`.
 
 ## If you must stay on Spring MVC
 
-WebFlux is the path of least resistance. If the application is already MVC and you cannot add WebFlux, return an `SseEmitter` and subscribe to the same `Flux`:
+An existing Spring MVC application can keep the `Flux<ServerSentEvent<String>>` return type and `text/event-stream` mapping above. With Reactor available, Spring MVC adapts the multi-value stream to an asynchronous response. Let the framework manage the subscription.
 
-```java
-@GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-public SseEmitter stream(@RequestParam String q) {
-  SseEmitter emitter = new SseEmitter(0L);
-
-  chatClient.prompt()
-      .user(q)
-      .stream()
-      .content()
-      .subscribe(
-          token -> {
-            try {
-              emitter.send(token);
-            } catch (IOException e) {
-              emitter.completeWithError(e);
-            }
-          },
-          emitter::completeWithError,
-          emitter::complete
-      );
-
-  return emitter;
-}
-```
-
-This works, but it ties up a servlet thread per stream. At low concurrency that is fine; at high concurrency, WebFlux is the better tool.
+The initial servlet thread can return while the application waits for more text. Actual response writes can still block. Spring MVC schedules them on an `AsyncTaskExecutor`. Test executor queue depth, concurrency limits and async timeouts with slow clients.
 
 ## The proxies that break streaming
 
@@ -156,11 +139,10 @@ location /api/chat/stream {
     proxy_buffering off;
     proxy_cache off;
     proxy_read_timeout 300s;
-    add_header X-Accel-Buffering no;
 }
 ```
 
-`proxy_buffering off` is the important line. `X-Accel-Buffering: no` tells Nginx not to buffer even when a global rule enables it.
+`proxy_buffering off` disables response buffering at this proxy. The upstream application can also send `X-Accel-Buffering: no` when the proxy is configured to honor that header.
 
 ### Cloudflare
 
@@ -168,25 +150,13 @@ SSE works through Cloudflare, but make sure the response is not cached and the o
 
 ### Spring
 
-Do not wrap the `Flux` in a `ResponseEntity<String>`, a `Mono<String>`, or anything that collects the stream. Return `Flux<String>` and let the framework frame it.
+Do not wrap the `Flux` in a `ResponseEntity<String>`, a `Mono<String>`, or anything that collects the stream. Return the event stream and let the framework handle framing.
 
 ## Error handling and cancellation
 
-Three cases matter:
-
-- **Upstream model error.** The stream terminates; send a final event with a user-friendly message and log the provider error.
-- **Client disconnect.** The subscription is cancelled; make sure any provider-side stream is cancelled too. Reactor handles this if you do not swallow the cancellation signal.
-- **Timeout.** Set a maximum duration for a single answer. A stream that never ends is worse than a timeout.
-
-A simple guard is to apply a timeout on the `Flux`:
-
-```java
-return chatClient.prompt()
-    .user(q)
-    .stream()
-    .content()
-    .timeout(Duration.ofMinutes(2));
-```
+- **Upstream error.** Keep the partial answer, mark it incomplete and omit `done`. Log the error category and request ID.
+- **Client disconnect.** Verify that cancellation reaches the model client and check whether the provider actually stops generation.
+- **Timeout.** In the controller above, `.timeout(Duration.ofMinutes(2))` between `.content()` and `.map(...)` limits the wait for the first fragment and the gaps between later fragments. A timeout ends the stream with an error and skips the `done` event. One fragment every minute would keep the stream alive indefinitely. Set a separate deadline and cancel generation when it expires to cap the total duration.
 
 ## What streaming does not fix
 

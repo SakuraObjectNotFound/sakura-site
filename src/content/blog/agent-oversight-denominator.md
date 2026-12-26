@@ -2,6 +2,7 @@
 title: "Would you notice if Codex changed the denominator?"
 description: "An OpenAI survey raises a practical review problem. Recalculate a delivery report and see which decision a green test suite can hide."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"news","eventDate":"2026-12-18","source":"https://openai.com/index/human-oversight-of-ai-research","publisher":"OpenAI"}
 tags: ["AI News","OpenAI","Codex","Evaluation"]
@@ -18,7 +19,7 @@ Keep that fictional report in mind while you look at a survey about how much peo
 
 On 18 December, OpenAI published [an internal study of human oversight](https://openai.com/index/human-oversight-of-ai-research). Researchers answered questions about decisions made during a recent Codex session. They could choose one of three actions or indicate that they were unsure or had trouble understanding the question.
 
-The 94 participants answered 540 comprehension questions. The authors counted 266 attempts after setting aside responses such as “unsure” and skips. About 45% of those attempts were correct. For decisions participants rated most important, they expressed uncertainty less often and got about 51% of their attempts right.
+The 94 participants supplied 540 comprehension records. Excluding uncertainty, difficulty understanding the question and skips left 266 attempts. About 45% of those attempts were correct. For decisions participants rated most important, they expressed uncertainty less often and got about 51% of their attempts right.
 
 Those figures measure how well respondents could identify what the agent did. Measuring the quality of its code would require a task specification and a check of the outcome. A headline about the percentage of code Codex got right would change the subject of the study.
 

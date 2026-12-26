@@ -2,6 +2,7 @@
 title: "发票识别的最后一米，怎样拦下一张看似合格的错单"
 description: "按字段、行项目、原文证据和修复次数逐层检查，给无法确认的单据留下出口。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Structured Output"]
 draft: false
@@ -9,7 +10,7 @@ draft: false
 
 样票 A17 上有两行同名物料，第一行两箱，每箱 12 件，第二行是赠品 2 件。模型交来一个很规整的结果，数量 4、单价 30、合计 120。乘法完全正确，单位却丢了。给测试夹具补上原始行号、计价单位和赠品标记，先判每行能不能计价，再看总数。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-citation-ids`，运行 `java CitationIds.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-citation-ids`，运行 `java CitationIds.java`，把结果和 `expected.txt` 比对。包里对应本文的两个目录是 `java-citation-ids` 和 `java-bounded-repair`。前七段程序都给出了完整类，按各自的类名另存为同名的 `.java` 文件即可单独运行。
 
 <span id="case-java-required-fields"></span>
 

@@ -2,6 +2,7 @@
 title: "Why a selection jumps while an AI answer is still streaming"
 description: "Reproduce a selection that jumps when a streamed list reorders. Give inserts, price changes and withdrawals explicit behaviour in JavaScript."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","JavaScript","ChatGPT","UI"]
 featured: false
@@ -43,7 +44,7 @@ console.log(trips.get(chosen)?.id ?? "choose again");
 
 The first line prints `T3 R7`. One is the current cheapest service. The other is the train recorded at click time. The next line prints 85 because R7 received a new price. Finally the selection needs attention because the offer disappeared.
 
-Read only `rows()[0]` in the first log statement to reproduce the substitution. In the UI, use `row.id === chosen` to draw the tick. Read the current fare from the record.
+To reproduce the bug, store only the row number 0 when the passenger clicks. After T3 arrives, look up `rows()[0].id` at confirmation time. The same row number now resolves to T3. In the UI, use `row.id === chosen` to draw the tick. Read the current fare from the record.
 
 ## Give the confirmation button a stricter contract
 

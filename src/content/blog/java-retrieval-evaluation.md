@@ -2,6 +2,7 @@
 title: "Did retrieval actually find more of the right documents?"
 description: "Split by document and pair results by question to expose regressions hidden by duplicated chunks and averages."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "RAG Evaluation"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "从按文档拆样本到逐题配对，找出重复片段和平均�
 ---
 
 The old system hits questions A through D. The new one hits C through G. Four becomes five, yet two questions regressed. Group the seven by source. If E, F and G all paraphrase one page of the manual, that one-point gain deserves a second look.
+
+Pair the outcomes by question. Two stayed correct, two regressed and three improved. None of these seven failed in both runs. If E, F and G come from one page, the three gains cover one source. The old version may already have found it through a different question. Compare the two sets of distinct sources to see whether coverage grew.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-rag-split-by-doc`, run `java RagSplitByDoc.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

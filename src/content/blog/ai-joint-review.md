@@ -2,6 +2,7 @@
 title: "A joint AI acceptance review for product, editorial and Java teams"
 description: "Review a numerical summary for usefulness, factual accuracy and fidelity to its tool result."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Role Skills", "AI"]
 draft: false
@@ -15,7 +16,7 @@ A sample report says “80 users want a restock and 12 units remain”. Product 
 
 Product asks whether everyone can be promised shipping today. The survey has 80 respondents and 15 restock requests, at most one unit per person. The API reports 12 in stock with four reserved. Assume no other restrictions. Record facts independently before exchanging cards.
 
-Eight units are available. If all fifteen order, the shortfall is seven. The draft inflated demand and counted reserved units as supply. Distinguish expressed interest from placed orders so the team can decide whether to buy or collect orders first. Clear the reservation as a control. Demand stays fixed and the potential shortfall falls to three.
+Eight units are available. If all fifteen order, the shortfall is seven. The draft treats all respondents as requesting a restock, and its count of 12 on hand leaves availability unclear. Distinguish restock requests from placed orders so the team can decide whether to buy or collect orders first. Clear the reservation as a control. Demand stays fixed and the potential shortfall falls to three.
 
 <span id="case-ai-roles-product-owner"></span>
 

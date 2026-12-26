@@ -3,7 +3,7 @@ title: "Tool Calling in Java: Let the LLM Call Your Spring Services"
 description: "Trace a Spring AI tool request through model arguments, Java validation and the result returned to the model."
 summaryZh: "沿一次 Spring AI 工具调用，检查模型提出的参数、Java 端的验证和交给模型的返回值。"
 pubDate: 2026-11-18
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
 featured: false
 draft: false
@@ -24,23 +24,30 @@ The model never runs your code directly. It requests a tool by name; your applic
 
 ## A read-only example
 
+Build `UserContext` from the authenticated server-side identity. It supplies the tenant and user IDs. This example assumes an application `OrderRepository` that queries by tenant, owner and order ID together and returns `Optional<Order>`. Create a tool instance per request so a shared bean never retains the current user.
+
 ```java
 public record Order(String id, String status, LocalDate estimatedDelivery) {}
 
-@Service
-public class OrderTools {
+public class ScopedOrderTools {
 
   private final OrderRepository orders;
 
-  public OrderTools(OrderRepository orders) {
+  private final UserContext user;
+
+  public ScopedOrderTools(OrderRepository orders, UserContext user) {
     this.orders = orders;
+    this.user = java.util.Objects.requireNonNull(user);
   }
 
   @Tool(description = "Look up an order by its ID. Returns the status and estimated delivery date.")
   public Order getOrder(
       @ToolParam(description = "Order ID, for example A-1001") String orderId) {
-    return orders.findById(orderId)
-        .orElseThrow(() -> new IllegalArgumentException("Unknown order: " + orderId));
+    if (orderId == null || !orderId.matches("[A-Z]-[0-9]{4}")) {
+      throw new IllegalArgumentException("Invalid order ID");
+    }
+    return orders.findByTenantIdAndOwnerIdAndId(user.tenantId(), user.userId(), orderId)
+        .orElseThrow(() -> new IllegalArgumentException("Order unavailable"));
   }
 }
 ```
@@ -54,20 +61,20 @@ The description is part of the prompt. Write it for a model, not for a human: sa
 public class SupportService {
 
   private final ChatClient chatClient;
-  private final OrderTools orderTools;
+  private final OrderRepository orders;
 
-  public SupportService(ChatClient.Builder builder, OrderTools orderTools) {
+  public SupportService(ChatClient.Builder builder, OrderRepository orders) {
     this.chatClient = builder.build();
-    this.orderTools = orderTools;
+    this.orders = orders;
   }
 
-  public String answer(String question) {
+  public String answer(String question, UserContext user) {
     return chatClient.prompt()
         .system("""
             You are a support assistant. Use the provided tools for order facts.
             Never invent an order status. If a tool fails, say so and ask for the order ID.
             """)
-        .tools(orderTools)
+        .tools(new ScopedOrderTools(orders, user))
         .user(question)
         .call()
         .content();
@@ -75,7 +82,7 @@ public class SupportService {
 }
 ```
 
-Spring AI handles the tool-call loop: it sends the tool schema to the model, executes the requested method, returns the result, and asks the model for the final answer.
+Spring AI handles the tool-call loop: it sends the tool schema to the model, invokes the corresponding Java method, returns the result, and asks the model for the final answer.
 
 ## Guardrails that matter
 
@@ -88,7 +95,7 @@ Start with tools that cannot change state. `getOrder`, `getShipmentEta`, `search
 The model can send `null`, an empty string, or an order ID from another tenant. Validate before touching the database:
 
 ```java
-if (orderId == null || !orderId.matches("[A-Z]-\\d{4}")) {
+if (orderId == null || !orderId.matches("[A-Z]-[0-9]{4}")) {
   throw new IllegalArgumentException("Invalid order ID");
 }
 ```
@@ -111,11 +118,11 @@ public String answer(String question, UserContext user) {
 }
 ```
 
-`ScopedOrderTools` only exposes the current user's data, regardless of what the model asks for.
+The repository must enforce all three predicates. Test one caller against their own order, another owner’s order in the same tenant, an order in a different tenant and a missing ID. Only the first should return an order. The other three should give the same unavailable response to avoid disclosing whether an order exists.
 
 ### Keep results small
 
-Tool results consume tokens. Return a small DTO, not an entire entity graph. If the tool returns 10 KB of JSON, the model pays for it and the answer gets worse.
+Tool results consume tokens. Return a small DTO, not an entire entity graph. Extra fields consume context and may expose data the caller never needed.
 
 ### Log the calls
 
@@ -143,7 +150,7 @@ Then test the model integration with a small set of prompts and expected tool ca
 
 ## The rule I use
 
-If a tool can change money, access, or irreversible state, it does not go into the model's tool list without a confirmation step. Everything else is fair game for read-only automation.
+If a tool can change money, access, or irreversible state, it does not go into the model's tool list without a confirmation step. Read-only calls can still expose private data. Verify the caller’s scope and limit returned fields and call counts.
 
 RAG and tool calling are complementary: retrieve the policy document, call the order service for the facts, then let the model explain the result. The next article compares Spring AI and LangChain4j for teams choosing a Java stack.
 

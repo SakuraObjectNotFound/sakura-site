@@ -2,6 +2,7 @@
 title: "Two incoming edges can share one loop entry in a Java compiler"
 description: "Move one edge in a four-node control-flow graph and trace the path that bypasses the loop header."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["Engineering","Java","JIT","Control flow"]
 featured: false
@@ -11,7 +12,7 @@ summaryZh: "用四个节点画出两张控制流图。只移动一条边，看�
 
 While reading [Inside Java’s account of irreducible control flow](https://inside.java/2026/12/03/irreducibility-in-jit/), draw four nodes labelled X, Y, A and B. Circle A and B. Add `A → B` and `B → A`. Each node in the circle can reach the other.
 
-Assume execution can reach X and Y independently from outside the circle. Draw X to A and Y to A. Cover A with a finger. Every route from outside to B is now blocked.
+Assume a path from the start to X and another to Y, both avoiding A and B. The two arrows we are about to draw are the only ways into the circle. Draw X to A and Y to A. Cover A with a finger. Every route from outside to B is now blocked.
 
 ## Move the second arrow to B
 

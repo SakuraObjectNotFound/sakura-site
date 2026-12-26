@@ -35,7 +35,7 @@ I tried the idea on a fictional assignment for this site. Find broken links in C
 
 A screenshot at 09:30 shows a link checker picking colours. At 09:08 the diagram might have explained a redirect loop. After 09:12 the English diagram has an explicit purpose. How long to spend on colours remains an open decision.
 
-I would add a sentence to the 09:12 request. Deliver the Chinese list first and allow ten more minutes for the English diagram. A later review can check the original assignment, added work and time budget independently. Shared instructions, timestamps, outputs and review decisions give colleagues a record they can reconstruct.
+I would add a sentence to the 09:12 request. “Deliver the Chinese list first. The ten-minute allowance for the English diagram starts when you deliver the list.” A later review can check the original assignment, added work and time budget independently. Shared instructions, timestamps, outputs and review decisions give colleagues a record they can reconstruct.
 
 ## What would count as useful?
 

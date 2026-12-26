@@ -2,6 +2,7 @@
 title: "Catch last quarter’s figures in an AI-assisted slide refresh"
 description: "Give figures stable IDs across three sample slides and find stale numbers, unit changes and outdated speaker notes."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"guide","topic":"work"}
 tags: ["AI Guide","Slides","Editorial","Workflows"]
@@ -24,7 +25,7 @@ Consider a fictional training report. The current completion register records 20
 | finish.q4 | Trend arrow | Up 4% | Difference between 76% and 72% | Write “up 4 percentage points” |
 | finish.q4 | Summary notes | 72% this quarter | Current register | Change to 76% |
 
-The trend slide still needs “72% last quarter”. Replacing every 72 would damage the baseline. For relative growth, `(76 − 72) ÷ 72` gives about 5.56%.
+The trend slide still needs “72% last quarter”. Replacing every 72 would damage the baseline. For relative growth, `(76 − 72) ÷ 72` gives about 5.56%. This comparison assumes both rates use enrolments as the denominator. If last quarter counted only attendees, recalculate the two rates on a common basis before adding an arrow.
 
 ## Ask for a reconciliation table first
 

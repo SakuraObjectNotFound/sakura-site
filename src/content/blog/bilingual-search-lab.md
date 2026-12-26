@@ -93,7 +93,7 @@ Finally record waiting time and which routes succeeded per question. If semantic
 
 ## Reflections
 
-The three-all score could have ended the experiment. Looking at the changed mistakes showed me that a reader looking for photos paid for an improvement to someone else’s ETag search. That exchange belongs in the release notes.
+Both semantic search and fusion got three of four queries right. I could have stopped there. Looking at the changed mistakes showed me that a reader looking for photos paid for an improvement to someone else’s ETag search. That exchange belongs in the release notes.
 
 ## A question to consider
 

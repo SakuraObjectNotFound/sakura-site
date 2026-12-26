@@ -2,15 +2,16 @@
 title: "From a recording to a reply you can play"
 description: "Trace a repeated or clipped word through framing, overlapping chunks, transcription and playback."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering", "AI News", "langchain4j"]
 draft: false
 summaryZh: "把切帧、分段、转写和播放串在一起，查清一句话在哪一步被重复或截断。"
 ---
 
-Record ten seconds of counting with “seven” at second five. Transcribe the first six seconds and the last six separately. The recogniser processes twelve seconds of a ten-second recording. If two sevens come back, put both local offsets on the recording clock and save the raw transcripts before deduplication.
+Record ten seconds of counting with “seven” at second five. Transcribe the first six seconds and the last six separately. The windows [0, 6) and [4, 10) cover ten distinct seconds. The recogniser processes twelve seconds because it sees the two seconds from 4 to 6 twice. If two sevens come back, put both local offsets on the recording clock and save the raw transcripts before deduplication.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-audio-frames`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-audio-frames`, run `java Demo.java` and compare the result with `expected.txt`. The archive covers frame counts, windowing and error rates in the first three sections. The last section needs a real speech response and a client that can play it.
 
 <span id="case-java-ai-workshop-audio-frames"></span>
 

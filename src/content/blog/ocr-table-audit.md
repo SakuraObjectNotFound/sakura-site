@@ -6,12 +6,12 @@ tags: ["Deep dives","OCR","Python","Testing"]
 summaryZh: "一张两行采购单有四种不同的错法。用可运行的反例检查只核对总额会漏掉什么。"
 featured: false
 draft: false
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ---
 
 When choosing a document reader I want to set a tiny exam. Two products on paper add up to 49 yuan. The OCR result also says 49. Is it safe to press Import?
 
-Swap the two line amounts. The total survives to the last cent while both rows become wrong. Then try exchanging quantity and unit price on one row and fixing the decimal formatting. The commutative law of multiplication will happily cover for the mistake. These examples persuaded me to write the acceptance checks before comparing models.
+Swap the two line amounts. The total survives to the last cent while both rows become wrong. Then change the second row from 3 units at 8.00 to 8 units at 3.00. Both versions pass the format checks and give 24.00. The commutative law of multiplication will happily cover for the mistake. These examples persuaded me to write the acceptance checks before comparing models.
 
 ## A two-row fixture
 

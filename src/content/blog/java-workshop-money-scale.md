@@ -3,7 +3,7 @@ title: "From an extracted invoice amount to integer cents in Java"
 description: "Follow an invoice through two Java 17 checks for fractional cents, negative amounts and integer overflow."
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-19"
+updatedDate: "2026-12-26"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -78,7 +78,7 @@ class Demo {
 
 The endpoint accepts integer cents. I included the largest amount that fits a positive signed 32-bit field and then added one cent. Two failures that look identical at first need different responses.
 
-Insert this block just before the closing brace of the original `main` method and rerun the file. [Download all 102 complete examples and expected outputs (ZIP)](/downloads/sakura-java-labs-20261215.zip)
+Add this block just before the end of `main` in `Demo` from the previous section. Run the file again. Only the four new lines are listed below. For more exercises, [download the Java lab collection (ZIP)](/downloads/sakura-java-labs-20261215.zip)
 
 ```java
 for (String s : new String[]{"1.250", "1.255", "21474836.47", "21474836.48"}) {

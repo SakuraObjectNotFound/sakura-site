@@ -2,6 +2,7 @@
 title: "Diagnosing a slow or inaccurate voice assistant"
 description: "Trace a spoken query through transcription, alignment, context and reasoning budget."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "Hugging Face", "Qwen", "Anthropic", "DeepSeek"]
 draft: false
@@ -41,7 +42,7 @@ Anthropic released Claude Sonnet 4.6 and listed a million-token context window i
 
 **Is the price 42 or 45?**
 
-Try three fictional meeting notes. The first proposes 42, the second approves 45, and the third merely cites the original 42. Ask for the current figure, approver and supporting page. Shuffle the pages while preserving their dates. Does the answer follow the decision history or the order in which the figures appeared?
+Try three fictional meeting notes. A (June 1) proposes 42. B (June 3) says Lin approved a change to 45. C (June 5) merely recalls the original 42. Ask for the current figure, approver and supporting record ID. Shuffle the pages while preserving IDs and dates. The answer should still be “45, Lin, B”.
 
 <span id="case-ai-desk-deepseek-reasoning-effort"></span>
 

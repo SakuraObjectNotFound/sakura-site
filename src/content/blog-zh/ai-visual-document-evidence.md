@@ -2,6 +2,7 @@
 title: "模型读懂了图表，还是猜中了旁边的文字"
 description: "做五组视觉对照，分离图形判断、阅读顺序、区域定位与表格推理。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News", "AI 资讯", "Mistral AI"]
 draft: false
@@ -68,7 +69,7 @@ LocateAnything 的定位问题可以从一把尺子入手。横坐标差十个�
 
 在 800 像素宽的截图里，假设按钮的左右边界是 200 和 320。把整张图等比缩到 400 像素宽，预期边界就变成 100 和 160。
 
-先把两个预测框换到相同尺度，再比中心偏移和宽度变化。中心点落在按钮上，边框仍可能覆盖隔壁的控件，这会直接影响后续标注。
+先把两个预测框换到相同尺度，再比中心偏移和宽度变化。中心点落在按钮上，边框仍可能覆盖隔壁的控件，这会直接影响后续标注。例如缩小后预测为 90 到 170，中心仍是 130，宽度却从预期的 60 增到 80 像素。
 
 [LocateAnything: Fast and High-Quality Vision-Language Grounding with Parallel Box Decoding · arXiv v1 · 2026-05-26](https://arxiv.org/abs/2605.27365v1)
 

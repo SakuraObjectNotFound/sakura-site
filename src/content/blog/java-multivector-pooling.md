@@ -2,6 +2,7 @@
 title: "Averaging two document vectors changes the winner"
 description: "Work through MaxSim with two query tokens and three document vectors, then reproduce a ranking reversal in Java."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["Engineering","Java","Retrieval","MaxSim"]
 featured: false
@@ -51,7 +52,7 @@ public class PoolRank {
 
 The program prints `2.0 1.2` and `1.0 1.2`. Change both components of B to 0.4 and repeat. A still loses a point and keeps first place. Record score changes and the IDs of the top results together.
 
-Our two queries lie on the coordinate axes. For general queries, compute every query-token to document-token dot product first. Match the normalisation order of your production system. Normalising the mean changes the arithmetic in this table.
+Our two queries lie on the coordinate axes. For general queries, compute every query-token to document-token dot product first. Match the normalisation order of your production system. For example, pool A first and then normalise both remaining vectors to unit length. Each becomes `(1/√2, 1/√2)` and scores √2 for this query. B’s lead turns into a tie.
 
 [Download the practice files](/downloads/java-ai-practice-20261221.zip) · `PoolRank.java`
 

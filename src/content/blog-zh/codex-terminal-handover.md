@@ -2,6 +2,7 @@
 title: "让 Codex 跑完测试后，留下一份同事能复查的交接记录"
 description: "用一段读取文件的 Java 程序练习展开终端命令、提取失败证据和重新执行，让交接记录保留真实的工作目录与退出码。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"work"}
 tags: ["AI 实践","Codex","CLI","Java"]
@@ -26,7 +27,7 @@ public class CountRows {
 }
 ```
 
-先在 PowerShell 里运行 `java CountRows.java`。首次应看到 `NoSuchFileException`。让助手在这个目录里创建只含两行普通文本的 `rows.txt`，保留刚才失败的原因，再重跑。手工操作时可以执行下面三行。
+先在 PowerShell 里运行 `java CountRows.java`。首次应看到 `NoSuchFileException`。让助手在这个目录里创建只含两行普通文本的 `rows.txt`，保留刚才失败的原因，再重跑。手工操作时可以执行下面三行。执行前先用 `Test-Path -LiteralPath .\rows.txt` 确认结果为 `False`。下面的写入命令会覆盖同名文件。
 
 ```powershell
 Set-Content -Path rows.txt -Value 'red','blue' -Encoding ascii
@@ -34,7 +35,7 @@ java CountRows.java
 $LASTEXITCODE
 ```
 
-正常输出先是 2，再是退出码 0。请只在新建的练习目录执行写文件命令，已有同名文件会被替换。
+正常输出先是 2，再是退出码 0。
 
 ## 在会话里找出谁准备了输入
 

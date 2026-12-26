@@ -2,6 +2,7 @@
 title: "切换 AI 适配器后，为什么还在沿用上一个版本的答案？"
 description: "让同一条消息按 A、B、A 和 B、A、B 两个顺序走一遍，定位跨版本复用的缓存。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["AI 实践","Python","Adapters","Caching"]
@@ -35,7 +36,7 @@ for shared in (True, False):
         print(shared, route, [call(v, "parcel 17") for v in route])
 ```
 
-前两行是共享错误键的结果。ABA 连续返回三个 hold，BAB 连续返回三个 send。后两行把版本加入键，两条轨迹都恢复正常。换顺序很关键。只跑 ABA，看到 B 返回 hold，仍有可能怀疑 B 本身写错了。让 B 先跑一次，这种解释就站不住了。
+前两行是共享错误键的结果。ABA 连续返回三个 hold，BAB 连续返回三个 send。后两行把版本加入键，两条轨迹都恢复正常。换顺序很关键。只跑 ABA，看到 B 返回 hold，仍有可能怀疑 B 本身写错了。让 B 先跑并得到 send，就能排除“B 总是返回 hold”这个猜想。至于是哪一层复用了结果，还得看命中日志。
 
 ## 在服务里复查这个现象
 

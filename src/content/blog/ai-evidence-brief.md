@@ -2,6 +2,7 @@
 title: "Checking a research brief against sources that expire"
 description: "Work through temporary notices, old terms and exceptions, then turn a mistake into a practice question."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Workflows", "AI foundations"]
 draft: false
@@ -17,7 +18,7 @@ The handbook promises Saturday opening, a notice closes the building this Saturd
 
 ### Which Saturday did the notice change?
 
-Create two notes. A says the library opens at 10 on Saturdays from February 1. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
+Create two notes. A says the library opens at 10 on Saturdays from February 1, 2026. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
 
 **Exercise**
 
@@ -25,7 +26,7 @@ Create two notes. A says the library opens at 10 on Saturdays from February 1. B
 
 **Check**
 
-Look for noon on February 14 with B as the source. A still explains ordinary Saturdays. Remove B and rerun: ten is the only opening time left in evidence. For web research, replace the exercise IDs with titles, links, publication dates and effective dates.
+Look for noon on February 14 with B as the source. Then ask about February 21. B says ordinary Saturdays are unchanged, and A supplies the 10 a.m. opening time. Remove B and rerun: ten is the only opening time left in evidence. For web research, replace the exercise IDs with titles, links, publication dates and effective dates.
 
 <span id="case-ai-guide-rag-versioned-answers"></span>
 

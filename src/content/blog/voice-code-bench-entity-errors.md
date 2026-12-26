@@ -2,6 +2,7 @@
 title: "One wrong letter sends a parcel to the wrong building"
 description: "Voice Code Bench adds a score for critical values. Three delivery transcripts show how the same word error rate can lead to different outcomes."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"news","eventDate":"2026-12-02","source":"https://huggingface.co/blog/voice-code-bench","publisher":"Hugging Face"}
 tags: ["AI News","ASR","Hugging Face","Evaluation"]
@@ -28,11 +29,11 @@ The last two errors send someone to the wrong building or the wrong parcel. Word
 
 On 2 December, Hugging Face added [Voice Code Bench](https://huggingface.co/blog/voice-code-bench) to its short-form English evaluation. The dataset covers 300 human recordings with 1,482 annotated values, including command-line flags, paths and phone numbers. A separate entity score uses a fixed model checkpoint to judge whether the target value can be recovered. Spelling out a flag clearly can convey the same information as typing it.
 
-Two models in the report had WERs near 10% on the benchmark. Their entity match scores were 87.31% and 78.81%, a gap of 8.50 percentage points. A team handling addresses in Mandarin would need recordings of its own to check how that finding transfers.
+Whisper large-v3 and NVIDIA Parakeet TDT 0.6B v3 both had WERs near 10% on the benchmark. Their Entity Match scores were 87.31% and 78.81%, a gap of 8.50 percentage points. A team handling addresses in Mandarin would need recordings of its own to check how that finding transfers.
 
 ## Count complete deliveries too
 
-The courier example has two critical fields per transcript. Four of six fields are right, giving 66.7% field accuracy. A dispatch system that requires both fields to be right can accept just one of the three orders. This extra order-level measure comes from our hand-scored example.
+The courier example has three transcripts of the same utterance and two critical fields per transcript. Four of six fields are right, giving 66.7% field accuracy. A dispatch system that requires both fields to be right can accept just one of the three orders. This extra order-level measure comes from our hand-scored example.
 
 For another batch, ask several speakers to read out buildings B, D and P. Identify the letters people mix up most often. Try a short read-back such as “Building B, parcel seven. Is that right?” Count corrections before deciding which fields merit an extra question.
 

@@ -2,6 +2,7 @@
 title: "Checking an ONNX handoff from file to first prediction"
 description: "Compare metadata, operator sets, integer arithmetic and cold starts across runtimes."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "safetensors", "onnx", "onnxruntime"]
 draft: false
@@ -47,7 +48,7 @@ ONNX 1.21.0 raised the operator set to 26 on March 27. Its release records a cor
 
 Use integer numerators [-7, 7, -7, 7] and denominators [3, -3, -3, 3]. Truncation towards zero gives [-2, -2, 2, 2]. Record the tensor type, declared opset and runtime version.
 
-Divide −7 by 3. Truncation towards zero gives −2 and flooring gives −3. With positive 7 the two implementations agree on 2.
+Divide −7 by 3. Truncation towards zero gives −2 and flooring gives −3. With positive 7 the two implementations agree on 2. For the original vector, flooring yields `[-3, -3, 2, 2]`. Only the first two positions distinguish the rules.
 
 <span id="case-ai-release-onnxruntime-v1-26-0"></span>
 

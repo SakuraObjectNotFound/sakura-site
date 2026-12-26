@@ -2,6 +2,7 @@
 title: "Trace an AI claim of a 40% saving to a single PDF cell"
 description: "Use a fictional purchasing table to retain page references, follow a footnote and calculate exactly which saving a source supports."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"evaluation"}
 tags: ["Applied AI","PDF","Docling","Research"]
@@ -33,7 +34,7 @@ The page is labelled 7, yet its position in this one-page PDF is 1. Keep both so
 
 ## Test the claim against the second row
 
-Give the assistant the original sentence and ask it to assess three claims separately, covering city shops, all shops and lasting savings. Then weight the figures by shipments. The old total was `3 × 10 + 2 × 20 = 70` yuan. The new total is `3 × 6 + 2 × 20 = 58`. The reduction is `12 / 70`, about 17.1%.
+Give the assistant the original sentence and ask it to assess three claims separately, covering city shops, all shops and lasting savings. Then weight the figures by shipments. The old total was `3 × 10 + 2 × 20 = 70` yuan. The new total is `3 × 6 + 2 × 20 = 58`. The reduction is `12 / 70`, about 17.1%. Averaging the five shop percentages gives 24%. That answers a different question about the average shop. For total spending, use the original 70 yuan as the denominator.
 
 An editor could write, “With one parcel per shop, delivery charges across the five shops fell from 70 to 58 yuan in the first month. The three city shops received a 40% discount per parcel.” If shipment counts vary, collect them before calculating a total.
 

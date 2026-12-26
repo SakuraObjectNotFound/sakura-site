@@ -2,6 +2,7 @@
 title: "From recordings and messages to a weekly update the team can trust"
 description: "Follow one task from audio to decision, weekly draft and handover, then measure the time saved."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Workflows", "Prompting", "Tools and skills", "Evaluation"]
 draft: false
@@ -25,7 +26,7 @@ Speaker A says, “I’m Qi Lin. Order 15 copies.” B corrects them: “Fifteen
 
 **Check**
 
-Confirm the spelling, distinguish the proposed 15 from the final 12 and attribute the correction to B. With a timestamped tool, play the two relevant spans and check that each starts in time to hear the speaker. Record the text edits and the audio checks separately.
+The Chinese name 齐林 and the mistaken 麒麟 sound alike. Check the spelling against the reference script. Use the audio to distinguish the proposed 15 from the final 12 and attribute the correction to B. With a timestamped tool, play the two relevant spans and check that each starts in time to hear the speaker. Record the text edits and the audio checks separately.
 
 <span id="case-ai-guide-meeting-decisions"></span>
 
@@ -63,11 +64,11 @@ Use four updates: U1 search index rebuild complete; U2 mobile testing lacks one 
 
 **Exercise**
 
-> Draft a short weekly update from U1–U4 under completed, blocker and next action. Keep the U references. Mark unconfirmed dates as pending. Wednesday applies only to the device loan. Put questions for me below the draft.
+> Draft a weekly update of at most 100 words from U1–U4 under completed, blocker and next action. Keep the U references. Mark unconfirmed dates as pending. Wednesday applies only to the device loan. Put questions for me below the draft.
 
 **Check**
 
-A suitable draft reads: “Index rebuilt (U1). Mobile testing lacks a device (U2). The owner will confirm a loan by Wednesday (U3). Release date pending (U4).” Check that Wednesday never becomes a launch date. Save the approved version, input IDs and time spent before deciding whether to repeat the workflow.
+One possible update reads “Completed — index rebuilt (U1). Blocker — mobile testing lacks a device (U2). Next action — the owner will confirm a loan by Wednesday (U3). Release date pending (U4).” Follow the draft with “Who will confirm the release date?” Check that Wednesday never becomes a launch date. Save the approved version, input IDs and time spent before deciding whether to repeat the workflow.
 
 <span id="case-ai-guide-handover-context"></span>
 

@@ -2,7 +2,7 @@
 title: "pgvector HNSW 调优：召回率、延迟与存储成本"
 description: "固定一组查询，测量 pgvector HNSW 的召回、延迟和存储占用，再估算每月模型调用费用。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "性能"]
 featured: false
 draft: false
@@ -35,10 +35,16 @@ FROM document_chunk
 WHERE tenant_id = 'tenant-a'
 ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
 LIMIT 10;
+
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
 COMMIT;
 ```
 
-请使用与列维度一致的有效向量。保存每条精确查询的前 k 个 ID，作为参考集。该扫描会给出当前语料规模下的召回基线和延迟。
+示例向量只写了三个分量。连接配套的 1,536 维表时，把精确检索和下文近似检索中的四处向量都换成同一条完整的非零查询向量。每段 SQL 中的执行计划和取回 ID 的查询各用一次。`EXPLAIN ANALYZE` 执行查询并显示计划，不会把匹配的 ID 交给客户端。为此，第二条 `SELECT` 在 `COMMIT` 前沿用本次的 `SET LOCAL` 设置，返回实际 ID。先检查计划没有走 HNSW，再保存这些 ID。请在固定的语料快照上比较两条路径，另用普通查询测延迟。
 
 ## 创建 HNSW 并逐项调参
 
@@ -63,10 +69,18 @@ FROM document_chunk
 WHERE tenant_id = 'tenant-a'
 ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
 LIMIT 10;
+
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
 COMMIT;
 ```
 
 将 Recall@10、p50/p95 延迟、返回行数和 shared buffer 命中数与精确基线比较。每次运行使用相同的问题集。先调整 `ef_search`；当召回和写入速度需要另一种取舍时，再改 `m` 或 `ef_construction` 并重建索引。
+
+在近似查询的执行计划里确认用到了 HNSW。若两边都走表扫描，满分召回说明不了索引的表现。这里按每条查询计算 `|近似 ID 集合 ∩ 精确 ID 集合| / |精确 ID 集合|`。例如，过滤后只有 8 个合格结果，近似检索找回 6 个，得分为 6/8。精确集为空时单列计数，跳过这条查询的比值。边界存在等距结果时，先约定并列如何计分。
 
 过滤条件会在 ANN 扫描返回候选项时生效。选择性较强的租户过滤可能让结果数量低于 `LIMIT`。记录各查询的租户选择性和结果数量，并确认生产环境使用的扩展版本与 iterative scan 设置。
 

@@ -2,6 +2,7 @@
 title: "AI 还在生成列表，刚选中的车次怎么变了？"
 description: "用 20 行 JavaScript 重现流式列表的选择漂移。给新增、改价和下架三个事件分别写出可验证的界面行为。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["技术长文","JavaScript","ChatGPT","UI"]
 featured: false
@@ -42,7 +43,7 @@ console.log(trips.get(chosen)?.id ?? "choose again");
 
 第一行会印出 `T3 R7`。前者是当前最低价，后者是点击时记下的车次。第二行是 85，因为同一个 R7 后来改了价。最后一行提示重新选择，原来的票已下架。
 
-把第一条输出改成只取 `rows()[0]`，就能重演界面偷换车次的过程。界面渲染时用 `row.id === chosen` 决定勾选状态。选项旁的价格则从当前记录读取。
+把 `chosen = rows()[0].id` 改成只保存行号 0。等 T3 插入后，再按这个行号读取 `rows()[0].id`，就能重现确认时车次被换掉的过程。界面渲染时用 `row.id === chosen` 决定勾选状态。选项旁的价格则从当前记录读取。
 
 ## 给确认按钮写一份更严格的约定
 

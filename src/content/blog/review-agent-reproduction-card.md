@@ -2,6 +2,7 @@
 title: "A reproducible ticket for an AI code reviewer"
 description: "Turn a shipping-label change into a review exercise. Ask the assistant for an input, a call path and a failing assertion, then grade the report."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"roles"}
 tags: ["Applied AI","Code review","Python","Codex"]
@@ -44,7 +45,7 @@ Run `python review_case.py`. The first two rows end in `True`. The last ends in 
 
 A useful ticket might read, “The order contains an empty alias. The proposed label displays the sender’s name. The contract requires a blank label here. The regression check is `assert proposed_label(orders[2]) == ""`.”
 
-Try `return order.get("alias", order["name"])` for the new function body. All three cases pass. This solution assumes that the name always exists because Python evaluates the default argument before calling the method. Add an order with only an alias to see whether the contract holds.
+Try `return order.get("alias", order["name"])` for the new function body. All three cases pass. This solution assumes that the name always exists because Python evaluates the default argument before calling the method. Try `{"alias": "L"}`. The original returns `"L"` and the shorthand raises `KeyError`. Keep the original membership check if the name may be absent.
 
 [Download the practice files](/downloads/java-ai-practice-20261220.zip) · `review_case.py`
 

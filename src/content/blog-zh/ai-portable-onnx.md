@@ -2,6 +2,7 @@
 title: "ONNX 模型交付前，怎样查清格式兼容与推理差异"
 description: "用元数据、算子集、整数运算和冷启动对齐两种运行环境。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "safetensors", "onnx", "onnxruntime"]
 draft: false
@@ -46,7 +47,7 @@ ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/on
 
 设计一个整型向量，元素依次为 -7、7、-7、7，除数依次为 3、-3、-3、3。向零截断的目标向量是 [-2,-2,2,2]。记录张量类型、模型声明的 opset 和实际执行器版本。
 
-用 -7 除以 3。向零截断得到 -2，向下取整得到 -3。若改成 7 除以 3，两种实现恰好都给出 2。
+用 -7 除以 3。向零截断得到 -2，向下取整得到 -3。若改成 7 除以 3，两种实现恰好都给出 2。按原来的顺序，向下取整会给出 `[-3, -3, 2, 2]`，所以能区分这两种规则的是前两个位置。
 
 <span id="case-ai-release-onnxruntime-v1-26-0"></span>
 

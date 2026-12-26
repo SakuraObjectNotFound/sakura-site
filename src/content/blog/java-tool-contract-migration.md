@@ -2,6 +2,7 @@
 title: "Can an old assistant use the new tool contract?"
 description: "Trace discovery, defaults and cache keys all the way to the preview a user approved."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Tool Calling", "AI News", "langchain4j"]
 draft: false
@@ -10,7 +11,7 @@ summaryZh: "从工具清单、缺省参数和缓存键一直查到用户确认�
 
 Add an optional warehouse to a stock lookup. Omit it in one call, name East in another and send an empty string in a third. Put eight units in East and three in West. Define the default scope, run all three with a cold cache and repeat in reverse order. If every result turns into eight, inspect which cases parsing and caching collapsed.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-tool-catalog`, run `java ToolCatalog.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-tool-catalog`, run `java ToolCatalog.java` and compare the result with `expected.txt`. The archive contains the five listings with source paths. Exercise annotation discovery, argument defaults and MCP client selection through your actual integration.
 
 <span id="case-java-tool-catalog"></span>
 

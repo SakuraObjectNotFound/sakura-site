@@ -2,6 +2,7 @@
 title: "One assistant scores 75% in both languages. Which cases did it miss?"
 description: "Pair four support requests by intent and count the failures unique to each language. Score tool outcomes separately from tone."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Evaluation","Python","Agents"]
@@ -47,7 +48,7 @@ for key, expected, zh, en in cases:
 print("both", counts[True, True], "of", len(cases))
 ```
 
-The program lists C and D and finishes with `both 2 of 4`. Each language scores 75%. Only 50% of the intents pass in both languages. Look first at C. Cancelling an order in response to a price enquiry warrants earlier attention than putting D on hold.
+The program lists C and D and finishes with `both 2 of 4`. Each language scores 75%. Only 50% of the intents pass in both languages. Look first at C. Cancelling an order in response to a price enquiry warrants earlier attention than putting D on hold. Exactly one language passes on C and D. That is `2 / 4 = 50%`, which happens to equal the joint pass rate. Add a fifth order requesting a split. Suppose the Chinese version cancels it and the English version puts it on hold. The actions differ, but both fail. Each rate now has a denominator of five and a numerator of two.
 
 Give language quality a separate scorecard for formality and clarity of commitments. Use the mock tool log to grade execution. A polite reply can still accompany an unauthorised action.
 

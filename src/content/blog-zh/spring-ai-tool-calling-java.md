@@ -2,7 +2,7 @@
 title: "Java 里的 Tool Calling：让 LLM 调用你的 Spring 服务"
 description: "沿一次 Spring AI 工具调用，检查模型提出的参数、Java 端的验证和交给模型的返回值。"
 pubDate: 2026-11-18
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Spring AI", "Tool Calling", "Spring Boot", "Java"]
 featured: false
 draft: false
@@ -23,23 +23,30 @@ Demo 很简单：加个注解，把 Bean 传给 `ChatClient`，模型就能调�
 
 ## 一个只读例子
 
+`UserContext` 来自服务端验证过的登录身份，提供租户 ID 和用户 ID。示例假定已有 `OrderRepository`，查询方法把租户、订单所有者和订单号同时写进条件，返回 `Optional<Order>`。每次请求创建独立的工具实例，不把当前用户放进共享 Bean。
+
 ```java
 public record Order(String id, String status, LocalDate estimatedDelivery) {}
 
-@Service
-public class OrderTools {
+public class ScopedOrderTools {
 
   private final OrderRepository orders;
 
-  public OrderTools(OrderRepository orders) {
+  private final UserContext user;
+
+  public ScopedOrderTools(OrderRepository orders, UserContext user) {
     this.orders = orders;
+    this.user = java.util.Objects.requireNonNull(user);
   }
 
   @Tool(description = "Look up an order by its ID. Returns the status and estimated delivery date.")
   public Order getOrder(
       @ToolParam(description = "Order ID, for example A-1001") String orderId) {
-    return orders.findById(orderId)
-        .orElseThrow(() -> new IllegalArgumentException("Unknown order: " + orderId));
+    if (orderId == null || !orderId.matches("[A-Z]-[0-9]{4}")) {
+      throw new IllegalArgumentException("Invalid order ID");
+    }
+    return orders.findByTenantIdAndOwnerIdAndId(user.tenantId(), user.userId(), orderId)
+        .orElseThrow(() -> new IllegalArgumentException("Order unavailable"));
   }
 }
 ```
@@ -53,20 +60,20 @@ public class OrderTools {
 public class SupportService {
 
   private final ChatClient chatClient;
-  private final OrderTools orderTools;
+  private final OrderRepository orders;
 
-  public SupportService(ChatClient.Builder builder, OrderTools orderTools) {
+  public SupportService(ChatClient.Builder builder, OrderRepository orders) {
     this.chatClient = builder.build();
-    this.orderTools = orderTools;
+    this.orders = orders;
   }
 
-  public String answer(String question) {
+  public String answer(String question, UserContext user) {
     return chatClient.prompt()
         .system("""
             You are a support assistant. Use the provided tools for order facts.
             Never invent an order status. If a tool fails, say so and ask for the order ID.
             """)
-        .tools(orderTools)
+        .tools(new ScopedOrderTools(orders, user))
         .user(question)
         .call()
         .content();
@@ -74,7 +81,7 @@ public class SupportService {
 }
 ```
 
-Spring AI 负责工具调用循环：把 schema 发给模型、执行被点名的办法、把结果送回去、再让模型生成最终回答。
+Spring AI 负责工具调用循环：把 schema 发给模型、调用对应的 Java 方法、把结果送回去、再让模型生成最终回答。
 
 ## 该有的护栏
 
@@ -87,7 +94,7 @@ Spring AI 负责工具调用循环：把 schema 发给模型、执行被点名�
 模型会传 `null`、空串、别的租户的订单号。落库前先校验：
 
 ```java
-if (orderId == null || !orderId.matches("[A-Z]-\\d{4}")) {
+if (orderId == null || !orderId.matches("[A-Z]-[0-9]{4}")) {
   throw new IllegalArgumentException("Invalid order ID");
 }
 ```
@@ -110,11 +117,11 @@ public String answer(String question, UserContext user) {
 }
 ```
 
-`ScopedOrderTools` 只暴露当前用户的数据，模型怎么问都越不出去。
+授权依赖底层查询执行这三个条件。用同一个已登录用户分别查询自己的订单、同租户他人的订单、另一租户的订单和不存在的订单。只有第一项应返回订单。后三项都返回相同的不可用提示，避免通过错误信息暴露订单是否存在。
 
 ### 结果别太大
 
-工具结果会消耗 token。返回小 DTO，不要整棵实体图。10KB JSON 让模型付钱，还会让答案变差。
+工具结果会消耗 token。返回小 DTO，不要整棵实体图。多余字段会占用上下文，也可能暴露用户不需要的数据。
 
 ### 记录调用
 
@@ -142,7 +149,7 @@ void rejectsUnknownOrder() {
 
 ## 我用的规则
 
-只要一个工具能改钱、改权限或造成不可逆状态，它就不进模型的工具列表，除非有确认步骤。其余的只读自动化，可以放心交给它。
+只要一个工具能改钱、改权限或造成不可逆状态，它就不进模型的工具列表，除非有确认步骤。只读工具也可能泄露数据。上线前要验证访问范围，限制返回字段和调用次数。
 
 RAG 和工具调用是互补的：先检索制度文档，再查订单事实，最后让模型解释。下一篇对比 Spring AI 和 LangChain4j。
 

@@ -2,6 +2,7 @@
 title: "An agent can get the row count and product set right and still spoil an order"
 description: "Use an in-memory SQLite basket to see how row multiplicity exposes a mistake hidden by counts and sets."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["Applied AI","Python","SQLite","Agent evaluation"]
@@ -41,7 +42,7 @@ The second case prints `True True False`. Below it, `missing` identifies one cup
 
 ## Why a two-way difference can miss it
 
-Under [SQLite’s compound query rules](https://www.sqlite.org/lang_select.html), `EXCEPT` removes duplicates from its result. A direct difference in each direction finds every distinct row present on both sides. For a SQL check, group by `sku, qty` and include `count(*)` before comparing both directions.
+Under [SQLite’s compound query rules](https://www.sqlite.org/lang_select.html), `EXCEPT` removes duplicates from its result. Each table contains both cup and lid, so `EXCEPT` returns no rows in either direction and hides the quantity error. For a SQL check, group by `sku, qty` and include `count(*)` before comparing both directions.
 
 Ask whether the shop accepts a single `("cup", 2)` row. If so, compare quantities aggregated by product. If each line carries a separate gift card, include the gift card ID in the check.
 

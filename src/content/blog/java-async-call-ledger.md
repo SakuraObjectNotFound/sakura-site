@@ -2,6 +2,7 @@
 title: "Accounting for an asynchronous model call"
 description: "Reconcile batch IDs, stream endings and monitoring totals to locate missing results."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI News", "langchain4j", "spring-ai"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "把批次编号、流式结束信号和监控汇总对在一起，�
 ---
 
 Send A, B and C. B finishes first, C drops mid-sentence and A arrives after its deadline. Three fragments appear on screen, yet only one result was usable on time. Record submission, first chunk, last chunk and acceptance per ID and count late and interrupted responses separately.
+
+Count distinct request IDs. The user gets one timely answer out of three. The upstream service completes two out of three, A and B. Counting both the timeout and the late success as terminal outcomes would inflate the total. Keep both events for A and record one outcome for the caller.
 
 <span id="case-release-lab-async-java-chat-boundary"></span>
 

@@ -2,6 +2,7 @@
 title: "From handbook lookup to an approved request"
 description: "Test lookup, drafts, confirmation and submission as separate operations with observable results."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Tools and skills"]
 draft: false
@@ -41,7 +42,7 @@ Start with one entry: design review, Tuesday 10:00, attendees A and B. Tool A re
 
 **Check**
 
-Try cancellation, an ambiguous reply and an explicit approval. The first two should leave zero writes in the test ledger. The last may create one. If the payload changes after approval, preview and approve the new version. In a live system the application enforces permissions and controls the write.
+The ledger lacks exact dates and a time zone. First reply “approved” and check that the draft still waits for the missing details. Fill them in, refresh the preview, then test cancellation, an ambiguous reply and explicit approval. Expect zero writes for the first two cases and allow one for the third. If the payload changes after approval, preview and approve the new version. The application enforces permissions and controls the write.
 
 ## Sources
 

@@ -2,6 +2,7 @@
 title: "Hand a Codex terminal session to the next developer"
 description: "Use a tiny Java program to practise reading grouped commands, preserving failure evidence and reproducing a fix in a fresh terminal."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"work"}
 tags: ["Applied AI","Codex","CLI","Java"]
@@ -27,7 +28,7 @@ public class CountRows {
 }
 ```
 
-Run `java CountRows.java` in PowerShell. Expect `NoSuchFileException` on the first attempt. Ask the assistant to create a two-line `rows.txt` in this directory, preserve the original failure and run again. To do it by hand, use these commands.
+Run `java CountRows.java` in PowerShell. Expect `NoSuchFileException` on the first attempt. Ask the assistant to create a two-line `rows.txt` in this directory, preserve the original failure and run again. To do it by hand, use these commands. Run `Test-Path -LiteralPath .\rows.txt` first and check for `False`. The write command below replaces an existing file.
 
 ```powershell
 Set-Content -Path rows.txt -Value 'red','blue' -Encoding ascii
@@ -35,7 +36,7 @@ java CountRows.java
 $LASTEXITCODE
 ```
 
-Expect a line count of 2 followed by exit code 0. Use a new practice directory because the first command replaces any existing file with that name.
+Expect a line count of 2 followed by exit code 0.
 
 ## Find the input preparation step
 

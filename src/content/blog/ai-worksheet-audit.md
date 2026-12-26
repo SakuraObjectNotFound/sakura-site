@@ -2,6 +2,7 @@
 title: "Tracking a bad input through a correct spreadsheet formula"
 description: "Trace page numbers, cells and formula dependencies in a reversible worksheet test."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Workflows"]
 draft: false
@@ -39,7 +40,7 @@ A should total 75, B should total 18 and the sum should be 93. Change the page n
 
 ### Three edits that test the formula
 
-Enter headers Item, Quantity and Price in A1:C1. The next rows are Notebook, 2, 8 and Pen, 3, 4. Calculate the expected total first: two times eight plus three times four equals 28. Work in a copy and give the assistant just this column layout.
+Open a fresh sheet and enter Item, Quantity and Price in A1:C1. The next rows are Notebook, 2, 8 and Pen, 3, 4. Calculate the expected total first: two times eight plus three times four equals 28. Work in a copy and give the assistant just this column layout.
 
 **Exercise**
 
@@ -47,7 +48,7 @@ Enter headers Item, Quantity and Price in A1:C1. The next rows are Notebook, 2, 
 
 **Check**
 
-In E2 try =SUMPRODUCT(B2:B100,C2:C100). Use the argument separator required by your spreadsheet locale. Starting from the original each time, set pen quantity to zero for 16, change notebook price to nine for 30, or append Clip, 1, 5 for 33. Reset between edits.
+In E2 try `=SUMPRODUCT(B2:B100,C2:C100)`. Leave rows 4 through 100 blank and verify the total is 28. If a row has a quantity but no price, check the original document before treating the item as free. Use the argument separator required by your spreadsheet locale. Starting from the original each time, set pen quantity to zero for 16, change notebook price to nine for 30, or append Clip, 1, 5 for 33. Reset between edits.
 
 ## Sources
 

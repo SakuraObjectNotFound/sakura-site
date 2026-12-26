@@ -2,6 +2,7 @@
 title: "智能体改完购物篮，为什么总行数和商品集合都对，订单仍然错？"
 description: "在内存 SQLite 里把两只杯子换成两个盖子，练习用行频次找出数据库验收的盲点。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 ai: {"kind":"lab"}
 tags: ["AI 实践","Python","SQLite","Agent evaluation"]
@@ -17,7 +18,7 @@ draft: false
 
 在这张小表里，每行的数量都是 1。正确的行依次是 cup、cup、lid。错误订单里第二个 cup 被换成了 lid。两边总计都是 3，去重后都是 cup、lid。
 
-保存为 `order_rows.py`，执行 `python order_rows.py`。 只用 Python 标准库。数据库存在于这次运行的内存里。
+保存为 `order_rows.py`，执行 `python order_rows.py`。只用 Python 标准库。数据库存在于这次运行的内存里。
 
 ```python
 import sqlite3
@@ -40,7 +41,7 @@ db.close()
 
 ## 为什么双向差集也可能放过它
 
-按 [SQLite 的复合查询规则](https://www.sqlite.org/lang_select.html)，`EXCEPT` 的输出会去重。直接对这两张表互做差集，两边都能找到每一种行。如果需要用 SQL 做，可以先按 `sku, qty` 分组并带上 `count(*)`，再比较两个方向。
+按 [SQLite 的复合查询规则](https://www.sqlite.org/lang_select.html)，`EXCEPT` 的输出会去重。因为两张表都含有杯子和杯盖，直接做双向 `EXCEPT`，两个查询都会返回空集，数量差异就被掩盖了。如果需要用 SQL 做，可以先按 `sku, qty` 分组并带上 `count(*)`，再比较两个方向。
 
 最后把真实需求问清。允许把两个杯子合成 `("cup", 2)` 一行吗？若允许，应该按商品汇总数量再比。若每行还绑定不同的礼品卡，就得把礼品卡标识也纳入检查。
 

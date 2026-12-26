@@ -2,6 +2,7 @@
 title: "Changing a Gemini brief halfway through a conversation"
 description: "Trace three editing turns through the Gemini Interactions API. See how a new length limit interacts with an earlier instruction about quotations."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 ai: {"kind":"guide","topic":"connections"}
 tags: ["Applied AI","Gemini API","Interactions API"]
@@ -41,7 +42,7 @@ The `system_input` step immediately precedes `user_input`. Keeping the editorial
 
 ## Test the branch in the third turn
 
-Attach “Make it friendlier” to the second response ID. Both the six-word limit and the quotation rule should still hold. **Library stays open late Friday** is a five-word headline that fits. Check the quoted words in the lead character by character.
+Attach “Make it friendlier” to the second response ID. Both the six-word limit and the quotation rule should still hold. **Library stays open late Friday** is a five-word headline that fits. Check the quoted words in the lead character by character. Keep a boundary case too. **The library stays open late this Friday** uses seven words. Reject it even though the fact is correct.
 
 Now attach the same follow-up directly to the first response. That branch lacks the new limit. Both answers might happen to contain five words. Retrieve the interaction history and inspect the parent IDs and step order to establish which instructions reached each branch.
 

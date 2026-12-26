@@ -2,13 +2,16 @@
 title: "Before the first vector batch reaches the index"
 description: "Size the batch, validate shape and finite values, then test similarity with vectors small enough to check by hand."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering", "AI", "Embeddings"]
 draft: false
 summaryZh: "给嵌入流水线算内存、查形状、查非有限值，再用几个手算得出的向量核对相似度。"
 ---
 
-Stand in three short sentences with (1,0), (0,1) and (−1,0). A query with the first should yield cosine scores of 1, 0 and −1. Replace the middle vector with zero and its direction becomes undefined. Drop the last coordinate of the third and the failure should come even earlier. Change one thing per run to locate the failing check.
+Represent three short sentences by (1,0), (0,1) and (−1,0). A query with the first should yield cosine scores of 1, 0 and −1. Replace the middle vector with zero and its direction becomes undefined. Drop the last coordinate of the third and the failure should come even earlier. Change one thing per run to locate the failing check.
+
+Keep IDs 1, 2 and 3 on the inputs. Once you drop the second row, the survivors are 1 and 3. Pairing the two results with the first two original documents attaches vector 3 to document 2. Even a strict dimension check would let that mix-up through.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-embedding-bytes`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

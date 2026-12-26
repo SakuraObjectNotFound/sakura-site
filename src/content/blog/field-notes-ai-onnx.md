@@ -2,7 +2,7 @@
 title: "Why do all three probabilities change when one score moves?"
 description: "Change one of three scores, calculate Softmax twice by hand and compare all three ONNX outputs."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["ONNX", "AI Engineering", "Testing"]
 draft: false
 featured: false
@@ -14,7 +14,7 @@ A retriever scores three passages `-1, 0, 1`. After a keyword is added to the mi
 
 ## Follow the arithmetic
 
-Exponentiate the three scores and divide each result by their sum. The sum starts at about 4.08616 and rises to about 5.80444. The first numerator stays fixed while its divisor grows.
+Exponentiate the three scores and divide each result by their sum. The sum starts at about 4.08616 and rises to about 5.80444. The first numerator stays fixed while its divisor grows. With very large scores, subtract the row maximum from each score before exponentiating. The same factor scales numerator and denominator, preserving the probabilities while avoiding overflow from large positive exponents.
 
 ```python
 from math import exp

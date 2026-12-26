@@ -2,14 +2,15 @@
 title: "从一段录音到一条能播放的语音回复"
 description: "把切帧、分段、转写和播放串在一起，查清一句话在哪一步被重复或截断。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering", "AI News", "langchain4j"]
 draft: false
 ---
 
-录一段十秒钟的数数声，恰好在第五秒念出“七”。分别转写前六秒和后六秒，两个窗口覆盖了 12 秒的音频，原录音仍只有十秒。若拼接后出现两个“七”，先把各段的本地起点还原到原录音时间轴，保留两份原始结果，再做去重。
+录一段十秒钟的数数声，恰好在第五秒念出“七”。分别转写前六秒和后六秒，两个窗口分别是 [0, 6) 和 [4, 10)，合计处理 12 秒，其中两秒处理了两遍。若拼接后出现两个“七”，先把各段的本地起点还原到原录音时间轴，保留两份原始结果，再做去重。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-audio-frames`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-audio-frames`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。前三节可以用包里的程序核对帧数、窗口和错误率。最后一节需要一段实际的语音响应，以及能播放它的客户端。
 
 <span id="case-java-ai-workshop-audio-frames"></span>
 

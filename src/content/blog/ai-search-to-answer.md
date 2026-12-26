@@ -2,6 +2,7 @@
 title: "From embeddings to a cited answer in one RAG query"
 description: "Use a returns handbook to see what embeddings, candidate counts and retrieval-augmented generation each control."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -41,7 +42,7 @@ Add an older copy of A that allows fourteen days. The two passages share almost 
 
 Top-k selects the first k ranked candidates. Five chunks from one file can occupy all five places. Identify the unit being ranked before interpreting the score.
 
-Suppose the first four hits are an old price list, current shipping rates, a company profile and a remote-area surcharge. To quote delivery to a remote address you need hits two and four. At k=2 you recover one of two relevant passages. At k=4 recall reaches two out of two, while precision is two out of four.
+Suppose the first four hits are an old price list, current shipping rates, a company profile and a remote-area surcharge. To quote delivery to a remote address you need hits two and four. At k=2 you recover one of two relevant passages. At k=4 recall reaches two out of two, while precision is two out of four. Precision is one half at both cutoffs. That score alone hides the fact that the total cannot yet be calculated at k=2.
 
 <span id="case-ai-glossary-rag-with-receipts"></span>
 
@@ -49,7 +50,7 @@ Suppose the first four hits are an old price list, current shipping rates, a com
 
 Retrieval-augmented generation supplies retrieved material to the model for a particular answer. A valid notice number still needs a passage that supports the claim.
 
-Use two fictional museum notices. The old one closes the museum on Mondays. Its replacement opens it on Monday mornings. Save the retrieved notice ID, version and sentence before asking about admission. An old notice points to the index. A wrong answer paired with the current notice calls for inspection of the prompt and response.
+Use two fictional museum notices. The old one closes the museum on Mondays. Its replacement opens it on Monday mornings. Save the retrieved notice ID, version and sentence before asking about admission. If only the old notice appears, check whether its replacement was indexed, then inspect date filters and ranking. If retrieval finds the current notice but the answer is wrong, check whether the opening hours survived in the text actually sent to the model.
 
 [Retrieval-Augmented Generation · 2020-05-22](https://arxiv.org/abs/2005.11401v1)
 

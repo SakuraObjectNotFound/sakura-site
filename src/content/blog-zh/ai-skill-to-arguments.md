@@ -2,6 +2,7 @@
 title: "从一份 Skill 到一次工具调用，谁来检查参数"
 description: "用一张缺少仓库编号的查询单，区分任务说明、工具契约和必填字段。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -49,7 +50,7 @@ Agent Skill 是可复用的任务说明包，核心是说明什么时候用、�
 
 JSON Schema 的 required 列出对象必须带哪些属性。属性的值允许写什么，另由它的类型和其他约束决定。
 
-假设每条记录都必须带 owner，取值允许字符串或 null。原文“已经排期，待指派”适合写成 {"owner":null}。空对象缺少字段，虚构一个人名则会通过形状检查却违背原文。把三份结果留在样例集中，分别测试解析器和人工核验。
+假设每条记录都必须带 `owner`，取值允许字符串或 `null`。原文“已经排期，待指派”对应 `{"owner":null}`。空对象 `{}` 缺少字段。`{"owner":""}` 虽然符合这里的字符串约束，却没按约定表达“待指派”。再试一个虚构的人名，核对原文才能发现错误。这四份结果都能解析为 JSON，后面还要分别检查字段约束和内容依据。
 
 [OpenAI · 2024-08-06](https://openai.com/index/introducing-structured-outputs-in-the-api/)
 

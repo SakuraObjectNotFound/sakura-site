@@ -2,6 +2,7 @@
 title: "Where should an agent resume after a crash?"
 description: "Interrupt ID allocation, progress saves and approval waits, then use a ledger to spot repeated work."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Agent Workflows", "AI News", "langchain4j"]
 draft: false
@@ -9,6 +10,8 @@ summaryZh: "在分配稿号、保存进度与等待审批之间逐次中断，�
 ---
 
 Start with an empty ledger. A job takes manuscript number 42, records it, checkpoints and waits for an editor. Run two crash tests. Interrupt the first before recording and the second after recording but before checkpointing. Restart can see the same checkpoint in both runs, yet the ledgers differ. Look up the business reference before allocating another number.
+
+Use the same reconciliation rule after both crashes. If the ledger already maps the job to 42, checkpoint 42. If the ledger is empty, ask the issuing service for the result of the original request. An empty local row cannot distinguish a job that never obtained a number from a crash just after allocation.
 
 <span id="case-java-workflow-transitions"></span>
 

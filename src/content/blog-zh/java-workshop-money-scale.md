@@ -3,7 +3,7 @@ title: "Java 金额换算，从模型提取的发票到整数分结算"
 description: "用两段 Java 17 程序区分半分、负数和整数越界，检查发票字段进入支付接口时丢失了什么。"
 pubDate: 2026-08-20
 firstPublished: 2026-12-12
-updatedDate: "2026-12-19"
+updatedDate: "2026-12-26"
 tags: ["Java", "JDK 17"]
 featured: false
 draft: false
@@ -77,7 +77,7 @@ class Demo {
 
 接口只接收整数分。测试表里我特意放入一个刚好占满 32 位正数范围的金额，再加一分。这样同一个异常就能拆成可操作的两类退单理由。
 
-把下段加到上例 `main` 方法的右花括号之前，再运行同一个文件。 [下载全部 102 份完整示例与预期输出（ZIP）](/downloads/sakura-java-labs-20261215.zip)
+把下段加到上一节 `Demo` 的 `main` 方法结束之前，再运行同一个文件。下面只列新增的四行。另可[下载 Java 实验合集（ZIP）](/downloads/sakura-java-labs-20261215.zip)
 
 ```java
 for (String s : new String[]{"1.250", "1.255", "21474836.47", "21474836.48"}) {

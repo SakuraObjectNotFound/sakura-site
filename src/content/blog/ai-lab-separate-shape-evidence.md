@@ -8,7 +8,7 @@ tags: ["AI Practice Lab", "AI"]
 featured: false
 draft: false
 summaryZh: "便条上只有日期和事项，JSON 里怎么多了个负责人？先验格式，再追问这人从哪儿来的。"
-updatedDate: "2026-12-22"
+updatedDate: "2026-12-26"
 ---
 
 ## A record without an assigned owner
@@ -64,7 +64,7 @@ The first record omits a key. The second supplies a number for a name. The third
 
 Try “Lee will request quotes. Nobody owns the price list update yet.” Lee appears, but the update remains unassigned. Add this to the pending set and ask which action the name qualifies. If one person can own several tasks, annotate each action separately. A search for a matching name cannot establish ownership.
 
-The program compares labelled examples. A reviewer still has to establish facts for unseen text. Separate parsing, structure and evidence failures to decide when to change the interface or add review.
+The program compares labelled examples. A reviewer still has to establish facts for unseen text. Separate parsing, structure and evidence failures to decide when to change the interface or add review. The example assumes valid JSON. Omit a closing brace and `json.loads` raises `JSONDecodeError`. For batch scoring, catch that exception around each call to `inspect`, record a parse failure and continue with the next row.
 
 [Python JSON module](https://docs.python.org/3.13/library/json.html)
 

@@ -2,13 +2,16 @@
 title: "Two tabs, one refund and a stale approval"
 description: "Trace concurrent confirmation and recovery with order IDs, amounts, versions and expiry times."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Chat Sessions"]
 draft: false
 summaryZh: "用订单、金额、版本号与有效期复盘并发确认和中断恢复。"
 ---
 
-Both tabs load revision seven. The left confirms 500 cents and the right changes the amount to 800. Rehearse the left writing first and then reverse the order. Only one write based on revision seven should succeed per timeline. Record the business outcome separately from approval state, especially when the response goes missing after a write.
+Both tabs load revision seven. The left confirms 500 cents and the right changes the amount to 800. Submit from the left tab first. Reset the data, then submit from the right tab first. Only one write based on revision seven should succeed per timeline. Record the business outcome separately from approval state, especially when the response goes missing after a write.
+
+Use the refund ID to group competing edits and an operation ID to group retries of one confirmation. A retry needs a way to retrieve the recorded outcome even after the refund version changes. Two tabs sending different operation IDs still have to pass the version check on the same refund.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-branch`, run `java SessionBranch.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 

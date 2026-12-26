@@ -2,7 +2,7 @@
 title: "Spring AI RAG 评估：分别检查检索与回答"
 description: "先用 Recall@k 检查所需证据是否找齐，再用 Spring AI 核对回答中的每条主张。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "评估", "测试", "Java"]
 featured: false
@@ -21,7 +21,11 @@ draft: false
 
 ## 先测检索，再测生成
 
-单条问题的 Recall@k 表示前 *k* 个结果中相关 ID 的覆盖比例。平均倒数排名（MRR）记录首个相关结果的位置。在固定问题集上分别汇总指标，并保留单题得分，让回归结果能定位到具体问题。
+单个问题的 Recall@k 等于前 *k* 条里命中的不同相关 ID 数除以全部相关 ID 数。首个相关结果排在第 `r` 位，这道题的倒数排名记 `1/r`，没有命中记 0。对评测集中的单题倒数排名取平均，才是 MRR。
+
+假设需要 A 和 B 两份材料，检索依次返回 X、A、A、B。Recall@3 为 `1/2`，Recall@4 为 `2/2`，两个截断点的倒数排名都是 `1/2`。下方的 `reciprocalRank` 会遍历传入的整份列表。计算 MRR@k 时，调用前先截取前 *k* 条。
+
+对没有任何相关 ID 的无答案题，Recall 的分母为零。本例把这些题单独统计，记录系统是否拒答或要求补充材料。可回答却没命中的题仍以零分计入平均值。
 
 ```java
 static double recallAtK(List<String> retrievedIds, Set<String> relevantIds, int k) {
@@ -95,7 +99,7 @@ void answerIsRelevantToRetrievedContext() {
 | 回答 | RelevancyEvaluator 结果、必需事实清单 | 提示词上下文、回答指令或模型行为 |
 | 运行 | p50/p95 耗时、输入/输出 token、评估器调用数 | 用户延迟和评估开销 |
 
-Spring AI 为聊天和向量存储组件提供观测能力，响应元数据也能包含 token 用量。默认日志保留 case ID、得分、模型标识和耗时；查询文本与来源内容由评估数据集单独管理。
+Spring AI 为聊天和向量存储组件提供观测能力，响应元数据也能包含 token 用量。建议在评估日志里保留 case ID、得分、模型标识和耗时。查询文本与来源内容由评估数据集单独管理。
 
 把检索指标作为确定性的 CI 检查。评估模型检查放在可选集成任务中，固定模型和数据集。评估器会额外调用一次模型，因此把它的 token 和耗时计入评估预算。调整阈值前，先对照来源段落复核模型判断不一致的案例。
 

@@ -2,6 +2,7 @@
 title: "聊天记录少了一轮，怎样找回模型当时看到的上下文"
 description: "沿着消息角色、部件顺序和摘要边界，重建一次带附件的提问。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Chat Sessions", "AI News", "langchain4j"]
 draft: false
@@ -9,7 +10,7 @@ draft: false
 
 一张图后面跟着两句话，“左边是旧价”“按右边报价”。把文本拼起来再把图移到最后，记录里的字一字没少，指代却可能变了。先给每轮、每条消息、每个部件分别编号。回放时从最后一份摘要覆盖的末尾往后走，核对模型收到的第一条原始消息。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-session-roles`，运行 `java SessionRoles.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-session-roles`，运行 `java SessionRoles.java`，把结果和 `expected.txt` 比对。标了“完整示例”的六节可以直接查包。两条开场白并发到达的场景需要接入自己的会话存储，单线程样例无法验证并发结果。
 
 <span id="case-java-session-roles"></span>
 

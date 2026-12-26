@@ -30,7 +30,7 @@ I prepared three inputs. An old bookmark, a link from the new Chinese directory 
 | Chinese directory | Direct link to the Chinese section | Guide |
 | English directory | Direct link to the English section | Guide |
 
-The Java section uses `#case-ai-roles-java-integrator`. An old bookmark also needs `?from=ai-roles-java-integrator`. That parameter influences the discussion and saved record selected on the page. A grader checking HTTP 200 alone sees three equivalent results.
+The Java section uses `#case-ai-roles-java-integrator`. An old bookmark also needs `?from=ai-roles-java-integrator`. That parameter influences the discussion and saved record selected on the page. A grader checking HTTP 200 alone sees three equivalent results. For the old bookmark, check the final URL after the redirect. The query must precede the fragment, giving `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`.
 
 ## Score two anonymous patches
 

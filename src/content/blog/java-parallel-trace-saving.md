@@ -2,6 +2,7 @@
 title: "Why a 40 ms search improvement saves the user only 20 ms"
 description: "Redraw a parallel request timeline and calculate the visible savings from two proposed changes."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["Engineering","Java","Latency","Tracing"]
 featured: false
@@ -46,7 +47,7 @@ The `work` column adds stage durations, including any waits. CPU consumption nee
 
 ## Check a real trace
 
-Locate each start and finish and the instant the consumer actually reads both results. If the profile request queues for 30 ms before starting, it finishes at 110 ms. Comparing raw durations would omit the 30 ms offset on that branch. Compare finish times instead.
+Locate each start and finish and the instant the consumer actually reads both results. If the profile request queues for 30 ms before starting, it finishes at 110 ms. Search finishes at 100 ms, so the join must wait until 110 ms. The card takes another 20 ms and reaches the user at 130 ms. Treating the branches as simultaneous would understate that wait by 10 ms.
 
 Replay both changes on the same requests and compute each request’s saving before summarising the distribution. If profile details can arrive later, try displaying the search card first. Record time to first use and time to completion separately.
 

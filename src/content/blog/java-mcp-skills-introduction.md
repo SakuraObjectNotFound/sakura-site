@@ -3,7 +3,7 @@ title: "An order lookup in Java with MCP and skills"
 description: "Follow one order lookup through a model request, a Java service, an MCP connection and reusable skill instructions."
 summaryZh: "通过一次订单查询区分模型提出的调用、Java 服务执行的操作、MCP 连接和可复用的技能说明。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ai: {"kind": "guide", "topic": "connections"}
 tags: ["Java", "MCP", "Agent Skills", "Spring AI"]
 featured: false
@@ -27,7 +27,7 @@ I’d turn this response into a test. “Your parcel has shipped. We’re waitin
 
 ## Two ways to get a missing date in Java 17
 
-Save this example as `OrderReply.java` and run `java OrderReply.java`. The sample contains only shipped orders. The `visible` flag says whether the customer may see this order. The `estimate` field says whether the carrier supplied a date. Both situations can produce a null date, yet the customer needs a different answer in each case.
+Use JDK 17 or later. Save this example as `OrderReply.java` and run `java OrderReply.java`. The sample contains only shipped orders. The `visible` flag says whether the customer may see this order. The `estimate` field says whether the carrier supplied a date. Both situations can produce a null date, yet the customer needs a different answer in each case.
 
 ```java
 import java.time.LocalDate;

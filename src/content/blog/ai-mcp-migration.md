@@ -2,6 +2,7 @@
 title: "An MCP compatibility rehearsal from draft to interactive form"
 description: "Test specification status and client capabilities with a text-only fallback client."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "Model Context Protocol"]
 draft: false
@@ -31,7 +32,7 @@ The MCP project published its July 28 specification with a stateless protocol co
 
 **Repeat the lookup**
 
-Take a read-only ticket lookup. Pass A-17 as an input to the call and repeat it over a fresh connection. Both requests should identify the same ticket. A lookup scoped to a user still needs the server-approved identity context. Reusing a connection answers a different question.
+Take a read-only ticket lookup. Pass A-17 as an input to the call and repeat it over a fresh connection with the same identity. Both requests should identify the same ticket. A lookup scoped to a user still needs the server-approved identity context. Reusing a connection answers a different question.
 
 <span id="case-ai-desk-interactive-tool-results"></span>
 

@@ -2,6 +2,7 @@
 title: "Following one order through four LangChain4j changes"
 description: "Inspect retrieval, caching, recovery and compensation from product lookup to cancelled approval."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI News", "langchain4j"]
 draft: false
@@ -57,9 +58,9 @@ LangChain4j 1.25.0 added tool-call approval and policies to AI Services on Decem
 
 ### Two cancellations and one reservation
 
-Use an in-memory seat table in place of an external order. Run a rejected request, a successful approved request and a cancellation after reservation. Record reserves, releases, final availability and one shared call ID.
+Use an in-memory seat table in place of an external order. Run a rejected request, a successful approved request and a cancellation after reservation. Reset availability before each run. Assign each run its own trace ID to link its reservations and releases.
 
-Reserve three items and cancel twice. The inventory should gain exactly three items back. Zero and six both fail the test.
+Start each run with ten free seats and request three. Denial should leave ten free and successful booking seven. In the third run, send two cancellation requests against the same reservation. The count should rise from seven to ten with exactly one effective release.
 
 ## Sources
 

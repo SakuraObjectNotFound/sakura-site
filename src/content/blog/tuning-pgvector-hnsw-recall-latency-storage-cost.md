@@ -3,7 +3,7 @@ title: "Tuning pgvector HNSW: Recall, Latency, and Storage Cost"
 description: "Measure pgvector HNSW recall, latency and storage on a fixed query set, then estimate monthly model costs."
 summaryZh: "固定一组查询，测量 pgvector HNSW 的召回、延迟和存储占用，再估算每月模型调用费用。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
 featured: false
 draft: false
@@ -36,10 +36,16 @@ FROM document_chunk
 WHERE tenant_id = 'tenant-a'
 ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
 LIMIT 10;
+
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
 COMMIT;
 ```
 
-Use valid vectors with the same dimension as the column. Save the top-k IDs from each exact query as the reference set. This scan gives a recall baseline and a latency measurement for the corpus size at the time of the run.
+The examples show only three components. For a 1,536-dimensional column, replace all four literals with the same full, nonzero query vector. The exact search here and the approximate search below each use it twice, once for the plan and once to retrieve IDs. `EXPLAIN ANALYZE` runs the query and shows the plan. To get the actual IDs, run the second `SELECT` before `COMMIT` while the `SET LOCAL` options still apply. Verify that the baseline plan bypasses HNSW and save the IDs. Compare both paths on a fixed corpus snapshot and time ordinary queries separately.
 
 ## Add HNSW and tune one variable at a time
 
@@ -64,10 +70,18 @@ FROM document_chunk
 WHERE tenant_id = 'tenant-a'
 ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
 LIMIT 10;
+
+SELECT id
+FROM document_chunk
+WHERE tenant_id = 'tenant-a'
+ORDER BY embedding <=> '[0.1,0.2,0.3]'::vector
+LIMIT 10;
 COMMIT;
 ```
 
 Compare Recall@10, p50/p95 latency, returned row count, and shared buffer hits with the exact baseline. Keep the same query set for each run. Change `ef_search` first; change `m` or `ef_construction` when the recall and write-speed trade-off calls for a rebuilt index.
+
+Check that the approximate plan actually uses HNSW. Two table scans can agree perfectly without testing the index. For each query, divide the size of the ID intersection by the size of the exact set. If only eight rows qualify and the approximate search recovers six, score it as 6/8. Count empty reference sets separately and omit them from this ratio. Decide how to score distance ties at the cutoff in advance.
 
 Filters apply to ANN candidates as the scan returns them. A selective tenant filter can leave fewer than `LIMIT` rows in the result. Record each query's tenant selectivity and result count; use the extension version and iterative-scan settings that production runs.
 

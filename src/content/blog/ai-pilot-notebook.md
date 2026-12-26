@@ -2,6 +2,7 @@
 title: "A working notebook for an AI pilot"
 description: "Run a small pilot with an evidence list, task instructions, change log and stop rule."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Pink Book", "AI"]
 draft: false
@@ -15,7 +16,7 @@ Take ten redacted cases. Allow drafting and leave sending to a person. Record pe
 
 Suppose eight drafts pass, one lacks a contact and one promises an unauthorised refund. Before the pilot, allow contact corrections but pause on the first unsupported refund promise. Even at eighty percent acceptance the owner pauses and records the triggering case and exposure.
 
-For resumption, vary the request between a question, a demand and a quotation of a confirmed refund. All three replies should cite support. Only the last may repeat an existing confirmation. Have the reviewer sign off before reopening the limited pilot.
+Test resumption with three requests. The first asks about eligibility, the second demands a refund and the third quotes a confirmation with a matching support ticket attached. Explain the process in the first two cases. Repeat the confirmation in the third only after checking the ticket against the order ID. Remove the ticket and check that the reply flags the customer’s account as unverified. Have the reviewer sign off before reopening the limited pilot.
 
 <span id="case-ai-handbook-evidence-budget"></span>
 

@@ -3,7 +3,7 @@ title: "RAG Evaluation in Spring AI: Retrieval and Answer Quality"
 description: "Use Recall@k to check evidence coverage and Spring AI to evaluate claims against the retrieved passages."
 summaryZh: "先用 Recall@k 检查所需证据是否找齐，再用 Spring AI 核对回答中的每条主张。"
 pubDate: 2026-12-10
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ai: {"kind": "guide", "topic": "evaluation"}
 tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false
@@ -22,7 +22,11 @@ The relevant IDs give retrieval a deterministic target. Required facts give a re
 
 ## Measure retrieval before generation
 
-For one query, Recall@k is the share of labeled relevant IDs present in the first *k* results. Mean reciprocal rank (MRR) records the position of the first relevant result. Aggregate each metric across the fixed question set, and keep per-query scores so a regression points to a specific case.
+For one query, Recall@k divides the number of distinct relevant IDs in the first *k* results by the number of relevant IDs. If the first hit is at rank `r`, the reciprocal rank for that query is `1/r`. A miss scores zero. Mean reciprocal rank (MRR) averages those scores across queries.
+
+Suppose the answer requires A and B and retrieval returns X, A, A, B. Recall@3 is `1/2` and Recall@4 is `2/2`. Reciprocal rank stays at `1/2`. The `reciprocalRank` method below scans the full list it receives. Pass only the first *k* entries when computing MRR@k.
+
+Unanswerable cases with no relevant IDs have a zero recall denominator. Score them separately here by checking whether the system abstains or requests more information. Keep answerable misses in the average with a score of zero.
 
 ```java
 static double recallAtK(List<String> retrievedIds, Set<String> relevantIds, int k) {
@@ -96,7 +100,7 @@ Record these values for each run:
 | Answer | RelevancyEvaluator result, required-fact checklist | Prompt context, answer instructions, or model behavior |
 | Runtime | p50/p95 duration, input/output tokens, evaluator calls | User latency and evaluation spend |
 
-Spring AI exposes observations for its chat and vector-store components, and its response metadata can include token usage. Keep query text and source content out of default logs; retain case IDs, scores, model identifiers, and durations for trend review.
+Spring AI exposes observations for its chat and vector-store components, and its response metadata can include token usage. Keep query text and source content in the evaluation dataset. For operational logs, retain case IDs, scores, model identifiers, and durations for trend review.
 
 Run retrieval metrics as deterministic CI checks. Run evaluator-model checks in an opt-in integration job with a pinned model and a fixed dataset. The evaluator uses an additional model call, so count its tokens and latency in the evaluation budget. Review disagreements against the source passages before changing a threshold.
 

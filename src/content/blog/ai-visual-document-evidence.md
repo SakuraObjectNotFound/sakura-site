@@ -2,6 +2,7 @@
 title: "Did the model read the chart or its caption?"
 description: "Isolate shape recognition, reading order, localisation and table reasoning in five visual controls."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News", "Mistral AI"]
 draft: false
@@ -69,7 +70,7 @@ Start the localisation question in LocateAnything with a ruler. A ten-pixel disp
 
 Suppose a button spans horizontal coordinates 200 to 320 in an 800-pixel screenshot. Resize the whole image proportionally to 400 pixels. The expected edges are now 100 and 160.
 
-Put both predicted boxes on the same scale before comparing centre displacement and width. A centre point can land on the button while an edge overlaps the neighbouring control.
+Put both predicted boxes on the same scale before comparing centre displacement and width. A centre point can land on the button while an edge overlaps the neighbouring control. For instance, a prediction from 90 to 170 in the resized image still centres on 130, but spans 80 pixels instead of the expected 60.
 
 [LocateAnything: Fast and High-Quality Vision-Language Grounding with Parallel Box Decoding · arXiv v1 · 2026-05-26](https://arxiv.org/abs/2605.27365v1)
 

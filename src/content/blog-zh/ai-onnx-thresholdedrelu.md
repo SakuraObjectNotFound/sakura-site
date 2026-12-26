@@ -3,7 +3,7 @@ title: "ONNX ThresholdedRelu 边界测试，三个数分辨四种输出"
 description: "分别检查等号、默认阈值与输出幅度，用相邻的 float32 数定位误差。"
 pubDate: 2026-08-01
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["AI Engineering", "ONNX", "Model Testing"]
 featured: false
 draft: false
@@ -18,7 +18,7 @@ draft: false
 | 把大于写成大于等于 | 0 | 2 | 2.5 |
 | 先减 2 再做 ReLU | 0 | 0 | 0.5 |
 
-从左往右查。第一列出现 1.5 就去读导出节点的属性，第二列出现 2 就查比较符，最后一列只剩 0.5 则要核对运算本身。
+从左往右查。第一列出现 1.5 就去读导出节点的属性。若第一列为零而第二列出现 2，再查比较符。最后一列只剩 0.5 则要核对运算本身。
 
 ## 复现实验
 

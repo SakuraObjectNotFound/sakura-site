@@ -2,6 +2,7 @@
 title: "How a document that won neither list wins hybrid search"
 description: "Calculate reciprocal rank fusion by hand and trace evidence through filtering, deduplication, reranking and packing."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI News", "langchain4j", "AI Engineering", "AI"]
 draft: false
@@ -24,7 +25,7 @@ Use the [Milvus reference on RRF](https://milvus.io/docs/zh/rrf-ranker.md) and w
 
 At k=4 and depth five on both sides, B earns 2/9 and beats both leaders. Reduce only vector depth to four and B falls to 1/9. A and F tie at 1/5. Specify a tie rule such as ascending document ID. A larger k cannot recover a missing appearance.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-rffusion`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-rffusion`, run `java Demo.java` and compare the result with `expected.txt`. The five sections with source paths run locally. You can work through the opening ranking table by hand. The two Milvus exercises require your own index and query environment.
 
 <span id="case-release-lab-hybrid-filter-both-branches"></span>
 

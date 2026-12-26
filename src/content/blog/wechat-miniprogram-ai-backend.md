@@ -3,7 +3,7 @@ title: "WeChat Mini Program + Spring Boot AI Backend: Architecture Notes"
 description: "Trace one WeChat Mini Program message through identity, session handling and a model call in Spring Boot."
 summaryZh: "沿一条微信小程序消息追踪 Spring Boot 后端，区分用户身份、会话状态和模型调用的职责。"
 pubDate: 2026-10-28
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
 draft: false
@@ -33,7 +33,7 @@ The mini program never sees the provider API key. The backend never trusts an `o
 
 ## Authentication
 
-On the client:
+This client fragment only sends a temporary login code to the backend. Handle login failures, network errors and unsuccessful HTTP statuses before using the returned session token to call the chat endpoint.
 
 ```js
 wx.login({
@@ -47,7 +47,7 @@ wx.login({
 });
 ```
 
-On the server, exchange the code with WeChat's `code2session` endpoint using the app ID and secret. Store the secret in a secret manager or environment variable, never in the repository.
+Send the login code, app ID and secret to the WeChat `code2session` endpoint from the server. Stop the login if the exchange fails or yields no valid identity. Store the secret in a secret manager or environment variable, never in the repository.
 
 Issue your own token after the exchange. Do not pass the WeChat `session_key` to the client, and do not use `openid` as a bearer token. A signed, short-lived token with a server-side session record is easier to revoke and audit.
 
@@ -68,9 +68,11 @@ The `User` comes from your token, not from the request body. If the request cont
 
 ## Streaming is the awkward part
 
-`wx.request` does not support Server-Sent Events. If you want token-by-token output, use `wx.connectSocket` and stream over a WebSocket:
+For incremental output, first test `wx.request` with `enableChunked` and `RequestTask.onChunkReceived` on the target runtime and device. Network chunks can split a UTF-8 character or an SSE event, and one chunk can contain several events. Exercise all three cases and retain incomplete bytes and events between callbacks.
 
-- Authenticate the socket with the same token.
+For a bidirectional channel that also carries cancellation messages, use `wx.connectSocket` to open a WebSocket.
+
+- Authenticate the connection and check session expiry. Keep long-lived credentials out of the connection URL.
 - Send a `chat` message with a request ID.
 - Server sends `delta` messages, then `done`.
 - Add a heartbeat and a server-side timeout.
@@ -90,23 +92,15 @@ Per-user limits are not optional. A single script can burn your provider budget.
 
 ## Moderation and compliance
 
-If the mini program serves users in mainland China, the regulatory environment around generative AI is stricter than a typical chat app. Content moderation, data handling, and provider choice are not just engineering details. Confirm the requirements for your entity and use case with legal/compliance before launch.
+Before launch, map the operating entity, service regions, audience, provider and data flows. Review the applicable requirements with the people responsible for compliance.
 
-Engineering-wise, at minimum:
-
-- Moderate user input and model output.
-- Keep an audit log with request ID, openid, timestamp, and moderation result.
-- Avoid sending unnecessary personal data to the model provider.
-- Define retention and deletion policies.
-- Provide a way to report or appeal a bad answer.
-
-If you serve users outside mainland China, GDPR and local privacy rules may apply instead. The architecture is similar; the policy is not.
+- Decide when to moderate input and output. A filter that runs after display cannot retract words a reader has already seen.
+- Keep the request ID, time and moderation result needed for diagnostics. Use a controlled internal identifier if correlation across requests is necessary.
+- List fields sent to the provider and remove unrelated personal information. Define retention, deletion and reporting procedures.
 
 ## Domain and filing
 
-WeChat requires the request domain to be configured in the mini program admin. For mainland China accounts, the domain generally needs ICP filing; confirm this for your account type and hosting region before building the integration. An overseas backend with an unfiled domain can become a launch blocker.
-
-This is also why "just put the backend on a cheap overseas VPS" is not a complete answer for a mainland mini program. Check the domain and filing constraints first.
+Check the HTTPS and WebSocket domains separately in the mini program console. Test login, chat and reconnect on a real device with production checks enabled. Confirm the domain, filing and platform review requirements for your account before choosing the hosting region.
 
 ## What I would build first
 

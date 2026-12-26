@@ -2,6 +2,7 @@
 title: "一段长视频只看结尾，会漏掉多少变化"
 description: "用遮挡、视角切换和中途提问检验视频理解，记录答案从哪一帧起才成立。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["AI Research", "AI News"]
 draft: false
@@ -64,7 +65,7 @@ VideoChat3 涉及长视频和流式理解。给每个答案加一个最早可以
 
 录一段拆包视频，前十秒只能看到箱子，第十二秒才露出书。分别在第八秒和第十五秒问“箱子里是什么”。
 
-第一次只给前八秒，允许回答“还看不清”。第二次把已播放的部分补齐。将回答和实际提供的最后一帧一起保存，可以检查模型什么时候有了足够的证据。
+第一次只给前八秒，预期回答“还看不清”。第二次给到第十五秒，预期回答“书”。将回答和实际提供的最后一帧一起保存。即使第一次碰巧猜中，也要标记为没有画面依据。
 
 [VideoChat3: Fully Open Video MLLM for Efficient and Generalist Video Understanding · arXiv v1 · 2026-07-16](https://arxiv.org/abs/2607.14935v1)
 
