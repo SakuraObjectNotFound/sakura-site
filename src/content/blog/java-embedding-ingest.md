@@ -224,4 +224,4 @@ Take out row 2 and I’m left with 1 and 3. Renumber them 1 and 2. Much tidier. 
 
 ## A question to consider
 
-One row in a hundred is quarantined. One colleague needs a preview tomorrow morning, another needs to reconcile the entire batch. Who can use the 99 rows now? What must the receipt preserve so the repaired row goes back in the right place?
+Row 2 is ready to go back, just as a colleague sorts the source by title. Is row 2 still a safe place to write? Try sorting three differently titled documents and give the repair job a reliable way to find the right one.

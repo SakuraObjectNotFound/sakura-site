@@ -267,4 +267,4 @@ The daily report can lose an hour and still arrive bang on time. On a quiet nigh
 
 ## A question to consider
 
-In New York the report for November 3, 2024 starts at local midnight and closes 24 hours later. The next report starts at local midnight on November 4. How many reports include the 23:30 order? Once you fix the boundary, how can you make sure an order exactly on it appears only in the later report?
+Our night owl comes in early. One receipt from November 3, 2024 in New York reads 01:10 (−05:00). The other reads 01:50 (−04:00). Put the payments in order using the method in the article. How far apart were they?

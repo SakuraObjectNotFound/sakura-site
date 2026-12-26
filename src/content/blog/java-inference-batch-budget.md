@@ -223,8 +223,8 @@ Complete example · `java-ai-workshop-microbatch/Demo.java`
 
 ## Reflection
 
-Running the long message separately saves 144 padding slots. I ask the cache for a refund. Eleven pages, same as before. Take away token 65, though, and I get a whole page back. Meanwhile, how long has the first message been waiting for a batch?
+Token 65 gets a whole page to itself. Each short message also has a lone token at the top of its second page. The four of them could comfortably share a table. Pity every table is reserved for a different party.
 
 ## A question to consider
 
-Return to the four messages at the start. Each has its own pages of 16 slots. Add 15 tokens to one of the 17-token messages and circle its last slot on paper. Add one more. Do the original 11 pages suffice? Can a gap in another message’s page help?
+Add 15 tokens to each of the three 17-token messages. Leave the long one at 65. Each message gets private pages of 16 slots. Do eleven pages still cover the batch? Try putting all 45 extra tokens into just one of the short messages.

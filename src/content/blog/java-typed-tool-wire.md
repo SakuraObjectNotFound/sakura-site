@@ -57,4 +57,4 @@ Rub the quotes off `"0"` and the report looks tidy. We might even save the perso
 
 ## A question to consider
 
-The receiver now records whether the field was present. Rows two and three both have a tick in that column and both display 0. Under the rules in the table, only one should pass. What else needs recording while the original JSON is still available?
+An old record has just two columns. “Field present” is ticked and the discount reads 0. The original JSON is gone. Write two JSON objects from the table that could have left this record. Can support promise the customer that no discount applies?

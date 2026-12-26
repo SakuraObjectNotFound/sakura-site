@@ -70,4 +70,4 @@ The main class signed in on both runs, and the console handed out a 3 to each. O
 
 ## A question to consider
 
-All you kept from two runs after archiving were the two main-class load records and a pair of threes. To tell which run used the archived dictionary class, what extra line should you save from each class-loading log? Which field on that line settles it?
+Both archives are on disk. Both logs say the dictionary came from `terms.jar`. Will dropping `skip` from a command settle it? Look back at the warning from archive creation and decide where to restart the experiment.

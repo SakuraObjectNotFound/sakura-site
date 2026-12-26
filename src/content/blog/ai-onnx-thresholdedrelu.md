@@ -203,7 +203,7 @@ assert np.isclose(keep.sum() - shift.sum(), 4)
 
 ## Reflections
 
-Only one of the three cells lit up, in exactly the right place. I nearly called it a day. Then I looked closer. How did the 2.5 I sent in come out as 0.5? Apparently the threshold of two doubles as an entrance fee.
+The sign at the door says two dollars. I’ve got two fifty, so in I go. I check my pocket on the other side. Fifty cents. Somehow I’ve installed a ticket booth.
 
 ## A question to consider
 

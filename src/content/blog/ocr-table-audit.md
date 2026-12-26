@@ -95,7 +95,7 @@ For real documents, agree which fields may go to an external service, which must
 
 ## Reflections
 
-Three items at eight yuan become eight at three. For once, commutative multiplication is doing me no favours. The books balance at 24 yuan and I’m about to ask the driver which van has my other five folders.
+I can see myself calling the driver back. “Where are the other five folders?” He points to the unit price. Of course. I’ve copied the eight from the price column, counted it as eight folders and sent the poor man back to search the van.
 
 ## A question to consider
 

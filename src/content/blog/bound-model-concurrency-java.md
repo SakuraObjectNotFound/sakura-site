@@ -83,7 +83,7 @@ Count arrivals, admissions and rejections per minute. For admitted calls, plot t
 
 ## Reflection
 
-The third request is late, which makes its timing perfect. Have the first one throw an exception after the second has been turned away. If number three still can’t get in, just who is sitting in that empty seat?
+The terminal says the second request was rejected. “Please try again later” sounds polite enough. If the page also wipes out the 300 characters I just typed, it might as well say “Please write that all over again.”
 
 ## A question to consider
 

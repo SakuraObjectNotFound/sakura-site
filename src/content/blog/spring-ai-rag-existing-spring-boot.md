@@ -390,4 +390,4 @@ For one more trial, suppose we change Store B’s return window to seven days to
 
 ## A question to consider
 
-Now leave only the customer service number in A’s handbook and remove its return window. B’s terms stay intact. Write a useful reply to A’s customer. Which document ID in the retrieval log would fail this test?
+Store A’s manual now gives only a phone number. Store B still allows thirty days. Write a useful reply to A’s customer. Check the passages sent to the model. Even if the reply gives no deadline, what value in `source` would make you reject this run?

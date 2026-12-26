@@ -153,8 +153,8 @@ Complete example · `java-workshop-base64-len/Demo.java` In that folder run `jav
 
 ## Reflection
 
-One light is still on. The packet hasn’t lost a byte. Yet the device ID jumps from 255 to 65280. I used to begrudge those zeroes the space in the log. Put `00 FF` next to `FF 00` and they’ve earned it.
+When I’m feeling lazy I’d love to drop the leading zeroes from a hex log. A byte of 1 followed by 23 gives me 123. Try 12 followed by 3. Also 123. There goes my evening, looking for the zeroes I saved.
 
 ## A question to consider
 
-Both `hi` and `lo` are Java `byte` values in a big-endian ID. Someone writes `((hi & 0xff) << 8) | lo`, masking only the high byte. Try `01 FF` and `FF 01`. Which pair exposes sign extension of the low byte? What would reading the bytes in reverse do instead?
+Both `hi` and `lo` are Java `byte` values. Try `01 FF` and `FF 01` in `((hi & 0xff) << 8) | lo`. One pair gives a negative result. Mask the low byte too, then swap the two bytes of that same pair with both masks in place. What are the three results for that pair?

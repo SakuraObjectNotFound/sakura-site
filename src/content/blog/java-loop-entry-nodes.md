@@ -55,7 +55,7 @@ We supplied the region and the reachability assumptions. A full analysis must es
 
 ## Reflection
 
-I nearly counted two doors just because I’d drawn two arrows. Cover A with a finger and move the tip of the arrow from Y over to B. My finger hasn’t moved, yet there’s suddenly a way around it.
+I managed to draw both arrows correctly. Then I wrote X for the one from X and Y for the one from Y. Two entrances every time. I should have let my pencil travel all the way to the arrowheads. A and A. There goes one of my doors.
 
 ## A question to consider
 

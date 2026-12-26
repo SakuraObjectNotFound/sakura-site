@@ -67,8 +67,8 @@ Apply resource limits early in a real parser. Our program receives extracted tex
 
 ## Reflection
 
-Three twos in a row. I almost deleted the last two as duplicate log entries. Even together they vouch only for the page count. Before telling a reader the old manual is still searchable, I’d try a phrase found only in that edition.
+One page about apples, another about oranges. Swap the apples for pears and ask the program how many pages it kept. Still two. So much for those three reassuring lines in the log. I could eat the apples and nobody would know.
 
 ## A question to consider
 
-The old manual has ten pages. Its replacement fails on page nine, and publication requires a complete import. What should a search for a phrase from page ten of the old edition return? Which two labels would help someone check the result against the source?
+The new manual fails on page nine. The editor is relieved that readers can still find page ten of the old one. Only complete editions may go live. Search for a phrase introduced on page one of the new edition. What could that second search uncover?

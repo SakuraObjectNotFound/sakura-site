@@ -57,7 +57,7 @@ Our two queries lie on the coordinate axes. For general queries, compute every q
 
 ## Reflection
 
-With both components of B down to 0.4, A holds on to first place. A might be quite pleased with a report card that showed only the ranking. Turn it over and the score has fallen from two points to one.
+“Battery” on one line, “overheating” on another. I can find both at a glance. To save space I average the two vectors and give the repair note half a point per word. Try explaining that deduction to the technician who took the trouble to write both things down.
 
 ## A question to consider
 

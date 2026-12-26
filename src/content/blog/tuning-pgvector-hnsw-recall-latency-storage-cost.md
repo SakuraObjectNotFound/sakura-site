@@ -148,8 +148,8 @@ Track agreement with exact search separately from coverage of the evidence neede
 
 ## Reflections
 
-Both runs score 6/8. On a night shift I could probably roll over and go back to sleep if I’d missed a duplicate table of contents. Miss a step before shutdown and I’d be sitting up in bed checking every result against the manual.
+Suppose I’m on the night shift looking up how to shut a service down. First I get the preparations. Next I’m reading how to start it up again. The two missing passages are the bit in between. I’ll sign off on six out of eight. I’d like to leave that shutdown button alone for a moment.
 
 ## A question to consider
 
-Suppose raising `ef_search` brings the shutdown step back, but p95 database query time on the same question set rises from 80 to 130 ms. The limit is 100 ms. Hold the rollout and compare the two runs. Which setting might you try between them? Where should a separate timer for the user’s wait start and stop?
+Raising `ef_search` from 40 to 80 brings back the shutdown instructions. Database p95 rises from 80 ms to 130 ms against a 100 ms limit. Pick a value in between and leave everything else alone. What evidence from the next run would persuade you to keep it?

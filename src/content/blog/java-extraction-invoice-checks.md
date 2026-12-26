@@ -358,8 +358,8 @@ Complete example · `java-bounded-repair/BoundedRepair.java`
 
 ## Reflection
 
-Receiving ticks off 26 pieces. Someone from accounts walks past, sees a screen full of green and might wave through 120 as well. I’d draw a little fence around that tick and keep it in the quantity column.
+Put me on receiving duty. I open two cartons, count to twenty-four, add the two loose pieces and sign for twenty-six. Accounts is waiting to copy the number. I’d better put the cap back on that pen. Their column says cartons.
 
 ## A question to consider
 
-All 26 pieces are in stock. A clearer scan shows 30 yuan per carton and two free gifts. How many cartons should accounts pay for and how much is due? Point to two bits of evidence on the invoice, leaving out that green tick.
+A clearer scan shows 30 yuan per carton and two free gifts. Receiving has signed for 26. What quantity goes on the payment form? Add the units to both forms and read them back to the delivery driver. How much should be on the bill?

@@ -96,8 +96,8 @@ I ran the seven assertions on JDK 17. They cover local routing. Reconnection, ex
 
 ## Reflection
 
-That green tick is quick off the mark. It lights up when the check finishes. Only when I reach for the file do I find out December’s books are still open. Even with two December reports on my laptop, which one has E42 on it?
+November has 120 rows and December has none. Give me half a minute to tidy up the Downloads folder and I could easily delete the very report everyone’s been waiting for. I’d like E42 right there in the filename.
 
 ## A question to consider
 
-You rerun the December report on your phone. The export ID, month and row count match the manifest on your laptop, but the file won’t open. What can the tick honestly say? What should happen to the download button?
+December really had no transactions. The manifest for E42 says zero rows, but the downloaded file won’t open. Write a progress update that explains both facts and gives your colleague a place to start looking.

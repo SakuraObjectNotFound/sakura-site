@@ -86,4 +86,4 @@ Take a screenshot of that 100 ms p95, then widen the crop by one column. The cel
 
 ## A question to consider
 
-There’s one p95 cell on the new report. Successful requests took 100 ms at p95, all requests to termination took 500 ms at p95. Which belongs in a report for someone asking how long they’ll wait to know the outcome? Give it a heading that makes the treatment of timeouts clear.
+Raise the timeout from 500 ms to 800 ms and keep the original twenty requests unchanged. How many extra readers get complete replies? Recalculate p95 from send to termination by the nearest-rank rule. Who spent longer waiting?

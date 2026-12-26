@@ -56,4 +56,4 @@ Serial number, size, shelf code. Three columns that look equally numeric. Drop a
 
 ## A question to consider
 
-The two adjacent IDs are intact in the export, the resaved sheet and the strings read by Java. The program then converts the strings to `double` and writes the numbers into a search filter. Which two before-and-after pairs would pinpoint where the IDs first became indistinguishable?
+Pass `9007199254740993` and `9007199254740992` through `double` before creating the two `BigDecimal` values. Can the larger ID still pass a strict greater-than filter on its own? Run the test again, this time constructing each `BigDecimal` directly from the original string.

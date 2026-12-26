@@ -70,7 +70,7 @@ Keep the version numbers, failure cases and debugging times behind the decision.
 
 ## Reflections
 
-June 7, still eligible. If the assistant sounds just as confident after a lookup timeout, I’d slide the blank comparison sheet across the table. Could it fill in the source of that delivery date too?
+I’d keep two pens handy for this test. First round, “Delivered June 1” earns a tick. Second round, the delivery lookup times out. If the very same words turn up again, I want my red pen.
 
 ## A question to consider
 

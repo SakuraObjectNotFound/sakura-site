@@ -61,4 +61,4 @@ In a race to trip the detector, the little click at 1 ms wins hands down. Now as
 
 ## A question to consider
 
-Now try real speech. You hear a pause halfway through. With the entire file downloaded and the network off, how can you replay the same spot? What other evidence could distinguish a pause in the file from a player falling behind?
+Use the same artificial samples. This time continuous playback starts 90 ms after the request. One listener stops the clock at the click, the other at the start of the sustained signal. What readings do they get?

@@ -64,8 +64,8 @@ For programming I often prefer keeping the editor interface local and the files 
 
 ## Reflections
 
-I could pay for faster downloads at this end. The 500 KB ahead of me on the uplink at home still won’t let me cut in. If I buy that upgrade, I owe my wallet an apology.
+When I drag a window remotely, the pointer and I get along beautifully. I stop, it stops. A little later the window frame catches up. Next time someone asks me to test the delay, I’m keeping my eye on that thin edge.
 
 ## A question to consider
 
-Assume a first-come, first-served home uplink with no priority queue. Run a photo upload for a minute, then pause it for a minute. Speed tests look similar. How can you repeat the same window drag and time the mouse and screen to estimate the delay those 500 KB might add?
+The home uplink runs at 20 Mb/s and serves traffic in order. A 500 KB batch of photos is ahead of you. Double the download speed at your end. How long does that queue still cost you? Now press Space to change the remote page colour. Count from the frame showing the key press to what event?

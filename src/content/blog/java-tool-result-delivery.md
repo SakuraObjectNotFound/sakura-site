@@ -227,8 +227,8 @@ Complete example · `java-tool-truncate/ToolTruncate.java` In that folder run `j
 
 ## Reflection
 
-“Three rows left” was such an easy label to write. Subtract 20 from 23 and I’m done. Then a familiar face turns up again on page two, and the warehouse adds another record. Back to “Continue” for that button.
+There’s a familiar face at the warehouse. Saw me off at the bottom of page one, met me again at the top of page two. Hard to tell purchasing I’ve found ten more items after a welcome like that.
 
 ## A question to consider
 
-Page one reports a total of 23. Two pages deliver 20 rows with 19 distinct IDs. You’ve heard about one addition in between but have no complete log of additions or deletions. Write a receipt for purchasing. Which counts are certain? Can you say how many rows are still missing?
+Twenty rows across two pages have just nineteen distinct IDs. One extra call buys page three. It has three fresh IDs and says there’s no next page. The first page reported 23 records and the warehouse made changes during the search. Purchasing asks, “Do we have all 23 now?” Show them your page count, row count and distinct ID count.

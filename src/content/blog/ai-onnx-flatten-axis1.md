@@ -376,4 +376,4 @@ Two images in, two rows out. Everyone seems to be in the right place until the 7
 
 ## A question to consider
 
-Keep the 7 in the otherwise zero-filled array and mark two more positions with 8 and 9. Which images and channels would you choose? Predict the row for each marker, then try swapping channels and mixing images.
+Keep the zero-filled array and its 7. Put 8 and 9 at the start of the second and third channels of image one. Flatten to one row per image. If you swap just those two channels, will row numbers reveal the swap? Record the columns too, then compare the three markers with the example that mixes the images.

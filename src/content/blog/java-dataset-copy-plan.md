@@ -62,4 +62,4 @@ The source says cat. The destination says car. Changing a single letter gets my 
 
 ## A question to consider
 
-The source is changing while you build the manifest. How could you tell tomorrow that a.txt has changed since today’s read? If you need to inspect today’s cat again, what must you keep besides the manifest?
+The file says cat today. Someone changes it to car overnight and back to cat before dawn. The file passes a byte comparison both mornings. Can two matching manifests tell you whether a car visited in the night?

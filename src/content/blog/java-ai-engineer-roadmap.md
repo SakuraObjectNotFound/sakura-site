@@ -57,7 +57,7 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 
 ## Reflections
 
-I left the order number blank on purpose in week two. I hope it’s still blank in week four. If the assistant fills it in as soon as it gets a tool, I’d like it to point out the digits in “I can’t find my order.”
+I’d keep the week-one ticket all the way through week four. “I can’t find my order.” The number field is blank. If the assistant fills it in as soon as it learns to use a tool, I have a small request. Show me the digits in that sentence.
 
 ## A question to consider
 

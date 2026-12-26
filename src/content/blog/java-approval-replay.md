@@ -209,8 +209,8 @@ Complete example · `java-session-resume/SessionResume.java`
 
 ## Reflection
 
-The left tab is still spinning and the right one already has a new amount. A grey button won’t stop me wondering whether to click again. Show me the receipt for those 500 cents, and make it clear what I approved. I still need to check whether the money arrived.
+I’d like the amount printed right next to “Confirmed.” Five hundred cents in one tab, eight hundred in the other, and I’m expected to interview both tabs to find out what I agreed to.
 
 ## A question to consider
 
-A’s confirmation was saved but its receipt was lost. The other tab then saved a fresh edit for 800 cents. When A retries, support has only a screenshot of the latest revision. Does that prove the customer approved 800 cents? Which record is missing?
+A approves 500 cents and the receipt gets lost. In the other tab the amount changes to 800, then back to 500 for fresh approval. The first tab retries A. Can both tabs now show “Confirmed”? Write a status line for each.

@@ -68,8 +68,8 @@ The initial `shutdown()` gives the task a chance to exit on its own. Starting wi
 
 ## Reflection
 
-“Retry in ten seconds.” Admirably reliable, right up to the moment I hit Stop, close the tab and discover the program still intends to keep its promise. The button might go grey before the meter stops running.
+“Retry in ten seconds.” There’s a time and a place for keeping a promise. I’d hate to press Stop, wait ten seconds and find the little counter at the back still shouting “One more go!”
 
 ## A question to consider
 
-The last retry check passes. The stop signal arrives. Only then does the request go out. Which three timestamps would establish that order in a log? Can the page promise the user that nothing was sent?
+Both tests print `true` and finish within three seconds. One uses `shutdown()`. The other goes straight to `shutdownNow()`. You’re checking whether the worker missed the first interrupt. Whose result do you trust here, and who might have given the other worker a second nudge?

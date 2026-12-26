@@ -60,8 +60,8 @@ Append each piece to a draft. On normal completion, check the finish reason befo
 
 ## Reflection
 
-If I were meeting someone at the station, “train” alone wouldn’t tell me where to go. The last sample is more convincing. Every word arrives and the connection closes cleanly. But who actually said the answer was complete?
+I know enough English to read “train.” I still have no idea which train to meet. Give the first piece a bogus STOP and the very first test still brings in train 9, right on cue.
 
 ## A question to consider
 
-The last few words are on screen when you press Stop, before a completion signal arrives. After a refresh, what text should the history retain? Which label would keep the next reader from mistaking it for a confirmed complete reply?
+A colleague wants to keep only the first of the five output lines. Run the original program and a copy that supplies STOP for the missing reason on the first piece. Keep one extra line to make the difference visible. Show your colleague the two versions of that line.
