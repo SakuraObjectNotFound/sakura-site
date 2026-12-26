@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runtime.Version.html"
 sourceDate: "2026-12-22"
 titleZh: "JDK 升级后，分清文件、字符集与网络的变化"
-descriptionZh: "用本地样本和回环连接定位跨版本输入输出差异。"
+descriptionZh: "两个文件看起来都停在右花括号，长度却差一个字节。用 JDK 17 重现差别，再从本地文件查到 HTTP 和目标网络。"
 bylineZh: "objectnotfound"
 signalZh: "JEP 322 · JEP 378 · JEP 400 · JEP 408 · JEP 321 · JEP 418 · JEP 380 · JEP 373"
 sourceLabelZh: "对照文档 · JEP 322"
@@ -13,7 +13,7 @@ readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中
 authorNoteZh: "两份文件摆在一块，最后都是一个右花括号。我大概能来回看上五遍，才肯把最后一个字节印出来瞧瞧。原来一边是 7D，另一边还多了个 0A。看起来一样这件事，编辑器帮了不少忙，也替我藏了不少事。"
 questionZh: "新版多写了一个换行，老客户会逐字节核验文件。你会改回原来的输出，还是另发一个版本请双方更新约定？"
 titleEn: "Separating file, encoding and network changes in a JDK upgrade"
-descriptionEn: "Local fixtures and loopback connections help isolate cross-version I/O differences."
+descriptionEn: "Two files appear to end with a brace. Reproduce their one-byte difference on JDK 17, then isolate the disk, HTTP and network stages of a JDK upgrade."
 bylineEn: "objectnotfound"
 signalEn: "JEP 322 · JEP 378 · JEP 400 · JEP 408 · JEP 321 · JEP 418 · JEP 380 · JEP 373"
 sourceLabelEn: "Reference · JEP 322"
@@ -21,12 +21,33 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "Both files appear to end with a closing brace. I could stare at them five times before I think to print the last byte. One ends in 7D. The other has an extra 0A. My editor has been wonderfully helpful in making them look alike and rather less helpful in showing me why they differ."
 questionEn: "A new release adds a final newline. An existing customer checks every byte. Would you restore the old output or introduce a new format version and agree the change with them?"
 ---
+The editor shows a closing `}` on both lines. A customer’s byte check accepts only one. Start with two inputs that differ in a known way and see if your tools can tell.
 
-Save the bytes, decoded character count and final newline position of one Chinese fixture. Read it from disk, serve it locally over HTTP and then try the target network. If the disk result changed, start with encoding and build inputs. Matching local results narrow the next checks to resolution and transport.
+Save `LastByte.java` as UTF-8. On JDK 17 or 21 run `javac -encoding UTF-8 LastByte.java` followed by `java LastByte`. Both source encoding and data encoding are explicit.
+
+```java
+import java.nio.charset.StandardCharsets;
+import java.util.HexFormat;
+
+class LastByte {
+    public static void main(String[] args) {
+        for (var s : new String[]{"中}", "中}\n"}) {
+            byte[] bytes = s.getBytes(StandardCharsets.UTF_8);
+            System.out.println(bytes.length + " " + HexFormat.of().formatHex(bytes));
+        }
+    }
+}
+```
+
+The first line reads `4 e4b8ad7d` and the second reads `5 e4b8ad7d0a`. The first three bytes encode 中, `7d` closes the brace and `0a` adds a line feed. The Chinese character has the same bytes in both.
+
+Now record length and final bytes at three points. An extra byte on disk sends you back to the producer. A difference on a local HTTP round trip calls for checking the response body and reader. If only the target machine fails to fetch the file, follow its connection path.
+
+## Check the running version and the characters written
 
 <span id="case-036-jep-322"></span>
 
-## JEP 322 · Time-Based Release Versioning
+### JEP 322 · Time-Based Release Versioning
 
 Comparing the printed strings lexically can put 10 before 9. Use Runtime.Version to compare version numbers and record the full build separately when reproducing a production issue.
 
@@ -38,7 +59,7 @@ Compare 17.0.9 with 17.0.10. Matching feature numbers isolate a lexical sorting 
 
 <span id="case-048-jep-378"></span>
 
-## JEP 378 · Text Blocks
+### JEP 378 · Text Blocks
 
 The compiler processes incidental indentation, and the position of the closing delimiter affects the final newline. Compare the bytes of a fixture before and after converting it, especially if the fixture is signed or compared literally.
 
@@ -50,7 +71,7 @@ Move the closing delimiter from just after the final brace to its own line. A ch
 
 <span id="case-053-jep-400"></span>
 
-## JEP 400 · UTF-8 by Default
+### JEP 400 · UTF-8 by Default
 
 Open a previously exported file using both the default and the explicitly recorded legacy encoding. A file that contains only ASCII cannot demonstrate the difference, so include a real non-ASCII name.
 
@@ -60,9 +81,11 @@ The UTF-8 bytes for 茶 are E8 8C B6. If three extra bytes precede them, inspect
 
 [Oracle · JDK 21 · Charset.defaultCharset](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/nio/charset/Charset.html)
 
+## Serve and read the file locally
+
 <span id="case-055-jep-408"></span>
 
-## JEP 408 · Simple Web Server
+### JEP 408 · Simple Web Server
 
 Put a page and a small asset in a temporary directory and request each from a browser. Inspect the URL when a relative asset loads from the wrong directory.
 
@@ -74,7 +97,7 @@ Serve an index.html and a small image from a temporary directory. A visible pict
 
 <span id="case-035-jep-321"></span>
 
-## JEP 321 · HTTP Client API
+### JEP 321 · HTTP Client API
 
 Fetch the same small resource with a string handler and an input-stream handler. In the second case the caller also owns the lifetime of the stream.
 
@@ -84,9 +107,11 @@ Have the server send headers and delay the body. Time ofInputStream and ofString
 
 [Oracle · JDK 17 · BodyHandlers.ofInputStream / ofString](https://docs.oracle.com/en/java/javase/17/docs/api/java.net.http/java/net/http/HttpResponse.BodyHandlers.html)
 
+## What changes on the target machine?
+
 <span id="case-058-jep-418"></span>
 
-## JEP 418 · Internet-Address Resolution SPI
+### JEP 418 · Internet-Address Resolution SPI
 
 A test provider can map a fixture name to a controlled address. Observe both forward and reverse lookup, and distinguish the resolver's answer from a later failure to connect to the service.
 
@@ -98,7 +123,7 @@ Return the same address for two test names. A reverse lookup yielding a single n
 
 <span id="case-049-jep-380"></span>
 
-## JEP 380 · Unix-Domain Socket Channels
+### JEP 380 · Unix-Domain Socket Channels
 
 Run the client and server under the accounts that will actually use the service and inspect ownership of the socket directory. Include a restart with a stale socket path in the exercise.
 
@@ -110,7 +135,7 @@ Have both local processes print their resolved socket paths. Identical relative 
 
 <span id="case-046-jep-373"></span>
 
-## JEP 373 · Reimplement the Legacy DatagramSocket API
+### JEP 373 · Reimplement the Legacy DatagramSocket API
 
 For a telemetry reader, exercise the normal packet loop, a receive timeout and closing the socket while waiting. These are separate aspects of behaviour a happy-path packet exchange cannot cover.
 
@@ -119,3 +144,5 @@ Have a local sender emit two labelled datagrams, then stop. First let the receiv
 Send a short message to the same socket after a timeout. It can still receive data. A closed socket needs a different recovery path.
 
 [OpenJDK 15+36 · DatagramSocket.java · DatagramChannel](https://github.com/openjdk/jdk/blob/jdk-15%2B36/src/java.base/share/classes/java/net/DatagramSocket.java)
+
+If the package changed with the JDK, capture the launcher command too. [Why a Java program works locally but fails after delivery](/reading/field-jdk-runtime/)

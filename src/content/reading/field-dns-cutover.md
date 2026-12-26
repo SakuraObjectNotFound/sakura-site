@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://www.rfc-editor.org/rfc/rfc1034.html"
 sourceDate: "2026-12-22"
 titleZh: "新域名有时打不开，怎样从 DNS 追到 IPv6"
-descriptionZh: "按解析器、缓存和双栈连接顺序，区分查不到名字和连不上服务。"
+descriptionZh: "同一时刻两部手机，一部查不到域名，另一部拿到了地址。沿着两份 DNS 回答找下一步，算出什么时候值得复查。"
 bylineZh: "objectnotfound"
 signalZh: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 · RFC 8305 · RFC 8200 · RFC 8201"
 sourceLabelZh: "对照文档 · RFC 1034"
@@ -13,7 +13,7 @@ readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中
 authorNoteZh: "十点零二分，我问权威服务器，地址有了。“好了，再试试”都快发出去了。可十点整来过的那位读者，用的解析器还可能记着旧答案，最多再记三分钟。我得先问清他那边还剩多少秒。"
 questionZh: "一部手机能打开，另一部还拿到三分钟的否定缓存。发布群里等着确认，你现在愿意把哪一项标成“已恢复”？"
 titleEn: "Following an intermittent domain failure from DNS to IPv6"
-descriptionEn: "Distinguish missing answers from unreachable services across resolvers, caches and dual-stack connections."
+descriptionEn: "One phone loads the site while the other still gets a negative DNS answer. Use their DNS answers to choose between checking the cache, the resolver connection and the IPv6 path."
 bylineEn: "objectnotfound"
 signalEn: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 · RFC 8305 · RFC 8200 · RFC 8201"
 sourceLabelEn: "Reference · RFC 1034"
@@ -21,12 +21,34 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "At 10:02 I ask the authoritative server and get an address. I’m about to send “Fixed, try again.” But the reader who checked at ten sharp may have a resolver that remembers the old answer for up to three more minutes. I’d better ask how many seconds are left on their copy."
 questionEn: "One phone loads the page. Another has three minutes left on a cached negative answer. The release team wants an update. What, exactly, would you mark as restored?"
 ---
+One phone opens the new site. The other keeps spinning. Someone wants to announce a recovery. Save both DNS replies before refreshing, especially the one that failed.
 
-At nine a new name returns a negative answer. At 09:05 the record is created. Five minutes later one phone loads the page and another fails. Record resolvers, response types, remaining lifetimes and connected addresses. Once both have addresses, test each address family and a larger response.
+DNS looks up an address for a name. The authoritative server holds the record. Each phone asks a recursive resolver that can remember an earlier answer. In this example the phones use different resolvers.
+
+| Time | Question sent to | Reply |
+| --- | --- | --- |
+| 10:00 | Resolver A | Name absent, cacheable for up to 300 seconds |
+| 10:02 | Authority just updated | IPv4 address present |
+| 10:02 | Resolver B | Address present, page opens |
+| 10:02 | Resolver A | Still absent, 180 seconds left |
+
+Two minutes have used up 120 of the 300 seconds. Report that the authority has the new record and phone B can load the site. Check A again at 10:05 using the same resolver and record what it actually says.
+
+## Phone A has a definite negative answer. Check its lifetime
+
+<span id="case-090-rfc-2308"></span>
+
+### RFC 2308 · Negative Caching of DNS Queries (DNS NCACHE)
+
+The authority has an SOA TTL of 900 seconds and a MINIMUM of 300 seconds. The smaller value sets the 300-second limit on this negative answer. A resolver can evict it earlier. Once it expires, make a fresh query.
+
+Read the scope too. An existing A record with no AAAA leaves you with an IPv4 address to try even though the IPv6 lookup yielded no address.
+
+[RFC 2308 §5](https://www.rfc-editor.org/rfc/rfc2308.html#section-5)
 
 <span id="case-088-rfc-1034"></span>
 
-## RFC 1034 · Domain names - concepts and facilities
+### RFC 1034 · Domain names - concepts and facilities
 
 A recursive resolver can follow referrals and cache answers obtained from authoritative servers. Sketch a lookup for a fictional subdomain and mark which server is responsible for the data at each delegation boundary.
 
@@ -38,7 +60,7 @@ A second reader can get a cached answer from the recursive resolver. The authori
 
 <span id="case-089-rfc-1035"></span>
 
-## RFC 1035 · Domain names - implementation and specification
+### RFC 1035 · Domain names - implementation and specification
 
 Compare an address record with an alias record in a saved answer. The alias target is another name, and its address records have their own lifetimes.
 
@@ -48,33 +70,11 @@ A cached record arrives with a TTL of 300. After 80 seconds the usual countdown 
 
 [RFC 1035 §3.2.1](https://www.rfc-editor.org/rfc/rfc1035.html#section-3.2.1)
 
-<span id="case-090-rfc-2308"></span>
-
-## RFC 2308 · Negative Caching of DNS Queries (DNS NCACHE)
-
-Take a separate example to isolate negative caching. At 10:00 a reader asks for a name that does not yet exist. The resolver gets NXDOMAIN. Suppose the SOA record in the zone has a TTL of 900 seconds and a MINIMUM of 300. The authoritative server uses the smaller value, 300 seconds, as the SOA TTL in the negative answer. The resolver can cache that answer for up to five minutes.
-
-At 10:02 an administrator adds an A record. The authoritative server now has the address. The original recursive resolver may still report a missing name for another three minutes. Record the remaining negative TTL and try that same resolver again after expiry.
-
-Now try a name that has an A record but lacks AAAA. That negative answer applies to the queried type. Treating the entire name as missing would also hide a valid IPv4 address.
-
-[RFC 2308 §5](https://www.rfc-editor.org/rfc/rfc2308.html#section-5)
-
-<span id="case-091-rfc-7766"></span>
-
-## RFC 7766 · DNS Transport over TCP - Implementation Requirements
-
-Connections can be reused for multiple queries. Compare first-query latency on a newly established connection with later queries on that same connection before estimating the transport cost.
-
-Consider a batch of ten lookups on one connection. Allocate its establishment time once in the batch accounting and keep the response time of each lookup separately. The first response and the median answer two different questions.
-
-Complete the second of two outstanding queries first. Match identifiers and questions to test for a hidden assumption about arrival order.
-
-[RFC 7766 §6](https://www.rfc-editor.org/rfc/rfc7766.html#section-6)
+## When no DNS answer arrives
 
 <span id="case-092-rfc-8484"></span>
 
-## RFC 8484 · DNS Queries over HTTPS (DoH)
+### RFC 8484 · DNS Queries over HTTPS (DoH)
 
 A request can succeed at the HTTP layer while the DNS response reports that the name does not exist. Log the HTTP status and DNS response code separately so support staff can tell a transport failure from an answered question.
 
@@ -84,9 +84,21 @@ Elapsed HTTP time and DNS TTL may both be in seconds. One times a request. The o
 
 [RFC 8484 §4](https://www.rfc-editor.org/rfc/rfc8484.html#section-4)
 
+<span id="case-091-rfc-7766"></span>
+
+### RFC 7766 · DNS Transport over TCP - Implementation Requirements
+
+Connections can be reused for multiple queries. Compare first-query latency on a newly established connection with later queries on that same connection before estimating the transport cost.
+
+Consider a batch of ten lookups on one connection. Allocate its establishment time once in the batch accounting and keep the response time of each lookup separately. The first response and the median answer two different questions.
+
+Complete the second of two outstanding queries first. Match identifiers and questions to test for a hidden assumption about arrival order.
+
+[RFC 7766 §6](https://www.rfc-editor.org/rfc/rfc7766.html#section-6)
+
 <span id="case-093-rfc-7858"></span>
 
-## RFC 7858 · Specification for DNS over Transport Layer Security (TLS)
+### RFC 7858 · Specification for DNS over Transport Layer Security (TLS)
 
 Draw the client's link, the resolver and the resolver's outgoing queries separately. Encryption on the first link changes what an observer there can see; the resolver still has to process the name.
 
@@ -96,9 +108,11 @@ A first lookup pays for setup and a TLS handshake. Savings on the next query can
 
 [RFC 7858 §3](https://www.rfc-editor.org/rfc/rfc7858.html#section-3)
 
+## Both phones have addresses. Which connection works?
+
 <span id="case-087-rfc-8305"></span>
 
-## RFC 8305 · Happy Eyeballs Version 2: Better Connectivity Using Concurrency
+### RFC 8305 · Happy Eyeballs Version 2: Better Connectivity Using Concurrency
 
 A client can reduce waiting when one family has a slow path while still allowing a preferred address a chance. Record resolution times and individual attempt timings alongside the winning address.
 
@@ -110,7 +124,7 @@ A second candidate starting 200 ms later and connecting in 50 ms still finishes 
 
 <span id="case-085-rfc-8200"></span>
 
-## RFC 8200 · Internet Protocol, Version 6 (IPv6) Specification
+### RFC 8200 · Internet Protocol, Version 6 (IPv6) Specification
 
 The IPv6 base header’s Next Header field identifies what comes immediately after it. Start there when looking for the UDP ports.
 
@@ -122,7 +136,7 @@ Add one check to the parser test. At each step verify that the remaining bytes c
 
 <span id="case-086-rfc-8201"></span>
 
-## RFC 8201 · Path MTU Discovery for IP version 6
+### RFC 8201 · Path MTU Discovery for IP version 6
 
 A router unable to forward an oversized IPv6 packet can return a Packet Too Big message. Compare the route, packet sizes and feedback when investigating a transfer whose small requests succeed.
 
@@ -131,3 +145,5 @@ Record the exact byte count for each test. If a path change alters the failing t
 A path limit of 1,280 bytes leaves 1,232 after the basic IPv6 and UDP headers. Recalculate if extension headers are present.
 
 [RFC 8201 §3](https://www.rfc-editor.org/rfc/rfc8201.html#section-3)
+
+If the two phones now show different revisions, keep both responses and follow the next case. [Why a reader still sees yesterday’s article](/reading/field-publishing-cache/)

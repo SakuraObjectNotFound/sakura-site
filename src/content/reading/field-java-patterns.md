@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs"
 sourceDate: "2026-12-22"
 titleZh: "把一串类型判断改成 Java 模式匹配"
-descriptionZh: "从一笔订单的三种状态出发，用十个小例子看 Java 怎样推断类型、检查分支和拆开记录。"
+descriptionZh: "在 JDK 21 跑一份五行输出的订单样例。区分空输入与缺少支付记录，再加一种状态，让编译器找出漏掉的分支。"
 bylineZh: "objectnotfound"
 signalZh: "JEP 330 · JEP 286 · JEP 323 · JEP 358 · JEP 361 · JEP 394 · JEP 409 · JEP 440 · JEP 441 · JEP 456"
 sourceLabelZh: "对照文档 · JEP 330"
@@ -13,7 +13,7 @@ readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中
 authorNoteZh: "待付、已付、已退，写完三个分支，我总想顺手添个“其他”。可明天把“部分退款”加进类型里，再编译一遍，我倒盼着编译器叫住我。要是页面端端正正写着“其他”，顾客问还有多少钱没退，我拿什么回答？"
 questionZh: "重新编译前，外部系统先发来一个不认识的状态。结账页该显示什么，哪一步得等人核对以后才能继续？"
 titleEn: "Replacing a chain of Java type checks with patterns"
-descriptionEn: "Start with three states of an order. Ten short examples explore type inference, branch coverage and record patterns in Java."
+descriptionEn: "Run five order states on JDK 21. Compare a missing payment with a missing state, then add a subtype and see which switch expression stops compiling."
 bylineEn: "objectnotfound"
 signalEn: "JEP 330 · JEP 286 · JEP 323 · JEP 358 · JEP 361 · JEP 394 · JEP 409 · JEP 440 · JEP 441 · JEP 456"
 sourceLabelEn: "Reference · JEP 330"
@@ -21,60 +21,83 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "Pending, paid, refunded. I’m tempted to add “other” and call it a day. But when we add partial refunds to the type and recompile, I’d like the compiler to stop me. If the page just says “other,” what do I tell a customer asking how much we still owe them?"
 questionEn: "Before you recompile, an outside service sends an unfamiliar status. What should the checkout page show, and which step should wait for someone to check?"
 ---
+Two refunds say “incomplete.” One has no state at all. The other has a refund record with no original payment. The support agent needs to ask two different questions.
 
-Model an order as pending, paid with an amount, or refunded with the original payment. Write expected display text for each, then add null input and a new state. As the code changes, note what compilation catches and what still needs a runtime example. Check the target JDK for each language feature.
+Save this as `Order.java` and run `java Order.java` with **JDK 21**. Amounts are in cents and the example models full refunds only.
 
-<span id="case-039-jep-330"></span>
+```java
+class Order {
+    sealed interface State permits Pending, Paid, Refunded {}
+    record Pending() implements State {}
+    record Paid(int cents) implements State {}
+    record Refunded(Paid original) implements State {}
 
-## JEP 330 · Launch Single-File Source-Code Programs
+    static String label(State state) {
+        return switch (state) {
+            case null -> "missing";
+            case Pending p -> "pending";
+            case Paid(int n) -> "paid " + n;
+            case Refunded(Paid(int n)) -> "refunded " + n;
+            case Refunded r -> "missing payment";
+        };
+    }
+    public static void main(String[] args) {
+        var paid = new Paid(250);
+        for (State s : new State[]{new Pending(), paid, new Refunded(paid),
+                                   new Refunded(null), null}) {
+            System.out.println(label(s));
+        }
+    }
+}
+```
 
-Put a tiny CSV checker in one file, pass a filename after the source filename, and inspect the exit code from a calling script. This makes a convenient boundary between tool arguments and application arguments.
+The five lines are `pending`, `paid 250`, `refunded 250`, `missing payment` and `missing`. The fourth item misses the inner `Paid(int n)` pattern but still matches `Refunded`. Only the last item reaches `case null`.
 
-With `java CheckCsv.java sample.csv`, the source filename selects the program and sample.csv becomes an argument to main. Test a missing file separately from a malformed row so a shell script can distinguish the two outcomes.
+Add `record Partial(int cents) implements State {}` and include `Partial` in the permits list. Run again with `label` unchanged. Compilation now fails on incomplete coverage. Once you add a branch, remember to put a partial refund in the test array too.
 
-Run java Hello.java Ada and print the first program argument. Seeing Ada tells you where the launcher stopped consuming arguments.
+## Trace the permitted types and the order of the cases
 
-[Oracle · JDK 17 · java · Source-File Mode](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs)
+<span id="case-056-jep-409"></span>
 
-<span id="case-030-jep-286"></span>
+### JEP 409 · Sealed Classes
 
-## JEP 286 · Local-Variable Type Inference
+Model a payment result with a few allowed cases and decide which variants may themselves be extended. A sealed root controls the direct subtypes. A non-sealed branch deliberately reopens the hierarchy below it.
 
-With `var`, an ArrayList initializer can expose methods that a List declaration would hide. Reassign the variable to another List implementation and the difference becomes visible at compile time.
+A success and a decline can both be final record classes. If a third permitted subtype represents plug-ins, documenting why that branch is open tells consumers where they can still encounter unfamiliar concrete classes.
 
-Compare `var names = new ArrayList<String>();` with `List<String> names = new ArrayList<>();` in separate methods. A later assignment of `new LinkedList<>()` type-checks only in the second. Neither declaration changes the class of the initially created object.
+Draw the type tree and leave a space below a non-sealed branch. A complete list of direct children still leaves room for descendants.
 
-A local declared with var and initialised with `new ArrayList<String>()` exposes ensureCapacity. Declare it as `List<String>` and the call fails at compile time.
+[Oracle · JDK 17 · sealed · permits](https://docs.oracle.com/en/java/javase/17/language/sealed-classes-and-interfaces.html)
 
-[Oracle · JDK 17 · var](https://docs.oracle.com/en/java/javase/17/language/local-variable-type-inference.html)
+<span id="case-063-jep-441"></span>
 
-<span id="case-037-jep-323"></span>
+### JEP 441 · Pattern Matching for switch
 
-## JEP 323 · Local-Variable Syntax for Lambda Parameters
+In a classifier, a broad pattern placed before a more specific one can dominate it, and the compiler diagnoses unreachable cases. Try narrowing a guard and state which values should now fall through.
 
-All parameters in a lambda must use a consistent declaration style. Trying a two-argument comparator makes the restriction easier to see than a one-argument example.
+For string inputs, put a guarded empty-string case ahead of the general string case. Test the empty string, a single space and a non-empty word. Those three examples pin down exactly what the guard considers empty.
 
-In a two-argument lambda, compare `(var left, var right)` with `(left, right)`. Both allow inference. Add an annotation to the first style and try removing var from just the second parameter to see the consistency rule.
+Put an unconditional string case before a guarded empty-string case. The dominance error is a prompt to review their order.
 
-Try var on both parameters and then omit both types. Mixing an explicit String with var in the same parameter list fails to compile.
+[Oracle · JDK 21 · Pattern Label Dominance](https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html)
 
-[Oracle · JDK 17 · var · lambda](https://docs.oracle.com/en/java/javase/17/language/local-variable-type-inference.html)
+<span id="case-062-jep-440"></span>
 
-<span id="case-044-jep-358"></span>
+### JEP 440 · Record Patterns
 
-## JEP 358 · Helpful NullPointerExceptions
+Try a point inside a bounding box and check the cases where the nested component is absent. A successful outer type match alone says less than a successful nested pattern.
 
-Helpful NullPointerExceptions can identify the failing subexpression for a VM-generated exception. Compare failures at two different points, preserving the original stack trace as well as the detail message.
+Construct two boxes with the same outer type, one holding a point and one holding null. Count the nested-pattern matches first and the remaining inputs separately. an empty component deserves an explicit domain decision.
 
-With a non-null order whose customer is null, the failing call targets email. With a null order, evaluation stops before customer can return at all. Preserve the JDK-produced detail when passing the failure to internal diagnostics.
+Compare a null outer reference with a record containing a null component. Only the second reaches the component pattern.
 
-In `order.customer().email()`, the diagnostic can explain that `email()` failed because `customer()` returned `null`. Finding who left it blank still requires tracing order construction.
+[Oracle · JDK 21 · Nested Record Patterns](https://docs.oracle.com/en/java/javase/21/language/record-patterns.html)
 
-[OpenJDK 14+36 · HotSpot · bytecodeUtils.cpp](https://github.com/openjdk/jdk/blob/jdk-14%2B36/src/hotspot/share/interpreter/bytecodeUtils.cpp)
+## Move from type checks to a result
 
 <span id="case-045-jep-361"></span>
 
-## JEP 361 · Switch Expressions
+### JEP 361 · Switch Expressions
 
 An arrow arm can return a simple expression, while a block arm can produce a value with yield. Try a pricing enum and temporarily add a new constant to see what exhaustiveness checking tells the maintainer.
 
@@ -86,7 +109,7 @@ A branch that logs before producing a value can use a block with yield. Remove t
 
 <span id="case-051-jep-394"></span>
 
-## JEP 394 · Pattern Matching for instanceof
+### JEP 394 · Pattern Matching for instanceof
 
 The compiler tracks where the match must have succeeded, including after an early return on the negative case. Rewrite a small parser guard both ways and check which later lines may use the new variable.
 
@@ -96,45 +119,59 @@ With && the right operand can use a successful pattern binding. With `||` the ri
 
 [Oracle · JDK 17 · instanceof · Pattern Variables](https://docs.oracle.com/en/java/javase/17/language/pattern-matching-instanceof.html)
 
-<span id="case-056-jep-409"></span>
+<span id="case-044-jep-358"></span>
 
-## JEP 409 · Sealed Classes
+### JEP 358 · Helpful NullPointerExceptions
 
-Model a payment result with a few allowed cases and decide which variants may themselves be extended. A sealed root controls the direct subtypes. A non-sealed branch deliberately reopens the hierarchy below it.
+Helpful NullPointerExceptions can identify the failing subexpression for a VM-generated exception. Compare failures at two different points, preserving the original stack trace as well as the detail message.
 
-A success and a decline can both be final record classes. If a third permitted subtype represents plug-ins, documenting why that branch is open tells consumers where they can still encounter unfamiliar concrete classes.
+With a non-null order whose customer is null, the failing call targets email. With a null order, evaluation stops before customer can return at all. Preserve the JDK-produced detail when passing the failure to internal diagnostics.
 
-Draw the type tree and leave a space below a non-sealed branch. A complete list of direct children still leaves room for descendants.
+In `order.customer().email()`, the diagnostic can explain that `email()` failed because `customer()` returned `null`. Finding who left it blank still requires tracing order construction.
 
-[Oracle · JDK 17 · sealed · permits](https://docs.oracle.com/en/java/javase/17/language/sealed-classes-and-interfaces.html)
+[OpenJDK 14+36 · HotSpot · bytecodeUtils.cpp](https://github.com/openjdk/jdk/blob/jdk-14%2B36/src/hotspot/share/interpreter/bytecodeUtils.cpp)
 
-<span id="case-062-jep-440"></span>
+## Check the launcher and language versions
 
-## JEP 440 · Record Patterns
+<span id="case-039-jep-330"></span>
 
-Try a point inside a bounding box and check the cases where the nested component is absent. A successful outer type match alone says less than a successful nested pattern.
+### JEP 330 · Launch Single-File Source-Code Programs
 
-Construct two boxes with the same outer type, one holding a point and one holding null. Count the nested-pattern matches first and the remaining inputs separately. an empty component deserves an explicit domain decision.
+Put a tiny CSV checker in one file, pass a filename after the source filename, and inspect the exit code from a calling script. This makes a convenient boundary between tool arguments and application arguments.
 
-Compare a null outer reference with a record containing a null component. Only the second reaches the component pattern.
+With `java CheckCsv.java sample.csv`, the source filename selects the program and sample.csv becomes an argument to main. Test a missing file separately from a malformed row so a shell script can distinguish the two outcomes.
 
-[Oracle · JDK 21 · Nested Record Patterns](https://docs.oracle.com/en/java/javase/21/language/record-patterns.html)
+Run java Hello.java Ada and print the first program argument. Seeing Ada tells you where the launcher stopped consuming arguments.
 
-<span id="case-063-jep-441"></span>
+[Oracle · JDK 17 · java · Source-File Mode](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs)
 
-## JEP 441 · Pattern Matching for switch
+<span id="case-030-jep-286"></span>
 
-In a classifier, a broad pattern placed before a more specific one can dominate it, and the compiler diagnoses unreachable cases. Try narrowing a guard and state which values should now fall through.
+### JEP 286 · Local-Variable Type Inference
 
-For string inputs, put a guarded empty-string case ahead of the general string case. Test the empty string, a single space and a non-empty word. Those three examples pin down exactly what the guard considers empty.
+With `var`, an ArrayList initializer can expose methods that a List declaration would hide. Reassign the variable to another List implementation and the difference becomes visible at compile time.
 
-Put an unconditional string case before a guarded empty-string case. The dominance error is a prompt to review their order.
+Compare `var names = new ArrayList<String>();` with `List<String> names = new ArrayList<>();` in separate methods. A later assignment of `new LinkedList<>()` type-checks only in the second. Neither declaration changes the class of the initially created object.
 
-[Oracle · JDK 21 · Pattern Label Dominance](https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html)
+A local declared with var and initialised with `new ArrayList<String>()` exposes ensureCapacity. Declare it as `List<String>` and the call fails at compile time.
+
+[Oracle · JDK 17 · var](https://docs.oracle.com/en/java/javase/17/language/local-variable-type-inference.html)
+
+<span id="case-037-jep-323"></span>
+
+### JEP 323 · Local-Variable Syntax for Lambda Parameters
+
+All parameters in a lambda must use a consistent declaration style. Trying a two-argument comparator makes the restriction easier to see than a one-argument example.
+
+In a two-argument lambda, compare `(var left, var right)` with `(left, right)`. Both allow inference. Add an annotation to the first style and try removing var from just the second parameter to see the consistency rule.
+
+Try var on both parameters and then omit both types. Mixing an explicit String with var in the same parameter list fails to compile.
+
+[Oracle · JDK 17 · var · lambda](https://docs.oracle.com/en/java/javase/17/language/local-variable-type-inference.html)
 
 <span id="case-065-jep-456"></span>
 
-## JEP 456 · Unnamed Variables & Patterns
+### JEP 456 · Unnamed Variables & Patterns
 
 In a record pattern, keep the component the calculation uses and replace a deliberately ignored one with an underscore. Readers can now distinguish a structural slot from an input to the result.
 
@@ -143,3 +180,5 @@ Think of a two-component point whose second coordinate alone determines the resu
 Naming the first variable ignored still lets later code read it. An unnamed binding makes that accidental read a compile-time error.
 
 [Oracle · JDK 22 · Unnamed Variables and Patterns](https://docs.oracle.com/en/java/javase/22/language/unnamed-variables-and-patterns.html)
+
+Use JDK 22 separately for the underscore example. If the payment contains mutable lines, check the copy too. [Who can mutate the data and who closes the resource?](/reading/field-java-ownership/)

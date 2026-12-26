@@ -5,40 +5,49 @@ publicDomain: false
 sourceUrl: "https://www.rfc-editor.org/rfc/rfc8259.html"
 sourceDate: "2026-12-22"
 titleZh: "给 JSON 文档做一次可以复查的局部修改"
-descriptionZh: "从重名字段和路径转义读到两种补丁语义与错误报告。"
+descriptionZh: "一个空框，一份补丁，三步修改。从 JSON Pointer 的斜线转义到 JSON Patch 的逐步结果，判断默认备注为什么又回来了。"
 bylineZh: "objectnotfound"
 signalZh: "RFC 8259 · RFC 6901 · RFC 6902 · RFC 7396 · RFC 8785 · RFC 9457"
 sourceLabelZh: "对照文档 · RFC 8259"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "备注删光了，点保存，再打开，果然空着。我差点就在验收单上打了勾。要是明天多了一条默认备注，今天这个空框还空得住吗？我得先看一眼，保存以后那个键还在不在。"
-questionZh: "用户删光备注按了保存，系统又有一条默认备注。下次打开要继续留白，还是恢复默认值？你打算让接口怎样表达这个选择？"
+questionZh: "表单要同时支持“留空”和“恢复默认”。沿用上面的规则，两个按钮各送哪条修改？哪一次只靠 Merge Patch 表达不了？"
 titleEn: "Making a JSON edit a reviewer can reconstruct"
-descriptionEn: "Compare duplicate keys, path escapes, two patch formats and error reports."
+descriptionEn: "Use a key containing a slash to trace a JSON Patch through null, deletion and restoration. Compare the result with JSON Merge Patch."
 bylineEn: "objectnotfound"
 signalEn: "RFC 8259 · RFC 6901 · RFC 6902 · RFC 7396 · RFC 8785 · RFC 9457"
 sourceLabelEn: "Reference · RFC 8259"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "I clear the note, save and open the form again. An empty box, just as expected. I nearly ticked that test off. If someone adds a default note tomorrow, will the box stay empty? First I need to see whether the saved object still has that key."
-questionEn: "There’s a default note. A user clears the box and saves. Should the form stay blank next time or bring back the default, and how should the request express that choice?"
+questionEn: "The form needs both “Leave blank” and “Use default.” Under the rule above, what change belongs on each button? Which one can’t you express with Merge Patch alone?"
 ---
+The note was cleared. The field looked empty after saving. Then the product gained a default note and some of those empty fields suddenly filled up. Look at the saved object.
 
-Give a settings object a field named a/b containing a nullable note. Set the note to null, delete it and restore its previous value. Save input and parsed result each time and check key presence. The form can show an empty box for very different states.
+Start with `{"a/b":{"note":"window"}}`. The outer key is the single string `a/b`. In a JSON Pointer its slash becomes `~1`, giving the path `/a~1b/note`. Apply this JSON Patch in array order to one document.
 
-<span id="case-099-rfc-8259"></span>
+```json
+[
+  {"op":"replace","path":"/a~1b/note","value":null},
+  {"op":"remove","path":"/a~1b/note"},
+  {"op":"add","path":"/a~1b/note","value":"window"}
+]
+```
 
-## RFC 8259 · The JavaScript Object Notation (JSON) Data Interchange Format
+Cover the right column and write down the object under `a/b` after each operation.
 
-The specification recommends unique names; parsers differ in their handling of duplicates. Feed a saved fixture with two identical member names to the libraries used by your producer and consumer and document the accepted input contract.
+| Step | Inner object |
+| --- | --- |
+| replace | `{"note":null}` |
+| remove | `{}` |
+| add | `{"note":"window"}` |
 
-A fixture containing two fields both named status can produce a last value, an error, or another library-defined result. Prefer recording the result each actual library produces over assuming the first parser's policy is universal.
+Suppose this product fills a default only when the key is absent. Render the object after each step. The first step leaves the field blank. The second shows the default. The third restores the old value because the patch explicitly writes `window` back. A deletion keeps no copy for you.
 
-Once an object becomes an ordinary map, evidence of a duplicate key may be gone. Capture positions while reading members to report a line number.
-
-[RFC 8259 §4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)
+## Make the target unambiguous
 
 <span id="case-100-rfc-6901"></span>
 
-## RFC 6901 · JavaScript Object Notation (JSON) Pointer
+### RFC 6901 · JavaScript Object Notation (JSON) Pointer
 
 A member literally named a/b needs the escaped token a~1b, while a tilde uses ~0. Test an ordinary nested object and an object whose keys contain those characters, then compare the values the two pointers select.
 
@@ -48,9 +57,23 @@ An empty pointer string selects the document. With an object at the root, a sing
 
 [RFC 6901 §4](https://www.rfc-editor.org/rfc/rfc6901.html#section-4)
 
+<span id="case-099-rfc-8259"></span>
+
+### RFC 8259 · The JavaScript Object Notation (JSON) Data Interchange Format
+
+The specification recommends unique names; parsers differ in their handling of duplicates. Feed a saved fixture with two identical member names to the libraries used by your producer and consumer and document the accepted input contract.
+
+A fixture containing two fields both named status can produce a last value, an error, or another library-defined result. Prefer recording the result each actual library produces over assuming the first parser's policy is universal.
+
+Once an object becomes an ordinary map, evidence of a duplicate key may be gone. Capture positions while reading members to report a line number.
+
+[RFC 8259 §4](https://www.rfc-editor.org/rfc/rfc8259.html#section-4)
+
+## What null means in each patch format
+
 <span id="case-101-rfc-6902"></span>
 
-## RFC 6902 · JavaScript Object Notation (JSON) Patch
+### RFC 6902 · JavaScript Object Notation (JSON) Patch
 
 Removing one element from an array changes the indexes of later elements. Take a three-item reading list, remove the first item and replace a later one; write out the intermediate document before judging which path is correct.
 
@@ -64,7 +87,7 @@ Now try an invalid second path in a single HTTP PATCH request. The server must r
 
 <span id="case-102-rfc-7396"></span>
 
-## RFC 7396 · JSON Merge Patch
+### RFC 7396 · JSON Merge Patch
 
 Arrays are replaced as values. Compare omitting a nickname field, supplying it as null and replacing a list of tags with a one-item array.
 
@@ -74,9 +97,23 @@ For a member that must remain present with a null value, use an explicit JSON Pa
 
 [RFC 7396 §2](https://www.rfc-editor.org/rfc/rfc7396.html#section-2)
 
+## Keep evidence of failures and of the final representation
+
+<span id="case-104-rfc-9457"></span>
+
+### RFC 9457 · Problem Details for HTTP APIs
+
+Give a validation failure a stable type and localise the human explanation. A client can branch on the type while the user reads an explanation in their language.
+
+For an expired invitation, keep one documented problem type and return language-specific detail. If multiple people report the incident, an instance reference or a separately documented support ID can help match a report to the correct occurrence.
+
+Translate the explanation into English. A client matching a word in detail can lose the invitation error it recognised in Chinese.
+
+[RFC 9457 §3](https://www.rfc-editor.org/rfc/rfc9457.html#section-3)
+
 <span id="case-103-rfc-8785"></span>
 
-## RFC 8785 · JSON Canonicalization Scheme (JCS)
+### RFC 8785 · JSON Canonicalization Scheme (JCS)
 
 Start with two objects whose member order differs, canonicalise them and compare the resulting bytes before hashing. Keep string content unchanged throughout.
 
@@ -86,14 +123,4 @@ Canonicalisation orders object members while preserving array order. Swapping [1
 
 [RFC 8785 §3.2](https://www.rfc-editor.org/rfc/rfc8785.html#section-3.2)
 
-<span id="case-104-rfc-9457"></span>
-
-## RFC 9457 · Problem Details for HTTP APIs
-
-Give a validation failure a stable type and localise the human explanation. A client can branch on the type while the user reads an explanation in their language.
-
-For an expired invitation, keep one documented problem type and return language-specific detail. If multiple people report the incident, an instance reference or a separately documented support ID can help match a report to the correct occurrence.
-
-Translate the explanation into English. A client matching a word in detail can lose the invitation error it recognised in Chinese.
-
-[RFC 9457 §3](https://www.rfc-editor.org/rfc/rfc9457.html#section-3)
+If two devices read different notes after saving, compare the response versions. [Why a reader still sees yesterday’s article](/reading/field-publishing-cache/)

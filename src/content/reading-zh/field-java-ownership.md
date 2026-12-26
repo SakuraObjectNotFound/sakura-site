@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.html"
 sourceDate: "2026-12-22"
 title: "谁还能改这份数据，谁负责关掉资源"
-description: "从输入过滤、记录类和集合视图读到请求上下文与堆外内存的生命周期。"
+description: "跑一段 Java 看清列表复制后还有谁能改订单，再区分从文件读出的值和需要关闭的资源。"
 byline: "objectnotfound"
 signal: "JEP 290 · JEP 415 · JEP 395 · JEP 431 · JEP 485 · JEP 390 · JEP 506 · JEP 421 · JEP 454"
 sourceLabel: "对照文档 · JEP 290"
@@ -13,36 +13,35 @@ readBasis: "各节附原始技术文档。开篇案例由本站设计，文中�
 authorNote: "把字符串换成能改数量的订单行，再试一次。给原列表添一行，摘要没变。把第一行的数量从二改成三，重新算，合计也涨了。我管住了谁能往纸夹里塞纸，忘了问谁还拿着笔。"
 question: "订单转给后台生成收据后，顾客又改了地址。收据和发货单各该用哪个时刻的地址，谁来定下这条约定？"
 ---
+一张订单交给后台出收据。前台又加了一行商品，还把第一行的数量从 2 改成 3。后台拿到的是列表副本。你猜它会印几行，第一行印几件？
 
-请求读入一批行，封进记录，倒序交给摘要程序，最后关闭底层文件。加两个观察点，交接后原列表新增一行，关闭文件后摘要程序再读一次。分别写下哪些值应保持不变、哪些操作应明确失败。可见性和可用期是两列不同的约定。
+把代码存成 `Rows.java`，用 JDK 17 或 21 运行 `java Rows.java`。先把两个数写在纸上。
 
-<span id="case-031-jep-290"></span>
+```java
+import java.util.*;
 
-## JEP 290 · 反序列化入口的对象预算
+class Rows {
+    static final class Line { int quantity = 2; }
+    public static void main(String[] args) {
+        var input = new ArrayList<Line>();
+        input.add(new Line());
+        var copy = List.copyOf(input);
+        input.add(new Line());
+        input.get(0).quantity++;
+        System.out.println(copy.size() + " " + copy.get(0).quantity);
+    }
+}
+```
 
-ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组长度。为旧档案启用限制前，用真实保留下来的正常文档校准边界，尤其留意嵌套层数较多的记录。
+输出是 `1 3`。列表副本只收下了当时那一行，可那一行仍是两边共用的对象。若收据必须保留交接时的数量，交接时就该复制这个数值。可以把 `Line` 换成只含一个 `int` 的记录，前台改数量时用一条新记录替换旧行，再看副本。
 
-一份快照含千行浅层记录，另一份只有一行深层嵌套记录，磁盘体积可能相近。让两份样本经过过滤器，分别记下真正起作用的是哪种限制。
+接下来沿着订单走三段。只需要解决收据问题，可以先看第一段。后面的例子各有适用的 JDK 版本。
 
-两个对象图可以同样深。让其中一个多出一千个同级条目，比较引用计数与深度，才看得出哪条限制适合这类输入。
-
-[Oracle · JDK 17 · ObjectInputFilter.checkInput](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.html)
-
-<span id="case-057-jep-415"></span>
-
-## JEP 415 · 让反序列化过滤器理解调用场景
-
-过滤器工厂可在流创建或设置过滤器时按上下文选择、组合策略。为两类来源各留一个样本，其中一个对象只应允许出现在内部格式。
-
-让同一个有效快照分别经过两个入口，断言内部接受而外部拒绝。再保留一份双方约定应通过外部规则的真实合作方样本。
-
-把同一份小样本交给导入任务和缓存读取任务。日志分别记下所选过滤器和最终判断，才能分辨“选错规则”和“规则本身写错”。
-
-[Oracle · JDK 17 · ObjectInputFilter.Config · serialFilterFactory](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.Config.html)
+## 交给下一段程序的是副本还是视图
 
 <span id="case-052-jep-395"></span>
 
-## JEP 395 · 记录类里的列表还会变化吗
+### JEP 395 · 记录类里的列表还会变化吗
 
 即使组件引用是 final，它指向的列表仍可能变化。构造记录后修改调用方的原列表，再决定构造器要不要复制它。
 
@@ -54,7 +53,7 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 <span id="case-060-jep-431"></span>
 
-## JEP 431 · 一个倒序视图改动了谁的列表
+### JEP 431 · 一个倒序视图改动了谁的列表
 
 对可修改列表取 reversed 视图，再改动原列表。把视图与单独复制的一份列表并排观察，看看两位调用者眼中的数据怎样变化。
 
@@ -66,7 +65,7 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 <span id="case-068-jep-485"></span>
 
-## JEP 485 · 用 Gatherer 拼出定长窗口
+### JEP 485 · 用 Gatherer 拼出定长窗口
 
 把五个编号元素送入大小为二的定长窗口，观察末尾那个较短的窗口。下游需要明确，它应被保留、补齐，还是由别的环节等候后续数据。
 
@@ -76,9 +75,35 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 [Oracle · JDK 24 · Gatherers.windowFixed / windowSliding](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/util/stream/Gatherers.html)
 
+## 订单从哪儿来，请求编号跟到哪儿
+
+<span id="case-031-jep-290"></span>
+
+### JEP 290 · 反序列化入口的对象预算
+
+ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组长度。为旧档案启用限制前，用真实保留下来的正常文档校准边界，尤其留意嵌套层数较多的记录。
+
+一份快照含千行浅层记录，另一份只有一行深层嵌套记录，磁盘体积可能相近。让两份样本经过过滤器，分别记下真正起作用的是哪种限制。
+
+两个对象图可以同样深。让其中一个多出一千个同级条目，比较引用计数与深度，才看得出哪条限制适合这类输入。
+
+[Oracle · JDK 17 · ObjectInputFilter.checkInput](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.html)
+
+<span id="case-057-jep-415"></span>
+
+### JEP 415 · 让反序列化过滤器理解调用场景
+
+过滤器工厂可在流创建或设置过滤器时按上下文选择、组合策略。为两类来源各留一个样本，其中一个对象只应允许出现在内部格式。
+
+让同一个有效快照分别经过两个入口，断言内部接受而外部拒绝。再保留一份双方约定应通过外部规则的真实合作方样本。
+
+把同一份小样本交给导入任务和缓存读取任务。日志分别记下所选过滤器和最终判断，才能分辨“选错规则”和“规则本身写错”。
+
+[Oracle · JDK 17 · ObjectInputFilter.Config · serialFilterFactory](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/io/ObjectInputFilter.Config.html)
+
 <span id="case-050-jep-390"></span>
 
-## JEP 390 · 为什么别把值对象当作锁
+### JEP 390 · 为什么别把值对象当作锁
 
 对装箱基本类型等实例使用同步，在这项提案引入的检查下可能产生警告。给共享计数器配一个归属明确的锁，再说明哪些调用者实际共享这把锁。
 
@@ -90,7 +115,7 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 <span id="case-069-jep-506"></span>
 
-## JEP 506 · 让请求上下文随调用范围结束
+### JEP 506 · 让请求上下文随调用范围结束
 
 请求处理器绑定追踪编号后，下层方法可以读取它，省去层层传参。再嵌套一次绑定，记录进入内层前、内层执行时、返回后各自看见的编号。
 
@@ -100,9 +125,11 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 [Oracle · JDK 25 · ScopedValue.where](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ScopedValue.html)
 
+## 文件和堆外内存分别由谁收尾
+
 <span id="case-059-jep-421"></span>
 
-## JEP 421 · 把资源释放时间写进调用者的代码
+### JEP 421 · 把资源释放时间写进调用者的代码
 
 资源持有者可以提供 close，让调用方使用 try-with-resources。分别验证正常返回与处理中途抛异常，检查底层资源在两种情况下都得到释放。
 
@@ -114,7 +141,7 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 
 <span id="case-064-jep-454"></span>
 
-## JEP 454 · 堆外内存也要有明确的生命周期
+### JEP 454 · 堆外内存也要有明确的生命周期
 
 在同一个受限 arena 里创建两个小段，关闭后检查再次访问的结果。把地址交给原生调用时，还要约定对方能保存它多久。
 
@@ -123,3 +150,5 @@ ObjectInputFilter 在读取时可检查类信息、深度、引用数和数组�
 切片只改变可见范围。若要在原 arena 关闭后保留四个字节，就在关闭之前复制到独立存储中。
 
 [Oracle · JDK 22 · Arena.close](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/Arena.html)
+
+关掉输入文件后，再读已经复制出来的数量仍应成功。若接手的是仍要读文件的操作，就得先约定由谁关闭。接下来可以给这笔订单加上状态。 [把一串类型判断改成 Java 模式匹配](/zh/reading/field-java-patterns/)

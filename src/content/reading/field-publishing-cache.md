@@ -5,28 +5,38 @@ publicDomain: false
 sourceUrl: "https://www.rfc-editor.org/rfc/rfc9111.html"
 sourceDate: "2026-12-22"
 titleZh: "文章更新了，读者为什么还看到旧稿"
-descriptionZh: "从缓存变体和登录状态追到抓取规则、异常响应与重试时间。"
+descriptionZh: "编辑已看见勘误，读者还拿着旧日期。对照语言、Age 和验证标记，在刷新前找出值得保留的两份证据。"
 bylineZh: "objectnotfound"
 signalZh: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 · RFC 8470"
 sourceLabelZh: "对照文档 · RFC 9111"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
-authorNoteZh: "编辑说错字改好了，读者说还在。我手都快按到刷新键上了，转念一想，两边也许都没看错。先借我看一眼各自的语言和缓存年龄吧。要是一刷新就好了，那两份难得对不上的稿子，我还得上哪儿再凑一对？"
-questionZh: "勘误改的是活动截止日期，源站眼下又报 503。旧稿还在允许复用的时间内，你愿意继续展示那个日期吗？"
+authorNoteZh: "我要是先回一句“刷新一下试试”，读者还真可能回我一句“好了”。接下来谁能告诉我，刚才那个 12 日是从哪儿来的？两份稿子好不容易同时摆在面前，我得先把那两个版本号抄下来。"
+questionZh: "源站这会儿报 503，缓存规则仍允许送出旧稿。读者正准备照着页面订车票。日期那一栏该写什么，才能让他知道哪件事还得等确认？"
 titleEn: "Why a reader still sees yesterday’s article"
-descriptionEn: "Trace cache variants and login state through crawler rules, error responses and retry timing."
+descriptionEn: "An editor sees a corrected deadline while readers still get an older date. Compare language, age and validators before refreshing either copy."
 bylineEn: "objectnotfound"
 signalEn: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 · RFC 8470"
 sourceLabelEn: "Reference · RFC 9111"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
-authorNoteEn: "The editor says the typo is fixed. A reader says it’s still there. My finger is on Refresh when it occurs to me they could both be right. Let me see the language and cache age on each copy first. If a refresh fixes it, where will I find another such obligingly mismatched pair?"
-questionEn: "The correction changed an event deadline and the origin now returns 503. The cache is still allowed to serve the old copy. Would you keep showing that date?"
+authorNoteEn: "If I ask for a refresh, the reader might well say “Fixed!” Then who can tell me where that 12th came from? For once I have both copies in front of me. I’d write down the two tags first."
+questionEn: "The origin returns 503 and the cache rules still allow the older copy. A reader is about to buy a train ticket. What would you show in the deadline field so they know what still needs confirming?"
 ---
+An event deadline moves from the 12th to the 10th. The editor sees the 10th and a reader still has the 12th. Before asking for a refresh, ask the reader for the displayed date. The person investigating can save the relevant response fields and leave identity details out.
 
-An editor sees a correction while anonymous readers see the old figure. Save both responses for one path with time, language, cache age, validator and status. Determine which variant each received before checking for an origin outage. Keep the suggested retry time if requests were limited.
+These simulated responses came from the same path at the same time. An ETag identifies a version for validation. Age is the cache’s estimate of the response age in seconds.
+
+| Access | Language | ETag | Age | Deadline |
+| --- | --- | --- | --- | --- |
+| Editor preview | zh | `"v8"` | Absent | 10th |
+| Anonymous | zh | `"v7"` | 75 | 12th |
+
+The language matches and the tags differ. Replay the anonymous request and inspect cache directives, validation and origin status. A preview may bypass shared caching. An editor’s screenshot alone tells us little about when readers can get the revision.
+
+## How a 75-second-old copy can reach the reader
 
 <span id="case-072-rfc-9111"></span>
 
-## RFC 9111 · HTTP Caching
+### RFC 9111 · HTTP Caching
 
 A language-negotiated page also needs the right Vary information. Request two languages through the same cache and compare the actual entity and response headers on the second visit.
 
@@ -36,21 +46,9 @@ Request French, then English, then French again. The third read tells you whethe
 
 [RFC 9111 §4.1](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.1)
 
-<span id="case-113-rfc-5861"></span>
-
-## RFC 5861 · HTTP Cache-Control Extensions for Stale Content
-
-Give a news response `max-age=60, stale-while-revalidate=30, stale-if-error=300`. All three values are seconds. Both grace periods start at expiry.
-
-At age 75 seconds a cache may serve the old copy while checking for an update in the background. Suppose no check succeeds. By age 120 the background grace period has ended, but a 503 from the origin can still allow reuse under the error allowance.
-
-At age 361 both allowances have expired. Record any successful revalidation separately. It changes the basis for calculating the age of the copy you test next.
-
-[RFC 5861 §3](https://www.rfc-editor.org/rfc/rfc5861.html#section-3)
-
 <span id="case-112-rfc-6265"></span>
 
-## RFC 6265 · HTTP State Management Mechanism
+### RFC 6265 · HTTP State Management Mechanism
 
 Compare a cookie scoped to a path with one scoped more broadly, inspecting which requests include each. This historical specification supplies the underlying domain and path model.
 
@@ -60,33 +58,23 @@ A cookie path of /forum matches /forum/topics. Sharing the same initial letters 
 
 [RFC 6265 §5.1.4](https://www.rfc-editor.org/rfc/rfc6265.html#section-5.1.4)
 
-<span id="case-111-rfc-9309"></span>
+<span id="case-113-rfc-5861"></span>
 
-## RFC 9309 · Robots Exclusion Protocol
+### RFC 5861 · HTTP Cache-Control Extensions for Stale Content
 
-Evaluate two sample paths against one user-agent group, including a more specific rule for a subdirectory. A compliant crawler's decision and the server's access-control decision are separate events.
+Give a news response `max-age=60, stale-while-revalidate=30, stale-if-error=300`. All three values are seconds. Both grace periods start at expiry.
 
-Suppose the site disallows /archive/ but allows /archive/public/. Test /archive/public/book next to /archive/private/book with the same user agent. The more specific matching path determines the relevant decision in the first case.
+At age 75 seconds a cache may serve the old copy while checking for an update in the background. Suppose no check succeeds. By age 120 the background grace period has ended, but a 503 from the origin can still allow reuse under the error allowance.
 
-A public sitemap can list an address whose crawling is restricted by robots.txt. The address remains visible.
+At age 361 both allowances have expired. Record any successful revalidation separately. It changes the basis for calculating the age of the copy you test next.
 
-[RFC 9309 §2.2.2](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2)
+[RFC 5861 §3](https://www.rfc-editor.org/rfc/rfc5861.html#section-3)
 
-<span id="case-114-rfc-9116"></span>
-
-## RFC 9116 · A File Format to Aid in Security Vulnerability Disclosure
-
-Read the site’s `security.txt` as someone trying to report a security issue. Check whether the listed contact is monitored and whether the expiry date gives the maintaining team enough time to refresh the information.
-
-Use an address routed to a maintained team mailbox and check it after staffing changes. A scheduled review before the Expires date helps keep the public record aligned with the people actually handling reports.
-
-Set a reminder a month before Expires. A document can go stale even when the mailbox is still staffed.
-
-[RFC 9116 §2.5](https://www.rfc-editor.org/rfc/rfc9116.html#section-2.5)
+## Decide when to retry after an origin response
 
 <span id="case-115-rfc-6585"></span>
 
-## RFC 6585 · Additional HTTP Status Codes
+### RFC 6585 · Additional HTTP Status Codes
 
 A response to throttling can include Retry-After. Give a client a synthetic 429 response and check both the retry schedule and the message the user sees.
 
@@ -98,7 +86,7 @@ Two tabs are each told to wait 60 seconds. If they share a quota, watch their co
 
 <span id="case-116-rfc-8470"></span>
 
-## RFC 8470 · Using Early Data in HTTP
+### RFC 8470 · Using Early Data in HTTP
 
 When a client sends a request in TLS early data and receives `425 Too Early`, it must retry without early data. Check both the retry mode and the number of operations recorded by the application.
 
@@ -107,3 +95,31 @@ Give the test client two recorded responses, a 425 followed by success on a norm
 After a 425, retry after the handshake without early data. Recording the handshake phase tells you more than counting retries.
 
 [RFC 8470 §5.2](https://www.rfc-editor.org/rfc/rfc8470.html#section-5.2)
+
+## After the incident, check crawler access and reporting contacts
+
+<span id="case-111-rfc-9309"></span>
+
+### RFC 9309 · Robots Exclusion Protocol
+
+Evaluate two sample paths against one user-agent group, including a more specific rule for a subdirectory. A compliant crawler's decision and the server's access-control decision are separate events.
+
+Suppose the site disallows /archive/ but allows /archive/public/. Test /archive/public/book next to /archive/private/book with the same user agent. The more specific matching path determines the relevant decision in the first case.
+
+A public sitemap can list an address whose crawling is restricted by robots.txt. The address remains visible.
+
+[RFC 9309 §2.2.2](https://www.rfc-editor.org/rfc/rfc9309.html#section-2.2.2)
+
+<span id="case-114-rfc-9116"></span>
+
+### RFC 9116 · A File Format to Aid in Security Vulnerability Disclosure
+
+Read the site’s `security.txt` as someone trying to report a security issue. Check whether the listed contact is monitored and whether the expiry date gives the maintaining team enough time to refresh the information.
+
+Use an address routed to a maintained team mailbox and check it after staffing changes. A scheduled review before the Expires date helps keep the public record aligned with the people actually handling reports.
+
+Set a reminder a month before Expires. A document can go stale even when the mailbox is still staffed.
+
+[RFC 9116 §2.5](https://www.rfc-editor.org/rfc/rfc9116.html#section-2.5)
+
+For a reader who cannot open even the old page, start with name resolution. [Following an intermittent domain failure from DNS to IPv6](/reading/field-dns-cutover/)

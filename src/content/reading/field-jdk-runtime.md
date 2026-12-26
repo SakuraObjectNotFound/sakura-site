@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Module.html"
 sourceDate: "2026-12-22"
 titleZh: "Java 程序在开发机能跑，交付后为什么打不开"
-descriptionZh: "从模块可见性查到定制运行时和训练缓存，给交付包做一次独立体检。"
+descriptionZh: "预览能跑，导出缺组件。拿一张验收单分清运行时缺模块、应用包缺文件和访问限制，最后再量启动时间。"
 bylineZh: "objectnotfound"
 signalZh: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP 350 · JEP 483 · JEP 514"
 sourceLabelZh: "对照文档 · JEP 261"
@@ -13,7 +13,7 @@ readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中
 authorNoteZh: "要验收这个包，我想抢在演示的人点第二张报表之前，先按一下“导出”。等到下班要交表了，才知道导出用的组件还留在开发机上。首页倒是开得飞快，可当初替我省下的那点体积，能把这张表换回来吗？"
 questionZh: "假设精简包能快几秒启动，导出却要另装组件。什么样的使用记录，足以让你决定把导出装回默认包？"
 titleEn: "Why a Java program works locally but fails after delivery"
-descriptionEn: "Inspect a shipped runtime from module visibility to custom images and trained caches."
+descriptionEn: "Preview works and export fails. Check the runtime, application files and access rules separately before spending time on startup tuning."
 bylineEn: "objectnotfound"
 signalEn: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP 350 · JEP 483 · JEP 514"
 sourceLabelEn: "Reference · JEP 261"
@@ -21,12 +21,35 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "Before the presenter opens a second report I’d like a turn at the Export button. Imagine finding out at five to five, with the report due, that the one component needed for export is still on the developer’s machine. Could I trade a little of our splendid saving in package size for my spreadsheet?"
 questionEn: "Suppose a smaller package saves a few seconds at startup but leaves people to install export support separately. What usage records would persuade you to put export back in the default package?"
 ---
+The presenter opens one report and then another. Ask for a turn at Export. In this exercise preview uses only the standard library. Export also loads a provider shipped with the application.
 
-Build a report viewer with a standard preview and an export that requires a provider. Copy the deliverable to a clean environment and use only its bundled Java. Try preview, then export, then cold starts. Record modules, launch flags, training input and the executable path as you read the proposals.
+Try the same report in the development directory and in a clean directory containing only the release package. This sample deliberately leaves one file out.
+
+| Check | Development | Release |
+| --- | --- | --- |
+| Preview sales report | 12 rows | 12 rows |
+| Export sales report | 12 rows | Provider missing |
+| Application inventory | Export component present | Component absent |
+
+Restore the matching component from the package manifest, keep the launch arguments fixed and check all 12 exported rows. If it still fails, save the first exception. The runtime and the application have separate inventories. A runtime module list alone cannot tell you which application file went missing.
+
+## Check dependencies inside the package
+
+<span id="case-029-jep-282"></span>
+
+### JEP 282 · jlink: The Java Linker
+
+Give jlink its root modules and it follows their dependencies to assemble a runtime image. Launch the program using the java executable inside that image, including a run that exercises an infrequently used provider.
+
+If the report uses JDBC only on export, test an export against a disposable database as well as a local report. Keep the modules found in the image beside the dependency inventory, so a missing driver has somewhere concrete to be traced.
+
+Run bin/java --list-modules inside the delivered image. Seeing java.sql on a developer’s machine tells you little about the archive a customer unpacked.
+
+[Oracle · JDK 17 · jlink --add-modules](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jlink.html)
 
 <span id="case-028-jep-261"></span>
 
-## JEP 261 · Module System
+### JEP 261 · Module System
 
 The consumer needs a readability edge, and the producer must export the package. Deep reflection asks a separate question about openness.
 
@@ -38,7 +61,7 @@ Keep the requires directive in billing and withdraw the export of ledger.api. Th
 
 <span id="case-034-jep-320"></span>
 
-## JEP 320 · Remove the Java EE and CORBA Modules
+### JEP 320 · Remove the Java EE and CORBA Modules
 
 JEP 320 removed Java EE and CORBA modules from JDK 11. Inspect a historical build that imports javax.xml.bind, identify its API and runtime dependencies, and test reading an existing XML fixture after the migration.
 
@@ -50,7 +73,7 @@ Round-trip an old XML file with namespaces. Compare the root’s local name and 
 
 <span id="case-054-jep-403"></span>
 
-## JEP 403 · Strongly Encapsulate JDK Internals
+### JEP 403 · Strongly Encapsulate JDK Internals
 
 An old library doing deep reflection may fail after an upgrade. Identify the library frame and the specific package in the exception, then check whether a supported public API or a newer library release covers the same operation.
 
@@ -60,21 +83,11 @@ Save jdeps --jdk-internals output before and after a dependency update. Exercise
 
 [Oracle · JDK 17 · --add-opens](https://docs.oracle.com/en/java/javase/17/migrate/migrating-jdk-8-later-jdk-releases.html)
 
-<span id="case-029-jep-282"></span>
-
-## JEP 282 · jlink: The Java Linker
-
-Give jlink its root modules and it follows their dependencies to assemble a runtime image. Launch the program using the java executable inside that image, including a run that exercises an infrequently used provider.
-
-If the report uses JDBC only on export, test an export against a disposable database as well as a local report. Keep the modules found in the image beside the dependency inventory, so a missing driver has somewhere concrete to be traced.
-
-Run bin/java --list-modules inside the delivered image. Seeing java.sql on a developer’s machine tells you little about the archive a customer unpacked.
-
-[Oracle · JDK 17 · jlink --add-modules](https://docs.oracle.com/en/java/javase/17/docs/specs/man/jlink.html)
+## Measure startup once both features work
 
 <span id="case-032-jep-310"></span>
 
-## JEP 310 · Application Class-Data Sharing
+### JEP 310 · Application Class-Data Sharing
 
 Application Class-Data Sharing lets multiple JVM processes map prepared class metadata from the same archive. Compare startup time and shared versus private memory across the pair, keeping the class path and archive inputs fixed.
 
@@ -86,7 +99,7 @@ Keep two instances alive and stop one. Adding their resident sizes can overstate
 
 <span id="case-041-jep-341"></span>
 
-## JEP 341 · Default CDS Archives
+### JEP 341 · Default CDS Archives
 
 Start identical short-lived commands with normal sharing and with sharing disabled. Observe startup under comparable filesystem-cache conditions before attributing the difference to CDS.
 
@@ -98,7 +111,7 @@ Start with -Xlog:cds=info and identify the archive actually opened. An installed
 
 <span id="case-043-jep-350"></span>
 
-## JEP 350 · Dynamic CDS Archives
+### JEP 350 · Dynamic CDS Archives
 
 Train one run on the common startup path and a second on a less frequent feature. Compare class-loading logs when each archive is used with the same future invocation.
 
@@ -108,9 +121,11 @@ Run the two training sessions with `-XX:ArchiveClassesAtExit=home.jsa` and `-XX:
 
 [Oracle · JDK 17 · -XX:ArchiveClassesAtExit](https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#creating-a-dynamic-cds-archive-file-with--xxsharedarchivefile)
 
+## Carry a reproducible training input into the next runtime
+
 <span id="case-066-jep-483"></span>
 
-## JEP 483 · Ahead-of-Time Class Loading & Linking
+### JEP 483 · Ahead-of-Time Class Loading & Linking
 
 Train a small service through startup and compare the next launch with and without the resulting cache. Measure readiness at the first successful request as well as at entry to main.
 
@@ -122,7 +137,7 @@ Record both the listening socket and the first usable response. An earlier bind 
 
 <span id="case-070-jep-514"></span>
 
-## JEP 514 · Ahead-of-Time Command-Line Ergonomics
+### JEP 514 · Ahead-of-Time Command-Line Ergonomics
 
 Keep the training invocation and the production launch as distinct, reproducible steps. Record the JDK build, class path and training workload together so that another maintainer can reproduce the cache after a dependency change.
 
@@ -131,3 +146,5 @@ Archive the exact command and training fixture in the same release record as the
 Ask a colleague to repeat training in an empty directory. Compare loaded classes and first-request latency. Equal file sizes alone tell you little.
 
 [Oracle · JDK 25 · -XX:AOTCacheOutput](https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html#ahead-of-time-cache)
+
+If export succeeds and the recipient still rejects the file, compare its bytes. [Separating file, encoding and network changes in a JDK upgrade](/reading/field-jdk-io/)
