@@ -41,7 +41,12 @@ class AdminAndLab(unittest.TestCase):
             for name, before, after in [
                 ("cosine", "[4, 3]", "[3, 4]"), ("topk", "a.score - b.score", "b.score - a.score"),
                 ("softmax", " = 1;", " = 0.5;"), ("recall", "retrieved.length", "expected.size"),
-                ("budget", " = 1;", " = 100;")
+                ("budget", " = 1;", " = 100;"),
+                ("throughput", "(\n  tokens[0] / ms[0] + tokens[1] / ms[1]\n) / 2", "total(tokens) / total(ms)"),
+                ("receipt", 'console.log("INSPECT");',
+                 'console.log(!r.result ? "CHECK" : r.result.isError ? "TOOL_ERROR" : "INSPECT");'),
+                ("catalog", "=== false", "!== true"),
+                ("retry", "(workflowRetries + clientRetries)", "(workflowRetries + 1) * (clientRetries + 1)")
             ]:
                 page.select_option("#lab-task", name)
                 source = editor.inner_text()
@@ -50,6 +55,8 @@ class AdminAndLab(unittest.TestCase):
                 execute()
                 self.assertEqual(page.inner_text("#lab-state").split(" · ")[0], "已达到目标输出",
                                  page.inner_text("#lab-output"))
+        expect(page.locator("#lab-progress")).to_contain_text("9 / 9")
+        expect(page.locator("#lab-next")).to_be_hidden()
         page.select_option("#lab-task", "scratch")
         fill("console.")
         page.locator("#lab-complete").click()
@@ -74,6 +81,91 @@ class AdminAndLab(unittest.TestCase):
         execute()
         expect(page.locator("#lab-output")).to_contain_text("SyntaxError")
         self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
+
+    def test_article_exercises_and_feedback(self):
+        p = self.page
+        for prefix in ("/zh", ""):
+            for slug, task in [
+                ("java-mcp-task-receipt", "receipt"), ("java-draft-token-ledger", "throughput"),
+                ("search-index-refresh-redirect", "catalog"), ("java-retry-capacity", "retry")
+            ]:
+                p.goto(self.base + prefix + "/blog/" + slug + "/")
+                expect(p.locator(".post-practice")).to_have_attribute("href", prefix + "/ai/lab/code/#" + task)
+        p.locator(".post-practice").click()
+        expect(p.locator("#lab-task")).to_have_value("retry")
+        expect(p.locator("#lab-article")).to_have_attribute("href", "/blog/java-retry-capacity/")
+        editor = p.locator(".cm-content")
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text('console.log(360); console.log(200)')
+        p.keyboard.press("Control+Enter")
+        state = p.locator("#lab-state")
+        expect(state).to_contain_text("Line 2", timeout=9000)
+        expect(state).to_contain_text("Received 200")
+        expect(p.locator("#lab-state")).to_be_in_viewport()
+        p.click("#lab-back")
+        expect(editor).to_be_in_viewport()
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text('console.log(360); console.log(120)')
+        p.keyboard.press("Control+s")
+        expect(p.locator("#lab-saved")).to_have_text("Saved locally")
+        p.keyboard.press("Control+Enter")
+        expect(p.locator("#lab-progress")).to_contain_text("1 / 9")
+        p.click("#lab-next")
+        expect(p.locator("#lab-task")).to_have_value("cosine")
+        expect(p.locator("#lab-article")).to_be_hidden()
+        p.select_option("#lab-task", "retry")
+        expect(editor).to_contain_text("console.log(120)")
+        for width in (320,360,390,820,1024,1440):
+            p.set_viewport_size({"width":width, "height":800})
+            self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), width)
+
+    def test_lab_data_saver_and_manual_upgrade(self):
+        p = self.page
+        p.add_init_script("Object.defineProperty(navigator, 'connection', {value:{saveData:true}})")
+        requests = []
+        p.on("request", lambda req: requests.append(req.url))
+        p.goto(self.base + "/ai/lab/code/#scratch")
+        expect(p.locator("#lab-basic")).to_be_visible()
+        self.assertFalse(any("enhanced." in url or ".wasm" in url for url in requests))
+        source = p.locator("#lab-source")
+        source.fill('console.log("保留我的输入")')
+        p.click("#lab-complete")
+        expect(p.locator(".cm-content")).to_contain_text("保留我的输入")
+        p.keyboard.press("Escape")
+        p.keyboard.press("Control+Enter")
+        expect(p.locator("#lab-output")).to_have_text("保留我的输入")
+        self.assertTrue(any(".wasm" in url for url in requests))
+
+    def test_lab_without_editor_bundle(self):
+        p = self.page
+        p.route("**/_astro/enhanced*.js", lambda route: route.abort())
+        p.goto(self.base + "/zh/ai/lab/code/#catalog/ts")
+        basic = p.locator("#lab-source")
+        expect(p.locator("#lab-basic")).to_be_visible()
+        expect(p.locator("#lab-mode")).to_have_value("ts")
+        basic.fill('const p: string = "intro, guide"; console.log(p)')
+        basic.press("Control+s")
+        basic.press("Control+Enter")
+        expect(p.locator("#lab-state")).to_contain_text("已达到目标输出", timeout=9000)
+        p.locator("a[data-language-switch]").first.click()
+        expect(p).to_have_url(self.base + "/ai/lab/code/#catalog/ts")
+        expect(basic).to_have_value('const p: string = "intro, guide"; console.log(p)')
+        basic.fill("console.log(42)")
+        p.select_option("#lab-mode", "js")
+        p.select_option("#lab-mode", "ts")
+        expect(basic).to_have_value("console.log(42)")
+        expect(p.locator("#lab-saved")).to_have_text("Unsaved edits")
+        p.evaluate("() => { Storage.prototype.setItem = () => { throw new Error('disabled') } }")
+        p.click("#lab-save")
+        expect(p.locator("#lab-saved")).to_have_text("Storage unavailable.")
+        basic.press("Control+Enter")
+        expect(p.locator("#lab-output")).to_have_text("42")
+        p.on("dialog", lambda dialog: dialog.accept())
+        p.click("#lab-reset")
+        expect(basic).to_have_value(re.compile("row.record === false"))
+        self.assertIsNone(p.evaluate("localStorage.getItem('sakura:code:v1:catalog:ts')"))
 
     def test_staff(self):
         tmp = tempfile.TemporaryDirectory()

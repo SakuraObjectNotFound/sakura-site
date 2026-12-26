@@ -5,6 +5,7 @@ import BaseLayout from './BaseLayout.astro';
 import { familyOf } from '../data/series.mjs';
 import ArticleThreads from '../components/ArticleThreads.astro';
 import CasePanel from '../components/CasePanel.astro';
+import { exercises } from '../lab/exercises';
 import ScienceLab from '../components/ScienceLab.astro';
 import TOC from '../components/TOC.astro';
 import ReaderPanel from '../components/ReaderPanel.astro';
@@ -25,6 +26,7 @@ const lang = zh ? 'zh' : 'en';
 const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
+const exercise = exercises(zh, false).find(item => item.article === slug);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
 const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
 const showDate = zh ? formatDateZh : formatDate;
@@ -73,6 +75,9 @@ const jsonLd = {
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
         <ScienceLab lang={lang} slug={slug} />
         <div class="prose"><slot /></div>
+        {exercise && <a class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
+          {zh ? '动手练习' : 'Try the exercise'} · {exercise.title.replace(/^\d+\s+/, '')} →
+        </a>}
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>
           <div class="tag-row">{tags.map(tag => <span class="tag">{tag}</span>)}</div>
@@ -85,6 +90,7 @@ const jsonLd = {
     </ArticleThreads>
   </article>
   <style>
+    .post-practice { display:block; margin:1.5rem 0; padding:1rem; background:var(--surface-2); border-left:3px solid var(--pine); color:var(--pine); font-weight:600; }
     .post :global([id^="case-"]) { display: block; scroll-margin-top: 6rem; }
   </style>
 </BaseLayout>
