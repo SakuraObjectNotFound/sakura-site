@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E5%AD%94%E4%B9%99%E5%B7%B1"
 sourceDate: "1919-03"
 readBasisEn: "The simplified Chinese transcription of the Call to Arms version, with the original closing date. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库所录《呐喊》本简体版，保留正文和写作落款。英文为阅读室新译。"
-authorNoteEn: "The bill stays on the board long after the last visit. Its exact amount makes the narrator's uncertain account of what happened to the man harder to forget."
-authorNoteZh: "最后一次见面已经过去很久，粉板上的欠款仍有确切数目。钱可以记得一文不差，人的下落却只有伙计那句含糊的推测。"
-questionEn: "Why is the last sentence so certain and so uncertain at the same time?"
-questionZh: "最后一句里的「大约」和「的确」放在一起，给你什么感觉？"
+authorNoteEn: "At the nineteen coins I went back to look for the chalkboard. Earlier, whenever Kong Yiji’s name went up, it came off within a month. He came back. He paid. The boy remembers that quite clearly. By the end everyone knows the debt to the last coin and nobody quite knows where the man went. I’d remembered the nineteen coins too readily myself."
+authorNoteZh: "读到十九文，我翻回去找粉板。原来先前记上孔乙己的名字，不出一月便能擦去。他会再来，会还钱，伙计记得很清楚。到最后，谁都能说出欠多少，却没人能说准这个人到哪里去了。我也只顾着记那十九文了。"
+questionEn: "If the waiter were telling the story again, would you have him begin with the times he joined in the laughter?"
+questionZh: "如果由小伙计自己再讲一遍，愿不愿意让他把当年也跟着笑过的那几句放到最前面？"
 publicDomain: true
 ---
 

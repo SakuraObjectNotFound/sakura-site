@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/韓非子/五蠹"
 sourceDate: "Warring States period"
 readBasisEn: "The contemporary Chinese and English translations were prepared for this site directly from the classical passage credited here."
 readBasisZh: "中文原作见所列《守株待兔》底本。白话与英文由本站据文言另译。"
-authorNoteEn: "As a child I wanted to hurry the farmer back to work. Only later did it occur to me that on the first day he could have had both a hare and a ploughed field. The story leaves me to picture the harvest he gave up."
-authorNoteZh: "小时候读这篇，我只替农夫着急，想让他赶紧去耕田。后来才觉得，头一回捡到兔子那天，他明明可以既有兔子，又有一块耕过的地。他搁下耒，田里会少收多少粮食呢？故事没有往下算。"
-questionEn: "Suppose a second hare turned up the next morning. On which day would you urge the farmer to pick up his plough?"
-questionZh: "假如农夫第二天又捡到了一只兔子，你会从哪一天起劝他拿回农具？"
+authorNoteEn: "Find a hare like that and I’d give the stump a second look too. Han Fei lets me have my look. What catches me is the moment the farmer puts down his tool. Another hare is anybody’s guess. The strip of ground I’ve just left unploughed is a certainty."
+authorNoteZh: "真捡着这么一只兔子，我也会多瞧那树桩两眼。韩非写得狠，连多看两眼都不管，单拎出一个“释”字来。手里那把耒一放，兔子还来不来没个准，今天少耕一截地倒是准了。"
+questionEn: "A neighbour has found a hare by a stump too. With three good ploughing days left, would you spend half a day watching your own stump?"
+questionZh: "隔壁也有人捡到了撞树的兔子。农忙只剩三天，你肯匀半天去树边等一等吗？"
 publicDomain: true
 ---
 

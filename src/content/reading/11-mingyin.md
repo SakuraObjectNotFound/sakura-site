@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html"
 sourceDate: "2026-09-02"
 readBasisEn: "The guide draws on the editorial recommendation and the published story overview."
 readBasisZh: "导读依据文学推荐及公开的故事介绍。"
-authorNoteEn: "Half a greeting on the telephone can be enough to recognise your mother. If even the little hesitation before she speaks could be transferred, the daughter might recognise her long before she had time to think. Those few seconds are the ones I want to read."
-authorNoteZh: "人在电话里听出母亲，常常只消半声招呼。假如有一天，连迟疑的那半拍都能被移过去，女儿认出她的速度也许比想清楚的速度快得多。我想读的就是这几秒钟。"
-questionEn: "If the daughter instinctively says “Mum”, what does that word tell us? Which question does it leave open?"
-questionZh: "如果女儿下意识地叫了一声“妈”，这声称呼能告诉我们什么？它还留下了什么疑问？"
+authorNoteEn: "In that imagined phone call, the mother coughs and the daughter lowers her voice. I got so caught up in whether the operation could transfer the cough that I forgot the other half of the exchange, the part the daughter has spent a lifetime learning. I’m reluctant to count a spontaneous “Mum” as a test result."
+authorNoteZh: "假想的电话里，只要母亲轻咳一声，女儿就会压低嗓门。我起先只顾着问手术能不能把那声咳嗽移过去，倒没问过，女儿这一辈子学会的那半个动作，谁来接着做？想到这里，我有点舍不得拿她脱口而出的称呼当试验结果了。"
+questionEn: "The recipient recalls a moment only mother and daughter shared. The daughter wants to keep in touch but won’t say “Mum.” Does anyone else have grounds to ask her to?"
+questionZh: "受体说出了只有母女知道的往事。女儿愿意继续来往，却不肯再叫“妈”，旁人有理由劝她改口吗？"
 publicDomain: false
 ---
 

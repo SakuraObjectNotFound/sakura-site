@@ -15,10 +15,10 @@ sourceUrl: "https://www.cna.com.tw/proj_goodbook/literature/4443"
 sourceDate: "2026-04-29"
 readBasisEn: "The guide draws on the book description and excerpt published by Taiwan’s Central News Agency."
 readBasisZh: "导读依据中央社刊载的书介和选文。"
-authorNoteEn: "The detail about mending nets held my attention. Where was the tear? How did she tighten the thread? A mother could teach her daughter both things. Would she also want to talk about what worried her most that year? Those questions ask for different kinds of permission."
-authorNoteZh: "书介里的补网让我停了一会儿。写母亲的手，补的是哪一道破口，线怎样收紧，问到这里，母亲可以教女儿。若再追问母亲那年最发愁的是什么，母亲还愿意讲吗？写到亲人的时候，我想把这两次开口分开。"
-questionEn: "A relative agrees to let you write about an incident. Which paragraph of the finished piece would you show them first?"
-questionZh: "家人允许你把一件往事写下来。写完以后，你会把哪一段先拿去给当事人看？"
+authorNoteEn: "I’m tempted to write that the mother mending the net couldn’t bear to part with it. Suppose she put down her shuttle and asked, “We need it tomorrow. Shall we take it out torn?” There goes my lovely phrase. A daughter can write about her own tenderness. I’d ask before lending it to her mother."
+authorNoteZh: "写到母亲补网，我手一快就想添个“舍不得”。可要是她把梭子一搁，问我“明早还用呢，破着去啊”，这三个字往哪儿收？女儿当然可以写自己的心疼。把这份心疼安在母亲头上，得先听听她怎么说。"
+questionEn: "Your mother says she was simply in a hurry. You remember her fingers going over the tear again and again. If she disputes your interpretation, do you keep the gesture in the essay?"
+questionZh: "母亲说补网只是赶工，你却记得她那天反复摸着破口。她不同意你的解释，这个动作还写进书里吗？"
 publicDomain: false
 ---
 

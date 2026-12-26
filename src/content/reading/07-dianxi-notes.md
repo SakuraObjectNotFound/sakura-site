@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
 readBasisEn: "The editorial recommendation describes the author's fieldwork and the composition of the ten essays."
 readBasisZh: "编辑推荐介绍了作者的田野经历和十篇散文的构成。"
-authorNoteEn: "Four visits in ten years leave a lot of time away. Between arrivals, the people who live there have gone through several seasons of their own. Each time I meet the word “again”, I want to look back for the earlier guide. Who still remembers the visitor?"
-authorNoteZh: "十年里去了四回，算起来，作者大部分日子都在滇西以外。两次抵达之间，当地人已经过完了几个春秋。读到“又”字，我想回头找上一次是谁带路，也想知道这几年谁还记得上回的客人。"
-questionEn: "Two guides give the same place different names. How would you let both names live on a single page of travel writing?"
-questionZh: "同一处地方，两位向导记下的地名不同。你会如何在一页游记里留下这两种叫法？"
+authorNoteEn: "Four visits in ten years. My pencil starts under “ten years” and slides over to “four visits.” In between, even the guide might have taken a different road. How easily I could write “the place was still the same.” Where did I get that “still” when I’d been away for years?"
+authorNoteZh: "十年四访，我忍不住在“十年”底下画了条线，又把笔挪到“四次走访”。两趟之间，带路的人也许早换了条路。回来写一句“这里还是老样子”倒是很省事。可有几年我压根儿不在，哪来的这个“还”？"
+questionEn: "The ferry landing looks exactly as you drew it last time. Your guide says it’s been moved. Whose eyes would you trust in the opening of your travel essay?"
+questionZh: "故地重访，眼前的渡口与旧笔记一模一样，带路人却说早就迁过一回。游记开头你愿意先信哪双眼睛？"
 publicDomain: false
 ---
 

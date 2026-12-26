@@ -15,10 +15,10 @@ sourceUrl: "https://arxiv.org/abs/2609.07357"
 sourceDate: "2026-09-07"
 readBasisEn: "The abstract reports a 75% Pass@1 score on the 112 instances in AES-Bench."
 readBasisZh: "依据论文摘要和基准说明。75% 的 Pass@1 对应 AES-Bench 中的 112 个实例。"
-authorNoteEn: "Environment setup is a practical test of whether an agent can reuse experience. Version conflicts, system packages, and project scripts create small decisions that consume repeated effort. EnvPilot stores patterns from earlier setup trajectories and retrieves them for new tasks. I would study its benchmark and failure cases before deciding which setup notes are safe to reuse across projects."
-authorNoteZh: "环境配置能检验智能体是否会复用经验。版本冲突、系统依赖和项目脚本会带来许多小判断，重复探索会消耗时间。EnvPilot 保存过往配置轨迹中的经验，并在新任务中检索。我会先看它的基准和失败案例，再判断哪些配置记录适合跨项目复用。"
-questionEn: "A setup note works only on an older JDK. How would you make that condition visible the next time the note is retrieved?"
-questionZh: "一条安装经验在旧版 JDK 上有效，换了版本就失效。下次检索时，怎样让助手先看见这个条件？"
+authorNoteEn: "“Install the dependencies and it runs.” Tomorrow I might find that perfectly clear. Six months from now, on a clean machine, good luck to me guessing the JDK. Of those hundreds of saved experiences, I’d pick one that’s gone stale and see how long the agent keeps following it."
+authorNoteZh: "“装好依赖就能跑。”这句要是留给明天的我，我大概还挺满意。隔半年换台干净机器，光是猜当时用的哪个 JDK 就够喝一壶。六百多条经验里，我最想挑一条已经过期的，看看助手碰壁以后还会不会接着照抄。"
+questionEn: "The old fix still rescues one project and reliably breaks another. On what condition would you let it turn up in search again?"
+questionZh: "那条旧经验在原项目里仍能救急，在新项目里却一用就错。再保留它一次，你会给检索加哪道条件？"
 publicDomain: false
 ---
 

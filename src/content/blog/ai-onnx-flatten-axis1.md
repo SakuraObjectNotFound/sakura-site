@@ -125,7 +125,7 @@ first [0, 0]: 0.5488135 -> 1.548814
 
 ### Build a counterexample that passes the shape check
 
-Move the channels ahead of the batch and force the output into two rows. The marker 7 turns up at column 20 of row zero. If a model mixes samples this way, inspect the preceding transpose and the preprocessing layout.
+Move the channels ahead of the batch and force the output into two rows. The marker 7 turns up at zero-based index [0, 20]. If a model mixes samples this way, inspect the preceding transpose and the preprocessing layout.
 
 ```python
 import numpy as np
@@ -372,7 +372,7 @@ assert run(axis=0).shape == (1, 120)
 
 ## Reflections
 
-Two images in, two rows out. Everyone seems to be in the right place until the 7 at offset 60 takes a seat in row one, column 20. Next time I get a shape check, I’ll ask where the 7 went too.
+Two images in, two rows out. Everyone seems to be in the right place until the 7 at offset 60 takes a seat at index [0, 20]. Next time I get a shape check, I’ll ask where the 7 went too.
 
 ## A question to consider
 

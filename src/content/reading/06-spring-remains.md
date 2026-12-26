@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
 readBasisEn: "The guide draws on the book note and editorial recommendation at China Writers Network."
 readBasisZh: "导读依据中国作家网的书介和编辑推荐。"
-authorNoteEn: "I would like to keep going back to that crack in the pavement. A flower makes spring easy to announce. What is left when it fades? A bare stalk, a seed, a little soil carried off on a shoe? On the second walk, spring begins to have a duration."
-authorNoteZh: "我最想在那条水泥缝边多站几天。花开的时候，很容易说春天到了。花谢以后，缝里先剩下什么？一柄空梗，一粒种子，还是鞋底带走的一点土？写到第二次路过，春天才有了长短。"
-questionEn: "Which two days would you keep in your notebook to show the change of season to someone who has never walked this road?"
-questionZh: "如果只能保留两次观察，你会挑哪两天，让一个从未走过这条路的人读出季节的变化？"
+authorNoteEn: "A flower in a crack in the pavement. I could end the piece right there. Nice sentence, spring duly present. Then I have to walk past again tomorrow. If the flower’s gone, could I even pick out the crack? I was so busy admiring the bloom I forgot to take note of a single paving stone."
+authorNoteZh: "水泥缝里开了花，写到这里我就想收笔，句子现成，春天也到场了。偏偏第二天还得打这儿过。要是花没了，我认得出昨天那条缝吗？看来头一天光顾着看花，连块能带我回去的砖都没记住。"
+questionEn: "Tomorrow there’s a flower in the next crack along. Would you caption the two photographs as a story about the same flower?"
+questionZh: "隔天那朵花不见了，旁边一条缝里倒开着一朵。给这两天的照片配说明，你敢把它们连成同一朵花的故事吗？"
 publicDomain: false
 ---
 

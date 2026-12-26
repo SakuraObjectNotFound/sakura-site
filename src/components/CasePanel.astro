@@ -1,7 +1,9 @@
 ---
 import { series, familyOf } from '../data/series.mjs';
 interface Props { slug:string; lang:'zh'|'en'; body:string }
-const {slug,lang,body} = Astro.props;
+const {slug,lang} = Astro.props;
+// Match fenced samples consistently on Windows and Linux checkouts.
+const body=Astro.props.body.replace(/\r\n?/g,'\n');
 const zh = lang==='zh';
 const tr = (cn:string,en:string) => zh ? cn : en;
 const family = familyOf(slug);

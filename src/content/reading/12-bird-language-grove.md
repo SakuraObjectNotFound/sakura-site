@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html"
 sourceDate: "2026-09-30"
 readBasisEn: "The guide draws on the editorial recommendation, magazine information and published synopsis."
 readBasisZh: "导读依据文学推荐、刊物信息和公开的情节介绍。"
-authorNoteEn: "Sichen can tell the birds apart by ear. His classmates hear what he can do and give him a name. One boy takes pains to distinguish many voices. A whole group finds a single word for him. It is chilling to hear those two ways of listening so close together."
-authorNoteZh: "司晨听得出树上是哪种鸟。同学们听过他的本领，倒给他起了个称呼。一个人费心把许多声音分开，许多人用一个词就把他归了类。这两种听法挨得这么近，读起来有点冷。"
-questionEn: "Which word or burst of laughter cuts off the person at the centre of the joke before they can finish speaking?"
-questionZh: "你会从哪一个词、哪一次笑声判断，玩笑已经让一个人没法把话说下去了？"
+authorNoteEn: "Sichen can tell all those birds apart by ear. I’m less sure I could tell which laugh in a dorm room went from joining in to shutting him out. Worse, I can hear myself offering comfort afterwards. “Everyone’s like that.” If everyone is, who’s left to hear him out?"
+authorNoteZh: "司晨听得出那么多种鸟叫，我倒未必听得出宿舍里哪一声笑是附和，哪一声已经叫人难堪。更怕自己笑完还好心替他解释一句“大家都这样”。大家都这样，他上哪儿找一个肯听他把话说完的人？"
+questionEn: "Suppose Sichen laughs along with the others. Would you ask your roommates to stop there and then, or first find a quiet moment to ask whether he wants you to step in?"
+questionZh: "假如司晨也跟着大家笑了，你会当场叫室友收住，还是晚点单独问他愿不愿意有人出面？"
 publicDomain: false
 ---
 

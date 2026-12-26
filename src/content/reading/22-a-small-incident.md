@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E4%B8%80%E4%BB%B6%E5%B0%8F%E4%BA%
 sourceDate: "1919-12-01"
 readBasisEn: "Wikisource's Call to Arms text, including the date added for the collected version. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库所收《呐喊》本简体转录，保留收入集子时添上的落款。英文为阅读室新译。"
-authorNoteEn: "The puller walks on, one step at a time. The man in the rickshaw can barely form a thought. Then his hand moves, reaching for the coins. At the pause after “Please give these to him…” I always wonder what he could have said if the policeman had asked, “What for?”"
-authorNoteZh: "车夫扶着人一步一步往前走，坐在车里的“我”却连一个念头也转不动。直到掏钱，手倒先动了。每读到“请你给他……”的省略号，我都想知道，要是巡警这时反问一句“给他做什么”，乘客能接上话吗？"
-questionEn: "If the policeman had taken the coins as the fare, would the passenger still have gone on questioning himself all the way home?"
-questionZh: "如果巡警把铜元当作车钱收下，“我”还会一路追问自己吗？"
+authorNoteEn: "The puller walks away helping the woman, and the passenger reaches for a handful of coins. I feel relieved, as though handing them over could settle things. Then he asks what right he has to judge the puller. In wanting those coins to let him off the hook, I suspect I’m hoping to let myself off too."
+authorNoteZh: "车夫扶人走了，乘客攥着一把铜元。读到这里我也松了口气，仿佛钱递出去，这事就有个交代了。偏偏他接着问，自己还能裁判车夫么？我若盼着那把铜元替他解围，急着放过的恐怕也有我自己。"
+questionEn: "You’re the officer entrusted with the coins. Would you tell the puller that the passenger gave no reason, or venture a “He wanted to thank you” on his behalf?"
+questionZh: "你是接过铜元的巡警。转交时会照实说乘客没有交代缘由，还是替他说一句“这是他谢你的”？"
 publicDomain: true
 ---
 

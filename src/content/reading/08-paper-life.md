@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html"
 sourceDate: "2026-08-19"
 readBasisEn: "The guide draws on China Writers Network's report on the book and the Shanghai Book Fair event."
 readBasisZh: "导读依据中国作家网的新书报道和上海书展分享会信息。"
-authorNoteEn: "I would start with one of the six additions and read the piece immediately before it. Two essays that never met in a magazine can end up a page apart. Later, when a line comes back to me, I may be hearing an echo from next door as well."
-authorNoteZh: "我会先翻目录，挑一篇增收的散文，再读它前面那篇旧作。两篇在杂志上也许从未见过面，到了书里只隔一张纸。合上书再想起其中一句话，已经很难把隔壁那篇留下的回声分出去。"
-questionEn: "Put two previously distant essays side by side. Which sentence takes on a second meaning?"
-questionZh: "给两篇原先互不相邻的散文换个位置，哪一句话因此多了一层意思？"
+authorNoteEn: "With eleven columns and six additions, I’d be tempted to put the new essays up front before a regular reader can say, “Seen this.” Then again, let an old piece introduce a friend and a new one address him on the next page. A change in what Wang calls him might send me straight back to the beginning."
+authorNoteZh: "十一篇专栏，六篇增收的散文。要我排目录，多半先把新作往前挪，怕老读者翻两页就说“这我看过”。可我又想试个反着来的办法，先让旧作把一位朋友请来，隔一页再看新作怎么称呼他。称呼变了，前头那篇我还得翻回去。"
+questionEn: "A new essay revises an old judgment of a friend. Would you put the two side by side or keep them years apart in chronological order?"
+questionZh: "有篇新作改了旧文对一位朋友的看法。把两篇排在一起让人对读，还是按写作年份隔开，给那次转变留出时间？"
 publicDomain: false
 ---
 

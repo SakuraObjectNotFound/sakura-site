@@ -15,10 +15,10 @@ sourceUrl: "https://www.cas.cn/yw/202605/t20260514_5109611.shtml"
 sourceDate: "2026-05-14"
 readBasisEn: "Based on the CAS research report and the Xinhua award report; speed estimates are the team's reported comparison on gaussian boson sampling."
 readBasisZh: "依据中国科学院成果报道及新华社获奖报道。速度估算来自团队对高斯玻色采样的比较。"
-authorNoteEn: "When I read a large speedup claim, the first thing I look for is the unit of work. Here it is a sample drawn from a specified photonic system, and that level of detail makes the result easier to interpret."
-authorNoteZh: "看见很大的加速倍数时，我会先找一次计算究竟完成了什么。这里的单位是从指定光学系统中取得的一个样本。有了这个单位，数字才容易理解。"
-questionEn: "Without the speed ratio in the headline, how would you describe the task Jiuzhang 4.0 performed in a single sentence?"
-questionZh: "删去新闻标题里的速度倍数，你还能用一句话说明九章四号完成了哪项任务吗？"
+authorNoteEn: "I can see myself leading with an impressive string of zeroes. All a friend has to ask is “Faster at what?” and I’m back to rereading the announcement. I’d like to be able to describe a single sample before I give that enormous number an airing."
+authorNoteZh: "要把这条消息讲给朋友听，我怕自己一激动，张嘴先报一长串零。朋友只要追一句“快的是哪一步”，我就得把新闻翻回去。现在我宁愿先把“一次采样”说清楚，再给那个惊人的倍数找个坐得稳的位置。"
+questionEn: "You have two sentences on a museum label. Do you spend them on the speedup and the assumptions behind the classical estimate, or on how the machine produces a sample?"
+questionZh: "一张展签只够写两句话。写进速度倍数和经典模拟的估算前提，还是把位置留给这台机器怎样取得一个样本？"
 publicDomain: false
 ---
 

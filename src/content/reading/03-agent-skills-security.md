@@ -15,10 +15,10 @@ sourceUrl: "https://arxiv.org/abs/2602.06547"
 sourceDate: "2026-02-06 · revised 2026-06-10"
 readBasisEn: "Full paper and dataset description; reported counts refer to the two registries and verification method used by the authors."
 readBasisZh: "依据论文全文与数据集说明；统计数字对应作者检查的两个技能库和行为验证方法。"
-authorNoteEn: "This study makes a familiar software-supply-chain concern concrete for agent users. A skill can combine prose instructions with executable code, so reviewing only its README leaves part of its behavior unseen. I would treat a skill as code with privileges: inspect its files, understand its network and file access, and test it in a bounded environment before installing it in a working account."
-authorNoteZh: "这项研究把软件供应链中的熟悉风险具体带到了智能体使用场景。一个 skill 可以同时包含说明文本和可执行代码，只看 README 无法了解全部行为。我会把 skill 当作拥有权限的代码来审查：检查文件、理解它的网络与文件访问，再在受限环境里运行。"
-questionEn: "A skill that tidies Markdown headings wants to read outside the project. Where would you look for a reason?"
-questionZh: "一个只负责整理 Markdown 标题的技能要求读取项目以外的文件，你会去哪里核对这项要求？"
+authorNoteEn: "A heading formatter wants access to the parent folder. Perhaps the house style guide lives there, I think. How considerate of me to write the permission request on the tool’s behalf. I’d like a filename first. Maybe I can hand it just that file."
+authorNoteZh: "一个帮忙排标题的工具要翻上级目录，我先替它想了个理由，兴许那儿有份全站的写作规范。想得可真周到，连申请权限的人该交代的话我都给说了。还是让它先报出文件名来，看看只递过去这一份够不够。"
+questionEn: "The style guide really is outside the project, but the tool can only request the entire directory. With a publication deadline today, would you grant it access?"
+questionZh: "团队规范确实在项目外，工具却只能申请整个目录的读取权限。今天赶着发稿，你肯为它开这个口子吗？"
 publicDomain: false
 ---
 

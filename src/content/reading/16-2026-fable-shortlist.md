@@ -15,10 +15,10 @@ sourceUrl: "https://m.voc.com.cn/xhn/news/202612/34459913.html"
 sourceDate: "2026-12-08"
 readBasisEn: "The published award notice supplies titles and names. This page records the award entries and points readers to the published stories."
 readBasisZh: "依据公开的获奖公示；报道提供篇名和作者。本页是选题札记，尚未评述作品全文。"
-authorNoteEn: "Of the three titles, I keep coming back to the quotation marks around “fierce”. Whose judgement is that? Before I have even met the dog, I can hear somebody talking about it. A pair of punctuation marks has given me a speaker to wonder about."
-authorNoteZh: "三个题目中，最让我惦记的是大黑狗头上那对引号。“凶巴巴”是谁的评价？我还没见到这条狗，已经先听见一个人在背后说它了。只凭这点标点，倒生出了一位值得追问的讲述者。"
-questionEn: "Put quotation marks around one of the animals in The Horse and the Old Goat. How would your expectations of the storyteller change?"
-questionZh: "如果给“马与老山羊”中的一个角色也加上一对引号，你会预期接下来的讲述发生什么变化？"
+authorNoteEn: "One look at the award list and I’m ready to clear the big black dog’s name. Surely those quotation marks around “fierce” mean he’s a sweet dog? Since when did punctuation vouch for anyone? I haven’t opened the story yet and already I know where my sympathies lie."
+authorNoteZh: "光看公示，我已经差点给大黑狗翻了案。瞧，“凶巴巴”都打上引号了，想必是条好狗吧？可谁告诉我引号就管担保了？原作还没翻开，我倒先把自己的那点偏心读全了。"
+questionEn: "A child hears “fierce” and wants to skip the story. How would you read the title again so the quotation marks are audible without putting in a good word for the dog?"
+questionZh: "给孩子念书单，听到“凶巴巴”他就说不想听了。你会怎样再念一遍，既让他听见引号，又不替大黑狗说好话？"
 publicDomain: false
 ---
 

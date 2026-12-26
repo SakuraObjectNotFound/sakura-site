@@ -15,10 +15,10 @@ sourceUrl: "https://github.com/alibaba/page-agent"
 sourceDate: "2026-12-11 · reviewed"
 readBasisEn: "Capabilities are checked against Alibaba’s PageAgent repository. The report filter is our own example."
 readBasisZh: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
-authorNoteEn: "I'd start with an agent that can help somebody find a view or fill in a long filter form. That is enough to test whether natural-language control saves effort in a real product."
-authorNoteZh: "我会先让它帮用户找到某个视图，或者填一个字段很多的筛选表单。这已经足够检验自然语言操作能不能在真实产品里省事。"
-questionEn: "A filter leaves one visible row while the toolbar says “36 selected”. Which counts should the assistant read back before export?"
-questionZh: "表格筛选后只剩一行，页面顶部还写着“已选 36 项”。你希望助手在导出前读回哪几个数？"
+authorNoteEn: "One sentence, and a week’s worth of failed imports is down to a single row. I’m about to applaud when I notice “36 selected.” I could easily have left those boxes ticked on the previous page myself. The agent is quicker at clicking. Can it spot that 36 a second before I do?"
+authorNoteZh: "一句话把一周的失败记录筛成一行，我正想夸它，抬头看见“已选 36 项”。要是我自己点的，没准也忘了上一页还打着勾。助手比我点得快，这下它能不能也比我早一秒看见那个 36？"
+questionEn: "One row is visible and 36 are selected. When the user says “export these,” should the agent clear the old selection, keep it, or stop to confirm the scope?"
+questionZh: "表格只剩一行，工具栏仍选着 36 行。用户说“把这些导出来”，助手该清空旧选择、沿用原选择，还是停下来让人指明范围？"
 publicDomain: false
 ---
 

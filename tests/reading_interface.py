@@ -28,6 +28,13 @@ class ReadingInterface(unittest.TestCase):
         cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
+    def test_onnx_examples_read_the_fenced_output(self):
+        for prefix in ('/zh', ''):
+            self.page.goto(self.base + prefix + '/blog/ai-onnx-thresholdedrelu/')
+            expect(self.page.locator('.tensor-list samp').first).to_contain_text('0 / 60')
+            self.page.goto(self.base + prefix + '/blog/ai-onnx-flatten-axis1/')
+            expect(self.page.locator('.prose')).to_contain_text('[0, 20]')
+
     def test_paths_and_exercise_reading(self):
         page = self.page
         for prefix, width in [('/zh', 390), ('', 1280)]:

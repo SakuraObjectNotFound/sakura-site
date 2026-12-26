@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E5%8C%86%E5%8C%86"
 sourceDate: "1922-03-28"
 readBasisEn: "The Wikisource transcription retains the closing date. The English translation is new to the Reading Room."
 readBasisZh: "依据维基文库简体转录的完整原文，保留文末落款。英文为阅读室新译。"
-authorNoteEn: "The essay makes time visible through small movements. Water goes past the hands, a meal disappears from a bowl, and a patch of light moves across a room. Those details give weight to the abrupt question at the end."
-authorNoteZh: "日子从水盆、饭碗和双眼前一一经过，抽象的时间就有了速度和方向。最后那个问句回到开头附近，读者却已经跟着它过完了一天。"
-questionEn: "Which ordinary gesture makes the passage of time most visible to you?"
-questionZh: "哪一个日常动作最让你感觉到时间在经过？"
+authorNoteEn: "At the basin and the rice bowl I’m still thinking I could save a few minutes if I hurried. Then he reaches out and the day goes right past the hand trying to stop it. There goes my careful accounting. What would I do with those minutes if I got them back? That’s a question I’d like to answer slowly."
+authorNoteZh: "读到水盆和饭碗，我还想，手脚快一点，兴许能省下几分钟。等他伸出手，日子又从那只手边过去，我这番精打细算就有点站不住了。真省出几分钟来，我想拿它做什么？这回倒该慢一点答。"
+questionEn: "Imagine ten unhurried minutes tomorrow morning. Which indispensable task would you be willing to borrow them from?"
+questionZh: "明早有十分钟可以不赶。你舍得从手头哪件“非做不可”的事里挪出这十分钟？"
 publicDomain: true
 ---
 

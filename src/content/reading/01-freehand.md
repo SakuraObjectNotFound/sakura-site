@@ -15,10 +15,10 @@ sourceUrl: "https://arxiv.org/html/2612.02442"
 sourceDate: "1 Dec 2026 · rev. 9 Dec 2026"
 readBasisEn: "Version 2 of the full paper; results apply to the task sets, models, and harness configurations tested by the authors."
 readBasisZh: "依据论文第二版；结果适用于作者测试的任务集、模型和框架配置。"
-authorNoteEn: "The paper made me look at an agent harness as a set of decisions about control: which tools the model can call, how it carries context forward, and how it sees the cost of each move. Those choices belong in an evaluation plan alongside the model itself. I would reproduce one representative workflow before generalizing the paper’s averages to a production codebase."
-authorNoteZh: "这篇论文让我把智能体框架看成一组控制权设计：模型能调用哪些工具、怎样延续上下文、每一步的成本怎样呈现。这些因素应和模型本身一起进入评估计划。我会先在一个有代表性的工作流上复现，再把论文中的平均结果用于判断生产代码库。"
-questionEn: "If an agent decides when to run tests, which check would you still require on every change?"
-questionZh: "同一项修改，若助手能自己选择何时跑测试，你会保留哪一条强制执行的检查？"
+authorNoteEn: "Give me a screenful of red text to condense and I’ll probably write “test data missing.” Sounds useful. Which file? Ah. I cut the path because it was so long. Give the agent a say in what it keeps and I’d like to see which of us kicks that habit first."
+authorNoteZh: "要是让我给一屏红字写摘要，我十有八九会写“缺少测试数据”。看着挺像那么回事。再问我缺哪个文件呢？得，刚才嫌它太长，把路径删了。我倒想看看，允许助手自己收拾记忆以后，这个毛病咱俩谁先改掉。"
+questionEn: "There’s room for either the original failure log or the full diff of the latest edit. Which would you carry into the next round?"
+questionZh: "上下文只够留一份，第一次失败的原始输出和最近一次改动的完整差异，你会把哪份交给下一轮？"
 publicDomain: false
 ---
 

@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%90%BD%E8%8A%B1%E7%94%9F_%28%E8
 sourceDate: "1922-08-10"
 readBasisEn: "Based on the Wikisource transcription, which retains the historical use of 底. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
-authorNoteEn: "The sister notices the aroma. The brother thinks of oil. Then the child telling the story thinks of everyone who can afford a handful. I like the way that last answer makes room at the table for a stranger with only a few coins."
-authorNoteZh: "姊姊先说花生香，哥哥想到油，轮到“我”，想到的是谁都买得起。我喜欢这个小孩子把饭桌往外推了一推，推到连素不相识、手里只剩几文钱的人也坐得下。"
-questionEn: "Suppose the father arrived just in time to hear the three answers. Which one would he pick up first?"
-questionZh: "若父亲当晚来迟一步，只听见孩子们的三句回答，你觉得他会先接哪一句？"
+authorNoteEn: "Father wants the children to learn from the peanut. I’d like another word with the child who mentions the price. Lovely flavour, plenty of oil, but who gets a taste if it costs a fortune? That child has thought a little further than I had. I’ve picked a favourite answer before Father has finished."
+authorNoteZh: "父亲要孩子学花生，我倒想跟那个说“无论何等人”的孩子多聊两句。好吃，能榨油，这两样都占了，贵到买不起又怎么办？说到谁能吃上，孩子比我想得周到。难怪父亲还没讲完，我已经偏心这一句。"
+questionEn: "One child says the low price puts peanuts within everyone’s reach. If the children were dividing up their harvest, who should get the first bag?"
+questionZh: "孩子说只要便宜，谁都能吃上花生。若请这几个孩子来分半亩地的收成，第一包该送给谁？"
 publicDomain: true
 ---
 

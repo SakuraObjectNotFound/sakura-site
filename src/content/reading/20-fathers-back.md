@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%83%8C%E5%BD%B1"
 sourceDate: "1925-11-22"
 readBasisEn: "Chinese text from the Wikisource transcription of the essay. The English translation is new to the Reading Room."
 readBasisZh: "中文据维基文库所收《背影》简体版转录。英文为阅读室新译。"
-authorNoteEn: "I keep hearing the two instructions that frame the trip for oranges. Stay here. Go back inside. The son is old enough to be embarrassed by all this fuss. His father is still worrying about the luggage on the seat. By the time the son sits down again, his father has disappeared into the crowd."
-authorNoteZh: "读到父亲买橘子，我记住的是他临走前的两次叮嘱。先说“不要走动”，回来又说“进去吧，里边没人”。儿子已经大到会嫌父亲多事，父亲还在替他惦记座位上那点行李。等儿子肯安安静静坐下，月台上已经找不见父亲了。"
-questionEn: "If the essay ended at the station, how would you remember the father’s back without the later glimpse of his hand lifting chopsticks or a pen?"
-questionZh: "如果全文就停在车站，少了父亲信里那句“举箸提笔”，你记住的背影会有什么不同？"
+authorNoteEn: "When Father sets the oranges down on the platform, I worry one will roll away. How many times might his son have wanted to reach out, with the tracks between them and his hands of no use at all? Even as I read the letter about the chopsticks and the pen, I’m still watching those oranges on the ground."
+authorNoteZh: "父亲下月台前把橘子散放在地上，我这才替他着急，万一滚下去一个呢？又想，站在车上看这一趟来回，儿子该有多少次想伸手，隔着铁道却够不着。信里写到举箸提笔，我还在惦记地上那几个橘子。"
+questionEn: "Father has asked you to stay put. As he turns to buy the oranges, would you stay where you are as he asked or go after him to help?"
+questionZh: "父亲已经说了“不要走动”。在他转身去买橘子时，你会照他说的留在原处，还是追过去接他一程？"
 publicDomain: true
 ---
 

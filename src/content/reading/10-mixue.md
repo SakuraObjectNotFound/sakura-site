@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0130/c461718-40656477.html"
 sourceDate: "2026-01-30"
 readBasisEn: "The guide draws on the monthly recommendation and its account of the story."
 readBasisZh: "导读依据月度推荐及其中的作品介绍。"
-authorNoteEn: "How do you miss a child you have never met? The father may have rehearsed the meeting a thousand times. His son may still be trying to decide what to call him. The moment the father has waited fifteen years for is only just beginning for the boy."
-authorNoteZh: "想念一个从没见过的孩子，这句话让我停了很久。父亲也许已经在心里排练过千百次见面。轮到孩子开口，他可能连第一声该怎么叫都得临时拿主意。父亲等了十五年的那个瞬间，对儿子来说才刚刚开始。"
-questionEn: "If the son told the first minute of the meeting, what might he recognise for himself? What would somebody have to tell him?"
-questionZh: "如果把相见的第一分钟交给儿子叙述，他会先认出父亲的哪一点？又有哪一点只能靠旁人告诉他？"
+authorNoteEn: "Trying out “I’m back” for the father, I catch myself waiting for an answer. His wife has a life before his absence to draw on. Where would his son begin? I tried giving the boy a line and got stuck on what he’d call the man. Even that first word deserves time."
+authorNoteZh: "给父亲试写那句“我回来了”，我总觉得少个接话的人。妻子听见“回”，有从前的日子可想，儿子能从哪一天想起他呢？我原想替儿子接一句，写到称呼就停了。连开口叫人这件事，旁人也催不得。"
+questionEn: "If you were writing that minute at the door for the son, would you start with the father’s fifteen years of waiting or let the boy look at the stranger first?"
+questionZh: "要把家门口的一分钟写给儿子看，开头先说父亲等了十五年，还是先让孩子自己打量这个陌生人？"
 publicDomain: false
 ---
 

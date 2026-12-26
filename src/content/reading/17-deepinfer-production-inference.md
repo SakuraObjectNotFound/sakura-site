@@ -15,10 +15,10 @@ sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
 sourceDate: "2026-11-28"
 readBasisEn: "The date is that of the performance update in the DeepInfer repository. The project describes its scope there. The timing exercise is ours."
 readBasisZh: "日期取自 DeepInfer 仓库的性能更新。项目范围依据官方说明，文中时间线为本站设计的练习。"
-authorNoteEn: "A single tokens-per-second figure leaves out the second someone spent staring at an empty chat bubble. I would record the first visible text in the browser and count the requests that never got that far separately."
-authorNoteZh: "如果只保留每秒生成多少个词元，我会错过用户盯着空白气泡的那一秒。现在我会在页面上记下第一段文字真正画出来的时刻，也把一直没显示出文字的请求单列出来。"
-questionEn: "If halving the output brings the last word forward but leaves the first word just as late, which measurements would help you explain the difference?"
-questionZh: "如果把输出长度减半，最后一个字提前出现，第一个字却没变快，你会保留哪些数据来解释这次变化？"
+authorNoteEn: "I can happily spend an afternoon with a throughput chart. Put me in the customer’s seat and I have a different question. The app had text at 1,100 ms. What was I doing staring at a blank bubble for another 700? I’d put those 700 ms right beside tokens per second and see how easy they are to ignore."
+authorNoteZh: "跑分表上多一列吞吐量，我能看得津津有味。换我在客服框里等，第一千一百毫秒正文都到应用了，怎么还要盯着空白再坐七百毫秒？想把这七百毫秒也写到表上，跟每秒多少词元坐一排，看谁还好意思把它省了。"
+questionEn: "You can halve the model’s processing time or have the page update on the first chunk. What evidence would you need before choosing which to do first?"
+questionZh: "只能先改一处，把模型那段耗时减半，或让页面收到第一小段就刷新。要拿到什么证据你才肯排优先级？"
 publicDomain: false
 ---
 
