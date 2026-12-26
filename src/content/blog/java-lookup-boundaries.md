@@ -7,10 +7,108 @@ tags: ["Java", "JDK 17"]
 draft: false
 summaryZh: "沿原始路径、表单参数和有序价格表查出商品或数量被读错的一步。"
 ---
+One shopper can’t find the product. Another gets no discount after ordering ten units. Give both lookups the same test case, product code `A+B` and price tiers starting at 1, 10 and 50 units.
 
-Use product A+B and tiers starting at 1, 10 and 50 units. Query 9, 10 and 11 units with the code in a path segment and in a form. Three misses suggest a lost plus sign. A wrong price only at ten points to inclusion of the lower bound.
+Leave prices out of the first test. Send the code in a path segment and in a form, then check the three characters the application receives. A literal plus in the form travels as `%2B`. Decoding `A%2BB` once gives `A+B`. A second pass through a form decoder produces `A B`. The C++ example below makes the change visible. Handle a path segment according to its own rules.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-binary-search`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+Once both routes deliver `A+B`, try quantities 9, 10 and 11. For each order pick the largest tier start no greater than the quantity. Expect 1, 10 and 10. A trace of 1, 1 and 10 points to a comparison that might skip equality. The configuration exercise later uses the same idea to find the most recent record at or before a given time, then checks whether it is still valid.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). For the plus sign open `java-workshop-url-form`. For pagination open `java-workshop-binary-search`. In either directory, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-workshop-url-form"></span>
+
+## A search for C++ loses its plus signs
+
+I entered C++ & Java in a search box. To locate where characters disappear, I sent the value through one form encoding and two decodings, then made spaces visible as underscores.
+
+```java
+var utf8 = StandardCharsets.UTF_8;
+String wire = URLEncoder.encode("C++ & Java", utf8);
+String once = URLDecoder.decode(wire, utf8);
+String twice = URLDecoder.decode(once, utf8);
+System.out.println(wire);
+System.out.println(once.replace(' ', '_'));
+System.out.println(twice.replace(' ', '_'));
+```
+
+**Output**
+
+```text
+C%2B%2B+%26+Java
+C++_&_Java
+C___&_Java
+```
+
+Each literal plus travels as %2B and actual spaces use plus signs. The first decode restores the search term. The second interprets its restored plus signs as form spaces, leaving three consecutive blanks after C.
+
+There is a second trap. Decoding a whole query before splitting on ampersands can turn the embedded ampersand into an extra parameter. I assert a single parameter and an exact round trip of its value.
+
+Complete example · `java-workshop-url-form/Demo.java`
+
+<span id="case-java-workshop-uri-raw"></span>
+
+## Two apparently identical paths disagree
+
+An album uses a slash within one logical image name. Another image lives under an actual subdirectory. A log containing only decoded paths makes the requests look like duplicates.
+
+```java
+for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {
+    var u = URI.create(s);
+    int segments = u.getRawPath().substring(1).split("/", -1).length;
+    System.out.println(segments + " " + u.getRawPath() + " " + u.getPath());
+}
+```
+
+**Output**
+
+```text
+1 /x%2Fy /x/y
+2 /x/y /x/y
+1 /x%252Fy /x%2Fy
+```
+
+The first two decoded labels match while their segment counts differ. In the third row the percent sign is itself encoded. After one pass the visible %2F belongs to the data. Repeated decoding would collapse all three cases.
+
+I split the raw path before interpreting each segment. For integration testing I follow these three values from a client to a test service, checking where a proxy or framework first changes their representation.
+
+Complete example · `java-workshop-uri-raw/Demo.java`
+
+<span id="case-java-workshop-tree-floor"></span>
+
+## The nearest rule may already have expired
+
+Rule A starts at minute two and expires at five. Rule B starts at seven. I deliberately left a gap to see whether a nearest-entry lookup would quietly extend A.
+
+```java
+record Rule(String name, int end) {}
+var rules = new TreeMap<Integer, Rule>();
+rules.put(2, new Rule("A", 5));
+rules.put(7, new Rule("B", 10));
+for (int t : new int[]{1, 2, 4, 5, 6, 7, 10}) {
+    var e = rules.floorEntry(t);
+    String value = e != null && t < e.getValue().end()
+        ? e.getValue().name() : "gap";
+    System.out.println(t + " " + value);
+}
+```
+
+**Output**
+
+```text
+1 gap
+2 A
+4 A
+5 gap
+6 gap
+7 B
+10 gap
+```
+
+The lookup guarantees only that the start is no later than the request. At five it still finds A, but the strict end check fails. At seven B becomes eligible immediately because its start is inclusive.
+
+This assumes disjoint intervals. Extend A to twelve and let B end at ten. At eleven A might resume, but inspecting one predecessor misses it. Reject overlaps on input or define how temporary overrides expire.
+
+Complete example · `java-workshop-tree-floor/Demo.java`
 
 <span id="case-java-workshop-binary-search"></span>
 
@@ -56,43 +154,6 @@ Change the comparison to include equality and the boundary moves to index four. 
 
 Complete example · `java-workshop-binary-search/Demo.java`
 
-<span id="case-java-workshop-tree-floor"></span>
-
-## The nearest rule may already have expired
-
-Rule A starts at minute two and expires at five. Rule B starts at seven. I deliberately left a gap to see whether a nearest-entry lookup would quietly extend A.
-
-```java
-record Rule(String name, int end) {}
-var rules = new TreeMap<Integer, Rule>();
-rules.put(2, new Rule("A", 5));
-rules.put(7, new Rule("B", 10));
-for (int t : new int[]{1, 2, 4, 5, 6, 7, 10}) {
-    var e = rules.floorEntry(t);
-    String value = e != null && t < e.getValue().end()
-        ? e.getValue().name() : "gap";
-    System.out.println(t + " " + value);
-}
-```
-
-**Output**
-
-```text
-1 gap
-2 A
-4 A
-5 gap
-6 gap
-7 B
-10 gap
-```
-
-The lookup guarantees only that the start is no later than the request. At five it still finds A, but the strict end check fails. At seven B becomes eligible immediately because its start is inclusive.
-
-This assumes disjoint intervals. Extend A to twelve and let B end at ten. At eleven A might resume, but inspecting one predecessor misses it. Reject overlaps on input or define how temporary overrides expire.
-
-Complete example · `java-workshop-tree-floor/Demo.java`
-
 <span id="case-java-workshop-path-normal"></span>
 
 ## Which directory owns a relative path?
@@ -124,64 +185,6 @@ No file was opened. That makes the test useful before a build creates its assets
 
 Complete example · `java-workshop-path-normal/Demo.java`
 
-<span id="case-java-workshop-uri-raw"></span>
-
-## Two apparently identical paths disagree
-
-An album uses a slash within one logical image name. Another image lives under an actual subdirectory. A log containing only decoded paths makes the requests look like duplicates.
-
-```java
-for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {
-    var u = URI.create(s);
-    int segments = u.getRawPath().substring(1).split("/", -1).length;
-    System.out.println(segments + " " + u.getRawPath() + " " + u.getPath());
-}
-```
-
-**Output**
-
-```text
-1 /x%2Fy /x/y
-2 /x/y /x/y
-1 /x%252Fy /x%2Fy
-```
-
-The first two decoded labels match while their segment counts differ. In the third row the percent sign is itself encoded. After one pass the visible %2F belongs to the data. Repeated decoding would collapse all three cases.
-
-I split the raw path before interpreting each segment. For integration testing I follow these three values from a client to a test service, checking where a proxy or framework first changes their representation.
-
-Complete example · `java-workshop-uri-raw/Demo.java`
-
-<span id="case-java-workshop-url-form"></span>
-
-## A search for C++ loses its plus signs
-
-I entered C++ & Java in a search box. To locate where characters disappear, I sent the value through one form encoding and two decodings, then made spaces visible as underscores.
-
-```java
-var utf8 = StandardCharsets.UTF_8;
-String wire = URLEncoder.encode("C++ & Java", utf8);
-String once = URLDecoder.decode(wire, utf8);
-String twice = URLDecoder.decode(once, utf8);
-System.out.println(wire);
-System.out.println(once.replace(' ', '_'));
-System.out.println(twice.replace(' ', '_'));
-```
-
-**Output**
-
-```text
-C%2B%2B+%26+Java
-C++_&_Java
-C___&_Java
-```
-
-Each literal plus travels as %2B and actual spaces use plus signs. The first decode restores the search term. The second interprets its restored plus signs as form spaces, leaving three consecutive blanks after C.
-
-There is a second trap. Decoding a whole query before splitting on ampersands can turn the embedded ampersand into an extra parameter. I assert a single parameter and an exact round trip of its value.
-
-Complete example · `java-workshop-url-form/Demo.java`
-
 ## Sources
 
 - [Java SE 17 · Arrays](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Arrays.html)
@@ -192,8 +195,8 @@ Complete example · `java-workshop-url-form/Demo.java`
 
 ## Reflection
 
-The plus sign in A+B and the word “from” in “discounts from ten units” are both easy to skim past. I’d log the received code beside the lower bound of the chosen tier. One glance tells me whether to hunt for a missing plus or count the tenth item.
+If the discount is missing at ten units, I’d try eleven. When one extra unit brings back the right price, that plus sign looks a lot less suspicious. Log the start of the chosen tier and I know where to check for a missing equals sign.
 
 ## A question to consider
 
-Try a different price list that shows only the discount for ten units or more. You want nine. What should the page show so you don’t mistake the discount for your own unit price?
+For orders of 49, 50 and 51 units the product code is correct each time, but the chosen tiers start at 10, 10 and 50. Which lookup went wrong? Which two numbers would you feed into the comparison?

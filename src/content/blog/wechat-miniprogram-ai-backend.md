@@ -8,8 +8,11 @@ tags: ["WeChat", "Spring Boot", "AI", "Architecture"]
 featured: false
 draft: false
 ---
+One message from a WeChat mini program raises two questions on the server. Who sent it? Does it belong to an earlier unanswered request or to a new one?
 
-A reader sends a message from a WeChat mini program. Spring Boot verifies the user, checks the allowance and calls the model with a credential held on the server. Following that request gives timeouts, moderation and usage records a definite owner.
+Start with “Check my order status” in a test environment. At login, pass the temporary code to Spring Boot and receive a short-lived application token. Send the question with that token. The server verifies the user and checks the quota before calling the model with a credential it keeps on the server. Give this request an ID. We’ll call it R1.
+
+For the first test, have R1 return one complete answer. Then simulate an exhausted quota. Check whether the page preserves the question and whether the server made an extra model call. Once you can explain both paths, try sending the answer in parts.
 
 ## The flow
 
@@ -78,7 +81,11 @@ For a bidirectional channel that also carries cancellation messages, use `wx.con
 - Add a heartbeat and a server-side timeout.
 - Close the socket when the page is hidden or the user cancels.
 
-If WebSocket is too much for the first version, return a complete answer and show a typing indicator. A good non-streaming UX is better than a broken streaming one.
+To support resuming a reply, try this agreement on paper first. The server numbers the `delta` messages for R1 in sequence. The phone displays messages through 4, but only the acknowledgement through 3 reaches the server. After reconnecting and verifying the session, suppose the server can replay this reply and sends messages 4 and 5 in order.
+
+The phone remembers displaying R1 through 4, so it skips the duplicate and appends 5. These numbers belong to application messages. Splitting a character across network chunks won’t give it an extra sequence number. If the server can’t replay the original reply, keep the text, mark it interrupted and give any new answer a new request ID.
+
+A first version can return a complete answer and show a typing indicator while it waits.
 
 ## Rate limits and quota
 
@@ -111,9 +118,7 @@ Check the HTTPS and WebSocket domains separately in the mini program console. Te
 5. Structured logs with a request ID.
 6. Streaming only after the non-streaming path is stable.
 
-The LLM call is the easy part. The auth, quota, moderation, and filing work is what makes it shippable.
-
-If you are building this and want a second pair of eyes on the architecture, the contact link is in the footer.
+Run three checks. On login failure the mini program should stop at login. On quota exhaustion the server should prevent a model call. For the successful run, use R1 to find its usage and moderation records.
 
 ## Related
 
@@ -123,8 +128,8 @@ If you are building this and want a second pair of eyes on the architecture, the
 
 ## Reflections
 
-I’d test the mini program by switching networks halfway through a sentence. If an elevator ride leaves me with the same greeting twice, I’d compare how far the phone got with how far the server thinks it got.
+I’d switch networks just as the phone displays message 4. A little earlier and resending 4 picks up exactly where I left off. A little later and the acknowledgement gets through, so the server starts at 5. It’s that sliver in between that can make the app greet me twice.
 
 ## A question to consider
 
-Suppose you add resume support to the WebSocket connection. The phone has shown the fourth `delta` message, but the server has only received an acknowledgement for the third. When the fourth arrives again, what should each `delta` carry besides the request ID so the screen can recognize a repeat?
+R1 has already displayed message 4. You ask a new question, R2. Its first message arrives alongside a late copy of message 4 from R1. Which should the page append? Which two identifiers tell you?

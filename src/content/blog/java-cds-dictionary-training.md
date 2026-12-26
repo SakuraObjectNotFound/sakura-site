@@ -8,7 +8,6 @@ featured: false
 draft: false
 summaryZh: "用 JDK 21 生成两份动态 CDS 归档，比较同一个词典类从共享归档和 JAR 加载时留下的日志。"
 ---
-
 Two runs of a tiny dictionary program both print 3. The answer tells us little about what happened during the earlier training run. The class-loading log gives us two useful fields, the name of a class and where it came from.
 
 A [Project Leyden update](https://inside.java/2026/12/14/training-java-ahead-of-time-updates/) describes moving work such as class loading, linking and method profiling earlier. This smaller experiment uses [dynamic class data sharing on JDK 21](https://docs.oracle.com/en/java/javase/21/vm/class-data-sharing.html). It checks the source of one class and uses only the CDS options available on that JDK.
@@ -64,8 +63,8 @@ Pick a path used after startup, such as a product synonym lookup. Supply a local
 
 ## Reflection
 
-A hundred health checks can leave the dictionary class waiting in the wings. Both runs print 3, so the console gives away very little. I’d put the dictionary class name and its load source in the warm-up report as a little attendance register.
+The main class checks in on both logs and the console prints 3 both times. I could easily stop there and miss the dictionary class waiting one line down. I’d put its name and load source together in the warm-up report.
 
 ## A question to consider
 
-Suppose each dictionary has its own class that loads on the first lookup. Training used only the Chinese dictionary. On the next launch you look up one word in each language. Which two entries would you look for in the class-loading log, and how would you expect their sources to differ?
+Both runs of the same JAR print 3. One loads the dictionary class from the shared archive, the other from a path ending in `terms.jar`. Which argument differs between the training commands? If you remove it and rebuild the archive, which log entry will you check?

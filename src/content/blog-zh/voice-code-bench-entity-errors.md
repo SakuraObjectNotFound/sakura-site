@@ -9,7 +9,6 @@ tags: ["AI 资讯","ASR","Hugging Face","Evaluation"]
 featured: false
 draft: false
 ---
-
 快递员在电话里说了八个词。
 
 > Please leave parcel seven at building B today.
@@ -42,4 +41,4 @@ draft: false
 
 ## 思考
 
-包裹标签上是 007，电话里只听见一个“七”。你会照着找，还是请对方把前面的零也念一遍？
+架子上同时摆着编号 7 和 007 的包裹，电话里只听见一个“七”。你会怎样回读这两个编号，请对方确认该取哪一件？

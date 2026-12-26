@@ -9,55 +9,71 @@ draft: false
 summaryZh: "拿一本退货手册看懂向量、候选数和检索增强生成各自能决定什么。"
 ai: {"kind": "glossary"}
 ---
+“I had my name engraved on a mug. It arrived yesterday and I’ve changed my mind. Can I send it back?”
 
-Page one promises seven-day returns. An appendix excludes customised goods. Ask about a personalised mug. Supply just page one, then both pages, then require a supporting sentence. For each run save the pages found, supplied and cited.
+Your first ticket comes with four passages from the search service. The assistant says, “Yes, within seven days of delivery. See A.” You open A and there are the words “seven days.” Before sending that reply, read the rest of this fictional shop’s handbook.
+
+| ID | Handbook text |
+| --- | --- |
+| A | Standard mugs may be returned for a change of mind within seven days of delivery. For custom items, see the appendix. |
+| B | Engraved mugs are custom items and are excluded from seven-day change-of-mind returns. |
+| C | Mugs come in three gift box designs. |
+| D | Edit the billing name on the order page. |
+
+We’re checking a change of mind. Agree in advance that a complete answer needs both the general rule A and the exception B. The handbook says nothing about defects. Those need a separate enquiry.
 
 <span id="case-ai-glossary-what-is-an-embedding"></span>
 
-## How does “send it back” find a returns policy?
+## How “send it back” can lead to a returns policy
 
-“Can I send these shoes back?” The page that answers the customer’s question is called *Returns window for footwear*. An exact search for “send back” could miss it entirely.
+A search system can encode a question and each passage as lists of numbers called vectors or embeddings. Compatible encoders let you compare them in the same space. The numbers below are made up for hand calculation. They illustrate ranking, with no claim about what a particular model learned.
 
-### Try retrieving three passages
+Take `(2, 1)` as the question vector. We’ll use a dot product. Multiply matching entries and add the products. Passage A has vector `(3, 1)`, so it scores `2×3 + 1×1 = 7`. Higher scores come first. Cover the last column and work out the other three scores.
 
-A text embedding represents a passage as a vector of numbers. Encode the query and the documents with compatible encoders, then rank the passages by distance or similarity.
+| Passage | Example vector | Score |
+| --- | --- | ---: |
+| A | (3, 1) | 7 |
+| C | (2, 2) | 6 |
+| D | (1, 2) | 4 |
+| B | (1, 1) | 3 |
 
-| Passage | Sample shop policy | Human judgement |
-|---|---|---|
-| A | Standard footwear can be returned within seven days of delivery | Relevant once we know the delivery date |
-| B | Separate terms apply to custom shoes | Check the product type |
-| C | Edit the billing name on the order page | Unrelated to returns |
-
-These are invented policies and human judgements. To see how your model ranks them, record the order it returns. Then change “these shoes” to “these custom shoes” and check where B appears.
-
-### Similar wording can lead to different answers
-
-Add an older copy of A that allows fourteen days. The two passages share almost every word. Their effective dates determine which one applies. Filter the candidates by the order date and the period each policy covers before passing a passage to the model. The support agent can then cite the right version.
+The very passage that settles the customer’s question comes fourth. The gaps between scores tell you little about which rule covers an engraved mug.
 
 [Sentence-BERT · 2019-08-27](https://arxiv.org/abs/1908.10084v1)
 
 <span id="case-ai-glossary-retrieval-k"></span>
 
-## What k counts in a retrieval result
+## Which evidence survives a two-passage limit?
 
-Top-k selects the first k ranked candidates. Five chunks from one file can occupy all five places. Identify the unit being ranked before interpreting the score.
+Here the k in top-k counts passages. Cover everything below the second row. You have A and C. Of the two passages returned, only A is on our evidence list. Of the two passages we needed, A and B, only A came back.
 
-Suppose the first four hits are an old price list, current shipping rates, a company profile and a remote-area surcharge. To quote delivery to a remote address you need hits two and four. At k=2 you recover one of two relevant passages. At k=4 recall reaches two out of two, while precision is two out of four. Precision is one half at both cutoffs. That score alone hides the fact that the total cannot yet be calculated at k=2.
+| Cutoff | Returned | Precision, share of results relevant | Recall, share of required evidence found |
+| --- | --- | --- | --- |
+| Top 2 | A, C | 1/2 | 1/2 |
+| Top 4 | A, C, D, B | 2/4 | 2/2 |
+
+Precision stays the same. The second set contains something the first lacks, the rule for the engraved mug in the customer’s hand.
 
 <span id="case-ai-glossary-rag-with-receipts"></span>
 
-## How RAG connects an answer to a passage
+## Trace the answer back to the handbook
 
-Retrieval-augmented generation supplies retrieved material to the model for a particular answer. A valid notice number still needs a passage that supports the claim.
+Retrieval-augmented generation (RAG) supplies the retrieved text to a model as it writes its reply. Copy the customer’s question and the instruction below into a fresh conversation each time. Paste only the specified passages.
 
-Use two fictional museum notices. The old one closes the museum on Mondays. Its replacement opens it on Monday mornings. Save the retrieved notice ID, version and sentence before asking about admission. If only the old notice appears, check whether its replacement was indexed, then inspect date filters and ranking. If retrieval finds the current notice but the answer is wrong, check whether the opening hours survived in the text actually sent to the model.
+> Answer using only the attached handbook. Quote the passage that determines your answer and give its ID. If the appendix is missing, say what you still need.
+
+Start with A and C. A reasonable reply is “A says, ‘For custom items, see the appendix.’ Could you supply the appendix so I can check the terms for engraved mugs?” The missing appendix could change the answer either way.
+
+Now paste all four. A supported reply is “A covers standard mugs. Yours has a name engraved on it, and B says, ‘Engraved mugs are custom items and are excluded from seven-day change-of-mind returns.’” Read B again. It never says the mug can’t be returned under any circumstances.
+
+Finally, keep four search hits but drop B from the text you send. Write down three things separately. Search found A, C, D, B. The assistant received A, C, D. What did the reply cite? If the assistant asks for the appendix, check where the last passage disappeared as the request was assembled. A higher k might do nothing to bring it back.
 
 [Retrieval-Augmented Generation · 2020-05-22](https://arxiv.org/abs/2005.11401v1)
 
 ## Reflection
 
-The fate of a custom mug may rest on the easiest page of the manual to leave in the printer. I would trace the appendix through indexing, ranking and the text finally sent to the assistant. Another “please” in the question is unlikely to bring the exception back.
+When I see “seven days” in the cited passage, I’m ready to move on to the next ticket. Half a sentence later, “see the appendix” brings me straight back. I’d leave a space on the review sheet for the words that made me stop.
 
 ## A question to consider
 
-You ordered the mug the day before the returns policy changed. With both versions in hand, which line of fine print would you look for first?
+B still ranks fourth and all four passages reach the assistant. It cites only A and says the engraved mug qualifies. Which sentence would you point to when asking for a correction? Would you change k first?

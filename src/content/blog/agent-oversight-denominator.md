@@ -10,7 +10,6 @@ featured: false
 draft: false
 summaryZh: "读 OpenAI 的研究员问卷，用一张配送报表复算两种准时率，找出代码审核中最容易漏掉的决定。"
 ---
-
 The delivery team reports a jump in on-time performance from 90% to 95.7%. The drivers took their usual routes. The warehouse ran its usual shift. Someone did ask a coding assistant to tidy up the reporting query.
 
 Keep that fictional report in mind while you look at a survey about how much people remember of an agent’s work.
@@ -34,12 +33,29 @@ Our fictional warehouse promised delivery today on 100 orders. Ninety arrived on
 
 Add `WHERE delivered_at IS NOT NULL` before aggregation and six orders disappear from the denominator. A test suite made up entirely of delivered orders gives both queries the same marks.
 
-Try a two-row fixture with the reviewer. One parcel arrived on time. The other is overdue and still in transit. Ask the reviewer to write down 50% or 100% before seeing the query. If the report disagrees, look for the stage at which the second row disappeared.
+## Run the report on two orders and remove one line
+
+Paste this into an empty SQLite query window. Both orders were due today. Times are hours on the same day in one time zone. A was due at 10 and arrived at 9. B was due at 11 and was still in transit at the end of the day. Before running the query, write down the rate you expect for all promises due today.
+
+```sql
+WITH due_today(id, promised_at, delivered_at) AS (
+  VALUES ('A', 10, 9), ('B', 11, NULL)
+)
+SELECT COUNT(*) AS orders_counted,
+       100.0 * SUM(CASE WHEN delivered_at <= promised_at
+                        THEN 1 ELSE 0 END) / COUNT(*) AS on_time_pct
+FROM due_today
+WHERE delivered_at IS NOT NULL;
+```
+
+You get one order and 100%. Replace the last two lines with `FROM due_today;` and run again. Now you get two orders and 50%. A’s delivery record never changed. The first run excluded B. The second counted it in the total while the number of on-time deliveries stayed at one.
+
+Now try a late delivery for B, say at noon. Decide which counts should include it before handing the result to the reviewer.
 
 ## Reflection
 
-The route gets no shorter, yet the on-time figure races from 90% to 95.7%. If we’re measuring promises due today, I’d like the change note to say, “Include the six orders due today that haven’t arrived yet.” Support can check the orders and a developer knows exactly which six cases to put back in the test.
+I’d print the order count right next to the percentage. A bare 100% can take a while to question. If we took two orders and the report shows one, I want to go looking for B straight away.
 
 ## A question to consider
 
-Two customers ask today to move delivery to tomorrow. Under your rule, when would their orders drop out of today’s count? Which timestamps would someone need to reproduce your figures?
+Replace B’s NULL with 12 and run the query with and without the filter. What on-time rate do you get each time? Which kind of order would a test using this pair alone overlook?

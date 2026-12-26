@@ -7,10 +7,42 @@ tags: ["Java", "AI Engineering"]
 draft: false
 summaryZh: "从候选概率追到最后一个有效词元，用两条长度不同的输出检验计时方式。"
 ---
+The old setup takes two seconds to deliver 40 tokens. The new one finishes in a second with only 15. Suppose you asked, “Can I return it on the weekend?” If the short answer simply says yes, the value of that saved second depends on the condition that followed in the original.
 
-One run takes two seconds for 40 tokens. Another takes one second for 15. The second finishes a second earlier, yet its end-to-end rate falls from 20 to 15 tokens per second. Pin the stopping rules and prompts, then compare candidate scores on a shared prefix to find the first fork.
+Label the clocks before comparing rates. From request to final token, the two runs deliver 20 and 15 tokens per second. To measure the pace once text appears, the next exercise fixes the output at 21 tokens and counts the 20 intervals between them. The numerator and the start of the clock have both changed. Give those two figures of 20 separate columns.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-log-proba`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+Why did the answer get shorter? Keep the prompt and stopping rules fixed. Find the first point where the outputs diverge. Suppose both have written “Yes” and one continues with a period while the other chooses “but”. At that shared prefix, compare the scores of both candidates, the actual choice and the eventual stop reason. A few sentences later, the two models may already be reading different histories.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-decode-tps` for timing or `java-ai-workshop-log-proba` for scores. In either directory, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-ai-workshop-decode-tps"></span>
+
+## Equal decode rates, five extra seconds of waiting
+
+I measure milliseconds from dispatch. Two responses contain twenty-one tokens spaced over one second from first to last. A third returns just one. Which part of the wait disappears from a single speed metric?
+
+```java
+for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
+    int gaps = r[2] - 1;
+    String rate = r[1] > r[0] && gaps > 0
+        ? Double.toString(1000.0 * gaps / (r[1] - r[0])) : "n/a";
+    System.out.println(r[0] + " " + rate + " " + r[1]);
+}
+```
+
+**Output**
+
+```text
+100 20.0 1100
+5100 20.0 6100
+300 n/a 300
+```
+
+After the first token there are twenty gaps. Counting twenty-one overstates speed by five percent. All five extra seconds in row two precede the first token. Row three has no observable interval, so entering zero would distort the average.
+
+I report time to first output, completion time and the count of usable rate samples. If several tokens arrive together, label timestamps as network chunks or model emissions before comparing intervals.
+
+Complete example · `java-ai-workshop-decode-tps/Demo.java`
 
 <span id="case-java-ai-workshop-log-proba"></span>
 
@@ -144,35 +176,6 @@ If the entire window is empty I report missing scored labels and inspect splitti
 
 Complete example · `java-ai-workshop-mask-ignore/Demo.java`
 
-<span id="case-java-ai-workshop-decode-tps"></span>
-
-## Equal decode rates, five extra seconds of waiting
-
-I measure milliseconds from dispatch. Two responses contain twenty-one tokens spaced over one second from first to last. A third returns just one. Which part of the wait disappears from a single speed metric?
-
-```java
-for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
-    int gaps = r[2] - 1;
-    String rate = r[1] > r[0] && gaps > 0
-        ? Double.toString(1000.0 * gaps / (r[1] - r[0])) : "n/a";
-    System.out.println(r[0] + " " + rate + " " + r[1]);
-}
-```
-
-**Output**
-
-```text
-100 20.0 1100
-5100 20.0 6100
-300 n/a 300
-```
-
-After the first token there are twenty gaps. Counting twenty-one overstates speed by five percent. All five extra seconds in row two precede the first token. Row three has no observable interval, so entering zero would distort the average.
-
-I report time to first output, completion time and the count of usable rate samples. If several tokens arrive together, label timestamps as network chunks or model emissions before comparing intervals.
-
-Complete example · `java-ai-workshop-decode-tps/Demo.java`
-
 ## Sources
 
 - [Transformers · Perplexity](https://huggingface.co/docs/transformers/en/perplexity)
@@ -184,8 +187,8 @@ Complete example · `java-ai-workshop-decode-tps/Demo.java`
 
 ## Reflection
 
-Two seconds down to one sounds good until I notice that 40 tokens have shrunk to 15. A stopwatch is remarkably forgiving about unfinished sentences. I’d lay out both endings and the reasons each run stopped. Did the new version get to the point faster, or did it stop halfway through?
+A stopwatch is remarkably forgiving about unfinished sentences. I’d turn to the ends of the replies and read what came after “but”. If the shorter answer moved the condition to the opening line, I’d give it credit for that.
 
 ## A question to consider
 
-A shorter answer arrives a second faster. Which detail from the original would you look for first to make sure the short version still does the job?
+Both runs produce 21 tokens with one second between the first and last. The first token arrives after 100 milliseconds in one run and 5,100 in the other. To help someone who wants to start reading early, what would you put beside the rate of 20 tokens per second?

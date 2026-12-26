@@ -9,8 +9,9 @@ draft: false
 summaryZh: "将分词变化、可训练参数和推理计算拆成不同的对照实验。"
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://arxiv.org/abs/2612.03907v1", "publisher": "arXiv"}
 ---
-
 Freeze weights to compare token IDs, then pin input for one training update. Finally hold both constant to compare the history used at inference. Replacing the tokenizer, adapter and attention implementation together leaves a wrong answer with three plausible causes.
+
+Try two sample logs. Both inputs end with the same space. The old input IDs are `[2, 31, 47, 9]` and the new ones are `[2, 31, 47, 88, 9]`. These IDs are invented for the exercise. The first three match. At the fourth, look up the corresponding span of the source text. Hold off on labelling 88 a space. Remove the trailing space and record a second run in both environments.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -90,4 +91,4 @@ A column that stays put through one update looks frozen. Under the conditions in
 
 ## A question to consider
 
-The prompt looks identical before and after an upgrade, right down to the trailing space. Which two sequences of IDs would you compare to find the first difference in how the tokenizers read it?
+After removing the trailing space, both versions give `[2, 31, 47, 9]`. Which version changed, and at which position? What else would you inspect to find out what 88 represents?

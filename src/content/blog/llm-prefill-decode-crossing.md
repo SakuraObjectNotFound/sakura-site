@@ -10,8 +10,7 @@ featured: false
 draft: false
 summaryZh: "用两组虚构的预填充和生成速率计算短对话、长文摘要与临界长度，再设计一轮计时验证。"
 ---
-
-Two machines run the same model. A generates 80 tokens per second and B manages 40. A wins on a short reply. Hand both systems 5,000 tokens of meeting notes to summarise and B finishes first. The explanation starts with separate clocks for input and output.
+Two machines run the same model. A generates 80 tokens per second and B manages 40. Fix the output at 120 tokens in both trials. A finishes first on a 100-token note. Give them 5,000 tokens of meeting minutes and B finishes first. The explanation starts with separate clocks for input and output.
 
 The [llama.cpp AMD dashboard guide](https://huggingface.co/blog/ggml-org/llamacpp-amd-bench) reports prompt processing and generation separately, using labels such as PP512 and TG128. A [single-GPU tuning report](https://huggingface.co/blog/inkling-2-mini-inference-hillclimb) also measures single-user generation, aggregate throughput under concurrency and time to first token. Pick the clock that matches the wait a user experiences.
 
@@ -52,4 +51,4 @@ I’d give the tie a prominent place in the table. With 1,000 input tokens and 1
 
 ## A question to consider
 
-Two requests start with the same policy text. On the second request the model can reuse the computation for that prefix. Where would you look first for savings, in the wait for the first token or in the speed of the reply after that?
+Two requests start with the same policy text. The second can reuse the computation for that prefix. Besides total time, which moment would you record to see where the saving occurred?

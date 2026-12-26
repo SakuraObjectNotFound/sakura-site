@@ -8,7 +8,6 @@ draft: false
 featured: false
 summaryZh: "从一百条请求里筛出超过 200 毫秒的四十条。再问超过 500 毫秒的十条占哪一组的几成。"
 ---
-
 One dashboard says 10%. Another says 25%. They cover the same minute and even agree on the ID of the slowest request. Start by counting the requests each chart admits.
 
 ## Split the log into three buckets
@@ -31,6 +30,8 @@ static java.util.OptionalDouble severeAmongSlow(long[] millis) {
 }
 ```
 
+Start with `200, 500, 501` in the array. The first request misses the slow list, the second makes only that list and the third crosses both thresholds. Expect 0.5 because one of the two slow requests took more than 500 ms. Pass just 200 next and expect an empty result. Pass just 500 and this time expect zero.
+
 ## Try the same calculation with a distribution
 
 In the [beta example](/labs/java-prob/?case=java-prob-beta-conditional), the condition is a conversion rate above 0.2 and the target is a rate above 0.5. Every case above 0.5 also exceeds 0.2. With cumulative distribution function `F`, the fraction is `(1-F(0.5))/(1-F(0.2))`. Shape parameters 2 and 5 give about 16.69%. The variable here is a conversion rate. The latency log illustrated the counting rule.
@@ -45,8 +46,8 @@ I would feed counts of five, six and seven into the monitor. Check which table r
 
 ## Reflections
 
-Ten percent in the meeting, a quarter in the write-up. I want to pan both screenshots to the left and see who cropped out the filter. Those forty slow requests make quite a different denominator.
+I’d keep two screenshots, one for a single 200 ms request and one for a single 500 ms request. Neither has a severe delay. One has no slow requests at all, the other has one. Show 0% on both screens and I’ll have to dig through the logs to tell them apart.
 
 ## A question to consider
 
-You’re posting the 10% and 25% figures from the same minute in a group chat without screenshots. How would you caption each number so a colleague could tell which requests counted and redo the division?
+Three requests take 200, 500 and 501 milliseconds. Change “over 200” to “at least 200” for slow requests and keep “over 500” for severe delays. What are the two denominators? The percentage changed. Did any request actually get faster?

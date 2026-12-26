@@ -8,10 +8,11 @@ tags: ["Java", "Spring AI", "LangChain4j", "Architecture"]
 featured: false
 draft: false
 ---
+Give two Java services the same sanitized ticket. A customer asks, “Can I still return this order?” One service promptly says yes. The other says it can’t verify the delivery date. Which would you choose?
 
-Choose one request your Java team already understands. Have a model read a passage, call a tool and leave a useful trace when the call fails. Repeating that task in both frameworks gives maintainers a concrete basis for comparing configuration and debugging.
+Set the answer key first. For this test policy, delivery counts as day one and returns are allowed through day seven. Set today to June 7 and delivery to June 1. On the first run, expect “Today is day seven” with the delivery record and the policy passage. On the second run, make the order lookup time out. With only the policy available, the assistant can explain the calculation but has no basis for a verdict on this order.
 
-For a long-lived Spring Boot service, start by trying Spring AI. A team running a standalone Java service can put LangChain4j through the same exercise.
+Use those two runs to compare Spring AI and LangChain4j. The dates and rules are test data. Give both sides the same model settings, document and tool, then see where a new maintainer can find out what happened on the second run.
 
 ## The comparison
 
@@ -38,22 +39,26 @@ Prepare a sanitized ticket, a returns policy and a read-only order lookup. Hold 
 
 ## How to decide
 
-Ask these in order:
+Give each framework a column on a worksheet and write down the version you actually used. Leave room beside each result for evidence.
 
-1. **Is the application already Spring Boot?** Start with Spring AI and check the actual integration changes and debugging time.
-2. **Is the core product a chat/RAG feature, or an autonomous agent?** Chat/RAG: Spring AI is enough. Complex multi-step agents: compare LangChain4j's agent APIs against what you would build yourself.
-3. **Do you need a provider or vector store that one library does not support?** Check the current integration list before committing.
-4. **Will you maintain this for years?** Pick the stack your team can debug at 2 a.m., not the one with the best demo.
+| Check | Evidence to keep |
+| --- | --- |
+| Delivery date available | Date, policy passage and the calculation in the reply |
+| Tool times out | Request ID, actual attempt count and the message shown to the customer |
+| Switch to an unauthorized account | Fields the tool made visible and the final reply |
+| Hand the ticket to another maintainer | Time from request ID to failed step and any missing evidence |
+
+If one side still promises a return after the timeout, find out where the date came from. Once both pass those checks, compare how much code it took to get your starter, provider and vector store working together at the target versions.
 
 ## Do not abstract over both
 
-A common mistake is building a provider-agnostic, framework-agnostic layer before the first feature ships. You end up with the union of both APIs, the bugs of both, and no ability to use either well.
+Keep the business question simple. Can we verify the return conditions for this order? Return the conclusion, sources and any missing facts separately. Each implementation can handle its own retrieval and tool registration.
 
-Pick one. Keep the LLM calls behind a thin service boundary (your own interface), and only abstract when you have a second real implementation to justify it.
+If both implementations will stay in use, look for the parts they genuinely need to share. When a tool fails and the frameworks expose different details, record that difference in the worksheet before flattening both into “request failed”.
 
 ## My default
 
-For a Spring Boot service that needs RAG, streaming, and a few read-only tools, **Spring AI**. It is the smallest step from the code the team already has. For a non-Spring Java service or a genuinely agent-heavy product, evaluate LangChain4j seriously.
+For an existing Spring Boot service with manual lookup, streaming and a few read-only tools, I’d try **Spring AI** first. For a standalone Java service or a product coordinating several tool calls, I’d put LangChain4j through the same exercise. If my early favourite can’t explain a retry, I’m still deciding.
 
 Keep the version numbers, failure cases and debugging times behind the decision. When a provider API changes, the team can replay the same ticket.
 
@@ -65,8 +70,8 @@ Keep the version numbers, failure cases and debugging times behind the decision.
 
 ## Reflections
 
-For a framework comparison I’d put both polished demos away and set an open-book test. I’d make the same tool call time out in both setups, then hand each one to a new teammate. Can they tell how many times the call was retried? The quicker route to evidence gets my vote.
+Once both services get day seven right, I’d go straight to the second trace. It takes a little too much confidence to promise a return when the delivery date never came back.
 
 ## A question to consider
 
-Someone new to both codebases has to trace the same timeout. Where could you leave the first clue to save them a call?
+The first lookup gets a delivery date. The second times out, yet the answer still says “You can return it today.” Which two records would you check first to tell a reused result from an invented date?

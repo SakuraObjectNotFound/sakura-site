@@ -7,12 +7,81 @@ firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
 ---
+报表里少了一笔深夜订单。先把日期锁在纽约的 2024 年 11 月 3 日。这天凌晨，墙上的钟要走两次一点半，营业日到底该取哪一段？
 
-给报表写三条订单，分别落在本地零点前一毫秒、零点和后一毫秒。上一天应收到一条，当天收到两条。再把测试搬到换钟日、元旦和纪元之前，始终从两个相邻的本地日期分别求起点。这样能把边界出错和一天实际时长改变分开。
+先找两条边界。当天当地零点是 11 月 3 日 04:00 UTC，次日当地零点是 11 月 4 日 05:00 UTC。两者相隔 25 小时。若从第一个零点只往后加 24 小时，报表就会在当地 23:00 提前收摊。
 
-查询时取左闭右开区间。当天零点的订单满足“时间大于或等于当天起点”，也恰好不满足前一天的“时间早于次日起点”。这样就不必猜数据库能保存到毫秒、微秒还是纳秒。
+把下面三笔按纽约时间填进相邻两天的报表，先用笔画条线，再看答案。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-workshop-epoch`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+| 付款时刻 | 归属日期 |
+| --- | --- |
+| 11 月 3 日 23:59:59.999 | 11 月 3 日 |
+| 11 月 4 日 00:00:00.000 | 11 月 4 日 |
+| 11 月 4 日 00:00:00.001 | 11 月 4 日 |
+
+查询条件写成 `start <= paidAt && paidAt < nextStart`。先按业务时区分别求当天和下一天的起点，再把两个时刻拿去比较。上一张表收一笔，下一张收两笔，正好在零点付款的人只出现一次。数据库即使能存到微秒，也不用猜“当天最后一刻”是几分几秒。
+
+下面先对照两次一点半各自的 UTC 时间。再拿元旦检查文件名，拿纪元前一毫秒检查时间换算。这样查错时，账单日期和时间单位就各有一个可复验的例子。
+
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-workshop-dst-hours` 试换钟，或进入 `java-workshop-epoch` 试纪元换算。在选定目录运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+
+<span id="case-java-workshop-dst-hours"></span>
+
+## 把两次凌晨一点半放回同一条时间线
+
+我给纽约的值班记录排时间，发现两条记录都写着 2024 年 11 月 3 日 01:30。按文本去重会少一条。这个本地时间有两个合法偏移量，把它们都取出来，才知道两次打卡隔了多久。
+
+```java
+var zone = ZoneId.of("America/New_York");
+var wall = LocalDateTime.parse("2024-11-03T01:30");
+for (var offset : zone.getRules().getValidOffsets(wall))
+    System.out.println(offset + " " + wall.toInstant(offset));
+var gap = LocalDateTime.parse("2024-03-10T02:30");
+System.out.println(zone.getRules().getValidOffsets(gap).size());
+```
+
+**输出**
+
+```text
+-04:00 2024-11-03T05:30:00Z
+-05:00 2024-11-03T06:30:00Z
+0
+```
+
+秋天的两个 01:30 在 UTC 上相差整整一小时。春天的 02:30 刚好掉进向前拨钟的缺口，一个合法偏移量也没有。单靠日期和钟面时间，有时有两个答案，有时一个也没有。
+
+对已经发生的事件，我会保留时间点以及原始时区。预约表单遇到两个偏移就让人选择，遇到缺口就要求改时间。日报按当地两次午夜划界，边界处的事件只交给后一天。
+
+完整示例 · `java-workshop-dst-hours/Demo.java`
+
+<span id="case-java-workshop-iso-week"></span>
+
+## 十二月最后一张单，跑进了一月第一周
+
+我把年末的三张单按周装订。财务给我的要求很朴素，周一到周日只能装成一册。先打印错配的键，再把年和周号都交给 ISO 规则。
+
+```java
+for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
+    var date = LocalDate.parse(s);
+    int week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+    int year = date.get(IsoFields.WEEK_BASED_YEAR);
+    System.out.printf("%d-W%02d %d-W%02d%n", date.getYear(), week, year, week);
+}
+```
+
+**输出**
+
+```text
+2018-W01 2019-W01
+2019-W01 2019-W01
+2019-W01 2020-W01
+```
+
+第一列同时犯了两种错。相邻的前两天被拆开，相隔近一年的后两天反而合并。第二列解决了这两个问题。手算时可以找该周的星期四，它所在的日历年就是这一周所属的 ISO 周年。
+
+我的报表会同时落下周一的实际日期。对账时即便另一套系统显示的周号不同，仍可直接比较它覆盖的七个本地日期。
+
+完整示例 · `java-workshop-iso-week/Demo.java`
 
 <span id="case-java-workshop-epoch"></span>
 
@@ -87,35 +156,6 @@ for (long sec : new long[]{-61, -59, 0, 59, 3661}) {
 
 完整示例 · `java-workshop-duration-part/Demo.java`
 
-<span id="case-java-workshop-dst-hours"></span>
-
-## 把两次凌晨一点半放回同一条时间线
-
-我给纽约的值班记录排时间，发现两条记录都写着 2024 年 11 月 3 日 01:30。按文本去重会少一条。这个本地时间有两个合法偏移量，把它们都取出来，才知道两次打卡隔了多久。
-
-```java
-var zone = ZoneId.of("America/New_York");
-var wall = LocalDateTime.parse("2024-11-03T01:30");
-for (var offset : zone.getRules().getValidOffsets(wall))
-    System.out.println(offset + " " + wall.toInstant(offset));
-var gap = LocalDateTime.parse("2024-03-10T02:30");
-System.out.println(zone.getRules().getValidOffsets(gap).size());
-```
-
-**输出**
-
-```text
--04:00 2024-11-03T05:30:00Z
--05:00 2024-11-03T06:30:00Z
-0
-```
-
-秋天的两个 01:30 在 UTC 上相差整整一小时。春天的 02:30 刚好掉进向前拨钟的缺口，一个合法偏移量也没有。单靠日期和钟面时间，有时有两个答案，有时一个也没有。
-
-对已经发生的事件，我会保留时间点以及原始时区。预约表单遇到两个偏移就让人选择，遇到缺口就要求改时间。日报按当地两次午夜划界，边界处的事件只交给后一天。
-
-完整示例 · `java-workshop-dst-hours/Demo.java`
-
 <span id="case-java-workshop-period"></span>
 
 ## 每月三十一日的提醒，到了三月去哪了
@@ -145,35 +185,6 @@ for (int month = 1; month <= 4; month++) {
 把起点换成 4 月 30 日还能发现第二层歧义。每月 30 日和每月最后一天在五月会分家。我的任务表保留起始日期、周期序号和月末标记，方便补跑时重建约定。
 
 完整示例 · `java-workshop-period/Demo.java`
-
-<span id="case-java-workshop-iso-week"></span>
-
-## 十二月最后一张单，跑进了一月第一周
-
-我把年末的三张单按周装订。财务给我的要求很朴素，周一到周日只能装成一册。先打印错配的键，再把年和周号都交给 ISO 规则。
-
-```java
-for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
-    var date = LocalDate.parse(s);
-    int week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
-    int year = date.get(IsoFields.WEEK_BASED_YEAR);
-    System.out.printf("%d-W%02d %d-W%02d%n", date.getYear(), week, year, week);
-}
-```
-
-**输出**
-
-```text
-2018-W01 2019-W01
-2019-W01 2019-W01
-2019-W01 2020-W01
-```
-
-第一列同时犯了两种错。相邻的前两天被拆开，相隔近一年的后两天反而合并。第二列解决了这两个问题。手算时可以找该周的星期四，它所在的日历年就是这一周所属的 ISO 周年。
-
-我的报表会同时落下周一的实际日期。对账时即便另一套系统显示的周号不同，仍可直接比较它覆盖的七个本地日期。
-
-完整示例 · `java-workshop-iso-week/Demo.java`
 
 <span id="case-java-workshop-floor-bucket"></span>
 
@@ -249,8 +260,8 @@ for (long wanted : new long[]{2, 10, 11, 18}) {
 
 ## 读后有感
 
-零点那张订单很适合拿来查两天的账。只看今天，它进表了就算过关。把昨天的表也摊开，才能发现同一张单有没有赶上两顿年夜饭。跨年时我还会把导出的文件名一起核对。
+少算一小时，报表照样能按时发出来。要是店里偏巧没人夜里下单，连金额都看不出破绽。我想专门留一笔 23:30 的测试订单给这天，看看它最后进了哪份文件。
 
 ## 思考
 
-你在外地跨年，付款时家里已经是元旦。翻月账单找这笔钱，你会先翻哪一月？账单上写清什么能让你少翻一次？
+纽约 11 月 3 日零点开账。有人把结束时刻写成起点加 24 小时，下一张表仍从当地 11 月 4 日零点开始。那笔 23:30 的订单会出现几次？你准备改哪条边界？

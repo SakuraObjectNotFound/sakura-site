@@ -10,7 +10,6 @@ featured: false
 draft: false
 summaryZh: "Voice Code Bench 把参数、路径和编号这类关键值单独计分。用三份听写稿算一算，整句错词率会漏掉什么。"
 ---
-
 A courier says eight words over the phone.
 
 > Please leave parcel seven at building B today.
@@ -43,4 +42,4 @@ Hearing kindly instead of please costs one word, just like hearing eleven instea
 
 ## A question to consider
 
-The label reads 007 and you hear just “seven” on the phone. Would you start looking or ask the caller to read back the leading zeros?
+Two parcels on the shelf are labelled 7 and 007. The caller says only “seven.” How would you read the two labels back so the caller can confirm which parcel to pick up?

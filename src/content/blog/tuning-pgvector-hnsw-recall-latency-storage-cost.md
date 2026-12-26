@@ -8,7 +8,6 @@ tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
 featured: false
 draft: false
 ---
-
 A faster lookup can still lose the passage a reader needs. Save the exact-search neighbours for a fixed set of questions before tuning HNSW. Replay the same filters and inputs at each setting so latency and recall share a baseline.
 
 The examples use PostgreSQL 16 and a cosine-distance vector column. Replace table names, dimensions, and filters with the schema in your service. Check the installed extension first because pgvector 1.0 changed HNSW iterative-scan defaults.
@@ -114,7 +113,9 @@ Record the extension version, PostgreSQL version, corpus snapshot, embedding mod
 
 pgvector 1.0.0, released on 2026-12-08, enables iterative HNSW scans by default and changes IVFFlat's default probe count. It drops support for PostgreSQL 13 and 14. Check the [1.0.0 upgrade notes](https://github.com/pgvector/pgvector/blob/v1.0.0/CHANGELOG.md) and the PostgreSQL version before upgrading.
 
-An index is a measured trade-off: Recall@k describes retrieved evidence, p95 describes user wait, relation sizes describe database storage, and token usage describes model spend. Tune to the limits your question set and budget can show.
+Add one more column to the query that scored 6/8. Record the passage ID a reviewer confirmed contains the answer. If the shutdown instructions are among the two missing neighbours, the reader is still short of evidence. If exact search missed that passage too, even a perfect match between the two lists calls for a check of the source material and filters.
+
+Track agreement with exact search separately from coverage of the evidence needed to answer the question. The p95 measured here covers database queries. Time the wait for a visible answer separately. Use the measured relation sizes for storage and the appropriate rates for each category of token to estimate model costs.
 
 ## References
 
@@ -126,8 +127,8 @@ An index is a measured trade-off: Recall@k describes retrieved evidence, p95 des
 
 ## Reflections
 
-Two tied averages look less reassuring once I see the misses. Ten queries want the same getting-started guide. A single query needs the only shutdown procedure. I know which one I’d try first on call.
+Two runs can each score 6/8. I’d still like to see which two passages went missing. Losing a duplicate table of contents feels very different on call from losing the first step of a shutdown procedure.
 
 ## A question to consider
 
-Yesterday’s shutdown procedure has dropped out of the top ten. Do you widen the search or check that it’s still eligible? How would you verify your guess?
+Exact and approximate search return the same ten neighbours for a shutdown question. Neither list contains the steps. Which source document and filter would you check first? What does a perfect score prove in this case?

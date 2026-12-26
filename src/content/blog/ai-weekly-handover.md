@@ -9,7 +9,6 @@ draft: false
 summaryZh: "沿录音、决议、周报初稿和交接说明追踪同一项任务，最后算清节省的时间。"
 ai: {"kind": "guide", "topic": "work"}
 ---
-
 On Monday someone proposes a Friday switch. On Wednesday the team decides to wait for the customer. On Thursday the customer replies “received”. Write the expected status first, still pending. Have the assistant assemble the update. Verify ownership, status and the last status-changing evidence, then ask a colleague who missed the meeting to plan the next action.
 
 <span id="case-ai-guide-transcript-names"></span>
@@ -145,4 +144,4 @@ The example totals are 25 and 20 minutes. The difference is five minutes, or 20%
 
 ## A question to consider
 
-The first draft took ten minutes. You spent five more listening for who changed the order from 15 copies to 12 and checking the spelling of the name against the script. How much time would you set aside for the same report next week?
+Your report is due in five minutes. The transcript says “Qilin ordered 15, final order 12” and has no speaker labels. Which words would you replay, and what else would you consult to check the spelling, the final quantity and who made the correction?

@@ -7,10 +7,80 @@ firstPublished: "2026-12-22"
 tags: ["AI News", "peft", "Java", "onnxruntime", "transformers"]
 draft: false
 ---
+同一张 32 × 32 的图，两端都能顺利加载模型。输入“读出左上角”，答案却不同。先把两边真正送进模型的内容摊开。
 
-固定一张 32 × 32 的图，配一句“读出左上角”。先让原环境导出依赖版本、处理器配置、切块数和词元序列，再在目标环境逐项对照。若按边长 16 且无重叠切出四块，而另一边先缩放到了 48 × 48，就该从预处理开始排查。
+约好每块边长 16 像素，相邻块不重叠。原环境保留 32 × 32，一行两块、共两行，得到 4 块。目标环境先缩放到 48 × 48，一行三块、共三行，得到 9 块。到这里已经有了值得查的差别。先统一缩放方式，重跑同一张图，再比较切块顺序和文字的词元编号。
+
+下面几个实验可以分开做。能加载模型时先验输入，连运行环境都起不来时再按平台查依赖版本和原生库。记录每次使用的处理器配置，以便复现。
 
 [下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-patch-count`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。本文在包里用到的是图像分块示例。Python 依赖、ONNX Runtime 原生库和 WebGPU 行为要在目标环境中分别验证。
+
+<span id="case-java-ai-workshop-patch-count"></span>
+
+## 给相片边缘多留一个像素
+
+票据右下角有个小数点。预处理把图像缩到 225 × 225，接下来按 16 × 16 分块。若以左上角为原点，右下角最后一个像素能进入模型吗？再拿一张窄一点的票据对照。
+
+```java
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"16","224","384"}) {
+            System.out.println((Integer.parseInt(s)/16)*(Integer.parseInt(s)/16));
+        }
+
+        for (int width : new int[]{224, 225}) {
+            int height = 225;
+            int crop = (width / 16) * (height / 16);
+            int pad = ((width + 15) / 16) * ((height + 15) / 16);
+            System.out.println(crop + " " + pad + " " + (pad - crop));
+        }
+    }
+}
+```
+
+```text
+1
+196
+576
+196 210 14
+196 225 29
+```
+
+宽 224 时只需在底部补出一行，共多 14 块。宽 225 时还要补一列，最右下的一格属于两条边，只算一次，差值是 14 加 14 再加 1。向下取整会把两张票据末行的小数点都裁掉。
+
+调试时在四角画四色标记，直接查看预处理后的图像。这里数的是无重叠的网格，核算送进语言模型的长度还要单列额外标记和后续合并步骤。
+
+完整示例 · `java-ai-workshop-patch-count/Demo.java`
+
+<span id="case-release-lab-qwen-vl-config-roundtrip"></span>
+
+## 给视觉模型的配置做一次往返检查
+
+Transformers 4.57.6 修正了 Qwen2-VL 与 Qwen2.5-VL 配置保存后再读取时的模型类型。准备离线模型包时，权重没动，装载入口也可能已经变了。 [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
+
+### 比较保存前后的视觉配置
+
+选一份本地已有的配置，记下来源版本和顶层 model_type。用 AutoConfig.from_pretrained 读取本地目录，调用 save_pretrained 写到一个新的空目录，再从新目录读取一次。分别记下两次配置对象的类名、model_type 和保存文件里的对应字段。第二个目录要独立存在，否则旧文件可能替你补全缺项。
+
+<span id="case-release-lab-chat-template-control-token-fixtures"></span>
+
+## 把控制标记当作普通引文时，聊天模板如何分词
+
+用户在聊天框里引用一个特殊标记，究竟会在消息中留下几个字，还是会让模板提前换角色？用同一份分词器配置保存升级前后的渲染结果，检查 Transformers 5.25.1 涉及的清理逻辑。 [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
+
+### 正文里出现控制标记
+
+固定本地分词器修订版，从它自己的设置中选一个控制标记，再准备一条普通文本和一条在句中引用该标记的文本。把两条都作为单一用户消息交给同一模板，只观察模板输出和 token ID。为应用选用的清理设置保留一份预期结果；真实的消息边界可用另一条包含两个独立消息的样本作对照。
+
+<span id="case-release-lab-webgpu-nan-mask"></span>
+
+## 用四个输入检查 WebGPU 的 NaN 掩码
+
+ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两者都返回布尔值，但正无穷和 NaN 应落在不同的位置。 [microsoft/onnxruntime plugin-ep-webgpu/v0.6.0 · 2026-11-16](https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu/v0.6.0)
+
+### 有限值、无穷和 NaN 的预期掩码
+
+在已安装该插件的运行环境中，给只含 IsNaN 的小图输入一行浮点数：0、NaN、正无穷、负无穷。预期掩码按顺序为假、真、假、假。用同一份输入对照 CPU 的结果；再查运行配置或算子分配记录，确认该算子落在哪个执行提供程序上。只比输出，无法识别回退到 CPU 的情况。
 
 <span id="case-release-lab-peft-dependency-floor"></span>
 
@@ -56,73 +126,6 @@ class NativeProbe {
 
 此探针已用 Java 17 和上述 JAR 编译。这里的 Windows x64 对照运行打印了架构，在初始化原生 DLL 时停止；macOS ARM64 的加载结果需在该架构上测量。
 
-<span id="case-release-lab-qwen-vl-config-roundtrip"></span>
-
-## 给视觉模型的配置做一次往返检查
-
-Transformers 4.57.6 修正了 Qwen2-VL 与 Qwen2.5-VL 配置保存后再读取时的模型类型。准备离线模型包时，权重没动，装载入口也可能已经变了。 [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
-
-### 比较保存前后的视觉配置
-
-选一份本地已有的配置，记下来源版本和顶层 model_type。用 AutoConfig.from_pretrained 读取本地目录，调用 save_pretrained 写到一个新的空目录，再从新目录读取一次。分别记下两次配置对象的类名、model_type 和保存文件里的对应字段。第二个目录要独立存在，否则旧文件可能替你补全缺项。
-
-<span id="case-java-ai-workshop-patch-count"></span>
-
-## 给相片边缘多留一个像素
-
-票据右下角有个小数点。预处理把图像缩到 225 × 225，接下来按 16 × 16 分块。若以左上角为原点，右下角最后一个像素能进入模型吗？再拿一张窄一点的票据对照。
-
-```java
-class Demo {
-    public static void main(String[] args) {
-        for (String s : new String[]{"16","224","384"}) {
-            System.out.println((Integer.parseInt(s)/16)*(Integer.parseInt(s)/16));
-        }
-
-        for (int width : new int[]{224, 225}) {
-            int height = 225;
-            int crop = (width / 16) * (height / 16);
-            int pad = ((width + 15) / 16) * ((height + 15) / 16);
-            System.out.println(crop + " " + pad + " " + (pad - crop));
-        }
-    }
-}
-```
-
-```text
-1
-196
-576
-196 210 14
-196 225 29
-```
-
-宽 224 时只需在底部补出一行，共多 14 块。宽 225 时还要补一列，最右下的一格属于两条边，只算一次，差值是 14 加 14 再加 1。向下取整会把两张票据末行的小数点都裁掉。
-
-调试时在四角画四色标记，直接查看预处理后的图像。这里数的是无重叠的网格，核算送进语言模型的长度还要单列额外标记和后续合并步骤。
-
-完整示例 · `java-ai-workshop-patch-count/Demo.java`
-
-<span id="case-release-lab-chat-template-control-token-fixtures"></span>
-
-## 把控制标记当作普通引文时，聊天模板如何分词
-
-用户在聊天框里引用一个特殊标记，究竟会在消息中留下几个字，还是会让模板提前换角色？用同一份分词器配置保存升级前后的渲染结果，检查 Transformers 5.25.1 涉及的清理逻辑。 [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
-
-### 正文里出现控制标记
-
-固定本地分词器修订版，从它自己的设置中选一个控制标记，再准备一条普通文本和一条在句中引用该标记的文本。把两条都作为单一用户消息交给同一模板，只观察模板输出和 token ID。为应用选用的清理设置保留一份预期结果；真实的消息边界可用另一条包含两个独立消息的样本作对照。
-
-<span id="case-release-lab-webgpu-nan-mask"></span>
-
-## 用四个输入检查 WebGPU 的 NaN 掩码
-
-ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两者都返回布尔值，但正无穷和 NaN 应落在不同的位置。 [microsoft/onnxruntime plugin-ep-webgpu/v0.6.0 · 2026-11-16](https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu/v0.6.0)
-
-### 有限值、无穷和 NaN 的预期掩码
-
-在已安装该插件的运行环境中，给只含 IsNaN 的小图输入一行浮点数：0、NaN、正无穷、负无穷。预期掩码按顺序为假、真、假、假。用同一份输入对照 CPU 的结果；再查运行配置或算子分配记录，确认该算子落在哪个执行提供程序上。只比输出，无法识别回退到 CPU 的情况。
-
 ## 参考资料
 
 - [Vision Transformer · Dosovitskiy et al.](https://arxiv.org/abs/2010.11929)
@@ -130,8 +133,8 @@ ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两�
 
 ## 读后有感
 
-同一张小图，一边切出四块，另一边先放大到 48 × 48。两边都说模型加载成功，倒也都没说谎。我会把缩放后的尺寸、切块数和词元序列留到验收结束，哪一项最先分家就从哪儿查。
+报告里两行“加载成功”都没说错。我更想在旁边放两张切好的小图，一张画四格，一张画九格。看见这两块拼图，先改哪项设置就好选多了。
 
 ## 思考
 
-同一张图，只有浏览器算出了 `NaN`。你想先拿到原图，还是送进模型前的那组数？和原环境比时，先看哪一项？
+两边现在都切出四块，可“左上角”依旧读错。你会在原图的哪个位置留一个容易认的标记？拿到切块后，先核对什么？

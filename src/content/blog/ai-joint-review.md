@@ -9,49 +9,66 @@ draft: false
 summaryZh: "把一份带数字的摘要分别交给三个岗位，核对目标、事实和工具返回值。"
 ai: {"kind": "roles"}
 ---
+“Eighty customers want a restock, we have twelve units left and we can ship every order today.”
 
-A sample report says “80 users want a restock and 12 units remain”. Product identifies the decision. Editorial checks whether 80 counts respondents or requests. Engineering checks whether 12 means on hand or available. Collect one piece of evidence from each before publication.
+Could any one reviewer sign off on this fictional update? Give each person one card. Working alone, cover the other two rows. Circle only the words your card can confirm or disprove.
 
-## Give each reviewer a different card
+| Card | Original record |
+| --- | --- |
+| Product | Decide whether to promise this group dispatch today. One unit per person. No order details yet. |
+| Editorial | Q1 counts 80 survey respondents. Q2 shows 15 of them want a restock of P-12. Q3 shows 20 of the respondents are new customers. |
+| Engineering | Warehouse record W7 lists 12 units of P-12 on hand, four reserved. Assume no other restrictions on sales. |
 
-Product asks whether everyone can be promised shipping today. The survey has 80 respondents and 15 restock requests, at most one unit per person. The API reports 12 in stock with four reserved. Assume no other restrictions. Record facts independently before exchanging cards.
-
-Eight units are available. If all fifteen order, the shortfall is seven. The draft treats all respondents as requesting a restock, and its count of 12 on hand leaves availability unclear. Distinguish restock requests from placed orders so the team can decide whether to buy or collect orders first. Clear the reservation as a control. Demand stays fixed and the potential shortfall falls to three.
+Before putting down your card, write one question for the others. How many of those fifteen actually ordered? None of the cards says.
 
 <span id="case-ai-roles-product-owner"></span>
 
-## A product manager’s acceptance test for AI summaries
+## Can product put a suggestion on the calendar?
 
-### Whose name is missing from the minutes?
+Send the assistant these three possible meeting extracts separately. Ask for a decision, an owner and a deadline, with the words that support each.
 
-A meeting summary must retain a decision, an owner and a deadline. Prepare one complete note, one with an unassigned owner and one disagreement with no decision. Give each a reference answer and acceptable wording. Ask two reviewers to score independently. If one treats a suggestion as a decision, define what counts as adoption. A basic submission includes the three cases. A stronger one retains reviewer disagreements and rubric revisions.
+| Minutes | What the summary may say |
+| --- | --- |
+| “We agreed Lin will check the orders before Wednesday.” | Agreed task, Lin, before Wednesday. |
+| “We agreed to check the orders before Wednesday. We haven’t picked anyone yet.” | Keep the task and deadline. Leave the owner open. |
+| “I suggest shipping everything today.” “The warehouse hasn’t replied. Let’s discuss it tomorrow.” | Shipping today is a suggestion. Discuss it tomorrow. Nobody was assigned to dispatch orders today. |
+
+Ask a colleague to score the third answer independently. If you disagree about “tomorrow,” try filling two boxes, one for the next discussion and one for dispatch. The transcript supplies a date for only the first.
 
 [Instruction-Following Eval · 2023-11-14](https://arxiv.org/abs/2311.07911v1)
 
 <span id="case-ai-roles-editor-evidence"></span>
 
-## An editor’s work sample for checking an AI-written figure
+## Follow the figures back to the survey
 
-### Eighty surveys and a choice of denominator
+The assistant adds, “New customers grew by 25%.” Check Q1 and Q3. The calculation `20 ÷ 80 = 25%` supports “One quarter of the respondents were new customers.” A growth claim would need a comparable count from an earlier period.
 
-A practice table lists 80 survey responses in one quarter, 20 from new customers. The draft says “new customers grew by 25%”. Recompute 20/80 and identify it as a share. Rewrite the claim as “One quarter of these responses came from new customers.” Submit the original sentence, revision, numerator, denominator and row reference. For a second check, ask a colleague to recover the evidence with the row reference hidden.
+Use Q2 to change 80 to 15 in the restock claim. Keep that 15 out of the orders column. New customers can also be among those requesting a restock, so adding the two counts won’t give you a reliable total of distinct people.
 
 [NIST AI 600-1 · 2024-07-26](https://doi.org/10.6028/NIST.AI.600-1)
 
 <span id="case-ai-roles-java-integrator"></span>
 
-## A work sample for a Java engineer integrating a read-only tool
+## Give a Java engineer a lookup someone else can replay
 
-### A checkable stock record for P-12
+Define a read-only tool named `lookup_stock`. It accepts a product code, `sku`, and returns a request ID, status and available quantity. Fill in the quantity only when the item is found. Here are three simulated calls, including a deliberate timeout.
 
-The fixture has eight units of SKU P-12. Supply a tool definition, a call record carrying a request ID and three tests. Check the eight-unit result, an explicit unknown-item outcome and a timeout response that retains the request ID. A basic submission replays all three branches. A stronger one lets a colleague trace a different SKU to its source using the same records.
+| Request | Input | Expected status | Available | Evidence |
+| --- | --- | --- | --- | --- |
+| R1 | P-12 | ok | 8 | 12 − 4 in W7 |
+| R2 | Unlisted P-99 | unknown | Blank | No such item |
+| R3 | P-12 | timeout | Blank | Keep R3 for a later check |
+
+Ask a colleague to trace R1 back to W7. Make a copy of W7 for the test. Set the reservation to zero on the copy alone. A lookup on that copy should return 12. If all fifteen order one each, the shortfall drops from seven to three. If R3 reports zero stock on a timeout, send that draft back too.
+
+Back at the original W7, all three can sign this report. “Of 80 respondents, 15 asked for a restock. We have eight units of P-12 available. If all fifteen order one each, we’ll be seven short. We need to check actual orders before promising dispatch today.”
 
 [MCP · Tools · 2025-11-25](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/specification/2025-11-25/server/tools.mdx)
 
 ## Reflection
 
-The warehouse can quite honestly report 12 units on hand. I would hesitate to promise a customer all 12. Four are reserved, leaving eight to sell. My three margin notes would spell out the decision due today, what the 15 respondents actually said and how many units can ship.
+I’d pause over the two twelves in this report. The 12 in P-12 stays put. Four reservations can take the available count from twelve to eight. If someone wants a promise that everything will ship, I’d point to the empty space where the order count belongs.
 
 ## A question to consider
 
-Fifteen people want a restock. Four of the twelve units on hand are reserved, and you haven’t checked how many orders came in. A customer asks, “Can you ship them all today?” What would you say?
+The order list arrives. Only six people ordered one each. The latest stock check times out, though the previous successful one showed eight available. How would you rewrite the last sentence of the update?

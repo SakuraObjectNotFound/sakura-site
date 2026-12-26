@@ -8,8 +8,11 @@ tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
+Pick a Java order endpoint you can run yourself. Four weeks from now, ask a colleague to try “Why can’t I find my order?” Keep the ticket, the answer and the evidence you can show for it. That’s the deliverable for this exercise.
 
-Start with a Java endpoint you know well. Ask a coding assistant to add a validation test and review its changes. Then put a model behind an application endpoint and arrange to replay a fixed set of inputs. Both exercises draw on the API, database and debugging skills you already use.
+In week one, write a test for a missing order number. In week two, use sanitized exception logs to practice explaining failures. Include the missing order number among your ten test cases. Add a page of lookup instructions the assistant can cite in week three. In week four, connect a read-only tool so the assistant can look up an order when authorized and ask for missing information when needed.
+
+Replay old inputs after each addition. A manual can show where to enter an order number. It can’t establish that a particular customer’s order has shipped.
 
 ## Start with AI-assisted development
 
@@ -33,7 +36,7 @@ Start with [Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/), 
 
 ## Give the model a controlled tool
 
-Tool calling lets a model propose a structured request; your application executes the corresponding Java method. Start with a read-only order lookup and verify that the current user may see the order. Add confirmation, idempotency, and audit records before exposing a write. See the [Tool Calling tutorial](/blog/spring-ai-tool-calling-java/).
+Tool calling lets a model propose a structured request; your application executes the corresponding Java method. Start with a read-only order lookup. Use the authenticated identity to restrict the query on the server and return status only for an authorized order. Add confirmation, idempotency, and audit records before exposing a write. See the [Tool Calling tutorial](/blog/spring-ai-tool-calling-java/).
 
 MCP defines a protocol for connecting applications to tools and context. A skill packages task instructions and optional resources for an agent. Draw the permission boundary for each component, then connect a small local read-only tool.
 
@@ -54,8 +57,8 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 
 ## Reflections
 
-I’d run the ten examples from week two again in week four, once the app can search documents and call tools. First I’d put the IDs of the misses side by side. Two wrong each time looks like no change at all. I’d like to know whether I’m still looking at the same two questions.
+Of the ten cases from week two, I’d make sure one has a missing order number. In week four, with the tool connected, will the assistant still ask for it? If the number somehow fills itself in, I’d like to know where it came from.
 
 ## A question to consider
 
-Take a question you answer every day. Which detail could you remove to see whether the app asks for clarification or invents an answer?
+A colleague writes “I can’t find my order” and leaves out the order number. You have a manual and a tool that can only search by order number. What can you explain now, and what has to wait for more information?

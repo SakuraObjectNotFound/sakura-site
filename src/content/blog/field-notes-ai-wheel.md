@@ -9,7 +9,6 @@ featured: false
 ai: {"kind": "guide", "topic": "connections"}
 summaryZh: "把一组 Python 参数分别绑定到三个版本的函数签名上，筛出需要进一步跑集成测试的调用。"
 ---
-
 An [accelerate release record](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) shows a new parameter called `cpu_offload`. Two pieces of evidence help you judge the impact on your job. Find the arguments your code actually supplies and the default used when the new parameter is omitted.
 
 ## Start with a binding test
@@ -39,6 +38,16 @@ required check arguments
 
 Every call supplies a directory alone. The second signature accepts it. The third requires a value for `cache`. If your project usually calls `load(path, True)`, try adding `True` as a second positional argument. Parameters after the star require a keyword.
 
+Try two more versions of the arguments to `bind` inside the loop. Start from the original script each time. A pass here means the arguments fit the signature.
+
+| Arguments to bind | old | optional | required |
+| --- | --- | --- | --- |
+| `"demo/"` | Pass | Pass | Missing cache |
+| `"demo/", True` | Too many positional arguments | Too many positional arguments | Too many positional arguments |
+| `"demo/", cache=True` | Unexpected cache | Pass | Pass |
+
+The second row caught my eye. Both newer functions have a second parameter, but the star puts it on the keyword-only side of the signature. All three bodies contain only `pass`. These tests never read a file.
+
 ## Check the actual wheels
 
 Use the two commands in the release record to inspect the downloaded wheels. Note the module path, keyword parameters and defaults. If a definition disappears, follow the import used by the application. The old entry point may forward calls to a different module. The inspection script reads source and metadata from the archive.
@@ -55,7 +64,7 @@ Add one combination to the rollback test, the old package with the new configura
 
 ## Reflections
 
-Seeing `cpu_offload` in the release notes makes me want to find the actual call in the project. The `cache` example reminds me how little that line might say. If it supplies just a path and both versions accept it, I still want to know what value each one gives the switch nobody typed.
+For a colleague planning a rollback, I’d circle the last row. The new caller has thoughtfully supplied `cache=True`. The old function won’t even accept that name. I’d try the real `cpu_offload` calls in the project one at a time too.
 
 ## A question to consider
 

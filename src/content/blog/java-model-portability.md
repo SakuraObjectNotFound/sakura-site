@@ -8,10 +8,80 @@ tags: ["AI News", "peft", "Java", "onnxruntime", "transformers"]
 draft: false
 summaryZh: "沿依赖、原生库、图像切块、模板和数值输出排查迁移故障。"
 ---
+Both environments load the model successfully. Give them the same 32 × 32 picture and ask them to “read the top left”. The answers differ. Start with what actually reached each model.
 
-Pair a 32 × 32 image with “read the top left”. Export dependencies, processor configuration, patch count and token IDs in the original environment. Compare them in order. Non-overlapping patches of side 16 give four patches, but resizing to 48 × 48 first gives nine. Start with preprocessing in that case.
+Use non-overlapping square patches 16 pixels wide. The original setup keeps 32 × 32 pixels, two patches across and two down, for a total of four. The target resizes to 48 × 48 first, giving three across and three down, or nine. That’s already a difference worth investigating. Match the resize settings, rerun the same picture and compare patch order and text token IDs.
+
+The exercises below work independently. Start with inputs if the model loads. If the runtime fails to start, check dependency versions and native libraries for the target platform. Keep each processor configuration with its run so you can repeat the comparison.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-patch-count`, run `java Demo.java` and compare the result with `expected.txt`. The archive covers the patch-count example in this article. Check Python dependencies, the ONNX Runtime native library and WebGPU behaviour separately in your target environments.
+
+<span id="case-java-ai-workshop-patch-count"></span>
+
+## One more pixel around a photo
+
+A decimal point sits in the bottom right corner of a receipt resized to 225 by 225. Patches measure 16 by 16 and begin at the top left. Does the last pixel survive? Try a narrower receipt as a control.
+
+```java
+class Demo {
+    public static void main(String[] args) {
+        for (String s : new String[]{"16","224","384"}) {
+            System.out.println((Integer.parseInt(s)/16)*(Integer.parseInt(s)/16));
+        }
+
+        for (int width : new int[]{224, 225}) {
+            int height = 225;
+            int crop = (width / 16) * (height / 16);
+            int pad = ((width + 15) / 16) * ((height + 15) / 16);
+            System.out.println(crop + " " + pad + " " + (pad - crop));
+        }
+    }
+}
+```
+
+```text
+1
+196
+576
+196 210 14
+196 225 29
+```
+
+At width 224, padding adds a row of 14 patches. At width 225 it also adds a column. The bottom right patch belongs to both borders and counts once, giving 14 plus 14 plus one. Cropping from the bottom would lose the decimal point in both receipts.
+
+Mark the four corners in distinct colors and inspect the processed image. These counts cover a grid of disjoint patches. Account separately for extra tokens and any later merging before budgeting language model input.
+
+Complete example · `java-ai-workshop-patch-count/Demo.java`
+
+<span id="case-release-lab-qwen-vl-config-roundtrip"></span>
+
+## A round trip for a vision model’s configuration
+
+Transformers 4.57.6 fixed the model type recorded when Qwen2-VL and Qwen2.5-VL configurations were saved and loaded again. A repackaged model can keep its weights intact while changing the class a loader selects. [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
+
+### Compare vision settings across a save and reload
+
+Start with a local copy of the configuration and note its revision and top-level model_type. Read it with AutoConfig.from_pretrained, write it to an empty directory with save_pretrained, then load that directory. Record both Python class names, both model_type values and the value in the saved JSON. Keep the directories separate so that an old file cannot supply a missing setting.
+
+<span id="case-release-lab-chat-template-control-token-fixtures"></span>
+
+## When a user quotes a control token in a chat template
+
+Suppose a customer quotes a special token in a chat message. Does it remain visible text or unexpectedly start a new turn? Render the same conversation with one tokenizer configuration on both sides of the Transformers 5.25.1 update. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
+
+### A control token inside quoted text
+
+Pin a local tokenizer revision and choose one control marker from its own configuration. Prepare a plain sentence and another that quotes the marker as text. Submit each as a single user message to the same template and inspect rendered text and token IDs. Record the expectation for the sanitization setting your application uses. A separate two-message fixture gives you a reference for a genuine message boundary.
+
+<span id="case-release-lab-webgpu-nan-mask"></span>
+
+## Four inputs for a WebGPU NaN mask
+
+Version 0.6.0 of ONNX Runtime’s WebGPU plugin added kernels including IsNaN and IsInf. Both return booleans. Positive infinity and NaN should light up different positions. [microsoft/onnxruntime plugin-ep-webgpu/v0.6.0 · 2026-11-16](https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu/v0.6.0)
+
+### Expected masks for finite values, infinities and NaN
+
+In an environment with the plugin installed, give a one-node IsNaN graph four floating-point inputs in order: zero, NaN, positive infinity and negative infinity. The expected mask is false, true, false, false. Compare it with a CPU run on exactly the same array. Then inspect provider assignment or profiling to establish which provider ran the node. Matching values alone cannot distinguish a CPU fallback.
 
 <span id="case-release-lab-peft-dependency-floor"></span>
 
@@ -57,73 +127,6 @@ Save as `NativeProbe.java`. On macOS, run `java -cp onnxruntime-1.24.2.jar Nativ
 
 The probe compiles with Java 17 and this JAR. A Windows x64 comparison run printed the architecture and stopped during native DLL initialization. The macOS ARM64 result requires a run on that architecture.
 
-<span id="case-release-lab-qwen-vl-config-roundtrip"></span>
-
-## A round trip for a vision model’s configuration
-
-Transformers 4.57.6 fixed the model type recorded when Qwen2-VL and Qwen2.5-VL configurations were saved and loaded again. A repackaged model can keep its weights intact while changing the class a loader selects. [huggingface/transformers v4.57.6 · 2026-01-16](https://github.com/huggingface/transformers/releases/tag/v4.57.6)
-
-### Compare vision settings across a save and reload
-
-Start with a local copy of the configuration and note its revision and top-level model_type. Read it with AutoConfig.from_pretrained, write it to an empty directory with save_pretrained, then load that directory. Record both Python class names, both model_type values and the value in the saved JSON. Keep the directories separate so that an old file cannot supply a missing setting.
-
-<span id="case-java-ai-workshop-patch-count"></span>
-
-## One more pixel around a photo
-
-A decimal point sits in the bottom right corner of a receipt resized to 225 by 225. Patches measure 16 by 16 and begin at the top left. Does the last pixel survive? Try a narrower receipt as a control.
-
-```java
-class Demo {
-    public static void main(String[] args) {
-        for (String s : new String[]{"16","224","384"}) {
-            System.out.println((Integer.parseInt(s)/16)*(Integer.parseInt(s)/16));
-        }
-
-        for (int width : new int[]{224, 225}) {
-            int height = 225;
-            int crop = (width / 16) * (height / 16);
-            int pad = ((width + 15) / 16) * ((height + 15) / 16);
-            System.out.println(crop + " " + pad + " " + (pad - crop));
-        }
-    }
-}
-```
-
-```text
-1
-196
-576
-196 210 14
-196 225 29
-```
-
-At width 224, padding adds a row of 14 patches. At width 225 it also adds a column. The bottom right patch belongs to both borders and counts once, giving 14 plus 14 plus one. Cropping from the bottom would lose the decimal point in both receipts.
-
-Mark the four corners in distinct colors and inspect the processed image. These counts cover a grid of disjoint patches. Account separately for extra tokens and any later merging before budgeting language model input.
-
-Complete example · `java-ai-workshop-patch-count/Demo.java`
-
-<span id="case-release-lab-chat-template-control-token-fixtures"></span>
-
-## When a user quotes a control token in a chat template
-
-Suppose a customer quotes a special token in a chat message. Does it remain visible text or unexpectedly start a new turn? Render the same conversation with one tokenizer configuration on both sides of the Transformers 5.25.1 update. [huggingface/transformers v5.25.1 · 2026-12-02](https://github.com/huggingface/transformers/releases/tag/v5.25.1)
-
-### A control token inside quoted text
-
-Pin a local tokenizer revision and choose one control marker from its own configuration. Prepare a plain sentence and another that quotes the marker as text. Submit each as a single user message to the same template and inspect rendered text and token IDs. Record the expectation for the sanitization setting your application uses. A separate two-message fixture gives you a reference for a genuine message boundary.
-
-<span id="case-release-lab-webgpu-nan-mask"></span>
-
-## Four inputs for a WebGPU NaN mask
-
-Version 0.6.0 of ONNX Runtime’s WebGPU plugin added kernels including IsNaN and IsInf. Both return booleans. Positive infinity and NaN should light up different positions. [microsoft/onnxruntime plugin-ep-webgpu/v0.6.0 · 2026-11-16](https://github.com/microsoft/onnxruntime/releases/tag/plugin-ep-webgpu/v0.6.0)
-
-### Expected masks for finite values, infinities and NaN
-
-In an environment with the plugin installed, give a one-node IsNaN graph four floating-point inputs in order: zero, NaN, positive infinity and negative infinity. The expected mask is false, true, false, false. Compare it with a CPU run on exactly the same array. Then inspect provider assignment or profiling to establish which provider ran the node. Matching values alone cannot distinguish a CPU fallback.
-
 ## Sources
 
 - [Vision Transformer · Dosovitskiy et al.](https://arxiv.org/abs/2010.11929)
@@ -131,8 +134,8 @@ In an environment with the plugin installed, give a one-node IsNaN graph four fl
 
 ## Reflection
 
-One copy of this tiny image becomes four patches. The other gets enlarged to 48 × 48 first. Both environments can honestly report a successful model load. I’d keep the resized dimensions, patch counts and token IDs until we’ve traced the first disagreement.
+Both “model loaded” messages can be perfectly honest. I’d put a pair of thumbnails beside them, one divided into four squares and the other into nine. That makes it easier to pick the first setting to check.
 
 ## A question to consider
 
-Only the browser produces `NaN` for the same picture. Would you ask for the original image or the values just before they enter the model? What would you compare with the original setup first?
+Both sides now produce four patches, yet the model still misreads the top left. Where would you put an unmistakable mark on the original picture? What would you check first in the resulting patches?

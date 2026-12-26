@@ -10,7 +10,6 @@ featured: false
 draft: false
 summaryZh: "用三个编辑回合练习 system_input，跟踪字数、引语和对话分支，检查新规则到底从哪里生效。"
 ---
-
 A campus story written for a web banner now has to fit a phone notification. The editor cuts the headline allowance from ten words to six. The librarian’s quote still has to survive intact. Where should the change go in a conversation already in progress?
 
 On 3 December, Google described [mid-conversation instructions in the Gemini Interactions API](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/). A `system_input` step adds a system-level requirement to an existing conversation. Keeping the top-level instruction stable lets the service reuse the earlier prompt prefix.
@@ -42,7 +41,7 @@ The `system_input` step immediately precedes `user_input`. Keeping the editorial
 
 ## Test the branch in the third turn
 
-Attach “Make it friendlier” to the second response ID. Both the six-word limit and the quotation rule should still hold. **Library stays open late Friday** is a five-word headline that fits. Check the quoted words in the lead character by character. Keep a boundary case too. **The library stays open late this Friday** uses seven words. Reject it even though the fact is correct.
+Attach “Make it friendlier” to the second response ID. Both the six-word limit and the quotation rule should still hold. **Library stays open late Friday** is a five-word headline that fits. The six-word **Library stays open late this Friday** also fits. A complete lead could read **The librarian said, “We close at nine this Friday.”** Check the words inside the quotation marks against the source. Replacing nine with 9 keeps the meaning but fails the exact quotation rule. Keep a boundary case too. **The library stays open late this Friday** uses seven words. Reject it even though the fact is correct.
 
 Now attach the same follow-up directly to the first response. That branch lacks the new limit. Both answers might happen to contain five words. Retrieve the interaction history and inspect the parent IDs and step order to establish which instructions reached each branch.
 
@@ -52,8 +51,8 @@ For a four-word limit, add another system step. Google says a newer conflicting 
 
 ## Reflection
 
-I’d keep the seven-word headline. It’s just one word over the limit, which makes it a good test of whether the editor catches it. To see which turn inherited the six-word limit, I’d check the parent ID. A writer can produce a short headline by accident.
+I’d slip the six-word headline into the pile too. If I only tested five and seven, both “fewer than six” and “at most six” would pass my test.
 
 ## A question to consider
 
-One version of the notice allows six words in the headline and a newer one allows four. How would you score the same five-word headline in each? Which record would tell you which branch it came from?
+A headline has six words, but the lead changes nine to 9. Under the second turn’s rules, which part passes and which needs editing? Where would you check which instructions this draft inherited?

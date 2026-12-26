@@ -9,7 +9,6 @@ tags: ["AI 实践","Gemini API","Interactions API"]
 featured: false
 draft: false
 ---
-
 一条校园新闻原本要放在网页横幅上，临时又要挤进手机通知。编辑把英文标题从十个词缩到六个词，正文里馆员的原话仍要逐字保留。正在进行的对话里，哪一句该放在哪里？
 
 Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/)。通过 `system_input` 可以在已有对话里追加系统级要求。顶层指令保持稳定，前面的提示前缀仍可供缓存复用。
@@ -41,7 +40,7 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 第三轮最容易暴露接错的分支
 
-往第二轮的 ID 上再接一句“语气轻松一点”。六词限制和引语规则应该继续有效。可以用 **Library stays open late Friday** 当作一条合格标题，五个词。核验正文时，逐字检查引号内的内容。还可以留一条专门测边界的标题。**The library stays open late this Friday** 有七个词，内容正确也该退回。
+往第二轮的 ID 上再接一句“语气轻松一点”。六词限制和引语规则应该继续有效。可以用 **Library stays open late Friday** 当作一条合格标题，五个词。正好六个词的 **Library stays open late this Friday** 也应通过。导语可以写成 **The librarian said, “We close at nine this Friday.”** 核验时把引号里的文字同素材逐字比较。要是把 nine 改成 9，意思没变，逐字检查仍要退回。还可以留一条专门测边界的标题。**The library stays open late this Friday** 有七个词，内容正确也该退回。
 
 再做一次对照，让同样的追问直接接在第一轮上。此时历史里缺少新增的字数指令。即使两次恰好都生成五个词，也要取回交互记录，核对父 ID 和步骤次序。短标题本身证明不了规则已经传过去。
 
@@ -51,8 +50,8 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 读后有感
 
-七个词的标题，我会先留着。它正好多出一个词，拿来试试审稿时会不会漏掉。至于六词上限到底跟到了哪一轮，还得翻回去看父 ID。碰巧写短了也能过关。
+我会把正好六个词的那条也夹进稿子里。只试五个和七个，哪怕有人把“不超过六个”写成“少于六个”，我也看不出来。
 
 ## 思考
 
-同一个五词标题，放进六词上限的通知和新改成四词上限的通知里，各该怎么判？要复查它走的是哪条分支，你会翻哪条记录？
+标题有六个词，导语却把 nine 写成了 9。沿用第二轮的要求，哪一项能过、哪一项得改？到哪里查这一稿接的是哪轮指令？

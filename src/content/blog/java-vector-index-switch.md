@@ -7,8 +7,11 @@ tags: ["Java", "AI", "Embeddings"]
 draft: false
 summaryZh: "给每次查询钉住同一版模型、缓存和分片，留一条能走通的回退路径。"
 ---
+A product’s returns policy just changed. Search alternates between the old and new wording. Both models produce 768 dimensions, so counting coordinates won’t tell you which path the result took.
 
-Use two models with 768 dimensions each. Edit a product description, pause one new shard and query the product twice. Record the revision of the query vector, cache entry, shards and final ranking. Even if the right product comes back, a request spanning two vector spaces fails the cutover test.
+Pause one shard of the new index and look up the edited product twice. For each request record the model build and preprocessing revision used by the query vector, any cache hit, each shard and the final ranking. Record the revision of the returned description separately. The first set of fields can reveal mixed vector spaces within a request. The last tells you whether the content is current.
+
+The next exercise uses just three dimensions. Give both records the name `catalog-v2`, check what a name-and-width test accepts, then add build and preprocessing information to the same comparison.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-embedding-model-id`, run `java EmbeddingModelId.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -221,8 +224,8 @@ Complete example · `java-embedding-index-cutover/EmbeddingIndexCutover.java`
 
 ## Reflection
 
-Two vectors with 768 entries each look ready for a tidy handover. Before signing off, I’d take a product edited during the switch through both the new route and the rollback route. Once it shows up, I still want to see the sentence that changed.
+On cutover day I’d follow one freshly edited sentence about returns through the new route and the rollback route. Both searches can find the product and earn a green tick while giving me two different policies.
 
 ## A question to consider
 
-The old index is ten minutes behind. Would a change to a product name, a returns rule or a safety notice make you hold off on rolling back?
+The first lookup returns the new wording. The second hits the cache and shows the old wording. Which revisions would you compare across the requests to tell stale cached content from a trip to an old shard?

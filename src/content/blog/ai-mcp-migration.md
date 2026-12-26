@@ -9,8 +9,9 @@ draft: false
 summaryZh: "按规范状态和客户端能力安排验收，准备一个只能显示文本的后备客户端。"
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/", "publisher": "Model Context Protocol"}
 ---
-
 Have two clients look up the same application. One renders a form and the other only text. Both should reveal ID, status and next step. Disconnect and query the same business ID again. Check that status comes from the application service independently of any temporary selection.
+
+Use a fictional application A-17. The form first says “Incomplete. Please attach the receipt.” Disconnect. A tester records the receipt on the server and changes the status to “Under review. Please wait for an update.” Reconnect under the same account with the text client. Expect “A-17. Under review. Please wait for an update.” If it still asks for a receipt, compare the service response with what the screen kept from the previous session.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -56,8 +57,8 @@ For a team technology review, record the date, maturity and support in your own 
 
 ## Reflection
 
-Finding A-17 after reconnecting gets me halfway there. I also want the plain-text client to show the number, status and next step. I’d save the exact reply alongside the specification version we used. Six months later, I can see at a glance if a line has gone missing.
+Recognising A-17 after a disconnect gets me halfway there. I’d be less impressed if the phone asked for the receipt I just supplied. I’d put the two replies side by side in time order to see where the old status lingered.
 
 ## A question to consider
 
-The form won’t load. All you have is a text saying “Application A-17 received.” What would you add so you can tell whether to wait for news or send more paperwork?
+Suppose the application has now passed review and the next step is to collect the item at reception on Friday. The form won’t open. How would you fit the update into one text message?

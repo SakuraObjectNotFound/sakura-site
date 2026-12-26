@@ -9,7 +9,6 @@ tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false
 draft: false
 ---
-
 A reader asks about the refund deadline and receives a fluent answer drawn from the shipping policy. To trace that mistake, save what retrieval returned and what the model wrote from it. Those two records tell the reviewer where to start.
 
 This guide separates the two checks. It uses fixed document labels for retrieval metrics and Spring AI 1.0's `RelevancyEvaluator` for answer-to-context relevance. The companion demo uses Spring Boot 3.5 and Spring AI 1.0.0; the evaluator API is shown in Spring AI's [1.0 reference](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html).
@@ -19,6 +18,16 @@ This guide separates the two checks. It uses fixed document labels for retrieval
 Store evaluation cases next to the corpus version they describe. Each case needs a question, the stable IDs of relevant chunks, the facts a correct answer should include, and an `answerable` flag. Include direct lookups, questions that need two chunks, paraphrases, and questions whose answer is absent.
 
 The relevant IDs give retrieval a deterministic target. Required facts give a reviewer a short checklist for answer correctness. The `answerable` flag measures whether the system declines questions outside the corpus.
+
+Take the engraved mug from the introductory RAG exercise and label the evidence for a refund request. “My engraved mug arrived yesterday. Can I return it because I’ve changed my mind?” Put three passages in a practice collection.
+
+| ID | Text |
+| --- | --- |
+| A | Standard goods can be returned for a change of mind within seven days of delivery. See the appendix for custom goods. |
+| B | Engraved mugs are custom goods and are excluded from seven-day change-of-mind returns. |
+| X | Orders received before 2 p.m. leave the same day. |
+
+Mark the question answerable. Require both the usual window and the exception for engraved mugs, so the relevant set is A and B. Now ask who pays for return postage. None of these passages says, so label that question unanswerable. The Java integration test later uses a separate shipping collection. Keep the practice data out of it.
 
 ## Measure retrieval before generation
 
@@ -116,8 +125,8 @@ The first useful result is a failure map: cases with missing source IDs point to
 
 ## Reflections
 
-Suppose the refund window changes from seven days to fourteen and both manuals make the top five. The customer still hears just one deadline. I’d put the effective date beside the sentence used in the answer and ask about the same order again at the next rule change.
+Seeing A twice makes me want to check whether B reached the prompt. Increasing the result count from three to four just gets us the appendix. If the request builder trims the list back to three, the customer still won’t hear about the exception.
 
 ## A question to consider
 
-A customer orders the day before a new policy takes effect and asks for a refund the day after. What wording would tell you which policy applies? What would tell you when the refund window starts?
+The retrieval log shows X, A, A, B. The outgoing request contains only X, A, A. The customer gets “Yes, within seven days.” Where would you restore the evidence first, and which sentence would you use to check the next reply?

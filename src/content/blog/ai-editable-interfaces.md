@@ -9,8 +9,13 @@ draft: false
 summaryZh: "从可改的公式到可恢复的交互状态，给生成界面设计第二次使用测试。"
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "publisher": "Google"}
 ---
-
 Generate a departmental expense tool. Ask a colleague to add a refund, rename a department and reload. Save the underlying table before and after each step, then inspect the chart and controls. A screenshot cannot show whether a new row joined the total.
+
+Hand your colleague a tiny ledger. Entry E1 is 80 yuan spent by Design. E2 is 20 spent by Operations. Record expenses as positive and refunds as negative. Ask for three changes.
+
+1. Add refund R1 for Design, −15 yuan. Design should now show 65 and the total should be 85.
+2. Rename Design to Visuals, including historical entries. The 80 and the −15 should stay together under Visuals. The old name should disappear.
+3. Save and reload. With all filters cleared, expect three entries, one occurrence of R1 and a total of 85.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -70,8 +75,8 @@ Render the same predicted code at widths of 360 and 1,024 pixels. Track the butt
 
 ## Reflection
 
-A polished spending chart gets interesting when a refund arrives. I would ask the next person to add it, rename the department and refresh. If the old and new names each get the refund, the spreadsheet has been considerably more generous than the bank.
+I’d check Operations first. Nobody touched that department. If its 20 yuan became five, the grand total could still be a very convincing 85 while the refund went to the wrong team.
 
 ## A question to consider
 
-A department has changed its name and the filter disappeared when you refreshed the page. How would you check which department got yesterday’s refund and whether it was counted twice?
+After a reload the total is still 85 yuan. Visuals shows 80 and Operations shows five. Which entry would you open first, and which field would you check?

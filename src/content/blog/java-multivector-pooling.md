@@ -9,7 +9,6 @@ featured: false
 draft: false
 summaryZh: "用两个查询词、三条文档向量手算 MaxSim，再用 Java 复现池化带来的排序翻转。"
 ---
-
 Two repair notes match a query about a hot battery. In A, one passage matches “battery” and another matches “hot”. A single passage in B helps a little with both. Could we save space by averaging A’s vectors?
 
 [Research on token pooling for multi-vector retrieval](https://huggingface.co/blog/token-pooling) examines how document compression affects matching. The invented coordinates below isolate the order of two operations, taking a maximum and taking a mean.
@@ -58,8 +57,8 @@ Our two queries lie on the coordinate axes. For general queries, compute every q
 
 ## Reflection
 
-If “battery” is on page one and “overheating” is at the end, I can always flip back. Average the evidence into one vector and both clues may fade. I’d test the storage saving on questions that need distant passages.
+I can flip back a page to connect “battery” and “overheating”. Once the two pages are averaged, A falls from 2 points to 1 and loses first place. I’d also try 0.4 for each component of B. How much can the score slip while the ranking looks fine?
 
 ## A question to consider
 
-Suppose you keep only the largest number in each column. What two numbers would you multiply by a negative query component to check which comes out ahead?
+Try storing only the larger value in each column. A’s first column contains 1 and 0. With a query of (−1,0), what do you get if you score each row and keep the best dot product? How does the score change when you take the column maxima first?

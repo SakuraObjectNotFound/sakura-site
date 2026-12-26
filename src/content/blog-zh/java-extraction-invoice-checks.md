@@ -7,10 +7,84 @@ firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Structured Output"]
 draft: false
 ---
+样票 A17 和识别结果并排放。先盖住合计那一栏，试着给收货员和会计各写一句话。
 
-样票 A17 上有两行同名物料，第一行两箱，每箱 12 件，第二行是赠品 2 件。模型交来一个很规整的结果，数量 4、单价 30、合计 120。乘法完全正确，单位却丢了。给测试夹具补上原始行号、计价单位和赠品标记，先判每行能不能计价，再看总数。
+| 原件 | 数量 | 备注 |
+| --- | --- | --- |
+| 第 1 行，同一物料 | 2 箱 | 每箱 12 件 |
+| 第 2 行，同一物料 | 2 件 | 赠品 |
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-citation-ids`，运行 `java CitationIds.java`，把结果和 `expected.txt` 比对。包里对应本文的两个目录是 `java-citation-ids` 和 `java-bounded-repair`。前七段程序都给出了完整类，按各自的类名另存为同名的 `.java` 文件即可单独运行。
+收货员能核出 2 × 12 + 2 = 26 件。会计手里却还缺一项依据。模型报的是“数量 4，单价 30，合计 120”。它把两箱和两件凑成了四份，赠品也跟着进了算式。即使乘法全对，光靠上表也说不清 30 是每箱、每件，还是模型猜出来的。
+
+先给 A17 留两行，保住原行号、单位和赠品标记。收货数量可以继续核对，金额暂列待核，回原件找计价依据。接下来换一张行金额齐全的样票，看看金额相加能帮我们排除什么。
+
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。先把下方的完整类存成 `LineTotal.java`，运行 `java LineTotal.java`。做到后面的引用核对时，再解压进入 `java-citation-ids`，运行 `java CitationIds.java`，把结果和 `expected.txt` 比对。包里对应本文的两个目录是 `java-citation-ids` 和 `java-bounded-repair`。前七段程序都给出了完整类，按各自的类名另存为同名的 `.java` 文件即可单独运行。
+
+<span id="case-java-line-total"></span>
+
+## 用行合计交叉检查模型提取的账单
+
+下面的 `LineTotal` 只拿到两笔已提取的行金额，单位都是分。先算 125 + 275，再分别与票面合计 400、399 对照。代码还会拒绝空列表和负数。这里没有传入单价和数量，所以就算打印 `true`，A17 那种单位混用仍要另查。
+
+```java
+import java.util.*;
+
+public class LineTotal {
+  static boolean balances(List<Integer> lines, long total) {
+    return !lines.isEmpty()
+        && lines.stream().allMatch(n -> n >= 0)
+        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = balances(List.of(125, 275), 400);
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = balances(List.of(125, 275), 399);
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+125 与 275 分相加得到 400。第二次只改票面合计一分，因此可以把失败定位到跨字段一致性。
+
+<span id="case-java-extraction-duplicates"></span>
+
+## 按行号发现重复提取的发票明细
+
+第二页也有第 2 行，这和第一页第 2 行被抄两次是两件事。把页号写进行标识，一份提取结果里究竟多出哪一行，就有了可回查的依据。
+
+```java
+import java.util.*;
+
+public class ExtractionDuplicates {
+  static boolean unique(List<String> positions) {
+    return new HashSet<>(positions).size() == positions.size();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = unique(List.of("p1:2", "p2:2"));
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = unique(List.of("p1:2", "p1:2"));
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+页号不同的第二行有两个来源。两个 p1:2 却只对应一个来源，集合大小因此小于输入列表。
 
 <span id="case-java-required-fields"></span>
 
@@ -83,44 +157,6 @@ unknown
 
 no 有明确含义，空字段只说明缺少证据。三态输出方便下游把追问和终止订阅分开。
 
-<span id="case-java-iso-dates"></span>
-
-## 复核模型从预约邮件提取的日期
-
-预约邮件上的日期要交给日历。字符串长得像年、月、日，还得能落到日历上真实存在的一天。把越过月末的输入与一条有效日期放在同一个测试里。
-
-```java
-import java.time.*;
-import java.util.*;
-
-public class IsoDates {
-  static boolean date(String s) {
-    try {
-      LocalDate.parse(s);
-      return true;
-    } catch (DateTimeException e) {
-      return false;
-    }
-  }
-
-  public static void main(String[] args) {
-    var actual1 = date("2024-02-29");
-    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = date("2026-02-29");
-    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-  }
-}
-```
-
-```text
-true
-false
-```
-
-解析器同时验证年月日。第一次解析成功；第二次在创建日期对象前就发现二月天数不足。
-
 <span id="case-java-quantity-units"></span>
 
 ## 统一商品尺寸的计量单位
@@ -158,27 +194,31 @@ review
 
 整数厘米乘十后得到毫米。遇到 inch 时没有对应的换算分支，调用者收到明确的复核标记。
 
-<span id="case-java-line-total"></span>
+<span id="case-java-iso-dates"></span>
 
-## 用行合计交叉检查模型提取的账单
+## 复核模型从预约邮件提取的日期
 
-发票页面同时印着单价、数量和行合计，相当于留下了一次核对机会。先约好金额单位，把乘出来的数同印出来的数摆在一起，再决定这一行能否自动入账。
+预约邮件上的日期要交给日历。字符串长得像年、月、日，还得能落到日历上真实存在的一天。把越过月末的输入与一条有效日期放在同一个测试里。
 
 ```java
+import java.time.*;
 import java.util.*;
 
-public class LineTotal {
-  static boolean balances(List<Integer> lines, long total) {
-    return !lines.isEmpty()
-        && lines.stream().allMatch(n -> n >= 0)
-        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+public class IsoDates {
+  static boolean date(String s) {
+    try {
+      LocalDate.parse(s);
+      return true;
+    } catch (DateTimeException e) {
+      return false;
+    }
   }
 
   public static void main(String[] args) {
-    var actual1 = balances(List.of(125, 275), 400);
+    var actual1 = date("2024-02-29");
     if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
     System.out.println(actual1);
-    var actual2 = balances(List.of(125, 275), 399);
+    var actual2 = date("2026-02-29");
     if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
     System.out.println(actual2);
   }
@@ -190,39 +230,7 @@ true
 false
 ```
 
-125 与 275 分相加得到 400。第二次只改票面合计一分，因此可以把失败定位到跨字段一致性。
-
-<span id="case-java-extraction-duplicates"></span>
-
-## 按行号发现重复提取的发票明细
-
-第二页也有第 2 行，这和第一页第 2 行被抄两次是两件事。把页号写进行标识，一份提取结果里究竟多出哪一行，就有了可回查的依据。
-
-```java
-import java.util.*;
-
-public class ExtractionDuplicates {
-  static boolean unique(List<String> positions) {
-    return new HashSet<>(positions).size() == positions.size();
-  }
-
-  public static void main(String[] args) {
-    var actual1 = unique(List.of("p1:2", "p2:2"));
-    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = unique(List.of("p1:2", "p1:2"));
-    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-  }
-}
-```
-
-```text
-true
-false
-```
-
-页号不同的第二行有两个来源。两个 p1:2 却只对应一个来源，集合大小因此小于输入列表。
+解析器同时验证年月日。第一次解析成功；第二次在创建日期对象前就发现二月天数不足。
 
 <span id="case-java-evidence-span"></span>
 
@@ -349,8 +357,8 @@ accept
 
 ## 读后有感
 
-两箱加两件赠品，计算器很乐意按四份收费。A17 这张票让我想把“箱”和“件”排在金额旁边。要是原件那一格糊了，我宁肯给它留个待核标记，免得程序替赠品开了价。
+我想给收货员看 26 件，给会计看两行原件。要是整个页面只能亮一个绿勾，怕就怕收货员才核完数量，会计那边已经看成了金额也对。
 
 ## 思考
 
-两行货名、单价和数量一模一样。你会翻哪张单据，判断是送了两次货，还是同一行被抄了两遍？
+原件补拍清楚了，能看出单价 30 是每箱的价格，两件赠品不收费。只算这两行，你会给仓库填多少件，给会计填多少金额？哪一格补拍前不能确认？

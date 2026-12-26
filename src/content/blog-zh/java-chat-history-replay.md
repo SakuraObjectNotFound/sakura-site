@@ -7,60 +7,53 @@ firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Chat Sessions", "AI News", "langchain4j"]
 draft: false
 ---
+客服接到一句“按右边报价”。翻聊天记录，第五条明明有张图，可模型收到的那份历史里只有文字。该重新传图，还是先查一遍摘要？
 
-一张图后面跟着两句话，“左边是旧价”“按右边报价”。把文本拼起来再把图移到最后，记录里的字一字没少，指代却可能变了。先给每轮、每条消息、每个部件分别编号。回放时从最后一份摘要覆盖的末尾往后走，核对模型收到的第一条原始消息。
+拿四张纸条排一次。旧摘要已经写完前三条，把接下来的消息按原顺序摆好。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-session-roles`，运行 `java SessionRoles.java`，把结果和 `expected.txt` 比对。标了“完整示例”的六节可以直接查包。两条开场白并发到达的场景需要接入自己的会话存储，单线程样例无法验证并发结果。
+| 消息编号 | 原始内容 |
+| --- | --- |
+| 4 | 这次只做估价 |
+| 5 | 一张左右各列一个价格的图片 |
+| 6 | 左边是旧价，按右边报价 |
+| 7 | 运费也算上 |
 
-<span id="case-java-session-roles"></span>
+假设写摘要的任务只拿到 4 和 6。把“已处理到”填成 6，等图片补到时，下一次回放就只剩 7。若只推进到连续齐全的 4，重新读原始记录时还能依次拿到 5、6、7。记得把第 4 条的限制写进摘要，编号连续也保不住一句被漏抄的话。
 
-## 给回答留来源，把调试细节留在后台
+这给排查分了个先后。先比摘要末尾和下一条原始消息的编号，再查一条消息里各张图和图注的位置。若第 5 条在清单上、附件却已打不开，回退编号也变不出图片。
 
-一笔查询产生用户问题、调试行、工具结果和最终答复。读者希望点开公开说明核对答案。我们给最终答复单独关联一个可公开的来源标识，观察渲染时哪些记录会留下来。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后先进入 `java-session-summary-range`，运行 `java SessionSummaryRange.java`，把结果和 `expected.txt` 比对。查回答来源时，再到 `java-session-roles` 运行 `java SessionRoles.java`。标了“完整示例”的六节可以直接查包。两条开场白并发到达的场景需要接入自己的会话存储，单线程样例无法验证并发结果。
+
+<span id="case-java-session-summary-range"></span>
+
+## 摘要写到第六条，中间却漏了第五条
+
+旧摘要覆盖到第三条。新任务拿到了第四和第六条，想把水位推进到六。若更新成功，迟来的第五条还会进入下一轮上下文吗？比较最大编号和连续编号两种做法。
 
 ```java
-import java.util.*;
-
-public class SessionRoles {
-  static String visible(String kind, String body) {
-    return Set.of("user.text", "assistant.text").contains(kind) ? body : "";
-  }
-
-  public static void main(String[] args) {
-    var actual1 = visible("assistant.text", "Done");
-    if (!Objects.equals(actual1, "Done")) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = visible("tool.debug", "details");
-    if (!Objects.equals(actual2, "")) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-
-    record Event(String id, String kind, String text) {}
-    var source = Map.of("m4", "guide-2");
-    for (var e : List.of(new Event("m1","user.text","When?"),
-                         new Event("m2","tool.debug","trace"),
-                         new Event("m3","tool.result","raw row"),
-                         new Event("m4","assistant.text","Friday"))) {
-        String body = visible(e.kind(), e.text());
-        if (body.isEmpty()) continue;
-        String ref = source.get(e.id());
-        System.out.println(body + (ref == null ? "" : " [" + ref + "]"));
-    }
-  }
+var available = List.of(4, 6);
+var complete = List.of(4, 5, 6, 7);
+int through = 3;
+for (int n : available) {
+    if (n != through + 1) break;
+    through = n;
 }
+System.out.println(suffix(Collections.max(available), complete));
+System.out.println(through + " " + suffix(through, complete));
 ```
+
+**输出**
 
 ```text
-Done
-
-When?
-Friday [guide-2]
+[7]
+4 [5, 6, 7]
 ```
 
-第二、三条事件在拼接来源之前就退出了渲染。第四条使用自己的消息编号查到公开说明。这样即使中间又多一次工具调用，引用仍跟着对应回答走，靠数组下标配对则可能发生错位。
+只记最大编号时，新消息列表只剩七，第五条会从摘要和原文两边一起消失。连续范围停在四，补读后五、六、七都能进入后续处理。代价是六需要再看一次，换来的是可以解释的覆盖范围。
 
-来源表也需要按读者权限筛选。导出对话时复用同一份公开视图，并用一条夹在正文中的调试事件测试，确认导出文件与页面展示一致。
+生成摘要时只提交连续范围内的正文，摘要和覆盖终点一起保存。若后台允许编辑旧消息，再附上源数据修订号，防止晚到的摘要覆盖更新后的内容。
 
-完整示例 · `java-session-roles/SessionRoles.java`
+完整示例 · `java-session-summary-range/SessionSummaryRange.java`
 
 <span id="case-java-session-sequence"></span>
 
@@ -122,6 +115,88 @@ Original [original ready] Detail [detail unavailable] Compare.
 
 完整示例 · `java-session-part-order/SessionPartOrder.java`
 
+<span id="case-java-session-turn-window"></span>
+
+## 最近三轮，为什么只装得下最后一轮
+
+聊天窗口想保留最近三轮，另外给历史消息留了十个词元单位。三轮开销依次为二、九、三。先从后往前保留连续对话，再把最后一轮换成一份超长附件摘要。
+
+```java
+var turns = List.of("first", "middle", "last");
+for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
+    int left = 10, keep = 0;
+    for (int j = costs.length - 1; j >= 0 && costs[j] <= left; j--) {
+        left -= costs[j];
+        keep++;
+    }
+    System.out.println(tail(turns, keep) + " " + left);
+}
+```
+
+**输出**
+
+```text
+[last] 7
+[] 10
+[middle, last] 0
+```
+
+第一组还剩七个单位，足以装下第一轮，但跳过中间一轮可能丢掉最后一轮所指的对象。第二组连末轮也放不下，空列表是提醒上层处理的信号。第三组刚好把两轮完整装入。
+
+当前用户问题应提前单独留出空间。若上一轮超长，先尝试保留必要结论和来源，再重算整条请求。仍然超限时提示用户缩小附件或问题范围。
+
+完整示例 · `java-session-turn-window/SessionTurnWindow.java`
+
+<span id="case-java-session-roles"></span>
+
+## 给回答留来源，把调试细节留在后台
+
+一笔查询产生用户问题、调试行、工具结果和最终答复。读者希望点开公开说明核对答案。我们给最终答复单独关联一个可公开的来源标识，观察渲染时哪些记录会留下来。
+
+```java
+import java.util.*;
+
+public class SessionRoles {
+  static String visible(String kind, String body) {
+    return Set.of("user.text", "assistant.text").contains(kind) ? body : "";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = visible("assistant.text", "Done");
+    if (!Objects.equals(actual1, "Done")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = visible("tool.debug", "details");
+    if (!Objects.equals(actual2, "")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+
+    record Event(String id, String kind, String text) {}
+    var source = Map.of("m4", "guide-2");
+    for (var e : List.of(new Event("m1","user.text","When?"),
+                         new Event("m2","tool.debug","trace"),
+                         new Event("m3","tool.result","raw row"),
+                         new Event("m4","assistant.text","Friday"))) {
+        String body = visible(e.kind(), e.text());
+        if (body.isEmpty()) continue;
+        String ref = source.get(e.id());
+        System.out.println(body + (ref == null ? "" : " [" + ref + "]"));
+    }
+  }
+}
+```
+
+```text
+Done
+
+When?
+Friday [guide-2]
+```
+
+第二、三条事件在拼接来源之前就退出了渲染。第四条使用自己的消息编号查到公开说明。这样即使中间又多一次工具调用，引用仍跟着对应回答走，靠数组下标配对则可能发生错位。
+
+来源表也需要按读者权限筛选。导出对话时复用同一份公开视图，并用一条夹在正文中的调试事件测试，确认导出文件与页面展示一致。
+
+完整示例 · `java-session-roles/SessionRoles.java`
+
 <span id="case-java-session-attachments"></span>
 
 ## 压缩包能上传，展开后装得下吗
@@ -162,69 +237,6 @@ LangChain4j 1.15.1 的发布记录列出 ChatMemoryService.getOrCreateChatMemory
 
 用空的测试存储和固定会话编号，给内存工厂加一个创建计数器。两个任务准备就绪后，从同一个起跑信号放行，一起请求该编号。在工厂记录请求的编号和返回实例，再用不同编号做对照。先验证同一编号的创建行为，消息追加次序则另设测试并写清自己对并发写入的约定。
 
-<span id="case-java-session-summary-range"></span>
-
-## 摘要写到第六条，中间却漏了第五条
-
-旧摘要覆盖到第三条。新任务拿到了第四和第六条，想把水位推进到六。若更新成功，迟来的第五条还会进入下一轮上下文吗？比较最大编号和连续编号两种做法。
-
-```java
-var available = List.of(4, 6);
-var complete = List.of(4, 5, 6, 7);
-int through = 3;
-for (int n : available) {
-    if (n != through + 1) break;
-    through = n;
-}
-System.out.println(suffix(Collections.max(available), complete));
-System.out.println(through + " " + suffix(through, complete));
-```
-
-**输出**
-
-```text
-[7]
-4 [5, 6, 7]
-```
-
-只记最大编号时，新消息列表只剩七，第五条会从摘要和原文两边一起消失。连续范围停在四，补读后五、六、七都能进入后续处理。代价是六需要再看一次，换来的是可以解释的覆盖范围。
-
-生成摘要时只提交连续范围内的正文，摘要和覆盖终点一起保存。若后台允许编辑旧消息，再附上源数据修订号，防止晚到的摘要覆盖更新后的内容。
-
-完整示例 · `java-session-summary-range/SessionSummaryRange.java`
-
-<span id="case-java-session-turn-window"></span>
-
-## 最近三轮，为什么只装得下最后一轮
-
-聊天窗口想保留最近三轮，另外给历史消息留了十个词元单位。三轮开销依次为二、九、三。先从后往前保留连续对话，再把最后一轮换成一份超长附件摘要。
-
-```java
-var turns = List.of("first", "middle", "last");
-for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
-    int left = 10, keep = 0;
-    for (int j = costs.length - 1; j >= 0 && costs[j] <= left; j--) {
-        left -= costs[j];
-        keep++;
-    }
-    System.out.println(tail(turns, keep) + " " + left);
-}
-```
-
-**输出**
-
-```text
-[last] 7
-[] 10
-[middle, last] 0
-```
-
-第一组还剩七个单位，足以装下第一轮，但跳过中间一轮可能丢掉最后一轮所指的对象。第二组连末轮也放不下，空列表是提醒上层处理的信号。第三组刚好把两轮完整装入。
-
-当前用户问题应提前单独留出空间。若上一轮超长，先尝试保留必要结论和来源，再重算整条请求。仍然超限时提示用户缩小附件或问题范围。
-
-完整示例 · `java-session-turn-window/SessionTurnWindow.java`
-
 ## 参考资料
 
 - [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
@@ -234,8 +246,8 @@ for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
 
 ## 读后有感
 
-聊天记录里一句“按右边报价”，离开那张图就像一张写着“老地方见”的便条。给摘要省几行字很容易，可我得先确认附件还找得到、顺序还对，尤其别丢了那句“只做估价”。
+“按右边报价”离开那张图，就像一张写着“老地方见”的便条。我会把摘要最后一条和紧跟着的第一条原文摊在一起。两边的编号刚好接上了，还得看看“只做估价”那几个字在不在。
 
 ## 思考
 
-报价图已经过期，摘要里还留着一个价格。要是你来接手这段对话，会先请对方补哪份材料？
+第 5 条图片终于补齐，摘要还停在第 4 条。你会把哪几条原文按什么顺序交给模型？如果点开图片却显示过期，哪一步要先停下来？

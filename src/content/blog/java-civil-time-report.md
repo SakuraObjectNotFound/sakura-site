@@ -8,12 +8,81 @@ tags: ["Java", "JDK 17"]
 draft: false
 summaryZh: "从时间戳还原本地日期，用半开区间检查小时桶、自然月和周报。"
 ---
+A late order has vanished from the daily report. Set the shop’s clock to New York on November 3, 2024. The clock shows 1:30 a.m. twice that morning. Which stretch of time belongs to the shop’s day?
 
-Place orders one millisecond before local midnight, exactly at midnight and a millisecond later. Yesterday gets one and today gets two. Repeat across a clock change, New Year and a pre-epoch date. Derive both boundaries from consecutive local dates so a change in day length cannot hide a boundary error.
+Find the two boundaries first. Midnight at the start of November 3 is 04:00 UTC that day. The next local midnight is 05:00 UTC on November 4. That’s a 25-hour span. Add just 24 hours to the first boundary and the report closes at 11 p.m. local time.
 
-Use a half-open interval. An order at midnight passes the inclusive lower bound for the new date and fails the exclusive upper bound for the previous date. This works whether the database stores milliseconds, microseconds or nanoseconds.
+Cover the second column and sort these three payments into two daily reports. All times in the first column are local to New York.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-epoch`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+| Payment time | Report date |
+| --- | --- |
+| Nov 3, 23:59:59.999 | Nov 3 |
+| Nov 4, 00:00:00.000 | Nov 4 |
+| Nov 4, 00:00:00.001 | Nov 4 |
+
+Use `start <= paidAt && paidAt < nextStart`. Work out each date’s start in the shop’s time zone before comparing instants. One payment lands in the earlier report and two in the next. The midnight payment appears exactly once. Even with microsecond precision there’s no need to guess the last instant of the day.
+
+Start with the two UTC times behind 1:30 a.m. Then try New Year’s Day for the filenames and a millisecond before the epoch for the conversion. That gives you separate checks for a wrong calendar date and a wrong time unit.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-dst-hours` for the clock change or `java-workshop-epoch` for the epoch example. In either directory, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+
+<span id="case-java-workshop-dst-hours"></span>
+
+## Putting two identical clock readings in order
+
+Two entries on the New York duty sheet both say 01:30 on November 3, 2024. Deduplicating their labels loses an event. I asked the zone rules for every valid offset at that wall time and placed both entries on a timeline.
+
+```java
+var zone = ZoneId.of("America/New_York");
+var wall = LocalDateTime.parse("2024-11-03T01:30");
+for (var offset : zone.getRules().getValidOffsets(wall))
+    System.out.println(offset + " " + wall.toInstant(offset));
+var gap = LocalDateTime.parse("2024-03-10T02:30");
+System.out.println(zone.getRules().getValidOffsets(gap).size());
+```
+
+**Output**
+
+```text
+-04:00 2024-11-03T05:30:00Z
+-05:00 2024-11-03T06:30:00Z
+0
+```
+
+The two autumn readings are an hour apart in UTC. The spring entry lies in the skipped interval and has zero valid offsets. A date and a clock reading can describe two instants, or none.
+
+For an event that already happened I keep the instant and original zone. For a booking I offer both offsets during a repeat and request a different time in a gap. I bound daily reports by consecutive local midnights and assign the end boundary to the next day.
+
+Complete example · `java-workshop-dst-hours/Demo.java`
+
+<span id="case-java-workshop-iso-week"></span>
+
+## December closes in next year's ledger
+
+I need one ledger for every Monday-to-Sunday run of orders. I printed a mixed key beside a key whose year and week both follow ISO rules. The first Monday exposed an entire year's worth of ambiguity.
+
+```java
+for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
+    var date = LocalDate.parse(s);
+    int week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
+    int year = date.get(IsoFields.WEEK_BASED_YEAR);
+    System.out.printf("%d-W%02d %d-W%02d%n", date.getYear(), week, year, week);
+}
+```
+
+**Output**
+
+```text
+2018-W01 2019-W01
+2019-W01 2019-W01
+2019-W01 2020-W01
+```
+
+The first column splits two adjacent days and combines two dates nearly a year apart. The second fixes both failures. A useful manual check is to locate Thursday in the relevant week. Its calendar year is the ISO week-based year.
+
+I keep the actual Monday date in the exported ledger. If another system displays a different week number, we can still reconcile the seven local dates covered.
+
+Complete example · `java-workshop-iso-week/Demo.java`
 
 <span id="case-java-workshop-epoch"></span>
 
@@ -88,35 +157,6 @@ I decide expiry before formatting. With an exclusive deadline, zero and negative
 
 Complete example · `java-workshop-duration-part/Demo.java`
 
-<span id="case-java-workshop-dst-hours"></span>
-
-## Putting two identical clock readings in order
-
-Two entries on the New York duty sheet both say 01:30 on November 3, 2024. Deduplicating their labels loses an event. I asked the zone rules for every valid offset at that wall time and placed both entries on a timeline.
-
-```java
-var zone = ZoneId.of("America/New_York");
-var wall = LocalDateTime.parse("2024-11-03T01:30");
-for (var offset : zone.getRules().getValidOffsets(wall))
-    System.out.println(offset + " " + wall.toInstant(offset));
-var gap = LocalDateTime.parse("2024-03-10T02:30");
-System.out.println(zone.getRules().getValidOffsets(gap).size());
-```
-
-**Output**
-
-```text
--04:00 2024-11-03T05:30:00Z
--05:00 2024-11-03T06:30:00Z
-0
-```
-
-The two autumn readings are an hour apart in UTC. The spring entry lies in the skipped interval and has zero valid offsets. A date and a clock reading can describe two instants, or none.
-
-For an event that already happened I keep the instant and original zone. For a booking I offer both offsets during a repeat and request a different time in a gap. I bound daily reports by consecutive local midnights and assign the end boundary to the next day.
-
-Complete example · `java-workshop-dst-hours/Demo.java`
-
 <span id="case-java-workshop-period"></span>
 
 ## Where did the March reminder go?
@@ -146,35 +186,6 @@ February has no thirty-first, so both paths land on the twenty-ninth. When March
 Try an April 30 start. Day thirty and the last day of the month diverge in May. I retain the start date, cycle number and an explicit end-of-month flag so a missed run can be reconstructed.
 
 Complete example · `java-workshop-period/Demo.java`
-
-<span id="case-java-workshop-iso-week"></span>
-
-## December closes in next year's ledger
-
-I need one ledger for every Monday-to-Sunday run of orders. I printed a mixed key beside a key whose year and week both follow ISO rules. The first Monday exposed an entire year's worth of ambiguity.
-
-```java
-for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
-    var date = LocalDate.parse(s);
-    int week = date.get(IsoFields.WEEK_OF_WEEK_BASED_YEAR);
-    int year = date.get(IsoFields.WEEK_BASED_YEAR);
-    System.out.printf("%d-W%02d %d-W%02d%n", date.getYear(), week, year, week);
-}
-```
-
-**Output**
-
-```text
-2018-W01 2019-W01
-2019-W01 2019-W01
-2019-W01 2020-W01
-```
-
-The first column splits two adjacent days and combines two dates nearly a year apart. The second fixes both failures. A useful manual check is to locate Thursday in the relevant week. Its calendar year is the ISO week-based year.
-
-I keep the actual Monday date in the exported ledger. If another system displays a different week number, we can still reconcile the seven local dates covered.
-
-Complete example · `java-workshop-iso-week/Demo.java`
 
 <span id="case-java-workshop-floor-bucket"></span>
 
@@ -250,8 +261,8 @@ Complete example · `java-workshop-floor-slot/Demo.java`
 
 ## Reflection
 
-The midnight order makes a good two-day test. Today’s report can look perfect while yesterday’s quietly claims the same sale. At New Year I’d check the filenames too, before one perfectly good export overwrites the other.
+A report that drops an hour can still arrive right on schedule. If the shop had no late orders, even the totals would look fine. I’d reserve a test order at 11:30 p.m. that day and see which file claims it.
 
 ## A question to consider
 
-You pay on New Year’s Eve abroad, when it’s already January at home. Which month’s statement would you open first? What label would spare you a second search?
+Start the November 3 report at midnight in New York and end it 24 hours later. The next report still starts at local midnight on November 4. How many reports contain the 11:30 p.m. order? Which boundary would you change?

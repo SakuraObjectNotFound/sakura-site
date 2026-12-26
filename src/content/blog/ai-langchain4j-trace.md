@@ -9,8 +9,18 @@ draft: false
 summaryZh: "从商品检索到审批取消，核对缓存、恢复和补偿各自留下的记录。"
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.25.0", "publisher": "langchain4j"}
 ---
-
 Search a model number, quote a price, wait for approval and cancel. Give the steps one order ID and each model call its own request ID. After restart verify the quoted product, then check reserved stock after cancellation. Cache hits and business outcomes can now be traced independently.
+
+Start with a paper order. O7 requests three S3 chairs from a stock of ten. The sample price is 80 yuan each, so the quote is 240. A quote holds no stock. Approval reserves the chairs. Cancellation releases only the quantity held.
+
+| O7 event | Units available | Evidence |
+| --- | ---: | --- |
+| Search S3 and issue a quote | 10 | Model, unit price and a distinct request ID for each call |
+| Restart while awaiting approval | 10 | Recovery still shows O7, S3 and 240 yuan |
+| Approve and replay the same decision | 7 | A single reservation of three chairs |
+| Cancel and resend the cancellation | 10 | A single release of three chairs |
+
+These are acceptance criteria for the application. Even on a cache hit, use the order ID to check how often stock was reserved.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -75,4 +85,4 @@ I would press Cancel twice to see whether a ten-seat room suddenly acquires thre
 
 ## A question to consider
 
-A cancellation was sent twice. The booking screen and the seating chart show different availability. What would you check before taking the next reservation?
+The reviewer clicks once, but a network retry delivers two approvals. The screen shows only four chairs left. Which two records would you compare first to trace the missing stock?

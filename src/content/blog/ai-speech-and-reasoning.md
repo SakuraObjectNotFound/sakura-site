@@ -9,8 +9,18 @@ draft: false
 summaryZh: "按转写、时间对齐、上下文和推理预算排查一次语音问答。"
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}
 ---
-
 The sample booking has an outbound trip on Thursday morning and a return that evening. Only the return should move to Friday. Record “move Thursday’s ticket to Friday” followed by “leave the outbound leg alone”. Test a human transcript, the automatic transcript and the same words deep in a conversation. Log the affected ticket and time from end of speech to first reply. Compare reasoning settings with identical text.
+
+## Where did the extra half second go?
+
+Use a simulated booking preview. Assume sequential processing and start a single clock at the end of the last spoken word. Both recordings contain the same request, both transcripts retain “leave the outbound leg alone” and both previews change only the return. All readings are cumulative milliseconds from that starting point.
+
+| Run | Transcript ready | First reply text ready | First audible sound |
+| --- | ---: | ---: | ---: |
+| A | 200 | 650 | 900 |
+| B | 200 | 650 | 1400 |
+
+Don’t add the columns. A took 900 ms and B took 1,400 ms to start speaking. The gap from text to audio grew from 250 to 750 ms. Check synthesis, transmission and playback logs for that interval. These figures alone can’t identify which step was responsible. If the stages overlap, retain their individual start and end times.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -56,8 +66,8 @@ Use two fixtures: copy a name from a sentence into a table, then reconcile a dec
 
 ## Reflection
 
-“Leave the outbound leg alone” takes barely a moment to say. Miss those few words and the assistant might move both tickets. I’d put the transcript next to the booking record to see where that instruction got lost.
+“Leave the outbound leg alone” takes a moment to say. I wouldn’t trade those words for half a second. Once both runs change only the return trip, I’m ready to time the silence between the first words on the screen and the first sound in my headphones.
 
 ## A question to consider
 
-Typed instructions move only the return trip. The voice request moves both tickets. Which words would you look for in the transcript first? If they’re there, what would you check next?
+The preview moves both tickets even though “leave the outbound leg alone” survived transcription. Which two records would you request next to find where the instruction stopped having an effect?

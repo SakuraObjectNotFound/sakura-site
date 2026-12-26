@@ -8,10 +8,84 @@ tags: ["Java", "AI", "Structured Output"]
 draft: false
 summaryZh: "按字段、行项目、原文证据和修复次数逐层检查，给无法确认的单据留下出口。"
 ---
+Put invoice A17 beside the extracted result. Cover the total and try writing one note for the receiving clerk and another for accounts.
 
-Invoice A17 has two rows with the same item name. The first lists two cartons of twelve. The second adds two free pieces. A model returns quantity 4, price 30 and total 120. The arithmetic works despite a lost unit. Retain source row, billing unit and gift status in the fixture and decide which rows can be priced before adding them up.
+| Source | Quantity | Detail |
+| --- | --- | --- |
+| Row 1, same item | 2 cartons | 12 pieces per carton |
+| Row 2, same item | 2 pieces | Free of charge |
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-citation-ids`, run `java CitationIds.java` and compare the result with `expected.txt`. The two archive directories for this article are `java-citation-ids` and `java-bounded-repair`. The first seven listings are self-contained. Save each in a separate `.java` file named after its class.
+The clerk can count 2 × 12 + 2 = 26 pieces. Accounts still needs evidence. The model reports a quantity of 4, a unit price of 30 and a total of 120. It has counted cartons and pieces together and included the gifts in the calculation. The multiplication works, but nothing in the rows above tells us whether 30 is per carton, per piece or a guess.
+
+Keep both rows of A17 with their source positions, units and gift flags. Check the delivery count and leave the amount pending until you find the pricing basis on the original. Now switch to an invoice with known line amounts and see what adding them up can actually rule out.
+
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Save the class below as `LineTotal.java` and run `java LineTotal.java`. For the later citation check, unpack the archive, open `java-citation-ids`, run `java CitationIds.java` and compare the result with `expected.txt`. The two archive directories for this article are `java-citation-ids` and `java-bounded-repair`. The first seven listings are self-contained. Save each in a separate `.java` file named after its class.
+
+<span id="case-java-line-total"></span>
+
+## Cross-check extracted invoice totals
+
+The two line amounts passed to `LineTotal` are already in cents. Add 125 and 275, then compare the sum with printed totals of 400 and 399 in turn. The code also rejects empty lists and negative amounts. It receives neither unit prices nor quantities. Even a `true` result leaves the unit mix-up on A17 unchecked.
+
+```java
+import java.util.*;
+
+public class LineTotal {
+  static boolean balances(List<Integer> lines, long total) {
+    return !lines.isEmpty()
+        && lines.stream().allMatch(n -> n >= 0)
+        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+  }
+
+  public static void main(String[] args) {
+    var actual1 = balances(List.of(125, 275), 400);
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = balances(List.of(125, 275), 399);
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+The line amounts total 400 cents. Changing only the printed total isolates the consistency check.
+
+<span id="case-java-extraction-duplicates"></span>
+
+## Detect duplicate invoice lines by source position
+
+Page two has a second line of its own. Reading that line once is different from reading page one’s second line twice. Keep the page number in the identifier so a reviewer can trace a duplicate to its source.
+
+```java
+import java.util.*;
+
+public class ExtractionDuplicates {
+  static boolean unique(List<String> positions) {
+    return new HashSet<>(positions).size() == positions.size();
+  }
+
+  public static void main(String[] args) {
+    var actual1 = unique(List.of("p1:2", "p2:2"));
+    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = unique(List.of("p1:2", "p1:2"));
+    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+  }
+}
+```
+
+```text
+true
+false
+```
+
+Line two on two different pages has two origins. Repeating p1:2 shrinks the set relative to the input list.
 
 <span id="case-java-required-fields"></span>
 
@@ -84,44 +158,6 @@ unknown
 
 A negative answer is explicit. An empty field leaves evidence missing, allowing separate follow-up and opt-out handling.
 
-<span id="case-java-iso-dates"></span>
-
-## Validate dates extracted from appointment emails
-
-A date extracted from a booking email is about to enter a calendar. A convincing year-month-day shape is only the first check. Run one real date and one date beyond the end of its month through the same parser.
-
-```java
-import java.time.*;
-import java.util.*;
-
-public class IsoDates {
-  static boolean date(String s) {
-    try {
-      LocalDate.parse(s);
-      return true;
-    } catch (DateTimeException e) {
-      return false;
-    }
-  }
-
-  public static void main(String[] args) {
-    var actual1 = date("2024-02-29");
-    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = date("2026-02-29");
-    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-  }
-}
-```
-
-```text
-true
-false
-```
-
-Parsing checks the combination of year, month and day. The second input fails calendar validation before a date object exists.
-
 <span id="case-java-quantity-units"></span>
 
 ## Normalise units in extracted dimensions
@@ -159,27 +195,31 @@ review
 
 Whole centimetres scale by ten. Inches have no supported conversion here and produce a review marker.
 
-<span id="case-java-line-total"></span>
+<span id="case-java-iso-dates"></span>
 
-## Cross-check extracted invoice totals
+## Validate dates extracted from appointment emails
 
-An invoice prints the quantity, unit price and line total side by side. Those three fields give the importer a second way to read the amount. Put them in agreed units before comparing the printed and calculated totals.
+A date extracted from a booking email is about to enter a calendar. A convincing year-month-day shape is only the first check. Run one real date and one date beyond the end of its month through the same parser.
 
 ```java
+import java.time.*;
 import java.util.*;
 
-public class LineTotal {
-  static boolean balances(List<Integer> lines, long total) {
-    return !lines.isEmpty()
-        && lines.stream().allMatch(n -> n >= 0)
-        && lines.stream().mapToLong(Integer::longValue).sum() == total;
+public class IsoDates {
+  static boolean date(String s) {
+    try {
+      LocalDate.parse(s);
+      return true;
+    } catch (DateTimeException e) {
+      return false;
+    }
   }
 
   public static void main(String[] args) {
-    var actual1 = balances(List.of(125, 275), 400);
+    var actual1 = date("2024-02-29");
     if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
     System.out.println(actual1);
-    var actual2 = balances(List.of(125, 275), 399);
+    var actual2 = date("2026-02-29");
     if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
     System.out.println(actual2);
   }
@@ -191,39 +231,7 @@ true
 false
 ```
 
-The line amounts total 400 cents. Changing only the printed total isolates the consistency check.
-
-<span id="case-java-extraction-duplicates"></span>
-
-## Detect duplicate invoice lines by source position
-
-Page two has a second line of its own. Reading that line once is different from reading page one’s second line twice. Keep the page number in the identifier so a reviewer can trace a duplicate to its source.
-
-```java
-import java.util.*;
-
-public class ExtractionDuplicates {
-  static boolean unique(List<String> positions) {
-    return new HashSet<>(positions).size() == positions.size();
-  }
-
-  public static void main(String[] args) {
-    var actual1 = unique(List.of("p1:2", "p2:2"));
-    if (!Objects.equals(actual1, true)) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = unique(List.of("p1:2", "p1:2"));
-    if (!Objects.equals(actual2, false)) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-  }
-}
-```
-
-```text
-true
-false
-```
-
-Line two on two different pages has two origins. Repeating p1:2 shrinks the set relative to the input list.
+Parsing checks the combination of year, month and day. The second input fails calendar validation before a date object exists.
 
 <span id="case-java-evidence-span"></span>
 
@@ -350,8 +358,8 @@ Complete example · `java-bounded-repair/BoundedRepair.java`
 
 ## Reflection
 
-A calculator will cheerfully bill for four units when handed two boxes and two free items. On invoice A17 I’d put the units right by the amounts. If a unit is illegible, I’d flag it for a person before the software puts a price on the freebie.
+I’d show the receiving clerk 26 pieces and give accounts the two original rows. With a single green tick for the whole screen, someone in accounts might take a verified delivery count as approval of the bill.
 
 ## A question to consider
 
-Two lines have the same item, price and quantity. Which document would help you tell two deliveries from one line copied twice?
+A clearer scan shows that 30 is the price per carton and the two gifts are free. For these two rows alone, how many pieces should go on the delivery record and what amount should go to accounts? Which entry had to wait for the new scan?

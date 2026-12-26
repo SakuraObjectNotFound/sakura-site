@@ -7,8 +7,19 @@ tags: ["Java", "AI News", "spring-ai", "langchain4j"]
 draft: false
 summaryZh: "从请求约束、多态返回值到代理之间的传输，验证缺失、空值和数字类型。"
 ---
+A support agent asks whether a quote includes a discount. The screen shows zero for all three quotes. Keep a copy of what the tool returned in the test before changing the display code.
 
-Prepare three quotes. Omit the discount in one, use numeric zero in another and the string “0” in the third. Save the request schema, tool return and decoded object. The first quote is pending and the second explicitly has no discount. The contract decides the third. As soon as any two become indistinguishable, check whether the contract permits that conversion. The A2A example in section three uses a quantity and a reference number to show how to capture a JSON sample before decoding.
+| Incoming JSON | Contract for this exercise | Display |
+| --- | --- | --- |
+| `{}` | The quote is still pending | Awaiting quote |
+| `{"discount":0}` | Numeric zero means no discount | No discount |
+| `{"discount":"0"}` | Only numbers are accepted, so a string is invalid | Check discount format |
+
+The third row is a choice for this exercise. If a legacy contract allows strings, record the original type before applying the agreed conversion.
+
+Trace the second row. The schema declares a number, the tool sends an unquoted zero and the receiver reads numeric zero. That row is ready for display. Now try the first row. If the receiver has already filled in zero for the missing field, the screen has lost the clue it needs to show “Awaiting quote”.
+
+The three exercises stop at different points. Check whether a request setting leaks into the next call, whether the receiver can distinguish two kinds of result, and what the JSON looks like just before decoding.
 
 <span id="case-release-lab-structured-output-per-request"></span>
 
@@ -42,8 +53,8 @@ Capture JSON at a local test receiver before deserialization. Give it an integer
 
 ## Reflection
 
-The sales rep hasn’t entered a discount yet, but somewhere a helpful bit of software has pencilled in zero. I’d send three quotes through side by side, one with the field missing, one with numeric 0 and one with the string “0”. As soon as two look alike, I’d check what changed at that step.
+Those three zeroes look identical on the report, yet one original quote doesn’t even have a discount field. That’s the one I’d keep in the test. It catches the software filling out the form before the sales rep gets a turn.
 
 ## A question to consider
 
-When an older client can’t read the new format, what should it preserve so a colleague can tell “no discount” from “no quote yet”?
+The tool sent `{}` and the receiver produced numeric zero. Under the contract above, can the display choose the right wording from that number alone? What extra information would you ask the receiver to keep?

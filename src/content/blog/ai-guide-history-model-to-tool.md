@@ -10,18 +10,50 @@ updatedDate: "2026-12-26"
 draft: false
 summaryZh: "「周五能请假吗？」一句话从 Transformer 问到工具调用。看看模型什么时候读懂了你，什么时候才查得到假期余额。"
 ---
+“Can I take Friday off as paid leave?”
 
-## From predicting text to requesting a tool
+Suppose the assistant replies, “Yes, you have three days left.” Separate those two claims. Who looked up the three days? Who approved Friday off? With only the opening question in view, the assistant has no evidence for either one.
 
-The 2017 Transformer paper introduced an architecture built around attention. The 2020 RAG paper used retrieved external material during generation. The 2022 InstructGPT paper studied demonstrations and human feedback for instruction following. MCP, introduced in 2024, supplied a shared protocol for connecting applications to data and tools. These developments address different parts of a system that can coexist today.
+Try this on paper with a calendar, two pages from a fictional handbook and a simulated lookup. Cover the materials below. Each time you uncover one, revise the answer.
 
-## Try it
+## Put Friday on the calendar
 
-> Draw four boxes: interpreting the words, policy evidence, answer format and personal balance. The question is “Can I take Friday off?” Place “paid leave requires two days’ notice” and “sample balance: three days” into the appropriate boxes. Write down one fact you still need from the person asking.
+Today is Wednesday. The speaker adds, “I mean the day after tomorrow. I’ll apply today.” Now you know the date, how much time they want off and when they plan to apply. The calendar has one more detail in small print. Thursday is a holiday.
 
-## Check the result
+The 2017 Transformer paper introduced an architecture built around attention. Here’s a small reading problem to keep in mind. Which earlier words do you need to connect to “the day after tomorrow” to work out the date? Resolving that reference still leaves the company handbook and the employee’s account out of view.
 
-Put the policy in the evidence box and source the balance from an authorised lookup. An answer can use conclusion, supporting text and missing facts as its format. Ask which Friday the user means and when they plan to submit the request. Check whether the policy counts business days or calendar days. The organisation’s approval process decides whether leave is granted.
+## Turn the pages one at a time
+
+The 2020 RAG paper used retrieved material during generation. You get to pick the evidence. Is Wednesday too late to apply?
+
+- Page 4 says, “Apply for paid leave at least two days in advance.”
+- Page 9 says, “Count backwards in working days, skipping holidays. Exclude the day of leave. Applications are due by the second working day before it.”
+
+Page 4 alone lets you quote “two days.” It leaves the counting rule open. Add page 9 and count backwards from Friday. Skip the holiday on Thursday. Wednesday is the first working day and Tuesday is the second. Under these practice rules the deadline was Tuesday, so Wednesday is late. Assume Tuesday and Wednesday are both working days.
+
+Erase the holiday and count again. Thursday now counts as day one and Wednesday makes the deadline. Which square on the calendar changed the answer?
+
+## Your colleague wants a three-line reply
+
+The 2022 InstructGPT paper studied how demonstrations and human feedback affect instruction following. Try giving the assistant this writing instruction.
+
+> Use one line each for the conclusion, the evidence and what’s missing. Cite handbook pages. Leave personal details open until you can look them up.
+
+Put Thursday’s holiday back. Compare your draft with this one.
+
+> **Conclusion**　The usual deadline for taking this Friday off has passed.
+>
+> **Evidence**　Pages 4 and 9 require two working days’ notice. Thursday is a holiday, so the deadline was Tuesday.
+>
+> **Missing**　We haven’t checked your balance. Neither page says whether late applications are possible.
+
+## A lookup returns three days. Which line changes?
+
+MCP, introduced in 2024, supplies a common protocol for connecting applications to data and tools. In this exercise the tool can only read a leave balance. The service has checked that this employee can see their own account. Put the simulated result next to your draft. It reads “Paid leave available, 3 days.”
+
+The last line can now say, “You have three days left. We still need to check whether you can apply late.” The deadline in line one stands. The lookup contains no application or approval. Taking the day off still requires the company’s leave process.
+
+Cover the four dates in the history and trace each part of the reply backwards. Friday came from the conversation, Tuesday from the handbook and calendar, the three lines from a writing instruction, and the three days from an authorised lookup. Circle any claim you can’t trace.
 
 ## Sources
 
@@ -33,8 +65,8 @@ Put the policy in the evidence box and source the balance from an authorised loo
 
 ## Reflections
 
-When I put “Can I take Friday off?” into those four boxes, my eye goes straight to the balance. The example gives me three days to spare, and I haven’t even asked which Friday. I’d read a bit further past “two days’ notice” in the handbook, too. The request still needs someone’s approval.
+When I see “three days left,” the word I most want to cross out is “Yes.” That slip of paper arrived last and looks wonderfully official. I can turn it over as many times as I like. It doesn’t even mention Friday.
 
 ## A question to consider
 
-You apply on Wednesday to take Friday off. Thursday is a holiday and you have three days of leave left. What wording would you look for in the handbook to tell whether you applied in time?
+Suppose the balance lookup times out. Your colleague still needs to know whether there’s time to apply today. Which sentence of your draft can you keep, and how would you rewrite the last line?

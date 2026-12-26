@@ -9,8 +9,13 @@ draft: false
 summaryZh: "把词元、上下文窗口和示例放到一次可重复的提示词实验中。"
 ai: {"kind": "glossary"}
 ---
-
 Put “leave absent dates blank” at the top of a page and ask about an undated email. Move only the rule to the end. Then add a worked example with an empty date. Save each complete input and answer. Check what reached the model before judging compliance.
+
+Start with a short control. Ask for the item, delivery date and person who signed for it. Leave the date blank if it is missing.
+
+> Two boxes of sample books delivered to reception. Signed for by Lin.
+
+Expect two boxes of sample books, a blank date and Lin. Delete the last sentence and try again. The name should now be blank too. Restore the original email and move just the instruction to the end. If the first and third runs both leave the date blank, check that both kept Lin. Scoring only the date could reward a missing sentence.
 
 ## Test length and position separately
 
@@ -50,8 +55,8 @@ To convert “sent on Monday, tracking number pending” into a service record, 
 
 ## Reflection
 
-The most useful thing about this letter is the date it never gives. An empty cell earns full credit. I would also copy the last sentence onto the checklist. An encouraging blank is less impressive if the end of the letter quietly fell out of the request.
+I’d put Lin next to the blank date on the checklist. The email never gives a date, so a blank is right. Lin’s name is there in black and white, right at the end. That gives me a way to check whether the last line survived.
 
 ## A question to consider
 
-Your example leaves no room for the signature at the end of the original email. Which part would you shorten before trying again?
+You add a worked example. The date is still blank but Lin has disappeared. Which part of the recorded request would you inspect, and what words would you look for?

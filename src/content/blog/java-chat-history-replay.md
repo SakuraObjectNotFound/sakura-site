@@ -8,60 +8,53 @@ tags: ["Java", "AI", "Chat Sessions", "AI News", "langchain4j"]
 draft: false
 summaryZh: "沿着消息角色、部件顺序和摘要边界，重建一次带附件的提问。"
 ---
+A customer says, “Quote the price on the right.” The picture is right there in message 5, yet the history sent to the model contains only text. Should you ask for a new upload or check the summary first?
 
-An image is followed by “old price on the left” and “quote the right one”. Concatenating the text and moving the image last preserves every word but can change the reference. Number turns, messages and parts separately. Start replay at the summary boundary and inspect the first raw message the model receives.
+Lay out four slips of paper. The old summary covers messages 1 through 3. Here’s what comes next.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-roles`, run `java SessionRoles.java` and compare the result with `expected.txt`. The six sections with source paths have runnable examples in the archive. To reproduce the two simultaneous opening messages, use your own session store and two writers.
+| Message | Original content |
+| --- | --- |
+| 4 | Estimate only |
+| 5 | A picture with one price on each side |
+| 6 | The old price is on the left. Quote the one on the right. |
+| 7 | Include shipping too. |
 
-<span id="case-java-session-roles"></span>
+Suppose the summarizer gets only 4 and 6. If it marks everything through 6 as covered, the next replay will pick up only 7 even after the picture arrives. Keep the summary boundary at 4, the last consecutive message. The original history can then supply 5, 6 and 7 in order. Keep the instruction in message 4 in the summary too. A gap-free sequence won’t rescue an omitted instruction.
 
-## A public source link without a debug transcript
+First compare the last ID covered by the summary with the first raw message after it. Then check the positions of the pictures and captions within each message. If message 5 is present but the attachment fails to open, moving the boundary back won’t restore the picture.
 
-One lookup produces a question, a debug line, a tool result and an answer. Readers want a public source they can inspect. Associate a public reference with the answer and see which records survive rendering.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-summary-range`, run `java SessionSummaryRange.java` and compare the result with `expected.txt`. For the exercise on source links, run `java SessionRoles.java` in `java-session-roles`. The six sections with source paths have runnable examples in the archive. To reproduce the two simultaneous opening messages, use your own session store and two writers.
+
+<span id="case-java-session-summary-range"></span>
+
+## A summary through six that skipped five
+
+The current summary ends at three. An update sees four and six and wants to advance the watermark to six. Will a late fifth message reach the next context? Compare maximum and contiguous watermarks.
 
 ```java
-import java.util.*;
-
-public class SessionRoles {
-  static String visible(String kind, String body) {
-    return Set.of("user.text", "assistant.text").contains(kind) ? body : "";
-  }
-
-  public static void main(String[] args) {
-    var actual1 = visible("assistant.text", "Done");
-    if (!Objects.equals(actual1, "Done")) throw new AssertionError("case 1: " + actual1);
-    System.out.println(actual1);
-    var actual2 = visible("tool.debug", "details");
-    if (!Objects.equals(actual2, "")) throw new AssertionError("case 2: " + actual2);
-    System.out.println(actual2);
-
-    record Event(String id, String kind, String text) {}
-    var source = Map.of("m4", "guide-2");
-    for (var e : List.of(new Event("m1","user.text","When?"),
-                         new Event("m2","tool.debug","trace"),
-                         new Event("m3","tool.result","raw row"),
-                         new Event("m4","assistant.text","Friday"))) {
-        String body = visible(e.kind(), e.text());
-        if (body.isEmpty()) continue;
-        String ref = source.get(e.id());
-        System.out.println(body + (ref == null ? "" : " [" + ref + "]"));
-    }
-  }
+var available = List.of(4, 6);
+var complete = List.of(4, 5, 6, 7);
+int through = 3;
+for (int n : available) {
+    if (n != through + 1) break;
+    through = n;
 }
+System.out.println(suffix(Collections.max(available), complete));
+System.out.println(through + " " + suffix(through, complete));
 ```
+
+**Output**
 
 ```text
-Done
-
-When?
-Friday [guide-2]
+[7]
+4 [5, 6, 7]
 ```
 
-The middle events leave the rendering path before references are attached. The fourth looks up a public guide by its own message ID. Another tool call inserted in the middle would shift array positions while leaving that association intact.
+Advancing to the maximum leaves only seven in the tail. Five disappears from both summary and original text. Stopping at four makes five, six and seven available after recovery. Six may need processing again, but coverage remains explicit.
 
-Filter the source table for the reader as well. Reuse the public view for transcript exports and test with a debug event between visible messages to check that the export matches the page.
+Summarize only the continuous range and save its text and endpoint together. If earlier messages can change, include a source revision so a late summary cannot supersede newer edits.
 
-Complete example · `java-session-roles/SessionRoles.java`
+Complete example · `java-session-summary-range/SessionSummaryRange.java`
 
 <span id="case-java-session-sequence"></span>
 
@@ -123,6 +116,88 @@ Update just the failed slot on retry and keep a readable description. When a res
 
 Complete example · `java-session-part-order/SessionPartOrder.java`
 
+<span id="case-java-session-turn-window"></span>
+
+## A three-turn window with room for one
+
+The window asks for three recent turns with ten units reserved for history. Their costs are two, nine and three. Keep a contiguous suffix, then replace the last turn with a very long attachment summary.
+
+```java
+var turns = List.of("first", "middle", "last");
+for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
+    int left = 10, keep = 0;
+    for (int j = costs.length - 1; j >= 0 && costs[j] <= left; j--) {
+        left -= costs[j];
+        keep++;
+    }
+    System.out.println(tail(turns, keep) + " " + left);
+}
+```
+
+**Output**
+
+```text
+[last] 7
+[] 10
+[middle, last] 0
+```
+
+Seven units remain in the first case. The earliest turn fits, but skipping the middle could lose the subject of the final turn. An empty list in the second case signals a decision for the caller. The last case fits two turns exactly.
+
+Reserve space separately for the current question. For an oversized prior turn, keep the necessary conclusions and sources and recount the request. Ask for a narrower attachment or question if it still exceeds the limit.
+
+Complete example · `java-session-turn-window/SessionTurnWindow.java`
+
+<span id="case-java-session-roles"></span>
+
+## A public source link without a debug transcript
+
+One lookup produces a question, a debug line, a tool result and an answer. Readers want a public source they can inspect. Associate a public reference with the answer and see which records survive rendering.
+
+```java
+import java.util.*;
+
+public class SessionRoles {
+  static String visible(String kind, String body) {
+    return Set.of("user.text", "assistant.text").contains(kind) ? body : "";
+  }
+
+  public static void main(String[] args) {
+    var actual1 = visible("assistant.text", "Done");
+    if (!Objects.equals(actual1, "Done")) throw new AssertionError("case 1: " + actual1);
+    System.out.println(actual1);
+    var actual2 = visible("tool.debug", "details");
+    if (!Objects.equals(actual2, "")) throw new AssertionError("case 2: " + actual2);
+    System.out.println(actual2);
+
+    record Event(String id, String kind, String text) {}
+    var source = Map.of("m4", "guide-2");
+    for (var e : List.of(new Event("m1","user.text","When?"),
+                         new Event("m2","tool.debug","trace"),
+                         new Event("m3","tool.result","raw row"),
+                         new Event("m4","assistant.text","Friday"))) {
+        String body = visible(e.kind(), e.text());
+        if (body.isEmpty()) continue;
+        String ref = source.get(e.id());
+        System.out.println(body + (ref == null ? "" : " [" + ref + "]"));
+    }
+  }
+}
+```
+
+```text
+Done
+
+When?
+Friday [guide-2]
+```
+
+The middle events leave the rendering path before references are attached. The fourth looks up a public guide by its own message ID. Another tool call inserted in the middle would shift array positions while leaving that association intact.
+
+Filter the source table for the reader as well. Reuse the public view for transcript exports and test with a debug event between visible messages to check that the export matches the page.
+
+Complete example · `java-session-roles/SessionRoles.java`
+
 <span id="case-java-session-attachments"></span>
 
 ## The upload fits, but will the expanded data fit?
@@ -163,69 +238,6 @@ LangChain4j 1.15.1 includes a concurrency fix in ChatMemoryService.getOrCreateCh
 
 Use an empty test store, one conversation identifier and a counter in the memory factory. Release two waiting tasks from the same starting signal and have both request that identifier. Record the identifier and instance the factory creates. Repeat with separate identifiers as a control. Establish the creation behaviour first. Ordering concurrent message writes needs a separate test and an explicit application contract.
 
-<span id="case-java-session-summary-range"></span>
-
-## A summary through six that skipped five
-
-The current summary ends at three. An update sees four and six and wants to advance the watermark to six. Will a late fifth message reach the next context? Compare maximum and contiguous watermarks.
-
-```java
-var available = List.of(4, 6);
-var complete = List.of(4, 5, 6, 7);
-int through = 3;
-for (int n : available) {
-    if (n != through + 1) break;
-    through = n;
-}
-System.out.println(suffix(Collections.max(available), complete));
-System.out.println(through + " " + suffix(through, complete));
-```
-
-**Output**
-
-```text
-[7]
-4 [5, 6, 7]
-```
-
-Advancing to the maximum leaves only seven in the tail. Five disappears from both summary and original text. Stopping at four makes five, six and seven available after recovery. Six may need processing again, but coverage remains explicit.
-
-Summarize only the continuous range and save its text and endpoint together. If earlier messages can change, include a source revision so a late summary cannot supersede newer edits.
-
-Complete example · `java-session-summary-range/SessionSummaryRange.java`
-
-<span id="case-java-session-turn-window"></span>
-
-## A three-turn window with room for one
-
-The window asks for three recent turns with ten units reserved for history. Their costs are two, nine and three. Keep a contiguous suffix, then replace the last turn with a very long attachment summary.
-
-```java
-var turns = List.of("first", "middle", "last");
-for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
-    int left = 10, keep = 0;
-    for (int j = costs.length - 1; j >= 0 && costs[j] <= left; j--) {
-        left -= costs[j];
-        keep++;
-    }
-    System.out.println(tail(turns, keep) + " " + left);
-}
-```
-
-**Output**
-
-```text
-[last] 7
-[] 10
-[middle, last] 0
-```
-
-Seven units remain in the first case. The earliest turn fits, but skipping the middle could lose the subject of the final turn. An empty list in the second case signals a decision for the caller. The last case fits two turns exactly.
-
-Reserve space separately for the current question. For an oversized prior turn, keep the necessary conclusions and sources and recount the request. Ask for a narrower attachment or question if it still exceeds the limit.
-
-Complete example · `java-session-turn-window/SessionTurnWindow.java`
-
 ## Sources
 
 - [Java 17 · Set](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/Set.html)
@@ -235,8 +247,8 @@ Complete example · `java-session-turn-window/SessionTurnWindow.java`
 
 ## Reflection
 
-“Use the price on the right” without the picture is about as helpful as “Meet me at the usual place.” Before shortening this history I’d check that the attachment still opens, sits in the right place and keeps its “estimate only” instruction.
+“Quote the price on the right” without the picture is about as helpful as “Meet me at the usual place.” I’d put the end of the summary beside the first raw message. Even when the numbers line up, I still want to see “estimate only” in there.
 
 ## A question to consider
 
-The quote image has expired but a price survives in the summary. What would you ask the customer to send before acting on it?
+The picture in message 5 has arrived. The summary still ends at 4. Which original messages would you send to the model, and in what order? If the attachment has expired, where would you pause?
