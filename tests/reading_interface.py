@@ -922,6 +922,26 @@ class ReadingInterface(unittest.TestCase):
             field.fill('2048')
             expect(page.locator('#library-results a').first).to_have_attribute('href', prefix + '/play/2048/')
 
+    def test_menu_destinations_and_mixed_search(self):
+        page = self.page
+        for width, prefix, query, destination in [
+            (390, '/zh/', '算法题库', 'ai/lab/algorithms/'),
+            (1280, '/', 'sign in', 'account/?view=login#account'),
+        ]:
+            page.set_viewport_size({'width': width, 'height': 820})
+            page.goto(self.base + prefix)
+            toggle = page.locator('#nav-toggle' if width < 1021 else '#section-toggle')
+            toggle.press('Enter')
+            expect(page.locator('#section-list')).to_be_visible()
+            page.keyboard.press('Escape')
+            expect(toggle).to_be_focused()
+            field = page.locator('#library-search')
+            field.fill(query)
+            expect(page.locator('#library-results a').first).to_have_attribute('href', prefix + destination)
+            field.fill('Java')
+            expect(page.locator('#library-results a[href*="/labs/java-api/"]')).to_be_visible()
+            expect(page.locator('#library-results a[href*="/blog/"]').first).to_be_visible()
+
     def test_responsive_navigation(self):
         page = self.page
         page.goto(self.base + "/blog/java-mcp-skills-introduction/")

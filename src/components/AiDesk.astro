@@ -45,9 +45,10 @@ const guides = posts.filter(p => p.data.ai?.kind === 'guide').sort((a, b) => a.d
 const groups = topics.map(topic => ({
   ...topic, entries: guides.filter(p => p.data.ai?.kind === 'guide' && p.data.ai.topic === topic.key),
 })).filter(group => group.entries.length);
+const tabIcons = {news:'newspaper',glossary:'book-open',handbook:'bookmark',lab:'square-terminal',roles:'list-checks',guides:'lightbulb'};
 const tabs = [
-  { path: base, title: label('概览', 'Overview'), active: !view },
-  ...Object.entries(sections).map(([key, item]) => ({ path: base + key + '/', title: item[lang], active: view === key })),
+  { icon:'blocks', path: base, title: label('概览', 'Overview'), active: !view },
+  ...Object.entries(sections).map(([key, item]) => ({ icon:tabIcons[key as keyof typeof tabIcons], path: base + key + '/', title: item[lang], active: view === key })),
 ];
 const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => ({
   key, ...sections[key], posts: posts.filter(p => p.data.ai && sectionOf(p.data.ai) === key)
@@ -63,12 +64,12 @@ const latest = highlights[0];
   <div class="shell ai-desk">
     <header class="desk-head">
       {view && <a href={base}>{desk}</a>}
-      <h1>{title}</h1>
+      <h1><span class="section-mark" aria-hidden="true"><Icon name="sparkles" size={23}/></span>{title}</h1>
       <p>{intro}</p>
     </header>
     <nav class="desk-tabs" aria-label={desk}>
-      {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}>{tab.title}</a>)}
-      <a href={base + "codex-reset/"}>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
+      {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}><Icon name={tab.icon} size={16}/>{tab.title}</a>)}
+      <a href={base + "codex-reset/"}><Icon name="clock-3" size={16}/>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
     {!view && <nav class="desk-workshops" aria-label={label('动手实践','Hands-on practice')}>
       {[

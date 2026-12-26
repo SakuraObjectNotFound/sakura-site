@@ -1,3 +1,4 @@
+import { navigation } from '../data/navigation';
 import { attachAssistant } from './library-assistant';
 import { articleHref, loadLibrary, topicName, type ArticleRecord, type Chapter } from '../data/reader';
 
@@ -11,8 +12,9 @@ const zh = lang === 'zh';
 const home = location.pathname===(zh?'/zh/':'/');
 const shared = document.documentElement.classList.contains('utility-page');
 const updateAssistant = home ? attachAssistant(search, lang) : () => {};
-const labels:Record<string,string> = zh ? {tools:'工具箱',games:'游戏厅',problems:'练习',samples:'对比实验'} :
-  {tools:'Toolbox',games:'Arcade',problems:'Practice',samples:'Experiments'};
+const destinations = Object.values(navigation(zh));
+const labels:Record<string,string> = zh ? {pages:'直达',tools:'工具箱',games:'游戏厅',problems:'练习',samples:'对比实验'} :
+  {pages:'Open page',tools:'Toolbox',games:'Arcade',problems:'Practice',samples:'Experiments'};
 type Extra = [string,string,string,string];
 type Data = [ArticleRecord[],Extra[]];
 let pending: Promise<Data>|undefined;
@@ -29,14 +31,38 @@ function catalogue(){
   return pending;
 }
 let scope='all';
-function resource([title,href,kind]:Extra){
+const icons:Record<string,string>={tools:'blocks',games:'gamepad-2',problems:'code-xml',samples:'flask-conical'};
+function icon(name:string) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg'),use=document.createElementNS(ns,'use');
+  svg.setAttribute('class','ui-icon');
+  svg.setAttribute('width','17'); svg.setAttribute('height','17');
+  svg.setAttribute('stroke','currentColor'); svg.setAttribute('stroke-width','1.8');
+  svg.setAttribute('stroke-linecap','round'); svg.setAttribute('stroke-linejoin','round');
+  svg.setAttribute('fill','none');svg.setAttribute('aria-hidden','true');
+  use.setAttribute('href','/design/icons.svg#'+name);
+  svg.append(use);
+  return svg;
+}
+function resource([title,href,kind]:Extra, symbol=icons[kind]){
   const li=document.createElement('li'),link=document.createElement('a');
   const name=document.createElement('span'),meta=document.createElement('small');
   link.href=(zh?'/zh/':'/')+href;
   name.textContent=title;
   meta.textContent=labels[kind];
-  link.append(name,meta);li.append(link);
+  if(kind==='pages')link.dataset.direct='';
+  link.append(icon(symbol),name,meta);li.append(link);
   return li;
+}
+// The first batch offers distinct destinations. Later batches keep the full ranking.
+function firstPage<T extends {score:number;group:string}>(items:T[]) {
+  if (scope!=='all'||items.length<2) return items;
+  const chosen=new Set<T>([items[0]]);
+  for(const group of ['pages','series','problems','articles','reading','tools','games']) {
+    const hit=items.find(entry=>entry.group===group);
+    if (hit) chosen.add(hit);
+  }
+  return [...chosen,...items.filter(item=>!chosen.has(item))];
 }
 const batch = 8;
 let limit = batch;
@@ -85,7 +111,7 @@ function result(row: ArticleRecord, chapter?: Chapter) {
   name.textContent = row.title;
   const meta = document.createElement('small');
   meta.textContent = chapter ? section(row) + ' · ' + chapter[1] : row.byline || section(row);
-  link.append(name, meta);
+  link.append(icon(row.record?'flask-conical':row.id.startsWith('reading:')?'book-open':row.ai?'sparkles':'newspaper'),name,meta);
   li.append(link);
   return li;
 }
@@ -98,6 +124,7 @@ async function update() {
   else url.searchParams.delete('q');
   if (home && url.href !== location.href) history.replaceState(history.state, '', url);
   results.hidden = !query;
+  if (limit===batch) results.scrollTop=0;
   updateAssistant();
   more.hidden = true;
   list.replaceChildren();
@@ -112,6 +139,14 @@ async function update() {
       const group=row.record?'samples':row.id.startsWith('reading:')?'reading':'articles';
       return scope==='all'||scope===group ? [{score,group,create:()=>result(row,chapter)}] : [];
     });
+    if(scope==='all'||scope==='pages'){
+      for(const {label,href,keys,icon} of destinations){
+        const tags=normalize(keys);
+        if(needle.length<2 || !words.every(w=>tags.includes(w))) continue;
+        const exact=normalize(label)===needle || tags.split(' ').includes(needle);
+        matches.push({score:exact?10:2,group:'pages',create:()=>resource([label,href,'pages',keys],icon)});
+      }
+    }
     for(const item of extras){
       const [title,,group,keys]=item;
       if(scope!=='all'&&scope!==group)continue;
@@ -120,18 +155,23 @@ async function update() {
       const fields=normalize([title,keys,labels[group]].join(' '));
       if(number||words.every(w=>fields.includes(w)))matches.push({
         score:number || label===needle || label.replace(/^\d+\s+/,'')===needle?8:label.startsWith(needle)?5:label.includes(needle)?3:1,
-        group,create:()=>resource(item)
+        group:group==='samples'?'series':group,create:()=>resource(item)
       });
     }
     matches.sort((a,b)=>Number(a.group==='samples')-Number(b.group==='samples')||b.score-a.score);
     summary.textContent = matches.length
       ? (zh ? '找到 ' + matches.length + ' 项' : matches.length + (matches.length === 1 ? ' result' : ' results'))
       : (zh ? '没有找到结果，换个关键词或选择全部。' : 'No matches. Try a title, author or topic.');
-    list.replaceChildren(...matches.slice(0, limit).map(entry=>entry.create()));
+    list.replaceChildren(...firstPage(matches).slice(0, limit).map(entry=>entry.create()));
     more.hidden = matches.length <= limit;
     more.textContent = zh ? '显示更多' : 'Show more';
   } catch {
     if (seq !== revision) return;
+    if(scope==='all'||scope==='pages'){
+      for(const {label,href,keys,icon} of destinations){
+        if(normalize(keys).includes(normalize(query)))list.append(resource([label,href,'pages',keys],icon));
+      }
+    }
     summary.textContent = zh ? '目录加载失败，仍可浏览下方选文。' : 'Search is unavailable. You can still browse the selections below.';
     more.hidden = false;
     more.textContent = zh ? '重试' : 'Retry';
@@ -146,7 +186,12 @@ for (const tab of results.querySelectorAll<HTMLButtonElement>('[data-scope]')){
     void update();
   };
 }
+function allScopes(){
+  scope='all';
+  results.querySelectorAll<HTMLElement>('[data-scope]').forEach(tab=>tab.setAttribute('aria-pressed',String(tab.dataset.scope==='all')));
+}
 function clear() {
+  allScopes();
   search.value = '';
   limit = batch;
   void update();
@@ -165,6 +210,7 @@ more.addEventListener('click', async () => {
 });
 search.addEventListener('input', event => {
   if ((event as InputEvent).isComposing) return;
+  if (!search.value.trim()) allScopes();
   limit = batch;
   void update();
 });

@@ -72,7 +72,7 @@ const labs: Record<string, [string, Control[], string]> = {
 };
 const lab = labs[slug];
 ---
-{lab && <aside class="science-lab" data-lab={slug} data-locale={lang} hidden aria-label={lab[0]}>
+{lab && <aside id="experiment" class="science-lab" data-lab={slug} data-locale={lang} hidden aria-label={lab[0]}>
   <div class="lab-top"><strong>{lab[0]}</strong><button type="button">{t('恢复示例','Reset')}</button></div>
   {lab[1].map(([label, min, max, value, unit]) =>
     <label><span>{label}</span><b>{value} {unit}</b><input type="range" min={min} max={max} value={value} data-unit={unit} aria-label={label} /></label>)}

@@ -13,7 +13,7 @@ const description=zh?'按专题浏览实验样本，动手核对两组输入和�
 ---
 <BaseLayout {title} {description} lang={zh?'zh':'en'}>
  <section class="shell section experiment-list">
-  <h1>{title}</h1><p>{description}</p>
+  <h1><span class="section-mark" aria-hidden="true"><Icon name="flask-conical" size={23}/></span>{title}</h1><p>{description}</p>
   <div>{Object.entries(series).map(([id,n],i)=><a href={(zh?'/zh/':'/')+'labs/'+id+'/'}>
     <Icon name={['braces','code-xml','binary','square-terminal','blocks','clock-3'][i]} size={24}/>
     <h2>{n[zh?0:1]}</h2><p>{labs[id as keyof typeof labs][zh?'zh':'en'][0]}</p>

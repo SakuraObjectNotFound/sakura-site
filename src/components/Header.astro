@@ -4,7 +4,7 @@ import AccountNav from './AccountNav.astro';
 import Icon from './Icon.astro';
 import LibrarySearch from './LibrarySearch.astro';
 import { SITE_TITLE } from '../consts';
-import { problemCount } from '../lab/problems';
+import { navigation } from '../data/navigation';
 interface Props { sectionHref?: string; sharedSection?: boolean; alternatePath?: string }
 const {sectionHref, sharedSection=false, alternatePath}=Astro.props;
 const path=Astro.url.pathname;
@@ -13,53 +13,44 @@ const lang=zh?'zh':'en';
 const t=(a:string,b:string)=>zh?a:b;
 const home=zh?'/zh/':'/';
 const active=(sectionHref??path).replace(/^\/zh\//,'/').slice(1);
-const groups=[
-  ['', [
-    ['','house',t('首页','Home')], ['account/#saved','bookmark',t('我的收藏','Saved')],
-    ['account/#recent','history',t('最近浏览','Recent')],
-  ]],
-  [t('阅读','Explore'),[
-    ['blog/','newspaper',t('技术文章','Tech articles')],['ai/','sparkles',t('AI 专栏','AI Desk')],
-    ['reading/','book-open',t('阅读室','Reading Room')],
-  ]],
-  [t('动手练习','Practice'),[
-    ['ai/lab/algorithms/','code-xml',t('算法题库','Algorithms')],['ai/lab/code/','square-terminal',t('代码实训','Code lab')],
-    ['labs/','flask-conical',t('对比实验','Experiments')],['tool/','blocks',t('工具箱','Toolbox')],
-  ]],
-  [t('社区','Community'),[
-    ['forum/','messages-square',t('论坛','Forum')],['play/','gamepad-2',t('游戏厅','Arcade')],
-    ['projects/','folder-git-2',t('开源项目','Projects')],
-  ]]
+const n = navigation(zh);
+const primary = [n.blog,n.ai,n.reading,n.bank,n.labs,n.tools,n.forum,n.games];
+const sections = [
+  [t('我的空间','Personal'),[n.saved,n.recent,n.account]],
+  [t('实践与项目','Create'),[n.code,n.projects]],
+  [t('站点信息','Site'),[n.about,n.contact,n.privacy]]
 ] as const;
-const items=groups.flatMap(([,rows])=>[...rows] as (readonly string[])[]);
-const selected=items.filter(([href])=>href?active.startsWith(href):!active).sort((a,b)=>b[0].length-a[0].length)[0];
-const current=selected?.[2]??(active.startsWith('account/')?t('个人中心','Account'):active.startsWith('admin/')?t('管理','Admin'):SITE_TITLE);
+const selected = [...primary,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
+  .filter(i=>active.startsWith(i.href)).sort((a,b)=>b.href.length-a.href.length)[0];
+const shortcuts = [n.home,n.reading,n.bank,n.tools];
+const current = (i:typeof n.blog)=>i===selected||(!active&&i===n.home);
 const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
-<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-3">
+<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-4">
  <a class="brand header-home" href={home} aria-label={SITE_TITLE+' '+t('首页','home')}><span class="brand-mark" aria-hidden="true">404</span><span class="brand-text">{SITE_TITLE}</span></a>
  <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
-  {groups.map(([title,rows])=><div class="nav-group">
-    {title&&<p>{title}</p>}
-    {rows.map(([href,icon,label])=><a class="nav-link" title={label} href={home+href} aria-current={selected?.[0]===href?active===href?'page':'location':undefined}>
-      <Icon name={icon}/><span>{label}</span>{href==='ai/lab/algorithms/'&&<small>{problemCount}</small>}
+  <div class="primary-links">
+   {primary.map(item=><a class="nav-link" href={home+item.href} title={item.label} aria-current={current(item)?active===item.href?'page':'location':undefined}>
+     <Icon name={item.icon} size={18}/><span>{zh&&item===n.blog?'技术':zh&&item===n.bank?'题库':zh&&item===n.labs?'实验':zh&&item===n.tools?'工具':zh&&item===n.games?'游戏':item.label}</span>
+   </a>)}
+  </div>
+  <button type="button" id="section-toggle" aria-expanded="false" aria-controls="section-list" class:list={[{selected:selected&&!primary.includes(selected)}]}>{t('更多','More')} <Icon name="menu" size={16}/></button>
+  <div class="section-list" id="section-list">
+   {sections.map(([title,items],i)=><div class="nav-group">
+    <p>{title}</p>
+    {items.map(item=><a class="nav-link" href={home+item.href} aria-current={current(item)?'page':undefined}>
+      <Icon name={item.icon}/><span>{item.label}</span>
     </a>)}
-  </div>)}
-  <div class="nav-group nav-end">
-   {!sharedSection&&<a class="nav-link" data-admin-link hidden href={home+'admin/'} title={t('管理','Admin')}><Icon name="settings-2"/><span>{t('管理','Admin')}</span></a>}
-   <a class="nav-link" href={home+'account/'} title={t('个人中心','Account')}><Icon name="user-round"/><span>{t('个人中心','Account')}</span></a>
+    {i===0&&!sharedSection&&<a class="nav-link" data-admin-link hidden href={home+'admin/'}><Icon name="settings-2"/><span>{t('管理','Admin')}</span></a>}
+   </div>)}
   </div>
  </nav>
  <div class="desk-bar">
-  <div class="desk-location">
-   <button type="button" id="rail-toggle" aria-expanded="true" aria-controls="site-nav" aria-label={t('收放侧栏','Toggle sidebar')}><Icon name="panel-left"/></button>
-   <span>{current}</span>
-  </div>
   <div class="desk-search">
    <div role="search" class="front-search">
     <label class="site-search-link" for="library-search">
       <Icon name="search" size={18}/>
-      <input type="search" id="library-search" maxlength="100" autocomplete="off" aria-label={t('搜索全站','Search site')} aria-controls="library-results" placeholder={t('搜索文章、题目、工具…','Find articles, problems, tools…')}/>
+      <input type="search" id="library-search" maxlength="100" autocomplete="off" aria-label={t('搜索全站','Search site')} aria-controls="library-results" placeholder={t('搜资料、题号、工具','Search the site')}/>
       <kbd aria-hidden="true">/</kbd>
     </label>
     <button type="button" data-search-close aria-label={t('关闭搜索','Close search')}><Icon name="x"/></button>
@@ -74,7 +65,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
   </div>
  </div>
  <div class="phone-bar">
-  {[items[0],items[5],items[6],items[9]].map(([href,icon],i)=><a href={home+href} aria-current={selected?.[0]===href?'page':undefined}><Icon name={icon} size={21}/>{[t('首页','Home'),t('阅读','Read'),t('练习','Practice'),t('工具','Tools')][i]}</a>)}
+  {shortcuts.map(({href,icon},i)=><a href={home+href} aria-current={current(shortcuts[i])?'page':undefined}><Icon name={icon} size={21}/>{[t('首页','Home'),t('阅读','Read'),t('题库','Practice'),t('工具','Tools')][i]}</a>)}
   <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t('打开菜单','Open menu')} data-label-open={t('关闭菜单','Close menu')} data-label-close={t('打开菜单','Open menu')}><Icon name="menu" size={21}/>{t('更多','More')}</button>
  </div>
 </header>

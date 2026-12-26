@@ -1,0 +1,31 @@
+/** Shared destinations for the masthead, mobile menu and local search. */
+export function navigation(zh: boolean) {
+  const item = (href:string, icon:string, cn:string, en:string, keys = '') =>
+    ({href, icon, label:zh ? cn : en, keys:[cn,en,keys].join(' ')});
+  return {
+    blog:item('blog/','newspaper','技术文章','Tech','博客 技术 Java blog articles'),
+    ai:item('ai/','sparkles','AI 专栏','AI','人工智能 资讯 AI Desk'),
+    reading:item('reading/','book-open','阅读室','Reading','读书 文学 故事 library'),
+    bank:item('ai/lab/algorithms/','code-xml','算法题库','Problems','算法 刷题 做题 练习 algorithms practice'),
+    labs:item('labs/','flask-conical','对比实验','Labs','实验室 样本 experiments compare'),
+    tools:item('tool/','blocks','工具箱','Tools','在线工具 toolbox'),
+    forum:item('forum/','messages-square','论坛','Forum','社区 讨论 发帖 community'),
+    games:item('play/','gamepad-2','游戏厅','Games','小游戏 arcade play'),
+    home:item('','house','首页','Home','发现'),
+    saved:item('account/#saved','bookmark','我的收藏','Saved','书架 书签 收藏夹 bookmarks'),
+    recent:item('account/#recent','history','最近浏览','Recent','历史记录 最近打开 history'),
+    code:item('ai/lab/code/','square-terminal','代码实训','Code lab','运行代码 草稿 编程 editor coding'),
+    projects:item('projects/','folder-git-2','开源项目','Projects','GitHub 源码 repositories'),
+    account:item('account/','user-round','个人中心','Account','账号 账户 个人资料 profile'),
+    login:item('account/?view=login#account','user-round','登录','Sign in','登陆 login log in'),
+    register:item('account/?view=register#account','user-round','注册','Register','sign up'),
+    about:item('about/','lightbulb','关于本站','About'),
+    contact:item('contact/','messages-square','联系站长','Contact'),
+    privacy:item('privacy/','file-key','隐私说明','Privacy'),
+  };
+}
+
+export const readingIcons = {
+  technology:'square-terminal', essays:'newspaper',
+  'short-fiction':'book-open', 'chinese-fables':'lightbulb'
+} as const;

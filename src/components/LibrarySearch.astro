@@ -2,7 +2,7 @@
 interface Props { lang: 'zh' | 'en' }
 const zh = Astro.props.lang === 'zh';
 const home = Astro.url.pathname===(zh?'/zh/':'/');
-const scopes=zh?['全部','文章','阅读室','题目','工具','游戏','样本']:['All','Articles','Reading','Practice','Tools','Games','Samples'];
+const scopes=zh?['全部','直达','文章','阅读室','题目','工具','游戏','样本']:['All','Pages','Articles','Reading','Practice','Tools','Games','Samples'];
 ---
 {home && <><div data-sakura-intro hidden>
   <button type="button" aria-controls="sakura-question">{zh ? '问 Sakura' : 'Ask Sakura'}</button>
@@ -41,7 +41,7 @@ const scopes=zh?['全部','文章','阅读室','题目','工具','游戏','样�
     <button type="button" data-clear-query>{zh ? '清空搜索' : 'Clear search'}</button>
   </div>
   <div class="result-tabs">
-    {['all','articles','reading','problems','tools','games','samples'].map((key,i)=><button type="button" data-scope={key} aria-pressed={i===0?'true':'false'}>{scopes[i]}</button>)}
+    {['all','pages','articles','reading','problems','tools','games','samples'].map((key,i)=><button type="button" data-scope={key} aria-pressed={i===0?'true':'false'}>{scopes[i]}</button>)}
   </div>
   <ul></ul>
   <button type="button" class="button" data-more-results hidden></button>

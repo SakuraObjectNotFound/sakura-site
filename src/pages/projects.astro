@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { projects } from '../data/projects';
 import { GITHUB_URL } from '../consts';
@@ -9,7 +10,7 @@ import { GITHUB_URL } from '../consts';
   description="Three GitHub repositories, one Spring Boot RAG demo, and the source behind the page you are reading."
 >
   <section class="shell page-head">
-    <h1>Open-source projects</h1>
+    <h1><span class="section-mark" aria-hidden="true"><Icon name="folder-git-2" size={23}/></span>Open-source projects</h1>
     <p>
       Want to see how this page works? Start with sakura-site. For a model that has to read before answering, open the Spring Boot example. My profile is the third door.
     </p>

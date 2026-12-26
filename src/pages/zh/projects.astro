@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { projects } from '../../data/projects';
 import { GITHUB_URL } from '../../consts';
@@ -17,7 +18,7 @@ const statusZh: Record<string, string> = {
   rss="/zh/rss.xml"
 >
   <section class="shell page-head">
-    <h1>开源项目</h1>
+    <h1><span class="section-mark" aria-hidden="true"><Icon name="folder-git-2" size={23}/></span>开源项目</h1>
     <p>想拆开这页看看，先逛 sakura-site。想让模型先查资料再开口，试试 Spring Boot 示例。想找写代码的人，第三扇门就到了。</p>
   </section>
 

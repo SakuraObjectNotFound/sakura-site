@@ -20,7 +20,7 @@ const label = (cn:string, en:string) => isZh ? cn : en;
 <BaseLayout title={t.account} description={t.accountSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
   <div class="shell account-page">
     <header>
-      <h1>{t.account}</h1>
+      <h1><span class="section-mark" aria-hidden="true"><Icon name="user-round" size={23}/></span>{t.account}</h1>
       <p>{label('在这里查看阅读记录、管理本机练习和论坛账号。','Find your reading activity, on-device practice and forum account.')}</p>
     </header>
 

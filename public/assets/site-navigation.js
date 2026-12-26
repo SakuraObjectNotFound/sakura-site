@@ -28,50 +28,35 @@ if (siteHeader?.hasAttribute('data-shared-section')) {
     try { localStorage.setItem('site-language', link.dataset.languageTarget); } catch {}
   });
 }
-const setMenu = (open) => {
-  if (!siteHeader || !navToggle) return;
+const sectionToggle = document.getElementById('section-toggle');
+const desktop = window.matchMedia('(min-width: 1021px)');
+const menuButton = () => desktop.matches ? sectionToggle : navToggle;
+function setMenu(open, focusFirst = false) {
+  if (!siteHeader || !navToggle || !sectionToggle) return;
   siteHeader.dataset.menuOpen = String(open);
-  navToggle.setAttribute('aria-expanded', String(open));
-  navToggle.setAttribute(
-    'aria-label',
-    open ? navToggle.dataset.labelOpen : navToggle.dataset.labelClose
-  );
-};
-
-navToggle?.addEventListener('click', () => {
-  setMenu(siteHeader?.dataset.menuOpen !== 'true');
-});
-siteNav?.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => setMenu(false));
-});
-document.addEventListener('keydown', (event) => {
+  sectionToggle.setAttribute('aria-expanded', String(desktop.matches && open));
+  navToggle.setAttribute('aria-expanded', String(!desktop.matches && open));
+  navToggle.setAttribute('aria-label', open ? navToggle.dataset.labelOpen : navToggle.dataset.labelClose);
+  if (open && focusFirst) {
+    const box = desktop.matches ? document.getElementById('section-list') : siteNav;
+    box?.querySelector('a:not([hidden])')?.focus({preventScroll:true});
+  }
+}
+for (const button of [navToggle,sectionToggle]) {
+  button?.addEventListener('click',event=>setMenu(siteHeader.dataset.menuOpen !== 'true',event.detail === 0));
+}
+document.addEventListener('keydown', event=>{
   if (event.key === 'Escape' && siteHeader?.dataset.menuOpen === 'true') {
     setMenu(false);
-    navToggle?.focus();
+    menuButton()?.focus();
   }
 });
-document.addEventListener('click', (event) => {
-  if (siteHeader && !siteHeader.contains(event.target)) setMenu(false);
-});
-window.matchMedia('(min-width: 1021px)').addEventListener('change', (event) => {
-  if (event.matches) setMenu(false);
-});
-
-// A collapsed rail must never prevent mobile navigation.
-const rail = document.getElementById('rail-toggle');
-function compact(value) {
-  document.documentElement.classList.toggle('compact-rail',value);
-  rail?.setAttribute('aria-expanded', String(!value));
+for (const type of ['click','focusin']) {
+  document.addEventListener(type, event=>{
+    if (siteHeader?.dataset.menuOpen !== 'true' || menuButton()?.contains(event.target)) return;
+    const inside = siteNav?.contains(event.target);
+    if (!inside || (type === 'click' && event.target.closest('a'))) setMenu(false);
+  });
 }
-const labView = !!document.querySelector('[data-code-lab]');
-const railKey = labView ? 'desk-lab-rail' : 'desk-rail';
-try { compact((localStorage.getItem(railKey) ?? (labView ? 'compact' : 'full')) === 'compact'); }
-catch { compact(labView); }
-rail?.addEventListener('click',()=>{
-  const next=!document.documentElement.classList.contains('compact-rail');
-  compact(next);
-  try { localStorage.setItem(railKey,next?'compact':'full'); } catch {}
-});
-document.addEventListener('focusin',e=>{
-  if (!siteHeader?.contains(e.target)) setMenu(false);
-});
+desktop.addEventListener('change',()=>setMenu(false));
+window.addEventListener('pageshow',()=>setMenu(false));

@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/code-lab.css';
 import { problems } from '../lab/problems';
@@ -17,7 +18,7 @@ const title = t('代码实训','Code playground');
   <div class="shell code-lab" data-code-lab data-lang={lang}>
     <a href={base}>← {t('AI 实训室','AI Practice Lab')}</a>
     <div class="lab-title">
-      <h1>{title}</h1>
+      <h1><i class="section-mark" aria-hidden="true"><Icon name="square-terminal" size={23}/></i>{title}</h1>
       <span>{t('本机运行 · 无需登录','Runs locally · No sign-in')}</span>
     </div>
     <nav class="lab-tabs" aria-label={t('实训方式','Practice mode')}>

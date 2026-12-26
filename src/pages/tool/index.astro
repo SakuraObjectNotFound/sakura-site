@@ -7,7 +7,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
 <UtilityLayout title={(zh ? '工具箱 · ' : 'Toolbox · ') + AUTHOR} description={zh ? "给一行 JSON 松松绑，替 Cron 对对表。在浏览器本地查看 JWT、转换编码、调试正则、处理文本和图片。" : "Untangle JSON and set your watch by Cron. Inspect JWTs, convert text, test regex and shrink images locally in your browser."} stylesheet="/tool/assets/site.css">
   <main id="main" data-tool="directory">
     <section class="hero">
-      <h1>{zh ? "工具箱" : "Toolbox"}</h1>
+      <h1><span class="section-mark" aria-hidden="true"><Icon name="blocks" size={23}/></span>{zh ? "工具箱" : "Toolbox"}</h1>
       <p class="hero-copy">{zh ? "输入与文件由当前浏览器处理。点星标把常用工具保存在本机。" : "Inputs and files are processed in your browser. Star tools to save them on this device."}</p>
       <label class="tool-search" for="tool-search-input">
         <Icon name="search" size={18}/>
@@ -19,13 +19,13 @@ const zh = Astro.url.pathname.startsWith('/zh/');
     <section class="tool-directory" aria-label={zh ? "工具目录" : "Tool directory"}>
       <div class="directory-heading">
         <div class="tool-filters" role="group" aria-label={zh ? "按类别筛选" : "Filter by category"}>
-          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">{zh ? "全部" : "All"}</button>
-          <button class="filter-chip" type="button" data-filter="dev" aria-pressed="false">{zh ? "开发" : "Developer"}</button>
-          <button class="filter-chip" type="button" data-filter="text" aria-pressed="false">{zh ? "文本" : "Text"}</button>
-          <button class="filter-chip" type="button" data-filter="convert" aria-pressed="false">{zh ? "转换" : "Conversion"}</button>
-          <button class="filter-chip" type="button" data-filter="time" aria-pressed="false">{zh ? "时间" : "Time"}</button>
-          <button class="filter-chip" type="button" data-filter="media" aria-pressed="false">{zh ? "图片" : "Images"}</button>
-          <button class="filter-chip" type="button" data-filter="favorites" aria-pressed="false">{zh ? "收藏" : "Favorites"}</button>
+          <button class="filter-chip active" type="button" data-filter="all" aria-pressed="true"><Icon name="blocks" size={15}/>{zh ? "全部" : "All"}</button>
+          <button class="filter-chip" type="button" data-filter="dev" aria-pressed="false"><Icon name="code-xml" size={15}/>{zh ? "开发" : "Developer"}</button>
+          <button class="filter-chip" type="button" data-filter="text" aria-pressed="false"><Icon name="case-sensitive" size={15}/>{zh ? "文本" : "Text"}</button>
+          <button class="filter-chip" type="button" data-filter="convert" aria-pressed="false"><Icon name="binary" size={15}/>{zh ? "转换" : "Conversion"}</button>
+          <button class="filter-chip" type="button" data-filter="time" aria-pressed="false"><Icon name="clock-3" size={15}/>{zh ? "时间" : "Time"}</button>
+          <button class="filter-chip" type="button" data-filter="media" aria-pressed="false"><Icon name="image" size={15}/>{zh ? "图片" : "Images"}</button>
+          <button class="filter-chip" type="button" data-filter="favorites" aria-pressed="false"><Icon name="star" size={15}/>{zh ? "收藏" : "Favorites"}</button>
         </div>
         <p id="tool-count" class="tool-count" role="status" aria-live="polite"></p>
       </div>

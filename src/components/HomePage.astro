@@ -22,7 +22,7 @@ const [posts,books]=await Promise.all([
   getCollection(zh?'blogZh':'blog',({data})=>!data.draft),
   getCollection(zh?'readingZh':'reading'),
 ]);
-const lead='java-draft-token-ledger';
+const lead='gps-four-satellites';
 const list=posts.filter(p=>!isRecord(postSlug(p))&&postSlug(p)!==lead)
   .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()||a.id.localeCompare(b.id));
 const news=list.filter(p=>p.data.ai).slice(0,4);
@@ -35,6 +35,12 @@ const shortcuts=[
  ['flask-conical','labs/',t('对比实验','Compare samples'),t('6 个专题 · '+(posts.length-list.length-1).toLocaleString('en-US')+' 条样本','6 collections · '+(posts.length-list.length-1).toLocaleString('en-US')+' samples')],
 ];
 const quick=[['braces','json/','JSON'],['calendar-clock','cron/','Cron'],['binary','lab/#encoding',t('编码转换','Encoding')],['clock-3','lab/#timestamp',t('时间戳','Time')],['regex','lab/#regex',t('正则测试','Regex')],['image','lab/#image',t('图片压缩','Images')]];
+const routes=[
+ ['read','blog/',t('读技术','Articles'),t((list.filter(p=>!p.data.ai).length+1)+' 篇文章',(list.filter(p=>!p.data.ai).length+1)+' articles')],
+ ['practice','ai/lab/algorithms/',t('练算法','Practice'),t(problemCount+' 道题目',problemCount+' problems')],
+ ['test','labs/',t('做实验','Labs'),t('6 组对比实验','6 collections')],
+ ['create','tool/',t('用工具','Tools'),t('9 款本地工具','9 utilities')],
+];
 const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,url:new URL(root,Astro.site),description,inLanguage:t('zh-CN','en'),author:{'@type':'Person',name:AUTHOR,url:new URL(root+'about/',Astro.site)}};
 ---
 <BaseLayout title={t('Java 与 AI 实战教程、双语阅读和在线工具','Java and AI tutorials, bilingual reading and browser tools')} {description} {lang} rss={root+'rss.xml'}>
@@ -43,18 +49,24 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
   <LibrarySearch {lang}/>
   <div class="home-resume" data-recent-work></div>
   <section data-public-feed class="hero" aria-label={t('本期选读','Editor’s pick')}>
-   <picture><source media="(max-width:800px)" srcset="/design/coast-small.webp"/><img src="/design/coast.webp" width="1580" height="632" fetchpriority="high" alt=""/></picture>
+   <picture><source media="(max-width:680px)" srcset="/design/satellite-small.webp"/><img src="/design/satellite.webp" width="1080" height="584" fetchpriority="high" alt=""/></picture>
    <div class="feature-text">
-    <div class="kicker"><Icon name="star" size={16}/>{t('本期精选','Editor’s pick')}<i></i><span>{t('Java · AI 工程','Java · AI engineering')}</span></div>
-    <h1><a class="featured-card" href={root+'blog/'+lead+'/'}>{t('端侧推理快了 4.5 倍？','4.5× faster on a phone?')}<br/>{t('用 Java 算一笔投机解码的时间账','Time speculative decoding in Java')}</a></h1>
-    <p>{t('一次接受更多候选，为什么反而让人等得更久？','Why can accepting more tokens make you wait longer?')}</p>
+    <div class="kicker"><Icon name="star" size={16}/>{t('本期精选','Editor’s pick')}<i></i><span>{t('科普 · 卫星定位','Science · GPS')}</span></div>
+    <h1><a class="featured-card" href={root+'blog/'+lead+'/'}>{t('手机没信号，','No cell signal.')}<br/>{t('GPS 怎么知道我在哪？','How does GPS find me?')}</a></h1>
+    <p>{t('地图加载不出来，定位的蓝点却还在移动。调一调两座广播站的测距误差，看看接收机怎样算出位置。','The map stops loading, but the blue dot keeps moving. Try changing the distance errors from two transmitters.')}</p>
     <div class="hero-actions">
       <a class="desk-primary" href={root+'blog/'+lead+'/'}>{t('开始阅读','Read article')}<Icon name="arrow-right" size={16}/></a>
-      <a href={root+'ai/lab/code/#throughput/js'}><Icon name="code-xml"/>{t('配套练习','Try the exercise')}</a>
+      <a href={root+'blog/'+lead+'/#experiment'}><Icon name="flask-conical"/>{t('试试定位实验','Try the lab')}</a>
       <span><Icon name="clock-3" size={15}/>{minutes(posts.find(p=>postSlug(p)===lead)?.body)}{t(' 分钟',' min')}</span>
     </div>
    </div>
   </section>
+  <nav class="start-routes" aria-label={t('常用栏目','Shortcuts')}>
+   {routes.map(([image,path,name,desc])=><a href={root+path}>
+    <img src={'/design/nav-'+image+'.svg'} alt="" width="53" height="53"/>
+    <span><b>{name}</b><small>{desc}</small></span><Icon name="chevron-right" size={16}/>
+   </a>)}
+  </nav>
   <div class="home-grid">
    <div>
     <section class="feed">
@@ -87,6 +99,15 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
     </section>
    </div>
    <aside class="home-side">
+    <section class="home-box quick-quiz">
+     <div class="section-row"><h2><Icon name="square-terminal"/> {t('随手一题','Quick challenge')}</h2><small>{t('数组扫描 · 入门','Arrays · Easy')}</small></div>
+     <h3>{t('002　连续在线','002　Online streak')}</h3>
+     <p>{t('1 表示在线，0 表示断开。最长连续在线几分钟？','1 means online, 0 means offline. How long is the longest streak in minutes?')}</p>
+     <div class="minute-row">{[1,1,0,1,1,1].map(n=><b class:list={[{online:n}]}>{n}</b>)}</div>
+     <div class="quiz-actions" hidden>{[2,3,5].map(n=><button type="button" data-streak={n} aria-pressed="false">{n}{t(' 分钟',' min')}</button>)}</div>
+     <output aria-live="polite"></output>
+     <a href={root+'ai/lab/code/#uptime/py'}>{t('打开完整题目','Open the problem')} →</a>
+    </section>
     <section class="home-box">
      <div class="section-row"><h2 data-quick-title>{t('快速开始','Quick start')}</h2></div>
      <div data-recent-list></div>
@@ -108,6 +129,15 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
 <script>
  import "../scripts/recent-work";
  const zh=document.documentElement.lang.startsWith('zh');
+ const quiz=document.querySelector<HTMLElement>('.quick-quiz')!;
+ quiz.querySelector<HTMLElement>('.quiz-actions')!.hidden=false;
+ const choices=quiz.querySelectorAll<HTMLButtonElement>('button');
+ choices.forEach(button=>button.onclick=()=>{
+   choices.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   quiz.querySelector('output')!.textContent=button.dataset.streak==='3'?
+    (zh?'答对了。最后 3 分钟一直在线。':'Correct. The last three minutes form the longest streak.'):
+    (zh?'0 会打断连续计数，再试一次。':'A zero ends a streak. Try again.');
+ });
  const tabs=document.querySelectorAll<HTMLButtonElement>('[data-feed]');
  const more=document.querySelector<HTMLAnchorElement>('[data-more-feed]')!;
  tabs.forEach(tab=>tab.onclick=()=>{

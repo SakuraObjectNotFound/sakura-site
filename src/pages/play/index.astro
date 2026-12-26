@@ -1,17 +1,19 @@
 ---
+import Icon from '../../components/Icon.astro';
 import ArcadeLayout from '../../layouts/ArcadeLayout.astro';
 import { arcade } from '../../data/arcade.mjs';
 
 const zh = Astro.url.pathname.startsWith('/zh/');
 const base = zh ? '/zh/play/' : '/play/';
 const { categories, classics, games } = arcade(zh);
+const symbols:Record<string,string>={puzzle:'lightbulb',memory:'history',reflex:'clock-3',arcade:'gamepad-2',tabletop:'blocks'};
 const catalog = [...games, ...classics];
 const spotlight = games.find((game) => game.id === 'star-drift')!;
 ---
 <ArcadeLayout title={zh ? "浏览器小游戏" : "Browser games"} description={zh ? "等编译的空档，来一局益智、记忆、反应、街机或棋盘游戏。可以搜索、收藏，也能找回最近玩过的游戏。" : "Build still running? Search puzzles, memory games, reflex challenges, arcade and board games, or revisit favorites and recent picks."}>
   <section class="arcade-hero" aria-labelledby="intro-title">
     <div>
-      <h1 id="intro-title">{zh ? "游戏厅" : "Arcade"}</h1>
+      <h1 id="intro-title"><span class="section-mark" aria-hidden="true"><Icon name="gamepad-2" size={23}/></span>{zh ? "游戏厅" : "Arcade"}</h1>
       <p>{zh ? catalog.length + ' 款浏览器游戏。收藏和最近玩过的游戏保存在本机。' : catalog.length + ' browser games. Favorites and recent games stay on this device.'}</p>
     </div>
     <a class="spotlight" href={`${base}${spotlight.id}/`}>
@@ -27,10 +29,10 @@ const spotlight = games.find((game) => game.id === 'star-drift')!;
       <label class="search-label">{zh ? "搜索游戏" : "Search games"}<input type="search" id="game-search" placeholder={zh ? "搜名称、分类或玩法" : "Search by name, category or gameplay"} /></label>
     </div>
     <div class="catalog-filters" aria-label={zh ? "筛选游戏" : "Filter games"}>
-      <button type="button" aria-pressed="true" data-filter="all">{zh ? "全部" : "All"}</button>
-      {Object.entries(categories).map(([key, value]) => <button type="button" aria-pressed="false" data-filter={key}>{value}</button>)}
-      <button type="button" aria-pressed="false" data-filter="favorites">{zh ? "收藏" : "Favorites"}</button>
-      <button type="button" aria-pressed="false" data-filter="recent">{zh ? "最近玩过" : "Recently played"}</button>
+      <button type="button" aria-pressed="true" data-filter="all"><Icon name="blocks" size={15}/>{zh ? "全部" : "All"}</button>
+      {Object.entries(categories).map(([key, value]) => <button type="button" aria-pressed="false" data-filter={key}><Icon name={symbols[key]} size={15}/>{value}</button>)}
+      <button type="button" aria-pressed="false" data-filter="favorites"><Icon name="star" size={15}/>{zh ? "收藏" : "Favorites"}</button>
+      <button type="button" aria-pressed="false" data-filter="recent"><Icon name="history" size={15}/>{zh ? "最近玩过" : "Recently played"}</button>
     </div>
     <p class="catalog-count" id="game-count" role="status">{zh ? `${catalog.length} 款游戏` : `${catalog.length} games`}</p>
     <div class="catalog-grid" id="game-catalog">

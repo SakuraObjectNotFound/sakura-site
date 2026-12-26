@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/directories.css';
@@ -25,10 +26,10 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
 <BaseLayout title={title} description={description} lang={lang} rss={prefix + '/rss.xml'}>
   <section class="shell section article-directory" data-article-directory data-catalogue={prefix + '/blog/catalogue.json'} data-total={articles.length} data-lang={lang}>
     <header class="article-directory-head">
-      <h1>{title}</h1>
-      <a class="directory-labs" href={prefix + '/labs/'}>{zh ? '互动实验' : 'Interactive labs'} →</a>
+      <h1><span class="section-mark" aria-hidden="true"><Icon name="newspaper" size={23}/></span>{title}</h1>
+      <a class="directory-labs" href={prefix + '/labs/'}><Icon name="flask-conical" size={16}/> {zh ? '互动实验' : 'Interactive labs'} →</a>
       <details class="month-menu">
-        <summary>{zh ? '按月浏览' : 'Browse by month'}</summary>
+        <summary><Icon name="calendar-clock" size={16}/> {zh ? '按月浏览' : 'Browse by month'}</summary>
         <nav class="article-topics" aria-label={zh ? '按月浏览' : 'Browse by month'}>{months.map(month =>
           <a class="article-topic" href={prefix + '/blog/month/' + month + '/'}>{month}</a>)}</nav>
       </details>
