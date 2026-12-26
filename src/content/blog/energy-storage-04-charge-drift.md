@@ -40,6 +40,8 @@ Would a reading every minute solve it? Each minute deducts an extra 0.25 divided
 
 Try an accurate current sensor and a starting value of 58% when the true value is 60%. Every estimate stays two points low, but the gap stops growing. Against known truth, a starting error looks different from drift. That is why the table keeps the ten o’clock row.
 
+Plot estimate minus truth against time. A fixed initial error gives a horizontal line. A persistent current bias gives a sloping one.
+
 ## Find independent evidence
 
 An independent current record would help distinguish the two charts. Check its ability to resolve such a small current and make sure it covers the same branch and hours. A second database holding a copy of the first record supplies no independent witness.

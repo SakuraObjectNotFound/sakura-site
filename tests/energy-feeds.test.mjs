@@ -14,12 +14,11 @@ test('Only known dated public sources are indexed. Foreign URLs, scripts, irrele
   assert.throws(()=>parseIndex(feeds[1],'<html>unavailable</html>',when));
   const nea='<a href="20260813/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/c.html">关于电力市场的通知</a>';
   assert.equal(parseIndex(feeds[2],nea,when)[0].track,'market');
-  const brief='<item><title>Battery storage</title><link>https://www.eia.gov/todayinenergy/detail.php?id=1234</link><pubDate>Thu, 06 Aug 2026 09:00:00 EDT</pubDate></item>';
-  assert.equal(parseIndex(feeds[3],brief,when)[0].track,'storage');
-  assert.equal(parseIndex(feeds[3],brief.replace('Battery','Natural gas'),when).length,0);
   const atom='<entry><updated>2026-08-16T02:02:02Z</updated><link href="https://github.com/emqx/emqx/releases/tag/v1"/><title>Version 1</title><content>PRIVATE</content></entry>';
   assert.equal(parseIndex(feeds[4],atom,when)[0].track,'cloud');
   assert.throws(()=>parseIndex(feeds[5],atom,when));
+  const sam=atom.replace('emqx/emqx','NatLabRockies/SAM');
+  assert.equal(parseIndex(feeds[3],sam,when)[0].track,'storage');
 });
 test('Energy schedule is separate from AI, bounded and retains prior rows across errors. Public readers cannot trigger refreshes',async t=>{
   let saved='',calls=0,puts=0;

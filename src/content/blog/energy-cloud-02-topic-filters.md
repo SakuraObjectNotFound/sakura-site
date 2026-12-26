@@ -52,7 +52,7 @@ Ask for two counts at the end. Four names matched and two were admitted to the t
 
 ## Sources
 
-- [OASIS · MQTT 5.0 `4.7, Topic Names and Topic Filters](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
+- [OASIS · MQTT 5.0 section 4.7, Topic Names and Topic Filters](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html)
 - [EMQX · Use Topics and Wildcards](https://docs.emqx.com/en/emqx/latest/get-started/topics-and-wildcards.html)
 
 ## Reflections

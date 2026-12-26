@@ -36,6 +36,8 @@ An average of the three rates would give the five-minute tail as much weight as 
 
 Read the table backwards for another check. Current in the final interval is 30% of the opening current and its length is one third as long. Their product gives exactly one tenth of the opening charge. Both height and length count in a long, thin tail.
 
+For a final check, 32 A times half an hour recovers the same 16 Ah as the three separate intervals.
+
 ## What slowed it down?
 
 A battery’s ability to accept current can change. In a common constant-current, constant-voltage charging process for lithium-ion cells, current typically tapers in the constant-voltage phase. Ambient and cell temperatures, state of charge and equipment capability can also affect the record. The three steps here make the arithmetic easy. Current and time alone cannot identify the cause.

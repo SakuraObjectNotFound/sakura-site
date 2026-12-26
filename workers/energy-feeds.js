@@ -3,7 +3,7 @@ export const feeds = [
   ['ndrc','https://www.ndrc.gov.cn/xxgk/zcfb/tz/'],
   ['rules','https://www.ndrc.gov.cn/xxgk/zcfb/ghxwj/'],
   ['nea','https://www.nea.gov.cn/'],
-  ['eia','https://www.eia.gov/rss/todayinenergy.xml'],
+  ['sam','https://github.com/NatLabRockies/SAM/releases.atom'],
   ['emqx','https://github.com/emqx/emqx/releases.atom'],
   ['influx','https://github.com/influxdata/influxdb/releases.atom'],
 ];
@@ -26,18 +26,12 @@ export function parseIndex([source,url], body, now){
     link.hash='';
     const tech=source==='emqx'||source==='influx';
     recognized=true;
-    if(!tech&&!topic.test(title))return;
-    const track=tech?'cloud':/储能|电池|storage|batter/i.test(title)?'storage':'market';
+    if(!tech&&source!=='sam'&&!topic.test(title))return;
+    const track=tech?'cloud':source==='sam'||/储能|电池|storage|batter/i.test(title)?'storage':'market';
     records.set(link.href,{source,track,href:link.href,title,day:new Date(date).toISOString().slice(0,10)});
   }
-  if(source==='eia'){
-    for(const match of body.split('<item>').slice(1,40)){
-      const href=match.match(/<link>([^<]+)<\/link>/)?.[1]?.trim();
-      if(!/^https:\/\/www\.eia\.gov\/todayinenergy\/detail\.php\?id=\d+$/.test(href))continue;
-      add(href,clean(match.match(/<title>([^<]+)<\/title>/)?.[1]),match.match(/<pubDate>([^<]+)<\/pubDate>/)?.[1]);
-    }
-  }else if(source==='emqx'||source==='influx'){
-    const prefix=source==='emqx'?'https://github.com/emqx/emqx/releases/tag/':'https://github.com/influxdata/influxdb/releases/tag/';
+  if(source==='emqx'||source==='influx'||source==='sam'){
+    const prefix=url.replace(/\.atom$/,'/tag/');
     for(const entry of body.split('<entry>').slice(1,12)){
       const header=entry.slice(0,1600).split('<content')[0];
       const href=header.match(/<link [^>]*href="([^"]+)"/)?.[1];
@@ -60,7 +54,7 @@ async function collect(feed,now,request){
   const response=await request(feed[1],{redirect:'error',signal:AbortSignal.timeout(9000),headers:{Accept:'text/html,application/atom+xml,application/rss+xml,application/xml'}});
   if(!response.ok||!response.body)throw new Error('Source unavailable');
   const reader=response.body.getReader();
-  const decoder=new TextDecoder(feed[0]==='eia'?'windows-1252':'utf-8');
+  const decoder=new TextDecoder();
   let text='',bytes=0;
   for(;;){
     const {value,done}=await reader.read();
@@ -74,7 +68,7 @@ async function collect(feed,now,request){
 const newest=(a,b)=>b.day.localeCompare(a.day)||a.href.localeCompare(b.href);
 export async function syncEnergy(kv,now,request=fetch){
   const saved=await kv.get(key,'json');
-  if(saved&&now-saved.checkedAt<(saved.sources?.every(s=>s.ok)?interval:3600000))return;
+  if(saved&&feeds.every(([id])=>saved.sources?.some(s=>s.id===id))&&now-saved.checkedAt<(saved.sources?.every(s=>s.ok)?interval:3600000))return;
   const results=await Promise.allSettled(feeds.map(feed=>collect(feed,now,request)));
   const items=new Map((saved?.items||[]).map(r=>[r.href,r]));
   const sources=results.map((result,i)=>{

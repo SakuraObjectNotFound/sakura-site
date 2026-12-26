@@ -46,7 +46,7 @@ search();
 
 const allowed:Record<string,[string,string]>={
  ndrc:['www.ndrc.gov.cn',t('发改委','NDRC')],rules:['www.ndrc.gov.cn',t('规范性文件','NDRC rules')],
- nea:['www.nea.gov.cn',t('能源局','NEA')],eia:['www.eia.gov','EIA'],emqx:['github.com','EMQX'],influx:['github.com','InfluxDB']
+ nea:['www.nea.gov.cn',t('能源局','NEA')],sam:['github.com','SAM'],emqx:['github.com','EMQX'],influx:['github.com','InfluxDB']
 };
 type IndexItem={track:string;href:string;day:string;source:string;title:string};
 const status=get('[data-energy-status]');
