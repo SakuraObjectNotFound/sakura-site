@@ -2,7 +2,7 @@
 
 You came to debug a Java service. Three tabs later a language model is citing its sources, Su Shi is out for a moonlit walk and two tiles are about to make 2048. That’s **objectnotfound**. Find Java tutorials, the AI Desk, a bilingual Reading Room, a forum, saved articles and topic follows here. The toolbox and arcade run in your browser.
 
-The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The [code playground](https://objectnotfound.top/ai/lab/code/) runs JavaScript and transpiled TypeScript locally in a QuickJS worker. The editor offers local completions and optional browser drafts. Role checklists stay on the reader’s device.
+The [AI Desk](https://objectnotfound.top/ai/) includes AI Intelligence, the AI Glossary, the AI Pink Book, the AI Practice Lab, Role Skills and practical guides. The intelligence archive groups original articles by event month. Research and announcements, historical model records and software releases have separate filters. The [code playground](https://objectnotfound.top/ai/lab/code/) runs Python, Java, JavaScript and TypeScript in your browser. Start with [Python](https://objectnotfound.top/ai/lab/code/#scratch/py) or [Java](https://objectnotfound.top/ai/lab/code/#scratch/java), try nine AI exercises or open the [algorithm bank](https://objectnotfound.top/ai/lab/algorithms/). Its 16 problems include 102 public cases, hints and reference solutions. The editor offers local completions and optional browser drafts. Role checklists stay on the reader’s device.
 
 Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.zh-CN.md)
 
@@ -141,3 +141,11 @@ The [migration and performance report](docs/lab-consolidation-2026-12-17.md) dis
 The English pages at `/tool/` and `/play/` share scripts and local data with their Chinese counterparts at `/zh/tool/` and `/zh/play/`.
 
 Add a game by registering its ID, category, and instructions in `src/data/arcade.mjs`, then mapping that ID to a round function in `public/play/assets/arcade/`. The player resets the round when the user restarts the game.
+
+### Running the lab
+
+The browser fetches [CPython on WASI](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.15.3) or [TeaVM and javac](https://github.com/konsoletyper/teavm-javac) on the first run. Java requires WebAssembly GC and uses part of the JDK. Pass whitespace-separated arguments to main. Python reads one line per input() call. JavaScript runs in QuickJS. TypeScript uses Sucrase before execution. Each run has two seconds of execution time. Loading and compilation have separate limits.
+
+The site serves pinned binaries under `public/lab-assets/20261226/`. The worker receives code and inputs through a message channel in a sandboxed frame. The browser checks the displayed output locally. Only solved problem IDs and explicitly saved drafts persist. See [runtime licenses](public/lab-assets/20261226/NOTICE.txt).
+
+After building the site, run `python -m unittest discover -s tests -p lab_runtimes.py` with Playwright and Chromium to verify all four languages. To inspect a rebuild of the runtime files, use Python 3.13 and `python scripts/prepare-lab.py staging-lab`. Compare the files with `src/lab/assets.mjs` and the loader in `src/lab/vendor/`. Give changed assets a fresh version directory and update the cache rule, hashes and notices together.

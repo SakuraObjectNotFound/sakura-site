@@ -94,9 +94,14 @@ const latest = highlights[0];
     {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
       <span class="lab-symbol" aria-hidden="true">{'</>'}</span>
       <span><strong>{label('代码实训','Code playground')}</strong>
-      <small>{label('用 JavaScript 或 TypeScript 解 9 道题，从向量检索到 MCP 回执和重试上限。代码在本机运行。','Try nine JavaScript or TypeScript exercises, from vector search to MCP receipts and retry limits. Code runs locally.')}</small></span>
+      <small>{label('在浏览器运行 Python、Java、JavaScript 和 TypeScript，做 9 道 AI 练习。','Run Python, Java, JavaScript and TypeScript locally across nine AI exercises.')}</small></span>
       <span>{label('开始编程','Open editor')} →</span>
     </a>}
+    {view === 'lab' && <nav class="lab-paths" aria-label={label('选择练习','Choose a practice mode')}>
+      <a href={base + 'lab/algorithms/'}>{label('算法题库 · 16 题','Algorithms · 16 problems')} →</a>
+      <a href={base + 'lab/code/#scratch/py'}>{label('运行 Python','Run Python')} →</a>
+      <a href={base + 'lab/code/#scratch/java'}>{label('运行 Java','Run Java')} →</a>
+    </nav>}
     {(view === 'lab' || view === 'roles') && <AiPractice section={view} lang={lang} />}
     {shelf && <section class="desk-shelf-list">
       {shelf.posts.map(post => <article class="desk-item">
@@ -134,6 +139,8 @@ const latest = highlights[0];
 
 <style>
   .lab-feature {display:flex;align-items:center;flex-wrap:wrap;gap:1rem;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--pine);padding:1.3rem;margin:1.5rem 0;text-decoration:none;color:var(--ink)}
+  .lab-paths {display:flex;gap:.45rem 1.5rem;flex-wrap:wrap;margin:-.85rem 0 1.8rem}
+  .lab-paths a {padding:.55rem 0;color:var(--pine);font-weight:600}
   .lab-feature:hover {border-color:var(--accent)}
   .lab-feature strong {font:700 1.45rem var(--font-display)}
   .lab-feature small {display:block;margin-top:.4rem;color:var(--muted);font-size:.94rem}

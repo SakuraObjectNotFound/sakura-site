@@ -2,7 +2,7 @@
 
 本来只想查一个 Java 报错。多开三个标签页，模型在翻资料，苏轼正出门赏月，你还差一步就能拼出 2048。欢迎来到 **objectnotfound**。这里有 Java 教程、AI 专栏和双语阅读室，能在论坛发帖、收藏文章、关注主题，工具箱和游戏厅都在浏览器里运行。
 
-[AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。[代码实训](https://objectnotfound.top/zh/ai/lab/code/)支持 JavaScript 和 TypeScript 转译、本地代码补全与草稿保存。代码在浏览器中的 QuickJS 独立线程内运行。岗位自评保存在读者自己的设备上。
+[AI 专栏](https://objectnotfound.top/zh/ai/)包含 AI 情报、AI 术语学习、AI 粉皮书、AI 实训室、岗位能力对标和使用教程。情报按事件月份归档，可筛选研究与公告、模型目录变动和工具发行记录。[代码实训](https://objectnotfound.top/zh/ai/lab/code/)支持 Python、Java、JavaScript 和 TypeScript，代码在浏览器本机运行。可以直接写 [Python](https://objectnotfound.top/zh/ai/lab/code/#scratch/py) 或 [Java](https://objectnotfound.top/zh/ai/lab/code/#scratch/java)，也可以做 9 道 AI 练习。[算法题库](https://objectnotfound.top/zh/ai/lab/algorithms/)收录 16 道题、102 组公开用例和四种语言的参考解法。编辑器支持本地补全和草稿保存。岗位自评保存在读者自己的设备上。
 
 站点地址：**https://objectnotfound.top** · English: [README.md](README.md)
 
@@ -116,3 +116,11 @@ Worker 在边缘节点为游客缓存公开话题和评论的第一页，最长 
 - [objectnotfound 游戏厅](https://objectnotfound.top/zh/play/) — 五类共 32 款游戏。收藏、最近玩过和部分游戏的最高分保存在当前浏览器。
 
 英文入口为 `/tool/` 和 `/play/`，中文入口为 `/zh/tool/` 和 `/zh/play/`。两种语言共用脚本和本地记录。新增游戏时，在 `src/data/arcade.mjs` 登记游戏、分类和玩法，再在 `public/play/assets/arcade/` 对应分类中实现并注册它的开局函数。点击重新开始时，游戏页会结束上一局计时并重置画面。
+
+### 实训室运行与维护
+
+首次运行对应语言时，浏览器从本站下载 [CPython 的 WASI 版本](https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.15.3)或 [TeaVM 与 javac](https://github.com/konsoletyper/teavm-javac)。Java 需要浏览器支持 WebAssembly GC，类库覆盖部分 JDK 功能。自由编程时，Java 的 main 用空白字符分隔的参数，Python 的 input() 每次读取一行。JavaScript 使用 QuickJS，TypeScript 先由 Sucrase 转译。每次执行限时 2 秒，加载和编译单独计时。
+
+Python 和 Java 的固定版本文件放在 `public/lab-assets/20261226/`。页面将代码和输入传给隔离框架里的独立线程，浏览器核对公开用例。题库会记住通过的题号，代码草稿由读者主动保存。详见[组件许可](public/lab-assets/20261226/NOTICE.txt)。
+
+构建后，用 Playwright 和 Chromium 运行 `python -m unittest discover -s tests -p lab_runtimes.py` 验证四种语言。需要复查运行文件时，用 Python 3.13 执行 `python scripts/prepare-lab.py staging-lab`，对照 `src/lab/assets.mjs` 和 `src/lab/vendor/` 的加载器。更新文件时创建新版本目录，同步修改缓存规则、校验值和许可说明。

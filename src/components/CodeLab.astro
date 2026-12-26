@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/code-lab.css';
+import { problems } from '../lab/problems';
 import { exercises } from '../lab/exercises';
 interface Props {lang:'zh'|'en'}
 const {lang}=Astro.props;
@@ -9,21 +10,32 @@ const t = (a:string,b:string) => zh?a:b;
 const base = zh?'/zh/ai/lab/':'/ai/lab/';
 const tasks = exercises(zh, false);
 const first = tasks[0];
+const bank = problems(zh);
 const title = t('代码实训','Code playground');
 ---
-<BaseLayout lang={lang} title={title} description={t('猜过输出再按运行。JavaScript 和 TypeScript 练习都在本机浏览器里揭晓答案。','Guess the output, then press Run. Try JavaScript and TypeScript exercises right in your browser.')}>
+<BaseLayout lang={lang} title={title} description={t('用 Python、Java、JavaScript 或 TypeScript 写代码，运行算法用例和 AI 练习。代码在浏览器本机执行。','Write Python, Java, JavaScript or TypeScript. Run algorithm test cases and AI exercises in your browser.')}>
   <div class="shell code-lab" data-code-lab data-lang={lang}>
     <a href={base}>← {t('AI 实训室','AI Practice Lab')}</a>
     <div class="lab-title">
       <h1>{title}</h1>
       <span>{t('本机运行 · 无需登录','Runs locally · No sign-in')}</span>
     </div>
+    <nav class="lab-tabs" aria-label={t('实训方式','Practice mode')}>
+      <a id="lab-ai" href="#cosine">{t('AI 练习','AI exercises')}</a>
+      <a id="lab-bank" href={base + 'algorithms/'}>{t('算法题库','Algorithms')}</a>
+      <a id="lab-free" href="#scratch">{t('自由编程','Scratchpad')}</a>
+    </nav>
     <div class="lab-brief">
       <div class="lab-picker">
-        <label>{t('练习','Exercise')}<select id="lab-task">{tasks.map(task => <option value={task.id}>{task.title}</option>)}</select></label>
+        <label>{t('练习','Exercise')}<select id="lab-task">
+          <optgroup label={t('AI 练习','AI exercises')}>{tasks.filter(task=>task.target).map(task => <option value={task.id}>{task.title}</option>)}</optgroup>
+          <optgroup label={t('算法题库','Algorithms')}>{bank.map(p => <option value={p.id}>{p.title}</option>)}</optgroup>
+          <option value="scratch">{t('自由编程','Scratchpad')}</option>
+        </select></label>
         <span id="lab-progress" role="status"></span>
       </div>
       <div class="lab-question">
+        <span id="lab-meta" hidden></span>
         <p id="lab-prompt">{first.prompt}</p>
         <a id="lab-article" hidden target="_blank" rel="noopener">{t('在新标签页阅读配套文章','Open the article in a new tab')} ↗</a>
       </div>
@@ -31,16 +43,21 @@ const title = t('代码实训','Code playground');
     <div class="lab-work">
       <div class="lab-pane">
         <div class="lab-bar">
-          <select id="lab-mode" aria-label={t('代码语言','Language')}><option value="js">JavaScript</option><option value="ts">TypeScript</option></select>
+          <select id="lab-mode" aria-label={t('代码语言','Language')}><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="py">Python</option><option value="java">Java</option></select>
           <button id="lab-complete" title="Ctrl + Space">{t('补全','Complete')}</button>
           <button id="lab-run" disabled title="Ctrl / ⌘ + Enter">▶ {t('运行','Run')}</button>
           <button id="lab-stop" hidden>■ {t('停止','Stop')}</button>
         </div>
+        <div id="lab-notice" hidden></div>
         <div id="lab-editor">
           <textarea id="lab-source" aria-label={t('代码编辑器','Code editor')} autocomplete="off" autocapitalize="off" spellcheck="false" wrap="soft">{first.code}</textarea>
         </div>
         <noscript>{t('请启用 JavaScript 以切换练习和运行代码。','Enable JavaScript to switch exercises and run code.')}</noscript>
         <small id="lab-basic" hidden role="status">{t('当前使用基础编辑器，仍可运行和保存代码。','Basic editor active. Run and save still work.')}</small>
+        <details id="lab-stdin" hidden>
+          <summary id="lab-input-title"></summary>
+          <textarea id="lab-input" maxlength="4096" spellcheck="false" rows="3" aria-labelledby="lab-input-title"></textarea>
+        </details>
         <div class="lab-foot">
           <button id="lab-save" title="Ctrl / ⌘ + S">{t('保存到本机','Save locally')}</button>
           <button id="lab-reset">{t('重置','Reset')}</button>
@@ -58,17 +75,38 @@ const title = t('代码实训','Code playground');
           <p id="lab-state" role="status"></p>
           <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
           <div id="lab-expected">
-            <small>{t('目标输出','Target output')}</small>
+            <div id="lab-examples" hidden>
+              <table>
+                <caption id="lab-score">{t('测试用例','Test cases')}</caption>
+                <thead><tr><th>{t('输入','Input')}</th><th>{t('预期','Expected')}</th><th>{t('实际','Actual')}</th></tr></thead>
+                <tbody id="lab-rows"></tbody>
+              </table>
+            </div>
+            <small id="lab-target-label">{t('目标输出','Target output')}</small>
             <pre id="lab-target">{first.target}</pre>
             <details id="lab-help"><summary>{t('查看提示','Show hint')}</summary><p id="lab-hint">{first.hint}</p></details>
           </div>
         </div>
       </aside>
     </div>
+    <details id="lab-solution" hidden>
+      <summary>{t('展开参考解法','Show reference solution')}</summary>
+      <div class="lab-bar">
+        <strong id="lab-reference-title"></strong>
+        <button id="lab-copy">{t('复制代码','Copy code')}</button>
+        <span id="lab-copy-status" role="status"></span>
+      </div>
+      <pre id="lab-reference" tabindex="0"></pre>
+    </details>
     <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl / ⌘ + S 保存，Ctrl + 空格补全。只核对输出。离开本页前请保存想保留的代码。',
       'Ctrl / ⌘ + Enter runs, Ctrl / ⌘ + S saves and Ctrl + Space suggests completions. Only the output is checked. Save any edits you want to keep before leaving.')}</p>
     <details class="lab-details"><summary>{t('运行环境与隐私','Runtime and privacy')}</summary>
-      <p>{t('QuickJS 在独立线程内执行同步代码。TypeScript 先转为 JavaScript，不做类型检查。没有网页、网络、系统文件或第三方模块访问权限。单次执行限时 2 秒，虚拟机内存上限 16 MiB。','QuickJS runs synchronous code in a worker. TypeScript is transpiled without type checking. No page, network, file or third-party module access is provided. Runs have a two-second execution limit and a 16 MiB VM memory limit.')}</p>
+      <p>{t('四种语言均在浏览器独立线程中运行，每次执行限时 2 秒，加载和编译单独计时。JavaScript 使用 QuickJS，内存上限 16 MiB。TypeScript 先转译，跳过类型检查。',
+        'Each run has two seconds in a browser worker, with separate time for loading and compilation. JavaScript runs in QuickJS with a 16 MiB heap. TypeScript is transpiled without a type check.')}</p>
+      <p>{t('Python 使用 CPython 3.15 的 WASI 版本，提供常用标准库和 96 MiB 线性内存。Java 经过 javac 和 TeaVM 编译，需要支持 WebAssembly GC 的浏览器。类库只覆盖部分 JDK 功能。自由编程时用 main 的 args 读取参数，Scanner 和第三方依赖暂不支持。',
+        'Python uses CPython 3.15 on WASI with common standard modules and 96 MiB of linear memory. Java uses javac and TeaVM with a subset of the JDK. It requires WebAssembly GC. Read scratchpad arguments from args in main. Scanner and third-party packages are unavailable.')}</p>
+      <p>{t('题库按公开用例逐行核对返回值。浏览器只记录通过的题号，可在题库清除进度。','The bank compares return values against the cases shown. It stores solved IDs in your browser. Clear them on the problems page.')}</p>
+      <a href="/lab-assets/20261226/NOTICE.txt">{t('运行组件与许可','Runtime credits and licenses')}</a>
       <p>{t('代码只在本机处理。选择保存后，同一浏览器的使用者能看到这份草稿。重置会清除当前练习和语言的本地副本。请勿输入密码或密钥。','Code stays on this device. Saved drafts are visible to anyone using this browser profile. Reset deletes the saved copy for this exercise and language. Keep passwords and keys out of the editor.')}</p>
     </details>
   </div>

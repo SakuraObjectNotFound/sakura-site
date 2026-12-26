@@ -1,3 +1,6 @@
+import { args, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
+import { start, type Run, type Reply } from './client';
+import { port } from './ports';
 import { exercises } from './exercises';
 
 export function mountLab() {
@@ -14,6 +17,39 @@ export function mountLab() {
   const tasks = exercises(zh, false);
   const challenges = tasks.filter(ex => ex.target);
   const passed = new Set<string>();
+  const bank = problems(zh);
+  let completed = solved();
+  const titles = new Map([...tasks,...bank].map(ex => [ex.id,ex.title]));
+  const reference = get<HTMLDetailsElement>('solution');
+  const input = get<HTMLTextAreaElement>('input');
+  const stdin = get<HTMLDetailsElement>('stdin');
+  const inputs = new Map<string,string>();
+  const language = () => mode.value as Mode;
+  let challenge: Challenge | undefined;
+  let progressLocal = true;
+  function results(lines: string[] = []) {
+    if (!challenge) return;
+    const rows = get('rows');
+    rows.replaceChildren();
+    let matches = 0;
+    for (const [index, example] of challenge.examples.entries()) {
+      const line = document.createElement('tr');
+      const expected = String(example[1]);
+      const value = lines[index];
+      const correct = value === expected;
+      if (correct) matches++;
+      if (lines.length) line.dataset.result = correct ? 'pass' : 'miss';
+      const actual = !lines.length ? '—' : (correct ? '✓ ' : '× ') + (value?.slice(0,48) || '—');
+      for (const text of [args(example), expected, actual]) {
+        const cell = document.createElement('td');
+        cell.textContent = text;
+        line.append(cell);
+      }
+      rows.append(line);
+    }
+    const count = matches + ' / ' + challenge.examples.length;
+    get('score').textContent = lines.length ? t('用例匹配 ','Cases matched ') + count : t('测试用例','Test cases');
+  }
   let editor: ReturnType<typeof import('./enhanced').enhance> | undefined;
   let loading: Promise<void> | undefined;
   let committed: string | null = null;
@@ -27,7 +63,7 @@ export function mountLab() {
       }
       const container = document.createElement('div');
       const instance = enhance(container, native.getAttribute('aria-label')!, edited);
-      instance.load(native.value, mode.value === 'ts', native.selectionStart, native.selectionEnd);
+      instance.load(native.value, language(), native.selectionStart, native.selectionEnd);
       native.hidden = true;
       get('editor').append(container);
       editor = instance;
@@ -38,10 +74,13 @@ export function mountLab() {
     });
   }
   function progress() {
-    const count = passed.size + ' / ' + challenges.length;
-    get('progress').textContent = t('本页已完成 ' + count, count + ' solved this visit');
+    const count = challenge ? completed.size + ' / ' + bank.length : passed.size + ' / ' + challenges.length;
+    get('progress').textContent = challenge && progressLocal ?
+      t('本机已完成 ','Solved locally ') + count : t('本页已完成 ' + count, count + ' solved this visit');
+    get('progress').hidden = task.value === 'scratch';
     for (const option of task.options) {
-      option.text = (passed.has(option.value) ? '✓ ' : '') + tasks[option.index].title;
+      const done = passed.has(option.value) || completed.has(option.value);
+      option.text = (done ? '✓ ' : '') + titles.get(option.value);
     }
   }
   function edited() {
@@ -49,6 +88,7 @@ export function mountLab() {
     saved.textContent = clean ? (committed === null ? '' : t('已保存到本机','Saved locally')) :
       t('有未保存的修改','Unsaved edits');
     next.hidden = true;
+    if (challenge && state.textContent) results();
     if (worker) end(t('代码已修改，请重新运行。','Code changed. Run again.'));
     else if (state.textContent) {
       state.dataset.status='idle';
@@ -56,11 +96,11 @@ export function mountLab() {
     }
   }
   const drafts = new Map<string,string>();
-  let key = '', starter = '', target = '', worker: Worker | null = null, timer = 0;
+  let key = '', starter = '', target = '', worker: Run | null = null, timer = 0;
   function fromHash() {
     const [id,language] = location.hash.slice(1).split('/');
-    task.value = tasks.some(ex => ex.id === id) ? id : tasks[0].id;
-    mode.value = language === 'ts' ? 'ts' : 'js';
+    task.value = titles.has(id) ? id : tasks[0].id;
+    mode.value = language === 'python' ? 'py' : ['ts','java','py'].includes(language) ? language : 'js';
   }
   function end(message = '', error = false) {
     window.clearTimeout(timer);
@@ -87,6 +127,7 @@ export function mountLab() {
   function runCode() {
     if (worker) return;
     const source = read();
+    results();
     if (source.length > 48000) {
       output.textContent = '';
       return finish(t('代码超过 48,000 个字符，请缩短后再运行。','Shorten the code to 48,000 characters or fewer.'), true);
@@ -98,12 +139,23 @@ export function mountLab() {
     run.hidden = true;
     stop.hidden = false;
     try {
-      const w = new Worker(new URL('./runner.ts',import.meta.url), {type:'module'});
-      worker = w;
       const timedOut = () => finish(t('运行超过 2 秒，已停止。','Stopped after two seconds.'),true);
-      timer = window.setTimeout(() => finish(t('运行环境加载超时，请重试。','Runtime load timed out. Please retry.'),true),18000);
-      w.onmessage = ({data}) => {
+      timer = window.setTimeout(() => finish(t('运行环境加载超时，请重试。','Runtime load timed out. Please retry.'),true),60000);
+      const code = challenge ? withTests(source, challenge, language()) : source;
+      const w = start(language(), code, stdin.hidden ? '' : input.value, (data: Reply) => {
         if (worker !== w) return;
+        if (data.loaded) {
+          state.textContent = t('正在准备运行文件 ','Preparing runtime files ') + data.loaded + ' / ' + data.total;
+          return;
+        }
+        if (data.setupFailed) return finish(t('运行文件加载失败，请检查网络后重试。','Runtime files unavailable. Check your connection and retry.'),true);
+        if (data.unsupported) return finish(t('此浏览器无法加载该 WebAssembly 运行环境，请更新浏览器。','Update your browser to run this WebAssembly module.'),true);
+        if (data.compiling) {
+          window.clearTimeout(timer);
+          timer = window.setTimeout(() => finish(t('编译超时，已停止。','Compilation timed out.'),true),30000);
+          state.textContent = t('正在编译 Java…','Compiling Java…');
+          return;
+        }
         if (data.running) {
           window.clearTimeout(timer);
           state.textContent = t('运行中…','Running…');
@@ -111,11 +163,12 @@ export function mountLab() {
           return;
         }
         output.textContent = [data.output,data.error,data.stack].filter(Boolean).join('\n') ||
-          t('没有输出。试试 console.log()。','No output. Try console.log().');
+          t('程序没有输出。','The program produced no output.');
         if (data.timeout) return timedOut();
         if (data.error) return finish(t('运行出错，请查看控制台。','Check the error above.'), true);
         if (data.truncated) return finish(t('输出过长，已截断。','Output truncated.'), true);
-        const actual = data.output.trim();
+        const actual = (data.output ?? '').replace(/\r\n/g,'\n').trim();
+        if (challenge) results(actual.split('\n'));
         const elapsed = ' · ' + data.elapsed + ' ms';
         if (!target) return finish(t('运行完成','Done') + elapsed);
         if (actual !== target) {
@@ -123,7 +176,8 @@ export function mountLab() {
           let i = 0;
           while (lines[i] === expected[i]) i++;
           const line = String(i + 1);
-          const note = i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
+          const note = challenge && i < expected.length ? t('第 ' + line + ' 组用例未通过。','Case ' + line + ' failed.') :
+            i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
             !actual || i >= lines.length ? t('缺少第 ' + line + ' 行。','Missing output on line ' + line + '.') :
             t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
           finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
@@ -131,56 +185,124 @@ export function mountLab() {
           state.dataset.status = 'miss';
           return;
         }
-        passed.add(task.value);
+        if (challenge) {
+          completed.add(challenge.id);
+          try {
+            const latest = solved();
+            latest.add(challenge.id);
+            localStorage.setItem(progressKey, JSON.stringify([...latest]));
+            completed = latest;
+            progressLocal = true;
+          } catch { progressLocal = false; }
+        } else passed.add(task.value);
         progress();
-        finish(t('已达到目标输出','Output matches') + elapsed);
+        finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + elapsed);
         state.dataset.status = 'pass';
-        next.hidden = passed.size === challenges.length;
-      };
-      w.onerror = () => { if (w===worker) finish(t('运行器加载失败，请刷新或重试。','Runner unavailable. Reload or retry.'),true); };
-      w.postMessage({source,typescript:mode.value==='ts'});
+        next.hidden = challenge ? completed.size === bank.length : passed.size === challenges.length;
+      });
+      worker = w;
     } catch { finish(t('当前浏览器无法启动运行器。','Could not start the browser worker.'), true); }
   }
   function open(reset=false) {
     end();
-    if (key && !reset) drafts.set(key,read());
-    const typescript = mode.value==='ts';
-    const exercise = exercises(zh,typescript).find(ex=>ex.id===task.value)!;
+    if (key && !reset) {
+      drafts.set(key,read());
+      if (!stdin.hidden) inputs.set(key,input.value);
+    }
+    const lang = language();
+    const nativeMode = lang === 'py' || lang === 'java';
+    challenge = bank.find(p => p.id === task.value);
+    const scratch = task.value === 'scratch';
+    const exercise = exercises(zh,lang==='ts').find(ex=>ex.id===task.value);
+    const alternative = nativeMode && exercise ? port(exercise.id, lang, zh) : undefined;
     key = 'sakura:code:v1:' + task.value + ':' + mode.value;
-    starter = exercise.code;
-    target = exercise.target;
+    starter = challenge ? template(challenge, lang) : alternative?.code ?? exercise!.code;
+    target = challenge ? challenge.examples.map(ex=>ex[1]).join('\n') : exercise!.target;
+    const suffix = lang === 'js' ? '' : '/' + lang;
+    get<HTMLAnchorElement>('ai').href = '#cosine' + suffix;
+    get<HTMLAnchorElement>('free').href = '#scratch' + suffix;
+    get<HTMLAnchorElement>('bank').href = (zh?'/zh':'') + '/ai/lab/algorithms/?lang=' + lang;
+    for (const tab of ['ai','bank','free']) {
+      if (tab === (challenge ? 'bank' : scratch ? 'free' : 'ai')) get(tab).setAttribute('aria-current','page');
+      else get(tab).removeAttribute('aria-current');
+    }
+    stdin.hidden = !scratch || !nativeMode;
+    stdin.open = !stdin.hidden && !!inputs.get(key);
+    input.value = inputs.get(key) ?? '';
+    get('input-title').textContent = lang === 'py' ? t('标准输入 · 每行一次 input()','Standard input · one line per input()') :
+      t('main 参数 · 用空格分隔','Arguments to main · separate with spaces');
+    get('notice').hidden = !nativeMode;
+    get('notice').textContent = lang === 'py' ? t('Python 3.15 · 首次运行下载约 5 MB','Python 3.15 · first run downloads about 5 MB') :
+      t('Java · 首次运行约 4 MB · 部分 JDK 类库','Java · about 4 MB on first run · partial JDK');
+    get('meta').hidden = !challenge;
+    if (challenge) get('meta').textContent = [challenge.category,challenge.difficulty,challenge.time].join('  ·  ');
+    reference.open = false;
+    reference.hidden = !challenge;
+    get('copy-status').textContent = '';
+    get('reference').textContent = '';
+    get('examples').hidden = !challenge;
+    get('target-label').hidden = get('target').hidden = !!challenge;
+    results();
     committed = null;
     try { committed = localStorage.getItem(key); } catch {}
     const source = drafts.get(key) ?? committed ?? starter;
     saved.textContent = source !== (committed ?? starter) ? t('有未保存的修改','Unsaved edits') :
       committed !== null ? t('已恢复本机草稿','Local draft restored') : '';
-    article.hidden = !exercise.article;
-    if (exercise.article) article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/';
+    article.hidden = !exercise?.article;
+    if (exercise?.article) article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/';
     else article.removeAttribute('href');
-    get('prompt').textContent = exercise.prompt;
+    let prompt = exercise?.prompt ?? '';
+    if (challenge) prompt = challenge.text + ' ' +
+      t('请补全 solve 函数并返回整数。点击运行即可检查表中全部用例。','Complete solve and return an integer. Run checks every case in the table.');
+    if (scratch && nativeMode) prompt = lang === 'py'
+      ? t('用 print 输出。需要 input() 时，在编辑器下方展开标准输入，每行填一个值。','Use print for output. For input(), expand Standard input below the editor and enter one value per line.')
+      : t('编写含 main 方法的类，用 System.out.println 输出。可在下方填写 args 参数，当前类库不含 Scanner。','Write a class with a main method and use System.out.println. Supply args below the editor. Scanner is unavailable.');
+    if (lang === 'java') prompt = prompt.replace('[3, 4]', '{3, 4}');
+    get('prompt').textContent = prompt;
     get('target').textContent = target;
     get('expected').hidden = !target;
-    get('hint').textContent = exercise.hint;
+    get('hint').textContent = challenge?.guide ?? alternative?.hint ?? exercise?.hint ?? '';
     get<HTMLDetailsElement>('help').open = false;
     output.textContent = t('运行代码，在此查看输出。','Run your code to see its output.');
-    if (editor) editor.load(source, typescript);
+    progress();
+    if (editor) editor.load(source, lang);
     else {
       native.value = source;
       native.setSelectionRange(0, 0);
     }
   }
+  reference.ontoggle = async () => {
+    if (!challenge || !reference.open) return;
+    const before = key;
+    get('reference-title').textContent = mode.selectedOptions[0].text + ' · ' + challenge.time;
+    get<HTMLButtonElement>('copy').disabled = true;
+    try {
+      const {solution} = await import('./solutions');
+      if (key !== before || !challenge) return;
+      get('reference').textContent = solution(challenge, language());
+      get<HTMLButtonElement>('copy').disabled = false;
+    } catch {
+      if (key === before) get('reference').textContent = t('加载失败，请重新展开。','Close and reopen to retry.');
+    }
+  };
+  get('copy').onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(get('reference').textContent!);
+      get('copy-status').textContent = t('已复制','Copied');
+    } catch { get('copy-status').textContent = t('请选中下方代码复制。','Select the code below to copy it.'); }
+  };
   run.onclick = runCode;
   stop.onclick = () => end(t('已手动停止。','Stopped.'));
   get('complete').onclick = async () => {
     if (!editor) { native.blur(); await upgrade(); }
-    if (editor) editor.complete();
+    if (editor) await editor.complete();
     else native.focus();
   };
   get('back').onclick = () => {
     get('editor').closest('.lab-pane')?.scrollIntoView({block:'start'});
     mode.focus({preventScroll:true});
   };
-  get('clear').onclick = () => {output.textContent='';if (!worker) end();};
+  get('clear').onclick = () => {output.textContent='';if (!worker) { end(); results(); }};
   get('save').onclick = () => {
     try {
       const value = read();
@@ -193,16 +315,19 @@ export function mountLab() {
     if (!confirm(t('恢复初始代码并清除此练习当前语言的本机草稿？','Restore the starter code and delete the local draft for this exercise and language?'))) return;
     try { localStorage.removeItem(key); } catch { saved.textContent=t('无法清除本机草稿。','Could not clear the draft.');return; }
     drafts.delete(key);
+    inputs.delete(key);
     open(true);
   };
   function select() {
-    history.replaceState(null, '', '#' + task.value + (mode.value === 'ts' ? '/ts' : ''));
+    history.replaceState(null, '', '#' + task.value + (mode.value === 'js' ? '' : '/' + mode.value));
     open();
   }
   task.onchange = mode.onchange = select;
   next.onclick = () => {
-    const start = task.selectedIndex + 1;
-    const upcoming = [...challenges.slice(start), ...challenges.slice(0,start)].find(ex => !passed.has(ex.id));
+    const items = challenge ? bank : challenges;
+    const done = challenge ? completed : passed;
+    const start = items.findIndex(ex=>ex.id===task.value) + 1;
+    const upcoming = [...items.slice(start), ...items.slice(0,start)].find(ex => !done.has(ex.id));
     if (!upcoming) return;
     task.value = upcoming.id;
     select();
@@ -210,6 +335,7 @@ export function mountLab() {
     task.closest('.lab-brief')?.scrollIntoView({block:'nearest'});
   };
   native.oninput = edited;
+  input.oninput = edited;
   get('editor').addEventListener('keydown', event => {
     if (event.isComposing || !(event.ctrlKey || event.metaKey) || event.altKey || event.shiftKey) return;
     if (event.key === 'Enter') runCode();
@@ -220,10 +346,16 @@ export function mountLab() {
     event.stopPropagation();
   }, true);
   window.addEventListener('hashchange', () => { fromHash(); open(); });
+  const syncProgress = () => {
+    if (progressLocal) { completed = solved(); progress(); }
+  };
+  window.addEventListener('pageshow',syncProgress);
+  window.addEventListener('storage',event => {
+    if (!event.key || event.key === progressKey) syncProgress();
+  });
   window.addEventListener('pagehide', () => { if (worker) end(); });
   fromHash();
   open();
-  progress();
   const enhanceWhenReady = () => void upgrade();
   const network = (navigator as Navigator & {connection?: {saveData?: boolean, effectiveType?:string}}).connection;
   if (network?.saveData || network?.effectiveType?.endsWith('2g')) {

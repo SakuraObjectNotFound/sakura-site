@@ -1,0 +1,26 @@
+objectnotfound · Browser programming lab
+组件及代码来源 / Runtime credits and sources
+
+CPython 3.15.3 on WASI
+Copyright Python Software Foundation and contributors. See LICENSE-python.txt.
+https://www.python.org/downloads/release/python-3153/
+https://github.com/brettcannon/cpython-wasi-build/releases/tag/v3.15.3
+The packaged interpreter omits debug sections and limits linear memory to
+96 MiB. Standard-library Python files are repacked for in-memory zipimport.
+The shim @bjorn3/browser_wasi_shim is distributed under LICENSE-wasi.txt.
+https://github.com/bjorn3/browser_wasi_shim
+
+Java compiler and runtime
+TeaVM and teavm-javac, Copyright Alexey Andreev and contributors.
+See LICENSE-apache.txt and NOTICE-teavm.txt.
+https://github.com/konsoletyper/teavm-javac
+https://github.com/konsoletyper/teavm
+https://teavm.org/playground/
+The compiler includes OpenJDK javac components under GPLv2 with the Classpath
+Exception. See LICENSE-jdk.txt. Corresponding source and build files:
+https://github.com/konsoletyper/teavm-javac/tree/1d37e0ff8c7022fb4998fe88bfd6eb2a516d9495
+https://github.com/openjdk/jdk21/tree/890adb6410dab4606a4f26a942aed02fb2f55387
+https://github.com/openjdk/jdk21/archive/890adb6410dab4606a4f26a942aed02fb2f55387.zip
+The compiler module is gzip-compressed for delivery. The Java class library
+archives are the upstream binaries. See scripts/prepare-lab.py in the site
+repository for the original URLs and digest checks.
