@@ -2,6 +2,7 @@
 import QuestionDraft from '../components/QuestionDraft.astro';
 import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { getEntry } from 'astro:content';
 import '../styles/code-lab.css';
 import { problems } from '../lab/problems';
 import { exercises } from '../lab/exercises';
@@ -11,6 +12,11 @@ const zh = lang==='zh';
 const t = (a:string,b:string) => zh?a:b;
 const base = zh?'/zh/ai/lab/':'/ai/lab/';
 const tasks = exercises(zh, false);
+const lessons = await Promise.all(tasks.filter(task=>task.target).map(async task=>{
+  const post = await getEntry(zh ? 'blogZh' : 'blog', lang + '/' + task.article);
+  if (!post || post.data.draft) throw new Error('Missing exercise reading: ' + task.article);
+  return {id:task.id, title:task.title, reading:post.data.title};
+}));
 const first = tasks[0];
 const bank = problems(zh);
 const title = t('代码实训','Code playground');
@@ -37,20 +43,24 @@ const title = t('代码实训','Code playground');
         <div class="lab-brief" id="lab-problem" tabindex="-1">
           <div class="lab-picker">
             <label>{t('练习','Exercise')}<select id="lab-task">
-              <optgroup label={t('AI 练习','AI exercises')}>{tasks.filter(task=>task.target).map(task => <option value={task.id}>{task.title}</option>)}</optgroup>
+              <optgroup label={t('AI 练习','AI exercises')}>{lessons.map(task => <option value={task.id} data-reading={task.reading}>{task.title}</option>)}</optgroup>
               <optgroup label={t('算法题库','Algorithms')}>{bank.map(p => <option value={p.id}>{p.title}</option>)}</optgroup>
               <option value="scratch">{t('自由编程','Scratchpad')}</option>
             </select></label>
-            <span id="lab-progress" role="status"></span>
+            <div class="lab-progress-row">
+              <span id="lab-progress" role="status"></span>
+              <a id="lab-all" href={(zh?'/zh':'')+'/learn/#practice'}>{t('全部 AI 练习','All AI exercises')} · {lessons.length} →</a>
+            </div>
           </div>
           <div class="lab-question">
             <span id="lab-meta" hidden></span>
+            <h2 id="lab-goal">{first.goal}</h2>
             <p id="lab-prompt">{first.prompt}</p>
             <p id="lab-rule" hidden></p>
+            <a id="lab-article" hidden target="_blank" rel="noopener"></a>
             <div id="lab-related" hidden>
               <span id="lab-path"></span> <a id="lab-practice"></a>
             </div>
-            <a id="lab-article" hidden target="_blank" rel="noopener">{t('在新标签页阅读配套文章','Open the article in a new tab')} ↗</a>
           </div>
         </div>
         <section id="lab-sample" hidden>
@@ -65,10 +75,10 @@ const title = t('代码实训','Code playground');
               <h3>{t('解题思路','Approach')}</h3>
               <ol id="lab-steps"></ol>
               <p id="lab-language-note"></p>
-              <h3>{t('样例推演','Walkthrough')}</h3>
+              <h3 id="lab-walk-title">{t('样例推演','Walkthrough')}</h3>
               <p id="lab-walk"></p>
             </div>
-            <div>
+            <div id="lab-complexity">
               <h3>{t('复杂度分析','Complexity')}</h3>
               <dl class="lab-cost">
                 <dt>{t('时间','Time')}</dt><dd id="lab-time"></dd>
@@ -79,6 +89,7 @@ const title = t('代码实训','Code playground');
           </div>
           <div class="lab-bar">
             <strong id="lab-reference-title"></strong>
+            <button id="lab-demo" hidden>{t('试跑参考解','Run reference')}</button>
             <button id="lab-copy">{t('复制代码','Copy code')}</button>
             <span id="lab-copy-status" role="status"></span>
           </div>
@@ -136,8 +147,8 @@ const title = t('代码实训','Code playground');
         </aside>
       </div>
     </div>
-    <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl / ⌘ + S 保存，Ctrl + 空格补全。只核对输出。离开本页前请保存想保留的代码。',
-      'Ctrl / ⌘ + Enter runs, Ctrl / ⌘ + S saves and Ctrl + Space suggests completions. Only the output is checked. Save any edits you want to keep before leaving.')}</p>
+    <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl / ⌘ + S 保存，Ctrl + 空格补全。只核对输出。通过进度自动保存在本机，代码草稿需手动保存。',
+      'Ctrl / ⌘ + Enter runs, Ctrl / ⌘ + S saves and Ctrl + Space suggests completions. Only the output is checked. Progress saves locally when storage is available. Save drafts manually.')}</p>
     <details class="lab-details"><summary>{t('运行环境与隐私','Runtime and privacy')}</summary>
       <p>{t('四种语言均在浏览器独立线程中运行，每次执行限时 2 秒，加载和编译单独计时。JavaScript 使用 QuickJS，内存上限 16 MiB。TypeScript 先转译，跳过类型检查。',
         'Each run has two seconds in a browser worker, with separate time for loading and compilation. JavaScript runs in QuickJS with a 16 MiB heap. TypeScript is transpiled without a type check.')}</p>

@@ -14,15 +14,15 @@ const t=(a:string,b:string)=>zh?a:b;
 const home=zh?'/zh/':'/';
 const active=(sectionHref??path).replace(/^\/zh\//,'/').slice(1);
 const n = navigation(zh);
-const primary = [n.blog,n.ai,n.reading,n.bank,n.labs,n.tools,n.forum,n.games];
+const primary = [n.learn,n.blog,n.ai,n.reading,n.bank,n.labs,n.tools,n.forum,n.games];
 const sections = [
   [t('我的空间','Personal'),[n.shelf,n.saved,n.recent,n.account]],
-  [t('实践与项目','Create'),[n.code,n.projects]],
+  [t('实践与项目','Create'),[n.aiPractice,n.code,n.projects]],
   [t('站点信息','Site'),[n.about,n.contact,n.privacy]]
 ] as const;
 const selected = [...primary,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
   .filter(i=>active.startsWith(i.href)).sort((a,b)=>b.href.length-a.href.length)[0];
-const shortcuts = [n.home,n.reading,n.bank,n.tools];
+const shortcuts = [n.learn,n.reading,n.bank,n.tools];
 const current = (i:typeof n.blog)=>i===selected||(!active&&i===n.home);
 const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
@@ -31,7 +31,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
  <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
   <div class="primary-links">
    {primary.map(item=><a class="nav-link" href={home+item.href} title={item.label} aria-current={current(item)?active===item.href?'page':'location':undefined}>
-     <Icon name={item.icon} size={18}/><span>{zh&&item===n.blog?'技术':zh&&item===n.bank?'题库':zh&&item===n.labs?'实验':zh&&item===n.tools?'工具':zh&&item===n.games?'游戏':item.label}</span>
+     <Icon name={item.icon} size={18}/><span>{zh&&item===n.learn?'路线':zh&&item===n.blog?'技术':zh&&item===n.bank?'题库':zh&&item===n.labs?'实验':zh&&item===n.tools?'工具':zh&&item===n.games?'游戏':item.label}</span>
    </a>)}
   </div>
   <button type="button" id="section-toggle" aria-expanded="false" aria-controls="section-list" class:list={[{selected:selected&&!primary.includes(selected)}]}>{t('更多','More')} <Icon name="menu" size={16}/></button>
@@ -50,7 +50,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
    <div role="search" class="front-search">
     <label class="site-search-link" for="library-search">
       <Icon name="search" size={18}/>
-      <input type="search" id="library-search" maxlength="100" autocomplete="off" aria-label={t('搜索全站','Search site')} aria-controls="library-results" placeholder={t('搜资料、题号、工具','Search the site')}/>
+      <input type="search" id="library-search" maxlength="100" autocomplete="off" aria-label={t('搜索全站','Search site')} aria-controls="library-results" placeholder={t('搜路线、题号、工具','Search the site')}/>
       <kbd aria-hidden="true">/</kbd>
     </label>
     <button type="button" data-search-close aria-label={t('关闭搜索','Close search')}><Icon name="x"/></button>
@@ -65,7 +65,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
   </div>
  </div>
  <div class="phone-bar">
-  {shortcuts.map(({href,icon},i)=><a href={home+href} aria-current={current(shortcuts[i])?'page':undefined}><Icon name={icon} size={21}/>{[t('首页','Home'),t('阅读','Read'),t('题库','Practice'),t('工具','Tools')][i]}</a>)}
+  {shortcuts.map(({href,icon},i)=><a href={home+href} aria-current={current(shortcuts[i])?'page':undefined}><Icon name={icon} size={21}/>{[t('路线','Learn'),t('阅读','Read'),t('题库','Practice'),t('工具','Tools')][i]}</a>)}
   <button id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label={t('打开菜单','Open menu')} data-label-open={t('关闭菜单','Close menu')} data-label-close={t('打开菜单','Open menu')}><Icon name="menu" size={21}/>{t('更多','More')}</button>
  </div>
 </header>

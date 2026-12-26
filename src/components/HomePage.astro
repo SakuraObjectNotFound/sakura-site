@@ -5,6 +5,7 @@ import { isRecord } from '../data/series.mjs';
 import { AUTHOR, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../consts';
 import { postSlug, readingTime, readingTimeZh } from '../utils';
 import { discussions } from '../community/discussions';
+import { exercises } from '../lab/exercises';
 import { problemCount } from '../lab/problems';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReaderPanel from './ReaderPanel.astro';
@@ -35,10 +36,11 @@ const shortcuts=[
  ['flask-conical','labs/',t('对比实验','Compare samples'),t('6 个专题 · '+(posts.length-list.length-1).toLocaleString('en-US')+' 条样本','6 collections · '+(posts.length-list.length-1).toLocaleString('en-US')+' samples')],
 ];
 const quick=[['braces','json/','JSON'],['calendar-clock','cron/','Cron'],['binary','lab/#encoding',t('编码转换','Encoding')],['clock-3','lab/#timestamp',t('时间戳','Time')],['regex','lab/#regex',t('正则测试','Regex')],['image','lab/#image',t('图片压缩','Images')]];
+const aiCount=exercises(zh,false).filter(q=>q.target).length;
 const routes=[
- ['read','blog/',t('读技术','Articles'),t((list.filter(p=>!p.data.ai).length+1)+' 篇文章',(list.filter(p=>!p.data.ai).length+1)+' articles')],
- ['practice','ai/lab/algorithms/',t('练算法','Practice'),t(problemCount+' 道题目',problemCount+' problems')],
- ['test','labs/',t('做实验','Labs'),t('6 组对比实验','6 collections')],
+ ['read','learn/',t('学习路线','Start here'),t('零基础也能学','For beginners')],
+ ['practice','learn/#practice',t('AI 专项','AI practice'),t(aiCount+' 道配套练习',aiCount+' exercises')],
+ ['discuss','forum/',t('交流讨论','Discuss'),t('提问与分享','Ask and share')],
  ['create','tool/',t('用工具','Tools'),t('9 款本地工具','9 utilities')],
 ];
 const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,url:new URL(root,Astro.site),description,inLanguage:t('zh-CN','en'),author:{'@type':'Person',name:AUTHOR,url:new URL(root+'about/',Astro.site)}};

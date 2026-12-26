@@ -1,7 +1,7 @@
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { port } from './ports';
-import { exercises } from './exercises';
+import { aiProgressKey, exercises, passedExercises } from './exercises';
 
 export function mountLab() {
   const root = document.querySelector<HTMLElement>('[data-code-lab]')!;
@@ -39,10 +39,12 @@ export function mountLab() {
   const run = get<HTMLButtonElement>('run'), stop = get<HTMLButtonElement>('stop');
   const native = get<HTMLTextAreaElement>('source');
   const next = get<HTMLButtonElement>('next');
+  const demo = get<HTMLButtonElement>('demo');
   const article = get<HTMLAnchorElement>('article');
   const tasks = exercises(zh, false);
   const challenges = tasks.filter(ex => ex.target);
-  const passed = new Set<string>();
+  let passed = passedExercises();
+  let aiLocal = true;
   const bank = problems(zh);
   const options = new URLSearchParams(location.search);
   const selection = bank.filter(p=>matchesProblem(p,options));
@@ -103,7 +105,7 @@ export function mountLab() {
   }
   function progress() {
     const count = challenge ? completed.size + ' / ' + bank.length : passed.size + ' / ' + challenges.length;
-    get('progress').textContent = challenge && progressLocal ?
+    get('progress').textContent = (challenge ? progressLocal : aiLocal) ?
       t('本机已完成 ','Solved locally ') + count : t('本页已完成 ' + count, count + ' solved this visit');
     get('progress').hidden = task.value === 'scratch';
     for (const option of task.options) {
@@ -138,6 +140,7 @@ export function mountLab() {
     next.hidden = true;
     run.hidden = false;
     run.disabled = false;
+    demo.disabled = false;
     stop.hidden = true;
     state.textContent = message;
     state.dataset.status = error ? 'error':'idle';
@@ -153,9 +156,10 @@ export function mountLab() {
       if (rect.top < 64 || rect.bottom > innerHeight) consolePane.scrollIntoView({block:'start'});
     });
   }
-  function runCode() {
+  function runCode(preview=false) {
     if (worker) return;
-    const source = read();
+    const source = preview ? get('reference').textContent : read();
+    if (source === null || (preview && !source)) return;
     results();
     if (source.length > 48000) {
       output.textContent = '';
@@ -165,6 +169,7 @@ export function mountLab() {
     state.textContent = t('正在准备运行环境…','Preparing the runtime…');
     state.dataset.status = 'idle';
     next.hidden = true;
+    demo.disabled = true;
     run.hidden = true;
     stop.hidden = false;
     try {
@@ -209,12 +214,16 @@ export function mountLab() {
             i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
             !actual || i >= lines.length ? t('缺少第 ' + line + ' 行。','Missing output on line ' + line + '.') :
             t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
+          const recallTip = task.value==='recall' && actual==='66.7%' ?
+            '\n'+t('示例命中了 2 条。2 ÷ 3 算的是精确率。求召回率时，分母要包括没有取回的相关项。','Two hits out of three results measures precision. For recall, count all relevant items in the denominator, even those that were missed.') : '';
           finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
-            '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—'));
-          if(task.value==='recall' && actual==='66.7%'){
-            state.textContent+='\n'+t('示例命中了 2 条。2 ÷ 3 算的是精确率。求召回率时，分母要包括没有取回的相关项。','Two hits out of three results measures precision. For recall, count all relevant items in the denominator, even those that were missed.');
-          }
+            '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—') + recallTip);
           state.dataset.status = 'miss';
+          return;
+        }
+        if (preview) {
+          finish(t('参考解输出正确，练习进度保持不变。','Reference output matches. Progress unchanged.') + elapsed);
+          state.dataset.status = 'preview';
           return;
         }
         if (challenge) {
@@ -226,12 +235,23 @@ export function mountLab() {
             completed = latest;
             progressLocal = true;
           } catch { progressLocal = false; }
-        } else passed.add(task.value);
+        } else {
+          passed.add(task.value);
+          try {
+            for (const id of passedExercises()) passed.add(id);
+            localStorage.setItem(aiProgressKey,JSON.stringify([...passed]));
+            aiLocal = true;
+          } catch { aiLocal = false; }
+        }
         progress();
         finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + elapsed);
         state.dataset.status = 'pass';
-        next.hidden = challenge ? !remaining() : passed.size === challenges.length;
-        if (challenge) next.title = matchesProblem(challenge,options)
+        const upcoming = remaining();
+        next.hidden = !upcoming;
+        next.textContent = !challenge && upcoming
+          ? t('下一道未完成的练习','Next unsolved exercise') + ' · ' + upcoming.title + ' →'
+          : t('下一道未完成的练习','Next unsolved exercise') + ' →';
+        next.title = challenge && matchesProblem(challenge,options)
           ? t('继续当前筛选中的未完成题目','Continue with unsolved problems in this selection') : '';
       });
       worker = w;
@@ -274,10 +294,16 @@ export function mountLab() {
     get('notice').hidden = !nativeMode;
     get('notice').textContent = lang === 'py' ? t('Python 3.15 · 首次运行下载约 5 MB','Python 3.15 · first run downloads about 5 MB') :
       t('Java · 首次运行约 4 MB · 部分 JDK 类库','Java · about 4 MB on first run · partial JDK');
-    get('meta').hidden = !challenge;
-    if (challenge) get('meta').textContent = [challenge.category,challenge.difficulty,challenge.time].join('  ·  ');
+    get('meta').hidden = scratch;
+    get('meta').textContent = challenge ? [challenge.category,challenge.difficulty,challenge.time].join('  ·  ') : exercise?.stage ?? '';
+    get('goal').hidden = !exercise?.goal;
+    get('goal').textContent = exercise?.goal ?? '';
+    get('all').hidden = !!challenge || scratch;
     reference.open = false;
-    reference.hidden = !challenge;
+    reference.hidden = scratch;
+    demo.hidden = !exercise?.target;
+    get('complexity').hidden = !challenge;
+    get('walk-title').textContent = challenge ? t('样例推演','Walkthrough') : t('再试一个边界','Try a boundary case');
     get('copy-status').textContent = '';
     get('reference').textContent = '';
     get('examples').hidden = !challenge;
@@ -289,8 +315,11 @@ export function mountLab() {
     saved.textContent = source !== (committed ?? starter) ? t('有未保存的修改','Unsaved edits') :
       committed !== null ? t('已恢复本机草稿','Local draft restored') : '';
     article.hidden = !exercise?.article;
-    if (exercise?.article) article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/' + (exercise.article==='ai-search-to-answer'?'#retrieval':'');
-    else article.removeAttribute('href');
+    if (exercise?.article) {
+      article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/' + (exercise.article==='ai-search-to-answer'?'#retrieval':'');
+      article.textContent = t('配套阅读','Read') + ' · ' + task.selectedOptions[0].dataset.reading + ' ↗';
+      article.title = t('在新标签页阅读配套文章','Open the article in a new tab');
+    } else article.removeAttribute('href');
     let prompt = exercise?.prompt ?? '';
     if (challenge) prompt = challenge.text + ' ' +
       t('请补全 solve 函数并返回整数。点击运行即可检查表中全部用例。','Complete solve and return an integer. Run checks every case in the table.');
@@ -299,14 +328,18 @@ export function mountLab() {
       : t('编写含 main 方法的类，用 System.out.println 输出。可在下方填写 args 参数，当前类库不含 Scanner。','Write a class with a main method and use System.out.println. Supply args below the editor. Scanner is unavailable.');
     if (lang === 'java') prompt = prompt.replace('[3, 4]', '{3, 4}');
     get('prompt').textContent = prompt;
-    get('rule').hidden = !challenge?.rule;
-    get('rule').textContent = challenge?.rule ?? '';
+    const rule = challenge?.rule ?? (exercise?.target ?
+      t('验收输出','Expected output') + '  ' + exercise.target.replaceAll('\n',' ↵ ') : '');
+    get('rule').hidden = !rule;
+    get('rule').textContent = rule;
     const current = challenge;
-    const related = current?.query && bank.find(p=>current.stage
-      ? p.id === current.query : p.stage && p.query === current.id);
+    const related = current ? current.query && bank.find(p=>current.stage
+      ? p.id === current.query : p.stage && p.query === current.id)
+      : exercise?.target && challenges[challenges.findIndex(ex=>ex.id===exercise.id)+1];
     get('related').hidden = !related;
-    if (related && current) {
-      get('path').textContent = current.stage ? t('单项练习','Practise the core skill') : t('综合练习','Apply this skill');
+    if (related) {
+      get('path').textContent = !current ? t('下一题','Next') :
+        current.stage ? t('单项练习','Practise the core skill') : t('综合练习','Apply this skill');
       const link = get<HTMLAnchorElement>('practice');
       link.href = '#' + related.id + suffix;
       link.textContent = related.title;
@@ -324,14 +357,25 @@ export function mountLab() {
     }
   }
   reference.ontoggle = async () => {
-    if (!challenge || !reference.open) return;
+    if (!reference.open) return;
     const before = key;
     get('reference-title').textContent = mode.selectedOptions[0].text + t(' 参考代码',' reference code');
-    get('steps').replaceChildren(...challenge.steps.map(step => {
+    const steps = challenge?.steps ?? [get('hint').textContent ?? ''];
+    get('steps').replaceChildren(...steps.map(step => {
       const item = document.createElement('li');
       item.textContent = step;
       return item;
     }));
+    if (!challenge) {
+      const lang = language();
+      const exercise = exercises(zh,lang==='ts',true).find(ex=>ex.id===task.value);
+      if (!exercise?.target) return;
+      get('walk').textContent = exercise.boundary;
+      get('language-note').textContent = t('试跑只展示结果，不覆盖草稿，也不计入通过进度。','A preview leaves your draft and progress unchanged.');
+      get('reference').textContent = lang==='py' || lang==='java' ? port(exercise.id,lang,zh,true).code : exercise.code;
+      get<HTMLButtonElement>('copy').disabled = false;
+      return;
+    }
     const example = challenge.examples[0];
     get('walk').textContent = [
       'solve(' + args(example) + ')',
@@ -360,7 +404,8 @@ export function mountLab() {
       get('copy-status').textContent = t('已复制','Copied');
     } catch { get('copy-status').textContent = t('请选中下方代码复制。','Select the code below to copy it.'); }
   };
-  run.onclick = runCode;
+  run.onclick = () => runCode();
+  demo.onclick = () => runCode(true);
   stop.onclick = () => end(t('已手动停止。','Stopped.'));
   get('complete').onclick = async () => {
     if (!editor) { native.blur(); await upgrade(); }
@@ -424,11 +469,13 @@ export function mountLab() {
   }, true);
   window.addEventListener('hashchange', () => { fromHash(); open(); });
   const syncProgress = () => {
-    if (progressLocal) { completed = solved(); progress(); }
+    if (progressLocal) completed = solved();
+    if (aiLocal) passed = passedExercises();
+    progress();
   };
   window.addEventListener('pageshow',syncProgress);
   window.addEventListener('storage',event => {
-    if (!event.key || event.key === progressKey) syncProgress();
+    if (!event.key || event.key === progressKey || event.key === aiProgressKey) syncProgress();
   });
   window.addEventListener('pagehide', () => { if (worker) end(); });
   fromHash();

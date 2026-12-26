@@ -1,0 +1,56 @@
+---
+import { paths } from '../data/paths';
+import Icon from './Icon.astro';
+interface Props { lang:'zh'|'en'; href:string; practice?:boolean }
+const { lang,href,practice }=Astro.props;
+const zh=lang==='zh';
+const root=zh?'/zh/':'/';
+const t=(a:string,b:string)=>zh?a:b;
+const path=paths(zh).find(p=>p.steps.some(step=>step.href===href));
+const index=path?.steps.findIndex(s=>s.href===href)??-1;
+const current=path?.steps[index];
+const next=path?.steps[index+1];
+---
+{path&&current&&<aside class="lesson-link">
+ <a href={root+'learn/#'+path.id}><Icon name={path.icon} size={17}/>{path.name} · {index+1}/{path.steps.length}</a>
+ <p>{current.task}</p>
+ <div>
+   <label hidden><input type="checkbox" data-lesson-done={current.id}/>{t('已学完','Done')}</label>
+   <a href={root+(next?.href??path.next)}>{t('下一步','Next')} · {next?.title??path.nextLabel} →</a>
+ </div>
+</aside>}
+{practice&&<a class="practice-return" href={root+'learn/#practice'}><Icon name="list-checks" size={16}/>{t('查看 AI 专项练习和进度','All AI exercises and progress')} →</a>}
+<style>
+ .lesson-link{padding:18px 20px;border:1px solid var(--desk-line);border-radius:14px;background:var(--desk-side);margin:22px 0 14px;font:15px/1.7 var(--desk-sans);color:var(--desk-text)}
+ .lesson-link p{margin:6px 0}
+ .lesson-link a,.practice-return{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.6 var(--desk-sans);color:var(--desk-green);min-height:36px;text-decoration:none}
+ .lesson-link a:hover,.practice-return:hover{text-decoration:underline}
+ .lesson-link div{display:flex;gap:5px 16px;justify-content:space-between;flex-wrap:wrap}
+ label:not([hidden]){display:flex;gap:6px;align-items:center;font-size:14px;cursor:pointer}
+ input{accent-color:var(--desk-green);width:18px;height:18px;margin:0}
+</style>
+<script>
+ const box=document.querySelector<HTMLInputElement>('[data-lesson-done]');
+ if(box){
+   const key='sakura:steps:v1';
+   const id=box.dataset.lessonDone!;
+   const read=()=>{
+     const data=JSON.parse(localStorage.getItem(key)??'[]');
+     return new Set<string>(Array.isArray(data)?data:[]);
+   };
+   function refresh(){
+     try{box!.checked=read().has(id);box!.parentElement!.hidden=false}
+     catch{box!.parentElement!.hidden=true}
+   }
+   box.addEventListener('change',()=>{
+     try{
+       const done=read();
+       if(box.checked)done.add(id);else done.delete(id);
+       localStorage.setItem(key,JSON.stringify([...done]));
+     }catch{box.parentElement!.hidden=true}
+   });
+   refresh();
+   window.addEventListener('storage',refresh);
+   window.addEventListener('pageshow',refresh);
+ }
+</script>

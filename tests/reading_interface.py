@@ -28,6 +28,26 @@ class ReadingInterface(unittest.TestCase):
         cls.browser = pw.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
         cls.addClassCleanup(cls.browser.close)
 
+    def test_paths_and_exercise_reading(self):
+        page = self.page
+        for prefix, width in [('/zh', 390), ('', 1280)]:
+            page.set_viewport_size({'width': width, 'height': 850})
+            page.goto(self.base + prefix + '/learn/#practice')
+            expect(page.locator('#practice')).to_be_visible()
+            steps = page.locator('#practice [data-step]')
+            expect(steps).to_have_count(17)
+            expect(steps.locator('a.lesson-reading')).to_have_count(17)
+            page.locator('a[href="#stage-3"]').click()
+            expect(page.locator('#stage-3')).to_be_in_viewport()
+            page.goto(self.base + prefix + '/blog/ai-prompt-acceptance/')
+            page.locator('[data-lesson-done]').check()
+            page.locator('.lesson-link > a').click()
+            expect(page.locator('#ai [data-continue]')).to_have_attribute(
+                'href', prefix + '/blog/ai-context-and-examples/')
+            page.locator('#ai [data-step="mail"] input').uncheck()
+            expect(page.locator('#ai [data-continue]')).to_have_attribute(
+                'href', prefix + '/blog/ai-prompt-acceptance/')
+
     def test_merged_sections_keep_bookmarks_and_discussions(self):
         for width, slug, earlier in [
             (390, 'ai-onnx-flatten-axis1', 'ai-onnx-flatten-axis2'),

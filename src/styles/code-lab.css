@@ -45,6 +45,12 @@
 #lab-basic {padding:.5rem .85rem}
 .lab-question {flex:1 1 21rem;min-width:0}
 #lab-article {display:inline-block;font-size:.87rem;margin-top:.35rem}
+.lab-progress-row{display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+#lab-all{font-size:.85rem;font-weight:600}
+.workbench #lab-goal{margin:4px 0;font:650 17px/1.5 var(--desk-sans);color:var(--ink);overflow-wrap:anywhere}
+.workbench :is(#lab-article,#lab-rule,#lab-practice,#lab-next){max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.workbench #lab-goal:not([hidden])~#lab-rule{font:14px/1.65 var(--desk-sans);color:var(--ink);background:var(--desk-soft);padding:8px 10px;margin:8px 0;border-radius:8px}
+#lab-demo{margin-left:auto}
 .lab-brief p {margin:0;font-size:.94rem;line-height:1.6}
 .lab-brief label {font-size:.93rem}
 .lab-brief select {margin-left:.7rem;max-width:70vw}
@@ -80,6 +86,7 @@
 .lab-check #lab-target {background:var(--surface-2);color:var(--ink);padding:.55rem .7rem;margin:.4rem 0 .8rem}
 #lab-state[data-status=error] {color:var(--accent)}
 #lab-state[data-status=pass] {color:var(--pine);font-weight:bold}
+#lab-state[data-status=preview]{color:var(--pine)}
 #lab-next {display:block;margin:0 0 .8rem;border-color:var(--pine);color:var(--pine);font-weight:600}
 #lab-state {white-space:pre-line;overflow-wrap:anywhere}
 #lab-state:empty {display:none}

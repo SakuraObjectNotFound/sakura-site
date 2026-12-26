@@ -114,7 +114,7 @@ html .shell {width:min(var(--wrap),calc(100% - 2 * var(--pad)))}
   .phone-bar a,.phone-bar button {font:12px/1.45 var(--desk-sans);flex-direction:column;justify-content:center;gap:3px;min-height:46px}
   .phone-bar [aria-current],.phone-bar [aria-expanded=true]{color:var(--desk-red);font-weight:650}
   .site-header[data-menu-open=true] .site-nav {position:fixed;display:block;width:100%;inset:auto 0 calc(61px + env(safe-area-inset-bottom));max-height:calc(100dvh - var(--bar) - 66px);background:var(--desk-bg);border-top:1px solid var(--desk-line);box-shadow:0 -10px 45px #0001;z-index:5;overflow:auto;overscroll-behavior:contain;padding:16px var(--pad)}
-  .primary-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-bottom:14px;border-bottom:1px solid var(--desk-line);margin-bottom:14px}
+  .primary-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-bottom:14px;border-bottom:1px solid var(--desk-line);margin-bottom:14px}
   .primary-links a{flex-direction:column;justify-content:center;background:var(--desk-soft);border-radius:10px;font-size:13px;min-height:65px;padding:7px 0;text-align:center}
   .primary-links a[aria-current]{background:var(--desk-tint)}
   .section-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}

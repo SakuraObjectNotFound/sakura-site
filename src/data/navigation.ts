@@ -3,6 +3,11 @@ export function navigation(zh: boolean) {
   const item = (href:string, icon:string, cn:string, en:string, keys = '') =>
     ({href, icon, label:zh ? cn : en, keys:[cn,en,keys].join(' ')});
   return {
+    learn:item('learn/','list-checks','学习路线','Learn','学习 路线 零基础 入门 新手 初学者 从哪开始 教程 roadmap paths beginner start here'),
+    aiPractice:item('learn/#practice','square-terminal','AI 专项练习','AI practice','AI练习 AI专项练习 AI专项 AI 实训 练习 coding exercises'),
+    firstCode:item('learn/#coding','code-xml','编程入门','First code','学编程 Python 入门 编程起步 coding basics'),
+    science:item('learn/#science','flask-conical','生活实验','Everyday labs','科普 手机 照片 定位 science'),
+    bookclub:item('learn/#reading','book-open','共读与讨论','Read together','故事 共读 读后有感 reading club'),
     blog:item('blog/','newspaper','技术文章','Tech','博客 技术 Java blog articles'),
     ai:item('ai/','sparkles','AI 专栏','AI','人工智能 资讯 AI Desk'),
     reading:item('reading/','book-open','阅读室','Reading','读书 文学 故事 library'),

@@ -5,12 +5,62 @@ import {buildSync, transformSync} from 'esbuild';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {runInNewContext} from 'node:vm';
+import {transform} from 'sucrase';
 
 const {outputFiles} = buildSync({
-  stdin: {contents: "export * from './src/lab/problems.ts'; export * from './src/lab/solutions.ts';",resolveDir:process.cwd()},
+  stdin: {contents: "export * from './src/lab/problems.ts'; export * from './src/lab/solutions.ts'; export * from './src/lab/exercises.ts'; export * from './src/lab/ports.ts';",resolveDir:process.cwd()},
   format:'esm', bundle:true, write:false
 });
-const {problems, solution, template, withTests} = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
+const {problems, solution, template, withTests, exercises, port, aiProgressKey, passedExercises} = await import('data:text/javascript;base64,' + Buffer.from(outputFiles[0].contents).toString('base64'));
+
+test('AI exercises pair published readings with four modes and executable references', () => {
+  const lessons = exercises(false,false).filter(q=>q.target);
+  assert.equal(lessons.length,17);
+  assert.equal(new Set(lessons.map(q=>q.article)).size,lessons.length);
+  const bank = new Set(problems(false).map(p=>p.id));
+  for (const ts of [false,true]) {
+    const tasks = exercises(false,ts), translated = exercises(true,ts), answers = exercises(false,ts,true);
+    for (const [i,q] of tasks.entries()) {
+      assert.ok(!bank.has(q.id));
+      if (q.id==='scratch') { assert.equal(q.target,''); continue; }
+      const zh = translated[i];
+      for (const k of ['id','article','code','target']) assert.equal(q[k],zh[k]);
+      for (const k of ['goal','stage','prompt','boundary','hint']) assert.ok(q[k] && zh[k] && q[k]!==zh[k]);
+      for (const lang of ['blog','blog-zh']) {
+        const post=readFileSync('src/content/'+lang+'/'+q.article+'.md','utf8');
+        assert.doesNotMatch(post.split('---')[1],/^draft:\s*true/m);
+      }
+      for (const mode of ['java','py']) {
+        const ref=port(q.id,mode,false,true).code;
+        assert.ok(ref && ref!==port(q.id,mode,false).code);
+        assert.equal(ref,port(q.id,mode,true,true).code);
+      }
+      for (const [source, expected] of [[q.code,false],[answers[i].code,true]]) {
+        const lines=[];
+        runInNewContext(ts ? transform(source,{transforms:['typescript']}).code : source,
+          {console:{log:(...args)=>lines.push(args.join(' '))}}, {timeout:1000});
+        assert.equal(lines.join('\n')===q.target, expected, q.id);
+      }
+    }
+  }
+});
+
+test('AI progress accepts only distinct, known, graded exercise IDs', () => {
+  const before=Object.getOwnPropertyDescriptor(globalThis,'localStorage');
+  try {
+    let value='["cosine","scratch","cosine","unpublished","paired-pass",42]';
+    Object.defineProperty(globalThis,'localStorage',{configurable:true,
+      value:{getItem(key){assert.equal(key,aiProgressKey); return value;}}});
+    assert.deepEqual([...passedExercises()],['cosine','paired-pass']);
+    value='{';
+    assert.equal(passedExercises().size,0);
+    Object.defineProperty(globalThis,'localStorage',{get(){throw Error('storage denied');}});
+    assert.equal(passedExercises().size,0);
+  } finally {
+    if (before) Object.defineProperty(globalThis,'localStorage',before);
+    else delete globalThis.localStorage;
+  }
+});
 
 test('English and Chinese share exercise identities, inputs and return values', () => {
   const bank = problems(false);

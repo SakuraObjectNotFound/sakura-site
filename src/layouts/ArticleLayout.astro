@@ -1,4 +1,5 @@
 ---
+import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
 import Icon from '../components/Icon.astro';
 import { getEntry, type CollectionEntry } from 'astro:content';
@@ -30,7 +31,7 @@ const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
 const retrieval=slug==='ai-search-to-answer';
-const exercise = exercises(zh, false).find(item => item.article === slug);
+const matched = exercises(zh, false).filter(item => item.article === slug);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
 const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
 const showDate = zh ? formatDateZh : formatDate;
@@ -73,9 +74,9 @@ const jsonLd = {
     <ReaderPanel view="article" lang={lang} article={'blog:' + slug} topics={blogTopics(original?.data.tags ?? tags, ai)} />
     <div class="post-body-grid">
       <div class="post-text">
-        {exercise && <a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
+        {matched.map(exercise=><a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
           <Icon name="square-terminal"/>{zh ? '配套练习' : 'Practice'} · {exercise.title.replace(/^\d+\s+/, '')} →
-        </a>}
+        </a>)}
         {hasToc && <details class="post-mobile-toc">
           <summary>{zh ? '本页目录' : 'On this page'}</summary>
           <TOC headings={headings} lang={lang} compact />
@@ -84,26 +85,27 @@ const jsonLd = {
         <ScienceLab lang={lang} slug={slug} />
         <div class="prose"><slot /></div>
         {retrieval && <RetrievalLab lang={lang}/>}
-        {exercise && <a class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
+        {matched.map(exercise=><a class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
           {zh ? '动手练习' : 'Try the exercise'} · {exercise.title.replace(/^\d+\s+/, '')} →
-        </a>}
+        </a>)}
+        <LessonLink {lang} href={'blog/'+slug+'/'} practice={matched.length>0}/>
         <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>
           <div class="tag-row">{tags.map(tag => <span class="tag">{tag}</span>)}</div>
         </footer>
       </div>
-      {(hasToc || exercise || retrieval) && <aside class="post-aside">
+      {(hasToc || matched.length>0 || retrieval) && <aside class="post-aside">
         {retrieval && <a href="#retrieval" class="practice-card">
           <span><Icon name="flask-conical"/>{zh?'检索实验':'Retrieval lab'}</span>
           <strong>{zh?'从候选数到召回率':'From k to recall'}</strong>
           {zh?'调节 k，再改一行代码':'Change k, then edit one line'} →
         </a>}
-        {exercise && <a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
+        {matched.map(exercise=><a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
           <span><Icon name="square-terminal"/>{zh ? '配套练习' : 'Practice'}</span>
           <strong>{exercise.title.replace(/^\d+\s+/, '')}</strong>
           {zh ? '打开代码实训' : 'Open code lab'} →
-        </a>}
+        </a>)}
         {hasToc && <TOC headings={headings} lang={lang} />}
       </aside>}
     </div>

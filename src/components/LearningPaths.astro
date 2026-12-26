@@ -1,0 +1,104 @@
+---
+import { getCollection } from 'astro:content';
+import { postSlug } from '../utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from './Icon.astro';
+import { paths, type Path } from '../data/paths';
+import { aiProgressKey, exercises } from '../lab/exercises';
+import { progressKey } from '../lab/problems';
+import '../styles/learn.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props;
+const zh=lang==='zh';
+const t=(a:string,b:string)=>zh?a:b;
+const root=zh?'/zh/':'/';
+const title=t('学习路线','Learning paths');
+const description=t('从一个感兴趣的问题开始，跟着示例读文章、做实验、练代码，和别人讨论。','Follow a question from a short reading to a hands-on experiment, a coding exercise or a discussion.');
+const lessons=paths(zh);
+const posts=new Map((await getCollection(zh?'blogZh':'blog',({data})=>!data.draft)).map(post=>[postSlug(post),post.data.title]));
+const tasks=exercises(zh,false).filter(q=>q.target);
+const practice:Path={
+  id:'practice',name:t('AI 专项练习','AI practice'),icon:'square-terminal',level:t('进阶 · 会读简单代码','Some coding needed'),
+  title:t('从相似度到可靠的 AI 应用','From similarity scores to reliable AI apps'),
+  intro:t('每一题都能先读文章，再运行代码。遇到困难先看提示。四种语言任选一种通过即可。','Read the companion article, then run the code. Try the hint if you get stuck. Pass in any one of the four languages.'),
+  steps:tasks.map(q=>{
+    const article=posts.get(q.article!);
+    if(!article)throw new Error('Missing reading for '+q.id);
+    return {id:q.id,title:q.title.replace(/^\d+\s+/,''),task:q.goal,check:q.boundary,stage:q.stage,
+      href:'ai/lab/code/#'+q.id,topic:'blog/'+q.article+'/',article};
+  }),
+  next:'ai/lab/algorithms/',nextLabel:t('去算法题库','Open problem bank')
+};
+lessons.splice(2,0,practice);
+const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
+---
+<BaseLayout {lang} {title} {description}>
+ <div class="shell learning" data-ai-key={aiProgressKey} data-code-key={progressKey}>
+  <header class="learn-intro">
+   <div><h1>{title}</h1><p>{description}</p></div>
+   <svg class="flight" viewBox="0 0 318 116" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M8 85Q57 35 108 68C185 119 181 17 140 45C96 76 205 95 242 52" stroke-dasharray="5 7" stroke="var(--desk-green)"/>
+    <circle cx="9" cy="86" r="6" fill="#efb965" stroke="#16323c"/>
+    <g stroke="#16323c"><path d="m204 33 93-21-45 72-13-28Z" fill="#f9dbc2"/><path d="M239 56l58-44-47 53-9 12Z" fill="#e17952"/><path d="m241 77 12-7-3-5" fill="#75b8a3"/></g>
+    <path d="M72 17v16m-8-8h16m109 64v12m-6-6h12M103 95v9m-4-5h8" stroke="#d68b3d"/>
+   </svg>
+  </header>
+  <div class="learn-grid">
+   <aside class="learn-picker">
+    <nav aria-label={title}>
+    {lessons.map(item=><a href={'#'+item.id} data-path-choice={item.id}>
+      <Icon name={item.icon} size={21}/><span>{item.name}<small>{item.level}</small></span>
+      <b data-total>{'0/'+item.steps.length}</b>
+    </a>)}
+    </nav>
+    <p data-local>{t('进度保存在当前浏览器，中英文共用。','Progress stays in this browser across both languages.')}</p>
+    <a class="learn-help" href={root+'forum/'}><Icon name="messages-square"/>{t('带着问题去论坛','Ask in the forum')} →</a>
+   </aside>
+   <div class="learn-detail">
+   {lessons.map(item=>{
+     const graded=item.id==='practice'||item.id==='coding';
+     return <section id={item.id} data-path={item.id} aria-labelledby={'title-'+item.id} data-mark={graded?'graded':'self'}>
+       <header class="path-lead">
+        <div class="path-summary"><span>{item.level}</span><span data-count aria-live="polite"></span></div>
+        <h2 tabindex="-1" id={'title-'+item.id}>{item.title}</h2>
+        <p>{item.intro}</p>
+        <div class="study-track"><progress value="0" max={item.steps.length} aria-label={item.name}></progress>
+          <a data-continue href={root+item.steps[0].href}>{t('开始第一步','Start here')} →</a>
+        </div>
+        {item.id==='practice'&&<nav class="stage-jumps" aria-label={t('按阶段跳转','Jump to a stage')}>
+          {stageList.map((stage,i)=><a href={'#stage-'+(i+1)}>{i+1} · {stage}</a>)}
+        </nav>}
+       </header>
+       <ol>
+       {item.steps.map((step,i)=><li data-step={step.id} data-href={root+step.href}>
+         {step.stage&&step.stage!==item.steps[i-1]?.stage&&<h3 class="stage-name" id={'stage-'+(stageList.indexOf(step.stage)+1)}>{step.stage}</h3>}
+         <div class="lesson-card">
+          <div class="step-no"><span>{String(i+1).padStart(2,'0')}</span><Icon name="circle-check-big"/></div>
+          <div class="step-main">
+           <div class="step-title"><strong>{step.title}</strong>
+             {graded?<span class="passed" hidden>{t('已通过','Passed')}</span>:
+               <label hidden><input type="checkbox" />{t('已学完','Done')}</label>}
+           </div>
+           <p>{step.task}</p>
+           {step.code&&<pre><code>{step.code}</code></pre>}
+           {step.topic&&<a class="lesson-reading" href={root+step.topic}><Icon name="book-open" size={16}/>{t('配套文章','Reading')} · {step.article}</a>}
+           <div class="step-actions">
+            <a href={root+step.href}>{graded?t('打开练习','Open exercise'):step.href.startsWith('tool/')?t('打开工具','Open tool'):t('读文章','Read')} <Icon name="arrow-right" size={15}/></a>
+            {step.lab&&<a href={root+step.href+step.lab}>{step.lab==='#reading-question'?t('看思考题','See question'):t('动手试试','Try the lab')}</a>}
+            {(step.topic||step.href.startsWith('blog/')||step.href.startsWith('reading/'))&&<a href={root+(step.topic||step.href)+'#community'}><Icon name="messages-square" size={15}/>{t('讨论','Discuss')}</a>}
+           </div>
+           <details><summary>{step.stage?t('再试一个边界情况','Try a boundary case'):t('怎么知道学会了？','Check your understanding')}</summary><p>{step.check}</p></details>
+          </div>
+         </div>
+       </li>)}
+       </ol>
+       <div class="learn-next"><span>{t('接下来','Up next')}</span><a data-next href={root+item.next}>{item.nextLabel} →</a></div>
+     </section>
+   })}
+   </div>
+  </div>
+ </div>
+</BaseLayout>
+<script>
+ import '../scripts/learn';
+</script>

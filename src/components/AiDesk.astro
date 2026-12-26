@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import '../styles/directories.css';
+import { exercises } from '../lab/exercises';
 import { problemCount } from '../lab/problems';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -58,6 +59,7 @@ const shelf = learning.find(item => item.key === view);
 const highlights = news.filter(item => !item.record);
 const latestMonth = highlights[0]?.day.slice(0, 7);
 const otherHeadlines = highlights.filter(item => item.day.startsWith(latestMonth ?? '')).slice(1, 10);
+const count=exercises(lang==='zh',false).filter(q=>q.target).length;
 const latest = highlights[0];
 ---
 <BaseLayout title={view ? title + ' · ' + desk : desk} description={intro} lang={lang} rss={prefix + '/rss.xml'}>
@@ -71,6 +73,10 @@ const latest = highlights[0];
       {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}><Icon name={tab.icon} size={16}/>{tab.title}</a>)}
       <a href={base + "codex-reset/"}><Icon name="clock-3" size={16}/>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
+    {(!view || view==='lab' || view==='guides') && <nav class="lab-paths" aria-label={label('学习路线','Learning paths')}>
+      <a href={prefix+'/learn/#ai'}>{label('第一次学 AI · 从邮件开始','New to AI? Start with an email')} →</a>
+      <a href={prefix+'/learn/#practice'}>{label('AI 专项练习 · '+count+' 题与配套文章','AI practice · '+count+' exercises with reading')} →</a>
+    </nav>}
     {(!view||view==='glossary') && <section class="topic-path">
       <strong><Icon name="flask-conical" size={18}/> {label('读懂 RAG','Explore RAG')}</strong>
       <div>
@@ -113,7 +119,7 @@ const latest = highlights[0];
     {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
       <span class="lab-symbol" aria-hidden="true">{'</>'}</span>
       <span><strong>{label('代码实训','Code playground')}</strong>
-      <small>{label('在浏览器运行 Python、Java、JavaScript 和 TypeScript，做 9 道 AI 练习。','Run Python, Java, JavaScript and TypeScript locally across nine AI exercises.')}</small></span>
+      <small>{label('在浏览器运行 Python、Java、JavaScript 和 TypeScript，做 '+count+' 道 AI 练习。','Run Python, Java, JavaScript and TypeScript locally across '+count+' AI exercises.')}</small></span>
       <span>{label('开始编程','Open editor')} →</span>
     </a>}
     {view === 'lab' && <nav class="lab-paths" aria-label={label('选择练习','Choose a practice mode')}>

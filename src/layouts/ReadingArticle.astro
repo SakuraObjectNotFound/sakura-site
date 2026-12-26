@@ -1,4 +1,5 @@
 ---
+import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
@@ -99,6 +100,7 @@ const contentType = publicDomain
         <p class="reading-kicker">{isZh ? '思考' : 'Think about'}</p>
         <h2 id="reader-question-title">{content.question}</h2>
       </section>
+      <LessonLink {lang} href={'reading/'+entry.id+'/'}/>
       <QuestionDraft lang={lang} mode="article" title={content.title}/>
       <ReadingNeighbours lang={lang} previous={previous} next={next} />
       <nav class="reading-returns" aria-label={isZh ? '返回目录' : 'Back to the library'}>

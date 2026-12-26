@@ -41,8 +41,17 @@ class AdminAndLab(unittest.TestCase):
             for name, before, after in [
                 ("cosine", "[4, 3]", "[3, 4]"), ("topk", "a.score - b.score", "b.score - a.score"),
                 ("softmax", " = 1;", " = 0.5;"), ("recall", "retrieved.length", "expected.size"),
+                ("context-fit", "size - available", "size + example - available"),
                 ("budget", " = 1;", " = 100;"),
                 ("throughput", "(\n  tokens[0] / ms[0] + tokens[1] / ms[1]\n) / 2", "total(tokens) / total(ms)"),
+                ("token-time", "n / 400;\n  const b = n / 1000;",
+                 "n / 400 + output / 80;\n  const b = n / 1000 + output / 40;"),
+                ("unique-hits", "hits.length", "new Set(hits).size"),
+                ("reciprocal-rank", "? 0 : 1;", "? 0 : 1 / (i + 1);"),
+                ("rank-fusion", "score +=", "if (rank > 0) score +="),
+                ("threshold-cost", "> threshold", ">= threshold"),
+                ("paired-pass", "||", "&&"),
+                ("field-check", "row.owner == null", '!Object.hasOwn(row, "owner")'),
                 ("receipt", 'console.log("INSPECT");',
                  'console.log(!r.result ? "CHECK" : r.result.isError ? "TOOL_ERROR" : "INSPECT");'),
                 ("catalog", "=== false", "!== true"),
@@ -55,7 +64,7 @@ class AdminAndLab(unittest.TestCase):
                 execute()
                 self.assertEqual(page.inner_text("#lab-state").split(" · ")[0], "已达到目标输出",
                                  page.inner_text("#lab-output"))
-        expect(page.locator("#lab-progress")).to_contain_text("9 / 9")
+        expect(page.locator("#lab-progress")).to_contain_text("17 / 17")
         expect(page.locator("#lab-next")).to_be_hidden()
         page.select_option("#lab-task", "scratch")
         fill("console.")
@@ -112,15 +121,47 @@ class AdminAndLab(unittest.TestCase):
         p.keyboard.press("Control+s")
         expect(p.locator("#lab-saved")).to_have_text("Saved locally")
         p.keyboard.press("Control+Enter")
-        expect(p.locator("#lab-progress")).to_contain_text("1 / 9")
+        expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
         p.click("#lab-next")
         expect(p.locator("#lab-task")).to_have_value("cosine")
-        expect(p.locator("#lab-article")).to_be_hidden()
+        expect(p.locator("#lab-article")).to_have_attribute("href", "/blog/java-embedding-ingest/")
+        expect(p.locator("#lab-all")).to_have_attribute("href", "/learn/#practice")
         p.select_option("#lab-task", "retry")
         expect(editor).to_contain_text("console.log(120)")
         for width in (320,360,390,820,1024,1440):
             p.set_viewport_size({"width":width, "height":800})
             self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), width)
+
+    def test_ai_reference_preserves_draft_and_progress(self):
+        p = self.page
+        p.goto(self.base + "/zh/ai/lab/code/#unique-hits/ts")
+        editor = p.locator(".cm-content")
+        expect(p.locator("#lab-goal")).to_contain_text("证据")
+        expect(p.locator("#lab-article")).to_have_attribute("href", "/zh/blog/evaluate-rag-retrieval-and-answers/")
+        expect(p.locator("#lab-practice")).to_have_attribute("href", "#reciprocal-rank/ts")
+        expect(p.locator("#lab-all")).to_have_attribute("href", "/zh/learn/#practice")
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text("console.log('my draft')")
+        p.click("#lab-save")
+        p.click("#lab-solution summary")
+        expect(p.locator("#lab-reference")).to_contain_text("new Set(hits)")
+        p.click("#lab-demo")
+        expect(p.locator("#lab-state")).to_have_attribute("data-status", "preview", timeout=9000)
+        expect(p.locator("#lab-output")).to_have_text("0\n1\n2")
+        expect(p.locator("#lab-progress")).to_contain_text("0 / 17")
+        expect(editor).to_contain_text("my draft")
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text(p.locator("#lab-reference").text_content())
+        p.click("#lab-run")
+        expect(p.locator("#lab-state")).to_have_attribute("data-status", "pass", timeout=9000)
+        p.reload()
+        expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
+        expect(editor).to_contain_text("my draft")
+        p.goto(self.base + "/ai/lab/code/#unique-hits/py")
+        expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
+        expect(p.locator("#lab-practice")).to_have_attribute("href", "#reciprocal-rank/py")
 
     def test_mobile_workbench_and_unavailable_storage(self):
         p = self.page
