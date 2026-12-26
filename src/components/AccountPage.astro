@@ -30,6 +30,39 @@ const label = (cn:string, en:string) => isZh ? cn : en;
       <a href="#reader-settings"><Icon name="book-open" size={17}/>{label('阅读偏好','Reading settings')}</a>
       <a href="#account"><Icon name="user-round" size={17}/>{label('账号与登录','Account access')}</a>
     </nav>
+    <section id="shelf" class="account-shelf" data-shelf aria-labelledby="shelf-title" hidden>
+      <h2 id="shelf-title">{label('我的书架','My shelf')}</h2>
+      <div class="shelf-controls" role="search" aria-labelledby="shelf-title">
+        <label class="shelf-search">
+          <Icon name="search" size={18}/>
+          <input type="search" autocomplete="off" spellcheck="false" data-shelf-query
+            aria-label={label('搜索书架','Search my shelf')}
+            placeholder={label('搜索文章、草稿、工具和游戏','Search articles, drafts, tools and games')} />
+        </label>
+        <select aria-label={label('筛选书架类型','Filter shelf by type')} data-shelf-type>
+          <option value="all">{label('全部类型','All types')}</option>
+          <option value="articles">{label('收藏文章','Saved articles')}</option>
+          <option value="drafts">{label('练习草稿','Practice drafts')}</option>
+          <option value="tools">{label('星标工具','Starred tools')}</option>
+          <option value="games">{label('星标游戏','Starred games')}</option>
+        </select>
+        <button type="button" data-shelf-toggle aria-expanded="false" aria-controls="shelf-results">{label('展开书架','Browse shelf')}</button>
+      </div>
+      <div id="shelf-results" hidden>
+        <div class="shelf-summary">
+          <span data-shelf-status role="status" aria-live="polite"></span>
+          <button type="button" data-shelf-clear hidden>{label('清除筛选','Clear filters')}</button>
+        </div>
+        <ul data-shelf-list></ul>
+        <button type="button" data-shelf-more hidden>{label('显示更多','Show more')}</button>
+        <p data-shelf-message></p>
+        <p class="shelf-help">
+          <span data-shelf-source></span>
+          <a href="#account" data-shelf-login hidden>{label('登录查看账号收藏','Sign in for account bookmarks')}</a>
+          <a href={root+'blog/'} data-shelf-explore>{label('浏览文章','Explore articles')}</a>
+        </p>
+      </div>
+    </section>
     <section class="device-activity" aria-labelledby="device-title">
       <h2 id="device-title">{label('当前设备','On this device')}</h2>
       <p>{label('下列进度、草稿和星标保存在当前浏览器，换设备后需重新设置。','Practice, drafts and stars stay in this browser. They do not sync across devices.')}</p>

@@ -1,0 +1,104 @@
+---
+import Icon from './Icon.astro';
+const zh = Astro.props.lang === 'zh';
+const t=(cn:string,en:string)=>zh?cn:en;
+const root=zh?'/zh/ai/lab/code/':'/ai/lab/code/';
+const rows = [
+  t('旧价目表','Expired rates'), t('现行运费','Current rates'),
+  t('公司简介','Company profile'), t('偏远地区附加费','Remote area surcharge')
+];
+---
+<section class="retrieval" id="retrieval" aria-labelledby="retrieval-title" data-language={zh?'zh':'en'}>
+ <div class="lab-heading">
+  <Icon name="flask-conical" size={22}/>
+  <strong id="retrieval-title">{t('取回更多段落，就能找全运费依据吗？','Do more passages cover all shipping charges?')}</strong>
+ </div>
+ <p>{t('配送总价需要两条依据。试把候选数从 2 调到 3，再到 4。','The quote needs two pieces of evidence. Try increasing k from 2 to 3 and then 4.')}</p>
+ <div class="lab-columns">
+  <ol>
+   {rows.map((name,i)=><li data-relevant={String(i===1||i===3)} data-taken={String(i<2)}>
+    <span>{name}</span><small>{i===1||i===3?t('相关','Relevant'):t('无关','Other')}</small>
+    <i>{i<2?t('取到','In'):t('未取','Out')}</i>
+   </li>)}
+  </ol>
+  <div>
+   <label for="retrieval-k">{t('候选数','Passages')} <b>k = 2</b></label>
+   <input type="range" id="retrieval-k" min="1" max="4" step="1" value="2" />
+   <div class="metric-pair" aria-live="polite">
+    {[t('召回率','Recall'),t('精确率','Precision')].map(s=><div>{s}<strong>50%</strong><small>1 / 2</small></div>)}
+   </div>
+  </div>
+ </div>
+ <p id="retrieval-note" role="status">{t('只找到了基础运费，还缺附加费。','The base rate is present. The surcharge is missing.')}</p>
+ <div class="continue-study">
+  <strong>{t('换一组数据，改一行代码','Change the denominator in a new example')}</strong>
+  <p>{t('练习有 4 条标准答案，取回 3 条，命中 2 条。召回率的分母应该选哪个？','There are 4 relevant items and 3 results, including 2 hits. Which count should divide the hits?')}</p>
+  <a href={root+'#recall/js'}>{t('练习 04 · 召回率','04 · Recall')} →</a>
+  <a href={root+'#topk/js'}>{t('练习 02 · 排序取前 k 条','02 · Rank the top k')} →</a>
+ </div>
+</section>
+<script>
+ const lab=document.querySelector<HTMLElement>('#retrieval');
+ if(lab){
+  const anchor=document.getElementById('case-ai-glossary-rag-with-receipts');
+  if(anchor)(anchor.parentElement?.tagName==='P'?anchor.parentElement:anchor).before(lab);
+  const zh=lab.dataset.language==='zh';
+  const range=lab.querySelector<HTMLInputElement>('input')!;
+  const candidates=[...lab.querySelectorAll('li')];
+  const metrics=lab.querySelectorAll<HTMLElement>('.metric-pair div');
+  const notes=zh?[
+   '只取到过期价目表，两条依据都没找到。','只找到了基础运费，还缺附加费。',
+   '多取了一份公司简介。召回率不变，精确率下降。','两条依据都找齐了，另有两条无关段落。'
+  ]:[
+   'The old rates answer neither part.','The base rate is present. The surcharge is missing.',
+   'The company profile adds no evidence. Precision drops while recall stays the same.',
+   'Both charges are covered, along with two unrelated passages.'
+  ];
+  function update(){
+   const k=range.valueAsNumber;
+   lab!.querySelector('label b')!.textContent='k = '+k;
+   let hits=0;
+   candidates.forEach((row,i)=>{
+    const taken=i<k;
+    if(taken&&row.dataset.relevant==='true')hits++;
+    row.dataset.taken=String(taken);
+    row.querySelector('i')!.textContent=zh?(taken?'取到':'未取'):(taken?'In':'Out');
+   });
+   const total=candidates.filter(row=>row.dataset.relevant==='true').length;
+   metrics.forEach((box,i)=>{
+    const divisor=i===0?total:k;
+    box.querySelector('strong')!.textContent=Number((hits*100/divisor).toFixed(1))+'%';
+    box.querySelector('small')!.textContent=hits+' / '+divisor;
+   });
+   document.getElementById('retrieval-note')!.textContent=notes[k-1];
+  }
+  range.addEventListener('input',update);
+  update();
+  if(location.hash==='#retrieval')requestAnimationFrame(()=>lab.scrollIntoView());
+ }
+</script>
+<style>
+.retrieval {font:15px/1.65 var(--desk-sans);background:var(--desk-side);border:1px solid var(--desk-line);color:var(--desk-ink);margin:1.5rem 0;padding:20px;border-radius:14px;scroll-margin-top:calc(var(--bar) + 16px)}
+.retrieval .lab-heading,.retrieval label,.retrieval li{display:flex;align-items:center;gap:9px}
+.retrieval .lab-heading{font-size:18px;color:var(--desk-green)}
+.retrieval p {margin:9px 0 15px;font:inherit;color:var(--desk-text)}
+.retrieval .lab-columns,.metric-pair{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}
+.retrieval ol{display:grid;gap:6px;list-style:none;margin:0;padding:0;counter-reset:rank}
+.retrieval li{counter-increment:rank;margin:0;font-size:14px;padding:9px;border-radius:8px;background:var(--desk-bg);color:var(--desk-dim)}
+.retrieval li:before{content:counter(rank,decimal-leading-zero);font:13px monospace}
+.retrieval li[data-taken="true"]{background:color-mix(in srgb,var(--desk-blue) 13%,var(--desk-bg));color:var(--desk-ink)}
+.retrieval li[data-relevant="true"] small{color:var(--desk-green);font-weight:bold}
+.retrieval li span{flex:1}
+.retrieval li i{font-style:normal;font-size:12px}
+.retrieval label{justify-content:space-between}
+.retrieval input{width:100%;margin:0;height:42px;accent-color:var(--desk-red);cursor:pointer}
+.retrieval .metric-pair{grid-template-columns:1fr 1fr;gap:8px}
+.metric-pair div{background:var(--desk-bg);border-radius:10px;padding:10px;color:var(--desk-green)}
+.metric-pair div+div{color:var(--desk-blue)}
+.metric-pair strong{display:block;font-size:clamp(21px,2.6vw,28px)}
+.metric-pair small{color:var(--desk-dim)}
+#retrieval-note{color:var(--desk-green);margin-top:14px}
+.continue-study{border-top:1px solid var(--desk-line);padding-top:14px}
+.continue-study a{display:inline-block;margin-right:14px;font-weight:600;font-size:14px;color:var(--desk-red)}
+@media(max-width:680px){.retrieval{padding:14px}.retrieval .lab-columns{grid-template-columns:1fr;gap:12px}.retrieval li{padding:6px 8px}.metric-pair div{padding:8px 12px}.retrieval .lab-heading{font-size:16px}}
+</style>

@@ -1,4 +1,5 @@
 ---
+import QuestionDraft from '../components/QuestionDraft.astro';
 import { readingIcons } from '../data/navigation';
 import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -45,6 +46,7 @@ const zh = lang === 'zh';
         </article>
       ))}</div>
     </section>
+    <QuestionDraft lang={lang} mode="forum"/>
     <CommunityPanel lang={lang} />
   </div>
 </BaseLayout>

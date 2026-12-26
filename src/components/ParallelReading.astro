@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+const { zh, counterpart }=Astro.props;
+---
+<details class="parallel-reading" data-parallel={counterpart} data-lang={zh?'en':'zh'} hidden>
+ <summary><Icon name="book-open" size={16}/> {zh?'对读英文译文':'Read the Chinese original'}</summary>
+ <div class="parallel-card">
+  <div class="parallel-copy" lang={zh?'en':'zh-CN'}></div>
+  <p role="status"></p>
+  <a href={counterpart} target="_blank" rel="noopener">{zh?'英文全文与译注':'Full Chinese text and notes'} ↗</a>
+ </div>
+</details>
+<script>
+ const parallel=document.querySelector<HTMLDetailsElement>('[data-parallel]');
+ if (parallel) {
+   const dest=parallel.querySelector<HTMLElement>('.parallel-copy')!;
+   const status=parallel.querySelector<HTMLElement>('[role=status]')!;
+   const en=parallel.dataset.lang==='en';
+   let pending=false;
+   const second=document.querySelectorAll('#reading-text h2')[1];
+   if(second)second.before(parallel);
+   parallel.hidden=false;
+   parallel.addEventListener('toggle',async()=>{
+     if(!parallel.open||pending||dest.childElementCount) return;
+     pending=true;
+     status.textContent=en?'正在载入本站英文译文…':'Loading the Chinese original…';
+     try {
+       const response=await fetch(parallel.dataset.parallel!);
+       if(!response.ok) throw Error();
+       const page=new DOMParser().parseFromString(await response.text(),'text/html');
+       const heading=page.querySelector('#reading-text h2');
+       if (!heading || !/^(English translation|(?:中文|故事)?原文)$/i.test(heading.textContent.trim())) throw Error();
+       // Only the first text section. Do not copy links, notes, widgets or duplicate element IDs.
+       const parts:HTMLElement[]=[];
+       for(let node=heading.nextElementSibling;node&&!node.matches('h2,h3');node=node.nextElementSibling) {
+         if(node.querySelector('strong')?.textContent?.match(/translator|译注/i)) break;
+         if(!node.matches('p,blockquote,ul,ol') || node.matches('p:has(>a:only-child)') && node.textContent.trim()===node.querySelector('a')?.textContent?.trim()) continue;
+         const line=document.createElement('p');
+         for (const br of node.querySelectorAll('br'))br.replaceWith('\n');
+         line.textContent=node.textContent;
+         parts.push(line);
+       }
+       if(!parts.length) throw Error();
+       dest.replaceChildren(...parts);
+       status.textContent='';
+       dest.tabIndex=0;
+     } catch {
+       status.textContent=en?'暂时无法载入，请打开英文全文或收起后重试。':'Could not load. Open the full text or close and retry.';
+     } finally {pending=false;}
+   });
+ }
+</script>
+<style>
+.parallel-reading{margin-bottom:12px;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:10px;color:var(--desk-ink)}
+.parallel-reading summary{font:600 14px/1.55 var(--desk-sans);color:var(--desk-green);padding:10px 14px;cursor:pointer}
+.parallel-card{padding:0 14px 12px}
+.parallel-copy{max-height:min(40dvh,400px);overflow:auto;overscroll-behavior:contain;white-space:pre-line;font:1.05em/1.8 Georgia,"Songti SC","SimSun",serif}
+.parallel-copy :global(p){margin:0 0 .9em}
+.parallel-card [role=status]:empty{display:none}
+.parallel-card a{font:14px var(--desk-sans);color:var(--desk-red)}
+</style>

@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+interface Props { lang:'zh'|'en'; title?:string; mode:'article'|'lab'|'forum' }
+const {lang,title,mode}=Astro.props;
+const zh=lang==='zh';
+const t=(a:string,b:string)=>zh?a:b;
+const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理提问','Prepare a question');
+---
+<div class="question-draft" data-draft-mode={mode} data-title={title} hidden>
+ <button type="button" data-prepare aria-haspopup="dialog"><Icon name="messages-square" size={16}/>{name}</button>
+ <dialog aria-labelledby="question-title">
+  <form method="dialog">
+   <header><strong id="question-title">{name}</strong><button type="submit" aria-label={t('关闭','Close')}><Icon name="x"/></button></header>
+   <p>{t('草稿只留在本页。请删去隐私信息，复制后再到讨论区自行确认发布。','This draft stays on this page. Remove private details, then copy and post it yourself.')}</p>
+   <label>{t('可编辑草稿','Editable draft')}<textarea rows="9" maxlength="3000" spellcheck="false"></textarea></label>
+   <div>
+    <button type="button" data-copy>{t('复制草稿','Copy draft')}</button>
+    <a data-view-messages={mode==='article'?'':undefined} href={mode==='lab'?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={mode==='lab'?'_blank':undefined} rel="noopener">{t('前往讨论区','Open discussion')} {mode==='lab'?'↗':'↓'}</a>
+   </div>
+   <output aria-live="polite"></output>
+  </form>
+ </dialog>
+</div>
+<script>
+ for(const panel of document.querySelectorAll<HTMLElement>('.question-draft')){
+  const trigger=panel.querySelector<HTMLButtonElement>('[data-prepare]')!;
+  const dialog=panel.querySelector('dialog')!;
+  const text=panel.querySelector('textarea')!;
+  const status=panel.querySelector('output')!;
+  const zh=document.documentElement.lang.startsWith('zh');
+  const t=(a:string,b:string)=>zh?a:b;
+  const mode=panel.dataset.draftMode;
+  const drafts=new Map<string,string>();
+  let current='';
+  let quote='';
+  panel.hidden=false;
+  function selection(){
+   const range=getSelection();
+   const article=document.querySelector('article .prose');
+   return range?.rangeCount && article?.contains(range.getRangeAt(0).commonAncestorContainer)?
+      range.toString().trim().slice(0,350):'';
+  }
+  trigger.addEventListener('pointerdown',()=>{quote=selection()});
+  trigger.addEventListener('click',()=>{
+   let start='',prompts=t('我尝试过的方法','What I tried')+'\n\n'+t('我的问题','My question');
+   if(mode==='lab'){
+     const task=document.querySelector<HTMLSelectElement>('#lab-task')!;
+     const lang=document.querySelector<HTMLSelectElement>('#lab-mode')!;
+     start=task.selectedOptions[0].textContent.replace(/^✓\s*/,'')+' · '+lang.selectedOptions[0].textContent;
+     if(task.value==='recall')start+='\n'+t('公开示例中，标准答案为 A、B、C、D，取回 A、F、D，目标为 50.0%。','Public example: relevant A, B, C, D. Retrieved A, F, D. Target 50.0%.');
+     else if(task.value!=='scratch'&&!document.querySelector<HTMLElement>('#lab-sample')!.hidden){
+       const value=(id:string)=>document.getElementById(id)!.textContent.slice(0,180);
+       start+='\n'+t('公开样例 ','Public example ')+value('lab-sample-input')+' → '+value('lab-sample-output');
+     }
+     prompts=t('我的实际结果（自行填写）','My actual result (fill in)')+'\n\n'+prompts;
+   } else if(mode==='article'){
+     const selected=selection()||quote;
+     quote='';
+     start=t('读到《'+panel.dataset.title+'》','Reading “'+panel.dataset.title+'”')+(selected?'\n> '+selected.replaceAll('\n','\n> '):'');
+     prompts=t('我想讨论的是','What I would like to discuss');
+   } else {
+     start=t('我想解决的问题','What I want to solve');
+     prompts=t('复现步骤与预期结果','Steps and expected result')+'\n\n'+t('实际结果','Actual result')+'\n\n'+prompts;
+   }
+   current=start;
+   text.value=drafts.get(start)??start+'\n\n'+prompts+'\n';
+   status.textContent='';
+   dialog.showModal();
+   text.focus();text.setSelectionRange(text.value.length,text.value.length);
+  });
+  dialog.addEventListener('close',()=>{if(text.value.trim())drafts.set(current,text.value);else drafts.delete(current)});
+  dialog.querySelector('a')!.addEventListener('click',()=>dialog.close());
+  dialog.querySelector('[data-copy]')!.addEventListener('click',async()=>{
+    try {await navigator.clipboard.writeText(text.value);status.textContent=t('已复制，尚未发布。','Copied. Nothing has been posted.')}
+    catch {text.focus();text.select();status.textContent=t('请手动复制选中文本。','Please copy the selection.')}
+  });
+ }
+</script>
+<style>
+.question-draft:not([hidden]){margin:14px 0;display:block;font:14px/1.65 var(--desk-sans)}
+.question-draft button,.question-draft a{display:inline-flex;align-items:center;gap:7px;border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer;text-decoration:none;border:1px solid var(--desk-line);background:var(--desk-bg);color:var(--desk-green)}
+.question-draft dialog{border:none;border-radius:16px;width:min(92vw,580px);max-height:85dvh;overflow:auto;padding:20px;box-sizing:border-box;color:var(--desk-ink);background:var(--desk-bg)}
+.question-draft dialog::backdrop{background:#10243677}
+.question-draft header,.question-draft form>div{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.question-draft form{display:block;margin:0;padding:0;text-align:left}
+.question-draft header{font-size:19px}
+.question-draft p{font:14px/1.7 var(--desk-sans);margin:12px 0;color:var(--desk-dim)}
+.question-draft label{display:block}
+.question-draft textarea{display:block;margin:8px 0 15px;width:100%;box-sizing:border-box;padding:12px;min-height:8rem;max-height:44dvh;resize:vertical;background:var(--desk-soft);border:1px solid var(--desk-line);border-radius:8px;color:var(--desk-ink);font:16px/1.65 var(--desk-sans)}
+.question-draft [data-copy]{background:var(--desk-green);color:var(--desk-bg)}
+.question-draft output:not(:empty){display:block;margin-top:12px}
+</style>

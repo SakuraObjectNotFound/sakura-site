@@ -142,3 +142,6 @@
  .lab-material #lab-reference{max-height:68vh}
  .code-lab .lab-title span{font-size:12px}
 }
+
+.lab-out .question-draft:not([hidden]){margin:8px 0}
+.lab-out .question-draft [data-prepare]{font-size:13px;padding:6px 10px}

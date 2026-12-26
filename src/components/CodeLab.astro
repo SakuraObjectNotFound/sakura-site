@@ -1,4 +1,5 @@
 ---
+import QuestionDraft from '../components/QuestionDraft.astro';
 import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/code-lab.css';
@@ -117,6 +118,7 @@ const title = t('代码实训','Code playground');
           <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
           <div class="lab-check">
             <p id="lab-state" role="status"></p>
+            <QuestionDraft lang={lang} mode="lab"/>
             <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
             <div id="lab-expected">
               <div id="lab-examples" hidden>

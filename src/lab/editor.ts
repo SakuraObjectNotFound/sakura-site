@@ -211,6 +211,9 @@ export function mountLab() {
             t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
           finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
             '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—'));
+          if(task.value==='recall' && actual==='66.7%'){
+            state.textContent+='\n'+t('示例命中了 2 条。2 ÷ 3 算的是精确率。求召回率时，分母要包括没有取回的相关项。','Two hits out of three results measures precision. For recall, count all relevant items in the denominator, even those that were missed.');
+          }
           state.dataset.status = 'miss';
           return;
         }
@@ -286,7 +289,7 @@ export function mountLab() {
     saved.textContent = source !== (committed ?? starter) ? t('有未保存的修改','Unsaved edits') :
       committed !== null ? t('已恢复本机草稿','Local draft restored') : '';
     article.hidden = !exercise?.article;
-    if (exercise?.article) article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/';
+    if (exercise?.article) article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/' + (exercise.article==='ai-search-to-answer'?'#retrieval':'');
     else article.removeAttribute('href');
     let prompt = exercise?.prompt ?? '';
     if (challenge) prompt = challenge.text + ' ' +

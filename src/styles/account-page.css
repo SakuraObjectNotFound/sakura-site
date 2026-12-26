@@ -353,6 +353,36 @@
 .account-page .profile-links svg,.account-page .device-privacy{color:var(--desk-red)}
 .account-page .profile-links a:hover,.account-page:has(#account:target) a[href="#account"],.account-page:has(#saved:target) a[href="#saved"],.account-page:has(#recent:target) a[href="#recent"],.account-page:has(#reader-settings:target) a[href="#reader-settings"]{color:var(--desk-red)}
 .device-activity{margin:24px 0}
+.account-shelf{padding:20px 0;border-bottom:1px solid var(--desk-line);font:14px/1.5 var(--desk-sans);color:var(--desk-text)}
+.account-shelf[hidden],.account-shelf [hidden]{display:none}
+.account-shelf h2{margin:0 0 12px;font:650 22px/1.4 var(--desk-sans)}
+.shelf-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(145px,auto) auto;gap:10px}
+.shelf-search{position:relative;display:flex;align-items:center;min-width:0}
+.shelf-search svg{position:absolute;left:13px;color:var(--desk-dim);pointer-events:none}
+.account-shelf :is(input,select,button){font:inherit;color:inherit;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:10px;padding:9px 13px;min-width:0;min-height:44px}
+.account-shelf input{width:100%;padding-left:39px;font-size:16px}
+.account-shelf :is(button,select){cursor:pointer}
+.account-shelf button{color:var(--desk-red);font-weight:600}
+.account-shelf [data-shelf-toggle]{background:var(--desk-tint);border-color:transparent}
+.account-shelf :is(input,select,button,a):focus-visible{outline:2px solid var(--desk-red);outline-offset:2px}
+.account-shelf :is(button,a):hover{color:var(--desk-red);text-decoration:underline;text-underline-offset:4px}
+.shelf-summary,.shelf-help{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;color:var(--desk-dim);margin:12px 0 0}
+.shelf-summary{justify-content:space-between}
+.shelf-summary button{min-height:36px;padding:5px 0;border:0}
+.account-shelf ul{padding:0;margin:0;list-style:none}
+.account-shelf li{margin:0;border-bottom:1px solid var(--desk-line)}
+.account-shelf li a{display:flex;align-items:center;justify-content:space-between;gap:3px 15px;font:600 15px/1.55 var(--desk-sans);padding:12px 3px;text-decoration:none;color:var(--desk-ink);overflow-wrap:anywhere}
+.account-shelf li small{flex:none;font:13px/1.5 var(--desk-sans);color:var(--desk-dim)}
+.account-shelf [data-shelf-more]{margin-top:12px}
+.account-shelf [data-shelf-message]:empty{display:none}
+.shelf-help a{color:var(--desk-red);text-underline-offset:3px}
+@media(max-width:700px){
+ .account-shelf{padding:15px 0}
+ .shelf-controls{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .shelf-search{grid-column:1/-1}
+ .account-shelf li a{align-items:flex-start;flex-direction:column}
+ .account-shelf input{font-size:16px}
+}
 .account-page :is(.device-activity,.reader-account) h2{margin:0;font:650 22px/1.4 var(--desk-sans)}
 .device-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 8px}
 .device-links a{display:flex;gap:13px;align-items:center;padding:18px;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:12px;text-decoration:none;font-size:16px;font-weight:600;color:var(--desk-ink)}
@@ -397,3 +427,5 @@
  .account-page .reader-account li{flex-wrap:wrap}
  .account-page .reader-account li>div{flex:1 1 160px}
 }
+
+#shelf {scroll-margin-top:calc(var(--bar) + 12px)}

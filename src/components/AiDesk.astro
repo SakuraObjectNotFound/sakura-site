@@ -71,6 +71,14 @@ const latest = highlights[0];
       {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}><Icon name={tab.icon} size={16}/>{tab.title}</a>)}
       <a href={base + "codex-reset/"}><Icon name="clock-3" size={16}/>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
+    {(!view||view==='glossary') && <section class="topic-path">
+      <strong><Icon name="flask-conical" size={18}/> {label('读懂 RAG','Explore RAG')}</strong>
+      <div>
+        <a href={prefix+'/blog/ai-search-to-answer/'}>01　{label('看原理','Read the guide')}</a>
+        <a href={prefix+'/blog/ai-search-to-answer/#retrieval'}>02　{label('调候选数','Try changing k')}</a>
+        <a href={prefix+'/ai/lab/code/#recall/js'}>03　{label('改分母，算召回率','Calculate recall')}</a>
+      </div>
+    </section>}
     {!view && <nav class="desk-workshops" aria-label={label('动手实践','Hands-on practice')}>
       {[
         ['lab/code/', 'square-terminal', label('AI 代码练习','AI coding exercises'), label('从向量相似度开始','Start with cosine similarity')],

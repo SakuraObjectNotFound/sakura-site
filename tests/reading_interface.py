@@ -942,6 +942,46 @@ class ReadingInterface(unittest.TestCase):
             expect(page.locator('#library-results a[href*="/labs/java-api/"]')).to_be_visible()
             expect(page.locator('#library-results a[href*="/blog/"]').first).to_be_visible()
 
+    def test_reading_to_practice(self):
+        page = self.page
+        for prefix, counterpart in [('/zh', 'Tao Yuanming'), ('', '陶靖节')]:
+            page.goto(self.base + prefix + '/reading/121-dongpo-a-name-for-a-little-pavilion/')
+            page.locator('[data-parallel] summary').click()
+            expect(page.locator('.parallel-copy')).to_contain_text(counterpart)
+            page.goto(self.base + prefix + '/blog/gps-four-satellites/')
+            expect(page.locator('.prose #experiment')).to_be_visible()
+            page.goto(self.base + prefix + '/blog/ai-search-to-answer/#retrieval')
+            expect(page.locator('#retrieval-k')).to_be_in_viewport()
+            for k, metrics in [('1', ['0%', '0%']), ('2', ['50%', '50%']),
+                               ('3', ['50%', '33.3%']), ('4', ['100%', '50%'])]:
+                page.locator('#retrieval-k').fill(k)
+                expect(page.locator('.metric-pair strong')).to_have_text(metrics)
+            page.locator('#retrieval a[href$="#recall/js"]').click()
+            expect(page.locator('#lab-task')).to_have_value('recall')
+            page.locator('[data-prepare]').click()
+            expect(page.locator('.question-draft textarea')).to_have_value(re.compile('50[.]0%'))
+            page.keyboard.press('Escape')
+
+    def test_local_tools_shelf_and_comparison(self):
+        page = self.page
+        page.goto(self.base + '/zh/tool/')
+        page.locator('.detect-tool summary').click()
+        for sample, suffix in [('1700000000', 'lab/#timestamp'), ('{"demo":true}', 'json/')]:
+            page.locator('#detect-example').fill(sample)
+            page.locator('[data-detect]').click()
+            expect(page.locator('.detect-tool a')).to_have_attribute('href', suffix)
+            self.assertTrue(page.url.endswith('/zh/tool/'))
+        page.evaluate("localStorage.setItem('sakura:code:v1:uptime:java','test draft')")
+        page.goto(self.base + '/zh/account/#shelf')
+        page.locator('[data-shelf-type]').select_option('drafts')
+        page.locator('[data-shelf-query]').fill('002')
+        expect(page.locator('[data-shelf-list] a')).to_have_attribute('href', '/zh/ai/lab/code/#uptime/java')
+        page.goto(self.base + '/zh/labs/java-api/?case=java-api-booleanutils-istrue&with=java-api-booleanutils-isfalse#inspect')
+        rows = page.locator('#lab-aligned-rows tbody tr:visible')
+        expect(rows).to_have_count(3)
+        page.locator('[data-differences]').check()
+        expect(rows).to_have_count(2)
+
     def test_responsive_navigation(self):
         page = self.page
         page.goto(self.base + "/blog/java-mcp-skills-introduction/")

@@ -72,6 +72,7 @@ const labs: Record<string, [string, Control[], string]> = {
 };
 const lab = labs[slug];
 ---
+{lab && <a href="#experiment" class="experiment-link" hidden>{t('动手实验','Try the lab')} · {lab[0]} ↓</a>}
 {lab && <aside id="experiment" class="science-lab" data-lab={slug} data-locale={lang} hidden aria-label={lab[0]}>
   <div class="lab-top"><strong>{lab[0]}</strong><button type="button">{t('恢复示例','Reset')}</button></div>
   {lab[1].map(([label, min, max, value, unit]) =>
@@ -167,10 +168,24 @@ const lab = labs[slug];
       update();
     });
     update();
+    const link=lab.previousElementSibling;
+    const prose=lab.closest('.post-text')?.querySelector('.prose');
+    const nextSection=prose?.querySelectorAll(':scope > h2')[1];
+    if(link instanceof HTMLElement && link.matches('.experiment-link') && nextSection){
+      nextSection.before(lab);
+      link.title=link.textContent.trim();
+      link.textContent=t('动手实验 ↓','Experiment ↓');
+      lab.closest('article')?.querySelector('.post-meta')?.prepend(link);
+      link.hidden=false;
+    }
     lab.hidden = false;
+    if(location.hash==='#experiment')requestAnimationFrame(()=>lab.scrollIntoView());
   }
 </script>
 <style>
+  .experiment-link:not([hidden]){font-weight:600;color:var(--desk-green)}
+  #experiment {scroll-margin-top:calc(var(--bar) + 20px);font-family:var(--desk-sans)}
+  #experiment small {font-size:14px}
   .science-lab { margin: 1.5rem 0; padding: 1rem 1.2rem; background: var(--surface); border: 1px solid var(--line); border-radius: .85rem; font-family: var(--font-sans); }
   .lab-top, label { display: flex; align-items: center; justify-content: space-between; gap: .25rem .5rem; flex-wrap: wrap; }
   button { font: inherit; font-size: .86rem; color: var(--accent); cursor: pointer; background: none; padding: .4rem .1rem; border: 0; text-decoration: underline; text-underline-offset: .24em; }

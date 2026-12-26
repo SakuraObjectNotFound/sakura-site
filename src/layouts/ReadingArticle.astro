@@ -1,4 +1,5 @@
 ---
+import QuestionDraft from '../components/QuestionDraft.astro';
 import type { CollectionEntry } from 'astro:content';
 import { render } from 'astro:content';
 import ReadingLayout from './ReadingLayout.astro';
@@ -14,6 +15,7 @@ import type { ReadingLink } from '../data/reading';
 import ReadingCredit from '../components/ReadingCredit.astro';
 import ReadingNeighbours from '../components/ReadingNeighbours.astro';
 import ReadingTools from '../components/ReadingTools.astro';
+import ParallelReading from '../components/ParallelReading.astro';
 import ReaderPanel from '../components/ReaderPanel.astro';
 
 interface Props {
@@ -62,14 +64,13 @@ const contentType = publicDomain
     {cover !== -1 && <div class={'book-print print-' + (cover + 3)} aria-hidden="true"></div>}
     <header class="reading-article-header">
       <h1>{content.title}</h1>
-      <p class="reading-article-lead">{content.description}</p>
       <div class="reading-meta">
         <span>{content.byline}</span>
         <span>{isZh ? `约 ${minutes} 分钟阅读` : `${minutes} min read`}</span>
-        <span>{isZh ? sourceDate.replace('shortlist published', '入围名单公布于') : sourceDate}</span>
         <span>{contentType}</span>
+        <a href="#reading-sources">{isZh?'出处':'Sources'}</a>
       </div>
-      <a class="reading-source-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{content.sourceLabel} <span aria-hidden="true">↗</span></a>
+
     </header>
     <ReaderPanel view="article" lang={lang} article={'reading:' + entry.id} topics={[category]} />
     <div class="reading-body-grid">
@@ -77,12 +78,18 @@ const contentType = publicDomain
         <ReadingOutline headings={headings} lang={lang} placement="mobile" />
         <ReadingTools lang={lang} reader />
         <div class="reading-content prose" id="reading-text" data-reader-text><Content /></div>
+        {publicDomain && <ParallelReading zh={isZh} counterpart={alternatePath + entry.id + '/'} />}
       </div>
       <aside class="reading-body-aside">
         <ReadingOutline headings={headings} lang={lang} placement="desktop" />
       </aside>
     </div>
     <div class="reading-endnotes">
+      <details class="reading-info"><summary>{isZh?'导读与出处':'Introduction and source'}</summary>
+       <p class="reading-article-lead">{content.description}</p>
+       <span>{isZh ? sourceDate.replace('shortlist published', '入围名单公布于') : sourceDate} · </span>
+       <a class="reading-source-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{content.sourceLabel} <span aria-hidden="true">↗</span></a>
+      </details>
       <ReadingCredit lang={lang} source={sourceUrl} title={content.title} basis={content.readBasis} label={content.sourceLabel} publicDomain={publicDomain} category={category} />
       <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
         <h2 id="author-note-title">{isZh ? '读后有感' : 'Reading reflection'}</h2>
@@ -92,6 +99,7 @@ const contentType = publicDomain
         <p class="reading-kicker">{isZh ? '思考' : 'Think about'}</p>
         <h2 id="reader-question-title">{content.question}</h2>
       </section>
+      <QuestionDraft lang={lang} mode="article" title={content.title}/>
       <ReadingNeighbours lang={lang} previous={previous} next={next} />
       <nav class="reading-returns" aria-label={isZh ? '返回目录' : 'Back to the library'}>
         <a class="reading-back-link" href={shelf}>← {isZh ? '返回分类' : 'Back to category'}</a>

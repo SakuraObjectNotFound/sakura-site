@@ -71,6 +71,21 @@ const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'i
       {helper && <a class="lab-action" href={'/labs/'+helper} download>↓ {helper}</a>}
       {['java-api','java-xquery'].includes(family) && <a href="/labs/fixture-notices.txt">{t('样本来源与许可','Fixture sources and licences')}</a>}
       <p role="status" data-message></p>
+      {family === 'java-api' && <section class="lab-alignment" data-alignment hidden aria-labelledby="lab-alignment-title">
+        <div class="case-top">
+          <h3 id="lab-alignment-title">{t('同一输入，两组输出','Same input, two outputs')}</h3>
+          <label><input type="checkbox" data-differences aria-controls="lab-aligned-rows" />{t('只看差异','Differences only')}</label>
+        </div>
+        <p data-alignment-count role="status"></p>
+        <table id="lab-aligned-rows" aria-labelledby="lab-alignment-title">
+          <thead><tr>
+            <th scope="col">{t('输入','Input')}</th>
+            <th scope="col" data-method-a></th>
+            <th scope="col" data-method-b></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>}
       {family === 'ai-catalog' && <form data-cost hidden>
         <label>{t('输入 token','Input tokens')}<input type="number" required min="0" max="1000000000" /></label>
         <label>{t('输出 token','Output tokens')}<input type="number" required min="0" max="1000000000" /></label>

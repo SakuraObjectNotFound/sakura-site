@@ -20,7 +20,7 @@ console.log(score.toFixed(3));`,
       hint:t('点积是 50，两个向量的长度分别为 10 和 5。试着把 b 反向，再观察符号。','The dot product is 50 and the lengths are 10 and 5. Reverse b and watch the sign.'),
     },
     {
-      id:'topk', title:t('02   检索 Top-K','02   Top-K retrieval'),
+      id:'topk', article:'ai-search-to-answer', title:t('02   检索 Top-K','02   Top-K retrieval'),
       prompt:t('检索结果顺序反了。调整比较函数，让得分最高的两条排在前面。','The ranking is backwards. Fix the comparator to keep the two highest scoring documents.'),
       code:`const docs = [
   {id: "A", score: 0.66},
@@ -51,7 +51,7 @@ console.log(weights.map(w =>
       target:'0.867, 0.117, 0.016', hint:t('温度越低，分数差异放得越大。只改 temperature，保留减最大值的步骤。','A lower temperature magnifies score differences. Keep the subtraction of the maximum in place.'),
     },
     {
-      id:'recall', title:t('04   召回率','04   Recall'),
+      id:'recall', article:'ai-search-to-answer', title:t('04   召回率','04   Recall'),
       prompt:t('标准答案有 4 条。当前公式算的是精确率。改一处分母，求出召回率。','There are four relevant items. The current formula gives precision. Change the denominator to calculate recall.'),
       code:`const expected = new Set(["A","B","C","D"]);
 const retrieved = ["A","F","D"];

@@ -1389,3 +1389,11 @@ textarea[readonly] {
     transition-duration: 0.01ms !important;
   }
 }
+
+.detect-tool {background:var(--desk-soft);color:var(--desk-text);font:14px/1.65 var(--desk-sans);border-radius:10px;margin:12px 0;padding:10px 15px}
+.detect-tool summary,.detect-tool a{cursor:pointer;color:var(--desk-green);font-weight:600}
+.detect-tool label,.detect-tool output:not(:empty){display:block;margin-top:10px}
+.detect-tool textarea,.detect-tool pre {font:15px/1.55 Consolas,monospace;box-sizing:border-box;width:100%;background:var(--desk-bg);color:var(--desk-ink);border-radius:8px;padding:10px;margin:9px 0;overflow:auto;max-height:210px;border:1px solid var(--desk-line)}
+.detect-tool button {padding:7px 12px;border-radius:8px;border:1px solid var(--desk-line);background:var(--desk-bg);color:var(--desk-ink);cursor:pointer}
+.detect-tool [data-detect] {background:var(--desk-green);color:var(--desk-bg)}
+@media(max-width:700px){[data-tool=directory]>.hero{padding-block:15px 8px}[data-tool=directory] .hero-copy{font-size:14px;margin-block:8px}.detect-tool{margin:8px 0}}

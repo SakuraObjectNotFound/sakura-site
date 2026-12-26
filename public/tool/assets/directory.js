@@ -69,3 +69,49 @@ if (page === 'directory') {
   });
   renderDirectory();
 }
+
+// Explicit sample only. The catalogue search field is reflected in the URL.
+const detector = document.querySelector('.detect-tool');
+if (detector) {
+  const sample = detector.querySelector('textarea');
+  const result = detector.querySelector('output');
+  const preview = detector.querySelector('pre');
+  const link = detector.querySelector('a');
+  detector.hidden = false;
+  const reset = () => {
+    result.textContent = preview.textContent = '';
+    link.hidden = preview.hidden = true;
+    link.removeAttribute('href');
+  };
+  sample.addEventListener('input',reset);
+  detector.querySelector('[data-clean]').onclick = () => {
+    sample.value = '';
+    reset();
+    sample.focus();
+  };
+  detector.querySelector('[data-detect]').onclick = () => {
+    reset();
+    const value = sample.value.trim();
+    if (!value) {
+      result.textContent = zh ? '请先输入示例。' : 'Enter a sample first.';
+      return;
+    }
+    if (/^(?:\d{10}|\d{13})$/.test(value)) {
+      result.textContent = zh ? '可能是 Unix 时间戳（UTC）' : 'Possible Unix timestamp (UTC)';
+      preview.textContent = new Date(Number(value)*(value.length===10?1000:1)).toISOString();
+      link.href = 'lab/#timestamp';
+      link.textContent = zh ? '打开时间转换工具 →' : 'Open time converter →';
+    } else {
+      try {
+        preview.textContent = JSON.stringify(JSON.parse(value),null,2);
+        result.textContent = zh ? 'JSON 格式有效' : 'Valid JSON';
+        link.href = 'json/';
+        link.textContent = zh ? '打开 JSON 工作台 →' : 'Open JSON formatter →';
+      } catch {
+        result.textContent = zh ? '未识别。检查 JSON 语法，或提供 10 位或 13 位时间戳。' : 'Check the JSON syntax or enter a 10 or 13 digit timestamp.';
+        return;
+      }
+    }
+    link.hidden = preview.hidden = false;
+  };
+}

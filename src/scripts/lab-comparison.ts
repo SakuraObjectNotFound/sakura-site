@@ -125,6 +125,62 @@ function render(d:Detail) {
   return panel;
 }
 
+// Only compare a single, unambiguous literal or Boolean constant. Preserve the
+// exact Java spelling (including whitespace inside strings) and printed result.
+function literalOutputs(sample:Detail, row:Row) {
+  const outputs = new Map<string, string | null>();
+  const prefix = row.name + '(';
+  for (const [call, result] of sample.checks) {
+    if (!call.startsWith(prefix) || !call.endsWith(')')) continue;
+    const input = call.slice(prefix.length, -1).trim();
+    if (!/^(?:null|true|false|Boolean\.(?:TRUE|FALSE)|-?(?:0|[1-9]\d*)|"(?:[^"\\]|\\.)*")$/.test(input)) continue;
+    // Duplicates are ambiguous even if one run happens to give the same output.
+    outputs.set(input, outputs.has(input) ? null : result);
+  }
+  return outputs;
+}
+
+function align(samples:Detail[]) {
+  const section = find('[data-alignment]');
+  if (!section || !secondary || primary.group !== secondary.group) return;
+  const left = literalOutputs(samples[0], primary);
+  const right = literalOutputs(samples[1], secondary);
+  const body = section.querySelector('tbody')!;
+  const toggle = find<HTMLInputElement>('[data-differences]');
+  const count = find('[data-alignment-count]');
+  let differences = 0;
+  for (const [input, a] of left) {
+    const b = right.get(input);
+    if (a == null || b == null) continue;
+    const tr = el('tr');
+    const key = el('th', input);
+    key.scope = 'row';
+    if (a !== b) {
+      differences++;
+      tr.dataset.different = 'true';
+      key.append(el('small', t('不同','Different')));
+    }
+    tr.append(key,el('td',a),el('td',b));
+    body.append(tr);
+  }
+  const total = body.rows.length;
+  if (!total) return;
+  find('[data-method-a]').textContent = 'A · ' + primary.name;
+  find('[data-method-b]').textContent = 'B · ' + secondary.name;
+  const partial = samples.some(s => total !== s.checks.length);
+  function filter() {
+    for (const tr of body.rows) tr.hidden = toggle.checked && !tr.dataset.different;
+    count.textContent = (toggle.checked && !differences
+      ? t('共同输入的输出全部相同。','All shared inputs produced matching output.')
+      : t('共同输入 '+total+' 个 · 输出不同 '+differences+' 个',total+' shared · '+differences+' different')) +
+      (partial ? t(' · 其余调用见下方原始样本',' · Other calls are in the original samples below') : '');
+    find('table#lab-aligned-rows').hidden = toggle.checked && !differences;
+  }
+  toggle.onchange = filter;
+  filter();
+  section.hidden = false;
+}
+
 function calculator(samples:Detail[]) {
   const form = find<HTMLFormElement>('[data-cost]');
   if (!form) return;
@@ -168,6 +224,7 @@ async function display(){
       return data;
     }));
     results.replaceChildren(...samples.map(render));
+    align(samples);
     calculator(samples);
   } catch {
     const retry=el('button',t('未能读取样本，点击重试','Sample unavailable. Retry'));

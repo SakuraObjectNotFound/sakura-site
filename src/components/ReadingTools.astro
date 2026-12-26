@@ -158,7 +158,7 @@ const zh = Astro.props.lang === 'zh';
     const sources = article.querySelector<HTMLDetailsElement>('#reading-sources');
     article.addEventListener('click', event => {
       if (!(event.target instanceof Element)) return;
-      const link = event.target.closest<HTMLAnchorElement>('.reading-outline-list a');
+      const link = event.target.closest<HTMLAnchorElement>('.reading-outline-list a, .reading-meta a');
       if (!link) return;
       if (mobile?.contains(link)) mobile.open = false;
       if (sources && link.hash === '#reading-sources') sources.open = true;

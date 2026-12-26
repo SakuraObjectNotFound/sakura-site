@@ -1,4 +1,5 @@
 ---
+import QuestionDraft from '../components/QuestionDraft.astro';
 import Icon from '../components/Icon.astro';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
@@ -7,6 +8,7 @@ import { familyOf } from '../data/series.mjs';
 import ArticleThreads from '../components/ArticleThreads.astro';
 import CasePanel from '../components/CasePanel.astro';
 import { exercises } from '../lab/exercises';
+import RetrievalLab from '../components/RetrievalLab.astro';
 import ScienceLab from '../components/ScienceLab.astro';
 import TOC from '../components/TOC.astro';
 import ReaderPanel from '../components/ReaderPanel.astro';
@@ -27,6 +29,7 @@ const lang = zh ? 'zh' : 'en';
 const base = zh ? '/zh' : '';
 const { title, description, pubDate, firstPublished, updatedDate, ai, tags } = post.data;
 const slug = postSlug(post);
+const retrieval=slug==='ai-search-to-answer';
 const exercise = exercises(zh, false).find(item => item.article === slug);
 const original = zh ? await getEntry('blog', 'en/' + slug) : post;
 const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
@@ -60,6 +63,7 @@ const jsonLd = {
           <span>{zh ? '资料归档 ' : 'Archived '}<time datetime={pubDate.toISOString()}>{showDate(pubDate)}</time></span>}
         {updatedDate && updatedDate > published &&
           <span>{zh ? '更新于 ' : 'Updated '}<time datetime={updatedDate.toISOString()}>{showDate(updatedDate)}</time></span>}
+        {retrieval && <a href="#retrieval"><Icon name="flask-conical" size={15}/> {zh?'调节候选数':'Try changing k'}</a>}
         <span>{minutes}{zh ? ' 分钟阅读' : ' min read'}</span>
         <a href={(zh ? '/blog/' : '/zh/blog/') + slug + '/'} data-language-switch data-language-target={zh ? 'en' : 'zh'} lang={zh ? 'en' : 'zh-CN'}>
           {zh ? 'Read in English' : '阅读中文全文'} →
@@ -79,15 +83,22 @@ const jsonLd = {
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
         <ScienceLab lang={lang} slug={slug} />
         <div class="prose"><slot /></div>
+        {retrieval && <RetrievalLab lang={lang}/>}
         {exercise && <a class="post-practice" href={base + '/ai/lab/code/#' + exercise.id}>
           {zh ? '动手练习' : 'Try the exercise'} · {exercise.title.replace(/^\d+\s+/, '')} →
         </a>}
+        <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>
           <div class="tag-row">{tags.map(tag => <span class="tag">{tag}</span>)}</div>
         </footer>
       </div>
-      {(hasToc || exercise) && <aside class="post-aside">
+      {(hasToc || exercise || retrieval) && <aside class="post-aside">
+        {retrieval && <a href="#retrieval" class="practice-card">
+          <span><Icon name="flask-conical"/>{zh?'检索实验':'Retrieval lab'}</span>
+          <strong>{zh?'从候选数到召回率':'From k to recall'}</strong>
+          {zh?'调节 k，再改一行代码':'Change k, then edit one line'} →
+        </a>}
         {exercise && <a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
           <span><Icon name="square-terminal"/>{zh ? '配套练习' : 'Practice'}</span>
           <strong>{exercise.title.replace(/^\d+\s+/, '')}</strong>

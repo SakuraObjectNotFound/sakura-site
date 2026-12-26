@@ -3,6 +3,11 @@ import { articleHref, loadLibrary, profileIndex, recommend, topics, topicName, t
 import { changeGuest, guestProfile, type ReaderChange } from './guest-reader';
 import { startReadingClock } from './reading-clock';
 
+export type ShelfBookmarks = {
+  account: boolean;
+  links: Array<{ title: string; href: string }> | null;
+};
+
 export function startReader(root: HTMLElement) {
   const view = root.dataset.view!;
   const lang: Language = root.dataset.lang === 'zh' ? 'zh' : 'en';
@@ -53,7 +58,22 @@ export function startReader(root: HTMLElement) {
       b.onclick=()=>void change({action:'bookmark',article:id,enabled:!saved});
     });
   }
+  function articleTitle(rec: ArticleRecord, id: string) {
+    return rec.chapters?.find(([chapter]) => id.endsWith(':' + chapter))?.[1] ?? rec.title;
+  }
+  // Share the entire list, independent of pagination. Never expose account IDs or reading history.
+  function shareBookmarks(p?: ReaderProfile) {
+    if (view !== 'account') return;
+    const links = p ? p.items.filter(i => i.saved > 0 && index.has(i.article))
+      .sort((a,b) => b.saved - a.saved || a.article.localeCompare(b.article))
+      .map(({article}) => ({ title: articleTitle(index.get(article)!, article), href: articleHref(article, lang) })) : null;
+    root.dispatchEvent(new CustomEvent<ShelfBookmarks>('desk-bookmarks', { detail: { account: member > 0, links } }));
+  }
+  if (view === 'account') {
+    root.addEventListener('desk-shelf-ready', () => shareBookmarks(root.hidden ? undefined : profile));
+  }
   function fallback() {
+    shareBookmarks();
     syncBookmarks();
     if(view==='home') document.dispatchEvent(new CustomEvent('desk-reading'));
     body.replaceChildren();
@@ -259,7 +279,7 @@ export function startReader(root: HTMLElement) {
       const cap=saved ? bookmarkLimit : historyLimit;
       for (const item of rows.slice(0,cap)) {
         const rec=index.get(item.article); const li=element('li'); const details=element('div');
-        details.append(rec ? link(articleHref(item.article,lang),rec.chapters?.find(([id]) => item.article.endsWith(':' + id))?.[1] ?? rec.title) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
+        details.append(rec ? link(articleHref(item.article,lang),articleTitle(rec, item.article)) : element('span',tr('文章已移出目录','Article removed from the catalogue')));
         if (item.seconds) details.append(element('small',tr('累计阅读 ','Active reading · ')+duration(item.seconds)));
         li.append(details);
         if (saved) li.append(button(tr('取消收藏','Remove bookmark'),() => void change({action:'bookmark',article:item.article,enabled:false})));
@@ -270,6 +290,7 @@ export function startReader(root: HTMLElement) {
       body.append(sec);
     }
     body.append(followed,settings);
+    shareBookmarks(p);
   }
   function render() {
     if (!profile) return;

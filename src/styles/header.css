@@ -189,3 +189,5 @@ html body :is(.catalog-filters,.tool-filters)>button:is([aria-pressed=true],:hov
 @media(max-width:700px){
  html body :is(.desk-tabs,.catalogue-tabs,.forum-boards,.profile-links)>a,html body :is(.catalog-filters,.tool-filters)>button {font-size:13px;gap:5px;padding:7px 9px}
 }
+
+#site-nav .nav-group a:focus-visible {outline-offset:-2px}

@@ -16,6 +16,18 @@ const zh = Astro.url.pathname.startsWith('/zh/');
       </label>
     </section>
 
+    <details class="detect-tool" hidden>
+      <summary><Icon name="lightbulb" size={17}/> {zh?'不确定用哪个工具？用示例识别':'Not sure which tool? Try a sample'}</summary>
+      <label for="detect-example">{zh?'只在本页检查 JSON 或时间戳。请使用示例，不要粘贴密钥。':'Check JSON or timestamps on this page. Use sample data and omit secrets.'}</label>
+      <textarea rows="3" maxlength="12000" id="detect-example" autocomplete="off" spellcheck="false" placeholder='{"name":"example"}'></textarea>
+      <div>
+       <button type="button" data-detect>{zh?'识别并预览':'Identify and preview'}</button>
+       <button type="button" data-clean>{zh?'清空':'Clear'}</button>
+      </div>
+      <output for="detect-example" aria-live="polite"></output>
+      <pre hidden></pre>
+      <a hidden></a>
+    </details>
     <section class="tool-directory" aria-label={zh ? "工具目录" : "Tool directory"}>
       <div class="directory-heading">
         <div class="tool-filters" role="group" aria-label={zh ? "按类别筛选" : "Filter by category"}>

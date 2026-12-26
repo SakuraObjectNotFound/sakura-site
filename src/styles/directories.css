@@ -31,3 +31,9 @@ html .ai-desk .desk-tabs [aria-current]{font-weight:650;border-width:2px}
  .desk-workshops{grid-template-columns:1fr;gap:8px;margin:16px 0}
  .desk-workshops a{padding:12px 14px}.desk-workshops span{gap:2px}
 }
+
+.ai-desk .topic-path,.topic-path>div{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.ai-desk .topic-path{margin-top:18px;padding:14px 18px;border-radius:12px;justify-content:space-between;background:color-mix(in srgb,var(--desk-green) 8%,var(--desk-bg));color:var(--desk-green);font:15px/1.6 var(--desk-sans)}
+.topic-path a{display:inline-block;color:var(--desk-ink);font-weight:600;text-decoration:none;padding-block:4px}
+.topic-path a:is(:focus-visible,:hover){color:var(--desk-red);text-decoration:underline}
+@media(max-width:650px){.topic-path>div{gap:4px 12px}.ai-desk .topic-path{font-size:13px;gap:5px;padding:11px 13px}}
