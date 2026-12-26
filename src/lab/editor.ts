@@ -1,7 +1,7 @@
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { port } from './ports';
-import { aiProgressKey, exercises, passedExercises } from './exercises';
+import { aiProgressKey, exercises, failedCheck, passedExercises } from './exercises';
 
 export function mountLab() {
   const root = document.querySelector<HTMLElement>('[data-code-lab]')!;
@@ -158,6 +158,8 @@ export function mountLab() {
   }
   function runCode(preview=false) {
     if (worker) return;
+    const exercise = !challenge ? challenges.find(q=>q.id===task.value) : undefined;
+    const checks = exercise && (language()==='js' || language()==='ts') ? exercise.checks : [];
     const source = preview ? get('reference').textContent : read();
     if (source === null || (preview && !source)) return;
     results();
@@ -199,6 +201,12 @@ export function mountLab() {
         output.textContent = [data.output,data.error,data.stack].filter(Boolean).join('\n') ||
           t('程序没有输出。','The program produced no output.');
         if (data.timeout) return timedOut();
+        if (data.error && data.failedCall) {
+          const call = checks[data.failedCall-1]?.call;
+          return finish(t('示例正确，追加调用出错。请在最外层定义 solve，在函数内打印结果。',
+            'The sample matched but an extra call failed. Define solve at the top level and print inside the function.') +
+            '\n' + call, true);
+        }
         if (data.error) return finish(t('运行出错，请查看控制台。','Check the error above.'), true);
         if (data.truncated) return finish(t('输出过长，已截断。','Output truncated.'), true);
         const actual = (data.output ?? '').replace(/\r\n/g,'\n').trim();
@@ -214,15 +222,24 @@ export function mountLab() {
             i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
             !actual || i >= lines.length ? t('缺少第 ' + line + ' 行。','Missing output on line ' + line + '.') :
             t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
-          const recallTip = task.value==='recall' && actual==='66.7%' ?
-            '\n'+t('示例命中了 2 条。2 ÷ 3 算的是精确率。求召回率时，分母要包括没有取回的相关项。','Two hits out of three results measures precision. For recall, count all relevant items in the denominator, even those that were missed.') : '';
+          const tip = exercise && actual===exercise.initial ? '\n'+exercise.feedback : '';
           finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
-            '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—') + recallTip);
+            '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—') + tip);
           state.dataset.status = 'miss';
           return;
         }
+        const miss = failedCheck(checks,data.checks);
+        if (miss>=0) {
+          const check = checks[miss];
+          finish(t('示例已通过，追加输入 '+(miss+1)+' 的输出有误。','Sample passed. Extra input '+(miss+1)+' failed.') +
+            '\n'+check.call+'\n'+t('预期','Expected')+'  '+check.target.replaceAll('\n',' ↵ ') +
+            '\n'+t('实际','Received')+'  '+(data.checks?.[miss]?.trim().slice(0,140).replaceAll('\n',' ↵ ') || '—'));
+          state.dataset.status = 'miss';
+          return;
+        }
+        const report = (checks.length ? t(' · 3 组通过',' · 3 cases passed') : '') + elapsed;
         if (preview) {
-          finish(t('参考解输出正确，练习进度保持不变。','Reference output matches. Progress unchanged.') + elapsed);
+          finish(t('参考解输出正确，练习进度保持不变。','Reference output matches. Progress unchanged.') + report);
           state.dataset.status = 'preview';
           return;
         }
@@ -244,7 +261,7 @@ export function mountLab() {
           } catch { aiLocal = false; }
         }
         progress();
-        finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + elapsed);
+        finish((challenge ? t('全部用例通过','All cases passed') : t('已达到目标输出','Output matches')) + report);
         state.dataset.status = 'pass';
         const upcoming = remaining();
         next.hidden = !upcoming;
@@ -253,7 +270,7 @@ export function mountLab() {
           : t('下一道未完成的练习','Next unsolved exercise') + ' →';
         next.title = challenge && matchesProblem(challenge,options)
           ? t('继续当前筛选中的未完成题目','Continue with unsolved problems in this selection') : '';
-      });
+      }, checks.length ? {target, calls:checks.map(check=>check.call)} : undefined);
       worker = w;
     } catch { finish(t('当前浏览器无法启动运行器。','Could not start the browser worker.'), true); }
   }
@@ -328,10 +345,17 @@ export function mountLab() {
       : t('编写含 main 方法的类，用 System.out.println 输出。可在下方填写 args 参数，当前类库不含 Scanner。','Write a class with a main method and use System.out.println. Supply args below the editor. Scanner is unavailable.');
     if (lang === 'java') prompt = prompt.replace('[3, 4]', '{3, 4}');
     get('prompt').textContent = prompt;
+    const checks = !nativeMode && exercise ? exercise.checks : [];
+    const extra = get<HTMLDetailsElement>('checks');
+    extra.hidden = !checks.length;
+    extra.open = false;
+    get('check-list').textContent = checks.map(check=>check.call+'\n→ '+check.target.replaceAll('\n',' ↵ ')).join('\n\n');
     const rule = challenge?.rule ?? (exercise?.target ?
       t('验收输出','Expected output') + '  ' + exercise.target.replaceAll('\n',' ↵ ') : '');
     get('rule').hidden = !rule;
-    get('rule').textContent = rule;
+    get('rule').textContent = checks.length ? rule + ' · ' +
+      t('保留 solve 和末尾的示例调用。在函数内用 console.log 输出。示例通过后，系统会换两组输入再调用 solve。',
+        'Keep solve and the sample call at the end. Print inside solve with console.log. Once the sample passes, we call solve with two more inputs.') : rule;
     const current = challenge;
     const related = current ? current.query && bank.find(p=>current.stage
       ? p.id === current.query : p.stage && p.query === current.id)

@@ -43,9 +43,9 @@ class AdminAndLab(unittest.TestCase):
                 ("softmax", " = 1;", " = 0.5;"), ("recall", "retrieved.length", "expected.size"),
                 ("context-fit", "size - available", "size + example - available"),
                 ("budget", " = 1;", " = 100;"),
-                ("throughput", "(\n  tokens[0] / ms[0] + tokens[1] / ms[1]\n) / 2", "total(tokens) / total(ms)"),
-                ("token-time", "n / 400;\n  const b = n / 1000;",
-                 "n / 400 + output / 80;\n  const b = n / 1000 + output / 40;"),
+                ("throughput", "(\n    tokens[0] / ms[0] + tokens[1] / ms[1]\n  ) / 2", "total(tokens) / total(ms)"),
+                ("token-time", "n / 400;\n    const b = n / 1000;",
+                 "n / 400 + output / 80;\n    const b = n / 1000 + output / 40;"),
                 ("unique-hits", "hits.length", "new Set(hits).size"),
                 ("reciprocal-rank", "? 0 : 1;", "? 0 : 1 / (i + 1);"),
                 ("rank-fusion", "score +=", "if (rank > 0) score +="),
@@ -115,19 +115,33 @@ class AdminAndLab(unittest.TestCase):
         expect(p.locator("#lab-state")).to_be_in_viewport()
         p.click("#lab-back")
         expect(editor).to_be_in_viewport()
+        p.click("#lab-checks summary")
+        expect(p.locator("#lab-check-list")).to_contain_text('solve(40, [[0, 0]])')
         editor.click()
         p.keyboard.press("Control+a")
-        p.keyboard.insert_text('console.log(360); console.log(120)')
+        p.keyboard.insert_text('function solve(){ console.log(360); console.log(120) } solve()')
+        p.keyboard.press("Control+Enter")
+        expect(state).to_contain_text("Extra input 1 failed")
+        expect(state).to_contain_text("Expected 40")
+        expect(p.locator("#lab-progress")).to_contain_text("0 / 17")
+        expect(p.locator("#lab-next")).to_be_hidden()
+        p.click("#lab-solution summary")
+        answer = p.locator("#lab-reference")
+        expect(answer).to_contain_text("maxCalls")
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text(answer.text_content())
         p.keyboard.press("Control+s")
         expect(p.locator("#lab-saved")).to_have_text("Saved locally")
         p.keyboard.press("Control+Enter")
         expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
+        expect(state).to_contain_text("3 cases passed")
         p.click("#lab-next")
         expect(p.locator("#lab-task")).to_have_value("cosine")
         expect(p.locator("#lab-article")).to_have_attribute("href", "/blog/java-embedding-ingest/")
         expect(p.locator("#lab-all")).to_have_attribute("href", "/learn/#practice")
         p.select_option("#lab-task", "retry")
-        expect(editor).to_contain_text("console.log(120)")
+        expect(editor).to_contain_text("maxCalls")
         for width in (320,360,390,820,1024,1440):
             p.set_viewport_size({"width":width, "height":800})
             self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), width)
@@ -153,6 +167,12 @@ class AdminAndLab(unittest.TestCase):
         expect(editor).to_contain_text("my draft")
         editor.click()
         p.keyboard.press("Control+a")
+        p.keyboard.insert_text('console.log(0); console.log(1); console.log(2)')
+        p.click("#lab-run")
+        expect(p.locator("#lab-state")).to_contain_text("solve")
+        expect(p.locator("#lab-progress")).to_contain_text("0 / 17")
+        editor.click()
+        p.keyboard.press("Control+a")
         p.keyboard.insert_text(p.locator("#lab-reference").text_content())
         p.click("#lab-run")
         expect(p.locator("#lab-state")).to_have_attribute("data-status", "pass", timeout=9000)
@@ -162,6 +182,7 @@ class AdminAndLab(unittest.TestCase):
         p.goto(self.base + "/ai/lab/code/#unique-hits/py")
         expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
         expect(p.locator("#lab-practice")).to_have_attribute("href", "#reciprocal-rank/py")
+        expect(p.locator("#lab-checks")).to_be_hidden()
 
     def test_mobile_workbench_and_unavailable_storage(self):
         p = self.page
@@ -214,13 +235,21 @@ class AdminAndLab(unittest.TestCase):
         basic = p.locator("#lab-source")
         expect(p.locator("#lab-basic")).to_be_visible()
         expect(p.locator("#lab-mode")).to_have_value("ts")
+        starter = basic.input_value()
+        self.assertIn("row.record === false", starter)
         basic.fill('const p: string = "intro, guide"; console.log(p)')
+        basic.press("Control+Enter")
+        expect(p.locator("#lab-state")).to_contain_text("追加调用出错", timeout=9000)
+        expect(p.locator("#lab-progress")).to_contain_text("0 / 17")
+        repaired = starter.replace("row.record === false", "row.record !== true")
+        basic.fill(repaired)
         basic.press("Control+s")
         basic.press("Control+Enter")
         expect(p.locator("#lab-state")).to_contain_text("已达到目标输出", timeout=9000)
+        expect(p.locator("#lab-progress")).to_contain_text("1 / 17")
         p.locator("a[data-language-switch]").first.click()
         expect(p).to_have_url(self.base + "/ai/lab/code/#catalog/ts")
-        expect(basic).to_have_value('const p: string = "intro, guide"; console.log(p)')
+        expect(basic).to_have_value(repaired)
         basic.fill("console.log(42)")
         p.select_option("#lab-mode", "js")
         p.select_option("#lab-mode", "ts")

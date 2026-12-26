@@ -57,6 +57,10 @@ const title = t('代码实训','Code playground');
             <h2 id="lab-goal">{first.goal}</h2>
             <p id="lab-prompt">{first.prompt}</p>
             <p id="lab-rule" hidden></p>
+            <details id="lab-checks" hidden>
+              <summary>{t('查看另外两组输入和预期输出','See both extra inputs and expected outputs')}</summary>
+              <pre id="lab-check-list" tabindex="0"></pre>
+            </details>
             <a id="lab-article" hidden target="_blank" rel="noopener"></a>
             <div id="lab-related" hidden>
               <span id="lab-path"></span> <a id="lab-practice"></a>
@@ -147,6 +151,10 @@ const title = t('代码实训','Code playground');
         </aside>
       </div>
     </div>
+    <style>
+      #lab-checks {margin:.6rem 0;font-size:.92rem}
+      #lab-check-list {padding:.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Consolas,monospace}
+    </style>
     <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl / ⌘ + S 保存，Ctrl + 空格补全。只核对输出。通过进度自动保存在本机，代码草稿需手动保存。',
       'Ctrl / ⌘ + Enter runs, Ctrl / ⌘ + S saves and Ctrl + Space suggests completions. Only the output is checked. Progress saves locally when storage is available. Save drafts manually.')}</p>
     <details class="lab-details"><summary>{t('运行环境与隐私','Runtime and privacy')}</summary>

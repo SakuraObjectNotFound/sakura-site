@@ -4,7 +4,7 @@ import { newQuickJSWASMModuleFromVariant, newVariant } from 'quickjs-emscripten-
 
 // Only bounded strings cross the VM boundary. No JS host objects or APIs are exposed.
 self.onmessage = async ({data}) => {
-  let lines: string[] = [], remaining = 12000;
+  let lines: string[] = [], remaining = 12000, linesLeft = 200;
   const send = (payload:object) => self.postMessage(payload);
   try {
     let source = String(data.source);
@@ -19,9 +19,10 @@ self.onmessage = async ({data}) => {
       vm.runtime.setMemoryLimit(16*1024*1024);
       vm.runtime.setMaxStackSize(512*1024);
       const write = vm.newFunction('write', value => {
-        if (!value || remaining <= 0 || lines.length >= 200) return;
+        if (!value || remaining <= 0 || linesLeft <= 0) return;
         const text = vm.getString(value).slice(0,remaining);
         lines.push(text);
+        linesLeft--;
         remaining -= text.length + 1;
       });
       vm.setProp(vm.global,'__write',write);
@@ -38,22 +39,35 @@ self.onmessage = async ({data}) => {
       const start = performance.now();
       vm.runtime.setInterruptHandler(() => performance.now() - start > 2000);
       send({running:true});
-      const result = vm.evalCode(source,'exercise.' + (data.typescript?'ts':'js'));
-      if (result.error) {
-        const error = result.error;
-        try {
-          const str = (key:string) => {
-            const field = vm.getProp(error,key);
-            try {return vm.typeof(field)==='string'? vm.getString(field).slice(0,800) : '';}
-            finally {field.dispose();}
-          };
-          const detail = [str('name'),str('message')].filter(Boolean).join(': ') || 'Runtime error';
-          send({error:detail,stack:str('stack'),output:lines.join('\n'),timeout:performance.now()-start>=2000});
-        } finally {error.dispose();}
-      } else {
+      // All calls share the same sandbox, output allowance and two-second deadline.
+      // Collect their output separately so an extra console.log cannot shift case boundaries.
+      const {verification} = data;
+      const calls:string[] = verification?.calls ?? [];
+      const outputs:string[] = [];
+      let truncated = false;
+      for (const [index, program] of [source,...calls].entries()) {
+        lines = [];
+        const result = vm.evalCode(program, index ? 'check-' + index + '.js' : 'exercise.' + (data.typescript?'ts':'js'));
+        if (result.error) {
+          const error = result.error;
+          try {
+            const str = (key:string) => {
+              const field = vm.getProp(error,key);
+              try {return vm.typeof(field)==='string'? vm.getString(field).slice(0,800) : '';}
+              finally {field.dispose();}
+            };
+            const detail = [str('name'),str('message')].filter(Boolean).join(': ') || 'Runtime error';
+            send({error:detail,stack:str('stack'),output:outputs[0] ?? lines.join('\n'),
+              failedCall:index || undefined,timeout:performance.now()-start>=2000});
+          } finally {error.dispose();}
+          return;
+        }
         result.value.dispose();
-        send({output:lines.join('\n'),truncated:remaining<=0 || lines.length>=200, elapsed:Math.round(performance.now()-start)});
+        outputs.push(lines.join('\n'));
+        truncated = remaining<=0 || linesLeft<=0;
+        if (truncated || (index === 0 && verification && outputs[0].replace(/\r\n/g,'\n').trim() !== verification.target)) break;
       }
+      send({output:outputs[0],checks:outputs.slice(1),truncated, elapsed:Math.round(performance.now()-start)});
     } finally {vm.dispose();}
   } catch (error) {
     send({error:String(error).slice(0,900),output:lines.join('\n')});
