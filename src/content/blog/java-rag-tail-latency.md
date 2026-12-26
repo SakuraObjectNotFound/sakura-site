@@ -82,7 +82,7 @@ The original four samples also make a good check on the algorithm name. We use n
 
 ## Reflection
 
-Here’s a terrible way to improve p95 for successful replies. Stop waiting for the slowest two. The chart gets nine times faster while two people are still standing there with questions. I want them on that same chart.
+For successful replies, p95 drops from 900 milliseconds to 100, a ninth of its old value. Then I look at the sample count. Twenty has become eighteen. I’d like to see the two people who waited until timeout back on that chart.
 
 ## A question to consider
 

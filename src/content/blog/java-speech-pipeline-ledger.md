@@ -142,4 +142,4 @@ When one “seven” lands in both transcripts, the recording clock can help set
 
 ## A question to consider
 
-The two windows put the onset 80 milliseconds apart. Which surrounding words would you replay to tell one utterance captured twice from a real repetition?
+Once you line up both transcripts with the original recording, their start times for “seven” differ by 80 milliseconds. Which words on either side would you replay to tell how many times the speaker actually said it?

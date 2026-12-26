@@ -61,4 +61,4 @@ My backup for a QR code is a short address you can type. Once someone has taken 
 
 ## A question to consider
 
-You can free up a narrow strip all around the code. Would you enlarge the pattern or give it a four-module border? How would you test the choice with a phone?
+The poster leaves a two-module border around the QR code. You can free up two more modules on each side. Would you enlarge the pattern or widen the border? Where would you stand to test it with your phone?

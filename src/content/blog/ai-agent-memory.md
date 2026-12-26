@@ -10,7 +10,7 @@ summaryZh: "拿一次改期任务核对记忆更新、跨应用交接和版本�
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}
 ---
 
-Book Tuesday, move it to Thursday and ask on day three how long until the meeting. Keep the original invitation and the correction. Ask for the evidence used, then inspect the calendar. Repeat the last step on a second device.
+On Sunday, send an invitation for Tuesday at 10 a.m. On Monday, move the meeting to Thursday of the same week at 10 a.m. At 9 a.m. on Tuesday, ask how long until the meeting. Use UTC+8 throughout. The new invitation puts the meeting 49 hours away. The old one gives you just one hour. Keep the original invitation and the correction. Ask for the evidence used, then inspect the calendar. Repeat the last step on a second device.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -86,8 +86,8 @@ Repeat the search and open the definition and the call separately. The old link 
 
 ## Reflection
 
-There is a troublesome kind of perfect recall. Every detail of Tuesday’s invitation survives, including the date that moved to Thursday. I would keep both messages and ask whether Finance was still invited. The meeting moved. Nobody gave Finance the day off.
+There’s a troublesome kind of perfect recall. Every detail of Tuesday’s invitation survives, including the date that moved to Thursday. I’d add one more test. If the original invitation went to Finance and the follow-up changed only the date, who’s still on the guest list?
 
 ## A question to consider
 
-An email says Thursday and your calendar still says Tuesday. What would you like the assistant to show you before asking permission to change the event?
+The new email says Thursday and your calendar still says Tuesday. Which message would you want the assistant to show you, and what should it ask before changing the event?

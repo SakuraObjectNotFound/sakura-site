@@ -13,7 +13,7 @@ Represent three short sentences by (1,0), (0,1) and (−1,0). A query with the f
 
 Keep IDs 1, 2 and 3 on the inputs. Once you drop the second row, the survivors are 1 and 3. Pairing the two results with the first two original documents attaches vector 3 to document 2. Even a strict dimension check would let that mix-up through.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-embedding-bytes`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). For the cosine scores in the introduction, start with section five on vector directions. For the row ID mix-up, try the five-row example in section three. To work through the labs in order, open `java-ai-workshop-embedding-bytes`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
 <span id="case-java-ai-workshop-embedding-bytes"></span>
 
@@ -224,4 +224,4 @@ Remove bad row 2 and you’re left with 1 and 3. Hand out results by seat number
 
 ## A question to consider
 
-One row in a hundred is unreadable and you need the data tomorrow. Would you prefer the whole batch back or a receipt listing what arrived and what needs resending?
+One row in a hundred is unreadable. Tomorrow morning one colleague needs a preview and another needs to reconcile the batch total. Who could use the 99 good rows now? What would you put on the receipt for the other person?

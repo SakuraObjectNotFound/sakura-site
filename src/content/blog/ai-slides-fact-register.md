@@ -43,4 +43,4 @@ Replace every 72 with 76 and the slides will finally agree with the speaker. Las
 
 ## A question to consider
 
-This quarter counts only people who attended the first class. Last quarter counted everyone who enrolled. Would you still draw an upward arrow between the two completion rates?
+Last quarter’s completion rate counted everyone who enrolled. This quarter’s counted only those who attended the first class. Which group would you use for both quarters, and what counts would you ask the registrar for before plotting the comparison?

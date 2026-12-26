@@ -100,4 +100,4 @@ That green tick could use a noun. “Check complete” beside “December is sti
 
 ## A question to consider
 
-Your phone says the report is pending, but your laptop offers a download. Which details would you check to make sure the file belongs to this request?
+You request a fresh December report on your phone. Your laptop still shows the old download button for the same month. Which two details would you compare on the new receipt and the file manifest before trusting the download?

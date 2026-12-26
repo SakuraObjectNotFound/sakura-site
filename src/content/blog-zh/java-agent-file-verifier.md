@@ -103,4 +103,4 @@ java -jar junit-platform-console-standalone-1.11.4.jar execute -cp . -c SaveChec
 
 ## 思考
 
-如果助手先覆盖笔记，再把原文放回去，最后三项检查都能通过。要确认笔记从头到尾没被动过，你希望操作记录里能查到哪些动作？
+两次执行结束，`notes.txt` 都和原来一样。助手有一次把笔记覆盖了又恢复。哪几条操作记录能把那次找出来？

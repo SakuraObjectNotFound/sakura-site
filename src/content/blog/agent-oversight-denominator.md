@@ -38,8 +38,8 @@ Try a two-row fixture with the reviewer. One parcel arrived on time. The other i
 
 ## Reflection
 
-The route gets no shorter, yet the on-time figure races from 90% to 95.7%. I would like the change note to say, “Include the six orders due but still undelivered in the denominator.” Support can check the orders and a developer knows exactly which six cases to put back in the test.
+The route gets no shorter, yet the on-time figure races from 90% to 95.7%. If we’re measuring promises due today, I’d like the change note to say, “Include the six orders due today that haven’t arrived yet.” Support can check the orders and a developer knows exactly which six cases to put back in the test.
 
 ## A question to consider
 
-Two customers ask today to move delivery to tomorrow. Which day would you count their orders on, and what time would you record so someone can check later?
+Two customers ask today to move delivery to tomorrow. Under your rule, when would their orders drop out of today’s count? Which timestamps would someone need to reproduce your figures?

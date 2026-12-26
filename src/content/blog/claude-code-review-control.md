@@ -60,8 +60,8 @@ The runnable file pairs the ticket and index methods with five boundary inputs. 
 
 ## Reflection
 
-If we scored reviews by the number of suggestions, the perfectly good `validIndex` would be in trouble. One tiny edit admits a 121st position. I would give “checked and left alone” a box on the scorecard. It saves someone a ticket and another trip through the requirements.
+If we scored reviews by the number of suggestions, the perfectly good `validIndex` would be in trouble. One tiny edit admits a 121st position. I’d give “checked and left alone” a box on the scorecard. It could spare a colleague a trip back through the issue tracker to confirm that the index was out of bounds all along.
 
 ## A question to consider
 
-Tickets start at 1 and positions in a seating chart start at 0. Someone wants both to accept 120. Which list would you show them to explain the difference?
+A waiting room has 120 seats. Tickets start at 1 and the seat list starts at index 0, in the same order. What number goes on the last ticket, and which index should the program look up?

@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "挨了骂就怪生辰，这法子我学得会。得了夸奖也照样算到星宿账上，我就有点舍不得了。东坡拉韩愈来做伴，连好话坏话一块儿收走，倒叫我看清了自己算账时偏向哪头。"
-question: "同一篇文章有人捧上天，有人骂得狠。只准挑一条意见动笔改，你打算用什么办法挑？"
+question: "同一句自嘲，有人夸你坦率，有人骂你卖弄。你怎么判断这句该留还是该删？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E9%80%80%E4%B9%8B%E5%B9%B3%E7%94%9F%E5%A4%9A%E5%BE%97%E8%AC%97%E8%AD%BD"
 weight: 125

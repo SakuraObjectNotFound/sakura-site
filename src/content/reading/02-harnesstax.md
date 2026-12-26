@@ -17,8 +17,8 @@ readBasisEn: "Paper abstract and public research record; the record describes a 
 readBasisZh: "依据论文摘要与公开记录；研究系统比较了生产级框架及其组件。"
 authorNoteEn: "I nearly called twenty-four yuan a bargain. Then I counted the eight tickets A had left open. Who gets those? If they land on my desk, the extra six yuan for B starts looking quite reasonable. Funny how my arithmetic improves once I have to roll up my sleeves."
 authorNoteZh: "甲只花了二十四块，我差点就替它报了喜。再数数，二十张单子还剩八张，谁接？轮到我接，乙多花的六块钱忽然就挺顺眼。账算到自己得卷袖子那一步，倒比看小数点后两位管用。"
-questionEn: "Suppose B’s six extra fixes were all minor and neither harness cracked the two hardest tickets. Would you still put next month’s whole budget behind B?"
-questionZh: "乙多修好的六张恰好都是小毛病，最费工的两张谁也没修好。下个月的预算还全给乙吗？"
+questionEn: "Suppose B fixed all twelve tickets A handled successfully, plus six minor issues. Neither harness managed the two hardest tickets. Would you still put next month’s whole budget behind B?"
+questionZh: "假定甲修好的十二张单子，乙也都修好了。乙多修的六张都是小毛病，最费工的两张谁也没拿下。下个月的预算还全给乙吗？"
 publicDomain: false
 ---
 

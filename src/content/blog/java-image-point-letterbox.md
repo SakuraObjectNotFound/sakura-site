@@ -56,7 +56,7 @@ Portrait images put the padding on the sides. Store the actual resized dimension
 
 ## Reflection
 
-A circle in the middle makes for a lovely screenshot. I’d move it up to rows 79 and 80. A single pixel takes us from padding to the very first row of the photograph, a much better test of the arithmetic.
+A circle in the middle makes for a lovely screenshot. I’d move it up and try `y=79` and `y=80`. A single pixel takes us from the padding to the first row of the photograph. That’s where I’d check the arithmetic.
 
 ## A question to consider
 

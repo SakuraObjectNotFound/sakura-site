@@ -47,4 +47,4 @@ I would linger over the route map drawn before the demo began. Someone had alrea
 
 ## A question to consider
 
-If the team could share just one more thing, would you pick the original map, the first failed version or a recording of someone finishing the game unaided?
+You’re estimating work on a similar quest. The team can share just one item, either the original route map, the first playable build or a recording of someone completing the quest unaided. Which would you choose, and which part of the schedule would it help you check?

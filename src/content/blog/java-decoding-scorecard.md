@@ -184,7 +184,7 @@ Complete example · `java-ai-workshop-decode-tps/Demo.java`
 
 ## Reflection
 
-Two seconds down to one sounds good until I notice that 40 tokens have shrunk to 15. A stopwatch is remarkably forgiving about unfinished sentences. I’d put the two endings and their stop reasons side by side to see what got cut.
+Two seconds down to one sounds good until I notice that 40 tokens have shrunk to 15. A stopwatch is remarkably forgiving about unfinished sentences. I’d lay out both endings and the reasons each run stopped. Did the new version get to the point faster, or did it stop halfway through?
 
 ## A question to consider
 

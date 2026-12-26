@@ -87,4 +87,4 @@ I’d invite the third request back just after an earlier call throws. It can te
 
 ## A question to consider
 
-One slot is free. A batch of summaries is ahead of a live chat request. Who goes first, and how long can the other wait?
+Suppose you add a waiting queue in front of the gate. One slot opens up, with a batch of summaries first in line and a live chat request behind it. Who gets the slot? How long would you let the other wait before changing the order?

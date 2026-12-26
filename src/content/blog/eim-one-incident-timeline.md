@@ -49,8 +49,8 @@ If the diagram helps people find the right location faster, I would put it in th
 
 ## Reflection
 
-“Nice, keep going.” A compliment on a poem can sound like permission to spend the rest of the afternoon on it. I would save a copy of the pleasant surprise and make the allowance explicit. Deliver the Chinese list first, then spend up to ten minutes on the English diagram.
+“Nice, keep going.” A compliment on a poem can sound like permission to spend the rest of the afternoon on it. I’d hate to lose a good idea that came out of the blue. I’d save it and spell out exactly which task I meant by “keep going.”
 
 ## A question to consider
 
-You asked for a checklist and got a lovely illustration in the bargain. Only one can be finished by lunch. Which would you like delivered first?
+Lunch is half an hour away. The checklist is still due, and the assistant has just sent you a lovely illustration. What would you say to keep the drawing and get the checklist on time?

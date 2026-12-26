@@ -135,4 +135,4 @@ One copy of this tiny image becomes four patches. The other gets enlarged to 48 
 
 ## A question to consider
 
-Only the browser produces a non-finite number. Would you ask for the original picture or the values just before they enter the model? What would you compare first?
+Only the browser produces `NaN` for the same picture. Would you ask for the original image or the values just before they enter the model? What would you compare with the original setup first?

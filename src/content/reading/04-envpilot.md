@@ -17,8 +17,8 @@ readBasisEn: "The abstract reports a 75% Pass@1 score on the 112 instances in AE
 readBasisZh: "依据论文摘要和基准说明。75% 的 Pass@1 对应 AES-Bench 中的 112 个实例。"
 authorNoteEn: "“Install the dependencies and it runs.” Tomorrow I might find that perfectly clear. Six months from now, on a clean machine, good luck to me guessing the JDK. Of those hundreds of saved experiences, I’d pick one that’s gone stale and see how long the agent keeps following it."
 authorNoteZh: "“装好依赖就能跑。”这句要是留给明天的我，我大概还挺满意。隔半年换台干净机器，光是猜当时用的哪个 JDK 就够喝一壶。六百多条经验里，我最想挑一条已经过期的，看看助手碰壁以后还会不会接着照抄。"
-questionEn: "The old fix still rescues one project and reliably breaks another. On what condition would you let it turn up in search again?"
-questionZh: "那条旧经验在原项目里仍能救急，在新项目里却一用就错。再保留它一次，你会给检索加哪道条件？"
+questionEn: "The same fix still comes to the rescue in one project and reliably breaks another. What would the agent have to find in a repository before you’d let it retrieve that fix?"
+questionZh: "同一条记录在老项目还能救急，在新项目却一用就错。仓库里得先看到什么，你才肯让助手把它翻出来？"
 publicDomain: false
 ---
 
@@ -44,4 +44,4 @@ A benchmark result provides a reason to study experience reuse; a team still nee
 
 Teams can start with a small library of verified setup records. Store each record beside its repository or in an internal knowledge base with an owner, date, environment, commands, and validation result. Let an agent retrieve the records and show which one it used. When a setup step changes, update the entry and keep its history.
 
-This approach turns trial and error into reviewable experience. Engineers can see why the agent selected a recipe, correct stale instructions, and add a record after an unusual failure. Useful memory is a tested trail with its conditions attached.
+This approach turns trial and error into reviewable experience. Engineers can ask why the agent chose a particular entry and correct any stale commands. If they encounter a case the entry didn’t cover, they can add the results of their latest check.

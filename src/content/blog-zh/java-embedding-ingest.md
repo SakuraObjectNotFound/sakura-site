@@ -12,7 +12,7 @@ draft: false
 
 把三条输入按原编号 1、2、3 送入。过滤掉第 2 条后，剩下的是 1 和 3。若直接把两条结果与原始列表的前两项配对，第 3 条的向量就会挂到第 2 条文档上。这个错误连维度检查也能通过。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-ai-workshop-embedding-bytes`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。想先核对开头的余弦分数，可以从第五节的方向实验读起。要查原编号怎样防止错配，再看第三节的五行样本。按顺序做实验，解压后先进入 `java-ai-workshop-embedding-bytes`，运行 `java Demo.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
 
 <span id="case-java-ai-workshop-embedding-bytes"></span>
 
@@ -223,4 +223,4 @@ for (double q : new double[]{0, 9}) {
 
 ## 思考
 
-一百行资料里只有一行读坏了。假如明早得用这批资料，你希望收到整批退回的通知，还是一张列出已收和待补编号的清单？
+一百行里坏了一行。明早一位同事只要预览，另一位得核对整批总数。谁能先拿走这 99 行？给另一位的回执上写什么？

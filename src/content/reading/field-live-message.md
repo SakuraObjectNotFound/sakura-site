@@ -11,7 +11,7 @@ signalZh: "RFC 9293 · RFC 768 · RFC 6455 · RFC 7692 · RFC 8441 · RFC 9220 �
 sourceLabelZh: "对照文档 · RFC 9293"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "“下”刚到，后头插了个 Ping，“雨了”还在路上。看日志的我知道连接挺好，盯着聊天框的我却会怀疑对方那一个“下”是让我下楼，还是叫我下线。早显示一秒的好处，得看这一秒里人家会不会已经穿上鞋。"
-questionZh: "最后一帧还没来，连接断了。界面上那个孤零零的“下”，你愿意撤掉，还是留下并明确标成消息未收全？"
+questionZh: "假如客户端已经把“下”这个分片显示出来，末帧到达前连接断了。这一行要撤掉，还是留着并标明未收全？"
 titleEn: "Why a chat message can arrive in pieces"
 descriptionEn: "Distinguish transport boundaries, WebSocket fragmentation, compression and real-time relays."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 9293 · RFC 768 · RFC 6455 · RFC 7692 · RFC 8441 · RFC 9220 �
 sourceLabelEn: "Reference · RFC 9293"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "“It’s” arrives, a Ping slips in and “ raining” is still on the way. Looking at the trace I’m happy the connection is alive. Looking at the chat I’m left wondering, “It’s what? Time to go? Cancelled?” A second saved matters rather differently when somebody is already reaching for their coat."
-questionEn: "The connection drops before the last frame. Would you remove that stranded “It’s” or leave it visible with an explicit warning that the message is incomplete?"
+questionEn: "Suppose the client has already shown the fragment “It’s” when the connection drops before the final frame arrives. Would you remove it or keep it on screen with a clear warning that the message is incomplete?"
 ---
 
 Send two messages and let the receiver read two bytes at a time. Log reads, complete-message callbacks and displayed text. Include a four-byte character in the first message. Rendering it needs all its bytes, while the message boundary comes from a higher layer. Track a separate real-time audio path independently.

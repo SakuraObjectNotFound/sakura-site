@@ -3,8 +3,8 @@ category: essays
 weight: 8
 titleEn: "Life on Paper"
 titleZh: "纸上的生活"
-descriptionEn: "In Wang Yao’s essays, turning a page can pull up a chair for an old friend from university."
-descriptionZh: "王尧摊开一本纸上的通讯录。翻到哪位故人，哪段大学时光就跟着坐了下来。"
+descriptionEn: "Eleven columns and six additional essays make up Wang Yao’s Life on Paper. A turn of the page takes you through the wait for the next issue."
+descriptionZh: "十一篇专栏旧作，六篇新增散文。王尧的《纸上的生活》里，翻一页就走过了杂志读者等下期的日子。"
 bylineEn: "Wang Yao · essay collection"
 bylineZh: "王尧 · 散文集"
 signalEn: "China Writers Network · Shanghai Book Fair discussion"
@@ -17,8 +17,8 @@ readBasisEn: "The guide draws on China Writers Network's report on the book and 
 readBasisZh: "导读依据中国作家网的新书报道和上海书展分享会信息。"
 authorNoteEn: "With eleven columns and six additions, I’d be tempted to put the new essays up front before a regular reader can say, “Seen this.” Then again, let an old piece introduce a friend and a new one address him on the next page. A change in what Wang calls him might send me straight back to the beginning."
 authorNoteZh: "十一篇专栏，六篇增收的散文。要我排目录，多半先把新作往前挪，怕老读者翻两页就说“这我看过”。可我又想试个反着来的办法，先让旧作把一位朋友请来，隔一页再看新作怎么称呼他。称呼变了，前头那篇我还得翻回去。"
-questionEn: "A new essay revises an old judgment of a friend. Would you put the two side by side or keep them years apart in chronological order?"
-questionZh: "有篇新作改了旧文对一位朋友的看法。把两篇排在一起让人对读，还是按写作年份隔开，给那次转变留出时间？"
+questionEn: "Suppose Wang changes his mind about a friend in a later essay. In chronological order several other pieces would come between the two. Would you break that order so readers could compare them with one turn of the page?"
+questionZh: "假设王尧在一篇新作里改了对某位朋友的看法。按写作先后排，两篇中间还隔着好几篇文章。你愿意打乱这个顺序，让人翻一页就能对读吗？"
 publicDomain: false
 ---
 

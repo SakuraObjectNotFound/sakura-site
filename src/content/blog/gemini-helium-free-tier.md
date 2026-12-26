@@ -33,7 +33,7 @@ Now price the same test on the standard paid tier. Assume 2,000 input tokens and
 
 ## Reflections
 
-Two thousand tokens in and only 400 out, yet each takes half the bill. I would trim the explanations nobody reads in a classification queue, then check every case for a missing “please don’t cancel.” Recovering a customer’s order is considerably more work than recovering a sentence.
+In this example, 2,000 input tokens and 400 billable output tokens each account for half the bill. Those 400 include thinking. I’d run the same tickets with shorter explanations to see how much that actually saves. The first thing I’d check is whether the instruction “Please leave my order in place” survived.
 
 ## A question to consider
 

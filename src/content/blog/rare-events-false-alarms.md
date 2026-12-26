@@ -11,7 +11,7 @@ updatedDate: "2026-12-18"
 
 Imagine a virtual doorman for the forum. Give it spam and it catches 99% of it. Give it legitimate comments and it waves 99% through. I am almost ready to hand it the delete button.
 
-Then a moderator opens an alert. “Good article. Could you write more about databases?” How likely is a flagged comment to be spam? The two impressive percentages leave out a crucial fact. How much spam normally arrives at the door?
+Then a moderator opens an alert. “Good article. Could you write more about databases?” Set the wording aside for a moment. If you pick a flagged comment at random, how likely is it to be spam? The two impressive percentages leave out a crucial fact. How much spam normally arrives at the door?
 
 ## Put a hundred thousand comments on the table
 
@@ -61,7 +61,7 @@ I would start in suggestion mode, sample some of the comments that passed and re
 
 ## Reflections
 
-With a hundred ads in a hundred thousand comments, my first question on opening the queue is how many perfectly ordinary replies I’ll be putting back. Spending the afternoon cleaning up after my own rule takes some of the shine off 99%.
+With a hundred ads in a hundred thousand comments, the review queue still picks up 999 perfectly ordinary replies. Spending the afternoon cleaning up after my own rule takes some of the shine off 99%.
 
 ## A question to consider
 

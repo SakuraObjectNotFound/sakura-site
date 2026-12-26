@@ -84,8 +84,8 @@ Keep one run with acceleration disabled on the same machine. Check which backend
 
 ## Reflection
 
-I would pack minus seven for the trip to a new device. Seven divided by three gives two under both rounding rules, however impressive the timing chart. With minus seven, one rule gives minus two and the other minus three. That little test has earned its luggage allowance.
+I’d pack minus seven for the trip to a new device. Seven divided by three gives two under both rounding rules, however impressive the timing chart. With minus seven divided by three, truncation gives minus two and flooring gives minus three.
 
 ## A question to consider
 
-An app opens slowly the first time and quickly the second. When would you start your stopwatch to tell a friend how long their first visit will take?
+A friend wants to know how long it takes to get the first result on first launch. When would you start your stopwatch, which milestone would you mark along the way, and when would you stop it?

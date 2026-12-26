@@ -15,8 +15,8 @@ readBasisEn: "The separate text is the basis for both site translations. Volume 
 readBasisZh: "文言依单篇底本，另列《刘基集》卷三供对读。白话与英文由本站另译。"
 authorNoteEn: "I’d happily speak up for a boatbuilder who wanted a turn at the helm. But one moment the king takes his word for it and the next we’re in the middle of a campaign. Couldn’t the king have spared him a small boat, familiar water and an old hand willing to point out mistakes?"
 authorNoteZh: "造船的想掌舵，我挺愿意替他求一次机会。可文里才说完“王信之”，下一回见他已经在战事里了。越王若真惜才，不能先匀给他一条小船、一段熟水路，旁边再坐个肯指出错处的老船工吗？"
-questionEn: "The master builder insists on taking the helm alone. Where does giving him a chance turn into taking a chance with everybody else on board?"
-questionZh: "老师傅不愿从帮手做起，坚持独自掌舵。船交到哪一步算给他机会，哪一步就把同船人的命也押上了？"
+questionEn: "Give the builder a small boat for a trial. What would you want to see him handle before entrusting him with a crew?"
+questionZh: "如果先拿一条小船给他试，看到他处理好哪件事，你才肯把同船的人交给他？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%9F%A5%E6%AD%A2"
 weight: 222

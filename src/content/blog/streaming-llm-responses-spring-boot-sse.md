@@ -180,4 +180,4 @@ The server says it sent the reply ages ago. The browser says it arrived ages ago
 
 ## A question to consider
 
-Three chunks arrived separately but appeared on screen together. What would you change first to get the opening line in front of the reader sooner?
+The browser receives one chunk per second, but all three appear on screen together. Where would you take two timestamps to tell whether the page waited to update the text or the browser waited to paint it?

@@ -17,7 +17,7 @@ Hugging Face’s [recall-eval](https://huggingface.co/blog/recall-eval) locates 
 
 ## Label the notes before you score the search
 
-The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. First ask what cache duration the notes specify for product pages. Both the approval and deployment name 24 hours, so both go into `gold`.
+The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. Split the handover question in two. First, find the cache duration for product pages in either the approval or the deployment record. One of those records is enough for this part. Both the approval and deployment name 24 hours, so both go into `gold`.
 
 Run this small exercise in Python 3. Each ranking contains two messages. The first number after the list is the position of the earliest valid hit, with zero for a miss. The last number counts the characters in the two messages combined.
 
@@ -50,4 +50,4 @@ I would keep Thursday’s note about icons in the test. It is fresh, and “seve
 
 ## A question to consider
 
-The setting was rolled back on Friday afternoon. Someone asks how long the cache lasts “now.” What time would you want them to pin down first?
+The product-page cache setting was rolled back at 3 p.m. on Friday. To report what was in effect at noon and again that evening, what message would you put beside Wednesday’s deployment record?

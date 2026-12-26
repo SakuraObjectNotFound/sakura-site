@@ -43,4 +43,4 @@ The slip marked 30 takes up one place out of ten and accounts for three quarters
 
 ## A question to consider
 
-Next month brings twice as many short questions and the same number of long tasks. Beyond the average per request, what figure would help you check the monthly energy bill?
+Next month there will be twice as many short questions and the same number of long tasks. All you have is this month’s overall average energy use per request. Assuming each group keeps its own average, which figures would you look up for each group to estimate next month’s total energy use?

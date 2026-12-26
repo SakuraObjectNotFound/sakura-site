@@ -2,13 +2,13 @@
 category: "essays"
 publicDomain: true
 title: "王夷甫"
-description: "乱世里，父亲与女儿各有难处。苏轼把史书翻到了一家人面前。"
+description: "王夷甫降后替自己辩解。苏轼写到惠风持剑拒婚，又回过头来，问做父亲的将如何面对女儿。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "开头是王夷甫替自己辩解，收尾还是替他想，日后怎么见女儿。我总想把这段话停在惠风持剑的那一刻，让她的拒绝单独留一会儿。她遭受的强迫，不能只算作父亲该羞愧的一个理由。"
-question: "给惠风单写一页人物小传，你会把父亲那段辩解放在什么位置，或索性不写？"
+question: "给惠风单写一页小传。若从她持剑痛骂乔属写起，父亲那段辩解放在哪里合适？索性略去呢？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E5%9B%9B#%E7%8E%8B%E5%A4%B7%E7%94%AB"
 weight: 148

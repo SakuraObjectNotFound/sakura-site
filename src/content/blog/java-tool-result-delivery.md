@@ -231,4 +231,4 @@ Complete example · `java-tool-truncate/ToolTruncate.java`
 
 ## A question to consider
 
-You receive twenty rows across two pages while someone adds a record. Which column would you use to check for duplicates in a spreadsheet?
+Two pages give you 20 rows and 19 distinct records. Someone added a record between pages, and the first page still says 23 in total. Which figures can you report to Purchasing with confidence? Can you say how many records are missing?

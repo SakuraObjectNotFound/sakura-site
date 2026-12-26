@@ -8,7 +8,7 @@ draft: false
 summaryZh: "从请求约束、多态返回值到代理之间的传输，验证缺失、空值和数字类型。"
 ---
 
-Prepare three quotes. Omit the discount in one, use numeric zero in another and the string “0” in the third. Save the request schema, tool return and decoded object. The first quote is pending and the second explicitly has no discount. The contract decides the third. If all arrive identical, find the first boundary that collapsed them.
+Prepare three quotes. Omit the discount in one, use numeric zero in another and the string “0” in the third. Save the request schema, tool return and decoded object. The first quote is pending and the second explicitly has no discount. The contract decides the third. As soon as any two become indistinguishable, check whether the contract permits that conversion. The A2A example in section three uses a quantity and a reference number to show how to capture a JSON sample before decoding.
 
 <span id="case-release-lab-structured-output-per-request"></span>
 
@@ -42,7 +42,7 @@ Capture JSON at a local test receiver before deserialization. Give it an integer
 
 ## Reflection
 
-The sales rep hasn’t entered a discount yet, but somewhere a helpful bit of software has pencilled in zero. I’d send three quotes side by side, one missing the field, one with numeric 0 and one with the string “0”, and look for the first identical pair.
+The sales rep hasn’t entered a discount yet, but somewhere a helpful bit of software has pencilled in zero. I’d send three quotes through side by side, one with the field missing, one with numeric 0 and one with the string “0”. As soon as two look alike, I’d check what changed at that step.
 
 ## A question to consider
 

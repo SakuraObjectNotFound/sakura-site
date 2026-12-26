@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "海凫把账算到肚子，我也跟着笑了。可要问疼不疼，得挨个儿问这九颗脑袋。下一口吃的再出现，叫先找到的那张嘴放心咽，光告诉它“反正大家都吃得着”，我看还差点儿什么。"
-question: "让最先找到食物的头先吃，另外八个总有意见。下一回你会怎样分配先后，才敢让它们把嘴都松开？"
+question: "假如让找到食物的那张嘴先吃，另外八张嘴凭什么肯等？"
 sourceDate: "14 世纪"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E4%B9%9D%E9%A0%AD%E9%B3%A5"
 weight: 195

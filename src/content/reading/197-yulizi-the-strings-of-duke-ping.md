@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Shi Kuang’s explanation takes a moment. The tuning takes all day. I have a slightly uncharitable suspicion that if he’d spoken up at once the duke might simply have sent for another musician. How long must the person who ordered the instrument listen before he’s ready to believe his ears?"
 authorNoteZh: "师旷说那几句话用不了一会儿，调琴却赔进一整天。我心里还有个不大厚道的猜想，倘若一上手就说“这琴做错了”，晋平公会不会转头再换个乐师？有些道理，非得让出主意的人亲耳听够了才算数么？"
-questionEn: "You see the trouble as soon as you pick up the instrument. Its owner is delighted with it. How much tuning would you attempt before asking for new strings?"
-questionZh: "你一接琴便看出问题，主人又很得意。愿意试调到哪一步，就开口请他重新配弦？"
+questionEn: "You have one chance to play the instrument for Duke Ping. What would you play to help him hear why the strings need changing?"
+questionZh: "晋平公只肯听你试弹一回。怎么弹，才能让他自己听出这副弦得换？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%90%B4%E5%BC%A6"
 weight: 197

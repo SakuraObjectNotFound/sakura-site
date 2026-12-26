@@ -54,4 +54,4 @@ The warehouse can quite honestly report 12 units on hand. I would hesitate to pr
 
 ## A question to consider
 
-Fifteen people asked for a restock and there are twelve units on the shelf. What would you ask the warehouse before replying to a customer?
+Fifteen people want a restock. Four of the twelve units on hand are reserved, and you haven’t checked how many orders came in. A customer asks, “Can you ship them all today?” What would you say?

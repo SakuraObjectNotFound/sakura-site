@@ -10,7 +10,7 @@ summaryZh: "从一封交货邮件出发，做一组有边界、有保留样本�
 ai: {"kind": "guide", "topic": "prompts"}
 ---
 
-Write “hoping for Friday”, “tentatively Friday” and “Friday confirmed”. Only the last belongs on a firm calendar. Revise the instruction with the first two, then ask a colleague to hold back a cancellation email. Check whether the model copied a date from a negated sentence.
+Write “hoping for Friday”, “tentatively Friday” and “Friday confirmed”. Use the same prompt for all three emails. The task list can show Friday in all three cases, with the first two marked pending. Only the last earns a confirmed spot on the calendar. Revise the instruction with the first two, then ask a colleague to hold back a cancellation email. Check whether the model copied a date from a negated sentence.
 
 <span id="case-ai-guide-prompt-brief"></span>
 
@@ -80,8 +80,8 @@ Run both prompt versions on all five cases before comparing them. If D improves 
 
 ## Reflection
 
-“Hoping for Friday” and “Friday confirmed” deserve very different treatment on a calendar. I would keep both the unanswered email and the printer’s written confirmation. Before trimming a line from the prompt, I would check whether the unanswered request suddenly gets a spot on Friday.
+The printer hasn’t replied yet, so I’d keep “hoping for Friday” off Friday’s calendar. I’d save that email alongside the one confirming delivery in writing. Next time I trim a line from the prompt, I’ll check whether both messages suddenly end up on the calendar.
 
 ## A question to consider
 
-An email starts with Friday delivery and ends by moving it to Monday. Which date would you put on the task list, and which words would you put beside it?
+An email opens with “Delivery on Friday” and ends with “We can’t make Friday. We’ll try for Monday.” What date and status would you put on the task list? Which words would you quote as evidence?

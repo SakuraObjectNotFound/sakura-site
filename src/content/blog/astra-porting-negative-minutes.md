@@ -37,7 +37,7 @@ for m in [-31, -30, -1, 0, 29, 30]:
 
 Java integer division truncates towards zero. Python’s `//` rounds these integer quotients down. Dividing the magnitude and restoring the sign reproduces the legacy calculation in Python. Java’s `Math.floorDiv` implements the interval rule.
 
-Look at two rows. At −30 both answers are −1. At −31 they are −1 and −2. For half-hour slots that include the left endpoint and exclude the right, −31 belongs in [−60, −30). For offset `m` and slot `b`, check `30 * b <= m < 30 * (b + 1)` on each row. With `m = -1`, the legacy slot 0 violates the lower bound.
+Look at two rows. At −30 both answers are −1. At −31 they are −1 and −2. For half-hour slots that include the left endpoint and exclude the right, −31 belongs in [−60, −30). For offset `m` and slot `b`, check the interval on each row. Python accepts `30 * b <= m < 30 * (b + 1)`. In Java, write the two comparisons as `30L * b <= m && m < 30L * (b + 1L)`. With `m = -1`, the legacy slot 0 violates the lower bound.
 
 ## A brief for the coding assistant
 
@@ -47,8 +47,8 @@ For acceptance, save each program’s output and split each line into three inte
 
 ## Reflection
 
-The 23:59 punch is a minute shy of midnight, yet a change in rounding can move it into another shift. I would record the old result, slot 0, alongside the date slot −1 starts applying. That way nobody has to turn the clock back to check last month’s attendance.
+The 23:59 punch is a minute shy of midnight, yet a change in rounding moves it from slot 0 to slot −1. I’d keep the old result. If the scheduling lead approves the change, I’d record when it takes effect so that looking up last month’s attendance won’t quietly rewrite it.
 
 ## A question to consider
 
-Last month’s pay has been settled and a new attendance rule starts next month. Which date would you look at first when checking an old timecard today?
+Suppose the new rule took effect at midnight on the first of this month and applies by the time of the punch. A punch at 23:59 on the last day of last month is entered today. Using that midnight as the origin, which slot should it go in?

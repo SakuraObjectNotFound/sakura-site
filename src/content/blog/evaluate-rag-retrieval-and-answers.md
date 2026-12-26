@@ -116,8 +116,8 @@ The first useful result is a failure map: cases with missing source IDs point to
 
 ## Reflections
 
-When a refund window changes from seven days to fourteen, both manuals can make the top five. The customer still hears just one deadline. I would put the effective date beside the sentence used in the answer and ask about the same order again at the next rule change.
+Suppose the refund window changes from seven days to fourteen and both manuals make the top five. The customer still hears just one deadline. I’d put the effective date beside the sentence used in the answer and ask about the same order again at the next rule change.
 
 ## A question to consider
 
-A customer orders the day before the new policy takes effect and requests a refund the day after. Which date does the policy need to specify before you can work out how much time is left?
+A customer orders the day before a new policy takes effect and asks for a refund the day after. What wording would tell you which policy applies? What would tell you when the refund window starts?

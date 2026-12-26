@@ -56,8 +56,8 @@ For a team technology review, record the date, maturity and support in your own 
 
 ## Reflection
 
-Finding A-17 after reconnecting gets me halfway there. I also want the plain-text client to show the number, status and next step. I would put the specification version beside the test. Six months is a long time to remember which buttons were optional.
+Finding A-17 after reconnecting gets me halfway there. I also want the plain-text client to show the number, status and next step. I’d save the exact reply alongside the specification version we used. Six months later, I can see at a glance if a line has gone missing.
 
 ## A question to consider
 
-A form stops loading halfway through an application. If you could get just one text message, what three details would you want it to contain?
+The form won’t load. All you have is a text saying “Application A-17 received.” What would you add so you can tell whether to wait for news or send more paperwork?

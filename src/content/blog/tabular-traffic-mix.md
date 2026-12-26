@@ -53,8 +53,8 @@ Define difficulty before seeing the answers. A ticket might require a lookup acr
 
 ## Reflection
 
-Both groups improved and the combined score still fell from 93.4% to 78.8%. The missing clue is how much of the second week went to difficult cases. Eight in ten is quite a crowd. I would keep actual error counts for staffing and a fixed mix of cases for comparing versions.
+Both groups improved and the combined score still fell from 93.4% to 78.8%. I’d put one more figure beside each week’s score. One ticket in ten was difficult in week one. In week two it was eight in ten. I’d give the staffing team the actual error counts and use the same mix of cases to compare the two versions.
 
 ## A question to consider
 
-Each difficult mistake takes ten extra minutes to resolve. What extra count on the daily report would help you estimate this week’s overtime?
+Each mistake on a difficult ticket takes an extra ten minutes to fix on average. What would you add to the daily report to work out how many hours that rework took over the week?

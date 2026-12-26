@@ -94,4 +94,4 @@ A2 delivers two tokens and takes 75 milliseconds doing it. If I had room for one
 
 ## A question to consider
 
-If you skim the first ten words before deciding whether to read on, where would you take a split time on that stopwatch?
+Two long replies both take ten seconds to appear in full. You read the first sentence to decide whether to stick around. Besides the finish time, when would you want the stopwatch to take a split?

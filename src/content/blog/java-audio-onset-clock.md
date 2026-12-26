@@ -57,7 +57,7 @@ Real speech crosses zero frequently. A continuous amplitude threshold can miss a
 
 ## Reflection
 
-I’d keep the click. It gives a sound detector something to celebrate at 1 millisecond, while the main signal waits until 200. To explain the delay to a listener, I still have to add the 150 milliseconds before playback began.
+I’d keep the click. It gives a sound detector something to celebrate at 1 millisecond, while the sustained signal starts at 200. The player took another 150 milliseconds to start up. With uninterrupted playback, that puts the first sustained sound about 350 milliseconds after the request.
 
 ## A question to consider
 

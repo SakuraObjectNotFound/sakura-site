@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The duck does the sums at belly level and I laugh along. Ask where it hurts, though, and you’ll have to consult nine separate heads. Next time food turns up, I doubt that a lecture on shared digestion will reassure the first beak enough to swallow."
 authorNoteZh: "海凫把账算到肚子，我也跟着笑了。可要问疼不疼，得挨个儿问这九颗脑袋。下一口吃的再出现，叫先找到的那张嘴放心咽，光告诉它“反正大家都吃得着”，我看还差点儿什么。"
-questionEn: "Giving the first bite to the finder hasn’t pleased the other eight. What rule for taking turns might get all nine to unclench their beaks?"
-questionZh: "让最先找到食物的头先吃，另外八个总有意见。下一回你会怎样分配先后，才敢让它们把嘴都松开？"
+questionEn: "Suppose the head that finds the food gets the first bite. What would persuade the other eight to wait?"
+questionZh: "假如让找到食物的那张嘴先吃，另外八张嘴凭什么肯等？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E4%B9%9D%E9%A0%AD%E9%B3%A5"
 weight: 195

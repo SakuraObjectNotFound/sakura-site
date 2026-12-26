@@ -13,7 +13,7 @@ One dashboard says 10%. Another says 25%. They cover the same minute and even ag
 
 ## Split the log into three buckets
 
-Out of 100 requests, 60 finish within 200 ms, 30 fall in `(200, 500]` and 10 exceed 500 ms. A product manager asking about the full population gets `10 / 100`. An engineer browsing the slow-request list asks how often those requests exceed 500 ms. That fraction is `10 / 40`.
+Out of 100 requests, 60 finish within 200 ms, 30 fall in `(200, 500]` and 10 exceed 500 ms. A product manager asks what fraction of all requests took more than 500 ms. That’s `10 / 100`. An engineer looks only at requests slower than 200 ms. Of those, `10 / 40` took more than 500 ms. The same ten requests appear in both numerators.
 
 ## Put the condition in the Java method
 
@@ -49,4 +49,4 @@ Ten percent in the meeting, a quarter in the write-up. I want to pan both screen
 
 ## A question to consider
 
-How would you describe the two rates in a group chat so someone without the dashboard could reproduce both?
+You’re posting the 10% and 25% figures from the same minute in a group chat without screenshots. How would you caption each number so a colleague could tell which requests counted and redo the division?

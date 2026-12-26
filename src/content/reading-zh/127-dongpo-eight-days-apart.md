@@ -2,13 +2,13 @@
 category: "essays"
 publicDomain: true
 title: "马梦得同岁"
-description: "同年同月生，连穷也要争个状元。两位老朋友谁肯让这第一名？"
+description: "马梦得比苏轼小八天。苏轼记得两人年纪差多少，连谁更穷也要排个先后。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "同年同月，还要补一句“小八天”，这交情细得能掐指头算。穷也要分个先后，我本来读得直乐，等东坡把第一让给梦得，又有点替他捏把汗。自嘲多带上一个人，得有多熟才不叫人难堪？"
-question: "老朋友当席拿你俩的手头紧说笑，散席后想把这段写出来。你会请他把“谁最穷”留在饭桌上吗？"
+question: "席间老朋友拿你俩的手头紧说笑，散席后想把这段写出来。你没介意他当面说，见了稿子，还愿意留下“谁最穷”那一句吗？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E9%A6%AC%E5%A4%A2%E5%BE%97%E5%90%8C%E6%AD%B2"
 weight: 127

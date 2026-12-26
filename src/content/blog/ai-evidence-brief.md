@@ -73,4 +73,4 @@ Noon on February 14, back to ten on February 21. That notice has a shelf life of
 
 ## A question to consider
 
-The booking page still takes reservations, but the venue has posted a closure notice for this Saturday. What would you ask the organizer before setting out?
+You can still book a ticket for this Saturday, but the venue has posted a notice saying it will be closed that day. What would you ask the organizer to confirm about your visit before you set out?

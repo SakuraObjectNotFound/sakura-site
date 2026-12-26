@@ -59,4 +59,4 @@ I’d keep that zero in the table. The profile lookup does 40 milliseconds less 
 
 ## A question to consider
 
-Start the profile lookup 30 milliseconds late. Search finishes at 100 milliseconds and the profile arrives at 110. If you can speed up just one, which would you pick?
+The profile lookup starts 30 milliseconds late. Search finishes at 100 milliseconds and the profile arrives at 110. If you cut 40 milliseconds off the profile lookup now, how much sooner does the reader see the card?

@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "At the eagle’s cry all the birds duck. The crow doesn’t rush out to be brave. It waits under cover for a good look at the claws and beak. I like that patience. Once it calls in its friends for a chase, though, my admiration stops at the point where it poked its head out."
 authorNoteZh: "鹰叫一响，大家都伏下了，乌鸦也没当场跳出来逞能。它躲在草木后头，等着看清爪子和嘴。这点耐心我喜欢。至于看清了还要呼朋引伴去追，前面那声佩服，我只肯送到它探头为止。"
-questionEn: "Once the crow knows it’s a dove, how much does it need to do to bring the flock back? Is driving the dove away really necessary?"
-questionZh: "乌鸦已经认出是鸠，要让群鸟安心回来，非得当众把它赶走吗？你觉得做到哪一步就够了？"
+questionEn: "The crow knows it’s a dove. How could it reassure the other birds enough for them to lift their heads? Does it have to give chase?"
+questionZh: "乌鸦认出那是只鸠，怎样让伏在地上的群鸟放心抬头？非要追上去吗？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%B7%B9%E5%8C%96%E7%82%BA%E9%B3%A9"
 weight: 223

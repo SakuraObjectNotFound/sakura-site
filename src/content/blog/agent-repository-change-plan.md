@@ -61,7 +61,7 @@ Each assistant can deliver its own patch and tests. The release owner also needs
 
 ## Reflection
 
-A quiet day on the old field is a little early for a retirement party. The overnight orders have yet to run. I would keep both field names available through the batch and check which one it actually read.
+A day with no sign of anyone reading the old field is a little early for a retirement party. The overnight batch hasn’t run yet. I’d keep both `id` and `code` until morning and check which field the job actually read when it ran.
 
 ## A question to consider
 

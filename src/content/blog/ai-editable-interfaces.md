@@ -52,7 +52,7 @@ Google introduced Playground as an experimental platform for creating, playing a
 
 **After blue, grey, blue**
 
-Try three rules: a blue tile earns a point, a grey tile earns none, and the round ends at thirty. Tap blue, grey and blue. Check for scores of one, one and two. Play to the end and see whether another tap still changes the score. Check that the score is 30 both before and after that last tap.
+Try three rules: a blue tile earns a point, a grey tile earns none, and the round ends at thirty. Tap blue, grey and blue. Check for scores of one, one and two. Keep tapping blue until the score goes from 29 to 30. That should end the round. Tap blue once more and check that the score is 30 both before and after that extra tap.
 
 <span id="case-ai-research-2602-09856"></span>
 
@@ -74,4 +74,4 @@ A polished spending chart gets interesting when a refund arrives. I would ask th
 
 ## A question to consider
 
-Yesterday you filtered the table to one department. Today the filter is gone. Which transaction would you check first to see whether the underlying records survived?
+A department has changed its name and the filter disappeared when you refreshed the page. How would you check which department got yesterday’s refund and whether it was counted twice?

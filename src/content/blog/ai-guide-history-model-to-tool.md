@@ -33,8 +33,8 @@ Put the policy in the evidence box and source the balance from an authorised loo
 
 ## Reflections
 
-One question I like carrying through the history of AI is “Can I take Friday off?” At some point the assistant learns to ask which Friday. The handbook gives two days’ notice and an authorized balance check shows three days left in the example. Approval still needs someone empowered to give it.
+When I put “Can I take Friday off?” into those four boxes, my eye goes straight to the balance. The example gives me three days to spare, and I haven’t even asked which Friday. I’d read a bit further past “two days’ notice” in the handbook, too. The request still needs someone’s approval.
 
 ## A question to consider
 
-A holiday falls inside the two-day notice period. Would you first ask HR how to count those days or check how much leave you have left?
+You apply on Wednesday to take Friday off. Thursday is a holiday and you have three days of leave left. What wording would you look for in the handbook to tell whether you applied in time?

@@ -111,7 +111,7 @@ I stored the body twice to make conflicts obvious. A production design has to ad
 
 ## Reflections
 
-“That didn’t go through. Let me post it again.” Twice in a row, it’s almost self-explanatory. I’d test the retry button by cutting the connection just after the database write, before the browser gets a reply.
+“That didn’t go through. Let me post it again.” Twice in a row, it’s almost self-explanatory. I’d test the retry button by cutting the connection just after the transaction commits both the reply and its receipt, before the browser gets a response.
 
 ## A question to consider
 

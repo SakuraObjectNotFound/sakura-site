@@ -11,7 +11,7 @@ signalZh: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP
 sourceLabelZh: "对照文档 · JEP 261"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "要验收这个包，我想抢在演示的人点第二张报表之前，先按一下“导出”。等到下班要交表了，才知道导出用的组件还留在开发机上。首页倒是开得飞快，可当初替我省下的那点体积，能把这张表换回来吗？"
-questionZh: "精简包能快几秒启动，却得让用户另装导出组件。什么样的使用记录会让你愿意再把组件装回默认包？"
+questionZh: "假设精简包能快几秒启动，导出却要另装组件。什么样的使用记录，足以让你决定把导出装回默认包？"
 titleEn: "Why a Java program works locally but fails after delivery"
 descriptionEn: "Inspect a shipped runtime from module visibility to custom images and trained caches."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP
 sourceLabelEn: "Reference · JEP 261"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "Before the presenter opens a second report I’d like a turn at the Export button. Imagine finding out at five to five, with the report due, that the one component needed for export is still on the developer’s machine. Could I trade a little of our splendid saving in package size for my spreadsheet?"
-questionEn: "A smaller package starts a few seconds faster but leaves users to install export support. What evidence of actual use would persuade you to put it back in the default package?"
+questionEn: "Suppose a smaller package saves a few seconds at startup but leaves people to install export support separately. What usage records would persuade you to put export back in the default package?"
 ---
 
 Build a report viewer with a standard preview and an export that requires a provider. Copy the deliverable to a clean environment and use only its bundled Java. Try preview, then export, then cold starts. Record modules, launch flags, training input and the executable path as you read the proposals.

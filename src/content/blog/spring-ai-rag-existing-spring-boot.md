@@ -374,7 +374,7 @@ Use the operational database for order counts and the current status of a transa
 
 ## Reflections
 
-Imagine two shops with identical seven-day returns policies. An answer about shop A can earn full marks with shop B’s handbook open. I’d keep those identical policies in the test and ask for the name on the cover.
+Say both shops give customers seven days to return an item. A reply about shop A can earn full marks using shop B’s handbook if I only score the answer. I’d keep the policies identical on purpose, then check the retrieval log to see whose book that perfect answer came from.
 
 ## A question to consider
 

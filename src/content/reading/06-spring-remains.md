@@ -17,8 +17,8 @@ readBasisEn: "The guide draws on the book note and editorial recommendation at C
 readBasisZh: "导读依据中国作家网的书介和编辑推荐。"
 authorNoteEn: "A flower in a crack in the pavement. I could end the piece right there. Nice sentence, spring duly present. Then I have to walk past again tomorrow. If the flower’s gone, could I even pick out the crack? I was so busy admiring the bloom I forgot to take note of a single paving stone."
 authorNoteZh: "水泥缝里开了花，写到这里我就想收笔，句子现成，春天也到场了。偏偏第二天还得打这儿过。要是花没了，我认得出昨天那条缝吗？看来头一天光顾着看花，连块能带我回去的砖都没记住。"
-questionEn: "Tomorrow there’s a flower in the next crack along. Would you caption the two photographs as a story about the same flower?"
-questionZh: "隔天那朵花不见了，旁边一条缝里倒开着一朵。给这两天的照片配说明，你敢把它们连成同一朵花的故事吗？"
+questionEn: "On two successive days you photograph a flower in a crack in the pavement. The second shot leaves out the paving stone you’d use to identify the spot. What caption would you put under the two photos?"
+questionZh: "连着两天拍到缝里开的小花，第二张照片却漏了那块能认路的砖。把两张照片排在一起，底下那行说明该怎么写？"
 publicDomain: false
 ---
 

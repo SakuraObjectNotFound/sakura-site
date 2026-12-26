@@ -65,7 +65,7 @@ Keep the version numbers, failure cases and debugging times behind the decision.
 
 ## Reflections
 
-For a framework comparison I’d put both polished demos away and set one open-book question. How many times did last night’s timed-out request retry? The quicker route to evidence gets my vote.
+For a framework comparison I’d put both polished demos away and set an open-book test. I’d make the same tool call time out in both setups, then hand each one to a new teammate. Can they tell how many times the call was retried? The quicker route to evidence gets my vote.
 
 ## A question to consider
 

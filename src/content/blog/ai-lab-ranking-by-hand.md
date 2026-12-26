@@ -11,7 +11,7 @@ draft: false
 summaryZh: "三次查询只有两次命中。手算 MRR@5，再把其中一条答案从第二名移到第四名，看总分如何变化。"
 ---
 
-A colleague asks which receipts to keep for a work trip by train. The first result links to the expense form. The second lists the documents they need. For this question, the first useful result is in second place.
+A colleague asks which receipts to keep for a work trip by train. The first result gives only a link to the expense form. The second lists the documents they need. For this question, the first useful result is in second place.
 
 ## Score three queries
 
@@ -37,4 +37,4 @@ A link to the expenses form is a fine first result for a new traveller. With a t
 
 ## A question to consider
 
-You need company policy and the local rules. Three versions of the same company policy appear in the top five. What is still missing?
+You need company policy and the local rules. Three of the top five results are versions of the company policy and the other two are unrelated. What’s missing? Could you tell from the rank of the first relevant result alone?

@@ -68,4 +68,4 @@ The pointer has gone home for the day and the window is still on its way. I’d 
 
 ## A question to consider
 
-Dragging gets smoother with uploads paused, yet the speed test barely changes. Would you record the average delay or the worst stalls on the next run?
+Try one minute with photo uploads running and one with them paused. The speed tests look much the same. How would you drag the same window in both runs, and which pauses would you record to see how well it follows the pointer?

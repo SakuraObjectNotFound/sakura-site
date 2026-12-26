@@ -60,7 +60,7 @@ The function takes fragments already assigned to one logical message. Let the tr
 
 ## Reflection
 
-A猫B fills exactly five bytes. The cat can sit right across a read boundary and test the equality sign on the size limit at the same time. I’d check that this message gets through before trying one extra byte.
+In UTF-8, A猫B fills exactly five bytes. The cat can straddle a read boundary and test the equality sign on the size limit at the same time. At a limit of 5 I want the cat back in one piece. At 4 I want the receiver to reject the whole message.
 
 ## A question to consider
 

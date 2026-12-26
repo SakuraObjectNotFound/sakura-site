@@ -48,7 +48,7 @@ I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result 
 
 ## Reflections
 
-Looking only at successful uploads, I could declare the 8 MiB limit a roaring success. Zero oversized files. I’d move the counter to the entrance and count the files turned away too.
+Looking only at successful uploads, I could declare the 8 MiB limit a roaring success. Zero oversized files. I’d move the counter just ahead of the size check so the files we turn away count too.
 
 ## A question to consider
 

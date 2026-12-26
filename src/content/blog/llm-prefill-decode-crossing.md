@@ -48,8 +48,8 @@ An unusually fast first chunk deserves a check for prefix reuse. Log actual outp
 
 ## Reflection
 
-I would give the tie a prominent place in the table. With 1,000 input tokens and 120 out, both machines take four seconds. Double the reply and the tie moves to 2,000 input tokens. The next time someone asks which is faster, I would hand them those two cells to fill in.
+I’d give the tie a prominent place in the table. With 1,000 input tokens and 120 out, both machines take four seconds. Double the reply and the tie moves to 2,000 input tokens. The next time someone asks which machine is faster, I’d ask how much they want it to read and how long a reply they expect.
 
 ## A question to consider
 
-Your assistant reads the same policy every day and can now reuse the earlier input. Where would you look for time saved, in reading the policy or writing the reply?
+Two requests start with the same policy text. On the second request the model can reuse the computation for that prefix. Where would you look first for savings, in the wait for the first token or in the speed of the reply after that?

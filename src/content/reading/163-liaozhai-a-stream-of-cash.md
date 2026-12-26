@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Du He lies down. Now that took me by surprise. With both hands full I’d be looking for pockets, then a basket. When would I have found time to try lying on a river of money? He gets up with just two handfuls, but that moment of delight hasn’t flowed away."
 authorNoteZh: "杜和这一躺，真叫人意外。要是我，两手捧满就得四处找口袋，口袋满了还惦记着筐，哪儿顾得上试试躺在钱上是什么滋味？末了虽只剩两把钱，这一会儿的快活可没跟着流走。"
-questionEn: "Only a trickle of coins is left. Du He needs a free hand to get to his pocket. Would you let go of one handful now?"
-questionZh: "钱流只剩最后一小截，杜和得松开一只手才摸得到口袋。你肯放掉手里那一把吗？"
+questionEn: "The river of coins is almost past you. With a free hand to open your pocket, you might still have time to scoop up several more handfuls. Would you let go of one handful to try?"
+questionZh: "钱流眼看就要过去了。假如腾出一只手打开口袋，兴许还来得及多装几捧，你肯先放掉手里这一把吗？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC05%E5%8D%B7#%E9%8C%A2%E6%B5%81"
 weight: 163

@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "An ox with wings seems a silly thing to worry about until the man ties the cloth holding the sale money to a hawk’s leg. By then I’m shouting, “Find another piece of string!” Why is it so much easier to see what’s at stake when the hands tying the knot are somebody else’s?"
 authorNoteZh: "梦里的牛长翅膀，我还觉得他多虑。等他把包着牛钱的手巾往鹰腿上一系，我已经在心里喊“换根绳子啊”。奇怪，轮到看别人的手，我怎么比他早那么一会儿看清这块手巾究竟拴着什么？"
-questionEn: "You’ve already sold the ox at a loss. The hawk is within reach and the money cloth is all you have. Would you put the money down to catch it?"
-questionZh: "牛已经折价卖掉，鹰又近得伸手可得。只剩这块包钱的手巾，你愿不愿意先把钱放下，腾出手来捉鹰？"
+questionEn: "In the dream the ox grows wings. Once the man wakes up, who gives it wings, and at what point?"
+questionZh: "梦里牛长出翅膀，醒来以后又是谁在哪一步替它安上了翅膀？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC09%E5%8D%B7#%E7%89%9B%E9%A3%9B"
 weight: 184

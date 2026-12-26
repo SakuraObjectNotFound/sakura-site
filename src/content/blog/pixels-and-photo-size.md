@@ -59,8 +59,8 @@ Camera metadata, thumbnails and colour profiles also take space. Even files that
 
 ## Reflections
 
-A white wall has little to report. Every leaf on a tree has its own agenda. For a screenshot I zoom in on the error message. If compression turns the last comma into a period, those saved bytes cost too much.
+Every leaf on that tree has its own agenda. On the whiteboard I’d zoom straight in on the meeting date tucked away in the corner. For a screenshot I’d check the error message. If the last comma turns into a period, those saved bytes cost too much.
 
 ## A question to consider
 
-One file has to carry both a photo and tiny text. Would you reduce dimensions or quality first? Which three characters would you inspect?
+One file has to carry both a photo and tiny text. Would you reduce the dimensions or lower the quality setting first? Which detail would you zoom in on to judge whether the text is still readable?

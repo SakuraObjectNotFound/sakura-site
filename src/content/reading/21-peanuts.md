@@ -3,8 +3,8 @@ category: "essays"
 weight: 21
 titleEn: "Peanuts"
 titleZh: "落花生"
-descriptionEn: "Peanuts yield oil. A few coins will buy a handful. The children give their reasons before their father offers his own."
-descriptionZh: "花生可以榨油，也可以拿几文钱买来解馋。孩子们说完各自的理由，父亲才开口。"
+descriptionEn: "The children like the taste of peanuts, the oil they yield and the fact that anyone can afford them. Father has one more reason to add."
+descriptionZh: "气味好，可以榨油，谁都买得起。孩子们各说一样花生的好处，爹爹还有一句话要讲。"
 bylineEn: "Xu Dishan"
 bylineZh: "许地山"
 signalEn: "Classic essay · complete text"
@@ -17,8 +17,8 @@ readBasisEn: "Based on the Wikisource transcription, which retains the historica
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
 authorNoteEn: "Father wants the children to learn from the peanut. I’d like another word with the child who mentions the price. Lovely flavour, plenty of oil, but who gets a taste if it costs a fortune? That child has thought a little further than I had. I’ve picked a favourite answer before Father has finished."
 authorNoteZh: "父亲要孩子学花生，我倒想跟那个说“无论何等人”的孩子多聊两句。好吃，能榨油，这两样都占了，贵到买不起又怎么办？说到谁能吃上，孩子比我想得周到。难怪父亲还没讲完，我已经偏心这一句。"
-questionEn: "One child says the low price puts peanuts within everyone’s reach. If the children were dividing up their harvest, who should get the first bag?"
-questionZh: "孩子说只要便宜，谁都能吃上花生。若请这几个孩子来分半亩地的收成，第一包该送给谁？"
+questionEn: "Suppose there’s enough of the harvest left for one last bag. Would you save it for someone who helped grow the peanuts or give it to a neighbour reluctant to spend even those few coins?"
+questionZh: "收成只够再包一份。这一包，留给一起种花生的人，还是送给连这点钱也舍不得花的邻居？"
 publicDomain: true
 ---
 
@@ -46,4 +46,4 @@ The weather was poor that evening, yet Father came, which was a rare treat. “D
 
 We talked until late into the night before we parted. The peanut dishes were all gone, but Father's words are still impressed on my heart.
 
-**Translator’s note** · The little word of surprise at harvest is easy to pass over. Until the plants came up, how much faith did these young gardeners have in their farming?
+**Translator’s note** · The little word of surprise at harvest is easy to pass over. Before they dug up the peanuts, how sure were these young gardeners that they’d have a harvest at all?

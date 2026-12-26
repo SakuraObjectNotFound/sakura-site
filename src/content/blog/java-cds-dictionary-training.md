@@ -68,4 +68,4 @@ A hundred health checks can leave the dictionary class waiting in the wings. Bot
 
 ## A question to consider
 
-The Chinese and English dictionaries load on the first lookup. Which words would you use to exercise both, and which class names and load sources would you look for afterward?
+Suppose each dictionary has its own class that loads on the first lookup. Training used only the Chinese dictionary. On the next launch you look up one word in each language. Which two entries would you look for in the class-loading log, and how would you expect their sources to differ?

@@ -225,4 +225,4 @@ Running the long email separately frees 144 padded slots and leaves the cache at
 
 ## A question to consider
 
-Each of the four emails now grows by 16 tokens, exactly one extra page apiece. What should replace the original reservation of 11 pages?
+Add 15 tokens to just one of the 17-token emails. Will the original 11 pages still cover the whole batch? Where would one more token in that email go?

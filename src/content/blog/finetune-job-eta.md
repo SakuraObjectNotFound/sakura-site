@@ -90,7 +90,7 @@ Hide the second half of an old log. Forecast the finish time from the first half
 
 ## Reflection
 
-The wait is 264 seconds, or 232 if we skip two checks. Saving 32 seconds gives me just enough time to type “nearly there.” It also moves the first chance to catch trouble at step 51 from step 60 to step 80. I would mention that trade to the person waiting for the machine.
+Doubling the validation interval from 20 steps to 40 saves two checks. The remaining wait drops from 264 seconds to 232. What gives me pause is the problem at step 51. The first chance to spot it in validation moves from step 60 to step 80. I’d tell the person waiting for the machine how we saved those 32 seconds.
 
 ## A question to consider
 

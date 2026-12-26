@@ -104,4 +104,4 @@ The draft went from v1 to v2. I’d still reserve a spot in the test for quiet l
 
 ## A question to consider
 
-An assistant overwrites the note and restores it before all three final checks pass. Which operations would you want logged to verify that the note stayed untouched throughout?
+Both runs leave `notes.txt` with its original contents. In one of them the assistant overwrote the note and then restored it. Which entries in the activity log would help you tell the runs apart?

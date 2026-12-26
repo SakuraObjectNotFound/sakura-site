@@ -74,8 +74,8 @@ The program compares labelled examples. A reviewer still has to establish facts 
 
 ## Reflections
 
-The note says the owner is undecided, so a neatly completed form makes me look twice. Where did that name come from? I would check the structure and the source separately. A tidy form cannot volunteer a colleague to update Friday’s price list.
+The note says the owner is undecided, so a neatly completed form makes me look twice. Where did that name come from? I’d check the structure and the source separately. A tidy form can’t volunteer a colleague to update the price list on Friday.
 
 ## A question to consider
 
-The note says “Sales will follow up,” but the form accepts only a person’s name. Whom would you ask before filling in that box?
+The note says “Sales will follow up,” but the owner field calls for a person’s name. How would you write the `owner` key and its value while you wait for a name? Whom would you ask?

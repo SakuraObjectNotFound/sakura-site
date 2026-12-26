@@ -56,4 +56,4 @@ Sequence numbers, measurements and shelf codes all look comfortably numeric in a
 
 ## A question to consider
 
-All you have is a resaved spreadsheet. Where could you find an independent copy of an ID to check whether its last digits changed before or after the Java import?
+After import, the last digit of a product ID looks wrong. You have the original export, the resaved spreadsheet and the raw text Java read. In what order would you compare them to find where the digit changed?

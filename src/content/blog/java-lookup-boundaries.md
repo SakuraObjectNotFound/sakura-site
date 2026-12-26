@@ -192,8 +192,8 @@ Complete example · `java-workshop-url-form/Demo.java`
 
 ## Reflection
 
-The plus sign in A+B and the word “from” in “from ten units” are both easy to skim past. I’d log the received code beside the lower bound of the chosen tier. One glance tells me whether to hunt for a missing plus or count the tenth item.
+The plus sign in A+B and the word “from” in “discounts from ten units” are both easy to skim past. I’d log the received code beside the lower bound of the chosen tier. One glance tells me whether to hunt for a missing plus or count the tenth item.
 
 ## A question to consider
 
-The price list starts at ten and you want nine. What should the page show so you don’t mistake the bulk price for your own?
+Try a different price list that shows only the discount for ten units or more. You want nine. What should the page show so you don’t mistake the discount for your own unit price?

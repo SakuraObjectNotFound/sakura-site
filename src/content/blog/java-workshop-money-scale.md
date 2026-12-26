@@ -14,7 +14,7 @@ summaryZh: "用两段 Java 17 程序区分半分、负数和整数越界，检�
 
 ## Who decides what to do with half a cent?
 
-An invoice for 19.90 should produce 1,990 cents. A second amount, 0.005, falls between cents. Detect that at conversion time so the caller can apply its own rounding policy.
+The invoices here are in yuan. One yuan is 100 fen, so 19.90 yuan should produce 1,990 fen. The examples call these minor units “cents”. A second amount, 0.005 yuan, comes to half a fen. Detect that at conversion time so the caller can apply its own rounding policy.
 
 Save the example as `ExtractCents.java` and run `java ExtractCents.java` with JDK 17. Both cases run locally. A failed assertion reports the value observed.
 
@@ -117,4 +117,4 @@ I’m happy to let the program convert 19.90 yuan to 1,990 fen. Deciding who get
 
 ## A question to consider
 
-The invoice says 0.005 yuan and nobody has settled the half-fen rule. What would you store so you can recalculate later?
+The invoice says 0.005 yuan, but the settlement column accepts only whole fen. Nobody has decided what to do with half a fen yet. What would you keep separately so you could recalculate later?

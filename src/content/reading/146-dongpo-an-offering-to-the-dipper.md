@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "At first all I see is the Dipper coming clear of the clouds. Then I go back for the rain. There it is again as soon as the offerings come away. Ending under a sky full of stars would make a handsome story, but I’d lose that sense of someone still holding his breath."
 authorNoteZh: "我起先把眼睛全放在云开见斗那一刻。读完又回去找那场雨，原来供品一撤，它还照旧下。要是把笔停在满天星月，事情好像讲得更圆满，我却读不出当时那一点屏息等候的心情了。"
-questionEn: "Your family wants an account of that evening. Alongside the clearing sky and the return of the rain, would you give them your own explanation of the timing?"
-questionZh: "家人请你把这晚的事写进家书。除了云开和雨落，你愿意把自己对这场巧合的解释也写进去吗？"
+questionEn: "In a letter home you’ve described the sky clearing during the offering and the rain returning as the offerings were taken away. Would you add your own thoughts on why it happened in that order?"
+questionZh: "写给家人的信里，记完献酒时云开、撤下供品雨又落下来，你还会添上自己对这番先后的猜想吗？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%A8%98%E6%9C%9D%E6%96%97"
 weight: 146

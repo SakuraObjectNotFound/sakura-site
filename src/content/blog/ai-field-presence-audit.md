@@ -55,7 +55,7 @@ If the upstream contract permits numeric strings, write a separate conversion ru
 
 ## Reflection
 
-Zero places left is excellent information when you are about to leave home. On the screen it can disappear into the same question mark as a missing value. I would test a full event first, before a reader takes two buses to investigate the blank for us.
+Zero places left is excellent information when you’re about to leave home. On the website, a zero and a missing entry can both turn into “Awaiting confirmation.” I’d test a full event first, before someone rides two stops to confirm it for us.
 
 ## A question to consider
 

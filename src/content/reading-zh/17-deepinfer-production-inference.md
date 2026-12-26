@@ -2,15 +2,15 @@
 category: "technology"
 weight: 17
 title: "读 DeepInfer 基准，为什么用户还要等第一个字？"
-description: "给一条流式回复记四个时间点，算清第一段文字出现前的 1.8 秒花在哪儿。"
+description: "拿一组假设数据给流式回复记四个时间点。第一段文字出现前的 1.8 秒，哪些等候能从应用日志里看出来？"
 byline: "objectnotfound · 推理性能笔记"
 signal: "DeepInfer · 离线基准与在线延迟"
 sourceLabel: "查阅 DeepInfer 项目说明"
 sourceUrl: "https://github.com/deepseek-ai/DeepInfer"
 sourceDate: "2026-11-28"
 readBasis: "日期取自 DeepInfer 仓库的性能更新。项目范围依据官方说明，文中时间线为本站设计的练习。"
-authorNote: "跑分表上多一列吞吐量，我能看得津津有味。换我在客服框里等，第一千一百毫秒正文都到应用了，怎么还要盯着空白再坐七百毫秒？想把这七百毫秒也写到表上，跟每秒多少词元坐一排，看谁还好意思把它省了。"
-question: "只能先改一处，把模型那段耗时减半，或让页面收到第一小段就刷新。要拿到什么证据你才肯排优先级？"
+authorNote: "跑分表上多一列吞吐量，我能看得津津有味。换我在客服框里等，第一千一百毫秒正文都到应用了，怎么还要盯着空白再坐七百毫秒？这七百毫秒我也想写进表里，跟每秒多少词元坐一排。"
+question: "手头只有这四个时刻。要在模型提速和页面逐段刷新之间先选一项，还缺哪个时刻？看到什么结果才值得改主意？"
 publicDomain: false
 ---
 
