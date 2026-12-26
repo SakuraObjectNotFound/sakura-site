@@ -2,7 +2,7 @@
 title: "How to tell whether a prompt revision helped"
 description: "Build boundary cases and a held-out set around a delivery email."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["AI Guide", "Prompting", "Evaluation"]
 draft: false
@@ -10,19 +10,19 @@ summaryZh: "从一封交货邮件出发，做一组有边界、有保留样本�
 ai: {"kind": "guide", "topic": "prompts"}
 ---
 
-Write “hoping for Friday”, “tentatively Friday” and “Friday confirmed”. Use the same prompt for all three emails. The task list can show Friday in all three cases, with the first two marked pending. Only the last earns a confirmed spot on the calendar. Revise the instruction with the first two, then ask a colleague to hold back a cancellation email. Check whether the model copied a date from a negated sentence.
+You have one email, a task list and a calendar. Friday made it onto the list. Would you block out Friday for the printer?
 
 <span id="case-ai-guide-prompt-brief"></span>
 
 ## Turn a follow-up email into an action list
 
-Read this fictional email once and mark the commitments you could safely put on a calendar.
+A prompt tells the assistant what you want it to do. Try this first draft on paper. “Turn the email into a task list.” Which columns would you draw for the first email?
 
 > Please have Lin check the poster dimensions before Tuesday. We’re waiting for the printer to confirm whether delivery on Friday is possible. We’ll decide who signs the budget at the next meeting.
 
 ### Ask for evidence in every row
 
-Send this instruction with the email. The final sentence gives the assistant a way to handle gaps.
+Suppose the row reads “Delivery, printer, Friday.” Can the person taking over tomorrow tell whether to chase a reply or wait for a parcel? In the second draft, add a status and a quote. You can fill in the table yourself. To try an assistant too, start a fresh conversation for each draft with the same email.
 
 > Use one row per task. Include the task, owner, date, status and the words that justify the status. Mark an explicit agreement as confirmed and a request to do work as assigned. Keep proposed dates in the date column and mark their status as pending. Write “undecided” wherever the email leaves a detail open.
 
@@ -38,7 +38,9 @@ The next meeting is when the team will choose a signer. The email leaves the sig
 
 ### Change a single sentence
 
-Replace the second sentence with “The printer has confirmed Friday delivery in writing.” Run the prompt again. Keep the printer and Friday in the delivery row. Change the status to “confirmed” and quote “confirmed Friday delivery in writing” as evidence. The other two rows should remain unchanged. Keep both emails as test cases for your next revision.
+The second email changes one sentence. “The printer has confirmed Friday delivery in writing.” Cover the last two columns and fill them in again. The delivery date stays Friday. Change the status to “confirmed” and quote “confirmed Friday delivery in writing.” Leave the poster and budget rows alone.
+
+Compare both emails to see whether the extra columns help. Keep a cancellation email aside while you revise the prompt. When you think you’re done, try that email and check the calendar.
 
 <span id="case-ai-guide-examples-edge-cases"></span>
 
@@ -58,7 +60,7 @@ Under these three labels, the first ticket supplies too little evidence for a fa
 
 ### Who owns the task in each of five handovers?
 
-Give the assistant these five handover notes one at a time.
+Start with “List each task and its owner.” Try all five notes, then use the revised prompt below the list. Keep the two sets of answers side by side on paper. If you use an assistant, give it one note at a time.
 
 - A　Mei will proofread.
 - B　Owner undecided.
@@ -70,7 +72,7 @@ Give the assistant these five handover notes one at a time.
 
 Keep the answer key to yourself. A is Mei, B is undecided, C is now Zhao and the proposal to appoint Zhao in D is still pending. E needs two rows, diagrams for Lin and proofreading for Wu.
 
-Run both prompt versions on all five cases before comparing them. If D improves while E collapses into one row, record the regression. Add a real miss to the working set and retain fresh material for the next review. Familiarity with these five cases says little about a new one.
+Compare the columns one case at a time. If D improves while E collapses from two rows to one, something that used to work has broken. That’s a regression. Add the next failure to your tests and keep a few fresh cases for the next review.
 
 ## Sources
 

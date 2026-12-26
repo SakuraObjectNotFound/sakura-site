@@ -2,7 +2,7 @@
 title: "From embeddings to a cited answer in one RAG query"
 description: "Use a returns handbook to see what embeddings, candidate counts and retrieval-augmented generation each control."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -11,7 +11,7 @@ ai: {"kind": "glossary"}
 ---
 “I had my name engraved on a mug. It arrived yesterday and I’ve changed my mind. Can I send it back?”
 
-Your first ticket comes with four passages from the search service. The assistant says, “Yes, within seven days of delivery. See A.” You open A and there are the words “seven days.” Before sending that reply, read the rest of this fictional shop’s handbook.
+Your first support ticket is about an engraved mug. A search program called a retriever finds four passages. The assistant replies, “Yes, within seven days of delivery. See A.” You open A and there are the words “seven days.” Before sending that reply, read the rest of this fictional shop’s handbook.
 
 | ID | Handbook text |
 | --- | --- |
@@ -54,17 +54,19 @@ Here the k in top-k counts passages. Cover everything below the second row. You 
 
 Precision stays the same. The second set contains something the first lacks, the rule for the engraved mug in the customer’s hand.
 
+The same shop needs a shipping quote. Switch to a new stack of documents and look for two charges. In the experiment below, move the passage count from 2 to 3 and then 4. Which extra passage earns its place? The experiment shows recall first, while the table above starts with precision. Write down the last charge you found. You can leave the coding exercises for later.
+
 <span id="case-ai-glossary-rag-with-receipts"></span>
 
 ## Trace the answer back to the handbook
 
-Retrieval-augmented generation (RAG) supplies the retrieved text to a model as it writes its reply. Copy the customer’s question and the instruction below into a fresh conversation each time. Paste only the specified passages.
+Back to the engraved mug. Retrieval-augmented generation (RAG) supplies the retrieved text to a model as it writes a reply. Cover the passages the model didn’t receive. Write one sentence to the customer using the instruction below. To check with an assistant, start a fresh conversation each time with the customer’s question, the instruction and just the specified passages.
 
 > Answer using only the attached handbook. Quote the passage that determines your answer and give its ID. If the appendix is missing, say what you still need.
 
 Start with A and C. A reasonable reply is “A says, ‘For custom items, see the appendix.’ Could you supply the appendix so I can check the terms for engraved mugs?” The missing appendix could change the answer either way.
 
-Now paste all four. A supported reply is “A covers standard mugs. Yours has a name engraved on it, and B says, ‘Engraved mugs are custom items and are excluded from seven-day change-of-mind returns.’” Read B again. It never says the mug can’t be returned under any circumstances.
+Now read all four. A supported reply is “A covers standard mugs. Yours has a name engraved on it, and B says, ‘Engraved mugs are custom items and are excluded from seven-day change-of-mind returns.’” Read B again. It never says the mug can’t be returned under any circumstances.
 
 Finally, keep four search hits but drop B from the text you send. Write down three things separately. Search found A, C, D, B. The assistant received A, C, D. What did the reply cite? If the assistant asks for the appendix, check where the last passage disappeared as the request was assembled. A higher k might do nothing to bring it back.
 

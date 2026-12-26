@@ -94,6 +94,11 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
        </li>)}
        </ol>
        {item.id==='java'&&<a class="java-bridge" href={root+'blog/java-ai-engineer-roadmap/'}><Icon name="book-open" size={18}/>{t('再写一个 Java 小程序 · 没有订单号，查几次数据库？','Try a Java order check · How many lookups if the order ID is missing?')}</a>}
+       {item.id==='ai'&&<p class="path-fork">
+         {t('想先学写代码？','Want to learn to code first?')}
+         <a href="#java">{t('Java 起步','Java basics')}</a>
+         <a href="#coding">{t('Python 起步','Python basics')}</a>
+       </p>}
        <div class="learn-next"><span>{t('接下来','Up next')}</span><a data-next href={root+item.next}>{item.nextLabel} →</a></div>
      </section>
    })}

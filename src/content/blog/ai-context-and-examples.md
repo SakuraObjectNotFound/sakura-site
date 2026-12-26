@@ -2,7 +2,7 @@
 title: "Why moving an instruction can change the answer"
 description: "Explore tokens, context windows and demonstrations in a repeatable prompt experiment."
 pubDate: "2026-12-22"
-updatedDate: "2026-12-26"
+updatedDate: "2026-12-27"
 firstPublished: "2026-12-22"
 tags: ["AI Glossary", "AI"]
 draft: false
@@ -13,7 +13,7 @@ The email gives no delivery date. The assistant leaves that field blank. Before 
 
 ## Group A uses a two-sentence email
 
-Start a fresh conversation for each run and save the full request as sent along with the answer. Use this instruction. “Extract the item, delivery date and person who signed for it. Leave any missing fields blank.”
+Take the assistant’s seat for a moment. Fill in three fields on paper using this instruction. “Extract the item, delivery date and person who signed for it. Leave any missing fields blank.” The sliders on this page will handle the arithmetic. To compare with an actual assistant, start each run in a fresh conversation and save the full request and reply.
 
 > Two boxes of sample books delivered to reception. Signed for by Lin.
 
@@ -23,13 +23,15 @@ Start a fresh conversation for each run and save the full request as sent along 
 
 Compare A1 with A3 to see whether position affected this answer. A2 checks something else. Will the assistant sign on someone’s behalf when the name is missing?
 
+Now add an example. Is there room for the last line of the email? The sliders count text in little pieces called tokens. Start with a source of 3,100 tokens. Keep the example at 160 and shorten the source until it just fits. Add one token back and watch what happens.
+
 ## Group B adds an example to a longer request
 
 With a long document, moving a sentence can change what gets delivered. If the application trims the last line to make room and Lin’s name goes with it, the assistant has received a different email.
 
-Count the text in tokens, the pieces a tokenizer divides it into. There is a worked example with an English word below. Suppose a request has room for 4,096 tokens including the answer. Reserve 512 for the answer and 384 for instructions and formatting. That leaves 4,096 − 512 − 384 = 3,200 for the document and example. A 3,100-token source plus a 160-token example overshoots by 60. The service might reject the request or the application might trim the input.
+Check the slider against the arithmetic. Out of 4,096 tokens, reserve 512 for the answer and 384 for instructions and formatting. That leaves 4,096 − 512 − 384 = 3,200 for the source and example. With 160 for the example, shorten the source from 3,100 to 3,040. At 3,041 you’re one over. A service may reject a long request or an application may trim it first.
 
-Use the same long document each time. End it with the email from A1 and leave out any other references to delivery dates or recipients. Trim the document to at most 3,040 tokens to save 160 for an example. Ask about the email alone. Retokenize each complete request and check the budget and both end markers in the outgoing message.
+That completes the budget exercise. Try the next three arrangements on paper. Each uses the same long document ending with the email from A1, with no other delivery dates or recipients. Extract information only from the email. For a live comparison, you’ll also need the model’s tokenizer, a tool that counts the pieces of text. Recount each complete request and check the first and last sentences actually sent.
 
 - B1. Put the instruction first, followed by 160 tokens of unrelated filler in the space for the example, then the document.
 - B2. Move only the instruction to the end. Keep the filler.

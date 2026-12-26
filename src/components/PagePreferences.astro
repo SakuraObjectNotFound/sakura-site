@@ -18,7 +18,10 @@
       }
       const prose = document.querySelector('article .prose');
       const sharedCase = target.hash.startsWith('#case-') && document.getElementById(target.hash.slice(1));
-      if (prose && !sharedCase && target.pathname !== location.pathname) {
+      const lab = [...document.querySelectorAll('#mail-lab, #experiment, #retrieval')]
+        .find(node => node.getBoundingClientRect().top < innerHeight / 2 && node.getBoundingClientRect().bottom > 100);
+      if (prose && lab) target.hash = lab.id;
+      else if (prose && !sharedCase && target.pathname !== location.pathname) {
         const headings = [...prose.querySelectorAll('h2[id],h3[id]')];
         const current = headings.filter(h => h.getBoundingClientRect().top <= 130).length - 1;
         const closing = [...document.querySelectorAll('#reading-reflection,#reading-question,#community')]

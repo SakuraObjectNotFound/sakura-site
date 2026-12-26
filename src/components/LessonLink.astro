@@ -13,15 +13,21 @@ const next=path?.steps[index+1];
 ---
 {path&&current&&<aside class="lesson-link">
  <a href={root+'learn/#'+path.id}><Icon name={path.icon} size={17}/>{path.name} · {index+1}/{path.steps.length}</a>
- <p>{current.task}</p>
+ {path.id==='ai'?<details>
+   <summary>{t('核对这一步','Check your answer')}</summary>
+   <p>{current.check}</p>
+ </details>:<p>{current.task}</p>}
  <div>
    <label hidden><input type="checkbox" data-lesson-done={current.id}/>{t('已学完','Done')}</label>
-   <a href={root+(next?.href??path.next)}>{t('下一步','Next')} · {next?.title??path.nextLabel} →</a>
+   <a data-complete-next={path.id==='ai'?'ai':undefined} href={root+(next?.href??path.next)}><span>{t('下一步','Next')}</span> · {next?.title??path.nextLabel} →</a>
  </div>
+ {path.id==='ai'&&!next&&<p class="branches">{t('还没写过程序？','New to programming?')} <a href={root+'learn/#java'}>{t('Java 起步','Java basics')}</a> · <a href={root+'learn/#coding'}>{t('Python 起步','Python basics')}</a></p>}
 </aside>}
 {practice&&<a class="practice-return" href={root+'learn/#practice'}><Icon name="list-checks" size={16}/>{t('查看 AI 专项练习和进度','All AI exercises and progress')} →</a>}
 <style>
  .lesson-link{padding:18px 20px;border:1px solid var(--desk-line);border-radius:14px;background:var(--desk-side);margin:22px 0 14px;font:15px/1.7 var(--desk-sans);color:var(--desk-text)}
+ .lesson-link summary{cursor:pointer;padding-block:8px;font-weight:600}
+ .lesson-link .branches{padding-top:8px;border-top:1px solid var(--desk-line)}
  .lesson-link p{margin:6px 0}
  .lesson-link a,.practice-return{display:inline-flex;align-items:center;gap:6px;font:600 14px/1.6 var(--desk-sans);color:var(--desk-green);min-height:36px;text-decoration:none}
  .lesson-link a:hover,.practice-return:hover{text-decoration:underline}
@@ -38,9 +44,17 @@ const next=path?.steps[index+1];
      const data=JSON.parse(localStorage.getItem(key)??'[]');
      return new Set<string>(Array.isArray(data)?data:[]);
    };
+   const nextLink=document.querySelector<HTMLAnchorElement>('[data-complete-next]');
+   const label=nextLink?.querySelector('span');
+   const zh=document.documentElement.lang.startsWith('zh');
+   function action(){
+     if(label) label.textContent=box!.checked||box!.parentElement!.hidden
+       ?(zh?'下一步':'Next'):(zh?'学完并继续':'Mark done and continue');
+   }
    function refresh(){
      try{box!.checked=read().has(id);box!.parentElement!.hidden=false}
      catch{box!.parentElement!.hidden=true}
+     action();
    }
    box.addEventListener('change',()=>{
      try{
@@ -48,6 +62,10 @@ const next=path?.steps[index+1];
        if(box.checked)done.add(id);else done.delete(id);
        localStorage.setItem(key,JSON.stringify([...done]));
      }catch{box.parentElement!.hidden=true}
+     action();
+   });
+   nextLink?.addEventListener('click',()=>{
+     if(!box.checked&&!box.parentElement!.hidden) box.click();
    });
    refresh();
    window.addEventListener('storage',refresh);

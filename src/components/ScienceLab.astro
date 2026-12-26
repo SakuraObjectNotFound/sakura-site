@@ -76,13 +76,20 @@ const lab = labs[slug];
 {lab && <aside id="experiment" class="science-lab" data-lab={slug} data-locale={lang} hidden aria-label={lab[0]}>
   <div class="lab-top"><strong>{lab[0]}</strong><button type="button">{t('恢复示例','Reset')}</button></div>
   {lab[1].map(([label, min, max, value, unit]) =>
-    <label><span>{label}</span><b>{value} {unit}</b><input type="range" min={min} max={max} value={value} data-unit={unit} aria-label={label} /></label>)}
+    <div class="measure">
+      <label><span>{label}</span><b>{value} {unit}</b><input type="range" min={min} max={max} value={value} data-unit={unit} aria-label={label} /></label>
+      {slug==='ai-context-and-examples'&&<div class="fine-tune">
+        <button type="button" data-by="-1" aria-label={label+t('减少 1',' minus one')}>−1</button>
+        <input type="number" min={min} max={max} value={value} step="1" inputmode="numeric" aria-label={label+t('精确值',' exact value')}/>
+        <button type="button" data-by="1" aria-label={label+t('增加 1',' plus one')}>+1</button>
+      </div>}
+    </div>)}
   <output aria-live="polite"></output>
   <small>{lab[2]}</small>
 </aside>}
 <script>
   for (const lab of document.querySelectorAll<HTMLElement>('.science-lab')) {
-    const inputs = [...lab.querySelectorAll('input')];
+    const inputs = [...lab.querySelectorAll<HTMLInputElement>('input[type=range]')];
     const zh = lab.dataset.locale === 'zh';
     const t = (cn:string, en:string) => zh ? cn : en;
     function update() {
@@ -162,9 +169,30 @@ const lab = labs[slug];
       }
       lab.querySelector('output')!.textContent = message;
     }
-    lab.addEventListener('input', update);
+    for (const range of inputs) {
+      const group = range.closest('.measure')!;
+      const number = group.querySelector<HTMLInputElement>('input[type=number]');
+      range.addEventListener('input',()=>{
+        if(number) number.value = range.value;
+        update();
+      });
+      if (!number) continue;
+      number.addEventListener('input',()=>{
+        if (!number.value || !number.validity.valid) return;
+        range.value = number.value;
+        update();
+      });
+      number.addEventListener('blur',()=>{number.value = range.value;});
+      for (const btn of group.querySelectorAll<HTMLButtonElement>('[data-by]')) {
+        btn.onclick = () => {
+          if (btn.dataset.by === '1') range.stepUp(); else range.stepDown();
+          number.value = range.value;
+          update();
+        };
+      }
+    }
     lab.querySelector('button')!.addEventListener('click', () => {
-      inputs.forEach(input => input.value = input.defaultValue);
+      lab.querySelectorAll('input').forEach(input => input.value = input.defaultValue);
       update();
     });
     update();
@@ -176,7 +204,7 @@ const lab = labs[slug];
       link.title=link.textContent.trim();
       link.textContent=t('动手实验 ↓','Experiment ↓');
       lab.closest('article')?.querySelector('.post-meta')?.prepend(link);
-      link.hidden=false;
+      link.hidden=lab.dataset.lab==='ai-context-and-examples';
     }
     lab.hidden = false;
     if(location.hash==='#experiment')requestAnimationFrame(()=>lab.scrollIntoView());
@@ -191,6 +219,11 @@ const lab = labs[slug];
   button { font: inherit; font-size: .86rem; color: var(--accent); cursor: pointer; background: none; padding: .4rem .1rem; border: 0; text-decoration: underline; text-underline-offset: .24em; }
   label { margin-top: .8rem; font-size: .92rem; }
   input { width: 100%; min-width: 0; height: 1.6rem; margin: 0; accent-color: var(--accent); }
+  .fine-tune{display:flex;gap:8px;align-items:center;justify-content:end;margin-top:3px}
+  .fine-tune :is(button,input){height:44px;border:1px solid var(--desk-line);border-radius:8px;color:var(--desk-ink);background:var(--desk-bg);text-align:center;font:600 16px var(--desk-sans)}
+  .fine-tune button{min-width:48px;text-decoration:none;background:var(--desk-soft)}
+  .fine-tune input{width:96px}
+  .fine-tune input:invalid{border-color:var(--desk-red)}
   b, output { color: var(--accent); font-variant-numeric: tabular-nums; }
   output { display: block; border-top: 1px solid var(--line); padding: .85rem 0 .4rem; font-weight: 700; }
   small { display:block; color: var(--muted); line-height: 1.6; }

@@ -1,0 +1,108 @@
+---
+interface Props { lang: 'zh' | 'en' }
+const { lang } = Astro.props;
+const t = (cn: string, en: string) => lang === 'zh' ? cn : en;
+const versions = [
+  {
+    label: t('第一封邮件', 'Email 1'),
+    sentence: t('印刷厂能否周五交货，还在等答复。', 'We’re waiting for the printer to confirm whether delivery on Friday is possible.'),
+    next: t('换第二封', 'Try email 2'),
+    answer: 'pending',
+    feedback: t('选对了。“还在等答复”说明周五只是提议。换第二封，看看哪几个字让你改口。', 'Correct. “Waiting for the printer to confirm” leaves Friday open. Try email 2. Which words change your answer?'),
+    hint: t('再看第二句。邮件里有周五这个日期，印刷厂回话了吗？', 'Read the second sentence again. Friday is mentioned. Has the printer replied?')
+  },
+  {
+    label: t('第二封邮件', 'Email 2'),
+    sentence: t('印刷厂已书面确认周五交货。', 'The printer has confirmed Friday delivery in writing.'),
+    next: t('回第一封', 'Back to email 1'),
+    answer: 'confirmed',
+    feedback: t('选对了。有了“已书面确认”，周五可以排进日历了。海报和预算两行照旧。', 'Correct. “Confirmed Friday delivery in writing” puts Friday on the calendar. The poster and budget rows stay the same.'),
+    hint: t('再看印刷厂的回复。对方已经把哪件事写下来了？', 'Check the printer’s reply. What has the printer put in writing?')
+  }
+];
+const options = [
+  ['assigned', t('已指派', 'Assigned')],
+  ['pending', t('待确认', 'Pending')],
+  ['confirmed', t('已确认', 'Confirmed')]
+];
+---
+<section id="mail-lab" aria-labelledby="mail-title" data-lang={lang}>
+  <div class="mail-head">
+    <strong id="mail-title">{t('周五能排进日历吗？','Can Friday go on the calendar?')}</strong>
+    <button type="button" data-switch hidden>{versions[0].next}</button>
+  </div>
+  <p>{t('读完这封模拟邮件，替交货这一行选个状态。无需登录或打开 AI 助手。','Read the sample email and choose a status for delivery. No account or AI assistant required.')}</p>
+  <div aria-live="polite" aria-atomic="true" class="message">
+    {versions.map((v,i) => (
+      <div hidden={i !== 0} data-mail data-answer-key={v.answer} data-next={v.next} data-feedback={v.feedback} data-hint={v.hint}>
+        <b>{v.label}</b>
+        {t('周二前请林琳核对海报尺寸。','Please have Lin check the poster dimensions before Tuesday. ')}{v.sentence}{t('预算由谁签字，下次会上再定。',' We’ll decide who signs the budget at the next meeting.')}
+      </div>
+    ))}
+  </div>
+  <div role="group" aria-label={t('交货状态','Delivery status')} hidden>
+    {options.map(([id, label]) => <button type="button" data-answer={id} aria-pressed="false">{label}</button>)}
+  </div>
+  <p role="status" aria-atomic="true"></p>
+  <noscript>{t('先在纸上写下判断，再与下文的表格核对。','Write down your answer and compare it with the table below.')}</noscript>
+</section>
+<script>
+  const mailLab = document.getElementById('mail-lab');
+  if (mailLab) {
+    const messages = [...mailLab.querySelectorAll<HTMLElement>('[data-mail]')];
+    const toggle = mailLab.querySelector<HTMLButtonElement>('[data-switch]')!;
+    const choices = [...mailLab.querySelectorAll<HTMLButtonElement>('[data-answer]')];
+    const feedback = mailLab.querySelector<HTMLElement>('[role=status]')!;
+    let index = 0;
+    function select(choice?: HTMLButtonElement) {
+      for (const button of choices) button.setAttribute('aria-pressed', String(button === choice));
+    }
+    toggle.hidden = false;
+    mailLab.querySelector<HTMLElement>('[role=group]')!.hidden = false;
+    toggle.addEventListener('click', () => {
+      messages[index].hidden = true;
+      index = 1 - index;
+      messages[index].hidden = false;
+      toggle.textContent = messages[index].dataset.next!;
+      feedback.textContent = '';
+      delete feedback.dataset.result;
+      select();
+    });
+    for (const choice of choices) {
+      choice.addEventListener('click', () => {
+        select(choice);
+        const current = messages[index].dataset;
+        const ok = choice.dataset.answer === current.answerKey;
+        feedback.dataset.result = ok ? 'correct' : 'retry';
+        feedback.textContent = ok ? current.feedback! : choice.dataset.answer === 'assigned'
+          ? (mailLab!.dataset.lang === 'zh'
+              ? '林琳接到的是核对海报的任务。试着只看印刷厂那一句。'
+              : 'Lin was asked to check the poster. Try the sentence about the printer.')
+          : current.hint!;
+      });
+    }
+  }
+</script>
+<style>
+  #mail-lab {
+    scroll-margin-top:calc(var(--bar) + 16px); margin:1.5rem 0; padding:clamp(14px,3vw,21px);
+    background:var(--desk-side); border:1px solid var(--desk-line); border-radius:14px;
+    font: 1rem/1.65 var(--desk-sans); color:var(--desk-text); overflow-wrap:anywhere;
+  }
+  #mail-lab [hidden]{display:none}
+  .mail-head {display:flex;flex-wrap:wrap;gap:0 12px;align-items:center;justify-content:space-between}
+  .mail-head strong {color:var(--desk-ink);font-size:1.12em;line-height:1.3}
+  #mail-lab p {font:inherit;color:inherit;margin:8px 0 12px}
+  .message {background:var(--desk-bg);padding:12px 14px;border-inline-start:3px solid var(--desk-green)}
+  .message b {display:block;font-size:.86em;color:var(--desk-green);margin-bottom:4px}
+  button {min-height:44px;cursor:pointer;font:600 .92em/1.35 var(--desk-sans);color:var(--desk-green);border:0;background:none}
+  [data-switch] {padding:0;text-underline-offset:4px;text-decoration:underline}
+  [role=group] {display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  [data-answer] {flex:1 0 max-content;max-width:100%;padding:8px 10px;border:1px solid var(--desk-green);border-radius:8px;background:var(--desk-bg)}
+  [data-answer]:hover {background:var(--desk-soft)}
+  [data-answer][aria-pressed=true] {background:var(--desk-green);color:var(--desk-bg)}
+  button:focus-visible {outline:3px solid var(--desk-blue);outline-offset:3px}
+  #mail-lab [role=status] {margin:12px 0 0;color:var(--desk-green)}
+  #mail-lab [role=status]:empty {margin:0}
+  #mail-lab [data-result=retry] {color:var(--desk-red)}
+</style>

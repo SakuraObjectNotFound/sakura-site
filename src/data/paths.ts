@@ -17,16 +17,16 @@ export function paths(zh:boolean):Path[] {
       title:t('AI 的回答，哪一句能信？','Which parts of an AI answer can I trust?'),
       intro:t('从一封催办邮件开始。用页面上的样例和滑块就能完成三步，不用注册 AI 服务。','Start with an email. The examples and sliders on these pages are all you need. No AI account required.'),
       steps:[
-        {id:'mail',title:t('把邮件变成待办表','Turn an email into a task list'),href:'blog/ai-prompt-acceptance/',
-          task:t('提示词就是你交给助手的要求。遮住答案，找找谁答应了周五交货，再看表格怎么填。','A prompt tells the assistant what to do. Before reading the sample table, find who promised delivery on Friday.'),
-          check:t('没人答应。能指出“等答复”和“已确认”差在哪。','Nobody did. You can explain why Friday is still tentative.')},
+        {id:'mail',title:t('把邮件变成待办表','Turn an email into a task list'),href:'blog/ai-prompt-acceptance/',lab:'#mail-lab',
+          task:t('读第一封信，替周五交货选个状态。换第二封，找出让你改变判断的几个字。','Choose a status for Friday delivery. Switch to the second email and find the words that change your decision.'),
+          check:t('第一封还在等印刷厂答复，第二封才有书面确认。两封邮件写的都是周五。','Both say Friday. The first is waiting for a reply. The second has written confirmation.')},
         {id:'window',title:t('给回答留点地方','Leave room for an answer'),href:'blog/ai-context-and-examples/',lab:'#experiment',
-          task:t('模型一次能读写的材料有上限。把示例调到 160 个词元，再缩短原始材料，找到刚好装下的位置。','A model can only process so much text at once. Set the example to 160 tokens and shorten the source until it fits.'),
+          task:t('词元是模型处理文字时用的小块。保持示例为 160，试着缩短原始材料，找到刚好装下的位置。','Tokens are chunks of text the model processes. Leave the example at 160 tokens. Shorten the source until it just fits.'),
           check:t('原始材料最多 3040 个词元。你能算出预留的回答占了多少。','The source fits at 3,040 tokens. You can account for the 512 reserved for the reply.')},
         {id:'rates',title:t('找出漏掉的那笔运费','Spot the missing shipping charge'),href:'blog/ai-search-to-answer/',lab:'#retrieval',
           task:t('先找材料、再拿材料回答，这种做法叫 RAG。把候选数从 2 拖到 4，看看哪条证据最后才进来。','Retrieval-augmented generation (RAG) finds material before answering. Move the passage count from 2 to 4 and watch which evidence comes in last.'),
           check:t('能找出偏远地区附加费，也能解释为什么四条结果里仍有两条用不上。','You can point to the surcharge and explain why two of the four results are still irrelevant.')}
-      ],next:'learn/#coding',nextLabel:t('第一次写代码','Try your first program')
+      ],next:'learn/#practice',nextLabel:t('AI 专项练习 · 开始改代码','AI practice · Edit code')
     },
     ...codePaths(zh),
     {

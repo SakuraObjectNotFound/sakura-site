@@ -85,3 +85,6 @@ li:has(+ li:not(:has(.stage-name))) .lesson-card::before{content:"";position:abs
  .step-title{align-items:flex-start}
 }
 @media(max-width:400px){.learn-picker nav a{padding-inline:7px;gap:3px}}
+
+.learning .path-fork{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;padding-block:6px}
+.path-fork a{color:var(--desk-green);padding-block:10px;font-weight:600}
