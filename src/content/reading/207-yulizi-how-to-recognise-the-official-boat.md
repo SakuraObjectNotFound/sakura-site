@@ -3,8 +3,8 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "How to Recognise the Official Boat"
 titleZh: "官舟"
-descriptionEn: "Spot the official boat in a crowded harbour. The escort suggests starting with the most tattered canopy."
-descriptionZh: "千百条船里找官船，送行人传了一招，专挑船篷最破的看。"
+descriptionEn: "Among a thousand boats, the escort tells Hulizi to look for a ragged awning, a broken oar and a torn sail. That will be the government boat."
+descriptionZh: "千百条船泊在河边。送行人教瓠里子找官船，只消看破篷、断橹和裂帆。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -21,7 +21,6 @@ sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%AE%98%E8%88%9F"
 weight: 207
 ---
-
 ## English translation
 
 Hulizi was going home from Wu to Yue. The chief minister sent an escort with instructions to let him choose his own government boat for the crossing. Hulizi got to the bank first. Boats lay there by the thousand. He could see no way of telling them apart.

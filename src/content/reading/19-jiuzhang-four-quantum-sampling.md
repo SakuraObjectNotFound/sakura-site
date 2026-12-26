@@ -15,25 +15,30 @@ sourceUrl: "https://www.cas.cn/yw/202605/t20260514_5109611.shtml"
 sourceDate: "2026-05-14"
 readBasisEn: "Based on the CAS research report and the Xinhua award report; speed estimates are the team's reported comparison on gaussian boson sampling."
 readBasisZh: "依据中国科学院成果报道及新华社获奖报道。速度估算来自团队对高斯玻色采样的比较。"
-authorNoteEn: "I can see myself leading with an impressive string of zeroes. All a friend has to ask is “Faster at what?” and I’m back to rereading the announcement. I’d like to be able to describe a single sample before I give that enormous number an airing."
-authorNoteZh: "要把这条消息讲给朋友听，我怕自己一激动，张嘴先报一长串零。朋友只要追一句“快的是哪一步”，我就得把新闻翻回去。现在我宁愿先把“一次采样”说清楚，再给那个惊人的倍数找个坐得稳的位置。"
-questionEn: "You have two sentences on a museum label. Do you spend them on the speedup and the assumptions behind the classical estimate, or on how the machine produces a sample?"
-questionZh: "一张展签只够写两句话。写进速度倍数和经典模拟的估算前提，还是把位置留给这台机器怎样取得一个样本？"
+authorNoteEn: "I saw 8,176 and 3,050 and nearly reached for a calculator to see what fraction was left. Then I read the words after the numbers. One counts modes. The other counts photons. Just as well I copied the units down before I started dividing."
+authorNoteZh: "见了 8,176 和 3,050，我的手差点就去按计算器，除一下看看还剩几成。再往数字后头多看两个字，一个数的是模式，一个数的是光子。幸亏计算器还没开，先让我把单位抄全了。"
+questionEn: "An editor suggests “Jiuzhang 4.0 faster than a classical computer.” With just two short phrases to add, how would you identify the task and tell readers where the classical time came from?"
+questionZh: "编辑拟了个标题“九章四号比经典计算机快”。只许多添两处短语，怎样让读者一眼看出比的是什么任务、经典一侧的时间从哪儿来？"
 publicDomain: false
 ---
-
 ## What is being sampled?
 
-The Chinese Academy of Sciences [reported Jiuzhang 4.0](https://www.cas.cn/yw/202605/t20260514_5109611.shtml) in May 2026. [Xinhua later reported](https://www.cas.cn/cm/202611/t20261102_5123319.shtml) that it received a World Internet Conference Leading Technology Award. The device addresses Gaussian boson sampling, a task that asks for samples of photon detection patterns from a specified optical circuit.
+Picture a blank table with one column for each distinguishable channel in an optical circuit. Run the experiment once and enter the photon detection results for each channel. One sample is the whole row of results taken together.
 
-The distinction matters when reading the speed headline. The comparison is with a classical simulation of the specific sampling problem, using the hardware and algorithms specified in the report. The classical runtime is an estimate. It helps characterize the experimental result and can change as simulation methods improve.
+That table is just a sketch. The Chinese Academy of Sciences [reported Jiuzhang 4.0](https://www.cas.cn/yw/202605/t20260514_5109611.shtml) in May 2026. [Xinhua later reported](https://www.cas.cn/cm/202611/t20261102_5123319.shtml) that the device received a World Internet Conference Leading Technology Award. Jiuzhang 4.0 performs Gaussian boson sampling. Given an optical circuit, the task is to draw detection patterns from the distribution associated with it. Another run needn’t produce the same row.
 
 ## Why photon loss matters
 
-The report describes 1,024 squeezed-state inputs in a circuit with 8,176 modes. The team detected and manipulated up to 3,050 photons in the experiment. These figures describe three different things. Inputs describe prepared states, modes are channels the optical setup can distinguish, and the detected photon count describes one aspect of the resulting measurement.
+Try giving each figure in the report a label of its own.
 
-When optical components lose photons, the output distribution changes. That affects the experiment and can change how difficult the circuit is to simulate classically. This is why the report spends time on better sources, circuit architecture and overall efficiency before presenting its speed estimate.
+- 1,024 squeezed-state inputs describe the light prepared for the circuit.
+- 8,176 modes count the channels the apparatus can distinguish. Think of the columns in the sketch.
+- Up to 3,050 photons were manipulated and detected. That figure counts photons. It tells us neither how many samples were taken nor how many photons every run produced.
+
+Photons lost in optical components change the output distribution and can change how difficult the task is to simulate on a classical computer. That’s a reason to read about the light sources, circuit design and overall efficiency before jumping to the speed comparison.
 
 ## Three details worth keeping together
 
-When sharing the result, keep the task, the measured experimental result and the assumptions of the classical baseline in the same sentence or paragraph. The photonic engineering and the comparison are both meaningful when those details travel with the headline.
+Here’s one way to tell a friend about it. “Jiuzhang 4.0 performs Gaussian boson sampling. In the experiment the team manipulated and detected up to 3,050 photons. The speed comparison uses an estimate of how long a specified classical algorithm would take to simulate that sampling task.”
+
+Keep the word “estimate.” As classical simulation methods improve, the baseline for the comparison can change.

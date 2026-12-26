@@ -21,13 +21,12 @@ questionEn: "A child hears “fierce” and wants to skip the story. How would y
 questionZh: "给孩子念书单，听到“凶巴巴”他就说不想听了。你会怎样再念一遍，既让他听见引号，又不替大黑狗说好话？"
 publicDomain: false
 ---
-
 ## Three titles in an award notice
 
 The [8 December 2026 award notice](https://m.voc.com.cn/xhn/news/202612/34459913.html) names three fable entries in the seventh Xie Pu Children's Literature Award: Li Riwei's *The “Fierce” Big Black Dog* and one other fable, Zhang Xianming's *Wild Vine and Maple* and two others, and Gui Jianxiong's *The Horse and the Old Goat* and two others.
 
 ## One pair of quotation marks and two conjunctions
 
-Cover the quotation marks around “fierce” in the first Chinese title. Read the title twice, once with the marks and once without. Does the dog have the same temper both times? Write down who you think made that judgement. Later, look for the first voice to make it in the story.
+Read the first title with the quotation marks covered, then again with them showing. Does the dog sound any different? When you get to the story, check whether anyone actually calls it fierce. If nobody does, whose judgment are you hearing?
 
 The two remaining titles pair their characters using different Chinese words for “and”, 和 (*hé*) and 与 (*yǔ*). The vine and the maple suggest different ways of growing. The horse and the old goat draw attention to age. Reverse the order of one pair and try writing an opening sentence. These are guesses prompted by the titles, ready to be checked against the stories when you find them.

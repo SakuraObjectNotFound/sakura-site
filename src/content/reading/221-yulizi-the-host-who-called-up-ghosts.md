@@ -13,15 +13,14 @@ sourceLabelEn: "Chinese text on Wikisource"
 sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The separate text is the basis for both site translations. Volume three of Liu Ji’s collected works is linked for comparison."
 readBasisZh: "文言依单篇底本，另列《刘基集》卷三供对读。白话与英文由本站另译。"
-authorNoteEn: "Three years learning to summon ghosts. They all turn up and there’s too little food to go round. I can just see myself flinging the door open and calling “Come in, come in!” before I’ve even counted the chairs."
-authorNoteZh: "请鬼这门手艺学了三年，真把鬼请齐了，饭却供不上。换我开门喊“都来，都来”的时候，八成也没数过家里有几条板凳。"
-questionEn: "On the eve of opening, twice as many people have signed up as you can seat. You sent the invitations. Who gets the first awkward phone call?"
-questionZh: "开张前一晚，报名的人已经比座位多了一倍。若是你发的请帖，打算先给谁打那个不好意思的电话？"
+authorNoteEn: "Three years of study and a full house on opening night. If I’d been his teacher I’d have been at the door signing up the next class. Except the hungry ghosts were still inside. One question for the teacher. Did the last lesson cover getting the guests home?"
+authorNoteZh: "学了三年，一开坛就座无虚席。我要是教他那位师父，怕是已经在门口招第二批徒弟了。偏偏肚子饿了的鬼还没走。师父且慢，您这三年的课，最后一堂讲没讲怎么送客？"
+questionEn: "Suppose you set the final exam for this course. Does a room full of ghosts earn a pass, or do you wait until the guests leave? What would you ask one of them then?"
+questionZh: "若请你给这门手艺出一道结业题，屋里挤满了鬼就算及格，还是得等到散席？到那时，你想问鬼一句什么？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%87%B4%E4%BA%BA%E4%B9%8B%E9%81%93"
 weight: 221
 ---
-
 ## English translation
 
 How do you draw people to you? Someone put the question to Yulizi.

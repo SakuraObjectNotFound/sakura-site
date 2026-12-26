@@ -21,7 +21,8 @@ sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%B4%88%E9%82%B5%E9%81%93%E5%A3%AB"
 weight: 137
 ---
-
 ## English translation
 
 Ears like plantain leaves, a heart like a lotus. Every joint free, every opening clear. One at the coming, eighty-four thousand at the going. The sense of this lies in the Śūraṅgama Sutra. The world has yet to take it in. Written for the Taoist Shao of Mount Dujiao, twenty-first day of the ninth month, Yuanfu 3.
+
+Start with the ears, heart and joints. You can still point to each thing being described. Then come two numbers, with no noun to say what’s being counted. Leave that space open on the page. On a second reading, catch yourself in the act of supplying a noun.

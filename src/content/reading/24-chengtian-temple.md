@@ -21,7 +21,6 @@ sourceUrl: "https://zh.wikisource.org/wiki/記承天寺夜遊"
 sourceDate: "1083"
 publicDomain: true
 ---
-
 ## English translation
 
 On the twelfth night of the tenth month, in the sixth year of Yuanfeng, I was undressing for bed when moonlight came in at the door. Delighted, I got up to go out. Who was there to share it with? I went over to Chengtian Temple to find Zhang Huaimin. He too was still awake. Together we strolled in the courtyard.
@@ -31,3 +30,5 @@ It was as though clear water had pooled there, so limpid you could see the water
 Set down by a certain Su, deputy commissioner of the militia at Huangzhou.
 
 **Translator’s note** · A variant puts the weeds on the surface. This translation follows the reading that places them in the water, giving the moonlight depth.
+
+Once you reach the shadows of bamboo and cypress, go back to “as though.” There’s no mention of rain. The courtyard looks full of water at first glance. Read it again with those two trees in mind and even the weeds change before your eyes.

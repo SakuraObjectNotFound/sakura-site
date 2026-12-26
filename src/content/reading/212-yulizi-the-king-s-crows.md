@@ -3,8 +3,8 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "The King's Crows"
 titleZh: "燕王好乌"
-descriptionEn: "The king likes crows. His courtiers now have to find something nice to say about carrion."
-descriptionZh: "燕王喜欢乌鸦，臣下便忙起来了，连腐肉也得替它夸出点道理。"
+descriptionEn: "The courtyard reeks of carrion the crows have brought in. Why do the king’s attendants bring up the late king?"
+descriptionZh: "乌鸦把腐肉叼进庭院，燕王嫌臭。左右一开口，怎么提起了先王？"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -15,13 +15,12 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "“The late king loved them.” What a wonderfully economical reply. The present king’s own nose has nearly persuaded him when his attendants bring in an ancestor. Standing beside them, could I manage the perfectly true observation that the courtyard smells awful today?"
 authorNoteZh: "“先王之所好也”，真是句省事的回话。燕王已经闻见臭味，连鼻子都快说服他了，左右这几个字又把先王请了出来。换我在旁边，敢不敢只老实回一句，今天院子里确实不好闻？"
-questionEn: "Suppose the king looks at you and wrinkles his nose. After someone says “The late king loved them,” what would you dare bring up next?"
-questionZh: "假如燕王皱着眉头看你，你敢接着“先王之所好也”这句话，往下说哪件事？"
+questionEn: "There was carrion in the courtyard long before the owl died. Why do we hear of everyone’s disgust only when the crows gather round the dead owl?"
+questionZh: "庭里早就有了腐肉。等鸱死了，乌鸦再围过去，怎么偏到这时才写“人皆丑之”？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%87%95%E7%8E%8B%E5%A5%BD%E7%83%8F"
 weight: 212
 ---
-
 ## English translation
 
 The king of Yan loved crows. Every tree at court held a nest that no one dared disturb. Crows were said to know good and evil omens and to govern fortune, so affairs of state waited upon their cawing. Spoilt by favour, they clamoured at visitors and kept every other bird away. Ministers and townspeople alike attended them. They brought back carrion to eat and the courtyard stank. The king was sick of them. “The late king loved them,” his attendants observed. One evening an owl alighted. The crows eyed it sidelong, then welcomed it as one of their own. It flew into the palace and cried out. At the king’s order it was shot. At once the crows gathered, cawing and pecking at it. Everyone found them odious.

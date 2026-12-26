@@ -15,35 +15,30 @@ sourceUrl: "https://arxiv.org/html/2612.02442"
 sourceDate: "1 Dec 2026 · rev. 9 Dec 2026"
 readBasisEn: "Version 2 of the full paper; results apply to the task sets, models, and harness configurations tested by the authors."
 readBasisZh: "依据论文第二版；结果适用于作者测试的任务集、模型和框架配置。"
-authorNoteEn: "Give me a screenful of red text to condense and I’ll probably write “test data missing.” Sounds useful. Which file? Ah. I cut the path because it was so long. Give the agent a say in what it keeps and I’d like to see which of us kicks that habit first."
-authorNoteZh: "要是让我给一屏红字写摘要，我十有八九会写“缺少测试数据”。看着挺像那么回事。再问我缺哪个文件呢？得，刚才嫌它太长，把路径删了。我倒想看看，允许助手自己收拾记忆以后，这个毛病咱俩谁先改掉。"
-questionEn: "There’s room for either the original failure log or the full diff of the latest edit. Which would you carry into the next round?"
-questionZh: "上下文只够留一份，第一次失败的原始输出和最近一次改动的完整差异，你会把哪份交给下一轮？"
+authorNoteEn: "Give me a screenful of red text to condense and I’ll probably write “test data missing.” Perfectly clear. Then it’s my turn to fix it. Hands on the keyboard, I have one question. Which file? I remember cutting that path myself because it took up so much room."
+authorNoteZh: "给一屏红字写摘要，我十有八九会写“缺少测试数据”。挺明白的。轮到我接着修，手都搭上键盘了，缺哪个文件来着？刚才嫌那条路径占地方，亲手把它删了。"
+questionEn: "The next agent can inspect the code changes but can’t reproduce the original failure. You can pass on just two lines of the log. Besides the missing path, what earns the other line?"
+questionZh: "下一轮能看代码改动，却重跑不了第一次失败。原始日志只准带走两行，除了缺失文件的路径，另一行你留什么？"
 publicDomain: false
 ---
-
 ## The question behind the paper
 
-A coding agent works through a loop: it receives a task, chooses an action, observes the result, and decides what to do next. Its harness shapes that loop. It can prescribe a workflow, expose tools, limit command time, compress the conversation, and report resource use. Each choice influences the model before it has inspected the task.
+Two coding agents get the same bug report. Their first test runs both stop at a missing fixture, a sample file the test needs. Agent A runs the test again. Agent B looks up the setup instructions, prepares the fixture and reruns the original test. At last the bug you wanted fixed shows up.
 
-The [second version of the Freehand paper](https://arxiv.org/html/2612.02442) asks what happens when more of these decisions return to the model. That question matters because a coding task can change direction after a test fails or a build reveals a hidden dependency. A fixed plan may fit a familiar problem and add friction to an unusual one.
+Before scoring the models, check who chose that first retry. Perhaps A’s software automatically retries a failed command once. The program around a model that governs what it can do and what it gets to see is called a harness.
 
 ## Three controls in Freehand
 
-Freehand uses a short description of its runtime, a shell interface, and a visible status line. The model chooses how to break down work and when to run a command. It can also edit its conversation record, which gives it a direct way to condense old output on long tasks.
+The [second version of the Freehand paper](https://arxiv.org/html/2612.02442) gives the model a say in more of those decisions. It gets brief operating instructions, a shell for inspecting files and running commands, and a view of its current status. It can also edit its conversation history. Over a long job it has to decide which screens of output to discard and which lines to keep.
 
-These controls change who manages strategy, action, and working memory. The model decides when a script would help, which output deserves attention, and when earlier context has become noise. That flexibility gives the model more operational responsibility. A sound evaluation should measure task quality alongside cost, runtime, recovery, and the visibility of risky actions.
+Suppose the only record of our first run now reads “tests failed.” The next round has lost the name of the file to look for. The freedom to edit a record comes with the job of deciding what matters in it.
 
 ## Reading the results
 
-The authors compare Freehand with established harnesses across software, science, and computer-use benchmarks. The [revised abstract](https://arxiv.org/abs/2612.02442v2) reports that Freehand outscored the model providers’ own harnesses in all 11 tests with three frontier model families, at lower average cost. With less capable models, the providers’ harnesses won instead. The results support a focused conclusion: harness design changes performance and operating cost, even when the underlying model stays fixed.
-
-The paper's results depend on benchmark tasks, model versions, tool access, timeout rules, pricing, and scoring. A team should reproduce the comparison with its own repository and controls. A benchmark average can identify a promising design; it cannot predict every workflow in production.
+Across benchmarks in software, science and computer use, the [revised abstract](https://arxiv.org/abs/2612.02442v2) reports that Freehand beat the model providers’ harnesses in all 11 comparisons involving three frontier model families, at lower average cost. With less capable models, the providers’ harnesses came out ahead. Look for the kind of model your team actually uses before choosing a harness.
 
 ## Let a failed test change the route
 
-Give two coding assistants the same small project. A missing local fixture makes the test command fail before the underlying business bug can surface. Hold the model, permissions and time budget fixed. In one run prescribe the steps. In the other let the assistant decide when to inspect the fixture directory.
+The opening example is a thought experiment. To try it in your own project, start both runs with identical files and hold model version, permissions and time budget fixed. Give one run a prescribed sequence and let the agent in the other decide when to inspect the fixtures. Record the first three actions after each failure and compare what the model can still read before it retries.
 
-Log the next three actions after the first failure. Did it look up the filename in the error? Could it restore the fixture from the project instructions? Did it return to the original test command? Check the diff to rule out a pass achieved by removing a test.
-
-I would keep a copy of the context just before the assistant retries the failing test in the second run. An assistant that drops the missing filename while tidying its history may have to rediscover a clue it already had.
+Find the missing filename in the record and check how the fixture was restored. Did the original test run again with its assertions intact? A green tick earned by deleting the test doesn’t count.

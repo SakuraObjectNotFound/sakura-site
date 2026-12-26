@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "规姬献"
-description: "祠里钟声不断，姬献门前鹅羊鸡鸭叫成一片。郁离子为何把这两处热闹相提并论？"
+description: "天仙面前只供香烛，鬼伯祠里却日夜敲钟。郁离子听着姬献门前的喧闹，想起了哪一边？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
@@ -13,7 +13,6 @@ sourceDate: "14 世纪"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%A6%8F%E5%A7%AC%E7%8D%BB"
 weight: 204
 ---
-
 ## 原文
 
 郁离子谓姬献曰：“吾尝游汝、泗之间，见丛祠焉。其中为天仙，其左右为鬼伯。天仙之祠，香独之外无物，而鬼伯之祠，击钟、烹膻、明膏火，穷昼夜。今子之庭，无雨、旸、寒、暑皆如市，鹅、羊、鸭、鸡之声哑嚄嘈囋，不得闻人语，吾隐子之不能为天仙而为鬼伯也。”明年而败于匏瓜之墟，姬献死焉。

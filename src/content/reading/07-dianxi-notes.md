@@ -15,23 +15,29 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
 readBasisEn: "The editorial recommendation describes the author's fieldwork and the composition of the ten essays."
 readBasisZh: "编辑推荐介绍了作者的田野经历和十篇散文的构成。"
-authorNoteEn: "Four visits in ten years. My pencil starts under “ten years” and slides over to “four visits.” In between, even the guide might have taken a different road. How easily I could write “the place was still the same.” Where did I get that “still” when I’d been away for years?"
-authorNoteZh: "十年四访，我忍不住在“十年”底下画了条线，又把笔挪到“四次走访”。两趟之间，带路的人也许早换了条路。回来写一句“这里还是老样子”倒是很省事。可有几年我压根儿不在，哪来的这个“还”？"
-questionEn: "The ferry landing looks exactly as you drew it last time. Your guide says it’s been moved. Whose eyes would you trust in the opening of your travel essay?"
-questionZh: "故地重访，眼前的渡口与旧笔记一模一样，带路人却说早就迁过一回。游记开头你愿意先信哪双眼睛？"
+authorNoteEn: "Four visits in ten years. I underline “ten years,” then move my pencil to “four visits.” How many rainy seasons went by between trips? Even the guide might have changed routes. How easy to come back and write “the place was still the same.” Where did I get that “still” when I’d been away for years?"
+authorNoteZh: "“十年四访”，我在十年下面画了条线，想想又挪到四次。两趟之间隔着多少个雨季，带路的人兴许连走法都换了。回来写一句“这里还是老样子”多省事。可有几年我压根儿不在，哪来的这个“还”？"
+questionEn: "Your old sketch shows the ferry landing. Your guide says it has moved once since then, yet the view matches your drawing exactly. How would you open a travel essay in one sentence that keeps both clues in play?"
+questionZh: "旧笔记里画着渡口，这回带路人说它已经迁过一次，眼前的景象却和画里一模一样。游记开篇只留一句，怎么写能让两条线索都在？"
 publicDomain: false
 ---
-
 ## Four arrivals in western Yunnan
 
-Yang Yongkang's *Notes from Western Yunnan* gathers ten essays drawn from four visits over a decade. The [China Writers Network shortlist entry](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes extended fieldwork and records the book's attention to terrain, plants, animals, and local life.
+Yang Yongkang’s *Notes from Western Yunnan* brings together ten essays drawn from four visits over a decade. The [China Writers Network shortlist entry](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes his fieldwork and his attention to the terrain, plants, animals and local life.
+
+I’d pencil a four beside the ten in my notes. Starting the second essay needn’t mean starting the second trip. The same village can turn up in accounts of two different visits.
 
 ## Leave room for dates on the map
 
-Sketch a short route. When a place name recurs, pause before joining the two journeys. Write down the month, the travelling companion and the person who supplied the name. Leave a space wherever the book gives you no answer.
+Try putting these two made-up entries on a map.
 
-A path can be quite different in the rainy season. A guide saying that people once went this way would take the route back further still. Such small directions are worth lingering over in a field essay. The contents page orders the ten pieces. A place keeps its own time.
+- May. Went with my guide to Old Ferry to wait for a boat.
+- September. My guide told me he went to school at Old Ferry as a child.
+
+I invented the place and both entries for this map exercise. File both under Old Ferry by all means. But would you draw a school on your September map?
 
 ## The second time a name comes up
 
-Imagine seeing Old Ferry on a map. You might draw a river alongside it. On another visit someone says, “I went to school at Old Ferry.” The name now holds classrooms, a walk home and a group of friends. One preposition can make a place worth writing about twice.
+September is when you heard the remark. The schooldays belong to your guide’s childhood. Nothing says the building is still there. Put the date beside “told me” and the two times are easier to keep apart.
+
+Back in the book, when a place name turns up again, listen for who’s speaking this time. What year are we walking through? If the text gives no date, leave a space.

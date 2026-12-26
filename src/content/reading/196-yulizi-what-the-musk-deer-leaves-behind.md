@@ -15,13 +15,12 @@ readBasisEn: "The Chinese transcription follows the separate text. Both site tra
 readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "I expected a lesson in letting go. I ended up watching the hunter’s feet. The deer can throw the pouch away, but someone has to run after it for the escape to work. Before I advise anybody to give something up, I’d better know what their pursuer wants."
 authorNoteZh: "我以为故事会教人舍得放手，回头却盯住猎人跑的那几步。麝把东西扔出去，还得有人肯立刻去捡，这条命才能保住。劝别人“丢了就好”之前，我得先看准，追他的到底冲着什么来。"
-questionEn: "Suppose the hunter stays put and blocks the way out. How confidently would you offer Ziwen’s advice when you don’t know what the pursuer is after?"
-questionZh: "若猎人仍然守着退路，子文还会这样劝人舍财吗？在看不清对方来意时，你肯把这条劝告说到几分满？"
+questionEn: "Cover the sentence in which the hunter runs for the grass. Does Ziwen’s verdict still follow?"
+questionZh: "把猎人奔向草丛的那一句遮住，子文的感叹还说得通吗？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%B3%84%E4%BA%A1"
 weight: 196
 ---
-
 ## English translation
 
 Among the treasures of the southeast was musk from the Jing Mountains. A hunter in Jing went after a musk deer. Hard pressed, the deer tore out its musk pouch and flung it into the brush. The hunter darted after it. Away went the deer.

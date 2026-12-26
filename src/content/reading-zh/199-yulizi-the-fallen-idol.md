@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "巫鬼"
-description: "长者好心扶起神像，偏在这时，追查肇事者的鬼赶到了。"
+description: "老人来到祠里，见神像倒了，便上前扶起。偏巧鬼只看见了后半截。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
@@ -13,7 +13,6 @@ sourceDate: "14 世纪"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%B7%AB%E9%AC%BC"
 weight: 199
 ---
-
 ## 原文
 
 王孙濡谓郁离子曰：“子知荆巫之鬼乎？荆人尚鬼而崇祠，巫与鬼争神，则隐而臣其偶。鬼弗知其谁为之也，乃躠于其乡。乡之老往祠，见其偶之卧，醮而起焉。鬼见，以为是卧我者也，欧之踣而死。今天下之卧，弗可起矣，而不避焉，无益，只取尤耳！”

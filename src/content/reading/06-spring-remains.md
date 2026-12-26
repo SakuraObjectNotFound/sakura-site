@@ -21,7 +21,6 @@ questionEn: "On two successive days you photograph a flower in a crack in the pa
 questionZh: "连着两天拍到缝里开的小花，第二张照片却漏了那块能认路的砖。把两张照片排在一起，底下那行说明该怎么写？"
 publicDomain: false
 ---
-
 ## From the last days of winter to late spring
 
 Shen Shuzhi's essay collection follows a spring through small, observable changes. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes walks from late winter into the end of spring, with attention to tree blossoms, birds, and flowers appearing through concrete. It also links these observations to older Chinese writing and memories of food and home.
@@ -30,7 +29,7 @@ Shen Shuzhi's essay collection follows a spring through small, observable change
 
 After a walk in the park, describe one flower and give it a location you could find tomorrow. Try the third brick to the left of the bench or a chip in the kerb beside a drain. Next time, look for the brick first. If the flower has gone, you have your opening line.
 
-The book description mentions classical poetry and food remembered from home. When a poem appears, I would go back two lines. What smell, colour or sound brought the earlier day into this one? On tomorrow’s walk those two lines may be the first to come back.
+The book description mentions classical poetry and food remembered from home. When a poem appears, I would go back two lines. What smell, colour or sound brought the earlier day into this one? On the next walk, which comes back first, the poem or the smell?
 
 ## Put the calendar aside
 

@@ -15,23 +15,26 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html"
 sourceDate: "2026-09-02"
 readBasisEn: "The guide draws on the editorial recommendation and the published story overview."
 readBasisZh: "导读依据文学推荐及公开的故事介绍。"
-authorNoteEn: "In that imagined phone call, the mother coughs and her daughter lowers her voice. I’ve been wondering whether the operation could transfer that little cough. But play the daughter a recording and she might still murmur “Mum.” Would I really take that one word as proof the operation worked?"
-authorNoteZh: "就拿那通假想的电话来说，母亲轻咳一声，女儿就压低了嗓门。我光顾着琢磨手术能不能把那声咳嗽移过去。换成一段录音，女儿也许照样会小声应一句“妈”。凭这一声，我怎么敢说手术成了？"
-questionEn: "Suppose the recipient can recall a private conversation between mother and daughter. The daughter wants to stay in touch but won’t say “Mum.” What grounds would anyone else have for asking her to?"
-questionZh: "假如受体连母女俩私下说过的话都记得，女儿愿意继续来往，却不肯叫“妈”，旁人有理由劝她改口吗？"
+authorNoteEn: "I got so caught up in whether the operation could transfer the mother’s cough that I nearly marked my imaginary experiment a success when the daughter lowered her voice. But why would the daughter’s half of that exchange have to wait for an operation? She’d learnt it long ago."
+authorNoteZh: "我光顾着琢磨母亲的那声咳嗽能不能移过去。等女儿压低了嗓门，我差点就给这场假想的试验记了个“成功”。可女儿那一半反应，哪儿用得着等手术？她早学会了。"
+questionEn: "Suppose the recipient recalls a private conversation between mother and daughter. The daughter wants to stay in touch but won’t say “Mum.” Writing up their meeting, would you open with “mother and daughter” or ask the daughter what she’d like to call the person opposite her?"
+questionZh: "假如受体记得母女俩私下说过的话，女儿也愿意继续来往，偏偏不肯叫“妈”。要替她们把这次会面写下来，第一句就用“母女俩”，还是得先问女儿愿意怎么称呼眼前这个人？"
 publicDomain: false
 ---
-
 ## A future told in alternating voices
 
-Mu Ming's near-future story *Imprint* places memory science beside a relationship between a mother and daughter. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes a proposed procedure that transfers deep response patterns into a human-shaped recipient.
+Try writing down two things separately. A daughter remembers her mother’s birthday. A daughter hears her mother cough and immediately lowers her voice. Ask for a date and you can hear the answer. The daughter might have spoken several sentences in a softer voice before she even noticed.
+
+I made up those examples while reading about Mu Ming’s near-future story *Imprint*. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes an imagined procedure that transfers deep response patterns into a human-shaped recipient. The mother studies memory and eventually chooses to undergo the procedure herself.
 
 ## Listen between sections
 
-Chen Zeyu describes a story that alternates between mother and daughter. The mother studies memory and chooses to undergo the procedure herself. Consider two everyday experiences. You remember your mother’s birthday. You lower your voice the instant you hear hers. What kind of memory is at work in each?
+Chen Zeyu’s recommendation describes the alternation between the mother’s story and the daughter’s. If you have the story, find a change of speaker. Write down whose experience we follow on each side of that break.
 
-With the magazine to hand, choose a change of viewpoint. Put the last line of one section and the opening of the next at opposite ends of a sheet. How much time separates them? Who already knows the outcome of the procedure and who is still waiting for an answer? The change of speaker gives the reader a different place to stand.
+Check the timing too. When the first speaker made her decision, did she know what the next speaker is telling us? If she didn’t, cover the next page and read her decision again. Which of your worries could she have known nothing about at the time?
 
 ## An imaginary phone call
 
-A daughter hears her mother’s familiar cough on the phone and lowers her voice. Play a recording of the cough and she might do it again. I would like to know about the day she learned that gesture. Which of the two carries the memory of their life together?
+Back to that little cough. Suppose what the daughter hears over the phone is a recording. She lowers her voice all the same.
+
+Before writing “she remembers,” give that “she” a name. It’s the daughter’s voice we’ve heard change. The call has yet to tell us what the recipient retained.

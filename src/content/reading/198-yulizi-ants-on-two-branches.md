@@ -15,13 +15,12 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "I want to hurry the ants on the south branch along. Then I see the ones on the north branch running south and turn back to the opening. The ants have been hollowing out the trunk all this time. I’ve spent so long picking a branch for them I forgot to look at the tree."
 authorNoteZh: "我还在替南枝那队着急，恨不得催它们跑快些。读到北枝那队正往南跑，我又翻回开头。树干叫它们掏得一天比一天朽。我替它们挑了半天树枝，怎么没顾上看一眼这棵树？"
-questionEn: "Suppose you were telling the story to someone busy directing the ants to safety. Which line near the start would you ask them to read again?"
-questionZh: "要把故事讲给只顾着替蚂蚁指路的人听，你会请他回头再读开头哪一句？"
+questionEn: "Suppose the tale ended as the ants reached a patch the fire had yet to touch. What title would you give their escape? Would it survive the last sentence?"
+questionZh: "若故事停在蚂蚁刚挪到火还没烧着的地方，你准备给这次逃难取个什么题目？补上末句，还用得成吗？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%9E%98%E5%9E%A4"
 weight: 198
 ---
-
 ## English translation
 
 In a fold of South Mountain stood a great tree full of ants. They tunnelled through its heart and piled the earth outside. The tree rotted and the ants multiplied, spreading to the boughs on its north and south sides, their mounds rising in lumps. One day a wildfire reached the tree. The southern ants ran north and the northern ants ran south. Those that could scarcely move crept to whatever patch the flames had yet to reach. Soon the whole tree burned. Not one ant survived.

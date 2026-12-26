@@ -15,13 +15,12 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E5%8C%86%E5%8C%86"
 sourceDate: "1922-03-28"
 readBasisEn: "The Wikisource transcription retains the closing date. The English translation is new to the Reading Room."
 readBasisZh: "依据维基文库简体转录的完整原文，保留文末落款。英文为阅读室新译。"
-authorNoteEn: "At the basin and the rice bowl I’m still thinking I could save a few minutes if I hurried. Then he reaches out and the day goes right past the hand trying to stop it. There goes my careful accounting. What would I do with those minutes if I got them back? That’s a question I’d like to answer slowly."
-authorNoteZh: "读到水盆和饭碗，我还想，手脚快一点，兴许能省下几分钟。等他伸出手，日子又从那只手边过去，我这番精打细算就有点站不住了。真省出几分钟来，我想拿它做什么？这回倒该慢一点答。"
-questionEn: "Suppose you really could save ten minutes tomorrow morning. What would you do with them that you keep saying you have no time for?"
-questionZh: "明早真能省出十分钟，哪件一直嫌来不及的事，值得拿这十分钟去做？"
+authorNoteEn: "Time lost washing and eating? Easy. I’ll hurry. Then he covers his face and sighs, and for once I stop to sigh with him. Oh dear. The new day has slipped past in that very sigh. I go back and read the sentence again. Counting the second reading, I’ve spent longer in his sigh than he did."
+authorNoteZh: "洗手吃饭耽误了工夫，我还挺有办法，快点就是了。读到“我掩着面叹息”，总算肯停下来陪他叹口气。坏了，新来的日子偏从这一声里闪过去。我又倒回去读了一遍。算上这一遍，我在这声叹息里待得比他还久。"
+questionEn: "“You who are wise, tell me” comes near the beginning and again at the end. If you were reading to someone, would you say it the same way the second time?"
+questionZh: "开头和结尾都有一句“你聪明的，告诉我”。若请你读给一个人听，第二遍还会用第一遍的口气吗？"
 publicDomain: true
 ---
-
 ## English translation
 
 The swallows go away and come back. The willows wither and turn green again. The peach blossoms fall and bloom once more. You who are wise, tell me why our days never come back once they are gone. Has someone stolen them? Who was it, and where are they hidden? Or did they run away on their own? Where could they be now?

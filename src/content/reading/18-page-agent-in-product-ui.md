@@ -15,25 +15,28 @@ sourceUrl: "https://github.com/alibaba/page-agent"
 sourceDate: "2026-12-11 · reviewed"
 readBasisEn: "Capabilities are checked against Alibaba’s PageAgent repository. The report filter is our own example."
 readBasisZh: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
-authorNoteEn: "Say a single instruction narrows a week’s worth of failed imports to one row. I’m about to applaud when I notice “36 selected.” I could easily have left those boxes ticked on the previous page myself. The agent is quicker at clicking. Can it spot that 36 a second before I do?"
-authorNoteZh: "假设一句话就把整周的导入失败记录筛成了一行。我正想夸它，抬头看见“已选 36 项”。换我自己点，没准也忘了上一页还打着勾。它比我点得快，能不能也早我一秒看见那个 36？"
-questionEn: "The user says “Export these.” One row is visible, but the toolbar says “36 selected.” Before changing any checkboxes, what one question could the agent ask to find out which rows the user wants?"
-questionZh: "用户说“把这些导出来”，眼前只看得见一行，工具栏却显示选了 36 项。先不动那些勾，助手该怎么问一句，才能弄清用户要哪几行？"
+authorNoteEn: "I meant to test whether the agent understood “the past week.” I came unstuck on “these.” With just one row in front of me I could say it with complete confidence. Scroll up a little, show me those 36 ticks and I’ll need to start my sentence again."
+authorNoteZh: "我本来想考助手认不认得“过去一周”，结果自己先栽在“这些”两个字上。盯着表里唯一的一行，我敢说得特别响亮。把屏幕往上挪一点，瞧见那 36 个勾，我就得把话收回来重说。"
+questionEn: "The user clarifies, “Just the one row I can see,” but wants to keep the earlier selection of 36. If the export button only works on ticked rows, what change to that selection should the assistant explain before acting?"
+questionZh: "用户补了一句“就要眼前这一行”，又怕丢了先前勾好的 36 项。如果导出按钮只认勾选，助手动手前该说明哪一步会改变原来的选择？"
 publicDomain: false
 ---
-
 ## A setting where the interface already exists
 
-Picture asking a reporting page to show failed imports from the past seven days. The product already has a date selector, a status filter and an Apply button. A natural-language layer could set those controls and leave the resulting query visible. The person still has the familiar page to inspect and adjust.
+You’ve ticked 36 items across several pages of an import log. Now you ask a web assistant to show the failed imports from the past week. It sets the dates, selects “Failed” and clicks Apply. One row remains.
 
-The [PageAgent repository](https://github.com/alibaba/page-agent) explains how the application describes its controls to a model using text derived from the DOM. For a workflow that crosses tabs, check the capabilities of the optional browser extension as well.
+The [PageAgent repository](https://github.com/alibaba/page-agent) explains how the assistant finds its way around a page. Browsers have a structured representation of the page, including buttons and input fields, called the DOM. The software turns relevant parts into text the model can use to choose controls and fill in dates. For work across tabs, check what the browser extension supports.
 
 ## Give read and write actions different stopping points
 
-Searching and arranging a report can produce a preview right away. Publishing an announcement or deleting a record should end at the same confirmation step the product normally requires. On the server, enforce the same authorization and validation whether a person clicked the control or the agent did. If the page sends HTML or text from a model back to the application, treat it as untrusted input.
+Now say “Export these.” Look up at the toolbar. If it still says “36 selected,” should the assistant give you the one visible row or the 36 items you chose earlier?
+
+This is a made-up example. Whether a filter preserves selections depends on the table. Test it by comparing the request, the visible row count and the selected count. If the scope is unclear, leave the selections intact and ask.
+
+Keep the product’s existing confirmation step for actions such as publishing notices or deleting records. The server still needs to validate permissions and parameters. Treat model-generated text and HTML as untrusted input.
 
 ## Test it on a workflow that people already know
 
-Pick three tasks and record their completion time with the existing interface. For each agent run, note whether it selected the intended control, whether the user had to correct the result, and what it does when a button moves or a permission is missing. The failure mode matters as much as a successful demo: a user should be able to continue from the visible page.
+Do the job by hand. Restore the same selection and try again with the assistant. Which records did each run export? Timing alone could give first prize to the one that delivered the wrong file.
 
-An explicit API still makes sense for structured operations that already have a reliable endpoint. The [Spring AI tool-calling article](/blog/spring-ai-tool-calling-java/) provides a useful comparison for teams deciding which path fits a particular action.
+Finally try an account without export permission. After the refusal, can the user still see the filters and selections? Where can they pick up the task? For operations with clear parameters and a reliable API, compare the direct approach in the [Spring AI tool-calling article](/blog/spring-ai-tool-calling-java/).

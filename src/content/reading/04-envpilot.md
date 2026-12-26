@@ -15,33 +15,34 @@ sourceUrl: "https://arxiv.org/abs/2609.07357"
 sourceDate: "2026-09-07"
 readBasisEn: "The abstract reports a 75% Pass@1 score on the 112 instances in AES-Bench."
 readBasisZh: "依据论文摘要和基准说明。75% 的 Pass@1 对应 AES-Bench 中的 112 个实例。"
-authorNoteEn: "“Install the dependencies and it runs.” Tomorrow I might find that perfectly clear. Six months from now, on a clean machine, good luck to me guessing the JDK. Of those hundreds of saved experiences, I’d pick one that’s gone stale and see how long the agent keeps following it."
-authorNoteZh: "“装好依赖就能跑。”这句要是留给明天的我，我大概还挺满意。隔半年换台干净机器，光是猜当时用的哪个 JDK 就够喝一壶。六百多条经验里，我最想挑一条已经过期的，看看助手碰壁以后还会不会接着照抄。"
-questionEn: "The same fix still comes to the rescue in one project and reliably breaks another. What would the agent have to find in a repository before you’d let it retrieve that fix?"
-questionZh: "同一条记录在老项目还能救急，在新项目却一用就错。仓库里得先看到什么，你才肯让助手把它翻出来？"
+authorNoteEn: "“Changed versions. Works now.” Six months later I’d be cursing whoever wrote that note. Then I’d see my own name and start digging for what I actually changed. Next time I’ll leave out “works now.” That ought to free up room for a command."
+authorNoteZh: "“换了版本就好了。”隔了半年翻到这一句，我准得怨写笔记的人太懒。等看见署名是自己，大概要先去查查当时到底换了什么。下回少写一句“好了”，那点地方正好够放条命令。"
+questionEn: "The old note only promises a successful compile. This time the build compiles too, but the tests immediately report a missing system library. Would you extend the note or start a separate one? How much should the agent retrieve next time it only needs help compiling?"
+questionZh: "旧笔记只说编译通过。这次编译也过了，测试却一启动就报缺少系统库。该给旧笔记补一句，还是另开一条？下回只碰到编译问题，助手该读到哪儿为止？"
 publicDomain: false
 ---
-
 ## Why software setup repeats
 
-Preparing a repository can involve runtime versions, system packages, language dependencies, environment variables, generated files, and commands that must run in a particular order. Project documentation covers some of these details. Others appear only after a command fails. An agent that starts each setup from scratch may repeat the same exploration across related projects.
+A new colleague opens a repository and asks which JDK to install. The old setup note says, “Changed versions. Works now.”
 
-The [EnvPilot paper](https://arxiv.org/abs/2609.07357) studies whether an agent can reuse experience from earlier setup attempts. It stores information from execution trajectories in a structured memory and retrieves relevant guidance during a new task. The system begins with 667 curated experiences and adds a retrieval step to connect past cases to a current repository.
+Which version did we start with? Did we switch the JDK or Maven? Did we get as far as compiling the project or did we run the tests too?
+
+The [EnvPilot paper](https://arxiv.org/abs/2609.07357) asks how much of that detective work an agent can spare the next person. Its system starts with 667 curated records of earlier tasks. Given a new repository, it looks up records that fit the current conditions and draws on them to decide what to try. That first lookup is called retrieval.
 
 ## Experience needs context
 
-A remembered fix is useful when its conditions travel with it. A Java project may need a particular JDK and Maven combination; a Python project may depend on a system library that a lockfile cannot install. A note such as “install the missing package” may help on one machine and fail on another. A reusable record should include repository signals, tool versions, commands, the observed failure, and final verification.
+Try expanding the old note like this. It’s an example for a team keeping its own records.
 
-EnvPilot's retrieval design matters because similarity can surface a misleading recipe. Context-aware retrieval aims to connect a past trajectory to the current task. Structured experience gives the agent a way to combine setup strategies that have been checked in earlier runs.
+Compilation failed. The JDK in use in the terminal differed from the one required in the project instructions. Switched to the specified version and reran the same compile command. Compilation passed. Tests not run.
+
+Our colleague can now see which two versions to compare. If they already match, there’s good reason to set this note aside. Save the actual versions, original command and error message alongside it so the comparison is possible.
 
 ## Reading the benchmark result
 
-The paper introduces AES-Bench, a benchmark with 112 real GitHub instances across nine programming languages. The authors report a 75% Pass@1 success rate for EnvPilot and say structured experience and context-aware retrieval both contribute to its performance. Pass@1 records whether the first attempt passes the benchmark's checks. The figure describes this task set and evaluation procedure.
+The authors introduce AES-Bench, with 112 instances drawn from real GitHub repositories across nine programming languages. Those 112 instances are the test questions. The 667 records are earlier experiences available to the system.
 
-A benchmark result provides a reason to study experience reuse; a team still needs a local trial. Repository versions, operating systems, hidden dependencies, and test commands shape setup success. A practical comparison should include clean-container builds, execution time, repeated attempts, and the quality of the final environment.
+The paper reports a Pass@1 of 75%. A task counts as a success here only if the first attempt passes the benchmark checks. The authors credit both the structure of the records and retrieval informed by the current context. Results on your own projects will depend on repository versions, system environments and what counts as passing.
 
 ## Turning setup logs into team knowledge
 
-Teams can start with a small library of verified setup records. Store each record beside its repository or in an internal knowledge base with an owner, date, environment, commands, and validation result. Let an agent retrieve the records and show which one it used. When a setup step changes, update the entry and keep its history.
-
-This approach turns trial and error into reviewable experience. Engineers can ask why the agent chose a particular entry and correct any stale commands. If they encounter a case the entry didn’t cover, they can add the results of their latest check.
+Start with a familiar repository in a clean environment. Before the agent makes any changes, ask it to identify the record it chose and the evidence in the current repository for using it. Save the command that eventually passed. If all you ran was the compiler, stop at “compiled successfully.”

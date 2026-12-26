@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "小人"
-description: "花钱便能开箱看个稀奇。县令却想问清楚，箱里的孩子从哪儿来？"
+description: "投一枚钱，孩子就从盒里出来唱曲。县令把盒子要进衙门，想听他讲讲自己从哪儿来。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
@@ -13,7 +13,6 @@ sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC05%E5%8D%B7#%E5%B0%8F%E4%BA%BA"
 weight: 192
 ---
-
 ## 原文
 
 康熙间，有术人携一榼，榼中藏小人，长尺许。投以钱，则启榼令出，唱曲而退。至掖，掖宰索榼入署，细审小人出处。初不敢言；固诘之，始自述其乡族。盖读书童子，自塾中归，为术人所迷，复投以药，四体暴缩；彼遂携之，以为戏具。宰怒，杀术人。留童子，欲医之，尚未得其方也。

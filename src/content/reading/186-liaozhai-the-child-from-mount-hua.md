@@ -3,8 +3,8 @@ category: "short-fiction"
 publicDomain: true
 titleEn: "The Child from Mount Hua"
 titleZh: "龙"
-descriptionEn: "Wang raised a boy he found in a field. Four or five years later a monk filled a bowl with water, and a different account of those years emerged."
-descriptionZh: "王茂才把田边捡来的孩子养了四五年。和尚往钵里一注水，那些年忽然有了另一种说法。"
+descriptionEn: "After four or five years with Wang, the boy vanishes at the sight of a monk. The monk tells Wang where the boy came from, then takes out a bowl."
+descriptionZh: "王家养了四五年的孩子，一见和尚就躲得无影无踪。和尚说罢孩子的来历，取出一只钵。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"
@@ -21,7 +21,6 @@ sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E9%BE%8D"
 weight: 186
 ---
-
 ## English translation
 
 Wang Maocai, a countryman from Boyi, went out early to tend his fields. There on the bank between the plots he found a boy of four or five, round-faced and handsome, with a ready laugh and a clever tongue. Wang took him home and raised him as his son. There was something uncanny about the child’s quickness.

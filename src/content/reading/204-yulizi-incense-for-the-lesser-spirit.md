@@ -1,10 +1,10 @@
 ---
 category: "chinese-fables"
 publicDomain: true
-titleEn: "Incense for the Lesser Spirit"
+titleEn: "Incense for the Immortal, Bells for the Spirit Lords"
 titleZh: "规姬献"
-descriptionEn: "Bells ring at the shrines and animals clamour in Ji Xian’s courtyard. Why does Yulizi hear a warning in the noise?"
-descriptionZh: "祠里钟声不断，姬献门前鹅羊鸡鸭叫成一片。郁离子为何把这两处热闹相提并论？"
+descriptionEn: "Incense and candles for the immortal, bells day and night for the spirit lords. Which shrine does Ji Xian’s noisy courtyard bring to Yulizi’s mind?"
+descriptionZh: "天仙面前只供香烛，鬼伯祠里却日夜敲钟。郁离子听着姬献门前的喧闹，想起了哪一边？"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -21,7 +21,6 @@ sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%A6%8F%E5%A7%AC%E7%8D%BB"
 weight: 204
 ---
-
 ## English translation
 
 Yulizi said to Ji Xian, “Between the Ru and Si rivers I saw a cluster of shrines. A heavenly immortal stood in the centre, spirit lords on either side. Only incense and candles stood before the immortal. At the other shrines bells rang, meat boiled and oil lamps burned all day and all night. Look at your courtyard. Rain or shine, heat or cold, it is a marketplace. Geese, sheep, ducks and chickens make such a din you cannot hear people speak. I fear I know which of those shrines is yours.” The following year Ji Xian was defeated at Paogua and died there.

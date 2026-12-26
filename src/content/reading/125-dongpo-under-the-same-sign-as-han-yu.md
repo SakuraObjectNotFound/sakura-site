@@ -21,9 +21,10 @@ sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E9%80%80%E4%B9%8B%E5%B9%B3%E7%94%9F%E5%A4%9A%E5%BE%97%E8%AC%97%E8%AD%BD"
 weight: 125
 ---
-
 ## English translation
 
 Han Yu wrote, “On the day I was born the moon lodged in the Southern Dipper.” That puts his House of the Body in Capricorn. Mine is the House of Life in the same sign. We have both come in for a remarkable amount of abuse and praise. A shared complaint, I dare say.
 
 [Background on the astrological allusion (p. 70)](https://nagoya.repo.nii.ac.jp/record/31104/files/k13377_thesis.pdf#page=70)
+
+If the astrological terms are unfamiliar, start at the end. It’s easy to see how abuse could be a complaint two people share. How did praise get on the list of symptoms? Now read “a shared complaint” once more.

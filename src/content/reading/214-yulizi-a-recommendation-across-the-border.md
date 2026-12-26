@@ -3,8 +3,8 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "A Recommendation Across the Border"
 titleZh: "淳于獝入赵"
-descriptionEn: "The governor of Xihe helps a man rejected in Wei become a general in Zhao. Why does Gongyi fear for Wei’s reputation?"
-descriptionZh: "西河守把魏国不用的人引荐到赵国，认定这会拖累邻国。公仪子为何反倒替魏国担心？"
+descriptionEn: "The governor of Xihe expects Zhao to suffer for taking a general Wei turned down. Gongyi fears Zhao will come to look down on Wei."
+descriptionZh: "西河守把魏国不用的人荐给赵国做将军，等着看赵国吃亏。公仪子却怕赵人从此看轻魏国。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -21,9 +21,8 @@ sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E6%B7%B3%E4%BA%8E%E7%8D%9D%E5%85%A5%E8%B6%99"
 weight: 214
 ---
-
 ## English translation
 
-Gongyi governed Wei. A man of Wei named Chunyu Xu offered his intelligence and talents. Gongyi tried him, judged him unequal to the work and dismissed him. In Xihe the governor arranged an introduction to Zhao, where Chunyu was made a general. “He is bound to cause Zhao grief,” the governor told Gongyi. “Zhao’s grief is Wei’s gain.” Gongyi’s face fell. “On your own account this is cause for Wei to feel shame. You Yu came from the Rong. Duke Mu of Qin employed him, and his ability taught the people of Qin to respect the Rong. I fear the people of Zhao will judge Wei by the man you have sent.”
+Gongyi governed Wei. A man of Wei named Chunyu Xu offered his intelligence and talents. Gongyi tried him, judged him unequal to the work and dismissed him. In Xihe the governor arranged an introduction to Zhao, where Chunyu was made a general. “He is bound to cause Zhao grief,” the governor told Gongyi. “Zhao’s grief is Wei’s gain.” Gongyi’s face fell. “On your own account this is cause for Wei to feel shame. You Yu came from the Rong. Duke Mu of Qin employed him, and his ability taught the people of Qin to respect the Rong. I fear the people of Zhao will look down on Wei because of the man you have sent.”
 
 [Compare volume 3 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/03%E5%8D%B7)

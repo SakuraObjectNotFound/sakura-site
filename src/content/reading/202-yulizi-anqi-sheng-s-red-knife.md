@@ -15,13 +15,12 @@ readBasisEn: "The classical text follows the linked edition. Both translations w
 readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "By the time Huang makes off with the red knife I realise I’ve been watching the blade too. Reading has one advantage. When the tiger springs I can still turn back a page and check whose hand was holding the knife."
 authorNoteZh: "黄公把红刀拿走，我才发现，自己也只顾着看刀了。读书倒有一样便宜，老虎扑过来，我还能往前翻一页，看看刀原先在谁手里。"
-questionEn: "Someone offers a fortune for the knife after the demonstration. From what you saw, what could you promise the buyer?"
-questionZh: "有人看完这场表演，打算重金买刀。只凭你在场时看到的那一幕，能向买刀的人保证哪件事？"
+questionEn: "Huang says, “Now that I have the knife, I can…” The fisherman says, “Since I found the jade, I must…” Finish both sentences. Which part would you have trouble vouching for?"
+questionZh: "黄公说“刀在我手上了，所以……”，蔡人说“玉是我捞着的，所以……”。替两人把话接完，哪一截最难替他们作证？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%AE%89%E6%9C%9F%E7%94%9F"
 weight: 202
 ---
-
 ## English translation
 
 On Mount Zhifu, Anqi Sheng attained the Way. A flick of his red blade sent a tiger left or right. It came and went as obediently as a child. Old Huang of the Eastern Sea watched with envy. Surely the blade held the secret. He slipped it away and hung it at his own belt. When a tiger crossed his path he drew the blade to fend it off. The tiger ate him.

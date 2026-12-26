@@ -21,7 +21,6 @@ questionEn: "Suppose there’s enough of the harvest left for one last bag. Woul
 questionZh: "收成只够再包一份。这一包，留给一起种花生的人，还是送给连这点钱也舍不得花的邻居？"
 publicDomain: true
 ---
-
 ## English translation
 
 Behind our house lay half a mu of spare ground. “It seems such a waste to let it go wild,” Mother said. “Since you're all so fond of peanuts, why don't we clear it and grow some?” My brothers and sisters and I, along with the young girls in the household, were delighted. Some bought seed, some turned the soil and some watered the plot. A few months later, there really was a crop.
@@ -47,3 +46,5 @@ The weather was poor that evening, yet Father came, which was a rare treat. “D
 We talked until late into the night before we parted. The peanut dishes were all gone, but Father's words are still impressed on my heart.
 
 **Translator’s note** · The little word of surprise at harvest is easy to pass over. Before they dug up the peanuts, how sure were these young gardeners that they’d have a harvest at all?
+
+In the Chinese text an older spelling, 底, does the work of today’s possessive 的 in “our new peanuts” and “Father’s words.” The food was gone in a night. Retelling the story, the child can still remember who first pointed out that peanuts yield oil.

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "龁石"
-description: "石头也有滋味？偏有个人尝得出，惦记老母，又从山里回了村。"
+description: "马夫把白石对着太阳一照，便知酸甜苦咸。下山去看老母亲，他还吃得惯家里的饭吗？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
@@ -13,7 +13,6 @@ sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC02%E5%8D%B7#%E9%BD%95%E7%9F%B3"
 weight: 174
 ---
-
 ## 原文
 
 新城王钦文太翁家，有圉人王姓，幼入劳山学道。久之，不火食。惟啖松子及白石，遍体生毛。既数年，念母老归里，渐复火食，犹啖石如故。向日视之，即知石之甘苦酸咸，如啖芋然。母死，复入山，今又十七八年矣。
