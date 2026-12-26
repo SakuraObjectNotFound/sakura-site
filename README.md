@@ -12,10 +12,16 @@ Site: **https://objectnotfound.top** · 中文说明: [README.zh-CN.md](README.z
 
 ## Stack
 
-- Astro 5 + Markdown content collections
+- Astro 7 + Node.js 24 + Markdown content collections
 - Plain CSS, no client framework
 - Cloudflare Workers Static Assets
 - Optional Google AdSense
+
+## Build and search checks
+
+Use the Node release in `.node-version`. CI runs the content, rendered page and Worker checks. Run `npm run test:backend` with Python 3.13 to check the community service and search index. The build checks internal article links against the emitted pages and validates chapter fragments. Keep historic paths in the redirect map for returning readers.
+
+The `svgo@4.1.0` override pins the selector parser used by the build. Run `node --test tests/svg-pipeline.test.mjs` and a clean build when updating it. Review the override when SVGO ships the corresponding dependency updates.
 
 ## Quick start
 

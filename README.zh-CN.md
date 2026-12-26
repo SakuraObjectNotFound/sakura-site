@@ -12,10 +12,16 @@
 
 ## 技术栈
 
-- Astro 5 + Markdown content collections
+- Astro 7 + Node.js 24 + Markdown content collections
 - 纯 CSS，无客户端框架
 - Cloudflare Workers Static Assets
 - 可选 Google AdSense
+
+## 构建和检索检查
+
+Node 版本见 `.node-version`。CI 检查双语内容、生成页面和 Worker。在 Python 3.13 环境执行 `npm run test:backend`，可运行社区与检索两套测试。文章内链需要直接指向公开页面，章节标识必须存在。旧书签继续使用跳转映射。
+
+`svgo@4.1.0` 的依赖版本在 `package.json` 里单独指定。升级时运行 `node --test tests/svg-pipeline.test.mjs`，再从干净目录构建。上游项目更新选择器依赖后，复查这些版本约束。
 
 ## 本地运行
 

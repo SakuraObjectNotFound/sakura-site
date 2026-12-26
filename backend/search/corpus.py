@@ -98,6 +98,10 @@ def prepare(db):
         PRAGMA journal_mode=WAL;
         CREATE TABLE IF NOT EXISTS refresh(source TEXT PRIMARY KEY, digest TEXT, checked INTEGER);
         CREATE TABLE IF NOT EXISTS catalog(lang TEXT PRIMARY KEY, digest TEXT);
+        CREATE TABLE IF NOT EXISTS site_cache(
+            lang TEXT, url TEXT, revision TEXT NOT NULL, body TEXT NOT NULL,
+            PRIMARY KEY(lang, url)
+        );
         CREATE VIRTUAL TABLE IF NOT EXISTS docs USING fts5(
             headline, body, source UNINDEXED, lang UNINDEXED, title UNINDEXED,
             snippet UNINDEXED, url UNINDEXED, published UNINDEXED
@@ -155,48 +159,77 @@ class Article(HTMLParser):
 
 
 def sync_site(db, lang):
-    # The existing reader catalogue is enough. No Worker or public export is required.
     raw = download(SITE + "/reader-index/" + lang + ".json", 3_000_000)
-    digest = hashlib.sha256(raw).hexdigest()
+    digest = hashlib.sha256(b"pages-v2:" + raw).hexdigest()
     previous = db.execute("SELECT digest FROM catalog WHERE lang=?", (lang,)).fetchone()
     if previous and previous[0] == digest:
         with db:
             db.execute("UPDATE refresh SET checked=? WHERE source=?", (int(time.time()), lang))
         return
-    current = {url: (title, body, date) for url, title, body, date in db.execute(
-        "SELECT url,title,snippet,published FROM docs WHERE source=?", (lang,))}
-    rows = []
-    pending = False
-    budget = 5
+
+    # Account for pages retired by a guide and sample URLs retired by the labs.
+    pages, retired = {}, set()
+    base = "/zh/" if lang == "zh" else "/"
     for item in json.loads(raw):
         if not re.fullmatch(r"(blog|reading):[a-zA-Z0-9_-]+", item["id"]):
             raise ValueError("unexpected article id")
-        path = ("/zh/" if lang == "zh" else "/") + item["id"].replace(":", "/") + "/"
-        title, date = item["title"], item["date"]
-        url = SITE + path
+        kind, slug = item["id"].split(":")
+        section = SITE + base + kind + "/"
+        url = section + slug + "/"
+        if item.get("record") is True:
+            retired.add(url)
+            continue
+        if url in pages:
+            raise ValueError("repeated page")
+        pages[url] = item
+        for chapter in item.get("chapters", []):
+            if chapter and re.fullmatch(r"[a-z0-9-]+", chapter[0]):
+                retired.add(section + chapter[0] + "/")
+
+    current = {url: (title, body, date) for url, title, body, date in db.execute(
+        "SELECT url,title,snippet,published FROM docs WHERE source=?", (lang,))}
+    if not pages or len(pages) < len(current.keys() - retired) * 0.8:
+        raise ValueError("incomplete catalog")
+
+    cache = {url: (revision, body) for url, revision, body in db.execute(
+        "SELECT url,revision,body FROM site_cache WHERE lang=?", (lang,))}
+    rows, missing = [], []
+    for url, item in pages.items():
         author = item.get("byline")
         prefix = author + " · " if author else ""
-        old_title, body, old_date = current.get(url, ("", "", ""))
-        if not body or title != old_title or not body.startswith(prefix) or (previous and date != old_date):
-            if not budget:
-                pending = True
-                if not body:
-                    continue
-                title, date = old_title, old_date
-            else:
-                budget -= 1
-                page = Article()
-                page.feed(download(url, 2_000_000).decode("utf-8"))
-                if not page.excerpt():
-                    raise ValueError("empty article")
-                body = prefix + page.excerpt()
-        rows.append(dict(title=title, text=body, href=path, date=date))
-    if len(rows) < len(current) * 0.8:
-        raise ValueError("incomplete catalog")
+        title, date = item["title"], item["date"]
+        revision = json.dumps([title, date, prefix, item.get("revision")], ensure_ascii=False)
+        old_revision, body = cache.get(url, (None, ""))
+        if old_revision != revision:
+            old_title, body, old_date = current.get(url, ("", "", ""))
+            if (item.get("revision") or not body or title != old_title or
+                    not body.startswith(prefix) or (previous and date != old_date)):
+                missing.append((url, revision, prefix))
+                continue
+        rows.append(dict(title=title, text=body, href=url[len(SITE):], date=date))
+
+    # Persist successful downloads across rounds. Readers keep the last complete index.
+    if missing:
+        for url, revision, prefix in missing[:5]:
+            page = Article()
+            page.feed(download(url, 2_000_000).decode("utf-8"))
+            if not page.excerpt():
+                raise ValueError("empty article")
+            body = prefix + page.excerpt()
+            with db:
+                db.execute("INSERT OR REPLACE INTO site_cache VALUES (?,?,?,?)",
+                           (lang, url, revision, body))
+            item = pages[url]
+            rows.append(dict(title=item["title"], text=body, href=url[len(SITE):], date=item["date"]))
+        if len(missing) > 5:
+            return
+
+    rows.sort(key=lambda row: row["href"])
     ingest(db, lang, json.dumps(rows, ensure_ascii=False).encode())
-    if not pending:
-        with db:
-            db.execute("INSERT OR REPLACE INTO catalog VALUES (?,?)", (lang, digest))
+    with db:
+        db.executemany("DELETE FROM site_cache WHERE lang=? AND url=?",
+                       ((lang, url) for url in cache.keys() - pages.keys()))
+        db.execute("INSERT OR REPLACE INTO catalog VALUES (?,?)", (lang, digest))
 
 
 def refresh():

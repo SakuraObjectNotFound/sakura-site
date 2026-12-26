@@ -1,0 +1,108 @@
+---
+title: "How one redirect can stall an entire search update on this site"
+description: "A reader catalogue held 2,427 records and only 285 standalone pages. Reproduce the mismatch locally, then try a resumable SQLite refresh."
+pubDate: "2026-12-26"
+firstPublished: "2026-12-26"
+tags: ["SQLite", "Search", "Python", "Engineering"]
+featured: false
+draft: false
+summaryZh: "阅读目录有 2,427 条记录，应该抓正文的只有 285 条。用一次本地复现和一份 SQLite 练习，看懂分类、断点续取和整批切换。"
+---
+
+While reviewing search after this site’s article mergers, I found two apparently conflicting lists. The Chinese reader catalogue from the December 22 build contained 2,427 records. Articles and Reading Room pages together came to 285. The gap of 2,142 matched the comparison samples in the labs exactly.
+
+This is a local reproduction using the repository and built pages. Production GCP index health requires separate service logs. Browser search and the question-answering service also take different paths. The former can read the catalogue directly. The latter needs a passage from each page.
+
+## Reduce 2,427 rows to two
+
+The earlier synchroniser constructed a page URL from each record ID. Its downloader confined itself to the original URL and surfaced redirects to its caller. A retired sample URL returns a permanent redirect to the lab. Two entries reproduce the interaction.
+
+I supplied a fictional sample marked `record: true` followed by a standalone reading. A test double raised an exception representing the first URL’s 301 and supplied normal HTML for the second. Starting with an empty in-memory database, the earlier sync function indexed zero articles. Filtering the sample and replaying the same input produced one.
+
+This demonstrates a failed refresh. An existing index can keep returning old articles and make the service look healthy. A more revealing check is to query a distinctive phrase from a newly published title.
+
+## A real network failure can still happen
+
+Suppose the first new article arrives and the connection fails on the second. Restarting from scratch wastes the first download. Clearing the serving table before fetching the second would expose a partial catalogue.
+
+I split persistence into two stages. Save each successful download immediately. Once the requested pages are ready, switch the serving table in a single transaction. Save the following exercise as `refresh_test.py` and run `python refresh_test.py` with Python 3.13 and its bundled SQLite. The exercise uses memory only.
+
+```python
+import sqlite3
+
+db = sqlite3.connect(":memory:")
+db.executescript('''
+CREATE TABLE live (id TEXT PRIMARY KEY, body TEXT);
+CREATE TABLE stage (id TEXT PRIMARY KEY, body TEXT);
+INSERT INTO live VALUES ('old', 'previous edition');
+''')
+catalog = [("sample", True), ("intro", False), ("guide", False)]
+calls = []
+
+def fetch(key, offline):
+    calls.append(key)
+    if key == "sample":
+        raise RuntimeError("301")
+    if key == "guide" and offline:
+        raise OSError("offline")
+    return key.upper()
+
+def refresh(offline):
+    expected = {key for key, sample in catalog if not sample}
+    for key in sorted(expected, reverse=True):
+        if db.execute("SELECT 1 FROM stage WHERE id=?", (key,)).fetchone():
+            continue
+        body = fetch(key, offline)
+        with db:
+            db.execute("INSERT INTO stage VALUES (?, ?)", (key, body))
+    ready = {row[0] for row in db.execute("SELECT id FROM stage")}
+    if expected and ready == expected:
+        with db:
+            db.execute("DELETE FROM live")
+            db.execute("INSERT INTO live SELECT * FROM stage")
+
+def visible():
+    return [r[0] for r in db.execute("SELECT id FROM live ORDER BY id")]
+
+try:
+    refresh(True)
+except OSError:
+    print("failed", visible())
+    assert visible() == ["old"]
+refresh(False)
+print("ready", visible(), "calls", calls)
+assert visible() == ["guide", "intro"]
+assert calls == ["intro", "guide", "guide"]
+db.close()
+```
+
+```text
+failed ['old']
+ready ['guide', 'intro'] calls ['intro', 'guide', 'guide']
+```
+
+The log shows one fetch for intro, two for guide and none for sample. The old edition survives the first failure. After the second run readers see both new articles. As a further test, raise an exception between deletion and insertion inside the final transaction. Catch it outside the context manager and inspect live to check rollback.
+
+## Real catalogues change between runs
+
+The exercise holds its input fixed, so a record ID is sufficient to reuse a staged page. The site also checks revisions. An editor can correct an equation while keeping the title, author and publication date intact. The build fingerprints the description and body. The fetcher combines that revision with the title, byline and date.
+
+Each language gets five fetches per round. A full refresh of 285 articles takes at least 57 rounds. At five-minute intervals that is a rough budget of four hours and 45 minutes plus execution and retries. Keeping the old edition visible means one persistent failure can delay the rest of the batch. Investigate the publication state of a repeatedly failing URL.
+
+One more guard matters. Folding 324 entries into 58 guides legitimately shrinks the directory. The synchroniser accounts for former IDs listed by the guides before testing the remaining catalogue for an unexpected drop. Relaxing all shrinkage checks would let a truncated directory replace good data.
+
+## Code and references
+
+- [objectnotfound · corpus.py · 0c3e1786](https://github.com/SakuraObjectNotFound/sakura-site/blob/0c3e1786/backend/search/corpus.py)
+- [Python 3.13 · SQLite connection context manager](https://docs.python.org/3.13/library/sqlite3.html#how-to-use-the-connection-context-manager)
+- [SQLite · Transactions](https://www.sqlite.org/lang_transaction.html)
+
+[Download the exercises and recorded outputs](/downloads/objectnotfound-labs-20261226.zip) · `refresh_test.py`
+
+## Reflection
+
+The useful number here was 2,142. At first it looked like a pile of missing articles. It told me that the lists serve different readers. A bookmark needs to remember an old exercise. The answering service needs to know where it can read a passage today.
+
+## A question to consider
+
+If the last article fails for two days, would you keep the entire previous edition or publish the rest with one older item? How should readers see the age of the material?

@@ -41,6 +41,13 @@ const knownMirrors = new Map([
 ]);
 const storyUrl = url => knownMirrors.get(bare(url)) || bare(url);
 const covered = new Set([
+  'https://github.com/anthropics/claude-code/releases/tag/v2.1.358',
+  'https://github.com/openai/codex/releases/tag/rust-v0.180.0',
+  'https://openai.com/index/surprising-agent-behavior-in-eim1',
+  'https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/',
+  'https://github.com/anthropics/claude-code/releases/tag/v2.1.354',
+  'https://huggingface.co/blog/LiquidAI/lfm3-dflash2',
+  'https://github.com/anthropics/claude-code/releases/tag/v2.1.353',
   'https://github.com/spring-projects/spring-ai/releases/tag/v2.1.0-RC2',
   'https://github.com/spring-projects/spring-ai/releases/tag/v2.0.2',
   'https://github.com/langchain4j/langchain4j/releases/tag/1.11.13',

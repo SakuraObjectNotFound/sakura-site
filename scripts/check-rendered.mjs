@@ -13,6 +13,7 @@ const errors = [];
 const check = (ok, path, reason) => { if (!ok) errors.push(path + ' — ' + reason); };
 const pages = new Set(), indexed = new Set(), urls = new Set(), maps = new Set();
 const titles = new Map(), descriptions = new Map();
+const contentLinks = [], sections = new Set();
 
 function addMap(url) {
   const map = new URL(url);
@@ -41,6 +42,12 @@ for (const file of readdirSync(root, {recursive:true})) {
   const html = read(file);
   for (const [,target] of html.matchAll(/href="\/(?:zh\/)?blog\/([a-z0-9-]+)\/(?:[?#][^"]*)?"/g)) {
     check(!isRecord(target),path,'use the sample link for ' + target);
+  }
+  for (const [, fragment] of html.matchAll(/\bid="(case-[a-z0-9-]+)"/g)) {
+    sections.add(path + '#' + fragment);
+  }
+  for (const [, href] of html.matchAll(/<a\s[^>]*?\bhref="(\/(?:zh\/)?(?:blog|reading)\/[a-z0-9-]+\/(?:[?#][^"]*)?)"/g)) {
+    contentLinks.push([path, href]);
   }
   const head = html.split('</head>', 1)[0];
   const url = new URL(path, site).href;
@@ -80,6 +87,13 @@ for (const url of pages) {
   if (url.endsWith('/404.html')) continue;
   const en = new URL(url).pathname.replace(/^\/zh\//, '/');
   check(pages.has(new URL(en, site).href) && pages.has(new URL('/zh' + en, site).href), url, 'missing alternate page');
+}
+for (const [source, href] of contentLinks) {
+  const target = new URL(href, site);
+  check(pages.has(new URL(target.pathname, site).href), source, 'link to retired page ' + href);
+  if (target.hash.startsWith('#case-')) {
+    check(sections.has(target.pathname + target.hash), source, 'missing guide chapter ' + href);
+  }
 }
 for (const url of indexed) check(urls.has(url), url, 'absent from sitemap');
 for (const url of urls) check(indexed.has(url), url, 'missing or excluded sitemap target');

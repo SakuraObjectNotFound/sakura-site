@@ -1,0 +1,96 @@
+---
+title: "端侧推理快了 4.5 倍？用 Java 算一笔投机解码的时间账"
+description: "从 Liquid AI 公布的手机数据出发，动手算两轮解码。一次接受更多候选，有时反而让用户多等了一会儿。"
+pubDate: "2026-12-26"
+firstPublished: "2026-12-26"
+tags: ["Java", "AI Engineering", "Inference", "Benchmark"]
+featured: false
+draft: false
+---
+
+我在两份模拟日志里埋了一处矛盾。A 每轮平均能接受两个半候选，B 能接受四个。按接受数量挑，B 更好。把手机屏幕上的秒表也算进去，A 每秒交付 70 个词元，B 只交付 62.5 个。两张表都算对了，区别在于计时。
+
+## 先读清手机上的 4.5 倍
+
+12 月 21 日，Liquid AI 公布了为 LFM3 配套的 DFlash2 草稿模型。团队在三星 Galaxy S26 Ultra 上给出的 LFM3-1.7B 生成速率是每秒 40 个词元，配上草稿模型后为 178。用公布的整数相除得到 4.45，按一位小数表述约为 4.5 倍。这个数字属于该团队的设备、运行环境和采样配置。
+
+一个小模型先提出若干后续候选，目标模型再一起检查。候选可以分叉成一棵树。同一个前缀下摆了三种续写，最终交给用户的句子只会沿一条路径往前走。评估日志里如果只记“验证过多少节点”，屏幕上看起来就能快得惊人。
+
+## 第一张表给每一轮计时
+
+把候选、接受和交付分成三列。这里人为约定，每轮除了被接受的候选，还交付一个由目标模型给出的词元。这是本次算例的记账规则。真实实现遇到停止标记、截断或不同验证策略时，请以实际交付的计数为准。
+
+| 运行与轮次 | 候选 | 接受 | 交付 | 用时 |
+| --- | ---: | ---: | ---: | ---: |
+| A1 | 6 | 4 | 5 | 25 毫秒 |
+| A2 | 6 | 1 | 2 | 75 毫秒 |
+| B1 | 6 | 4 | 5 | 60 毫秒 |
+| B2 | 6 | 4 | 5 | 100 毫秒 |
+
+A 的第一轮每秒 200 个，第二轮约 26.7 个。两数直接平均得到 113.3。可第二轮占了整段时间的四分之三，让它和第一轮各占一半权重，会把那 75 毫秒里发生的等待缩短。把 7 个实际交付的词元除以总计 0.1 秒，结果才是 70。
+
+## 把平均方式也打印出来
+
+保存为 `DraftLedger.java`，在 JDK 17 下执行 `java DraftLedger.java`。这里假定各轮顺序执行，计时区间互不重叠。mean 表示逐轮速率的算术平均，overall 表示整段吞吐量。
+
+```java
+import java.util.*;
+
+public class DraftLedger {
+    record Round(int proposed, int accepted, int committed, long ms) {}
+
+    static void report(String name, List<Round> rows) {
+        long proposed = 0, accepted = 0, emitted = 0, elapsed = 0;
+        double sumRates = 0;
+        for (var r : rows) {
+            if (r.proposed < r.accepted || r.accepted < 0 ||
+                r.committed < r.accepted || r.ms <= 0)
+                throw new IllegalArgumentException("inconsistent round");
+            proposed += r.proposed;
+            accepted += r.accepted;
+            emitted += r.committed;
+            elapsed += r.ms;
+            sumRates += 1000.0 * r.committed / r.ms;
+        }
+        if (proposed == 0 || elapsed == 0) throw new IllegalArgumentException();
+        System.out.printf(Locale.ROOT,
+            "%s accepted=%.1f%% tokens=%d time=%dms mean=%.1f overall=%.1f%n",
+            name, 100.0 * accepted / proposed, emitted, elapsed,
+            sumRates / rows.size(), 1000.0 * emitted / elapsed);
+    }
+
+    public static void main(String[] args) {
+        report("A", List.of(new Round(6, 4, 5, 25), new Round(6, 1, 2, 75)));
+        report("B", List.of(new Round(6, 4, 5, 60), new Round(6, 4, 5, 100)));
+    }
+}
+```
+
+```text
+A accepted=41.7% tokens=7 time=100ms mean=113.3 overall=70.0
+B accepted=66.7% tokens=10 time=160ms mean=66.7 overall=62.5
+```
+
+## 候选树再长一点，值不值得
+
+把 A 的两轮作为起点。假设多验证几条分支能多交付两个词元，总共 9 个。要保持每秒 70 个，整段最多用 9 ÷ 70 秒，约 128.57 毫秒。换句话说，新增工作最多能用约 28.57 毫秒。将页首控件设成 9 个词元、129 毫秒，结果会落到原速率以下。
+
+在设备上做对照，我会保存提示词、采样参数、模型与量化版本，交替运行两组配置，记录发热后的轮次。流水线若允许起草和验证重叠，整段用时应从同一个单调时钟取起止差。首词等待和完整请求耗时另列，短回复尤其值得看这两项。
+
+本页的 Java 输出来自本地运行，控件复算的是手工数据。我没有在上述手机上复测厂商成绩。
+
+## 原始测量与延伸练习
+
+[Liquid AI · LFM3 / DFlash2 · 2026-12-21](https://huggingface.co/blog/LiquidAI/lfm3-dflash2)
+
+[输入很长时，怎样把预填充时间算回来](/zh/blog/llm-prefill-decode-crossing/)
+
+[下载本期练习代码和实测输出](/downloads/objectnotfound-labs-20261226.zip) · `DraftLedger.java`
+
+## 读后有感
+
+我以前在性能表里会先找最快的一轮。现在我想先找占时间最长的那一行。A2 只有两个词元，整段体验却有四分之三发生在那里。
+
+## 思考
+
+如果用户看见前十个词就决定是否继续，怎样设计一张同时照顾前十个词和整段输出的成绩单？

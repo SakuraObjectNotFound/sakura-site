@@ -89,6 +89,51 @@ class SearchTests(unittest.TestCase):
         top = retrieve(self.db, "spring boot version", "en")[0]
         self.assertIn("v2.5.0", answer.summarize("version", "en", top))
 
+    def test_skip_redirected_samples_and_accept_merged_entries(self):
+        raw = json.dumps([
+            {"id": "blog:old", "record": True},
+            {"id": "blog:joint", "title": "Guide", "date": "2026-12-26", "revision": "1",
+             "chapters": [["rag", "References"]]},
+            {"id": "reading:back", "title": "背影", "date": "", "byline": "朱自清"}
+        ]).encode()
+        with patch.object(corpus, "download", side_effect=[raw, b'<div class="prose">guide</div>']) as fetch:
+            corpus.sync_site(self.db, "zh")
+        self.assertEqual(fetch.call_count, 2)
+        self.assertTrue(fetch.call_args.args[0].endswith("/blog/joint/"))
+        actual = {row[0] for row in self.db.execute("SELECT title FROM docs")}
+        self.assertEqual(actual, {"Guide", "背影"})
+
+    def test_failed_page_and_multi_round_update_preserve_last_complete_index(self):
+        rows = [{"id": "blog:page-" + str(i), "title": str(i), "revision": "one", "date": ""}
+                for i in range(7)]
+        raw = json.dumps(rows).encode()
+        page = b'<div class="prose">first</div>'
+        with patch.object(corpus, "download", side_effect=[raw, page, OSError("offline")]):
+            with self.assertRaises(OSError):
+                corpus.sync_site(self.db, "zh")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM docs").fetchone()[0], 2)
+        with patch.object(corpus, "download", side_effect=[raw] + [page]*5):
+            corpus.sync_site(self.db, "zh")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM docs").fetchone()[0], 2)
+        with patch.object(corpus, "download", side_effect=[raw, page]) as fetch:
+            corpus.sync_site(self.db, "zh")
+        self.assertEqual(fetch.call_count, 2)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM docs").fetchone()[0], 7)
+        rows[2]["revision"] = "two"
+        change = json.dumps(rows).encode()
+        with patch.object(corpus, "download", side_effect=[change, b'<div class="prose">corrected</div>', change]) as fetch:
+            corpus.sync_site(self.db, "zh")
+            corpus.sync_site(self.db, "zh")
+        self.assertEqual(fetch.call_count, 3)
+        self.assertEqual(self.db.execute("SELECT snippet FROM docs WHERE title='2'").fetchone()[0], "corrected")
+
+    def test_shrunken_catalog_keeps_previous_documents(self):
+        raw = json.dumps([{"id": "blog:rag", "title": "RAG 怎样找到出处", "date": "2025-01-02"}]).encode()
+        with patch.object(corpus, "download", return_value=raw):
+            with self.assertRaisesRegex(ValueError, "incomplete catalog"):
+                corpus.sync_site(self.db, "zh")
+        self.assertEqual(self.db.execute("SELECT count(*) FROM docs").fetchone()[0], 2)
+
     def test_catalog_refresh(self):
         raw = json.dumps([{"id":"blog:rag", "title":"RAG 怎样找到出处", "date":"2025-01-02"},
                           {"id":"reading:back", "title":"背影", "date":"", "byline":"朱自清"},

@@ -1,8 +1,13 @@
+import { createHash } from 'node:crypto';
 import { getCollection } from 'astro:content';
 import formerTitles from '../../data/guide-titles.json';
 import { blogTopics, type ArticleRecord, type Chapter, type Language } from '../../data/reader';
 import { isRecord } from '../../data/series.mjs';
 import { postSlug, readingTime, readingTimeZh } from '../../utils';
+
+function revision(description: string, body = '') {
+  return createHash('sha256').update(description).update('\n').update(body).digest('hex').slice(0, 24);
+}
 
 function chapters(body: string | undefined, lang: Language) {
   if (!body?.includes('id="case-')) return;
@@ -28,11 +33,13 @@ export async function getStaticPaths() {
     for (const post of lang === 'zh' ? translations : posts) {
       const slug = postSlug(post);
       const original = originals.get(slug) ?? post;
-      rows.push({id: 'blog:' + slug, chapters: chapters(post.body, lang), record: isRecord(slug) || undefined, title: post.data.title, ai: post.data.ai ? true : undefined, topics: blogTopics(original.data.tags, original.data.ai),
+      rows.push({id: 'blog:' + slug,
+        revision: isRecord(slug) ? undefined : revision(post.data.description, post.body), chapters: chapters(post.body, lang), record: isRecord(slug) || undefined, title: post.data.title, ai: post.data.ai ? true : undefined, topics: blogTopics(original.data.tags, original.data.ai),
         date: post.data.pubDate.toISOString().slice(0,10), minutes: lang === 'zh' ? readingTimeZh(post.body) : readingTime(post.body)});
     }
     for (const entry of lang === 'zh' ? translatedReadings : readings) {
-      rows.push({id: 'reading:' + entry.id, chapters: chapters(entry.body, lang), title: 'title' in entry.data ? entry.data.title : entry.data.titleEn,
+      rows.push({id: 'reading:' + entry.id,
+        revision: revision('description' in entry.data ? entry.data.description : entry.data.descriptionEn, entry.body), chapters: chapters(entry.body, lang), title: 'title' in entry.data ? entry.data.title : entry.data.titleEn,
         byline: 'byline' in entry.data ? entry.data.byline : entry.data.bylineEn,
         topics: [entry.data.category], date: '', minutes: lang === 'zh' ? readingTimeZh(entry.body) : readingTime(entry.body)});
     }

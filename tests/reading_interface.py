@@ -76,9 +76,25 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("a[data-language-switch]").first).to_have_attribute(
             "href", re.compile(r"/reading/field-publishing-cache/\?from=072-rfc-9111#case-072-rfc-9111$"))
 
+    def test_role_sections_keep_the_guide_discussion(self):
+        page = self.page
+        for prefix in ['/zh', '']:
+            page.goto(self.base + prefix + '/ai/roles/')
+            target = prefix + '/blog/ai-joint-review/'
+            links = page.locator('a[href^="' + target + '#case-ai-roles-"]')
+            expect(links).to_have_count(3)
+            for href in links.evaluate_all("ls => ls.map(a => a.getAttribute('href'))"):
+                page.goto(self.base + href)
+                expect(page.locator(href.split('/')[-1])).to_have_count(1)
+                expect(page.locator('[data-thread]')).to_have_attribute('data-thread', 'blog:ai-joint-review')
+        page.locator('article a[data-language-switch]').click()
+        expect(page).to_have_url(self.base + '/zh' + href)
+        expect(page.locator('[data-article]')).to_have_attribute('data-article', 'blog:ai-joint-review')
+
     def test_interactive_guide_boundaries(self):
         page = self.page
         for slug, initial, key, expected in [
+            ("java-draft-token-ledger", "70.00 tokens/s", "ArrowLeft", "60.00 tokens/s"),
             ("java-inference-batch-budget", "11 pages", "ArrowLeft", "10 pages"),
             ("java-hybrid-search-replay", "B leads", "ArrowLeft", "Tie"),
             ("java-retry-capacity", "360 attempts", "ArrowLeft", "240 attempts"),

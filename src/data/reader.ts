@@ -3,7 +3,7 @@ import topicLabels from '../../backend/community/reader_topics.json';
 
 export type Language = 'en' | 'zh';
 export type Chapter = [id: string, title: string, formerTitle?: string];
-export type ArticleRecord = { id: string; chapters?: Chapter[]; title: string; ai?: boolean; record?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
+export type ArticleRecord = { id: string; revision?: string; chapters?: Chapter[]; title: string; ai?: boolean; record?: boolean; byline?: string; topics: string[]; date: string; minutes: number };
 export type ReaderItem = { article: string; saved: number; seconds: number; last_read: number };
 export type ReaderProfile = { member: number; topics: string[]; tracking: boolean; epoch: number; now: number; items: ReaderItem[] };
 

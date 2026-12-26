@@ -4,6 +4,11 @@ const { lang, slug } = Astro.props;
 const t = (zh:string, en:string) => lang === 'zh' ? zh : en;
 type Control = [string, number, number, number, string];
 const labs: Record<string, [string, Control[], string]> = {
+  'java-draft-token-ledger': [
+    t('多交付两个词元，最多能多花多久？','How much time can two extra tokens take?'),
+    [[t('实际交付词元','Committed tokens'),1,24,7,''],[t('整段解码时间','Elapsed decoding time'),25,300,100,'ms']],
+    t('以运行 A 的每秒 70 个词元为基准。试试 9 个词元、129 毫秒。','Run A delivers 70 tokens per second. Try nine tokens in 129 ms.')
+  ],
   'java-hybrid-search-replay': [
     t('哪篇手册排在前面？','Which manual ranks higher?'),
     [[t('融合参数 k','Fusion constant k'),1,60,4,''],[t('向量榜保留名次','Vector search depth'),1,5,5,'']],
@@ -88,6 +93,12 @@ const lab = labs[slug];
       });
       let message = '';
       switch (lab.dataset.lab) {
+        case 'java-draft-token-ledger': {
+          const budget = 1000 * a / 70;
+          message = (1000 * a / b).toFixed(2) + ' tokens/s · ' +
+            t('维持基准最多用 ', 'Time budget at baseline ') + budget.toFixed(2) + ' ms';
+          break;
+        }
         case 'java-hybrid-search-replay': {
           const appearances = b < 5 ? 1 : 2;
           const delta = a + 5 - appearances * (a + 1);

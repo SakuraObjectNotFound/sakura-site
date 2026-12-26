@@ -12,7 +12,7 @@
 
 ## 技术栈
 
-- Astro 5 + Markdown content collections
+- Astro 7 + Node.js 24 + Markdown content collections
 - 纯 CSS（无 Tailwind、无客户端框架）
 - Cloudflare Workers Static Assets
 - 可选 Google AdSense（环境变量控制）
