@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+import '../styles/directories.css';
 import { problemCount } from '../lab/problems';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -68,6 +70,13 @@ const latest = highlights[0];
       {tabs.map(tab => <a href={tab.path} aria-current={tab.active ? 'page' : undefined}>{tab.title}</a>)}
       <a href={base + "codex-reset/"}>{label("Codex 重置追踪", "Codex reset tracker")} ↗</a>
     </nav>
+    {!view && <nav class="desk-workshops" aria-label={label('动手实践','Hands-on practice')}>
+      {[
+        ['lab/code/', 'square-terminal', label('AI 代码练习','AI coding exercises'), label('从向量相似度开始','Start with cosine similarity')],
+        ['lab/', 'flask-conical', label('AI 实验','AI lab'), label('对照输入与模型输出','Compare inputs and outputs')],
+        ['lab/algorithms/', 'code-xml', label('算法题库','Algorithm practice'), label('按题型与难度练习','Choose by topic and level')],
+      ].map(([path,icon,name,hint]) => <a href={base + path}><Icon name={icon} size={21}/><span><strong>{name}</strong><small>{hint}</small></span><Icon name="chevron-right" size={15}/></a>)}
+    </nav>}
     {!view && <div class="desk-overview">
       <section>
         <h2>{label('近期 AI 情报', 'Recent developments')}</h2>
@@ -149,8 +158,8 @@ const latest = highlights[0];
   .lab-feature span:last-child{color:var(--accent);font-weight:600}
   .lab-symbol {background:var(--pine);color:var(--paper);padding:.65rem;border-radius:6px;font:bold 1.18rem monospace}
   .ai-desk { padding-block: clamp(1.6rem, 3.5vw, 3rem); overflow-wrap: anywhere; }
-  .desk-head h1 { margin: .35rem 0; font: 650 clamp(2rem, 4vw, 3.2rem)/1.12 var(--font-display); }
-  .desk-head > p { max-width: 60ch; color: var(--muted); margin-block: .8rem 1.6rem; }
+  .desk-head h1 { margin: .35rem 0; font: 700 clamp(27px,3vw,35px)/1.25 var(--desk-sans); }
+  .desk-head > p { max-width:76ch;color:var(--desk-dim);font-size:15px;margin:10px 0 16px; }
   .desk-tabs { display: flex; flex-wrap: wrap; column-gap: 1.4rem; border-bottom: 1px solid var(--line-strong); }
   .desk-tabs a { display: inline-block; padding-block: .6rem; color: var(--muted); text-decoration: none; }
   .desk-tabs a[aria-current] { color: var(--accent); border-bottom: 3px solid currentColor; }

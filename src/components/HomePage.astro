@@ -1,4 +1,5 @@
 ---
+import {readingPicks} from '../data/reading-picks';
 import { getCollection } from 'astro:content';
 import { isRecord } from '../data/series.mjs';
 import { AUTHOR, SITE_DESCRIPTION, SITE_DESCRIPTION_ZH, SITE_TITLE } from '../consts';
@@ -27,7 +28,7 @@ const list=posts.filter(p=>!isRecord(postSlug(p))&&postSlug(p)!==lead)
 const news=list.filter(p=>p.data.ai).slice(0,4);
 const tech=list.filter(p=>!p.data.ai).slice(0,4);
 const recent=[news[0],tech[0],tech[1],news[1],...news.slice(2),...tech.slice(2)].filter(Boolean);
-const handpicked=['121-dongpo-a-name-for-a-little-pavilion','155-liaozhai-red-writing','13-shouzhudaitu'].map(id=>books.find(b=>b.id===id)!);
+const handpicked=readingPicks.map(id=>books.find(b=>b.id===id)!);
 const shortcuts=[
  ['code-xml','ai/lab/algorithms/',t('算法题库','Algorithms'),t(problemCount+' 道题 · 17 种题型',problemCount+' problems · 17 topics')],
  ['square-terminal','ai/lab/code/#scratch/py',t('写一段代码','Open a scratchpad'),t('Python、Java 等四种语言','Four languages, including Java')],

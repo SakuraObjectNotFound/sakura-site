@@ -16,6 +16,8 @@ function draw(){
   heading.textContent=rows.length?t('接着上次','Pick up where you left off'):t('快速开始','Quick start');
   for(const [i,item] of rows.slice(0,3).entries()){
     const a=quick.querySelectorAll('a')[i].cloneNode(true) as HTMLAnchorElement;
+    // Previous renders can hide the fallback shortcut used as this template.
+    a.hidden=false;
     a.href=item.href;
     a.querySelector('b')!.textContent=item.title;
     a.querySelector('small')!.textContent=item.hint;

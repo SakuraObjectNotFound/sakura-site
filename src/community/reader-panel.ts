@@ -121,6 +121,9 @@ export function startReader(root: HTMLElement) {
         await changeGuest(update);
       }
       if (actor !== member) return;
+      if (update.action === 'clear' || (update.action === 'tracking' && !update.enabled)) {
+        try { sessionStorage.removeItem(positionKey); } catch {}
+      }
       channel?.postMessage({member:actor});
       await load();
     } catch (error) {
@@ -137,9 +140,38 @@ export function startReader(root: HTMLElement) {
     return button(enabled ? tr('已关注 ','Following ')+name : tr('关注 ','Follow ')+name,
       () => void change({action:'topic',topic:id,enabled:!enabled}),enabled);
   }
+  // Store only the last reading position in this tab. Respect the timer and
+  // keep the position separate from server-side reading statistics.
+  const positionKey = 'desk-reading-position';
+  const prose = article ? document.querySelector<HTMLElement>('article .prose') : null;
+  if (prose) window.addEventListener('pagehide', () => {
+    if (!profile?.tracking || member < 0 || document.hidden && !scrollY) return;
+    const box = prose.getBoundingClientRect();
+    const part = (110 - box.top) / Math.max(1,box.height);
+    try {
+      if (box.bottom < innerHeight) sessionStorage.removeItem(positionKey);
+      else if (part > .025) sessionStorage.setItem(positionKey, JSON.stringify({
+        article,member,epoch:profile.epoch,part
+      }));
+    } catch { /* Optional tab storage */ }
+  });
+  function readingPosition(p:ReaderProfile) {
+    try {
+      const pos = JSON.parse(sessionStorage.getItem(positionKey) || 'null');
+      return p.tracking && pos?.article === article && pos.member === member && pos.epoch === p.epoch
+        && Number.isFinite(pos.part) && pos.part > 0 && pos.part < 1 ? pos.part : 0;
+    } catch { return 0; }
+  }
   function renderArticle(p:ReaderProfile) {
     const row = p.items.find(i => i.article===article);
     const a=actions();
+    const position = readingPosition(p);
+    if (prose && position && !location.hash) {
+      a.append(button(tr('回到上次位置','Resume here') + ' · ' + Math.round(position*100) + '%', () => {
+        const box = prose.getBoundingClientRect();
+        window.scrollBy({top:box.top + position * box.height - 110});
+      }));
+    }
     a.append(button(row?.saved ? tr('已收藏','Saved') : tr('收藏文章','Save article'),
       () => void change({action:'bookmark',article,enabled:!row?.saved}),Boolean(row?.saved)));
     if (articleTopics.length) {

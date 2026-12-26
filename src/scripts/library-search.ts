@@ -179,6 +179,7 @@ search.addEventListener('keydown', event => {
   }
 });
 document.addEventListener('keydown', event => {
+  if (event.defaultPrevented || (event.key==='/' && document.getElementById('tool-search-input'))) return;
   if (event.isComposing || event.altKey || (event.ctrlKey || event.metaKey ? event.key.toLowerCase()!=='k' : event.key!=='/')) return;
   if ((event.target as Element).closest('input,textarea,select,[contenteditable]')) return;
   event.preventDefault();

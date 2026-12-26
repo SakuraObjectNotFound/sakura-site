@@ -8,7 +8,7 @@ import { transform } from 'esbuild';
 const dir = 'dist';
 const files = new Map();
 const bundles = new Map();
-const link = /<link rel="stylesheet" href="(\/(?:_astro|play\/assets|tool\/assets)\/[^"]+\.css)">/g;
+const link = /<link rel="stylesheet" href="(\/(?:_astro|assets|play\/assets|tool\/assets)\/[^"]+\.css)">/g;
 const load = path => {
   if (!files.has(path)) files.set(path, readFileSync(join(dir,path),'utf8'));
   return files.get(path);
@@ -17,6 +17,11 @@ for (const file of readdirSync(dir,{recursive:true})) {
   if (!file.endsWith('.html')) continue;
   const path = file.replaceAll('\\','/').replace(/^zh\//,'');
   const html = load(file);
+  // Small imports may be inlined by Astro. These routes allow only the
+  // single fingerprinted directory style inserted below.
+  if (/^(?:tool|play)\//.test(path) && /<style[\s>]/i.test(html)) {
+    throw Error('Unexpected inline style on restricted page ' + path);
+  }
   const links = [...html.matchAll(link)];
   if (!links.length) continue;
   const css = links.map(m => load(m[1])).join('\n');

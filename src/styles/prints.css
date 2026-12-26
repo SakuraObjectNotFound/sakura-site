@@ -1,0 +1,33 @@
+/* The lower three panels of the same print as on the home page. */
+.book-print{border-radius:12px;aspect-ratio:2.12;background:var(--desk-soft) url('/design/prints.webp') no-repeat;background-size:222% 310%}
+.print-3{background-position:98% 50%}.print-4{background-position:2% 99%}.print-5{background-position:98% 99%}
+.catalogue .catalogue-heading h1{font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);letter-spacing:-.03em}
+.catalogue .catalogue-heading p{max-width:80ch;color:var(--desk-dim);font-size:15px}
+.pick-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin:18px 0 26px}
+.catalogue .pick-shelf a{text-decoration:none;color:var(--desk-ink);min-width:0}
+.pick-shelf strong{display:block;font:700 clamp(18px,1.6vw,24px)/1.35 Georgia,'Songti SC','SimSun',serif;margin:12px 0 4px}
+.pick-shelf span{color:var(--desk-dim);font-size:13px}
+.pick-shelf a:hover strong,.pick-shelf a:hover span{color:var(--desk-red)}
+.catalogue:has([data-search-results]:not([hidden])) .pick-shelf{display:none}
+.catalogue .catalogue-search{max-width:none}
+.catalogue .catalogue-search input{background:var(--desk-soft);border-color:var(--desk-line);font:16px var(--desk-sans);padding:11px 14px}
+.catalogue .catalogue-tabs a{color:var(--desk-text);border:1px solid var(--desk-line);font:14px/1.4 var(--desk-sans);border-radius:18px}
+.catalogue .catalogue-tabs a:hover{background:var(--desk-tint);color:var(--desk-red)}
+.catalogue .catalogue-bar{border-bottom:1px solid var(--desk-line)}
+.catalogue .catalogue-bar h2{font:650 21px/1.4 var(--desk-sans)}
+.catalogue .catalogue-list a{padding-block:16px;min-width:0}
+.catalogue .catalogue-list strong{font-size:18px;line-height:1.5}
+.catalogue .catalogue-list span{font-size:14px;line-height:1.65}
+.catalogue .catalogue-list small{font-size:13px}
+.reading-article>.book-print{float:right;width:34%;max-width:350px;margin:14px 0 20px 32px}
+.reading-article>.reading-article-header{display:flow-root}
+.reading-article>.reading-article-header+*{clear:both}
+@media(max-width:700px){
+ .catalogue .catalogue-heading{padding-top:12px}
+ .catalogue .catalogue-heading p{font-size:14px}
+ .pick-shelf{display:flex;overflow:auto;scroll-snap-type:x mandatory;gap:14px;margin:10px 0 12px;padding-bottom:8px}
+ .pick-shelf a{flex:0 0 min(76%,290px);scroll-snap-align:start}
+ .pick-shelf strong{margin-top:8px}
+ .catalogue .catalogue-tabs{gap:6px}.catalogue .catalogue-tabs a{font-size:13px;padding:7px 10px}
+ .reading-article>.book-print{float:none;width:100%;max-width:360px;margin:12px auto 4px}
+}

@@ -1,4 +1,6 @@
 ---
+import '../styles/reader-desk.css';
+import Icon from './Icon.astro';
 interface Props { lang: 'en' | 'zh'; reader?: boolean }
 const zh = Astro.props.lang === 'zh';
 ---
@@ -11,6 +13,9 @@ const zh = Astro.props.lang === 'zh';
     </div>
     <button type="button" class="type-size" aria-pressed="false" hidden>
       {zh ? '大字阅读' : 'Large text'}
+    </button>
+    <button class="focus-reading" type="button" aria-pressed="false" hidden>
+      <Icon name="maximize-2" size={15}/><span>{zh ? '专注' : 'Focus'}</span>
     </button>
     <details class="reader-settings" data-reader-settings>
       <summary><span class="reader-settings-glyph" aria-hidden="true">Aa</span>{zh ? '阅读设置' : 'Reading settings'}</summary>
@@ -33,9 +38,14 @@ const zh = Astro.props.lang === 'zh';
     <progress class="reader-progress" data-reader-progress value="0" max="100" aria-label={zh ? '正文阅读进度' : 'Article reading progress'}></progress>
   </div>
 ) : (
+  <div class="article-view">
+  <button class="focus-reading" type="button" aria-pressed="false" hidden>
+    <Icon name="maximize-2" size={15}/><span>{zh ? '专注' : 'Focus'}</span>
+  </button>
   <button type="button" class="type-size" aria-pressed="false" hidden>
     {zh ? '大字阅读' : 'Large text'}
   </button>
+  </div>
 )}
 <script>
   const article = document.querySelector('article.post, article.reading-article')!;
@@ -47,8 +57,24 @@ const zh = Astro.props.lang === 'zh';
   const meter = toolbar?.querySelector<HTMLProgressElement>('[data-reader-progress]');
   const percent = toolbar?.querySelector<HTMLOutputElement>('[data-reader-progress-text]');
   const header = document.querySelector<HTMLElement>('.site-header');
-  const links = [...article.querySelectorAll<HTMLAnchorElement>('.post-aside a, .reading-body-aside a')];
+  const links = [...article.querySelectorAll<HTMLAnchorElement>('.post-aside a[href^="#"], .reading-body-aside a')];
   const headings = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
+  const focusButton = article.querySelector<HTMLButtonElement>('.focus-reading')!;
+  focusButton.hidden = false;
+  function toggleFocus() {
+    const anchor = [...text.children].find(node => node.getBoundingClientRect().bottom > 120);
+    const top = anchor?.getBoundingClientRect().top;
+    const enabled = document.documentElement.classList.toggle('reader-focus');
+    focusButton.setAttribute('aria-pressed', String(enabled));
+    focusButton.querySelector('span')!.textContent = enabled ? (zh ? '退出专注' : 'Exit focus') : (zh ? '专注' : 'Focus');
+    if (anchor && top !== undefined && scrollY > 0 && top < innerHeight)
+      scrollBy({top:anchor.getBoundingClientRect().top - top,behavior:'instant'});
+    schedule();
+  }
+  focusButton.addEventListener('click', toggleFocus);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && document.documentElement.classList.contains('reader-focus')) toggleFocus();
+  });
   let active = -1;
   let pending = false;
   function updateReading() {

@@ -28,8 +28,8 @@ const title = t('隐私与存储', 'Privacy and storage');
       </div><button type="button" data-setting="time" disabled>{t('读取中','Loading')}</button></div>
       <div class="setting"><div>
         <h3>{t('保存发言草稿','Save discussion drafts')}</h3>
-        <p>{t('登录后按账号和话题在本机保存。共享设备上可以关闭并清除本站所有本机草稿。','Drafts are stored locally by account and discussion. On a shared device you can turn this off and clear all local drafts for this site.')}</p>
-        <button type="button" data-erase="drafts" disabled>{t('清除本站所有本机草稿','Clear all local drafts')}</button>
+        <p>{t('登录后按账号和话题在本机保存。共享设备上可以关闭并清除所有发言草稿。','Drafts are stored locally by account and discussion. On a shared device you can turn this off and clear all discussion drafts for this site.')}</p>
+        <button type="button" data-erase="drafts" disabled>{t('清除本机发言草稿','Clear local discussion drafts')}</button>
       </div><button type="button" data-setting="drafts" disabled>{t('读取中','Loading')}</button></div>
       <p role="status" data-storage-status></p>
       <noscript>{t('可在浏览器设置中管理或删除本站数据。','Manage or delete site data in browser settings.')}</noscript>
@@ -37,6 +37,7 @@ const title = t('隐私与存储', 'Privacy and storage');
     <section class="page-prose">
       <h2>{t('浏览器保存哪些内容','What your browser stores')}</h2>
       <p>{t('IndexedDB 保存访客收藏、关注和有效阅读时长，首页据此在本机推荐内容。浏览器还会记住语言、主题、字号、工具收藏、游戏进度和岗位练习。登录后使用独立的账号档案。','IndexedDB holds guest bookmarks, follows and active reading times for local recommendations. Browser storage also remembers language, theme, text size, favourite tools, game progress and role checklists. Account profiles are separate.')}</p>
+      <p>{t('开启阅读计时后，当前标签页会暂存上次阅读的文章标识和位置，供返回正文时使用。位置不会上传。首页可直接打开最近保存到本机的代码练习，其他使用同一浏览器的人也能看到本机记录。','With the timer enabled, this tab remembers the last article and reading position. The position stays in the tab. The home page links to the last code exercise saved locally. Other people sharing this browser can see local activity.')}</p>
       <p>{t('代码实训在浏览器本机运行。点击保存后，草稿留在当前浏览器中，重置当前练习可清除该语言的草稿。算法题库在本机记录通过的题号，可以在题库页单独清除进度。标准输入与 Java 参数仅用于当前页面。','The code playground runs in your browser. Saved drafts stay in this browser. Reset an exercise to clear its draft for the selected language. The algorithm bank remembers solved IDs locally. Clear progress on the bank page. Standard input and Java arguments stay on the current page.')}</p>
       <p>{t('Codex 重置追踪会在本机保存公开事件、你填写的恢复时间和用量百分比。点击各窗口的“清除”可删除个人计时。页面仅从本站请求公开事件，本站通过 Cloudflare 获取第三方公开数据。','The Codex tracker stores public events, reset times and usage percentages in this browser. Clear each window to remove your timers. The page fetches public records from this site, which retrieves the public feed through Cloudflare.')}</p>
       <p>{t('清除浏览器中的站点数据会移除本机记录并退出登录。清除本机数据后，服务器上的账号资料仍然保留。','Clearing site data removes local records and signs you out. Your account data remains on the server.')}</p>

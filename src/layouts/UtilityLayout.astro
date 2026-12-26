@@ -25,6 +25,7 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <link rel="alternate" hreflang="x-default" href={new URL(path, Astro.site)} />
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
     <link rel="stylesheet" href={stylesheet} />
+    <link rel="stylesheet" href="/assets/utility-desk.css" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -34,7 +35,7 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <meta property="og:image" content={new URL('/og-default.png', Astro.site)} />
     <title>{title}</title>
   </head>
-  <body>
+  <body class:list={[section + "-page"]}>
     <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <Header sharedSection />
     <slot />

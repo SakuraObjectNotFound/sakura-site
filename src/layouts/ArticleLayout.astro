@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import { getEntry, type CollectionEntry } from 'astro:content';
 import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
@@ -68,6 +69,9 @@ const jsonLd = {
     <ReaderPanel view="article" lang={lang} article={'blog:' + slug} topics={blogTopics(original?.data.tags ?? tags, ai)} />
     <div class="post-body-grid">
       <div class="post-text">
+        {exercise && <a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
+          <Icon name="square-terminal"/>{zh ? '配套练习' : 'Practice'} · {exercise.title.replace(/^\d+\s+/, '')} →
+        </a>}
         {hasToc && <details class="post-mobile-toc">
           <summary>{zh ? '本页目录' : 'On this page'}</summary>
           <TOC headings={headings} lang={lang} compact />
@@ -83,7 +87,14 @@ const jsonLd = {
           <div class="tag-row">{tags.map(tag => <span class="tag">{tag}</span>)}</div>
         </footer>
       </div>
-      {hasToc && <aside class="post-aside"><TOC headings={headings} lang={lang} /></aside>}
+      {(hasToc || exercise) && <aside class="post-aside">
+        {exercise && <a class="practice-card" href={base + '/ai/lab/code/#' + exercise.id}>
+          <span><Icon name="square-terminal"/>{zh ? '配套练习' : 'Practice'}</span>
+          <strong>{exercise.title.replace(/^\d+\s+/, '')}</strong>
+          {zh ? '打开代码实训' : 'Open code lab'} →
+        </a>}
+        {hasToc && <TOC headings={headings} lang={lang} />}
+      </aside>}
     </div>
     <ArticleThreads section="blog" slug={slug} lang={lang}>
       <CommunityPanel lang={lang} thread={'blog:' + slug} board="technology" />

@@ -63,11 +63,14 @@ function compact(value) {
   document.documentElement.classList.toggle('compact-rail',value);
   rail?.setAttribute('aria-expanded', String(!value));
 }
-try { compact(localStorage.getItem('desk-rail')==='compact'); } catch {}
+const labView = !!document.querySelector('[data-code-lab]');
+const railKey = labView ? 'desk-lab-rail' : 'desk-rail';
+try { compact((localStorage.getItem(railKey) ?? (labView ? 'compact' : 'full')) === 'compact'); }
+catch { compact(labView); }
 rail?.addEventListener('click',()=>{
   const next=!document.documentElement.classList.contains('compact-rail');
   compact(next);
-  try { localStorage.setItem('desk-rail',next?'compact':'full'); } catch {}
+  try { localStorage.setItem(railKey,next?'compact':'full'); } catch {}
 });
 document.addEventListener('focusin',e=>{
   if (!siteHeader?.contains(e.target)) setMenu(false);

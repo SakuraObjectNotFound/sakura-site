@@ -8,6 +8,32 @@ export function mountLab() {
   const zh = root.dataset.lang === 'zh';
   const t = (a:string,b:string) => zh ? a:b;
   const get = <T extends HTMLElement = HTMLElement>(id:string) => root.querySelector<T>('#lab-'+id)!;
+  // Keep the exercise hash intact while moving around the mobile editor.
+  const jump = root.querySelector<HTMLElement>('.work-jump')!;
+  const sections = [...jump.querySelectorAll<HTMLButtonElement>('button')].map(button => {
+    const section = get(button.dataset.jump!);
+    button.onclick = () => {
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'start'});
+    };
+    return {button,section};
+  });
+  jump.hidden = false;
+  function updateJump() {
+    if (!jump.offsetHeight) return;
+    const top = jump.getBoundingClientRect().bottom + 28;
+    let current = sections[0].button;
+    for (const {button,section} of sections) {
+      if (section.getBoundingClientRect().top <= top) current = button;
+    }
+    for (const {button} of sections) {
+      if (button === current) button.setAttribute('aria-current','location');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  window.addEventListener('scroll', updateJump, { passive:true });
+  window.addEventListener('resize', updateJump);
+  updateJump();
   const task = get<HTMLSelectElement>('task'), mode = get<HTMLSelectElement>('mode');
   const output = get('output'), state = get('state'), saved = get('saved');
   const run = get<HTMLButtonElement>('run'), stop = get<HTMLButtonElement>('stop');
@@ -217,6 +243,10 @@ export function mountLab() {
     const lang = language();
     const nativeMode = lang === 'py' || lang === 'java';
     challenge = bank.find(p => p.id === task.value);
+    const sample = challenge?.examples[0];
+    get('sample').hidden = !sample;
+    get('sample-input').textContent = sample ? args(sample) : '';
+    get('sample-output').textContent = sample ? String(sample[1]) : '';
     const scratch = task.value === 'scratch';
     const exercise = exercises(zh,lang==='ts').find(ex=>ex.id===task.value);
     const alternative = nativeMode && exercise ? port(exercise.id, lang, zh) : undefined;
@@ -351,6 +381,10 @@ export function mountLab() {
   get('reset').onclick = () => {
     if (!confirm(t('恢复初始代码并清除此练习当前语言的本机草稿？','Restore the starter code and delete the local draft for this exercise and language?'))) return;
     try { localStorage.removeItem(key); } catch { saved.textContent=t('无法清除本机草稿。','Could not clear the draft.');return; }
+    try {
+      const last = JSON.parse(localStorage.getItem('desk-last-draft') || 'null');
+      if (last?.id === task.value && last.mode === mode.value) localStorage.removeItem('desk-last-draft');
+    } catch { /* Last-used shortcut is optional. */ }
     drafts.delete(key);
     inputs.delete(key);
     open(true);

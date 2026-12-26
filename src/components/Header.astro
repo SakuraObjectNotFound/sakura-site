@@ -36,7 +36,7 @@ const selected=items.filter(([href])=>href?active.startsWith(href):!active).sort
 const current=selected?.[2]??(active.startsWith('account/')?t('个人中心','Account'):active.startsWith('admin/')?t('管理','Admin'):SITE_TITLE);
 const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
-<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-1">
+<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-2">
  <a class="brand header-home" href={home} aria-label={SITE_TITLE+' '+t('首页','home')}><span class="brand-mark" aria-hidden="true">404</span><span class="brand-text">{SITE_TITLE}</span></a>
  <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
   {groups.map(([title,rows])=><div class="nav-group">

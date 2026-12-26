@@ -700,7 +700,7 @@ class ReadingInterface(unittest.TestCase):
                 policy = response.headers['content-security-policy']
                 self.assertIn("style-src 'self' 'sha256-", policy)
                 self.assertNotIn("'unsafe-inline'", policy)
-                self.assertTrue(self.page.evaluate("document.querySelector('style').sheet?.cssRules.length > 0"))
+                self.assertTrue(self.page.evaluate("Array.from(document.querySelectorAll('style')).length === 1 && document.querySelector('style').sheet?.cssRules.length > 0"))
                 self.assertTrue(self.page.evaluate("document.documentElement.scrollWidth <= innerWidth"))
 
     def test_choose_compare_and_switch_samples(self):
@@ -770,6 +770,44 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".reported-reasons button").click()
         expect(page.locator("[data-community-review-status]")).to_contain_text("没有待处理")
         self.assertEqual(sent[-1], ("entry/resolve", {"id": 72, "revision": 3, "through": 11}))
+
+    def test_desktop_resume_shortcuts(self):
+        page = self.page
+        page.set_viewport_size({"width":1440,"height":900})
+        page.goto(self.base + "/zh/")
+        page.evaluate("""() => {
+          localStorage.setItem('sakura-toolbox-favorites',JSON.stringify(['json']))
+          localStorage.setItem('sakura:code:v1:uptime:ts','// saved')
+          localStorage.setItem('desk-last-draft',JSON.stringify({id:'uptime',mode:'ts',when:10}))
+        }""")
+        page.reload()
+        recent = page.locator('[data-recent-list] a:visible')
+        expect(recent).to_have_count(2)
+        page.evaluate("document.dispatchEvent(new CustomEvent('desk-reading'))")
+        expect(recent).to_have_count(2)
+        expect(recent.nth(0)).to_have_attribute('href', '/zh/ai/lab/code/#uptime/ts')
+        expect(recent.nth(1)).to_have_attribute('href', '/zh/tool/json/')
+
+    def test_focus_and_resume(self):
+        page = self.page
+        page.route("**/api/community/session", lambda route: route.fulfill(json={"name": None}))
+        for path in ('/zh/blog/java-draft-token-ledger/', '/reading/121-dongpo-a-name-for-a-little-pavilion/'):
+            page.goto(self.base + path)
+            expect(page.locator('button.focus-reading')).to_be_visible()
+            page.click('button.focus-reading')
+            expect(page.locator('.site-header')).to_be_hidden()
+            page.keyboard.press('Escape')
+            expect(page.locator('.site-header')).to_be_visible()
+        path = '/zh/blog/java-draft-token-ledger/'
+        page.goto(self.base + path)
+        expect(page.get_by_text('暂停计时', exact=True)).to_be_visible()
+        page.locator('article .prose').first.evaluate('(el)=>scrollBy(0,el.getBoundingClientRect().top + el.offsetHeight*.4-110)')
+        page.goto(self.base + '/zh/')
+        page.goto(self.base + path)
+        page.get_by_role('button', name='回到上次位置').click()
+        expect(page.locator('article .prose').first).to_be_in_viewport()
+        fraction = page.locator('article .prose').first.evaluate('(el)=>(110-el.getBoundingClientRect().top)/el.offsetHeight')
+        self.assertAlmostEqual(fraction, .4, delta=.05)
 
     def test_desk_quick_links_and_search(self):
         page = self.page

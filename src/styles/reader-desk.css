@@ -1,0 +1,41 @@
+article.post .post-header{padding-top:clamp(18px,2.5vw,34px)}
+article.shell :is(.post-header,.reading-article-header) h1{font:700 clamp(27px,3.05vw,40px)/1.32 Georgia,'Songti SC','Noto Serif CJK SC','SimSun',serif;letter-spacing:-.02em;text-wrap:balance;margin:.4em 0}
+article.shell :is(.post-lead,.reading-article-lead){font:400 clamp(15px,1.27vw,17px)/1.8 var(--desk-sans);max-width:78ch;color:var(--desk-dim);margin:.6em 0}
+article.shell .article-tools{font:14px var(--desk-sans);gap:8px;flex-wrap:wrap}
+article.shell .article-view{display:flex;align-items:center;gap:10px}
+article.shell .focus-reading:not([hidden]),article.shell .article-view .type-size:not([hidden]){
+  display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:8px 12px;
+  font:13px/1.4 var(--desk-sans);color:var(--desk-text);background:var(--desk-bg);
+  border:1px solid var(--desk-line);border-radius:8px;cursor:pointer;white-space:nowrap
+}
+article.shell .article-view button[aria-pressed=true],article.shell .focus-reading:not([hidden]):hover{color:var(--desk-red);background:var(--desk-tint)}
+article.shell .reader-toolbar:not([hidden]){flex-wrap:wrap}
+article.shell .reader-progress-label{display:flex;gap:5px}
+article.shell .reading-progress{left:var(--rail);right:0;width:auto}
+article.shell .post-body-grid{column-gap:clamp(26px,4vw,64px)}
+article.shell .post-aside,article.shell .reading-body-aside{top:calc(var(--bar) + 24px)}
+article.shell .practice-card{
+ display:grid;gap:9px;background:var(--desk-side);border:1px solid var(--desk-line);padding:16px;
+ border-radius:12px;font:14px/1.6 var(--desk-sans);text-decoration:none;margin-bottom:20px;color:var(--desk-red)
+}
+.practice-card span{display:flex;align-items:center;gap:8px}
+.practice-card strong{font-size:17px;color:var(--desk-ink)}
+article.shell .practice-card:hover{border-color:var(--desk-red)}
+article.shell .post-text>.practice-card{display:none}
+html.reader-focus{--rail:0px;--bar:0px}
+html.reader-focus :is(.site-header,.reading-body-aside,.post-aside,.reading-outline-mobile,.post-mobile-toc){display:none}
+html.reader-focus article.shell{max-width:750px}
+html.reader-focus :is(.reading-body-grid,.post-body-grid){display:block}
+html.reader-focus article.shell .focus-reading:not([hidden]){position:fixed;top:12px;right:16px;z-index:20;color:var(--desk-red);box-shadow:0 2px 12px #26201412}
+html.reader-focus article.shell .reader-toolbar:not([hidden]){padding-right:115px;top:0}
+html.reader-focus .reading-article{padding-top:48px}
+html.reader-focus .post .article-tools{padding-right:112px}
+@media(max-width:920px){
+ article.shell .post-text>.practice-card{display:flex;align-items:center;gap:10px;padding:12px;margin:0 0 12px}
+}
+@media(max-width:500px){
+ article.shell .reader-toolbar:not([hidden]){font-size:13px;gap:7px}
+ article.shell .reader-toolbar .focus-reading:not([hidden]),article.shell .article-view button:not([hidden]){font-size:13px;padding:8px}
+ article.shell .reader-progress-label>span{display:none}
+ article.shell .post-meta{font-size:13px;gap:6px 12px}
+}

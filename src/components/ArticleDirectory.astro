@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/directories.css';
 import LabLinks from './LabLinks.astro';
 import { postSlug } from '../utils';
 import { comparePosts, isRecord } from '../data/series.mjs';
@@ -25,13 +26,13 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
   <section class="shell section article-directory" data-article-directory data-catalogue={prefix + '/blog/catalogue.json'} data-total={articles.length} data-lang={lang}>
     <header class="article-directory-head">
       <h1>{title}</h1>
+      <a class="directory-labs" href={prefix + '/labs/'}>{zh ? '互动实验' : 'Interactive labs'} →</a>
       <details class="month-menu">
         <summary>{zh ? '按月浏览' : 'Browse by month'}</summary>
         <nav class="article-topics" aria-label={zh ? '按月浏览' : 'Browse by month'}>{months.map(month =>
           <a class="article-topic" href={prefix + '/blog/month/' + month + '/'}>{month}</a>)}</nav>
       </details>
     </header>
-    <LabLinks {lang} {posts} />
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
     <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>
       <button type="button" class="article-topic active" data-article-topic="" aria-pressed="true">{zh ? '全部' : 'All'}</button>
@@ -52,6 +53,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
     <button type="button" class="button" data-article-more hidden>{zh ? '显示更多文章' : 'Show more articles'}</button>
     <p class="article-empty" data-article-empty hidden>{zh ? '没有找到相关文章，试试其他关键词或主题。' : 'No articles match this search. Try another keyword or topic.'}</p>
     <p><a href={prefix + '/forum/?board=technology'}>{zh ? '到技术板块讨论' : 'Discuss in the technology forum'} →</a></p>
+    <LabLinks {lang} {posts} />
   </section>
 </BaseLayout>
 <script src="../scripts/article-directory.ts"></script>

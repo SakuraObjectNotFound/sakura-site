@@ -25,100 +25,114 @@ const title = t('代码实训','Code playground');
       <a id="lab-bank" href={base + 'algorithms/'}>{t('算法题库','Algorithms')}</a>
       <a id="lab-free" href="#scratch">{t('自由编程','Scratchpad')}</a>
     </nav>
-    <div class="lab-brief">
-      <div class="lab-picker">
-        <label>{t('练习','Exercise')}<select id="lab-task">
-          <optgroup label={t('AI 练习','AI exercises')}>{tasks.filter(task=>task.target).map(task => <option value={task.id}>{task.title}</option>)}</optgroup>
-          <optgroup label={t('算法题库','Algorithms')}>{bank.map(p => <option value={p.id}>{p.title}</option>)}</optgroup>
-          <option value="scratch">{t('自由编程','Scratchpad')}</option>
-        </select></label>
-        <span id="lab-progress" role="status"></span>
-      </div>
-      <div class="lab-question">
-        <span id="lab-meta" hidden></span>
-        <p id="lab-prompt">{first.prompt}</p>
-        <p id="lab-rule" hidden></p>
-        <div id="lab-related" hidden>
-          <span id="lab-path"></span> <a id="lab-practice"></a>
-        </div>
-        <a id="lab-article" hidden target="_blank" rel="noopener">{t('在新标签页阅读配套文章','Open the article in a new tab')} ↗</a>
-      </div>
-    </div>
-    <div class="lab-work">
-      <div class="lab-pane">
-        <div class="lab-bar">
-          <select id="lab-mode" aria-label={t('代码语言','Language')}><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="py">Python</option><option value="java">Java</option></select>
-          <button id="lab-complete" title="Ctrl + Space">{t('补全','Complete')}</button>
-          <button id="lab-run" disabled title="Ctrl / ⌘ + Enter">▶ {t('运行','Run')}</button>
-          <button id="lab-stop" hidden>■ {t('停止','Stop')}</button>
-        </div>
-        <div id="lab-notice" hidden></div>
-        <div id="lab-editor">
-          <textarea id="lab-source" aria-label={t('代码编辑器','Code editor')} autocomplete="off" autocapitalize="off" spellcheck="false" wrap="soft">{first.code}</textarea>
-        </div>
-        <noscript>{t('请启用 JavaScript 以切换练习和运行代码。','Enable JavaScript to switch exercises and run code.')}</noscript>
-        <small id="lab-basic" hidden role="status">{t('当前使用基础编辑器，仍可运行和保存代码。','Basic editor active. Run and save still work.')}</small>
-        <details id="lab-stdin" hidden>
-          <summary id="lab-input-title"></summary>
-          <textarea id="lab-input" maxlength="4096" spellcheck="false" rows="3" aria-labelledby="lab-input-title"></textarea>
-        </details>
-        <div class="lab-foot">
-          <button id="lab-save" title="Ctrl / ⌘ + S">{t('保存到本机','Save locally')}</button>
-          <button id="lab-reset">{t('重置','Reset')}</button>
-          <span id="lab-saved" role="status"></span>
-        </div>
-      </div>
-      <aside class="lab-out">
-        <div class="lab-bar">
-          <strong>{t('控制台','Console')}</strong>
-          <button id="lab-back">{t('↑ 返回代码','↑ Back to code')}</button>
-          <button id="lab-clear">{t('清空','Clear')}</button>
-        </div>
-        <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
-        <div class="lab-check">
-          <p id="lab-state" role="status"></p>
-          <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
-          <div id="lab-expected">
-            <div id="lab-examples" hidden>
-              <table>
-                <caption id="lab-score">{t('测试用例','Test cases')}</caption>
-                <thead><tr><th>{t('输入','Input')}</th><th>{t('预期','Expected')}</th><th>{t('实际','Actual')}</th></tr></thead>
-                <tbody id="lab-rows"></tbody>
-              </table>
+    <nav class="work-jump" hidden aria-label={t('实训区导航','Lab sections')}>
+      <button type="button" data-jump="problem">{t('题目','Problem')}</button>
+      <button type="button" data-jump="code">{t('代码','Code')}</button>
+      <button type="button" data-jump="result">{t('结果','Results')}</button>
+    </nav>
+    <div class="workbench">
+      <div class="lab-material">
+        <div class="lab-brief" id="lab-problem" tabindex="-1">
+          <div class="lab-picker">
+            <label>{t('练习','Exercise')}<select id="lab-task">
+              <optgroup label={t('AI 练习','AI exercises')}>{tasks.filter(task=>task.target).map(task => <option value={task.id}>{task.title}</option>)}</optgroup>
+              <optgroup label={t('算法题库','Algorithms')}>{bank.map(p => <option value={p.id}>{p.title}</option>)}</optgroup>
+              <option value="scratch">{t('自由编程','Scratchpad')}</option>
+            </select></label>
+            <span id="lab-progress" role="status"></span>
+          </div>
+          <div class="lab-question">
+            <span id="lab-meta" hidden></span>
+            <p id="lab-prompt">{first.prompt}</p>
+            <p id="lab-rule" hidden></p>
+            <div id="lab-related" hidden>
+              <span id="lab-path"></span> <a id="lab-practice"></a>
             </div>
-            <small id="lab-target-label">{t('目标输出','Target output')}</small>
-            <pre id="lab-target">{first.target}</pre>
-            <details id="lab-help"><summary>{t('查看提示','Show hint')}</summary><p id="lab-hint">{first.hint}</p></details>
+            <a id="lab-article" hidden target="_blank" rel="noopener">{t('在新标签页阅读配套文章','Open the article in a new tab')} ↗</a>
           </div>
         </div>
-      </aside>
+        <section id="lab-sample" hidden>
+          <h2>{t('示例','Example')}</h2>
+          <div><span>{t('输入','Input')}</span><code id="lab-sample-input"></code></div>
+          <div><span>{t('预期输出','Expected')}</span><code id="lab-sample-output"></code></div>
+        </section>
+        <details id="lab-solution" hidden>
+          <summary>{t('展开参考解法','Show reference solution')}</summary>
+          <div class="lab-notes">
+            <div>
+              <h3>{t('解题思路','Approach')}</h3>
+              <ol id="lab-steps"></ol>
+              <p id="lab-language-note"></p>
+              <h3>{t('样例推演','Walkthrough')}</h3>
+              <p id="lab-walk"></p>
+            </div>
+            <div>
+              <h3>{t('复杂度分析','Complexity')}</h3>
+              <dl class="lab-cost">
+                <dt>{t('时间','Time')}</dt><dd id="lab-time"></dd>
+                <dt>{t('辅助空间','Auxiliary space')}</dt><dd id="lab-space"></dd>
+              </dl>
+              <p id="lab-why"></p>
+            </div>
+          </div>
+          <div class="lab-bar">
+            <strong id="lab-reference-title"></strong>
+            <button id="lab-copy">{t('复制代码','Copy code')}</button>
+            <span id="lab-copy-status" role="status"></span>
+          </div>
+          <pre id="lab-reference" tabindex="0"></pre>
+        </details>
+      </div>
+      <div class="lab-work">
+        <div class="lab-pane" id="lab-code" tabindex="-1">
+          <div class="lab-bar">
+            <select id="lab-mode" aria-label={t('代码语言','Language')}><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="py">Python</option><option value="java">Java</option></select>
+            <button id="lab-complete" title="Ctrl + Space">{t('补全','Complete')}</button>
+            <button id="lab-run" disabled title="Ctrl / ⌘ + Enter">▶ {t('运行','Run')}</button>
+            <button id="lab-stop" hidden>■ {t('停止','Stop')}</button>
+          </div>
+          <div id="lab-notice" hidden></div>
+          <div id="lab-editor">
+            <textarea id="lab-source" aria-label={t('代码编辑器','Code editor')} autocomplete="off" autocapitalize="off" spellcheck="false" wrap="soft">{first.code}</textarea>
+          </div>
+          <noscript>{t('请启用 JavaScript 以切换练习和运行代码。','Enable JavaScript to switch exercises and run code.')}</noscript>
+          <small id="lab-basic" hidden role="status">{t('当前使用基础编辑器，仍可运行和保存代码。','Basic editor active. Run and save still work.')}</small>
+          <details id="lab-stdin" hidden>
+            <summary id="lab-input-title"></summary>
+            <textarea id="lab-input" maxlength="4096" spellcheck="false" rows="3" aria-labelledby="lab-input-title"></textarea>
+          </details>
+          <div class="lab-foot">
+            <button id="lab-save" title="Ctrl / ⌘ + S">{t('保存到本机','Save locally')}</button>
+            <button id="lab-reset">{t('重置','Reset')}</button>
+            <span id="lab-saved" role="status"></span>
+          </div>
+        </div>
+        <aside class="lab-out" id="lab-result" tabindex="-1">
+          <div class="lab-bar">
+            <strong>{t('控制台','Console')}</strong>
+            <button id="lab-back">{t('↑ 返回代码','↑ Back to code')}</button>
+            <button id="lab-clear">{t('清空','Clear')}</button>
+          </div>
+          <pre id="lab-output" aria-live="polite" tabindex="0">{t('运行代码，在此查看输出。','Run your code to see its output.')}</pre>
+          <div class="lab-check">
+            <p id="lab-state" role="status"></p>
+            <button id="lab-next" hidden>{t('下一道未完成的练习','Next unsolved exercise')} →</button>
+            <div id="lab-expected">
+              <div id="lab-examples" hidden>
+                <table>
+                  <caption id="lab-score">{t('测试用例','Test cases')}</caption>
+                  <thead><tr><th>{t('输入','Input')}</th><th>{t('预期','Expected')}</th><th>{t('实际','Actual')}</th></tr></thead>
+                  <tbody id="lab-rows"></tbody>
+                </table>
+              </div>
+              <small id="lab-target-label">{t('目标输出','Target output')}</small>
+              <pre id="lab-target">{first.target}</pre>
+              <details id="lab-help"><summary>{t('查看提示','Show hint')}</summary><p id="lab-hint">{first.hint}</p></details>
+            </div>
+          </div>
+        </aside>
+      </div>
     </div>
-    <details id="lab-solution" hidden>
-      <summary>{t('展开参考解法','Show reference solution')}</summary>
-      <div class="lab-notes">
-        <div>
-          <h3>{t('解题思路','Approach')}</h3>
-          <ol id="lab-steps"></ol>
-          <p id="lab-language-note"></p>
-          <h3>{t('样例推演','Walkthrough')}</h3>
-          <p id="lab-walk"></p>
-        </div>
-        <div>
-          <h3>{t('复杂度分析','Complexity')}</h3>
-          <dl class="lab-cost">
-            <dt>{t('时间','Time')}</dt><dd id="lab-time"></dd>
-            <dt>{t('辅助空间','Auxiliary space')}</dt><dd id="lab-space"></dd>
-          </dl>
-          <p id="lab-why"></p>
-        </div>
-      </div>
-      <div class="lab-bar">
-        <strong id="lab-reference-title"></strong>
-        <button id="lab-copy">{t('复制代码','Copy code')}</button>
-        <span id="lab-copy-status" role="status"></span>
-      </div>
-      <pre id="lab-reference" tabindex="0"></pre>
-    </details>
     <p class="lab-tips">{t('Ctrl / ⌘ + Enter 运行，Ctrl / ⌘ + S 保存，Ctrl + 空格补全。只核对输出。离开本页前请保存想保留的代码。',
       'Ctrl / ⌘ + Enter runs, Ctrl / ⌘ + S saves and Ctrl + Space suggests completions. Only the output is checked. Save any edits you want to keep before leaving.')}</p>
     <details class="lab-details"><summary>{t('运行环境与隐私','Runtime and privacy')}</summary>

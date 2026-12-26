@@ -7,6 +7,9 @@ import ArticleThreads from '../components/ArticleThreads.astro';
 import CommunityPanel from '../components/CommunityPanel.astro';
 import { readingTime, readingTimeZh } from '../utils';
 import '../styles/reading-article.css';
+import {readingPicks} from '../data/reading-picks';
+import '../styles/prints.css';
+
 import type { ReadingLink } from '../data/reading';
 import ReadingCredit from '../components/ReadingCredit.astro';
 import ReadingNeighbours from '../components/ReadingNeighbours.astro';
@@ -25,6 +28,7 @@ const lang = isZh ? 'zh' : 'en';
 const readingPath = isZh ? '/zh/reading/' : '/reading/';
 const shelf = readingPath + 'shelf/' + entry.data.category + '/';
 const alternatePath = isZh ? '/reading/' : '/zh/reading/';
+const cover = readingPicks.indexOf(entry.id);
 const { Content, headings } = await render(entry);
 const { category, publicDomain, sourceUrl, sourceDate } = entry.data;
 const content = entry.collection === 'readingZh'
@@ -55,6 +59,7 @@ const contentType = publicDomain
       <span aria-hidden="true">/</span>
       <a href={shelf}>{categoryNames[category]}</a>
     </nav>
+    {cover !== -1 && <div class={'book-print print-' + (cover + 3)} aria-hidden="true"></div>}
     <header class="reading-article-header">
       <h1>{content.title}</h1>
       <p class="reading-article-lead">{content.description}</p>

@@ -1,0 +1,48 @@
+html.utility-page:root{
+ --paper:var(--desk-bg);--surface:var(--desk-bg);--surface-2:var(--desk-soft);
+ --ink:var(--desk-ink);--muted:var(--desk-dim);--line:var(--desk-line);
+ --line-strong:color-mix(in srgb,var(--desk-text) 23%,var(--desk-bg));
+ --accent:var(--desk-red);--accent-soft:var(--desk-tint);--sans:var(--desk-sans)
+}
+.utility-page body{background:var(--desk-bg);color:var(--desk-ink);font-family:var(--desk-sans)}
+.utility-page main#main{width:min(1140px,calc(100% - var(--pad) * 2));margin-inline:auto;min-width:0}
+.tool-page .site-footer .eyebrow{text-transform:none;letter-spacing:normal;font:13px var(--desk-sans)}
+.tool-page .hero,.tool-page .page-heading{padding:clamp(22px,3vw,38px) 0 18px;border:0}
+.tool-page main :is(.hero,.page-heading) h1{font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);letter-spacing:-.03em;margin:0}
+.tool-page .page-heading .eyebrow{margin-bottom:8px}
+.tool-page main :is(.hero-copy,.page-heading>p:last-child){max-width:80ch;margin:10px 0 0;font:15px/1.7 var(--desk-sans);color:var(--desk-dim)}
+.tool-page .hero .tool-search{border-radius:10px;background:var(--desk-soft);margin-top:20px;width:100%;min-height:46px;border-color:var(--desk-line)}
+.tool-page .tool-search input{font-size:16px}
+.tool-page .tool-directory{padding-top:0;margin-top:0}
+.tool-page .directory-heading{gap:8px;flex-wrap:wrap}
+.tool-page .tool-filters{gap:8px;max-width:100%;padding:1px 0}
+.tool-page .filter-chip{font:14px/1.5 var(--desk-sans);border:1px solid var(--desk-line);border-radius:22px;padding:7px 14px;color:var(--desk-text)}
+.tool-page .filter-chip:is(.active,:hover){background:var(--desk-tint);border-color:transparent;color:var(--desk-red)}
+.tool-page .tool-count{font:13px var(--desk-sans);letter-spacing:0}
+.tool-page .directory-grid{border:0;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.tool-page .directory-card{border:1px solid var(--desk-line);border-radius:14px;min-height:0;color:var(--desk-ink);background:var(--desk-bg)}
+.tool-page .directory-card:hover{border-color:var(--line-strong);background:var(--desk-side)}
+.tool-page .directory-card-link{padding:19px;min-height:0}
+.tool-page .card-meta{justify-content:flex-end;flex-direction:row-reverse;gap:10px;padding-right:40px}
+.tool-page .category-tag,.tool-page .directory-card .card-action{font:13px/1.45 var(--desk-sans);color:var(--desk-dim);letter-spacing:0;text-transform:none}
+.tool-page .directory-card .card-symbol{width:38px;height:38px;display:grid;place-items:center;line-height:1;border:0;border-radius:10px;color:var(--desk-red);background:var(--desk-tint)}
+.tool-page .directory-card:nth-child(3n+2) .card-symbol{color:var(--desk-blue);background:color-mix(in srgb,currentColor 10%,var(--desk-bg))}
+.tool-page .directory-card:nth-child(3n) .card-symbol{color:var(--desk-green);background:color-mix(in srgb,currentColor 10%,var(--desk-bg))}
+.tool-page .directory-card h2{font:650 19px/1.4 var(--desk-sans);margin:14px 0 0}
+.tool-page .directory-card p{font:14px/1.6 var(--desk-sans);margin:6px 0 18px}
+.tool-page .directory-card .card-action{color:var(--desk-red);margin-top:auto}
+.tool-page .favorite-button{border:0;border-radius:50%;width:40px;height:40px;font:23px/1 var(--desk-sans)}
+.tool-page .favorite-button:is(:hover,[aria-pressed=true]){color:var(--desk-red);background:var(--desk-tint)}
+.tool-page :is(.tool-toolbar,.workspace,.tool-panel,.panel) :is(button,input,textarea,select){border-radius:8px}
+@media(max-width:960px){.tool-page .directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){
+ .tool-page .directory-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .tool-page .directory-card-link{position:relative;padding:15px 16px 15px 68px}
+ .tool-page .directory-card .card-symbol{position:absolute;top:16px;left:15px}
+ .tool-page .directory-card h2{font-size:17px;margin:3px 0 0;padding-right:30px}
+ .tool-page .directory-card p{margin:5px 0 8px}
+ .tool-page .hero .tool-search{margin-top:12px}
+ .tool-page .filter-chip{padding:7px 12px}
+ .tool-page .tool-filters{flex-wrap:wrap;gap:6px}
+ .tool-page .directory-heading{align-items:start}
+}

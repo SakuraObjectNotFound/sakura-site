@@ -90,6 +90,7 @@ class AdminAndLab(unittest.TestCase):
                 ("search-index-refresh-redirect", "catalog"), ("java-retry-capacity", "retry")
             ]:
                 p.goto(self.base + prefix + "/blog/" + slug + "/")
+                expect(p.locator(".practice-card:visible")).to_have_attribute("href", prefix + "/ai/lab/code/#" + task)
                 expect(p.locator(".post-practice")).to_have_attribute("href", prefix + "/ai/lab/code/#" + task)
         p.locator(".post-practice").click()
         expect(p.locator("#lab-task")).to_have_value("retry")
@@ -120,6 +121,33 @@ class AdminAndLab(unittest.TestCase):
         for width in (320,360,390,820,1024,1440):
             p.set_viewport_size({"width":width, "height":800})
             self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), width)
+
+    def test_mobile_workbench_and_unavailable_storage(self):
+        p = self.page
+        p.add_init_script("""Object.defineProperty(window,'localStorage',{get(){throw new Error('denied')}})""")
+        p.goto(self.base + "/zh/ai/lab/code/#uptime/js")
+        expect(p.locator("#lab-sample")).to_be_visible()
+        expect(p.locator("#lab-sample-input")).to_have_text(p.locator("#lab-rows td").first.text_content())
+        for name in ("code", "result", "problem", "code"):
+            p.click('[data-jump="' + name + '"]')
+            expect(p.locator('#lab-' + name)).to_be_in_viewport()
+            expect(p.locator('#lab-task')).to_have_value('uptime')
+        editor = p.locator(".cm-content")
+        editor.click()
+        p.keyboard.press("Control+a")
+        p.keyboard.insert_text("function solve() { return -1; } //" + "x" * 1800)
+        p.click("#lab-save")
+        expect(p.locator("#lab-saved")).to_have_text("浏览器未允许保存。")
+        p.click("#lab-run")
+        expect(p.locator("#lab-state")).to_have_attribute("data-status", "miss", timeout=9000)
+        expect(p.locator("#lab-rows tr[data-result=miss]").first).to_be_visible()
+        for w in (320, 390, 1440):
+            p.set_viewport_size({"width": w, "height": 840})
+            self.assertTrue(p.evaluate("document.documentElement.scrollWidth<=innerWidth"), w)
+            if w == 1440:
+                self.assertLess(p.locator("#lab-problem").bounding_box()["x"], p.locator("#lab-code").bounding_box()["x"])
+        p.click("#lab-back")
+        expect(editor).to_be_in_viewport()
 
     def test_lab_data_saver_and_manual_upgrade(self):
         p = self.page

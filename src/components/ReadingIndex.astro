@@ -3,12 +3,19 @@ import type { CollectionEntry } from 'astro:content';
 import { readingOrder, catalogueEntry, readingShelves, type ReadingLanguage, type Shelf } from '../data/reading';
 import { forumHref } from '../community/boards';
 import '../styles/catalogue.css';
+import {readingPicks} from '../data/reading-picks';
+import '../styles/prints.css';
+
 
 interface Props { entries: CollectionEntry<'reading'>[]; lang?: ReadingLanguage; shelf?: Shelf; }
 const { entries, lang = 'en', shelf } = Astro.props;
 const zh = lang === 'zh';
 const home = zh ? '/zh/reading/' : '/reading/';
 const rows = [...entries].sort(readingOrder).map(entry => catalogueEntry(entry, lang));
+const picks = readingPicks.flatMap((id, i) => {
+  const item = rows.find(row => row.href === home + id + '/');
+  return item ? [{...item, cover: i + 3}] : [];
+});
 const shelves = shelf ? [shelf] : readingShelves;
 ---
 <div class="shell catalogue" data-reading-library data-lang={lang} data-shelf={shelf?.id}>
@@ -19,6 +26,12 @@ const shelves = shelf ? [shelf] : readingShelves;
       ? '今天想陪苏轼散步，还是旁听一次 Java 设计讨论？公版作品有中文原文和英文新译，现代作品有导读与出版出处。'
       : 'A moonlit walk with Su Shi or a seat at a Java design discussion? Read public-domain originals with new English translations, or explore modern works through guides and publication details.'}</p>
   </header>
+  {!shelf && <nav class="pick-shelf" aria-label={zh ? '本期选读' : 'Featured reading'}>
+    {picks.map(item => <a href={item.href}>
+      <div class={'book-print print-' + item.cover} aria-hidden="true"></div>
+      <strong>{item.title}</strong><span>{item.author} · {item.action} →</span>
+    </a>)}
+  </nav>}
   <div class="catalogue-search" data-search-box>
     <label for="reading-query">{shelf ? (zh ? '搜索本栏' : 'Search this shelf') : (zh ? '搜索全部选读' : 'Search all selections')}</label>
     <div><input id="reading-query" type="search" placeholder={zh ? '篇名、作者或关键词' : 'Title, author or keyword'} /><button type="button" data-clear hidden>{zh ? '清除' : 'Clear'}</button></div>

@@ -34,6 +34,9 @@ for (const toggle of document.querySelectorAll<HTMLButtonElement>('[data-setting
     try {
       if (timer) {
         await changeGuest(clear ? { action: 'clear' } : { action: 'tracking', enabled: !enabled });
+        if (clear || enabled) {
+          try { sessionStorage.removeItem('desk-reading-position'); } catch {}
+        }
         channel?.postMessage({ member: 0 });
       } else if (clear) clearDrafts();
       else localStorage.setItem(draftKey, enabled ? '1' : '0');
