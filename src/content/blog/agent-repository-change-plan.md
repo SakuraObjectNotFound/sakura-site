@@ -61,8 +61,8 @@ Each assistant can deliver its own patch and tests. The release owner also needs
 
 ## Reflection
 
-The quiet batch job is easy to overlook. During the day its traffic looks just like a retired client’s. At night it needs the old field once more.
+A quiet day on the old field is a little early for a retirement party. The overnight orders have yet to run. I would keep both field names available through the batch and check which one it actually read.
 
 ## A question to consider
 
-If some offline clients cannot be forced to upgrade, how would you set a retirement date and establish which clients still depend on the field?
+An older device connects only occasionally. Before retiring the old field, what would you want to see that device do successfully?

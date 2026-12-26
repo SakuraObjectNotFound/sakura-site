@@ -86,8 +86,8 @@ Repeat the search and open the definition and the call separately. The old link 
 
 ## Reflection
 
-I worry about perfect recall of a superseded fact. Every memory test I keep includes a correction.
+There is a troublesome kind of perfect recall. Every detail of Tuesday’s invitation survives, including the date that moved to Thursday. I would keep both messages and ask whether Finance was still invited. The meeting moved. Nobody gave Finance the day off.
 
 ## A question to consider
 
-Should an assistant edit the calendar on its own when an email conflicts with it?
+An email says Thursday and your calendar still says Tuesday. What would you like the assistant to show you before asking permission to change the event?

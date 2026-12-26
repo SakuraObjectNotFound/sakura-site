@@ -60,8 +60,8 @@ The function takes fragments already assigned to one logical message. Let the tr
 
 ## Reflection
 
-I give an exactly full buffer a test of its own. It can catch a misplaced equality sign even when ordinary and oversized inputs behave correctly.
+A猫B fills exactly five bytes. The cat can sit right across a read boundary and test the equality sign on the size limit at the same time. I’d check that this message gets through before trying one extra byte.
 
 ## A question to consider
 
-With a hundred incomplete messages under their individual limits, what additional budget should the receiver enforce?
+A hundred messages are half received and every one is within its own limit. What overall limit would you put on the receiver?

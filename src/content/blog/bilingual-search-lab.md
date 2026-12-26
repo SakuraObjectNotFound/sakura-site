@@ -93,8 +93,8 @@ Finally record waiting time and which routes succeeded per question. If semantic
 
 ## Reflections
 
-Both semantic search and fusion got three of four queries right. I could have stopped there. Looking at the changed mistakes showed me that a reader looking for photos paid for an improvement to someone else’s ETag search. That exchange belongs in the release notes.
+If someone asks where yesterday’s top result for photos went, “Good news for the person looking up ETags” is a lousy answer. That three-all draw looks different once I put names to the queries.
 
 ## A question to consider
 
-How much priority would you give an exact exception class pasted into search? Which counterexample would keep the exact match from burying an article that explains the cause?
+You can keep one regression as a release check. Which query earns the spot, and does it still lose when you rephrase it?

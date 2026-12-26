@@ -220,8 +220,8 @@ Complete example · `java-decision-escalation/DecisionEscalation.java`
 
 ## Reflection
 
-I would record where a human finally sends the case. Regular traffic back and forth between two desks suggests a boundary problem in the label set.
+“Please don’t charge me again” deserves a field of its own. Even a unanimous vote for Payments can’t make that instruction disappear. I’d also record the next destination after a handoff to see if two queues have acquired a revolving door.
 
 ## A question to consider
 
-Which tickets must still wait for a person when the queue fills up?
+If the review queue is full, which requests could get a progress update right away, and which actions should still wait for a person?

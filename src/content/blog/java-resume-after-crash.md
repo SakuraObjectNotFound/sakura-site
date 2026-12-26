@@ -188,8 +188,8 @@ Give a test workflow two exits. A complete order generates a receipt. An order w
 
 ## Reflection
 
-I keep the last line before shutdown and the first after restart. Two individually clean logs can still conceal a bad handoff.
+“Get another number” is a tempting button after a restart. But 42 may already be assigned, just one local write short of appearing in the ledger. I’d put the last request before the crash beside the first lookup after it, before one article gets two numbers.
 
 ## A question to consider
 
-What state should the job expose while the ledger is unreachable?
+The ledger is unavailable and an editor needs the number. What status would tell them whether to wait, check with someone or retry?

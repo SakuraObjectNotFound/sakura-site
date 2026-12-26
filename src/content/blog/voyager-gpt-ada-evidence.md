@@ -43,8 +43,8 @@ In a trial that starts at 10:00, a first draft at 10:20 and an independent compl
 
 ## Reflection
 
-The route drawn on the map stayed with me. The designer had already walked the quest in their head before the model took over. Keeping the original material with a demo gives the next team a chance to reproduce that hour.
+I would linger over the route map drawn before the demo began. Someone had already thought through the player’s journey before the player took a step. I would keep those starting materials with the playtest record so anyone trying to reproduce that hour could start in the same place.
 
 ## A question to consider
 
-If the team could share one extra record, would you ask for the original inputs, the first failed build or a recording of the final playtest? What would it help you verify?
+If the team could share just one more thing, would you pick the original map, the first failed version or a recording of someone finishing the game unaided?

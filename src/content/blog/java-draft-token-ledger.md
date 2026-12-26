@@ -90,8 +90,8 @@ I ran this Java program locally. The controls use the illustrative data. The pho
 
 ## Reflection
 
-I used to look for the fastest round on a performance sheet. Now I look for the row that occupies the most time. A2 delivers just two tokens and takes up three quarters of the experience.
+A2 delivers two tokens and takes 75 milliseconds doing it. If I had room for one more column, I’d keep the duration of each round. It’s easy to admire that rate of 200 tokens a second and forget it held for all of 25 milliseconds.
 
 ## A question to consider
 
-If readers decide whether to continue after ten words, how would you score both those first ten words and the complete response?
+If you skim the first ten words before deciding whether to read on, where would you take a split time on that stopwatch?

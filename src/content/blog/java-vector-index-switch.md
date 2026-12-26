@@ -221,8 +221,8 @@ Complete example · `java-embedding-index-cutover/EmbeddingIndexCutover.java`
 
 ## Reflection
 
-A useful rollback also finds products added during the switch. I would probe the old route with the newest write.
+Two vectors with 768 entries each look ready for a tidy handover. Before signing off, I’d take a product edited during the switch through both the new route and the rollback route. Once it shows up, I still want to see the sentence that changed.
 
 ## A question to consider
 
-What would make you postpone a rollback to an index ten minutes behind?
+The old index is ten minutes behind. Would a change to a product name, a returns rule or a safety notice make you hold off on rolling back?

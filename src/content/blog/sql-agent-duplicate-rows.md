@@ -50,8 +50,8 @@ Ask whether the shop accepts a single `("cup", 2)` row. If so, compare quantitie
 
 ## Reflection
 
-I would give the investigator both the missing and the extra rows. A single failure flag leaves them guessing whether the assistant skipped an action or edited the wrong line.
+Two cups and one lid can turn into one cup and two lids without disturbing the tidy count of three rows. Ask whether the basket contains cups and lids and it can honestly say yes. I would send the warehouse the shorter, more useful note, “One cup short, one spare lid.”
 
 ## A question to consider
 
-If a product can ship in two batches, how would you include the recipient and date in the comparison while allowing split shipments?
+The two cups are going to different addresses on different days. What would you check on each dispatch slip?

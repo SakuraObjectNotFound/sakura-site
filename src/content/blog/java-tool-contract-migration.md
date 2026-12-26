@@ -230,8 +230,8 @@ Complete example · `java-tool-preview/ToolPreview.java`
 
 ## Reflection
 
-I would retain a real request from the old client. A newer SDK imitating it might insert defaults before the request leaves the machine.
+East has eight and West has three. If every lookup says eight, I’d hold off on restocking West. A sanitized old request will show whether it sent a warehouse at all. A new client impersonating an old one may helpfully fill in a default before sending.
 
 ## A question to consider
 
-What must a cache distinguish if the default warehouse depends on the current team?
+You check stock for the eastern team in the morning and switch to the western team in the afternoon. Each has a default warehouse. What should the cache check before reusing the morning result?

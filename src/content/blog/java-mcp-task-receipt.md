@@ -96,8 +96,8 @@ I ran the seven assertions on JDK 17. They cover local routing. Reconnection, ex
 
 ## Reflection
 
-I started with a single tick for success. Putting the old report in the directory made me ask what the tick described. The service could finish while the editor was still waiting for December to close.
+That green tick could use a noun. “Check complete” beside “December is still open” would spare last month’s report a surprise encore. I’d enable the download once the file matches the month requested.
 
 ## A question to consider
 
-Two tabs show the same export. One is still waiting and the other offers a download. Which record should determine how the older tab refreshes?
+Your phone says the report is pending, but your laptop offers a download. Which details would you check to make sure the file belongs to this request?

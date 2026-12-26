@@ -350,8 +350,8 @@ Complete example · `java-bounded-repair/BoundedRepair.java`
 
 ## Reflection
 
-I keep an explicit illegible category. Repairing numbers until the multiplication works can remove the very clue a reviewer needs.
+A calculator will cheerfully bill for four units when handed two boxes and two free items. On invoice A17 I’d put the units right by the amounts. If a unit is illegible, I’d flag it for a person before the software puts a price on the freebie.
 
 ## A question to consider
 
-How could you separate a duplicated extraction from two identical deliveries?
+Two lines have the same item, price and quantity. Which document would help you tell two deliveries from one line copied twice?

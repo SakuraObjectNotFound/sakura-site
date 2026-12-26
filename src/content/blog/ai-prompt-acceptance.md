@@ -80,8 +80,8 @@ Run both prompt versions on all five cases before comparing them. If D improves 
 
 ## Reflection
 
-I keep the expected action beside each failed email. The next person shortening the prompt by a line can test the tradeoff.
+“Hoping for Friday” and “Friday confirmed” deserve very different treatment on a calendar. I would keep both the unanswered email and the printer’s written confirmation. Before trimming a line from the prompt, I would check whether the unanswered request suddenly gets a spot on Friday.
 
 ## A question to consider
 
-What needs to change when an email contains both an old date and a new one?
+An email starts with Friday delivery and ends by moving it to Monday. Which date would you put on the task list, and which words would you put beside it?

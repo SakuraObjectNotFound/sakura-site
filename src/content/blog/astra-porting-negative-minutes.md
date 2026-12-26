@@ -47,8 +47,8 @@ For acceptance, save each program’s output and split each line into three inte
 
 ## Reflection
 
-I would capture the awkward old behaviour in a test first. Once the business owner approves the change, I can update that expectation in a separate commit. Anyone revisiting a timesheet can then locate the day the rule changed.
+The 23:59 punch is a minute shy of midnight, yet a change in rounding can move it into another shift. I would record the old result, slot 0, alongside the date slot −1 starts applying. That way nobody has to turn the clock back to check last month’s attendance.
 
 ## A question to consider
 
-Last month’s pay used the legacy slots. Next month’s rota uses half-open intervals. Should a recalculation select the rule by clock-in date or by software version?
+Last month’s pay has been settled and a new attendance rule starts next month. Which date would you look at first when checking an old timecard today?

@@ -260,8 +260,8 @@ With only cost populated, risk remains outstanding. A present key containing whi
 
 ## Reflection
 
-I would count arrivals at the downstream service and compare them with retry logs. Some attempts expire in the queue. Others hold connections after their callers give up.
+The workflow promises just two retries. So does the client. Such restraint, and the warehouse can still see 360 calls. I’d count actual arrivals there and separate requests that expired in line from those still holding connections after the caller gave up.
 
 ## A question to consider
 
-With 90 ms left, a 60 ms backoff and a typical 50 ms call, how would you handle the final attempt?
+There are 90 ms left, a 60 ms wait before retrying and a stock check that usually takes 50 ms. Would you wait for another try? How would you distinguish an unanswered check from an empty shelf?

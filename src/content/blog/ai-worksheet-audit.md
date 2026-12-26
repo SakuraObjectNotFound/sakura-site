@@ -58,8 +58,8 @@ In E2 try `=SUMPRODUCT(B2:B100,C2:C100)`. Leave rows 4 through 100 blank and ver
 
 ## Reflection
 
-I change an unrelated page number on purpose. A moving total exposes a layout number entering the calculation.
+My favourite test for this sheet sounds gloriously irrelevant. Change the source page from 5 to 6 and the corrected total should stay at 93. If it goes up by one, check which column slipped into the sum. The reversed digits still need fixing in the input cell.
 
 ## A question to consider
 
-Which checks are impossible with a values-only export?
+A screenshot shows a total of 93. What else would you ask for to check whether the original 81 was actually corrected to 18?

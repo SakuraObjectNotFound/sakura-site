@@ -50,8 +50,8 @@ For differences at the end, check special tokens and truncation first. If highli
 
 ## Reflection
 
-I would test the comparison script first. Cutting off a single final ID tells me whether a reassuring parity report can miss a whole class of changes. That tiny test deserves a permanent place beside the upgrade script.
+Before I sign off on “identical,” I like to cheat a little. I snip off the last ID and run the comparison again. If it still gives me the all clear, I know which piece of software needs work.
 
 ## A question to consider
 
-The classifier returns the same labels, yet every highlight starting at the third Chinese character is misplaced. Which record would help the frontend developer investigate first?
+One extra space changes dozens of IDs downstream. Which bit of text and which IDs would you put side by side to explain the change?

@@ -220,8 +220,8 @@ Complete example · `java-embedding-centroid/EmbeddingCentroid.java`
 
 ## Reflection
 
-When a batch API reports a mean, I still want the original row number of every failure. A positional retry could otherwise replace its neighbour.
+Remove bad row 2 and you’re left with 1 and 3. Hand out results by seat number and document 2 gets vector 3. I’d carry the original ID through the batch. It saves a lot of detective work over one empty chair.
 
 ## A question to consider
 
-What evidence would you keep for a full rollback versus isolating a single bad row?
+One row in a hundred is unreadable and you need the data tomorrow. Would you prefer the whole batch back or a receipt listing what arrived and what needs resending?

@@ -126,8 +126,8 @@ An index is a measured trade-off: Recall@k describes retrieved evidence, p95 des
 
 ## Reflections
 
-Two settings can tie on mean recall and miss very different questions. One misses ten paraphrases. The other misses the only shutdown procedure. A separate score for critical queries tells me what I traded for a few milliseconds.
+Two tied averages look less reassuring once I see the misses. Ten queries want the same getting-started guide. A single query needs the only shutdown procedure. I know which one I’d try first on call.
 
 ## A question to consider
 
-Which queries deserve an exact search after the approximate one? What signal would trigger that extra work?
+Yesterday’s shutdown procedure has dropped out of the top ten. Do you widen the search or check that it’s still eligible? How would you verify your guess?

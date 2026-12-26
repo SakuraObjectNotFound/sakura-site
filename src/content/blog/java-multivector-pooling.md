@@ -58,8 +58,8 @@ Our two queries lie on the coordinate axes. For general queries, compute every q
 
 ## Reflection
 
-I would save a few long documents where the supporting passages are far apart. Pooling can dilute both of the strong matches those passages used to supply.
+If “battery” is on page one and “overheating” is at the end, I can always flip back. Average the evidence into one vector and both clues may fade. I’d test the storage saving on questions that need distant passages.
 
 ## A question to consider
 
-If you built one vector by taking each column maximum, how would a query with a negative component behave?
+Suppose you keep only the largest number in each column. What two numbers would you multiply by a negative query component to check which comes out ahead?

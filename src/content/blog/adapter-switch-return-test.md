@@ -51,8 +51,8 @@ A production key may also need the base model, prompt template, tool revision an
 
 ## Reflection
 
-I would include the return trip in an upgrade checklist. Recovering A’s own results after B has run deserves a separate check.
+After B says send, I want to switch back and hear A say hold. If A comes home saying send too, that saved computation was rather expensive. I would keep the order of the switches with the cache hits and try the round trip starting from B as well.
 
 ## A question to consider
 
-If the screen still says A but the prompt template has changed, which fields would tell you whether a cached answer remains usable?
+The menu still says A, but the prompt behind it has changed. What would you put on a saved answer to help decide whether to reuse it?

@@ -56,8 +56,8 @@ Use two fictional museum notices. The old one closes the museum on Mondays. Its 
 
 ## Reflection
 
-I would follow the exception clause. Its disappearance is easier to reproduce than a change in the tone of a question.
+The fate of a custom mug may rest on the easiest page of the manual to leave in the printer. I would trace the appendix through indexing, ranking and the text finally sent to the assistant. Another “please” in the question is unlikely to bring the exception back.
 
 ## A question to consider
 
-Which handbook governs an order when search finds two editions?
+You ordered the mug the day before the returns policy changed. With both versions in hand, which line of fine print would you look for first?

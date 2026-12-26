@@ -47,8 +47,8 @@ Check the first row in the [two ArgMax fixtures](/labs/ai-onnx/?case=ai-onnx-arg
 
 ## Reflections
 
-I want both the input coordinate and the first changed output in a failure log. Recording only one makes it easy for the next person to confuse the two.
+The second score changes and the first result raises its hand. That would make me pause over the log. I would put the two denominators, about 4.08616 and 5.80444, beside the changed input and the first changed output. Suddenly the order makes sense.
 
 ## A question to consider
 
-What happens to the denominator when you add 10 to every score? What happens to the probabilities?
+Add 10 to all three scores. Would the original leader stay ahead? Would its share of the probability change?

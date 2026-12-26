@@ -84,8 +84,8 @@ Keep one run with acceleration disabled on the same machine. Check which backend
 
 ## Reflection
 
-I pair a loadable file with a known answer. It helps diagnose a device change better than a timing screenshot alone.
+I would pack minus seven for the trip to a new device. Seven divided by three gives two under both rounding rules, however impressive the timing chart. With minus seven, one rule gives minus two and the other minus three. That little test has earned its luggage allowance.
 
 ## A question to consider
 
-Which timings would you separate when only the first run differs substantially?
+An app opens slowly the first time and quickly the second. When would you start your stopwatch to tell a friend how long their first visit will take?

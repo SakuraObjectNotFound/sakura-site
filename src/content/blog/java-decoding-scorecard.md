@@ -184,8 +184,8 @@ Complete example · `java-ai-workshop-decode-tps/Demo.java`
 
 ## Reflection
 
-I want both endings next to the benchmark. A full stop and a length cap tell very different stories about that saved second.
+Two seconds down to one sounds good until I notice that 40 tokens have shrunk to 15. A stopwatch is remarkably forgiving about unfinished sentences. I’d put the two endings and their stop reasons side by side to see what got cut.
 
 ## A question to consider
 
-For equal output lengths but very different first-token delays, where should the decoding clock start?
+A shorter answer arrives a second faster. Which detail from the original would you look for first to make sure the short version still does the job?

@@ -138,8 +138,8 @@ Record a short audio clip yourself and use it as a local response fixture. Pass 
 
 ## Reflection
 
-My second clip would contain two deliberate sevens. A text-only deduplicator can ace the first clip and erase a real word in the second.
+When one “seven” lands in both transcripts, the recording clock can help settle it. But a speaker is perfectly entitled to say “seven, seven”. I’d test a single seven and a genuine repeat together before trusting the cleanup.
 
 ## A question to consider
 
-What else would you check if the two onset estimates differed by 80 milliseconds?
+The two windows put the onset 80 milliseconds apart. Which surrounding words would you replay to tell one utterance captured twice from a real repetition?

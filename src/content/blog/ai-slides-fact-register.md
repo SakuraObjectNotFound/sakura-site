@@ -39,8 +39,8 @@ Ask the assistant to edit only the two approved lines and preserve display preci
 
 ## Reflection
 
-I give repeated figures an ID first. One occurrence is easy to check by eye. A number that lives in a title, legend and speaker note deserves a roll call after every move.
+Replace every 72 with 76 and the slides will finally agree with the speaker. Last quarter will also have improved by four percentage points overnight. I would tag each figure with its quarter and denominator so the historical 72 survives the next edit.
 
 ## A question to consider
 
-Next quarter the denominator changes to people who attended the first class. Which rows remain comparable, and which need a qualification?
+This quarter counts only people who attended the first class. Last quarter counted everyone who enrolled. Would you still draw an upward arrow between the two completion rates?

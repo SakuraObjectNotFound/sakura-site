@@ -95,8 +95,8 @@ For real documents, agree which fields may go to an external service, which must
 
 ## Reflections
 
-That last empty list is the test I would fight to keep. It leaves a note for the next maintainer about the limits of the verdict. “No arithmetic conflict found” is a much more precise label for the button.
+Two wrong cells have done each other a favor and the total is spot on. I’d show those cells beside the scan. The green check next to the total can vouch for its own row.
 
 ## A question to consider
 
-A discount appears only in the footer. Every row passes but the final amount is five yuan lower. Which regions of the original would you open for the reviewer first?
+Two unit prices trade places and the quantities happen to match. Which cells in the original would tell you which item got charged what?

@@ -86,8 +86,8 @@ Make a practice scan with quantity 8 in the second column, price 18 in the third
 
 ## Reflection
 
-A right number with the wrong row highlighted still wastes the reviewer’s time. I score location separately.
+I would give separate marks for reading a value and pointing to it. A box from 90 to 170 centres neatly on 130 while borrowing ten extra pixels on either side. A reviewer following that highlight might get a neighbouring row as a bonus.
 
 ## A question to consider
 
-Which edits should change the answer and which should move only the evidence?
+Shrink a table to half its size. What should change about the number you read and the box that points to it?

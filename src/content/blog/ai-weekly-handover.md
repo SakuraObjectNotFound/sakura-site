@@ -141,8 +141,8 @@ The example totals are 25 and 20 minutes. The difference is five minutes, or 20%
 
 ## Reflection
 
-I ask the next owner whose reply they need. If they plan to go live on Friday, I rewrite the handover.
+“Received” has excellent promotion prospects in a weekly report. One retelling and it can become “approved for Friday.” I would ask the next shift whom they are waiting for. If the answer is “Friday,” the report comes straight back to my desk.
 
 ## A question to consider
 
-Which review steps belong in the time budget?
+Writing the summary took ten minutes and checking quantities and names against the recording took five more. How much time would you set aside next week?

@@ -116,8 +116,8 @@ The first useful result is a failure map: cases with missing source IDs point to
 
 ## Reflections
 
-Suppose a refund window changes from seven days to fourteen. Retrieval finds both editions. An answer citing the old one can still score well for relevance. I would log the effective date and the clause the answer actually used, then rerun the case the next time the policy changes.
+When a refund window changes from seven days to fourteen, both manuals can make the top five. The customer still hears just one deadline. I would put the effective date beside the sentence used in the answer and ask about the same order again at the next rule change.
 
 ## A question to consider
 
-Ask the same question the day before and the day after the change. Which edition should each answer cite, and which date belongs in the test fixture?
+A customer orders the day before the new policy takes effect and requests a refund the day after. Which date does the policy need to specify before you can work out how much time is left?

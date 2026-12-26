@@ -55,8 +55,8 @@ If the upstream contract permits numeric strings, write a separate conversion ru
 
 ## Reflection
 
-I would put a fully booked event on the first acceptance sheet. Zero carries the most useful message on that form. Losing it could send a reader on a wasted trip.
+Zero places left is excellent information when you are about to leave home. On the screen it can disappear into the same question mark as a missing value. I would test a full event first, before a reader takes two buses to investigate the blank for us.
 
 ## A question to consider
 
-An older form lacks a seats field entirely. A newer one requires it. How would you combine the missing state with the form revision to route each record?
+An old form never asked about places left. A newer form asked, but the box is empty. Which one would you send back for completion?

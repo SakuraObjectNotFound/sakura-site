@@ -71,8 +71,8 @@ Start each run with ten free seats and request three. Denial should leave ten fr
 
 ## Reflection
 
-I look at what the warehouse sees after cancellation. A message on screen only tells me the user received a reply.
+I would press Cancel twice to see whether a ten-seat room suddenly acquires three extra chairs. After reserving three and cancelling, ten free seats will do nicely. The number of times the screen says “Cancelled” can go in a different column.
 
 ## A question to consider
 
-Can approval survive if the product was withdrawn before recovery?
+A cancellation was sent twice. The booking screen and the seating chart show different availability. What would you check before taking the next reservation?

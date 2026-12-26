@@ -53,8 +53,8 @@ Define difficulty before seeing the answers. A ticket might require a lookup acr
 
 ## Reflection
 
-I would put the raw counts beside the reweighted score. One helps the shift lead anticipate the queue. The other helps engineers pick a version for the next replay.
+Both groups improved and the combined score still fell from 93.4% to 78.8%. The missing clue is how much of the second week went to difficult cases. Eight in ten is quite a crowd. I would keep actual error counts for staffing and a fixed mix of cases for comparing versions.
 
 ## A question to consider
 
-If each error on a hard ticket adds ten minutes of handling time, how would you extend this table to estimate the human work required this week?
+Each difficult mistake takes ten extra minutes to resolve. What extra count on the daily report would help you estimate this week’s overtime?

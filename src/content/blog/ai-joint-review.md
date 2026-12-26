@@ -50,8 +50,8 @@ The fixture has eight units of SKU P-12. Supply a tool definition, a call record
 
 ## Reflection
 
-One tick leaves little to investigate when a number goes wrong. I keep a separate basis for each sign-off.
+The warehouse can quite honestly report 12 units on hand. I would hesitate to promise a customer all 12. Four are reserved, leaving eight to sell. My three margin notes would spell out the decision due today, what the 15 respondents actually said and how many units can ship.
 
 ## A question to consider
 
-If all three mean different things by stock, which document should change first?
+Fifteen people asked for a restock and there are twelve units on the shelf. What would you ask the warehouse before replying to a customer?

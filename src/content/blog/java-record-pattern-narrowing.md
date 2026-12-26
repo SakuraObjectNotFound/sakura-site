@@ -51,8 +51,8 @@ When switching early-access builds within the same feature release, previously c
 
 ## Reflection
 
-My first boundary case was the maximum value plus one. Even constructing that input required a decision about types. Printing the raw offset that actually reached the test can save a long investigation into the file format.
+Even setting up “maximum plus one” takes care. Do the addition in the narrower type and the negative number arrives before the test has even started. I’d print the incoming offset and check for 2,147,483,648 before looking at the routing logic.
 
 ## A question to consider
 
-Suppose the legacy reader also needs the last byte’s position to fit in an `int`. How would you route a two-byte read starting at the maximum value?
+The legacy reader needs the position of the last byte to fit in an `int` too. A two-byte read starts exactly at the maximum. Which reader should get it?

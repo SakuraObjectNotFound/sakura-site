@@ -48,8 +48,8 @@ An unusually fast first chunk deserves a check for prefix reuse. Log actual outp
 
 ## Reflection
 
-The tie is the row I would keep in a performance report. It tells colleagues when a change from short replies to long summaries warrants a new calculation. I would make the input length editable in the spreadsheet.
+I would give the tie a prominent place in the table. With 1,000 input tokens and 120 out, both machines take four seconds. Double the reply and the tie moves to 2,000 input tokens. The next time someone asks which is faster, I would hand them those two cells to fill in.
 
 ## A question to consider
 
-An assistant reads the same policy document each day. Which part of the estimate should you measure again once the prefix cache starts hitting?
+Your assistant reads the same policy every day and can now reuse the earlier input. Where would you look for time saved, in reading the policy or writing the reply?

@@ -113,8 +113,8 @@ I also test a negative reversal for sign and unit preservation. A value already 
 
 ## Reflections
 
-Even a neat result of 1,990 cents sends me back to the invoice. If the extractor read “1,990 cents” as “1,990 dollars”, both programs would happily return whole numbers. The unit beside the original figure gives a reviewer a way to catch that error.
+I’m happy to let the program convert 19.90 yuan to 1,990 fen. Deciding who gets half a fen takes just one line of rounding code. That’s the line I won’t sign on someone else’s behalf.
 
 ## A question to consider
 
-A payment API accepts whole cents. Which layer should decide whether to round or reject an amount of 1.255?
+The invoice says 0.005 yuan and nobody has settled the half-fen rule. What would you store so you can recalculate later?

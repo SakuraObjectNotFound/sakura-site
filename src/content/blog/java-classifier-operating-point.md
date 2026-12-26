@@ -235,8 +235,8 @@ Split labelled requests into separate calibration and check sets. On the calibra
 
 ## Reflection
 
-I would ask the desk how many cases it can take per day. Forty reviews spilling into tomorrow change the calculation for B.
+At 20 per mistake, B saves 20 and adds 20 tickets to the review queue. I’d check how many can still get through today. The spreadsheet closes neatly at five. The queue has other plans.
 
 ## A question to consider
 
-How would you split the table if a mistaken refund cost ten times as much as an address error?
+A mistaken refund costs ten times as much as a bad address change. You have time for ten extra reviews. Which tickets would you pick first, and what else would you want to know?

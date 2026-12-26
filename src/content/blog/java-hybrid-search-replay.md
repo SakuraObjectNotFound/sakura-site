@@ -220,8 +220,8 @@ Complete example · `java-rag-context-pack/RagContextPack.java`
 
 ## Reflection
 
-Rank explains a win. It says little about whether a manual fits the machine. I would filter by model and effective date before asking a score to choose a passage.
+Two fifth places can put B ahead of A. Of course, if the manual is for the wrong machine, I’ve just found an excellent book for the shop next door. I’d check the model and effective date before letting either ranking vote.
 
 ## A question to consider
 
-If the vector list stops at four, can B still win at k=4?
+Keep k at 4 and cut the vector list to four entries. Which contribution does B lose? Of A and B, which would you put first now?

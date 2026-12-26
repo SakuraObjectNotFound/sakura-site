@@ -85,8 +85,8 @@ I keep three families of input. One fits exactly, one adds one ASCII byte, and t
 
 ## Reflections
 
-These lengths measure transport cost. A truncation rule also has to preserve complete code points.
+I can type the character 茶 but I can’t send it. With two bytes left I’d rather see “one byte short” than “one character remaining.” That cup of tea has been through enough on its way to Send.
 
 ## A question to consider
 
-A field allows six UTF-8 bytes. Will the example’s Chinese character fit alongside the teacup emoji?
+With six UTF-8 bytes left for the text, will 茶 and the cup emoji both fit? What else counts if the limit applies to the entire JSON message?

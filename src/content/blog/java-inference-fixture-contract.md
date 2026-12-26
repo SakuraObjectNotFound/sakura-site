@@ -56,8 +56,8 @@ For a live service keep the input, model revision, label file revision, device a
 
 ## Reflection
 
-I would version the label file too. The model revision alone gives little help when a ticket suddenly moves from keep to review.
+A score of 0.75 can go from “keep” to “review” with a change of nameplate. I’d version the label file and print each name beside its score in the test. Two identical arrays on their own make for a very short investigation.
 
 ## A question to consider
 
-If a provider swaps labels together with their scores, should the client reject the response or reorder by name? Which part of the interface contract decides?
+A new service swaps the columns together with their names. Should the client put them back in order by name or report an error? What wording in the contract would settle it?

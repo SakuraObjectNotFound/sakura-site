@@ -203,8 +203,8 @@ assert np.isclose(keep.sum() - shift.sum(), 4)
 
 ## Reflections
 
-A count of active elements would let the subtraction error travel all the way to the sum. I would keep the input and output triples with the test so that a failure points straight to a particular value.
+I’d keep exactly 2 in the test. Slip an extra bar under the greater-than sign and the neighbors on either side won’t say a word. Counting raised hands won’t tell me how much of each value survived, either.
 
 ## A question to consider
 
-If the export changes precision, how could you tell whether the two test values on either side of the threshold remain distinct after conversion?
+The threshold is 2. An implementation returns 1 for every passing value and gets the nonzero count right. Which input and expected output would expose it?

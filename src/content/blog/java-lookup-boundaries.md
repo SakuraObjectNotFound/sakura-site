@@ -192,8 +192,8 @@ Complete example · `java-workshop-url-form/Demo.java`
 
 ## Reflection
 
-I log the raw product identifier and the lower bound of the selected tier so both sides can replay the lookup.
+The plus sign in A+B and the word “from” in “from ten units” are both easy to skim past. I’d log the received code beside the lower bound of the chosen tier. One glance tells me whether to hunt for a missing plus or count the tenth item.
 
 ## A question to consider
 
-What should an order below the smallest configured tier display?
+The price list starts at ten and you want nine. What should the page show so you don’t mistake the bulk price for your own?

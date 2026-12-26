@@ -57,8 +57,8 @@ Print a strip at actual size and test several phones at the intended viewing dis
 
 ## Reflections
 
-The line I most want to keep on a poster is a human-readable short URL. It costs one line of type and covers the case where the camera never finds a symbol at all.
+My backup for a QR code is a short address you can type. Once someone has taken two steps forward with a phone in the air, I’d spare them the third. The poster might be across the road.
 
 ## A question to consider
 
-If the version 6 image must be close to 150 pixels wide, with four quiet modules on every side, which nearby integer width would you pick and why?
+You can free up a narrow strip all around the code. Would you enlarge the pattern or give it a four-module border? How would you test the choice with a phone?

@@ -62,8 +62,8 @@ In a multilingual interface, use names in the active language. If two regions ea
 
 ## Reflection
 
-I would keep the original two-match failure in the ticket. It exposed the assumption that there would only ever be one dropdown. The assertion about the unchanged month makes the intended edit clearer.
+I would keep the “two matches” error for the next person who edits the page. One dropdown used to have the place to itself. Now that Month has moved in, I check the topic results and glance at the date. A change of subject is hardly a reason to turn the calendar page.
 
 ## A question to consider
 
-If the older of two requests arrives last after a topic switch, when would you check the result to detect an overwrite?
+You pick December and switch topics twice in quick succession. Which parts of the page would you check to see whether the last choice stuck?

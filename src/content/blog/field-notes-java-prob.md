@@ -45,8 +45,8 @@ I would feed counts of five, six and seven into the monitor. Check which table r
 
 ## Reflections
 
-I would label each chart with its denominator. “Severe delays among all requests” and “Severe delays among slow requests” stay intelligible even in a screenshot that crops out the filters.
+Ten percent in the meeting, a quarter in the write-up. I want to pan both screenshots to the left and see who cropped out the filter. Those forty slow requests make quite a different denominator.
 
 ## A question to consider
 
-If the log keeps only slow requests, which counter do you need to recover the rate for all requests?
+How would you describe the two rates in a group chat so someone without the dashboard could reproduce both?

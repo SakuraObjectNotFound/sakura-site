@@ -52,8 +52,8 @@ The solo answer is 23. Independent voting selects 18. The board selects 23. The 
 
 ## Reflection
 
-I would inspect those three votes for 18 first. If all three cite the same incomplete tariff, adding more voters may produce more copies of the same quote. Asking one participant to locate the original surcharge rule tells me something about the value of the meeting.
+Three votes for 18 yuan make a handsome majority. The five-yuan remote-area surcharge gets no vote at all. I would ask one participant to find the exact line on the rate card, then see whose quote changes to 23.
 
 ## A question to consider
 
-Suppose the first message invents a fee. How would you arrange an independent check before that message influences every vote?
+The first message on the board says the surcharge is waived this week. Where would you check before using that price?

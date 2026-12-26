@@ -55,8 +55,8 @@ Replay both changes on the same requests and compute each request’s saving bef
 
 ## Reflection
 
-I would keep the zero in the table. Reducing backend load and getting a result to this particular reader sooner deserve separate acceptance criteria.
+I’d keep that zero in the table. The profile lookup does 40 milliseconds less work, but the card still waits for search. The change might free up the server. The reader’s stopwatch remains decidedly unimpressed.
 
 ## A question to consider
 
-With the profile branch starting 30 ms late, which single change would deliver the card earlier?
+Start the profile lookup 30 milliseconds late. Search finishes at 100 milliseconds and the profile arrives at 110. If you can speed up just one, which would you pick?

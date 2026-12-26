@@ -60,8 +60,8 @@ The runnable file pairs the ticket and index methods with five boundary inputs. 
 
 ## Reflection
 
-The case I most want to keep is the correct `validIndex`. A colleague has to work out what each suggestion would change. Sparing them a ticket on correct code saves a round of investigation.
+If we scored reviews by the number of suggestions, the perfectly good `validIndex` would be in trouble. One tiny edit admits a 121st position. I would give “checked and left alone” a box on the scorecard. It saves someone a ticket and another trip through the requirements.
 
 ## A question to consider
 
-If a review spots a real bug in its first turn and withdraws it in the last, how would you score detection and the delivered review separately?
+Tickets start at 1 and positions in a seating chart start at 0. Someone wants both to accept 120. Which list would you show them to explain the difference?

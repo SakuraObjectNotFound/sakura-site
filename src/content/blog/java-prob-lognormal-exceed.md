@@ -48,8 +48,8 @@ I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result 
 
 ## Reflections
 
-I would compare the estimate with the rejection rate in the request logs. A list of successfully stored files leaves out every upload that crossed the limit. To estimate the rate, I need the rejected requests in the denominator too.
+Looking only at successful uploads, I could declare the 8 MiB limit a roaring success. Zero oversized files. I’d move the counter to the entrance and count the files turned away too.
 
 ## A question to consider
 
-The interface rounds file sizes to one decimal place. Two uploads both show 8.0 MiB, yet only one succeeds. Which measurement would you add to the log to explain why the second upload failed?
+Two archives both display as 8.0 MiB. One is accepted and one rejected. What single integer could explain it?

@@ -33,8 +33,8 @@ Try the calculation before reading on. B now earns `1/4`, giving a mean of `1.25
 
 ## Reflections
 
-Deciding what counts as useful took more thought than the arithmetic. An expense form might be exactly what a first-time traveller needs. Someone looking for the receipt rules has to keep scrolling. I’d store the reason for each judgement alongside its query so the next person can repeat the test.
+A link to the expenses form is a fine first result for a new traveller. With a train ticket in hand and a question about receipts, I would rather see the rule first. Beside each query I would write the sentence that lets the reader stop looking. Then I would count the results they had to open.
 
 ## A question to consider
 
-If a claim needs evidence from both company policy and local regulations, how would you track whether the second source appeared in the top five?
+You need company policy and the local rules. Three versions of the same company policy appear in the top five. What is still missing?

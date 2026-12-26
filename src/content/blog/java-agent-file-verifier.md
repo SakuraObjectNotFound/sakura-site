@@ -100,8 +100,8 @@ This contract covers the contents of two small text files and the top-level entr
 
 ## Reflection
 
-The fixture I would keep is `notes.txt`. It takes half a sentence to describe and makes the difference between “edit the draft” and “edit only the draft” observable.
+The draft went from v1 to v2. I’d still reserve a spot in the test for quiet little `notes.txt`, whose entire job is to stay exactly as it was. Otherwise a passing result tells me very little about what happened next door.
 
 ## A question to consider
 
-An assistant overwrites the note and restores it before the run ends. The final state passes inspection. If the note must remain untouched throughout the run, which events would you need to record?
+An assistant overwrites the note and restores it before all three final checks pass. Which operations would you want logged to verify that the note stayed untouched throughout?

@@ -52,8 +52,8 @@ For a four-word limit, add another system step. Google says a newer conflicting 
 
 ## Reflection
 
-My first impulse would be to circle the two extra words and ask for a rewrite. Now I would check the parent ID first. Ten rounds of polishing can still leave the editor and the model working from different briefs.
+I would save the seven-word headline. Its one extra word makes a neat test of whether the six-word limit reached this turn. Before cutting anything, I would follow the request back to its parent and check the brief. A shorter headline is little consolation if the quotation has changed too.
 
 ## A question to consider
 
-If the web headline and notification need separate edits, which instruction belongs in their shared first turn and which requirements belong on each branch?
+One library notice is going on the website and into a phone notification. What rule would you keep for both, and which would you save for the small screen?

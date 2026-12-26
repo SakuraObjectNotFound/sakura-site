@@ -83,8 +83,8 @@ Count arrivals, admissions and rejections per minute. For admitted calls, plot t
 
 ## Reflection
 
-The third call earns its place in this test. The first two prove the gate can close. Only the third proves it can open again. When integrating a model SDK, I'd include a test that asks whether the next user can get through after a failed generation.
+I’d invite the third request back just after an earlier call throws. It can tell me whether the slot was returned. Sending it only at peak load tells me how well we turn people away.
 
 ## A question to consider
 
-Eight short requests might occupy their slots for two seconds, eight long ones for a minute. Which user-facing metric would help you decide whether they should share a limit?
+One slot is free. A batch of summaries is ahead of a live chat request. Who goes first, and how long can the other wait?

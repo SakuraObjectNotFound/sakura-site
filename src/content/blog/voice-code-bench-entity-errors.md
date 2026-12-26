@@ -39,8 +39,8 @@ For another batch, ask several speakers to read out buildings B, D and P. Identi
 
 ## Reflection
 
-I would keep the first row in the test. Substituting a polite word costs a point while leaving the recipient perfectly able to collect the parcel. Knowing who will act on the transcript helps me choose what to measure.
+Hearing kindly instead of please costs one word, just like hearing eleven instead of seven. I doubt a courier would call it a tie. I would keep that first row and add a practical question to each transcript. Can someone deliver the parcel using these details?
 
 ## A question to consider
 
-When are “zero zero seven” and “seven” valid ways to identify the same parcel, and when should a leading zero trigger a read-back?
+The label reads 007 and you hear just “seven” on the phone. Would you start looking or ask the caller to read back the leading zeros?

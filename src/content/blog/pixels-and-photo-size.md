@@ -59,8 +59,8 @@ Camera metadata, thumbnails and colour profiles also take space. Even files that
 
 ## Reflections
 
-When publishing a technical screenshot I care most about the very end of the error line. If a reader has to guess whether the last mark is a comma or a full stop, even a 90% saving has handed work to the reader.
+A white wall has little to report. Every leaf on a tree has its own agenda. For a screenshot I zoom in on the error message. If compression turns the last comma into a period, those saved bytes cost too much.
 
 ## A question to consider
 
-If one table must serve as both an article thumbnail and a downloadable original for text recognition, what dimensions would you keep for each, and which cell would you use to judge them?
+One file has to carry both a photo and tiny text. Would you reduce dimensions or quality first? Which three characters would you inspect?

@@ -56,8 +56,8 @@ For a team technology review, record the date, maturity and support in your own 
 
 ## Reflection
 
-I keep specification status beside each test. Six months later a maintainer can still explain why an exception was accepted.
+Finding A-17 after reconnecting gets me halfway there. I also want the plain-text client to show the number, status and next step. I would put the specification version beside the test. Six months is a long time to remember which buttons were optional.
 
 ## A question to consider
 
-Which fields have to survive a failed form render for work to continue?
+A form stops loading halfway through an application. If you could get just one text message, what three details would you want it to contain?

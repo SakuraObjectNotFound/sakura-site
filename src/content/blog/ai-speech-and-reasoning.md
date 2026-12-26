@@ -56,8 +56,8 @@ Use two fixtures: copy a name from a sentence into a table, then reconcile a dec
 
 ## Reflection
 
-I record the first misheard word separately from the wrong action. A small transcript error can move a trip by a day.
+“Leave the outbound trip alone” takes a moment to say. Losing it could send me off a day early. I would note the first misheard word and the ticket that actually changed on separate lines. That helps me choose between more reasoning time and a closer listen to the recording.
 
 ## A question to consider
 
-If more reasoning helps only the human transcript, what would you change first?
+The same ticket change works when you type it and fails when you say it. What text would you want to see first?

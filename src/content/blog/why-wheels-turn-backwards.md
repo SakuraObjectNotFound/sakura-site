@@ -56,8 +56,8 @@ When diagnosing actual footage, distinguish frame rate from exposure time. Short
 
 ## Reflections
 
-The stationary wheel is my favourite. Every frame supports the theory that nothing moved. Collecting more frames at exactly the same phase buys very little additional evidence. When you observe matters as much as how often you look.
+Look at a clock every 59 seconds and the second hand politely backs up a tick. A terrible way to wait for the end of the workday. I’d change the interval before taking another hundred readings.
 
 ## A question to consider
 
-If a thermometer takes a reading on the hour and the air conditioner cycles exactly once an hour, how would you change the schedule to discover the actual temperature range?
+A sensor reports the same temperature at noon all week. You get one extra reading tomorrow. What time do you pick, and why?

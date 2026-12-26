@@ -103,8 +103,8 @@ I would graph rejection count, queue-wait percentiles and completed work separat
 
 ## Reflections
 
-Another chair in the waiting room is easy to order. Another two seconds of a reader’s attention is considerably harder. When someone suggests growing the queue I fill out the timeline first.
+An extra chair would fix the sixth job’s rejection. By the time its turn comes, the reader may have closed the tab. I’d ask how long the three people ahead of it expect to sit there.
 
 ## A question to consider
 
-If the downstream service allows just two simultaneous model requests and you deploy three application instances, where should the limit live? How would capacity recover after an instance restarts?
+A result is worthless after two seconds in the queue. Which two numbers would help you decide whether to accept the sixth request?

@@ -39,8 +39,8 @@ The failures are illustrative. Give A, B and C separate columns for your observa
 
 ## Reflection
 
-I would keep the card in the scene. A new colour draws the eye, while transposed digits can slip all the way into print. A detail I can check character by character makes the review more reliable.
+I can tell from across the room whether the mug turned blue. If “Booth 17” quietly turns into “Booth 71,” someone carrying the poster has quite a walk ahead. I would keep the card in the shot, read the digits and follow the original grid line back to the handle.
 
 ## A question to consider
 
-If the new glaze casts a blue reflection on the table, would you count it as plausible lighting or an edit outside the agreed area? How could you settle that before taking the photograph?
+Would you keep a little blue light reflected on the table? If you could draw one outline around the area allowed to change, where would it end?

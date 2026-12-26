@@ -53,8 +53,8 @@ To reproduce the second measurement, run `(Get-ChildItem local -File -Recurse | 
 
 ## Reflection
 
-Every build can tell me how many bytes I saved. Losing a language is quieter. The runtime can even offer a plausible abbreviation. I would now ask the packaged application to print a line that a customer will actually see tomorrow.
+Leave out a module and the image size promptly tells you how much you saved. Leave out Chinese and the program politely offers “Mon”. I’d ask the trimmed runtime to print 星期一 in an English environment before admiring the byte count.
 
 ## A question to consider
 
-For an application that produces Chinese invoices, German dates and English emails, which three fixed inputs would you run against every packaged build?
+One package produces Chinese invoices, German dates and English emails. Which fixed example would you keep for each, and what text would you look for in the output?

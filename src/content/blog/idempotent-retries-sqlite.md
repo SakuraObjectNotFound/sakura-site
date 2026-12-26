@@ -111,8 +111,8 @@ I stored the body twice to make conflicts obvious. A production design has to ad
 
 ## Reflections
 
-My favourite demonstration throws away the successful return in front of the audience. The screen stays quiet while the database has already moved on. Once those two memories disagree, the little receipt table starts to earn its keep.
+“That didn’t go through. Let me post it again.” Twice in a row, it’s almost self-explanatory. I’d test the retry button by cutting the connection just after the database write, before the browser gets a reply.
 
 ## A question to consider
 
-An author deletes a published reply and a phone later replays the old request. How can you remember that it succeeded without redisplaying the deleted text?
+You delete the post and a delayed retry arrives. How could the site recognize the submission without putting your words back online?

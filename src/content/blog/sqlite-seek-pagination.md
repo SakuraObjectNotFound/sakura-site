@@ -89,8 +89,8 @@ I would bind the filters, sort version and boundary together in the interface. R
 
 ## Reflections
 
-The most valuable test data here was three equal timestamps. Make the group straddle a page boundary, then insert a new post. Leave either step out and it becomes remarkably easy to produce a reassuring test report.
+I don’t mind greeting an article twice as I turn the page. I worry about the one I never meet at all. For a pagination test I’d publish three posts in the same second and put the page break right between them.
 
 ## A question to consider
 
-If the next feature is a ranking by changing like counts, should readers see live positions or a stable browsing session? Would the same two cursor fields suffice?
+While you read page one, an editor pins a post from page two. Where should it show up as you keep reading?

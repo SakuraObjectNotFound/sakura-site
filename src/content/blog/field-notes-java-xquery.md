@@ -44,8 +44,8 @@ Add a column for the atomic type. Run `0`, `"0"` and `false()` separately and ch
 
 ## Reflections
 
-An empty pair of brackets in a log used to send me looking for an encoding problem. An item count next to the value tells me whether the upstream system supplied a value at all.
+No coupon, an empty coupon field and a discount of zero can all cost me the same. Ask “Did that use up my coupon?” and the total on the receipt leaves me stuck for an answer.
 
 ## A question to consider
 
-If an order can take several discount codes, how would you preserve their order?
+What one log entry would let support distinguish an absent code, a blank entry and a genuine zero discount?

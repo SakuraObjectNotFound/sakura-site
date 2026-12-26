@@ -56,8 +56,8 @@ Portrait images put the padding on the sides. Store the actual resized dimension
 
 ## Reflection
 
-A centre-point test makes a convincing screenshot. Rows 79 and 80 tell me whether the application understands where the photograph begins.
+A circle in the middle makes for a lovely screenshot. I’d move it up to rows 79 and 80. A single pixel takes us from padding to the very first row of the photograph, a much better test of the arithmetic.
 
 ## A question to consider
 
-If the website also crops the original to fill a centred card, which additional scale and offset do you need before drawing the circle?
+The site crops both sides of the photo to fill a card. Which dimensions and offsets would you measure before placing that circle on the card?

@@ -87,8 +87,8 @@ The three-second limit keeps the exercise bounded. A timeout in production tells
 
 ## Reflection
 
-I draw two sets of arrows around the allocation. One points to its readers. The other points to the batch that owns the close. On the error path, deciding who waits for the last reader usually takes more thought than sizing the buffer.
+A request can time out while the last reader still has the handout. I’d draw every reader next to the memory it uses and mark the batch responsible for cleanup. The line I’d trace twice is the one where a task fails early.
 
 ## A question to consider
 
-The caller must return a timeout after 100 milliseconds. The last reader needs another 20 milliseconds to finish. Which object should hold the arena, and what should trigger the close?
+The caller must report a timeout at 100 milliseconds. The last reader needs another 20. Who should keep the arena alive, and what signal should trigger its close?

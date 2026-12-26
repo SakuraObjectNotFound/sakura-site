@@ -42,8 +42,8 @@ Capture JSON at a local test receiver before deserialization. Give it an integer
 
 ## Reflection
 
-I test an absent field explicitly. Complete objects make silent defaulting particularly hard to see.
+The sales rep hasn’t entered a discount yet, but somewhere a helpful bit of software has pencilled in zero. I’d send three quotes side by side, one missing the field, one with numeric 0 and one with the string “0”, and look for the first identical pair.
 
 ## A question to consider
 
-Which original data should survive when an old client encounters a new return type?
+When an older client can’t read the new format, what should it preserve so a colleague can tell “no discount” from “no quote yet”?

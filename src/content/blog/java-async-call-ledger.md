@@ -81,8 +81,8 @@ Prepare two invocations with distinct identifiers. One answers directly and the 
 
 ## Reflection
 
-I want to trace a point on the chart to a request. That tells me whether the delay preceded the first chunk or followed the last write.
+A arrived late and C stopped halfway through a sentence. Put both under “failed” and the next investigation starts with a guessing game. I’d keep A’s arrival time and C’s final fragment number, while counting B as the only timely delivery.
 
 ## A question to consider
 
-Which metrics should include a late success?
+If an answer finishes after you close the page, would you want to find it when you return? Would you count it under “eventually completed” or “delivered on time”?

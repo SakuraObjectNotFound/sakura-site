@@ -52,8 +52,8 @@ The ledger lacks exact dates and a time zone. First reply “approved” and che
 
 ## Reflection
 
-When discarding a draft, I want the user to see whether a write occurred. “Done” conceals that distinction.
+“Done” saves a remarkable amount of space. Did the app finish withdrawing my draft, or did it finish submitting the request? I would spend another line on whether anything reached the ledger, with a request number if it did.
 
 ## A question to consider
 
-How could someone check whether a request arrived after a network failure?
+The connection drops just as you press Submit. On reopening the page you see the old draft. What would you want to check before sending it again?

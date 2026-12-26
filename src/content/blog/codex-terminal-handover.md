@@ -50,8 +50,8 @@ Move to another empty directory with only the source file and the handover. Foll
 
 ## Reflection
 
-I look for the first failure before reading the successful command. That final command is often the shortest one. The lines between attempts tell me what changed on the machine.
+When the terminal prints 2, I would leave the window open a moment longer. Save the earlier missing-file message and the steps that created the two lines of text. A successful command travels quite happily in a chat message. Its input file rarely comes along for the ride.
 
 ## A question to consider
 
-An assistant ran a test through the IDE and the transcript lacks the full command. Where would you check the working directory and arguments actually used?
+Your colleague used the editor’s Run button and you used a terminal. When the results differ, which directory name would you ask them to send first?

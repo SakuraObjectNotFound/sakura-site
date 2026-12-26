@@ -46,8 +46,8 @@ Now ask which message proves that the change **shipped**. Reduce `gold` to just 
 
 ## Reflection
 
-Thursday’s note about icons is the one I would keep in a larger test set. It has the newest timestamp and an eye-catching number. Its subject is wrong. That makes it a useful probe of what the search engine actually values.
+I would keep Thursday’s note about icons in the test. It is fresh, and “seven days” catches the eye. Friday’s question concerns product pages, though. Before putting 24 hours in the handover I would turn one page past Tuesday’s approval and find Wednesday’s deployment.
 
 ## A question to consider
 
-Suppose the team rolled back the change on Friday. Which timestamps would you need to decide what counts as current evidence?
+The setting was rolled back on Friday afternoon. Someone asks how long the cache lasts “now.” What time would you want them to pin down first?

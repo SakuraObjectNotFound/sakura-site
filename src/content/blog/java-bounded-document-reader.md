@@ -67,8 +67,8 @@ Apply resource limits early in a real parser. Our program receives extracted tex
 
 ## Reflection
 
-The most useful output here is the repeated 2. An error message tells me the parser noticed a problem. The index count tells me whether readers might encounter part of a book. I want to check both.
+Three identical counts of 2 look like a good excuse to trim the log. Here the second and third are the reassuring ones. The next two imports failed in different ways and readers can still find only the two pages of the first, complete document.
 
 ## A question to consider
 
-An old manual has ten pages. Its replacement fails on page nine. Which version of page ten should a query return, and how could your index prove it?
+The old manual has ten pages. Its replacement fails on page nine. Which version should you see when searching for page ten, and what label would let you verify that?

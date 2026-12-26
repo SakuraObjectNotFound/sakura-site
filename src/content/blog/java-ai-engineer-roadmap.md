@@ -54,8 +54,8 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 
 ## Reflections
 
-I would keep ten questions from week one and ask them again in week four, after adding retrieval and tools. When an old failure turns into a pass, trace the evidence. Rephrasing the question can expose a lucky guess after a prompt edit.
+I’d hang on to week one’s ten questions. By week four the app has documents and tools. I’m most curious about the question it bluffed its way through. Can it tell me what’s missing now?
 
 ## A question to consider
 
-Pick a question the documents leave open. What should count as a pass here? Would you expect a follow-up question, a list of missing facts or a handoff to a colleague?
+Take a question you answer every day. Which detail could you remove to see whether the app asks for clarification or invents an answer?

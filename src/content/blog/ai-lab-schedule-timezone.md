@@ -62,8 +62,8 @@ A date-only lookup for the fourth misses sixteen hours. If each date returns all
 
 ## Reflections
 
-I would show both date and zone in the confirmation dialog. A well-formed date can still cost someone half a day of meetings.
+“Tomorrow” at UTC−8 borrows the end of the fourth and the beginning of the fifth on a UTC+8 calendar. No amount of careful formatting will fit that day into one date box. I would show the start and end in both zones, one row for each person.
 
 ## A question to consider
 
-If the calendar and the requester use different zones, which two dates should the interface show?
+Your meeting is on the evening of the fourth and it is already the fifth for your colleague. Which date would you put in the invitation title, and what would you add beside it?

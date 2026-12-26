@@ -221,8 +221,8 @@ Complete example · `java-ai-workshop-cache-pages/Demo.java`
 
 ## Reflection
 
-I would plot queue time beside the memory figures. Filling a bucket of similar lengths takes time that the first reader in line will notice.
+Running the long email separately frees 144 padded slots and leaves the cache at exactly 11 pages. Token 65 is the one to watch there. I’d also time the first short email while it waits for company.
 
 ## A question to consider
 
-How many pages will the four emails need if each grows by another 16 tokens?
+Each of the four emails now grows by 16 tokens, exactly one extra page apiece. What should replace the original reservation of 11 pages?

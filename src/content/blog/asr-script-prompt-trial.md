@@ -52,8 +52,8 @@ Pair the results by clip ID. List clips that fail only under A and only under B.
 
 ## Reflection
 
-When two error rates match, I want to see the two faulty tickets. One calls for a text edit. The other might mean calling a driver back.
+Two slips, one error each. One needs a change in how the gate number is written. The other needs a truck called back. Given equal error rates, I would read both slips before picking a fix. I would also keep the raw transcript so the conversion leaves a trail.
 
 ## A question to consider
 
-If the system accepts numbers written as Arabic words, where would you convert them and how would you retain the original transcript for review?
+The driver says “gate ten” and the screen shows “Gate 10.” What would count as hearing it correctly, and which spelling would make the warehouse search easier?

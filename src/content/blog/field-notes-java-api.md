@@ -57,8 +57,8 @@ Start the counter at 10. Try to add `Long.MAX_VALUE`. Catch the exception and re
 
 ## Reflections
 
-The line I would pause over in review is `long total = a + b`. I want to know the types of both operands before I look at the assignment.
+In `long total = a + b`, that reassuring word on the left nearly had me. Cover the assignment and work out the addition on its own. Suddenly the negative number has a perfectly good explanation.
 
 ## A question to consider
 
-What check is still missing if the same chunk callback arrives twice?
+You widen the counter and the same upload callback arrives twice. What small test would distinguish bad arithmetic from double counting?

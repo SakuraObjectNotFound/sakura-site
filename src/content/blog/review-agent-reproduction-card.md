@@ -51,8 +51,8 @@ Try `return order.get("alias", order["name"])` for the new function body. All th
 
 ## Reflection
 
-I would give extra credit to the candidate who notices when the default argument is evaluated. Following the fix one step further uncovers the next input assumption. Putting that condition on the ticket gives the next engineer a precise question for the API owner.
+My fourth order would have just the alias L. There it is in plain sight, yet the shorter function goes looking for a name first and stops when it cannot find one. One question for the API owner would settle a lot of the review. Does every order come with a name?
 
 ## A question to consider
 
-If a product decision makes a dedicated anonymity flag the only way to hide a name, how should the orders and assertions change to record that decision?
+If you wanted the sender’s name left off a parcel, would you expect clearing the name to work, or would you prefer a separate “Send anonymously” box?

@@ -54,8 +54,8 @@ A screen handling several searches also needs a query ID. Once a passenger switc
 
 ## Reflection
 
-I used to end a demo recording as soon as the list finished loading. Now I want the pointer to land earlier. The half-second worth replaying starts when a person has made a decision and the screen is still changing.
+I’d slow the replay down for the half-second after the click on R7. T3 has every right to take first place on price, but the blue tick belongs on the train I chose. Wait for the list to settle before clicking and you miss the whole seat swap.
 
 ## A question to consider
 
-A passenger chooses R7 at 80. The fare drops to 75 and returns to 80 with a new offer revision. What should the passenger confirm again?
+You choose R7 at 80. The fare drops to 75 and returns to 80 under a new offer revision. What would you like to confirm again before buying the ticket?

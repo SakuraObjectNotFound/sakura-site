@@ -162,8 +162,8 @@ RAG and tool calling are complementary: retrieve the policy document, call the o
 
 ## Reflections
 
-I would send a booking request twice. On the first attempt, the service commits the booking and the reply gets lost. One click can produce two calls. Recording the booking reference alongside the request ID lets me trace what the second call did.
+If I call a tool an order lookup, I want it to stick to looking things up. Bundling in address changes saves a method in a demo. I’d hate for “Can I still change it?” to produce a receipt for a change.
 
 ## A question to consider
 
-A guest really does want two identical rooms. How would your service distinguish a second booking from a retry of the first?
+“Would delivery to my office be easier?” The assistant has the office address. What can it check now, and which step should wait for the customer to agree?

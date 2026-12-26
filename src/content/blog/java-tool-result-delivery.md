@@ -227,8 +227,8 @@ Complete example · `java-tool-truncate/ToolTruncate.java`
 
 ## Reflection
 
-I distinguish “three rows missing” from “another page exists”. Only a trustworthy row count justifies the former.
+“Another page available” and “three rows missing” almost fit on the same button. The second claim gets shaky if someone adds a row midstream or a familiar ID turns up on both pages. I’d show Purchasing the count we’ve actually verified.
 
 ## A question to consider
 
-If a row is added between pages, how will you detect an overlap?
+You receive twenty rows across two pages while someone adds a record. Which column would you use to check for duplicates in a spreadsheet?

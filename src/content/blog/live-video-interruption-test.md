@@ -41,8 +41,8 @@ The letters in the table are expected results. The exercise leaves the measureme
 
 ## Reflection
 
-I like the silence in the second round. When I ask for help over a video call, my instinct is to narrate what I do. As soon as I say “I moved it to the right”, the listener can answer from the audio alone. Sliding the coin in silence gives the camera a job of its own.
+The hard part of round two may be resisting the urge to say “I moved it to the right.” That gives away the game with the camera covered. I would slide the coin silently to B, ask “Where is it now?” and keep the first reply separate from any correction after a hint.
 
 ## A question to consider
 
-For a live assembly demonstration, what visible step would be particularly hard to guess from the soundtrack alone?
+Imagine assembling a chair on camera. Which small step is easy to see and almost impossible to guess from the sound alone?

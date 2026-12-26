@@ -82,8 +82,8 @@ The original four samples also make a good check on the algorithm name. We use n
 
 ## Reflection
 
-Turn one slow completion into a timeout. Successful-request p95 may improve while service gets worse, which is why failure counts belong beside the percentile.
+Here’s a terrible way to improve p95 for successful replies. Stop waiting for the slowest two. The chart gets nine times faster while two people are still standing there with questions. I want them on that same chart.
 
 ## A question to consider
 
-How can latency reports stay comparable after a timeout change?
+You have one line of space beside p95. What would you put there so two timeouts don’t get credit for speeding things up?

@@ -86,8 +86,8 @@ Inspect the first bounce frame by frame. If recolouring requires redrawing the p
 
 ## Reflection
 
-I include the revision in acceptance. A smooth first render may prove surprisingly hard to edit.
+Move the light cue back half a second and I start listening to the knocks. Neither knock was on the edit list. One can be late and the other early, leaving a very flattering average of zero. I would keep the second cut and give each knock its own line in the log.
 
 ## A question to consider
 
-When frame rate changes, should an edit preserve frame numbers or event times?
+One knock comes early and the other late. Which moment would you rewind to check the timing against the picture?

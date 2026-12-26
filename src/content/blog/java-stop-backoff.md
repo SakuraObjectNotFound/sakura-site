@@ -68,8 +68,8 @@ The initial `shutdown()` gives the task a chance to exit on its own. Starting wi
 
 ## Reflection
 
-I would log the time of the last outbound request alongside the cancellation record. It helps explain calls that keep appearing after the reader leaves.
+A retry promised in ten seconds is one appointment I’m happy to break when the reader leaves. I’d line up the stop signal with the last actual dispatch. Their order tells me more about that extra call than a grey button does.
 
 ## A question to consider
 
-How would you narrow the gap between the retry check and dispatch, and account for requests already sent when cancellation arrives?
+You press Stop just after the retry check but before dispatch. Would you want one more check at the point of sending? How should a call already in flight be counted?

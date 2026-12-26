@@ -101,8 +101,8 @@ One more guard matters. Folding 324 entries into 58 guides legitimately shrinks 
 
 ## Reflection
 
-The useful number here was 2,142. At first it looked like a pile of missing articles. It told me that the lists serve different readers. A bookmark needs to remember an old exercise. The answering service needs to know where it can read a passage today.
+I’d miss those 2,142 experiments if they vanished from my bookmarks. I’d also hate to see them turn into 2,142 article fetches. I’d keep the old links working and give the crawler a separate list of current reading destinations.
 
 ## A question to consider
 
-If the last article fails for two days, would you keep the entire previous edition or publish the rest with one older item? How should readers see the age of the material?
+One article has failed to refresh for two days. Would you want the other new pieces to go live? What date would you put beside the older result?

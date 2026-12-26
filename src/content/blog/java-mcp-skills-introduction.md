@@ -109,8 +109,8 @@ Finally, simulate a timeout. Read the answer as a customer. Can you tell whether
 
 ## Reflections
 
-I’d start with that missing date. A parcel that arrives on schedule tells me very little about the design. Take away one field and I can see exactly where the tool response and the support team’s promises drift apart.
+A blank delivery estimate leaves two very different replies open. If the customer may view A17 and the carrier has supplied no date, I would say we are waiting for an update. If the order is private, I would stop at the access check. Friday can wait its turn.
 
 ## A question to consider
 
-The carrier moves the estimate from Friday to Monday. How would you show the customer which part of the earlier answer has changed?
+The carrier moves the estimate from Friday to Monday. How would you word the update so that two dates do not sound like two parcels?

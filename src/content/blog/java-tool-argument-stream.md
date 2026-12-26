@@ -65,8 +65,8 @@ Check the actual event protocol before wiring this up. A slot here is unique wit
 
 ## Reflection
 
-I put the space at the very end of a fragment on purpose. It all but disappears in a log window, yet it catches an innocent-looking clean-up step.
+The space after New is easy to miss at the end of a fragment. Drop it and New York becomes NewYork. Even with separate slots for each call, I’d keep the raw fragments and their lengths in the test to catch an overzealous trim.
 
 ## A question to consider
 
-The connection drops after slot 1 finishes and the retry returns two fresh slots. What evidence would tell the client whether the first call already ran?
+The connection drops just as slot 1 finishes assembling. Two fresh slots arrive on retry. Which receipt would tell you whether the earlier call actually ran?

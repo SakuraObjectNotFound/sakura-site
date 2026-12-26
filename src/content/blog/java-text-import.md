@@ -209,8 +209,8 @@ Complete example · `java-workshop-locale-key/Demo.java`
 
 ## Reflection
 
-Normalisation helps lookup. The recipient should still see the name they entered, so I store display text separately from the lookup key.
+I appreciate an address book that finds both ways of writing é. I’m less keen on one that also respells a name and combines two business cards. I’d keep a separate search key alongside the original row and display name.
 
 ## A question to consider
 
-When two normalised names match, what extra evidence would justify merging them?
+Two contacts match by name and employer. What else would you check before letting the address book merge them?

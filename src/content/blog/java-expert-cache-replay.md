@@ -56,8 +56,8 @@ Real routers often select several experts per layer. Keep layer and expert IDs t
 
 ## Reflection
 
-ABACB earns its place as the fourth test. The first three can all pass with the wrong eviction policy. A short input that distinguishes two implementations saves considerable debugging.
+Five letters, ABACB, get one eviction policy to move weights four times and the other three. The first three samples had given them identical marks. I’d start the next cache test with a short sequence that makes the policies disagree.
 
 ## A question to consider
 
-Suppose the weights occupy 16, 16, 64 and 64 MiB and the cache has 80 MiB. How would you replace the two-slot assumption?
+The weights take 16, 16, 64 and 64 MiB and the budget is 80 MiB. With one 64 MiB entry loaded and another on its way, what would you track besides free slots?

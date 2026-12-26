@@ -374,8 +374,8 @@ Use the operational database for order counts and the current status of a transa
 
 ## Reflections
 
-Give both shops the same return window. A lookup can cross the tenant boundary and still produce the correct number of days. That makes the shared answer a useful test case. Check the shop ID of every candidate first, then check the answer. The two assertions catch different faults.
+Imagine two shops with identical seven-day returns policies. An answer about shop A can earn full marks with shop B’s handbook open. I’d keep those identical policies in the test and ask for the name on the cover.
 
 ## A question to consider
 
-Shop A has no returns manual. Shop B has an excellent match. What should the retriever return for A, and what should the customer see?
+Only shop B has documented returns. What should the assistant tell a customer of shop A so they know where to turn next?

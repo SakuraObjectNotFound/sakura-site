@@ -61,8 +61,8 @@ I would start in suggestion mode, sample some of the comments that passed and re
 
 ## Reflections
 
-My first addition to a moderation dashboard would be a count of people still waiting and the age of the oldest comment in the queue. Those two numbers translate a fairly abstract percentage into someone’s afternoon.
+With a hundred ads in a hundred thousand comments, my first question on opening the queue is how many perfectly ordinary replies I’ll be putting back. Spending the afternoon cleaning up after my own rule takes some of the shine off 99%.
 
 ## A question to consider
 
-With time for just 200 checks a day, how many would you reserve for comments the filter passed? How would you give infrequent new contributors a chance to appear in that sample?
+One number fits on the dashboard. Do you want the false alarm count or the longest wait? Who might pick the other one?

@@ -235,8 +235,8 @@ Complete example · `java-session-turn-window/SessionTurnWindow.java`
 
 ## Reflection
 
-I look at the message just outside the window. Losing “estimate only” can matter more than losing a page of greetings.
+“Use the price on the right” without the picture is about as helpful as “Meet me at the usual place.” Before shortening this history I’d check that the attachment still opens, sits in the right place and keeps its “estimate only” instruction.
 
 ## A question to consider
 
-What should the interface say if the attachment has expired but the summary still quotes a price?
+The quote image has expired but a price survives in the summary. What would you ask the customer to send before acting on it?

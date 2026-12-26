@@ -55,8 +55,8 @@ We supplied the region and the reachability assumptions. A full analysis must es
 
 ## Reflection
 
-My first instinct was to count arrows. Covering A exposed the bypass in seconds and gave the definition of dominance a physical meaning.
+Two paths to the same door still take two arrows to draw. Covering A with a finger makes it easy to see why A controls access to B. Move Y’s arrow over to B and a detour appears without my finger moving an inch.
 
 ## A question to consider
 
-Suppose execution can never reach Y. What does the second result tell you now, and when should the analysis discard Y?
+Erase the route to Y but leave its arrow into B. Starting at the program entry, can you still use that second door? What would you cross out before counting entrances?

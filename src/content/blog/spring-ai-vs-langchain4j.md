@@ -65,8 +65,8 @@ Keep the version numbers, failure cases and debugging times behind the decision.
 
 ## Reflections
 
-I would ask the colleague taking the next on-call shift to trace one timed-out request in each implementation. How quickly can they find the request ID, retry count and time spent in tools? Those details matter long after the demo.
+For a framework comparison I’d put both polished demos away and set one open-book question. How many times did last night’s timed-out request retry? The quicker route to evidence gets my vote.
 
 ## A question to consider
 
-You get one incident drill per implementation. Which failure would tell you the most about the logging and monitoring you already have?
+Someone new to both codebases has to trace the same timeout. Where could you leave the first clue to save them a call?

@@ -58,8 +58,8 @@ Look in the destination. The annotation in `notes.txt` survives because the plan
 
 ## Reflection
 
-The useful part of a second run is being able to explain its estimate. If three bytes remain, I can point to the file responsible. A progress bar stuck at 99% leaves me guessing.
+Only one letter separates cat from car, but replacing the whole file still costs three bytes. At 99% I’d happily trade the progress bar for “a.txt, 3 bytes remaining”. At least I know what’s keeping the cat.
 
 ## A question to consider
 
-If someone keeps editing the source during comparison, what would you add to the manifest to ensure a retry refers to the same snapshot?
+Someone is editing source files while you prepare the manifest. What would you record so tomorrow’s comparison uses the same batch of samples as today’s?

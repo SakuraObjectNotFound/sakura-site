@@ -56,8 +56,8 @@ Give language quality a separate scorecard for formality and clarity of commitme
 
 ## Reflection
 
-I would give each test a durable ID. Translations can change and support scripts can be rewritten weekly. The ID lets me tell whether two failures are the same old problem.
+Order C came with a question about shipping costs. The Chinese reply cancelled it. Both 75% scorecards make for rather easier reading. I would keep the ID C attached to the request through every change of dialect and pause, so the price enquiry stays recognizable.
 
 ## A question to consider
 
-Suppose the postage question comes in as a regional expression or a hesitant voice message. How would you preserve the intent so a later test can still be paired with C?
+How would you ask about shipping in your own words? Which part of that sentence makes it clear you want to keep the order?

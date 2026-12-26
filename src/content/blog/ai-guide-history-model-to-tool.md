@@ -33,8 +33,8 @@ Put the policy in the evidence box and source the balance from an authorised loo
 
 ## Reflections
 
-Using one question throughout makes the history easier to follow. Each capability lets the system answer a specific additional question.
+One question I like carrying through the history of AI is “Can I take Friday off?” At some point the assistant learns to ask which Friday. The handbook gives two days’ notice and an authorized balance check shows three days left in the example. Approval still needs someone empowered to give it.
 
 ## A question to consider
 
-Which part of a question your colleagues often ask requires live data?
+A holiday falls inside the two-day notice period. Would you first ask HR how to count those days or check how much leave you have left?

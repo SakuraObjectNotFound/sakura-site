@@ -53,8 +53,8 @@ Another option is to raise the pass rate. Three fixes for the same 2,600 would c
 
 ## Reflection
 
-When I read “per successful task”, I look for the two failed rows. Whether their tokens remain in the numerator determines how useful the number is for budgeting.
+Five hundred tokens per successful ticket makes B look wonderfully thrifty. Someone still has to pay for the 1,600 tokens spent on its two failures. I would leave both rows in the budget and put the resulting 1,300 per delivery right beside that attractive 500.
 
 ## A question to consider
 
-If one ticket blocks a release due today, what information is missing from the mean cost per fix?
+One of the four tickets absolutely has to be fixed today. Beyond the two averages, what would you like to know about that particular ticket?

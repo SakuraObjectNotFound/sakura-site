@@ -55,8 +55,8 @@ Add one combination to the rollback test, the old package with the new configura
 
 ## Reflections
 
-One call from a test environment can take a long list of irrelevant migration chores off my desk. Seeing the actual arguments tells me where to spend time.
+A new parameter appears in the release notes. My first question is who uses it. If the actual test call supplies only a path, the most interesting part may be the default nobody typed. Both versions can finish successfully while the cache switch quietly changes sides.
 
 ## A question to consider
 
-Both versions accept the old call. The default changed from True to False. Which behaviour should a test cover?
+A new release turns caching off by default. When you open the same file twice, what would you watch to tell whether the cache was used?

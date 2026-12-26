@@ -55,8 +55,8 @@ This was a navigation regression test. A comparison between two coding assistant
 
 ## Reflection
 
-My first instinct was to file six issues. Once I saw the shared template I wanted a more precise title for the test. New and returning readers need different conversations on the same page. That changed what I put on the scorecard.
+An old bookmark can land me under exactly the right Java heading with the wrong conversation below it. All six links could pass a page-load check. I would put a distinctive line in the test discussion and look for it on my return. Even the right heading can be a poor seat number.
 
 ## A question to consider
 
-If you could keep just one case for the next upgrade, would you choose language switching, an old bookmark or a different article type? Which failure would it catch?
+You saved an article to revisit a particular reply. After switching languages and opening the bookmark, what would tell you that you were back in the right place?

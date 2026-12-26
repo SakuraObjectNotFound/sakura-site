@@ -86,8 +86,8 @@ Replay from the middle save and compare the goal, visible map and next action. I
 
 ## Reflection
 
-My favourite pause is the instant before the answer becomes knowable. A lucky early guess deserves its own mark.
+The key is still in the blue box, but the box has changed sides. Ask only about colour and a viewer could close their eyes after the opening line and still score perfectly. I like to pause just as the boxes leave the frame and ask what we can still see.
 
 ## A question to consider
 
-How should the test allow uncertainty if the swap happens off camera?
+The boxes trade places off camera. What would need to come back into view before you could say which hand is closer to the key?

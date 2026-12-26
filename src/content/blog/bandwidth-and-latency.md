@@ -64,8 +64,8 @@ For programming I often prefer keeping the editor interface local and the files 
 
 ## Reflections
 
-A smooth terminal and a sticky desktop on one machine are a useful pair of clues. I can replace the vague complaint about a bad network with a testable question about the queue that forms during a photo upload.
+The pointer has gone home for the day and the window is still on its way. I’d pause the photo upload for a minute and drag again. Another impressive speed test won’t move that window any faster.
 
 ## A question to consider
 
-If a lower bitrate leaves the mean unchanged but eliminates occasional half-second stalls, which two statistics would you keep for the next comparison?
+Dragging gets smoother with uploads paused, yet the speed test barely changes. Would you record the average delay or the worst stalls on the next run?

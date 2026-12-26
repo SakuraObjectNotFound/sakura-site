@@ -39,8 +39,8 @@ The study separates water consumed at data centres from water consumed in electr
 
 ## Reflection
 
-I would keep the slip marked 30 in plain view. It takes one of ten places but accounts for three quarters of the electricity. When investigating costs, I would start by finding out what the job behind that slip spent its time computing or waiting for.
+The slip marked 30 takes up one place out of ten and accounts for three quarters of the electricity. I would turn it over and write down what that request was doing. Two more decimal places on the mean seem unlikely to tell me why it used so much.
 
 ## A question to consider
 
-Short questions double in number over a month while the number of long jobs stays fixed. Under what conditions could average electricity use per request fall as the monthly total rises?
+Next month brings twice as many short questions and the same number of long tasks. Beyond the average per request, what figure would help you check the monthly energy bill?

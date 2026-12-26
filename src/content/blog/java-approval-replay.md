@@ -197,8 +197,8 @@ Complete example · `java-session-resume/SessionResume.java`
 
 ## Reflection
 
-A disabled button describes one window. To count actual refunds I would inspect postings for the same business reference.
+Disabling the button in the left tab leaves the 800-cent edit in the right tab very much alive. I’d look up the 500-cent operation first. Its receipt determines whether to show a result or ask someone to review a changed amount.
 
 ## A question to consider
 
-After a revision conflict, how will the user learn whether the first attempt succeeded?
+You approve a refund, wait through a long spinner and land back on the same screen. What record would help you decide whether to press the button again?

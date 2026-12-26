@@ -63,8 +63,8 @@ For two speakers, subtracting the second number from the first gives their overl
 
 ## Reflection
 
-The negative result was a useful clue. Two bars on a chart can grow at the same instant. I would put the denominator in the legend so that participation and room silence each have a clear scale.
+“Minus two seconds of silence” is a useful warning. Two speaker bars can grow together while the wall clock ticks just once. I’d put a ten-second timeline under the bars so the four seconds of overlap have somewhere to show up.
 
 ## A question to consider
 
-If one speaker is split across two labels, which measurement is most likely to change? Where would you start listening for the mistake?
+If one speaker gets two labels, which figure is more likely to change, that person’s speaking time or the room’s silence? Where would you start listening?

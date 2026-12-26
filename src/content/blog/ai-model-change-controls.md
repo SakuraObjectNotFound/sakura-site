@@ -86,8 +86,8 @@ These counts describe calls alone. In a timing test, fix the input and output le
 
 ## Reflection
 
-I keep a short input that always worked before. On a long task the earliest divergence can disappear among later changes.
+A column of weights can sit perfectly still through an update. Perhaps it was frozen. Perhaps its gradient happened to be zero. I would save the list of selected columns and a short prompt that used to work reliably. There are fewer places for the first discrepancy to hide.
 
 ## A question to consider
 
-If you could retain just one intermediate result, which would you keep?
+A short prompt that always worked starts failing after an upgrade. Would you compare the text the assistant received first, or the replies it produced?

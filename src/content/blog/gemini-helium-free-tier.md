@@ -33,8 +33,8 @@ Now price the same test on the standard paid tier. Assume 2,000 input tokens and
 
 ## Reflections
 
-The input was five times as long as the output and cost exactly as much. For a classifier I would cut explanations the next step never reads, preserve the evidence needed for review, then measure errors again. Losing one sentence of filler is fine. Losing “leave my order in place” is expensive.
+Two thousand tokens in and only 400 out, yet each takes half the bill. I would trim the explanations nobody reads in a classification queue, then check every case for a missing “please don’t cancel.” Recovering a customer’s order is considerably more work than recovering a sentence.
 
 ## A question to consider
 
-Change the request to “Cancel only if I can’t get the difference back.” Which fields can you fill in immediately, and what still has to wait for the policy check?
+The customer changes the request to “Cancel only if you can’t match the price.” What would you record now, and what should wait until you have checked the policy?

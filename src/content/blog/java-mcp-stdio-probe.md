@@ -63,8 +63,8 @@ Both parties in this probe agree on a single fixed ping message, so a string com
 
 ## Reflection
 
-I used to merge both streams for easier debugging. Now I want each diagnostic tagged with the stream it came from. Two adjacent lines on a screen can mean very different things to the receiving program.
+On a terminal, “ready” sounds reassuring. As the first line of a protocol exchange it can end the conversation. I’d label each line with stdout or stderr before putting the two streams on one screen. That way I can still see what the client received.
 
 ## A question to consider
 
-A tool works in an IDE and fails when launched by a desktop assistant. What would you record to distinguish an incorrect working directory, a stray startup message and an unflushed request?
+The same tool works in your IDE and stalls under a desktop assistant. What three observations would distinguish a wrong directory, a stray greeting and a request still waiting to be flushed?

@@ -252,8 +252,8 @@ Complete example · `java-rag-token-overlap/RagTokenOverlap.java`
 
 ## Reflection
 
-I would read the two lost answers first. If one covers a critical operation, the mean cannot make the release decision for the reader.
+Four correct answers became five, and A and B quietly slipped off the scorecard. I’d check the sources behind those losses and see whether the three gains are one page asked about three ways. Losing a critical instruction is a steep price for one point.
 
 ## A question to consider
 
-How should a question whose source disappeared count in each run?
+The manual behind a question has been withdrawn. Would you give credit for the old answer or for pointing out that it’s out of date? Would you rescore the earlier run too?

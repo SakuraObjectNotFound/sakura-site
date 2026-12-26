@@ -131,8 +131,8 @@ In an environment with the plugin installed, give a one-node IsNaN graph four fl
 
 ## Reflection
 
-A successful load only clears the first few checks. I keep intermediate values for the same input from both environments until sign-off.
+One copy of this tiny image becomes four patches. The other gets enlarged to 48 × 48 first. Both environments can honestly report a successful model load. I’d keep the resized dimensions, patch counts and token IDs until we’ve traced the first disagreement.
 
 ## A question to consider
 
-Which input would you align first for a non-finite value seen only in the browser?
+Only the browser produces a non-finite number. Would you ask for the original picture or the values just before they enter the model? What would you compare first?

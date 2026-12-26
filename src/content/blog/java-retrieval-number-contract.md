@@ -52,8 +52,8 @@ A store limited to floating-point metadata needs a different field design. One o
 
 ## Reflection
 
-I would keep separate cases for sequence numbers, dimensions and shelf codes. In a CSV they all look numeric. In the application one establishes order, one needs a magnitude comparison and one must preserve every character.
+Sequence numbers, measurements and shelf codes all look comfortably numeric in a spreadsheet. One has to find its successor, one needs a magnitude comparison and one wants every leading zero back. I’d give each its own test before going hunting for a missing digit.
 
 ## A question to consider
 
-If your only input is a spreadsheet someone resaved, what evidence could tell you whether the last digits had changed before the Java import?
+All you have is a resaved spreadsheet. Where could you find an independent copy of an ID to check whether its last digits changed before or after the Java import?

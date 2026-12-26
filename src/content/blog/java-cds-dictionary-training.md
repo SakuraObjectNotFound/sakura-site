@@ -64,8 +64,8 @@ Pick a path used after startup, such as a product synonym lookup. Supply a local
 
 ## Reflection
 
-I used to look at the number of requests in a warm-up script. This test makes me want to read the requests. A hundred visits to a health endpoint can leave the dictionary class sitting in its JAR.
+A hundred health checks can leave the dictionary class waiting in the wings. Both runs print 3, so the console gives away very little. I’d put the dictionary class name and its load source in the warm-up report as a little attendance register.
 
 ## A question to consider
 
-For a service that loads dictionaries lazily by language, how would you select training inputs and which class names would demonstrate that they reached the intended paths?
+The Chinese and English dictionaries load on the first lookup. Which words would you use to exercise both, and which class names and load sources would you look for afterward?

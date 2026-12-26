@@ -53,8 +53,8 @@ My favourite extra test is to stand still near a crossing for a few minutes. See
 
 ## Reflections
 
-On a web page I would give missing map tiles and missing position different messages. In one case coordinates may still help. In the other, a beautifully rendered city cannot answer the most urgent question.
+A blue dot is moving across a blank screen. Calling that a location failure seems a bit unfair to the dot. If the map hasn’t loaded, that’s what I want the message to say.
 
 ## A question to consider
 
-On the thousand-metre street, suppose only the right signal takes an extra 40 metres by reflection. If you keep assuming equal errors, which way does the estimate move?
+You lose data service on a trail but still have coordinates. What else would you keep on the screen to help decide whether to turn back?

@@ -50,8 +50,8 @@ To convert “sent on Monday, tracking number pending” into a service record, 
 
 ## Reflection
 
-I like the undated email because even a blank has a testable meaning.
+The most useful thing about this letter is the date it never gives. An empty cell earns full credit. I would also copy the last sentence onto the checklist. An encouraging blank is less impressive if the end of the letter quietly fell out of the request.
 
 ## A question to consider
 
-Is it still a fair comparison if the example displaced some source text?
+Your example leaves no room for the signature at the end of the original email. Which part would you shorten before trying again?

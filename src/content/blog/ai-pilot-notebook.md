@@ -60,8 +60,8 @@ A repair desk uses an assistant to turn customer messages into tickets. Flag an 
 
 ## Reflection
 
-The hardest detail to reconstruct is often why the trial stopped. I keep the triggering case beside the test required for resumption.
+“Can I get a refund?” and “Your refund is confirmed” fit in almost the same space. The second one needs a rather important piece of paperwork. My first test before resuming the pilot would be the example with the ticket removed. “I need to check” earns the tick here.
 
 ## A question to consider
 
-How could a new teammate pause the trial and still leave a clear record?
+A new colleague spots a refund request presented as a completed refund and pauses the pilot. What should they leave for the next shift to inspect?

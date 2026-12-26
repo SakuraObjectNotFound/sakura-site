@@ -52,8 +52,8 @@ For team training, take two pages of fictional product notes and request one sce
 
 ## Reflection
 
-A question with no answer in the notebook is often my most revealing test.
+I would open this notebook at the unanswered question. Even a beautifully itemized enterprise quote leaves the individual price unknown. A blank in that cell is a handy reminder that I owe the reader another source.
 
 ## A question to consider
 
-What answer should a quiz accept when two sources give different availability dates?
+Two notices give different opening hours. Which dates would you compare before deciding when to leave home?

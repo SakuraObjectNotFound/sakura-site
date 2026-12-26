@@ -38,8 +38,8 @@ Try a two-row fixture with the reviewer. One parcel arrived on time. The other i
 
 ## Reflection
 
-“Clean up nulls” once seemed like a reasonably precise commit message to me. I would now put “Keep overdue parcels in the denominator” in the review description. A dispatcher can confirm it, a developer can turn it into a test, and the next maintainer can tell why the condition exists.
+The route gets no shorter, yet the on-time figure races from 90% to 95.7%. I would like the change note to say, “Include the six orders due but still undelivered in the denominator.” Support can check the orders and a developer knows exactly which six cases to put back in the test.
 
 ## A question to consider
 
-Two customers reschedule their deliveries for tomorrow. At what point should today’s denominator become final, and which timestamps would let you reproduce last week’s figures?
+Two customers ask today to move delivery to tomorrow. Which day would you count their orders on, and what time would you record so someone can check later?

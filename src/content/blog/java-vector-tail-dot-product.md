@@ -62,8 +62,8 @@ Restore the loop and add a case with contributions from both sections. For lengt
 
 ## Reflection
 
-I made almost every product zero so I could follow the one contribution of 21 into its loop. Real feature ranges deserve a separate overflow analysis for multiplication and addition. This little program tests coverage. Measuring throughput needs a separate benchmark.
+I like putting 3 and 7 at the very end with zeroes everywhere else. If the only contribution of 21 goes missing, I know which loop boundary to inspect. Overflow in real products and sums needs its own check, and speed needs a separate benchmark.
 
 ## A question to consider
 
-If you replace the scalar tail with a masked load, which lengths would you keep to check that out-of-range lanes contribute nothing?
+Suppose a mask replaces the scalar tail. Try a full vector, one element short and one over. Where would you put 3 and 7 to catch a lane being counted outside the valid range?

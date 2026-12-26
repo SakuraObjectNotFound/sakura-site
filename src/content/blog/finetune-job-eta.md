@@ -90,8 +90,8 @@ Hide the second half of an old log. Forecast the finish time from the first half
 
 ## Reflection
 
-I would give the next user a conditional answer. The current plan needs 264 seconds. Skipping two validation passes brings it down to 232. That lets the person waiting plan their work and gives the model owner a say in how we find those 32 seconds.
+The wait is 264 seconds, or 232 if we skip two checks. Saving 32 seconds gives me just enough time to type “nearly there.” It also moves the first chance to catch trouble at step 51 from step 60 to step 80. I would mention that trade to the person waiting for the machine.
 
 ## A question to consider
 
-Suppose nine seconds of the checkpoint at step 80 overlap with training, while the full 12 seconds at step 120 still block completion. How would you revise the original 264-second forecast?
+The original estimate is 264 seconds. Nine seconds of the save at step 80 overlap training and the final save still takes the full 12 seconds. How long a wait would you now quote?

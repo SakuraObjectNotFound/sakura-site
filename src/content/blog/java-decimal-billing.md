@@ -156,8 +156,8 @@ Complete example · `java-workshop-round-even/Demo.java`
 
 ## Reflection
 
-I keep input precision for reconciliation. The two digits printed on an invoice can be too little to reconstruct the charge.
+Three charges of 0.005 each round to zero on their own, yet together they can put two cents on the bill. Hand me only the printed decimals and half the puzzle is missing. I’d keep the original amounts and the step at which rounding took place.
 
 ## A question to consider
 
-If line two is refunded, should its original allocation survive or should the rest be recalculated?
+Suppose you return just the second item tomorrow. What extra detail on the receipt would let you work out the refund yourself?

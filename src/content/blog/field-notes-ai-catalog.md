@@ -38,8 +38,8 @@ Before switching models, open [two snapshots from the same day](/labs/ai-catalog
 
 ## Reflections
 
-I would add a column for documents that passed review. A document delivered after a retry counts once in that column. Both calls belong on the bill.
+A little rounding nearly picked up the tab for retry number 3,360. I would keep the full prices through the last calculation and put accepted documents in a separate column. Reworking a summary twice adds two charges to the bill. It still delivers one summary.
 
 ## A question to consider
 
-If each retry also costs $0.05 in manual review, how many retries fit in the same monthly budget?
+Each retry now needs another USD 0.05 for a human check. With a fixed budget, which savings would you draw on to cover it?

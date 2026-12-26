@@ -250,8 +250,8 @@ Complete example · `java-workshop-floor-slot/Demo.java`
 
 ## Reflection
 
-A single year in a weekly filename can cause one report to overwrite another. I test the output name alongside the assigned date.
+The midnight order makes a good two-day test. Today’s report can look perfect while yesterday’s quietly claims the same sale. At New Year I’d check the filenames too, before one perfectly good export overwrites the other.
 
 ## A question to consider
 
-If one instant falls in different months in two cities, whose time zone governs settlement?
+You pay on New Year’s Eve abroad, when it’s already January at home. Which month’s statement would you open first? What label would spare you a second search?

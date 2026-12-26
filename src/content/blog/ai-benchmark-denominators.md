@@ -84,8 +84,8 @@ Take a weekly task such as turning five project updates into an agenda. Time pre
 
 ## Reflection
 
-For a budget meeting I would show cost per accepted deliverable with a note on failed attempts.
+Ten thousand downloads would look splendid on a poster. For the next funding decision I would ask what each of the 45 accepted drafts cost, including the work on the other 15. I have yet to see a line on a price list that says “Never mind those attempts.”
 
 ## A question to consider
 
-How many costs and deliveries would you record for work that passed on its fifth try?
+An assignment fails on the first try and passes after five retries. How many attempts go on your cost sheet, and how many deliveries on your progress sheet?

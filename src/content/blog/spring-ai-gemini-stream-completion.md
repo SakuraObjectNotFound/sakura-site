@@ -60,8 +60,8 @@ Append each piece to a draft. On normal completion, check the finish reason befo
 
 ## Reflection
 
-The last case is the one I would keep watching. There is text, the connection closed cleanly, and one field is missing. Preserving that gap gives the application a chance to ask for a check. A plausible default takes that option away.
+A station display that stops at “train” leaves me guessing which train to meet. I’d also keep the last test case, with text delivered, a clean close and no finish reason. Leaving that field empty lets the interface tell me what arrived and what remains unconfirmed.
 
 ## A question to consider
 
-A user presses Stop after the last text chunk arrives and before completion reaches the client. What should the conversation history show after a reload?
+The final words appear and you press Stop before the completion signal arrives. After a reload, which words should remain in the history and what status should sit beside them?

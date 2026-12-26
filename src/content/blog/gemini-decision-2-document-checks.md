@@ -33,8 +33,8 @@ The [launch pricing notes](https://ai.google.dev/gemini-api/docs/pricing#gemini-
 
 ## Reflections
 
-The practical decision is what the next email should say. Telling the sender of C that they forgot to sign could make them recheck a perfectly good document. Asking for page two gets both sides closer to an answer.
+For C, I would change “You forgot to sign” to “Could you send page two?” The original could carry the most magnificent signature in the world, invisible from a page away. Separating a missing view from a blank box saves both sides another hunt through the files.
 
 ## A question to consider
 
-If you could add just one count to the acceptance report, how would you track cases where missing evidence was mistaken for a missing signature?
+Page two arrives, but half the signature box in the lower right is cropped out. What one sentence would tell the sender exactly what to photograph again?

@@ -104,8 +104,8 @@ Account-specific responses deserve separate treatment so that shared caches cann
 
 ## Reflections
 
-All four pages eventually changed. I would still keep the first failed run. Next time the checker should record time and version per URL along with the missing phrase. A row of green ticks is a poor record for the next investigation.
+“It’s fixed here.” The reader refreshes and gets yesterday again. If I save only the triumphant final screenshot, I can’t even explain the old page I saw myself. I’d keep the first response from each of the four URLs.
 
 ## A question to consider
 
-If the HTML and catalogue JSON have independent lifetimes, what common release marker would help a reader detect mixed versions when a filter runs?
+The new headline is on the homepage but missing from search. What one marker would you put on both the page and the index to compare them?

@@ -57,8 +57,8 @@ Real speech crosses zero frequently. A continuous amplitude threshold can miss a
 
 ## Reflection
 
-I would keep the click in the fixture. It gives the first audible disturbance and the start of speech separate entries on the test sheet. A fast first packet explains only part of what a listener experiences.
+I’d keep the click. It gives a sound detector something to celebrate at 1 millisecond, while the main signal waits until 200. To explain the delay to a listener, I still have to add the 150 milliseconds before playback began.
 
 ## A question to consider
 
-When a playback buffer occasionally runs dry, how would you mark those stalls separately from pauses encoded in the clip?
+A sentence stalls for half a beat. How would you replay a downloaded copy to tell whether the pause was in the recording or the player ran out of audio?

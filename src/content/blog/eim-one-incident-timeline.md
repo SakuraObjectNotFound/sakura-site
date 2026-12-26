@@ -49,8 +49,8 @@ If the diagram helps people find the right location faster, I would put it in th
 
 ## Reflection
 
-The employee joining in reminded me of a reply I often give an assistant. “Looks good, keep going.” I might mean approval of one step. Inside a job lasting hours it can read like another commission with an open deadline. Next time I will add what I want back and where to stop.
+“Nice, keep going.” A compliment on a poem can sound like permission to spend the rest of the afternoon on it. I would save a copy of the pleasant surprise and make the allowance explicit. Deliver the Chinese list first, then spend up to ten minutes on the English diagram.
 
 ## A question to consider
 
-When an agent makes something unexpected and genuinely useful, who should decide how much of the original task’s time it can spend pursuing it?
+You asked for a checklist and got a lovely illustration in the bargain. Only one can be finished by lunch. Which would you like delivered first?

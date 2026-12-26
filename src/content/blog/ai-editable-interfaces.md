@@ -70,8 +70,8 @@ Render the same predicted code at widths of 360 and 1,024 pixels. Track the butt
 
 ## Reflection
 
-I ask the next owner to make a small unplanned edit. Finding the records and rules independently matters for a second week of use.
+A polished spending chart gets interesting when a refund arrives. I would ask the next person to add it, rename the department and refresh. If the old and new names each get the refund, the spreadsheet has been considerably more generous than the bank.
 
 ## A question to consider
 
-What data must survive if rebuilding the interface resets its filters?
+Yesterday you filtered the table to one department. Today the filter is gone. Which transaction would you check first to see whether the underlying records survived?

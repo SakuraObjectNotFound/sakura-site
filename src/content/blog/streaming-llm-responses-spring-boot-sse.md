@@ -176,8 +176,8 @@ The next step is usually tool calling: letting the model query your Spring servi
 
 ## Reflections
 
-I would mark three moments on one trace. The server sends a chunk, the browser receives it, and the reader sees the first word. A long wait after receipt points me towards rendering and batching. Check clock alignment before comparing timestamps from different machines.
+The server says it sent the reply ages ago. The browser says it arrived ages ago. The cursor keeps blinking at me. I’d add a timestamp for the moment the first letter actually appears.
 
 ## A question to consider
 
-Close the page after two chunks. Which server-side observation would show that generation stopped upstream as well?
+Three chunks arrived separately but appeared on screen together. What would you change first to get the opening line in front of the reader sooner?

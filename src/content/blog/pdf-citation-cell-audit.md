@@ -40,8 +40,8 @@ An editor could write, “With one parcel per shop, delivery charges across the 
 
 ## Reflection
 
-I would store the asterisk in a field of its own. An editor can copy every number and unit correctly and still turn a one-month promotion into a year of budget savings.
+One little asterisk has quite a say in the next eleven months of the budget. It limits the city’s 40% discount to the first month. I would copy that footnote into the same row as the unit price so the expiry date travels with the saving.
 
 ## A question to consider
 
-Suppose the table lists only the average prices and shop counts for each area. Which claim can you still support if the shipment volumes are missing?
+You know the city and outlying rates but have no shipment counts. What claim about savings would you feel comfortable printing in the weekly report?

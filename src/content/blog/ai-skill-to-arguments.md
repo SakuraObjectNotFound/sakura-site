@@ -57,8 +57,8 @@ Require an `owner` key and allow a string or `null`. For “scheduled, assignmen
 
 ## Reflection
 
-I ask both ends to read the sample. A warehouse name obvious to a person may resolve to several IDs.
+“East warehouse” sounds clear enough in conversation. The inventory service needs an ID. I would ask the sender and receiver to fill in the P7 request separately. If they confidently pick different warehouses, a faster lookup will only get us lost sooner.
 
 ## A question to consider
 
-How should an empty string differ from an omitted field?
+One form has no box for an owner. Another has the box but it is blank. Would you send the same reminder to both people?

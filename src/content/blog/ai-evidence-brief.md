@@ -69,8 +69,8 @@ A question about renewing a reserved book should cite P2. A question about a one
 
 ## Reflection
 
-I separate access time from effective date. A freshly updated page might still describe last year’s event.
+Noon on February 14, back to ten on February 21. That notice has a shelf life of one Saturday. I would give the date I checked it and the date it applies to separate spaces on the page. Next week’s visitor might like those first two hours in the library.
 
 ## A question to consider
 
-How would confirmation from the event organiser change the answer?
+The booking page still takes reservations, but the venue has posted a closure notice for this Saturday. What would you ask the organizer before setting out?

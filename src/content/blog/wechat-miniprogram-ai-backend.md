@@ -123,8 +123,8 @@ If you are building this and want a second pair of eyes on the architecture, the
 
 ## Reflections
 
-When a phone switches from Wi-Fi to mobile data, a message can reach the server just as its acknowledgement goes missing. I would reconnect with the last acknowledged sequence number and keep resuming a conversation separate from starting a fresh reply.
+Picture an elevator ride. The doors shut, the connection drops, and by the time the doors open the chat has greeted me twice. I’d switch networks halfway through a sentence and see whether the app can pick up where it left off.
 
 ## A question to consider
 
-The reader returns to a half-rendered reply that the server has already finished. Where should replay begin?
+The phone acknowledged chunk three but has already shown chunk four. If the server resends chunk four, how does the screen recognize an old friend?

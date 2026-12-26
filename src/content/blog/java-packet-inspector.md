@@ -152,8 +152,8 @@ Complete example · `java-workshop-base64-len/Demo.java`
 
 ## Reflection
 
-I keep leading zeroes in diagnostic logs. Without them the person who needs field boundaries most has to guess.
+One light stays on and the packet length looks fine while device 255 turns into 65280. Suddenly those two zeroes look like a good use of log space. I’d give every byte two digits so a swap is easy to spot.
 
 ## A question to consider
 
-Which ID would expose both a byte-order mistake and sign extension?
+You have three byte cards marked 00, 01 and FF. Which two would you pick, and in what order, to spot both a reversal and an FF treated as negative?

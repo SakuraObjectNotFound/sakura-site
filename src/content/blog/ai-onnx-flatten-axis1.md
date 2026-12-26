@@ -372,8 +372,8 @@ assert run(axis=0).shape == (1, 120)
 
 ## Reflections
 
-With two rows in front of me I expected to check only channel order. Then the marker at offset 60 turned up in row zero, column 20. I would keep the expected coordinates beside the shape in any regression test for a change of image library.
+Two images in, two rows out. Everyone seems to be in the right place until the 7 at offset 60 takes a seat in row one, column 20. Next time I get a shape check, I’ll ask where the 7 went too.
 
 ## A question to consider
 
-Suppose two channels trade places within each image and your marker sits in the untouched channel. Where would you put additional markers?
+You can mark two more pixels. Where would you put them to tell a channel swap from a mix-up between images?
