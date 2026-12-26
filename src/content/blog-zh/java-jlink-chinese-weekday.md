@@ -14,7 +14,7 @@ draft: false
 
 ## 在空目录里做两套镜像
 
-下面用 Windows PowerShell 和 JDK 21。确保 `java`、`javac`、`jdeps` 和 `jlink` 来自同一套 JDK，源文件保存为 UTF-8。第一次运行前，当前目录应当还没有 `lean` 和 `local` 这两个输出目录。
+在 Windows PowerShell 里新建一个空目录并进入，源码存为 UTF-8 的 `DayLabel.java`。用同一套 JDK 21 里的 `java`、`javac`、`jdeps` 和 `jlink`。下面的 `lean` 和 `local` 是两套运行时的输出目录，留给 `jlink` 创建。
 
 ```java
 import java.time.DayOfWeek;
@@ -40,7 +40,9 @@ jlink --add-modules java.base,jdk.localedata --include-locales=zh --strip-debug 
 .\local\bin\java.exe DayLabel
 ```
 
-`jdeps` 找到的静态依赖是 `java.base`。两套镜像都能加载程序。第一套在中文断言处失败，第二套通过。按照 [jlink 的区域筛选说明](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html)，`--include-locales` 要与 `jdk.localedata` 搭配。若终端字符显示异常，可以用 PowerShell 的 `$LASTEXITCODE` 检查上一个程序的退出状态。
+`jdeps` 找到的静态依赖是 `java.base`。两套镜像都能加载程序。第一套在中文断言处失败，第二套通过。按照 [jlink 的区域筛选说明](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html)，`--include-locales` 要与 `jdk.localedata` 搭配。
+
+终端若显示不出中文，把最后两条命令分开执行。每跑完一条，立刻输入 `$LASTEXITCODE`。这次 `lean` 触发了断言，退出码非零，`local` 正常退出，得到 0。两条都跑完再查，就只剩后一次的结果了。
 
 ## 这三个字带来了多少额外文件
 

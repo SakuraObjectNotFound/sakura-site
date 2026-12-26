@@ -55,7 +55,15 @@ public class PageBudget {
 }
 ```
 
-The first document lands exactly on both limits and stores two pages. The second produces `page 2`. Every page in the third document fits individually, yet the total reaches eleven and produces `total 2`. All three lines beginning with `stored` end in 2. Pages read before a failure stay in the staging list for that call.
+The two pages in the first document use six and four units. The first page exactly fills its allowance, and the two pages together exactly fill the document allowance. Follow the five lines of output in order.
+
+| Output in order | Contents of the index |
+| --- | --- |
+| `stored 2` | Both pages of the first document |
+| `page 2`, then `stored 2` | Page two of the second document has seven units. Only the first document is in the index. |
+| `total 2`, then `stored 2` | Both pages of the third document fit individually but add up to eleven units. The index still holds just the first document. |
+
+The 2 in an error is a page number. The 2 after `stored` is the total page count in the index. The first page of each failed import made it into its own `staged` list. Neither import reached `index.addAll(staged)`.
 
 ## Move the buffer boundary
 

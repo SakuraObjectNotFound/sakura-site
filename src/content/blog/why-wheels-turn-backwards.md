@@ -38,7 +38,9 @@ Sometimes the hub and the sidewall seem to be turning at different speeds. Step 
 
 Film the single dot at 23 revolutions per second with a 60 fps camera. It advances 138 degrees per frame. The shorter path finally points the right way. This interpretation assumes the real motion covers less than half a turn between samples. At exactly half a turn the two directions are equally close.
 
-Sound has aliases too. Sample 8,000 times per second. A 6,000 Hz cosine and a 2,000 Hz cosine with equal amplitudes and zero initial phase give identical samples. A high tone can come back sounding surprisingly low.
+Read the height of the white dot on a vertical scale. Mark the top 1, the middle 0 and the bottom −1. Starting at the top and moving a quarter turn each time gives `1, 0, −1, 0, 1`. Take three quarters of a turn at a time instead. You get the same five numbers.
+
+In sound this is called aliasing. At 8,000 samples per second, a 2,000 Hz tone advances a quarter of a cycle per sample and a 6,000 Hz tone advances three quarters. Two cosines of equal amplitude starting at their peaks, with zero initial phase, leave identical samples at those instants.
 
 The sampling theorem gives us a way out under specific conditions. For an ideal baseband signal with a bounded highest frequency, sample strictly above twice that frequency and use a suitable reconstruction method. Real filters also need room for a transition band. Before reducing the sample rate, attenuate frequencies the new rate cannot accommodate. Once two tones have delivered the same answer sheet, a clever editor needs outside clues to guess which one you meant.
 

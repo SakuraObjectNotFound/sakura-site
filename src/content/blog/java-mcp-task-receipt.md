@@ -15,7 +15,7 @@ The December 23 release notes for Codex 0.180.0 describe live progress and track
 
 ## Put three identifiers on one line
 
-Suppose an editor requests an export. Our application assigns E42 to the business request. The tool service supplies task ID T9 in the connection context. The eventual file has ID F12.
+Suppose an editor clicks Export. The reports page records request E42. Codex uses MCP to talk to the tool service, which returns task ID T9 for progress checks in that connection. If the export produces a file, the file gets its own ID, F12.
 
 | Available IDs | What the page can do | Evidence still needed |
 | --- | --- | --- |
@@ -82,7 +82,9 @@ cancelled false null -> STOP
 
 ## Test the last click
 
-INSPECT sends the application to file validation. Seed the directory with a November manifest for E41 containing 120 rows. Return a December receipt for E42 with zero rows. December could legitimately have no transactions. Picking the largest file or the most rows would select the wrong month.
+Read the three `completed` lines together. A `true` in column two means a result arrived. Look one column further. A second `true` flags a tool error, such as an open accounting month. In the next row the flag is absent and the program sends us to inspect the file (`INSPECT`). A `false` in column two means we lack the result itself (`CHECK`).
+
+At `INSPECT` my test directory already holds a November manifest for E41 with 120 rows. The new receipt says December, E42, zero rows. If December had no transactions, picking the highest row count would send the November report. File size can’t tell us the month either.
 
 Match the export ID and month, compare the manifest count with this query’s result count and check that the intended reader can open the file. For `input_required` show outstanding requests from the task. After a disconnect, try `tasks/get` for T9 in its original context. If the ID has expired, consult the business record for E42 before deciding whether to submit again.
 

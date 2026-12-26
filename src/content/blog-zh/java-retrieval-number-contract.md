@@ -37,7 +37,9 @@ public class FilterNumbers {
 }
 ```
 
-前两行依次为 `false` 和 `true`。十进制字符串先经过浮点数，再传给 `BigDecimal`，已经丢掉的那一位很难找回来。检查 JSON 解码后的字段类型，往往比盯着最后的比较语句更早发现问题。
+第一行先把两串数字转成 `double`。这时两边的值都成了 9007199254740992，所以大于比较打印 `false`。第二行的 `above` 直接拿原字符串构造 `BigDecimal`，尾数 3 和 2 还在，大于比较打印 `true`。
+
+查同步程序时，先在 JSON 解码后停一下。假如这一步已经把序号读成了同一个数，后面换比较方法也猜不出哪条的末位曾经是 3。
 
 第三、四行也是 `false` 和 `true`。[BigDecimal 文档](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html)对相等和数值顺序有不同约定。`equals` 会检查小数位表示，`compareTo` 只比较数值。最后一行是 `false`，因为货架号是字符串，前导零属于业务编码。
 

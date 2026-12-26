@@ -10,9 +10,11 @@ draft: false
 summaryZh: "把同一批图排成两行，仍有可能串样本。沿着偏移量 60 比较不同轴、负轴和默认值，反查异常坐标。"
 ---
 
-Each image holds 60 numbers. A transpose can mix two images in a later reshape while preserving the total of 120. Add one to the first value in the first channel of the second image and follow it through the graph. A misplaced marker exposes an error. A correctly placed one checks only that position.
+Two rows of 60 numbers each, one row per image. Can we be sure that every number the classifier reads from row one belongs to the first image? Add one to the top-left value in the first channel of image two. If a number changes in the first row, the images have been mixed.
 
-Start with `[2, 3, 4, 5]` in batch, channel, height, width order. Flatten splits the dimension list at `axis` and multiplies the dimensions on each side. An empty product is 1. Here is where offset 60 lands, using zero-based coordinates.
+Read the input shape `[2, 3, 4, 5]` from left to right. There are two images (N), each with three channels (C), four rows high (H) and five columns wide (W). A channel holds 20 values and the first image takes up 60. Number them from 0 to 59. The value we changed comes next, at offset 60.
+
+ONNX Flatten arranges the numbers in rows and columns. The `axis` specifies where to split the list of dimensions. For example, with `axis=2` the left side gives `2 × 3 = 6` rows and the right side gives `4 × 5 = 20` columns. An empty side counts as 1. Exactly three full rows precede the marker, putting it at `[3, 0]`. Row and column numbers in the table start at 0 too.
 
 | axis | Output shape | Marker | Contents of a row |
 |---|---|---|---|
@@ -22,13 +24,15 @@ Start with `[2, 3, 4, 5]` in batch, channel, height, width order. Flatten splits
 | 3 | 24 × 5 | [12, 0] | One scanline |
 | 4 | 120 × 1 | [60, 0] | One value |
 
-For a concrete failure, transpose `[N,C,H,W]` to `[C,N,H,W]`, flatten in that new order and reshape into two rows of 60. Only the first channel of the first image now precedes the marker, a total of 20 values. The marker lands at `[0,20]` instead of `[1,0]` even though the final shape is identical.
+Swap the image and channel dimensions, taking `[N,C,H,W]` to `[C,N,H,W]`. The first channel of image one is now followed immediately by the first channel of image two. Only 20 values precede the marker. Force the result back into two rows of 60 and the marker lands at `[0,20]`, in the first image’s row.
 
-The final fixture uses a different input shape and omits the axis. Work out a fresh row for it before reading the output.
+One marker checks just one position. We will follow offset 60, then go back to check offset 0. The last example changes the input shape, giving offset 60 a new address.
 
 ## Running the tests
 
-Save [onnx_lab.py](/labs/onnx_lab.py) in your working directory and install the dependencies below. Use Python 3.13. Run the installation command in a terminal. Save the Python blocks from one section in order in `check.py` alongside the helper, then run `python check.py`. To try just the second block, include `from onnx_lab import probe` at the top. A probe adds one to a single input value. The `first` field locates the first output that changed.
+Use Python 3.13. Download [onnx_lab.py](/labs/onnx_lab.py), open a terminal in its directory and run the installation command below. Choose one section and copy its Python blocks in order into `check.py` in the same directory. Run `python check.py`. To try only the second block, include `from onnx_lab import probe` at the top.
+
+Each `probe` starts with the original input and adds one to a single value. Read `changed` for the number of output positions that changed. The pair after `first` gives the row and column of the first change. Passing assertions at the end produce no extra output.
 
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -46,7 +50,7 @@ Each image in `[2, 3, 4, 5]` occupies 60 positions. With `axis=0` the product to
 |---|---|---|---|
 | `a` | `float32` | `[2, 3, 4, 5]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
 
-Explicit node attributes are `{"axis": 0}`.
+The five examples from here through the negative axis share this shape and these first four values. Start with the node whose attribute is `{"axis": 0}`.
 
 ```python
 from onnx_lab import probe
@@ -91,13 +95,7 @@ assert batch.reshape(2, -1)[:, 0].tolist() == [11, 22]
 
 The exported graph produces `[2, 60]`. Each image should have a row of its own. Counting rows tells you little about which image supplied the features. Change just the top-left pixel of the second image.
 
-With `axis=1`, the first dimension survives as the row count. Each row spans `3 × 4 × 5` values, so flat offset 60 starts row two.
-
-| Input | Type | Shape | First values |
-|---|---|---|---|
-| `a` | `float32` | `[2, 3, 4, 5]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
-
-Explicit node attributes are `{"axis": 1}`.
+This node has `{"axis": 1}`. The first dimension supplies the row count and each row spans `3 × 4 × 5` values. Compare `first` here with the previous section. Both probes change offset 60. The row number moves from 0 to 1.
 
 ```python
 from onnx_lab import probe
@@ -145,13 +143,7 @@ assert np.argwhere(wrong).tolist() == [[0, 20]]
 
 The log gives a single matrix coordinate, `[3, 7]`. The batch contained two images with three channels each. Which pixel should you inspect?
 
-Assume NCHW order. At `axis=2` the image and channel form a row, and the spatial dimensions form a column. Each image takes three rows and each channel holds four lines of five pixels. The fixture probes offset 60 at `[3, 0]`. Move seven places into that row to test the inverse mapping.
-
-| Input | Type | Shape | First values |
-|---|---|---|---|
-| `a` | `float32` | `[2, 3, 4, 5]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
-
-Explicit node attributes are `{"axis": 2}`.
+Keep `[N,C,H,W]` order and set `{"axis": 2}`. Each image occupies three rows, one per channel, with 20 columns per row. Find offset 60 at `[3, 0]`, then count seven places to the right to reach the logged position.
 
 ```python
 from onnx_lab import probe
@@ -179,7 +171,9 @@ first [0, 0]: 0.5488135 -> 1.548814
 
 ### Recover four coordinates with two divisions
 
-Divide the row by the channel count and the column by image width. Using height instead gives `divmod(7, 4) == (1, 3)`, still a legal pixel. Checking the final pixel exposes the mistake.
+Python’s `divmod` returns a quotient and a remainder. Divide row 3 by the three channels to get `(1, 0)`, the first channel of the second image. Divide column 7 by width 5 to get `(1, 2)`, the second row and third column in that channel. Put them together for `[1, 0, 1, 2]`.
+
+Using the height by mistake gives `divmod(7, 4) == (1, 3)`, still a legal position. Try the last column, 19. Dividing by 4 gives row 4, but the image only has rows 0 through 3.
 
 ```python
 def locate(row, col):
@@ -197,13 +191,7 @@ assert locate(5, 19) == (1, 2, 3, 4)
 
 A row sum returns 24 numbers when you expected one per channel. Check the matrix width just before the reduction. Five columns match the width of a scanline.
 
-At `axis=3` there are `2 × 3 × 4` scanlines. Offset 60 starts row 12. Use consecutive integers to see how much that row contributes.
-
-| Input | Type | Shape | First values |
-|---|---|---|---|
-| `a` | `float32` | `[2, 3, 4, 5]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
-
-Explicit node attributes are `{"axis": 3}`.
+The node specifies `{"axis": 3}`. Width 5 stands alone on the right. The left gives `2 × 3 × 4 = 24` scanlines. Offset 60 starts row 12.
 
 ```python
 from onnx_lab import probe
@@ -231,7 +219,7 @@ first [0, 0]: 0.5488135 -> 1.548814
 
 ### Reassemble a channel from four scanlines
 
-Rows 12 through 15 cover the first channel of image two. To get six totals directly, reduce height and width on the original tensor. Both paths preserve the grand total while producing different numbers of individual results.
+Switch to consecutive integers from 0 through 119. Row 12 holds 60 through 64, which add up to 310. Include rows 13, 14 and 15 to reach 1,390 for the first channel of image two. Summing directly over height and width in the original array should give the same value, with six channel totals in all.
 
 ```python
 import numpy as np
@@ -249,13 +237,7 @@ assert lines[12:16].sum() == channels[1, 0] == 1390
 
 An extra time dimension makes two exports disagree. One specifies `-4`, the other `0`. Earlier tests used rank-four tensors.
 
-For a negative axis the split is `rank + axis`. With four dimensions it lands at the left edge, so offset 60 stays in row zero. At rank five the split moves past the first dimension. Its length now determines the row count.
-
-| Input | Type | Shape | First values |
-|---|---|---|---|
-| `a` | `float32` | `[2, 3, 4, 5]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
-
-Explicit node attributes are `{"axis": -4}`.
+The node below specifies `{"axis": -4}`. Add the number of dimensions to a negative axis. With four dimensions, `4 + (−4) = 0` puts everything in one row. Prepend a time dimension of length 7. The split becomes `5 + (−4) = 1`, giving seven rows. The export that specifies `axis=0` still gives one row.
 
 ```python
 from onnx_lab import probe
@@ -313,7 +295,7 @@ The default fixture uses `[5, 4, 3, 2]`. A row holds 24 values and `divmod(60, 2
 |---|---|---|---|
 | `a` | `float32` | `[5, 4, 3, 2]` | `0.5488135, 0.7151893, 0.6027634, 0.5448832` |
 
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+Check the node and input order in `test_flatten_default_axis` at the end of the article. The attribute list is empty. With the same five-image input, compare an omitted `axis`, an explicit 1 and an explicit 0.
 
 ```python
 from onnx_lab import probe

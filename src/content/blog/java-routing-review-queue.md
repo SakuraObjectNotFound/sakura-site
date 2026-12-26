@@ -9,7 +9,11 @@ draft: false
 summaryZh: "从允许的标签到分数差和升级条件，用一张混合诉求的工单考验分派规则。"
 ---
 
-“I was charged but the order says unpaid. Please don’t charge me again.” Three votes give billing, billing and refunds. Billing wins. The instruction about a second charge deserves a separate field before routing. Now try the ticket without the last sentence. Both versions may go to billing. Even without that reminder, the team still needs to check the authorization record before considering another charge.
+“I was charged but the order says unpaid. Please don’t charge me again.”
+
+Classify that one ticket three times. Billing, billing, refunds. Billing gets two votes. Now cover the original text and hand the next person just the word “billing”. Can they tell what the customer is worried about?
+
+Send another copy without the last sentence. Both may reach billing. Record the explicit request on the first ticket separately and carry it through any transfer. Even on the second, the team still needs to check the authorization record before considering another charge.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ticket-label`, run `java TicketLabel.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -63,7 +67,7 @@ Complete example · `java-ticket-label/TicketLabel.java`
 
 ## Preserving clues when routing falls back
 
-The review queue grows after a release. Responses contain lowercase letters, padded codes and a recurring `R` that might indicate a new category. A count of fallback decisions alone offers little help in finding the owner.
+In the previous example the word `Refund` was case-insensitive by agreement. This interface takes single-letter codes and only allows trimming whitespace. `B` and ` B ` both mean billing. Turning `d` into an uppercase code would be a guess. If the review queue fills up, which unfamiliar values account for it?
 
 ```java
 var unknown = new java.util.TreeMap<String, Integer>();
@@ -173,7 +177,7 @@ false false
 false false
 ```
 
-The first two gaps match. The floor holds back the second. The remaining pairs violate ordering and range, and the original method returns false for both. Treating every false result as uncertainty would hide a reversed ranking inside the normal review queue.
+The left column tests the original rule. The right also requires a top score of at least 60. The pair 90 and 80 passes both tests. The pair 12 and 2 has the same gap but fails the second. Then 80 appears ahead of 90 and a score of 101 turns up. Catch those last two at input validation. In a queue of ordinary uncertain cases, who would know to investigate a reversed ranking?
 
 Count malformed inputs separately. Group valid examples by model version, top score and gap, then measure human acceptance in each group. Choose a floor on labeled examples for each model.
 

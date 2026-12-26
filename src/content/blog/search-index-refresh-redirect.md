@@ -15,7 +15,7 @@ This is a local reproduction using the repository and built pages. Production GC
 
 ## Reduce 2,427 rows to two
 
-The earlier synchroniser constructed a page URL from each record ID. Its downloader confined itself to the original URL and surfaced redirects to its caller. A retired sample URL returns a permanent redirect to the lab. Two entries reproduce the interaction.
+Open an old sample link in a browser. The site replies with the lab’s address and the browser makes a second request there. That first reply is HTTP 301, a permanent redirect. The old synchroniser built URLs from catalogue IDs. Its downloader requested only the original URL and passed the redirect back to its caller.
 
 I supplied a fictional sample marked `record: true` followed by a standalone reading. A test double raised an exception representing the first URL’s 301 and supplied normal HTML for the second. Starting with an empty in-memory database, the earlier sync function indexed zero articles. Filtering the sample and replaying the same input produced one.
 
@@ -25,7 +25,9 @@ This demonstrates a failed refresh. An existing index can keep returning old art
 
 Suppose the first new article arrives and the connection fails on the second. Restarting from scratch wastes the first download. Clearing the serving table before fetching the second would expose a partial catalogue.
 
-I split persistence into two stages. Save each successful download immediately. Once the requested pages are ready, switch the serving table in a single transaction. Save the following exercise as `refresh_test.py` and run `python refresh_test.py` with Python 3.13 and its bundled SQLite. The exercise uses memory only.
+The exercise below already filters out samples, so it never reaches the `301` line in `fetch`. Follow `intro` instead. Its first download goes into a holding table, `stage`. The connection fails on `guide` and readers still see the old pages in `live`. On the second attempt only `guide` needs fetching. Now we can delete the old rows and insert the new ones in a single transaction. Both changes take effect together or both roll back.
+
+Save as `refresh_test.py` and run `python refresh_test.py` with Python 3.13 and its bundled SQLite. Both tables live in memory. Both attempts happen in one run of the program.
 
 ```python
 import sqlite3

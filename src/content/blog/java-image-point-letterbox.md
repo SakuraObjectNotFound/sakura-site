@@ -16,7 +16,9 @@ A warehouse photo shows two rows of boxes. A model returns a point, yet the circ
 
 ## Start with a wide image
 
-Scale a 640 × 320 image to 320 × 160. Centre it on a 320 × 320 canvas, adding 80 units above and below. Valid vertical coordinates occupy `[80, 240)`. Subtract the padding first, then divide by 0.5.
+The original is 640 pixels wide and 320 high. To fit it on a square canvas of side 320, halve its width. Its height falls to 160. The photo fills the width, leaving 320 − 160 = 160 pixels to split evenly above and below. Row 80 starts the photo and row 240 is blank again. We write `[80, 240)` to include 80 and exclude 240.
+
+Suppose the model points at `y = 120` on the canvas. That’s 120 − 80 = 40 pixels below the top of the photo. Undo the scaling and 40 ÷ 0.5 gives original row 80. If you skip the subtraction and double 120, the circle lands on row 240 of the original.
 
 Save as `ImagePoint.java` and run `java ImagePoint.java` with JDK 17.
 

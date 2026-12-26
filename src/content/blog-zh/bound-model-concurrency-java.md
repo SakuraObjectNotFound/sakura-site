@@ -68,7 +68,11 @@ public class ModelGate {
 }
 ```
 
-应当依次看到 `second rejected`、`first finished`、`third admitted`。第一个门闩保证主线程知道调用已进入，第二个门闩决定调用何时结束，所以不需要猜测该休眠多少毫秒。想检查异常路径，可以把第一处 `return "first finished";` 换成抛出异常，并在 `first.get()` 处捕获 `ExecutionException`。第三次调用仍应成功，原因在 `finally`。
+屏幕上先是 `second rejected`，然后才是 `first finished`、`third admitted`。第二位怎么跑到第一位前面了？
+
+第一个请求从信号量 `slots` 拿走唯一的名额，用 `entered` 报到，然后停在 `finish.await()`。这时第二个请求试着拿名额，`tryAcquire()` 当场返回 `false`，主线程印出拒绝消息，才放第一个请求离开。第一个请求退出时，`finally` 里的 `release()` 把名额还了回去，第三次就能进。
+
+还可以把 `return "first finished";` 换成 `throw new Exception("failed");`，在 `first.get()` 处捕获 `java.util.concurrent.ExecutionException` 后继续。即使第一次抛错，第三次也该进得来。
 
 ## 接入真实的模型客户端
 

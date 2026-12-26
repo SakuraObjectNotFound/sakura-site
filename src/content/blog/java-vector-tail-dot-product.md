@@ -52,13 +52,13 @@ public class VectorScore {
 }
 ```
 
-With W equal to 8 the lengths are 0, 7, 8, 9 and 17. Expect zero for the empty arrays and 21 for every other row. The assertions depend only on the score, so the same test works with different lane counts.
+To compute a dot product, the program multiplies each pair of matching entries and adds the products. With W equal to 8, the array lengths on the left are 0, 7, 8, 9 and 17. On the right, the empty arrays score zero and every other case scores `3 × 7 = 21`. The line `9 -> 21` tells us that the program reached the pair at index 8 after processing eight pairs of zeroes.
 
 ## Remove the last loop deliberately
 
-The second `for` picks up exactly where the block loop stopped. Comment it out and look at W − 1. The entire input falls short of one block and the assertion fires. Try W first and W + 1 second to see the transition across the boundary.
+Comment out the second `for` in `dot`. With W equal to 8, you get `0 -> 0` followed by `AssertionError: 7`. The 7 is the failing array length. Seven pairs fall short of one block, so the first loop never runs and the score stays at zero. The check comes before the print statement. You will never see `7 -> 0`. Try W first and W + 1 next to see a full block pass and one extra pair break the test.
 
-Restore the loop and add a case with contributions from both sections. For length W + 1, put 2 and 5 at the start and keep 3 and 7 at the end. Expect 31. This case also catches a tail implementation that overwrites the accumulated sum.
+Restore the loop. Only when `n == w + 1`, set the first pair to 2 and 5, keeping 3 and 7 at the end. Update the expected score for that case from 21 to `10 + 21 = 31` as well. A result of 21 now suggests the tail may have overwritten the 10 from the first block.
 
 ## Reflection
 

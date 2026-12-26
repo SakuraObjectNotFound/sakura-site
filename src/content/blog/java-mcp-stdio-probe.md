@@ -15,7 +15,7 @@ A desktop assistant reports that it cannot parse the first message from a tool. 
 
 ## Play both ends with one class
 
-Save the file in a fresh directory. From there run `javac -encoding UTF-8 PipeProbe.java` and then `java PipeProbe` using JDK 17. The parent uses [ProcessBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html) to launch the same class twice. The invocation with an argument plays the child.
+Save `PipeProbe.java` in a fresh directory. Run `javac -encoding UTF-8 PipeProbe.java` there, then `java PipeProbe`, using JDK 17. The process you start by hand is the parent. It uses [ProcessBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html) to start two children in turn. Both run the same class, the first with `mixed` and the second with `split`.
 
 ```java
 import java.io.*;
@@ -55,7 +55,9 @@ The parent prints `mixed false` followed by `split true`. In the second case `re
 
 ## Follow a single line
 
-The first child writes `ready` on the channel the parent reads. The valid response is waiting on the next line. With the startup message redirected, the first line now carries the expected response. Keep the call to `flush()`. One side may otherwise be buffering the request while its peer waits for a complete line.
+The parent calls `in.readLine()` on the child’s standard output. In the first run it reads `ready` and compares it with `REPLY`. By the time it gets to the valid response on the next line, it has already printed `false`. In the second run, `System.err` sends the greeting to the terminal. The first line on standard output is now the reply.
+
+Keep `flush()` on the sending side. Otherwise one side may be buffering the request while its peer waits for a complete line.
 
 Both parties in this probe agree on a single fixed ping message, so a string comparison suffices. A real client parses JSON, matches response IDs and follows the [initialisation sequence](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle). This probe talks only to its own short-lived child. A long-running tool also needs read deadlines and separate handling for notifications and process exit.
 

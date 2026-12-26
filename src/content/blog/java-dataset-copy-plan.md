@@ -50,7 +50,9 @@ Expect `CHANGE a.txt` and `ADD b.txt`, totalling seven planned bytes. Both versi
 
 ## Recalculate after a partial run
 
-After creating `notes.txt`, add `Files.copy(src.resolve("b.txt"), dst.resolve("b.txt"));` to simulate a previous run that finished only the second file. The plan should shrink to three bytes. Change car to cat in the destination fixture and the planned byte count drops to zero.
+Of those seven bytes, four come from `bird` and three from `cat`. Suppose the last transfer finished copying only `bird`. How much remains?
+
+After the line creating `notes.txt`, add `Files.copy(src.resolve("b.txt"), dst.resolve("b.txt"));` and run again. Expect three bytes. Keep that line, change the string written to `dst` from `car` to `cat` in the source code and rerun. Expect zero. Each run creates a fresh temporary directory, so editing a file left by an earlier run has no effect.
 
 Look in the destination. The annotation in `notes.txt` survives because the planner walks only the source. This suits an additive transfer. An exact mirror would need a separate list of destination-only files and a decision from the data owner about each one.
 

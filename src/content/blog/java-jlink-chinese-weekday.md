@@ -15,7 +15,7 @@ An [Inside Java talk on runtimes](https://inside.java/2026/12/10/devoxxbelgium-b
 
 ## Build two images in a fresh directory
 
-Use Windows PowerShell with JDK 21. Check that `java`, `javac`, `jdeps` and `jlink` come from the same installation. Save the source as UTF-8 and start in a directory where neither output directory, `lean` or `local`, exists.
+In Windows PowerShell, create and enter an empty directory. Save the source as `DayLabel.java` in UTF-8. Use `java`, `javac`, `jdeps` and `jlink` from the same JDK 21 installation. Leave the two output directories, `lean` and `local`, for `jlink` to create.
 
 ```java
 import java.time.DayOfWeek;
@@ -41,7 +41,9 @@ jlink --add-modules java.base,jdk.localedata --include-locales=zh --strip-debug 
 .\local\bin\java.exe DayLabel
 ```
 
-The static dependency reported by `jdeps` is `java.base`. Both images load the application. The first fails the Chinese assertion and the second passes. The [jlink guide to locale filtering](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) pairs `--include-locales` with `jdk.localedata`. If your terminal cannot display Chinese characters, check the preceding program’s exit status with PowerShell’s `$LASTEXITCODE`.
+The static dependency reported by `jdeps` is `java.base`. Both images load the application. The first fails the Chinese assertion and the second passes. The [jlink guide to locale filtering](https://docs.oracle.com/en/java/javase/21/docs/specs/man/jlink.html) pairs `--include-locales` with `jdk.localedata`.
+
+If your terminal cannot display Chinese characters, run the last two commands separately. Enter `$LASTEXITCODE` immediately after each one. Here the assertion in `lean` gives a nonzero exit code and `local` exits with 0. Wait until both have run and you will see only the second result.
 
 ## Measure the cost of those three characters
 

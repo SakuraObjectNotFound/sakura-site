@@ -15,6 +15,8 @@ A search request fails and the tool plans to try again in ten seconds. The reade
 
 ## Let the worker signal first
 
+How does the search worker find out the page closed? The application has to pass the stop request on to the running task. Our experiment begins at that handoff. The main thread waits for the first attempt to be counted, then calls `job.cancel(true)` to simulate pressing Stop. Will the worker increment `attempts` again?
+
 Save as `StopRetry.java` and run `java StopRetry.java` with JDK 17.
 
 ```java

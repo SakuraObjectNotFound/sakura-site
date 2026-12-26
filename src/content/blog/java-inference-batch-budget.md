@@ -9,9 +9,11 @@ draft: false
 summaryZh: "用同一批长短请求，分别算出有效词元、注意力范围、缓存页和显存下限。"
 ---
 
-Four emails of 17, 17, 17 and 65 tokens occupy 116 of 260 slots in a rectangular batch. Run the longest on its own and the other three together and you need just 116 slots. Give each email private 16-token cache pages, though, and both schedules need eleven pages. Shorten the last email by one token and see which bill falls by a whole page.
+Lay out four emails in rows, one slot per token. Three need 17 slots each and one needs 65. To make a rectangle, add 48 empty slots to each short row. That’s padding. Only 116 of the 4 × 65 = 260 slots hold text. Run the long email separately and the three short ones together and the two batches use 65 + 3 × 17 = 116 slots in all.
 
-Keep two calculations side by side. The padded batch occupies 4 × 65 = 260 slots. For private cache pages, round each request up separately. The three short emails take two pages each and the long one takes five, for 11 in total. Shortening the long email from 65 to 64 tokens releases its entire fifth page.
+While generating a reply the model looks back at earlier tokens. It keeps their computed keys and values for reuse in a key-value (KV) cache. Suppose each email has private pages of 16 slots. A 17-token email needs two pages and a 65-token email needs five. Add up the individual page counts and both arrangements give 2 + 2 + 2 + 5 = 11 pages. If batches run in succession and release pages in between, peak simultaneous use is a separate calculation.
+
+Trim just one token from the long email. Its remaining 64 slots fit exactly on four pages, freeing a whole page.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-token-occupancy`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -50,7 +52,7 @@ skip 750
 left 100
 ```
 
-Fixed costs leave 1600. After the first passage the second misses by only 50. Continuing the scan recovers another 600 tokens from the third. If the second passage contains the sole supporting evidence, trimming 50 tokens of older history would admit the first two.
+The first three lines express 1024, 2048 and 4096 as percentages of the window. The passage budget starts at `remaining`. After fixed costs we have 1600. The first 900 leaves 700, just 50 short of the second passage’s 750. Skip it and 600 still fits. If the second passage is our only source, trimming 50 from history would let us keep the first two.
 
 Mark indispensable facts and the original question before trimming history. Recount the assembled request with the target tokenizer, including passage titles, citation numbers and separators.
 
@@ -147,7 +149,9 @@ for (long b : new long[]{packed, rectangle, rectangle - packed})
 24 MiB
 ```
 
-Each token uses 65,536 bytes across layers. The first factor of two counts keys and values, the second counts bytes per element. The shorter request reserves 384 unused slots, accounting for the entire 24 MiB gap. Substituting query heads for KV heads can distort every row.
+Read `perToken` from left to right. Two arrays, one for keys and one for values. Each layer has 8 KV heads, each storing a key and a value of 64 numbers apiece. At 2 bytes per number across 32 layers, that’s 65,536 bytes per token. Count the heads whose keys and values go into the cache. The number of query heads can differ.
+
+Padding the second request from 128 to 512 reserves 384 extra slots. Multiply 384 by 65,536 bytes and divide by 1,048,576 to convert to MiB. That gives the 24 in the output.
 
 I vary only the shorter history. Stair steps in measured memory suggest checking page size and preallocation. Weights, workspaces and memory retained by the allocator belong on separate lines.
 

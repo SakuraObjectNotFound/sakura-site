@@ -36,7 +36,9 @@ The mini program never sees the provider API key. The backend never trusts an `o
 
 ## Authentication
 
-[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them, enter the directory containing `pom.xml` and run `node scripts/wx-check.cjs` with Node.js 18 or newer. All ten scenarios use a local stand-in for `wx`. Compare the request counts for `missing-code`, `missing-token` and `ok`. You should see 0, 1 and 2 respectively. The client needs a login code to start the exchange and an application token to send the question.
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them and run `node scripts/wx-check.cjs` in the directory containing `pom.xml` with Node.js 18 or newer. All ten scenarios use a local stand-in for `wx`.
+
+Find `ok ok 2 local request(s)`. The first `ok` means the test passed. The second is the scenario name. The 2 counts `wx.request` calls, one to get the application token and one to send the question. Compare `missing-code`, where even the login request never went out and the count is zero. In `missing-token`, the login request went out but yielded no token, so the count stops at one.
 
 Call `ask(wx, message, onAnswer, onProblem)` from the page. Both successful endpoints return HTTP 200, with a `token` field for login and an `answer` field for chat. Have `onAnswer` display the reply and `onProblem` report the error while preserving the draft. Replace the placeholder `api.example.com` with your configured HTTPS service before testing on a device.
 
@@ -120,7 +122,7 @@ A first version can return a complete answer and show a typing indicator while i
 
 ## Rate limits and quota
 
-Per-user limits are not optional. A single script can burn your provider budget.
+Suppose each account may ask one question per minute. The first request reaches server A and the next reaches B. With separate counters each server admits one, giving the account two questions in the same minute.
 
 - Limit requests per openid per minute and per day.
 - Limit input and output tokens.
@@ -142,14 +144,15 @@ Check the HTTPS and WebSocket domains separately in the mini program console. Te
 
 ## What I would build first
 
-1. `POST /api/auth/login` with `code2session`.
-2. `POST /api/chat` with your own token.
-3. Redis rate limiting per openid.
-4. Input/output moderation.
-5. Structured logs with a request ID.
-6. Streaming only after the non-streaming path is stable.
+Return complete answers in the first version. Connect login, chat, shared quotas per `openid`, input and output moderation, and logs carrying the request ID. Test the following three paths.
 
-Run three checks. On login failure the mini program should stop at login. On quota exhaustion the server should prevent a model call. For the successful run, use R1 to find its usage and moderation records.
+| Action | On the page | On the server |
+| --- | --- | --- |
+| Login returns no token | Keep the question and show the login failure | `POST /api/auth/login` only, no `POST /api/chat` |
+| Login succeeds but quota is exhausted | Keep the draft and say when to retry | Chat returns 429 without an extra model call |
+| The request succeeds | One complete answer | R1 leads to this request’s usage and moderation results |
+
+Once all three match, number the fragments of R1 and try disconnecting.
 
 ## Related
 

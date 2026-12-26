@@ -8,46 +8,56 @@ tags: ["Java", "AI Engineering", "Spring AI", "Learning"]
 featured: false
 draft: false
 ---
-Pick a Java order endpoint you can run yourself. Four weeks from now, ask a colleague to try “Why can’t I find my order?” Keep the ticket, the answer and the evidence you can show for it. That’s the deliverable for this exercise.
+“Why can’t I find my order?”
 
-In week one, write a test for a missing order number. In week two, use sanitized exception logs to practice explaining failures. Include the missing order number among your ten test cases. Add a page of lookup instructions the assistant can cite in week three. In week four, connect a read-only tool so the assistant can look up an order when authorized and ask for missing information when needed.
+Save that question exactly as written. Leave out the order number and resist the temptation to seed the database with a shipped order. Four weeks from now, ask a colleague to try the same question. See what your assistant looks up first and what it says.
 
-Replay old inputs after each addition. A manual can show where to enter an order number. It can’t establish that a particular customer’s order has shipped.
+Pick a Java order endpoint you can run locally. There are two assistants in this exercise. In the first week, a coding assistant helps you read the implementation and add tests. Over the next three weeks you build the assistant that will answer your colleague’s ticket.
+
+Keep the ticket. Each week, give the assistant a little more evidence to work with.
 
 ## Start with AI-assisted development
 
-Choose a small change, such as validating input on an existing order endpoint. Give the coding assistant the requirement, relevant files, constraints, and acceptance criteria. Ask it to explain the existing code, propose a change, and list verification steps. Review the diff and run the relevant build and tests yourself. Check generated SQL, dependencies, and external code before accepting them.
+Trace the endpoint to the line that reads the order number and the line that queries the database. Give the coding assistant the relevant code and a sample request missing the number. Ask how far the request will get. Run it yourself and compare.
+
+Set a rule for the exercise. A missing number should produce a response naming the missing field and zero database lookups. Have the assistant write a test for both before changing validation. Review the diff, including any generated SQL, external code and dependency changes. Run the project build and tests locally. Check that a valid order number still works too.
 
 Use sanitized examples. Keep secrets and production database contents out of prompts. Do not include private user data without permission. Require human approval for writes to production.
 
 ## Build a Spring Boot question-answering endpoint
 
-Select a model provider and store its key in environment variables or a secret manager. Use Spring AI `ChatClient` to send a question and return an answer. Record latency, failure type, model version, and cost. Set timeouts and retry limits. Starter dependencies and configuration vary across releases; use the [documentation for your version](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html).
+Build a Spring Boot endpoint to answer “What does this log mean?” Choose a provider and keep the API key in an environment variable or secret manager. Pass the question and a sanitised log to the model with Spring AI’s `ChatClient`. Check the response in your service before returning it. Consult the [documentation for your version](https://docs.spring.io/spring-ai/reference/1.0/api/chatclient.html) for starter dependencies and configuration.
 
-Try an endpoint that explains Java exceptions. Prepare ten sanitized logs and expected points. Check whether each answer identifies a plausible cause, proposes diagnostic steps, and states uncertainty. Validate the response in your service: models can produce convincing errors.
+Prepare ten sanitised failure cases. For each, write down what the evidence establishes, what is missing and what to check next. Start with last week’s test. If the log says “missing order number” and the answer says “this order does not exist”, mark it wrong. Last week’s test confirms that no lookup ran at all.
 
-For example, show a `NullPointerException` with one stack frame and no message. A useful answer locates the failure and identifies the missing values needed to diagnose it. It should avoid guessing which reference was null. Then supply the matching source and sanitized inputs. Check whether the answer narrows the cause and keep both inputs with the scoring criteria.
+Now try a `NullPointerException` with just one stack frame. Look for the failing line and the variables whose values you still need. Supply the source and sanitised inputs and see whether the answer narrows the cause. Keep both inputs and the scoring criteria. Log the model version, latency, failure type and cost. Set limits on time, retries and spending.
 
 ## Add your own documents
 
-Retrieval-augmented generation splits documents into chunks, indexes their vectors, and retrieves relevant passages for a question. Preserve source and permission information on each chunk. Show citations and define what happens when retrieval finds no useful evidence. Measure retrieval quality before scoring the final response.
+“Missing order number” leaves your colleague with another question. “Where do I find it?” Write a one-page test guide naming the screen that shows the number. Split the guide into passages. Give each passage a vector, a list of numbers representing its content, and store it in an index that supports similarity searches. For each question, retrieve relevant passages the reader may access and send them to the model with their sources and the question. That is the form of retrieval-augmented generation (RAG) used here.
+
+First check whether the instructions reached the model. Then check the passage cited in the answer. Remove the instructions, update the index and ask again. With no other evidence, the assistant should acknowledge the gap in the guide. An invented menu only wastes the reader’s time.
 
 Start with [Spring AI and pgvector](/blog/spring-ai-rag-existing-spring-boot/), then read [evaluating retrieval and answers](/blog/evaluate-rag-retrieval-and-answers/).
 
 ## Give the model a controlled tool
 
-Tool calling lets a model propose a structured request; your application executes the corresponding Java method. Start with a read-only order lookup. Use the authenticated identity to restrict the query on the server and return status only for an authorized order. Add confirmation, idempotency, and audit records before exposing a write. See the [Tool Calling tutorial](/blog/spring-ai-tool-calling-java/).
+Supply an order number and ask “Has it shipped?” Even a detailed manual has no record of what happened in the warehouse today. Connect a read-only Java lookup method. The model proposes a request in an agreed format. The application gets the account from the login session and checks permission before returning an order status to the model.
 
-MCP defines a protocol for connecting applications to tools and context. A skill packages task instructions and optional resources for an agent. Draw the permission boundary for each component, then connect a small local read-only tool.
+Change the status on the test order and leave the guide alone. Ask again. Compare the answer with the tool result and access log. Try a timeout too. Does an old status sneak back into the reply? Leave writes for later, with confirmation, protection against duplicate execution and auditing. See the [Tool Calling tutorial](/blog/spring-ai-tool-calling-java/).
+
+Run the read-only path locally and mark where it checks permission. If you later need an external tool or data source, look at MCP, a protocol for connecting them. To reuse the review procedure with an agent, package the instructions and sample inputs as a skill.
 
 ## A four-week practice plan
 
-1. Week one: use an assistant for a small change in a Java project; keep the prompt, diff, and verification record.
-2. Week two: build a model endpoint, record latency, failures, and cost, and prepare ten evaluation examples.
-3. Week three: add document retrieval and check source attribution and unanswered questions.
-4. Week four: add a read-only tool and review authorization, error handling, and audit logs.
+| Week | Keep these for the next run |
+| --- | --- |
+| One | Original request, coding prompt, diff and verification commands |
+| Two | Ten inputs and scoring criteria, with timing, failure and cost records |
+| Three | Passages actually supplied to the model and replies with and without the instructions |
+| Four | Both lookups before and after the status change, plus access-denied and timeout records |
 
-Each week, produce a runnable project, a README, failure examples, and a list of improvements. In an interview or portfolio, explain the design choice, evaluation results, and remaining limitations.
+Keep a runnable version each week. In the README, explain how to start it, which case still fails and what to investigate next. Finally, hand your colleague the original ticket. If they ask how you know the missing-number test made no database call, show them the test from week one.
 
 ## References
 

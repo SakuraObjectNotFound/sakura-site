@@ -19,7 +19,7 @@ The third row is a choice for this exercise. If a legacy contract allows strings
 
 Trace the second row. The schema declares a number, the tool sends an unquoted zero and the receiver reads numeric zero. That row is ready for display. Now try the first row. If the receiver has already filled in zero for the missing field, the screen has lost the clue it needs to show “Awaiting quote”.
 
-The three exercises stop at different points. Check whether a request setting leaks into the next call, whether the receiver can distinguish two kinds of result, and what the JSON looks like just before decoding.
+Trace the quote back through the application. Did the request specify a format? When the receiver turned the reply text into a Java object, did it keep the right type? That conversion is called deserialization. If the value already looks suspicious, step back and inspect the JSON that arrived over the wire. We’ll try a small example at each point.
 
 <span id="case-release-lab-structured-output-per-request"></span>
 
@@ -39,7 +39,12 @@ LangChain4j 1.14.0 added support for polymorphic return types and tool parameter
 
 ### Alternate the two return types
 
-In your application’s serialization contract, choose distinct kind tags for delivery and collection. Give delivery a street and collection a shop identifier. Decode both fixtures with production settings and check each concrete subtype and its unique field. Then try an unknown tag and verify that the application produces a recognizable failure. Use the tags your application actually declares.
+Suppose `kind` names the fulfilment method. Start by deciding which of these receipts goes to a driver and which to a shop.
+
+- `{"kind":"delivery","street":"Pine Street"}`
+- `{"kind":"pickup","shopId":"017"}`
+
+Switch to the field names and tags your application uses. With its actual settings, check that the first receipt decodes to a delivery object with the street intact. The second should produce a pickup object with the leading zero in the shop ID. Try an unfamiliar method and see whether the application can identify the unknown tag.
 
 <span id="case-release-lab-typed-a2a-wire-values"></span>
 
@@ -49,7 +54,11 @@ LangChain4j 1.13.1 corrected argument type handling for typed A2A agents. A prin
 
 ### Trace a value’s type across the wire
 
-Capture JSON at a local test receiver before deserialization. Give it an integer quantity and a string reference. Send quantity 17 with reference “017”, then change the quantity to zero. Inspect JSON node types, the leading zero and the numeric value. Formatting both values as log strings too early destroys the evidence.
+Pass a pair of arguments between two local agents. Capture the JSON at the receiver before decoding. We’ve agreed on an integer quantity and a string reference. Expect something like this.
+
+`{"quantity":17,"reference":"017"}`
+
+Change the quantity to 0 and send again. Check both its value and whether it came in quotes. Check the leading zero on the reference too. Formatting both fields as strings before logging makes it hard to tell which end lost the quotes.
 
 ## Reflection
 

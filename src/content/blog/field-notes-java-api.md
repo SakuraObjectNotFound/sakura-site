@@ -37,7 +37,9 @@ class ByteCount {
 overflow
 ```
 
-In the first addition, both operands are ints. The sum has already wrapped by the time Java widens it. Widening the first operand changes the arithmetic in the second expression. The third operation asks Java to enforce the range of an int and signal an overflow.
+The sum, 2,400,000,000, exceeds the largest `int`, 2,147,483,647. Both operands on the right of the first assignment are `int` values. Only the low 32 bits of the sum survive. Read as a signed integer, the result is `2,400,000,000 − 4,294,967,296 = −1,894,967,296`. The variable `long late` faithfully stores that negative result.
+
+The second expression puts `(long)` before `received`, so the addition itself uses `long`. The third requires a result that fits into an `int`. When `Math.addExact` throws, the program prints `overflow`.
 
 ## Decide what the interface promises
 

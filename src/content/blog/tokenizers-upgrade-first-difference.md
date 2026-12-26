@@ -10,7 +10,7 @@ draft: false
 summaryZh: "用 Python 比较两批离线导出的编号，区分中间替换、末尾缩短和空序列。再把差异追溯到具体文本和配置。"
 ---
 
-The old encoder returns `[8, 2]` and the new one returns `[8]`. Pair the lists with Python’s `zip` and every pair matches. The missing ID never even enters the comparison.
+A tokenizer splits text into pieces called tokens and looks up an ID for each piece in its vocabulary. Suppose the old version gives `[8, 2]` for a sentence and the new one gives just `[8]`. Python’s `zip` produces a single pair, `(8, 8)`. Every pair matches. The missing ID never even enters the comparison.
 
 ## Two details in the release notes
 
@@ -41,6 +41,8 @@ new = {"a": [10, 41, 2], "b": [8], "c": [], "e": [17]}
 compare(old, new)
 ```
 
+Sample b contains our opening example. With `zip_longest`, the shorter list supplies `None` for the missing entry, giving us one more pair, `(2, None)`.
+
 The line `a 1 31 41` identifies a replacement at zero-based index 1. The line `b 1 2 None` identifies a missing final ID. Valid IDs here are integers, leaving `None` available as a sentinel. Both lists for c are empty, so c prints nothing. The last two lines both report `missing sample`. Check the dictionaries to see which side is missing each key. Only the old one has d and only the new one has e.
 
 For a real comparison, load the same tokenizer file in two isolated environments. Fix the settings for special tokens, truncation and maximum length. Give each input a stable key and export a list of integers per key.
@@ -49,7 +51,7 @@ For a real comparison, load the same tokenizer file in two isolated environments
 
 Build a small test set around three likely faults. Keep a precomposed accented character and a letter with a combining accent as separate samples. Add a product specification containing a narrow space and a pair of headlines either side of the truncation limit. Retain raw text and escaped code points so an editor cannot silently merge visually identical cases.
 
-For differences at the end, check special tokens and truncation first. If highlighting fails, insert a multibyte character and record both byte and character positions. Run any failures through the actual search or classification path to count affected results.
+The comparison reports a token index. One token can span several characters, so use the tokenizer’s offsets to locate the corresponding text. For differences at the end, check special tokens and truncation first. If highlighting fails, insert a multibyte character and record both byte and character positions. Run any failures through the actual search or classification path to count affected results.
 
 ## Reflection
 

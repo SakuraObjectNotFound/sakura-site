@@ -14,7 +14,7 @@ draft: false
 
 ## 在同一个类里扮演两端
 
-把文件存到空目录，在该目录执行 `javac -encoding UTF-8 PipeProbe.java`，然后执行 `java PipeProbe`。使用 JDK 17。父进程通过 [ProcessBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html) 启动两次同一个类。带参数的那次充当子进程。
+把文件存为 `PipeProbe.java`，放在空目录里。用 JDK 17 在该目录执行 `javac -encoding UTF-8 PipeProbe.java`，再执行 `java PipeProbe`。你手动启动的这一个是父进程。它用 [ProcessBuilder](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/ProcessBuilder.html) 再启动两个子进程，都运行这个类，先传 `mixed`，再传 `split`。
 
 ```java
 import java.io.*;
@@ -54,7 +54,9 @@ public class PipeProbe {
 
 ## 跟着一行文字走一遍
 
-第一次启动时，读端取到的第一行就是 `ready`。有效回复排在下一行。第二次把启动提示移到错误流，读端第一次就拿到了预期消息。`flush()` 也值得保留，否则一端可能还在缓冲区里攒字，另一端已经在等完整的一行。
+父进程拿 `in.readLine()` 读的是子进程的标准输出。第一次读到 `ready`，跟 `REPLY` 比，当然对不上。下一行才是有效回复，可这时程序已经打印了 `false`。第二次，`System.err` 把提示送到了终端，父进程从标准输出读到的第一行正好就是回复。
+
+还要留着发请求时的 `flush()`，否则一端可能还在缓冲区里攒字，另一端已经在等完整的一行。
 
 这里双方事先约定了一条固定的 ping 报文，所以直接比较字符串。正式客户端需要解析 JSON、按 ID 关联响应，并遵循[初始化流程](https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle)。这个本地探针只和自己的子进程通信。连接长驻工具还要为读取设置截止时间，单独处理通知和进程退出。
 

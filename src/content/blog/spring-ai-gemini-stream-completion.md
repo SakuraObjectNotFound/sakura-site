@@ -19,7 +19,7 @@ For diagnosis, record the chunk index, the candidate’s finish reason and the s
 
 ## Put the save rule in a small test
 
-Save this as `ReplyCheck.java` and run `java ReplyCheck.java`. The Java 17 fixture models one text candidate. The flag `completed` records normal subscription completion. The strings are fixture values. Map the fields exposed by your SDK when wiring this into an application.
+Save as `ReplyCheck.java` and run `java ReplyCheck.java` on Java 17. We simulate a single candidate. Each `Part` holds a piece of text and any finish reason supplied by the model. The separate `completed` argument tells us whether the subscription ended normally. When using an SDK, locate the source of each signal.
 
 ```java
 import java.util.List;
@@ -52,7 +52,9 @@ public class ReplyCheck {
 }
 ```
 
-The first line should read `READY train 9 arrives`. The remaining lines are `INTERRUPTED`, `EMPTY`, `CHECK MAX_TOKENS` and `CHECK UNKNOWN`. Deliberately change the first part’s `null` to `"STOP"`. The last line now becomes `READY train `. That case detects the bad default even when the full three-part example happens to display correctly.
+The five lines are `READY train 9 arrives`, `INTERRUPTED`, `EMPTY`, `CHECK MAX_TOKENS` and `CHECK UNKNOWN`.
+
+Compare the second and fifth calls. Both received just `train `. The second subscription broke off. The fifth ended normally, but the model never said those few letters were the entire answer. Replace `null` in `start` with `"STOP"` and run it again. The fifth line becomes `READY train `. The complete station announcement on the first line passes either way.
 
 ## Keep two states in the UI
 

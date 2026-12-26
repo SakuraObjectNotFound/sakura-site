@@ -9,7 +9,9 @@ draft: false
 summaryZh: "给嵌入流水线算内存、查形状、查非有限值，再用几个手算得出的向量核对相似度。"
 ---
 
-Represent three short sentences by (1,0), (0,1) and (−1,0). A query with the first should yield cosine scores of 1, 0 and −1. Replace the middle vector with zero and its direction becomes undefined. Drop the last coordinate of the third and the failure should come even earlier. Change one thing per run to locate the failing check.
+Draw three arrows from the origin, one step right, one up and one left. Write their endpoints (1,0), (0,1) and (−1,0) beside three short sentences. Each pair is a two-dimensional vector. We chose the directions by hand so we can check the answers.
+
+Use the first arrow as the query. Cosine similarity depends on the angle between arrows. The same direction scores 1, a right angle scores 0 and opposite directions score −1. Change the second pair to (0,0) and it loses its direction. Restore it and remove the last number from the third pair. That should fail before we even measure an angle. Every row needs two numbers.
 
 Keep IDs 1, 2 and 3 on the inputs. Once you drop the second row, the survivors are 1 and 3. Pairing the two results with the first two original documents attaches vector 3 to document 2. Even a strict dimension check would let that mix-up through.
 
@@ -48,7 +50,9 @@ class Demo {
 -1222967296
 ```
 
-The replacement saves 1,536,000,000 bytes once the old index is gone. During cutover the raw vectors alone require 4.292 GiB. The last line omits the long literal. Assigning that already-overflowed product to a long cannot recover lost bits.
+The first three lines give bytes for a single vector of 128, 768 or 1536 coordinates at four bytes each. Multiply the middle figure, 3072, by a million for the old total of 3,072,000,000 bytes. The new version saves half. At cutover the two copies need 4.292 GiB just for the vectors (1 GiB = 1,073,741,824 bytes).
+
+Why is the last number negative? Without the `L` in `1_000_000L` the multiplication uses 32-bit integers. The final multiplication by 4 overflows. Storing the result in a long afterwards comes too late.
 
 I measure IDs, index structures and temporary build files separately on a representative shard. A paired retrieval test then checks whether the smaller representation changes which documents come back.
 
@@ -174,7 +178,7 @@ missing 0.0
 0.6 0.6
 ```
 
-Up is perpendicular to right, so zero is meaningful. Left scores minus one. A zero vector has no angle. Filling its score with zero ties it with A and ranks it ahead of B. The length-ten vector illustrates why the horizontal component alone appears in the numerator.
+With a query pointing right, divide the horizontal coordinate by the arrow’s length. The upward arrow scores 0, the leftward arrow −1. The last arrow (6,8) has length 10, giving 6 ÷ 10 = 0.6. Now look at the only row where the two columns differ. We can’t divide by a length of zero. Giving C a default score of 0 puts it level with A and ahead of B.
 
 Separate directionless candidates before ranking and trace their document IDs back to empty text or preprocessing. A zero query makes the entire comparison undefined regardless of the candidates.
 

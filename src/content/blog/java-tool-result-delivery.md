@@ -9,9 +9,13 @@ draft: false
 summaryZh: "给异步结果配对，区分终态、分页和截断，避免把小计写成总计。"
 ---
 
-A warehouse has 23 rows at ten per page. The call budget buys two pages. Page two arrives first and page one succeeds later. Calling the subtotal for twenty rows the inventory total would mislead a buyer even with perfect transcription. Return call IDs, covered range, continuation cursor and stop reason alongside the figures.
+The warehouse reports 23 rows at ten per page. This interface lets us request two page numbers in parallel. Page two arrives first, then page one. We’ve used up our calls. Here’s what we can tell purchasing.
 
-Try a second replay in which one primary key occurs on both pages. You received 20 rows but only 19 distinct records. You can report four missing records only if the total of 23 and both pages refer to the same snapshot.
+> We received 20 rows from pages 1 and 2. One page remains unread and we’ve reached our call limit. We can give you a subtotal for these two pages.
+
+Keep the call IDs, page numbers and reason for stopping. Some interfaces return a marker called a cursor that you need for the next request. Save that too. With such an interface the next call has to wait for the cursor.
+
+On a second pass give the last row of page one and the first row of page two the same record ID. Now we have 20 rows but only 19 distinct IDs. Even the subtotal needs a check for double counting. Only if the total and both pages came from the same frozen list can we say that 23 − 19 = 4 records are missing.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-tool-budget`, run `java ToolBudget.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -60,7 +64,9 @@ retry true 0
 details false 0
 ```
 
-Local validation leaves both slots intact. A timed-out request might still run upstream, so its reservation stands. The retry spends the last slot and the detail request stays local. Refunding every timeout could let a persistent failure run indefinitely.
+The opening `true` and `false` use separate counters with one and zero attempts left. The four steps of a single run begin at `local 2`.
+
+A malformed request stops locally with both attempts intact. The first call times out, but the warehouse may still be working on it. That attempt counts. The successful retry spends the last one, leaving none for details. Refunding every timeout would let a persistently slow service defeat this counter.
 
 This budget counts outbound attempts. Limit local correction steps and total elapsed time separately. Concurrent calls should share one request budget while recording their own outcomes.
 
@@ -182,7 +188,7 @@ true
 {eta=}
 ```
 
-The projection survives new fields unchanged. The third row lacks an estimate and the fourth explicitly contains an empty string. Checking key presence preserves the distinction. Rendering either as delivery today would invent a promise.
+`project` picks the columns the model may see, an operation called projection. The first two lines show that adding three columns still leaves just status and estimated arrival. The third omits `eta` altogether. The fourth includes it with an empty value. Neither promises delivery today.
 
 Define display behavior for missing, blank and valid dates. Keep visual styling in the client. Validate allowed status values too, since a familiar key can still arrive with a paragraph of unexpected text.
 

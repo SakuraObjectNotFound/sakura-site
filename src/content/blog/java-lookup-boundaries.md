@@ -10,7 +10,7 @@ summaryZh: "沿原始路径、表单参数和有序价格表查出商品或数�
 ---
 One shopper can’t find the product. Another gets no discount after ordering ten units. Give both lookups the same test case, product code `A+B` and price tiers starting at 1, 10 and 50 units.
 
-Leave prices out of the first test. Send the code in a path segment and in a form, then check the three characters the application receives. A literal plus in the form travels as `%2B`. Decoding `A%2BB` once gives `A+B`. A second pass through a form decoder produces `A B`. The C++ example below makes the change visible. Handle a path segment according to its own rules.
+Leave prices out of the first test. Send `/items/A+B` with the code in the path. Then submit a form. A literal plus travels as `%2B` here, so the field reads `code=A%2BB`. In both tests look for three characters at the application, A, plus and B. Decode the form value twice and the second pass reads the restored plus as a space, leaving `A B`. We’ll trace both plus signs in the search term `C++` using Java. Path segments have their own decoding rules.
 
 Once both routes deliver `A+B`, try quantities 9, 10 and 11. For each order pick the largest tier start no greater than the quantity. Expect 1, 10 and 10. A trace of 1, 1 and 10 points to a comparison that might skip equality. The configuration exercise later uses the same idea to find the most recent record at or before a given time, then checks whether it is still valid.
 
@@ -50,7 +50,7 @@ Complete example · `java-workshop-url-form/Demo.java`
 
 ## Two apparently identical paths disagree
 
-An album uses a slash within one logical image name. Another image lives under an actual subdirectory. A log containing only decoded paths makes the requests look like duplicates.
+One image has the display name `x/y`, carried in a single path segment. Elsewhere an album called `x` holds an image called `y`, which takes two segments. A log of decoded paths shows `/x/y` for both.
 
 ```java
 for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {
@@ -149,7 +149,9 @@ class Demo {
 9 -6 5
 ```
 
-The middle row reports index two on this run. Any matching index satisfies the library contract. My loop maintains two discarded regions. Every value on the left is smaller than the key, and every value on the right is at least the key. Where the regions meet, the first five begins.
+The first three lines look for 1, 4 and 9 in `[2,5,8]`. All three miss. `binarySearch` uses a negative result to encode the insertion point. Negate `-2` and subtract one to get index 1, right between 2 and 5 for inserting 4. Indexing starts at zero.
+
+Now switch to the array with three fives and find the line `5 2 1`. Searching for 5, the library happened to find the one at index 2. Any match will do. The 1 on the right is the first matching index. Our loop keeps narrowing to the left even on a match, until everything to the left is smaller than 5.
 
 Change the comparison to include equality and the boundary moves to index four. Subtraction counts three copies. For pages that split a second I add a record ID to the sort order and carry both values in the cursor.
 

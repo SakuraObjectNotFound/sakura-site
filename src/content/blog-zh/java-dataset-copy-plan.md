@@ -49,7 +49,9 @@ public class CopyPlan {
 
 ## 做一次失败后的复算
 
-在创建 `notes.txt` 之后加一行 `Files.copy(src.resolve("b.txt"), dst.resolve("b.txt"));`，模拟上次只传完第二个文件。再次运行，计划应缩到 3 字节。再把目标样本里的 car 改成 cat，计划就归零了。
+这 7 字节里，`bird` 占 4 个，`cat` 占 3 个。假定上次只传完了 `bird`，还欠多少？
+
+在创建 `notes.txt` 之后加一行 `Files.copy(src.resolve("b.txt"), dst.resolve("b.txt"));`，再运行，计划应缩到 3 字节。保留这行，把源码里往 `dst` 写入的 `car` 改成 `cat`，重跑就该是 0。每次运行会另建一个临时目录，手改上一次生成的文件，下次程序看不见。
 
 点开目标目录，`notes.txt` 还在。程序只遍历源端，目标端独有的标注留给人工确认。这份计划适用于补齐文件。若工作要求两边完全一致，验收时应另列目标端独有项，并让数据负责人确认去留。
 

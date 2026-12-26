@@ -9,18 +9,18 @@ featured: true
 draft: false
 ---
 
-The service has years of business logic and the team already runs PostgreSQL. Pick one support question from the manual and follow it through passage retrieval, generation and source attribution. Each handoff gives the team something concrete to inspect.
+A support agent at shop A asks “How long after delivery can a customer return an item?” The answer is seven days. An agent at shop B asks the very same question and should hear thirty days. With both manuals in one database, how does the application choose the right one?
 
-Add retrieval-augmented generation to that **existing Spring Boot application** as a service layer. The examples target Spring Boot 3.5 and Spring AI 1.0; check the API reference for the version in your build before applying the examples.
+Keep the existing Spring Boot application. Retrieve passages the shop may read, then ask the model to answer from those passages. This is retrieval-augmented generation (RAG). The examples use Java 17, Spring Boot 3.5 and Spring AI 1.0. Check the APIs against the versions in your build.
 
 ## What we are building
 
-Two endpoints, one database, one service:
+Each shop is a tenant. The manuals share a table and every passage carries the identity of its shop.
 
-1. `POST /api/documents` accepts pre-split chunks, embeds them, and writes the vectors to PostgreSQL with pgvector.
-2. `POST /api/ask` embeds the question, retrieves the most relevant chunks, and asks the chat model to answer using only that context.
+1. For `POST /api/documents`, split the manual into passages and label each source. The application turns each passage into a list of numbers, a vector, and stores it in PostgreSQL with pgvector.
+2. For `POST /api/ask`, the application turns the question into a vector too. It finds the nearest passages in the caller’s shop and sends their text to the chat model.
 
-Trace ingestion and retrieval separately. Verify the tenant filter on the search request and check the actual passages before sending them to the model.
+The verified login token identifies the shop. Follow that value as the application stores it with a document and then uses it in a search filter.
 
 ## Prerequisites for live integration
 
@@ -40,11 +40,11 @@ Look for `Tests run: 3, Failures: 0, Errors: 0`. Open `src/test/java/dev/javaain
 - An empty search returns an insufficient-context answer with zero model calls.
 - A blank tenant, blank question or empty chunk list stops before a database request.
 
-These tests call the controller and services directly with a mock vector store and fixed model replies. Check token validation, database filtering and real answers separately during integration. For an existing project, check that `spring-boot-starter-web` is present. The next two XML sections belong inside your `pom.xml`.
+These three tests call the controller and services directly with a mock vector store and fixed model replies. Once they pass, check token validation, database filtering and real answers separately during integration.
 
 ## 1. Dependencies
 
-Add the Spring AI BOM and two starters. Keep the versions in one place so the chat model and the vector store do not drift apart.
+Check that the application already includes `spring-boot-starter-web`. Merge both sections below into the same `pom.xml`. The first uses a bill of materials (BOM) to align Spring AI versions. The second lists the dependencies to add.
 
 ```xml
 <dependencyManagement>
@@ -86,7 +86,7 @@ Add the Spring AI BOM and two starters. Keep the versions in one place so the ch
 
 ## 2. PostgreSQL with pgvector
 
-For local development, Docker Compose is enough:
+With Docker Compose installed, save the following as `compose.yaml`. Check that local port 5432 is free. Run `docker compose up -d postgres` from the directory containing that file.
 
 ```yaml
 services:
@@ -105,7 +105,7 @@ volumes:
   pgdata:
 ```
 
-Enable the extension once:
+Once the database is ready, run `docker compose exec postgres psql -U rag -d rag` from the same directory. At the `psql` prompt run the SQL below to enable the vector extension in the practice database.
 
 ```sql
 CREATE EXTENSION IF NOT EXISTS vector;
@@ -114,6 +114,8 @@ CREATE EXTENSION IF NOT EXISTS vector;
 `PgVectorStore` can create the table for you with `initializeSchema(true)`. In production, define the table and HNSW index in a migration tool so each schema change is recorded with the application release.
 
 ## 3. Configuration
+
+Merge the settings below into the application’s `application.yml`. The process running the application needs `OPENAI_API_KEY`, plus `JWT_ISSUER_URI` and `JWT_AUDIENCE` from the next section. You can skip these settings for the three local tests.
 
 ```yaml
 spring:
@@ -246,7 +248,7 @@ Use a fixed question set and representative tenant filters to compare exact sear
 
 ## 5. Ingestion
 
-Keep ingestion explicit. A controller that accepts arbitrary text is useful for a demo and dangerous in production; real ingestion should come from a trusted job that knows the source, the tenant, and the permissions.
+For the exercise, a test account with write access submits the manual. In production, use a trusted import job that can verify the source, shop and permissions.
 
 ```java
 @Service
@@ -274,7 +276,7 @@ public class IngestionService {
 }
 ```
 
-Choose chunk size from retrieval measurements. Start with 300–800 tokens and a small overlap. Keep paragraphs and tables in separate chunks so each chunk retains one coherent section.
+Split “within seven days” from “after delivery” and show a colleague only the first part. Can they tell whether the clock starts at checkout, dispatch or delivery? Try 300–800 tokens per chunk with a small overlap. For tables, keep the conditions, headers and relevant rows together. Read a retrieved passage on its own to see whether it still makes sense.
 
 ## 6. Retrieval and answer generation
 
@@ -340,12 +342,11 @@ public class RagService {
 }
 ```
 
-A few details matter more than the code:
+Follow the `documents` list through this method.
 
-- **Filter in the vector query.** The tenantId condition returns documents assigned to the authenticated caller's tenant before the model receives context.
-- **Treat retrieved text as untrusted input.** A document can contain "ignore previous instructions". Delimit retrieved text, validate the answer, and keep authorization checks in application code. The system prompt supplies behavior guidance to the model.
-- **Label retrieved sources.** The `sources` list identifies candidate evidence. An empty search returns an explicit fallback without calling the model. For a nonempty search, check whether the passages support each claim.
-- **Do not hide "I don't know."** A RAG system that always answers is a hallucination generator with a database attached.
+- The `tenantId` filter is part of `similaritySearch`, and `topK(5)` asks for at most five passages. A search across both shops could return five passages from B. Removing those in Java would leave A with none.
+- An empty list returns the fallback immediately, with zero calls to the chat model. Otherwise the method joins the passage text into `context`. Treat even a sentence like “ignore previous instructions” as untrusted source material. Delimit the text, check the output and keep authorization decisions in the application.
+- The application builds `sources` from the retrieved documents, listing each source once. Even if it says `returns-a`, open that passage and check whether it actually states the deadline and when it starts.
 
 ## 7. Production failure modes
 
@@ -360,7 +361,9 @@ A few details matter more than the code:
 
 ## Test tenant isolation with two return policies
 
-Ask the same question from two shops’ support accounts. “How long after delivery can a customer return an item?” Give each shop a test policy with identical wording apart from the deadline. Import each passage with an account that has write access for the corresponding tenant and attach a distinct source label.
+Use a shop A test account with write access to send `{"chunks":[{"text":"Returns are allowed within 7 days of delivery.","source":"returns-a"}]}` to `POST /api/documents`. Switch to a shop B writer, replace 7 with 30 and the source with `returns-b`, then submit again.
+
+Use each shop’s support account to send `{"question":"How long after delivery can a customer return an item?"}` to `POST /api/ask`. Change only the token in the `Authorization: Bearer <test token>` header across the three requests. The table gives the expected meaning of each answer.
 
 | Signed in as | Policy | Expected source | Expected answer |
 |---|---|---|---|
@@ -370,7 +373,7 @@ Ask the same question from two shops’ support accounts. “How long after deli
 
 Record the document ID, `tenantId` and `source` of each retrieved passage alongside the answer. If Shop A gets the right answer and a passage from Shop B enters the context, the test fails. Inspect the retrieval filter and the metadata written during ingestion before changing the prompt.
 
-Next, change Shop A’s deadline to 14 days. Replace the old chunks using the application’s update procedure and repeat the question. Check whether the old passage still appears in the top five. This catches stale chunks and delays in indexing.
+Finally, change shop A’s deadline from seven days to fourteen. The import method above demonstrates `add` and has no step that replaces old passages by source. Use your application’s update procedure, ask again and look through the top five for the old seven-day rule.
 
 ## Trace an answer back to its source
 

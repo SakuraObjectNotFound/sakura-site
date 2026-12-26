@@ -10,7 +10,9 @@ draft: false
 summaryZh: "上传上限为 8 MiB，恰好等于上限仍能通过。用对数正态分布模型估计超限比例，并核对模型假设。"
 ---
 
-Let `X` be the compressed file size in MiB. Assume its natural logarithm, `ln(X)`, has a normal distribution with mean 2 and standard deviation 0.5. Under that model, about 44 uploads in every 100 exceed the limit.
+An upload form allows compressed files up to 8 MiB. For a file already in hand, count its bytes. The limit is `8 × 1024 × 1024 = 8,388,608` bytes. To estimate how many of tomorrow’s hundred uploads will be rejected, we need an assumption about file sizes before the files arrive.
+
+Let `X` be the compressed size in MiB. Take the natural logarithm of each size and assume the resulting `ln(X)` follows a normal distribution with mean 2 and standard deviation 0.5. Under that model, roughly 44 of every hundred uploads exceed the limit.
 
 ## Start with the files that fit
 

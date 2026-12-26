@@ -9,7 +9,9 @@ draft: false
 summaryZh: "用定宽日志、位计数、无符号编号与 Base64 长度交叉核对同一组字节。"
 ---
 
-A device sends 80 00 FF 01 in hex. The first byte holds flags, the next two form a big-endian ID and the last is a version. Expect one lit flag, ID 255, version 1 and eight padded Base64 characters. Swap the middle bytes and the ID becomes 65280 while length and flag count stay put.
+A device sends `80 00 FF 01`. Each pair of hexadecimal digits records one byte. The first pair, `80`, is `10000000` in binary. Only one of eight switches is on. The last pair, `01`, gives version 1.
+
+The middle pair of bytes `00 FF` holds the ID. The high byte comes first, a convention called big-endian. A byte has 256 possible values, so each step in the high byte adds 256. `FF` is 15 × 16 + 15 = 255. The ID is 0 × 256 + 255 = 255. Swap the bytes and it becomes 255 × 256 + 0 = 65280. The switches stay put and the full message still occupies eight characters in standard padded Base64.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-hex-log`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -78,7 +80,9 @@ ffffff80 25
 1
 ```
 
-Signed widening copies the sign bit into twenty-four new positions. The counter sees a full 32-bit integer, so it finds the original one plus twenty-four copies. Unsigned conversion keeps the count inside the eight positions the device actually sent.
+A Java `byte` is signed, so `0x80` reads as −128. Widen it directly to a 32-bit `int` and Java fills the extra 24 bits on the left with ones to preserve −128. `bitCount` counts those too, giving 25.
+
+`Byte.toUnsignedInt(flags)` keeps just the eight bits from the device. Another spelling is `flags & 0xff`. The mask `0xff` has ones in its low eight positions and zeros above, so a bitwise AND clears those extra ones. To combine two bytes, do this to each one and shift the high byte left eight places to make room for the low byte.
 
 The last line measures change. XOR of 80 and 81 leaves only the low bit. To count just the switches that turned on, intersect the changed bits with the new reading. That drops switches that turned off.
 

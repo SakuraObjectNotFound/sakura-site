@@ -55,7 +55,9 @@ print(measure(offset, (90000,))[0])
 print(measure(seek, last)[0])
 ```
 
-The previous page starts at offset 89997 and contains three rows. I use an offset once to simulate a point the reader has already reached. Measurement starts with the next request. In a scrolling interface the client would return the previous boundary.
+With `OFFSET 89997`, SQLite skips the first 89,997 posts and takes the next three, IDs 10003, 10002 and 10001. The program saves the final post’s `(ts, id)` pair in `last`. Its value is `(3333, 10001)`.
+
+Measurement starts here. One query says “skip the first 90,000 posts”. The other says “continue after this pair of values”. That pair is the cursor the reader sends back on the next request. Each round prints the offset result first and the cursor result second.
 
 The first line reports your local SQLite version. Our second run printed `3.50.4` and returned the same lists of IDs. Compare those lists before looking at callback counts.
 

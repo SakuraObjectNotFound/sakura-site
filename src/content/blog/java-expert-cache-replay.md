@@ -9,7 +9,9 @@ draft: false
 summaryZh: "把 MoE 路由记录交给 Java 的访问顺序映射，重放两种排列，估算小缓存的搬运量。"
 ---
 
-Only two experts fit at once. Yesterday’s routing trace was ABABCDCD. Today’s reads ABCDABCD. Both daily reports show exactly two calls per expert. A bandwidth estimate based on those totals can fall short.
+Some models assign part of the computation to a few selected modules called experts. Call ours A, B, C and D. Each has its own set of parameters, or weights. Suppose the machine can hold two sets at once. To use an expert we need its weights on hand. If they’re missing, we load them.
+
+Yesterday’s calls went ABABCDCD. Today’s go ABCDABCD. Both daily reports show two calls per expert. To work out how much data we’ll move, we need to know whether each set of weights is still there when we want it again.
 
 [An expert-streaming experiment](https://huggingface.co/blog/moe-expert-streaming) examines repeated transfers of hot weights. [HOPE](https://huggingface.co/blog/amazon/higher-order-pruning-experts) studies interactions between experts in pruning. Together they prompted me to keep combinations and order in the trace. Our simulation covers cache replacement alone. Each letter represents one weight access.
 
@@ -46,9 +48,11 @@ public class ExpertReplay {
 
 ## Convert counts to bytes
 
-The final column reads 4, 8 and 4. At an assumed 64 MiB per expert, the two-slot runs move 256 MiB and 512 MiB. Four slots let the second sequence hit on every access after the initial fill.
+The last column reads 4, 8 and 4. Each counts the times the weights were missing and had to be loaded. At 64 MiB per expert, two slots mean 256 MiB moved yesterday and 512 MiB today. The third run gives today’s trace four slots. Every access hits after the first fill.
 
-The implementation uses [LinkedHashMap access order](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html). Change the last constructor argument to `false` and add `run("ABACB", 2)`. Access order gives four loads and insertion order gives three. The first three examples happen to hide this difference.
+This uses [LinkedHashMap access order](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html). Add `run("ABACB", 2);` in `main`. Run once with the original settings and again with the last constructor argument changed to `false`.
+
+Pause at the third letter, A. In access order A has just been used, so C evicts B. The final B needs another load, making 4. In insertion order A is still the earliest arrival despite that extra use. C evicts A, leaving B in place for a total of 3 loads. The original three examples hide the difference.
 
 Real routers often select several experts per layer. Keep layer and expert IDs together and separate cold starts from steady operation. Transfer and computation can overlap. This ledger estimates bytes. Measure latency separately.
 

@@ -26,7 +26,9 @@ String[] queries = {
 };
 ```
 
-The first expression yields zero items. The second returns one string of length zero. The third also returns one item, this time a string of length one. The last expression produces two items, a useful reminder that the element can occur twice.
+Neither of the first two queries prints a visible discount code. Look at `size()`. In the first order there is no `code`, so the final `string()` step never runs. The item count is zero. The second order has one `<code/>`. It supplies one empty string, so the count is one. Try printing each value inside square brackets. The first order produces no brackets at all. The second gives you `[]`.
+
+For the third order you will see `[0]`, a string with one character. The fourth has two values, `[A]` and `[B]`.
 
 ## Define the update before converting the value
 

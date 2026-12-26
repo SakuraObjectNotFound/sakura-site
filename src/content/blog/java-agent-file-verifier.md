@@ -9,7 +9,9 @@ draft: false
 summaryZh: "用临时目录重放正常保存、只回复成功和误改旁边文件三种结果，验证程序能否识别两种错误。"
 ---
 
-Give an assistant a draft and a private note. Ask it to change the version in the draft from v1 to v2. The chat window could say “Saved” after three quite different runs. Swapping the contents of the two files is enough to show how little that message tells us.
+Ask an assistant to change v1 to v2 in a draft. There’s a private note in the same directory that we never asked it to touch. The chat says “Saved”. Open the draft and there’s v2. Open the note and there’s v2 as well.
+
+Let’s reproduce that accidental edit and see whether our verifier catches it.
 
 The [Hugging Face guide to agent evaluation](https://huggingface.co/blog/agentic-evals) separates the task, the run and the verifier that checks the final state. We can test that last component in isolation. Giving it three known outcomes exposes gaps in the acceptance criteria before a model enters the loop.
 
@@ -88,7 +90,9 @@ java -jar junit-platform-console-standalone-1.11.4.jar execute -cp . -c SaveChec
 
 ## Why all three tests should pass
 
-The `saved` test expects the verifier to accept a correct delivery. The other two use `assertThrows` to catch an expected failure and then check the file label in the message. If an accidental write slips past the verifier, its test goes red.
+Follow `collateralEdit`. The call to `fixture("spill")` puts v2 in both files. The draft should satisfy `verifyFiles`, then the note should trigger an error with `notes` in the message. The job of `assertThrows` is to catch that expected error. Catch it and confirm the file label, and JUnit shows green.
+
+In `claimOnly` the expected error names `draft` because the old version is still there. Only `saved` should get through all the file checks without an error.
 
 Try removing the assertion about the note from `verifyFiles`. Recompile and run again. The `collateralEdit` test should fail. There are still two files, so a file count alone misses the overwrite. Restore the assertion and run the suite again.
 

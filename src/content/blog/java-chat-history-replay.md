@@ -19,9 +19,9 @@ Lay out four slips of paper. The old summary covers messages 1 through 3. Here�
 | 6 | The old price is on the left. Quote the one on the right. |
 | 7 | Include shipping too. |
 
-Suppose the summarizer gets only 4 and 6. If it marks everything through 6 as covered, the next replay will pick up only 7 even after the picture arrives. Keep the summary boundary at 4, the last consecutive message. The original history can then supply 5, 6 and 7 in order. Keep the instruction in message 4 in the summary too. A gap-free sequence won’t rescue an omitted instruction.
+The model gets its history in two parts. Earlier messages go into a summary. Later ones keep their original wording and attachments. Beside the summary we record the last message it covers. Reading resumes with the next number.
 
-First compare the last ID covered by the summary with the first raw message after it. Then check the positions of the pictures and captions within each message. If message 5 is present but the attachment fails to open, moving the boundary back won’t restore the picture.
+This time the summarizer gets only 4 and 6. The picture in 5 arrives late. Turn slip 5 face down and write 6 by the summary. Turn the slip back over, then follow the rule and read forward from 6. The picture is still on the table and the model never sees it.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-summary-range`, run `java SessionSummaryRange.java` and compare the result with `expected.txt`. For the exercise on source links, run `java SessionRoles.java` in `java-session-roles`. The six sections with source paths have runnable examples in the archive. To reproduce the two simultaneous opening messages, use your own session store and two writers.
 
@@ -29,7 +29,7 @@ First compare the last ID covered by the summary with the first raw message afte
 
 ## A summary through six that skipped five
 
-The current summary ends at three. An update sees four and six and wants to advance the watermark to six. Will a late fifth message reach the next context? Compare maximum and contiguous watermarks.
+`available` holds the two messages that arrived in time for the summary. By the time we prepare the model input, `complete` has all four. `suffix` takes only messages after a given number. Try the highest number seen, then the last number reached without a gap.
 
 ```java
 var available = List.of(4, 6);
@@ -50,7 +50,7 @@ System.out.println(through + " " + suffix(through, complete));
 4 [5, 6, 7]
 ```
 
-Advancing to the maximum leaves only seven in the tail. Five disappears from both summary and original text. Stopping at four makes five, six and seven available after recovery. Six may need processing again, but coverage remains explicit.
+The first line, `[7]`, shows the raw messages sent after the summary. Message 5 never made it into the summary and the original picture didn’t go along either. Stopping at 4 in the second line costs one more read of message 6. Check that the summary actually says “estimate only”. If 5 appears in the list but the picture won’t open, check the attachment itself.
 
 Summarize only the continuous range and save its text and endpoint together. If earlier messages can change, include a source revision so a late summary cannot supersede newer edits.
 
@@ -82,7 +82,7 @@ for (var stream : List.of(List.of(10,11,12), List.of(12,13), List.of(11,11,12)))
 12 12
 ```
 
-Column one gives the expected number at the first violation. Column two tracks the continuous prefix after skipping confirmed repeats. The first two streams both trigger eleven, yet only the first can advance through twelve. The third repeats an event within the batch.
+The first column shows the number expected at the first mismatch. The second shows how far we can display after skipping repeats. In `10,11,12` we expect 11, skip the repeated 10 and get through 12. In `12,13` we also expect 11, but it never comes, so we stop at 10. In `11,11,12` we’re already waiting for 12 when the second 11 arrives.
 
 Skip repeats only within a turn whose IDs guarantee identical payloads. Fetch a snapshot on conflicting contents. For a real gap, keep the continuous prefix visible and buffer later events until recovery.
 

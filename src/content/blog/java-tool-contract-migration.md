@@ -66,7 +66,7 @@ reserve true false
 ship false false
 ```
 
-Stock lookup appears at both stages. Reservation was offered but has since disappeared. Shipping was never offered. Checking only the generation-time catalog misses revocation, and a tool's existence alone says nothing about this ticket's current stage.
+The first two bracketed lists are separate examples of the unconfirmed and confirmed states. The withdrawal happens in the next three lines. After each tool name the first column asks whether the model was offered it and the second whether it can still run. Look for `reserve true false`. Stock lookup stays available throughout and shipping was never offered.
 
 Recheck ticket revision, confirmed arguments and actor at execution. If state can still change concurrently, condition the update on that revision and return a fresh preview when it fails.
 
@@ -195,7 +195,9 @@ true -1
 false
 ```
 
-The three-field comparison matches both shoppers. The extended key returns 900 cents only for the first. Minus one marks a miss here. Changing the pricing revision to five also forces a fresh quote for that same shopper.
+`same("A","EUR")` takes just two arguments. Where’s the third field? In the full program `same` fixes the product ID at 17. Shop, product and currency match both times, so both rows start with `true`.
+
+The quote on the right also checks the account and price revision. The member gets 900 cents, or 9 euros. For the guest, −1 is the program’s signal that no such quote is stored. The last line keeps the member account but changes the revision from 4 to 5. That needs a fresh quote too.
 
 Cache shared catalog prices separately from personal adjustments. Derive account identity from the verified session and check current access on a cache hit. A matching key alone grants no permission.
 

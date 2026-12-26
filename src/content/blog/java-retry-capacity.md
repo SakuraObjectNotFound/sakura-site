@@ -8,7 +8,9 @@ draft: false
 summaryZh: "从依赖图算出最坏调用量，再用截止时间、并行上限和终态报告限制重试。"
 ---
 
-Forty orders each need a stock lookup. The workflow permits two retries and so does its client. If every budget is exhausted, each order triggers 3 × 3 downstream attempts. Giving one layer sole responsibility reduces the bound to 120 calls. Query three warehouses independently per order and both bounds triple.
+One order needs a stock check. The workflow hands it to a client, which sends a request to the warehouse. No reply. The client makes two more attempts before reporting failure to the workflow. The warehouse may already have seen three queries. The workflow has logged just one failure.
+
+The workflow also allows two retries. Each time it calls the client, the client starts counting afresh. At worst that’s 3 × 3 = 9 queries per order, or 360 for forty orders. Put retries in one layer and the same forty orders produce at most 120 queries. Checking three warehouses independently per order triples both limits.
 
 ## Would 360 attempts overload the service?
 
@@ -150,13 +152,13 @@ false
 true
 ```
 
-The first arrival plus three revisits gives four visits. Three and four entries exercise both sides of the threshold.
+Here `true` means stop for inspection. Count the initial visit and three returns to make four. We’re counting visits to `find` in the workflow. Two internal retries by its client won’t add two more `find` entries.
 
 <span id="case-java-workflow-step-deadline"></span>
 
 ## Pass a remaining deadline to each workflow step
 
-A user request has two seconds left and its next lookup normally gets ten. Recalculate the remaining time before starting the lookup and pass the smaller allowance down.
+Count in milliseconds. The page promises to wait until millisecond 100. The stock check starts at 80 and normally allows up to 50 milliseconds. What timeout should it get this time?
 
 ```java
 import java.util.*;
@@ -183,7 +185,7 @@ public class WorkflowStepDeadline {
 0
 ```
 
-Twenty units remain on the parent, constraining a step capped at fifty. Equality with the deadline returns zero.
+100 − 80 leaves 20 milliseconds. Take the smaller of 20 and 50. At 100 the function returns 0 and the caller can skip the request. If there’s a delay before a retry, read the clock again after the wait. This function sets a waiting budget. Check the warehouse logs to see whether the previous query stopped.
 
 <span id="case-java-workflow-join"></span>
 

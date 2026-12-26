@@ -25,11 +25,13 @@ Use those two runs to compare Spring AI and LangChain4j. The dates and rules are
 
 ## Compare the same support ticket
 
-Prepare a sanitized ticket, a returns policy and a read-only order lookup. Hold the model version, permissions, corpus and timeout constant. Ask both implementations whether the order is still eligible for a return. Require the delivery date, policy source and decision. Record which settings change and where each implementation handles retrieval, authorization and output checks.
+Fix the model version, account permissions, policy revision and timeout. Give both implementations the same fields for delivery evidence, policy source, decision and missing information. The first run should supply a date. On the second run the delivery evidence should be blank.
 
-**Spring AI.** Integrate `ChatClient` into the existing service and use an advisor for retrieval. Ask a teammate to trace a wrong answer to the document IDs supplied on that request. Check whether the existing logs and traces are enough.
+**Spring AI** can use `ChatClient` in the existing service, an advisor to retrieve policy passages and the read-only lookup registered as a tool.
 
-**LangChain4j.** Define the same business method through AI Services and supply the same read-only tool. For a Spring Boot application, check the starter and dependency requirements for your target version before comparing the integration code.
+**LangChain4j** can expose the same business method through AI Services with the same read-only tool. For a Spring Boot application, check the starter and dependency requirements for your target version.
+
+Give the next maintainer one request ID from each implementation. Ask them to find the policy passage sent to the model, count the order lookups and identify how the last one ended. Include missing records and the code needed to supply them in your comparison.
 
 ## Release checks
 

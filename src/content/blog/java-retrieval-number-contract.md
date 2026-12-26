@@ -38,7 +38,9 @@ public class FilterNumbers {
 }
 ```
 
-The first two lines read `false` and `true`. Passing a decimal string through floating point before constructing a `BigDecimal` can discard the distinguishing digit. Check the type coming out of the JSON decoder early in the investigation.
+The first line converts both strings to `double`. Both now represent 9007199254740992, so the greater-than test prints `false`. On the next line, `above` builds each `BigDecimal` directly from the original string. The final digits 3 and 2 survive and the test prints `true`.
+
+When debugging the sync, pause just after JSON decoding. If both values are already identical there, no later comparison can tell which one used to end in 3.
 
 Lines three and four also read `false` and `true`. The [BigDecimal contract](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) includes scale in `equals` and compares numeric values in `compareTo`. The final result is `false`. Our shelf identifier uses a string because the leading zeroes carry meaning.
 

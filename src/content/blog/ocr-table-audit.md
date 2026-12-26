@@ -22,7 +22,9 @@ Imagine this table on a scanned order. Quantities are whole units. Amounts have 
 | 2 | Notebook | 2 | 12.50 | 25.00 |
 | 3 | Folder | 3 | 8.00 | 24.00 |
 
-Column D holds line amounts. The printed footer says 49.00. Treat recognition as an upstream step that delivers cell locations and raw text. The program starts there and runs offline. It uploads no pictures and measures no vendor’s recognition accuracy.
+The 2 and 3 on the left are row numbers. Product is column A, quantity B, unit price C and amount D. In the program, `D3` is the 24.00 on the folder row. The printed footer says 49.00.
+
+Assume the OCR step has already read cell locations and text from the image. The program checks those results offline. It uploads no pictures and measures no vendor’s recognition accuracy.
 
 ## Preserve the original and compute a second value
 
@@ -81,7 +83,7 @@ The final run turns three items at eight yuan into eight items at three yuan. Th
 
 I would show the original image on the left and jump to the page and region. On the right I would put the original string, normalised value and failed relationship together. If the engine supplies only a block location, highlight that block. A precise-looking cell outline would claim more evidence than we have.
 
-Prioritise rows that disagree with independent information. A product catalogue might specify the pack size, or an order system might already have an expected quantity keyed by product ID. Another source stands a chance of exposing the final error. Multiplying the same extracted numbers three more times will only strengthen the arithmetic’s conviction.
+For the final case, look up the folders by product ID in the original order. If the order counts individual folders and calls for three, the eight in the OCR result deserve a second look. If one side counts packs, find out how many folders make up a pack first.
 
 For a model comparison, fix a permitted set of samples and reserve whole unseen layout families for evaluation. Track exact cell matches, orders needing no correction and human time per order. Separately count incorrect orders released automatically. Better coordinates could shorten review even if character accuracy stays flat.
 

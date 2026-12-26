@@ -17,12 +17,12 @@ Alice can look up A-1001. Change one digit to A-1002 and the order belongs to Bo
 
 ## The flow
 
-1. The user asks: "Where is order A-1001?"
-2. The model returns a tool call: `getOrder({ "orderId": "A-1001" })`.
-3. Spring AI invokes your Java method and sends the result back to the model.
-4. The model turns the result into a natural-language answer.
+1. Alice asks “Where is order A-1001?”
+2. The model requests `getOrder({ "orderId": "A-1001" })`.
+3. Spring AI invokes the registered Java method. It queries with the signed-in identity and order number. The test data gives this order the status `packed`.
+4. The tool result goes back to the model. The answer can say “packed”. It has no evidence for “delivered”.
 
-The model never runs your code directly. It requests a tool by name; your application executes it. That distinction is where the security boundary lives.
+Step two supplies only an order number. Step three needs to know that Alice signed in. Where does that identity come from?
 
 ## A read-only example
 
@@ -86,7 +86,7 @@ public class SupportService {
 }
 ```
 
-Spring AI handles the tool-call loop: it sends the tool schema to the model, invokes the corresponding Java method, returns the result, and asks the model for the final answer.
+When the tool is registered, Spring AI provides its name, purpose and input format (schema) to the model. If the model selects `getOrder`, Spring AI runs the method in the application and passes its result to the next turn. The exercise uses a stub to check that path. Test a real model’s tool choice separately.
 
 ## Guardrails that matter
 
@@ -104,11 +104,11 @@ if (orderId == null || !orderId.matches("[A-Z]-[0-9]{4}")) {
 }
 ```
 
-Do not rely on the model to validate. It is not a security control.
+Try `a-1001` from the exercise. The lowercase letter fails validation and the lookup count should stay at zero. Switch to `A-1002`. It passes this check, but Alice still cannot see Bob’s order.
 
 ### Authorize in the tool, not in the prompt
 
-The tool runs with your application's permissions. If the caller can only see their own orders, the tool must check the caller's identity and tenant. Passing a `tenantId` from the model is not authorization; it is a suggestion.
+Open `ToolsTest` and look at the parameter names it checks. The model can supply `orderId`. The application takes both `tenantId` and `userId` from the verified login.
 
 A practical pattern is to bind the caller context outside the model:
 
@@ -126,7 +126,7 @@ The repository must enforce all three predicates. Test one caller against their 
 
 ### Keep results small
 
-Tool results consume tokens. Return a small DTO, not an entire entity graph. Extra fields consume context and may expose data the caller never needed.
+Here `Order` contains just the order ID, status and estimated delivery date. A progress check needs neither the recipient’s phone number nor other orders on the account. Fewer fields also mean less text to send back to the model.
 
 ### Log the calls
 
@@ -147,10 +147,9 @@ Then test the model integration with a small set of prompts and expected tool ca
 
 ## Limits
 
-- **Too many tools confuse the model.** Keep the set small and namespaced. If you need twenty tools, split them into separate assistants or use a router.
-- **Tool calling adds latency.** Each round trip costs time and tokens. For simple facts, a direct database query is faster and cheaper.
-- **Schemas are prompts.** If a parameter is called `id`, can you tell from its name alone whether to supply an order ID or a customer ID?
-- **No transaction across the model and the database.** If a tool writes data and the model then fails, you need compensation or idempotency.
+Rename `orderId` to `id` and give the model a second tool that searches by customer ID. Ask it to “look up A-1001” again. Check which method receives the number. As the tool list grows, use actual selection mistakes to decide which names to clarify and which tools to group by task.
+
+A tool call adds a model round trip. If a page already has the order number and needs only a status, it can call the order service directly. A write raises a further problem. The tool can commit a change and the next model request can still fail. The two share no transaction. A retry needs a way to recognise completed operations, with a compensating action where appropriate.
 
 ## The rule I use
 

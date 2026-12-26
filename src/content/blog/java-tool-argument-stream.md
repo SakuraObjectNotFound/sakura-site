@@ -15,9 +15,9 @@ A weather assistant is looking up New York and setting a two-day range. Halfway 
 
 ## Keep two scratchpads
 
-Write the fragments into two boxes in arrival order. Keep the space after New. At row three the second box can go downstream while the first still has work to do.
+Draw two boxes labelled 0 and 1. Copy each fragment into its box, keeping the space after New. By row three, box 1 holds the complete `{"days":2}`. Box 0 is still missing half a place name. The program prints the contents of each box as soon as its arguments are complete.
 
-| Slot | Fragment | End of call |
+| Slot | Fragment | Arguments complete |
 | --- | --- | --- |
 | 0 | `{"city":"New ` | No |
 | 1 | `{"days":` | No |

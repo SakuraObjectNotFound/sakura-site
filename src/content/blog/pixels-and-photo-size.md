@@ -33,7 +33,9 @@ A photographed wall can be surprisingly uncooperative. In dim light, sensor nois
 
 A common lossy JPEG encoder works on small blocks. It represents a block as a mixture of patterns ranging from gradual changes to tight oscillations. Think of layering stripes of different widths to recreate a curtain. A flat region needs few ingredients. A canopy of leaves needs many.
 
-During quantisation the encoder groups coefficients into steps. Nearby values can land in the same bin. Many small coefficients become zero. The decoder has no way to recover the exact original number from its bin. Many encoders also store colour differences at a lower spatial resolution. A photograph often tolerates these compromises well.
+A number called a coefficient says how much of each pattern to use. Suppose we round one coefficient to the nearest step of ten. Both 19 and 21 are recorded as step 2. Multiply back during decoding and all we get is 20. A smaller value like 3 goes to zero.
+
+That step is called quantisation. A long run of zeroes is easy to compress. Many encoders also store colour differences at a lower spatial resolution. A photograph often tolerates these compromises well.
 
 In source code the tail of a semicolon might occupy only a few pixels. A pale ripple along a high-contrast edge is suddenly obvious. I check small type, thin red lines and punctuation on grey. Large headlines are much too generous to the encoder.
 

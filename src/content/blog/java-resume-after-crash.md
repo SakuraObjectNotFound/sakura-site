@@ -9,9 +9,14 @@ draft: false
 summaryZh: "在分配稿号、保存进度与等待审批之间逐次中断，用台账查出被重做的步骤。"
 ---
 
-Start with an empty ledger. A job takes manuscript number 42, records it, checkpoints and waits for an editor. Run two crash tests. Interrupt the first before recording and the second after recording but before checkpointing. Restart can see the same checkpoint in both runs, yet the ledgers differ. Look up the business reference before allocating another number.
+How can we check whether a manuscript got a number when we don’t know the number? Before applying, give the request its own ID, say R7, and save it. Assume the issuing service supports lookup by R7. Start two separate rehearsals with empty ledgers. In each one the service issues manuscript number 42.
 
-Use the same reconciliation rule after both crashes. If the ledger already maps the job to 42, checkpoint 42. If the ledger is empty, ask the issuing service for the result of the original request. An empty local row cannot distinguish a job that never obtained a number from a crash just after allocation.
+| When power fails | Local ledger after restart | Next step for R7 |
+| --- | --- | --- |
+| Just after issue, before recording 42 | Empty | Look up 42 at the issuing service and record it locally |
+| After recording 42, before saving progress | Contains 42 | Reuse the recorded 42 |
+
+Both restarts see progress saved just before allocation. That record of where to resume is a checkpoint. Once the ledger is in order, checkpoint 42 and wait for the editor. Following the old checkpoint alone could allocate another number in either run.
 
 <span id="case-java-workflow-transitions"></span>
 
@@ -115,7 +120,7 @@ true
 false
 ```
 
-Key and revision must both match. A revision change alone makes drift visible on replay.
+The handover asks for revision 2 of `draft`. That’s what arrives the first time. On the next run the same name points to revision 3 and the check fails. These lines can detect a mismatch. Recovering revision 2 depends on whether the store kept it.
 
 <span id="case-java-workflow-human-resume"></span>
 
@@ -158,7 +163,9 @@ LangChain4j 1.13.0 made agent execution state persistable and recoverable. A res
 
 ### Count manuscript IDs across a restart
 
-Use three steps: assign a manuscript number, read the manuscript and produce a summary. Have the first step append the number to a test ledger. Save the execution after the second step, stop the process and resume in another JVM. Look for one number in the ledger and a completed summary. Match the number in that summary to the original entry.
+Have the test workflow allocate a number, read the manuscript and produce a summary. Ask the issuing service to append a line to the test ledger for every allocation. Overwriting the row for a repeated request could hide a second allocation.
+
+Save progress after reading, stop the process and resume the same run in a new Java process. Look up the original request ID. There should be one allocation. Find the summary in the output and match its manuscript number to the ledger. That catches a recovery that skipped the final step too.
 
 <span id="case-release-lab-agent-monitor-suspended"></span>
 

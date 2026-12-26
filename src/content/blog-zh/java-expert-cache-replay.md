@@ -8,7 +8,9 @@ featured: false
 draft: false
 ---
 
-机器只能同时放下两个专家。昨天的请求顺序是 ABABCDCD，今天变成 ABCDABCD。按专家统计，两天报表完全一致，每个专家各被用过两次。照着报表买带宽，很容易买少。
+有一类模型会把一部分计算分给不同的模块，每次只挑其中几个来做。这样的模块叫专家。这里给四位专家起名 A、B、C、D。每位都有一份参数，叫权重。假设机器同时只放得下两份，用到谁，谁的权重就得在手边，缺了就搬进来。
+
+昨天的调用顺序是 ABABCDCD，今天变成 ABCDABCD。两天报表完全一致，每位专家各被用过两次。要估算得搬多少东西，还得知道上一次用过的权重在不在。
 
 [专家权重流式加载的实验](https://huggingface.co/blog/moe-expert-streaming)讨论了反复搬运热门专家的代价。[HOPE 的工作](https://huggingface.co/blog/amazon/higher-order-pruning-experts)在剪枝问题中研究专家之间的相互作用。两份材料让我想保留下来的是具体组合和出现顺序。下面只模拟缓存替换，每个字母代表一次权重访问。
 
@@ -45,9 +47,11 @@ public class ExpertReplay {
 
 ## 数完次数再换算字节
 
-三行最后一列分别是 4、8、4。假设每份权重正好 64 MiB，两条双槽记录对应 256 MiB 和 512 MiB。把第二条的容量扩到四份，首次装满之后就都能命中了。
+三行输出的最后一列是 4、8、4，数的都是没找到现成权重、得临时去搬的次数。每份按 64 MiB 算，两个位置时，昨天搬了 256 MiB，今天搬了 512 MiB。第三行给今天加到四个位置，首次装满之后就都能命中了。
 
-这里依赖 [LinkedHashMap 的访问顺序](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html)。试把构造器最后一项改为 `false`，再加入 `run("ABACB", 2)`。按访问顺序会搬 4 次，按插入顺序搬 3 次。原有三行恰好看不出这个区别。
+这里用的是 [LinkedHashMap 的访问顺序](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/LinkedHashMap.html)。在 `main` 里加一行 `run("ABACB", 2);`，先照原样跑，再把构造器最后一项改为 `false` 跑一次。
+
+看到第三个字母 A 时停一停。按访问顺序，刚用过 A，轮到 C 进来就得请 B 走，末尾那个 B 只好再搬一次，共 4 次。按插入顺序，A 虽然又用了一回，仍是最早进来的。C 换掉 A，B 还在，共 3 次。原有三行恰好看不出这个区别。
 
 真实路由常在同一层选择多个专家。收集记录时保留层号和专家号，分别统计冷启动与稳定阶段。传输和计算可能重叠，这张账只能估字节，耗时要另测。
 

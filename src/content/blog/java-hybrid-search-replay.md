@@ -9,7 +9,11 @@ draft: false
 summaryZh: "手算倒数排名融合，再沿过滤、去重、重排与上下文预算追一遍证据。"
 ---
 
-Look up a service manual. A ranks first in keyword search and is absent from the vector list. B ranks fifth in both. Each appearance contributes 1/(k+rank), each absence zero. Equating the scores gives k=3. At 2, A wins with 1/3 against 2/7. At 4, B wins with 2/9 against 1/5. This compares just A and B. Other documents can still beat both.
+Look up an old service manual by model number. Keyword search ranks A first. Vector search, which looks for similar meaning, leaves A out of its top five. Manual B ranks fifth on both lists. Which counts for more, one first place or two fifths?
+
+Use ranks alone. Each appearance adds `1/(k + rank)` and an absence adds nothing. Both lists use the same constant k. A gets `1/(k + 1)` and B gets `2/(k + 5)`. For a tie, B’s denominator must be twice A’s. Solving `k + 5 = 2 × (k + 1)` gives k = 3.
+
+At k = 2, A wins with 1/3 against 2/7. At k = 4, B wins with 2/9 against 1/5. Neither manual moved on either list. All we changed was the advantage of first place. Other manuals may still beat both.
 
 ## Change retrieval depth before tuning fusion
 
@@ -82,7 +86,9 @@ class Demo {
 2.00000 1.50000
 ```
 
-With a constant of 60 the difference between first and second is small. Another appearance gives B a clear lead. At zero the original rankings produce a tie, and duplicating the lexical ranking makes A win. Copying a ranking silently increases its weight.
+The first three lines give the individual contributions of ranks 1, 5 and 40 at k = 60. The remaining lines compare A on the left with B on the right. B is now second on both lists.
+
+Lines 4 and 5 use 60. First and second are so close that B wins even with the keyword list counted twice. In the last two lines k is zero. A gets 1 and B gets two halves, a tie. Copy the keyword list and A gains another 1 while B gains only half. That copy has given keyword search extra weight.
 
 Log the rank and contribution per document and channel. Give missing hits zero contribution, count a document once within each list and define the tie breaker explicitly.
 

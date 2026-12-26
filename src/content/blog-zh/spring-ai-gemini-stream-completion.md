@@ -18,7 +18,7 @@ draft: false
 
 ## 把前端的保存条件写成一道小测试
 
-把下面的代码存为 `ReplyCheck.java`，用 `java ReplyCheck.java` 运行。这个 Java 17 示例用单个候选答案模拟文本回复，`completed` 表示订阅是否正常结束。字符串是测试夹具里的值，接入 SDK 时先做一次实际字段映射。
+保存为 `ReplyCheck.java`，用 Java 17 执行 `java ReplyCheck.java`。这次只模拟一个候选答案。`Part` 里有这次送来的文字和模型给的结束原因。另一个参数 `completed` 说的是接收过程有没有正常结束。接入 SDK 时，先找出这两种消息分别从哪里来。
 
 ```java
 import java.util.List;
@@ -51,7 +51,9 @@ public class ReplyCheck {
 }
 ```
 
-第一行应该是 `READY train 9 arrives`。接下来四行分别是 `INTERRUPTED`、`EMPTY`、`CHECK MAX_TOKENS` 和 `CHECK UNKNOWN`。把首段的 `null` 故意换成 `"STOP"`，最后一行会变成 `READY train `。这条用例抓住了错误默认值，即使完整三段恰好都能显示。
+第一行是 `READY train 9 arrives`，后四行依次是 `INTERRUPTED`、`EMPTY`、`CHECK MAX_TOKENS` 和 `CHECK UNKNOWN`。
+
+单看第二行和第五行。收到的文字都只有 `train `。第二次接收中断，第五次接收正常结束，却没人说这几个字就是全部答案。把 `start` 里的 `null` 换成 `"STOP"` 再跑，第五行便成了 `READY train `。第一行那句完整的车站广播，倒是改前改后都能通过。
 
 ## 接回页面时保留两份状态
 

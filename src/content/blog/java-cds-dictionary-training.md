@@ -15,7 +15,9 @@ A [Project Leyden update](https://inside.java/2026/12/14/training-java-ahead-of-
 
 ## Keep the JAR fixed and change the training path
 
-Save `WarmTerms.java` in a fresh directory. Run the commands in PowerShell. Single quotes protect the dollar sign in the nested class name. The second archive creation passes `skip` so that the program exits before consulting the dictionary.
+Save `WarmTerms.java` in a fresh directory. The PowerShell commands below run `java` four times. The two commands with `ArchiveClassesAtExit` are training runs. On exit they save eligible classes loaded during that run to a `.jsa` file. The two commands with `SharedArchiveFile` are the launches we want to compare. Each reads the archive created in the preceding run.
+
+Only the run creating `skip.jsa` takes the `skip` argument and exits before looking up the dictionary. Both runs reading the archives consult the dictionary. The single quotes in the packaging command protect the dollar sign in the nested class name.
 
 ```java
 import java.util.List;

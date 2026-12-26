@@ -16,7 +16,9 @@ Reading about [Phonon’s language coverage](https://huggingface.co/blog/phonon-
 
 ## Plant two signals in a clip
 
-Start with decoded mono, signed 16-bit PCM. A synthetic 16 kHz array makes the expected result easy to calculate. A single impulse sits at index 16. A sustained negative value begins at index 3200. Save `OnsetClock.java` and run it on Java 17.
+Think of the clip as a series of numbers, each recording the amplitude at one instant. We use decoded mono, signed 16-bit PCM at 16 kHz. That gives us 16,000 samples per second, or 16 per millisecond.
+
+We can build the array by hand. Counting from index 0, put a click at `pcm[16]` and a stretch of −900 values starting at `pcm[3200]`. The program compares absolute amplitudes with 500, so the negative samples count too. Save as `OnsetClock.java` and run `java OnsetClock.java` on Java 17.
 
 ```java
 import java.util.Arrays;
@@ -45,7 +47,7 @@ public class OnsetClock {
 }
 ```
 
-One sample over the threshold produces 1 millisecond. Requiring 80 consecutive samples places the beginning of the qualifying interval at 200 milliseconds. Those 80 samples span 5 milliseconds. Detection happens at the end of the run, so subtract `run - 1` to locate the start.
+Accept one sample and the click wins. The program prints `1 ms`. Requiring 80 consecutive samples delays the decision until index 3279. To find the start of that run, work back to `3279 − (80 − 1) = 3200`. Divide by 16 samples per millisecond and the second line reads `200 ms`. The 80 samples used for confirmation span 5 ms.
 
 ## Keep three timestamps for a listening test
 

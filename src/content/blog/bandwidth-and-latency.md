@@ -38,14 +38,14 @@ Suppose a compressed frame weighs 100 KB, or 800,000 bits in decimal units. On a
 
 Frame sizes vary. The encoder can reuse most of the image while a terminal cursor blinks. Scroll through a photo gallery and a lot of pixels change at once. The burst can be much larger than the average bitrate suggests. The next frame queues behind the last one. The transport is diligently delivering a picture you no longer want.
 
-An ordinary photo backup can cause trouble too. If 500 KB is already waiting on a 20 Mb/s uplink, a packet at the back faces about 200 milliseconds of work ahead of it, even if the new packet is tiny. That estimate assumes a single first-in, first-out queue. A router with other scheduling policies can give a different answer.
+Now suppose the computer at home is backing up photos and 500 KB is waiting to go out. The new picture of the window has to travel back over that same uplink. In decimal units the photos ahead of it take up `500 × 1000 × 8 = 4,000,000` bits. At 20 million bits per second that is 0.2 seconds of waiting just for the photos. This assumes a single first-in, first-out queue. Giving remote desktop traffic priority could change the result.
 
 ## Three comparisons worth ten minutes
 
 Keep the same two machines, web page and scrolling gesture. Repeat each run enough times to record the common case and a couple of bad ones.
 
-1. Start idle. Record round trip time to the other machine, dropped frames and codec timings if available. Check whether the session is direct or relayed. A measurement to a relay describes only part of the journey.
-2. Start a normal file upload on your own connection. Repeat the gesture. If round trip time climbs too, pause the upload and see whether it falls. That reversal is more informative than a speed test screenshot.
+1. Start idle. Record round trip time to the other machine, dropped frames and codec timings if available. Check whether the session is direct or relayed. A ping to the relay leaves out the link between the relay and the other machine.
+2. Start an ordinary file upload from the computer at home. Repeat the gesture. If round trip time climbs too, pause the upload and see whether it falls. That reversal is more informative than a speed test screenshot.
 3. Go back to idle and reduce only resolution. Keep frame rate and other settings steady where possible. If ping holds while decode time and dropped frames fall, investigate hardware decoding and picture load. Record any automatic bitrate changes too.
 
 A phone recording the key and the display together offers a useful independent check. At 120 frames per second a gap of 12 frames is about 100 milliseconds. Finger contact precedes electrical actuation, and the camera can read different rows at different times. Use this to compare settings. A two-millisecond victory is beyond its precision.

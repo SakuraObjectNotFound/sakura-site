@@ -55,7 +55,7 @@ Expect `true` followed by `limit`. Five bytes fill the first allowance exactly. 
 
 Change both split positions to 1, then 3 and 4. The results should stay the same. Now set `right[0]` to `(byte) 0xff` before the first call. The length check still passes. The [strict decoder](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CharsetDecoder.html) reports a coding error.
 
-The function takes fragments already assigned to one logical message. Let the transport define those boundaries. On a long-lived connection, release the buffer per message and charge every read to the current message.
+Both pieces passed to `join` already belong to one message. On a long-lived connection a single read can contain the end of one message and the start of another. Suppose the transport identifies two bytes of the first message and three of the next. Charge two more bytes to the first message. Once it is complete and processed, release its buffer. The count for the next message starts at three.
 
 [Download the practice files](/downloads/java-ai-practice-20261221.zip) · `MessageWindow.java`
 

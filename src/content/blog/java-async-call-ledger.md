@@ -21,7 +21,7 @@ LangChain4j 1.20.0 introduced experimental asynchronous AI Service return types 
 
 ### Time the return and the completion separately
 
-Have a fake model return an incomplete CompletableFuture. Call the service and pass its returned stage to the UI logic. Complete the fake from the test thread, then check what appears. In a second run use completeExceptionally and inspect the single terminal notification. The standalone JDK probe below isolates the two moments before you wire in the framework.
+How long is the reply? We haven’t received it yet. The program has a `CompletableFuture` called `reply`. With `thenApply` we ask it to count the characters when the text arrives. The returned `length` is itself a pending result. The first print statement asks whether that count is ready.
 
 ```java
 import java.util.concurrent.CompletableFuture;
@@ -37,7 +37,9 @@ class CompletionProbe {
 }
 ```
 
-Run `java CompletionProbe.java` with Java 17. The two output lines are `false` and `3`.
+Save as `CompletionProbe.java` and run `java CompletionProbe.java` with Java 17. First you get `false`. The program supplies `tea` itself and `join()` retrieves the length, `3`. This example uses only the JDK and makes no model request.
+
+To test the chat interface, have a fake model return a pending `reply`. Once the interface takes over, call `complete` from the test thread and check the displayed answer. In a fresh run, send an exception with `completeExceptionally`. Look for one notification that the operation ended, with the cause of the error.
 
 <span id="case-release-lab-batch-results-by-id"></span>
 

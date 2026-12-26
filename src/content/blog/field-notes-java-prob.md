@@ -43,7 +43,9 @@ Start with `200, 500, 501` in the array. The first request misses the slow list,
 
 ## Try the same calculation with a distribution
 
-In the [beta example](/labs/java-prob/?case=java-prob-beta-conditional), the condition is a conversion rate above 0.2 and the target is a rate above 0.5. Every case above 0.5 also exceeds 0.2. With cumulative distribution function `F`, the fraction is `(1-F(0.5))/(1-F(0.2))`. Shape parameters 2 and 5 give about 16.69%. The variable here is a conversion rate. The latency log illustrated the counting rule.
+The [beta example](/labs/java-prob/?case=java-prob-beta-conditional) asks a different question. Given that the conversion rate exceeds 0.2, how likely is it to exceed 0.5?
+
+With a hundred observations we could count twice as before. Here we have a distribution instead. Its cumulative probability `F(0.2)` tells us the chance of a rate at or below 0.2. That leaves `1-F(0.2)` above 0.2. Within that group, the share of the original population above 0.5 is `1-F(0.5)`. Divide to get `(1-F(0.5))/(1-F(0.2))`. With shape parameters 2 and 5 the result is about 16.69%.
 
 [Commons Math 3.6.1 · RealDistribution](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/RealDistribution.html)
 

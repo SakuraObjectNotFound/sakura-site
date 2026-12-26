@@ -15,7 +15,9 @@ Two repair notes match a query about a hot battery. In A, one passage matches �
 
 ## Give each query token a choice
 
-Use query vectors `(1,0)` and `(0,1)` with raw dot products. The first token reads column one and the second reads column two. Take a maximum for each token and add the two results.
+Each vector here is a pair of numbers. Give “battery” the pair `(1,0)` and “hot” the pair `(0,1)`. To score “battery” against B’s `(0.6,0.6)`, multiply matching entries and add the products. That dot product is `1 × 0.6 + 0 × 0.6 = 0.6`. Multiplying the second entry by zero leaves just the first. “Hot” picks out the second entry instead.
+
+A offers two rows to choose from. “Battery” takes its 1 from the first row and “hot” its 1 from the second. Add the best score for each word to get the document score.
 
 | Document | Vectors | First maximum | Second maximum | Total |
 | --- | --- | ---: | ---: | ---: |

@@ -35,7 +35,9 @@ Spring Boot
 
 ## 登录
 
-[下载本地练习包](/downloads/spring-labs-35d625af.zip)，进入解压后含 `pom.xml` 的目录。用 Node.js 18 或更新版本运行 `node scripts/wx-check.cjs`。这十组模拟请求都在本机完成。看看 `missing-code`、`missing-token` 和 `ok` 后面的请求次数，依次应该是 0、1、2。登录没拿到凭证就停，换到应用令牌才发问题。
+[下载本地练习包](/downloads/spring-labs-35d625af.zip)，进入解压后含 `pom.xml` 的目录。用 Node.js 18 或更新版本执行 `node scripts/wx-check.cjs`。十种情况都用本机模拟的 `wx`。
+
+留意终端里那行 `ok ok 2 local request(s)`。头一个 `ok` 表示测试通过，第二个是场景名。2 数的是 `wx.request`，一次换应用令牌，一次发问题。对照 `missing-code`，连登录请求都没发，计数为 0。再找 `missing-token`，登录请求发了，没换到令牌，计数就停在 1。
 
 页面调用 `ask(wx, message, onAnswer, onProblem)`。这里约定登录与问答成功都返回 HTTP 200，前者提供 `token` 字段，后者提供 `answer`。`onAnswer` 负责显示答案，`onProblem` 根据错误类型提示用户并保留输入。代码中的 `api.example.com` 是占位域名。接真机前，先换成你配置好的 HTTPS 服务地址。
 
@@ -119,7 +121,7 @@ public ChatResponse chat(@RequestBody ChatRequest request, @AuthenticationPrinci
 
 ## 限流与配额
 
-按用户限流不是可选项。一个脚本就能把 provider 预算烧光。
+假设每个账号每分钟只能问一次。第一次请求到甲服务器，第二次到了乙。若两台机器都只数自己接到的请求，这个账号一分钟内已经问了两次。
 
 - 按 openid 限制每分钟/每天请求数。
 - 限制输入、输出 token。
@@ -141,14 +143,15 @@ public ChatResponse chat(@RequestBody ChatRequest request, @AuthenticationPrinci
 
 ## 第一版做什么
 
-1. `POST /api/auth/login`，走 `code2session`。
-2. `POST /api/chat`，用你自己的 token。
-3. Redis 按 openid 限流。
-4. 输入/输出审核。
-5. 带 request ID 的结构化日志。
-6. 非流式稳定后，再上流式。
+第一版先返回完整答案。把登录、问答、按 `openid` 共享的额度、输入输出审核和带请求编号的日志接起来，拿下面三次操作验收。
 
-最后分三次检查。登录失败时，小程序应当停在登录这一步。额度不足时，后端应当拦住这次模型调用。正常完成时，拿 R1 这个编号查一查，能不能找回这一次的用量和审核结果。
+| 操作 | 页面上看什么 | 服务端查什么 |
+| --- | --- | --- |
+| 登录没有换到令牌 | 保留问题，提示登录失败 | 只有 `POST /api/auth/login`，没有 `POST /api/chat` |
+| 登录成功，额度用完 | 保留原文，说明何时能再试 | 问答返回 429，模型调用次数没有增加 |
+| 正常完成 | 一份完整答案 | 用 R1 查到这一次的用量和审核结果 |
+
+三次都能对上，再给 R1 的片段编号，试着断一次网。
 
 ## 相关阅读
 

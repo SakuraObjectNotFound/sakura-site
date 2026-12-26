@@ -15,7 +15,9 @@ An [Inside Java talk](https://inside.java/2026/12/21/beyond-java-vector-api/) ex
 
 ## Make the order of all three reads explicit
 
-Save the program as `ArenaTasks.java`. It uses the final FFM API from JDK 22. In a fresh directory run `javac --release 22 ArenaTasks.java` and then `java ArenaTasks`. I ran both commands with JDK 25.
+An `Arena` manages a group of memory allocations. Here `allocateFrom` stores the integer 42 and returns a `MemorySegment` through which a worker can read it. Find the closing brace of each of the three `try` blocks that open an arena. At that brace Java closes the arena. The worker’s segment still refers to the same memory. The worker has no private copy of 42.
+
+Save the program as `ArenaTasks.java`. It uses the final FFM API from JDK 22. In an empty directory compile with `javac --release 22 ArenaTasks.java` and run `java ArenaTasks`. I ran both commands on JDK 25.
 
 ```java
 import java.lang.foreign.Arena;
@@ -73,7 +75,7 @@ The lines appear in order as `WrongThreadException`, `IllegalStateException` and
 
 ## Why the second submission sits outside the braces
 
-Submitting the task inside the second `try` and immediately closing the arena would race the read against the close. A quiet machine might print 42. A busy machine might throw. Moving submission outside the braces puts the close first on every run.
+Suppose we submit the second read inside the `try` but wait for its result outside. The worker’s read now races the close. If the worker gets 42 first, `expect` raises an assertion saying `read succeeded` because this test expects a failure. Moving the submission outside too puts the close before the read on every run.
 
 The variable `stale` still refers to a [MemorySegment](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/MemorySegment.html). The [Arena contract](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/Arena.html) sets the lifetime of the underlying storage. Keeping the Java reference preserves the handle alone.
 

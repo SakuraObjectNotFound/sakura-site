@@ -19,7 +19,7 @@ Write down the refund ID. Call the confirmation A and the edit B. Both tabs read
 
 The first row is the tricky one. When the left tab retries A, look up the saved outcome by operation ID first. Checking only the current revision would turn a successful confirmation into an apparent conflict. In the second row, changing A’s revision number to eight won’t make the user’s consent cover 800 cents.
 
-Try the two rules separately. How many times can a preview be used? What slips through if a retry refreshes just the revision? Each program isolates one rule. A service also has to keep the business update and the recorded outcome consistent.
+“Can I use this preview again?” and “Did the last click work?” need separate answers. We’ll use a set to track used previews, then a second program to test what slips through when only the revision changes. Save the outcome and the refund update together. Otherwise the refund can change and a lookup for A can still come back empty.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Run `java SessionApproval.java` in `java-session-approval` and compare the result with `expected.txt`. Later, for the conversation branch exercise, run `java SessionBranch.java` in `java-session-branch`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -48,7 +48,7 @@ true true false
 true false false
 ```
 
-The arguments match throughout. The second click is still timely but the preview ID has been recorded, so the third column flips. The final click hits the exclusive deadline. Argument equality, freshness and prior use answer separate questions.
+Both of the first two clicks arrive at second 29. The first `add` puts `preview-7` in the set and returns `true`. The second finds it there already and returns `false`. At second 30, `now < deadline` fails, so Java never calls `add`. The two `false` values in the final column have different causes.
 
 The set models sequential execution in one process. A service must verify actor and operation and record state atomically. If a timeout leaves the outcome unknown, check the original request before responding.
 
@@ -171,7 +171,7 @@ Complete example · `java-session-branch/SessionBranch.java`
 
 ## How long should a reconnect wait?
 
-A reconnect finds a stored running state. One heartbeat is fresh and another is twenty seconds old. Add a sample observation window and see when the client should ask for progress.
+The browser reconnects and the stored state still says “running”. The task sends periodic signs of life called heartbeats. It’s second 120. If the last heartbeat arrived at 118, rejoin the task (`attach`). If it came at 100, the gap exceeds our sample allowance of 15 seconds. Ask for progress first (`inspect`).
 
 ```java
 long now = 120, grace = 15;

@@ -20,7 +20,7 @@ LangChain4j 1.20.0 引入实验性的异步 AI Service 返回类型，包括 Com
 
 ### 分别计时方法返回和任务完成
 
-让假的模型返回一个还没完成的 CompletableFuture，先调用服务，把得到的阶段交给界面逻辑。在测试线程手动完成这个 future 后，再检查结果展示。第二次改用 completeExceptionally，检查唯一一次结束通知能否带出错误。下方是可独立运行的 JDK 探针，先把这两个时刻分开，再接入框架。
+想数一数回答有几个字符，偏偏回答还没来。程序先拿到一个 `CompletableFuture`，叫 `reply`。`thenApply` 给它留了一件事，等文字到了再算长度。返回的 `length` 也是个要等的结果。第一行打印时，只问长度算好了没有。
 
 ```java
 import java.util.concurrent.CompletableFuture;
@@ -36,7 +36,9 @@ class CompletionProbe {
 }
 ```
 
-用 Java 17 运行 `java CompletionProbe.java`。两行输出依次为 `false` 和 `3`。
+保存为 `CompletionProbe.java`，用 Java 17 运行 `java CompletionProbe.java`。先印出 `false`。接着程序自己送来 `tea`，`join()` 取到算好的长度 `3`。这几行只用 JDK，没向模型发请求。
+
+接回聊天界面时，可以让测试模型交出一个尚未完成的 `reply`。等界面接手后，在测试线程调用 `complete`，看回答是否出现。另起一次，用 `completeExceptionally` 送入异常。界面应收到一次结束通知，能读到出错原因。
 
 <span id="case-release-lab-batch-results-by-id"></span>
 

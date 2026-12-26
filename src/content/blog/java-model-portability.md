@@ -47,7 +47,9 @@ class Demo {
 196 225 29
 ```
 
-At width 224, padding adds a row of 14 patches. At width 225 it also adds a column. The bottom right patch belongs to both borders and counts once, giving 14 plus 14 plus one. Cropping from the bottom would lose the decimal point in both receipts.
+The first three lines count square images with sides of 16, 224 and 384 pixels, all exact multiples of the patch size. The last two lines are the receipts, both 225 pixels tall. The columns give the count after cropping, the count after padding and the difference.
+
+16 × 14 = 224, leaving a strip one pixel high at the bottom. Keeping only complete patches loses the decimal point on both receipts. At width 224, padding the strip adds 14 patches. At width 225 there’s a strip down the right as well. Count 14 along each edge and one in the corner for 29 extra patches.
 
 Mark the four corners in distinct colors and inspect the processed image. These counts cover a grid of disjoint patches. Account separately for extra tokens and any later merging before budgeting language model input.
 
@@ -81,7 +83,9 @@ Version 0.6.0 of ONNX Runtime’s WebGPU plugin added kernels including IsNaN an
 
 ### Expected masks for finite values, infinities and NaN
 
-In an environment with the plugin installed, give a one-node IsNaN graph four floating-point inputs in order: zero, NaN, positive infinity and negative infinity. The expected mask is false, true, false, false. Compare it with a CPU run on exactly the same array. Then inspect provider assignment or profiling to establish which provider ran the node. Matching values alone cannot distinguish a CPU fallback.
+Think of this mask as a row of checkboxes. The model has a single operation, `IsNaN`. Give it 0, NaN, positive infinity and negative infinity in that order. Only the second box should be checked, giving false, true, false, false.
+
+Run this once with the plugin installed and once on the CPU. If both mark the second box, look up the provider assigned to `IsNaN`. A fallback to the CPU could give you two correct results while testing the same execution path twice.
 
 <span id="case-release-lab-peft-dependency-floor"></span>
 

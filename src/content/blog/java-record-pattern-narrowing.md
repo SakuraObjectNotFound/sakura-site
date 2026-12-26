@@ -15,7 +15,9 @@ A file index stores offsets as `long` values. An older reader accepts an `int` s
 
 [Inside Java’s 8 December migration note](https://inside.java/2026/12/08/quality-heads-up/) says JDK 28 early-access builds discontinued the primitive pattern preview starting at build 27. During a source review, put the types in the pattern alongside the record declaration.
 
-A component declared as `long` and extracted as `long` uses record patterns finalised in JDK 21. Code that relied on a narrower pattern to check whether a value fits in an `int` can express the range test separately. That also gives oversized inputs an explicit destination.
+The `Slice` record below holds a starting offset and a length. The declaration says `long offset`. The `instanceof` line also says `long offset` as it extracts that value. This record pattern was finalised in JDK 21 and can stay.
+
+If a narrower pattern used to check whether the offset fit into an `int` during extraction, move the check one step later. Read the full `long` first, then decide whether to call the old reader.
 
 ## Route four inputs
 

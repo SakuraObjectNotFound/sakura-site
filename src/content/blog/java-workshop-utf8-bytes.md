@@ -14,7 +14,7 @@ The editor accepts one more character, 茶, but the message has only two bytes l
 
 ## Weigh three strings separately
 
-Save the code as `Demo.java` in UTF-8 in a new folder. Open a terminal there, check for JDK 17 with `java -version` and run `java "-Dfile.encoding=UTF-8" Demo.java`. Expect 2, 3 and 4 on separate lines. Two sixes at the end can mean the compiler read the Chinese character and the emoji with the wrong encoding.
+Save the code as `Demo.java` in UTF-8 in a new folder. Open a terminal there, check for JDK 17 with `java -version` and run `java "-Dfile.encoding=UTF-8" Demo.java`. The first line measures `ab`, the second `中` and the last the teacup emoji `🍵`. Two sixes on the last two lines can mean the compiler read the Chinese character and emoji with the wrong encoding.
 
 ```java
 import java.nio.charset.*;
@@ -65,7 +65,9 @@ class Wire {
 }
 ```
 
-The results are 3, 2, 7, 15 and 26. The small JSON envelope costs eight ASCII bytes. The last string represents the Chinese character with one six-byte escape and the teacup with two. Both documents decode to the same text. Their wire sizes differ by eleven bytes. A round-trip test that compares only decoded fields would happily pass both.
+The first three lines, 3, 2 and 7, count UTF-16 code units, code points and UTF-8 bytes respectively. Now count the bytes in `{"m":""}`. Two braces, four quotation marks, one m and a colon make eight.
+
+Line four puts the text straight into that envelope, giving `8 + 3 + 4 = 15`. Line five uses one six-byte escape for the Chinese character and two for the teacup, giving `8 + 6 + 12 = 26`. The two messages decode to identical values of `m` despite an eleven-byte difference on the wire.
 
 ## What can you afford to lose?
 

@@ -14,7 +14,9 @@ draft: false
 
 ## 把三次读取排成确定的顺序
 
-把下面的程序存为 `ArenaTasks.java`。它使用 JDK 22 正式版 FFM API，在空目录用 `javac --release 22 ArenaTasks.java` 编译，再用 `java ArenaTasks` 运行。这里用 JDK 25 执行了这两个命令。
+`Arena` 管着一批内存，`allocateFrom` 在里面放进整数 42，交回来一个 `MemorySegment`，工作线程凭它去读。看下面三个 `try`，先圈出各自结束的右花括号。走到那里，Java 就会关闭这一段 `try` 管的 arena。工作线程拿到手的内存段仍指向原来那块地方，手里没有另存一份 42。
+
+程序用 JDK 22 正式版 FFM API。保存为 `ArenaTasks.java`，在空目录用 `javac --release 22 ArenaTasks.java` 编译，再用 `java ArenaTasks` 运行。这里用 JDK 25 执行了这两个命令。
 
 ```java
 import java.lang.foreign.Arena;
@@ -72,7 +74,7 @@ public class ArenaTasks {
 
 ## 为什么要把第二个任务写在花括号外
 
-如果把任务提交写进第二个 `try`，随后立刻关闭 arena，读取和关闭就会竞争。机器空闲时可能读到 42，繁忙时可能抛异常。把提交放在括号外，失效发生在提交之前，每次都能重现同一个结果。
+假如在第二个 `try` 里面只提交读取任务，出了括号再等结果，工作线程读数和主线程关闭 arena 就会抢先后。工作线程若抢先读到 42，`expect` 反而会报 `read succeeded`，因为这场测试等的是一次失败。把提交也放在括号外，先关后读，才次次都能验到失效。
 
 [MemorySegment](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/MemorySegment.html) 对象此时仍由 `stale` 引用。[Arena 的生命周期约定](https://docs.oracle.com/en/java/javase/22/docs/api/java.base/java/lang/foreign/Arena.html)决定这块内存能用到何时。保留 Java 引用本身延长不了访问期限。
 

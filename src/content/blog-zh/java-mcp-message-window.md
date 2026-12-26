@@ -54,7 +54,7 @@ public class MessageWindow {
 
 把两个数组切分位置同时改成 1、3、4，结果应该相同。接着在第一次调用前把 `right[0]` 改成 `(byte) 0xff`。此时长度检查仍通过，[严格解码器](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/nio/charset/CharsetDecoder.html)会报告编码错误。
 
-这个函数接收的是已识别为同一条消息的片段。接入具体传输时，先让协议层确定边界。对长连接，按消息释放缓冲区，每次网络读取都要计入当前消息的累计值。
+`join` 拿到的两块字节已经确定属于同一条消息。长连接上，一次读取也可能拿到上一条的末尾和下一条的开头。假设协议层分出前 2 字节属于上一条，后 3 字节属于下一条，就给上一条再记 2 字节。处理完它，释放它的缓冲区，下一条从 3 字节算起。
 
 [下载本期练习源码](/downloads/java-ai-practice-20261221.zip) · `MessageWindow.java`
 

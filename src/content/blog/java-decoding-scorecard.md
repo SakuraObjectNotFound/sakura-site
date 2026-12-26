@@ -49,7 +49,9 @@ Complete example · `java-ai-workshop-decode-tps/Demo.java`
 
 ## Pooling two perplexities
 
-One passage has one scored token and perplexity eight. Another has three and perplexity two. Five and three and a half are tempting answers for the combined report. I return to the quantity that adds across tokens.
+Ask a model to predict a known passage one token at a time. The lower the probability it assigns to the token that actually comes next, the higher the loss at that step. Average these negative log losses and apply `Math.exp` to get perplexity. We use natural logs here.
+
+One passage has one scored token and perplexity 8. Another has three and perplexity 2. Averaging gives 5, or 3.5 if we weight by length. Why does the program offer a third answer?
 
 ```java
 import java.util.*;
@@ -77,7 +79,7 @@ class Demo {
 2.8284
 ```
 
-A simple average weights passages equally. The second answer weights tokens but adds after exponentiation. Pooling the losses gives the fourth root of eight times two cubed, approximately 2.8284. Expressing loss in bits requires the matching base when converting back.
+Read the first three lines as a conversion table. Losses of 0, roughly 0.693 and roughly 1.386 give perplexities of 1, 2 and 4. To combine reports, go backwards. Use `Math.log` to recover each passage’s average loss. Multiply by 1 and 3 respectively, add, divide by 4 and only then apply `exp`. That gives the fourth root of 8 × 2 × 2 × 2, about 2.8284. The final line converts mean loss to bits and uses base 2 to get back to the same result.
 
 I save total loss, scored token count, tokenizer revision and masking policy. Rounded perplexity alone makes precise aggregation difficult and hides whether the two runs scored comparable units.
 
@@ -106,7 +108,7 @@ for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {
 7.389 0.468
 ```
 
-A leads B by two throughout, preserving the odds. In the last row the denominator gains another candidate with A's weight, taking A from about 88 percent to less than half. Subtracting the maximum also keeps every exponent nonpositive.
+Work through the last row. Subtract the top score of 13 from each score to get 0, −2 and 0. Apply `Math.exp` to get weights of about 1, 0.1353 and 1. Column one compares A with B alone, a ratio of about 7.389 using unrounded weights. Column two asks for A’s share of the total, about 1 ÷ (1 + 0.1353 + 1) or 0.468. Adding C changes only the second denominator.
 
 The first score is deliberately maximal here. Find the maximum explicitly for arbitrary input. To reproduce the denominator across runs record both temperature and the set of candidates left after filtering.
 

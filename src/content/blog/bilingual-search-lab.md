@@ -84,9 +84,11 @@ mouse lag ['D', 'C']
 both 3 / 4
 ```
 
-On the first question, A appears in both lists and wins back the top spot from C. The second produces a wonderfully symmetrical failure. The thread pool article C takes first in terms and second in meaning, about 0.03252 in total. The actual photo article B gets one first-place vote worth 0.01639. The algorithm is delighted. The reader is puzzled.
+Compare `meaning` with `both`. Each scored three out of four. The reader looking up ETag used to have to open the second article to find A. Fusion puts it first. For the reader asking about photos, the top result changed from B to C, an article about thread pools.
 
-Reducing the constant alone cannot rescue B here. For any nonnegative k, C already has a first-place vote identical to B’s, plus a second-place vote. Change candidate quality, change the relative weights or ask a reranker to read the question and passages again. Ruling out one ineffective tuning knob is the first saving from the exercise.
+Look at the two ballots for `photo size`. First in term search and second in semantic search give C a score of `1/61 + 1/62 ≈ 0.03252`. B has a single first place in semantic search, worth `1/61 ≈ 0.01639`.
+
+Set the constant to zero and C gets 1.5 to B’s 1. What about another nonnegative value? Cancel the identical first-place votes. C always has a second-place vote left over. To bring B back, investigate why term search missed the photo article, adjust the relative weights or let a reranker read the question and passages again.
 
 ## A quiet source of duplicates in a bilingual library
 

@@ -8,7 +8,9 @@ tags: ["PostgreSQL", "pgvector", "HNSW", "RAG", "Performance"]
 featured: false
 draft: false
 ---
-A faster lookup can still lose the passage a reader needs. Save the exact-search neighbours for a fixed set of questions before tuning HNSW. Replay the same filters and inputs at each setting so latency and recall share a baseline.
+Suppose a support agent looks up shutdown instructions. A new index cuts tens of milliseconds from the search, but the passage saying “back up first” disappears from the top ten. Where did it go?
+
+Fix the questions, manual revision and filters. First have the database compare every eligible passage and save the ten nearest IDs. Then try HNSW. The index connects vectors in a graph. Following links to nearby vectors can save many comparisons and can also miss a passage. Put the two lists side by side to see what the faster search cost.
 
 The examples use PostgreSQL 16 and a cosine-distance vector column. Replace table names, dimensions, and filters with the schema in your service. Check the installed extension first because pgvector 1.0 changed HNSW iterative-scan defaults.
 
@@ -18,13 +20,13 @@ FROM pg_extension
 WHERE extname = 'vector';
 ```
 
-The companion RAG demo configures a 1,536-dimensional cosine vector and HNSW. This guide gives a repeatable way to measure that choice against the workload.
+The companion RAG demo stores 1,536 numbers per passage. That list of numbers is its vector. We will start with just three numbers written directly in SQL, so the exercise needs no model.
 
 ## Start with 4,000 rows in an empty database
 
 Use an empty practice database on a server with pgvector installed. If the query above returns no version, run `CREATE EXTENSION IF NOT EXISTS vector;` there and check again. The `strict_order` option below needs a version with iterative scans.
 
-Use just three dimensions. Hold the last two components constant and let the first approach 0.1 in the query vector. Every seventh row belongs to shop B.
+Divide each ID by 10,000 for the first component and keep the other two at 0.2 and 0.3. Give every seventh row to shop B and all remaining rows to shop A.
 
 ```sql
 CREATE TABLE document_chunk (
@@ -43,7 +45,7 @@ In a local PGlite run with PostgreSQL 19.0 and pgvector 1.0.0 the plan switched 
 
 ## Build an exact-search baseline
 
-pgvector performs exact nearest-neighbor search when the query plan uses a table scan. Exact results provide the reference set for Recall@k. Run a fixed set of production-shaped questions with the same tenant and metadata filters used by the application.
+Start with `WHERE`. Only rows from shop A qualify. The `<=>` operator calculates cosine distance, with the smallest distances first. `LIMIT 10` keeps ten rows. Look for a sequential scan, `Seq Scan`, in the plan and save the exact results to score the next run. With real data, apply the actual tenant and metadata filters for each question.
 
 ```sql
 BEGIN;
@@ -69,7 +71,9 @@ The examples show only three components. For a 1,536-dimensional column, replace
 
 ## Add HNSW and tune one variable at a time
 
-Create the index after the initial bulk load. `m` controls graph connections; `ef_construction` controls the candidate list used during index construction. Higher values can improve recall and increase build time, write cost, and index size.
+Build the index after the bulk load. `m` controls graph connections. `ef_construction` controls the size of the candidate list considered during construction. Keeping more links costs space. Examining more candidates takes time. Both settings can affect recall and subsequent writes.
+
+Watch the `IF NOT EXISTS` clause. If the practice database already has an index with that name, editing the parameters and rerunning this statement leaves the old index in place. To compare two builds, start with two identical copies of the practice data without that index. Build one configuration in each and record both build times.
 
 ```sql
 CREATE INDEX CONCURRENTLY IF NOT EXISTS document_chunk_embedding_hnsw
@@ -77,7 +81,7 @@ ON document_chunk USING hnsw (embedding vector_cosine_ops)
 WITH (m = 16, ef_construction = 64);
 ```
 
-Measure the approximate query using the same query vector, filter, and limit as the exact baseline. `ef_search` expands the query candidate list. Iterative scans can continue searching when filters remove candidates; `strict_order` retains distance order.
+Keep the query vector, shop A filter and ten-row limit unchanged. Here `ef_search` is 80. It controls the candidate list during search. If the search finds 1001, for instance, the shop filter removes it. An iterative scan can keep looking for more candidates. The `strict_order` option preserves distance order.
 
 ```sql
 BEGIN;
@@ -99,15 +103,17 @@ LIMIT 10;
 COMMIT;
 ```
 
-Compare Recall@10, p50/p95 latency, returned row count, and shared buffer hits with the exact baseline. Keep the same query set for each run. Change `ef_search` first; change `m` or `ef_construction` when the recall and write-speed trade-off calls for a rebuilt index.
+Look for `document_chunk_embedding_hnsw` in the second plan. If both runs scanned the table, identical IDs tell you nothing about the new index. Once you have both lists, circle every ID on the exact list that also appears on the approximate one.
 
-Check that the approximate plan actually uses HNSW. Two table scans can agree perfectly without testing the index. For each query, divide the size of the ID intersection by the size of the exact set. If only eight rows qualify and the approximate search recovers six, score it as 6/8. Count empty reference sets separately and omit them from this ratio. Decide how to score distance ties at the cutoff in advance.
+Divide the number circled by the length of the exact list for this query’s Recall@10. Finding all ten exact neighbours in a different order earns full credit. If only eight qualify after filtering and six are recovered, score it as 6/8. Count empty reference sets separately and skip the division. Agree how to score ties at tenth place before running the test.
 
-Filters apply to ANN candidates as the scan returns them. A selective tenant filter can leave fewer than `LIMIT` rows in the result. Record each query's tenant selectivity and result count; use the extension version and iterative-scan settings that production runs.
+When a shop owns a small fraction of the rows, filtering can leave fewer than ten results. Record that fraction, the number returned, the plan’s shared buffer hits and the extension version. Match production’s iterative scan settings.
+
+Change `ef_search` and replay the whole question set. Sort ordinary query times from fastest to slowest. Look at the middle value (p50) and the time by which about 95% have finished (p95). If recall, latency or write throughput still falls short, consider the cost of rebuilding with different graph settings.
 
 ## Measure disk and request costs
 
-Measure the database objects directly. This query reports heap, all indexes, and total table footprint, including associated storage.
+The three columns measure the table’s main data, all its indexes and the total including associated storage. The practice table has a primary key, so `index_size` includes that index too. To measure just the HNSW index, run `SELECT pg_size_pretty(pg_relation_size('document_chunk_embedding_hnsw'));` separately.
 
 ```sql
 SELECT
@@ -136,7 +142,7 @@ pgvector 1.0.0, released on 2026-12-08, enables iterative HNSW scans by default 
 
 Add one more column to the query that scored 6/8. Record the passage ID a reviewer confirmed contains the answer. If the shutdown instructions are among the two missing neighbours, the reader is still short of evidence. If exact search missed that passage too, even a perfect match between the two lists calls for a check of the source material and filters.
 
-Track agreement with exact search separately from coverage of the evidence needed to answer the question. The p95 measured here covers database queries. Time the wait for a visible answer separately. Use the measured relation sizes for storage and the appropriate rates for each category of token to estimate model costs.
+For the support agent, add one more timestamp. When did the answer appear on screen? The p95 above stops when the database returns its results.
 
 ## References
 

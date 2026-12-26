@@ -43,7 +43,7 @@ public class LoopDoors {
 }
 ```
 
-The output is `[A]` and `[A, B]`. The set records destinations. Collect the origins in place of `result.add(e.to())` and both runs give X and Y. The distinction disappears.
+Why does `B → A` get no vote in the first graph? The `if` requires a start outside the circle and an end inside it. Only `X → A` and `Y → A` qualify. The program adds A to the same set twice and prints `[A]`. In the second graph the destinations are distinct, so it prints `[A, B]`. Collect the origins instead and both runs give X and Y.
 
 ## Entry nodes and dominance
 

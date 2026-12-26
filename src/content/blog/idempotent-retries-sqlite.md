@@ -87,7 +87,9 @@ key reused with different content
 
 A successful call hides before the first line. The program deliberately discards its result to simulate a lost response. The next attempt finds the receipt and returns ID 1. Changing the text while keeping the key produces a conflict. An HTTP interface could map that to 409 and invite the reader to confirm a fresh submission.
 
-Next the program raises an exception between the reply insert and the receipt insert. The count stays at one because the partial write rolled back. A retry succeeds with ID 2. Another account using `k1` receives ID 3. Sequential numbers are incidental. What matters is that one intention keeps pointing at one result.
+The third line also says 1. This time it comes from `SELECT count(*) FROM reply`, the total number of replies. The program had inserted `next` and deliberately failed before storing its receipt. If the transaction had left that partial write behind, the count would be two.
+
+Retrying with `k2` succeeds and returns reply ID 2. Another account using `k1` gets ID 3. The consecutive IDs are incidental. Check that retrying the same submission returns its original ID.
 
 ## What if two requests arrive together?
 

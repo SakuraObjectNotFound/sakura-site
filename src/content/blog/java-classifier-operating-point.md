@@ -9,7 +9,9 @@ draft: false
 summaryZh: "把精确率、覆盖率、校准和人审成本放进同一份影子评估。"
 ---
 
-On a hundred tickets, A clears 80 with four mistakes. B clears 60 with one. At two units per review and twenty per mistake, A costs 120 and B costs 100. B trades twenty extra reviews for three fewer mistakes. At ten per mistake the order flips. For now assume that reviewers catch every error.
+Of a hundred tickets, those scoring above a cutoff go straight through. A reviewer checks the rest. Assume reviewers catch every error, each check costs 2 and each mistaken approval costs 20. Does raising the cutoff save money?
+
+A approves 80 tickets automatically and gets 4 wrong. It costs 20 × 2 + 4 × 20 = 120. B approves 60 and gets 1 wrong. It costs 40 × 2 + 1 × 20 = 100. B spends 40 more on reviews and saves 60 on mistakes. At 10 per mistake, those three avoided errors save only 30. A comes out 10 ahead.
 
 At what price per error would the two policies tie? Let the loss per error be L. A costs 40 + 4L and B costs 80 + L. They break even at L = 40/3, about 13.33. An estimate between 12 and 15 straddles that point, so it cannot identify a consistently cheaper policy.
 
@@ -146,7 +148,9 @@ for (double p : new double[]{0.5, 0.8, 0.2}) {
 0.2 0.16
 ```
 
-The first column names the probability on the new form. The second row puts its confidence in the wrong group. Eight errors cost 0.64 each and two cost 0.04 each, giving 5.2 in total. Swap the probabilities and total loss falls to 1.6. All three forecasts have the same overall mean. The pairing carries the information.
+For each ticket `brier` takes the predicted probability, subtracts the outcome (1 for escalation, 0 otherwise) and squares the difference. The columns show the probability on the new form and the average error over ten tickets.
+
+Take the second row. Four tickets on the new form need no escalation, each costing (0.8 − 0)² = 0.64. Four on the old form need escalation, each costing (0.2 − 1)² = 0.64. The remaining two cost 0.04 each. Divide the total of 5.2 by ten to get the displayed 0.52. Swap the probabilities between forms and the average falls to 0.16.
 
 The third row deliberately borrows the observed rates from this batch. For a real comparison I would freeze the forecasts, score next week's tickets and report how many outcomes are still missing. Fitting and grading on these ten tickets would give the contestant the answer sheet.
 
@@ -222,7 +226,9 @@ LangChain4j 1.21.0 introduced the experimental DecisionModel for typed answers w
 
 ### A sample on each side of the review band
 
-Split labelled requests into separate calibration and check sets. On the calibration set, group by confidence and count both examples and mistakes in every band. Pick a threshold for review. On the untouched set, count automatic routes, incorrect automatic routes and cases sent to a person. Saved probabilities are sufficient for this exercise.
+Saved predictions will do. Divide tickets with human labels into two groups. In the first group, sort by the probability assigned to the selected destination. Count tickets and mistakes in each band and choose a cutoff. Reserve the second group for testing.
+
+Suppose the rule is “route automatically at 0.80 or higher”. Try two test tickets scoring 0.79 and 0.80. The first goes to a reviewer and the second just qualifies. Raise the cutoff slightly and 0.80 needs review too. Check its human label. Did that extra review catch a mistake? Count reviews and incorrect automatic decisions across the whole test group to fill in the opening calculation.
 
 ## Sources
 

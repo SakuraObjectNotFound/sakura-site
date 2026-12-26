@@ -9,7 +9,9 @@ draft: false
 summaryZh: "用末尾空字段、组合字符和区域设置排查导入后的行数与重名。"
 ---
 
-Use two unquoted rows. End the first with a comma and put a space in the last field of the second. Give one name a precomposed é and the other an e with a combining accent. Import twice and count raw rows, valid contacts and possible duplicates separately. Use a CSV parser for quoted commas and multiline fields.
+Prepare two contact cards, IDs 7 and 8. Both nicknames look like José. Write the test rows as Java string literals `"7,Jos\u00e9,"` and `"8,Jose\u0301, "`. Write the resulting string values to the file.
+
+The first é is a single Unicode code point. Nothing follows the final comma. The second name has an e followed by a combining accent, and the row ends with a space after the comma. Import the file twice. Count raw rows, valid contacts and possible duplicates needing review separately. Use a CSV parser if the format permits quoted commas or multiline notes.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-lines`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -118,7 +120,7 @@ Complete example · `java-workshop-blank/Demo.java`
 
 ## How many times should Backspace fire?
 
-I put a cup, an accented letter and a hand with a skin tone into a search box. A one-code-point avatar would lose part of the last two. These inputs let me measure three different lengths at once.
+Try a cup of tea, an é written in two parts, a hand gesture with a skin tone and two plain letters in the search box. Where should we cut to get the first character for an avatar?
 
 ```java
 var cluster = java.util.regex.Pattern.compile("\\X");
@@ -138,7 +140,9 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 2 2 2
 ```
 
-The columns count UTF-16 units, code points and extended grapheme clusters. The accent attaches to a letter and the skin tone modifies a gesture. Both examples have two code points but each matches one cluster. Two ordinary letters provide the control.
+Column one counts the UTF-16 units in the Java string. Column two counts code points, the individual Unicode numbers. In column three the regular expression groups parts normally seen together into extended grapheme clusters.
+
+The cup takes one code point but two UTF-16 units. The letter and accent on line two take two code points, as do the hand and skin tone on line three. Cutting after one code point loses something in both. The last row, `ab`, also has two code points. This time they belong apart.
 
 For the avatar I cut at the end of the first match and check encoded bytes separately at upload. A grapheme boundary is a useful editing convention. Pixel width still depends on layout in the chosen font.
 
@@ -148,7 +152,7 @@ Complete example · `java-workshop-codepoints/Demo.java` In that folder run `jav
 
 ## The search hit loses its accent
 
-I built an accented e from two code points and added an exclamation mark. The index stores NFC while the viewer highlights the original. A correct match and a correct highlight require separate checks.
+Take the e and accent from the second card and append an exclamation mark. In the original, position 0 is e, position 1 the accent and position 2 the exclamation mark. The index uses NFC normalization, which combines this e and accent into a single é. Will a highlight at the indexed position find the exclamation mark in the original?
 
 ```java
 String raw = "e\u0301!";

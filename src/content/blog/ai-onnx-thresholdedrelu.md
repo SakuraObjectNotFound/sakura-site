@@ -10,7 +10,9 @@ draft: false
 summaryZh: "分别检查等号、默认阈值与输出幅度，用相邻的 float32 数定位误差。"
 ---
 
-Three inputs can help diagnose a faulty activation. Assume a threshold of 2 and try 1.5, 2 and 2.5. Counting nonzero outputs alone would leave the first and last rows indistinguishable.
+ThresholdedRelu checks each number against a threshold called `alpha`. Set it to 2. Values strictly above 2 pass through unchanged. Everything else becomes zero.
+
+Try three inputs, 1.5, 2 and 2.5. The first row gives the expected result. The other three show possible mistakes. A test that counts only nonzero values would let the last row pass.
 
 | Implementation | 1.5 | 2 | 2.5 |
 |---|---|---|---|
@@ -23,7 +25,9 @@ Read across. A 1.5 in the first column suggests checking the exported attributes
 
 ## Running the tests
 
-Save [onnx_lab.py](/labs/onnx_lab.py) in your working directory and install the dependencies below. Use Python 3.13. Run the installation command in a terminal. Save the Python blocks from one section in order in `check.py` alongside the helper, then run `python check.py`. To try just the second block, include `from onnx_lab import probe` at the top. A probe adds one to a single input value. The `first` field locates the first output that changed.
+Save [onnx_lab.py](/labs/onnx_lab.py) in a fresh directory and open a terminal there. Use Python 3.13 for the installation command below. Choose one section, save its Python blocks in order in `check.py` alongside the helper and run `python check.py`. If you run only the second block, add `from onnx_lab import probe` at the top.
+
+There are two ways to read a zero here. With `changed = 0`, adding one to a single input changed no output positions. The array may still contain nonzero values. A `first` line appears only when something changed. It gives the first affected position and its old and new values.
 
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5
@@ -41,7 +45,7 @@ The first probe moves from 0.1549474 to 1.154947, both below the threshold. The 
 |---|---|---|---|
 | `x` | `float32` | `[3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
 
-Explicit node attributes are `{"alpha": 2.0}`.
+This time the node explicitly sets `{"alpha": 2.0}`. Read the new value after `first [2]`. The entire 2.2 survives.
 
 ```python
 from onnx_lab import probe
@@ -90,13 +94,9 @@ np.testing.assert_array_equal(y, np.array([0, 0, hi], dtype=x.dtype))
 
 An exported model keeps more positive values than the one trained with `alpha=2`. Feed the isolated node 0.5, 1.5 and 2.5. If export dropped the attribute, the default of one lets the middle value through.
 
-The fixture supplies another diagnostic value. Incrementing the element at offset 30 produces roughly 1.155. It survives the default threshold and would vanish with a threshold of two.
+Return to the `[3, 4, 5]` input above. Increase the value at offset 30 from about 0.155 to 1.155 again. The previous run had no `first` line. This time we get `first [1, 2, 0]`. The same number falls below 2 and above 1.
 
-| Input | Type | Shape | First values |
-|---|---|---|---|
-| `x` | `float32` | `[3, 4, 5]` | `1.764052, 0.4001572, 0.978738, 2.240893` |
-
-The node has no explicit attributes. The linked model records the node and the order of its feeds.
+Inspect the node and input order in the model file for `test_thresholdedrelu_default` linked below. This node omits `alpha`. In the comparison that follows, which two settings of `run` produce identical outputs?
 
 ```python
 from onnx_lab import probe
@@ -180,7 +180,7 @@ changed = 0
 
 ### The same mask, two different sums
 
-This separate six-element NumPy example includes two values above the threshold. The masks match but the sums differ by four. The five-element ONNX fixture above tests the actual operator.
+Try six numbers chosen by hand. The two that pass are 2.2 and 4. Both formulas mark the same positions as nonzero, giving identical masks. Now add the values. One sum is `2.2 + 4 = 6.2`. The other is `0.2 + 2 = 2.2`. Each position loses 2, for a total difference of 4. This NumPy example compares just the formulas. The five-element fixture above runs the ONNX node.
 
 ```python
 import numpy as np

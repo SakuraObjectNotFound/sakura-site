@@ -52,7 +52,7 @@ true
 false
 ```
 
-125 与 275 分相加得到 400。第二次只改票面合计一分，因此可以把失败定位到跨字段一致性。
+两笔加起来是 400 分，第二张票差一分。凭这个 `false` 还指不出哪儿抄错了。把 125 改成 124，275 改成 276，票面总数仍填 400，再跑一次。两处抄错刚好相抵，照样能过。要往回查，得知道这两个数各抄自原件哪一行。
 
 <span id="case-java-extraction-duplicates"></span>
 
@@ -119,7 +119,7 @@ public class RequiredFields {
 [vendor, amount]
 ```
 
-字段顺序由契约列表决定。第二行的商户只含空白，金额键缺失，因此两者都返回给录入人员。
+第一行 `[]` 表示没有缺项。第二次商户名只填了一个空格，金额连键都没有。`getOrDefault` 把找不到的金额暂作空串，`isBlank` 就能把两项都挑出来。试着在第一张表里把金额 `"8"` 换成 `"八元整"`。缺项清单依旧是空的，至于下游读不读得懂这笔钱，还没查。
 
 <span id="case-java-unknown-boolean"></span>
 
@@ -155,7 +155,7 @@ declined
 unknown
 ```
 
-no 有明确含义，空字段只说明缺少证据。三态输出方便下游把追问和终止订阅分开。
+`no` 才是明确拒绝。空串走的是 `default`，程序还没学会识别的说法也走这里。回到 A17，赠品栏空着和原件写着“非赠品”也该分开记。
 
 <span id="case-java-quantity-units"></span>
 
@@ -192,7 +192,7 @@ public class QuantityUnits {
 review
 ```
 
-整数厘米乘十后得到毫米。遇到 inch 时没有对应的换算分支，调用者收到明确的复核标记。
+`12 cm` 能换成 120 毫米。`inch` 这个分支没写，程序留给人看。A17 的“箱”还多一层麻烦。厘米换毫米的倍数可以写死，箱换件的 12 却得从这张票上读，换一种物料就未必作数了。
 
 <span id="case-java-iso-dates"></span>
 
@@ -230,7 +230,7 @@ true
 false
 ```
 
-解析器同时验证年月日。第一次解析成功；第二次在创建日期对象前就发现二月天数不足。
+同样写 2 月 29 日，2024 年的能排进日历，2026 年的排不进。若原件写着 2024 年，模型却抄成另一个闰年，这一关还会放行。
 
 <span id="case-java-evidence-span"></span>
 
@@ -262,7 +262,7 @@ true
 false
 ```
 
-第一条引用在材料中连续出现。第二条新增了 free，逐字匹配会在这里拦下多出来的承诺。
+原文 `Returns within 30 days` 里找得到 `30 days`，找不到 `free returns`。再试一句假设的原文 `No free returns`。这次程序会返回 `true`，客服要是只摘后面两个词，意思正好说反了。
 
 <span id="case-java-citation-ids"></span>
 

@@ -8,9 +8,11 @@ tags: ["Java", "AI", "Embeddings"]
 draft: false
 summaryZh: "给每次查询钉住同一版模型、缓存和分片，留一条能走通的回退路径。"
 ---
-A product’s returns policy just changed. Search alternates between the old and new wording. Both models produce 768 dimensions, so counting coordinates won’t tell you which path the result took.
+A product’s return policy changed. Search twice and you might see the new terms once and the old terms the next time. We’ve just switched embedding models. Such a model turns text into a list of numbers called a vector. Both versions give us 768 numbers. Which one did each search use?
 
-Pause one shard of the new index and look up the edited product twice. For each request record the model build and preprocessing revision used by the query vector, any cache hit, each shard and the final ranking. Record the revision of the returned description separately. The first set of fields can reveal mixed vector spaces within a request. The last tells you whether the content is current.
+Suppose the catalogue is divided into shards, each holding a subset of products. A repeated query can reuse a cached vector and save the work of encoding the same words again. The product description comes from looking up that vector in the shards.
+
+For a cutover rehearsal, pause one shard of the new index and look up the same product twice. Record model builds and text processing revisions for the query vector, any cache hit, the shards actually reached and the final ranking. That tells you where a request might have mixed coordinate systems. Give the returned description’s revision its own column. Every vector could come from the new model and that column could still show yesterday’s text.
 
 The next exercise uses just three dimensions. Give both records the name `catalog-v2`, check what a name-and-width test accepts, then add build and preprocessing information to the same comparison.
 
@@ -57,7 +59,7 @@ true false
 true false
 ```
 
-The first column admits all three requests. The second requires matching training artifacts and preprocessing, catching a weight change and a cleaning change independently. This conservative equality rule can be relaxed after testing paired retrieval results.
+The opening `false` and `true` change only the model name. The next three rows pair a query with an index built using model `r17` and cleanup rules `clean2`. The first pairing matches. The second changes only the model to `r18` and the third only the rules to `clean3`. The left column checks name and width, so all three pass. The right requires both revisions to match and stops the last two. Test actual retrieval with mixed pairs before relaxing that rule.
 
 Write immutable revisions into the index manifest. For separate query and document encoders, store a validated pair ID. Use the same pairing for deployment and rollback to avoid a half-updated system.
 

@@ -42,7 +42,9 @@ class SlowRequests {
 
 ## 从观测值换成分布
 
-[贝塔分布算例](/zh/labs/java-prob/?case=java-prob-beta-conditional) 把条件改为转化率超过 0.2，目标是超过 0.5。设累计概率为 `F`，由于满足后者的样本也满足前者，答案是 `(1-F(0.5))/(1-F(0.2))`。在形状参数 2 和 5 下约为 16.69%。这里的变量是转化率，示例中的毫秒数只用于演示计数。
+[贝塔分布算例](/zh/labs/java-prob/?case=java-prob-beta-conditional)里换了个问题。已知转化率超过 0.2，它超过 0.5 的概率是多少？
+
+要是手头有一百条观测，仍可以像上面那样数两遍。这里手头只有一条分布曲线。`F(0.2)` 给出转化率不超过 0.2 的概率，所以超过 0.2 的那一份是 `1-F(0.2)`。其中超过 0.5 的有 `1-F(0.5)`。两者相除，得到 `(1-F(0.5))/(1-F(0.2))`。形状参数取 2 和 5 时，约为 16.69%。
 
 [Commons Math 3.6.1 · RealDistribution](https://commons.apache.org/proper/commons-math/javadocs/api-3.6.1/org/apache/commons/math3/distribution/RealDistribution.html)
 

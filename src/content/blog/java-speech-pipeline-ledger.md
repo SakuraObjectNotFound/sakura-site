@@ -9,7 +9,9 @@ draft: false
 summaryZh: "把切帧、分段、转写和播放串在一起，查清一句话在哪一步被重复或截断。"
 ---
 
-Record ten seconds of counting with “seven” at second five. Transcribe the first six seconds and the last six separately. The windows [0, 6) and [4, 10) cover ten distinct seconds. The recogniser processes twelve seconds because it sees the two seconds from 4 to 6 twice. If two sevens come back, put both local offsets on the recording clock and save the raw transcripts before deduplication.
+Record ten seconds of counting and say “seven” at second 5. Transcribe the first six seconds and the last six separately. The clips start at 0 and 4 seconds. The recogniser hears the two seconds from 4 to 6 twice.
+
+Suppose both transcripts have precise timings. One puts “seven” at second 5 and the other at second 1. Add back the clip starts. Both 0 + 5 and 4 + 1 point to second 5 of the recording. Keep both raw transcripts and flag words at overlapping times for review.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ai-workshop-audio-frames`, run `java Demo.java` and compare the result with `expected.txt`. The archive covers frame counts, windowing and error rates in the first three sections. The last section needs a real speech response and a client that can play it.
 
@@ -17,7 +19,7 @@ Record ten seconds of counting with “seven” at second five. Transcribe the f
 
 ## Two short packets make two complete windows
 
-I split 560 samples into packets of 280. Neither reaches a window of 400 on its own, yet the recording yields two frames. How many old samples should a streaming implementation retain?
+Zoom in on the waveform. It’s recorded as a series of samples. This program takes 400 consecutive samples for a frame and moves the start forward by 160 for the next one. Split 560 samples into two packets of 280. Neither holds a whole frame, yet together they hold two. How much of the first packet should we keep?
 
 ```java
 class Demo {
@@ -52,7 +54,7 @@ frame 320
 keep 240
 ```
 
-Emitting a frame advances by 160. After the second packet the next start is 320, so samples 320 through 559 remain useful. The third packet completes that window. Discarding 400 after every frame gets the first frame right and then shifts the timeline.
+The first three lines count whole frames in recordings of 399, 400 and 560 samples. Then comes `keep 280`. Save the entire first packet. When the second arrives, frame one takes samples 0 through 399 and frame two takes 160 through 559. The next starts at 320, so save samples 320 through 559, all 240 of them. A third packet of 160 brings the count back to 400.
 
 I vary packet boundaries and compare all frame starts with an offline pass. Under the stated no-padding policy the final 240 samples do not form a frame. A padded tail would need its own marker.
 
@@ -62,7 +64,7 @@ Complete example · `java-ai-workshop-audio-frames/Demo.java`
 
 ## When the last window fits exactly
 
-A footer keeps taking two places in the search results. Reproduce the split on a document of 224 tokens. Use a window of 128 with an overlap of 32 and write down each half-open interval.
+Text can carry an overlap too. Suppose we index a transcript and its last passage keeps taking two places in search results. Try a 224-token document with chunks of up to 128 and an overlap of 32. Write down each range. Here `0..128` includes positions 0 through 127, leaving out the right endpoint.
 
 ```java
 int size = 128, length = 224;
@@ -114,7 +116,9 @@ System.out.println((20 + inserted) + " " + inserted/20.0);
 45 1.25
 ```
 
-A clip average gives the short command half the weight. Pooling edits gives it only two percent of the reference words. In the last example all twenty reference words survive and twenty-five more appear. Edit counts can exceed reference length, which allows WER above one.
+Word error rate (WER) counts substitutions, deletions and insertions and divides by the number of words in the reference. Average the two rates and the short command gets half the weight, giving about 25.51%. Pool the recordings and it’s two errors in a hundred words, or 2%.
+
+In the last line all 20 reference words survive and 25 more appear, making 45. The denominator is still 20. The result, 25 ÷ 20 = 1.25, shows how WER can exceed 100%.
 
 For command-driven products I also track exact command matches. A long interview cannot press the right button for a failed command. Freeze punctuation, number handling and tokenization before comparing either aggregate.
 

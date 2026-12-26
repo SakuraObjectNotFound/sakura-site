@@ -9,9 +9,16 @@ draft: false
 summaryZh: "从按文档拆样本到逐题配对，找出重复片段和平均数掩盖的退步。"
 ---
 
-The old system hits questions A through D. The new one hits C through G. Four becomes five, yet two questions regressed. Group the seven by source. If E, F and G all paraphrase one page of the manual, that one-point gain deserves a second look.
+Ask the same seven questions before and after the change. The old system got A through D right. The new one got C through G right. Circle the questions they have in common.
 
-Pair the outcomes by question. Two stayed correct, two regressed and three improved. None of these seven failed in both runs. If E, F and G come from one page, the three gains cover one source. The old version may already have found it through a different question. Compare the two sets of distinct sources to see whether coverage grew.
+| Outcome | Questions | Records to check |
+| --- | --- | --- |
+| Both correct | C, D | Which pages did each version cite? |
+| Newly wrong | A, B | Where did the old source page rank this time? |
+| Newly correct | E, F, G | How many new pages did these answers use? |
+| Both wrong | None | — |
+
+We gained one correct answer. Did we find more material? Suppose E, F and G all draw on the same page. Write that page under each question and look it up in the old records for C and D. If C already used it, three new correct answers add no new page to the list. Match the manual title, revision and page number when comparing the lists.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-rag-split-by-doc`, run `java RagSplitByDoc.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -57,7 +64,7 @@ public class RagSplitByDoc {
 1
 ```
 
-The three filenames land in three folds. A shared family key puts them in one. Hashing can keep identical keys together, while the manifest supplies the translation and revision relationships. Appending question IDs would split related examples again.
+The first two numbers, 0 and 1, are group IDs for A and B. The last two numbers, 3 and 1, count groups occupied by the manuals. The three filenames happen to land in three groups. Give them all the key `returns` and the translation and old edition stay with the original. The program only sees the key you supply. Record that relationship in the inventory first. Adding a question ID to the key would split the family again.
 
 For transfer from Chinese to English, design a separate cross-language test. Report transfer on familiar material apart from generalization to previously unseen manuals.
 
@@ -181,7 +188,9 @@ for (var small : List.of(List.of(true,false), List.of(true,true), List.<Boolean>
 0 0.800 0.800
 ```
 
-With equal language weights a single B example carries a quarter of the total. Pooling queries moves the score by about one percentage point. The ordinary-looking 0.800 on the last line covers A alone. B's outcome is unknown.
+Column one counts questions in language B. Column two is a macro average, giving each language half the weight. The first row gives (80% + 50%) ÷ 2 = 65%. One more correct answer in B gives (80% + 100%) ÷ 2 = 90%. Column three gives each question one vote. Going from 81/102 to 82/102 moves it by about one percentage point.
+
+Both averages end at 80% in the last row. Check column one. None of B’s questions loaded.
 
 Show per-language sample counts and the included languages beside the trend. Add independent questions for B and rerun the old ones separately to distinguish changes in difficulty from changes in the system.
 

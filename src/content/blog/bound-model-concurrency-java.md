@@ -69,7 +69,11 @@ public class ModelGate {
 }
 ```
 
-The three lines should read `second rejected`, `first finished` and `third admitted`, in that order. The first latch tells the main thread that the call has started. The second determines when it can finish. There is no sleep interval to tune. To test failure, replace the first call's return statement with an exception and catch `ExecutionException` around `first.get()`. The third call should still succeed because of the release in `finally`.
+The first line says `second rejected`, followed by `first finished` and `third admitted`. How did the second request get ahead of the first?
+
+The first request takes the sole permit from the semaphore `slots`, signals `entered` and pauses at `finish.await()`. When the second request tries to take a permit, `tryAcquire()` returns `false` immediately. The main thread prints the rejection before letting the first call finish. That call returns the permit with `release()` in `finally`, making room for the third.
+
+Try replacing `return "first finished";` with `throw new Exception("failed");`. Catch `java.util.concurrent.ExecutionException` around `first.get()` and continue. The third call should still get in.
 
 ## Connect a model client
 

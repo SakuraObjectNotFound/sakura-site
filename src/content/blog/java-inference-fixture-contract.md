@@ -15,7 +15,9 @@ A team moves inference to different hardware. Both services return `[0.75, 0.25]
 
 ## Make each failure identify itself
 
-A fixed ticket should yield scores for keep and review, in that order. Our reference is 0.75 and 0.25. The exercise allows an absolute difference of 0.001 per score once the labels and dimensions match.
+Use one fixed ticket. Column one, `keep`, means retain the item. Column two, `review`, sends it for review. The reference scores are 0.75 and 0.25 with an absolute tolerance of 0.001 each. The adapter is the code that hands those columns from the service to the application.
+
+We’ll give it four hand-written responses. You can run this without a model. Follow `check` down to the first problem. If an early check fails, the method never compares the scores.
 
 Save as `FixtureCheck.java` and run `java FixtureCheck.java` with JDK 17.
 
@@ -44,7 +46,7 @@ public class FixtureCheck {
 }
 ```
 
-Expect `pass`, `labels`, `shape` and `value`. The second fixture keeps both numbers and swaps the labels. The third drops a column. The last tests the comparison with NaN.
+Both scores in the first response differ by 0.0001, within tolerance, so it prints `pass`. The second keeps the reference numbers in place but swaps the names, giving `labels`. The third has both names but only one score. That count mismatch gives `shape`. The last puts NaN (Not a Number) in the first slot. It clears the first two checks and stops at `value`.
 
 ## Take the last condition apart
 

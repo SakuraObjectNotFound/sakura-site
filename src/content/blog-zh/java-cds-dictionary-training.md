@@ -14,7 +14,9 @@ draft: false
 
 ## 保持 JAR 不变，只改训练路径
 
-新建一个目录，把程序存为 `WarmTerms.java`。在 PowerShell 中执行下面的命令。打包时用单引号保护内部类名中的美元符号。两次建立归档的命令中，只有第二次给程序传入了 `skip`，让它在调用词典之前退出。
+新建一个目录，把程序存为 `WarmTerms.java`。下面的 PowerShell 命令里有四次 `java`。带 `ArchiveClassesAtExit` 的两次是训练，退出时把这趟运行加载的可归档类存进 `.jsa` 文件。带 `SharedArchiveFile` 的两次才是我们要比较的启动，分别读上一趟留下的归档。
+
+只有生成 `skip.jsa` 时才传入 `skip`，让程序在查词典之前退出。读两份归档时都要查词典。打包命令里的单引号用来保护内部类名中的美元符号。
 
 ```java
 import java.util.List;

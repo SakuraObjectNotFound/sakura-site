@@ -49,7 +49,7 @@ System.out.println(zone.getRules().getValidOffsets(gap).size());
 0
 ```
 
-The two autumn readings are an hour apart in UTC. The spring entry lies in the skipped interval and has zero valid offsets. A date and a clock reading can describe two instants, or none.
+The offset `-04:00` puts the local clock four hours behind Coordinated Universal Time (UTC). Add four hours to 01:30 and you get `05:30:00Z` in the first line. Z means UTC. With `-05:00` you add five hours. The same clock reading now represents a moment a full hour later. The final 0 counts the valid offsets for 02:30 on March 10. The clock skipped that time in spring.
 
 For an event that already happened I keep the instant and original zone. For a booking I offer both offsets during a repeat and request a different time in a gap. I bound daily reports by consecutive local midnights and assign the end boundary to the next day.
 
@@ -123,7 +123,9 @@ class Demo {
 0 1 0
 ```
 
-The third column measures the error of the mixed convention. Both fractional negative times jump forward one second. Exactly minus one second passes, which makes it a poor sole regression test. Moving the remainder to 999 also requires borrowing a second from the quotient.
+The first three lines give whole seconds only. The first instant, one millisecond before the epoch, falls in second −1. The next four lines have three columns each, giving the whole second, the millisecond offset and the error in milliseconds.
+
+Find `-1 999 1000`. The input was −1 millisecond, which we can write as −1000 + 999. Java integer division gives 0 for `-1 / 1000`. Pair that 0 with 999 and we jump from one millisecond before the epoch to 999 after it, a full second late. A test at exactly minus one second would miss this bug.
 
 I check both round-trip equality and the offset range. A permissive consumer can normalize negative offsets and pass a round trip even though the next system refuses that representation.
 
@@ -225,7 +227,7 @@ Complete example · `java-workshop-floor-bucket/Demo.java`
 
 ## Further practice · Three occupants of the same slot
 
-An eight-slot array retains recent messages. A reader asks for sequence two after a full lap, when slot two holds message ten. I keep one extra number per slot to identify the write that produced its contents.
+An eight-slot array holds the latest messages. Message 2 goes into slot 2. One lap later 10 takes its place. Another lap and 18 overwrites 10. Just then a reader asks for message 2. How can the program tell it’s missing when the slot is full?
 
 ```java
 long[] tag = new long[8];

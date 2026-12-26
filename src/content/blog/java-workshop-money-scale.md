@@ -101,7 +101,9 @@ fractional cent
 outside int
 ```
 
-The extra digit of 1.250 contributes zero. Scaling 1.255 produces 125.5, which requires an explicit fractional-cent policy. The final amount is exact and needs a wider field. A truncating conversion could hide both failures.
+The first two lines check for fractions. Scaling `1.250` yuan gives 125.0 cents. Drop the trailing zero and the value fits an integer column. Scaling `1.255` gives 125.5 cents. That half cent needs a decision, so the program prints `fractional cent` and skips the conversion.
+
+The next two lines check range. At `21474836.47` yuan the total is 2,147,483,647 cents, exactly the largest signed 32-bit integer. One cent more gives 2,147,483,648. It is still a whole number, but `intValueExact()` cannot represent it. The program prints `outside int`. This amount needs a wider column. A truncating conversion could hide both errors.
 
 I also test a negative reversal for sign and unit preservation. A value already expressed in cents can pass every integer check after an accidental second multiplication by one hundred.
 

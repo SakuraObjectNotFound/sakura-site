@@ -73,7 +73,9 @@ On Python 3.12.3, leaving out the access log, standard output reads as follows.
 200 b'edition two'
 ```
 
-On the first request the client gets the body and its ETag. On the second it returns that tag in `If-None-Match`. The server confirms the representation is unchanged. The empty bytes are the body transferred this time. A real cache would display the body it stored earlier. Our demonstration client remembers only the tag.
+Focus on the middle line, `304 b''`. Clear the page on the strength of those empty bytes and the reader gets a blank screen.
+
+The first response contains `edition one` and an `ETag` identifying that version. The client puts the tag in `If-None-Match` on the second request. In effect it says, “I have this version. Send the page if it has changed.” The server checks, finds no change and returns 304 with zero body bytes. A cache would show the stored copy of `edition one`. This little client keeps only the tag and skips storage and display.
 
 On the third request the bytes have changed. The digest changes too, so the server returns a full new body. The example covers GET with one exactly matching tag. A production implementation also deals with lists, weak comparison, wildcards and content negotiation. Leave that work to an HTTP implementation.
 

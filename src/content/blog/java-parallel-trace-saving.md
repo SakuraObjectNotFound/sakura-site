@@ -43,7 +43,9 @@ public class TraceSaving {
 | Cut profile time by 40 | 150 | 120 | 0 |
 | Cut search time by 40 | 150 | 100 | 20 |
 
-The `work` column adds stage durations, including any waits. CPU consumption needs its own measurement. The second change brings search down to 50 ms. The 70 ms profile lookup now determines when rendering begins.
+In the last row, search finishes at 60 ms. The profile arrives at 80 ms. That uses up 20 of the 40 ms we saved on search. Rendering starts at 80 ms and the card appears at 100 ms.
+
+The `work` column adds stage durations, including any waits. CPU consumption needs its own measurement.
 
 ## Check a real trace
 

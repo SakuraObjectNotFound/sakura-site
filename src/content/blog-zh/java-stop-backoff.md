@@ -14,6 +14,8 @@ draft: false
 
 ## 让工作线程先报到
 
+关掉页面，后台怎么知道？这得由应用把停止信号交给正在执行搜索的任务。实验从这一步开始。主线程等到第一次尝试已经记账，才用 `job.cancel(true)` 模拟按下停止。工作线程还会不会再把 `attempts` 加一？
+
 保存为 `StopRetry.java`，用 JDK 17 运行 `java StopRetry.java`。
 
 ```java

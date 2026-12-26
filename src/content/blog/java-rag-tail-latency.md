@@ -8,7 +8,9 @@ summaryZh: "拿二十次请求和两个超时重算 p95，再把两台机器的�
 firstPublished: 2026-12-12
 ---
 
-Three requests finish quickly and the fourth takes much longer. Which observed time appears at p95? Sort the four measurements and apply the stated nearest-rank rule so someone else can reproduce the chart.
+Four people ask the same question. Three get quick replies and the fourth waits a long time. To say “at least 95% got their answer by this time”, can we leave out the fourth person?
+
+Here we use the nearest-rank method for the 95th percentile (p95). Sort the four times from shortest to longest. Find the earliest time by which at least 95% of requests have finished. Save the program as `RagTailLatency.java`.
 
 ## Java 17 · `java RagTailLatency.java`
 
@@ -40,13 +42,13 @@ public class RagTailLatency {
 40
 ```
 
-Sort to 5, 10, 15 and 40. Rounding the rank upward selects the second item for p50 and fourth for p95.
+Sorted, the times are 5, 10, 15 and 40 ms. For p50, `4 × 0.50 = 2`. The second value is 10. For p95, `4 × 0.95 = 3.8`. Three observations cover just 75%, so round up to the fourth, 40. Java lists start at index 0, which explains the subtraction of 1 before `get`.
 
 ## A one-line change that makes p95 beautiful
 
 Prepare twenty synthetic requests for one service. The first eighteen take 100 milliseconds apiece, the nineteenth takes 900 and the last takes 1,200. Set the deadline at 1,500 milliseconds and all twenty succeed. Nearest-rank p95 selects the nineteenth observation, 900 milliseconds.
 
-Tighten the deadline to 500 milliseconds. Assume the others are unaffected and the last two terminate exactly at the cutoff. Among successful requests the eighteenth of eighteen now gives a p95 of 100 milliseconds. The report shows a ninefold improvement. Readers received eighteen complete answers where they once received twenty.
+Tighten the deadline to 500 milliseconds. Assume the others are unaffected and the last two terminate exactly at the cutoff. Count only successes and `18 × 0.95 = 17.1`. Round up to observation eighteen, which took 100 milliseconds. The report shows a ninefold improvement. Readers received eighteen complete answers where they once received twenty.
 
 | Measure | 1,500 ms cutoff | 500 ms cutoff |
 |---|---:|---:|

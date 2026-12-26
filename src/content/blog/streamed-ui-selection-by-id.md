@@ -44,7 +44,9 @@ console.log(trips.get(chosen)?.id ?? "choose again");
 
 The first line prints `T3 R7`. One is the current cheapest service. The other is the train recorded at click time. The next line prints 85 because R7 received a new price. Finally the selection needs attention because the offer disappeared.
 
-To reproduce the bug, store only the row number 0 when the passenger clicks. After T3 arrives, look up `rows()[0].id` at confirmation time. The same row number now resolves to T3. In the UI, use `row.id === chosen` to draw the tick. Read the current fare from the record.
+To reproduce the mix-up, keep `chosen`. On the next line, save the row number too with `const position = 0;`. After `arrive("T3", 70);`, add `console.log(rows()[position].id, chosen);`. The same click gives T3 by position and R7 by train ID.
+
+When drawing the tick, use `row.id === chosen`, where `row` is the train record being displayed. Read the current fare from that record too.
 
 ## Give the confirmation button a stricter contract
 

@@ -9,7 +9,9 @@ draft: false
 summaryZh: "从 Liquid AI 公布的手机数据出发，动手算两轮解码。一次接受更多候选，有时反而让用户多等了一会儿。"
 ---
 
-I put a puzzle in two simulated logs. A accepts two and a half candidates per round on average. B accepts four. That favours B. Bring in a stopwatch and A delivers 70 tokens per second while B delivers 62.5. Both counts are correct. Time changes the ranking.
+In these simulated logs A and B each run for two rounds. A small model drafts a continuation and a larger model checks how much it can use. This is speculative decoding. We count tokens, the pieces of text a model works with. A word can take several tokens.
+
+A gets 2.5 draft tokens accepted per round on average and B gets 4. Yet A delivers 70 tokens per second and B only 62.5. Where does the time go?
 
 ## Read the phone result in context
 
@@ -32,7 +34,7 @@ A runs at 200 tokens per second in the first round and about 26.7 in the second.
 
 ## Print both averages
 
-Save the file as `DraftLedger.java` and run `java DraftLedger.java` with JDK 17. The rounds run sequentially and their intervals are disjoint. The mean column averages the individual rates. Overall covers the entire interval.
+Save as `DraftLedger.java` and run `java DraftLedger.java` with JDK 17. Check `accepted` for A. Divide the 4 + 1 accepted tokens by two rounds to get the opening figure of 2.5, or by all 12 proposals to get the 41.7% printed here. The rounds run in sequence so their times add up. `mean` averages the individual rates and `overall` covers the entire run.
 
 ```java
 import java.util.*;
@@ -74,7 +76,9 @@ B accepted=66.7% tokens=10 time=160ms mean=66.7 overall=62.5
 
 ## When does a larger draft tree pay off?
 
-Start from A. Verifying extra branches might deliver two more tokens for a total of nine. To sustain 70 tokens per second, nine tokens have a budget of 9 ÷ 70 seconds, about 128.57 milliseconds. The extra work gets about 28.57 milliseconds. Set the controls above to nine tokens and 129 milliseconds and watch the result drop below the original rate.
+B delivers 3 more tokens than A but takes an extra 60 milliseconds. At A’s average rate, that much time would buy 4.2 tokens. That shortfall explains why B trails A.
+
+Suppose A checks more branches and delivers two extra tokens. To sustain 70 tokens per second, nine tokens have a budget of 9 ÷ 70 seconds, about 128.57 milliseconds. Subtract the original 100 milliseconds and the extra work gets about 28.57. Set the controls above to nine tokens and 129 milliseconds and watch the rate drop below the original.
 
 On a device I would record prompt, sampling parameters, model and quantisation versions, alternate the configurations and keep the later runs as the phone warms up. If drafting overlaps verification, take elapsed time from start and end readings on one monotonic clock. Track first-token latency and total response time separately, especially for short answers.
 

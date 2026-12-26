@@ -53,7 +53,7 @@ true
 false
 ```
 
-The line amounts total 400 cents. Changing only the printed total isolates the consistency check.
+The lines add up to 400 cents. The second bill is a cent off, but `false` can’t tell us which figure was copied incorrectly. Try 124 and 276 with a printed total of 400. The two mistakes cancel out and the check passes. To trace them we’ll need the original line for each number.
 
 <span id="case-java-extraction-duplicates"></span>
 
@@ -120,7 +120,7 @@ public class RequiredFields {
 [vendor, amount]
 ```
 
-Contract order determines the report order. A blank vendor and an absent amount both surface in the second case.
+The first `[]` means nothing is missing. In the second record the vendor is a space and the amount key is absent. `getOrDefault` supplies an empty string for the missing amount and `isBlank` catches both fields. Now change `"8"` to `"eight yuan"` in the first record. The missing list stays empty. Whether the next program can read that amount is still an open question.
 
 <span id="case-java-unknown-boolean"></span>
 
@@ -156,7 +156,7 @@ declined
 unknown
 ```
 
-A negative answer is explicit. An empty field leaves evidence missing, allowing separate follow-up and opt-out handling.
+An explicit `no` records a refusal. An empty string falls through to `default`, as does wording the program doesn’t recognise. On A17 we’d likewise distinguish an empty gift field from an explicit “not a gift”.
 
 <span id="case-java-quantity-units"></span>
 
@@ -193,7 +193,7 @@ public class QuantityUnits {
 review
 ```
 
-Whole centimetres scale by ten. Inches have no supported conversion here and produce a review marker.
+`12 cm` becomes 120 millimetres. There’s no branch for `inch`, so that goes to review. A17’s boxes pose an extra problem. Centimetres always convert to millimetres by the same factor. The 12 items per box came from this invoice and may change with the product.
 
 <span id="case-java-iso-dates"></span>
 
@@ -231,7 +231,7 @@ true
 false
 ```
 
-Parsing checks the combination of year, month and day. The second input fails calendar validation before a date object exists.
+February 29 fits the 2024 calendar but has no place in 2026. If the original said 2024 and the model copied a different leap year, this check would still pass.
 
 <span id="case-java-evidence-span"></span>
 
@@ -263,7 +263,7 @@ true
 false
 ```
 
-The first quotation occurs contiguously. Adding “free” introduces a promise the document does not contain.
+`Returns within 30 days` contains `30 days` but lacks `free returns`. Now try a hypothetical source, `No free returns`. The program accepts the last two words as an exact match, yet quoting them alone would reverse the promise.
 
 <span id="case-java-citation-ids"></span>
 

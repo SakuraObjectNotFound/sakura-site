@@ -9,9 +9,9 @@ featured: false
 draft: false
 ---
 
-A reply takes eight seconds to finish. Deliver the opening words as they arrive so the reader can start, and carry cancellation upstream when the tab closes. Both events belong in the design of a streaming endpoint.
+The word “完成” (complete) has appeared on screen. The browser is still waiting. What is it waiting for?
 
-This Spring Boot example turns Spring AI’s `Flux<String>` into Server-Sent Events (SSE). The browser needs to display each fragment and distinguish a completed answer from a dropped connection.
+Suppose a model takes eight seconds to finish an answer. Spring AI supplies a sequence of text fragments as a `Flux<String>`. Spring Boot sends each fragment as a server-sent event (SSE), so the browser can display it as it arrives. Readers can start early. If they close the window, cancellation should travel back to the generator.
 
 [Download the local exercises](/downloads/spring-labs-35d625af.zip). Use JDK 17 and Maven 3.9. In the directory containing `pom.xml`, run `mvn package`, then `java -jar target/spring-labs-1.0.0.jar`. Wait for `READY` and open the local demo at `http://127.0.0.1:8080/`. It binds to the loopback interface and uses four fixed fragments. The first build needs the dependencies, but running the exercise needs no API key.
 
@@ -34,7 +34,9 @@ event:done
 data:{"text":""}
 ```
 
-SSE is a good fit because it is one-way, text-based, and works through most proxies. If you need bidirectional traffic, use WebSocket instead.
+Count the events separated by blank lines. There are five. The newline and “完成” in the fourth event are part of the reply. The fifth event is named `done` and its `text` field is empty. Even if we change the fourth fragment to “See you soon”, the browser still waits for the fifth event to confirm a clean finish.
+
+SSE fits this one-way flow of text from server to browser. Consider WebSocket when both ends need to send messages at any time over the same connection.
 
 ## Dependencies
 
@@ -142,7 +144,7 @@ The initial servlet thread can return while the application waits for more text.
 
 ## The proxies that break streaming
 
-The code can be correct and the stream can still arrive as one blob. Check these in order:
+Watch when each fragment arrives in a terminal connected directly to the application. Repeat through the usual proxy. If the text matches but the timing differs, check the following points.
 
 ### Nginx
 
@@ -167,7 +169,7 @@ SSE works through Cloudflare, but make sure the response is not cached and the o
 
 ### Spring
 
-Do not wrap the `Flux` in a `ResponseEntity<String>`, a `Mono<String>`, or anything that collects the stream. Return the event stream and let the framework handle framing.
+Check whether a step collects the fragments into a single string for a `ResponseEntity<String>` or `Mono<String>`. If that string is ready only after the last fragment arrives, all the earlier fragments have to wait too.
 
 ## Error handling and cancellation
 
@@ -177,13 +179,13 @@ Do not wrap the `Flux` in a `ResponseEntity<String>`, a `Mono<String>`, or anyth
 
 ## What streaming does not fix
 
-Streaming improves perceived latency, not total cost or answer quality. It also makes logging harder: you now need to assemble the final response if you want to store it. Decide up front whether you store partial output, final output, or both.
+After trying the interrupted stream, look at the chat history. Should `Spring AI` still be there after a reload? If so, save the interruption marker with the text. If history is reserved for finished replies, wait for `done` and check the model’s finish reason.
 
-For a chat UI, stream. For a batch job or an API that returns JSON, do not add SSE just because it looks modern; a normal response is easier to test and operate.
+While the reader is already on the first sentence, the model is still generating the rest. Measure total cost and answer quality separately. A batch job that needs a complete JSON document before it can start may do just as well with a single response.
 
 ## Next
 
-The next step is usually tool calling: letting the model query your Spring services instead of guessing. That is the next article.
+If the stream says “shipped”, how do we know? The next exercise checks the order service.
 
 ## Related
 

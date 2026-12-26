@@ -9,7 +9,11 @@ draft: false
 summaryZh: "把构造、排序、键的相等性和舍入时点放进同一份对账练习。"
 ---
 
-Three charges of 0.005 each round individually to 0.00 under HALF_EVEN at two places. Sum first and 0.015 rounds to 0.02. Change the last line to 0.010 and the line-first total becomes 0.01 while the other stays 0.02. One changed row produces a one-cent gap. Establish the contractual rule before inspecting Java.
+Each of three charges is 0.005, exactly half a cent. Which way should the till round it?
+
+With `HALF_EVEN`, pick the nearest whole cent. In a tie, pick the even number. Half a cent sits between 0 and 1, so each line rounds to 0. Add those lines and we collect nothing. Add the original charges first and the total is 0.015. One and a half cents sits between 1 and 2, so this time we collect 2 cents.
+
+Change the last charge to 0.010. Rounding each line now brings in 1 cent and rounding the total still brings in 2. Both paths use the same rule. Before inspecting Java, check when the contract calls for rounding.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-workshop-decimal-exact`, run `java Demo.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -84,7 +88,9 @@ for (var p : prices) {
 10.00 false
 ```
 
-Stream distinct uses equality. The sorted set treats a comparison of zero as a matching entry. The bigger surprise is the third label. All three print identically, yet the last one fails because the threshold saw the original value before display rounding.
+The counts of 3 and 2 turn on `10.0` and `10.00`. The stream’s `distinct` uses `equals`, which takes the decimal places into account and keeps both. In the `TreeSet` the two tens compare as equal and only one survives.
+
+Now look at the three price tags. All read 10.00. The last item cost 9.999 before display rounding. That original price is what the promotion checks.
 
 I put 9.999 in the acceptance test and ask which price governs the offer. Switching the comparison to the displayed value flips the third decision. Store the chosen basis with the result so a later reconciliation can repeat it.
 
