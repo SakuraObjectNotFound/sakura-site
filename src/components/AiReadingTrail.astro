@@ -1,0 +1,29 @@
+---
+import { getEntry } from 'astro:content';
+import { readingOrder, labSteps } from '../data/ai-reading-order';
+interface Props {slug:string;zh:boolean}
+const {slug,zh}=Astro.props;
+const t=(a:string,b:string)=>zh?a:b;
+const root=zh?'/zh/':'/';
+const current=readingOrder(slug);
+const next=current?.slugs[current.index+1];
+const nextPost=next?await getEntry(zh?'blogZh':'blog',(zh?'zh/':'en/')+next):undefined;
+if(next&&(!nextPost||nextPost.data.draft))throw new Error('Missing AI reading '+next);
+const lab=labSteps[slug];
+const labels:Record<string,string>={
+    'context-fit':t('上下文预算','Context budget'),cosine:t('向量相似度','Cosine similarity'),
+    softmax:t('采样温度','Sampling temperature'),topk:t('选取前 K 条','Rank the top K'),
+    'paired-pass':t('双语逐单对比','Compare paired outcomes'),'field-check':t('字段缺失与空值','Missing and null fields'),
+    recall:t('检索召回率','Retrieval recall')
+  };
+---
+{current&&<nav class="more-in-shelf" aria-label={t('继续阅读','Read on')}>
+  <a href={root+'ai/'+current.href}>{t('本组目录','Series index')} · {current.index+1} / {current.slugs.length}</a>
+  {nextPost&&<a href={root+'blog/'+next+'/'}>{t('接着读','Read next')} · {nextPost.data.title} →</a>}
+  {lab&&<a data-practice-link href={root+'ai/lab/code/#'+lab}>{t('动手练习','Try it')} · {labels[lab]} →</a>}
+</nav>}
+<style>
+.more-in-shelf{display:flex;flex-wrap:wrap;gap:.65rem 1.25rem;margin:1.6rem 0 1rem;padding:1rem 0;border-block:1px solid var(--desk-line);font:600 .95rem/1.6 var(--desk-sans)}
+.more-in-shelf a{color:var(--desk-green);padding:.25rem 0;text-decoration:none}
+.more-in-shelf a:hover{text-decoration:underline}
+</style>

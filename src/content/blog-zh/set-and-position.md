@@ -1,5 +1,5 @@
 ---
-title: "名单上明明有这个人，为什么 Python 还说找不到 add？"
+title: "Java 和 Python 怎么点名？从一声没说清的 add 讲起"
 description: "从一次点名学会 Python set、enumerate 和 Java HashSet。看懂方法前面那个点，也看懂下标和编号为什么不能混用。"
 pubDate: "2026-12-27"
 tags: ["Python", "set", "enumerate", "Java", "HashSet"]
@@ -10,6 +10,8 @@ draft: false
 门口有两本册子。一本是报名名单，一本是领过资料的人。有人喊了一声“加进去”。加哪本？写 `add(42)` 就像只喊了这一声。如果没有这个名字的独立函数，Python 会回一句 `NameError`。
 
 ## 谁拿着笔
+
+<span id="example-python" class="example-anchor"></span>
 
 ```python
 guests = set()
@@ -26,6 +28,8 @@ for seat, number in enumerate([51, 42, 83]):
 第二行输出是 `1 42`。`enumerate` 依次送出一对数。第一对是 0 和 51，第二对是 1 和 42，第三对是 2 和 83。`in` 在循环头里负责从一串东西中取，在 `if` 里负责问某个东西在不在。想告诉朋友坐哪里，就得报 1，报 42 只会让他拿着胸牌继续找座。
 
 ## Java 也能问同一个问题
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 import java.util.HashSet;

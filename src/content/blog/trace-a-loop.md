@@ -16,6 +16,8 @@ In the lab, `solve` is a function waiting for the tester to call it. The tester 
 
 For this example, call the changes `coins` and the balance `cash`. The names are yours to choose. Be consistent when using them.
 
+<span id="example-python" class="example-anchor"></span>
+
 ```python
 def close_till(coins):
     cash = 10
@@ -35,6 +37,8 @@ The `def` line names the procedure. The last line calls it. The square brackets 
 Try an empty list, `[]`. The original returns the opening ten. With the return inside the loop, the loop runs zero times and the function reaches its end, giving you `None`. That test is easier than counting spaces on a screen.
 
 ## Java uses braces for doors
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 class Till {

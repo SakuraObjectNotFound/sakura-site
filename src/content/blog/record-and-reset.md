@@ -25,6 +25,8 @@ An overwritten value is gone. With just the first window, zero after a loss look
 
 Consider a smaller action. You have three tickets. A win adds two and a loss costs one. Run either version on the scratchpad for a single game.
 
+<span id="example-python" class="example-anchor"></span>
+
 ```python
 tickets = 3
 win = 0
@@ -34,6 +36,8 @@ else:
     tickets = tickets - 1
 print(max(0, tickets))
 ```
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 class Tickets {

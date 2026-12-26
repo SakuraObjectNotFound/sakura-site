@@ -1,6 +1,8 @@
+import aiFigures from './ai-figures.json';
 import energy from './energy-figures.json';
 export type Frame=[string,string,string,string];
 export const diagrams:Record<string,Frame[]>={
+ ...aiFigures as Record<string,Frame[]>,
  ...energy as Record<string,Frame[]>,
  'trace-a-loop':[
     ['10 元','开门，第一位顾客还没来。','10 coins','Open the drawer before the first sale.'],

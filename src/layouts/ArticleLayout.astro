@@ -2,6 +2,7 @@
 import { workbenches } from '../data/tool-workbenches';
 import MailLab from '../components/MailLab.astro';
 import { paths } from '../data/paths';
+import AiReadingTrail from '../components/AiReadingTrail.astro';
 import EnergyTrail from '../components/EnergyTrail.astro';
 import {energyPart} from '../data/energy';
 import LessonMap from '../components/LessonMap.astro';
@@ -105,6 +106,12 @@ const jsonLd = {
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
         {lesson?.id==='mail' && <MailLab {lang}/>}
         <ScienceLab lang={lang} slug={slug} />
+        {['trace-a-loop','record-and-reset','set-and-position'].includes(slug)&&
+          <nav class="example-choice" aria-label={zh?'直达代码示例':'Jump to a code sample'}>
+            <span>{zh?'直达示例':'Jump to code'}</span>
+            <a href="#example-java">Java ↓</a>
+            <a href="#example-python">Python ↓</a>
+          </nav>}
         <LessonMap {slug} {zh} />
         <ReaderFigure {slug} {zh} />
         <div class="prose"><slot /></div>
@@ -118,6 +125,7 @@ const jsonLd = {
         </a>)}
         {tool && <a class="post-practice" href={base+'/tool/'+tool.id+'/'}>{zh?'打开工具':'Open tool'} · {tool.title[zh?0:1]} →</a>}
         {!lesson && <LessonLink {lang} href={'blog/'+slug+'/'} practice={matched.length>0}/> }
+        {ai&&!lesson&&<AiReadingTrail {slug} {zh}/>}
         {energy&&<EnergyTrail {slug} {zh}/>}
         <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">
@@ -154,6 +162,12 @@ const jsonLd = {
     .post :global([id^="case-"]) { display: block; scroll-margin-top: 6rem; }
   </style>
 </BaseLayout>
+<style>
+.example-choice{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin:1rem 0;color:var(--desk-text);font:600 .95rem/1.45 var(--desk-sans)}
+.example-choice a{color:var(--desk-green);text-decoration:none;background:var(--desk-side);padding:.55rem .85rem;border:1px solid var(--desk-line);border-radius:10px}
+.example-choice a:hover{text-decoration:underline}
+:global(.prose .example-anchor){display:block;scroll-margin-top:calc(var(--bar) + 34px)}
+</style>
 <script>
  import { practiceHref, practiceLanguage } from '../lab/practice-language';
  if(new URLSearchParams(location.search).get('study')==='solo'){

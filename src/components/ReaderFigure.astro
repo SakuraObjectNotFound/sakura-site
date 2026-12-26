@@ -33,6 +33,28 @@ const scale=series? Math.max(...series.flat()):1;
     {barUnit&&<small>{zh?'每根柱表示一张表的结果':'Each bar shows one calculation'} · {barUnit}</small>}
     {series?.[0].length===2&&<small>{zh?'绿柱为当前，斜纹为最高':'Solid for current · Hatched for best'}</small>}
   </figcaption>
+  {slug==='ai-embedding-lost-glove'&&<svg class="vector-plot" viewBox="0 0 350 176" role="img"
+    aria-label={zh?'从同一原点出发，乙与来客方向重合，甲稍偏右，丙和丁都在横轴上。':'From one origin, B overlaps the query, A points further right, and C and D share the horizontal axis.'}>
+    <defs><pattern id="squares" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10V0H10" stroke="currentColor" opacity=".18" fill="none"/>
+    </pattern></defs>
+    <rect x="10" y="10" width="330" height="150" fill="url(#squares)"/>
+    <g fill="none" stroke="currentColor" opacity=".55"><path d="M20 10V140H340M110 20V140M140 50V140" stroke-dasharray="3 4"/></g>
+    <g fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 140L110 20l-9 4m9-4-1 10" stroke="var(--desk-green)"/>
+      <path d="M20 140L140 50l-10 1m10-1-4 9" stroke="var(--desk-red)"/>
+      <path d="M20 140H320l-8-4m8 4-8 4" stroke="var(--desk-blue)"/>
+      <path d="M20 140H170l-8-4m8 4-8 4" stroke="currentColor" stroke-dasharray="5 3"/>
+    </g>
+    <circle cx="20" cy="140" r="3.6" fill="currentColor"/>
+    <g font-size="13" font-weight="600">
+      <text x="120" y="23" fill="var(--desk-green)">{zh?'来客和乙':'Query and B'} [9, 12]</text>
+      <text x="149" y="54" fill="var(--desk-red)">{zh?'甲':'A'} [12, 9]</text>
+      <text x="14" y="160" fill="currentColor">0</text>
+      <text x="115" y="160" fill="currentColor">{zh?'丙':'C'} [15, 0]</text>
+      <text x="260" y="160" fill="var(--desk-blue)">{zh?'丁':'D'} [30, 0]</text>
+    </g>
+  </svg>}
   <ol style={'--steps:'+steps.length}>
     {steps.map(([title,description,name,detail],i)=><li>
       {series?<svg viewBox="0 0 96 68" aria-hidden="true" fill="none">
@@ -57,6 +79,7 @@ li:has(b):not(:last-child)::after{content:'';position:absolute;inset:13px -6px a
 strong{display:block;margin:.55rem 0 .25rem;font-size:1rem}
 li span{color:var(--desk-text)}
 svg{width:min(100%,130px);display:block}
+svg.vector-plot{width:min(100%,480px);margin:0 auto 1.3rem}
 @container(max-width:560px){
  ol{grid-template-columns:1fr}
  li{display:flex;gap:12px;align-items:flex-start}

@@ -24,6 +24,8 @@ draft: false
 
 换一个更小的动作。今天手里有 3 张券，赢了添 2 张，输了用掉 1 张。先只算一局。下面两段分别可以在自由编程里运行。
 
+<span id="example-python" class="example-anchor"></span>
+
 ```python
 tickets = 3
 win = 0
@@ -33,6 +35,8 @@ else:
     tickets = tickets - 1
 print(max(0, tickets))
 ```
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 class Tickets {

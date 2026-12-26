@@ -15,6 +15,8 @@ draft: false
 
 下面换个名字，用 `coins` 装变化，`cash` 记抽屉余额。这样的名字没有魔法，后面叫它的时候别叫错就行。
 
+<span id="example-python" class="example-anchor"></span>
+
 ```python
 def close_till(coins):
     cash = 10
@@ -34,6 +36,8 @@ print(close_till([5, -2, 4]))
 用空列表 `[]` 再试一次。正确位置会交回开张时的 10。如果交卷动作在循环里，空列表一次也不会进去，走到函数尾部会得到 `None`。这比盯着一屏空格数半天省事。
 
 ## Java 用括号画门
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 class Till {

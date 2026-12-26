@@ -9,6 +9,7 @@ import { isRecord } from '../data/series.mjs';
 import LabLinks from './LabLinks.astro';
 import AiPractice from './AiPractice.astro';
 import { sections, sectionOf, type Section } from '../data/ai';
+import { readingRank } from '../data/ai-reading-order';
 import { postSlug } from '../utils';
 
 interface Props { lang: 'en' | 'zh'; view?: string }
@@ -44,7 +45,8 @@ const topics = [
 ];
 const guides = posts.filter(p => p.data.ai?.kind === 'guide').sort((a, b) => a.data.pubDate.valueOf() - b.data.pubDate.valueOf() || a.id.localeCompare(b.id));
 const groups = topics.map(topic => ({
-  ...topic, entries: guides.filter(p => p.data.ai?.kind === 'guide' && p.data.ai.topic === topic.key),
+  ...topic, entries: guides.filter(p => p.data.ai?.kind === 'guide' && p.data.ai.topic === topic.key)
+    .sort((a,b)=>readingRank(postSlug(a))-readingRank(postSlug(b))),
 })).filter(group => group.entries.length);
 const tabIcons = {news:'newspaper',glossary:'book-open',handbook:'bookmark',lab:'square-terminal',roles:'list-checks',guides:'lightbulb'};
 const tabs = [
@@ -53,7 +55,7 @@ const tabs = [
 ];
 const learning = (['glossary', 'handbook', 'lab', 'roles'] as const).map(key => ({
   key, ...sections[key], posts: posts.filter(p => p.data.ai && sectionOf(p.data.ai) === key)
-    .sort((a,b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)),
+    .sort((a,b) => readingRank(postSlug(a))-readingRank(postSlug(b)) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)),
 }));
 const shelf = learning.find(item => item.key === view);
 const highlights = news.filter(item => !item.record);
@@ -113,7 +115,7 @@ const latest = highlights[0];
       </section>
     </div>}
     {!view && <section class="desk-shelves">
-      {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]}</a></h2><p>{item.intro[lang]}</p></div>)}
+      {learning.map(item => <div><h2><a href={base + item.key + '/'}>{item[lang]} · {item.posts.length}</a></h2><p>{item.intro[lang]}</p></div>)}
     </section>}
     {(view === 'news' || view === 'lab') && <LabLinks {lang} posts={posts} />}
     {view === 'lab' && <a class="lab-feature" href={base + 'lab/code/'}>
@@ -152,7 +154,7 @@ const latest = highlights[0];
           )}
           <a class="desk-more" href={base + 'month/' + month + '/'}>{label('查看本月全部 ' + entries.length + ' 条资料', 'Browse all ' + entries.length + ' entries')} →</a>
         </section>) : groups.map(group => <section id={group.key}>
-          <h2>{group.title}</h2>
+          <h2>{group.title} · {group.entries.length}</h2>
           {group.entries.map(post => <article class="desk-item">
             <h3><a href={prefix + '/blog/' + postSlug(post) + '/'}>{post.data.title}</a></h3><p>{post.data.description}</p>
           </article>)}

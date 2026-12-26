@@ -1,5 +1,5 @@
 ---
-title: "The guest is on the list. Why can’t Python find add?"
+title: "Taking attendance in Java and Python. Who did you ask to add a guest?"
 description: "Take attendance with Python sets, enumerate and Java HashSet. See who owns a method and why an index and an ID mean different things."
 pubDate: "2026-12-27"
 tags: ["Python", "set", "enumerate", "Java", "HashSet"]
@@ -11,6 +11,8 @@ summaryZh: "从一次点名学会 Python set、enumerate 和 Java HashSet。看�
 At the door there are two books. One holds registered guests. The other lists people who have collected a handout. Someone says “add them.” Which book? Writing `add(42)` makes much the same request. Unless a standalone function with that name exists, Python replies with `NameError`.
 
 ## Who holds the pen?
+
+<span id="example-python" class="example-anchor"></span>
 
 ```python
 guests = set()
@@ -27,6 +29,8 @@ for seat, number in enumerate([51, 42, 83]):
 The next line reads `1 42`. The pairs from `enumerate` are 0 and 51, 1 and 42, then 2 and 83. In the loop header `in` draws from a sequence. In the condition it tests membership. Tell a friend to sit in seat 1. Telling them 42 leaves them staring at their badge.
 
 ## Asking the same question in Java
+
+<span id="example-java" class="example-anchor"></span>
 
 ```java
 import java.util.HashSet;
