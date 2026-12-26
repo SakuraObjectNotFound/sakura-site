@@ -101,8 +101,8 @@ One more guard matters. Folding 324 entries into 58 guides legitimately shrinks 
 
 ## Reflection
 
-I’d miss those 2,142 experiments if they vanished from my bookmarks. I’d also hate to see them turn into 2,142 article fetches. I’d keep the old links working and give the crawler a separate list of current reading destinations.
+I’m happy to keep old links in my bookmarks. Then I picture 2,142 experiment records lining up in the fetch queue with the new articles. Suddenly I’m less keen to give each experiment a ticket of its own.
 
 ## A question to consider
 
-One article has failed to refresh for two days. Would you want the other new pieces to go live? What date would you put beside the older result?
+An editor corrects a calculation in an old article. The publication date stays the same. Two days of failed fetches leave the old number in the search snippet. If the other articles go live, what should happen to this result? Would the publication date alone tell readers what’s stale?

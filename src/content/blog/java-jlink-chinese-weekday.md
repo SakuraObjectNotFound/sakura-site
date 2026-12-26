@@ -53,8 +53,8 @@ To reproduce the second measurement, run `(Get-ChildItem local -File -Recurse | 
 
 ## Reflection
 
-Leave out a module and the image size promptly tells you how much you saved. Leave out Chinese and the program politely offers “Mon”. I’d ask the trimmed runtime to print 星期一 in an English environment before admiring the byte count.
+The byte count tells me straight away how much space I saved. Leave out a language and the program still gives me a perfectly polite “Mon.” Next time I’ll ask it to print 星期一 in an English environment before I admire the savings.
 
 ## A question to consider
 
-One package produces Chinese invoices, German dates and English emails. Which fixed example would you keep for each, and what text would you look for in the output?
+One application prints full weekday names on Chinese invoices, German calendars and English emails. Use the same Monday for all three. Does a passing English check tell you enough about the others? Which three outputs from the full runtime should go into the test for the trimmed one?

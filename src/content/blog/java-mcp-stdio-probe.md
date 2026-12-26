@@ -63,8 +63,8 @@ Both parties in this probe agree on a single fixed ping message, so a string com
 
 ## Reflection
 
-On a terminal, “ready” sounds reassuring. As the first line of a protocol exchange it can end the conversation. I’d label each line with stdout or stderr before putting the two streams on one screen. That way I can still see what the client received.
+The child process says a polite hello. Trouble is, the client expects the first protocol message. Move `ready` to standard error and the same greeting still reaches my terminal. This time the conversation can actually begin.
 
 ## A question to consider
 
-The same tool works in your IDE and stalls under a desktop assistant. What three observations would distinguish a wrong directory, a stray greeting and a request still waiting to be flushed?
+The tool still stalls under the desktop assistant. The log starts with `stderr: ready` and stdout stays empty. Can you blame the greeting this time? Which two events on the sending side would help distinguish a buffered request from one already flushed?

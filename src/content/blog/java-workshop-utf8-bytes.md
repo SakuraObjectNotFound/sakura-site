@@ -87,8 +87,8 @@ I keep three families of input. One fits exactly, one adds one ASCII byte, and t
 
 ## Reflections
 
-I can type the character 茶 but I can’t send it. With two bytes left I’d rather see “one byte short” than “one character remaining.” That cup of tea has been through enough on its way to Send.
+I can type 茶, but I can’t send it. With two bytes left, “one byte short” would be fair enough. Instead the box promises me one more character. I’ve carried that cup of tea all the way to Send and now I have to carry it back.
 
 ## A question to consider
 
-With six UTF-8 bytes left for the text, will 茶 and the cup emoji both fit? What else counts if the limit applies to the entire JSON message?
+The whole JSON message has a budget of 12 UTF-8 bytes. Use the same eight-byte empty wrapper as in the example. The text contains only 茶. Which fits, the literal character or its six-byte JSON escape? If both decode to the same text, why can’t we wait until after parsing to check the limit?

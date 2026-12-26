@@ -188,8 +188,8 @@ Give a test workflow two exits. A complete order generates a receipt. An order w
 
 ## Reflection
 
-“Get another number” is a tempting button after a restart. But 42 may already be assigned, just one local write short of appearing in the ledger. I’d put the last request before the crash beside the first lookup after it, before one article gets two numbers.
+“Get another number” is a tempting button after a restart. But 42 may already have been assigned, one local write short of appearing in the ledger. Give the same manuscript two numbers and my editor might ask when I plan to turn in the other piece.
 
 ## A question to consider
 
-The ledger is unavailable and an editor needs the number. What status would tell them whether to wait, check with someone or retry?
+The ledger is unavailable, but the numbering service returns 42 for the original request. In a message to the editor, what can you confirm and what still needs doing? Which button should stay out of reach to avoid a second allocation?

@@ -247,8 +247,8 @@ Use an empty test store, one conversation identifier and a counter in the memory
 
 ## Reflection
 
-“Quote the price on the right” without the picture is about as helpful as “Meet me at the usual place.” I’d put the end of the summary beside the first raw message. Even when the numbers line up, I still want to see “estimate only” in there.
+“Use the price on the right” without the picture is about as helpful as a note saying “Meet me at the usual place.” Even with the picture back I’d turn over one more slip. Leave out “estimate only” from message 4 and I might find myself signing a contract at that meeting.
 
 ## A question to consider
 
-The picture in message 5 has arrived. The summary still ends at 4. Which original messages would you send to the model, and in what order? If the attachment has expired, where would you pause?
+The summary ends at message 4. The raw messages arrive in the order 5, 5, 6, 7. Both copies of 5 are deliveries of the same image message. Which slip can you set aside? What wording in the summary limits what the assistant can do with the quote?

@@ -56,8 +56,8 @@ For a live service keep the input, model revision, label file revision, device a
 
 ## Reflection
 
-A score of 0.75 can go from “keep” to “review” with a change of nameplate. I’d version the label file and print each name beside its score in the test. Two identical arrays on their own make for a very short investigation.
+A score of 0.75 can go from “keep” to “review” with a change of nameplate. Put two identical arrays side by side and I could stare at them till lunch. Could we widen that screenshot by one column and get the labels in?
 
 ## A question to consider
 
-A new service swaps the columns together with their names. Should the client put them back in order by name or report an error? What wording in the contract would settle it?
+The new service returns `review=0.25, keep=0.75`, swapping both names and scores. Under this article’s contract, which check stops the test? Which clause would need to change to let the client reorder the scores by name?

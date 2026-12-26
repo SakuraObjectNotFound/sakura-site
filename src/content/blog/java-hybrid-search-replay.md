@@ -220,8 +220,8 @@ Complete example · `java-rag-context-pack/RagContextPack.java`
 
 ## Reflection
 
-Two fifth places can put B ahead of A. Of course, if the manual is for the wrong machine, I’ve just found an excellent book for the shop next door. I’d check the model and effective date before letting either ranking vote.
+Two fifth places can make a winner. If the machine in front of the mechanic is a different model, though, I’ve spent all that time picking out a lovely book for the shop next door. Check the model and effective date before the rankings get a vote.
 
 ## A question to consider
 
-Keep k at 4 and cut the vector list to four entries. Which contribution does B lose? Of A and B, which would you put first now?
+Compare only A and B at k = 4. A ranks first for keywords and is absent from the vector list. B ranks fifth for keywords and moves up to fourth for vectors. Keep five keyword hits and four vector hits. Does B win? What changes if you drop the last vector hit?

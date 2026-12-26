@@ -196,8 +196,8 @@ Complete example · `java-workshop-path-normal/Demo.java`
 
 ## Reflection
 
-If the discount is missing at ten units, I’d try eleven. When one extra unit brings back the right price, that plus sign looks a lot less suspicious. Log the start of the chosen tier and I know where to check for a missing equals sign.
+No discount at ten? I’d put one more in the basket. If the discount comes straight back at eleven, the plus sign in the product code can take a break. I have a few questions for a missing equals sign.
 
 ## A question to consider
 
-For orders of 49, 50 and 51 units the product code is correct each time, but the chosen tiers start at 10, 10 and 50. Which lookup went wrong? Which two numbers would you feed into the comparison?
+Three orders for 49, 50 and 51 units all have the correct product code. The selected tiers start at 10, 10 and 50 respectively. Which order got the wrong tier? Which operator belongs in “tier start □ quantity ordered”? How do you choose among the tiers that pass?

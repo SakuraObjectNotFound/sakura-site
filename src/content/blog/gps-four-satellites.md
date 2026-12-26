@@ -53,8 +53,8 @@ My favourite extra test is to stand still near a crossing for a few minutes. See
 
 ## Reflections
 
-A blue dot is moving across a blank screen. Calling that a location failure seems a bit unfair to the dot. If the map hasn’t loaded, that’s what I want the message to say.
+The dot has made it to the next street and the map still hasn’t caught up. “Location failed” seems a bit unfair to the dot. Then again, asking it to swear I’ve walked that far is a bit much. My shoes haven’t moved.
 
 ## A question to consider
 
-You lose data service on a trail but still have coordinates. What else would you keep on the screen to help decide whether to turn back?
+At a familiar corner, the dot stays put in two screenshots. One has street names and the other has a blank background. What time should you compare with the screenshot time to check whether the phone is still using an old fix? Could a stale fix and an unloaded map occur together?

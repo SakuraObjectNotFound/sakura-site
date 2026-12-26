@@ -225,8 +225,8 @@ Complete example · `java-embedding-index-cutover/EmbeddingIndexCutover.java`
 
 ## Reflection
 
-On cutover day I’d follow one freshly edited sentence about returns through the new route and the rollback route. Both searches can find the product and earn a green tick while giving me two different policies.
+I’d follow one freshly edited returns clause through the new route and the rollback route. Both find the item. Then I open both pages. I’m still within the return window on one and too late on the other. If “item found” passes the test, shoppers had better pick their entrance carefully.
 
 ## A question to consider
 
-The first lookup returns the new wording. The second hits the cache and shows the old wording. Which revisions would you compare across the requests to tell stale cached content from a trip to an old shard?
+Suppose only query vectors are cached. Each lookup reads the description from a shard. The first lookup finds the new terms. The second, a vector cache hit, finds the old ones for the same item. Is the hit alone enough to blame the cache? Which versions and routing records should you compare across the two calls?

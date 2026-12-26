@@ -48,8 +48,8 @@ I evaluated the parameters with Commons Math 3.6.1 and cross-checked the result 
 
 ## Reflections
 
-Looking only at successful uploads, I could declare the 8 MiB limit a roaring success. Zero oversized files. I’d move the counter just ahead of the size check so the files we turn away count too.
+Going by successful uploads alone, I could declare the 8 MiB limit a triumph. Zero oversized files. Move the counter just outside the door and the files we turned away finally get a say.
 
 ## A question to consider
 
-Two archives both display as 8.0 MiB. One is accepted and one rejected. What single integer could explain it?
+Size is the only check. Archive A is exactly 8 MiB. B is one byte larger. Both display as 8.0 MiB to one decimal place. Which gets through? What one integer per file would let you verify the decision later?

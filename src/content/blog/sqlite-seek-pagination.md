@@ -91,8 +91,8 @@ I would bind the filters, sort version and boundary together in the interface. R
 
 ## Reflections
 
-I don’t mind greeting an article twice as I turn the page. I worry about the one I never meet at all. For a pagination test I’d publish three posts in the same second and put the page break right between them.
+There’s 10001 again. I’m more worried about the next post, 10000. They went live in the same second, and a timestamp alone can leave one stranded between pages. Readers tell me when they see a post twice. Who writes in about the one they never saw?
 
 ## A question to consider
 
-While you read page one, an editor pins a post from page two. Where should it show up as you keep reading?
+Sort by publication time and ID, both descending. Page one ends at 10001. An editor changes the date of the unread post 10000 to today, moving it to the top of page one. Can you still reach it by following the original cursor? For a complete export, when should you fix the list of IDs?

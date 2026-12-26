@@ -107,4 +107,4 @@ An extra chair would give the sixth job somewhere to sit. Three others are still
 
 ## A question to consider
 
-Add one place to the queue. Both workers have just started and three more jobs are waiting. Every job takes exactly two seconds. How soon can job six start? Would you accept it if it can only wait two seconds in the queue?
+Use two fixed workers and a first-in, first-out queue. Both workers have just started, three jobs are waiting and job six takes the new seat. The queue closes behind it. Every job takes two seconds. Ignoring scheduling overhead, when can job six start? Should it be admitted with a two-second waiting budget?

@@ -90,8 +90,8 @@ I ran this Java program locally. The controls use the illustrative data. The pho
 
 ## Reflection
 
-A2 delivers two tokens and takes 75 milliseconds doing it. If I had room for one more column, I’d keep the duration of each round. It’s easy to admire that rate of 200 tokens a second and forget it held for all of 25 milliseconds.
+A1 clocks 200 tokens a second. I’d love to see it keep that up, but it clocks off after 25 milliseconds. A2 takes over and spends the next 75 milliseconds delivering two tokens. I’m glad the report didn’t stop at the first row.
 
 ## A question to consider
 
-Two long replies both take ten seconds to appear in full. You read the first sentence to decide whether to stick around. Besides the finish time, when would you want the stopwatch to take a split?
+Both replies finish at ten seconds. A flashes “Sure” almost immediately, then stalls. B starts later but finishes its first sentence sooner. Besides the finish time, which two moments should the stopwatch record to show how long each reader waits?

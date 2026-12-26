@@ -252,8 +252,8 @@ Complete example · `java-rag-token-overlap/RagTokenOverlap.java`
 
 ## Reflection
 
-Four correct answers became five, and A and B quietly slipped off the scorecard. I’d check the sources behind those losses and see whether the three gains are one page asked about three ways. Losing a critical instruction is a steep price for one point.
+Four correct answers became five, and A and B quietly slipped off the scorecard. I’d like to check the sources for the three gains. If they’re one page asked about three ways and the lost questions covered two critical steps, it sounds like a poor trade.
 
 ## A question to consider
 
-The manual behind a question has been withdrawn. Would you give credit for the old answer or for pointing out that it’s out of date? Would you rescore the earlier run too?
+The manual was valid at last week’s review. Today it’s been withdrawn with no replacement. Which edition of the source collection should you use to audit last week’s score, and which to decide on today’s release? Should quoting the old manual earn the same credit both times?
