@@ -3,7 +3,7 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "How to Recognise the Official Boat"
 titleZh: "官舟"
-descriptionEn: "Spot the official boat in a crowded harbour. A friend suggests starting with the most tattered canopy."
+descriptionEn: "Spot the official boat in a crowded harbour. The escort suggests starting with the most tattered canopy."
 descriptionZh: "千百条船里找官船，送行人传了一招，专挑船篷最破的看。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"

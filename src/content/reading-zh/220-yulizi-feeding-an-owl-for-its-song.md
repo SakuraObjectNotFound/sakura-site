@@ -2,13 +2,13 @@
 category: "chinese-fables"
 publicDomain: true
 title: "养枭"
-description: "春申君一听便知道太子喂错了鸟。朱英却让他回头看看自家门客的饭桌。"
+description: "太子拿梧桐籽喂猫头鹰，想听凤凰叫。春申君一眼就看出问题，朱英却请他看看自己怎样款待门客。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNote: "“梧桐之实”和“凤鸣”分列在喂养与期望两头。只有中间那只枭，从开头到结尾一直是枭。"
-question: "为什么同一个比喻说给别人听比拿来照看自己容易？"
+question: "春申君能看出太子的错，为什么听不进朱英的提醒？"
 sourceDate: "14 世纪"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%A4%8A%E6%A2%9F"
 weight: 220

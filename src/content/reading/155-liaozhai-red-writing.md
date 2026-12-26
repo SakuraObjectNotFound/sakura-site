@@ -24,6 +24,6 @@ weight: 155
 
 ## English translation
 
-One winter night in the twelfth year of the Shunzhi reign, ten characters glowed red as fire in the sky. One possible reading of their sounds runs “bai shao dai jing fou fu yi chao ye chi.”
+One winter night in the twelfth year of the Shunzhi reign, ten characters glowed red as fire in the sky. They read “白苕代靖否复议朝冶驰”. One possible pronunciation is “bái sháo dài jìng fǒu fù yì cháo yě chí”.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20203.html)

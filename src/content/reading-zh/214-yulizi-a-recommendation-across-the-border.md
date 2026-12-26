@@ -2,13 +2,13 @@
 category: "chinese-fables"
 publicDomain: true
 title: "淳于獝入赵"
-description: "把自己不想用的人郑重推荐给邻国，这封荐书到底丢了谁的脸？"
+description: "西河守把魏国不用的人引荐到赵国，认定这会拖累邻国。公仪子为何反倒替魏国担心？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "“退之”后不久就是“以为将”。同一个人走了一段路，身上的官职就足以调动一支军队。"
-question: "一封推荐信能替哪些人建立或损伤信誉？"
+question: "赵国人会怎样从一位将军的表现来判断魏国？"
 sourceDate: "14 世纪"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E6%B7%B3%E4%BA%8E%E7%8D%9D%E5%85%A5%E8%B6%99"
 weight: 214

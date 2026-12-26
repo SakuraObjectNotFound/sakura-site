@@ -44,7 +44,7 @@ A member literally named a/b needs the escaped token a~1b, while a tilde uses ~0
 
 In an object with a/b as one key and a as another containing a nested b, /a~1b selects the literal key and /a/b selects the nested member. Give them different values so a mistaken implementation cannot pass by coincidence.
 
-An empty pointer string selects the document. A single slash selects a member with an empty name. Give that member a number to see the difference.
+An empty pointer string selects the document. With an object at the root, a single slash selects the member with an empty name. Give that member a number to see the difference.
 
 [RFC 6901 §4](https://www.rfc-editor.org/rfc/rfc6901.html#section-4)
 
@@ -54,9 +54,11 @@ An empty pointer string selects the document. A single slash selects a member wi
 
 Removing one element from an array changes the indexes of later elements. Take a three-item reading list, remove the first item and replace a later one; write out the intermediate document before judging which path is correct.
 
-Start with [A, B, C]. After removing index 0 the document is [B, C]; replacing index 1 now affects C. Writing these two intermediate lists is often enough to resolve a confusing patch review.
+Start with `["A", "B", "C"]`. After removing index 0 the document is `["B", "C"]`. Replacing index 1 now affects C. Writing these two intermediate lists is often enough to resolve a confusing patch review.
 
-To remove the original elements at indices 1 and 3, remove 3 first. Removing 1 shifts the original 3 to index 2.
+Switch to a four-item list. To remove the original elements at indices 1 and 3, remove 3 first. Removing 1 shifts the original 3 to index 2.
+
+Now try an invalid second path in a single HTTP PATCH request. The server must reject the change as a whole, leaving the first operation uncommitted. For a library call on an object in memory, check the library’s failure behaviour separately.
 
 [RFC 6902 §4](https://www.rfc-editor.org/rfc/rfc6902.html#section-4)
 
@@ -66,7 +68,7 @@ To remove the original elements at indices 1 and 3, remove 3 first. Removing 1 s
 
 Arrays are replaced as values. Compare omitting a nickname field, supplying it as null and replacing a list of tags with a one-item array.
 
-If tags initially holds [tea, books], a patch giving tags the array [books] leaves exactly that array. To preserve tea, the producer needs to include it in the replacement or choose a different update contract.
+If `tags` initially holds `["tea", "books"]`, a patch giving `tags` the array `["books"]` leaves exactly that array. To preserve tea, the producer needs to include it in the replacement or choose a different update contract.
 
 For a member that must remain present with a null value, use an explicit JSON Patch add operation to avoid merge patch deletion semantics.
 

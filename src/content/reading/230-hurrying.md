@@ -3,7 +3,7 @@ category: "essays"
 weight: 230
 titleEn: "Days in a Hurry"
 titleZh: "匆匆"
-descriptionEn: "Between washing up, eating and turning in, a day slips away. Zhu Ziqing tries to keep pace."
+descriptionEn: "As he washes his hands, eats and gets ready for bed, a day slips away. Zhu Ziqing tries to keep pace."
 descriptionZh: "洗手、吃饭、准备睡觉，日子就从这些小缝里溜走了。朱自清试着跟上它的脚步。"
 bylineEn: "Zhu Ziqing"
 bylineZh: "朱自清"

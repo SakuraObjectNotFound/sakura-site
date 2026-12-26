@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "黄将军"
-description: "进京的路费该够两个人花，怎么连同行者的前程也一起算进去了？"
+description: "两位举人把钱交给了拦路的强盗。黄得功替他们夺回钱袋，他们又为什么拿钱资助他？"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

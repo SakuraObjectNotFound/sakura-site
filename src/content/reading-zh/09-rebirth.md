@@ -2,7 +2,7 @@
 category: "short-fiction"
 weight: 9
 title: "再生"
-description: "把刘梓洁的一个长篇名分几次念完。停在不同的逗号上，最先浮现的人就会变。"
+description: "把刘梓洁的短篇小说题目分几次念完。停在不同的逗号上，最先浮现的人会变吗？"
 byline: "刘梓洁 · 短篇小说集"
 signal: "2026 年台湾文学奖金典奖年度大奖"
 sourceLabel: "中央社获奖报道"
@@ -16,7 +16,7 @@ publicDomain: false
 
 ## 九篇小说里的第一次相遇
 
-刘梓洁的《再生》由九篇短篇小说组成，获得 2026 年台湾文学奖金典奖年度大奖。[中央社获奖报道](https://www.cna.com.tw/news/acul/202611020032.aspx)介绍了作品和评审信息。本文是阅读室原创的短篇阅读导读。
+刘梓洁的《再生》由九篇短篇小说组成，获得 2026 年台湾文学奖金典奖年度大奖。[中央社获奖报道](https://www.cna.com.tw/news/acul/202611020032.aspx)介绍了作品和评审信息。下文选读的[短篇标题](https://www.crown.com.tw/view.aspx?bc=548009)也见于出版社的作者介绍。
 
 ## 先读一遍题目里的停顿
 

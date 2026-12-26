@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs"
 sourceDate: "2026-12-22"
 title: "把一串类型判断改成 Java 模式匹配"
-description: "从局部变量到嵌套记录，用同一个订单状态问题阅读十份提案。"
+description: "从一笔订单的三种状态出发，用十个小例子看 Java 怎样推断类型、检查分支和拆开记录。"
 byline: "objectnotfound"
 signal: "JEP 330 · JEP 286 · JEP 323 · JEP 358 · JEP 361 · JEP 394 · JEP 409 · JEP 440 · JEP 441 · JEP 456"
 sourceLabel: "对照文档 · JEP 330"
@@ -60,7 +60,7 @@ question: "订单改为部分退款时，原有类型还能表达哪些金额约
 
 order 非空而 customer 为空时，失败的是随后的 email 调用；order 为空时，连 customer 都没有机会返回。在内部诊断中保留 JDK 给出的具体信息。
 
-当 order.customer 为 null 时，报错可以指出取地址失败的那一环。要找出谁当初漏填了顾客，仍要回看订单的构造过程。
+在 `order.customer().email()` 中，如果 `customer()` 返回 `null`，报错可以指出无法调用 `email()` 的原因。要找出谁当初漏填了顾客，仍要回看订单的构造过程。
 
 [OpenJDK 14+36 · HotSpot · bytecodeUtils.cpp](https://github.com/openjdk/jdk/blob/jdk-14%2B36/src/hotspot/share/interpreter/bytecodeUtils.cpp)
 

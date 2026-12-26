@@ -5,7 +5,7 @@ publicDomain: false
 sourceUrl: "https://docs.oracle.com/en/java/javase/17/docs/specs/man/java.html#using-source-file-mode-to-launch-single-file-source-code-programs"
 sourceDate: "2026-12-22"
 titleZh: "把一串类型判断改成 Java 模式匹配"
-descriptionZh: "从局部变量到嵌套记录，用同一个订单状态问题阅读十份提案。"
+descriptionZh: "从一笔订单的三种状态出发，用十个小例子看 Java 怎样推断类型、检查分支和拆开记录。"
 bylineZh: "objectnotfound"
 signalZh: "JEP 330 · JEP 286 · JEP 323 · JEP 358 · JEP 361 · JEP 394 · JEP 409 · JEP 440 · JEP 441 · JEP 456"
 sourceLabelZh: "对照文档 · JEP 330"
@@ -13,7 +13,7 @@ readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中
 authorNoteZh: "重构后我会再添一种状态。编译器能否准确指出漏改的几个地方，比少写几行更值得关心。"
 questionZh: "订单改为部分退款时，原有类型还能表达哪些金额约束？"
 titleEn: "Replacing a chain of Java type checks with patterns"
-descriptionEn: "Follow one order-status problem from local variables through nested records across ten proposals."
+descriptionEn: "Start with three states of an order. Ten short examples explore type inference, branch coverage and record patterns in Java."
 bylineEn: "objectnotfound"
 signalEn: "JEP 330 · JEP 286 · JEP 323 · JEP 358 · JEP 361 · JEP 394 · JEP 409 · JEP 440 · JEP 441 · JEP 456"
 sourceLabelEn: "Reference · JEP 330"
@@ -40,7 +40,7 @@ Run java Hello.java Ada and print the first program argument. Seeing Ada tells y
 
 ## JEP 286 · Local-Variable Type Inference
 
-An ArrayList initializer can therefore expose methods a List declaration would hide. Reassign the variable to another List implementation and the difference becomes visible at compile time.
+With `var`, an ArrayList initializer can expose methods that a List declaration would hide. Reassign the variable to another List implementation and the difference becomes visible at compile time.
 
 Compare `var names = new ArrayList<String>();` with `List<String> names = new ArrayList<>();` in separate methods. A later assignment of `new LinkedList<>()` type-checks only in the second. Neither declaration changes the class of the initially created object.
 
@@ -52,7 +52,7 @@ A local declared with var and initialised with `new ArrayList<String>()` exposes
 
 ## JEP 323 · Local-Variable Syntax for Lambda Parameters
 
-All parameters in that lambda must use a consistent declaration style. Trying a two-argument comparator makes the restriction easier to see than a one-argument example.
+All parameters in a lambda must use a consistent declaration style. Trying a two-argument comparator makes the restriction easier to see than a one-argument example.
 
 In a two-argument lambda, compare `(var left, var right)` with `(left, right)`. Both allow inference. Add an annotation to the first style and try removing var from just the second parameter to see the consistency rule.
 
@@ -68,7 +68,7 @@ Helpful NullPointerExceptions can identify the failing subexpression for a VM-ge
 
 With a non-null order whose customer is null, the failing call targets email. With a null order, evaluation stops before customer can return at all. Preserve the JDK-produced detail when passing the failure to internal diagnostics.
 
-If order.customer is null, a failed address lookup can identify that link. Finding who left it blank still requires tracing order construction.
+In `order.customer().email()`, the diagnostic can explain that `email()` failed because `customer()` returned `null`. Finding who left it blank still requires tracing order construction.
 
 [OpenJDK 14+36 · HotSpot · bytecodeUtils.cpp](https://github.com/openjdk/jdk/blob/jdk-14%2B36/src/hotspot/share/interpreter/bytecodeUtils.cpp)
 

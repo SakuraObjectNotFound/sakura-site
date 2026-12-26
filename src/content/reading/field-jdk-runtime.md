@@ -11,7 +11,7 @@ signalZh: "JEP 261 · JEP 320 · JEP 403 · JEP 282 · JEP 310 · JEP 341 · JEP
 sourceLabelZh: "对照文档 · JEP 261"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "我把导出成功作为启动优化的前置条件。少装一个模块也能让包变小，但读者要的那张表就拿不到了。"
-questionZh: "只能在客户机收集三条信息时，哪三条足以重建启动环境？"
+questionZh: "只能在客户机收集三条信息时，你会优先记录哪些启动条件？"
 titleEn: "Why a Java program works locally but fails after delivery"
 descriptionEn: "Inspect a shipped runtime from module visibility to custom images and trained caches."
 bylineEn: "objectnotfound"
@@ -76,7 +76,7 @@ Run bin/java --list-modules inside the delivered image. Seeing java.sql on a dev
 
 ## JEP 310 · Application Class-Data Sharing
 
-Application Class-Data Sharing lets them map prepared class metadata from an archive. Compare startup time and shared versus private memory across the pair, keeping the class path and archive inputs fixed.
+Application Class-Data Sharing lets multiple JVM processes map prepared class metadata from the same archive. Compare startup time and shared versus private memory across the pair, keeping the class path and archive inputs fixed.
 
 Launch one replica, record the baseline, then launch the second from the same archive. On a system reporting proportional set size, compare the sum before and after. Keep a no-sharing run with identical service inputs for context.
 

@@ -24,6 +24,6 @@ weight: 185
 
 ## English translation
 
-A Shanxi doctor named Yang was skilled with acupuncture and moxibustion and was said to command ghosts. Whenever he went out, ghosts held the mule and carried the whip. Returning one night with a friend, he met two extraordinarily tall figures. His friend was terrified. “Who’s there?” Yang asked. “Longlegs Wang and Bighead Li, come to welcome our master.” “Lead the way, then.” They turned on their heels and walked ahead. Whenever the donkey lagged, they stood waiting like servants.
+A Shanxi doctor named Yang was skilled with acupuncture and moxibustion and was said to command ghosts. Whenever he went out, ghosts held the mule and carried the whip. Returning one night with a friend, he met two extraordinarily tall figures. His friend was terrified. “Who’s there?” Yang asked. “Longlegs Wang and Bighead Li, come to welcome our master.” “Lead the way, then.” They turned on their heels and walked ahead. Whenever the mount lagged, they stood waiting like servants.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20229.html)

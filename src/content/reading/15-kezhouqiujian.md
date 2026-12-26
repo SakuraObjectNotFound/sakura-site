@@ -4,7 +4,7 @@ weight: 15
 titleEn: "Marking the Boat to Find the Sword"
 titleZh: "刻舟求剑"
 descriptionEn: "The mark stayed put. The boat sailed on. Which coordinates should the missing sword trust?"
-descriptionZh: "刻痕倒是没动，可船已经划走了。那把剑到底该听谁的定位？"
+descriptionZh: "船上的刻痕还在。楚人凭它下水，为什么已经找不到剑落水的地方了？"
 bylineEn: "Lüshi Chunqiu · Chajin"
 bylineZh: "《吕氏春秋·察今》"
 signalEn: "An excerpt from the Lüshi Chunqiu · English translation"

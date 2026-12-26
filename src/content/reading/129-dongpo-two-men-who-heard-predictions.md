@@ -24,4 +24,4 @@ weight: 129
 
 ## English translation
 
-Once Liu Cong heard he was to be king of Xuzhe, death lost its terrors for him. A man can love wealth and rank better than life. When the moon encroached on the star of recluses, a high-minded gentleman of Wu wanted to die and could not manage it. A man can love a reputation better than life, too.
+Once Liu Cong heard he was to be king of Xuzhe after his death, death lost its terrors for him. A man can love wealth and rank better than life. When the moon encroached on the star of recluses, a high-minded gentleman of Wu wanted to die and could not manage it. A man can love a reputation better than life, too.

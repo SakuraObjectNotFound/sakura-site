@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "The Tiger Expert and the Fire"
 titleZh: "冯妇"
 descriptionEn: "The town calls for help with a fire and gets a tiger catcher. Two words sound identical in the local dialect."
-descriptionZh: "城里喊的是救火，赶来的却是打虎高手。方言只省了一个音，差事就全变了。"
+descriptionZh: "东瓯人说“火”和“虎”，听起来一模一样。城里等着人来救火，国君却请来了打虎的冯妇。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"

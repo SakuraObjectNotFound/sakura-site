@@ -11,7 +11,7 @@ signalZh: "JEP 328 · JEP 349 · JEP 331 · JEP 377 · JEP 439 · JEP 484 · JEP
 sourceLabelZh: "对照文档 · JEP 328"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "我会把证据能覆盖的时间画实线，空白就留着。后来拿到新的事件记录，才有地方放进去。"
-questionZh: "若暂停只覆盖等待结束后的五毫秒，还剩多少时间要解释？"
+questionZh: "回到开头那次 520 毫秒的请求。若同一段暂停有 5 毫秒超出等连接的区间，但仍在请求内，还有多久未解释？"
 titleEn: "Matching JVM events to a half-second slowdown"
 descriptionEn: "Align request timing with allocation samples, garbage collection and the deployed binary."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "JEP 328 · JEP 349 · JEP 331 · JEP 377 · JEP 439 · JEP 484 · JEP
 sourceLabelEn: "Reference · JEP 328"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "I draw solid lines only for intervals supported by evidence. That leaves room to add events found later."
-questionEn: "If only five milliseconds of the pause extend past the wait, how much time remains unexplained?"
+questionEn: "In the opening 520 ms request, suppose 5 ms of the pause fall outside the wait but still inside the request. How much time is left to explain?"
 ---
 
 A 520 ms request spends 300 ms waiting for a connection. A 12 ms pause lies wholly inside that wait. Adding the intervals would subtract 12 ms twice. Draw the union, trace the remaining 220 ms to threads and code and check the target machine.
@@ -64,7 +64,7 @@ Allocate a scratch array per request and retain a small counter for each. The ar
 
 ## JEP 377 · ZGC: A Scalable Low-Latency Garbage Collector (Production)
 
-Its low-pause design aims to do much of the collection work concurrently. Benchmark a service with a fixed workload and observe tail latency, CPU utilisation and heap occupancy together as the collector runs.
+ZGC aims to keep pauses short by doing much of the collection work concurrently. Benchmark a service with a fixed workload and observe tail latency, CPU utilisation and heap occupancy together as the collector runs.
 
 Two configurations can have similar pause percentiles and very different throughput. Put requests per second and CPU headroom beside p99 response time, using the same warmup and the same offered load.
 
@@ -92,7 +92,7 @@ Compile a tiny class with two overloads and enumerate its methods and descriptor
 
 For methods named read, the descriptors ()I and (I)I describe different parameter lists. A report keyed by class, method name and descriptor keeps both rows distinct.
 
-Print names alongside descriptors. The overloads read() and read(int) each have a distinct descriptor in the class file.
+Check the output against two expected rows, `read()` with `()I` and `read(int)` with `(I)I`. If only one row survives aggregation, inspect the key.
 
 [Oracle · JDK 24 · java.lang.classfile · ClassModel](https://docs.oracle.com/en/java/javase/24/docs/api/java.base/java/lang/classfile/package-summary.html)
 

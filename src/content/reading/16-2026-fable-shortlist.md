@@ -24,10 +24,10 @@ publicDomain: false
 
 ## Three titles in an award notice
 
-The [8 December 2026 award notice](https://m.voc.com.cn/xhn/news/202612/34459913.html) names three fable entries in the seventh Xie Pu Children's Literature Award: Li Riwei's *The Fierce Black Dog* and one other fable, Zhang Xianming's *Wild Vine and Maple* and two others, and Gui Jianxiong's *The Horse and the Old Goat* and two others. The notice gives readers titles and authors; this page provides an original guide to reading the genre. The contemporary stories themselves remain with their publishers.
+The [8 December 2026 award notice](https://m.voc.com.cn/xhn/news/202612/34459913.html) names three fable entries in the seventh Xie Pu Children's Literature Award: Li Riwei's *The “Fierce” Big Black Dog* and one other fable, Zhang Xianming's *Wild Vine and Maple* and two others, and Gui Jianxiong's *The Horse and the Old Goat* and two others.
 
 ## One pair of quotation marks and two conjunctions
 
 Cover the quotation marks around “fierce” in the first Chinese title. Read the title twice, once with the marks and once without. Does the dog have the same temper both times? Write down who you think made that judgement. Later, look for the first voice to make it in the story.
 
-Both remaining titles put two characters together with “and”. The vine and the maple suggest different ways of growing. The horse and the old goat draw attention to age. Reverse the order of one pair and try writing an opening sentence. These are guesses prompted by the titles, ready to be checked against the stories when you find them.
+The two remaining titles pair their characters using different Chinese words for “and”, 和 (*hé*) and 与 (*yǔ*). The vine and the maple suggest different ways of growing. The horse and the old goat draw attention to age. Reverse the order of one pair and try writing an opening sentence. These are guesses prompted by the titles, ready to be checked against the stories when you find them.

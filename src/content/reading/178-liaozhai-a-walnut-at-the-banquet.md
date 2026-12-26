@@ -24,6 +24,6 @@ weight: 178
 
 ## English translation
 
-A man of Jin had great strength and little regard for the fine points of wrestling. Yet every trained fighter who faced him went down. In the Central Plain a Shaolin pupil suffered a humiliation at his hands and went angrily to his master. Together they planned a banquet at which to put their guest in a tight spot. Tea and fruit came first. The walnuts were in their shells, much too hard to eat. He set one on the edge of the table and tapped it with his forefinger. It cracked at once. The monks, thoroughly shaken, treated him with great courtesy and let the party break up.
+A man from Shanxi had great strength and little regard for the fine points of wrestling. Yet every trained fighter who faced him went down. In the Central Plain a Shaolin pupil suffered a humiliation at his hands and went angrily to his master. Together they planned a banquet at which to put their guest in a tight spot. Tea and fruit came first. The walnuts were in their shells, much too hard to eat. He set one on the edge of the table and tapped it with his forefinger. It cracked at once. The monks, thoroughly shaken, treated him with great courtesy and let the party break up.
 
 [Companion Chinese translation (appended to General Huang)](https://liaozhai.5000yan.com/20237.html)

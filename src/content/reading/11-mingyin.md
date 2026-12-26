@@ -24,11 +24,11 @@ publicDomain: false
 
 ## A future told in alternating voices
 
-Mu Ming's near-future story *Imprint* places memory science beside a relationship between a mother and daughter. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes a proposed procedure that transfers deep response patterns into a human-shaped recipient. This Reading Room article develops an original set of questions from that published premise; it does not reproduce the story.
+Mu Ming's near-future story *Imprint* places memory science beside a relationship between a mother and daughter. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes a proposed procedure that transfers deep response patterns into a human-shaped recipient.
 
 ## Listen between sections
 
-Chen Zeyu describes a story that alternates between mother and daughter. The mother, a memory scientist, chooses a procedure that transfers deep patterns of response into a human-shaped recipient. Consider two everyday experiences. You remember your mother’s birthday. You lower your voice the instant you hear hers. What kind of memory is at work in each?
+Chen Zeyu describes a story that alternates between mother and daughter. The mother studies memory and chooses to undergo the procedure herself. Consider two everyday experiences. You remember your mother’s birthday. You lower your voice the instant you hear hers. What kind of memory is at work in each?
 
 With the magazine to hand, choose a change of viewpoint. Put the last line of one section and the opening of the next at opposite ends of a sheet. How much time separates them? Who already knows the outcome of the procedure and who is still waiting for an answer? The change of speaker gives the reader a different place to stand.
 

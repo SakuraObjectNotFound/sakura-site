@@ -24,7 +24,7 @@ publicDomain: false
 
 ## A setting where the interface already exists
 
-Picture asking a reporting page to show last week's failed imports. The product already has a date selector, a status filter and an Apply button. A natural-language layer could set those controls and leave the resulting query visible. The person still has the familiar page to inspect and adjust.
+Picture asking a reporting page to show failed imports from the past seven days. The product already has a date selector, a status filter and an Apply button. A natural-language layer could set those controls and leave the resulting query visible. The person still has the familiar page to inspect and adjust.
 
 The [PageAgent repository](https://github.com/alibaba/page-agent) explains how the application describes its controls to a model using text derived from the DOM. For a workflow that crosses tabs, check the capabilities of the optional browser extension as well.
 

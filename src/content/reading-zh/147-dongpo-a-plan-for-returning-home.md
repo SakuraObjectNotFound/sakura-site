@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "请广陵"
-description: "果树种在哪儿、弟弟几时回，苏轼心里早有一本尚未成行的日历。"
+description: "到广陵，回眉州，盖房种果树，等弟弟归来。苏轼的这份打算，为什么说着说着就惆怅起来？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

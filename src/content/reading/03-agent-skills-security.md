@@ -38,7 +38,7 @@ The public dataset and detection pipeline give other researchers a way to repeat
 
 Before installation, read the manifest and executable files. Look for network calls, shell commands, credential access, unexpected file reads, and instructions that ask an agent to conceal an action. Compare the declared purpose with the code's behavior.
 
-Run unfamiliar code in a disposable workspace with synthetic credentials and limited network access. Observe its file and process activity. Keep a record of the package version and source. These steps give reviewers concrete evidence for a decision about permissions.
+If execution is necessary, use a disposable environment isolated from host files, accounts and real credentials. Disable networking by default and provide only synthetic data. Observe its file and process activity. Keep a record of the package version and source. These steps give reviewers concrete evidence for a decision about permissions.
 
 ## Questions for a registry
 

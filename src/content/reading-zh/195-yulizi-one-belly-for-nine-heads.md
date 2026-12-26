@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "九头鸟"
-description: "九张嘴为一口吃的吵起来，谁还记得底下只有一个肚子？"
+description: "八个头争食，九个头全受了伤。在一旁看着的海凫，倒先想起那一个肚子。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

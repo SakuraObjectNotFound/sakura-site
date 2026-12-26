@@ -34,6 +34,6 @@ A year later an army swept across the frontier. The able-bodied drew their bows 
 
 **Translator’s note** · “Nine in ten” gives a proportion. In a few syllables the account widens from a single household to a whole frontier.
 
-## Nobody comes a fourth time
+## The missing fourth visit
 
-Sympathy, congratulations, sympathy again. Three turns of fortune and three visits to the house. When father and son survive, the door falls silent. Think back to all those visitors after reading that nine in ten were lost. How many of them could still have come?
+Sympathy, congratulations, sympathy again. Three turns of fortune and three visits to the house. When father and son survive, there is no mention of the neighbours at the door. Think back to all those visitors after reading that nine in ten were lost. How many of them could still have come?

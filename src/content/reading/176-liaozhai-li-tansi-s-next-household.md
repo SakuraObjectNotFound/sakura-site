@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "Li Tansi's Next Household"
 titleZh: "李檀斯"
 descriptionEn: "Dinner is still underway when news from an old woman casts the company in a different light."
-descriptionZh: "席还没散，村中老妇捎来一句话，让人得重新打量桌旁的客人。"
+descriptionZh: "李檀斯正和客人饮酒，村中老妇却说刚抬他去投了胎。天亮后，有人照着她说的地址找了过去。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"

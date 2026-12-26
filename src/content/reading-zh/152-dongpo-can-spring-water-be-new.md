@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "记梦参寥茶诗"
-description: "做梦得了两句茶诗，醒来还得琢磨清明淘井的事。"
+description: "梦里听到参寥的茶诗，苏轼就追问，火能换新，泉水怎么也能换新？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

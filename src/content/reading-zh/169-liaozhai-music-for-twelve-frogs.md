@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "蛙曲"
-description: "十二格木盒一打开，街头乐队就齐了。听众居然还叫得出蛙声里的曲名。"
+description: "木盒里十二只青蛙，一敲一声。卖艺人手里的细棍快起来，竟能听出曲调。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

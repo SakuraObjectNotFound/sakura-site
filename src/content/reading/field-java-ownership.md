@@ -56,7 +56,7 @@ A final component can still refer to a mutable list. Construct a record, modify 
 
 For a record containing `List<String>`, create it from a mutable list and append a tag to the original. If the record must represent a snapshot, copying with `List.copyOf` in the constructor fixes this particular source of change.
 
-After List.copyOf, mutate a field of an element. A stable list of references can still expose changes to the objects it contains.
+Repeat the test with mutable objects in place of strings. After `List.copyOf`, change a field through the original list and read the same field through the copy. A stable list of references can still expose changes to the objects it contains.
 
 [Oracle · JDK 17 · Record Classes](https://docs.oracle.com/en/java/javase/17/language/records.html)
 
@@ -102,7 +102,7 @@ Use a private final Object as the lock and check that reads and writes take that
 
 A request handler can bind a trace identifier for callees to read. Their method signatures stay the same. Nest a second binding and check which identifier is visible before, during and after that inner call.
 
-Bind outer at the request boundary and inner around one nested operation. A reader immediately before, inside and after that operation should see outer, inner and outer in that order, including when control leaves the inner scope by an exception that the caller handles.
+Bind `outer` at the request boundary and `inner` to the same `ScopedValue` around one nested operation. On normal return the three readings should be `outer`, `inner`, `outer`.
 
 Throw inside a nested binding and read again after catching the exception outside it. The outer value should be visible again.
 

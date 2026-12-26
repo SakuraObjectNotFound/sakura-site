@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "白云居士"
-description: "西湖边找回一位故人的诗，索性给它换张经得起风雨的纸。"
+description: "苏轼在西湖看到父亲旧友张愈留下的诗句，托寺僧刻在石上。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

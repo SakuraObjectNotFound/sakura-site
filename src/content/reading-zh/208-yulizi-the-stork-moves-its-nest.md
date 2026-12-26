@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "惜鹳智"
-description: "全城都从鹳的搬家里读懂了警报。再抬头看看，它把窝筑得够高吗？"
+description: "老人从鹳搬巢的举动看出水患，子游命全城备船。那只鹳给自己找的地方够高吗？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

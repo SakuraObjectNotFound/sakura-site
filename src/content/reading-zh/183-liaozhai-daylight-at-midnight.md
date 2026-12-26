@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "夜明"
-description: "那一夜，岸上人说天亮过，船上人说有双眼睛睁开了。"
+description: "海上的商人看见一双眼睛，亮得像两轮朝日。后来到了福建，他听当地人讲起同一夜的怪事。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "金永年"
-description: "老商人盼着得子，梦里先送来一杆秤。这回要称什么？"
+description: "金永年已八十二岁，梦见神说要赐他一个儿子。老伴听完，只当他在胡思乱想。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

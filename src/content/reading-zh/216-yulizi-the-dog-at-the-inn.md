@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "噬狗"
-description: "客店样样齐全，怎么没人进门？沿着客人进店的路，先看看第一位迎宾。"
+description: "燕市东边那家客店样样齐全，有时却整天等不到一位客人。谁守在门口？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

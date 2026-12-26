@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "梦骑"
-description: "梦里骑一回，醒来骑一回。两趟下来，他倒有了两个同样笃定的答案。"
+description: "割草人梦里骑马，醒来还在回味。等朋友替他租了匹真马，他给儿子的忠告却只剩下一条。"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

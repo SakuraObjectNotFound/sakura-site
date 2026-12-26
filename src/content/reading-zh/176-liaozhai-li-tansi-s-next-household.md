@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "李檀斯"
-description: "席还没散，村中老妇捎来一句话，让人得重新打量桌旁的客人。"
+description: "李檀斯正和客人饮酒，村中老妇却说刚抬他去投了胎。天亮后，有人照着她说的地址找了过去。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

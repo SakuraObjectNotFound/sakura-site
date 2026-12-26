@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "Mountains at Sea"
 titleZh: "海大鱼"
 descriptionEn: "A new mountain range appears along the coast, then vanishes. A trying day for the mapmaker."
-descriptionZh: "海边一夜添了几重山，转眼又没了。画地图的人可要犯愁了。"
+descriptionZh: "原本无山的海边，忽然多了几重山。等群山搬了家，故事才说到海里的鱼。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"
@@ -24,6 +24,6 @@ weight: 166
 
 ## English translation
 
-There had never been mountains on that shore. One day steep ridge rose behind steep ridge for miles, to everyone’s alarm. Another day the mountains shifted elsewhere and vanished from sight. The story goes that the great fish of the sea take their families to visit the ancestral graves at Qingming. Hence the mountains people so often see around the Cold Food festival.
+There had never been mountains on that shore. One day a whole range of steep ridges appeared, stretching for several li, to everyone’s alarm. Another day the mountains shifted elsewhere and vanished from sight. The story goes that the great fish of the sea take their families to visit the ancestral graves at Qingming. Hence the mountains people so often see around the Cold Food festival.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/19990.html)

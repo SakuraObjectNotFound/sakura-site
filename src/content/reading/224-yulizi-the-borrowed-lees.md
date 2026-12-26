@@ -1,7 +1,7 @@
 ---
 category: "chinese-fables"
 publicDomain: true
-titleEn: "The Borrowed Lees"
+titleEn: "The Stolen Lees"
 titleZh: "窃糟"
 descriptionEn: "He brought home the lees. Did the secret of Zhongshan wine come along for the ride?"
 descriptionZh: "把酒糟带回家，就能把中山的好酒也搬回来吗？开坛时见分晓。"
@@ -16,7 +16,7 @@ readBasisZh: "中文原作见所列《窃糟》底本。白话与英文由本站
 authorNoteEn: "The visitor tastes, spits, then laughs. His tongue delivers the first verdict. The brewer’s knowledge supplies the second."
 authorNoteZh: "来客尝过，先吐，后笑。前一个动作是舌头的判断，后一个才轮到酿酒人的见识。"
 questionEn: "What does the brewer recognise that escapes the neighbours?"
-questionZh: "那位酒家主人从味道里听出了别人没听出的什么？"
+questionZh: "酿酒人只尝了一口，就认出了什么？鲁人为什么没尝出来？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%AB%8A%E7%B3%9F"
 weight: 224

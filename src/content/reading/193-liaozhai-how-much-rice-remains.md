@@ -1,10 +1,10 @@
 ---
 category: "short-fiction"
 publicDomain: true
-titleEn: "How Much Rice Remains"
+titleEn: "A Lifetime’s Allowance of Grain"
 titleZh: "禄数"
-descriptionEn: "Divide the rice left in your destiny by your daily ration. One official finds the answer surprisingly comforting."
-descriptionZh: "剩下的口粮除以每天的饭量，就能算出余生吗？这位官员算完倒是放心了。"
+descriptionEn: "Forty measures of flour left, at two a year. A powerful man takes comfort in the arithmetic. What has he overlooked?"
+descriptionZh: "四十石面，一年只吃两石。这个有权势的人算完余生，怎么反而放了心？"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"

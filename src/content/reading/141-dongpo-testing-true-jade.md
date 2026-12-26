@@ -24,4 +24,4 @@ weight: 141
 
 ## English translation
 
-Real jade is exceedingly scarce these days. People call a stone jade if metal cannot work it and it has to be ground with sand. Even that, they say, may only be a very fine imitation. True jade, so the story goes, must withstand even a sharp point of Dingzhou porcelain. I asked an old jade-worker from the palace grounds. He too was unable to vouch for it.
+Real jade is exceedingly scarce these days. People call a stone jade if metal cannot work it and it has to be ground with sand. Even that, they say, may only be a fine stone that resembles jade. True jade, so the story goes, must withstand even a sharp point of Dingzhou porcelain. I asked an old jade-worker from the palace grounds. He too was unable to vouch for it.

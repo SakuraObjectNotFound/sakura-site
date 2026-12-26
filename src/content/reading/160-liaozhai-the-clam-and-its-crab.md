@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "The Clam and Its Crab"
 titleZh: "蛤"
 descriptionEn: "A little crab heads out for dinner. Follow the red thread trailing behind it."
-descriptionZh: "小蟹出门找饭吃，身后那根红线，另一头牵在谁手里？"
+descriptionZh: "小蟹爬出蛤壳觅食。那根细细的红线，怎么竟牵着两条性命？"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"

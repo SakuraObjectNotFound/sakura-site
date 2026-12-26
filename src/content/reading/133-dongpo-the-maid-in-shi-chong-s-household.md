@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "The Maid in Shi Chong's Household"
 titleZh: "石崇家婢"
 descriptionEn: "The guest seems the picture of composure. What did Shi Chong’s maid notice?"
-descriptionZh: "满座都觉得这位客人沉得住气。石崇家的婢女看见了什么？"
+descriptionZh: "王敦在石崇家换上新衣，神色自若。侍候他的婢女看出了什么？"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
 signalEn: "Literary translation"

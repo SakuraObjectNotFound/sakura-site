@@ -1,10 +1,10 @@
 ---
 category: "chinese-fables"
 publicDomain: true
-titleEn: "The Dove That Still Cried Like a Hawk"
+titleEn: "The Dove That Still Cried Like an Eagle"
 titleZh: "鹰化为鸠"
-descriptionEn: "An eagle changes into a dove but keeps the old call. How long will the forest audience play along?"
-descriptionZh: "鹰换了鸠的模样，叫声还想照旧用。林子里的听众肯买账吗？"
+descriptionEn: "Startled, a dove cries like the eagle it used to be. The other birds cower, but one crow takes a closer look."
+descriptionZh: "鹰变成了鸠，一惊之下却发出鹰叫。群鸟都伏了下去，只有一只乌鸦悄悄打量它。"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -24,4 +24,4 @@ weight: 223
 
 ## English translation
 
-Once an eagle of Mount Wen had turned into a dove, feathers, talons and beak were all a dove’s. Flying among the trees, it saw birds flocking together. With a start it forgot what it had become and gave an eagle’s cry. Every bird cowered. After a while a crow stole a look from cover. Those were a dove’s claws, beak and feathers. Out it came, scolding. The dove flustered. Beak and claws were no use in a fight, and it dived into the scrub. The crow called its friends to chase it, and it was hard put to escape. Yulizi said, “The eagle is a fierce bird. Changed into a dove, it had lost what once it could rely on. Yet it brought trouble upon itself with a cry. So a wise person makes peace with what has been allotted and has a great capacity to forbear.”
+Once an eagle of Mount Wen had turned into a dove, feathers, talons and beak were all a dove’s. Flying among the trees, it saw birds flocking together. With a start it forgot what it had become and gave an eagle’s cry. Every bird cowered. After a while a crow stole a look from cover. Those were a dove’s claws, beak and feathers. Out it came, scolding. The dove panicked. Beak and claws were no use in a fight, and it dived into the scrub. The crow called its friends to chase it, and it was hard put to escape. Yulizi said, “The eagle is a fierce bird. Changed into a dove, it had lost what once it could rely on. Yet it brought trouble upon itself with a cry. So a wise person makes peace with what has been allotted and has a great capacity to forbear.”

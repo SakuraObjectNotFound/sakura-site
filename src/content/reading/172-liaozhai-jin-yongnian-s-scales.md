@@ -1,10 +1,10 @@
 ---
 category: "short-fiction"
 publicDomain: true
-titleEn: "Jin Yongnian's Scales"
+titleEn: "Jin Yongnian’s Dream"
 titleZh: "金永年"
-descriptionEn: "An old merchant hopes for a son. His dream sends a set of scales. What needs weighing?"
-descriptionZh: "老商人盼着得子，梦里先送来一杆秤。这回要称什么？"
+descriptionEn: "At eighty-two, Jin Yongnian dreams that a god has promised him a son. His wife calls it wishful thinking."
+descriptionZh: "金永年已八十二岁，梦见神说要赐他一个儿子。老伴听完，只当他在胡思乱想。"
 bylineEn: "Pu Songling · Strange Tales from a Chinese Studio"
 bylineZh: "蒲松龄 ·《聊斋志异》"
 signalEn: "Literary translation"

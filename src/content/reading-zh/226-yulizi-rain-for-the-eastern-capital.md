@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "东都旱"
-description: "池塘都快见底了，众人正盼雨，偏有人先问起了下雨以后的事。"
+description: "昆明池已经干涸，巫师说有办法求雨。几位父老为什么劝大家别去惊动南山潭里的蛟？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

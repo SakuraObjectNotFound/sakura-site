@@ -24,6 +24,6 @@ weight: 165
 
 ## English translation
 
-A carter was pushing a heavy load uphill. At the steepest point a wolf bit him in the backside. If he let go, his goods would smash and the cart would crush him. He pushed on through the pain. By the time he reached the top the wolf had taken a slice of meat and gone. To steal a taste just when a man has both hands full takes a cunning one can almost laugh at.
+A carter was pushing a heavy load uphill. Just as he was pushing with all his might, a wolf bit him in the backside. If he let go, his goods would smash and the cart would crush him. He pushed on through the pain. By the time he reached the top the wolf had taken a slice of meat and gone. To steal a taste just when a man has both hands full takes a cunning one can almost laugh at.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20390.html)

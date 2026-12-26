@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "献马"
-description: "周王只收到一匹马，朝臣怎么从马背上看出了一整个马群？"
+description: "芮伯只献了一匹好马，荣夷公却说他还藏着东西。这句谗言是怎么来的？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

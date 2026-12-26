@@ -40,7 +40,7 @@ Two strings using different offsets may denote the same instant, and textual sor
 
 ## RFC 9557 · Date and Time on the Internet: Timestamps with Additional Information
 
-An offset can locate one instant; a zone name identifies rules relevant to other dates. Compare scheduling tomorrow at the same local hour with adding twenty-four hours across a clock change.
+A local date and time together with a UTC offset identify an instant. A time zone name identifies the rules to apply on other dates. Compare scheduling tomorrow at the same local hour with adding twenty-four hours across a clock change.
 
 Keep the local meeting time and the named time zone in the schedule. When showing a particular occurrence, compute that date's offset under the applicable rules. Last month’s offset may have expired.
 

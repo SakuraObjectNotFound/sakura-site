@@ -16,7 +16,7 @@ readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "With the first mention of affairs of state, a courtyard expands to the size of a kingdom. Cawing has entered the council chamber."
 authorNoteZh: "“凡国有事”把院子一下放大到了全国。那几棵树上的叫声，从此成了朝廷议事的一部分。"
 questionEn: "Who turns a preference for one bird into a habit of the whole court?"
-questionZh: "是谁让一种鸟的偏好成为整个宫廷的习惯？"
+questionZh: "是谁把燕王对乌鸦的偏爱变成了整个朝廷的规矩？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E7%87%95%E7%8E%8B%E5%A5%BD%E7%83%8F"
 weight: 212

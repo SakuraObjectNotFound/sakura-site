@@ -942,6 +942,13 @@ class ReadingInterface(unittest.TestCase):
             expect(page.locator('#library-results a[href*="/labs/java-api/"]')).to_be_visible()
             expect(page.locator('#library-results a[href*="/blog/"]').first).to_be_visible()
 
+    def test_parallel_excerpt(self):
+        page = self.page
+        page.goto(self.base + '/reading/26-spear-and-shield/')
+        page.locator('[data-parallel] summary').click()
+        expect(page.locator('.parallel-copy p').first).to_contain_text('楚人')
+        expect(page.locator('.parallel-copy')).not_to_contain_text('白话译文')
+
     def test_reading_to_practice(self):
         page = self.page
         for prefix, counterpart in [('/zh', 'Tao Yuanming'), ('', '陶靖节')]:

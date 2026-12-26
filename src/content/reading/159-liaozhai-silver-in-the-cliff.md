@@ -14,7 +14,7 @@ sourceLabelZh: "核对维基文库底本"
 readBasisEn: "The English translation follows the passage reproduced on the Chinese page."
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The verb for taking an ingot is the one for picking fruit. Look back at the bare spot and another has grown."
-authorNoteZh: "“摘”是摘果子的摘。金锭长在石壁上，回头一看，空下来的地方又结了一个。"
+authorNoteZh: "“摘”是摘果子的摘。元宝长在石壁上，回头一看，空下来的地方又结了一个。"
 questionEn: "Who would look back if the ingot never grew again?"
 questionZh: "银子如果取下就不再长，故事里谁还会回头？"
 sourceDate: "Qing dynasty"
@@ -24,6 +24,6 @@ weight: 159
 
 ## English translation
 
-On a crag above a river in Guangdong, silver ingots could often be seen embedded in the rock. The water boiled below and no boat could moor there. Most who rowed within reach found the silver fast in the cliff. Let someone to whom it was due by fate put out a hand, and the ingot came away at a touch. By the time the lucky visitor looked back, another had grown in its place.
+On a crag above a river in Guangdong, silver ingots could often be seen embedded in the rock. The water boiled below and no boat could moor there. Some who rowed within reach found the silver fast in the cliff. Let someone to whom it was due by fate put out a hand, and the ingot came away at a touch. By the time the lucky visitor looked back, another had grown in its place.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20286.html)

@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "The Host Who Called Up Ghosts"
 titleZh: "致人之道"
 descriptionEn: "The lesson on summoning ghosts worked perfectly. Was there a second lesson on hospitality?"
-descriptionZh: "请鬼的法术学全了，客人也真来了。偏偏师父没教下一课怎么待客。"
+descriptionZh: "越人花三年学会了招鬼。鬼一下子来了这么多，他拿什么招待？"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -26,7 +26,7 @@ weight: 221
 
 How do you draw people to you? Someone put the question to Yulizi.
 
-“Integrity brings the worthy. Food brings the people. Deep pools draw fish, thickets draw beasts and woods draw birds. A bad smell will bring you flies, a profit merchants. Once you know what each wants, you can summon almost anything.
+“Integrity brings the worthy. Food brings the people. Deep pools draw fish, thickets draw beasts and woods draw birds. A bad smell draws flies, and the prospect of profit draws merchants. Once you know what each wants, you can summon almost anything.
 
 “The difficulty comes when your guests arrive. Can you make a place for them? Better to spare yourself the trouble of calling them if you cannot see to them afterwards.
 

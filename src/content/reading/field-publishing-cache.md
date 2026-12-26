@@ -76,7 +76,7 @@ A public sitemap can list an address whose crawling is restricted by robots.txt.
 
 ## RFC 9116 · A File Format to Aid in Security Vulnerability Disclosure
 
-Read a site's published file as a reporter would. Check whether the listed contact is monitored and whether the expiry date gives the maintaining team enough time to refresh the information.
+Read the site’s `security.txt` as someone trying to report a security issue. Check whether the listed contact is monitored and whether the expiry date gives the maintaining team enough time to refresh the information.
 
 Use an address routed to a maintained team mailbox and check it after staffing changes. A scheduled review before the Expires date helps keep the public record aligned with the people actually handling reports.
 
@@ -100,7 +100,7 @@ Two tabs are each told to wait 60 seconds. If they share a quota, watch their co
 
 ## RFC 8470 · Using Early Data in HTTP
 
-The client can then retry without early data as specified. Use a saved response in a client test and verify both the retry mode and the number of application operations reported.
+When a client sends a request in TLS early data and receives `425 Too Early`, it must retry without early data. Check both the retry mode and the number of operations recorded by the application.
 
 Give the test client two recorded responses, a 425 followed by success on a normal handshake. Have it report both attempts and exactly one successful application result. This shows the transport retry and keeps a single user confirmation.
 

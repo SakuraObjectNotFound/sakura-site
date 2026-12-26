@@ -32,7 +32,7 @@ HTTP distinguishes a method's intended effect from whether the response happened
 
 If the server has already stored invoice 42, repeating a request to replace its contents with the same representation has a different intended effect from asking the collection to create another invoice. A log line for each attempt is compatible with either behaviour.
 
-A PUT might create a resource with 201 and return 204 on replay. Count the resources left behind before comparing status codes.
+A PUT might create a resource with 201 and return 204 on replay. Compare the intended effect of one request with that of repeating it. Counting resources alone can miss a repeated debit to the same account.
 
 [RFC 9110 §9.2.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2)
 
@@ -88,7 +88,7 @@ The images have separate streams but share a congestion window. Retransmission o
 
 ## RFC 9000 · QUIC: A UDP-Based Multiplexed and Secure Transport
 
-A change of network path can therefore be considered separately from application stream identity. A client moving between Wi-Fi and mobile data still needs path validation and a usable new route for migration to succeed.
+A QUIC endpoint can use a connection ID to associate packets on a new path with an existing connection. A client moving between Wi-Fi and mobile data still needs path validation and a usable new route for migration to succeed.
 
 In a mobility trace keep the path change, validation result and stream completion times. Connection IDs can themselves change, so use the endpoint's connection context as well when correlating events.
 

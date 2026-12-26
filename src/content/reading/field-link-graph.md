@@ -48,9 +48,9 @@ Now pass the five literal characters `A%2FB`. Simple expansion produces `A%252FB
 
 ## RFC 3986 · Uniform Resource Identifier (URI): Generic Syntax
 
-The last segment of the base and the presence of a trailing slash affect that operation. Resolve an image filename against two bases differing only in their final slash, then compare the paths a browser would request.
+When resolving a relative path, check the last segment of the base URL and whether it ends in a slash. Resolve an image filename against two bases differing only in their final slash, then compare the paths a browser would request.
 
-Against https://example.org/books/intro the relative name cover.png resolves under /books/. Against https://example.org/books/intro/ it resolves under /books/intro/. Both outcomes follow from the base alone.
+With `https://example.org/books/intro` as the base, `cover.png` resolves to `/books/cover.png`. With `https://example.org/books/intro/` as the base, the result is `/books/intro/cover.png`.
 
 Resolve page against paths ending in /book and /book/. The resulting paths are /page and /book/page.
 
@@ -60,7 +60,7 @@ Resolve page against paths ending in /book and /book/. The resulting paths are /
 
 ## RFC 3987 · Internationalized Resource Identifiers (IRIs)
 
-Mapping it for use in URI-based systems requires rules for the relevant components. Compare a human-readable path containing a Chinese title with its UTF-8 percent-encoded form, checking that the conversion happens exactly once.
+When mapping an internationalised address (IRI) to a URI, apply the rules for each component. Compare a human-readable path containing a Chinese title with its UTF-8 percent-encoded form, checking that the conversion happens exactly once.
 
 The character 山 is three UTF-8 bytes, represented in an encoded path as %E5%B1%B1. Turning every percent sign there into %25 leaves a different sequence for the recipient to interpret.
 

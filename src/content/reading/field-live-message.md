@@ -52,7 +52,7 @@ If 8 arrives after 7, 9, 9, a gap has become reordering. State how long the rece
 
 ## RFC 6455 · The WebSocket Protocol
 
-## How many lines belong in the chat?
+### How many lines belong in the chat?
 
 Send a text frame containing “It’s” with FIN set to 0. Follow it with a complete Ping and a continuation frame containing “ raining” with FIN set to 1. Three frames have arrived. The transcript should gain one line, “It’s raining”.
 
@@ -68,7 +68,7 @@ Repeated similar messages may compress differently when previous compression his
 
 Try both repeated chat prefixes and typical unrelated short replies. Record transmitted bytes per conversation and resident memory per connection. An improvement on repeated prefixes alone cannot describe the cost of thousands of idle sessions.
 
-Reverse messages A and B and measure the second again. With context takeover, the previous message can affect the size of the next.
+Open two fresh connections with the same compression settings. Send A then B on one and C then B on the other. Compare the compressed lengths of B. With context takeover, the previous message can affect the size of B.
 
 [RFC 7692 §7](https://www.rfc-editor.org/rfc/rfc7692.html#section-7)
 
@@ -76,7 +76,7 @@ Reverse messages A and B and measure the second again. With context takeover, th
 
 ## RFC 8441 · Bootstrapping WebSockets with HTTP/2
 
-## Close the chat halfway through a download
+### Close the chat halfway through a download
 
 On one HTTP/2 connection, let stream 3 download a large file while stream 5 opens a chat using extended CONNECT. Record both stream identifiers. Close the chat halfway through the download.
 
@@ -88,7 +88,7 @@ Look for the WebSocket closing handshake and the end of stream 5. Did data conti
 
 ## RFC 9220 · Bootstrapping WebSockets with HTTP/3
 
-## A page loaded over HTTP/3. What else do we need?
+### A page loaded over HTTP/3. What else do we need?
 
 A successful page download tells us how the browser fetched the page. To open a chat on that connection, check the server’s SETTINGS for `SETTINGS_ENABLE_CONNECT_PROTOCOL`. Without a value of 1 the client cannot assume support for extended CONNECT.
 

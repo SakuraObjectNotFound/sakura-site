@@ -4,7 +4,7 @@ publicDomain: true
 titleEn: "A Plan for Returning Home"
 titleZh: "请广陵"
 descriptionEn: "Fruit trees to plant, a brother to wait for. Su Shi sketches a calendar for a journey still to come."
-descriptionZh: "果树种在哪儿、弟弟几时回，苏轼心里早有一本尚未成行的日历。"
+descriptionZh: "到广陵，回眉州，盖房种果树，等弟弟归来。苏轼的这份打算，为什么说着说着就惆怅起来？"
 bylineEn: "Su Shi · Dongpo’s Notebooks"
 bylineZh: "苏轼 ·《东坡志林》"
 signalEn: "Literary translation"

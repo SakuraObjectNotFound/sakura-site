@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "富翁"
-description: "少年想借一笔大钱。富翁的眼睛却落在了旁边那堆零钱上。"
+description: "少年想借本钱。富翁的眼睛却落在了旁边那堆零钱上。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

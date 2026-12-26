@@ -24,4 +24,4 @@ weight: 126
 
 ## English translation
 
-Li Bangzhi said, “At twenty-four Zhou Yu was laying plans for the Central Plains. Here am I at forty, an excellent sleeper with an excellent appetite. What a distance from a wise man to a fool.” Though if we take Shuan’s point that our friend leads a happy life, I wonder which of the two is wiser.
+Li Bangzhi said, “At twenty-four Zhou Yu was laying plans for the Central Plains. Here am I at forty, an excellent sleeper with an excellent appetite. What a distance from a wise man to a fool.” Though if we take Shu’an’s point that our friend leads a happy life, I wonder which of the two is wiser.

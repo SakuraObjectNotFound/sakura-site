@@ -29,7 +29,7 @@ const { zh, counterpart }=Astro.props;
        if(!response.ok) throw Error();
        const page=new DOMParser().parseFromString(await response.text(),'text/html');
        const heading=page.querySelector('#reading-text h2');
-       if (!heading || !/^(English translation|(?:中文|故事)?原文)$/i.test(heading.textContent.trim())) throw Error();
+       if (!heading || !/^(English translation|(?:中文|故事)?原文(?:节选)?)$/i.test(heading.textContent.trim())) throw Error();
        // Only the first text section. Do not copy links, notes, widgets or duplicate element IDs.
        const parts:HTMLElement[]=[];
        for(let node=heading.nextElementSibling;node&&!node.matches('h2,h3');node=node.nextElementSibling) {

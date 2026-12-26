@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Twice a voice interrupts. The Chinese leaves open whether both objections come from the same person."
 authorNoteZh: "先说“或云”，再说“或云”。我们听见两次插嘴，始终不知道是不是同一个人。"
-questionEn: "Is the final compliment also a question?"
-questionZh: "“会得”究竟是夸奖，还是一句反问？"
+questionEn: "How much admiration and how much teasing do you hear in “You do understand”?"
+questionZh: "末尾的“会得”听来有几分佩服，又有几分调侃？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%AA%A6%E7%B6%93%E5%B8%96"
 weight: 124

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "别姜君"
-description: "送别的诗写了两首，写着写着，笔就走到了分别以后的日子。"
+description: "苏轼抄下柳宗元的《饮酒》和《读书》送别姜君。朋友走后，这两个诗题成了他日常的伴侣。"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

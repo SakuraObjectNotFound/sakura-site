@@ -28,6 +28,6 @@ The December OpenJDK newsletter reports that JDK 28 has entered Rampdown Phase O
 
 ## Replay a small response
 
-Start with a fictional support request. Have a local HTTP service emit three fixed SSE events: a piece of Chinese text, a piece of text containing an escaped quotation mark, and an end event. Make a second fixture that closes the connection before the end event. Run both with identical dependencies, fixtures and client options, changing only the JDK. The comparison covers decoding, completion detection and error handling.
+Start with a fictional support request. Have a local HTTP service emit three fixed SSE events: a piece of Chinese text, a piece of text containing an escaped quotation mark, and an end event. Make a second fixture that closes the connection before the end event. Run each fixture on both the current JDK and the candidate JDK, for four runs in all. Compare the two results for each fixture with dependencies and client options held fixed. The comparison covers decoding, completion detection and error handling.
 
 Record the full build number, event count, assembled text and termination reason. If one run drops part of a character, reduce the fixture to the smallest pair of chunks that reproduces it. If both runs report success on a truncated reply, you have still found a defect worth fixing. The comparison just hasn't implicated the upgrade.

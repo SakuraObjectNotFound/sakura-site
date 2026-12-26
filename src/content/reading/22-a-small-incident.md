@@ -64,6 +64,6 @@ I still remember this often. It still causes me pain and forces me to try to thi
 
 The puller asks the woman what happened. She answers. The passenger has a question too. How could a fall that slow have hurt her? Before she can say another word he has decided she is pretending. Put the two questions side by side and the brevity of the puller’s leaves a surprising amount of room for her voice.
 
-Once he is walking home, the passenger has more questions. What were those coins for? A reward? This time he has no answers ready. It takes the puller walking out of sight for the passenger to find a question that will occupy him for years.
+Once he is on foot, the passenger has more questions. What were those coins for? A reward? This time he has no answers ready. It takes the puller walking out of sight for the passenger to find a question that will occupy him for years.
 
 In Zhu Ziqing’s [account of parting with his father](/reading/20-fathers-back/), another narrator watches a man walk away. How long does each narrator wait before telling the story?

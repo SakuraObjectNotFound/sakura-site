@@ -4,7 +4,7 @@ weight: 9
 titleEn: "Rebirth"
 titleZh: "再生"
 descriptionEn: "Read one long title from Liu Zijie’s collection aloud. Pause at a different comma and notice who comes into focus first."
-descriptionZh: "把刘梓洁的一个长篇名分几次念完。停在不同的逗号上，最先浮现的人就会变。"
+descriptionZh: "把刘梓洁的短篇小说题目分几次念完。停在不同的逗号上，最先浮现的人会变吗？"
 bylineEn: "Liu Zijie · short-story collection"
 bylineZh: "刘梓洁 · 短篇小说集"
 signalEn: "2026 Taiwan Literature Award Gold Book grand prize"
@@ -15,7 +15,7 @@ sourceUrl: "https://www.cna.com.tw/news/acul/202611020032.aspx"
 sourceDate: "2026-11-02"
 readBasisEn: "The guide draws on CNA's award report and judges' comments."
 readBasisZh: "导读依据中央社的获奖报道和评审介绍。"
-authorNoteEn: "The phrase “and also” in the title sounds like an eager master of ceremonies. Two names have been announced when a head pops round the curtain to add one more. I want to pencil in my guess at the lead and see who is still in the light at the end."
+authorNoteEn: "The word “and” in the title sounds like an eager master of ceremonies. Two names have been announced when a head pops round the curtain to add one more. I want to pencil in my guess at the lead and see who is still in the light at the end."
 authorNoteZh: "题目里那个“以及”让我觉得有趣。它像个热心的报幕人，前两位已经站好，又探出头来，说还有一位。读完开头，我想先把自己猜的主角写在纸上，等读到结尾看看，谁还站在灯下。"
 questionEn: "Who catches your attention in the title of the story? Does the opening change your answer?"
 questionZh: "只看这篇小说的题目，你最先记住谁？读过开头以后，你的答案变了吗？"
@@ -24,7 +24,7 @@ publicDomain: false
 
 ## A first meeting in a collection of nine stories
 
-Liu Zijie's *Rebirth* is a collection of nine short stories and received the 2026 Taiwan Literature Award Gold Book Grand Prize. The [Central News Agency report](https://www.cna.com.tw/news/acul/202611020032.aspx) introduces the book and its award. This Reading Room article offers an original guide to short-fiction reading.
+Liu Zijie's *Rebirth* is a collection of nine short stories and received the 2026 Taiwan Literature Award Gold Book Grand Prize. The [Central News Agency report](https://www.cna.com.tw/news/acul/202611020032.aspx) introduces the book and its award. The [publisher’s author profile](https://www.crown.com.tw/view.aspx?bc=548009) gives the Chinese title of the story discussed below.
 
 ## Read the pauses in the title
 

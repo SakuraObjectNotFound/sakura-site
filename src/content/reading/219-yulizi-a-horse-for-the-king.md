@@ -3,8 +3,8 @@ category: "chinese-fables"
 publicDomain: true
 titleEn: "A Horse for the King"
 titleZh: "献马"
-descriptionEn: "One horse is presented to the king. How do the courtiers see an entire herd in it?"
-descriptionZh: "周王只收到一匹马，朝臣怎么从马背上看出了一整个马群？"
+descriptionEn: "The Earl of Rui gives the king one fine horse. What moves a courtier to accuse him of holding something back?"
+descriptionZh: "芮伯只献了一匹好马，荣夷公却说他还藏着东西。这句谗言是怎么来的？"
 bylineEn: "Liu Ji · Yulizi"
 bylineZh: "刘基 ·《郁离子》"
 signalEn: "Literary translation"
@@ -28,7 +28,7 @@ King Li of Zhou sent the Earl of Rui to lead an expedition against the Rong. The
 
 “Better to let it go,” said Rui Ji. “The king can never have enough, and he believes whatever he hears. Come home from a campaign with a horse for him and every courtier will think you must have more. They’ll all want one. What will you give them? They’ll go crying to the king and he’ll believe them. A high price to pay for trouble.”
 
-The earl gave him the horse all the same. Sure enough, the Duke of Rong sent to ask for a gift. Turned away, he told the king, “The earl has kept something back.” In a rage the king drove the earl out.
+The earl gave the king the horse all the same. Sure enough, the Duke of Rong sent to ask for a gift. Turned away, he told the king, “The earl has kept something back.” In a rage the king drove the earl out.
 
 In the judgement of the wise, the earl bore some blame himself. Knowing the king’s appetite for wealth, he had whetted it.
 

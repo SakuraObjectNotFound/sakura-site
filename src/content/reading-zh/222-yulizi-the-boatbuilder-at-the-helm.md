@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "知止"
-description: "越国最好的造船人想坐到舵前试试。造得出好船，就一定认得水路吗？"
+description: "同行都敬他造船的本领。如今他又请缨掌舵，越王凭什么判断他能否驾好这条船？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

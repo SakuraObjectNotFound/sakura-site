@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "致人之道"
-description: "请鬼的法术学全了，客人也真来了。偏偏师父没教下一课怎么待客。"
+description: "越人花三年学会了招鬼。鬼一下子来了这么多，他拿什么招待？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

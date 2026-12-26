@@ -2,7 +2,7 @@
 category: "short-fiction"
 publicDomain: true
 title: "鸟使"
-description: "屋顶来了只鸟，史乌程却听出了一封旁人听不懂的信。"
+description: "鸟落屋顶，史乌程便要家人准备后事。到了出殡那天，这只鸟又出现了。"
 byline: "蒲松龄 ·《聊斋志异》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

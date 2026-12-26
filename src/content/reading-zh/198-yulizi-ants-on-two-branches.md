@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "螘垤"
-description: "南枝搬到北枝，北枝又往南看。蚂蚁们找房时可曾抬头看看整棵树？"
+description: "野火烧上树，南枝的蚂蚁往北逃，北枝的却往南逃。退远了看，哪一枝还容得下它们？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

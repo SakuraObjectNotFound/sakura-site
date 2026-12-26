@@ -24,14 +24,14 @@ publicDomain: false
 
 ## The classmate who knows birds by ear
 
-Chen Xiaoshou's school story *The Grove of Birdsong* connects a student treated as an outsider with an enclosed bird grove. The [China Writers Network's September recommendation](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html) identifies the story's magazine publication and its recommenders. This original guide uses the public description as a starting point.
+Chen Xiaoshou's school story *The Grove of Birdsong* connects a student treated as an outsider with an enclosed bird grove. The [China Writers Network's September recommendation](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808253.html) identifies the story's magazine publication and its reviewer.
 
 ## Where the laughter falls
 
-In the story, Sichen often goes up Mount Yuelu to listen to birds. He can identify their calls and imitate them. Read the passage aloud and stop when he says he can talk to the birds. A listener might want to know which call is hardest to learn or whether the birds ever answer him.
+In [the story](https://www.chinawriter.com.cn/n1/2026/0930/c461718-40808249.html), Sichen often goes up Mount Yuelu to listen to birds. He can identify their calls and imitate them. Read the passage aloud and stop when he says he can talk to the birds. A listener might want to know which call is hardest to learn or whether the birds ever answer him.
 
 Read it again, this time as far as the laughter. How easy would it be to ask those questions now? In a few lines the subject has shifted from the birds to the boy who imitates them. Mark that turn. As you read on, listen for the moment when the narrator takes a side.
 
 ## After the last laugh
 
-I tried two endings for this imagined scene. In one, the room rings with laughter. In the other, a classmate waits for quiet, asks the question again and lets Sichen finish. The extra seconds give a child back the time it takes to speak.
+I tried two endings for this imagined scene. In one, the room rings with laughter. In the other, a classmate waits for quiet, asks the question again and lets Sichen finish. The extra seconds give the student back the time it takes to speak.

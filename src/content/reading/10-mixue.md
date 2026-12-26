@@ -24,7 +24,7 @@ publicDomain: false
 
 ## Fifteen years in a single day
 
-Bao Zhuo's short story *Snowfall* follows a man returning home after fifteen years in prison. The [China Writers Network's January recommendation](https://www.chinawriter.com.cn/n1/2026/0130/c461718-40656477.html) identifies that premise and points to the changed family life he encounters. This article is an original reading guide based on the published recommendation.
+Bao Zhuo's short story *Snowfall* follows a man returning home after fifteen years in prison. The [China Writers Network's January recommendation](https://www.chinawriter.com.cn/n1/2026/0130/c461718-40656477.html) identifies that premise and points to the changed family life he encounters.
 
 ## A homecoming and a first meeting
 

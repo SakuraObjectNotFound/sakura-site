@@ -2,7 +2,7 @@
 category: "chinese-fables"
 publicDomain: true
 title: "安期生"
-description: "刀已经从安期生手里借来了，老虎会认这把刀，还是认拿刀的人？"
+description: "东海黄公偷来安期生的红刀，路上遇见老虎。老虎会听谁的？"
 byline: "刘基 ·《郁离子》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

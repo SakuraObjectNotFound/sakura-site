@@ -24,6 +24,6 @@ weight: 157
 
 ## English translation
 
-When Zhang Yong, Marquis Jingni, held the garrison at Lanzhou, he went hunting and took a great many hares. Half the body of one was still earth. On another, both thighs were earth. Word raced through Guanzhong that earth could turn into hares. Here is another of nature’s workings I cannot account for.
+When Zhang Yong, Marquis Jingni, held the garrison at Lanzhou, he went hunting and took a great many hares. Some still had half a body of earth, others two earthen thighs. Word raced through Guanzhong that earth could turn into hares. Here is another of nature’s workings I cannot account for.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20410.html)

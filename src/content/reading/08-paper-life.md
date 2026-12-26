@@ -24,7 +24,7 @@ publicDomain: false
 
 ## From a column to a book
 
-Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) offers a clue to the contents. Readers who followed Wang’s column in *Shanghai Literature* will recognise eleven old acquaintances among six new essays. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
+Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) offers a clue to the contents. Readers who followed Wang’s column in *Shanghai Literature* will recognise eleven essays from the magazine alongside six additions. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
 
 ## Pause before turning the page
 
@@ -34,4 +34,4 @@ Lift the paper. If the next essay happens to pick up your question, look for the
 
 ## How long is a page turn?
 
-A newspaper reader had to wait for the next column. A book reader turns a page. If a friend appears in adjacent pieces, pause over the second appearance. What sounds like the next line of a conversation may once have taken months to arrive.
+A magazine reader had to wait for the next column. A book reader turns a page. If a friend appears in adjacent pieces, pause over the second appearance. What sounds like the next line of a conversation may once have taken months to arrive.

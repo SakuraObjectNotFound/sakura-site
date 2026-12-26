@@ -30,7 +30,7 @@ The [HarnessTax study](https://arxiv.org/abs/2612.05657) measures these effects 
 
 ## Cost and success can move separately
 
-In the tested settings, harness choice often changed cost more than success rate. One example compares Claude Code with Pi on Terminal-Bench 4.0: Claude Code used about 2.1 times the cost. Success rates showed no statistically detectable difference in that comparison. The paper also reports a Codex subagent configuration that increased cost on Terminal-Bench 2.0 while success remained similar.
+In the tested settings, harness choice often changed cost more than success rate. In one test with Claude Fable 5 on Terminal-Bench 4.0, Claude Code cost about 2.1 times as much as Pi. Success rates showed no statistically detectable difference in that comparison. The paper also reports a Codex subagent configuration that increased cost on Terminal-Bench 2.0 while success remained similar.
 
 These examples describe specific models and test sets. An image-heavy workflow may benefit from a feature that a shell benchmark never uses. A low-cost setup may also shift more review work to developers. Cost per accepted task gives a clearer comparison than cost per model call.
 
@@ -42,7 +42,7 @@ Teams can measure input and output tokens per task, repeated context, tool-call 
 
 ## Charge the failed runs to the experiment
 
-Imagine a trial with twenty comparable repair tickets. Harness A costs ¥24 and passes twelve tickets. Harness B costs ¥30 and passes eighteen. These are example figures.
+Imagine a trial with twenty comparable repair tickets and one attempt per ticket for each harness. Harness A costs ¥24 and passes twelve tickets. Harness B costs ¥30 and passes eighteen. These are example figures.
 
 Per attempt, A costs ¥1.20 against B’s ¥1.50. Divide by accepted repairs and the order reverses. A costs ¥2 per accepted ticket and B about ¥1.67. Keep the expense of failed runs in both numerators.
 

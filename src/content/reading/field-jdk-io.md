@@ -66,7 +66,7 @@ The UTF-8 bytes for 茶 are E8 8C B6. If three extra bytes precede them, inspect
 
 Put a page and a small asset in a temporary directory and request each from a browser. Inspect the URL when a relative asset loads from the wrong directory.
 
-A reference to icons/book.png from /notes/index.html resolves under /notes/. Check the requested URL in the network panel, then look for that relative file under the served directory. The HTTP status is only the last link in this chain.
+With no other base URL set, a reference to `icons/book.png` from `/notes/index.html` resolves to `/notes/icons/book.png`. Check the requested URL in the network panel, then look for that relative file under the served directory. The HTTP status is only the last link in this chain.
 
 Serve an index.html and a small image from a temporary directory. A visible picture verifies a static path. Form submission still needs a handler.
 
@@ -100,7 +100,7 @@ Return the same address for two test names. A reverse lookup yielding a single n
 
 ## JEP 380 · Unix-Domain Socket Channels
 
-Run both under the accounts that will actually use the service and inspect ownership of the socket directory. Include a restart with a stale socket path in the exercise.
+Run the client and server under the accounts that will actually use the service and inspect ownership of the socket directory. Include a restart with a stale socket path in the exercise.
 
 If the client reports that the path exists but no service answers, record the process listening there before removing anything. A path left by a crashed process and a live listener require different recovery actions.
 

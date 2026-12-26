@@ -7,16 +7,16 @@ descriptionEn: "How much of home belongs on the page? Hong Ni follows the Changh
 descriptionZh: "离乡以后，家里的事能写到哪一页？洪倪从彰化海线写到记忆里那条看不见的界线。"
 bylineEn: "Hong Ni · essay collection"
 bylineZh: "洪倪 · 散文集"
-signalEn: "CNA book selection · author interview and book details"
-signalZh: "中央社每周好书读 · 作者访谈与书介"
+signalEn: "CNA book selection · overview and excerpt"
+signalZh: "中央社每周好书读 · 书介与选文"
 sourceLabelEn: "Publisher and book information"
 sourceLabelZh: "中央社出版信息与书介"
 sourceUrl: "https://www.cna.com.tw/proj_goodbook/literature/4443"
 sourceDate: "2026-04-29"
-readBasisEn: "The publisher's book information and the author's interview provide the background for this guide."
-readBasisZh: "导读依据出版信息和作者访谈。"
-authorNoteEn: "The detail about mending nets held my attention. Where was the tear? How did she tighten the thread? A mother could teach her daughter both things. Would she also want to explain why money was tight that year? Those questions ask for different kinds of permission."
-authorNoteZh: "书介里的补网让我停了一会儿。写母亲的手，补的是哪一道破口，线怎样收紧，问到这里，母亲可以教女儿。若再追问那年家里为什么缺钱，母亲还愿意讲吗？写到亲人的时候，我想把这两次开口分开。"
+readBasisEn: "The guide draws on the book description and excerpt published by Taiwan’s Central News Agency."
+readBasisZh: "导读依据中央社刊载的书介和选文。"
+authorNoteEn: "The detail about mending nets held my attention. Where was the tear? How did she tighten the thread? A mother could teach her daughter both things. Would she also want to talk about what worried her most that year? Those questions ask for different kinds of permission."
+authorNoteZh: "书介里的补网让我停了一会儿。写母亲的手，补的是哪一道破口，线怎样收紧，问到这里，母亲可以教女儿。若再追问母亲那年最发愁的是什么，母亲还愿意讲吗？写到亲人的时候，我想把这两次开口分开。"
 questionEn: "A relative agrees to let you write about an incident. Which paragraph of the finished piece would you show them first?"
 questionZh: "家人允许你把一件往事写下来。写完以后，你会把哪一段先拿去给当事人看？"
 publicDomain: false
@@ -24,7 +24,7 @@ publicDomain: false
 
 ## When the camera turns towards home
 
-Hong Ni's first essay collection takes its title from the author's street-interview work. Public book information describes a childhood in coastal Changhua, family memories, leaving home for the north, and the experience of returning between places. It also identifies the writer's mother, who mends fishing nets, as part of that family portrait. This article is an original guide based on the [publisher information and interview coverage](https://www.cna.com.tw/proj_goodbook/literature/4443); the collection itself remains with its publisher.
+Hong Ni grew up on the Changhua coast. After moving north, she travelled back and forth between her new life and her home town. The [Central News Agency’s book description](https://www.cna.com.tw/proj_goodbook/literature/4443) introduces a figure in her first essay collection, her mother at work mending fishing nets. In a street interview, the camera identifies the speaker. At home, who tells the story and who writes it down?
 
 ## Who gets to tell the story of a pair of hands?
 

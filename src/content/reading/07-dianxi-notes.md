@@ -24,7 +24,7 @@ publicDomain: false
 
 ## Four arrivals in western Yunnan
 
-Yang Yongkang's *Notes from Western Yunnan* gathers ten essays drawn from four visits over a decade. The [China Writers Network shortlist entry](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes extended fieldwork and records the book's attention to terrain, plants, animals, and local life. This guide uses those published details to suggest a way into the collection.
+Yang Yongkang's *Notes from Western Yunnan* gathers ten essays drawn from four visits over a decade. The [China Writers Network shortlist entry](https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html) describes extended fieldwork and records the book's attention to terrain, plants, animals, and local life.
 
 ## Leave room for dates on the map
 

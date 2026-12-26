@@ -42,7 +42,7 @@ question: "怎样判断两个地址是同一文章的两个入口，还是两次
 
 基准最后一个路径段以及末尾是否有斜线都会影响结果。让同一图片文件名分别相对于两个只差末尾斜线的基准展开，对照浏览器最终请求的路径。
 
-相对于 https://example.org/books/intro，cover.png 会落在 /books/；相对于 https://example.org/books/intro/，则落在 /books/intro/。两者的差别完全来自基准。
+以 `https://example.org/books/intro` 为基准，`cover.png` 会解析到 `/books/cover.png`。若基准是 `https://example.org/books/intro/`，结果就成了 `/books/intro/cover.png`。
 
 基址分别以 /book 和 /book/ 结尾，同样引用 page，结果会落到 /page 和 /book/page。
 

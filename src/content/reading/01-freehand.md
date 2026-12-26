@@ -5,8 +5,8 @@ titleEn: "Freehand: The Bitter Lesson Comes to Agent Harnesses"
 titleZh: "Freehand：智能体框架中的苦涩教训"
 descriptionEn: "Does an agent editing its own history keep the filename that explains a failed test? Start with a missing fixture."
 descriptionZh: "让助手自己整理工作记忆，能否留住失败日志里的关键文件名？从一个缺失的样例开始。"
-bylineEn: "Microsoft Research authors · arXiv preprint"
-bylineZh: "微软研究院作者 · arXiv 预印本"
+bylineEn: "Zezi Zeng, Yuke Zhao, Muzhao Tian and coauthors · arXiv preprint"
+bylineZh: "Zezi Zeng、Yuke Zhao、Muzhao Tian 等 · arXiv 预印本"
 signalEn: "Revised research · 9 Dec 2026"
 signalZh: "近期研究 · 2026-12-09 修订"
 sourceLabelEn: "Read the paper on arXiv"
@@ -36,7 +36,7 @@ These controls change who manages strategy, action, and working memory. The mode
 
 ## Reading the results
 
-The authors compare Freehand with established harnesses across software, science, and computer-use benchmarks. Their December revision reports higher scores and lower per-task costs for Freehand across the evaluated settings. The results support a focused conclusion: harness design changes performance and operating cost, even when the underlying model stays fixed.
+The authors compare Freehand with established harnesses across software, science, and computer-use benchmarks. The [revised abstract](https://arxiv.org/abs/2612.02442v2) reports that Freehand outscored the model providers’ own harnesses in all 11 tests with three frontier model families, at lower average cost. With less capable models, the providers’ harnesses won instead. The results support a focused conclusion: harness design changes performance and operating cost, even when the underlying model stays fixed.
 
 The paper's results depend on benchmark tasks, model versions, tool access, timeout rules, pricing, and scoring. A team should reproduce the comparison with its own repository and controls. A benchmark average can identify a promising design; it cannot predict every workflow in production.
 
@@ -46,4 +46,4 @@ Give two coding assistants the same small project. A missing local fixture makes
 
 Log the next three actions after the first failure. Did it look up the filename in the error? Could it restore the fixture from the project instructions? Did it return to the original test command? Check the diff to rule out a pass achieved by removing a test.
 
-I would keep a copy of the context just before the second attempt. An assistant that drops the missing filename while tidying its history may have to rediscover a clue it already had.
+I would keep a copy of the context just before the assistant retries the failing test in the second run. An assistant that drops the missing filename while tidying its history may have to rediscover a clue it already had.

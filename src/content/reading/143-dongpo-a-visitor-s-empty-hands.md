@@ -24,4 +24,4 @@ weight: 143
 
 ## English translation
 
-Zhuo Qishun, a lay attendant at Dinghui Monastery in Suzhou, crossed mountains and sea and thought nothing of the thousands of miles between us, just to ask how I was. “What local delicacy have you brought me?” I asked. He spread his hands. “All that way, and empty-handed. What a pity.” He bent his shoulder as though he bore a heavy load, and sauntered off.
+Zhuo Qishun, a lay attendant at Dinghui Monastery in Suzhou, crossed mountains and sea and thought nothing of the thousands of li between us, just to ask how I was. “What have you brought me from home?” I asked. He spread his hands. “All that way, and empty-handed. What a pity.” He bent his shoulder as though he bore a heavy load, and sauntered off.

@@ -2,7 +2,7 @@
 category: "essays"
 publicDomain: true
 title: "石崇家婢"
-description: "满座都觉得这位客人沉得住气。石崇家的婢女看见了什么？"
+description: "王敦在石崇家换上新衣，神色自若。侍候他的婢女看出了什么？"
 byline: "苏轼 ·《东坡志林》"
 signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"

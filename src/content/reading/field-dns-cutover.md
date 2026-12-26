@@ -22,7 +22,7 @@ authorNoteEn: "I log the first negative answer too. A probe before creation may 
 questionEn: "If both devices resolve the same address and only large images stall, what comes next?"
 ---
 
-At nine a new name returns a negative answer. At 09:05 the record is created. Five minutes later one phone loads the page and another fails. Record resolvers, response types, remaining lifetimes and connected addresses. Once both have answers, test each address family and a larger response.
+At nine a new name returns a negative answer. At 09:05 the record is created. Five minutes later one phone loads the page and another fails. Record resolvers, response types, remaining lifetimes and connected addresses. Once both have addresses, test each address family and a larger response.
 
 <span id="case-088-rfc-1034"></span>
 
@@ -52,7 +52,7 @@ A cached record arrives with a TTL of 300. After 80 seconds the usual countdown 
 
 ## RFC 2308 · Negative Caching of DNS Queries (DNS NCACHE)
 
-At 10:00 a reader asks for a name that does not yet exist. The resolver gets NXDOMAIN. Suppose the SOA record has a TTL of 900 seconds and its MINIMUM is 300. The smaller value allows five minutes of negative caching.
+At 10:00 a reader asks for a name that does not yet exist. The resolver gets NXDOMAIN. Suppose the SOA record in the zone has a TTL of 900 seconds and a MINIMUM of 300. The authoritative server uses the smaller value, 300 seconds, as the SOA TTL in the negative answer. The resolver can cache that answer for up to five minutes.
 
 At 10:02 an administrator adds an A record. The authoritative server now has the address. The original recursive resolver may still report a missing name for another three minutes. Record the remaining negative TTL and try that same resolver again after expiry.
 
