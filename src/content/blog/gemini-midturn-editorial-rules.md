@@ -16,7 +16,7 @@ On 3 December, Google described [mid-conversation instructions in the Gemini Int
 
 ## Give the change a place in the history
 
-Use a fictional library announcement. The building will stay open late on Friday. The librarian says, “We close at nine this Friday.” In the first turn, put the rule about direct quotations in `system_instruction`, supply the facts and save the response ID.
+Use a fictional notice. The library will stay open late on Friday. The librarian says, “We close at nine this Friday.” Put “Preserve direct quotations exactly” in the top-level `system_instruction`. Supply the material and request a headline of at most ten words. Save the interaction ID returned with the response. The next request uses it to identify the conversation to continue.
 
 In turn two, the application adds a headline limit. This excerpt shows the fields that connect the turns. Keep the model from the first request and substitute its actual response ID.
 
@@ -41,7 +41,13 @@ The `system_input` step immediately precedes `user_input`. Keeping the editorial
 
 ## Test the branch in the third turn
 
-Attach “Make it friendlier” to the second response ID. Both the six-word limit and the quotation rule should still hold. **Library stays open late Friday** is a five-word headline that fits. The six-word **Library stays open late this Friday** also fits. A complete lead could read **The librarian said, “We close at nine this Friday.”** Check the words inside the quotation marks against the source. Replacing nine with 9 keeps the meaning but fails the exact quotation rule. Keep a boundary case too. **The library stays open late this Friday** uses seven words. Reject it even though the fact is correct.
+For turn three use the second response ID and ask only “Make it friendlier”. The six-word limit and the quotation rule should both carry over. Try these headlines.
+
+- Five words, **Library stays open late Friday**. Pass.
+- Six words, **Library stays open late this Friday**. Exactly on the limit. Pass.
+- Seven words, **The library stays open late this Friday**. The extra “The” puts it over the limit.
+
+A lead could read **The librarian said, “We close at nine this Friday.”** Compare the words inside the quotation marks with the source. Replacing nine with 9 leaves the closing time intact but fails the quotation check.
 
 Now attach the same follow-up directly to the first response. That branch lacks the new limit. Both answers might happen to contain five words. Retrieve the interaction history and inspect the parent IDs and step order to establish which instructions reached each branch.
 

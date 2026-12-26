@@ -30,7 +30,9 @@ I prepared three inputs. An old bookmark, a link from the new Chinese directory 
 | Chinese directory | Direct link to the Chinese section | Guide |
 | English directory | Direct link to the English section | Guide |
 
-The Java section uses `#case-ai-roles-java-integrator`. An old bookmark also needs `?from=ai-roles-java-integrator`. That parameter influences the discussion and saved record selected on the page. A grader checking HTTP 200 alone sees three equivalent results. For the old bookmark, check the final URL after the redirect. The query must precede the fragment, giving `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`.
+Read the end of the Java URL in two parts. The browser scrolls to the section named by `#case-ai-roles-java-integrator`. The site uses `?from=ai-roles-java-integrator` to identify the old exercise and select the discussion and saved record. All three visits can finish with HTTP 200, meaning the page was served successfully, and still show different comments.
+
+You can test part of this without an old bookmark. Copy the Java section URL and insert the full `?from=…` string above just before the `#`. The result should end in `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`. Open both versions and compare the discussion links at the foot of the page. This checks how the page handles the parameter. The redirect from the old URL needs a separate test.
 
 ## Score two anonymous patches
 

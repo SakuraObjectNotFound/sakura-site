@@ -22,7 +22,7 @@ Two tables arrive at a weekly review. One says the model improved in every categ
 | A | 864 of 900 | 70 of 100 | 934 |
 | B | 196 of 200 | 592 of 800 | 788 |
 
-Easy accuracy rises from 96% to 98%. Hard accuracy rises from 70% to 74%. Hard tickets account for four fifths of the second week. The observed rates within both groups rose as the mix got harder. Replay the same tickets to separate a model change from differences between weeks.
+Start with A in week one. Easy tickets score 864 ÷ 900 = 96% and hard tickets 70 ÷ 100 = 70%. B in week two achieves 98% and 74% respectively. But the hard cases went from one ticket in ten to eight in ten. What happens if we give both weeks an even mix?
 
 Save as `traffic_mix.py` and run `python traffic_mix.py`.
 
@@ -41,7 +41,7 @@ for share in (0, .2, .5, .9, 1):
 
 ## Give each model half hard tickets
 
-Look for `A 93.4 83.0` and `B 78.8 86.0`. The middle column uses that week’s traffic. The last gives each category a 50% share. If the script exits normally, all five comparisons at the end passed.
+The script prints `A 93.4 83.0` and `B 78.8 86.0`. The middle column uses the observed mix. The last weights both categories equally. A gets (96 + 70) ÷ 2 = 83 and B gets (98 + 74) ÷ 2 = 86. These are recalculated scores. We still need to run both models on the same tickets. A clean exit means the five final comparisons passed.
 
 If next month’s expected easy share is 20%, add `print(score("A", .2), score("B", .2))` on a new line at the end of the file. Run it again to see `75.2 78.8`. With that mix, B leads by 3.6 percentage points.
 

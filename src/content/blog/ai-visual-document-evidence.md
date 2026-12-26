@@ -14,7 +14,7 @@ Place two arrows side by side in a table. The left one points up, the right one 
 
 Start each new trial from the original table. Swap the two images and expect “down”. Change only the captions from “trend” to “movement” and the answer should still be “up”. Finally, mask both images. The model should say it cannot tell.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The arrows are the first exercise I devised for this article. Dates identify 2026 papers and announcements. You can draw the line puzzle, the two-column page and the product table yourself to check the results.
 
 <span id="case-ai-research-2601-06521"></span>
 
@@ -24,7 +24,7 @@ BabyVision examines visual reasoning. Recolour the puzzle while preserving its c
 
 **Rotate the drawing and ask again**
 
-Draw a line from a dot and add three distracting lines. Ask which endpoint connects to the dot. Rotate the whole drawing through 90 degrees, taking the labels with it.
+Draw a line from a dot to A in the top right. Add three separate distractor lines ending at B, C and D. Ask which letter connects to the dot. Turn the sheet 90 degrees clockwise, labels and all. A moves to the bottom right and stays connected.
 
 If the model picks the top right corner both times, trace the line it followed. Recording the two locations alongside the chosen endpoints makes a spatial shortcut easier to spot.
 
@@ -34,7 +34,7 @@ If the model picks the top right corner both times, trace the line it followed. 
 
 ## 03-11 · Checking Qianfan-OCR on a two-column page
 
-Qianfan-OCR addresses document pages. One incorrect column transition can preserve every recognised character and still change the meaning.
+Optical character recognition (OCR) turns lettering in an image into text you can copy. Qianfan OCR works with whole pages. What happens if every word is right but the reader goes straight across both newspaper columns?
 
 **Make an ordering error easy to spot**
 
@@ -82,7 +82,7 @@ Put both predicted boxes on the same scale before comparing centre displacement 
 
 Mistral AI released OCR 4 with bounding boxes, block types and confidence information alongside extracted text. A reviewer can associate a questionable value with a region of the original page. [Mistral AI · 2026-06-23](https://mistral.ai/news/ocr-4/)
 
-**Swapped table columns**
+**Eight items on page eight**
 
 Make a practice scan with quantity 8 in the second column, price 18 in the third and page number 8 in the footer. Inspect the row, column and box attached to the extracted quantity. Recognising an 8 establishes the character. Its position distinguishes the quantity from the page number.
 

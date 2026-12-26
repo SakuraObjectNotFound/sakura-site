@@ -9,7 +9,9 @@ draft: false
 summaryZh: "按转写、时间对齐、上下文和推理预算排查一次语音问答。"
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}
 ---
-The sample booking has an outbound trip on Thursday morning and a return that evening. Only the return should move to Friday. Record “move Thursday’s ticket to Friday” followed by “leave the outbound leg alone”. Test a human transcript, the automatic transcript and the same words deep in a conversation. Log the affected ticket and time from end of speech to first reply. Compare reasoning settings with identical text.
+You travel out on Thursday morning and back that night. You want to move the return to Friday. Say “Move Thursday’s ticket to Friday”, pause, then add “Leave the outbound leg alone.” Keep both sentences in one recording. Losing that last sentence makes the request ambiguous.
+
+Transcribe it by hand. Ask for separate previews using your transcript and the automatic one. Check both travel dates and look for the second sentence in what the assistant actually received. Once the texts match, try the same words in a longer conversation or vary just the reasoning setting. Compare previews and waiting times.
 
 ## Where did the extra half second go?
 
@@ -22,7 +24,7 @@ Use a simulated booking preview. Assume sequential processing and start a single
 
 Don’t add the columns. A took 900 ms and B took 1,400 ms to start speaking. The gap from text to audio grew from 250 to 750 ms. Check synthesis, transmission and playback logs for that interval. These figures alone can’t identify which step was responsible. If the stages overlap, retain their individual start and end times.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The timing table is simulated. The dates below refer to 2026 announcements and reports. The station, interview and quotation exercises focus on different points between recording and decision.
 
 <span id="case-ai-desk-local-voice-pipeline"></span>
 
@@ -32,7 +34,7 @@ Hugging Face published a local conversation example for Reachy Mini. It connects
 
 **Listen for the first reply**
 
-You can sketch the stages on paper. Suppose someone asks for the next stop and hears the wrong station. Check whether the recording captured “next”, then inspect the transcript, the generated text and the spoken output. Each boundary has something different to examine.
+Sketch a run on paper. Suppose the next stop is East Gate but the headphones say West Gate. Voice activity detection decides where the speech starts and ends. Listen for a clipped “next”, check the transcript and then read the station name in the generated reply. If the reply still says East Gate, look for the switch to West in speech synthesis or playback.
 
 <span id="case-ai-desk-qwen-asr-alignment"></span>
 

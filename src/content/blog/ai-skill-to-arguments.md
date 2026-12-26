@@ -23,7 +23,7 @@ Give East the ID E1 and West W1. The tool requires a nonempty product ID and an 
 | P7, North | Show available choices | 0 |
 | P7, East | Query P7 and E1 | 1 |
 
-Now assign the display name East to two locations. Even the fourth row needs clarification. Test presence, permitted values and user authorisation separately.
+Add a location with ID E2 and the same display name, East, and include E2 in the allowed IDs. Row four now needs a follow-up. Which store? Check separately whether the warehouse ID is present, whether it is an allowed value and whether this user can access the store.
 
 <span id="case-ai-glossary-agent-skill"></span>
 
@@ -31,7 +31,7 @@ Now assign the display name East to two locations. Even the fourth row needs cla
 
 An agent skill packages instructions for a recurring task. Its SKILL.md file describes when and how to use it. Examples and scripts can travel alongside it.
 
-For a monthly report, specify when the skill applies, which fields it reads and which table it produces. Include a checked miniature example. Try “summarise April tickets” as a matching request and “what is a ticket?” as a boundary case. Change the example figures to make sure the procedure handles fresh input.
+Try writing the stock Skill in two sentences. “When asked how many units are left, identify the product and warehouse. If the name matches several warehouses, ask for the location.” Test “How many P7 units are left at East?” and “What does stock mean?” Only the first calls for a lookup.
 
 [Anthropic · Agent Skills · 2025-10-16](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 
@@ -39,7 +39,7 @@ For a monthly report, specify when the skill applies, which fields it reads and 
 
 ## Reading an MCP tool definition
 
-A tool’s input schema specifies names, types and required fields. A valid date can still fall on a closure day. The venue supplies that part of the answer.
+MCP lets an assistant read descriptions of tools provided by a server. For the stock lookup, the description specifies two input names, their types and whether they are required. The request supplies P7 and E1. The number of units left comes from the warehouse reply.
 
 Consider a museum tool called lookup_hours. Its schema requires a date string. The caller supplies 2026-01-08 and the service returns that day's opening hours. Write the definition, actual arguments and returned hours on separate lines. The definition helps construct the call. The service record determines whether the museum is closed.
 

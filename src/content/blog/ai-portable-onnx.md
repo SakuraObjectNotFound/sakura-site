@@ -10,9 +10,11 @@ summaryZh: "用元数据、算子集、整数运算和冷启动对齐两种运�
 ai: {"kind": "news", "eventDate": "2026-09-18", "source": "https://github.com/onnx/onnx/releases/tag/v1.23.0", "publisher": "onnx"}
 ---
 
-Run one input three times, timing load, first inference and later inference separately. Then introduce a negative input and compare values and types. If that reveals a mismatch, check the operator definitions in use and retain both runtime and model versions.
+An ONNX model file needs a program that can read it and carry out the operations inside. ONNX Runtime is one such program. Feeding it an input and calculating the result is called inference.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+Prepare a small input with a checked answer. Load the model on the new device and run that input three times, timing loading, the first calculation and the next two separately. If positive inputs work but negative ones give an answer off by one, turn to the integer division example below.
+
+The dates below identify the 2026 releases discussed at each stage of delivery. The files, inputs and timing exercises are examples devised for this article.
 
 <span id="case-ai-release-safetensors-v0-8-0"></span>
 
@@ -36,7 +38,7 @@ ONNX 1.23.0 advanced the IR from 13 to 14 on September 18 and added SwiGLU. The 
 
 Read ir_version from the exported artifact, then list every domain and version in opset_import. Record parse, session creation and fixed-input execution as separate steps in a compatibility table. Preserve the first error.
 
-Use rows for IR versions and columns for opsets. Move down a single column first to isolate a container change from an operator change.
+Draw a two-by-two grid. Rows identify the model file format (IR) and columns identify a version of the rules for its operations (opset). Read down a column to see whether a change of format affects loading. Read across a row to check execution with a different opset. Use actual exports and record any combination you cannot produce. Editing version labels alone cannot establish compatibility.
 
 <span id="case-ai-release-onnx-v1-21-0"></span>
 

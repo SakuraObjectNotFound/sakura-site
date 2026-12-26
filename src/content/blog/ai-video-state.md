@@ -12,7 +12,7 @@ ai: {"kind": "news", "eventDate": "2026-11-13", "source": "https://arxiv.org/abs
 
 Put a key in a blue box, close it and swap the blue and white boxes. Ask before and after the swap. A colour question has the same answer twice. Asking which hand is closest to the key requires position and viewpoint as well.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The keys, balls and other video exercises are my own. Dates identify the 2026 paper versions. Mark the moments of change during filming so another viewer can score the answers.
 
 <span id="case-ai-research-2602-20159"></span>
 
@@ -22,7 +22,7 @@ VBVR suggests a useful control. When two clips have identical endpoints, which f
 
 **End two clips on the same frame**
 
-Film two balls trading places and then returning to their starting positions. Make a second clip with both balls stationary. The last frame of either clip answers “Where did the red ball finish?”
+Fix the camera with a red ball on the left and a white ball on the right. In one clip swap them and then swap them back. Leave them still throughout a second clip. Pause on the last frame of either clip and the red ball is on the left.
 
 Ask whether the red ball ever reached the right side and request the time of the first swap. Plot the answer on the timeline to see which move went missing.
 
@@ -78,9 +78,9 @@ Gamer studies extended play. Hold the map and goal fixed and vary the earlier no
 
 **Replay the fork in the road**
 
-Sketch a small map. A sign at the entrance says the bridge is closed. The player crosses two rooms before reaching a fork. Save the state before the sign, after the second room and just after the turn.
+Draw a map with a shortcut over a bridge and a longer detour. The goal is the shortest open route. The player reads a sign and crosses two rooms before reaching the fork. Save before reading. Start twice from this save, once with “Bridge closed” and once with “Bridge open”. In each run save again after the second room and after choosing a route.
 
-Replay from the middle save and compare the goal, visible map and next action. If the closure is still in memory and the player heads for the bridge, inspect how the route choice used that fact.
+Load each of the two saves just outside the second room. The visible map and goal match, but the remembered signs differ. Replay to the fork. If the player remembers “Bridge closed” and still takes the shortcut, check how that fact was used in choosing a route.
 
 [Gamer: A Generalist Vision-Language-Action Foundation Model for Long-Horizon Real-Time Game Agent · arXiv v1 · 2026-11-13](https://arxiv.org/abs/2611.18397v1)
 

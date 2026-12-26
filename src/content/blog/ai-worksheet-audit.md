@@ -14,7 +14,11 @@ A scan says 18. OCR reads 81 and a formula adds 75 to produce 156. Typing 93 int
 
 ## Reproduce it in a blank worksheet
 
-Set B2 to 81, B3 to 75, B4 to `=SUM(B2:B3)` and C2 to source page 5. Work on a copy. Correct B2 to 18 and expect 93. Change C2 to 6 and expect 93 again. Insert a refund of −3 before row 3 and inspect the relocated total. It should be 90.
+Enter 81 in B2, 75 in B3 and `=SUM(B2:B3)` in B4. The formula adds the cells from B2 through B3. Enter source page 5 in C2. Work on a copy and keep each change for the next step.
+
+1. Correct B2 to 18. B4 should drop from 156 to 93.
+2. Change C2 to 6. The page number is in column C, so B4 should still read 93.
+3. Insert a full row above row 3. Enter the refund of −3 in the new B3. The 75 moves to B4 and the total to B5. Check that the formula in B5 includes B2 through B4. You should get 18 − 3 + 75 = 90.
 
 If changing the page moved the total, inspect the referenced rectangle. If the refund had no effect, check for a text cell and inspect the range after insertion. Restore the source page after the test.
 
@@ -26,11 +30,7 @@ If changing the page moved the total, inspect the referenced rectangle. If the r
 
 Use the fixture “page 5; item A, quantity 5, unit price 15; item B, quantity 2, unit price 9”. The page does not print a total. Prepare three fields: source value, location and derived value. Some OCR services return boxes. With text input, row and column labels provide a location.
 
-**Exercise**
-
 > Create a table of items. Give page, row and column for each quantity and price. Calculate each line value separately and label it as derived. Distinguish the two fives in the fixture and identify the one used for quantity.
-
-**Check**
 
 A should total 75, B should total 18 and the sum should be 93. Change the page number to 6 and repeat. All amounts should remain the same. A changed total exposes a page decoration being used as business data.
 
@@ -38,17 +38,11 @@ A should total 75, B should total 18 and the sum should be 93. Change the page n
 
 ## Ask for a spreadsheet formula and test it with three edits
 
-### Three edits that test the formula
-
 Open a fresh sheet and enter Item, Quantity and Price in A1:C1. The next rows are Notebook, 2, 8 and Pen, 3, 4. Calculate the expected total first: two times eight plus three times four equals 28. Work in a copy and give the assistant just this column layout.
-
-**Exercise**
 
 > Give me a total-value formula for Excel or Google Sheets. Quantity is in column B and price in column C. Row 1 contains headers. Reserve through row 100. Explain how blank rows behave and specify expected totals for three manual edits.
 
-**Check**
-
-In E2 try `=SUMPRODUCT(B2:B100,C2:C100)`. Leave rows 4 through 100 blank and verify the total is 28. If a row has a quantity but no price, check the original document before treating the item as free. Use the argument separator required by your spreadsheet locale. Starting from the original each time, set pen quantity to zero for 16, change notebook price to nine for 30, or append Clip, 1, 5 for 33. Reset between edits.
+In E2 try `=SUMPRODUCT(B2:B100,C2:C100)`. It multiplies quantity by price within each row and adds the row totals. Leave rows 4 through 100 blank and verify the total is 28. If a row has a quantity but no price, check the original document before treating the item as free. Use the argument separator required by your spreadsheet locale. Starting from the original each time, set pen quantity to zero for 16, change notebook price to nine for 30, or append Clip, 1, 5 for 33. Reset between edits.
 
 ## Sources
 

@@ -19,7 +19,7 @@ Look at the clock. The first 40 steps used 80 seconds of training time and 132 s
 
 ## Reconcile the first 40 steps
 
-Each row covers ten completed steps. All times are in seconds. The four columns are mutually exclusive. Training pauses for a checkpoint. Evaluation occupies the device on its own. The wait column records gaps when all three activities are idle.
+Count one parameter update as a step. Each log row covers the preceding ten steps in seconds. Evaluation checks progress against separate examples. Saving writes a checkpoint from which training can resume. In this simulated run training pauses for both jobs, and none of the four time columns overlap. Waiting counts only gaps when the other three activities are idle.
 
 | Step reached | Training | Evaluation | Checkpoint | Wait |
 | --- | ---: | ---: | ---: | ---: |
@@ -32,7 +32,7 @@ The first 40 steps took `80 + 32 + 12 + 8 = 132` seconds. Watch the denominator 
 
 ## Count from step 41 through step 120
 
-The remaining evaluations fall at steps 60, 80, 100 and 120. The next checkpoints fall at 80 and 120. The checkpoint at 40 is already in the 132 seconds elapsed.
+Assume the schedule calls for evaluation every 20 steps and a checkpoint every 40. That leaves evaluations at steps 60, 80, 100 and 120 and saves at 80 and 120. The save at step 40 is already in the 132 seconds.
 
 | Remaining work | Calculation | Seconds |
 | --- | --- | ---: |

@@ -9,11 +9,13 @@ draft: false
 summaryZh: "按规范状态和客户端能力安排验收，准备一个只能显示文本的后备客户端。"
 ai: {"kind": "news", "eventDate": "2026-11-24", "source": "https://blog.modelcontextprotocol.io/posts/mcp-turns-two/", "publisher": "Model Context Protocol"}
 ---
-Have two clients look up the same application. One renders a form and the other only text. Both should reveal ID, status and next step. Disconnect and query the same business ID again. Check that status comes from the application service independently of any temporary selection.
+The same application opens as a form on my computer and as a line of text in another chat window. That line still needs to tell me which application this is, how far it has got and what I should do next.
+
+Each window belongs to a client. The clients use MCP, the Model Context Protocol, to ask a server for a lookup. The server returns the result. Whether it appears as a form also depends on the client.
 
 Use a fictional application A-17. The form first says “Incomplete. Please attach the receipt.” Disconnect. A tester records the receipt on the server and changes the status to “Under review. Please wait for an update.” Reconnect under the same account with the text client. Expect “A-17. Under review. Please wait for an update.” If it still asks for a receipt, compare the service response with what the screen kept from the previous session.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+A-17 is fictional. I read the 2026 MCP announcements in two passes, comparing the May candidate with the July specification first, then looking at extensions such as interactive forms.
 
 <span id="case-ai-desk-mcp-candidate-migration"></span>
 
@@ -33,7 +35,7 @@ The MCP project published its July 28 specification with a stateless protocol co
 
 **Repeat the lookup**
 
-Take a read-only ticket lookup. Pass A-17 as an input to the call and repeat it over a fresh connection with the same identity. Both requests should identify the same ticket. A lookup scoped to a user still needs the server-approved identity context. Reusing a connection answers a different question.
+Close the connection. In a fresh window ask, “Check that one again.” If this request contains neither A-17 nor any other identifying detail, how could the server know which application you mean? Have the client include A-17 on each call and try again under the same identity. The record survives the connection. The server checks access separately using the verified identity.
 
 <span id="case-ai-desk-interactive-tool-results"></span>
 

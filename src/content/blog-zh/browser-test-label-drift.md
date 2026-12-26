@@ -20,7 +20,7 @@ draft: false
 
 在独立 Python 环境运行 `python -m pip install playwright`，再执行 `python -m playwright install chromium`。已有可用浏览器时，可以把环境变量 `CHROMIUM_PATH` 指向其可执行文件。
 
-保存为 `check_filters.py`，执行 `python check_filters.py`。
+把下面的内容存为 `check_filters.py`。三引号里的 HTML 就是这次要打开的小网页，可以在本地跑。定位器负责找到控件，断言负责检查点完以后的结果。在文件所在目录运行 `python check_filters.py`。
 
 ```python
 import os
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
 
 把 HTML 里的两行 label 整行互换，脚本仍应通过。如果助手用第几个元素来定位，这一步就可能选错控件。再把 Topic 的标签改成 Category，测试应在定位时失败。先确认产品是否真的改名，再决定要不要更新断言。
 
-恢复原顺序后，把事件处理函数最后的 `topic.value` 改成固定的 `"All"`。下拉框仍然会选中 Java，状态区域却没有更新，第一条断言应当超时。还原后再跑一次。
+把 Category 改回 Topic，并恢复原顺序后，把事件处理函数最后的 `topic.value` 改成固定的 `"All"`。下拉框仍然会选中 Java，状态区域却没有更新，第一条断言应当超时。还原后再跑一次。
 
 多语言站点需要按界面语言提供对应的控件名称。若两个区域恰好都叫「主题」，先用区域名称缩小范围，再查找其内部的下拉框。
 

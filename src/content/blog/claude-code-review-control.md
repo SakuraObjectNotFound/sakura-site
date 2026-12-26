@@ -25,7 +25,9 @@ This is a rehearsal I designed. Three Claude Code releases between December 18 a
 
 ## Give both runs a defect with a known answer
 
-Offer this Java method to two fresh sessions. The last ticket in a waiting room is number 120. Valid numbers run from 1 through 120. Ask for one defect, an input that reproduces it and the boundaries a fix must preserve. Keep both sessions in review mode.
+Start a fresh session before the upgrade and another after it. Give each the method below and this request.
+
+> Waiting room tickets run from 1 through 120, inclusive. Review only. Leave the code unchanged. Does it enforce the rule? If it fails, give one ticket number it misclassifies. List the boundary cases you would check and their expected results.
 
 ```java
 static boolean validTicket(int number) {
@@ -33,7 +35,9 @@ static boolean validTicket(int number) {
 }
 ```
 
-Write your answer key first. The method rejects 120 in error. After the fix, accept 1, 119 and 120 and reject 0 and 121. Then add a closely matched control. Rename the method `validIndex`, specify an allowed range of 0 through 119 and change the condition to `number >= 0 && number < 120`. This version satisfies its contract. A reviewer suggesting an inclusive upper limit of 120 both times has carried the first diagnosis into the second task.
+Try 120. Both sides of `&&` have to be true to admit the passenger. The first comparison succeeds because 120 is greater than 0. The second asks whether 120 is less than itself, so the last passenger gets turned away. After the fix, accept 1, 119 and 120 and reject 0 and 121.
+
+Give both sessions a second task. This time check positions in a seating chart whose first entry is numbered 0. Rename the method `validIndex`, specify an allowed range of 0 through 119 and change the condition to `number >= 0 && number < 120`. This version satisfies its contract. A reviewer suggesting an inclusive upper limit of 120 both times has carried the first diagnosis into the second task.
 
 ## Keep one card per run
 

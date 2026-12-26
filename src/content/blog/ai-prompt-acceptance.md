@@ -48,11 +48,7 @@ Replace the second sentence with “The printer has confirmed Friday delivery in
 
 Define three labels: fault, feature request and insufficient information. “Export worked yesterday and fails today” is a fault. “Please add PDF export” is a feature request. Both mention export. The distinction is whether a capability expected to work has failed. Set aside your check cases until the prompt is ready.
 
-**Exercise**
-
 > Choose one label for each new ticket and quote the words that determine it. Use “insufficient information” when the evidence is incomplete. Examples: export worked yesterday and fails today → fault; please add PDF support → feature request. Classify: (1) How do I export? (2) This account could save last night and reports an error today.
-
-**Check**
 
 Under these three labels, the first ticket supplies too little evidence for a fault or a new feature. The second describes a change from working to failing. If the real service desk has a how-to category, assign the first ticket there and update both the examples and the answer key.
 
@@ -60,15 +56,19 @@ Under these three labels, the first ticket supplies too little evidence for a fa
 
 ## Build a five-case acceptance set for a prompt you use every week
 
-### Who owns the task in each of four handovers?
+### Who owns the task in each of five handovers?
 
-The task is extracting ownership. Prepare A: Mei handles proofing; B: owner undecided; C: Zhao replaces Mei; D: Chen suggests Zhao, pending approval; E: A handles diagrams and B handles proofing. Write the key first: Mei, undecided, Zhao, unapproved proposal, and two distinct assignments.
+Give the assistant these five handover notes one at a time.
 
-**Exercise**
+- A　Mei will proofread.
+- B　Owner undecided.
+- C　Zhao takes over from Mei.
+- D　Chen suggests Zhao, pending approval.
+- E　One colleague, Lin, will draw the diagrams and another, Wu, will proofread.
 
-> Extract the task, current owner, status and supporting words for each note. Treat a suggestion as a proposal until approved. Keep separate rows for distinct tasks. Compare each result with the key and record the first difference for failures.
+> Extract the task, current owner, status and supporting words for each note. Treat a suggestion as a proposal until approved. Keep separate rows for distinct tasks.
 
-**Check**
+Keep the answer key to yourself. A is Mei, B is undecided, C is now Zhao and the proposal to appoint Zhao in D is still pending. E needs two rows, diagrams for Lin and proofreading for Wu.
 
 Run both prompt versions on all five cases before comparing them. If D improves while E collapses into one row, record the regression. Add a real miss to the working set and retain fresh material for the next review. Familiarity with these five cases says little about a new one.
 

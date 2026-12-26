@@ -29,7 +29,9 @@ Google 在 12 月 22 日刊出的访谈里，请 Melvin Johnson 介绍 Gemini �
 | 中文岗位页 | 直达中文专题的岗位章节 | 专题 |
 | 英文岗位页 | 直达英文专题的岗位章节 | 专题 |
 
-以 Java 岗位为例，章节标识是 `#case-ai-roles-java-integrator`。旧收藏要多带 `?from=ai-roles-java-integrator`。这个参数会影响页面选择的讨论和收藏记录。对一个只检查 HTTP 200 的评分器，三条路径看起来完全相同。要复测旧收藏，请看跳转后的完整地址，查询参数应放在章节标识前面，即 `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`。
+在 Java 那页，把地址栏末尾的字分开读。`#case-ai-roles-java-integrator` 告诉浏览器滚到哪一节。`?from=ai-roles-java-integrator` 则告诉本站，读者从哪篇旧练习过来，页面据此选择讨论和收藏记录。即使三条路最后都拿到了网页，服务器都回了成功状态 HTTP 200，读者看到的留言也可能不同。
+
+没有旧收藏也能试一半。把 Java 章节的地址复制一份，在 `#` 前插入上面的 `?from=…` 整段，末尾就成了 `?from=ai-roles-java-integrator#case-ai-roles-java-integrator`。分别打开两个地址，到篇末比较讨论入口。这样能试出页面怎样处理参数，旧网址能否自动跳到这里还得另测。
 
 ## 隐去作者，给两份补丁评分
 

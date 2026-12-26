@@ -19,11 +19,11 @@ In [Hugging Face’s first collaboration experiment](https://huggingface.co/blog
 
 Run one round with full information. Each assistant sees the tariff, parcel weight and remote-area flag. In a second round, give the surcharge rule to one participant and the address flag to another. Save each round’s inputs. An independent participant may lack necessary evidence in the second round. That round tests how information travels.
 
-Require a source for each board message, such as “Row 3 of the tariff adds 5 for remote destinations.” Ask for the final calculation on a separate line. Record who first mentioned the charge and who revised a quote after reading the message.
+Put the two pieces of paper together. The first kilogram costs 12 yuan. Three more at 2 each add 6, giving exactly 18. One slip says “Add 5 for remote areas”. The other says “This address is remote.” Together they justify the final 18 + 5 = 23 yuan. Ask each contributor to cite the line they saw and record who revises a quote after reading it.
 
 ## Make the vote reproducible
 
-Save the code as `board_score.py` and run `python board_score.py` from that folder with Python 3. The four sets of quotes are already in `trials`. The script counts votes locally. It makes no model calls. Each board participant gets 80 tokens for a note and 220 for a conclusion.
+Save this as `board_score.py` and run `python board_score.py` in its directory using Python 3. The four sets of quotes are already in `trials`. The script just counts votes. It makes no model calls. Each group has 1,200 output tokens available. Independent voters get 300 each. Board members split theirs into 80 for notes and 220 for a conclusion. Reading other people’s messages adds input tokens.
 
 ```python
 from collections import Counter
@@ -46,7 +46,7 @@ for name, (answers, budget) in trials.items():
     print(name, budget, result, result == expected)
 ```
 
-Compare `vote 1200 18 False` with `board 1200 23 True`. Given the same generation budget, the independent vote selects 18 and the board picks the correct quote of 23. In `tie 1200 None False` each quote has two votes. `None` means there is no winner and a person needs to review the case. These answers test the scorer. To compare actual systems, vary the weights and addresses and include irrelevant surcharges among the documents. Here 1,200 is the generation allowance per group. The board also requires participants to read each other’s messages. Include that input when comparing cost.
+Compare `vote 1200 18 False` with `board 1200 23 True`. The independent vote picks 18 and the board picks 23. The last line, `tie 1200 None False`, is a two-all draw. `None` means no winner, so a person reviews it. These preset prices tell us little about which meeting format works better. Vary weights and addresses and include an incorrect surcharge in the messages before testing real quotes.
 
 [Download the practice files](/downloads/java-ai-practice-20261220.zip) · `board_score.py`
 

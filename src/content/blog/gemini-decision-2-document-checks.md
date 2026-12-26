@@ -29,7 +29,7 @@ Crop the bottom right corner from the second page of A and try again. The page c
 
 ## The cost of asking three questions
 
-The [launch pricing notes](https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2) count shared input once within a request. Each question adds its own instructions. With an 8,000-token document and three 100-token questions, that is roughly 8,300 input tokens together versus 24,300 separately, before formatting overhead. Check free-tier access and limits for the project.
+The [launch pricing notes](https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2) count shared input once within a request. Each question adds its own instructions. With an 8,000-token document and three 100-token questions, one request carries the document once, roughly 8,000 + 3 × 100 = 8,300 input tokens. Three separate requests each carry the document, roughly 3 × (8,000 + 100) = 24,300 tokens before formatting overhead. Check free-tier access and limits for the project.
 
 ## Reflections
 

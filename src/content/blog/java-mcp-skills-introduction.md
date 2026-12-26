@@ -27,7 +27,9 @@ I’d turn this response into a test. “Your parcel has shipped. We’re waitin
 
 ## Two ways to get a missing date in Java 17
 
-Use JDK 17 or later. Save this example as `OrderReply.java` and run `java OrderReply.java`. The sample contains only shipped orders. The `visible` flag says whether the customer may see this order. The `estimate` field says whether the carrier supplied a date. Both situations can produce a null date, yet the customer needs a different answer in each case.
+Use JDK 17 or later. Save the example as `OrderReply.java` and run `java OrderReply.java` in its directory. The example creates two shipped order records in memory. No carrier connection is involved.
+
+Read `visible` first. When it is `true` you can interpret `estimate`, the expected delivery date. A `null` date means you can say “Shipped, delivery estimate pending.” If `visible` is `false` the date is empty too, but even the shipment status must stay private.
 
 ```java
 import java.time.LocalDate;
@@ -59,7 +61,9 @@ class OrderReply {
 }
 ```
 
-The program should print `4 checks passed`. Try replacing `row.estimate()` in the final return statement with `LocalDate.now()`. The first check fails. You can now spot a fabricated date in the service before a model ever sees the result.
+Expect `4 checks passed`. In order, C1 looks up two orders of their own, one without a date and one with a date. C2 tries to see C1’s order and gets no details. The last check compares that response with a lookup for a missing order. They should match.
+
+Change `row.estimate()` in the last return statement to `LocalDate.now()`. The first check fails. Before the model gets involved, the service has supplied today’s date on the carrier’s behalf. Restore the code after the test.
 
 The example checks the fields passed to the assistant. In a real service, scope the database query to the authenticated customer. An unknown order and another customer’s order should both get “I couldn’t find that order in your account.” Handle a timeout separately so the customer knows to try again.
 
@@ -75,7 +79,7 @@ The application gets the customer’s identity from the authenticated session an
 
 ## Where MCP fits when a second client arrives
 
-Suppose the support team now wants a desktop assistant. Both interfaces need to know the tool’s name, the arguments it accepts and the result it returns. Put the lookup behind an MCP server. Each host can use its own MCP client to discover and call the tool. The same order service still checks access.
+Add a desktop assistant and both applications need `lookupOrder`. How do they learn the name, supply an argument and get a result back? They can use MCP, the Model Context Protocol. Each host application has a client that gets tool descriptions from the same MCP server and calls the tool. That server still goes to the original Java order service, where the access check stays.
 
 MCP also supports resources and prompt templates. The two ends negotiate their capabilities. This example needs only tools. With Spring AI 1.0, a local connection over standard input and output is a convenient starting point. [MCP architecture](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx) · [Spring AI 1.0 client](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 

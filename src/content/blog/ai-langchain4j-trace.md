@@ -9,7 +9,7 @@ draft: false
 summaryZh: "从商品检索到审批取消，核对缓存、恢复和补偿各自留下的记录。"
 ai: {"kind": "news", "eventDate": "2026-12-10", "source": "https://github.com/langchain4j/langchain4j/releases/tag/1.25.0", "publisher": "langchain4j"}
 ---
-Search a model number, quote a price, wait for approval and cancel. Give the steps one order ID and each model call its own request ID. After restart verify the quoted product, then check reserved stock after cancellation. Cache hits and business outcomes can now be traced independently.
+When should two requests for the same order count twice? If a customer searches twice, I want two entries in the timing log. If an approval arrives twice, the warehouse should reserve stock just once.
 
 Start with a paper order. O7 requests three S3 chairs from a stock of ten. The sample price is 80 yuan each, so the quote is 240. A quote holds no stock. Approval reserves the chairs. Cancellation releases only the quantity held.
 
@@ -20,9 +20,9 @@ Start with a paper order. O7 requests three S3 chairs from a stock of ten. The s
 | Approve and replay the same decision | 7 | A single reservation of three chairs |
 | Cancel and resend the cancellation | 10 | A single release of three chairs |
 
-These are acceptance criteria for the application. Even on a cache hit, use the order ID to check how often stock was reserved.
+Keep O7 on every record and give each model call its own request ID. That lets you trace which call reused earlier work and which approval actually took three chairs out of circulation.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The four LangChain4j releases below are dated by their 2026 announcements and arranged in the order of the transaction. The rules for O7 belong to this exercise.
 
 <span id="case-ai-release-langchain4j-1-11-0"></span>
 
@@ -32,7 +32,7 @@ LangChain4j 1.11.0 added hybrid search to the Elasticsearch integration on Febru
 
 ### A one-digit difference
 
-Prepare three service notes. One names the exact model, one paraphrases the symptom and one covers a similar model. Run the identifier, symptom and combined query separately. Record candidates from each path, merged ranks and document IDs.
+Suppose the customer adds, “The back of my last S3 chair wobbled.” Supply three repair notes. A reads “S3, loose armrest”, B “unstable backrest” and C “S8, chair back wobbles”. Search for “S3”, “shaky backrest” and “S3 chair back wobbles”. Record the note IDs returned for matching words, those returned for similar meanings and their order after merging the lists.
 
 Change one digit in the part number and keep the fault description. An unchanged winner warrants checking how the analyser tokenised the number.
 
@@ -40,13 +40,13 @@ Change one digit in the part number and keep the fault description. An unchanged
 
 ## 10-08 · Attributing a prompt-cache hit to the right request
 
-LangChain4j 1.22.0 added automatic prompt caching and cache TTL support to its Anthropic integration on October 8. Similar-looking templates alone do not establish a billed cache hit.
+On October 8, LangChain4j 1.22.0 added automatic prompt caching and TTL support to its Anthropic integration. If several requests begin with the same product manual, the service may be able to reuse work on that opening section. TTL stands for time to live, the lifetime of the cached entry.
 
 ### Change the first character
 
-Send a fixed-prefix request, one that changes only the final question, and one with a changed prefix. Record model, prefix revision, write and read usage, and timestamp. Include elapsed time when testing expiry.
+Send the manual and ask for the price of one S3. Keep the manual intact and change just the question at the end to “How much for three?” Keep that question for the third request and change only the first character of the manual.
 
-Repeat a prefix, then change its first character. Keep provider-reported cache counts. A faster second response alone proves little.
+Next to each request ID record the model, manual version, time sent and cache writes and reads reported by the provider. Look for a cache read before crediting caching for a faster second response. To check expiry, also compare the gap between requests with the configured lifetime.
 
 <span id="case-ai-release-langchain4j-1-18-0"></span>
 
@@ -68,9 +68,9 @@ LangChain4j 1.25.0 added tool-call approval and policies to AI Services on Decem
 
 ### Two cancellations and one reservation
 
-Use an in-memory seat table in place of an external order. Run a rejected request, a successful approved request and a cancellation after reservation. Reset availability before each run. Assign each run its own trace ID to link its reservations and releases.
+Return to O7 and use an in-memory inventory table disconnected from the real warehouse. Try three runs, one with approval denied, one approved and completed, and one cancelled after reservation. Use a fresh trace ID to join the reservations and releases for each run.
 
-Start each run with ten free seats and request three. Denial should leave ten free and successful booking seven. In the third run, send two cancellation requests against the same reservation. The count should rise from seven to ten with exactly one effective release.
+Start each run with 10 chairs available. A refusal leaves 10, a completed order leaves 7. In the third run send two cancellations after reservation. Availability should go from 7 back to 10, with a single entry returning three chairs. Reversing that earlier reservation is the compensation in this example.
 
 ## Sources
 

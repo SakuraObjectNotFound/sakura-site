@@ -13,7 +13,9 @@ updatedDate: "2026-12-26"
 
 ## One instant on two calendars
 
-The input is 2026-02-03T17:30:00Z and the calendar uses UTC+08:00. Work out the local date, then construct the date argument for a schedule lookup. The local time is 01:30 on 4 February, giving 2026-02-04. Retain the original instant and zone for replay. Try 15:59Z next. The local date returns to 3 February.
+A calendar lookup accepts a single date. You receive `2026-02-03T17:30:00Z`. What would go wrong if you copied the leading `2026-02-03` straight into the tool?
+
+The final Z means the time is in UTC. The calendar uses UTC+08:00, so move forward eight hours. Starting from February 3 at 17:30, reaching midnight takes six hours and thirty minutes. The remaining hour and a half puts you at 01:30 on February 4. Pass `2026-02-04` as `date`. Keep the original time and zone for anyone checking the calculation. Try 15:59Z on the same day. Adding eight hours gives 23:59, still February 3.
 
 ## Put two requests either side of midnight
 
@@ -52,7 +54,9 @@ The first two instants differ by one second and the arguments differ by a day. R
 
 At 17:30 UTC on 3 February, a colleague at UTC+8 has passed midnight. The requester at UTC−8 is still on 3 February. For that requester, all of tomorrow runs from midnight on 4 February to midnight on the fifth. The target calendar sees 16:00 on the fourth through 16:00 on the fifth.
 
-A date-only lookup for the fourth misses sixteen hours. If each date returns all events overlapping that day, query both dates and deduplicate by occurrence ID. Keep events with positive duration when `eventStart < queryEnd` and `eventEnd > queryStart`. A start-date-only API also needs a way to find events that began on earlier days. Retain the wording, chosen zone and interval for confirmation. Derive both boundaries in a named zone for cities with clock changes. Fixed offsets serve this fixture.
+Looking up only the fourth misses the first sixteen hours of the fifth. If the calendar returns every event active on a given day, query both dates. A meeting from 23:00 on the fourth to 01:00 on the fifth in UTC+8 appears twice. Keep one copy using its occurrence ID.
+
+For events with duration, require overlap. Keep an event when `event start < query end` and `event end > query start`. A meeting ending exactly at 16:00 on the fourth drops out. If the tool returns events by start date only, look back for earlier starts that run into the window. Keep the original question, zone and interval for review. For cities observing daylight saving, calculate both endpoints with a named zone. Fixed offsets are for this exercise.
 
 [Python date and time types](https://docs.python.org/3.13/library/datetime.html)
 

@@ -34,7 +34,7 @@ A customer asks whether a cake can reach an outlying address on Sunday. The answ
 
 ### A missing deadline in a two-task fixture
 
-Prepare a blank template, a two-task fixture and a reference report. Specify that tasks with no due date go under “to confirm”. On the next run, inspect that group before checking the totals. Keep sending the report to the team as a separate human action so a draft remains reviewable.
+Package the weekly instructions, a blank template and a worked example as a reusable Skill. Try two entries, “Lin checks prices” and “Zhou proofreads”. Neither has a deadline, so both should appear under “To confirm”. Now change the second entry to “Zhou proofreads by Friday” and run it again. Only Lin remains under “To confirm”, with two tasks still on the full report. The reviewer decides whether to send it.
 
 [Anthropic · Agent Skills · 2025-10-16](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills)
 

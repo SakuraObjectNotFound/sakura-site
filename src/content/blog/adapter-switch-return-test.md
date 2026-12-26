@@ -17,7 +17,9 @@ The old rule holds a parcel. The new rule sends it. Both versions pass when star
 
 ## Specify both expected sequences
 
-For `parcel 17` let A always return hold and B always return send. ABA should produce hold, send, hold. BAB should produce send, hold, send. Each sequence shares one cache across three calls and starts fresh.
+A cache in this exercise is a table of saved replies. The label used to look one up is the key. Given `parcel 17`, A should say hold and B should say send. If the label is just the message, B can find the reply left by A. Including the version gives each a row of its own.
+
+Two fixed rules stand in for the model, so there is nothing to download. ABA should produce hold, send, hold. BAB should produce send, hold, send. Each sequence uses one table across its three calls and starts fresh.
 
 Save as `switch_back.py` and run `python switch_back.py`.
 

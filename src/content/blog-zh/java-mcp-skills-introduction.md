@@ -26,7 +26,9 @@ draft: false
 
 ## 用 Java 17 区分两种空值
 
-使用 JDK 17 或更新版本。把下面的例子保存为 `OrderReply.java`，运行 `java OrderReply.java`。这里把样本限定为已发货的订单。`visible` 表示当前顾客能否查看订单，`estimate` 表示承运商有没有给出日期。两种情况都可能得到空日期，客服的回答却完全不同。
+使用 JDK 17 或更新版本。把下面的例子存为 `OrderReply.java`，在文件所在目录运行 `java OrderReply.java`。代码里现造了两份已发货的订单记录，在内存里查，不连接物流系统。
+
+看返回值时先读 `visible`。它为 `true`，才轮到解释 `estimate`，也就是预计送达日期。日期为 `null`，顾客可以听到“已发货，时间待定”。若 `visible` 为 `false`，日期栏同样空着，这回连“已发货”都不能透露。
 
 ```java
 import java.time.LocalDate;
@@ -58,7 +60,9 @@ class OrderReply {
 }
 ```
 
-运行时应看到 `4 checks passed`。试着把最后一个返回值中的 `row.estimate()` 改成 `LocalDate.now()`，第一条检查就会失败。这样可以在调用模型之前定位一个常见错误，服务层已经替物流公司编了一个日期。
+运行时应看到 `4 checks passed`。按代码顺序，C1 查自己的两笔订单，一笔没有日期，一笔有。C2 查 C1 的订单，看不到内容。最后一项把 C2 的结果和查询不存在的订单作比较，两份答复应该一样。
+
+把最后一个返回值中的 `row.estimate()` 改成 `LocalDate.now()`，第一条检查就会失败。还没问模型，服务层已经替物流公司填上了今天。试完记得还原。
 
 这个例子只检查返回给助手的字段。真实服务还需要用经过验证的身份限定查询范围。对查不到的订单和别人的订单，助手都只说“当前账号下找不到这笔订单”。查询超时要单独处理，让顾客知道可以稍后重试。
 
@@ -74,7 +78,7 @@ class OrderReply {
 
 ## 多一个客户端时，MCP 放在哪儿
 
-现在给售后同事再做一个桌面助手。网页和桌面端都要知道工具叫什么、接受什么参数、结果长什么样。可以把查单能力放在一个 MCP 服务端，由两个宿主各自的客户端发现并调用它。服务端仍然调用原来的订单服务，权限检查也留在那里。
+再做一个桌面助手，网页和桌面都要用到 `lookupOrder`。工具叫什么，收哪个参数，结果怎样交回来？可以约好按 MCP（模型上下文协议）来传。网页应用和桌面应用各带一个客户端，从同一个 MCP 服务端取得工具说明，再发出调用。服务端仍去找原来的 Java 订单服务，权限也仍由订单服务核对。
 
 MCP 还支持资源和提示模板。具体可用的能力取决于两端协商的结果。这个例子只需要工具。使用 Spring AI 1.0 时，可以先按客户端文档配置一个本地标准输入输出连接。[MCP 架构](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/2025-11-25/docs/docs/learn/architecture.mdx) · [Spring AI 1.0 客户端](https://docs.spring.io/spring-ai/reference/1.0/api/mcp/mcp-client-boot-starter-docs.html)
 

@@ -10,9 +10,9 @@ summaryZh: "把声音、乐谱、画面脚本和可编辑图层放到同一条�
 ai: {"kind": "news", "eventDate": "2026-12-01", "source": "https://arxiv.org/abs/2612.02428v1", "publisher": "arXiv"}
 ---
 
-Plan a five-second clip with knocks at seconds one and four and a light at second three. Log intended times, visible changes and audio onsets. Delay only the light by half a second in the next take. If both knocks move, the edit reached beyond its target.
+Someone watches a five-second clip and says the sound seems a little late. By how much, and where would you move it? Mark up the script. Knock at second 1, switch on the light at second 3, knock again at second 4. Request a second version with just the light delayed by half a second. Check whether the picture or sound of either knock moved too.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The knocks, red umbrella and bouncing dot are test ideas for this article. Frame numbers are illustrative. Each heading dates the relevant 2026 paper version.
 
 <span id="case-ai-research-2601-03233"></span>
 
@@ -22,7 +22,9 @@ LTX-2 brings audio and video generation together. This exercise isolates one eve
 
 **What do three frames sound like?**
 
-Take a test clip recorded at 25 frames per second. A knuckle touches the door in frame 40 and the knock lands in frame 43. The three-frame gap is 120 milliseconds. Give late sounds a positive sign.
+Zoom in on the timeline in an editor with frame stepping and an audio waveform. Mark the first frame where the knuckle touches the door. Find where the waveform of the knock starts to rise. Suppose those points fall in frames 40 and 43 respectively.
+
+At 25 frames per second, each frame lasts 1,000 ÷ 25 = 40 milliseconds. Subtract the picture frame number from the sound frame number. The gap is 43 − 40 = 3 frames. The sound is late, so record +120 ms.
 
 Now try two knocks. One lands 120 ms late and the other 120 ms early. The signed mean is zero. The mean absolute offset is still `(120 + 120) / 2 = 120` ms. Keep the individual signs to see the shift from late to early.
 

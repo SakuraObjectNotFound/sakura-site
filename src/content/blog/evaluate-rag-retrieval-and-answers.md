@@ -9,7 +9,7 @@ tags: ["Spring AI", "RAG", "Evaluation", "Testing", "Java"]
 featured: false
 draft: false
 ---
-A reader asks about the refund deadline and receives a fluent answer drawn from the shipping policy. To trace that mistake, save what retrieval returned and what the model wrote from it. Those two records tell the reviewer where to start.
+Ask whether you can return an engraved cup and the assistant quotes “Orders received before 2 p.m. leave the same day.” Does that shipping reference prove the search failed? If the returns policy came back too and got lost while composing the answer, rebuilding the index would miss the problem.
 
 This guide separates the two checks. It uses fixed document labels for retrieval metrics and Spring AI 1.0's `RelevancyEvaluator` for answer-to-context relevance. The companion demo uses Spring Boot 3.5 and Spring AI 1.0.0; the evaluator API is shown in Spring AI's [1.0 reference](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html).
 
@@ -17,9 +17,9 @@ This guide separates the two checks. It uses fixed document labels for retrieval
 
 ## Keep a small, labeled question set
 
-Store evaluation cases next to the corpus version they describe. Each case needs a question, the stable IDs of relevant chunks, the facts a correct answer should include, and an `answerable` flag. Include direct lookups, questions that need two chunks, paraphrases, and questions whose answer is absent.
+Make an answer key on paper. Split the handbook into passages that can be retrieved separately. Each passage is a chunk. Give it an ID that stays the same when the text is imported again. Write the handbook version at the top of the sheet.
 
-The relevant IDs give retrieval a deterministic target. Required facts give a reviewer a short checklist for answer correctness. The `answerable` flag measures whether the system declines questions outside the corpus.
+Leave four spaces for each case. What was the question? Which passages support the answer? Which facts must it cover? Can this edition of the handbook answer it at all? The last field is called `answerable`.
 
 Take the engraved mug from the introductory RAG exercise and label the evidence for a refund request. “My engraved mug arrived yesterday. Can I return it because I’ve changed my mind?” Put three passages in a practice collection.
 
@@ -35,7 +35,9 @@ Mark the question answerable. Require both the usual window and the exception fo
 
 For one query, Recall@k divides the number of distinct relevant IDs in the first *k* results by the number of relevant IDs. If the first hit is at rank `r`, the reciprocal rank for that query is `1/r`. A miss scores zero. Mean reciprocal rank (MRR) averages those scores across queries.
 
-Suppose the answer requires A and B and retrieval returns X, A, A, B. Recall@3 is `1/2` and Recall@4 is `2/2`. Reciprocal rank stays at `1/2`. The `reciprocalRank` method below scans the full list it receives. Pass only the first *k* entries when computing MRR@k.
+We need A and B. The search returns X, A, A, B. A occupies two of the first three places but supplies only one piece of evidence. Recall@3 is `1/2`. B arrives in fourth place, raising Recall@4 to `2/2`. The first useful passage is second either way, so reciprocal rank is `1/2` at both cutoffs.
+
+Now change the second A to B in the practice package. The first three positions contain both A and B. The assertion in `EvaluationTest` expecting recall of 0.5 at three will fail. Restore the sample before continuing. The `reciprocalRank` method below searches the list it receives, so truncate each list to *k* entries before computing MRR@k.
 
 Unanswerable cases with no relevant IDs have a zero recall denominator. Score them separately here by checking whether the system abstains or requests more information. Keep answerable misses in the average with a score of zero.
 
@@ -62,7 +64,7 @@ static double reciprocalRank(List<String> retrievedIds, Set<String> relevantIds)
 }
 ```
 
-Give chunks stable source IDs when ingesting the corpus. Labeling UUIDs regenerated on every import makes comparisons harder to read. If a question depends on two chunks, include both IDs in its relevant set; Recall@k then shows whether the retriever found the full evidence set.
+Read the first method in order. `limit(k)` sets the cutoff, `distinct()` removes duplicate IDs inside it, and `filter` keeps the relevant ones. Fresh UUIDs on every import would give passage A a new name each time and break the answer key.
 
 ## Check the answer against the retrieved context
 
@@ -105,7 +107,7 @@ The test keeps the evaluator context identical to the context retrieved for the 
 
 ## Turn scores into a useful review
 
-Record these values for each run:
+If the same cases give different results today, these columns help a reviewer choose which one to replay first.
 
 | Layer | Signal | What a change points to |
 |---|---|---|
@@ -117,7 +119,7 @@ Spring AI exposes observations for its chat and vector-store components, and its
 
 Run retrieval metrics as deterministic CI checks. Run evaluator-model checks in an opt-in integration job with a pinned model and a fixed dataset. The evaluator uses an additional model call, so count its tokens and latency in the evaluation budget. Review disagreements against the source passages before changing a threshold.
 
-The first useful result is a failure map: cases with missing source IDs point to retrieval; cases with all expected IDs and a weak answer point to generation or context assembly. This map gives each change a measurable target.
+Return to the engraved cup. If B is missing from the list, inspect retrieval. If the list contains B but the text sent to the model ends at A, find where assembly cut it off. If B is right there in the input and the answer still quotes shipping times, save that input and reply together for the next test.
 
 ## References
 

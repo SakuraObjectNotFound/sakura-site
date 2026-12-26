@@ -16,7 +16,9 @@ draft: false
 
 ## 把两份结果分别命名
 
-把第一段保存为 `MinuteBucket.java`，用 JDK 17 或 21 执行 `java MinuteBucket.java`。第二段用 Python 3 运行。两边每行都依次打印分钟偏移、沿用旧行为的格号、按时间区间计算的格号。
+先画两个半小时。第 −1 格从前一天 23:30 起，到午夜为止，正好零点归下一格。第 0 格从 00:00 起，到了 00:30 又要换格。也就是每格都收开头那个时刻，末尾的时刻交给下一格，叫左闭右开。
+
+把第一段存为 `MinuteBucket.java`，用 JDK 17 或 21 执行 `java MinuteBucket.java`。第二段存为 `minute_bucket.py`，用 Python 3 执行 `python minute_bucket.py`。每行从左到右读作分钟偏移、沿用旧行为的格号、按时间区间分的格号。23:59 那一行应是 `-1 0 -1`。
 
 ```java
 public class MinuteBucket {

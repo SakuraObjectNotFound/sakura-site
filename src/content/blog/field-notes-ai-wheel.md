@@ -13,7 +13,9 @@ An [accelerate release record](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) 
 
 ## Start with a binding test
 
-These three local functions model changes to a signature. The names and defaults are illustrative. Save the code as `bind_test.py` and run `python bind_test.py` with Python 3.10 or later. The `demo/` directory need not exist. `bind` only checks whether the arguments fit the signature.
+Look at the parentheses after a function name. `old(path)` requires a path. `optional(path, *, cache=True)` adds a setting the caller can omit. The function signature specifies how parameters are arranged and which ones have defaults. Matching supplied values to those parameters is called binding.
+
+The three local functions below simulate only these relationships. The names and defaults are illustrative. Save the file as `bind_test.py` and run `python bind_test.py` with Python 3.10 or later. The `bind` check matches the arguments and stops before the function body runs. No `demo/` directory is needed.
 
 ```python
 from inspect import signature
@@ -50,7 +52,7 @@ The second row caught my eye. Both newer functions have a second parameter, but 
 
 ## Check the actual wheels
 
-Use the two commands in the release record to inspect the downloaded wheels. Note the module path, keyword parameters and defaults. If a definition disappears, follow the import used by the application. The old entry point may forward calls to a different module. The inspection script reads source and metadata from the archive.
+A downloaded `.whl` file is a Python distribution archive called a wheel. Use the two commands in the release record to inspect its source and metadata. Record the module path, keyword parameters and defaults. If a definition disappears from its old file, trace the actual import in your project. It may forward calls to another module.
 
 After binding succeeds, give each version the same test input in an isolated environment. Compare the saved artifact and memory use. Both require a run of the real implementation.
 

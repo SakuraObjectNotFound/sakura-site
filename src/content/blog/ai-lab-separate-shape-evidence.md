@@ -13,7 +13,12 @@ updatedDate: "2026-12-26"
 
 ## A record without an assigned owner
 
-The note says “Update the price list on Friday. Owner pending.” Require action and owner, allowing a null owner. Candidate A reads {"action":"update price list","owner":"Lee"} and B reads {"action":"update price list","owner":null}. Check keys and types first, then trace each value to the note. Both pass the first check. Only B is supported by the note. Repeat after adding “Lee confirmed ownership.”
+A note says “Update prices on Friday. Owner undecided.” Give it two fields, `action` for the task and `owner` for the person. In JSON the field name to the left of the colon is called a key. Its value goes on the right. Both keys must be present. Use `null` while the owner is undecided.
+
+- A　`{"action":"update prices","owner":"Lee"}`
+- B　`{"action":"update prices","owner":null}`
+
+Inspect the structure alone. Both fields are present and the owner can be a string or `null`, so both pass. Now read the note. Where did Lee agree to take this on? Only B passes. Change the note to “Lee confirmed as owner” and score again.
 
 ## Locate the failure in four candidate records
 

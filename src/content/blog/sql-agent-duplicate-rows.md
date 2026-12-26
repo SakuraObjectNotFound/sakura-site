@@ -38,7 +38,13 @@ for rows in (want, [("cup", 1), ("lid", 1), ("lid", 1)]):
 db.close()
 ```
 
-The second case prints `True True False`. Below it, `missing` identifies one cup row and `extra` identifies one lid row. A `Counter` uses the whole row as a key and records its multiplicity. Changing the row order leaves the result intact.
+Read the second result, `True True False`, from left to right.
+
+1. `len` counts rows. Three against three passes.
+2. `set` keeps one copy of each distinct row. Both sides have a cup row and a lid row, so this passes too.
+3. `Counter` records how often each row occurs. Two cup rows were expected and one arrived. One lid row was expected and two arrived.
+
+The `missing` line shows the absent cup and `extra` shows the surplus lid. Change the input order and the result stays the same.
 
 ## Why a two-way difference can miss it
 

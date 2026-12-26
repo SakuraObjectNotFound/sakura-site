@@ -17,7 +17,9 @@ Hugging Face’s [recall-eval](https://huggingface.co/blog/recall-eval) locates 
 
 ## Label the notes before you score the search
 
-The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. Split the handover question in two. First, find the cache duration for product pages in either the approval or the deployment record. One of those records is enough for this part. Both the approval and deployment name 24 hours, so both go into `gold`.
+The cache duration here is how long a saved copy of the page can be reused. Monday proposes seven days. Tuesday approves 24 hours for product pages. Wednesday puts that setting into service. Thursday gives icons seven days.
+
+The first question asks for the duration stated in either the approval or the deployment record. Both are acceptable evidence. Enter their IDs, Tuesday’s `m2` and Wednesday’s `m3`, in the set called `gold` before scoring. Save the second question for later.
 
 Save the four notes and the loop together as `evidence.py` and run `python evidence.py` with Python 3. Each list contains two messages. The numbers after it give the rank of the first valid piece of evidence and the combined character count.
 

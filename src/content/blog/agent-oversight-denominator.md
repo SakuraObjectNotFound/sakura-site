@@ -31,7 +31,7 @@ Our fictional warehouse promised delivery today on 100 orders. Ninety arrived on
 | What share of today’s commitments did we meet? | 90 / 100 | 90% |
 | Of the orders in that group that arrived, what share arrived on time? | 90 / 94 | 95.7% |
 
-Add `WHERE delivered_at IS NOT NULL` before aggregation and six orders disappear from the denominator. A test suite made up entirely of delivered orders gives both queries the same marks.
+The `delivered_at` column holds the delivery time. The six orders still on the road have no such time, represented by `NULL`. The filter `WHERE delivered_at IS NOT NULL` keeps only rows with a delivery time. Filtering before counting leaves 94 of the 100 orders, with the same 90 on time. If all test orders have arrived, removing the filter makes no visible difference.
 
 ## Run the report on two orders and remove one line
 

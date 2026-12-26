@@ -11,7 +11,7 @@ draft: false
 summaryZh: "给两组代码修复实验补上失败尝试的输出，算清三个分母和打平条件。"
 ---
 
-Two assistants receive the same four tickets. A averages 800 output tokens on successful runs. B uses 500. Which figure belongs in a budget for delivering fixes that pass the tests?
+Two teams of assistants each get the same four tickets. Generated text is counted in pieces called output tokens. Looking only at fixed tickets, A averages 800 tokens per fix and B just 500. In tomorrow’s budget for tested repairs, where do the failed tickets go?
 
 [The harness adapter introduction](https://huggingface.co/blog/harness-adapters-at-scale) and [the Qwen4 follow-up](https://huggingface.co/blog/qwen4-harness-adapters) discuss generated output alongside task outcomes. The four tickets here are invented. We count output tokens, leaving prices, input caching and machine time for a real deployment.
 
@@ -41,7 +41,12 @@ for name, rows in runs.items():
 print("B at break-even", 2 * 1000 - 1000)
 ```
 
-Read the second line, `B 2 2600 500.0 1300.0`. B delivers two fixes and generates 2,600 tokens in total. The 500 averages successful tickets alone. The 1,300 spreads the whole batch over those two fixes. For A, the last column is 3,000 divided by three, or 1,000. B generates less across the batch and delivers one fewer fix. Looking solely at successful runs loses the 1,600 spent on its other two tickets. The ranking flips. On successful tickets alone, B uses 37.5% fewer output tokens. Including failed attempts, B uses 30% more per delivered fix.
+The second line reads `B 2 2600 500.0 1300.0`. B delivers two repairs and uses 2,600 output tokens. Both figures at the end divide by two.
+
+- Count the two successful tickets and you get (500 + 500) ÷ 2 = 500.
+- Read the whole bill and you get (500 + 500 + 800 + 800) ÷ 2 = 1,300.
+
+A delivers three repairs for 3,000 tokens, or 1,000 apiece across the batch. On successful tickets alone, B uses (800 − 500) ÷ 800 = 37.5% fewer tokens than A. Include the failures and B uses (1,300 − 1,000) ÷ 1,000 = 30% more per delivered repair.
 
 ## Find the break-even point
 

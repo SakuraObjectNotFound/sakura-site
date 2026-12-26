@@ -41,11 +41,13 @@ for i, order in enumerate(orders):
 
 ## Start the interview with order three
 
-For your own check, save the whole block, including the orders and the loop, as `review_case.py`. Run `python review_case.py`. The first two rows end in `True`. The final row reads `2 '' 'Lin' False`. Index 2 is the third order. The old code preserves the empty string and the proposed code fills in Lin.
+Save both functions, the orders and the loop together in `review_case.py`. Run `python review_case.py`. The first two lines end in `True`. The final line reads `2 '' 'Lin' False`. With numbering starting at zero, 2 identifies the third order.
+
+Pause at `or`. The expression on the left, `order.get("alias")`, fetched exactly the empty string the sender supplied. An empty string counts as false here, so Python evaluates the right side, `order["name"]`, and prints Lin on the label.
 
 A useful ticket might read, “The order contains an empty alias. The proposed label displays the sender’s name. The contract requires a blank label here. The regression check is `assert proposed_label(orders[2]) == ""`.”
 
-Try `return order.get("alias", order["name"])` for the new function body. All three cases pass. This solution assumes that the name always exists because Python evaluates the default argument before calling the method. Try `{"alias": "L"}`. The original returns `"L"` and the shorthand raises `KeyError`. Keep the original membership check if the name may be absent.
+Try `return order.get("alias", order["name"])`. All three samples pass. This version assumes a name is always present. Python evaluates `order["name"]` to supply the fallback argument before `get` can check for an alias. Add `{"alias": "L"}`. The original returns `"L"` but the shorter version raises `KeyError`. If orders may omit the name, keep the original key-presence check.
 
 [Download the practice files](/downloads/java-ai-practice-20261220.zip) · `review_case.py`
 

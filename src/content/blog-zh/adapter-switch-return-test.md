@@ -16,7 +16,9 @@ draft: false
 
 ## 先规定两条正确轨迹
 
-固定输入 `parcel 17`，让 A 总是返回 hold，B 总是返回 send。按 ABA 切换，应得到 hold、send、hold。反过来跑 BAB，应得到 send、hold、send。每组三次调用共享一份缓存，两组之间重新建缓存。
+把缓存当作存放旧答案的一张表，查表用的名字就是键。A 收到 `parcel 17` 应答 hold（暂存），B 收到同一句应答 send（发出）。若表里只按包裹消息登记，A 留下的答案，B 查表时也会找到。把版本也写进键，A 和 B 才能各存一行。
+
+不用下载模型，下面用两条固定规则模拟。按 ABA 切换应得到 hold、send、hold，按 BAB 则是 send、hold、send。每组三次调用共用一张表，换组清空。
 
 保存为 `switch_back.py`，执行 `python switch_back.py`。
 

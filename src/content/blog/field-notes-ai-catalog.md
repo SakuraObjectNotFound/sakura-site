@@ -20,7 +20,9 @@ Suppose a summarisation job processes 10,000 documents each month. Use this [qvq
 | Half the input | 4,096 | 1,000 | 97.152 |
 | Half the output | 8,192 | 500 | 122.304 |
 
-Halving the input saves 4,096 tokens per call. Multiply that by the input rate and divide by a million to get $0.0049152 per call, or $49.152 per month. The output rate is four times as high. How many tokens you can remove matters too.
+Check the first row. Each original request costs (8,192 × 1.2 + 1,000 × 4.8) ÷ 1,000,000 = $0.0146304. Ten thousand cost $146.304.
+
+Row two cuts the entire input from 8,192 tokens to 4,096. Each saves 4,096 × 1.2 ÷ 1,000,000 = $0.0049152, or $49.152 a month. Suppose you shorten only a 200-token instruction to 100 tokens and leave the document intact. That saves 100 tokens per request, or $1.20 across ten thousand documents at these rates.
 
 ## Put the retries back in
 

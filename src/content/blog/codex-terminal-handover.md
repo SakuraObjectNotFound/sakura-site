@@ -28,7 +28,9 @@ public class CountRows {
 }
 ```
 
-Run `java CountRows.java` in PowerShell. Expect `NoSuchFileException` on the first attempt. Ask the assistant to create a two-line `rows.txt` in this directory, preserve the original failure and run again. To do it by hand, use these commands. Run `Test-Path -LiteralPath .\rows.txt` first and check for `False`. The write command below replaces an existing file.
+In PowerShell, switch to the new directory containing just the source file. Run `java CountRows.java`. Expect `NoSuchFileException` because `rows.txt` is missing. Keep that error and use `Test-Path -LiteralPath .\rows.txt` to confirm the result is `False`. The write command below replaces an existing file.
+
+Choose one route. Ask the assistant to create the file in this directory with just two lines, red and blue, and rerun the program, or run the three commands below yourself.
 
 ```powershell
 Set-Content -Path rows.txt -Value 'red','blue' -Encoding ascii

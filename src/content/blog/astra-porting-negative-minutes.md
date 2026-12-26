@@ -17,7 +17,9 @@ The [GPT-6.3 Astra announcement](https://openai.com/index/introducing-gpt-6-3-as
 
 ## Name both outputs
 
-Save the first block as `MinuteBucket.java` and run `java MinuteBucket.java` with JDK 17 or 21. Run the second with Python 3. Each prints the offset, the slot that preserves the old behaviour and the slot defined by time intervals.
+Draw two half-hour slots. Slot −1 starts at 23:30 on the previous day and runs up to midnight. Midnight itself belongs to slot 0, which runs until 00:30. Each slot includes its start and leaves its end to the next slot. This is a half-open interval.
+
+Save the first block as `MinuteBucket.java` and run `java MinuteBucket.java` with JDK 17 or 21. Save the second as `minute_bucket.py` and run `python minute_bucket.py` with Python 3. Read each row as minutes from midnight, slot under the old rule and slot by interval. The line for 23:59 should be `-1 0 -1`.
 
 ```java
 public class MinuteBucket {

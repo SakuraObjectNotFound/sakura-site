@@ -21,7 +21,7 @@ This site’s story inbox used to have a single topic dropdown. Adding a month s
 
 In a dedicated Python environment run `python -m pip install playwright` followed by `python -m playwright install chromium`. To use an existing compatible browser, point `CHROMIUM_PATH` at its executable.
 
-Save as `check_filters.py` and run `python check_filters.py`.
+Save this as `check_filters.py`. The HTML inside the triple quotes is the whole test page and runs locally. A locator finds a control. An assertion checks what happened after the selection. Run `python check_filters.py` from the directory containing the file.
 
 ```python
 import os
@@ -54,7 +54,7 @@ The terminal prints `matches 2` before the script selects anything. Wait for the
 
 Swap the two complete label lines in the HTML. The script should still pass. A patch based on the position of the control can now pick the wrong one. Now rename the Topic label to Category. Expect the lookup to fail. Confirm the intended product wording before updating the test.
 
-Restore the order, then replace `topic.value` at the end of the event handler with the constant `"All"`. The dropdown still selects Java, yet the status stays unchanged. Expect the first assertion to time out. Restore the handler and run once more.
+Restore the Topic label and the original order, then replace `topic.value` at the end of the event handler with the constant `"All"`. The dropdown still selects Java, yet the status stays unchanged. Expect the first assertion to time out. Restore the handler and run once more.
 
 In a multilingual interface, use names in the active language. If two regions each have a Topic control, locate the named region first and search within it.
 

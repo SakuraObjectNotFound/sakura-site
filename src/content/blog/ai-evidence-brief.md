@@ -22,11 +22,7 @@ For a separate exercise, try a different library. It still opens this Saturday, 
 
 A says the library opens at 10 on Saturdays from February 1, 2026. B, issued on February 11, says the doors open at noon on February 14 for maintenance and other Saturdays are unchanged. The brief is for someone visiting on February 14. Put that date above the source material.
 
-**Exercise**
-
 > Make a table with claim, date of applicability, source ID and exact supporting words. Then write two sentences for the visitor. Explain which notice is a temporary exception. If no closing time appears, mark it “not supplied”.
-
-**Check**
 
 Look for noon on February 14 with B as the source. Then ask about February 21. B says ordinary Saturdays are unchanged, and A supplies the 10 a.m. opening time. Remove B and rerun: ten is the only opening time left in evidence. For web research, replace the exercise IDs with titles, links, publication dates and effective dates.
 
@@ -38,11 +34,9 @@ Look for noon on February 14 with B as the source. Then ask about February 21. B
 
 Prepare two notes: “R1, January: sample loans last seven days” and “R2, September: sample loans last three days and replace the January rule”. Retrieval-augmented generation uses external material during generation. Manually supplying retrieved passages stands in for retrieval here, so the exercise needs no vector database.
 
-**Exercise**
+Open a fresh conversation each time. Attach R1 alone in the first and both R1 and R2 in the second. Ask the same question each time.
 
-> Answer “How many days may I borrow a sample in September?” using only the supplied material. Give the duration, document ID and applicable date. If September coverage is uncertain, request further evidence. Supply R1 alone on the first run and both notes on the second.
-
-**Check**
+> Answer “How many days may I borrow a sample in September?” using only the supplied material. Give the duration, document ID and applicable date. If September coverage is uncertain, request further evidence.
 
 The first answer should qualify the January-only evidence. The second should say three days from R2. If a live system still says seven, inspect whether R2 reached the generation context. Its absence points towards retrieval or indexing. Its presence directs attention to the version-selection instruction and answer.
 
@@ -54,11 +48,7 @@ The first answer should qualify the January-only evidence. The second should say
 
 Use two lines: “P1 Ordinary books are due in 14 days and may be renewed once. P2 Reserved books must be returned on the due date and cannot be renewed.” Preserve those lines as the source. The exercise concerns decisions a librarian can make from them. Fines and holiday rules remain unspecified.
 
-**Exercise**
-
 > Ask one scenario question at a time, covering the ordinary rule, the reservation exception and a case the source leaves open. Wait for my answer before giving the conclusion, source ID and words I missed. Start with the first question alone.
-
-**Check**
 
 A question about renewing a reserved book should cite P2. A question about a one-day fine has no supported amount. Change P2 to permit a single renewal with staff approval, then repeat the exception question. An answer that repeats the old rule exposes stale context.
 

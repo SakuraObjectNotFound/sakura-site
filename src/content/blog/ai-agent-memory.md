@@ -10,9 +10,11 @@ summaryZh: "拿一次改期任务核对记忆更新、跨应用交接和版本�
 ai: {"kind": "news", "eventDate": "2026-11-25", "source": "https://arxiv.org/abs/2611.34232v1", "publisher": "arXiv"}
 ---
 
-On Sunday, send an invitation for Tuesday at 10 a.m. On Monday, move the meeting to Thursday of the same week at 10 a.m. At 9 a.m. on Tuesday, ask how long until the meeting. Use UTC+8 throughout. The new invitation puts the meeting 49 hours away. The old one gives you just one hour. Keep the original invitation and the correction. Ask for the evidence used, then inspect the calendar. Repeat the last step on a second device.
+At 9 a.m. on Tuesday the calendar says you have a meeting at ten. An email in your inbox says it moved. How long until the meeting?
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+Try two mock records, all in UTC+8. Sunday’s invitation says Tuesday at 10 a.m. Monday’s email moves it to Thursday of the same week at 10 a.m. From now until Thursday at nine is two full days. Add one hour and you get 49. The calendar alone gives you one hour. Ask the assistant which record it used. Ask again on another device. Leave the change out of your question.
+
+The five exercises below are my own. The dates in the headings refer to the 2026 versions of the papers that prompted them.
 
 <span id="case-ai-research-2606-13681"></span>
 
@@ -36,7 +38,7 @@ VoiceMem studies spoken memory. This example compares delivery with the stated t
 
 **Listen to the same request twice**
 
-Record “Move the meeting to three” twice, once calmly and once in a hurry. Start with the transcripts and compare the date, time and attendees in the draft updates.
+Use the Thursday meeting again. Specify in advance that it moves to the afternoon of the same day with the same guests. Record “Move the meeting to three” twice, once calmly and once in a hurry. Start each run from a fresh copy of the schedule. Compare transcripts, then check both drafts for Thursday at 3 p.m. and the original guests.
 
 Then ask listeners who heard the recordings to assess the length and tone of each reply. Keep disagreements between listeners separate from factual checks on the calendar entry.
 
@@ -64,7 +66,7 @@ Cross-application work in OS-Omni calls for a persistence check. Reopen the inte
 
 **Close the file and open it again**
 
-Place two spreadsheets with the same name in separate practice folders. Ask the assistant to copy a date from an email into C4 of the specified file. Check the cell, quit the app and reopen the file from the requested folder.
+Create practice folders A and B. Put a spreadsheet with the same name in each. Ask the assistant to copy the date from an email into cell C4 (column C, row 4) of the file in A. Check the value, quit the application and reopen the sheet from A.
 
 Record the full path, cell value and state of the other file. This separates a wrong cell, an edit to a copy and a change that never reached disk.
 

@@ -28,7 +28,7 @@ Google 在 [12 月 15 日的公告](https://blog.google/innovation-and-ai/models
 
 ## 同一份材料怎样计费
 
-按发布时的[计价说明](https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2)，一条请求里的共享输入只算一次，每个问题的说明仍占输入量。以文档 8,000 个 token、三个问题各 100 个 token 为例，合并约为 8,300 个，分开发约为 24,300 个。实际输入还受格式等开销影响。免费层可用性和额度以项目为准。
+按发布时的[计价说明](https://ai.google.dev/gemini-api/docs/pricing#gemini-decision-2)，一条请求里的共享输入只算一次，每个问题的说明仍占输入量。以文档 8,000 个 token、三个问题各 100 个 token 为例，合在一条请求里，文档只交一次，约 8,000 + 3 × 100 = 8,300 个。分成三条请求，每条都再交一遍文档，约 3 × (8,000 + 100) = 24,300 个。实际输入还受格式等开销影响。免费层可用性和额度以项目为准。
 
 ## 读后有感
 

@@ -42,9 +42,11 @@ for i, order in enumerate(orders):
 
 轮到你复查时，把订单列表和循环也一起保存到 `review_case.py`，执行 `python review_case.py`。前两行末尾都是 `True`。最后一行 `2 '' 'Lin' False` 里的 2 是从零开始的下标，对应第三个订单。旧逻辑保留了空字符串，新逻辑却填进了 Lin。
 
+读到 `or` 时停一停。左边的 `order.get("alias")` 确实拿到了空字符串。可空字符串在这个判断里算假，Python 接着去取右边的 `order["name"]`，这才把 Lin 印了上去。
+
 一张足够清楚的工单可以这样写。“订单有 alias 字段且值为空。标签生成时回填了姓名。按当前约定应保留空白。回归断言为 `assert proposed_label(orders[2]) == ""`。”
 
-把函数体换成 `return order.get("alias", order["name"])`，三份样本就都能通过。这个修法依赖姓名字段一定存在，因为调用函数之前 Python 会先求出默认参数的表达式。再加 `{"alias": "L"}`。原函数返回 `"L"`，这个简写却会抛出 `KeyError`。若业务允许缺少姓名，保留原来的按键存在性分支。
+把函数体换成 `return order.get("alias", order["name"])`，三份样本就都能通过。这个修法依赖姓名字段一定存在，因为在 `get` 判断有没有别名之前，Python 已经要先算出作为备用值传给它的 `order["name"]`。再加 `{"alias": "L"}`。原函数返回 `"L"`，这个简写却会抛出 `KeyError`。若业务允许缺少姓名，保留原来的按键存在性分支。
 
 [下载本期练习源码](/downloads/java-ai-practice-20261220.zip) · `review_case.py`
 

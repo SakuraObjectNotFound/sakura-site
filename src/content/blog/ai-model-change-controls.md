@@ -9,11 +9,11 @@ draft: false
 summaryZh: "将分词变化、可训练参数和推理计算拆成不同的对照实验。"
 ai: {"kind": "news", "eventDate": "2026-12-02", "source": "https://arxiv.org/abs/2612.03907v1", "publisher": "arXiv"}
 ---
-Freeze weights to compare token IDs, then pin input for one training update. Finally hold both constant to compare the history used at inference. Replacing the tokenizer, adapter and attention implementation together leaves a wrong answer with three plausible causes.
+After an upgrade, does the model still receive the same input for the same sentence? A tokenizer splits the text into pieces and looks up a number for each one. Start with two rows of those numbers.
 
 Try two sample logs. Both inputs end with the same space. The old input IDs are `[2, 31, 47, 9]` and the new ones are `[2, 31, 47, 88, 9]`. These IDs are invented for the exercise. The first three match. At the fourth, look up the corresponding span of the source text. Hold off on labelling 88 a space. Remove the trailing space and record a second run in both environments.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+Dates below refer to 2026 releases and papers. The example IDs, training checks and counts are exercises for this article. Check the input first, then which weights changed during training. Weights are numbers the model uses in its calculations. Finally check which material the model used and how often it repeated a calculation. Change one thing at a time so you can trace a difference.
 
 <span id="case-ai-release-transformers-v5-0-0"></span>
 
@@ -23,9 +23,9 @@ The January 26 release of version 5.0.0 changed tokenization and weight loading.
 
 ### A trailing space
 
-Keep an accented word, a mixed Chinese-English sentence and a sentence ending in a space. Pin the model revision and record input IDs, attention masks, special tokens and decoded strings in each environment.
+Use the same model revision in both environments. Try a word with a combining accent, mixed Chinese and English, and a sentence with a trailing space. Save the input numbers (`input_ids`), the `attention_mask` indicating which positions to attend to, any added special tokens and the text decoded from the IDs.
 
-Include a sentence with a trailing space. Save token IDs and decoded text to separate tokenisation changes from whitespace cleanup.
+Put brackets around the decoded text. Compare [hello ] with [hello] and the trailing space becomes visible. If the numbers match but the bracketed strings differ, check whether decoding or display stripped whitespace.
 
 <span id="case-ai-release-peft-v0-19-0"></span>
 
@@ -37,7 +37,7 @@ PEFT 0.19.0 introduced GraLoRA on April 14. It applies low-rank adaptation to sm
 
 Fix the base model, sample order and training-token budget. Record target matrix shapes, block layout and total trainable parameters before running a parameter-matched comparison. Save peak memory and training tokens per second.
 
-Record trainable parameter counts for both adapters. Additional capacity could otherwise look like a benefit of grouping.
+An adapter adds a small set of trainable parameters to the base model. If A can adjust 10,000 numbers and B can adjust 20,000, the extra 10,000 might account for a difference in scores even with the same rank setting.
 
 <span id="case-ai-release-peft-v0-22-0"></span>
 
@@ -47,7 +47,7 @@ PEFT 0.22.0 added PaCA on November 19. It adapts selected input columns of pretr
 
 ### Measure changes by column
 
-Fix the seed, target layer and column budget on a small model. Save the target matrix before and after one step, count changes by column, then measure peak memory at the same batch size and sequence length using identical inputs.
+Fix the random seed, layer and number of selected columns on a small model. Picture the weights in one layer as a table of numbers. Save it before and after a single step. If one entry in a column rises by 0.1 and another falls by 0.1, adding the changes gives zero. Adding their magnitudes gives 0.2, revealing that the column changed. Use the same batch and sequence length to compare peak memory.
 
 Sum absolute weight changes by column. Frozen columns should stay at zero. A selected column can show zero change too. In one step of plain gradient descent with no momentum or weight decay, a zero gradient leaves the column unchanged. Check the recorded selection before inferring which columns were eligible.
 

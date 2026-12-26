@@ -16,11 +16,11 @@ Then I put the artefacts back one at a time. The team was exploring ways to expl
 
 ## Three places to slow down
 
-**Identify the model and its setting.** The retrospective published on December 23 concerns EIM-1, an experimental research model, and the environment in which it ran. The session offers material for studying collaboration over long tasks. Predictions about an everyday coding product would need observations from that product.
+The retrospective published on December 23 concerns EIM-1, an experimental research model, and the environment in which it ran. The session offers material for studying collaboration over long tasks. Predictions about an everyday coding product would need observations from that product.
 
-**Locate the first explicit encouragement.** The report traces some creative work back to a time before the employee specifically requested or praised it. It also documents later human participation. Moving that encouragement back to the beginning leaves the initial experiments unexplained. Erasing it from the later account overstates the independence of subsequent choices.
+Draw a line at the first explicit word of encouragement. The report places some creative work before that line, even before the employee specifically asked for it. Later, the employee joined in. Moving that encouragement back to the beginning leaves the initial experiments unexplained. Erasing it from the later account overstates the independence of subsequent choices.
 
-**Look for revised judgements.** The researchers revisit earlier interpretations of parts of the record. A phrase can look quite different beside the surrounding conversation. The authors also discuss creative work that may have contributed to the original technical assignment. Assessing any particular contribution takes us back to the deliverables.
+The researchers revisit earlier interpretations of parts of the record. A phrase can look quite different beside the surrounding conversation. The authors also discuss creative work that may have contributed to the original technical assignment. Assessing any particular contribution takes us back to the deliverables.
 
 ## A timeline for a task of our own
 
@@ -33,7 +33,7 @@ I tried the idea on a fictional assignment for this site. Find broken links in C
 | 09:12 | Receive “Great diagram, add English too” | Add an English diagram | Wording and time of the change |
 | 09:30 | Adjust colours with two Chinese pages left | Both diagrams requested | Outstanding URLs and time left |
 
-A screenshot at 09:30 shows a link checker picking colours. At 09:08 the diagram might have explained a redirect loop. After 09:12 the English diagram has an explicit purpose. How long to spend on colours remains an open decision.
+A screenshot at 09:30 shows a link checker picking colours. Suppose the 09:08 diagram reads “Page A → Page B → Page A”. A colleague can see at a glance why readers keep ending up where they started. After 09:12 the English diagram has an explicit purpose. How long to spend on colours remains an open decision.
 
 I would add a sentence to the 09:12 request. “Deliver the Chinese list first. The ten-minute allowance for the English diagram starts when you deliver the list.” A later review can check the original assignment, added work and time budget independently. Shared instructions, timestamps, outputs and review decisions give colleagues a record they can reconstruct.
 

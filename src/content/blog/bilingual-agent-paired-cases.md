@@ -48,7 +48,11 @@ for key, expected, zh, en in cases:
 print("both", counts[True, True], "of", len(cases))
 ```
 
-The script lists orders where exactly one language passed. In `C cancel quote` the ID is followed by the Chinese and English choices. The expected action is omitted. Next come `D split hold` and the summary, `both 2 of 4`. Each language scores 75%. Only 50% of the intents pass in both languages. Look first at C. The customer asked about return postage and the Chinese reply chose cancel. If a system were to act on those labels, I’d intercept C before worrying about the hold on D. Exactly one language passes on C and D. That is `2 / 4 = 50%`, which happens to equal the joint pass rate. Add a fifth order requesting a split. Suppose the Chinese output is `cancel` and the English output is `hold`. Both miss the expected label, `split`. Each rate now has a denominator of five and a numerator of two.
+Read `C cancel quote` as the order ID followed by the Chinese and English actions. The customer only asked about postage, yet the Chinese response would cancel the order. On `D split hold`, English would hold an order that should be split. I would block C first if these labels were about to reach an order system.
+
+The last line, `both 2 of 4`, counts something else. Chinese gets A, B and D right. English gets A, B and C right. Each scores 75%. The overlap is just A and B, or 50%.
+
+Add a fifth order that requires a split. Suppose Chinese picks `cancel` and English picks `hold`. Both miss `split`. The script leaves that order off the list with C and D because it prints only cases where exactly one language passed. Two orders still pass in both languages and another two in just one, each group now accounting for 2/5.
 
 To test execution in a later round, connect mock tools, reset the order for each run and score the calls in the log. Then ask for a customer reply and grade tone and clarity of commitments separately. Flag unauthorised actions even when the reply is polite.
 

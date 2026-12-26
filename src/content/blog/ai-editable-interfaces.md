@@ -9,7 +9,7 @@ draft: false
 summaryZh: "从可改的公式到可恢复的交互状态，给生成界面设计第二次使用测试。"
 ai: {"kind": "news", "eventDate": "2026-12-09", "source": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/", "publisher": "Google"}
 ---
-Generate a departmental expense tool. Ask a colleague to add a refund, rename a department and reload. Save the underlying table before and after each step, then inspect the chart and controls. A screenshot cannot show whether a new row joined the total.
+Ask AI for a chart of expenses by department. The first version shows two purchases totalling 100 yuan. The next person asks, “We just got a refund. Where do I enter it?” That question tells you whether you handed over a picture or a working ledger.
 
 Hand your colleague a tiny ledger. Entry E1 is 80 yuan spent by Design. E2 is 20 spent by Operations. Record expenses as positive and refunds as negative. Ask for three changes.
 
@@ -17,7 +17,7 @@ Hand your colleague a tiny ledger. Entry E1 is 80 yuan spent by Design. E2 is 20
 2. Rename Design to Visuals, including historical entries. The 80 and the −15 should stay together under Visuals. The old name should disappear.
 3. Save and reload. With all filters cleared, expect three entries, one occurrence of R1 and a total of 85.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+The ledger and the following exercises were designed for this article. Dates refer to 2026 product announcements and paper versions. Access to individual features depends on the account.
 
 <span id="case-ai-desk-excel-beta-formulas"></span>
 
@@ -25,9 +25,9 @@ Section dates refer to the 2026 announcement or paper version. The exercises are
 
 OpenAI announced the beta of ChatGPT for Excel for building, updating and analysing spreadsheets inside the workbook. A suggestion can now become a change to the cells that feed a report. [OpenAI · 2026-03-05](https://openai.com/index/chatgpt-for-excel/)
 
-**Change one unit price**
+**Change the second quantity from 3 to 4**
 
-In a practice copy, enter prices of 10 and 20 with quantities of two and three. Ask for the total value. A result of 80 is the first check. Change the second quantity to four and the result should become 100. That edit distinguishes a live formula from a pasted number.
+In a practice sheet put prices 10 and 20 in column A and quantities 2 and 3 in column B. Ask for the total and check it by hand. You should get 10 × 2 + 20 × 3 = 80. Change the 3 in the second row to 4. One extra item brings the total to 100. If it still reads 80, inspect the total cell. Does it contain the number 80 or a formula that refers to the quantity cells?
 
 <span id="case-ai-desk-sheets-canvas"></span>
 
@@ -69,7 +69,7 @@ Code2World represents interface changes in renderable code. Score a dialog’s a
 
 Start with an order page that opens a confirmation dialog when someone chooses “Return”. Check the order number and buttons in the predicted screen. Then change the label to “Confirm return of both items”.
 
-Render the same predicted code at widths of 360 and 1,024 pixels. Track the button’s visibility, label clipping and any overlap with the total separately. Those checks point to layout rules worth inspecting. Finally, change the selection from two items to one. If the button still says “both”, trace how its label gets the item count.
+Render the same predicted code at widths of 360 and 1,024 pixels. Look for clipped button text or a dialog that hides the total. If the test page is interactive, try clicking a control on the underlying order outside the dialog and see whether the order changes. Finally, reduce the selection to one item. If the button still says “both”, trace where it gets its count.
 
 [Code2World: A GUI World Model via Renderable Code Generation · arXiv v1 · 2026-02-10](https://arxiv.org/abs/2602.09856v1)
 

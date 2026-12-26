@@ -19,7 +19,7 @@ An order API is renaming `id` to `code`. The website and a nightly batch job eac
 
 The API initially returns the old field and both clients read it. Ship the web change first and the browser asks for a missing code. Remove id from the API first and both old clients lose a required field.
 
-One set below represents supplied fields. Two others represent client requirements. The exercise assumes clients tolerate additional fields and both names carry the same value.
+Make three lists on paper. The `api` list shows what the service supplies. The `web` and `batch` lists show what each client needs. In the code these are sets. Here `<=` asks whether everything on the left is included on the right. If the web page needs `code` and the service offers only `id`, the check lists the page as incompatible. Assume extra fields are accepted and both names carry the same value.
 
 Save as `repo_wave.py` and run `python repo_wave.py`.
 
@@ -51,7 +51,7 @@ Start with `False api []`. The flag says the rollout skipped the bridge. The emp
 | 3 | Switch the batch job to code | Observe a full scheduled run and reconcile the output |
 | 4 | Retire id | Old clients and replay jobs have cleared the rollback window |
 
-For a rollback drill append `state["web"] = before["web"]` at the end and print `check(state)`. The web client appears again. Restore the dual-field service before rolling the website back.
+To simulate a rollback, append two unindented lines at the end of the file, `state["web"] = before["web"]` followed by `print(check(state))`. Run it again. The final line now reads `['web']`. Restore the dual-field service before switching back to the old web page.
 
 ## Who can call the work complete?
 

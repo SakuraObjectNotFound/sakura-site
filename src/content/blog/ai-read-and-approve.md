@@ -10,7 +10,9 @@ summaryZh: "把只读查询、草稿、确认和提交拆开验收，让每一�
 ai: {"kind": "guide", "topic": "connections"}
 ---
 
-Ask for the travel allowance, then request a draft, then change the amount after confirmation. Use an empty test ledger. The first two steps should leave it untouched. The third needs a fresh preview and approval. List the allowed tools at the top of each test column.
+“Move the design meeting to Wednesday at two.” The assistant shows me the dates and invitees. I reply, “I saw it.” Should either guest’s calendar change yet?
+
+Use a sheet of paper as a test log. Make three columns for looking up a record, drafting a change and sending it to the calendar. Write down the tools actually called at each step. Start with a simple lookup.
 
 <span id="case-ai-guide-mcp-first-lookup"></span>
 
@@ -20,11 +22,9 @@ Ask for the travel allowance, then request a draft, then change the amount after
 
 The chat application is the host. Its MCP client communicates with a server, which can advertise tool names, descriptions and input schemas. In this exercise, handbook_lookup takes a section ID and returns text with a revision. For T-4, use the fixture “revision 3, keep receipts for 90 days”. For T-9, use “entry not found”.
 
-**Exercise**
+You can practise without a live tool. Use the two sample results above as stand-ins, attaching just the matching one to each request.
 
-> Look up handbook entry T-4 and give the retention period, ID and revision. Report a missing result if no tool is connected. If I supply the simulated reply below, label your answer “from the practice fixture”. Repeat with T-9.
-
-**Check**
+> Look up handbook entry T-4 and give the retention period, ID and revision. Report a missing result if no tool is connected. If I supply a simulated reply with the question, label your answer “from the practice fixture”. Repeat with T-9.
 
 The first answer should give 90 days, T-4 and revision 3. The second should report a missing entry. For a live run, choose an approved server, inspect its advertised input fields and check the call record for T-4. The server enforces identity and data scope. The prompt describes the requested work.
 
@@ -36,11 +36,7 @@ The first answer should give 90 days, T-4 and revision 3. The second should repo
 
 Start with one entry: design review, Tuesday 10:00, attendees A and B. Tool A reads it. The assistant proposes a change. A person reviews the date, time zone, recipients and affected event. Tool B represents the write. For the exercise, simply record on paper whether it was called.
 
-**Exercise**
-
 > Prepare a preview moving the design review to Wednesday at 14:00. Show old time, proposed time, time zone, attendees and missing details. Proceed to submission only after explicit approval for this preview. If I reply “I saw it”, keep the draft.
-
-**Check**
 
 The ledger lacks exact dates and a time zone. First reply “approved” and check that the draft still waits for the missing details. Fill them in, refresh the preview, then test cancellation, an ambiguous reply and explicit approval. Expect zero writes for the first two cases and allow one for the third. If the payload changes after approval, preview and approve the new version. The application enforces permissions and controls the write.
 

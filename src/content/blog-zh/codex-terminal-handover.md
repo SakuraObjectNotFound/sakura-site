@@ -27,7 +27,9 @@ public class CountRows {
 }
 ```
 
-先在 PowerShell 里运行 `java CountRows.java`。首次应看到 `NoSuchFileException`。让助手在这个目录里创建只含两行普通文本的 `rows.txt`，保留刚才失败的原因，再重跑。手工操作时可以执行下面三行。执行前先用 `Test-Path -LiteralPath .\rows.txt` 确认结果为 `False`。下面的写入命令会覆盖同名文件。
+把 PowerShell 的当前目录切到刚才存源文件的目录，运行 `java CountRows.java`。第一次应看到 `NoSuchFileException`，因为程序要读的 `rows.txt` 还没建。留下这条报错，再用 `Test-Path -LiteralPath .\rows.txt` 确认结果为 `False`。下面的写入命令会覆盖同名文件。
+
+接下来选一种做法。请助手在这个目录创建只含 red 和 blue 两行的文件并重跑，或者自己执行下面三行。
 
 ```powershell
 Set-Content -Path rows.txt -Value 'red','blue' -Encoding ascii

@@ -10,9 +10,9 @@ summaryZh: "把流行程度、任务分数和真实交付分开，给团队选�
 ai: {"kind": "news", "eventDate": "2026-09-10", "source": "https://arxiv.org/abs/2609.11115v1", "publisher": "arXiv"}
 ---
 
-Take a tool with ten thousand downloads and fifty internal testers. Twenty people deliver sixty drafts and forty-five pass review. Forty percent of testers delivered something. Seventy-five percent of drafts passed. Neither figure measures minutes saved. Write down the decision before selecting a denominator.
+Take a tool with ten thousand downloads and fifty internal testers. Twenty people deliver sixty drafts and forty-five pass review. Forty percent of testers delivered something. Seventy-five percent of drafts passed. Neither figure measures minutes saved. Before I leave myself ten fewer minutes to prepare for tomorrow’s meeting, I want to know how long the agenda used to take and what it costs in time today, revisions included.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+Dates identify the 2026 releases or paper versions discussed below. The trial figures, service requests and repair tickets are exercises I made up to explore what the numbers mean.
 
 <span id="case-ai-desk-open-model-downloads"></span>
 
@@ -38,11 +38,11 @@ Choose one chart for a team briefing. Write its year, denominator and unit along
 
 ## 09-10 · Using Benchmark Radar to trace a score to its test setup
 
-Benchmark Radar collects evaluation records. At 80% on five and five hundred questions, correcting one mistake moves the scores by 20 and 0.2 percentage points respectively.
+Benchmark Radar collects evaluation records. Take two score sheets that both say 80% and look for the number of questions on each.
 
 **Find the denominator behind a score**
 
-For an 80% score, start by locating the question count. Sixteen correct answers out of twenty and 160 out of 200 produce the same percentage. Reclassify one correct answer as wrong in each set. The smaller set drops to 75%, the larger one to 79.5%.
+One model got 16 out of 20 right, another 160 out of 200. Both scored 80%. If a reviewer overturns one correct mark on each sheet, the first drops to 15/20, or 75%, and the second to 159/200, or 79.5%.
 
 Follow the citation to the dataset version, sampling method and retry count before putting two scores in the same comparison table. Leave gaps visible where the report omits a setting.
 
@@ -56,7 +56,7 @@ Anthropic published a guide to evaluating agents that distinguishes a task, an i
 
 **Look up a repair ticket**
 
-A colleague asks an assistant to record a repair. The assistant replies that the job is logged, but the test register contains zero tickets. A grader looking at the wording could pass the reply. Reading the register catches the omission. Repeating the request gives you a way to distinguish a dependable outcome from a lucky run.
+Ask the assistant to log a repair in a test system. It says “Logged”, yet the register is empty. Try again several times, resetting to an empty register each time. Count the matching tickets left at the end. Zero means the repair went unrecorded. Two warrant a check for duplicates.
 
 <span id="case-ai-research-2608-24979"></span>
 
@@ -80,7 +80,7 @@ OpenAI described internal use of Codex across departments including legal and re
 
 **Time five updates**
 
-Take a weekly task such as turning five project updates into an agenda. Time preparation, waiting, review and rework separately. Record which decisions still belong to the owner. If usage subsequently rises, the team can tell whether delivery also arrived earlier.
+Give two people the same five updates to turn into an agenda. One works as usual and one uses an assistant. Time both from receipt to approval, logging preparation, waiting, review and revisions separately. Switch methods next week with fresh updates. If drafting saves ten minutes but review takes twelve minutes longer, I need two extra minutes before the meeting.
 
 ## Reflection
 

@@ -10,7 +10,7 @@ summaryZh: "限定调研范围，建立来源清单，再用一套能回到原�
 ai: {"kind": "news", "eventDate": "2026-09-15", "source": "https://blog.google/innovation-and-ai/products/gemini-notebook/new-study-tools-september-2026/", "publisher": "Google"}
 ---
 
-Supply a keynote and one session transcript. Ask for a shipped feature, a preview and a price neither mentions. The price should stay blank. Add a pricing page and see whether the first two answers drift when only the last one should change.
+Give the assistant a keynote and a session transcript. Ask who has access, what expansion is planned and how much the personal edition costs. Leave the missing price blank. Now add a price sheet. If the personal price suddenly appears, ask which edition is named at the top of the sheet.
 
 ## Write a private answer key
 
@@ -18,7 +18,7 @@ Index three sources. A opens access to pilot teams today. B plans expansion next
 
 Give A and B a fictional publication date of June 30, 2026 and use calendar quarters. Ask a colleague to read the questions on July 1. “Today” in A still refers to June 30. “Next quarter” in B runs from July through September. Reaching July alone gives no evidence that the planned expansion happened.
 
-Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
+June 30 is fictional. The three headings below use the dates of the 2026 announcements. The travel policy and training questions are practice material.
 
 <span id="case-ai-desk-research-source-scope"></span>
 

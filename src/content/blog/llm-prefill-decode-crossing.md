@@ -16,7 +16,9 @@ The [llama.cpp AMD dashboard guide](https://huggingface.co/blog/ggml-org/llamacp
 
 ## Fix the output length
 
-All rates here are invented. A processes 400 input tokens per second and B processes 1,000. Each generates 120 tokens. Our simplified estimate adds the two stages and leaves queueing, model loading and caching for the live test.
+A token is a piece of text processed by the model. Assume A reads 400 tokens per second and B reads 1,000. Fix the reply at 120 tokens. For this exercise add the reading and writing times, leaving out queues, loading and caching.
+
+Try a 1,000-token record. A spends 1,000 ÷ 400 = 2.5 seconds reading and 120 ÷ 80 = 1.5 seconds writing. B reads for one second and writes for three. Both finish in four seconds, with very different uses of that time.
 
 Save the code as `speed_mix.py` and run `python speed_mix.py` with Python 3. Each pair in `profiles` gives input speed and then generation speed, both in tokens per second. The script uses these numbers directly, so there is no model to load.
 
@@ -39,7 +41,7 @@ Look for `1000 {'A': 4.0, 'B': 4.0}` on the second line. The first number is the
 | 1000 | 4 | 4 |
 | 5000 | 14 | 8 |
 
-A saves 1.5 seconds on generation and spends an extra 0.0015 seconds per input token. The savings disappear at 1,000 input tokens. Double the output to 240 and try 2,000 input tokens to find the new crossing. To check the result, let `n` be input length and `m` output length. The time on A minus the time on B is `0.0015 × n − 0.0125 × m` seconds. At `n = 2000` and `m = 240`, both take 8 seconds.
+For a 120-token reply, A saves 1.5 seconds on generation. Each input token costs it an extra 1/400 − 1/1,000 = 0.0015 seconds, so 1,000 input tokens wipe out the advantage. Each output token saves 1/40 − 1/80 = 0.0125 seconds. For input length `n` and output length `m`, A’s time minus B’s is `0.0015 × n − 0.0125 × m` seconds. Try `n = 2000` and `m = 240`. Both now take eight seconds.
 
 ## Repeat on your machine
 

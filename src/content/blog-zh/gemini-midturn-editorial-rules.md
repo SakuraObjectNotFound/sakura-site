@@ -15,7 +15,7 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 先给修改找一个落点
 
-虚构素材只有两句。图书馆周五将延长开放时间。馆员说 “We close at nine this Friday.” 第一轮用顶层 `system_instruction` 要求保留直接引语，再把新闻事实交给模型，并保存响应 ID。
+虚构素材只有两句。图书馆周五将延长开放时间。馆员说 “We close at nine this Friday.” 第一轮在顶层 `system_instruction` 写“直接引语逐字保留”，再把素材和“标题最多十个英文词”的要求交给模型。记下返回的交互 ID。下一轮要带上它，应用才知道接着哪次对话写。
 
 第二轮由应用加入标题限制。下面摘出请求里和对话衔接有关的字段。模型名沿用第一轮，ID 换成第一轮实际返回的值。
 
@@ -40,7 +40,13 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 第三轮最容易暴露接错的分支
 
-往第二轮的 ID 上再接一句“语气轻松一点”。六词限制和引语规则应该继续有效。可以用 **Library stays open late Friday** 当作一条合格标题，五个词。正好六个词的 **Library stays open late this Friday** 也应通过。导语可以写成 **The librarian said, “We close at nine this Friday.”** 核验时把引号里的文字同素材逐字比较。要是把 nine 改成 9，意思没变，逐字检查仍要退回。还可以留一条专门测边界的标题。**The library stays open late this Friday** 有七个词，内容正确也该退回。
+第三轮接在第二轮的 ID 后面，只说“语气轻松一点”。六词上限和引语规则都还在。拿下面三条标题试试。
+
+- 五词，**Library stays open late Friday**，通过。
+- 六词，**Library stays open late this Friday**，正好到上限，通过。
+- 七词，**The library stays open late this Friday**，多了一个 The，退回。
+
+导语可以写成 **The librarian said, “We close at nine this Friday.”** 把引号里的话同素材逐字比一遍。把 nine 换成 9，闭馆时间没变，引语却得退回。
 
 再做一次对照，让同样的追问直接接在第一轮上。此时历史里缺少新增的字数指令。即使两次恰好都生成五个词，也要取回交互记录，核对父 ID 和步骤次序。短标题本身证明不了规则已经传过去。
 

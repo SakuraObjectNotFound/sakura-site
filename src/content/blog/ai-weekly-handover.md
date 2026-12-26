@@ -9,7 +9,9 @@ draft: false
 summaryZh: "沿录音、决议、周报初稿和交接说明追踪同一项任务，最后算清节省的时间。"
 ai: {"kind": "guide", "topic": "work"}
 ---
-On Monday someone proposes a Friday switch. On Wednesday the team decides to wait for the customer. On Thursday the customer replies “received”. Write the expected status first, still pending. Have the assistant assemble the update. Verify ownership, status and the last status-changing evidence, then ask a colleague who missed the meeting to plan the next action.
+On Monday someone proposes switching systems on Friday. On Wednesday the team decides to wait for customer confirmation. On Thursday the customer replies “Received”. For a colleague who missed the meeting I would write “Waiting for the customer to confirm the switchover date.” A copy of the last message alone would leave them digging through the thread to find out what the customer received.
+
+Each exercise below has its own source material. First listen for a corrected quantity, then check what someone agreed to in a meeting. A mistake in either place takes us back to the original record.
 
 <span id="case-ai-guide-transcript-names"></span>
 
@@ -17,13 +19,9 @@ On Monday someone proposes a Friday switch. On Wednesday the team decides to wai
 
 ### How many copies were finally ordered?
 
-Speaker A says, “I’m Qi Lin. Order 15 copies.” B corrects them: “Fifteen was the original plan. The final order is 12.” Deliberately use “Qilin ordered 15, final order 12” as the candidate transcript and omit the turn boundary. Keep the script separate from the candidate. Identify uncertainties, then listen back. For the text exercise, mark the fictional speaker turns by hand.
-
-**Exercise**
+Have two people make a recording of about 20 seconds in Mandarin. A says, “I’m Qi Lin (齐林). Order 15 copies.” B corrects this, “Fifteen was the original plan. The final order is 12.” Set the script aside and supply a deliberately flawed transcript, “Qilin (麒麟) ordered 15, final order 12.” It even omits the change of speaker. If you have only text, mark the points that need checking against the audio.
 
 > Make a review list with original text, type of uncertainty, playback position and confirmed result. If audio is unavailable mark the position “listen back” and leave timestamps open. Produce the confirmed order only after checking the evidence.
-
-**Check**
 
 The Chinese name 齐林 and the mistaken 麒麟 sound alike. Check the spelling against the reference script. Use the audio to distinguish the proposed 15 from the final 12 and attribute the correction to B. With a timestamped tool, play the two relevant spans and check that each starts in time to hear the speaker. Record the text edits and the audio checks separately.
 
@@ -61,11 +59,7 @@ One question for the chair might be “Who signs off the checks, and who sets th
 
 Use four updates: U1 search index rebuild complete; U2 mobile testing lacks one device; U3 the owner will confirm a loan by Wednesday; U4 release date undecided. The project manager needs completed work, the blocker and the next owner of missing information. Leave publication with a person.
 
-**Exercise**
-
 > Draft a weekly update of at most 100 words from U1–U4 under completed, blocker and next action. Keep the U references. Mark unconfirmed dates as pending. Wednesday applies only to the device loan. Put questions for me below the draft.
-
-**Check**
 
 One possible update reads “Completed — index rebuilt (U1). Blocker — mobile testing lacks a device (U2). Next action — the owner will confirm a loan by Wednesday (U3). Release date pending (U4).” Follow the draft with “Who will confirm the release date?” Check that Wednesday never becomes a launch date. Save the approved version, input IDs and time spent before deciding whether to repeat the workflow.
 
@@ -77,11 +71,7 @@ One possible update reads “Completed — index rebuilt (U1). Blocker — mobil
 
 Prepare four notes: H1 originally planned for 40 people; H2 venue confirms capacity of 32; H3 designer suggests moving; H4 owner decides to keep the venue and leaves a waitlist undecided. A colleague drafting invitations from the handover needs the current capacity and the open question.
 
-**Exercise**
-
 > Create a handover with confirmed facts, superseded proposals, open decisions and the next action. Give an H reference on each line. When a decision overrides a suggestion, preserve that relationship. Finish with one request for the next chat.
-
-**Check**
 
 The handover should retain the venue, the limit of 32 and the undecided waitlist. Put it into a fresh chat and request an invitation. Check for an invented capacity of 40 or an invented first-come policy. Restore the relevant source line if either appears.
 
@@ -93,9 +83,7 @@ The handover should retain the venue, the limit of 32 and the undecided waitlist
 
 The prompt carries this week’s material. A skill directory can hold the reusable instructions and reference files. Load it according to the instructions for a client that supports Agent Skills. Pasting the same rules into a regular chat lets you test the wording first.
 
-**Exercise**
-
-Create weekly-handover/SKILL.md with this content:
+Create a folder called `weekly-handover` in your practice directory. Save the following text in a plain text file named `SKILL.md` inside it, including both lines of dashes.
 
 ```markdown
 ---
@@ -108,25 +96,19 @@ List completed work, next actions and open questions. Keep the source ID for eac
 
 Send the practice input separately: “S1 tests passed; S2 screenshots due next week, owner undecided.”
 
-**Check**
-
 S1 belongs under completed work. S2 is a next action and its owner is an open question. Run a second input that names the owner. The open question should disappear. Keep weekly data outside the file so one week’s figures do not reappear in the next report.
 
 <span id="case-ai-guide-measure-review-time"></span>
 
 ## Measure the time an AI-assisted weekly report actually saves
 
-### Counting review and rework
-
 Researchers have studied productivity after introducing a generative assistant in customer support using defined tasks, workers and outcomes. For a local experiment, select two comparable sets of old project notes and substitute fictional identifiers. Define acceptance in advance: all projects included, evidence for delays, and uncertain dates marked.
-
-**Exercise**
 
 > Record minutes spent on preparation, drafting or waiting, review and rework, plus the number of projects missed. A manual run uses 4, 18, 3 and 0 minutes. An assisted run uses 5, 3, 8 and 4. Calculate the totals, then name differences this comparison cannot rule out.
 
-**Check**
+The manual run takes 4 + 18 + 3 + 0 = 25 minutes. The assisted run takes 5 + 3 + 8 + 4 = 20. Drafting takes 15 fewer minutes, but preparation, review and revisions together take 10 more. The saving is five minutes out of the original 25, or 20%.
 
-The example totals are 25 and 20 minutes. The difference is five minutes, or 20% of the manual baseline. These are illustrative figures. Swap methods across matched materials in the next round. Track elapsed time separately from hands-on time and include rework after a rejected draft.
+These fictional figures illustrate the calculation. The source packets might differ in difficulty. Swap materials and methods next time. Record elapsed time and human effort separately, counting any rework for missed items.
 
 ## Sources
 

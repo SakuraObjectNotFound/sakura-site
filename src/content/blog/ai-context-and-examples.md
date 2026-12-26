@@ -25,7 +25,9 @@ Compare A1 with A3 to see whether position affected this answer. A2 checks somet
 
 ## Group B adds an example to a longer request
 
-With one tokenizer, assume a 4,096-token window, 512 reserved for output and 384 for instructions and message formatting. That leaves 3,200 for material. A 3,100-token source plus a 160-token demonstration exceeds the allowance by 60. A service may reject the request or an application may trim the input.
+With a long document, moving a sentence can change what gets delivered. If the application trims the last line to make room and Lin’s name goes with it, the assistant has received a different email.
+
+Count the text in tokens, the pieces a tokenizer divides it into. There is a worked example with an English word below. Suppose a request has room for 4,096 tokens including the answer. Reserve 512 for the answer and 384 for instructions and formatting. That leaves 4,096 − 512 − 384 = 3,200 for the document and example. A 3,100-token source plus a 160-token example overshoots by 60. The service might reject the request or the application might trim the input.
 
 Use the same long document each time. End it with the email from A1 and leave out any other references to delivery dates or recipients. Trim the document to at most 3,040 tokens to save 160 for an example. Ask about the email alone. Retokenize each complete request and check the budget and both end markers in the outgoing message.
 
