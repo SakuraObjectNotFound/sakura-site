@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "能把石头当芋头吃，已经够稀奇了。我倒更想知道王家那顿饭，儿子回来，桌上该添一副碗筷还是摆几块白石？幸好有个“渐”字，给他和母亲都留了些日子，慢慢把饭吃到一桌去。"
-question: "儿子回家第一顿，做母亲的该照他从前的口味备饭，还是先听他讲这些年在山上都吃些什么？"
+question: "假如把“渐复火食”的“渐”字拿掉，你想象中王家那顿饭会有什么不同？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC02%E5%8D%B7#%E9%BD%95%E7%9F%B3"
 weight: 174

@@ -10,7 +10,7 @@ summaryZh: "做五组视觉对照，分离图形判断、阅读顺序、区域�
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://mistral.ai/news/ocr-4/", "publisher": "Mistral AI"}
 ---
 
-Place similar arrows pointing in opposite directions in a table. Caption both “trend”. Swap images, then swap only the captions as a no-change control, then mask the images. If the answer never moves, check whether the task needs vision and where the model looked.
+Place similar arrows pointing in opposite directions in a table. Caption both “trend”. Start each trial with the original table and ask which way the left arrow points. Swap the images and the answer should change. Swap only the identical captions and it should stay the same. Finally, mask the images and check whether the model says it lacks the evidence to tell.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -86,8 +86,8 @@ Make a practice scan with quantity 8 in the second column, price 18 in the third
 
 ## Reflection
 
-I would give separate marks for reading a value and pointing to it. A box from 90 to 170 centres neatly on 130 while borrowing ten extra pixels on either side. A reviewer following that highlight might get a neighbouring row as a bonus.
+The box runs from 90 to 170, centred exactly on 130. I nearly gave it full marks. Then I checked the edges. Ten extra pixels on each side could catch part of the next button. I’d score reading the value and marking its location separately.
 
 ## A question to consider
 
-Shrink a table to half its size. What should change about the number you read and the box that points to it?
+A screenshot of a table is resized to half its width and half its height. What happens to the value in the quantity column, the width of the box around it and the x-coordinate of its left edge?

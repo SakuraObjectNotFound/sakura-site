@@ -10,7 +10,7 @@ summaryZh: "按转写、时间对齐、上下文和推理预算排查一次语�
 ai: {"kind": "news", "eventDate": "2026-08-13", "source": "https://api-docs.deepseek.com/news/news260813/", "publisher": "DeepSeek"}
 ---
 
-Record “move Thursday’s ticket to Friday” followed by “leave the outbound leg alone”. Test a human transcript, the automatic transcript and the same words deep in a conversation. Log the affected ticket and time from end of speech to first reply. Compare reasoning settings with identical text.
+The sample booking has an outbound trip on Thursday morning and a return that evening. Only the return should move to Friday. Record “move Thursday’s ticket to Friday” followed by “leave the outbound leg alone”. Test a human transcript, the automatic transcript and the same words deep in a conversation. Log the affected ticket and time from end of speech to first reply. Compare reasoning settings with identical text.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -56,8 +56,8 @@ Use two fixtures: copy a name from a sentence into a table, then reconcile a dec
 
 ## Reflection
 
-“Leave the outbound trip alone” takes a moment to say. Losing it could send me off a day early. I would note the first misheard word and the ticket that actually changed on separate lines. That helps me choose between more reasoning time and a closer listen to the recording.
+“Leave the outbound leg alone” takes barely a moment to say. Miss those few words and the assistant might move both tickets. I’d put the transcript next to the booking record to see where that instruction got lost.
 
 ## A question to consider
 
-The same ticket change works when you type it and fails when you say it. What text would you want to see first?
+Typed instructions move only the return trip. The voice request moves both tickets. Which words would you look for in the transcript first? If they’re there, what would you check next?

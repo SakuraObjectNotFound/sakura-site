@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "At first I notice the colours of the feather clothes. Once the survivors describe finding food by day and sleeping in a cave at night, all I can think about is how long it takes to gather enough feathers for a sail. When a vessel drifts in stripped of oars and sail, at least they have something ready."
 authorNoteZh: "头一眼只顾着看羽衣的颜色。听他们讲到白天找吃的、夜里睡山洞，我再看那些羽毛，想的却是一面帆得攒多久。那条没有橹也没有帆的船漂来的时候，他们手里总算有一样东西已经备好了。"
-questionEn: "Everyone on the quay wants to know about the clothes. Writing home on behalf of the eleven survivors, how much of those five years would you put in the first letter?"
-questionZh: "码头上的人都在问羽衣怎么织。要替十一位幸存者写封报平安的信，你会把漂流的五年写到多细？"
+questionEn: "You’re writing home for the eleven survivors. With one line left, what would you tell their families about those five years on the island?"
+questionZh: "十一人终于有机会往家里报平安。岛上那五年，要是信纸只剩一行，你会写哪件事？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC11%E5%8D%B7#%E5%A4%96%E5%9C%8B%E4%BA%BA"
 weight: 194

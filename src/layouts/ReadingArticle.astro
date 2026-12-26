@@ -92,11 +92,11 @@ const contentType = publicDomain
        <a class="reading-source-link" href={sourceUrl} target="_blank" rel="noopener noreferrer">{content.sourceLabel} <span aria-hidden="true">↗</span></a>
       </details>
       <ReadingCredit lang={lang} source={sourceUrl} title={content.title} basis={content.readBasis} label={content.sourceLabel} publicDomain={publicDomain} category={category} />
-      <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title">
+      <section id="reading-reflection" class="author-note" aria-labelledby="author-note-title" data-quote-source>
         <h2 id="author-note-title">{isZh ? '读后有感' : 'Reading reflection'}</h2>
         <p>{content.authorNote}</p>
       </section>
-      <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title">
+      <section id="reading-question" class="reading-question" aria-labelledby="reader-question-title" data-quote-source>
         <p class="reading-kicker">{isZh ? '思考' : 'Think about'}</p>
         <h2 id="reader-question-title">{content.question}</h2>
       </section>

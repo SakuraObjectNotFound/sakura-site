@@ -542,6 +542,33 @@ class ReadingInterface(unittest.TestCase):
         page.locator(".site-search-link").click()
         expect(page.locator("#library-search")).to_be_focused()
 
+    def test_discussion_quote_sources(self):
+        page = self.page
+        for prefix, width in [('/zh', 360), ('', 1280)]:
+            page.set_viewport_size({'width': width, 'height': 840})
+            for path, sources in [
+                ('/reading/13-shouzhudaitu/', ['#reading-text p', '#reading-reflection p', '#reader-question-title']),
+                ('/blog/ai-prompt-acceptance/', ['article .prose p']),
+            ]:
+                page.goto(self.base + prefix + path)
+                trigger = page.locator('[data-prepare]')
+                draft = page.locator('.question-draft textarea')
+                for selector in sources + ['article h1']:
+                    text = page.locator(selector).first.evaluate("""node => {
+                        const selection = getSelection();
+                        selection.selectAllChildren(node);
+                        return selection.toString().trim().slice(0, 350);
+                    }""")
+                    self.assertTrue(text)
+                    trigger.click()
+                    expect(draft).to_be_visible()
+                    if selector == 'article h1':
+                        self.assertNotIn('\n> ', draft.input_value())
+                    else:
+                        self.assertIn('\n> ' + text.replace('\n', '\n> '), draft.input_value())
+                    page.keyboard.press('Escape')
+                    expect(draft).not_to_be_visible()
+
     def test_reading_room_and_fallback(self):
         page = self.page
         page.goto(self.base + "/zh/reading/13-shouzhudaitu/")

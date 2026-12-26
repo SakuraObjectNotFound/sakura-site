@@ -54,7 +54,7 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 
 ## Reflections
 
-I’d hang on to week one’s ten questions. By week four the app has documents and tools. I’m most curious about the question it bluffed its way through. Can it tell me what’s missing now?
+I’d run the ten examples from week two again in week four, once the app can search documents and call tools. First I’d put the IDs of the misses side by side. Two wrong each time looks like no change at all. I’d like to know whether I’m still looking at the same two questions.
 
 ## A question to consider
 

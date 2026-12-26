@@ -35,13 +35,16 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
   let quote='';
   panel.hidden=false;
   function selection(){
-   const range=getSelection();
-   const article=document.querySelector('article .prose');
-   return range?.rangeCount && article?.contains(range.getRangeAt(0).commonAncestorContainer)?
-      range.toString().trim().slice(0,350):'';
+   const selected=getSelection();
+   if(mode!=='article'||!selected?.rangeCount||selected.isCollapsed)return '';
+   const node=selected.getRangeAt(0).commonAncestorContainer;
+   const sources=panel.closest('article')?.querySelectorAll('.prose, [data-quote-source]');
+   if(!sources||!Array.from(sources).some(source=>source.contains(node)))return '';
+   return selected.toString().trim().slice(0,350);
   }
   trigger.addEventListener('pointerdown',()=>{quote=selection()});
-  trigger.addEventListener('click',()=>{
+  trigger.addEventListener('pointercancel',()=>{quote=''});
+  trigger.addEventListener('click',(event)=>{
    let start='',prompts=t('我尝试过的方法','What I tried')+'\n\n'+t('我的问题','My question');
    if(mode==='lab'){
      const task=document.querySelector<HTMLSelectElement>('#lab-task')!;
@@ -54,7 +57,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
      }
      prompts=t('我的实际结果（自行填写）','My actual result (fill in)')+'\n\n'+prompts;
    } else if(mode==='article'){
-     const selected=selection()||quote;
+     const selected=selection()||(event.detail ? quote : '');
      quote='';
      start=t('读到《'+panel.dataset.title+'》','Reading “'+panel.dataset.title+'”')+(selected?'\n> '+selected.replaceAll('\n','\n> '):'');
      prompts=t('我想讨论的是','What I would like to discuss');
