@@ -75,4 +75,4 @@ That library notice is good for exactly one Saturday. On February 14, “opens a
 
 ## A question to consider
 
-Back at the original venue, the notice says it’s closed this Saturday but the booking page still offers slots for that day. In one sentence, ask the organiser whether your reservation will get you through the door.
+On Sunday a friend sends a cropped notice saying “Closed this Saturday.” Can they go next Saturday? The booking page still takes reservations. What do you hope to see if they include the top of the notice in the screenshot?

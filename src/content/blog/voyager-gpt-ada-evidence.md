@@ -43,8 +43,8 @@ In a trial that starts at 10:00, a first draft at 10:20 and an independent compl
 
 ## Reflection
 
-Start the stopwatch when the map arrives and the person who drew it gets a raw deal. Where does the player turn? How do they get back if they go wrong? Those decisions came before the clock started. Next time I estimate the work, the map gets a row of its own.
+Someone has gone to a lot of trouble to draw me a route. Hand me the controller and I’m likely to turn straight round to see who’s back there. If anybody stops me for a chat, I’d love another look at the map the team gave the model. Was that encounter on it too?
 
 ## A question to consider
 
-All you have is the first playable build, stamped 10:20. Someone claims it took just an hour from submitting the map to a second person completing the task. Which two timestamps are missing, and who could supply them?
+The screen works at 10:20. Your colleague receives the link at 11:00 and completes the task alone at 11:05. Someone charges all 45 minutes to revisions. How many minutes of revisions can you sign off on from those timestamps alone?

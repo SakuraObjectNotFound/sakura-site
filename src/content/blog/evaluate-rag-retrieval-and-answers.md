@@ -129,8 +129,8 @@ The first useful result is a failure map: cases with missing source IDs point to
 
 ## Reflections
 
-A customer asks about an engraved mug and the retriever serves up the standard returns policy twice. Generous of it. The bit that catches my ear is “See the appendix.” Across the counter, my next question would be simple. Where is it?
+The retriever found the appendix all right. Fourth in line. Only the first three passages go to the model, and the standard policy takes up two places. There I am at the counter with my engraved mug, hearing “See the appendix for custom goods” twice. The appendix is still under the counter.
 
 ## A question to consider
 
-Retrieval returns X, A, A, B. The request can carry at most three passages. The reply must cover the usual return period and the engraved mug exception. Which two passages are essential? Must you fill the third slot? Which sentence should you check the answer against?
+Retrieval returns X, A, A, B. One team takes the first three passages and then removes duplicates. The other removes duplicates first and takes the first three that remain. Both keep the order of first appearance. What Recall@3 goes in the log for the original retrieval? Who actually sends the appendix to the model?

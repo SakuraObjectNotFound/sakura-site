@@ -71,4 +71,4 @@ Poor Lin. All that was required was a signature, and here I am asking Lin to hel
 
 ## A question to consider
 
-The name is blank in B3 too. Which sentence should you look for in the outgoing request? If it survived, which two runs let you check what changed when you added the example?
+This time Lin signs the example too. B3 gets both the name and the two boxes right. You can change one name in the example and run the test again. How could the next answer give away a copied signature?

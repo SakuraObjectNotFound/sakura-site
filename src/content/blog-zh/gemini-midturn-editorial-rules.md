@@ -54,4 +54,4 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 思考
 
-标题正好六个词，导语里馆员的直接引语却把 nine 改成了 9。按第二轮的要求，哪项能过，哪项得退？查请求里的哪个字段能追到上一轮？
+第三轮把标题上限改成四个词。标题是 “Library open late Friday”，导语里照抄馆员那句 “We close at nine this Friday.” 编辑在引语下面画了条线，批了“多两个词”。这条批注该怎么办？

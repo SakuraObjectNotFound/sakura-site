@@ -55,4 +55,4 @@ Five words in the headline? In it goes. Seven? Back it comes. Two correct calls,
 
 ## A question to consider
 
-The headline has exactly six words. In the lead, nine becomes 9 inside the librarian’s direct quote. Under the second round’s rules, what passes and what needs another edit? Which request field points back to the previous turn?
+Turn three caps headlines at four words. The headline reads “Library open late Friday” and the lead quotes the librarian, “We close at nine this Friday.” An editor underlines the quotation and writes “Two words over.” How do you reply?

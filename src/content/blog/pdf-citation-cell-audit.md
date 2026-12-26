@@ -44,4 +44,4 @@ I’d copy the old rate of 10 yuan and the new one of 6 down to the last digit. 
 
 ## A question to consider
 
-The stores sent rates but no parcel counts. Which stores and dates does the 40% figure cover? Work both limits into the sentence.
+In month two, each of the three city shops sends another parcel. The accountant has set aside 18 yuan for all three. Can you sign off on that figure using this PDF? Show the accountant the part of the page that settles it.

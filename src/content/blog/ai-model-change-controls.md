@@ -87,8 +87,8 @@ These counts describe calls alone. In a timing test, fix the input and output le
 
 ## Reflection
 
-Looking at the two snapshots, I nearly put the unchanged column on the frozen list. But it could have been called up for work and found its gradient was zero that step. The screenshots alone can’t give it an alibi.
+An extra 88 in the log and an invisible space at the end of the sentence. How convenient. I’d happily introduce them as long-lost relatives. Then I notice the old input ends in a space too. Time to trim both inputs and see if 88 still shows up.
 
 ## A question to consider
 
-Keep the same single step of plain gradient descent, with no momentum or weight decay. You can ask for one more record. What will tell you whether an unchanged column was passed over or selected?
+Only columns 1 and 3 are selected for one step of plain gradient descent, with zero momentum and weight decay. The sums of absolute weight changes by column are 0, 0.2 and 0.5. Do you investigate column 1 or column 2 first?

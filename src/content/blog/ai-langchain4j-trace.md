@@ -81,8 +81,8 @@ Start each run with ten free seats and request three. Denial should leave ten fr
 
 ## Reflection
 
-Reserve three chairs and cancel once. Ten available again. Cancel a second time and, if the screen says thirteen, I’d love to know where they were hiding the extras. The screen can tell me “cancelled” twice. The warehouse only needs to put the chairs back once.
+Ten chairs in the warehouse. Two cancellations later, the stock sheet says thirteen. If I have to do the count, I’ll take the first ten. The person who wrote the cancellation code can go and find the other three.
 
 ## A question to consider
 
-Order O7 requests three of the ten chairs. The reviewer clicked once, but a retry delivered the approval twice. Before any cancellation, O7 shows just four chairs left. Which two records could distinguish two effective approvals from two reservations on a single approval?
+O7 orders three chairs. Stock drops from ten to four. There are no other orders. The log shows two “approval received” entries and two reservations of three chairs each. The reviewer remembers a single click. Can those four lines prove a double click? What else do you need from the approval service?

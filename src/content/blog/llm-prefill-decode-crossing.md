@@ -51,8 +51,8 @@ An unusually fast first chunk deserves a check for prefix reuse. Log actual outp
 
 ## Reflection
 
-At 1,000 tokens in and 120 out, both machines hit the finish line in four seconds. Just as I’m about to take a screenshot of the tie, I realise the finish line moves. Double the reply length and it takes 2,000 input tokens to get another tie.
+A and B both finish in four seconds. Wind the clock back to the end of the first second. B has read all 1,000 tokens and can start writing. A has read 400. It has three seconds to read the other 600 and catch up. The tie turns out to be my favourite race.
 
 ## A question to consider
 
-Run the same request twice on one machine with a fixed output length. Only the second run can reuse the computation for the policy text at the start. Between sending the request and finishing the reply, when should you take one more time reading to see where the saving came from?
+Ask for a 120-token summary of a 1,500-token document. Change the requested length to 240 tokens. Both machines read the whole document afresh each time. At the rates in the example, does the same machine finish first twice?

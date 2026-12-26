@@ -49,7 +49,7 @@ Check the first row in the [two ArgMax fixtures](/labs/ai-onnx/?case=ai-onnx-arg
 
 ## Reflections
 
-I almost sent the first passage back for another check. Its score was right and its numerator hadn’t budged. How did its share shrink? I followed the denominator and found the extra point next door. Lucky I checked before blaming the first passage in line.
+Passage two finally catches up with passage three. I read from the left and give the prize to two. My colleague starts at the right and gives it to three. Same score sheet, right down to the sixth decimal place. Next time I’ll ask which end the judges came in at.
 
 ## A question to consider
 

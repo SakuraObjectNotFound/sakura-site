@@ -38,8 +38,8 @@ For another batch, ask several speakers to read out buildings B, D and P. Identi
 
 ## Reflection
 
-The first line turns please into kindly and loses none of the good manners. I’m ready to hand the slip to the courier. Hang on, though. If there’s a 007 on the shelf as well, keep the caller on the line. I have a question about that seven.
+The transcript turns please into kindly. Full marks for manners and a whole eighth off for accuracy. Waiting downstairs for my parcel, I might never notice a missing please. From building B I’d miss every polite word the courier called out at building D.
 
 ## A question to consider
 
-You’re on the phone. There’s a parcel marked 7 and another marked 007. All you hear is “seven”. How can you read both labels aloud so the caller can confirm which one to collect?
+Put both critical errors in the second transcript, “parcel eleven, building D.” The other two get both identifiers right. Four of the six fields still match. How many transcripts can go straight to dispatch now?

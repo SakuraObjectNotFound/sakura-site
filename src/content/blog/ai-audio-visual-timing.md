@@ -86,7 +86,7 @@ Inspect the first bounce frame by frame. If recolouring requires redrawing the p
 
 ## Reflection
 
-The first knock is 120 milliseconds late, the second 120 early. On average, impeccable timing. I’d love to hear what that zero sounds like. Best give each knock its own row.
+The first knock is 120 milliseconds late, the second 120 early. On average, impeccable timing. I’d love to hear what that zero sounds like.
 
 ## A question to consider
 

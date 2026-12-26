@@ -48,8 +48,8 @@ To finish a claim, B needs both the list and the form. Move the form out of the 
 
 ## Reflections
 
-Make that zero for query C nice and big. Skip it and the average leaps from 0.5 to 0.75. The reimbursement limit is still a mystery. Next time I see a mean like that, I’ll count the queries and check how many came up empty in the first five results.
+Leave C’s cell blank and the spreadsheet gives me 0.75. Type in a zero and it drops to 0.5. I’m tempted to reach for the eraser. Trouble is, C is still standing here waiting to hear how much of that change fee we’ll cover.
 
 ## A question to consider
 
-Swap the fifth and sixth results for query C. Leave A and B alone. How many queries now have an answer in the top five? Put the new MRR@5 next to 0.5. How much has it gained?
+Start with the original table. A finds the answer first, B second. Swap just the fifth and sixth results for C. Everyone now finds an answer. How far is MRR@5 from a perfect score?

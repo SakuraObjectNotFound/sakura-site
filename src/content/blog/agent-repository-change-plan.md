@@ -65,4 +65,4 @@ The old `id` field sat idle all day. I nearly signed its retirement papers. Then
 
 ## A question to consider
 
-A device that rarely connects synced successfully last night. The log shows it read `id`. Is it safe to drop that field today? Which entry would count as good news the next time it connects?
+Last night’s job read `code`. This morning a replay is scheduled for tonight using last month’s program, which reads only `id`. The API still returns both. What condition belongs beside “Retire `id`” on the release sheet?

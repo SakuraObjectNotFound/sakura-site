@@ -59,4 +59,4 @@ I’d leave a message in the test copy of the old thread. “We’re one pair of
 
 ## A question to consider
 
-Switch languages on the test site and reopen the old bookmark. The section is right but the reply is missing. Apart from the fragment after the hash sign, which part of the address needs checking?
+My old bookmark takes me to the message about the chopsticks. The new role page takes me to the same table. Both links land on the Java section. Lay the two addresses side by side. Can you circle the bit that should appear only once?

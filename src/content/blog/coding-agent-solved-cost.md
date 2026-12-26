@@ -57,4 +57,4 @@ B averaged 500 output tokens on the two fixes it delivered. Sounds economical. T
 
 ## A question to consider
 
-One of the four tickets absolutely has to be fixed today. Beyond the averages, which two test results could help you decide which agent to try on that ticket?
+Give B one more attempt at ticket 3 and assume it passes. All 2,600 output tokens from the original batch still count. How many can B spend on this attempt and still match A’s average per delivered fix?

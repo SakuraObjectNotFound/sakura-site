@@ -55,8 +55,8 @@ Define difficulty before seeing the answers. A ticket might require a lookup acr
 
 ## Reflection
 
-If a colleague asked how many people to put on the weekend shift and I handed over a table of percentages, I’d be hearing from them again. Hard tickets went from one in ten to eight in ten. On my shift I’d want to know how many hard ones we have to answer all over again.
+We got 74% of the hard tickets right, up four percentage points. Maybe the rota clerk can give me half a day off. Out comes a pencil. Eight hundred minus 592 leaves 208 answers to redo. That was a very short holiday.
 
 ## A question to consider
 
-Each wrong answer on a hard ticket costs another ten minutes on average. Add one column to the daily report so you can total those hours at the weekend. What goes in it, and how many hours does week one come to?
+Every wrong answer on a hard ticket takes ten extra minutes to fix. Give one person an eight-hour shift each week just for those repairs. When do they get to go home on time? How much work is left at the end of the other shift?

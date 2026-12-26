@@ -64,8 +64,8 @@ Add one combination to the rollback test, the old package with the new configura
 
 ## Reflections
 
-Before rolling back, I’d borrow a red pen and circle the `old` column in the last row of the table. The new code helpfully supplies `cache=True`. The old function has never heard of `cache`. For the actual package, I still need to test the project’s calls that pass `cpu_offload`.
+I thought I’d spare the old function some guesswork by spelling out `cache=True`. Try binding that call to the old signature and my helpful addition is exactly what it rejects. First entry in the rollback log, and we haven’t opened a directory yet.
 
 ## A question to consider
 
-Now try a real file reader. The new version defaults to caching off, yet the second read of the same file is faster. What evidence in the log could convince a colleague that the application cache actually served that read?
+Change the default in `optional` from `True` to `False`. A call with just `"demo/"` still passes the binding check in both versions. How should you write the call so both versions get an explicit request to turn caching on?

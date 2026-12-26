@@ -88,8 +88,8 @@ Make a practice scan with quantity 8 in the second column, price 18 in the third
 
 ## Reflection
 
-I nearly gave the box full marks for hitting 130 dead centre. Then I measured the edges. On the resized, 400-pixel image it takes in an extra 10 pixels on each side. On the original that’s 20 per side. A neighbouring button might find itself invited along.
+The quantity is 8. Full marks. Ask for a circle round that 8 on the scan and there it is, neatly drawn round the page number. I could put that table on page nine and get another item in stock.
 
 ## A question to consider
 
-Map the predicted box from 90 to 170 back to the 800-pixel original. The next button starts at x = 330. Does the box reach it? Could you tell from the centre point alone?
+The predicted box spans 90 to 170 on a 400-pixel-wide image. On the 800-pixel original, the button next door starts at 330. Both boxes share the same top and bottom edges. How many pixels past that button’s left edge does the prediction reach?

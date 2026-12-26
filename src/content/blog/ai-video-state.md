@@ -86,8 +86,8 @@ Replay from the middle save and compare the goal, visible map and next action. I
 
 ## Reflection
 
-Once the key goes into the blue box I can shut my eyes and still get the colour right twice. Ask which hand it’s closer to and suddenly I need to rewind. Whose hands are we looking at, anyway?
+I’m sitting opposite you. The blue box with the key goes to my left and I write “left” on the answer sheet. Add one word to the question and ask about your left or right, and I’ll need to borrow your eraser.
 
 ## A question to consider
 
-The key is in the blue box and the white one is empty. They swap places off camera and return with both lids still sealed. In one extra shot, what needs to appear together to tell which of the handler’s hands is closer to the key?
+Someone holds a blue box in one hand and a white box in the other. All we see are the lids. How far back must the camera move to show whether the blue box is in their left or right hand? How does a mirrored recording affect your answer?

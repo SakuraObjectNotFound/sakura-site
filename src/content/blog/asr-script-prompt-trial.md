@@ -52,7 +52,7 @@ Pair the results by clip ID. List clips that fail only under A and only under B.
 
 ## Reflection
 
-Both transcripts lose a quarter of their marks. Change `door` back to `باب` in A and the driver is still at gate 9. Change 11 to 10 in B and that single character costs the driver another trip. B goes to the front of my queue.
+I’d happily take transcript B for a quick edit. Move the cursor back one place, change the last 1 in 11 to a 0 and I’m done. If the driver has already made it to gate 11, I expect they’d like to borrow my cursor.
 
 ## A question to consider
 

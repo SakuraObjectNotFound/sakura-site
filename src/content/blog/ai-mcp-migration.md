@@ -51,13 +51,13 @@ Consider room booking. A lookup could show rooms and times for the user to selec
 
 The MCP project’s two-year review described enterprise-managed authorization as a stable extension and file-transfer work as a prototype. The two items carried different maturity labels in the same announcement. [Model Context Protocol · 2026-11-24](https://blog.modelcontextprotocol.io/posts/mcp-turns-two/)
 
-**Three dates on a timeline**
+**Does my client support the feature in the announcement?**
 
 For a team technology review, record the date, maturity and support in your own client alongside each feature name. “Stable extension, client support to be checked” points the next reader to release notes. A separate entry for a prototype keeps the project schedule from treating it as a delivery commitment.
 
 ## Reflection
 
-The connection drops, but the client still remembers A-17. If my phone asked for a receipt I’d just handed in, I’d be more interested in the time of the lookup. Put it next to the time the clerk logged the receipt and both accounts might well be true.
+I slide the receipt under the glass. My phone pings. “Please supply your receipt.” I might still have my hand through the slot. Put the time of the lookup next to the time the clerk logged the receipt. Both accounts could be true, and I’d be the one making a second trip.
 
 ## A question to consider
 
