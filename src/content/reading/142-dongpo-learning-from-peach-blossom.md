@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Fifty years of peach blossom for dinner? No, thank you. Offer me the very brush a master used, though, and I might reach for my purse. Zhang Xu saw the sweep of cursive script in a dispute on the road. I’d probably still be working out who had right of way."
 authorNoteZh: "五十年桃花饭我断然不吃。可要说这是高手用的那支笔，我说不准就掏钱了。张旭看人争路看出草书的气势，我看半天，只怕还在盘算谁该先让路。"
-questionEn: "A pupil has come a long way to see the road where Zhang Xu witnessed the dispute. Would you walk it together or spend the afternoon copying a master’s hand?"
-questionZh: "学字的人专程来找张旭看见两人争路的地方。只有半天工夫，带他沿路走一遍，还是留给他临帖？"
+questionEn: "You have half a day left to practise. Picture the porter and the princess jostling for the right of way. Which movement do you want to try with your brush? Where does the first stroke go?"
+questionZh: "只剩半天临帖的工夫。把挑担人和公主争路的情形想一遍，哪一下最想拿笔试试？第一笔往哪儿走？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E6%A1%83%E8%8A%B1%E6%82%9F%E9%81%93"
 weight: 142

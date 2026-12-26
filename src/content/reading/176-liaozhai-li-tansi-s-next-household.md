@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Li Tansi is still having a drink with his guests and the old woman who carried him is already back complaining about the weight. While everyone else wants to know about the baby in Baijiazhuang, I’d like to find her a stool."
 authorNoteZh: "李檀斯那边还在喝酒，抬他的老婆婆已经回来喊累了。别人忙着打听柏家庄有没有添孩子，我倒想先给她搬把凳子。"
-questionEn: "At dawn you learn that a girl was born in Baijiazhuang that night. Would you pass on the old woman’s story to the baby’s family?"
-questionZh: "天亮后去柏家庄打听，听说夜里有个女孩出生。你会把昨夜那段传言也讲给孩子家里听吗？"
+questionEn: "You find the house with the new gate, just as the old woman described it. A girl was born there that night. Back home someone asks, “So she was right about everything?” How much of her story can you confirm from that visit?"
+questionZh: "照老婆婆说的找到了那扇新门，里头果然添了个女孩。回来有人问“她说的都对上了？”单凭这一趟打听，能应到哪一句？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E6%9D%8E%E6%AA%80%E6%96%AF"
 weight: 176

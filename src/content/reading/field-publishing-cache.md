@@ -11,7 +11,7 @@ signalZh: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 
 sourceLabelZh: "对照文档 · RFC 9111"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "我要是先回一句“刷新一下试试”，读者还真可能回我一句“好了”。接下来谁能告诉我，刚才那个 12 日是从哪儿来的？两份稿子好不容易同时摆在面前，我得先把那两个版本号抄下来。"
-questionZh: "源站这会儿报 503，缓存规则仍允许送出旧稿。读者正准备照着页面订车票。日期那一栏该写什么，才能让他知道哪件事还得等确认？"
+questionZh: "读者把 11 日的车票截图发过来，问“我这天去，还赶得上吗？”你手里只有写着 12 日的缓存页，回源又报了 503。趁他还没付款，先回哪一句？"
 titleEn: "Why a reader still sees yesterday’s article"
 descriptionEn: "An editor sees a corrected deadline while readers still get an older date. Compare language, age and validators before refreshing either copy."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 9111 · RFC 5861 · RFC 6265 · RFC 9309 · RFC 9116 · RFC 6585 
 sourceLabelEn: "Reference · RFC 9111"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "If I ask for a refresh, the reader might well say “Fixed!” Then who can tell me where that 12th came from? For once I have both copies in front of me. I’d write down the two tags first."
-questionEn: "The origin returns 503 and the cache rules still allow the older copy. A reader is about to buy a train ticket. What would you show in the deadline field so they know what still needs confirming?"
+questionEn: "A reader sends a screenshot of a train ticket for the 11th. “Can I still make the deadline?” The cached page says the 12th and the origin returns 503. What do you say before they pay?"
 ---
 An event deadline moves from the 12th to the 10th. The editor sees the 10th and a reader still has the 12th. Before asking for a refresh, ask the reader for the displayed date. The person investigating can save the relevant response fields and leave identity details out.
 

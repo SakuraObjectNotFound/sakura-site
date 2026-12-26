@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
 readBasisEn: "The guide draws on the book note and editorial recommendation at China Writers Network."
 readBasisZh: "导读依据中国作家网的书介和编辑推荐。"
-authorNoteEn: "A flower in a crack in the pavement. I could end the piece right there. Nice sentence, spring duly present. Then I have to walk past again tomorrow. If the flower’s gone, could I even pick out the crack? I was so busy admiring the bloom I forgot to take note of a single paving stone."
-authorNoteZh: "水泥缝里开了花，写到这里我就想收笔，句子现成，春天也到场了。偏偏第二天还得打这儿过。要是花没了，我认得出昨天那条缝吗？看来头一天光顾着看花，连块能带我回去的砖都没记住。"
-questionEn: "On two successive days you photograph a flower in a crack in the pavement. The second shot leaves out the paving stone you’d use to identify the spot. What caption would you put under the two photos?"
-questionZh: "连着两天拍到缝里开的小花，第二张照片却漏了那块能认路的砖。把两张照片排在一起，底下那行说明该怎么写？"
+authorNoteEn: "If I were framing a photo of a flower in a crack in the pavement, I’d edge left a little. There, that ugly half brick is out of the picture. Next day, looking for the same crack, I’d have one small favour to ask. Did anybody get a picture of the brick?"
+authorNoteZh: "要我给水泥缝里的小花拍张照，旁边那半块砖多碍眼，往左挪挪，正好裁掉。等到第二天再来找这条缝，劳驾，昨天谁给那半块砖拍照了？"
+questionEn: "Two photos taken a day apart on the same street both show a flower. The second leaves out the brick. The caption reads “It bloomed again.” Which word needs checking first?"
+questionZh: "同一条街，隔一天，两张照片里都有花，第二张却没拍到那块砖。配一句“它又开了”，你最想先查哪个字？"
 publicDomain: false
 ---
 ## From the last days of winter to late spring

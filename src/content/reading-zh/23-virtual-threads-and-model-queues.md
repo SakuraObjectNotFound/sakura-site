@@ -8,7 +8,7 @@ signal: "JDK 24 · JEP 491 · 流式调用"
 sourceLabel: "查阅 JDK 24 变更说明"
 readBasis: "虚拟线程行为依据 Oracle 的 JDK 24 文档。请求耗时和并发上限均为本站设置的假设条件。"
 authorNote: "首段一到，就想把许可还回去，让第十位少等一会儿。这主意听着很体贴，直到我把手指按在时间表的第八百毫秒，往右一划，后头还拖着整整一千二百毫秒。等人的滋味我懂，怎么轮到算名额，就当人家已经走了？"
-question: "用户已经关掉页面，上游却迟迟没确认取消。八个名额全占着，你愿意让下一位继续等到哪一步？"
+question: "假设第九位刚收到首段就关了页面，网关立刻放第十位进去。其余七个调用都还在跑。想查上游有没有一度同时忙着九个调用，得把第九位和第十位的哪两个时刻放在一起看？"
 sourceUrl: "https://docs.oracle.com/en/java/javase/24/migrate/significant-changes-jdk-24.html"
 sourceDate: "算例修订于 2026-12-18"
 publicDomain: false

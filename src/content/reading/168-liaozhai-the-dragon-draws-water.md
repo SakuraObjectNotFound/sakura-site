@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "My eyes follow the water up the dragon’s body. What I love is that when the tail withdraws, the river goes quiet first. I’m halfway through asking where all that water went when the ditches fill up. Go straight from dragon to downpour and I’d have no time to ask."
 authorNoteZh: "水跟着龙身往上走，我眼睛也跟着往上走。最妙的是它一收尾，江面先静了下来。我心里那句“这么多水上哪儿去了”还没问完，沟里已经满了。要是直接从龙写到雨，我哪有空问这句。"
-questionEn: "In a three-panel strip the dragon draws water in the first panel and the ditches are full in the last. The middle panel can show either the river falling still or the downpour starting. For someone new to the story, which moment would you leave out?"
-questionZh: "把故事画成三格，第一格龙取水，末格沟渠已满。中间那格只能画江水顿息或大雨落下。给没读过故事的人看，你愿意省去哪一刻？"
+questionEn: "In the first panel the dragon scoops up water with its tail. In the third the ditches are full. With no words in the middle panel, how can you show that the river has only just gone still?"
+questionZh: "第一格画龙尾兜水，第三格画沟渠满了。中间那一格不许写字，怎么画，才看得出这江水是刚刚静下来的？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC04%E5%8D%B7#%E9%BE%8D%E5%8F%96%E6%B0%B4"
 weight: 168

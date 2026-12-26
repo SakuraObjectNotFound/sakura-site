@@ -17,8 +17,8 @@ readBasisEn: "The guide draws on the book description and excerpt published by T
 readBasisZh: "导读依据中央社刊载的书介和选文。"
 authorNoteEn: "I’m about to send off my lovely phrase about Mother not being able to part with the net. Suppose she puts down her shuttle and asks, “We need it in the morning. Shall we take it out torn?” I’d have to take those words back. Odd how well they fit once I put my own name to them."
 authorNoteZh: "写到母亲补网，我那句“舍不得扔”差一点就交稿了。可要是她搁下梭子，问我“明早还用呢，破着去啊”，我只好把那几个字领回来。咦，怎么搁在我自己名下倒挺合适？"
-questionEn: "Suppose your mother says she was simply in a hurry and would rather outsiders didn’t know about tomorrow’s plans. You want to keep her reply in the essay. Is cutting the time of departure enough? What else would you ask her?"
-questionZh: "假如母亲说补网只是赶工，又不想让外人知道明早的安排。你想留下她刚才那句回话，删去出船的时间就够了吗？还要跟她商量什么？"
+questionEn: "Someone copies “We need it in the morning. Shall we take it out torn?” and credits Hong Ni’s mother. I’d better catch up with them. Which few words just before the line belong on that slip of paper too?"
+questionZh: "要是有人把“明早还用呢，破着去啊”摘出来，署上“洪倪的母亲”，我可得赶紧追上去。连同前面哪几个字一起抄，才看得出这句话是谁想出来的？"
 publicDomain: false
 ---
 ## When the camera turns towards home

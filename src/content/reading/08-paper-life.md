@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html"
 sourceDate: "2026-08-19"
 readBasisEn: "The guide draws on China Writers Network's report on the book and the Shanghai Book Fair event."
 readBasisZh: "导读依据中国作家网的新书报道和上海书展分享会信息。"
-authorNoteEn: "With eleven columns and six additions, I’d be tempted to put the new essays up front before a regular reader can say, “Seen this.” Then again, let an old piece introduce a friend and a new one address him on the next page. A change in what Wang calls him might send me straight back to the beginning."
-authorNoteZh: "十一篇专栏，六篇增收的散文。要我排目录，多半先把新作往前挪，怕老读者翻两页就说“这我看过”。可我又想试个反着来的办法，先让旧作把一位朋友请来，隔一页再看新作怎么称呼他。称呼变了，前头那篇我还得翻回去。"
-questionEn: "Suppose Wang changes his mind about a friend in a later essay. In chronological order several other pieces would come between the two. Would you break that order so readers could compare them with one turn of the page?"
-questionZh: "假设王尧在一篇新作里改了对某位朋友的看法。按写作先后排，两篇中间还隔着好几篇文章。你愿意打乱这个顺序，让人翻一页就能对读吗？"
+authorNoteEn: "A magazine reader finishes a column and waits. A reader with the book turns a page. Of the seventeen essays, I’d like the eleven reprints to come with their original publication dates. If two pieces disagree, I’d love to know how long Wang Yao gave himself before picking a fight with himself."
+authorNoteZh: "追专栏的人读完一篇，得等。买书的人拇指一搓，下一篇就来了。十七篇散文排在一块儿，我倒想在那十一篇旧作后头各讨一个初刊日期。万一前后两篇意见不合，也好瞧瞧王尧给自己留了多久，才来拆自己的台。"
+questionEn: "Suppose one essay calls a man “Mr Wang” and the facing page calls him “Old Wang.” How does “Old Wang” sound once you learn that the two pieces appeared ten years apart?"
+questionZh: "假如上一篇还叫“王先生”，下一篇就叫“老王”，两篇恰好印在对页。知道它们相隔十年才发表，再读“老王”，听起来有什么不同？"
 publicDomain: false
 ---
 

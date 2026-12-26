@@ -15,8 +15,8 @@ readBasisEn: "The contemporary Chinese and English translations were prepared fo
 readBasisZh: "中文原作见所列《矛与盾》底本。白话与英文由本站据文言另译。"
 authorNoteEn: "I’ve thought of a better sales pitch for the fellow. “No ordinary spear can pierce this shield.” That ought to do it. Though if I were buying the shield, I’d still point to the spear beside it and ask whether he’d call that one ordinary."
 authorNoteZh: "我替摊主改了句叫卖，“寻常的矛扎不透。”这下总成了吧？我若买盾，还得指着旁边那一支问问，他家的矛算不算寻常。"
-questionEn: "Someone has already bought a shield on the original guarantee. A new customer picks up the seller’s spear and puts the question to him. Can he qualify his promise now? What does he owe the first buyer?"
-questionZh: "已经有人听了原先那句保证买走一面盾。又来个顾客拿起摊上的矛问他，摊主现在改口还算数吗？又该怎么跟先前那位买主交代？"
+questionEn: "The first buyer comes back carrying his shield and hears a new word in the pitch, “ordinary.” He sets the shield on the counter. What does he say first?"
+questionZh: "头一位买主抱着盾回来，听见摊主新添的“寻常”二字。他把盾往摊上一搁，开口第一句会说什么？"
 sourceUrl: "https://zh.wikisource.org/wiki/韓非子/難一"
 sourceDate: "Warring States period"
 publicDomain: true

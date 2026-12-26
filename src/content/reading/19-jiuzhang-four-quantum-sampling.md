@@ -15,10 +15,10 @@ sourceUrl: "https://www.cas.cn/yw/202605/t20260514_5109611.shtml"
 sourceDate: "2026-05-14"
 readBasisEn: "Based on the CAS research report and the Xinhua award report; speed estimates are the team's reported comparison on gaussian boson sampling."
 readBasisZh: "依据中国科学院成果报道及新华社获奖报道。速度估算来自团队对高斯玻色采样的比较。"
-authorNoteEn: "I saw 8,176 and 3,050 and nearly reached for a calculator to see what fraction was left. Then I read the words after the numbers. One counts modes. The other counts photons. Just as well I copied the units down before I started dividing."
-authorNoteZh: "见了 8,176 和 3,050，我的手差点就去按计算器，除一下看看还剩几成。再往数字后头多看两个字，一个数的是模式，一个数的是光子。幸亏计算器还没开，先让我把单位抄全了。"
-questionEn: "An editor suggests “Jiuzhang 4.0 faster than a classical computer.” With just two short phrases to add, how would you identify the task and tell readers where the classical time came from?"
-questionZh: "编辑拟了个标题“九章四号比经典计算机快”。只许多添两处短语，怎样让读者一眼看出比的是什么任务、经典一侧的时间从哪儿来？"
+authorNoteEn: "My calculator is very obliging. Feed it 3,050 divided by 8,176 and out comes a nice long decimal. It never asks why I’m dividing a photon count by a mode count. I was going to write “the fraction of photons left.” For that I’ll need a different denominator."
+authorNoteZh: "计算器挺好说话的。拿 3,050 去除以 8,176，立刻给我一串小数，也不问一句，您拿光子个数除以模式数，打算算出个什么来？我要写的可是“还剩几成光子”。这下得另找一个分母了。"
+questionEn: "A classmate reads the report twice. “Did they really leave a classical computer running that long? What was it running?” Which question is easier to answer once the other is settled?"
+questionZh: "同桌把报道翻了两遍，问我“那台经典计算机真开着跑了这么久？跑的什么呀？”这两句，先答哪句比较省口舌？"
 publicDomain: false
 ---
 ## What is being sampled?

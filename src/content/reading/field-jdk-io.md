@@ -11,7 +11,7 @@ signalZh: "JEP 322 · JEP 378 · JEP 400 · JEP 408 · JEP 321 · JEP 418 · JEP
 sourceLabelZh: "对照文档 · JEP 322"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "两份文件摆在一块，最后都是一个右花括号。我大概能来回看上五遍，才肯把最后一个字节印出来瞧瞧。原来一边是 7D，另一边还多了个 0A。看起来一样这件事，编辑器帮了不少忙，也替我藏了不少事。"
-questionZh: "新版多写了一个换行，老客户会逐字节核验文件。你会改回原来的输出，还是另发一个版本请双方更新约定？"
+questionZh: "我看了两个文件的末尾，就敢在工单上写“只多了一个换行”。同事圈住那个“只”字，把工单退回来了。我还欠他哪一次比对？"
 titleEn: "Separating file, encoding and network changes in a JDK upgrade"
 descriptionEn: "Two files appear to end with a brace. Reproduce their one-byte difference on JDK 17, then isolate the disk, HTTP and network stages of a JDK upgrade."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "JEP 322 · JEP 378 · JEP 400 · JEP 408 · JEP 321 · JEP 418 · JEP
 sourceLabelEn: "Reference · JEP 322"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "Both files appear to end with a closing brace. I could stare at them five times before I think to print the last byte. One ends in 7D. The other has an extra 0A. My editor has been wonderfully helpful in making them look alike and rather less helpful in showing me why they differ."
-questionEn: "A new release adds a final newline. An existing customer checks every byte. Would you restore the old output or introduce a new format version and agree the change with them?"
+questionEn: "I check the ends of the two files and write “Only an extra newline” on the ticket. A colleague circles “Only” and sends it back. What comparison do I still owe them?"
 ---
 The editor shows a closing `}` on both lines. A customer’s byte check accepts only one. Start with two inputs that differ in a known way and see if your tools can tell.
 

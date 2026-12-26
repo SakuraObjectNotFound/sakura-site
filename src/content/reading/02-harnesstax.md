@@ -15,10 +15,10 @@ sourceUrl: "https://arxiv.org/abs/2612.05657"
 sourceDate: "2026-12-03"
 readBasisEn: "Paper abstract and public research record; the record describes a systematic study of production harnesses and components."
 readBasisZh: "依据论文摘要与公开记录；研究系统比较了生产级框架及其组件。"
-authorNoteEn: "I nearly called twenty-four yuan a bargain. Then I counted the eight tickets A had left open. Who gets those? If they land on my desk, the extra six yuan for B starts looking quite reasonable. Funny how my arithmetic improves once I have to roll up my sleeves."
-authorNoteZh: "甲只花了二十四块，我差点就替它报了喜。再数数，二十张单子还剩八张，谁接？轮到我接，乙多花的六块钱忽然就挺顺眼。账算到自己得卷袖子那一步，倒比看小数点后两位管用。"
-questionEn: "Suppose B fixed all twelve tickets A handled successfully, plus six minor issues. Neither harness managed the two hardest tickets. Would you still put next month’s whole budget behind B?"
-questionZh: "假定甲修好的十二张单子，乙也都修好了。乙多修的六张都是小毛病，最费工的两张谁也没拿下。下个月的预算还全给乙吗？"
+authorNoteEn: "Twenty-four yuan or thirty? Easy. Hang on. Who’s taking the eight tickets A left open? Oh, I am? Could I have those six yuan back for a minute? I’d like another word with B."
+authorNoteZh: "二十四块对三十块，这还用比？等一下，甲剩的八张单子归谁？归我啊。劳驾，把刚才省下来的六块钱拿回来，我想跟乙再谈谈。"
+questionEn: "B fixes the same twelve tickets as A. Neither fixes the two toughest ones. For six yuan more, B also takes care of six small jobs. I’ve got a stopwatch. What should I time to see if those six yuan were well spent?"
+questionZh: "甲修好的十二张单子，乙也修好了。最费工的那两张，谁也没修好。乙多花六块，替我收拾了另外六个小毛病。想知道这钱花得值不值，拿个秒表来，该掐哪一段？"
 publicDomain: false
 ---
 

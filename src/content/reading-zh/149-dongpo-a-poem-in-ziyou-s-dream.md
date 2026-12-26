@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "梦里的主人忙着张罗鸡肉猪肉，临了还要拿蓬莱没有这口吃的留客。我原以为这顿饭醒来就散了。弟弟讲给哥哥，哥哥又记给儿子，这一桌竟添了两副碗筷。"
-question: "把长辈说的梦讲给孩子听，梦里那首诗有一句记不真了。你肯顺着韵脚补上它吗？"
+question: "讲到这首诗，偏有一句记不真。孩子等着往下听，韵脚倒还记得。这一句，怎么讲？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E8%A8%98%E5%AD%90%E7%94%B1%E5%A4%A2"
 weight: 149

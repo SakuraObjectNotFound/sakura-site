@@ -15,8 +15,8 @@ readBasisEn: "The Chinese transcription follows the separate text. Both site tra
 readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷三，另译白话和英文。"
 authorNoteEn: "The guests who reach the courtyard generally have someone to show them in. Ask at every table whether the dog bites and the inn might collect glowing reviews. I’d carry a chair outside for the afternoon and count the people who come as far as the gate and turn back."
 authorNoteZh: "进得了院子的客人，身边多半有人领路。掌柜若挨桌去问“我家狗咬人吗”，说不定收回一叠好评。想到这里，我要把店里那把椅子搬到门外，坐一下午，数一数有几个人走到这儿又折回去。"
-questionEn: "The king will hear one more opinion. Which scholar who never made it through the gate would you approach, and how could he speak without facing that gate again?"
-questionZh: "楚王只肯再听一个人的意见。你打算请哪位从没跨进门的士人来讲？又怎样让他不必先过这道门？"
+questionEn: "You’ve hardly settled into your chair outside the inn when someone gives the gate a wide berth. You have time for one question. What could you ask to find out whether they’d meant to stay at the inn?"
+questionZh: "把椅子搬到店门外，才坐下就见有人远远绕开。只来得及问他一句，怎么问才知道他原本想不想住店？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%99%AC%E7%8B%97"
 weight: 216

@@ -15,8 +15,8 @@ readBasisEn: "The story and Pu Songling’s closing comment are translated toget
 readBasisZh: "据所列底本简体转录。故事与篇末异史氏评语均附译文。"
 authorNoteEn: "The shop hand pays for one pear and the Taoist treats the whole street. With that tree bending under the fruit I’d have edged closer too. Once I know whose pears they were, the one in my hand sits rather heavily. I thought the seller stingy. I hadn’t meant to charge him for the cart handle as well."
 authorNoteZh: "伙计掏钱买了一个梨，道士转手请全街吃梨。看到树上挂满果子，我也很愿意往前凑凑。等知道这一车梨谁出的，手里这一个就有点硌得慌了。刚才骂摊主小气，我可没打算连车把也让他赔进去。"
-questionEn: "You’re halfway through your pear when the seller discovers his empty cart. Would you go back and pay, and who gets to name the price?"
-questionZh: "梨已经吃了一半，摊主这才发现车空了。你愿意回去付钱吗？价钱该听谁的？"
+questionEn: "Suppose I’ve had half a pear. The seller comes by with his empty cart and I blurt out, “Didn’t the shop assistant pay?” If the seller walks me through his bill, which pear does he start with?"
+questionZh: "假如我也分了半个梨，回头见摊主推着空车，忙说“伙计不是付过钱了吗？”摊主要是把账算给我听，会从哪个梨算起？"
 sourceUrl: "https://zh.wikisource.org/wiki/聊齋志異/第01卷#種梨"
 sourceDate: "Qing dynasty"
 publicDomain: true

@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/%E4%B8%80%E4%BB%B6%E5%B0%8F%E4%BA%
 sourceDate: "1919-12-01"
 readBasisEn: "Wikisource's Call to Arms text, including the date added for the collected version. The English translation is new to the Reading Room."
 readBasisZh: "据维基文库所收《呐喊》本简体转录，保留收入集子时添上的落款。英文为阅读室新译。"
-authorNoteEn: "The puller walks away helping the woman, and the passenger reaches for a handful of coins. I feel relieved, as though handing them over could settle things. Then he asks what right he has to judge the puller. In wanting those coins to let him off the hook, I suspect I’m hoping to let myself off too."
-authorNoteZh: "车夫扶人走了，乘客攥着一把铜元。读到这里我也松了口气，仿佛钱递出去，这事就有个交代了。偏偏他接着问，自己还能裁判车夫么？我若盼着那把铜元替他解围，急着放过的恐怕也有我自己。"
-questionEn: "You’re the officer entrusted with the coins. Would you tell the puller that the passenger gave no reason, or venture a “He wanted to thank you” on his behalf?"
-questionZh: "你是接过铜元的巡警。转交时会照实说乘客没有交代缘由，还是替他说一句“这是他谢你的”？"
+authorNoteEn: "At “a large handful of copper coins” I actually feel relieved. The puller gets something for his trouble. I can turn the page. But the wind drops, the street goes quiet and the passenger is still wondering what right he has to reward the man. Somehow I’ve beaten him home and settled his account for him."
+authorNoteZh: "读到“一大把铜元”，我居然松了口气。钱交出去，车夫总算没白忙，我也可以翻页了。哪晓得风停了，路静了，乘客还在想自己凭什么奖人家。我倒比坐车的先到家，连这笔账都替他结清了。"
+questionEn: "Read “Please give these to him…” aloud and pause. What words nearly slipped out on the passenger’s behalf? Try finishing the line again after reading the next paragraph."
+questionZh: "把“请你给他……”念出声来，停一停。刚才你差点替乘客续上哪几个字？读完下文，还接得下去吗？"
 publicDomain: true
 ---
 

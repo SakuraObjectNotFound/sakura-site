@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Blame the stars for the bad reviews? I could learn that trick. Hand them the credit for the praise as well and I start to hesitate. By giving Han Yu and himself the same celestial explanation for both, Dongpo has caught me keeping two sets of books."
 authorNoteZh: "挨了骂就怪生辰，这法子我学得会。得了夸奖也照样算到星宿账上，我就有点舍不得了。东坡拉韩愈来做伴，连好话坏话一块儿收走，倒叫我看清了自己算账时偏向哪头。"
-questionEn: "One reader calls your little joke at your own expense refreshingly honest. Another calls it showing off. How do you decide whether to keep that line?"
-questionZh: "同一句自嘲，有人夸你坦率，有人骂你卖弄。你怎么判断这句该留还是该删？"
+questionEn: "At last someone pays you a compliment, and the stars turn up to claim the credit. Which bit of hard slog do you want your name on?"
+questionZh: "好容易有人夸你一句，星宿也来领功了。哪一件自己下过的笨功夫，你得赶紧站出来认领？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E9%80%80%E4%B9%8B%E5%B9%B3%E7%94%9F%E5%A4%9A%E5%BE%97%E8%AC%97%E8%AD%BD"
 weight: 125

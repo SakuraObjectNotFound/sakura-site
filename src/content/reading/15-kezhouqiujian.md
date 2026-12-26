@@ -15,10 +15,10 @@ sourceUrl: "https://zh.wikisource.org/zh-hans/呂氏春秋/卷十五"
 sourceDate: "Late Warring States period"
 readBasisEn: "The transcription was first checked against the Chinese Text Project and then against Lüshi Chunqiu, volume 15 on Wikisource. Both translations were made for this site from the classical text."
 readBasisZh: "简体转录曾据中国哲学书电子化计划，现与维基文库《吕氏春秋》卷十五《察今》核对。本站据古文另译白话和英文。"
-authorNoteEn: "The sword goes overboard and he makes a mark at once. In a panic I might not think to mark anything at all. His trouble is how reassuringly close that notch stays. If I saw my marker receding along the bank, at least I’d know to shout for the boat to stop."
-authorNoteZh: "剑落水，他马上刻了一道。我喜欢这一点，换我慌起来，未必还记得留记号。糟就糟在刻完一低头，记号还在手边，太叫人放心了。倘若它在岸上越退越远，我倒知道该赶紧喊一声停船。"
-questionEn: "You have time for one thing. Do you ask the boatman to stop or first fix two landmarks on shore to help you find the spot again?"
-questionZh: "只来得及做一件事，是先请船家停船，还是先看准岸上两处能帮你找回落水点的标记？"
+authorNoteEn: "I’m in no position to laugh. If I’d lost a sword and managed to cut a notch in all the fuss, I’d run a finger over it a little later. Still there. A little farther on, still there. The very thing that would reassure me is that the mark has come along for the ride."
+authorNoteZh: "笑他刻舟，我还真没多大底气。换我丢了剑，慌里慌张刻好那一刀，过一会儿摸摸，还在。再摸摸，也在。一路上最叫我安心的，偏偏是它跟着我走了。"
+questionEn: "Suppose the boatman looks down and says, “You marked the spot exactly.” He has a point. Which spot did the notch get right?"
+questionZh: "假如船家看了一眼，说“这一刀刻得真准”，他也没夸错。那道刻痕替楚人记准了什么？"
 publicDomain: true
 ---
 

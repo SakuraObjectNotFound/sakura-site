@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "李檀斯那边还在喝酒，抬他的老婆婆已经回来喊累了。别人忙着打听柏家庄有没有添孩子，我倒想先给她搬把凳子。"
-question: "天亮后去柏家庄打听，听说夜里有个女孩出生。你会把昨夜那段传言也讲给孩子家里听吗？"
+question: "照老婆婆说的找到了那扇新门，里头果然添了个女孩。回来有人问“她说的都对上了？”单凭这一趟打听，能应到哪一句？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E6%9D%8E%E6%AA%80%E6%96%AF"
 weight: 176

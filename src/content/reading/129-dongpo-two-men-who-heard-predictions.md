@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "I was quick to nod along with Dongpo about Liu Cong. When I got to the man from Wu, I went back to look for a word from the man himself. Had he ever said he wanted fame? Now I wish I’d taken a little longer over that first nod too."
 authorNoteZh: "读刘聪那几句，我点头点得挺快。到了吴中高士，我才回头找，他自己说过一句想出名的话吗？再看一眼刘聪，我那一下头好像也点早了。"
-questionEn: "Suppose you let a friend read both stories with the two comments about what a man can love covered up. Which comment would you most want to put back, and where would you leave your friend to judge?"
-questionZh: "只让朋友先读两件事，暂且遮住“人之”后面的评语。哪一处最让你想把评语放回去，哪一处想留给朋友自己判断？"
+questionEn: "A friend retells the second story. “The recluse himself said fame mattered more than life.” Check that against the text. Which word or phrase needs to come out first?"
+questionZh: "有人把第二件事讲成“高士亲口说，名声比命要紧”。拿原文跟他对一对，头一个得请他收回的词是哪一个？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E5%9B%9B#%E5%8A%89%E8%81%B0%E5%90%B3%E4%B8%AD%E9%AB%98%E5%A3%AB%E4%BA%8C%E4%BA%8B"
 weight: 129
