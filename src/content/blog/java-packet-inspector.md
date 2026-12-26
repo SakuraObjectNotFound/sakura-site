@@ -143,7 +143,7 @@ Each quartet stands for at most three bytes. The final padding count tells us ho
 
 I test payloads of five, six and seven bytes, expecting widths of eight, eight and twelve. If the field includes a prefix, subtract its width before counting how many complete quartets fit.
 
-Complete example · `java-workshop-base64-len/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.The last line starts with 9. A 15 here is a good reason to check the source encoding before debugging Base64.
+Complete example · `java-workshop-base64-len/Demo.java` In that folder run `java "-Dfile.encoding=UTF-8" Demo.java`.The last line starts with 9. A 15 here is a good reason to check the source encoding before debugging Base64.
 
 ## Sources
 

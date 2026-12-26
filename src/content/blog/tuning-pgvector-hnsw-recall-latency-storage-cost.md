@@ -20,6 +20,27 @@ WHERE extname = 'vector';
 
 The companion RAG demo configures a 1,536-dimensional cosine vector and HNSW. This guide gives a repeatable way to measure that choice against the workload.
 
+## Start with 4,000 rows in an empty database
+
+Use an empty practice database on a server with pgvector installed. If the query above returns no version, run `CREATE EXTENSION IF NOT EXISTS vector;` there and check again. The `strict_order` option below needs a version with iterative scans.
+
+Use just three dimensions. Hold the last two components constant and let the first approach 0.1 in the query vector. Every seventh row belongs to shop B.
+
+```sql
+CREATE TABLE document_chunk (
+  id integer PRIMARY KEY, tenant_id text NOT NULL, embedding vector(3) NOT NULL
+);
+INSERT INTO document_chunk
+SELECT i, CASE WHEN i % 7 = 0 THEN 'tenant-b' ELSE 'tenant-a' END,
+       ARRAY[i / 10000.0, 0.2, 0.3]::vector
+FROM generate_series(1, 4000) AS g(i);
+ANALYZE document_chunk;
+```
+
+Predict two IDs. Row 1000 matches the query vector exactly and belongs to shop A. Its neighbour 1001 belongs to shop B. Look for 1000 in both result sets and check that 1001 stays out. Run `CREATE INDEX CONCURRENTLY` as a separate statement with autocommit enabled, outside any transaction block.
+
+In a local PGlite run with PostgreSQL 19.0 and pgvector 1.0.0 the plan switched from a sequential scan to HNSW. The two top tens shared all ten IDs, with a difference in order. If your second plan still says sequential scan, you have yet to measure HNSW.
+
 ## Build an exact-search baseline
 
 pgvector performs exact nearest-neighbor search when the query plan uses a table scan. Exact results provide the reference set for Recall@k. Run a fixed set of production-shaped questions with the same tenant and metadata filters used by the application.

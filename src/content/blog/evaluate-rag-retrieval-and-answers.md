@@ -13,6 +13,8 @@ A reader asks about the refund deadline and receives a fluent answer drawn from 
 
 This guide separates the two checks. It uses fixed document labels for retrieval metrics and Spring AI 1.0's `RelevancyEvaluator` for answer-to-context relevance. The companion demo uses Spring Boot 3.5 and Spring AI 1.0.0; the evaluator API is shown in Spring AI's [1.0 reference](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html).
 
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them, enter the directory with `pom.xml` and run `mvn "-Dtest=EvaluationTest,AdvisorTest" test` with JDK 17 and Maven 3.9. The first run downloads dependencies. All three tests run locally without a database or model credentials. Find X, A, A, B in `EvaluationTest`. Which assertion would fail if you changed the second A to B?
+
 ## Keep a small, labeled question set
 
 Store evaluation cases next to the corpus version they describe. Each case needs a question, the stable IDs of relevant chunks, the facts a correct answer should include, and an `answerable` flag. Include direct lookups, questions that need two chunks, paraphrases, and questions whose answer is absent.
@@ -66,7 +68,9 @@ Give chunks stable source IDs when ingesting the corpus. Labeling UUIDs regenera
 
 Spring AI's `RelevancyEvaluator` asks an evaluator model whether the response fits the question and the context supplied to the answer model. The following test uses `RetrievalAugmentationAdvisor`, which places its retrieved context in the `ChatResponse` metadata.
 
-Assume a Spring `@SpringBootTest` with `spring-boot-starter-test`, a configured `ChatModel`, and an isolated `pgVectorStore` seeded with the policy sentence “Orders received before 2 p.m. leave the same day.” Imports are omitted.
+In the exercises, `AdvisorTest` runs this method with `org.springframework.ai:spring-ai-rag:1.0.0`. The variable `pgVectorStore` has type `VectorStore` and points to an in-memory `SimpleVectorStore` containing one sentence, “Orders received before 2 p.m. leave the same day.” The document and question get the same fixed vector. The model stub checks that the first prompt includes the question and the policy. Before returning `YES` on the second call, it also checks for the answer from the first call.
+
+This catches missing context on the evaluation call. To compare retrieval quality, plug in your vector store and embedding model and score the labeled queries above.
 
 ```java
 @Test
@@ -97,7 +101,7 @@ void answerIsRelevantToRetrievedContext() {
 }
 ```
 
-The test keeps the evaluator context identical to the context retrieved for the answer. A hand-built RAG flow can pass its retrieved `Content` list into `EvaluationRequest` at the same point it assembles the prompt. Spring AI documents this evaluator as a relevance signal; the labeled-ID metric above measures retrieval coverage separately.
+The test keeps the evaluator context identical to the context retrieved for the answer. If you assemble the prompt yourself, keep the `List<Document>` you actually included. Once the answer arrives, pass the question, that list and the answer to `EvaluationRequest`, in that order. An answer may pass the relevance check even if the retriever missed B. Use the labeled IDs to measure coverage separately.
 
 ## Turn scores into a useful review
 

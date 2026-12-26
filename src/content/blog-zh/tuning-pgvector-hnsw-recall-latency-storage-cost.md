@@ -19,6 +19,27 @@ WHERE extname = 'vector';
 
 配套 RAG 示例设置 1,536 维余弦向量与 HNSW。本文提供一套可重复的测量方法，用来核对这些选择是否适合当前负载。
 
+## 没有业务表，先造 4,000 行练手
+
+准备一个只供练习的空数据库，确认服务器已安装 pgvector。若上面的查询没有返回版本号，先在练习库执行 `CREATE EXTENSION IF NOT EXISTS vector;`，再查一次。下文的 `strict_order` 需要支持迭代扫描的版本。
+
+这次把每条记录的向量缩到三维，第二、三个数固定，让第一个数慢慢接近查询向量的 0.1。每逢编号是 7 的倍数，就把这条记录分给 B 店。
+
+```sql
+CREATE TABLE document_chunk (
+  id integer PRIMARY KEY, tenant_id text NOT NULL, embedding vector(3) NOT NULL
+);
+INSERT INTO document_chunk
+SELECT i, CASE WHEN i % 7 = 0 THEN 'tenant-b' ELSE 'tenant-a' END,
+       ARRAY[i / 10000.0, 0.2, 0.3]::vector
+FROM generate_series(1, 4000) AS g(i);
+ANALYZE document_chunk;
+```
+
+先猜两个编号。1000 的向量与查询向量相同，属于 A 店。1001 只差一点，却属于 B 店。跑完下面两次查询，在两份结果里找 1000，检查 1001 有没有混进来。建索引的 `CREATE INDEX CONCURRENTLY` 要单独提交，若客户端自动开事务，先切到自动提交模式。
+
+在本地 PGlite 的 PostgreSQL 19.0、pgvector 1.0.0 上，这组数据先走顺序扫描，建索引后走 HNSW，前十个 ID 的交集是 10 个，次序有差异。这个小例子用来检查流程。若第二次仍走顺序扫描，就还没测到 HNSW。
+
 ## 建立精确检索基线
 
 当查询计划使用表扫描时，pgvector 执行精确近邻检索。精确结果可以作为 Recall@k 的参考集。使用与应用一致的租户条件和 metadata 过滤，运行一组接近实际流量的问题。

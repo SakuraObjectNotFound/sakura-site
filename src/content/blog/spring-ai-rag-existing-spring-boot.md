@@ -20,15 +20,27 @@ Two endpoints, one database, one service:
 1. `POST /api/documents` accepts pre-split chunks, embeds them, and writes the vectors to PostgreSQL with pgvector.
 2. `POST /api/ask` embeds the question, retrieves the most relevant chunks, and asks the chat model to answer using only that context.
 
-The important part is not the demo. It is the shape of the pipeline: **ingestion is separate from retrieval**, retrieval is filtered by tenant or permission, and the model never sees data the caller is not allowed to see.
+Trace ingestion and retrieval separately. Verify the tenant filter on the search request and check the actual passages before sending them to the model.
 
-## Prerequisites
+## Prerequisites for live integration
 
 - Java 17
 - Spring Boot 3.5
 - PostgreSQL 16 with the `vector` extension
 - An OpenAI-compatible chat and embedding API (swap the starter for Anthropic, Azure OpenAI, or Ollama if needed)
 - A JWT issuer that adds the caller's authorized tenant as the tenant_id claim
+
+## Ask two shops the same question locally
+
+[Download the two-manual Maven exercise](/downloads/rag-two-manuals.zip) and unpack it into an empty folder. Leave the application stopped. In the directory containing `pom.xml` run `mvn -version` and check for Maven 3.9 and JDK 17. Run `mvn test`. The first dependency download needs a connection. The three tests use no model key, database or login.
+
+Look for `Tests run: 3, Failures: 0, Errors: 0`. Open `src/test/java/dev/javaainotes/rag/LocalRagTest.java`. In the last assertion in `twoManuals` change the expected source for A from `returns-a` to `returns-b`. Run the tests again. Only that test should fail. Restore the source and run `mvn package`.
+
+- A gets 7 days and `returns-a`. B gets 30 days and `returns-b`. Check both the retrieval filter and the text sent to the model.
+- An empty search returns an insufficient-context answer with zero model calls.
+- A blank tenant, blank question or empty chunk list stops before a database request.
+
+These tests call the controller and services directly with a mock vector store and fixed model replies. Check token validation, database filtering and real answers separately during integration. For an existing project, check that `spring-boot-starter-web` is present. The next two XML sections belong inside your `pom.xml`.
 
 ## 1. Dependencies
 
@@ -142,7 +154,7 @@ spring:
 
 The resource-server starter verifies the signature and standard token timestamps. The audience setting ties the token to this API. See the Spring Boot 3.5 [resource-server configuration](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) and Spring Security [JWT validation](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html).
 
-The code excerpts omit imports and package declarations. The companion [RAG repository](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) contains the complete classes.
+The excerpts omit imports and packages. Use the exercise ZIP for the matching classes, including write permission, input checks, empty results and constructors. The earlier [RAG repository](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) is useful for comparison.
 
 This example is a bearer-only API. Ingestion requires the `documents.write` scope, which ordinary readers can omit. Both controllers below use the class-level path `/api`. For a service that also accepts cookie sessions, integrate these rules into your existing security configuration and keep CSRF protection for browser sessions.
 

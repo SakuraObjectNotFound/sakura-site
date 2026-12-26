@@ -2,6 +2,7 @@
 title: "How to rerun a code review after a Claude Code upgrade"
 description: "Use changes from 2.1.353 through 2.1.358 to check model selection, effort, background results and the scope of Windows actions. Includes a review worksheet."
 pubDate: "2026-12-26"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-26"
 ai: {"kind": "news", "eventDate": "2026-12-24", "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358", "publisher": "Anthropic"}
 tags: ["AI News", "Claude Code", "Code Review"]
@@ -57,6 +58,8 @@ For a real comparison, pin the model and effort while changing the client. Then 
 [Download the exercises and recorded outputs](/downloads/objectnotfound-labs-20261226.zip) · `TicketExample.java`
 
 The runnable file pairs the ticket and index methods with five boundary inputs. Use `java TicketExample.java`.
+
+Keep the original as a reproduction. Its assertion expects the ticket check to be wrong only at 120, so fixing just the method will trip that assertion. In a copy, change the upper bound in `validTicket` to `<= 120`. In the assertion replace `(a!=(n>=1 && n<=120)) != (n==120)` with `a!=(n>=1 && n<=120)`. Run it again and look for `120 true false`. Leave the index method alone.
 
 ## Reflection
 

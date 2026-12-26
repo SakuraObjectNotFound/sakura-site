@@ -148,7 +148,7 @@ The six digits may start with zeros. The second input is well formed but absent 
 
 Keep IDs as strings throughout. If surrounding whitespace from pasted text is allowed, trim explicitly at entry and show the normalized value. Scope real lookups to orders visible to the current user.
 
-Complete example · `java-tool-required-argument/ToolRequiredArgument.java` In that folder run `java -Dfile.encoding=UTF-8 ToolRequiredArgument.java`.
+Complete example · `java-tool-required-argument/ToolRequiredArgument.java` In that folder run `java "-Dfile.encoding=UTF-8" ToolRequiredArgument.java`.
 
 <span id="case-release-lab-omitted-tool-parameters"></span>
 

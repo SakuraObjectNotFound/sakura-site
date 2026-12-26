@@ -214,7 +214,7 @@ The emoji occupies two UTF-16 code units and survives a one-code-point limit. Th
 
 For display previews use grapheme boundaries and test combining marks and multi-code-point emoji. For model budgets measure the final formatted text with the target tokenizer, including any ellipsis.
 
-Complete example · `java-tool-truncate/ToolTruncate.java` In that folder run `java -Dfile.encoding=UTF-8 ToolTruncate.java`.Count the blank second line too. If the assertion fails, check whether the flower in the source file is still intact.
+Complete example · `java-tool-truncate/ToolTruncate.java` In that folder run `java "-Dfile.encoding=UTF-8" ToolTruncate.java`.Count the blank second line too. If the assertion fails, check whether the flower in the source file is still intact.
 
 ## Sources
 

@@ -142,7 +142,7 @@ The columns count UTF-16 units, code points and extended grapheme clusters. The 
 
 For the avatar I cut at the end of the first match and check encoded bytes separately at upload. A grapheme boundary is a useful editing convention. Pixel width still depends on layout in the chosen font.
 
-Complete example · `java-workshop-codepoints/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.If the first line says 2 where you expected 1, check that the file was saved as UTF-8.
+Complete example · `java-workshop-codepoints/Demo.java` In that folder run `java "-Dfile.encoding=UTF-8" Demo.java`.If the first line says 2 where you expected 1, check that the file was saved as UTF-8.
 
 <span id="case-java-workshop-nfc"></span>
 
@@ -170,7 +170,7 @@ Offset one locates the exclamation mark in the index. Reuse it on the original a
 
 For short titles I can search and render the same normalized string. For verbatim editions I store source spans with the indexed segments and test hits on both sides of a combining mark.
 
-Complete example · `java-workshop-nfc/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.
+Complete example · `java-workshop-nfc/Demo.java` In that folder run `java "-Dfile.encoding=UTF-8" Demo.java`.
 
 <span id="case-java-workshop-locale-key"></span>
 

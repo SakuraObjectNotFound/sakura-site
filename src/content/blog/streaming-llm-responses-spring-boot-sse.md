@@ -13,23 +13,32 @@ A reply takes eight seconds to finish. Deliver the opening words as they arrive 
 
 This Spring Boot example turns Spring AI’s `Flux<String>` into Server-Sent Events (SSE). The browser needs to display each fragment and distinguish a completed answer from a dropped connection.
 
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Use JDK 17 and Maven 3.9. In the directory containing `pom.xml`, run `mvn package`, then `java -jar target/spring-labs-1.0.0.jar`. Wait for `READY` and open the local demo at `http://127.0.0.1:8080/`. It binds to the loopback interface and uses four fixed fragments. The first build needs the dependencies, but running the exercise needs no API key.
+
+Watch the two spaces on the first line. You should see `Spring AI 集成` arrive in pieces and then “完成” on a new line. If you see `SpringAI集成`, compare the raw response in the network panel with the page. The [SSE parsing rules](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation) remove one space immediately after the colon. A leading space in a raw string fragment can land in that position. Here we put the fragment inside a JSON `text` field.
+
 ## The shape of the solution
 
-The server keeps one HTTP response open. Each text fragment becomes an event. Fragments can span multiple tokens. Here are the opening events.
+The server keeps one HTTP response open. Each text fragment becomes an event. Fragments can span multiple tokens. Here is the complete event stream from the exercise.
 
 ```text
-data: Spring
+data:{"text":"Spring"}
 
-data:  AI
+data:{"text":" AI"}
 
-data:  integration
+data:{"text":" 集成"}
 
-data:  is
+data:{"text":"\n完成"}
+
+event:done
+data:{"text":""}
 ```
 
 SSE is a good fit because it is one-way, text-based, and works through most proxies. If you need bidirectional traffic, use WebSocket instead.
 
 ## Dependencies
+
+For an existing project connecting to a provider, these are two dependency entries under Spring Boot 3.5.0 and Spring AI 1.0.0 dependency management. The local exercise uses WebFlux, embedded Tomcat and a local `ChatModel`. Leave the provider starter out of that exercise.
 
 ```xml
 <dependency>
@@ -66,6 +75,8 @@ import org.springframework.http.codec.ServerSentEvent;
 @RestController
 class ChatController {
 
+  record Fragment(String text) {}
+
   private final ChatClient chatClient;
 
   ChatController(ChatClient chatClient) {
@@ -73,15 +84,15 @@ class ChatController {
   }
 
   @GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-  public Flux<ServerSentEvent<String>> stream(@RequestParam String q) {
+  public Flux<ServerSentEvent<Fragment>> stream(@RequestParam String q) {
     return chatClient.prompt()
         .system("You are a concise Java backend assistant.")
         .user(q)
         .stream()
         .content()
         .timeout(Duration.ofMinutes(2))
-        .map(text -> ServerSentEvent.builder(text).build())
-        .concatWithValues(ServerSentEvent.builder("ok").event("done").build());
+        .map(text -> ServerSentEvent.builder(new Fragment(text)).build())
+        .concatWithValues(ServerSentEvent.builder(new Fragment("")).event("done").build());
   }
 }
 ```
@@ -94,7 +105,7 @@ Test it without a browser:
 curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragraph"
 ```
 
-`-N` disables curl's buffering. If the output appears all at once, the problem is usually a proxy or a buffering layer, not the model.
+Use `curl.exe` if PowerShell resolves `curl` to an alias. `-N` disables curl's buffering. If everything appears at once, compare upstream and browser timestamps, then try the same request directly against the application.
 
 ## Browser client
 
@@ -105,7 +116,7 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
   const source = new EventSource('/api/chat/stream?q=' + encodeURIComponent('What is RAG?'));
 
   source.onmessage = (event) => {
-    output.textContent += event.data;
+    output.textContent += JSON.parse(event.data).text;
   };
 
   source.addEventListener("done", () => source.close());
@@ -119,9 +130,11 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 `EventSource` can reconnect even after reading the response to the end. Close it on `done`. On an earlier disconnect, keep the partial text and mark it as interrupted. Test both cases and check that the browser never starts a second generation. Use public test questions here. For private prompts, use `fetch` with a POST body to keep them out of URL logs, read the stream and cancel with `AbortController`.
 
+For an interruption, stop the app with Ctrl+C, restart with `java "-Dlab.mode=cut" -jar target/spring-labs-1.0.0.jar` and reload the page. Expect `Spring AI` followed by `[answer interrupted]` on the next line. Restart with `java "-Dlab.mode=long" -jar target/spring-labs-1.0.0.jar`, close the page while the output is growing and look for `UPSTREAM_CANCEL` in the terminal. That signal only confirms cancellation reached the local stub.
+
 ## If you must stay on Spring MVC
 
-An existing Spring MVC application can keep the `Flux<ServerSentEvent<String>>` return type and `text/event-stream` mapping above. With Reactor available, Spring MVC adapts the multi-value stream to an asynchronous response. Let the framework manage the subscription.
+An existing Spring MVC application can keep the `Flux<ServerSentEvent<Fragment>>` return type and `text/event-stream` mapping above. With Reactor available, Spring MVC adapts the multi-value stream to an asynchronous response. Let the framework manage the subscription.
 
 The initial servlet thread can return while the application waits for more text. Actual response writes can still block. Spring MVC schedules them on an `AsyncTaskExecutor`. Test executor queue depth, concurrency limits and async timeouts with slow clients.
 
@@ -131,9 +144,11 @@ The code can be correct and the stream can still arrive as one blob. Check these
 
 ### Nginx
 
+For a local comparison, put this `location` inside a `server` block listening on another port, for example `127.0.0.1:18089`. Change the port in the curl command to 18089 and compare the spaces and line breaks in both responses.
+
 ```nginx
 location /api/chat/stream {
-    proxy_pass http://app:8080;
+    proxy_pass http://127.0.0.1:8080;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_buffering off;

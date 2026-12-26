@@ -17,7 +17,7 @@ LangChain4j 的 [1.11.13](https://github.com/langchain4j/langchain4j/releases/ta
 
 这里有三个 Unicode 码点、五个 UTF-8 字节。按十六进制把字节列出来，得到 `41 E7 8C AB 42`。在第二个字节后拆开，左边长 2，右边长 3。猫字占了中间三个字节，任何一边单独解码都得不到完整的字。
 
-保存为 `MessageWindow.java`，用 JDK 17 运行 `java -Dfile.encoding=UTF-8 MessageWindow.java`。
+保存为 `MessageWindow.java`，用 JDK 17 运行 `java "-Dfile.encoding=UTF-8" MessageWindow.java`。
 
 ```java
 import java.io.*;

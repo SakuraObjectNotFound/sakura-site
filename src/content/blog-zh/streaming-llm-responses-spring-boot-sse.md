@@ -12,23 +12,32 @@ draft: false
 
 这个 Spring Boot 示例把 Spring AI 的 `Flux<String>` 转成 SSE 事件。浏览器既要显示回答片段，也要能区分正常结束和中途断线。
 
+[下载本地练习包](/downloads/spring-labs-35d625af.zip)。用 JDK 17、Maven 3.9，在含有 `pom.xml` 的目录执行 `mvn package`，再执行 `java -jar target/spring-labs-1.0.0.jar`。看到 `READY` 后打开本机演示页 `http://127.0.0.1:8080/`。它只监听本机，用固定的四个片段代替模型，第一次构建需要下载依赖，运行时不需要 API 密钥。
+
+先盯住第一行的两个空格。页面应该逐段写出 `Spring AI 集成`，另起一行显示“完成”。如果看到 `SpringAI集成`，请把开发者工具里的原始响应和页面文字放在一起比。[SSE 解析规则](https://html.spec.whatwg.org/multipage/server-sent-events.html#event-stream-interpretation)会去掉冒号后紧跟的一个空格。原样发送字符串时，片段开头的空格正好可能落在那里。这里把片段放进 JSON 的 `text` 字段。
+
 ## 整体形状
 
-浏览器发出一次请求，服务器保持响应打开。模型客户端每交付一段文本，就发送一个事件。片段不保证对应单个 token。下面只展示前几个事件。
+浏览器发出一次请求，服务器保持响应打开。模型客户端每交付一段文本，就发送一个事件。片段不保证对应单个 token。下面是练习包发出的完整一轮事件。
 
 ```text
-data: Spring
+data:{"text":"Spring"}
 
-data:  AI
+data:{"text":" AI"}
 
-data:  集成
+data:{"text":" 集成"}
 
-data:  其实
+data:{"text":"\n完成"}
+
+event:done
+data:{"text":""}
 ```
 
 SSE 适合单向、文本、能穿过大多数代理的场景。要双向通信用 WebSocket。
 
 ## 依赖
+
+如果要接真实模型，下面是已有项目的两项依赖片段，版本由 Spring Boot 3.5.0 和 Spring AI 1.0.0 的依赖管理提供。练习包只用 WebFlux、嵌入式 Tomcat 和本地 `ChatModel`，无需再加模型提供方的 starter。
 
 ```xml
 <dependency>
@@ -65,6 +74,8 @@ import org.springframework.http.codec.ServerSentEvent;
 @RestController
 class ChatController {
 
+  record Fragment(String text) {}
+
   private final ChatClient chatClient;
 
   ChatController(ChatClient chatClient) {
@@ -72,15 +83,15 @@ class ChatController {
   }
 
   @GetMapping(value = "/api/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-  public Flux<ServerSentEvent<String>> stream(@RequestParam String q) {
+  public Flux<ServerSentEvent<Fragment>> stream(@RequestParam String q) {
     return chatClient.prompt()
         .system("You are a concise Java backend assistant.")
         .user(q)
         .stream()
         .content()
         .timeout(Duration.ofMinutes(2))
-        .map(text -> ServerSentEvent.builder(text).build())
-        .concatWithValues(ServerSentEvent.builder("ok").event("done").build());
+        .map(text -> ServerSentEvent.builder(new Fragment(text)).build())
+        .concatWithValues(ServerSentEvent.builder(new Fragment("")).event("done").build());
   }
 }
 ```
@@ -93,7 +104,7 @@ class ChatController {
 curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragraph"
 ```
 
-`-N` 关掉 curl 自己的缓冲。如果输出还是一整块，先怀疑代理，不要怀疑模型。
+如果 PowerShell 把 `curl` 当成别的命令，请用 `curl.exe`。`-N` 关掉 curl 自己的缓冲。如果仍然整段出现，分别记录上游交付和浏览器接收的时间，再直连服务绕过代理做对照。
 
 ## 浏览器端
 
@@ -104,7 +115,7 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
   const source = new EventSource('/api/chat/stream?q=' + encodeURIComponent('What is RAG?'));
 
   source.onmessage = (event) => {
-    output.textContent += event.data;
+    output.textContent += JSON.parse(event.data).text;
   };
 
   source.addEventListener("done", () => source.close());
@@ -118,9 +129,11 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 `EventSource` 在响应体读完后也可能重连。收到 `done` 就关闭连接，提前断线则保留已有文字并提示回答中断。用这两种情况分别测试，确认网络面板里没有第二次生成请求。示例只用公开测试问题，真实聊天内容放入 POST 请求体更合适，避免让问题出现在 URL 日志里。可用 `fetch` 读取流，配合 `AbortController` 取消。
 
+想试中断，先按 Ctrl+C 停下程序，改用 `java "-Dlab.mode=cut" -jar target/spring-labs-1.0.0.jar` 启动，再刷新页面。保留下来的文字应是 `Spring AI`，后面会多一行 `[answer interrupted]`。用 `java "-Dlab.mode=long" -jar target/spring-labs-1.0.0.jar` 重启，文字还在增加时关闭页面，再到终端找 `UPSTREAM_CANCEL`。这只验证取消到达了本地模拟流。
+
 ## 如果必须留在 Spring MVC
 
-已有 Spring MVC 服务可以保留上面的 `Flux<ServerSentEvent<String>>` 和 `text/event-stream` 声明。Spring MVC 会把多值流适配成异步响应，无需在 Controller 里手动 `subscribe()`。确保已有的 Web 栈与 Reactor 依赖可用。
+已有 Spring MVC 服务可以保留上面的 `Flux<ServerSentEvent<Fragment>>` 和 `text/event-stream` 声明。Spring MVC 会把多值流适配成异步响应，无需在 Controller 里手动 `subscribe()`。确保已有的 Web 栈与 Reactor 依赖可用。
 
 等待下一片文本时，Servlet 请求线程可以释放。实际响应写操作仍然可能阻塞，Spring MVC 通过 `AsyncTaskExecutor` 执行这些写操作。用慢速客户端压测执行器的队列、并发上限和异步超时。
 
@@ -130,9 +143,11 @@ curl -N "http://localhost:8080/api/chat/stream?q=Explain+Spring+AI+in+one+paragr
 
 ### Nginx
 
+和练习程序在同一台机器上试时，把以下 `location` 放进另一个端口的 `server` 块，例如让 Nginx 监听 `127.0.0.1:18089`。再把上面 curl 地址的端口改成 18089，比较两个响应的空格和换行。
+
 ```nginx
 location /api/chat/stream {
-    proxy_pass http://app:8080;
+    proxy_pass http://127.0.0.1:8080;
     proxy_http_version 1.1;
     proxy_set_header Connection "";
     proxy_buffering off;

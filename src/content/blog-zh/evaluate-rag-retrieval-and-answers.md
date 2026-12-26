@@ -12,6 +12,8 @@ draft: false
 
 本文把检查拆成两层：用固定文档标签计算检索指标，再用 Spring AI 1.0 的 `RelevancyEvaluator` 检查回答与上下文的相关性。配套示例使用 Spring Boot 3.5 和 Spring AI 1.0.0；评估器 API 见 Spring AI 的 [1.0 参考文档](https://docs.spring.io/spring-ai/reference/1.0/api/testing.html)。
 
+[下载本地练习包](/downloads/spring-labs-35d625af.zip)，解压后进入有 `pom.xml` 的目录。用 JDK 17、Maven 3.9 执行 `mvn "-Dtest=EvaluationTest,AdvisorTest" test`。首次运行要下载依赖，三个测试都能在本地完成，无需数据库或模型密钥。先看 `EvaluationTest` 里的 X、A、A、B。把第二个 A 改成 B，再猜一猜哪条断言会失败。
+
 ## 准备一组小型标注问题
 
 评估数据应和对应的语料版本一起保存。每条记录包含问题、相关 chunk 的稳定 ID、正确回答应覆盖的事实，以及 `answerable` 标记。问题可以覆盖直接查询、依赖两个 chunk 的问题、改写表达，以及语料中没有答案的问题。
@@ -65,7 +67,9 @@ static double reciprocalRank(List<String> retrievedIds, Set<String> relevantIds)
 
 Spring AI 的 `RelevancyEvaluator` 会调用评估模型，检查回答是否符合问题和回答模型收到的上下文。下面的测试使用 `RetrievalAugmentationAdvisor`，检索上下文会保存在 `ChatResponse` 元数据中。
 
-示例假设使用 Spring `@SpringBootTest`、`spring-boot-starter-test`、已配置的 `ChatModel`，以及只放入这条政策文本的独立 `pgVectorStore`：“Orders received before 2 p.m. leave the same day.” 代码省略 import。
+练习包的 `AdvisorTest` 用 `org.springframework.ai:spring-ai-rag:1.0.0` 运行下面的测试。`pgVectorStore` 是 `VectorStore` 类型的变量，本地接的是内存里的 `SimpleVectorStore`。库里只有一句话，“Orders received before 2 p.m. leave the same day.” 查询和文档都用同一个固定向量。第一次调用模拟模型时，测试检查提示里有没有问题和原文。第二次还要找到上一步的答案，模拟模型才返回 `YES`。
+
+这里能查出评估时漏传了原文，却看不出哪种向量模型更会找资料。要比较检索质量，换上实际的向量库和嵌入模型，再用前面带标注的问题集算分。
 
 ```java
 @Test
@@ -96,7 +100,7 @@ void answerIsRelevantToRetrievedContext() {
 }
 ```
 
-测试传给评估器的上下文，正是回答模型检索到的上下文。手动组装 RAG 提示词时，可以在组装提示词的同一位置把检索到的 `Content` 列表传入 `EvaluationRequest`。Spring AI 的评估器给出相关性信号；上面的 ID 指标单独衡量检索覆盖率。
+测试传给评估器的上下文，正是回答模型检索到的上下文。手动拼提示词时，保留实际入选的 `List<Document>`。拿到回答后，把问题、这份列表和回答依次交给 `EvaluationRequest`。相关性评估通过，也可能漏掉材料 B，检索覆盖率还要靠前面的 ID 单独算。
 
 ## 让得分支持代码审查
 

@@ -35,18 +35,45 @@ Spring Boot
 
 ## 登录
 
-这里只演示如何把临时登录凭证交给后端。客户端还需处理登录失败、网络错误和非成功状态码，拿到自己的会话令牌后再调用问答接口。
+[下载本地练习包](/downloads/spring-labs-35d625af.zip)，进入解压后含 `pom.xml` 的目录。用 Node.js 18 或更新版本运行 `node scripts/wx-check.cjs`。这十组模拟请求都在本机完成。看看 `missing-code`、`missing-token` 和 `ok` 后面的请求次数，依次应该是 0、1、2。登录没拿到凭证就停，换到应用令牌才发问题。
+
+页面调用 `ask(wx, message, onAnswer, onProblem)`。这里约定登录与问答成功都返回 HTTP 200，前者提供 `token` 字段，后者提供 `answer`。`onAnswer` 负责显示答案，`onProblem` 根据错误类型提示用户并保留输入。代码中的 `api.example.com` 是占位域名。接真机前，先换成你配置好的 HTTPS 服务地址。
 
 ```js
-wx.login({
-  success: ({ code }) => {
-    wx.request({
-      url: 'https://api.example.com/api/auth/login',
-      method: 'POST',
-      data: { code },
-    });
-  },
-});
+function ask(wx, message, onAnswer, onProblem) {
+  const origin = 'https://api.example.com';
+  wx.login({
+    fail: () => onProblem('login'),
+    success: ({ code }) => {
+      if (!code) return onProblem('missing-code');
+      wx.request({
+        url: origin + '/api/auth/login',
+        method: 'POST',
+        data: { code },
+        fail: () => onProblem('login-network'),
+        success: ({ statusCode, data }) => {
+          if (statusCode !== 200 || !data || !data.token) {
+            return onProblem('session');
+          }
+          wx.request({
+            url: origin + '/api/chat',
+            method: 'POST',
+            header: { Authorization: 'Bearer ' + data.token },
+            data: { message },
+            fail: () => onProblem('chat-network'),
+            success: ({ statusCode, data }) => {
+              if (statusCode === 429) return onProblem('quota');
+              if (statusCode !== 200 || !data || typeof data.answer !== 'string') {
+                return onProblem('chat');
+              }
+              onAnswer(data.answer);
+            },
+          });
+        },
+      });
+    },
+  });
+}
 ```
 
 服务端把这次登录的 `code`、应用 appId 和 secret 一起交给 `code2session`。先核对调用结果，未拿到有效身份时终止登录。secret 放环境变量或密钥管理，别进仓库。
@@ -66,7 +93,11 @@ public ChatResponse chat(@RequestBody ChatRequest request, @AuthenticationPrinci
 }
 ```
 
-`User` 来自你的 token，不来自请求体。请求里如果带了 `userId`，忽略它。
+`User` 是应用定义的登录用户，`ChatRequest` 和 `ChatResponse` 分别封装 `message` 和 `answer`。服务端应先验证令牌再注入用户，忽略请求体里自报的 `userId`。
+
+用 JDK 17、Maven 3.9 在练习包里执行 `mvn "-Dtest=MiniTest" test`。首次执行会下载依赖。`WebTestClient` 只测上面的控制器，测试代码用固定身份代替登录校验。无效令牌返回 401，首次有效请求返回 200 和 `local-user hello`，再次请求超出额度返回 429。回答服务总共只调用一次。
+
+客户端和控制器分开测试。练习包没有接入微信登录、签发令牌或启动完整小程序。下文的 R1 是设计重连时用的例子，还没有写入这两个请求。
 
 ## 流式是麻烦的部分
 

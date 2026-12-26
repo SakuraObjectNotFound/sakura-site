@@ -2,6 +2,7 @@
 title: "Claude Code 更新之后，怎样重跑一次可信的代码评审"
 description: "从 2.1.353 到 2.1.358，检查实际模型、工作强度、后台任务结果和 Windows 上的操作范围。附一份可以复制进项目的升级记录。"
 pubDate: "2026-12-26"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-26"
 ai: {"kind": "news", "eventDate": "2026-12-24", "source": "https://github.com/anthropics/claude-code/releases/tag/v2.1.358", "publisher": "Anthropic"}
 tags: ["AI News", "Claude Code", "Code Review"]
@@ -56,6 +57,8 @@ static boolean validTicket(int number) {
 [下载本期练习代码和实测输出](/downloads/objectnotfound-labs-20261226.zip) · `TicketExample.java`
 
 压缩包里的程序补齐了票号方法、索引方法和五个边界输入，可用 `java TicketExample.java` 运行。
+
+先保留这份会拒绝 120 号票的样本。它的断言专门确认误判只发生在 120，所以改对票号条件以后，旧断言反倒会报错。另存一份，再把 `validTicket` 的上限改成 `<= 120`，同时把断言里的 `(a!=(n>=1 && n<=120)) != (n==120)` 换成 `a!=(n>=1 && n<=120)`。重跑应看到 `120 true false`，索引方法不用跟着改。
 
 ## 读后有感
 

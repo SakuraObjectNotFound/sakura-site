@@ -147,7 +147,7 @@ format
 
 订单号全程按字符串保存。若产品允许清理粘贴带来的首尾空格，就在入口明确处理并展示清理后的值。真实查询仍需限定在当前用户可见的订单内。
 
-完整示例 · `java-tool-required-argument/ToolRequiredArgument.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 ToolRequiredArgument.java`。
+完整示例 · `java-tool-required-argument/ToolRequiredArgument.java`　在该文件的目录里运行 `java "-Dfile.encoding=UTF-8" ToolRequiredArgument.java`。
 
 <span id="case-release-lab-omitted-tool-parameters"></span>
 

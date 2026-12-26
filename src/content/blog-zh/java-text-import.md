@@ -141,7 +141,7 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 
 我会用第一个匹配的结束位置截头像，再按编码后的字节数检查上传限制。字素边界适合做这项交互约定，屏幕像素宽度仍得由选定字体实际排版。
 
-完整示例 · `java-workshop-codepoints/Demo.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 Demo.java`。若首行本应是 1 却看到 2，先检查源码是否以 UTF-8 保存。
+完整示例 · `java-workshop-codepoints/Demo.java`　在该文件的目录里运行 `java "-Dfile.encoding=UTF-8" Demo.java`。若首行本应是 1 却看到 2，先检查源码是否以 UTF-8 保存。
 
 <span id="case-java-workshop-nfc"></span>
 
@@ -169,7 +169,7 @@ false true
 
 短标题可以在同一份规范化文本里查找和展示。必须逐字保留原稿时，我会给索引片段附上原文区间，并用一组重音前后都有命中的句子验收。
 
-完整示例 · `java-workshop-nfc/Demo.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 Demo.java`。
+完整示例 · `java-workshop-nfc/Demo.java`　在该文件的目录里运行 `java "-Dfile.encoding=UTF-8" Demo.java`。
 
 <span id="case-java-workshop-locale-key"></span>
 

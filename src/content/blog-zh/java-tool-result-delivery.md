@@ -213,7 +213,7 @@ e 1 1 U+0065
 
 界面摘要若要求保留完整可见字符，按字素簇边界截取并测组合符和多码点表情。模型预算另用目标分词器测量，把省略号和外层格式也算进去。
 
-完整示例 · `java-tool-truncate/ToolTruncate.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 ToolTruncate.java`。第二行留空也算一行。遇到断言失败，先确认文件里的花朵没有变成乱码。
+完整示例 · `java-tool-truncate/ToolTruncate.java`　在该文件的目录里运行 `java "-Dfile.encoding=UTF-8" ToolTruncate.java`。第二行留空也算一行。遇到断言失败，先确认文件里的花朵没有变成乱码。
 
 ## 参考资料
 

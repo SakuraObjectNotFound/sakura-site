@@ -21,6 +21,18 @@ draft: false
 
 链路由三个环节组成：文档入库、按租户或权限过滤检索、基于检索上下文生成回答。授权租户来自经过验证的 JWT claim；向量查询在取回文档时执行租户过滤。
 
+## 先在本机问两家店同一个问题
+
+[下载两份退货手册的 Maven 练习](/downloads/rag-two-manuals.zip)，解压到空目录。先不启动应用。在能看到 `pom.xml` 的目录打开终端，执行 `mvn -version`，确认 Maven 3.9 和 JDK 17。再执行 `mvn test`。首次下载依赖需要联网，这三项测试不用模型密钥、数据库或登录账号。
+
+先看报告里的 `Tests run: 3, Failures: 0, Errors: 0`。然后打开 `src/test/java/dev/javaainotes/rag/LocalRagTest.java`，在 `twoManuals` 最后的断言里把 A 店预期的 `returns-a` 改成 `returns-b`。再跑一次，应该只失败这一项。改回来，执行 `mvn package`，确认能打包。
+
+- A 店的答案是 7 天，来源是 `returns-a`。B 店是 30 天，来源是 `returns-b`。测试同时检查了检索条件和发给模型的内容。
+- 检索为空时，回答资料不足，模型调用次数为零。
+- 租户为空白、问题为空白或没有文档块时，请求在查库前停止。
+
+这里直接调用控制器和服务，向量库和模型用固定的测试数据代替。接下来才接真实服务，另验令牌、数据库过滤和模型回答。若从现有项目接入，先确认已有 `spring-boot-starter-web`。下方 XML 的两节属于同一份 `pom.xml`，不要把它们当成完整的 Maven 项目。
+
 ## 依赖
 
 ```xml
@@ -131,7 +143,7 @@ spring:
 
 Resource Server starter 会验证 token 签名和标准时间声明；audience 配置会校验 token 是否发给当前 API。配置方式见 Spring Boot 3.5 的 [Resource Server 文档](https://docs.spring.io/spring-boot/3.5/reference/web/spring-security.html) 和 Spring Security 的 [JWT 验证文档](https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html)。
 
-下方代码片段省略了 import 和 package 声明。完整类定义见配套的 [RAG 示例仓库](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector)。
+下文省略了包名和导入。上面的练习包与本文使用同一套类。较早的 [RAG 示例仓库](https://github.com/SakuraObjectNotFound/spring-boot-rag-pgvector) 可供对照，写入权限、参数检查、空检索分支和构造器以练习包为准。
 
 示例只接受 bearer token。导入文档额外要求令牌带有 `documents.write` 范围，普通问答账号无需写权限。下面假定 Controller 的类级路径为 `/api`。已有登录页面或 Cookie 会话的服务应把这些规则合入现有安全配置，保留页面的 CSRF 防护。
 

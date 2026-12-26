@@ -36,18 +36,45 @@ The mini program never sees the provider API key. The backend never trusts an `o
 
 ## Authentication
 
-This client fragment only sends a temporary login code to the backend. Handle login failures, network errors and unsuccessful HTTP statuses before using the returned session token to call the chat endpoint.
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them, enter the directory containing `pom.xml` and run `node scripts/wx-check.cjs` with Node.js 18 or newer. All ten scenarios use a local stand-in for `wx`. Compare the request counts for `missing-code`, `missing-token` and `ok`. You should see 0, 1 and 2 respectively. The client needs a login code to start the exchange and an application token to send the question.
+
+Call `ask(wx, message, onAnswer, onProblem)` from the page. Both successful endpoints return HTTP 200, with a `token` field for login and an `answer` field for chat. Have `onAnswer` display the reply and `onProblem` report the error while preserving the draft. Replace the placeholder `api.example.com` with your configured HTTPS service before testing on a device.
 
 ```js
-wx.login({
-  success: ({ code }) => {
-    wx.request({
-      url: 'https://api.example.com/api/auth/login',
-      method: 'POST',
-      data: { code },
-    });
-  },
-});
+function ask(wx, message, onAnswer, onProblem) {
+  const origin = 'https://api.example.com';
+  wx.login({
+    fail: () => onProblem('login'),
+    success: ({ code }) => {
+      if (!code) return onProblem('missing-code');
+      wx.request({
+        url: origin + '/api/auth/login',
+        method: 'POST',
+        data: { code },
+        fail: () => onProblem('login-network'),
+        success: ({ statusCode, data }) => {
+          if (statusCode !== 200 || !data || !data.token) {
+            return onProblem('session');
+          }
+          wx.request({
+            url: origin + '/api/chat',
+            method: 'POST',
+            header: { Authorization: 'Bearer ' + data.token },
+            data: { message },
+            fail: () => onProblem('chat-network'),
+            success: ({ statusCode, data }) => {
+              if (statusCode === 429) return onProblem('quota');
+              if (statusCode !== 200 || !data || typeof data.answer !== 'string') {
+                return onProblem('chat');
+              }
+              onAnswer(data.answer);
+            },
+          });
+        },
+      });
+    },
+  });
+}
 ```
 
 Send the login code, app ID and secret to the WeChat `code2session` endpoint from the server. Stop the login if the exchange fails or yields no valid identity. Store the secret in a secret manager or environment variable, never in the repository.
@@ -67,7 +94,11 @@ public ChatResponse chat(@RequestBody ChatRequest request, @AuthenticationPrinci
 }
 ```
 
-The `User` comes from your token, not from the request body. If the request contains a `userId`, ignore it.
+`User` is your application’s signed-in user. `ChatRequest` wraps `message` and `ChatResponse` wraps `answer`. Authenticate the token before injecting the principal and ignore any `userId` in the request body.
+
+Run `mvn "-Dtest=MiniTest" test` in the exercises with JDK 17 and Maven 3.9. The first run downloads dependencies. `WebTestClient` exercises just this controller with a fixed test identity. A bad token returns 401. The first accepted request returns 200 and `local-user hello`. A second request exceeds the quota and returns 429. The answer service runs only once.
+
+The client and controller tests run separately. They don’t contact WeChat, issue real tokens or launch a mini program. R1 illustrates the reconnect design below. The two sample requests don’t carry a request ID yet.
 
 ## Streaming is the awkward part
 

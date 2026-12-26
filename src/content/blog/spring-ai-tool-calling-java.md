@@ -11,7 +11,9 @@ draft: false
 
 A customer asks where today’s order has got to. The order service holds the current status. Expose the lookup as a Java method, let the model request a call, and keep authorisation, execution and the choice of returned fields in the application.
 
-The demo is easy: annotate a method, pass the bean to `ChatClient`, and the model can call it. The production version is mostly about what you **do not** expose, and how you validate what comes back.
+Alice can look up A-1001. Change one digit to A-1002 and the order belongs to Bob in the same tenant. Both IDs pass the format check. The server needs the signed-in user’s identity to decide who can see each order.
+
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them and run `mvn "-Dtest=ToolsTest" test` in the directory containing `pom.xml` with JDK 17 and Maven 3.9. The first run downloads dependencies. The five tests include a model stub that calls the registered tool without an API key. Look for three failed lookups in `ToolsTest`. Bob’s A-1002, B-1001 in another tenant and the missing A-9999 all yield `Order unavailable`. The wording gives no clue which orders exist.
 
 ## The flow
 
@@ -23,6 +25,8 @@ The demo is easy: annotate a method, pass the bean to `ChatClient`, and the mode
 The model never runs your code directly. It requests a tool by name; your application executes it. That distinction is where the security boundary lives.
 
 ## A read-only example
+
+Put the two public types in `Order.java` and `ScopedOrderTools.java`. The exercise enables `-parameters` and checks that the tool exposes `orderId` while keeping tenant and user IDs private. The later validation snippet and shorter `answer` method illustrate individual checks. Keep only one version of `answer` in the service.
 
 Build `UserContext` from the authenticated server-side identity. It supplies the tenant and user IDs. This example assumes an application `OrderRepository` that queries by tenant, owner and order ID together and returns `Optional<Order>`. Create a tool instance per request so a shared bean never retains the current user.
 
