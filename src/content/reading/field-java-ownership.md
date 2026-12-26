@@ -10,7 +10,7 @@ bylineZh: "objectnotfound"
 signalZh: "JEP 290 · JEP 415 · JEP 395 · JEP 431 · JEP 485 · JEP 390 · JEP 506 · JEP 421 · JEP 454"
 sourceLabelZh: "对照文档 · JEP 290"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
-authorNoteZh: "原列表添了一行，摘要没变，我正要把“已做快照”写进说明。试着把第一行里的数量从二改成三，摘要也跟着涨了。原来我只管住了谁能往纸夹里塞纸，没管住谁手上还拿着改数字的笔。"
+authorNoteZh: "把字符串换成能改数量的订单行，再试一次。给原列表添一行，摘要没变。把第一行的数量从二改成三，重新算，合计也涨了。我管住了谁能往纸夹里塞纸，忘了问谁还拿着笔。"
 questionZh: "订单转给后台生成收据后，顾客又改了地址。收据和发货单各该用哪个时刻的地址，谁来定下这条约定？"
 titleEn: "Who can mutate the data and who closes the resource?"
 descriptionEn: "Follow ownership from input filters and record fields to request scope and off-heap memory."
@@ -18,7 +18,7 @@ bylineEn: "objectnotfound"
 signalEn: "JEP 290 · JEP 415 · JEP 395 · JEP 431 · JEP 485 · JEP 390 · JEP 506 · JEP 421 · JEP 454"
 sourceLabelEn: "Reference · JEP 290"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
-authorNoteEn: "Add a row to the original list. The summary stays put. I’m about to document my lovely snapshot when I change the quantity in row one from two to three and the total goes up. I’ve controlled who can slip another sheet into the folder. I forgot who still has a pencil."
+authorNoteEn: "Now I swap the strings for editable order lines. I add a row to the original list and my summary stays put. I change the quantity on the first line from two to three and run the totals again. Up they go. I’ve settled who can slip a sheet into the folder and forgotten to ask who still has a pencil."
 questionEn: "An order goes to a background worker for a receipt. Then the customer changes the address. Which version belongs on the receipt and which on the shipping label, and who gets to decide?"
 ---
 
@@ -56,7 +56,7 @@ A final component can still refer to a mutable list. Construct a record, modify 
 
 For a record containing `List<String>`, create it from a mutable list and append a tag to the original. If the record must represent a snapshot, copying with `List.copyOf` in the constructor fixes this particular source of change.
 
-Repeat the test with mutable objects in place of strings. After `List.copyOf`, change a field through the original list and read the same field through the copy. A stable list of references can still expose changes to the objects it contains.
+Repeat the test with order lines whose quantities can change. Copy the list with `List.copyOf` and append a row to the original. The size of the copy stays the same. Now change the quantity on the first line from 2 to 3 through the original. Read that line through the copy and you get 3 as well. Both lists still refer to the same order line.
 
 [Oracle · JDK 17 · Record Classes](https://docs.oracle.com/en/java/javase/17/language/records.html)
 

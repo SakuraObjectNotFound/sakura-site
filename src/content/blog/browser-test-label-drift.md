@@ -62,8 +62,8 @@ In a multilingual interface, use names in the active language. If two regions ea
 
 ## Reflection
 
-I would keep the “two matches” error for the next person who edits the page. One dropdown used to have the place to itself. Now that Month has moved in, I check the topic results and glance at the date. A change of subject is hardly a reason to turn the calendar page.
+I’d save the “two matches” error for the next person who edits the page. I used to check the topic alone. Now I also look to see whether June is still there. A change of subject is hardly a reason to turn the calendar page.
 
 ## A question to consider
 
-You pick December and switch topics twice in quick succession. Which parts of the page would you check to see whether the last choice stuck?
+On the sample page, select July and change the topic from All to Java and back to All. What would you check after each change to rule out a results panel that showed All the whole time?

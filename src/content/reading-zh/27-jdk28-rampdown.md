@@ -2,13 +2,13 @@
 category: "technology"
 weight: 27
 title: "从 JDK 28 的十二月来信开始做兼容性测试"
-description: "JDK 升级了，模型回答也变了。先把旧答案存好，看看兼容性测试能少猜几回。"
+description: "同一段回复在结束前断开。换个 JDK，客户端还能分清是答完了，还是断流了？"
 byline: "OpenJDK Quality Outreach · 阅读室导读"
 signal: "十二月技术通信"
 sourceLabel: "阅读 Inside Java 发布页"
 readBasis: "依据十二月 Quality Outreach 通信整理；兼容性实验由阅读室设计。"
-authorNote: "最叫我犯难的结果，恐怕是两边都亮绿灯。少了结束事件，两个版本却都把半截话当成完整回答。要是工单上只问“升级有没有引入新问题”，我打个勾就能收工。可下回谁来告诉读者，那句“请务必”后面还少了半行？"
-question: "断流误报成功在旧版也能复现，升级修复的另一个问题又等不得。你会在什么条件下照常发版？"
+authorNote: "最叫我犯难的结果，恐怕是两边都亮绿灯。少了结束事件，客户端照样把半截话当成完整回答。工单上要是只问“升级有没有引入新问题”，我打个勾就能收工。可下回谁来告诉读者，那句“请务必”后面还少了半行？"
+question: "两个 JDK 版本下，客户端都把断流报成成功。这次升级又修好了另一个等不得的问题。要满足什么条件，你才肯照常发版？"
 sourceUrl: "https://inside.java/2026/12/09/quality-heads-up/"
 sourceDate: "2026-12-09"
 publicDomain: false

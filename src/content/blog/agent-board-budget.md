@@ -11,7 +11,7 @@ draft: false
 summaryZh: "同一笔预算分给单人、独立投票和共享留言板三组。用一次虚构的邮费核算检查信息传递和集体误判。"
 ---
 
-A parcel weighs 4 kg. The first kilogram costs 12, each additional kilogram costs 2 and a remote destination adds 5. Three out of four assistants quote 18. Before accepting the vote, ask which rows of the tariff they saw.
+A 4 kg parcel is going to an address marked as remote. The first kilogram costs 12 yuan, each additional kilogram costs 2 yuan and remote destinations carry a 5-yuan surcharge. Three out of four assistants quote 18. Before accepting the vote, ask which rows of the tariff they saw.
 
 In [Hugging Face’s first collaboration experiment](https://huggingface.co/blog/training-swarms), participants held different pieces of information. A [follow-up experiment](https://huggingface.co/blog/training-swarms-part-2) compared a solo agent, an independent vote and a communicating team under a common generation budget. Here is a classroom version with arithmetic you can check by hand.
 
@@ -52,7 +52,7 @@ The solo answer is 23. Independent voting selects 18. The board selects 23. The 
 
 ## Reflection
 
-Three votes for 18 yuan make a handsome majority. The five-yuan remote-area surcharge gets no vote at all. I would ask one participant to find the exact line on the rate card, then see whose quote changes to 23.
+Three votes for 18 yuan make a handsome majority. The five-yuan surcharge gets no vote at all. I’d put the delivery address beside the line on the rate card that explains when the fee applies, then see who changes their quote to 23.
 
 ## A question to consider
 

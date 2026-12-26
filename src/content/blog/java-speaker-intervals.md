@@ -10,7 +10,7 @@ draft: false
 summaryZh: "把多说话人转写结果转成半开区间，用 Java 合并重叠片段，计算录音中有人说话和无人说话的时长。"
 ---
 
-A dashboard shows a ten-second recording. Both speakers talked for six seconds. Subtracting their combined time from the duration gives minus two seconds of silence. That report needs a second calculation.
+A dashboard shows a ten-second recording. Both speakers talked for six seconds. Subtract both speaking times from the recording length and you get 10 − (6 + 6), or minus two seconds of silence. What happened to the seconds when both people spoke at once?
 
 Google’s [Gemini Transcribe 1 announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) describes word timestamps and speaker information for recorded audio. The application decides how to count those intervals. We will use hand-labelled segments, so you can run the exercise locally.
 
@@ -67,4 +67,4 @@ For two speakers, subtracting the second number from the first gives their overl
 
 ## A question to consider
 
-If one speaker gets two labels, which figure is more likely to change, that person’s speaking time or the room’s silence? Where would you start listening?
+Keep all the timestamps, but label A’s voice from second 6 to second 8 as C. Which figure changes, A’s speaking time or the total silence in the room? How would you check?

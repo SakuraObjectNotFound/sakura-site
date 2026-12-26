@@ -123,8 +123,8 @@ If you are building this and want a second pair of eyes on the architecture, the
 
 ## Reflections
 
-Picture an elevator ride. The doors shut, the connection drops, and by the time the doors open the chat has greeted me twice. I’d switch networks halfway through a sentence and see whether the app can pick up where it left off.
+I’d test the mini program by switching networks halfway through a sentence. If an elevator ride leaves me with the same greeting twice, I’d compare how far the phone got with how far the server thinks it got.
 
 ## A question to consider
 
-The phone acknowledged chunk three but has already shown chunk four. If the server resends chunk four, how does the screen recognize an old friend?
+Suppose you add resume support to the WebSocket connection. The phone has shown the fourth `delta` message, but the server has only received an acknowledgement for the third. When the fourth arrives again, what should each `delta` carry besides the request ID so the screen can recognize a repeat?

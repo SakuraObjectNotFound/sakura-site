@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The plan shrinks to a third and I nearly put a tick beside “learns from mistakes.” Five years later even the old and the young are at work and the walls still aren’t finished. I’d take a lesson from the ants and count hands before we start. Then count how many are left to grow food."
 authorNoteZh: "城缩到三分之一，我差点在“知错肯改”那一栏打了勾。再往下，老幼都上了工，五年还没盖完。这一回我赞成先学蚂蚁，开工以前数一数有几双手，顺便也数数，忙完这摊活还有几双手种地。"
-questionEn: "After five years of building there still aren’t enough people to guard the walls. Taking over now, what part of the work already done would you be willing to dismantle?"
-questionZh: "已经修了五年，百姓连守城的人手也凑不齐。若你接手，愿意拆掉哪一段已花了大力气修好的城墙？"
+questionEn: "Five years in, the walls are still unfinished. Before sending the next group to work, which two demands on the town’s people would you count to decide how much wall they can afford?"
+questionZh: "已经修了五年，城还没修好。下一批人开工前，你要先问清哪两笔人手账，才敢决定这城还修多大？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%9F%8E%E8%8E%92"
 weight: 229

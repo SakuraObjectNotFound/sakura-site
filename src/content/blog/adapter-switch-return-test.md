@@ -51,7 +51,7 @@ A production key may also need the base model, prompt template, tool revision an
 
 ## Reflection
 
-After B says send, I want to switch back and hear A say hold. If A comes home saying send too, that saved computation was rather expensive. I would keep the order of the switches with the cache hits and try the round trip starting from B as well.
+I’d be tempted to check B’s rules when I switch from A to B and hear hold again. Give B a fresh cache and the first word out of its mouth is send. I’d save the order of the calls. That one hold could have sent me looking for a bug in the wrong place.
 
 ## A question to consider
 

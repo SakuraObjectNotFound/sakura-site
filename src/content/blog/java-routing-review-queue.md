@@ -8,7 +8,7 @@ draft: false
 summaryZh: "从允许的标签到分数差和升级条件，用一张混合诉求的工单考验分派规则。"
 ---
 
-“I was charged but the order says unpaid. Please don’t charge me again.” Three votes give billing, billing and refunds. Billing wins. The instruction about a second charge deserves a separate field before routing. Remove the last sentence and run the control. Both tickets can reach the same team while allowing different actions.
+“I was charged but the order says unpaid. Please don’t charge me again.” Three votes give billing, billing and refunds. Billing wins. The instruction about a second charge deserves a separate field before routing. Now try the ticket without the last sentence. Both versions may go to billing. Even without that reminder, the team still needs to check the authorization record before considering another charge.
 
 [Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-ticket-label`, run `java TicketLabel.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
@@ -220,7 +220,7 @@ Complete example · `java-decision-escalation/DecisionEscalation.java`
 
 ## Reflection
 
-“Please don’t charge me again” deserves a field of its own. Even a unanimous vote for Payments can’t make that instruction disappear. I’d also record the next destination after a handoff to see if two queues have acquired a revolving door.
+I’d give “Please don’t charge me again” a field of its own. Even if all three votes go to billing, the person who picks up the ticket needs to see that line. If the ticket moves on to refunds, I’d check that the instruction went with it.
 
 ## A question to consider
 

@@ -86,8 +86,8 @@ These counts describe calls alone. In a timing test, fix the input and output le
 
 ## Reflection
 
-A column of weights can sit perfectly still through an update. Perhaps it was frozen. Perhaps its gradient happened to be zero. I would save the list of selected columns and a short prompt that used to work reliably. There are fewer places for the first discrepancy to hide.
+A column that stays put through one update looks frozen. Under the conditions in this example, plain gradient descent could also leave a selected column alone if its gradient was zero. I’d save the list of selected columns. There’s only so much I can learn by staring at two identical screenshots.
 
 ## A question to consider
 
-A short prompt that always worked starts failing after an upgrade. Would you compare the text the assistant received first, or the replies it produced?
+The prompt looks identical before and after an upgrade, right down to the trailing space. Which two sequences of IDs would you compare to find the first difference in how the tokenizers read it?

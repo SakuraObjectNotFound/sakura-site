@@ -85,4 +85,4 @@ A arrived late and C stopped halfway through a sentence. Put both under “faile
 
 ## A question to consider
 
-If an answer finishes after you close the page, would you want to find it when you return? Would you count it under “eventually completed” or “delivered on time”?
+You close the page after 2 seconds. The server finishes at 4 seconds, with a deadline of 5 seconds. Do those times prove you received the full answer on time? What would you need to check?

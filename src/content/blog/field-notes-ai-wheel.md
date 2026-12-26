@@ -55,8 +55,8 @@ Add one combination to the rollback test, the old package with the new configura
 
 ## Reflections
 
-A new parameter appears in the release notes. My first question is who uses it. If the actual test call supplies only a path, the most interesting part may be the default nobody typed. Both versions can finish successfully while the cache switch quietly changes sides.
+Seeing `cpu_offload` in the release notes makes me want to find the actual call in the project. The `cache` example reminds me how little that line might say. If it supplies just a path and both versions accept it, I still want to know what value each one gives the switch nobody typed.
 
 ## A question to consider
 
-A new release turns caching off by default. When you open the same file twice, what would you watch to tell whether the cache was used?
+Suppose a real file loader used to enable caching by default and now disables it. You open the same file twice. Beyond timing the calls, what would you look for in the logs to tell whether the second read hit the cache?

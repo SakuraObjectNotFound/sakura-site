@@ -13,7 +13,7 @@ Both tabs load revision seven. The left confirms 500 cents and the right changes
 
 Use the refund ID to group competing edits and an operation ID to group retries of one confirmation. A retry needs a way to retrieve the recorded outcome even after the refund version changes. Two tabs sending different operation IDs still have to pass the version check on the same refund.
 
-[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). Open `java-session-branch`, run `java SessionBranch.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
+[Download the Java 17 labs](/downloads/sakura-java-labs-20261215.zip). To try the double click first, skip to “What happens on the second click?” and run `java SessionApproval.java` in `java-session-approval`. This simulates the confirmation record only. To work through the exercises in order, open `java-session-branch`, run `java SessionBranch.java` and compare the result with `expected.txt`. Each section names its file. The full program supplies the setup for excerpts.
 
 <span id="case-java-session-branch"></span>
 
@@ -197,7 +197,7 @@ Complete example · `java-session-resume/SessionResume.java`
 
 ## Reflection
 
-Disabling the button in the left tab leaves the 800-cent edit in the right tab very much alive. I’d look up the 500-cent operation first. Its receipt determines whether to show a result or ask someone to review a changed amount.
+Disabling out the button on the left still lets someone change the amount to 800 cents on the right. If the first confirmation gets no response, I’d look up the operation ID. If the 500-cent confirmation is already on record, what the page owes me is a receipt.
 
 ## A question to consider
 

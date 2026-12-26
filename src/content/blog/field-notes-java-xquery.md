@@ -44,8 +44,8 @@ Add a column for the atomic type. Run `0`, `"0"` and `false()` separately and ch
 
 ## Reflections
 
-No coupon, an empty coupon field and a discount of zero can all cost me the same. Ask “Did that use up my coupon?” and the total on the receipt leaves me stuck for an answer.
+A blank cell in the export can leave the old discount code in place or wipe it out when I import the file again. Before clicking Import I’d want to know whether the original order had a `code` element at all.
 
 ## A question to consider
 
-What one log entry would let support distinguish an absent code, a blank entry and a genuine zero discount?
+One order has no `code` element, one has an empty element, and a third contains the character 0. You can add one column beside the code. What would you put in it to preserve all three cases on import?

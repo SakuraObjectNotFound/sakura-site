@@ -109,8 +109,8 @@ Finally, simulate a timeout. Read the answer as a customer. Can you tell whether
 
 ## Reflections
 
-A blank delivery estimate leaves two very different replies open. If the customer may view A17 and the carrier has supplied no date, I would say we are waiting for an update. If the order is private, I would stop at the access check. Friday can wait its turn.
+When the delivery estimate is blank, I’d check whether this customer can view the order. If they can see A17 and the carrier hasn’t given a date, I can say it has shipped and the estimate is pending. If they have no access, even “it has shipped” gives too much away.
 
 ## A question to consider
 
-The carrier moves the estimate from Friday to Monday. How would you word the update so that two dates do not sound like two parcels?
+The carrier moves the estimate for A17 from Friday to the following Monday. How would you tell the customer in one sentence that the date has changed for the same parcel?

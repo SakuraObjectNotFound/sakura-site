@@ -51,8 +51,8 @@ Try `return order.get("alias", order["name"])` for the new function body. All th
 
 ## Reflection
 
-My fourth order would have just the alias L. There it is in plain sight, yet the shorter function goes looking for a name first and stops when it cannot find one. One question for the API owner would settle a lot of the review. Does every order come with a name?
+Giving `get` a default gets us through the first three orders. It’s the fourth one that gives me pause. The alias L is right there, yet Python has to evaluate the default `order["name"]` first, and this order has no name. If that’s a valid order, I’d keep the extra check and look up the name only when the alias is missing.
 
 ## A question to consider
 
-If you wanted the sender’s name left off a parcel, would you expect clearing the name to work, or would you prefer a separate “Send anonymously” box?
+Both senders supplied a name. One deliberately left the display name blank and the other never set an alias. How would you represent `alias` in each order, and what should appear on each label?

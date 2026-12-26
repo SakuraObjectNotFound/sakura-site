@@ -145,4 +145,4 @@ The example totals are 25 and 20 minutes. The difference is five minutes, or 20%
 
 ## A question to consider
 
-Writing the summary took ten minutes and checking quantities and names against the recording took five more. How much time would you set aside next week?
+The first draft took ten minutes. You spent five more listening for who changed the order from 15 copies to 12 and checking the spelling of the name against the script. How much time would you set aside for the same report next week?

@@ -31,7 +31,7 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
     },
     {
       "type": "user_input",
-      "content": [{"type": "text", "text": "Write a headline and a one-sentence lead for the same story."}]
+      "content": [{"type": "text", "text": "Write a headline and a one-sentence lead for the same story. Include the librarian's full quotation in the lead."}]
     }
   ]
 }
@@ -51,8 +51,8 @@ Google 在 12 月 3 日介绍了 [Gemini Interactions API 的轮中指令](https
 
 ## 读后有感
 
-那条七个词的标题，我会先留着。它只多一个词，刚好能试出六词上限有没有传到这一轮。先顺着请求编号找回上一版稿约，再动笔删词，免得标题越改越短，引语却悄悄换了个说法。
+七个词的标题，我会先留着。它正好多出一个词，拿来试试审稿时会不会漏掉。至于六词上限到底跟到了哪一轮，还得翻回去看父 ID。碰巧写短了也能过关。
 
 ## 思考
 
-同一则图书馆消息要上网页，也要发手机通知。你想让两个版本都守住哪条规则，哪一条只留给小屏幕？
+同一个五词标题，放进六词上限的通知和新改成四词上限的通知里，各该怎么判？要复查它走的是哪条分支，你会翻哪条记录？

@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html"
 sourceDate: "2026-09-02"
 readBasisEn: "The guide draws on the editorial recommendation and the published story overview."
 readBasisZh: "导读依据文学推荐及公开的故事介绍。"
-authorNoteEn: "In that imagined phone call, the mother coughs and the daughter lowers her voice. I got so caught up in whether the operation could transfer the cough that I forgot the other half of the exchange, the part the daughter has spent a lifetime learning. I’m reluctant to count a spontaneous “Mum” as a test result."
-authorNoteZh: "假想的电话里，只要母亲轻咳一声，女儿就会压低嗓门。我起先只顾着问手术能不能把那声咳嗽移过去，倒没问过，女儿这一辈子学会的那半个动作，谁来接着做？想到这里，我有点舍不得拿她脱口而出的称呼当试验结果了。"
-questionEn: "The recipient recalls a moment only mother and daughter shared. The daughter wants to keep in touch but won’t say “Mum.” Does anyone else have grounds to ask her to?"
-questionZh: "受体说出了只有母女知道的往事。女儿愿意继续来往，却不肯再叫“妈”，旁人有理由劝她改口吗？"
+authorNoteEn: "In that imagined phone call, the mother coughs and her daughter lowers her voice. I’ve been wondering whether the operation could transfer that little cough. But play the daughter a recording and she might still murmur “Mum.” Would I really take that one word as proof the operation worked?"
+authorNoteZh: "就拿那通假想的电话来说，母亲轻咳一声，女儿就压低了嗓门。我光顾着琢磨手术能不能把那声咳嗽移过去。换成一段录音，女儿也许照样会小声应一句“妈”。凭这一声，我怎么敢说手术成了？"
+questionEn: "Suppose the recipient can recall a private conversation between mother and daughter. The daughter wants to stay in touch but won’t say “Mum.” What grounds would anyone else have for asking her to?"
+questionZh: "假如受体连母女俩私下说过的话都记得，女儿愿意继续来往，却不肯叫“妈”，旁人有理由劝她改口吗？"
 publicDomain: false
 ---
 

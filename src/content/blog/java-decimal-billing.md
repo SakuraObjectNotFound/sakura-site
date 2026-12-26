@@ -160,4 +160,4 @@ Three charges of 0.005 each round to zero on their own, yet together they can pu
 
 ## A question to consider
 
-Suppose you return just the second item tomorrow. What extra detail on the receipt would let you work out the refund yourself?
+Three items cost 0.005 yuan each and the final bill is 0.02 yuan. You return just the second item. How should the receipt show the way those two fen were split so you can work out the refund?

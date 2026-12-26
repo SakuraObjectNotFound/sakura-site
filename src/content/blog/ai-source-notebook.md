@@ -56,4 +56,4 @@ I would open this notebook at the unanswered question. Even a beautifully itemiz
 
 ## A question to consider
 
-Two notices give different opening hours. Which dates would you compare before deciding when to leave home?
+Source B says there are plans to expand access next quarter. The notes say, “Everyone will have access next quarter.” Which words would you circle and ask the writer to check?

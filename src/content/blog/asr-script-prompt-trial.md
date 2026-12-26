@@ -11,7 +11,7 @@ draft: false
 summaryZh: "把转录结果中的书写体系和数字分开打分，再设计一组固定录音的提示词对照实验。"
 ---
 
-A warehouse operator calls in an update over the radio in Arabic. The transcript should spell the word for door as `باب` and use digits 0 through 9 for the number. One transcript says “door 9”. Another says `باب 11` when the speaker said ten. Which error is more likely to send a driver to the wrong place?
+In this example, a warehouse operator makes two radio calls in Arabic. The transcript should spell the word for door as `باب` and use digits 0 through 9 for the number. The operator says door nine in the first call and the transcript reads `door 9`. The second call is for door ten, but the transcript reads `باب 11`. Which error is more likely to send a driver to the wrong place?
 
 [NVIDIA’s transcription study](https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts) explores how prompt language relates to the script used in the output. [The addition of two English accents to the Open ASR leaderboard](https://huggingface.co/blog/open-asr-leaderboard-liva) also raises a sampling question. Whose voices are represented? We start by testing a scoring method on four invented outputs.
 
@@ -52,8 +52,8 @@ Pair the results by clip ID. List clips that fail only under A and only under B.
 
 ## Reflection
 
-Two slips, one error each. One needs a change in how the gate number is written. The other needs a truck called back. Given equal error rates, I would read both slips before picking a fix. I would also keep the raw transcript so the conversion leaves a trail.
+Each batch has one error in four. In A, I’d change door to `باب` and leave the 9 alone. In B, the driver is due at door 10. The slip would send them to door 11. That’s the slip I’d check first. I’d keep the raw transcript too, in case we need to trace the error.
 
 ## A question to consider
 
-The driver says “gate ten” and the screen shows “Gate 10.” What would count as hearing it correctly, and which spelling would make the warehouse search easier?
+The driver says door ten and the transcript reads `باب ١٠`. Given the warehouse rules, what did the system hear correctly, and what needs changing before you save the record?

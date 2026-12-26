@@ -66,4 +66,4 @@ I like putting 3 and 7 at the very end with zeroes everywhere else. If the only 
 
 ## A question to consider
 
-Suppose a mask replaces the scalar tail. Try a full vector, one element short and one over. Where would you put 3 and 7 to catch a lane being counted outside the valid range?
+Try using a mask for the last vector. Each array has W elements, but only the first W − 1 count, and those are all zero. Put 3 and 7 in the spare slot of the respective arrays. What dot product do you expect? If you get 21, which bit of the mask would you check first?

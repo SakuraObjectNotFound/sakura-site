@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "What strikes me about Ji Xian’s crowded courtyard is that you can’t hear anyone speak. How loudly would a visitor with empty hands have to shout to be heard over the geese? After Yulizi takes me to listen to the temple bells, even the noise at the gate sounds different."
 authorNoteZh: "姬献门前那么热闹，我最在意的却是听不见人说话。有人空着手来，想托他问一桩事，得把嗓门抬多高才能盖过这群鹅？郁离子绕了那么远，先带人去听祠庙的钟，回来再听，门前这些声音也就变了味。"
-questionEn: "Ji Xian promises to refuse gifts tomorrow. The people bringing them still block his gate. What should change first so that a visitor arriving empty-handed can tell the difference?"
-questionZh: "姬献答应从明天起不收礼，送礼的人仍堵在门口。让空手来办事的人看得出变化，头一件事该改什么？"
+questionEn: "Suppose Ji Xian starts refusing gifts tomorrow. What would a visitor arriving empty-handed see at the gate that would convince them he means it?"
+questionZh: "假如姬献明天起谢绝送礼，空手来办事的人站在门外，怎样才看得出这回他动了真格？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%A6%8F%E5%A7%AC%E7%8D%BB"
 weight: 204
@@ -24,6 +24,8 @@ weight: 204
 
 ## English translation
 
-Yulizi said to Ji Xian, “Between the Ru and Si rivers I saw a cluster of shrines. A heavenly immortal stood in the centre, spirit lords on either side. Before the immortal there was incense and little else. At the other shrines bells rang, meat boiled and oil lamps burned all day and all night. Look at your courtyard. Rain or shine, heat or cold, it is a marketplace. Geese, sheep, ducks and chickens make such a din you cannot hear people speak. I fear I know which of those shrines is yours.” The following year Ji Xian was defeated at Paogua and died there.
+Yulizi said to Ji Xian, “Between the Ru and Si rivers I saw a cluster of shrines. A heavenly immortal stood in the centre, spirit lords on either side. Only incense and candles stood before the immortal. At the other shrines bells rang, meat boiled and oil lamps burned all day and all night. Look at your courtyard. Rain or shine, heat or cold, it is a marketplace. Geese, sheep, ducks and chickens make such a din you cannot hear people speak. I fear I know which of those shrines is yours.” The following year Ji Xian was defeated at Paogua and died there.
+
+**Translator’s note** · The standalone text has 香独. Both translations follow volume two of the collected works here, which reads 香燭, incense and candles.
 
 [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)

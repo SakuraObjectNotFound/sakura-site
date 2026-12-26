@@ -32,7 +32,7 @@ In turn two, the application adds a headline limit. This excerpt shows the field
     },
     {
       "type": "user_input",
-      "content": [{"type": "text", "text": "Write a headline and a one-sentence lead for the same story."}]
+      "content": [{"type": "text", "text": "Write a headline and a one-sentence lead for the same story. Include the librarian's full quotation in the lead."}]
     }
   ]
 }
@@ -52,8 +52,8 @@ For a four-word limit, add another system step. Google says a newer conflicting 
 
 ## Reflection
 
-I would save the seven-word headline. Its one extra word makes a neat test of whether the six-word limit reached this turn. Before cutting anything, I would follow the request back to its parent and check the brief. A shorter headline is little consolation if the quotation has changed too.
+I’d keep the seven-word headline. It’s just one word over the limit, which makes it a good test of whether the editor catches it. To see which turn inherited the six-word limit, I’d check the parent ID. A writer can produce a short headline by accident.
 
 ## A question to consider
 
-One library notice is going on the website and into a phone notification. What rule would you keep for both, and which would you save for the small screen?
+One version of the notice allows six words in the headline and a newer one allows four. How would you score the same five-word headline in each? Which record would tell you which branch it came from?

@@ -86,8 +86,8 @@ Inspect the first bounce frame by frame. If recolouring requires redrawing the p
 
 ## Reflection
 
-Move the light cue back half a second and I start listening to the knocks. Neither knock was on the edit list. One can be late and the other early, leaving a very flattering average of zero. I would keep the second cut and give each knock its own line in the log.
+All I asked for was a half-second delay on the light. The first thing I’d check is the two knocks. If one comes 120 milliseconds late and the other 120 milliseconds early, the report can give me a lovely round zero. I’d check each knock before signing off.
 
 ## A question to consider
 
-One knock comes early and the other late. Which moment would you rewind to check the timing against the picture?
+Freeze the frame where the hand touches the door. Which point on the waveform would you mark to tell whether the knock came early or late?

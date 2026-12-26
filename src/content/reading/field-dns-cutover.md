@@ -10,7 +10,7 @@ bylineZh: "objectnotfound"
 signalZh: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 · RFC 8305 · RFC 8200 · RFC 8201"
 sourceLabelZh: "对照文档 · RFC 1034"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
-authorNoteZh: "十点零二分添好记录，直接去问权威服务器，我这边已经有地址了。差点就能回一句“好了，再试试”。可那位十点整来过的读者，偏偏因为来得早，还得再等三分钟。我会先把这句回话往后挪一挪。"
+authorNoteZh: "十点零二分，我问权威服务器，地址有了。“好了，再试试”都快发出去了。可十点整来过的那位读者，用的解析器还可能记着旧答案，最多再记三分钟。我得先问清他那边还剩多少秒。"
 questionZh: "一部手机能打开，另一部还拿到三分钟的否定缓存。发布群里等着确认，你现在愿意把哪一项标成“已恢复”？"
 titleEn: "Following an intermittent domain failure from DNS to IPv6"
 descriptionEn: "Distinguish missing answers from unreachable services across resolvers, caches and dual-stack connections."
@@ -18,7 +18,7 @@ bylineEn: "objectnotfound"
 signalEn: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 · RFC 8305 · RFC 8200 · RFC 8201"
 sourceLabelEn: "Reference · RFC 1034"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
-authorNoteEn: "At 10:02 I add the record, ask the authoritative server and get an address. I’m halfway through typing “Fixed, try again.” The reader who checked at ten sharp still has three minutes to wait, precisely because they got there early. I’d hold that message for a moment."
+authorNoteEn: "At 10:02 I ask the authoritative server and get an address. I’m about to send “Fixed, try again.” But the reader who checked at ten sharp may have a resolver that remembers the old answer for up to three more minutes. I’d better ask how many seconds are left on their copy."
 questionEn: "One phone loads the page. Another has three minutes left on a cached negative answer. The release team wants an update. What, exactly, would you mark as restored?"
 ---
 
@@ -52,7 +52,7 @@ A cached record arrives with a TTL of 300. After 80 seconds the usual countdown 
 
 ## RFC 2308 · Negative Caching of DNS Queries (DNS NCACHE)
 
-At 10:00 a reader asks for a name that does not yet exist. The resolver gets NXDOMAIN. Suppose the SOA record in the zone has a TTL of 900 seconds and a MINIMUM of 300. The authoritative server uses the smaller value, 300 seconds, as the SOA TTL in the negative answer. The resolver can cache that answer for up to five minutes.
+Take a separate example to isolate negative caching. At 10:00 a reader asks for a name that does not yet exist. The resolver gets NXDOMAIN. Suppose the SOA record in the zone has a TTL of 900 seconds and a MINIMUM of 300. The authoritative server uses the smaller value, 300 seconds, as the SOA TTL in the negative answer. The resolver can cache that answer for up to five minutes.
 
 At 10:02 an administrator adds an A record. The authoritative server now has the address. The original recursive resolver may still report a missing name for another three minutes. Record the remaining negative TTL and try that same resolver again after expiry.
 

@@ -12,7 +12,7 @@ draft: false
 
 核对时用两个编号。退款单号把两次竞争写入放到一起，操作编号把同一次确认的重试放到一起。重发旧确认时，即使当前版本已经变了，也要能按操作编号查到原结果。两个标签页各带一个新操作编号时，仍须以退款单的版本为准。
 
-[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。解压后进入 `java-session-branch`，运行 `java SessionBranch.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
+[下载 Java 17 实验包](/downloads/sakura-java-labs-20261215.zip)。要先试试连点确认，解压后直接看第二节“同一笔确认，连点两次会怎样”，在 `java-session-approval` 目录运行 `java SessionApproval.java`。这一步只模拟确认记录。按章节顺序做，则先进入 `java-session-branch`，运行 `java SessionBranch.java`，把结果和 `expected.txt` 比对。各节标出对应文件，节选代码所需的上下文在同目录的完整程序里。
 
 <span id="case-java-session-branch"></span>
 
@@ -196,7 +196,7 @@ failed 20 show-error
 
 ## 读后有感
 
-只把确认按钮按灰，管得住左边的标签页，管不住右边那笔 800 分。我会先拿操作编号查清那笔 500 分有没有入账，再决定该显示收据，还是请人看一眼改过的金额。
+左边的按钮按灰了，右边照样能把金额改成 800 分。碰到左边那次确认没回音，我会先拿操作编号查原结果。要是 500 分的确认早就记下了，页面欠我的是一张回执。
 
 ## 思考
 

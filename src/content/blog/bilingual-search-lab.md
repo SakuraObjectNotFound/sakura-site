@@ -93,8 +93,8 @@ Finally record waiting time and which routes succeeded per question. If semantic
 
 ## Reflections
 
-If someone asks where yesterday’s top result for photos went, “Good news for the person looking up ETags” is a lousy answer. That three-all draw looks different once I put names to the queries.
+Both scorecards show three correct answers. If the reader looking for photos asks where the top result went, “Good news for the person looking up ETag” is a lousy answer.
 
 ## A question to consider
 
-You can keep one regression as a release check. Which query earns the spot, and does it still lose when you rephrase it?
+Rephrase the photo question the way you’d type it into a search box. If the thread pool article still beats the photo article after you rerun the search, which two lists would you compare to find out why?

@@ -69,4 +69,4 @@ The space after New is easy to miss at the end of a fragment. Drop it and New Yo
 
 ## A question to consider
 
-The connection drops just as slot 1 finishes assembling. Two fresh slots arrive on retry. Which receipt would tell you whether the earlier call actually ran?
+The connection drops as soon as the four fragments have been assembled. Do the fragments alone tell you whether the weather tool ran? What would you look for on the tool’s side?

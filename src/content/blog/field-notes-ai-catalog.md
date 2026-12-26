@@ -38,8 +38,8 @@ Before switching models, open [two snapshots from the same day](/labs/ai-catalog
 
 ## Reflections
 
-A little rounding nearly picked up the tab for retry number 3,360. I would keep the full prices through the last calculation and put accepted documents in a separate column. Reworking a summary twice adds two charges to the bill. It still delivers one summary.
+At 33.60%, it looks as if I can afford 3,360 retries on 10,000 summaries. Multiply by the full price and that last retry puts me over budget. I’d keep all the digits until I had a retry count to round down, and track deliveries in a separate column. Redoing one summary twice adds two charges to the bill. I still deliver one summary.
 
 ## A question to consider
 
-Each retry now needs another USD 0.05 for a human check. With a fixed budget, which savings would you draw on to cover it?
+Halving the input saves $49.152 on 10,000 documents a month. Each full retry costs $0.0146304 for the model plus $0.05 for a human check. How many retries fit in the original budget?

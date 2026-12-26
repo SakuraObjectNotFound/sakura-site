@@ -103,8 +103,8 @@ I would graph rejection count, queue-wait percentiles and completed work separat
 
 ## Reflections
 
-An extra chair would fix the sixth job’s rejection. By the time its turn comes, the reader may have closed the tab. I’d ask how long the three people ahead of it expect to sit there.
+An extra chair would give the sixth job somewhere to sit. Three others are still waiting for their turn, though. I’d also take a look at the two workers already on the job. How much longer will they be busy?
 
 ## A question to consider
 
-A result is worthless after two seconds in the queue. Which two numbers would help you decide whether to accept the sixth request?
+Add one place to the queue. Both workers have just started and three more jobs are waiting. Every job takes exactly two seconds. How soon can job six start? Would you accept it if it can only wait two seconds in the queue?
