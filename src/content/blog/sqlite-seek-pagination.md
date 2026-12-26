@@ -6,7 +6,7 @@ tags: ["Deep dives","SQLite","SQL","Pagination"]
 summaryZh: "在十万行文章表上比较两种分页查询，再在翻页时插入一条记录，检查重复和漏读。"
 featured: false
 draft: false
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 ---
 
 The last post on a page has ID 10001. A reader taps Next and meets 10001 again. I love a reader who revisits a good article, but this feels a little desperate.
@@ -56,6 +56,8 @@ print(measure(seek, last)[0])
 ```
 
 The previous page starts at offset 89997 and contains three rows. I use an offset once to simulate a point the reader has already reached. Measurement starts with the next request. In a scrolling interface the client would return the previous boundary.
+
+The first line reports your local SQLite version. Our second run printed `3.50.4` and returned the same lists of IDs. Compare those lists before looking at callback counts.
 
 ```text
 3.45.1

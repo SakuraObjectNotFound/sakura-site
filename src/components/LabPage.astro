@@ -26,6 +26,46 @@ const ids = picks.map(p => p.slug);
 const data = JSON.stringify(rows).replaceAll('<', '\\u003c');
 const news = family === 'ai-wheel' || family === 'ai-catalog';
 const section = prefix + (news ? '/ai/news/' : '/blog/');
+const dependencies = {
+  "commons-math3": [
+    {
+      "name": "commons-math3-3.6.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar"
+    }
+  ],
+  "commons-lang3": [
+    {
+      "name": "commons-lang3-3.17.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar"
+    }
+  ],
+  "commons-codec": [
+    {
+      "name": "commons-codec-1.17.1.jar",
+      "url": "https://repo.maven.apache.org/maven2/commons-codec/commons-codec/1.17.1/commons-codec-1.17.1.jar"
+    }
+  ],
+  "commons-text": [
+    {
+      "name": "commons-text-1.13.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-text/1.13.0/commons-text-1.13.0.jar"
+    },
+    {
+      "name": "commons-lang3-3.17.0.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/apache/commons/commons-lang3/3.17.0/commons-lang3-3.17.0.jar"
+    }
+  ],
+  "Saxon-HE": [
+    {
+      "name": "Saxon-HE-12.5.jar",
+      "url": "https://repo.maven.apache.org/maven2/net/sf/saxon/Saxon-HE/12.5/Saxon-HE-12.5.jar"
+    },
+    {
+      "name": "xmlresolver-5.2.2.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/xmlresolver/xmlresolver/5.2.2/xmlresolver-5.2.2.jar"
+    }
+  ]
+};
 const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'inspect_ai_wheel.py' : '';
 ---
 <BaseLayout {title} description={lead} {lang} sectionHref={section} rss={prefix+'/rss.xml'}>
@@ -68,6 +108,28 @@ const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'i
     <section id="inspect" aria-labelledby="lab-subtitle">
       <div class="case-top"><h2 id="lab-subtitle">{t('核对结果','Check the results')}</h2><a href="#samples">{t('换一个样本','Choose a sample')} ↑</a></div>
       <p>{method}</p>
+      {family.startsWith('java-') && <details class="lab-setup">
+        <summary>{t('第一次跑 Java 样例？查看依赖和命令','First Java run? Get the dependencies and command')}</summary>
+        <ol>
+          <li>{t('在终端运行 java -version 和 javac -version，确认都显示 17。在页面下方展开一个样本的 Demo.java，只复制 Java 代码，以 UTF-8 保存到空目录，文件名为 Demo.java。','Check that java -version and javac -version both show 17. Expand one Demo.java below and save just the Java source as Demo.java in UTF-8 in an empty folder.')}</li>
+          <li>{t('在源码旁新建 lib 文件夹。看源码开头的 //DEPS，按对应名称下载下列 JAR 到 lib。JDK 自己不会下载依赖。','Make a lib folder beside the source file. Match the //DEPS comment to the names below and save the listed JARs in lib. The JDK does not fetch them for you.')}
+            <ul>{Object.entries(dependencies).filter(([key])=> family==='java-api' ? key.startsWith('commons-') : key===(family==='java-prob'?'commons-math3':'Saxon-HE')).map(([key,files])=>
+              <li><code>{key}</code> · {files.map(file=><a href={file.url}>{file.name} </a>)}</li>)}</ul>
+          </li>
+          <li>{t('在 Demo.java 那一层打开终端，执行下面的命令。出现 package ... does not exist 时，先核对 lib 的位置和文件名。打印弃用提示的样例，仍可继续核对输出。','Run this from the folder containing Demo.java. If a package is missing, check the location and contents of lib. A deprecation warning may appear before the output.')}
+            <pre><code>java "-Dfile.encoding=UTF-8" -cp "lib/*" Demo.java</code></pre>
+          </li>
+        </ol>
+      </details>}
+      {family==='ai-onnx' && <details class="lab-setup">
+        <summary>{t('从安装到第一次运行','Install and run a first probe')}</summary>
+        <ol>
+          <li>{t('下载 onnx_lab.py，在它所在的空目录打开终端。用 python --version 确认是 3.13。展开 shell，在终端运行安装命令。','Save onnx_lab.py in a new directory and open a terminal there. Check for Python 3.13 with python --version. Expand shell and run its install command in the terminal.')}</li>
+          <li>{t('把一个样本里的所有 Python 代码按顺序放入同一个 check.py。第二段通常用到第一段导入的 probe。预期输出不用复制。','Copy the Python blocks for one sample in order into a single check.py. The second usually needs the probe import from the first. Leave the expected output out.')}</li>
+          <li>{t('执行 python check.py，先对形状，再对 changed 和 first。反三角函数超出定义域时可能有 RuntimeWarning。对照 nan 和 inf 出现的位置，别只看最后一行。','Run python check.py. Compare shapes first, then changed and first. Out-of-domain inputs may produce a RuntimeWarning. Compare where nan or inf appears as well as the last line.')}</li>
+        </ol>
+      </details>}
+      {family==='ai-wheel' && <p>{t('从样本末尾两条 PyPI 链接下载命令中同名的 .whl 文件，放在检查脚本旁边，无须安装它们。打开终端，依次执行 shell 里的两条命令。查方法时看第三行的参数，查依赖时看对应的 Requires-Dist。','Use the two PyPI links below the sample to download the exact .whl filenames in the commands. Save them beside the helper without installing them. Run both shell commands there. For a method compare the third lines. For a dependency find its Requires-Dist entries.')}</p>}
       {helper && <a class="lab-action" href={'/labs/'+helper} download>↓ {helper}</a>}
       {['java-api','java-xquery'].includes(family) && <a href="/labs/fixture-notices.txt">{t('样本来源与许可','Fixture sources and licences')}</a>}
       <p role="status" data-message></p>
@@ -118,3 +180,11 @@ const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'i
   </div>
 </BaseLayout>
 <script src="../scripts/lab-comparison.ts"></script>
+
+<style>
+  .lab-setup { margin: 1rem 0; overflow-wrap:anywhere; }
+  .lab-setup summary { cursor:pointer; font-weight:650; }
+  .lab-setup li { margin-block:.6rem; }
+  .lab-setup pre { white-space:pre-wrap; }
+  .lab-setup a { text-decoration:underline; margin-inline-end:.4rem; }
+</style>

@@ -84,7 +84,7 @@ for (String id : conflicts) replies.put(id, "CONFLICT");
 System.out.println(ordered(ids, replies));
 ```
 
-**Output**
+**Line 3 of the full output**
 
 ```text
 [CONFLICT, 3, PENDING]
@@ -112,7 +112,7 @@ for (var response : List.of(new Response(200,0), new Response(200,2),
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 empty-list
@@ -143,7 +143,7 @@ System.out.println(changed.stream().filter(id -> id.compareTo(last) > 0).limit(2
 System.out.println(nextOffset(offset, 2, changed.size()));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 [D, E]
@@ -173,7 +173,7 @@ System.out.println(project(Map.of("status","waiting")));
 System.out.println(project(Map.of("eta","")));
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 true
@@ -202,7 +202,7 @@ for (String s : List.of("😀!", "\u00e9!", "e\u0301!")) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 😀 2 1 U+1F600
@@ -214,7 +214,7 @@ The emoji occupies two UTF-16 code units and survives a one-code-point limit. Th
 
 For display previews use grapheme boundaries and test combining marks and multi-code-point emoji. For model budgets measure the final formatted text with the target tokenizer, including any ellipsis.
 
-Complete example · `java-tool-truncate/ToolTruncate.java`
+Complete example · `java-tool-truncate/ToolTruncate.java` In that folder run `java -Dfile.encoding=UTF-8 ToolTruncate.java`.Count the blank second line too. If the assertion fails, check whether the flower in the source file is still intact.
 
 ## Sources
 

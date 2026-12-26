@@ -40,7 +40,7 @@ for bridge in (False, True):
         print(bridge, name, check(state))
 ```
 
-In the first run, the web release breaks web alone. The batch release leaves both batch and web missing a field. Only the API release clears the list. Two incompatible states precede the green finish. The second run makes the service supply both names first. It upgrades the website and the batch job before withdrawing the old name. Every check should return an empty list.
+Start with `False api []`. The flag says the rollout skipped the bridge. The empty list says no client is missing a field at that point. Look two lines up. The web release breaks web alone. The batch release leaves both batch and web missing a field. Only the API release clears the list. Two incompatible states precede the green finish. The second run makes the service supply both names first. It upgrades the website and the batch job before withdrawing the old name. Every check should return an empty list.
 
 ## Add four rows to the release plan
 

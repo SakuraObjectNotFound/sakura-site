@@ -3,7 +3,7 @@ title: "用 Java 估算超过 8 MiB 的压缩包占比"
 description: "上传上限为 8 MiB，恰好等于上限仍能通过。用对数正态分布模型估计超限比例，并核对模型假设。"
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
@@ -19,7 +19,7 @@ draft: false
 
 ## 在 Java 里验证
 
-把代码存为 `Demo.java`，在 JDK 17 环境下运行 `jbang Demo.java`。首次运行时，JBang 会按文件开头列出的版本下载依赖。
+用 `java -version` 确认版本为 17。把下方代码保存成 `Demo.java`，将 [commons-math3-3.6.1.jar](https://repo.maven.apache.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar) 放入同一目录，在那里执行 `java -cp "commons-math3-3.6.1.jar" Demo.java`。直接用 JDK 运行时，第一行 `//DEPS` 只是一行注释。
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.LogNormalDistribution;

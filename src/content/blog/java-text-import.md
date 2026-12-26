@@ -2,6 +2,7 @@
 title: "Preserving accents and empty fields during contact imports"
 description: "Use trailing fields, combining marks and locale changes to explain row counts and name collisions."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -69,7 +70,7 @@ for (String row : new String[]{"7,A", "7,A,", "7,,ok", "7,\"A,B\",ok"}) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 2 keep
@@ -98,7 +99,7 @@ for (String s : new String[]{"\u00a0", "\u2003", "\u200b", "A\u00a0B"}) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 U+00A0 false true
@@ -128,7 +129,7 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 2 1 1
@@ -141,7 +142,7 @@ The columns count UTF-16 units, code points and extended grapheme clusters. The 
 
 For the avatar I cut at the end of the first match and check encoded bytes separately at upload. A grapheme boundary is a useful editing convention. Pixel width still depends on layout in the chosen font.
 
-Complete example · `java-workshop-codepoints/Demo.java`
+Complete example · `java-workshop-codepoints/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.If the first line says 2 where you expected 1, check that the file was saved as UTF-8.
 
 <span id="case-java-workshop-nfc"></span>
 
@@ -157,7 +158,7 @@ System.out.println((int) raw.charAt(key.indexOf('!')));
 System.out.println(key.startsWith("e") + " " + key.startsWith("é"));
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 2 1
@@ -169,7 +170,7 @@ Offset one locates the exclamation mark in the index. Reuse it on the original a
 
 For short titles I can search and render the same normalized string. For verbatim editions I store source spans with the indexed segments and test hits on both sides of a combining mark.
 
-Complete example · `java-workshop-nfc/Demo.java`
+Complete example · `java-workshop-nfc/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.
 
 <span id="case-java-workshop-locale-key"></span>
 
@@ -187,7 +188,7 @@ System.out.printf("U+%04X U+%04X%n", fixed.codePointAt(0), local.codePointAt(0))
 System.out.println(local.toLowerCase(Locale.ROOT).equals(fixed));
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 false

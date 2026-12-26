@@ -61,9 +61,19 @@ for mode in ("words", "meaning", "both"):
 
 ## 同样答对三题，错的却换了人
 
-在 Python 3.12.3 上，单看词项，四题答对一题。单看语义，答对三题。融合后仍然三题，前两名依次如下。
+终端里每五行是一组，最后一行报成绩。`words` 是词项检索，`meaning` 是语义检索，`both` 是两路融合。每题最多打印两篇，计分只看第一篇。先找三行 `photo size`，看看照片文章 B 哪次排在首位。
 
 ```text
+ETag ['A', 'D']
+photo size ['C', 'D']
+queue full ['D', 'C']
+mouse lag []
+words 1 / 4
+ETag ['C', 'A']
+photo size ['B', 'C']
+queue full ['C', 'B']
+mouse lag ['D', 'C']
+meaning 3 / 4
 ETag ['A', 'C']
 photo size ['C', 'B']
 queue full ['C', 'D']

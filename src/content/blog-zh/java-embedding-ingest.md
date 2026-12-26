@@ -70,7 +70,7 @@ System.out.println(retry);
 System.out.println(batches(retry.size(), 3));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 [0..4, 4..8, 8..10]
@@ -100,7 +100,7 @@ for (int j = 0; j < file.length; j++) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 7 行**
 
 ```text
 1 ok
@@ -137,7 +137,7 @@ System.out.println(Arrays.toString(first));
 System.out.println(Arrays.toString(every));
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 [2, 0, 1]
@@ -164,7 +164,7 @@ for (double[] point : new double[][]{{0,3}, {-2,0}, {0,0}, {6,8}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 0.0 0.0
@@ -196,7 +196,7 @@ for (double q : new double[]{0, 9}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 0.0 9.0

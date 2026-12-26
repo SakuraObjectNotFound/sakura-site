@@ -41,7 +41,7 @@ var gap = LocalDateTime.parse("2024-03-10T02:30");
 System.out.println(zone.getRules().getValidOffsets(gap).size());
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 -04:00 2024-11-03T05:30:00Z
@@ -70,7 +70,7 @@ for (String s : new String[]{"2018-12-31","2019-01-01","2019-12-30"}) {
 }
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 2018-W01 2019-W01
@@ -141,7 +141,7 @@ for (long sec : new long[]{-61, -59, 0, 59, 3661}) {
 }
 ```
 
-**Output**
+**Lines 4–8 of the full output**
 
 ```text
 -61 -1 -1 true
@@ -172,7 +172,7 @@ for (int month = 1; month <= 4; month++) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 2024-02-29 2024-02-29
@@ -202,7 +202,7 @@ for (long t : new long[]{-46, -45, 14, 15, 74, 75}) {
 }
 ```
 
-**Output**
+**Lines 4–9 of the full output**
 
 ```text
 -46 -105 59
@@ -235,7 +235,7 @@ for (long wanted : new long[]{2, 10, 11, 18}) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 2 2 false

@@ -104,7 +104,7 @@ for (String id : select(List.of("a","a","b","c"), 3)) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 a 4 4
@@ -134,7 +134,7 @@ for (int q = 0; q < hits.length; q++) {
 for (Pair p : pairs) System.out.println(p.query() + "/" + p.doc());
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 q0/A
@@ -164,7 +164,7 @@ for (String day : List.of("2025-03-09","2025-03-10","2025-03-11","2025-03-12")) 
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 2025-03-09 true false
@@ -197,7 +197,7 @@ for (int budget : new int[]{10, 11}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 [0, 2] [2]

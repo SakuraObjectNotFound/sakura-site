@@ -15,17 +15,26 @@ featured: false
 
 ## 把条件写进 Java 代码
 
-对原始请求计数时，分母为零代表没有可用样本。下面这段方法可以直接放进 Java 17 的类里。`OptionalDouble.empty()` 让仪表板有机会显示“暂无慢请求”。
+对原始请求计数时，分母为零代表没有可用样本。把下面的代码存成 `SlowRequests.java`，在这个目录用 JDK 17 执行 `java SlowRequests.java`。三行结果应依次为 `0.5`、`no sample` 和 `0.0`。`OptionalDouble.empty()` 让仪表板有机会显示“暂无慢请求”。
 
 ```java
-static java.util.OptionalDouble severeAmongSlow(long[] millis) {
-    long slow = 0, severe = 0;
-    for (long ms : millis) {
-        if (ms > 200) slow++;
-        if (ms > 500) severe++;
+class SlowRequests {
+    static java.util.OptionalDouble severeAmongSlow(long[] millis) {
+        long slow = 0, severe = 0;
+        for (long ms : millis) {
+            if (ms > 200) slow++;
+            if (ms > 500) severe++;
+        }
+        return slow == 0 ? java.util.OptionalDouble.empty()
+                         : java.util.OptionalDouble.of((double) severe / slow);
     }
-    return slow == 0 ? java.util.OptionalDouble.empty()
-                     : java.util.OptionalDouble.of((double) severe / slow);
+
+    public static void main(String[] args) {
+        for (long[] sample : new long[][] {{200, 500, 501}, {200}, {500}}) {
+            var rate = severeAmongSlow(sample);
+            System.out.println(rate.isPresent() ? rate.getAsDouble() : "no sample");
+        }
+    }
 }
 ```
 

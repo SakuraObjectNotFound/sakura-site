@@ -2,7 +2,7 @@
 title: "空序列、空字符串和零，传回 Java 后还分得清吗？"
 description: "把一份缺失折扣码的订单交给 XQuery 和 Java，区分空序列、空字符串和数值零。"
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false
 featured: false
@@ -13,6 +13,8 @@ featured: false
 ## 先保留结果的形状
 
 在 [Saxon 查询样例](/zh/labs/java-xquery/?case=java-xquery-fn-avg) 的 `queries` 数组里放入下面四条表达式。使用 Java 17 和 Saxon-HE 12.5，保留循环里的 `size()` 以及逐项打印。
+
+在样例页展开源码，保存完整的 `Demo.java`。找到从 `String[] queries = {` 开始、以 `};` 结束的几行，用下方数组整体替换。按样例页的步骤把 Saxon 和 XML Resolver 的 JAR 放进 `lib` 子目录，在源码目录执行 `java -cp "lib/*" Demo.java`。不要把这四行 XML 当成另一个 Java 文件。
 
 ```java
 String[] queries = {

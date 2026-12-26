@@ -2,6 +2,7 @@
 title: "从请求地址查到价格档位，找出一次错误命中"
 description: "沿原始路径、表单参数和有序价格表查出商品或数量被读错的一步。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -30,7 +31,7 @@ System.out.println(once.replace(' ', '_'));
 System.out.println(twice.replace(' ', '_'));
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 C%2B%2B+%26+Java
@@ -58,7 +59,7 @@ for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 1 /x%2Fy /x/y
@@ -91,7 +92,7 @@ for (int t : new int[]{1, 2, 4, 5, 6, 7, 10}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 10 行**
 
 ```text
 1 gap
@@ -169,7 +170,7 @@ for (String dir : new String[]{"book/pages", "notes/pages"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 book/img/a.png

@@ -105,7 +105,7 @@ for (String id : select(List.of("a","a","b","c"), 3)) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 a 4 4
@@ -135,7 +135,7 @@ for (int q = 0; q < hits.length; q++) {
 for (Pair p : pairs) System.out.println(p.query() + "/" + p.doc());
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 q0/A
@@ -165,7 +165,7 @@ for (String day : List.of("2025-03-09","2025-03-10","2025-03-11","2025-03-12")) 
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 2025-03-09 true false
@@ -198,7 +198,7 @@ for (int budget : new int[]{10, 11}) {
 }
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 [0, 2] [2]

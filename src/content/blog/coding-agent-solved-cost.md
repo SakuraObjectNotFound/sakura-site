@@ -41,11 +41,11 @@ for name, rows in runs.items():
 print("B at break-even", 2 * 1000 - 1000)
 ```
 
-A spends 3,000 to deliver three fixes, or 1,000 each. B spends 2,600 to deliver two, or 1,300 each. B generates less across the batch and delivers one fewer fix. Looking solely at successful runs loses the 1,600 spent on its other two tickets. The ranking flips. On successful tickets alone, B uses 37.5% fewer output tokens. Including failed attempts, B uses 30% more per delivered fix.
+Read the second line, `B 2 2600 500.0 1300.0`. B delivers two fixes and generates 2,600 tokens in total. The 500 averages successful tickets alone. The 1,300 spreads the whole batch over those two fixes. For A, the last column is 3,000 divided by three, or 1,000. B generates less across the batch and delivers one fewer fix. Looking solely at successful runs loses the 1,600 spent on its other two tickets. The ranking flips. On successful tickets alone, B uses 37.5% fewer output tokens. Including failed attempts, B uses 30% more per delivered fix.
 
 ## Find the break-even point
 
-Keep B’s two successes fixed. Matching 1,000 per fix allows 2,000 in total. The successes already use 1,000. That leaves 1,000 for both failures together, a reduction of 600.
+The last line, `B at break-even 1000`, gives the combined allowance for both failures. Keep B’s two successes fixed. Matching 1,000 per fix allows 2,000 in total. The successes already use 1,000. That leaves 1,000 for both failures together, a reduction of 600.
 
 Another option is to raise the pass rate. Three fixes for the same 2,600 would cost about 866.7 each. Fix the acceptance rules and retry allowance per ticket. Add retries to the original ticket and count a success once. If every ticket fails, report zero successes and leave cost per delivery undefined.
 

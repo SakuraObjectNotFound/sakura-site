@@ -2,6 +2,7 @@
 title: "Java 启动训练漏跑了一步，怎么从日志里找到它？"
 description: "用 JDK 21 生成两份动态 CDS 归档，比较同一个词典类从共享归档和 JAR 加载时留下的日志。"
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["技术长文","Java","JVM","CDS"]
 featured: false
@@ -31,6 +32,8 @@ public class WarmTerms {
     }
 }
 ```
+
+先看一下目录名。这次在 Windows 上把 JAR 放在含中文的路径中，JDK 21 打印了 `Skipping WarmTerms: Unsupported location`。两份归档都生成了，词典类却都从 JAR 加载。遇到这条警告，把源文件单独复制到路径只含英文字母和数字的空目录，从编译开始重跑。旧归档不用搬过去。
 
 ```powershell
 javac WarmTerms.java

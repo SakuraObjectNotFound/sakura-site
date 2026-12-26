@@ -3,7 +3,7 @@ title: "Why a short Java string can exceed a UTF-8 byte limit"
 description: "The queue enforces a byte limit while the editor counts each Chinese character as one unit."
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-19"
+updatedDate: "2026-12-26"
 tags: ["Deep dives", "Java", "JDK 17"]
 featured: false
 draft: false
@@ -12,7 +12,9 @@ summaryZh: "消息队列按字节限长，界面的字符计数却把汉字记�
 
 The editor accepts one more character, 茶, but the message has only two bytes left. In UTF-8 that character requires three.
 
-## Java 17 · `java Demo.java`
+## Weigh three strings separately
+
+Save the code as `Demo.java` in UTF-8 in a new folder. Open a terminal there, check for JDK 17 with `java -version` and run `java -Dfile.encoding=UTF-8 Demo.java`. Expect 2, 3 and 4 on separate lines. Two sixes at the end can mean the compiler read the Chinese character and the emoji with the wrong encoding.
 
 ```java
 import java.nio.charset.*;
@@ -44,7 +46,7 @@ I specify the boundary before documenting a field. A nickname editor may care ab
 
 This site’s assistant packs a question, evidence and instructions into a list of messages. Its byte check measures that list after JSON serialisation. Checking the question alone misses instructions and evidence. If a provider limits the entire HTTP body, count the model name and other parameters as well.
 
-Save the next experiment as `Wire.java` and run `java Wire.java` with JDK 17. Fixed literals make it possible to account for every byte. Use a JSON library for real input.
+Save the next experiment as `Wire.java` and run `java -Dfile.encoding=UTF-8 Wire.java` with JDK 17. Fixed literals make it possible to account for every byte. Use a JSON library for real input.
 
 ```java
 import java.nio.charset.StandardCharsets;

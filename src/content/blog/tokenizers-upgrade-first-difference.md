@@ -2,6 +2,7 @@
 title: "Finding the first token ID that changed after an upgrade"
 description: "Compare exported ID sequences with a short Python script. Catch substitutions, shortened tails and empty results, then trace each difference to the input and configuration."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","Python","Tokenizers","Unicode"]
 featured: false
@@ -19,7 +20,7 @@ For an application that highlights search hits, this gives us two acceptance que
 
 ## Compare two offline exports
 
-Load the same tokenizer file in two isolated environments. Fix the settings for special tokens, truncation and maximum length. Give each input a stable key and export a list of integers per key. The invented IDs below test the comparison itself. Python 3 is the only dependency.
+Try the comparison first. Save the code as `compare_ids.py` and run `python compare_ids.py` with Python 3. The `old` and `new` dictionaries already contain two sets of invented IDs. You need only the standard library.
 
 ```python
 from itertools import zip_longest
@@ -40,7 +41,9 @@ new = {"a": [10, 41, 2], "b": [8], "c": [], "e": [17]}
 compare(old, new)
 ```
 
-The line `a 1 31 41` identifies a replacement at zero-based index 1. The line `b 1 2 None` identifies a missing final ID. Valid IDs here are integers, leaving `None` available as a sentinel. Two empty lists for c agree. Cases d and e each report a missing sample because they appear on only one side.
+The line `a 1 31 41` identifies a replacement at zero-based index 1. The line `b 1 2 None` identifies a missing final ID. Valid IDs here are integers, leaving `None` available as a sentinel. Both lists for c are empty, so c prints nothing. The last two lines both report `missing sample`. Check the dictionaries to see which side is missing each key. Only the old one has d and only the new one has e.
+
+For a real comparison, load the same tokenizer file in two isolated environments. Fix the settings for special tokens, truncation and maximum length. Give each input a stable key and export a list of integers per key.
 
 ## Follow a difference back to the text
 

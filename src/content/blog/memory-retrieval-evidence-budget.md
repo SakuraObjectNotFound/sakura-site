@@ -19,7 +19,7 @@ Hugging Face’s [recall-eval](https://huggingface.co/blog/recall-eval) locates 
 
 The notes record a proposal on Monday, approval on Tuesday, a deployment on Wednesday and a separate rule for icons on Thursday. Split the handover question in two. First, find the cache duration for product pages in either the approval or the deployment record. One of those records is enough for this part. Both the approval and deployment name 24 hours, so both go into `gold`.
 
-Run this small exercise in Python 3. Each ranking contains two messages. The first number after the list is the position of the earliest valid hit, with zero for a miss. The last number counts the characters in the two messages combined.
+Save the four notes and the loop together as `evidence.py` and run `python evidence.py` with Python 3. Each list contains two messages. The numbers after it give the rank of the first valid piece of evidence and the combined character count.
 
 ```python
 notes = {
@@ -36,7 +36,7 @@ for ranking in [["m1", "m3"], ["m2", "m4"], ["m4", "m1"]]:
 
 ## Read the results as a handover
 
-In the first pair you need the second message to find 24 hours. The second pair opens with the approval. Both hits in the third pair mention seven days. One covers icons and the other was a proposal. Two out of three rankings include evidence in the first two slots. Only one puts it first.
+In the first pair you need the second message to find 24 hours. The second pair opens with the approval. The last line ends in `0 62`. You read 62 characters and find no evidence. Both messages mention seven days. One covers icons and the other was a proposal. Two out of three rankings include evidence in the first two slots. Only one puts it first.
 
 Character count is a rough measure of reading effort. A model’s token count uses a different unit. Combining a whole week into a single result could earn a hit every time and still leave the next engineer reading the entire week.
 

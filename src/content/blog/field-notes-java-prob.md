@@ -16,17 +16,26 @@ Out of 100 requests, 60 finish within 200 ms, 30 fall in `(200, 500]` and 10 exc
 
 ## Put the condition in the Java method
 
-A zero denominator means we have no sample for the conditional rate. Put this method in a Java 17 class. Returning `OptionalDouble.empty()` lets the dashboard say “No slow requests”.
+A zero denominator means we have no sample for the conditional rate. Save this as `SlowRequests.java` and run `java SlowRequests.java` in the same directory with JDK 17. Expect `0.5`, `no sample` and `0.0` on separate lines. Returning `OptionalDouble.empty()` lets the dashboard say “No slow requests”.
 
 ```java
-static java.util.OptionalDouble severeAmongSlow(long[] millis) {
-    long slow = 0, severe = 0;
-    for (long ms : millis) {
-        if (ms > 200) slow++;
-        if (ms > 500) severe++;
+class SlowRequests {
+    static java.util.OptionalDouble severeAmongSlow(long[] millis) {
+        long slow = 0, severe = 0;
+        for (long ms : millis) {
+            if (ms > 200) slow++;
+            if (ms > 500) severe++;
+        }
+        return slow == 0 ? java.util.OptionalDouble.empty()
+                         : java.util.OptionalDouble.of((double) severe / slow);
     }
-    return slow == 0 ? java.util.OptionalDouble.empty()
-                     : java.util.OptionalDouble.of((double) severe / slow);
+
+    public static void main(String[] args) {
+        for (long[] sample : new long[][] {{200, 500, 501}, {200}, {500}}) {
+            var rate = severeAmongSlow(sample);
+            System.out.println(rate.isPresent() ? rate.getAsDouble() : "no sample");
+        }
+    }
 }
 ```
 

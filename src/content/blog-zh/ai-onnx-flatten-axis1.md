@@ -27,7 +27,7 @@ draft: false
 
 ## 复现实验
 
-下载 [onnx_lab.py](/labs/onnx_lab.py)，在同一目录安装依赖。各节可以单独运行。每次探测只把一个输入值加一，输出中的 `first` 指第一个改变的位置。
+下载 [onnx_lab.py](/labs/onnx_lab.py)，在同一目录安装依赖。这里用 Python 3.13。先在终端执行安装命令，再把同一节的 Python 代码按顺序存入 `check.py`，与下载的脚本放在一起，执行 `python check.py`。单独试第二段时也要在开头写上 `from onnx_lab import probe`。每次探测只把一个输入值加一，输出中的 `first` 指第一个改变的位置。
 
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5

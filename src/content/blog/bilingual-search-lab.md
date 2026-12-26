@@ -64,9 +64,19 @@ for mode in ("words", "meaning", "both"):
 
 ## Three correct answers, a different loser
 
-On Python 3.12.3 the term list alone gets one of four first positions right. The semantic list gets three. Fusion also gets three. Here are its top two results per query.
+Read the output in groups of five lines. Each group ends with a score for term search (`words`), semantic search (`meaning`) or fusion (`both`). You see up to two results per query. Only the first counts towards the score. Find the three `photo size` lines and check when B, the photo article, comes first.
 
 ```text
+ETag ['A', 'D']
+photo size ['C', 'D']
+queue full ['D', 'C']
+mouse lag []
+words 1 / 4
+ETag ['C', 'A']
+photo size ['B', 'C']
+queue full ['C', 'B']
+mouse lag ['D', 'C']
+meaning 3 / 4
 ETag ['A', 'C']
 photo size ['C', 'B']
 queue full ['C', 'D']

@@ -2,6 +2,7 @@
 title: "三行账单差了一分钱，沿着小数的计算过程查账"
 description: "把构造、排序、键的相等性和舍入时点放进同一份对账练习。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -72,7 +73,7 @@ for (var p : prices) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 8 行**
 
 ```text
 3
@@ -108,7 +109,7 @@ for (String id : java.util.List.of("A", "B")) {
 System.out.println(raw.size() + " " + last + " " + groups);
 ```
 
-**输出**
+**完整程序输出的第 4 行**
 
 ```text
 2 {2=B} {2=[A, B]}
@@ -137,7 +138,7 @@ for (String s : new String[]{"1.005", "1.005", "1.015"}) {
 System.out.println(shown + " " + raw + " " + raw.setScale(2, mode));
 ```
 
-**输出**
+**完整程序输出的第 4 行**
 
 ```text
 3.02 3.025 3.02

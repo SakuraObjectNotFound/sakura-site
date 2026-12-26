@@ -3,7 +3,7 @@ title: "How often will a compressed file exceed 8 MiB? A Java example"
 description: "Estimate the share of uploads above an inclusive 8 MiB limit and examine the assumptions of a lognormal model."
 pubDate: 2026-12-02
 firstPublished: 2026-12-12
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "Probability", "Commons Math"]
 featured: false
 draft: false
@@ -20,7 +20,7 @@ Both constructor arguments describe the logarithm of file size. The median gives
 
 ## Check the estimate in Java
 
-Save this as `Demo.java` and run `jbang Demo.java` with JDK 17. JBang downloads the dependencies listed at the top on the first run.
+Check that `java -version` shows 17. Save the code as `Demo.java`. Download [commons-math3-3.6.1.jar](https://repo.maven.apache.org/maven2/org/apache/commons/commons-math3/3.6.1/commons-math3-3.6.1.jar) into the same directory and run `java -cp "commons-math3-3.6.1.jar" Demo.java` there. The JDK treats `//DEPS` on the first line as a comment.
 ```java
 //DEPS org.apache.commons:commons-math3:3.6.1
 import org.apache.commons.math3.distribution.LogNormalDistribution;

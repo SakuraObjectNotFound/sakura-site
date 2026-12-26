@@ -23,7 +23,7 @@ Require a source for each board message, such as “Row 3 of the tariff adds 5 f
 
 ## Make the vote reproducible
 
-The Python 3 fixture uses invented answers. The budget caps generated tokens. Each board participant gets 80 for a note and 220 for a conclusion. In a live run, also count the input tokens spent reading other people’s notes.
+Save the code as `board_score.py` and run `python board_score.py` from that folder with Python 3. The four sets of quotes are already in `trials`. The script counts votes locally. It makes no model calls. Each board participant gets 80 tokens for a note and 220 for a conclusion.
 
 ```python
 from collections import Counter
@@ -46,7 +46,7 @@ for name, (answers, budget) in trials.items():
     print(name, budget, result, result == expected)
 ```
 
-The solo answer is 23. Independent voting selects 18. The board selects 23. The last row forces a tie and returns `None` for human inspection. These answers test the scorer. To compare actual systems, vary the weights and addresses and include irrelevant surcharges among the documents. Here 1,200 is the generation allowance per group. The board also requires participants to read each other’s messages. Include that input when comparing cost.
+Compare `vote 1200 18 False` with `board 1200 23 True`. Given the same generation budget, the independent vote selects 18 and the board picks the correct quote of 23. In `tie 1200 None False` each quote has two votes. `None` means there is no winner and a person needs to review the case. These answers test the scorer. To compare actual systems, vary the weights and addresses and include irrelevant surcharges among the documents. Here 1,200 is the generation allowance per group. The board also requires participants to read each other’s messages. Include that input when comparing cost.
 
 [Download the practice files](/downloads/java-ai-practice-20261220.zip) · `board_score.py`
 

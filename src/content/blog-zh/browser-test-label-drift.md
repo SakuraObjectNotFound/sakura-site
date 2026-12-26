@@ -47,7 +47,7 @@ with sync_playwright() as pw:
     browser.close()
 ```
 
-终端会显示 `matches 2`。选择操作使用[角色和可访问名称](https://playwright.dev/python/docs/locators)定位 Topic。第一个断言读取展示结果，第二个确认月份保留原值。输入控件的值改变和页面真正应用筛选是两件事。
+终端先显示 `matches 2`。这时脚本只数完了下拉框，还没选中任何一项。等程序正常结束，两条断言才都算通过。成功时不会另打一行“通过”。选择操作使用[角色和可访问名称](https://playwright.dev/python/docs/locators)定位 Topic。第一个断言读取展示结果，第二个确认月份保留原值。输入控件的值改变和页面真正应用筛选是两件事。
 
 ## 再给补丁出两道题
 

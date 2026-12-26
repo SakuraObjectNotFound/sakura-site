@@ -98,7 +98,7 @@ for (var queue : List.of(live, delayed)) {
 System.out.println(handler("quote", 1).equals(handler("quote", 2)));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 {current=3}
@@ -132,7 +132,7 @@ for (String id : List.of("O000123","O000124","o000123","O０００１２３"," O
 System.out.println(calls);
 ```
 
-**输出**
+**完整程序输出的第 3 至 8 行**
 
 ```text
 found
@@ -147,7 +147,7 @@ format
 
 订单号全程按字符串保存。若产品允许清理粘贴带来的首尾空格，就在入口明确处理并展示清理后的值。真实查询仍需限定在当前用户可见的订单内。
 
-完整示例 · `java-tool-required-argument/ToolRequiredArgument.java`
+完整示例 · `java-tool-required-argument/ToolRequiredArgument.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 ToolRequiredArgument.java`。
 
 <span id="case-release-lab-omitted-tool-parameters"></span>
 
@@ -186,7 +186,7 @@ for (String user : List.of("member","guest")) {
 System.out.println(cache.containsKey(new Quote("A","17","EUR","member",5)));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 true 900
@@ -215,7 +215,7 @@ System.out.println(preview(lines, "tea#9").equals(lines));
 System.out.println(lines);
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 [cake, tea]

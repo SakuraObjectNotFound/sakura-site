@@ -2,6 +2,7 @@
 title: "Tracing a wrong price tier from URL to lookup table"
 description: "Follow a product key and quantity from raw path and form input to an ordered price table."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -31,7 +32,7 @@ System.out.println(once.replace(' ', '_'));
 System.out.println(twice.replace(' ', '_'));
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 C%2B%2B+%26+Java
@@ -59,7 +60,7 @@ for (String s : new String[]{"/x%2Fy", "/x/y", "/x%252Fy"}) {
 }
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 1 /x%2Fy /x/y
@@ -92,7 +93,7 @@ for (int t : new int[]{1, 2, 4, 5, 6, 7, 10}) {
 }
 ```
 
-**Output**
+**Lines 4–10 of the full output**
 
 ```text
 1 gap
@@ -170,7 +171,7 @@ for (String dir : new String[]{"book/pages", "notes/pages"}) {
 }
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 book/img/a.png

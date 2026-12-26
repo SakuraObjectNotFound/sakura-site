@@ -2,6 +2,7 @@
 title: "生成结果变短了，怎样分清分数变化和速度变化"
 description: "从候选概率追到最后一个有效词元，用两条长度不同的输出检验计时方式。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering"]
 draft: false
@@ -29,7 +30,7 @@ for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 100 20.0 1100
@@ -96,7 +97,7 @@ for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 7.389 0.881
@@ -127,7 +128,7 @@ all.sort(java.util.Comparator.reverseOrder());
 System.out.println(all.size() + " " + all.subList(0,3));
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 local 98
@@ -160,7 +161,7 @@ for (double[] values : new double[][]{{1,3},{},{8}}) {
 System.out.println(total / count);
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 2.0

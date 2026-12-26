@@ -77,7 +77,7 @@ System.out.println(estimate);
 System.out.println(precision(0, 0).isPresent());
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 0.9
@@ -106,7 +106,7 @@ for (long price : new long[]{2, 3, 4}) {
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 17 13
@@ -138,7 +138,7 @@ for (double p : new double[]{0.5, 0.8, 0.2}) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 0.5 0.25
@@ -169,7 +169,7 @@ for (int start : new int[]{0, 4}) {
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 [yes, no, yes, no]
@@ -200,7 +200,7 @@ System.out.println(common.size() + "/" + live.size());
 System.out.println(disagree(Map.of("a","hold"), shadow));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 0

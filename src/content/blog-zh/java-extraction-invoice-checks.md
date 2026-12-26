@@ -328,7 +328,7 @@ System.out.println(next(1, after, "date"));
 System.out.println(next(1, "date", ""));
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 repair

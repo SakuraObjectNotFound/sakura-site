@@ -18,6 +18,8 @@ The [llama.cpp AMD dashboard guide](https://huggingface.co/blog/ggml-org/llamacp
 
 All rates here are invented. A processes 400 input tokens per second and B processes 1,000. Each generates 120 tokens. Our simplified estimate adds the two stages and leaves queueing, model loading and caching for the live test.
 
+Save the code as `speed_mix.py` and run `python speed_mix.py` with Python 3. Each pair in `profiles` gives input speed and then generation speed, both in tokens per second. The script uses these numbers directly, so there is no model to load.
+
 ```python
 def seconds(inputs, outputs, prompt_rate, generate_rate):
     return inputs / prompt_rate + outputs / generate_rate
@@ -28,6 +30,8 @@ for n in (100, 1000, 5000):
              for k, v in profiles.items()}
     print(n, times)
 ```
+
+Look for `1000 {'A': 4.0, 'B': 4.0}` on the second line. The first number is the input length. The two values in braces are times in seconds. Here are the same three lines as a table.
 
 | Input tokens | Seconds on A | Seconds on B |
 | --- | --- | --- |

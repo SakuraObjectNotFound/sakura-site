@@ -42,7 +42,7 @@ System.out.println(suffix(Collections.max(available), complete));
 System.out.println(through + " " + suffix(through, complete));
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 [7]
@@ -73,7 +73,7 @@ for (var stream : List.of(List.of(10,11,12), List.of(12,13), List.of(11,11,12)))
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 11 12
@@ -102,7 +102,7 @@ System.out.println(render(parts));
 System.out.println(render(parts.stream().map(p -> state.getOrDefault(p, p)).toList()));
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 Original [image] Detail [image] Compare.
@@ -133,7 +133,7 @@ for (int[] costs : new int[][]{{2,9,3}, {2,9,11}, {2,7,3}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 [last] 7
@@ -213,7 +213,7 @@ long total = huge.get(0) + huge.get(1);
 System.out.println((total <= 16) + " " + fits(huge, 16));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 true

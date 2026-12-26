@@ -28,7 +28,7 @@ Use the same inventory and order state in both languages. This round compares ac
 
 ## Reveal the simulated results
 
-Each row contains an ID, the expected action, the Chinese result and the English result. Run `paired_cases.py` with Python 3.
+Each row in `cases` contains an ID, the expected action, the Chinese result and the English result. Save the script as `paired_cases.py` and run `python paired_cases.py` with Python 3.
 
 ```python
 from collections import Counter
@@ -48,7 +48,7 @@ for key, expected, zh, en in cases:
 print("both", counts[True, True], "of", len(cases))
 ```
 
-The program lists C and D and finishes with `both 2 of 4`. Each language scores 75%. Only 50% of the intents pass in both languages. Look first at C. The customer asked about return postage and the Chinese reply chose cancel. If a system were to act on those labels, I’d intercept C before worrying about the hold on D. Exactly one language passes on C and D. That is `2 / 4 = 50%`, which happens to equal the joint pass rate. Add a fifth order requesting a split. Suppose the Chinese output is `cancel` and the English output is `hold`. Both miss the expected label, `split`. Each rate now has a denominator of five and a numerator of two.
+The script lists orders where exactly one language passed. In `C cancel quote` the ID is followed by the Chinese and English choices. The expected action is omitted. Next come `D split hold` and the summary, `both 2 of 4`. Each language scores 75%. Only 50% of the intents pass in both languages. Look first at C. The customer asked about return postage and the Chinese reply chose cancel. If a system were to act on those labels, I’d intercept C before worrying about the hold on D. Exactly one language passes on C and D. That is `2 / 4 = 50%`, which happens to equal the joint pass rate. Add a fifth order requesting a split. Suppose the Chinese output is `cancel` and the English output is `hold`. Both miss the expected label, `split`. Each rate now has a denominator of five and a numerator of two.
 
 To test execution in a later round, connect mock tools, reset the order for each run and score the calls in the log. Then ask for a customer reply and grade tone and clarity of commitments separately. Flag unauthorised actions even when the reply is polite.
 

@@ -2,6 +2,7 @@
 title: "MCP 消息分两次送达，5 字节的上限该在哪里查？"
 description: "把一个汉字拆到两个片段中，检查消息总长度、UTF-8 解码时机和恰好等于上限的情况。"
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["技术长文","Java","MCP","UTF-8"]
 featured: false
@@ -16,7 +17,7 @@ LangChain4j 的 [1.11.13](https://github.com/langchain4j/langchain4j/releases/ta
 
 这里有三个 Unicode 码点、五个 UTF-8 字节。按十六进制把字节列出来，得到 `41 E7 8C AB 42`。在第二个字节后拆开，左边长 2，右边长 3。猫字占了中间三个字节，任何一边单独解码都得不到完整的字。
 
-保存为 `MessageWindow.java`，用 JDK 17 运行 `java MessageWindow.java`。
+保存为 `MessageWindow.java`，用 JDK 17 运行 `java -Dfile.encoding=UTF-8 MessageWindow.java`。
 
 ```java
 import java.io.*;

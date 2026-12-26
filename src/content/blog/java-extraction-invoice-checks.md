@@ -329,7 +329,7 @@ System.out.println(next(1, after, "date"));
 System.out.println(next(1, "date", ""));
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 repair

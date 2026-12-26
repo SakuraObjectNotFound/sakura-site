@@ -48,7 +48,7 @@ with sync_playwright() as pw:
     browser.close()
 ```
 
-The terminal reports `matches 2`. The selection uses [role and accessible name](https://playwright.dev/python/docs/locators) to find Topic. The first assertion reads the displayed result. The second confirms that the month stayed put. A changed input value and an applied filter are separate events.
+The terminal prints `matches 2` before the script selects anything. Wait for the process to finish successfully. That tells you both assertions passed. There is no separate success message. The selection uses [role and accessible name](https://playwright.dev/python/docs/locators) to find Topic. The first assertion reads the displayed result. The second confirms that the month stayed put. A changed input value and an applied filter are separate events.
 
 ## Give the patch two extra trials
 

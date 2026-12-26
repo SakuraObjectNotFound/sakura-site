@@ -93,6 +93,8 @@ A training machine pinned to an older Transformers release can fail before the f
 
 Install the oldest combination your project explicitly supports in an empty environment and keep the resolved package versions. Run the import probe below. If it succeeds, load a small archived model and its matching adapter from disk. Repeat in your usual environment. Keep the failing stage alongside the exception so that missing fixture files are distinguishable from package incompatibility.
 
+To try just the import check, run `python -m venv .venv` in an empty folder. For the following commands use `.venv\Scripts\python.exe` on Windows or `.venv/bin/python` on macOS or Linux in place of `python`. Run `python -m pip install peft==0.18.1 transformers==4.57.6 torch==2.9.1`. Save the code as `versions.py` and run `python versions.py`. On Windows with Python 3.13 this printed `0.18.1 4.57.6`. This downloads PyTorch and checks only that the modules import together.
+
 ```python
 import peft
 import transformers

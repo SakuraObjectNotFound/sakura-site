@@ -71,7 +71,7 @@ for (int[] order : new int[][]{{2,3,39,40}, {2,39,3,40}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 5 行**
 
 ```text
 86 2
@@ -99,7 +99,7 @@ System.out.println(sum / 4 + " " + sum / means.length);
 System.out.println((16 + 16 + 4 * 4) / 36.0);
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 48
@@ -134,7 +134,7 @@ for (int row = 0; row < doc.length; row++) {
 System.out.println(visible);
 ```
 
-**输出**
+**完整程序输出的第 4 至 9 行**
 
 ```text
 #....
@@ -165,7 +165,7 @@ for (long b : new long[]{packed, rectangle, rectangle - packed})
     System.out.println(b / (1L << 20) + " MiB");
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 40 MiB
@@ -196,7 +196,7 @@ for (int extra : new int[]{0, 1, 3, 4}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 16 4 48

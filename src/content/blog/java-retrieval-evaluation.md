@@ -81,7 +81,7 @@ for (boolean[] run : runs) {
 }
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 {abstained=2, check-content=3}
@@ -112,7 +112,7 @@ for (var ids : List.of(List.of("A","B","x","y"), List.of("A","x","y","B"),
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 1.0 2
@@ -142,7 +142,7 @@ for (int k : new int[]{1, 3, 4}) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 true 1 false
@@ -173,7 +173,7 @@ for (var small : List.of(List.of(true,false), List.of(true,true), List.<Boolean>
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 2 0.650 0.794
@@ -203,7 +203,7 @@ System.out.println(lost);
 System.out.println(gained);
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 1
@@ -232,7 +232,7 @@ for (var row : List.of(List.of("B","sends","A"), List.of("A","ships","B"))) {
 }
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 1.0 false

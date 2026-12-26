@@ -80,7 +80,7 @@ for (boolean[] run : runs) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 {abstained=2, check-content=3}
@@ -111,7 +111,7 @@ for (var ids : List.of(List.of("A","B","x","y"), List.of("A","x","y","B"),
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 1.0 2
@@ -141,7 +141,7 @@ for (int k : new int[]{1, 3, 4}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 true 1 false
@@ -172,7 +172,7 @@ for (var small : List.of(List.of(true,false), List.of(true,true), List.<Boolean>
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 2 0.650 0.794
@@ -202,7 +202,7 @@ System.out.println(lost);
 System.out.println(gained);
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 1
@@ -231,7 +231,7 @@ for (var row : List.of(List.of("B","sends","A"), List.of("A","ships","B"))) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 1.0 false

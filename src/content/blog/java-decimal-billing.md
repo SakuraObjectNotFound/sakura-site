@@ -2,6 +2,7 @@
 title: "Tracing a one-cent discrepancy through a decimal bill"
 description: "Reconcile construction, sorting, key equality and rounding in one billing exercise."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -73,7 +74,7 @@ for (var p : prices) {
 }
 ```
 
-**Output**
+**Lines 4–8 of the full output**
 
 ```text
 3
@@ -109,7 +110,7 @@ for (String id : java.util.List.of("A", "B")) {
 System.out.println(raw.size() + " " + last + " " + groups);
 ```
 
-**Output**
+**Line 4 of the full output**
 
 ```text
 2 {2=B} {2=[A, B]}
@@ -138,7 +139,7 @@ for (String s : new String[]{"1.005", "1.005", "1.015"}) {
 System.out.println(shown + " " + raw + " " + raw.setScale(2, mode));
 ```
 
-**Output**
+**Line 4 of the full output**
 
 ```text
 3.02 3.025 3.02

@@ -99,7 +99,7 @@ for (var queue : List.of(live, delayed)) {
 System.out.println(handler("quote", 1).equals(handler("quote", 2)));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 {current=3}
@@ -133,7 +133,7 @@ for (String id : List.of("O000123","O000124","o000123","O０００１２３"," O
 System.out.println(calls);
 ```
 
-**Output**
+**Lines 3–8 of the full output**
 
 ```text
 found
@@ -148,7 +148,7 @@ The six digits may start with zeros. The second input is well formed but absent 
 
 Keep IDs as strings throughout. If surrounding whitespace from pasted text is allowed, trim explicitly at entry and show the normalized value. Scope real lookups to orders visible to the current user.
 
-Complete example · `java-tool-required-argument/ToolRequiredArgument.java`
+Complete example · `java-tool-required-argument/ToolRequiredArgument.java` In that folder run `java -Dfile.encoding=UTF-8 ToolRequiredArgument.java`.
 
 <span id="case-release-lab-omitted-tool-parameters"></span>
 
@@ -187,7 +187,7 @@ for (String user : List.of("member","guest")) {
 System.out.println(cache.containsKey(new Quote("A","17","EUR","member",5)));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 true 900
@@ -216,7 +216,7 @@ System.out.println(preview(lines, "tea#9").equals(lines));
 System.out.println(lines);
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 [cake, tea]

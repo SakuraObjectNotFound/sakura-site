@@ -17,6 +17,8 @@ draft: false
 
 下面的速率全是教学假设。A 每秒读 400 个 token，B 每秒读 1000 个。每次固定生成 120 个 token。简化模型把两阶段用时相加，暂时忽略排队、加载和缓存。
 
+把代码存成 `speed_mix.py`，用 Python 3 执行 `python speed_mix.py`。`profiles` 里每对数字依次是读入速度和生成速度，单位都是 token/秒。程序代入这两组数就能算出时间，不用加载模型。
+
 ```python
 def seconds(inputs, outputs, prompt_rate, generate_rate):
     return inputs / prompt_rate + outputs / generate_rate
@@ -27,6 +29,8 @@ for n in (100, 1000, 5000):
              for k, v in profiles.items()}
     print(n, times)
 ```
+
+第二行应该是 `1000 {'A': 4.0, 'B': 4.0}`。开头的 1000 是输入长度，花括号里是两台机器各自的秒数。三行结果排成表，就能看出哪一行换了赢家。
 
 | 输入长度 | A 的秒数 | B 的秒数 |
 | --- | --- | --- |

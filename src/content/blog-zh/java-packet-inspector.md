@@ -2,6 +2,7 @@
 title: "读懂四个字节的设备报文"
 description: "用定宽日志、位计数、无符号编号与 Base64 长度交叉核对同一组字节。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -68,7 +69,7 @@ System.out.println(Integer.toHexString(field) + " " + Integer.bitCount(field));
 System.out.println(Integer.bitCount(field ^ 0x81));
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 ffffff80 25
@@ -96,7 +97,7 @@ for (int id : ids)
 System.out.println(Integer.compareUnsigned(Integer.MIN_VALUE, Integer.MAX_VALUE));
 ```
 
-**输出**
+**完整程序输出的第 4 至 8 行**
 
 ```text
 2147483648
@@ -127,7 +128,7 @@ for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 8 行**
 
 ```text
 1 QQ== 1
@@ -141,7 +142,7 @@ for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {
 
 导出前我会测 5、6、7 字节，预期宽度为 8、8、12。若还要拼接前缀，先从字段宽度扣掉它，再把剩余格数向下取整到四的倍数。
 
-完整示例 · `java-workshop-base64-len/Demo.java`
+完整示例 · `java-workshop-base64-len/Demo.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 Demo.java`。末行开头应是 9。若是 15，先查文件编码，再查 Base64 的算法。
 
 ## 参考资料
 

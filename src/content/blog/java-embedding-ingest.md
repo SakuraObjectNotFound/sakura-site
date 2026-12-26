@@ -71,7 +71,7 @@ System.out.println(retry);
 System.out.println(batches(retry.size(), 3));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 [0..4, 4..8, 8..10]
@@ -101,7 +101,7 @@ for (int j = 0; j < file.length; j++) {
 }
 ```
 
-**Output**
+**Lines 3–7 of the full output**
 
 ```text
 1 ok
@@ -138,7 +138,7 @@ System.out.println(Arrays.toString(first));
 System.out.println(Arrays.toString(every));
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 [2, 0, 1]
@@ -165,7 +165,7 @@ for (double[] point : new double[][]{{0,3}, {-2,0}, {0,0}, {6,8}}) {
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 0.0 0.0
@@ -197,7 +197,7 @@ for (double q : new double[]{0, 9}) {
 }
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 0.0 9.0

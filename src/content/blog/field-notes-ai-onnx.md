@@ -16,6 +16,8 @@ A retriever scores three passages `-1, 0, 1`. After a keyword is added to the mi
 
 Exponentiate the three scores and divide each result by their sum. The sum starts at about 4.08616 and rises to about 5.80444. The first numerator stays fixed while its divisor grows. With very large scores, subtract the row maximum from each score before exponentiating. The same factor scales numerator and denominator, preserving the probabilities while avoiding overflow from large positive exponents.
 
+Python 3’s built-in `math` module is enough for this step. Save the code as `scores.py` and run `python scores.py`. The two rows show the probabilities before and after the edit. Compare their first entries before opening the ONNX example.
+
 ```python
 from math import exp
 

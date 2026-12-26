@@ -2,6 +2,7 @@
 title: "Shorter generations can fool a decoding benchmark"
 description: "Follow candidate scores to the last useful token and compare two timing conventions."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI Engineering"]
 draft: false
@@ -30,7 +31,7 @@ for (int[] r : new int[][]{{100,1100,21},{5100,6100,21},{300,300,1}}) {
 }
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 100 20.0 1100
@@ -97,7 +98,7 @@ for (double[] scores : new double[][]{{3,1}, {13,11}, {13,11,13}}) {
 }
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 7.389 0.881
@@ -128,7 +129,7 @@ all.sort(java.util.Comparator.reverseOrder());
 System.out.println(all.size() + " " + all.subList(0,3));
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 local 98
@@ -161,7 +162,7 @@ for (double[] values : new double[][]{{1,3},{},{8}}) {
 System.out.println(total / count);
 ```
 
-**Output**
+**Lines 4–7 of the full output**
 
 ```text
 2.0

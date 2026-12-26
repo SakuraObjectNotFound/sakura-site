@@ -83,7 +83,7 @@ for (String id : conflicts) replies.put(id, "CONFLICT");
 System.out.println(ordered(ids, replies));
 ```
 
-**输出**
+**完整程序输出的第 3 行**
 
 ```text
 [CONFLICT, 3, PENDING]
@@ -111,7 +111,7 @@ for (var response : List.of(new Response(200,0), new Response(200,2),
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 empty-list
@@ -142,7 +142,7 @@ System.out.println(changed.stream().filter(id -> id.compareTo(last) > 0).limit(2
 System.out.println(nextOffset(offset, 2, changed.size()));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 [D, E]
@@ -172,7 +172,7 @@ System.out.println(project(Map.of("status","waiting")));
 System.out.println(project(Map.of("eta","")));
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 true
@@ -201,7 +201,7 @@ for (String s : List.of("😀!", "\u00e9!", "e\u0301!")) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 😀 2 1 U+1F600
@@ -213,7 +213,7 @@ e 1 1 U+0065
 
 界面摘要若要求保留完整可见字符，按字素簇边界截取并测组合符和多码点表情。模型预算另用目标分词器测量，把省略号和外层格式也算进去。
 
-完整示例 · `java-tool-truncate/ToolTruncate.java`
+完整示例 · `java-tool-truncate/ToolTruncate.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 ToolTruncate.java`。第二行留空也算一行。遇到断言失败，先确认文件里的花朵没有变成乱码。
 
 ## 参考资料
 

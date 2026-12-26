@@ -41,7 +41,7 @@ for i, order in enumerate(orders):
 
 ## Start the interview with order three
 
-Run `python review_case.py`. The first two rows end in `True`. The last ends in `False`. In the third order the old code preserves an empty string. The expression with `or` continues evaluating and prints Lin.
+For your own check, save the whole block, including the orders and the loop, as `review_case.py`. Run `python review_case.py`. The first two rows end in `True`. The final row reads `2 '' 'Lin' False`. Index 2 is the third order. The old code preserves the empty string and the proposed code fills in Lin.
 
 A useful ticket might read, “The order contains an empty alias. The proposed label displays the sender’s name. The contract requires a blank label here. The regression check is `assert proposed_label(orders[2]) == ""`.”
 

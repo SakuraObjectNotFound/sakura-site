@@ -79,7 +79,7 @@ for (int overlap : new int[]{32, 128}) {
 }
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 0..128
@@ -107,7 +107,7 @@ int inserted = 25;
 System.out.println((20 + inserted) + " " + inserted/20.0);
 ```
 
-**Output**
+**Lines 4–5 of the full output**
 
 ```text
 25.51% 2.00%

@@ -40,7 +40,7 @@ for i, order in enumerate(orders):
 
 ## 从第三个订单开始面试
 
-运行 `python review_case.py`。前两行末尾是 `True`，最后一行是 `False`。第三个订单里，旧逻辑保留空字符串，新逻辑遇到空字符串会继续求值，打印出了 Lin。
+轮到你复查时，把订单列表和循环也一起保存到 `review_case.py`，执行 `python review_case.py`。前两行末尾都是 `True`。最后一行 `2 '' 'Lin' False` 里的 2 是从零开始的下标，对应第三个订单。旧逻辑保留了空字符串，新逻辑却填进了 Lin。
 
 一张足够清楚的工单可以这样写。“订单有 alias 字段且值为空。标签生成时回填了姓名。按当前约定应保留空白。回归断言为 `assert proposed_label(orders[2]) == ""`。”
 

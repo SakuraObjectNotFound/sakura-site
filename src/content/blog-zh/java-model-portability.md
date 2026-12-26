@@ -92,6 +92,8 @@ ONNX Runtime 的 WebGPU 插件 0.6.0 增加了 IsNaN 和 IsInf 等内核。两�
 
 选用项目自己声明支持的一组最低版本，在空环境中安装，并把求解得到的实际版本写到日志。随后执行下方导入探针。若导入成功，再从本地已归档的小模型及适配器完成一次装载。以项目日常使用的版本重跑同一流程。记录失败发生在哪个步骤，避免把缺失的本地权重误判为版本不兼容。
 
+手头没有训练项目也能先验导入。在空目录执行 `python -m venv .venv`。Windows 用 `.venv\Scripts\python.exe`，macOS 和 Linux 用 `.venv/bin/python`。以下用 `python` 代指这条路径。先运行 `python -m pip install peft==0.18.1 transformers==4.57.6 torch==2.9.1`，再把下方代码存为 `versions.py`，执行 `python versions.py`。本次在 Windows 的 Python 3.13 中得到 `0.18.1 4.57.6`。这一步需要下载 PyTorch，只检查模块能否一起导入。
+
 ```python
 import peft
 import transformers

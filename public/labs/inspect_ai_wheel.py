@@ -17,11 +17,21 @@ def inspect_wheel(path: Path, symbol: str | None) -> None:
                 print("Requires-Dist", dependency)
             return
 
+        # A wheel may put importable modules in its installation scheme
+        # directories. The distribution and version are not part of the import.
+        names = set(wheel.namelist())
+        roots = [""] + sorted({
+            "/".join(parts[:2]) + "/"
+            for entry in names
+            if len(parts := entry.split("/")) > 2 and parts[0].endswith(".data")
+            and parts[1] in {"purelib", "platlib"}
+        })
         parts = symbol.split(".")
         for depth in range(len(parts) - 1, 0, -1):
             module = "/".join(parts[:depth])
-            for filename in (module + ".py", module + "/__init__.py"):
-                if filename not in wheel.namelist():
+            paths = (module + ".py", module + "/__init__.py")
+            for filename in (root + path for root in roots for path in paths):
+                if filename not in names:
                     continue
                 node = ast.parse(wheel.read(filename))
                 for name in parts[depth:]:

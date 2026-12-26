@@ -1,45 +1,40 @@
 ---
-title: "tritonclient 2.65.0 · InferenceServerClient.load_model appears in the wheel"
-description: "tritonclient 2.65.0 defines InferenceServerClient.load_model. The same path in 2.64.0 has no matching definition. Two roll calls at the same path. Only the new release answers."
+title: "tritonclient 2.65.0 · Did the load_model parameters change?"
+description: "The tritonclient 2.64.0 and 2.65.0 wheels both define load_model. Compare the same import path to see that the parameters and defaults agree."
 pubDate: 2026-02-04
 firstPublished: 2026-12-12
 ai: {"kind": "news", "eventDate": "2026-02-03", "source": "https://pypi.org/project/tritonclient/2.65.0/#files", "publisher": "tritonclient · PyPI"}
 tags: ["AI News", "AI Tooling", "Training and inference"]
 featured: false
 draft: false
-summaryZh: "tritonclient 2.64.0 → 2.65.0，新版源码里找到了 InferenceServerClient.load_model，旧包同一路径没有对应定义。同一路径两次点名，只有新版答了到。"
-updatedDate: 2026-12-12
+summaryZh: "tritonclient 2.64.0 和 2.65.0 都有 load_model。发行包目录包含版本号，用同一个 Python 模块名检查，两个版本的形参和默认值一致。"
+updatedDate: "2026-12-26"
 ---
 
-## Comparing 2.64.0 with 2.65.0
+## One method in two wheels
 
-The inspected source contains a definition for `tritonclient-2.65.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model` in 2.65.0. The corresponding path in the other wheel has no matching definition.
+Compare `tritonclient.grpc.aio.InferenceServerClient.load_model`. The wheel directory includes a version number. Use the import name in both commands so a directory change cannot make an existing method look new.
 
-Named parameters: `model_name`, `headers`, `config`, `files`, `client_timeout`
+| Version | Source | Parameters |
+| --- | --- | --- |
+| 2.64.0 | `tritonclient-2.64.0.data/purelib/tritonclient/grpc/aio/__init__.py` | `self, model_name, headers=None, config=None, files=None, client_timeout=None` |
+| 2.65.0 | `tritonclient-2.65.0.data/purelib/tritonclient/grpc/aio/__init__.py` | `self, model_name, headers=None, config=None, files=None, client_timeout=None` |
 
-Parameters with no declared default include `model_name`.
-
-## Inspect both wheels
-
-The comparison uses `tritonclient-2.64.0-py3-none-any.whl` and `tritonclient-2.65.0-py3-none-any.whl`. Findings refer to Python source or metadata in those specific artifacts.
+Both calls require `model_name`. The four optional arguments default to `None`.
 
 ```shell
-python inspect_ai_wheel.py "tritonclient-2.64.0-py3-none-any.whl" "tritonclient-2.65.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model"
-python inspect_ai_wheel.py "tritonclient-2.65.0-py3-none-any.whl" "tritonclient-2.65.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model"
+python inspect_ai_wheel.py "tritonclient-2.64.0-py3-none-any.whl" "tritonclient.grpc.aio.InferenceServerClient.load_model"
+python inspect_ai_wheel.py "tritonclient-2.65.0-py3-none-any.whl" "tritonclient.grpc.aio.InferenceServerClient.load_model"
 ```
 
 [PyPI · 2.64.0 · 2025-12-24](https://pypi.org/project/tritonclient/2.64.0/#files) · [PyPI · 2.65.0 · 2026-02-03](https://pypi.org/project/tritonclient/2.65.0/#files)
-
-## A regression check for your project
-
-In two separate environments, follow the import path your application uses to reach `load_model`. Record which object each release exposes there. If the lookup succeeds, inspect its signature before running an example with local data.
 
 [This month in AI](/ai/month/2026-02/)
 
 ## Reflections
 
-The 2.65.0 source contains an async definition for `tritonclient-2.65.0.data.purelib.tritonclient.grpc.aio.InferenceServerClient.load_model`. The scan found none at that path in 2.64.0. I would try the import used by the application to check whether the public entry point redirects the call.
+I nearly put “new” in my upgrade notes. The directory names differ right at the start, yet every argument on the line below matches.
 
 ## A question to consider
 
-If a project supports both 2.64.0 and 2.65.0, where should it check whether `load_model` is available?
+With the same third line in both outputs, what would you still need to test about timeouts?

@@ -78,7 +78,7 @@ for (int overlap : new int[]{32, 128}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 0..128
@@ -106,7 +106,7 @@ int inserted = 25;
 System.out.println((20 + inserted) + " " + inserted/20.0);
 ```
 
-**输出**
+**完整程序输出的第 4 至 5 行**
 
 ```text
 25.51% 2.00%

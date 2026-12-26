@@ -39,7 +39,7 @@ for (long now : new long[]{29,29,30}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 true true true
@@ -69,7 +69,7 @@ System.out.println(refreshed + " " + append(revision, refreshed));
 System.out.println(revision.get());
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 true
@@ -99,7 +99,7 @@ for (long event : new long[]{99,100,101}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 99 true true
@@ -179,7 +179,7 @@ for (String status : List.of("running", "complete", "failed")) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 8 行**
 
 ```text
 running 2 attach

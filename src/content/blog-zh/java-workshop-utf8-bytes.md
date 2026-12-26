@@ -3,7 +3,7 @@ title: "Java 字符串没超长，UTF-8 消息为什么被退回？"
 description: "消息队列按字节限长，界面的字符计数却把汉字记作一个单位。"
 pubDate: 2026-10-11
 firstPublished: 2026-12-12
-updatedDate: "2026-12-19"
+updatedDate: "2026-12-26"
 tags: ["技术长文", "Java", "JDK 17"]
 featured: false
 draft: false
@@ -11,7 +11,9 @@ draft: false
 
 消息只剩两个字节的额度，编辑器里还能键入一个“茶”字。发送时它需要三个 UTF-8 字节，已经超限。
 
-## Java 17 · `java Demo.java`
+## 先把三个字符串分别称重
+
+新建一个目录，把下面的代码以 UTF-8 保存成 `Demo.java`。在该目录打开终端，先用 `java -version` 确认 JDK 17，再执行 `java -Dfile.encoding=UTF-8 Demo.java`。输出应是 2、3、4，各占一行。若中间两行都成了 6，编译器可能已经把源码里的中文和表情读错了。
 
 ```java
 import java.nio.charset.*;
@@ -43,7 +45,7 @@ class Demo {
 
 我们给本站助手组装请求时，把问题、证据和指令打包进消息列表。限制施加在消息列表序列化后的 UTF-8 字节上。我特别在意这个位置，因为只检查用户输入，最容易漏掉系统指令和证据。若上游限制针对整个 HTTP 请求体，最终还得把模型名和其他参数也一起称。
 
-下面再做一个小实验。把代码保存为 `Wire.java`，用 JDK 17 运行 `java Wire.java`。为了让每一个字节都能数出来，这里只用了固定字面量。真实输入交给 JSON 库处理。
+下面再做一个小实验。把代码保存为 `Wire.java`，用 JDK 17 运行 `java -Dfile.encoding=UTF-8 Wire.java`。为了让每一个字节都能数出来，这里只用了固定字面量。真实输入交给 JSON 库处理。
 
 ```java
 import java.nio.charset.StandardCharsets;

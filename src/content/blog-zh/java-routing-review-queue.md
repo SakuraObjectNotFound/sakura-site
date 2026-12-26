@@ -2,6 +2,7 @@
 title: "工单该交给谁？给自动分派留一条人工通道"
 description: "从允许的标签到分数差和升级条件，用一张混合诉求的工单考验分派规则。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Structured Output", "Decision Models"]
 draft: false
@@ -74,7 +75,7 @@ for (String raw : new String[]{"B", " B ", "d", "R", "R", ""}) {
 System.out.println(unknown);
 ```
 
-**输出**
+**完整程序输出的第 3 行**
 
 ```text
 {(empty)=1, R=2, d=1}
@@ -101,7 +102,7 @@ for (Grade g : List.of(new Grade(true,1,3), new Grade(true,2,2),
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 4 false
@@ -134,7 +135,7 @@ System.out.println(majority(new ArrayList<>(first.values())));
 System.out.println(majority(List.of("allow","hold")));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 allow
@@ -162,7 +163,7 @@ for (int[] pair : new int[][]{{90,80}, {12,2}, {80,90}, {101,70}}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 true true
@@ -195,7 +196,7 @@ for (long amount : new long[]{99999, 100000, 100001}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 4 行**
 
 ```text
 100000 two-reviewers review

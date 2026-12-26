@@ -92,7 +92,7 @@ for (String s : new String[]{"1.250", "1.255", "21474836.47", "21474836.48"}) {
 }
 ```
 
-**Additional output**
+**Lines 4–7 of the full output**
 
 ```text
 125

@@ -28,7 +28,7 @@ The final fixture uses a different input shape and omits the axis. Work out a fr
 
 ## Running the tests
 
-Save [onnx_lab.py](/labs/onnx_lab.py) in your working directory and install the dependencies below. Each section runs independently. A probe adds one to a single input value. The `first` field locates the first output that changed.
+Save [onnx_lab.py](/labs/onnx_lab.py) in your working directory and install the dependencies below. Use Python 3.13. Run the installation command in a terminal. Save the Python blocks from one section in order in `check.py` alongside the helper, then run `python check.py`. To try just the second block, include `from onnx_lab import probe` at the top. A probe adds one to a single input value. The `first` field locates the first output that changed.
 
 ```shell
 python -m pip install onnx==1.18.0 numpy==2.2.6 protobuf==5.29.5

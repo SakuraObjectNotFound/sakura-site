@@ -37,7 +37,7 @@ for shared in (True, False):
         print(shared, route, [call(v, "parcel 17") for v in route])
 ```
 
-The first two lines use a faulty shared key. ABA returns hold three times. BAB returns send three times. Including the revision in the key restores the expected sequences in the last two lines.
+The `True` in the first column means the versions share a cache key. To judge the result, read the three actions that follow. ABA returns hold three times. BAB returns send three times. Including the revision in the key restores the expected sequences in the last two lines.
 
 Order matters. If B returns hold during ABA, a faulty B implementation could explain it. Starting with B and getting send rules out a B that always returns hold. Use hit logs to locate the layer reusing the answer.
 

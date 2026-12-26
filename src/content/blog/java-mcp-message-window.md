@@ -2,6 +2,7 @@
 title: "Where to enforce a five-byte limit on a fragmented MCP message"
 description: "Split a Chinese character across two fragments to test message size, UTF-8 decoding and the exact boundary."
 pubDate: "2026-12-21"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-21"
 tags: ["Engineering","Java","MCP","UTF-8"]
 featured: false
@@ -17,7 +18,7 @@ The LangChain4j [1.11.13](https://github.com/langchain4j/langchain4j/releases/ta
 
 There are three Unicode code points and five UTF-8 bytes here. In hex they read `41 E7 8C AB 42`. Split after the second byte and the pieces have lengths two and three. The middle character occupies three bytes, straddling the cut.
 
-Save as `MessageWindow.java` and run `java MessageWindow.java` with JDK 17.
+Save as `MessageWindow.java` and run `java -Dfile.encoding=UTF-8 MessageWindow.java` with JDK 17.
 
 ```java
 import java.io.*;

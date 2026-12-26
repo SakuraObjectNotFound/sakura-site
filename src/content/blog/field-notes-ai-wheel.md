@@ -13,7 +13,7 @@ An [accelerate release record](/labs/ai-wheel/?case=ai-wheel-accelerate-1-13-0) 
 
 ## Start with a binding test
 
-These three local functions model changes to a signature. The names and defaults are illustrative. Run them with Python 3.10 or later.
+These three local functions model changes to a signature. The names and defaults are illustrative. Save the code as `bind_test.py` and run `python bind_test.py` with Python 3.10 or later. The `demo/` directory need not exist. `bind` only checks whether the arguments fit the signature.
 
 ```python
 from inspect import signature
@@ -36,7 +36,7 @@ optional OK
 required check arguments
 ```
 
-Every call supplies a directory alone. The second signature accepts it. The third requires a value for `cache`. If your project usually calls `load(path, True)`, try adding `True` as a second positional argument. Parameters after the star require a keyword.
+Expect `check arguments` on the third line. Each binding supplies just a directory name. The second signature accepts it. The third requires a value for `cache`. If your project usually calls `load(path, True)`, try adding `True` as a second positional argument. Parameters after the star require a keyword.
 
 Try two more versions of the arguments to `bind` inside the loop. Start from the original script each time. A pass here means the arguments fit the signature.
 

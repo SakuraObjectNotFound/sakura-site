@@ -40,7 +40,7 @@ for (long now : new long[]{29,29,30}) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 true true true
@@ -70,7 +70,7 @@ System.out.println(refreshed + " " + append(revision, refreshed));
 System.out.println(revision.get());
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 true
@@ -100,7 +100,7 @@ for (long event : new long[]{99,100,101}) {
 }
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 99 true true
@@ -180,7 +180,7 @@ for (String status : List.of("running", "complete", "failed")) {
 }
 ```
 
-**Output**
+**Lines 3–8 of the full output**
 
 ```text
 running 2 attach

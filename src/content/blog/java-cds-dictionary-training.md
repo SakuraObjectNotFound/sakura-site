@@ -2,6 +2,7 @@
 title: "Finding a missed warm-up path in Java class-loading logs"
 description: "Create two dynamic CDS archives on JDK 21 and trace the same dictionary class to either a shared archive or the application JAR."
 pubDate: "2026-12-20"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-20"
 tags: ["Engineering","Java","JVM","CDS"]
 featured: false
@@ -32,6 +33,8 @@ public class WarmTerms {
     }
 }
 ```
+
+Check the folder path before you start. On our Windows run with JDK 21 a Chinese character in the path triggered `Skipping WarmTerms: Unsupported location`. Both archives existed, yet both runs loaded the dictionary from the JAR. If you see this warning, copy just the source to a fresh folder with a simple ASCII path and start again at compilation. Leave the old archives behind.
 
 ```powershell
 javac WarmTerms.java

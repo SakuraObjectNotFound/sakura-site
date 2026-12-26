@@ -2,7 +2,7 @@
 title: "Can Java distinguish a missing value from an empty string?"
 description: "Trace a missing discount code through XQuery and Java to distinguish an empty sequence, an empty string and zero."
 pubDate: "2026-12-12"
-updatedDate: "2026-12-18"
+updatedDate: "2026-12-26"
 tags: ["Java", "XQuery", "Saxon"]
 draft: false
 featured: false
@@ -14,6 +14,8 @@ A support export shows blank discount codes. Some source orders have no `code` e
 ## Keep the shape of the result
 
 Put these four expressions into the `queries` array in the [Saxon example](/labs/java-xquery/?case=java-xquery-fn-avg). Use Java 17 and Saxon-HE 12.5. Keep the loop that prints `size()` and each item separately.
+
+Open the source on the sample page and save the full `Demo.java`. Replace the entire array from `String[] queries = {` through `};` with the one below. Put the Saxon and XML Resolver JARs from the sample instructions in a `lib` subfolder and run `java -cp "lib/*" Demo.java` from the source directory. The array belongs inside the existing program.
 
 ```java
 String[] queries = {

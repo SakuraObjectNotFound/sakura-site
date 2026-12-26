@@ -2,6 +2,7 @@
 title: "导入一份通讯录，怎样保住空列、重音和原始姓名"
 description: "用末尾空字段、组合字符和区域设置排查导入后的行数与重名。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -68,7 +69,7 @@ for (String row : new String[]{"7,A", "7,A,", "7,,ok", "7,\"A,B\",ok"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 2 keep
@@ -97,7 +98,7 @@ for (String s : new String[]{"\u00a0", "\u2003", "\u200b", "A\u00a0B"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 U+00A0 false true
@@ -127,7 +128,7 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 }
 ```
 
-**输出**
+**完整程序输出的第 4 至 7 行**
 
 ```text
 2 1 1
@@ -140,7 +141,7 @@ for (String s : new String[]{"🍵", "e\u0301", "👍🏽", "ab"}) {
 
 我会用第一个匹配的结束位置截头像，再按编码后的字节数检查上传限制。字素边界适合做这项交互约定，屏幕像素宽度仍得由选定字体实际排版。
 
-完整示例 · `java-workshop-codepoints/Demo.java`
+完整示例 · `java-workshop-codepoints/Demo.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 Demo.java`。若首行本应是 1 却看到 2，先检查源码是否以 UTF-8 保存。
 
 <span id="case-java-workshop-nfc"></span>
 
@@ -156,7 +157,7 @@ System.out.println((int) raw.charAt(key.indexOf('!')));
 System.out.println(key.startsWith("e") + " " + key.startsWith("é"));
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 2 1
@@ -168,7 +169,7 @@ false true
 
 短标题可以在同一份规范化文本里查找和展示。必须逐字保留原稿时，我会给索引片段附上原文区间，并用一组重音前后都有命中的句子验收。
 
-完整示例 · `java-workshop-nfc/Demo.java`
+完整示例 · `java-workshop-nfc/Demo.java`　在该文件的目录里运行 `java -Dfile.encoding=UTF-8 Demo.java`。
 
 <span id="case-java-workshop-locale-key"></span>
 
@@ -186,7 +187,7 @@ System.out.printf("U+%04X U+%04X%n", fixed.codePointAt(0), local.codePointAt(0))
 System.out.println(local.toLowerCase(Locale.ROOT).equals(fixed));
 ```
 
-**输出**
+**完整程序输出的第 4 至 6 行**
 
 ```text
 false

@@ -41,7 +41,9 @@ for share in (0, .2, .5, .9, 1):
 
 ## Give each model half hard tickets
 
-The last column assigns each category a 50% share. A scores 83% and B scores 86%. If next month’s expected easy share is 20%, try `score("A", .2)` and `score("B", .2)`. They give 75.2% and 78.8%. With that mix, B leads by 3.6 percentage points.
+Look for `A 93.4 83.0` and `B 78.8 86.0`. The middle column uses that week’s traffic. The last gives each category a 50% share. If the script exits normally, all five comparisons at the end passed.
+
+If next month’s expected easy share is 20%, add `print(score("A", .2), score("B", .2))` on a new line at the end of the file. Run it again to see `75.2 78.8`. With that mix, B leads by 3.6 percentage points.
 
 Equal weights are a choice that makes both categories easy to see. Use forecast traffic for staffing. Keep 934 and 788 to describe the experience in each week. The actual tickets may also differ within categories. To isolate the effect of changing models, replay a common held-out set on both versions.
 

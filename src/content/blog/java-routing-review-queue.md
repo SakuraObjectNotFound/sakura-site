@@ -2,6 +2,7 @@
 title: "Which queue gets the ticket? Designing a human fallback"
 description: "Test labels, voting, score gaps and escalation on a ticket that belongs in two queues."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Structured Output", "Decision Models"]
 draft: false
@@ -75,7 +76,7 @@ for (String raw : new String[]{"B", " B ", "d", "R", "R", ""}) {
 System.out.println(unknown);
 ```
 
-**Output**
+**Line 3 of the full output**
 
 ```text
 {(empty)=1, R=2, d=1}
@@ -102,7 +103,7 @@ for (Grade g : List.of(new Grade(true,1,3), new Grade(true,2,2),
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 4 false
@@ -135,7 +136,7 @@ System.out.println(majority(new ArrayList<>(first.values())));
 System.out.println(majority(List.of("allow","hold")));
 ```
 
-**Output**
+**Lines 3–5 of the full output**
 
 ```text
 allow
@@ -163,7 +164,7 @@ for (int[] pair : new int[][]{{90,80}, {12,2}, {80,90}, {101,70}}) {
 }
 ```
 
-**Output**
+**Lines 3–6 of the full output**
 
 ```text
 true true
@@ -196,7 +197,7 @@ for (long amount : new long[]{99999, 100000, 100001}) {
 }
 ```
 
-**Output**
+**Lines 3–4 of the full output**
 
 ```text
 100000 two-reviewers review

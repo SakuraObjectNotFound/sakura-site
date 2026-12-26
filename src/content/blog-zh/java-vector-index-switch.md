@@ -2,6 +2,7 @@
 title: "换嵌入模型的一天，旧缓存和新索引怎么交班"
 description: "给每次查询钉住同一版模型、缓存和分片，留一条能走通的回退路径。"
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "AI", "Embeddings"]
 draft: false
@@ -75,7 +76,7 @@ System.out.println(reusable(8, "v1", 7, "v1"));
 System.out.println(reusable(7, "v1/trim2", 7, "v1/trim1"));
 ```
 
-**输出**
+**完整程序输出的第 3 至 6 行**
 
 ```text
 false
@@ -105,7 +106,7 @@ for (double[] v : landmarks) {
 System.out.println(nearUnit(0.8, 0.8, 0.001));
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 true 1.0 0.0
@@ -134,7 +135,7 @@ String cursor = first.get(1);
 System.out.println(later.stream().filter(k -> k.compareTo(cursor) > 0).toList());
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 [b, c]
@@ -167,7 +168,7 @@ for (var pool : List.of(merge(top, other), merge(two, other),
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 [a, c] 99
@@ -199,7 +200,7 @@ for (String id : new TreeSet<>(plan.keySet())) {
 }
 ```
 
-**输出**
+**完整程序输出的第 3 至 5 行**
 
 ```text
 []

@@ -2,6 +2,7 @@
 title: "Reading a four-byte device record in Java"
 description: "Cross-check fixed-width logs, flags, unsigned IDs and Base64 length on one sequence of bytes."
 pubDate: "2026-12-22"
+updatedDate: "2026-12-26"
 firstPublished: "2026-12-22"
 tags: ["Java", "JDK 17"]
 draft: false
@@ -69,7 +70,7 @@ System.out.println(Integer.toHexString(field) + " " + Integer.bitCount(field));
 System.out.println(Integer.bitCount(field ^ 0x81));
 ```
 
-**Output**
+**Lines 4–6 of the full output**
 
 ```text
 ffffff80 25
@@ -97,7 +98,7 @@ for (int id : ids)
 System.out.println(Integer.compareUnsigned(Integer.MIN_VALUE, Integer.MAX_VALUE));
 ```
 
-**Output**
+**Lines 4–8 of the full output**
 
 ```text
 2147483648
@@ -128,7 +129,7 @@ for (String s : new String[]{"A", "AB", "ABC", "ABCDEF", "一二三"}) {
 }
 ```
 
-**Output**
+**Lines 4–8 of the full output**
 
 ```text
 1 QQ== 1
@@ -142,7 +143,7 @@ Each quartet stands for at most three bytes. The final padding count tells us ho
 
 I test payloads of five, six and seven bytes, expecting widths of eight, eight and twelve. If the field includes a prefix, subtract its width before counting how many complete quartets fit.
 
-Complete example · `java-workshop-base64-len/Demo.java`
+Complete example · `java-workshop-base64-len/Demo.java` In that folder run `java -Dfile.encoding=UTF-8 Demo.java`.The last line starts with 9. A 15 here is a good reason to check the source encoding before debugging Base64.
 
 ## Sources
 
