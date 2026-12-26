@@ -1,9 +1,12 @@
 ---
+import {toolRoutes,catalog} from '../../../toolkit/catalog';
+import {workbenches} from '../../../data/tool-workbenches';
 import ToolWorkbench from '../../../components/ToolWorkbench.astro';
-import { workbenches } from '../../../data/tool-workbenches';
-
-export function getStaticPaths() {
-  return workbenches.map(tool => ({params:{workbench:tool.id}, props:{tool}}));
-}
+import LocalTool from '../../../components/LocalTool.astro';
+export async function getStaticPaths() { return toolRoutes(true); }
+const id=Astro.props.id;
+const legacy=workbenches.find(item=>item.id===id);
+const cards=await catalog(true);
+const card=cards.find(item=>item.id===id)!;
 ---
-<ToolWorkbench tool={Astro.props.tool} />
+{legacy ? <ToolWorkbench tool={legacy}/> : <LocalTool {card} {cards} />}

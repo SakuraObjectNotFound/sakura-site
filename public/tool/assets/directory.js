@@ -20,6 +20,18 @@ if (page === 'directory') {
     } catch {}
   }
   readStars();
+  const recentKey='sakura:recent-tools:v1';
+  const clear=document.getElementById('clear-recent');
+  const grid=document.getElementById('tool-grid');
+  const heading=document.querySelector('[data-heading]');
+  const readRecent=()=>{
+    try{
+      const list=JSON.parse(localStorage.getItem(recentKey)||'[]');
+      if(Array.isArray(list))return [...new Set(list.filter(id=>cards.some(c=>c.dataset.id===id)))];
+    }catch{}
+    return [];
+  };
+  clear.onclick=()=>{try{localStorage.removeItem(recentKey)}catch{}renderDirectory()};
 
   function renderDirectory() {
     const query = search.value.trim().toLocaleLowerCase();
@@ -33,11 +45,33 @@ if (page === 'directory') {
       item.classList.toggle('active', selected);
       item.setAttribute('aria-pressed', String(selected));
     });
+    const recent=readRecent();
+    const wordsFor = card => searchTerms.get(card);
+    const matches = card => !query || !!words.length && words.every(word=>wordsFor(card).includes(word));
+    const q=compact(query);
+    const rank=card=>{
+      if(activeFilter==='recent')return recent.indexOf(card.dataset.id);
+      if(!q)return 1;
+      const title=compact(card.dataset.title);
+      if(title===q||card.dataset.id===q)return 0;
+      if(title.startsWith(q))return 1;
+      return title.includes(q)?2:3;
+    };
+    const ordered=[...cards].sort((a,b)=>rank(a)-rank(b));
+    const previous=[...grid.children];
+    if(ordered.some((card,i)=>card!==previous[i]))grid.append(...ordered);
+    for(const button of filters){
+      const {filter}=button.dataset;
+      const count=filter==='favorites'?cards.filter(c=>favorites.has(c.dataset.id)).length:filter==='recent'?recent.length:null;
+      if(count!==null)button.querySelector('small').textContent=count;
+      if(filter===activeFilter)heading.textContent=button.querySelector('span').textContent;
+    }
+    clear.hidden=activeFilter!=='recent'||!recent.length;
     let visible = 0;
     for (const card of cards) {
       const categoryMatch = activeFilter === 'all'
-        || (activeFilter === 'favorites' ? favorites.has(card.dataset.id) : card.dataset.category.split(' ').includes(activeFilter));
-      const searchMatch = !query || (words.length && words.every(word => searchTerms.get(card).includes(word)));
+        || (activeFilter === 'favorites' ? favorites.has(card.dataset.id) : activeFilter==='recent'?recent.includes(card.dataset.id):card.dataset.category.split(' ').includes(activeFilter));
+      const searchMatch = matches(card);
       const show = categoryMatch && searchMatch;
       card.hidden = !show;
       if (show) visible += 1;
@@ -52,7 +86,7 @@ if (page === 'directory') {
     }
     count.textContent = visible + (zh ? ' 项工具' : visible === 1 ? ' tool' : ' tools');
     empty.hidden = visible > 0;
-    empty.querySelector('span').textContent = activeFilter === 'favorites' && !query
+    empty.querySelector('span').textContent = activeFilter==='recent'&&!query ? (zh?'打开过的工具会出现在这里。':'Tools you open will appear here.') : activeFilter === 'favorites' && !query
       ? (zh ? '还没有星标。点工具右上角的星星即可收藏。' : 'Star a tool to find it here.')
       : (zh ? '没有符合筛选条件的工具。' : 'No tools match these filters.');
   }
@@ -63,7 +97,7 @@ if (page === 'directory') {
     search.focus();
   };
   window.addEventListener('storage', event => {
-    if (!event.key || event.key === storageKey) { readStars(); renderDirectory(); }
+    if (!event.key || event.key === storageKey || event.key === recentKey) { readStars(); renderDirectory(); }
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted) { readStars(); renderDirectory(); }
@@ -80,7 +114,13 @@ if (page === 'directory') {
     catch { document.getElementById('tool-save-error').hidden = false; }
     renderDirectory();
   }));
-  search.addEventListener('input', renderDirectory);
+  search.addEventListener('input',()=>{
+    if(search.value.trim())activeFilter='all';
+    renderDirectory();
+  });
+  search.addEventListener('keydown',event=>{
+    if(event.key==='Enter')grid.querySelector('[data-tool-card]:not([hidden]) a')?.click();
+  });
   document.addEventListener('keydown', (event) => {
     const target = event.target;
     if (event.key === '/' && !event.ctrlKey && !event.metaKey && !event.altKey

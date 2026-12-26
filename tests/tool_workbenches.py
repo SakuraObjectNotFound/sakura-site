@@ -61,9 +61,9 @@ class ToolWorkbenches(unittest.TestCase):
             expect(el('#wb-status.wb-error')).to_be_visible()
             assert el('#wb-downloads a').count()==0
         open_tool()
-        assert el('[data-tool-card]').count()==13
+        assert el('[data-tool-card]:not([data-kit])').count()==13
         el('[data-filter="files"]').click()
-        assert el('[data-tool-card]:visible').count()==3
+        assert el('[data-tool-card]:not([data-kit]):visible').count()==3
         el('#tool-search-input').fill('PDF')
         el('[data-favorite-button="pdf"]').click()
         el('[data-id="pdf"] a').click()

@@ -1,0 +1,20 @@
+(() => {
+  const key='sakura:recent-tools:v1';
+  let timer;
+  function remember(){
+    const part=location.pathname.split('/tool/')[1]?.split('/')[0];
+    const id=part==='lab'?location.hash.slice(1)||'encoding':part;
+    if(!id||!/^[a-z][a-z0-9-]{0,55}$/.test(id))return;
+    try{
+      const stored=JSON.parse(localStorage.getItem(key)||'[]');
+      const recent=Array.isArray(stored)?stored.filter(x=>typeof x==='string'&&x!==id):[];
+      localStorage.setItem(key,JSON.stringify([id,...recent].slice(0,12)));
+    }catch{}
+  }
+  remember();
+  window.addEventListener('hashchange',remember);
+  if(location.pathname.endsWith('/lab/'))document.addEventListener('click',()=>{
+    clearTimeout(timer);
+    timer=setTimeout(remember,100);
+  });
+})();

@@ -1,0 +1,82 @@
+---
+import Icon from './Icon.astro';
+import UtilityLayout from '../layouts/UtilityLayout.astro';
+import {categories,type Card} from '../toolkit/catalog';
+interface Props {card:Card;cards:Card[]}
+const {card,cards}=Astro.props;
+const {id,category,title,description,icon,group}=card;
+const {fields,action,note}=card.tool!;
+const zh=Astro.url.pathname.startsWith('/zh/');
+const t=(a:string,b:string)=>zh?a:b;
+const label=categories(zh).find(c=>c.id===category)!.title;
+const related=cards.filter(c=>c.id!==id&&c.category.split(' ').includes(category)).slice(0,4);
+---
+<UtilityLayout title={title+t(' · 工具箱',' · Toolbox')} {description} stylesheet="/tool/assets/site.css">
+ <main id="main" class="kit-tool" data-local-tool={id} data-group={group}>
+  <nav class="kit-top" aria-label={t('工具导航','Tool navigation')}>
+   <a href="../">← {t('工具箱','Toolbox')}</a><span>/</span><a href={'../?filter='+category}>{label}</a>
+   <button id="kit-star" type="button" aria-pressed="false"><Icon name="star" size={17}/><span>{t('收藏','Save')}</span></button>
+  </nav>
+  <header class="kit-intro">
+   <span class="kit-icon"><Icon name={icon} size={25}/></span>
+   <div><h1>{title}</h1><p>{description}</p></div>
+  </header>
+  <div class="kit-work">
+   <section class="kit-pane">
+    <div class="kit-head">
+     <h2>{t('输入','Input')}</h2>
+     <button type="button" id="kit-sample"><Icon name="play" size={15}/>{t('试用示例','Try sample')}</button>
+     <button type="button" id="kit-clear">{t('清空','Clear')}</button>
+    </div>
+    <form id="kit-form" autocomplete="off">
+     <fieldset>
+      {fields.map(f=>{
+       const ctrl='k-'+f.key;
+       const check=f.type==='checkbox';
+       const props={id:ctrl,required:!f.optional&&!check,'aria-describedby':f.help?ctrl+'-help':undefined};
+       return <div class:list={['kit-field',{wide:f.wide||['file','textarea'].includes(f.type),check}]}>
+        <label for={ctrl}>{f.label}{f.optional&&<small>{t('（选填）',' (optional)')}</small>}</label>
+        {f.type==='textarea'?<>
+          <textarea {...props} rows={f.rows??6} placeholder={f.placeholder} maxlength={f.maxLength??200000} spellcheck="false">{f.value??''}</textarea>
+          <button class="kit-import" type="button" data-import={ctrl}>{t('导入文本文件','Open text file')}</button>
+         </>:f.type==='select'?<select {...props}>
+          {f.options!.map(([v,label])=><option value={v} selected={v===f.value}>{label}</option>)}
+         </select>:f.type==='file'?<div class="kit-drop" data-drop={ctrl}>
+           <input type="file" {...props} accept={f.accept} multiple={f.multiple}/>
+           <small>{t('可拖入文件，或点击选择','Drop files here or choose files')}</small>
+           <ul data-files></ul>
+          </div>:<input {...props} type={f.type} value={check?undefined:String(f.value??'')} checked={check&&Boolean(f.value)} min={f.min} max={f.max} step={f.step??(f.type==='number'?'any':undefined)} maxlength={f.maxLength??10000} placeholder={f.placeholder}/>}
+        {f.help&&<small id={ctrl+'-help'}>{f.help}</small>}
+        {f.type==='file'&&['image-crop','image-redact'].includes(id)&&<div class="kit-preview" id="kit-region" hidden>
+          <p>{t('在图片上拖框选区，也可以在下面填写像素坐标。','Drag on the image or enter pixel coordinates below.')}</p>
+          <canvas aria-label={t('选择图片区域','Select a region')}></canvas>
+        </div>}
+       </div>
+      })}
+     </fieldset>
+     {note&&<p class="kit-note">{note}</p>}
+     <button id="kit-run" type="submit" disabled>{action}<Icon name="arrow-right" size={17}/></button>
+    </form>
+    <p class="kit-message" role="status" aria-live="polite"></p>
+   </section>
+   <section class="kit-pane kit-result" aria-label={t('结果','Result')}>
+    <div class="kit-head"><h2>{t('结果','Result')}</h2><button type="button" id="kit-copy" hidden><Icon name="clipboard-check" size={15}/>{t('复制结果','Copy result')}</button></div>
+    <div class="kit-blank"><Icon name={icon} size={34}/><p>{t('结果会显示在这里','Your result will appear here')}</p><small>{t('没有合适的素材？点「试用示例」直接体验。','Use “Try sample” to see a working example.')}</small></div>
+    <div class="kit-output" hidden>
+     <strong tabindex="-1" id="kit-summary"></strong>
+     <div id="kit-downloads"></div>
+     <div id="kit-preview"></div>
+     <div id="kit-table"></div>
+     <textarea rows="10" spellcheck="false" aria-label={t('输出文本','Output text')} id="kit-text" readonly hidden></textarea>
+    </div>
+   </section>
+  </div>
+  <div class="kit-bottom"><Icon name="file-key" size={17}/>{t('本机处理，无需上传。','Processed locally in your browser.')}<a href="../privacy/">{t('隐私说明','Privacy')}</a></div>
+  <nav class="kit-related" aria-label={t('相关工具','Related tools')}>
+   {related.map(c=><a href={'../'+c.href}><Icon name={c.icon} size={16}/>{c.title} →</a>)}
+  </nav>
+ </main>
+</UtilityLayout>
+<script>
+ import '../toolkit/client';
+</script>

@@ -26,6 +26,7 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <link rel="icon" href={'/' + section + '/favicon.svg'} type="image/svg+xml" />
     <link rel="stylesheet" href={stylesheet} />
     <link rel="stylesheet" href="/assets/utility-desk.css" />
+    {section==='tool' && <link rel="stylesheet" href="/assets/toolkit.css" />}
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -39,6 +40,7 @@ const section = path.startsWith('/tool/') ? 'tool' : 'play';
     <a class="skip-link" href="#main">{zh ? '跳到正文' : 'Skip to content'}</a>
     <Header sharedSection />
     <slot />
+    {section==='tool' && path!=='/tool/' && path!=='/tool/privacy/' && <script is:inline src="/tool/assets/recent.js" defer></script>}
     <nav class="utility-info" aria-label={zh ? '站点信息' : 'Site information'}>
       <a href={zh ? '/zh/about/' : '/about/'}>{zh ? '关于本站' : 'About'}</a>
       <a href={zh ? '/zh/contact/' : '/contact/'}>{zh ? '联系我们' : 'Contact'}</a>

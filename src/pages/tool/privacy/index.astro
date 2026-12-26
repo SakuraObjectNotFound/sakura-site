@@ -5,7 +5,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
 <UtilityLayout title={zh ? "隐私说明 · 工具箱" : "Privacy · Toolbox"} description={zh ? "说明工具箱如何处理文本、令牌、密码、图片、剪贴板和浏览器本地设置。" : "How the toolbox handles text, tokens, passwords, images, your clipboard and local preferences."} stylesheet="/tool/assets/site.css">
   <main id="main" class="page-main privacy-page">
     <a class="back-link" href="../">{zh ? "← 返回工具目录" : "← All tools"}</a>
-    <section class="page-heading"><p class="eyebrow">PRIVACY · 2026-12-10</p><h1>{zh ? "隐私说明" : "Privacy"}</h1><p>{zh ? "工具箱在浏览器页面处理输入，并使用浏览器本地存储记住收藏项。" : "The tools process your input in this browser and save your favorites locally."}</p></section>
+    <section class="page-heading"><p class="eyebrow">PRIVACY · 2026-12-26</p><h1>{zh ? "隐私说明" : "Privacy"}</h1><p>{zh ? "工具箱在浏览器页面处理输入，并使用浏览器本地存储记住收藏项。" : "The tools process your input in this browser and save your favorites locally."}</p></section>
     <section class="privacy-content">
       <h2>{zh ? "输入内容" : "Your input"}</h2>
       <p>{zh ? "JSON、Cron、JWT、编码、时间戳、文本、正则、密码和图片都由当前浏览器中的页面脚本处理。图片缩放通过 Canvas 完成；正则表达式在可终止的 Web Worker 中计算。页面脚本不调用业务 API、统计或广告服务。" : "Your browser processes JSON, cron expressions, JWTs, encoded text, timestamps, text, regexes, passwords and images. Image resizing uses Canvas and regex tests run in a separate worker. Tool scripts do not call application APIs, analytics or advertising services."}</p>
@@ -14,7 +14,7 @@ const zh = Astro.url.pathname.startsWith('/zh/');
       <h2>{zh ? "文档与二维码" : "Documents and QR codes"}</h2>
       <p>{zh ? "PDF 整理、文本对比、CSV 转换和二维码生成均在本机进行。输入和结果不会写入网址或收藏。下载的文件与复制的内容由设备保存。二维码可被扫码者直接读出，请勿放入密码或私密信息。" : "PDF editing, text comparison, CSV conversion and QR generation run locally. Inputs and results stay out of URLs and favorites. Your device manages files you download and content you copy. Anyone scanning a QR code can read it. Keep secrets out of it."}</p>
       <h2>{zh ? "本地数据" : "Local data"}</h2>
-      <p>{zh ? "收藏工具的 ID 保存在浏览器 localStorage。输入文本、JWT、生成的密码和图片不会写入 localStorage。" : "Your browser stores the IDs of your favorite tools in localStorage. The tools do not save input text, tokens, generated passwords or images there."}</p>
+      <p>{zh ? "收藏和最近打开的工具只记录工具 ID，保存在浏览器 localStorage。可在“最近使用”清空记录。输入文本、JWT、生成的密码和图片不会写入 localStorage。" : "Your browser stores the IDs of favorite and recent tools in localStorage. Clear recent items from the Recent filter. The tools do not save input text, tokens, generated passwords or images there."}</p>
       <h2>{zh ? "剪贴板" : "Clipboard"}</h2>
       <p>{zh ? "点击复制按钮时，页面调用浏览器 Clipboard API。浏览器按当前权限设置处理剪贴板写入。" : "Selecting Copy uses your browser’s Clipboard API. Your browser controls clipboard access through its permission settings."}</p>
       <h2>{zh ? "站点请求" : "Site requests"}</h2>
