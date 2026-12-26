@@ -53,8 +53,8 @@ Capture JSON at a local test receiver before deserialization. Give it an integer
 
 ## Reflection
 
-Those three zeroes look identical on the report, yet one original quote doesn’t even have a discount field. That’s the one I’d keep in the test. It catches the software filling out the form before the sales rep gets a turn.
+Rub the quotes off `"0"` and the report looks tidy. We might even save the person preparing the quote some work. But when they ask who signed off on “no discount,” I can hardly point to the eraser.
 
 ## A question to consider
 
-The tool sent `{}` and the receiver produced numeric zero. Under the contract above, can the display choose the right wording from that number alone? What extra information would you ask the receiver to keep?
+The receiver now records whether the field was present. Rows two and three both have a tick in that column and both display 0. Under the rules in the table, only one should pass. What else needs recording while the original JSON is still available?

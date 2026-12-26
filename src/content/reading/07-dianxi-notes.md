@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/1102/c459748-40826158.html"
 sourceDate: "2026-09 · shortlist published 2026-11-02"
 readBasisEn: "The editorial recommendation describes the author's fieldwork and the composition of the ten essays."
 readBasisZh: "编辑推荐介绍了作者的田野经历和十篇散文的构成。"
-authorNoteEn: "Four visits in ten years. I underline “ten years,” then move my pencil to “four visits.” How many rainy seasons went by between trips? Even the guide might have changed routes. How easy to come back and write “the place was still the same.” Where did I get that “still” when I’d been away for years?"
-authorNoteZh: "“十年四访”，我在十年下面画了条线，想想又挪到四次。两趟之间隔着多少个雨季，带路的人兴许连走法都换了。回来写一句“这里还是老样子”多省事。可有几年我压根儿不在，哪来的这个“还”？"
-questionEn: "Your old sketch shows the ferry landing. Your guide says it has moved once since then, yet the view matches your drawing exactly. How would you open a travel essay in one sentence that keeps both clues in play?"
-questionZh: "旧笔记里画着渡口，这回带路人说它已经迁过一次，眼前的景象却和画里一模一样。游记开篇只留一句，怎么写能让两条线索都在？"
+authorNoteEn: "Yang Yongkang visited western Yunnan four times in ten years. I underlined “ten years”, then moved the line to “four times”. Writing a travel piece myself, I could so easily slip in “it still looks the same”. With whole rainy seasons between visits, who could vouch for that little “still”?"
+authorNoteZh: "杨永康十年四访滇西。我在“十年”底下画了条线，想想又挪到了“四访”。这要换我写游记，“这里还是老样子”怕是早就写顺手了。两趟之间隔着几个雨季，那个“还”字，上哪儿找人替我作证去？"
+questionEn: "You find a sketch of a ferry landing in your old notebook. The scene matches it perfectly, yet your guide says the landing has moved once. Can you caption the sketch in one line that leaves room for both accounts?"
+questionZh: "假设旧笔记里画着一个渡口，眼前的景象和画里一模一样，带路人却说渡口搬过一次。给这张画添一行小字，怎么让两条线索都留下来？"
 publicDomain: false
 ---
 ## Four arrivals in western Yunnan

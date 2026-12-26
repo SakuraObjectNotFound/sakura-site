@@ -17,8 +17,8 @@ readBasisEn: "The Wikisource transcription retains the closing date. The English
 readBasisZh: "依据维基文库简体转录的完整原文，保留文末落款。英文为阅读室新译。"
 authorNoteEn: "Time lost washing and eating? Easy. I’ll hurry. Then he covers his face and sighs, and for once I stop to sigh with him. Oh dear. The new day has slipped past in that very sigh. I go back and read the sentence again. Counting the second reading, I’ve spent longer in his sigh than he did."
 authorNoteZh: "洗手吃饭耽误了工夫，我还挺有办法，快点就是了。读到“我掩着面叹息”，总算肯停下来陪他叹口气。坏了，新来的日子偏从这一声里闪过去。我又倒回去读了一遍。算上这一遍，我在这声叹息里待得比他还久。"
-questionEn: "“You who are wise, tell me” comes near the beginning and again at the end. If you were reading to someone, would you say it the same way the second time?"
-questionZh: "开头和结尾都有一句“你聪明的，告诉我”。若请你读给一个人听，第二遍还会用第一遍的口气吗？"
+questionEn: "The translation repeats one phrase. In Chinese the opening reads “聪明的，你告诉我” and the ending “你聪明的，告诉我”. The word 你 (“you”) moves to the front. Try “Wise one, you tell me” and “You wise one, tell me.” Where does your voice pause the second time?"
+questionZh: "开头是“聪明的，你告诉我”，收尾成了“你聪明的，告诉我”。把这两句念给同一个人听，那个“你”往前挪了几步，你在哪儿停了一下？"
 publicDomain: true
 ---
 ## English translation

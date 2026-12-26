@@ -67,8 +67,8 @@ Back at the original W7, all three can sign this report. “Of 80 respondents, 1
 
 ## Reflection
 
-I’d pause over the two twelves in this report. The 12 in P-12 stays put. Four reservations can take the available count from twelve to eight. If someone wants a promise that everything will ship, I’d point to the empty space where the order count belongs.
+P-12, twelve units on hand. That second twelve deserves a pause. With four units reserved, only eight are available. Good thing we don’t have to rename the product P-8. As for filling all the orders, I haven’t even seen the order count yet.
 
 ## A question to consider
 
-The order list arrives. Only six people ordered one each. The latest stock check times out, though the previous successful one showed eight available. How would you rewrite the last sentence of the update?
+Six people have now ordered one each. The last successful check showed eight available, but the new lookup timed out. Write the last line of the report so it distinguishes the earlier count from what you can promise to ship today.

@@ -386,8 +386,8 @@ Use the operational database for order counts and the current status of a transa
 
 ## Reflections
 
-Say both shops give customers seven days to return an item. A reply about shop A can earn full marks using shop B’s handbook if I only score the answer. I’d keep the policies identical on purpose, then check the retrieval log to see whose book that perfect answer came from.
+For one more trial, suppose we change Store B’s return window to seven days too. Ask about A, open B’s handbook, answer “seven days.” If I only marked the answer, I’d have to give it full credit. Good thing the test also asks which book it came from.
 
 ## A question to consider
 
-Only shop B has documented returns. What should the assistant tell a customer of shop A so they know where to turn next?
+Now leave only the customer service number in A’s handbook and remove its return window. B’s terms stay intact. Write a useful reply to A’s customer. Which document ID in the retrieval log would fail this test?

@@ -64,8 +64,8 @@ Add one combination to the rollback test, the old package with the new configura
 
 ## Reflections
 
-For a colleague planning a rollback, I’d circle the last row. The new caller has thoughtfully supplied `cache=True`. The old function won’t even accept that name. I’d try the real `cpu_offload` calls in the project one at a time too.
+Before rolling back, I’d borrow a red pen and circle the `old` column in the last row of the table. The new code helpfully supplies `cache=True`. The old function has never heard of `cache`. For the actual package, I still need to test the project’s calls that pass `cpu_offload`.
 
 ## A question to consider
 
-Suppose a real file loader used to enable caching by default and now disables it. You open the same file twice. Beyond timing the calls, what would you look for in the logs to tell whether the second read hit the cache?
+Now try a real file reader. The new version defaults to caching off, yet the second read of the same file is faster. What evidence in the log could convince a colleague that the application cache actually served that read?

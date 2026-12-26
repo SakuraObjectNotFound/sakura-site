@@ -15,10 +15,10 @@ sourceUrl: "https://www.chinawriter.com.cn/n1/2026/0130/c461718-40656477.html"
 sourceDate: "2026-01-30"
 readBasisEn: "The guide draws on the monthly recommendation and its account of the story."
 readBasisZh: "导读依据月度推荐及其中的作品介绍。"
-authorNoteEn: "Trying out “I’m back” for the father, I catch myself waiting for an answer. His wife has a life before his absence to draw on. Where would his son begin? I tried giving the boy a line and got stuck on what he’d call the man. Even that first word deserves time."
-authorNoteZh: "给父亲试写那句“我回来了”，我总觉得少个接话的人。妻子听见“回”，有从前的日子可想，儿子能从哪一天想起他呢？我原想替儿子接一句，写到称呼就停了。连开口叫人这件事，旁人也催不得。"
-questionEn: "You have a minute to tell this imagined reunion. Would you start with the father’s fifteen years away or let the reader join the boy in looking to see who’s at the door?"
-questionZh: "这场想象中的重逢只写一分钟。先交代父亲离家的十五年，还是先让读者跟儿子一起，看看门口是谁？"
+authorNoteEn: "I tried to give the son a line and got stuck on what to call the man. “Father” takes no time at all to put on paper. Saying it to someone standing in front of you is another matter. The fellow holding the pen can wait."
+authorNoteZh: "我原想替儿子接一句，写到称呼就停了。写“父亲”倒很快，笔尖一转，两个字就齐了。真站到那人跟前，要把这两个字叫出口，旁边捉笔的人还是少催一句吧。"
+questionEn: "There’s a minute to tell this imagined reunion. Who gets the first ten seconds? Start with the father’s fifteen years away, or stand beside the son and see who’s at the door?"
+questionZh: "这场想象中的重逢只写一分钟。把头十秒留给谁？先讲父亲离家的十五年，还是跟儿子一起看看门口站着谁？"
 publicDomain: false
 ---
 ## Fifteen years in a single day
@@ -30,7 +30,3 @@ Bao Zhuo's short story *Snowfall* follows a man returning home after fifteen yea
 Huang Dehai’s recommendation contains an easily missed detail. The man longs for his wife and for a son he has never met. He and his wife knew each other face to face. Longing for a son is one thing. What would it take to recognise him at their first meeting?
 
 Pause on the doorstep. As an exercise, write two openings for the father. Begin one with “Do you remember” and the other with “I hear”. Which comes more easily with his wife? Where might he stumble with his son? Take both lines back to the story and listen for the words the characters actually find.
-
-## Two clocks at the door
-
-“I’m back.” That is the opening line I would try for this reunion. For the man at the door, the word “back” carries fifteen years. What shared memory could a son meeting his father for the first time draw on to answer that word “back”?

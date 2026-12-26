@@ -18,7 +18,7 @@ Replay old inputs after each addition. A manual can show where to enter an order
 
 Choose a small change, such as validating input on an existing order endpoint. Give the coding assistant the requirement, relevant files, constraints, and acceptance criteria. Ask it to explain the existing code, propose a change, and list verification steps. Review the diff and run the relevant build and tests yourself. Check generated SQL, dependencies, and external code before accepting them.
 
-Keep secrets, production data, and private user information out of prompts unless your organization has explicitly approved the workflow. Use synthetic examples and retain human approval for production writes.
+Use sanitized examples. Keep secrets and production database contents out of prompts. Do not include private user data without permission. Require human approval for writes to production.
 
 ## Build a Spring Boot question-answering endpoint
 
@@ -57,8 +57,8 @@ Each week, produce a runnable project, a README, failure examples, and a list of
 
 ## Reflections
 
-Of the ten cases from week two, I’d make sure one has a missing order number. In week four, with the tool connected, will the assistant still ask for it? If the number somehow fills itself in, I’d like to know where it came from.
+I left the order number blank on purpose in week two. I hope it’s still blank in week four. If the assistant fills it in as soon as it gets a tool, I’d like it to point out the digits in “I can’t find my order.”
 
 ## A question to consider
 
-A colleague writes “I can’t find my order” and leaves out the order number. You have a manual and a tool that can only search by order number. What can you explain now, and what has to wait for more information?
+A colleague supplies the number, but the order belongs to a different account from the one signed in. Can you still explain the lookup steps in the manual? Should you show the tracking details? Try writing a one-sentence reply.

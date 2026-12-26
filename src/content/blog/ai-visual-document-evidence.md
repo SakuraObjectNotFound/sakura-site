@@ -10,7 +10,9 @@ summaryZh: "做五组视觉对照，分离图形判断、阅读顺序、区域�
 ai: {"kind": "news", "eventDate": "2026-06-23", "source": "https://mistral.ai/news/ocr-4/", "publisher": "Mistral AI"}
 ---
 
-Place similar arrows pointing in opposite directions in a table. Caption both “trend”. Start each trial with the original table and ask which way the left arrow points. Swap the images and the answer should change. Swap only the identical captions and it should stay the same. Finally, mask the images and check whether the model says it lacks the evidence to tell.
+Place two arrows side by side in a table. The left one points up, the right one down. Caption both “trend”. In a fresh chat each time, ask which way the left arrow points. Send the original table twice. Expect “up” both times. Record any variation before you change a thing.
+
+Start each new trial from the original table. Swap the two images and expect “down”. Change only the captions from “trend” to “movement” and the answer should still be “up”. Finally, mask both images. The model should say it cannot tell.
 
 Section dates refer to the 2026 announcement or paper version. The exercises are our own proposals for testing the ideas on specific tasks.
 
@@ -86,8 +88,8 @@ Make a practice scan with quantity 8 in the second column, price 18 in the third
 
 ## Reflection
 
-The box runs from 90 to 170, centred exactly on 130. I nearly gave it full marks. Then I checked the edges. Ten extra pixels on each side could catch part of the next button. I’d score reading the value and marking its location separately.
+I nearly gave the box full marks for hitting 130 dead centre. Then I measured the edges. On the resized, 400-pixel image it takes in an extra 10 pixels on each side. On the original that’s 20 per side. A neighbouring button might find itself invited along.
 
 ## A question to consider
 
-A screenshot of a table is resized to half its width and half its height. What happens to the value in the quantity column, the width of the box around it and the x-coordinate of its left edge?
+Map the predicted box from 90 to 170 back to the 800-pixel original. The next button starts at x = 330. Does the box reach it? Could you tell from the centre point alone?

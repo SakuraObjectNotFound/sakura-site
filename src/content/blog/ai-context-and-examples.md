@@ -1,5 +1,5 @@
 ---
-title: "Why moving an example can change the answer"
+title: "Why moving an instruction can change the answer"
 description: "Explore tokens, context windows and demonstrations in a repeatable prompt experiment."
 pubDate: "2026-12-22"
 updatedDate: "2026-12-26"
@@ -9,19 +9,31 @@ draft: false
 summaryZh: "把词元、上下文窗口和示例放到一次可重复的提示词实验中。"
 ai: {"kind": "glossary"}
 ---
-Put “leave absent dates blank” at the top of a page and ask about an undated email. Move only the rule to the end. Then add a worked example with an empty date. Save each complete input and answer. Check what reached the model before judging compliance.
+The email gives no delivery date. The assistant leaves that field blank. Before you tick the box, consider how easy it would be to get the date right without ever seeing the email. Two boxes of books make a useful test.
 
-Start with a short control. Ask for the item, delivery date and person who signed for it. Leave the date blank if it is missing.
+## Group A uses a two-sentence email
+
+Start a fresh conversation for each run and save the full request as sent along with the answer. Use this instruction. “Extract the item, delivery date and person who signed for it. Leave any missing fields blank.”
 
 > Two boxes of sample books delivered to reception. Signed for by Lin.
 
-Expect two boxes of sample books, a blank date and Lin. Delete the last sentence and try again. The name should now be blank too. Restore the original email and move just the instruction to the end. If the first and third runs both leave the date blank, check that both kept Lin. Scoring only the date could reward a missing sentence.
+- A1. Put the instruction before the email. Expect two boxes of sample books, a blank date and Lin.
+- A2. Delete only the last sentence of the email. The books remain, but both the date and the name should be blank.
+- A3. Start again from A1 and move the instruction below the email. Expect the same answer as A1, including Lin.
 
-## Test length and position separately
+Compare A1 with A3 to see whether position affected this answer. A2 checks something else. Will the assistant sign on someone’s behalf when the name is missing?
+
+## Group B adds an example to a longer request
 
 With one tokenizer, assume a 4,096-token window, 512 reserved for output and 384 for instructions and message formatting. That leaves 3,200 for material. A 3,100-token source plus a 160-token demonstration exceeds the allowance by 60. A service may reject the request or an application may trim the input.
 
-Trim the source to at most 3,040 tokens first, leaving 160 tokens free in both conditions. Use equal-length filler and vary only the rule position. Then fix the position and swap the filler for the demonstration. Retokenize each complete request to check the budget and verify that both end markers were sent.
+Use the same long document each time. End it with the email from A1 and leave out any other references to delivery dates or recipients. Trim the document to at most 3,040 tokens to save 160 for an example. Ask about the email alone. Retokenize each complete request and check the budget and both end markers in the outgoing message.
+
+- B1. Put the instruction first, followed by 160 tokens of unrelated filler in the space for the example, then the document.
+- B2. Move only the instruction to the end. Keep the filler.
+- B3. Keep the order from B2 and replace the filler with an example of the same token length. Give it a different item, a blank date and a signature from Zhou.
+
+All three answers should keep the two boxes and Lin, with no date. Compare B1 with B2 for position and B2 with B3 for the example. If Zhou appears only in B3, check whose signature the assistant copied.
 
 <span id="case-ai-glossary-what-is-a-token"></span>
 
@@ -55,8 +67,8 @@ To convert “sent on Monday, tracking number pending” into a service record, 
 
 ## Reflection
 
-I’d put Lin next to the blank date on the checklist. The email never gives a date, so a blank is right. Lin’s name is there in black and white, right at the end. That gives me a way to check whether the last line survived.
+Poor Lin. All that was required was a signature, and here I am asking Lin to help mark the test. Even an assistant that missed the email entirely could get full marks for the date. The interesting part is what goes in the next box.
 
 ## A question to consider
 
-You add a worked example. The date is still blank but Lin has disappeared. Which part of the recorded request would you inspect, and what words would you look for?
+The name is blank in B3 too. Which sentence should you look for in the outgoing request? If it survived, which two runs let you check what changed when you added the example?

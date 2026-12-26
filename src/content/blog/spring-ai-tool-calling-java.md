@@ -13,7 +13,7 @@ A customer asks where today’s order has got to. The order service holds the cu
 
 Alice can look up A-1001. Change one digit to A-1002 and the order belongs to Bob in the same tenant. Both IDs pass the format check. The server needs the signed-in user’s identity to decide who can see each order.
 
-[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them and run `mvn "-Dtest=ToolsTest" test` in the directory containing `pom.xml` with JDK 17 and Maven 3.9. The first run downloads dependencies. The five tests include a model stub that calls the registered tool without an API key. Look for three failed lookups in `ToolsTest`. Bob’s A-1002, B-1001 in another tenant and the missing A-9999 all yield `Order unavailable`. The wording gives no clue which orders exist.
+[Download the local exercises](/downloads/spring-labs-35d625af.zip). Unzip them and run `mvn "-Dtest=ToolsTest" test` in the directory containing `pom.xml` with JDK 17 and Maven 3.9. The first run downloads dependencies. None of the five tests needs an API key. One uses a model stub to call the registered tool. Look for three failed lookups in `ToolsTest`. Bob’s A-1002, B-1001 in another tenant and the missing A-9999 all yield `Order unavailable`. The wording gives no clue which orders exist.
 
 ## The flow
 
@@ -56,7 +56,7 @@ public class ScopedOrderTools {
 }
 ```
 
-The description is part of the prompt. Write it for a model, not for a human: say what the tool does, what it returns, and when to use it. Vague descriptions produce wrong tool calls.
+The tool description is part of the prompt. Say what the tool does, what it returns and when to use it. “Handle the address” leaves open whether the call changes the order. “Look up the delivery address” makes the scope clearer.
 
 ## Wiring it into the chat client
 
@@ -149,7 +149,7 @@ Then test the model integration with a small set of prompts and expected tool ca
 
 - **Too many tools confuse the model.** Keep the set small and namespaced. If you need twenty tools, split them into separate assistants or use a router.
 - **Tool calling adds latency.** Each round trip costs time and tokens. For simple facts, a direct database query is faster and cheaper.
-- **Schemas are prompts.** Rename a parameter badly and the model will pass the wrong value.
+- **Schemas are prompts.** If a parameter is called `id`, can you tell from its name alone whether to supply an order ID or a customer ID?
 - **No transaction across the model and the database.** If a tool writes data and the model then fails, you need compensation or idempotency.
 
 ## The rule I use
@@ -166,8 +166,8 @@ RAG and tool calling are complementary: retrieve the policy document, call the o
 
 ## Reflections
 
-If I call a tool an order lookup, I want it to stick to looking things up. Bundling in address changes saves a method in a demo. I’d hate for “Can I still change it?” to produce a receipt for a change.
+“Can I still change the address?” That little “can” is doing a lot of work. Letting the lookup method change the address too might save me a method in the demo. It might also cost me a trip across town to collect my parcel.
 
 ## A question to consider
 
-“Would delivery to my office be easier?” The assistant has the office address. What can it check now, and which step should wait for the customer to agree?
+“Could I get this delivered to work?” The office address is on file and the order is theirs. The tools can check delivery coverage and change the address. Which calls are appropriate now? Write one sentence telling the customer what confirming would do.

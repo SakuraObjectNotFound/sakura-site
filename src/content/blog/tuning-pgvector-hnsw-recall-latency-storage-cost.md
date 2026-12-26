@@ -148,8 +148,8 @@ Track agreement with exact search separately from coverage of the evidence neede
 
 ## Reflections
 
-Two runs can each score 6/8. I’d still like to see which two passages went missing. Losing a duplicate table of contents feels very different on call from losing the first step of a shutdown procedure.
+Both runs score 6/8. On a night shift I could probably roll over and go back to sleep if I’d missed a duplicate table of contents. Miss a step before shutdown and I’d be sitting up in bed checking every result against the manual.
 
 ## A question to consider
 
-Exact and approximate search return the same ten neighbours for a shutdown question. Neither list contains the steps. Which source document and filter would you check first? What does a perfect score prove in this case?
+Suppose raising `ef_search` brings the shutdown step back, but p95 database query time on the same question set rises from 80 to 130 ms. The limit is 100 ms. Hold the rollout and compare the two runs. Which setting might you try between them? Where should a separate timer for the user’s wait start and stop?
