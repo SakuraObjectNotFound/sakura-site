@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The clouds part, the Dipper comes out, and that’s where I’d have left the story, face tilted up. Dongpo stays for two more things. The offerings come away and the rain resumes. He bows his head to the ground."
 authorNoteZh: "云一散，北斗出来了。要我记这件事，笔尖大概就停在这儿，抬着头写完。东坡还记了两笔。供品一撤，雨照下。他低下头，叩了个首。"
-questionEn: "In a letter home you’ve just got to the part where the rain returns after the offerings are cleared away. Do you venture an explanation on the next line or put the pen down?"
-questionZh: "给家里写信，说到撤供以后又下起了雨，下一行是写自己猜想的缘故，还是就此搁笔？"
+questionEn: "The rain at the end is just as it was at the start. Standing beside the offerings, would you still be hoping for the same thing when it starts up again?"
+questionZh: "“阴雨如初”，雨下得跟先前一样。要是你守在供桌旁，头一场雨里盼的事，到第二场雨里还盼不盼？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%A8%98%E6%9C%9D%E6%96%97"
 weight: 146

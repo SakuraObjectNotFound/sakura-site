@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "By the time I get to “like firm bean curd” I’ve carved myself an inkstone. It hardens as soon as we leave the cave? Hold the boat. I haven’t hollowed out the ink well yet."
 authorNoteZh: "读到“如切硬腐”，我已经给自己削好一方砚了。出洞见风就硬？等等，墨池还没挖呢。"
-questionEn: "The boat is at the mouth of the cave. The ink well is still missing. What in Wang Zhongchao’s account might persuade everyone aboard to wait for that last cut?"
-questionZh: "船已经到了洞口，墨池还没挖。只凭王仲超讲的这几句话，有什么理由请一船人再等这一刀？"
+questionEn: "Out of the cave the stone has hardened. A passenger is ready to write “an excellent inkstone.” Hand him a stick of ink first. What can he find out now?"
+questionZh: "出了洞，石头果然硬了。船上有人就要提笔写“好砚”二字。此时递给他一锭墨，能帮他多试出什么？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC09%E5%8D%B7#%E7%A0%94%E7%9F%B3"
 weight: 190

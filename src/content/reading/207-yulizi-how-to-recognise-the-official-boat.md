@@ -15,8 +15,8 @@ readBasisEn: "The Chinese transcription follows the separate text. Both site tra
 readBasisZh: "文言保留单篇底本。本站参校维基文库《刘基集》卷二，另译白话和英文。"
 authorNoteEn: "One boat among thousands. I was stumped, but the escort found it easy. Torn canopy, broken oar, split sail. There it was. Fix that boat and the poor fellow might have to spend a little longer on the bank."
 authorNoteZh: "几千条船里找一条，我正替瓠里子犯难，送行的人说，容易。破篷、断橹、裂帆，照着一找，居然真找着了。要是哪天有人把船修好了，这位送行的大概要在岸上多站一会儿。"
-questionEn: "You can claim the hire of a private boat, but the form has no space for damage to the official one. Who else needs to hear about it? Which repair matters most to the next passenger?"
-questionZh: "另雇民船的船钱能报，单子上却没地方写官船坏在哪儿。过了河，这件事还得跟谁提？哪一处破损最耽误下个人过河？"
+questionEn: "“If the boat’s in such a state, we can get another,” the escort says. How much of Hulizi’s sigh has he heard?"
+questionZh: "送行的人若答一句“船破了，换一条就是”，瓠里子那声叹息，他听到了几成？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E5%AE%98%E8%88%9F"
 weight: 207

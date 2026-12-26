@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "四十石面，一年两石。算到这儿我才回头找，一年两石是谁说的？方士只报了总数。那人回家添了个数，我还挺配合，老老实实跟着除了一遍。夫人原先劝他，可没嫌他吃得多。"
-question: "他算定自己还能活二十多年。眼下有件害人的事，今天就得劝他收手。先同他争这笔账，来得及吗？"
+question: "夫人若顺着他说一句“好，就算你还有二十年”，能不能还拿这二十年劝他收手？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC07%E5%8D%B7#%E7%A5%BF%E6%95%B8"
 weight: 193

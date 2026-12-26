@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "读到“如切硬腐”，我已经给自己削好一方砚了。出洞见风就硬？等等，墨池还没挖呢。"
-question: "船已经到了洞口，墨池还没挖。只凭王仲超讲的这几句话，有什么理由请一船人再等这一刀？"
+question: "出了洞，石头果然硬了。船上有人就要提笔写“好砚”二字。此时递给他一锭墨，能帮他多试出什么？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC09%E5%8D%B7#%E7%A0%94%E7%9F%B3"
 weight: 190

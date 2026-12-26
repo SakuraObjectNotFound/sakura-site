@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The governor has done his sums. Every loss for Zhao is a gain for Wei. Now imagine the next applicant starting out with “I come from Wei” and rushing to add, “I hardly know the last fellow.” Whose account did the governor charge that explanation to?"
 authorNoteZh: "西河守算盘打得响，赵国多吃一分亏，魏国就多占一分便宜。可下一位去赵国谋差事的人呢？“我从魏国来。”话刚开了个头，恐怕就得赶紧补一句，“我跟上回那位不熟。”这句解释，西河守算在谁的账上？"
-questionEn: "In Gongyi’s story, Qin hires a capable man. Who else gains respect as a result? What does the governor have to reckon with that a scolding might have let him ignore?"
-questionZh: "公仪子举的例子里，秦国用了一位贤人，连带着谁也受了敬重？拿这件事回敬西河守，比直接骂他一句高明在哪儿？"
+questionEn: "Suppose the governor’s next candidate really is as good as You Yu. The officials in Zhao frown when they hear who sent him. How could something Gongyi did at the start of the story give this applicant a fair chance?"
+questionZh: "假使西河守下回举荐的，真是由余那样的人才。赵人听说又是他引荐，先皱了皱眉。公仪子在故事开头做过一件事，能替这人争个机会。怎么做？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E6%B7%B3%E4%BA%8E%E7%8D%9D%E5%85%A5%E8%B6%99"
 weight: 214

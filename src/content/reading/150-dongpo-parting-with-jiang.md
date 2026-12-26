@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Drinking and Reading. Even the poems were ready-made. I thought Dongpo had got off lightly with this parting gift, until Jiang left. There’s the wine, there’s the book. You come to a wonderful line and hold it out to… whom?"
 authorNoteZh: "《饮酒》《读书》，连诗都是现成的。刚才还嫌东坡这份送别礼省事，等姜君一走才觉得冷清。酒在，书在，读到好处把书往旁边一递，递给谁呢？"
-questionEn: "You come across a line so good that you reach across to the next seat before remembering Jiang has gone home. Does that little lapse belong in your first letter to him?"
-questionZh: "假如有一天翻到一句好诗，手都伸到隔壁座上了才想起姜君已经回家，这件小事要不要写进给他的头一封信？"
+questionEn: "Jiang takes the page home. At the start he kept Dongpo company every day. At the end two new companions call daily. What message could he send back to the pair of them?"
+questionZh: "姜君拿着这张纸回家，从“日与予相从”读到“日相与往还”。天天来作伴的换了人。回信里，他能托这两位新朋友捎句什么话？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%B8%80#%E5%88%A5%E5%A7%9C%E5%90%9B"
 weight: 150

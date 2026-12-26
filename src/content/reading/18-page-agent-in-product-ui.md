@@ -17,8 +17,8 @@ readBasisEn: "Capabilities are checked against Alibaba’s PageAgent repository.
 readBasisZh: "据阿里 PageAgent 官方仓库核对功能范围。报表筛选为本站设计的例子。"
 authorNoteEn: "I meant to test the agent on “the past week”. Then I tripped over “these”. With one row on screen, “Export these” came out so easily. I looked up at the toolbar. “36 selected.” Could I have that last sentence back, please?"
 authorNoteZh: "本来想考考助手认不认得“过去一周”，结果我先栽在“这些”两个字上。表里就一行，“导出这些”说得多顺口。抬头一看，工具栏上明明白白写着“已选 36 项”。劳驾，刚才那句让我重说。"
-questionEn: "The visible row isn’t among the 36 selected items. The user wants to export that row alone and keep the earlier selection. The button only exports ticked rows. Before acting, which change to the selection must the agent make sure it can undo?"
-questionZh: "眼前这一行不在勾好的 36 项里。用户只想导出它，旧勾选也想保留。按钮偏偏只认勾选。动手之前，助手得先问清哪一步能不能做完再还原？"
+questionEn: "The user wants only the unticked row on screen and wants to keep the earlier selection across several pages. Export works on ticked rows. The agent can see the total but can’t tell which rows were ticked on the other pages. Is a note saying “36” enough to risk clearing the selection?"
+questionZh: "眼前这一行没勾过。用户只要它，又要保住先前跨页选的 36 项。导出按钮只认勾选，助手能看见总数，却读不到另外几页选了什么。光记下“36”，它敢清空重选吗？"
 publicDomain: false
 ---
 ## A setting where the interface already exists

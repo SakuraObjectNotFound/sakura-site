@@ -17,8 +17,8 @@ readBasisEn: "Based on the Wikisource transcription, which retains the historica
 readBasisZh: "据维基文库简体转录，保留底本以「底」作助词等旧时用字。英文为阅读室新译。"
 authorNoteEn: "While Father is talking, I keep thinking about the child who said “anyone”. Good to eat, good for oil. I might have thought of those two. But what if the peanuts cost a fortune? There’s a child at the table already thinking of people who aren’t sitting there."
 authorNoteZh: "父亲讲花生的好处，我却老想回头找那个说“无论何等人”的孩子。好吃，能榨油，这两样我也想得到。要是贵到买不起呢？小小一桌人吃着花生，他倒先替没坐上桌的也想了一遍。"
-questionEn: "Suppose Father asks you to put a price on the peanuts. The people who helped grow them are listening. Which two costs or sums would you ask about first, to keep the peanuts within “anyone’s” reach and still be fair to the growers?"
-questionZh: "假如父亲请你给花生开个价，帮忙种的人也在旁边听着。开口前，想先问清哪两笔账，才能顾到“无论何等人”，也顾到出力的人？"
+questionEn: "Mother has made several dishes from the harvest. There’s no menu. Suppose you’ve drawn the family round the table. Read the planting scene again. Who else might deserve a place in the picture and a pair of chopsticks?"
+questionZh: "妈妈把花生做成了好几样吃食。书里没列菜单。要是请你给这一桌人画张全家福，照着开头种花生的那几句，画完一家人，还想给谁添双筷子？"
 publicDomain: true
 ---
 ## English translation

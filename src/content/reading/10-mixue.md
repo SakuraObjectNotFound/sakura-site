@@ -17,8 +17,8 @@ readBasisEn: "The guide draws on the monthly recommendation and its account of t
 readBasisZh: "导读依据月度推荐及其中的作品介绍。"
 authorNoteEn: "I tried to give the son a line and got stuck on what to call the man. “Father” takes no time at all to put on paper. Saying it to someone standing in front of you is another matter. The fellow holding the pen can wait."
 authorNoteZh: "我原想替儿子接一句，写到称呼就停了。写“父亲”倒很快，笔尖一转，两个字就齐了。真站到那人跟前，要把这两个字叫出口，旁边捉笔的人还是少催一句吧。"
-questionEn: "There’s a minute to tell this imagined reunion. Who gets the first ten seconds? Start with the father’s fifteen years away, or stand beside the son and see who’s at the door?"
-questionZh: "这场想象中的重逢只写一分钟。把头十秒留给谁？先讲父亲离家的十五年，还是跟儿子一起看看门口站着谁？"
+questionEn: "Father and son are meeting for the first time. Put the camera over the boy’s shoulder. All we see are the hands of the man at the door. How could they suggest that he has rehearsed a dozen things to say and can’t settle on the first?"
+questionZh: "门口这一面，儿子和父亲都是头一回见对方。试着把镜头搁在儿子肩头。只拍门外那人的手，怎么让观众看出他一路上想好了许多话，到了门口却不知先说哪句？"
 publicDomain: false
 ---
 ## Fifteen years in a single day

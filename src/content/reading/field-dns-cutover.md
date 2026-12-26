@@ -11,7 +11,7 @@ signalZh: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 
 sourceLabelZh: "对照文档 · RFC 1034"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "十点零二分，权威服务器给了地址。我在群里敲了句“好了，大家再试试”。等一下，这个“大家”里也算上十点整查过的甲了吧？人家那边的旧答案还有三分钟才到期。删两个字倒快，等三分钟可真长。"
-questionZh: "到了 10:05，甲也查到了地址，网页却还在转。群里那句“解析已恢复”能说到哪一步？要分清是等地址还是等连接，还缺哪几个时刻？"
+questionZh: "10:05，甲的浏览器重试。查地址用了 8 毫秒，拿到地址立即开始连接，到第 3008 毫秒才连上。群里有人说“DNS 又卡了三秒”。把这句话改到能跟记录对上，该怎么说？"
 titleEn: "Following an intermittent domain failure from DNS to IPv6"
 descriptionEn: "One phone loads the site while the other still gets a negative DNS answer. Use their DNS answers to choose between checking the cache, the resolver connection and the IPv6 path."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 1034 · RFC 1035 · RFC 2308 · RFC 7766 · RFC 8484 · RFC 7858 
 sourceLabelEn: "Reference · RFC 1034"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "At 10:02 the authoritative server gives me an address. I type “All fixed. Try again, everyone.” Does “everyone” include the person who asked at ten sharp? Resolver A still has three minutes on the old answer. I can backspace through “everyone” a lot faster than that."
-questionEn: "At 10:05 resolver A returns an address too, but the page still spins. What can the team now say about DNS? Which timestamps could separate the wait for an address from the wait for a connection?"
+questionEn: "At 10:05 a browser using resolver A tries again. The lookup takes 8 ms. The connection attempt starts immediately and completes 3,008 ms after the retry began. Someone posts “DNS stalled for three seconds again.” How could you make that message match the timings?"
 ---
 One phone opens the new site. The other keeps spinning. Someone wants to announce a recovery. Save both DNS replies before refreshing, especially the one that failed.
 

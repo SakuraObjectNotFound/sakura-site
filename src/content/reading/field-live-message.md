@@ -11,7 +11,7 @@ signalZh: "RFC 9293 · RFC 768 · RFC 6455 · RFC 7692 · RFC 8441 · RFC 9220 �
 sourceLabelZh: "对照文档 · RFC 9293"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "“下”刚到，后头插了个 Ping，“雨了”还在路上。看日志的我知道连接挺好，盯着聊天框的我却会怀疑对方那一个“下”是让我下楼，还是叫我下线。早显示一秒的好处，得看这一秒里人家会不会已经穿上鞋。"
-questionZh: "灰字里那个“下”刚冒头，连接断了。再打开聊天窗口，这个字该放在哪儿，才不会让人当成对方已经发完的一句话？"
+questionZh: "断线前只收到一个“下”。重连后，聊天框把它标成了残句，手机通知却原样弹出“下”。只瞧通知的人已经在找鞋了。给通知栏留十个字，怎么写才不替对方把话说完？"
 titleEn: "Why a chat message can arrive in pieces"
 descriptionEn: "A WebSocket message arrives in two fragments with a Ping in between. Work out when a chat line is complete and what to do if the connection drops."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 9293 · RFC 768 · RFC 6455 · RFC 7692 · RFC 8441 · RFC 9220 �
 sourceLabelEn: "Reference · RFC 9293"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "“It’s” arrives, a Ping slips in and “ raining” is still on the way. Looking at the trace I’m happy the connection is alive. Looking at the chat I’m left wondering, “It’s what? Time to go? Cancelled?” A second saved matters rather differently when somebody is already reaching for their coat."
-questionEn: "The connection drops just as a grey “It’s” appears. When you reopen the chat, where could that fragment go so nobody mistakes it for a complete message?"
+questionEn: "Only “It’s” came through before the break. The chat marks it as a fragment, but the phone alert simply says “It’s”. Somebody reading only the alert is already reaching for a coat. In a few words, how could the alert signal the gap and leave the rest to the sender?"
 ---
 “It’s” flashes in the chat. A second later the rest arrives. A colleague hands you a three-line log. Which lines carry the other person’s words?
 

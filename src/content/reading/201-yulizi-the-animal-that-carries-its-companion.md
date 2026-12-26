@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Tian Ji lifts a lid. Zou Shi gets me working out who carries whom and who feeds whom. I’ve done the sums and I’m still stuck on one word, “himself.” Surely somewhere in Qi he could have found someone else to lift a lid."
 authorNoteZh: "田忌把饭菜的盖子一揭，邹奭就请我想想，谁背谁，谁喂谁。我顺着他算了一遍，还是放不下那个“亲”字。齐国这么大，找个替他揭盖子的人，总找得着吧。"
-questionEn: "Look at the two things Tian Ji does in person. Where does the comparison with the two creatures fit? Which detail does it leave unexplained?"
-questionZh: "再看田忌亲自做的那两件事。邹奭拿这对异兽来比，哪一件比得贴切？哪一点还说不尽？"
+questionEn: "Sun Bin’s answer takes one word in Chinese. Try “I’ll remember that,” then “I agree with you.” How much comfort might Zou Shi take from each reply?"
+questionZh: "孙膑只回了个“诺”。换成“我记下了”，再换成“我也这么看”，邹奭听来，两回能一样放心吗？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%9B%A9%E8%9B%A9%E9%A7%8F%E8%99%9B"
 weight: 201

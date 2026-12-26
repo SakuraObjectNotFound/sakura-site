@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Someone on shore saw the light that night too. At last, a witness for the merchant. Listen again, though. The dates match, but what about those eyes like twin suns? His witness can vouch for only half the story."
 authorNoteZh: "岸上也有人说那晚亮过一阵。好，船客总算等着证人了。再听一遍，日子倒对上了，可两轮太阳似的眼睛呢？岸上人只给他作了半个证。"
-questionEn: "Both accounts are going into a local history. One entry, or two with a note that the dates match? Which details are most likely to slip from one account into the other?"
-questionZh: "船上和岸上的话要收进同一本地方志。合写一条，还是分开记，再注上同一天？哪几个字最怕抄串了？"
+questionEn: "Say a man on shore in Fujian gets as far as “I saw it that night too” when someone breaks in. “How big were the eyes?” How can he pick up his story again?"
+questionZh: "假如福建岸上有人刚讲到“那晚我也瞧见了”，听的人立刻追问“两只眼睛有多大？”他该怎么把话接回来？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC08%E5%8D%B7#%E5%A4%9C%E6%98%8E"
 weight: 183

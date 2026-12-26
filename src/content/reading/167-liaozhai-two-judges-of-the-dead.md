@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "A lotus the size of a house drops out of the sky. I could start telling you about it at breakfast and still be going at lunch. Ma opens with “Nothing else.” I know he just means there was no other business that night. Still, I’m almost embarrassed to ask him where the flower landed."
 authorNoteZh: "屋子那么大的莲花从天上落下来，搁我这儿，够从早饭讲到午饭。马生开口先说“无他事”。知道他是说昨晚没别的差事，可这三个字一出来，我都不好意思问他那花掉在哪儿了。"
-questionEn: "Xu hasn’t said a word about his own night yet, and you get the feeling Ma has had busier ones. You have time for one more story before you go. Whose will it be?"
-questionZh: "徐星还没讲他那一夜，马生又像是有比这忙得多的日子。临走还能听一件闲事，想听谁的？"
+questionEn: "Ma has finished telling the story of the lotus. Now it’s Xu’s turn. Suppose he says simply, “I saw it too.” How convincing would that visit be as evidence that the two spent the night in the same place?"
+questionZh: "马生讲完莲花，轮到徐星开口了。假如徐星只答一句“我也看见了”，这趟拜访能让你相信两人昨晚果真在一处吗？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC06%E5%8D%B7#%E9%96%BB%E7%BE%85"
 weight: 167

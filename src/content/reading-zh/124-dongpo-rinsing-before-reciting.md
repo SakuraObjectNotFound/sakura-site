@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "我差点替东坡又端来一碗水。走到半路才想起，第一碗不算数，谁答应第二碗就算了？照这么端下去，东坡的经还没念完，倒是我得先去挑水了。"
-question: "东坡说“惭愧”，递水的人该把碗放下，还是再添一碗？多出来的那碗水，能解决两人争的事吗？"
+question: "把“惭愧，阇黎会得”念两遍。一遍当真服了气，一遍让听的人知道东坡还在笑。两遍差在什么地方？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%AA%A6%E7%B6%93%E5%B8%96"
 weight: 124

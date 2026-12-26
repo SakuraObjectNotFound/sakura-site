@@ -15,8 +15,8 @@ readBasisEn: "The classical text follows the linked edition. Both translations w
 readBasisZh: "文言依所列底本。本站据原文另译白话和英文。"
 authorNoteEn: "The deer jumps and the tiger is right behind it. I was reading so fast I forgot to look behind the tiger. There’s a tiger at the deer’s heels. What’s at the tiger’s heels? I went back to check. No second tiger anywhere on the page. It could have stopped on its own."
 authorNoteZh: "才念完麋这一跃，虎的那一跃就跟来了。我只顾往前读，忘了往虎背后看。麋背后有只虎，虎背后呢？书上没写还有一只。那一步，本来只消它自己肯停。"
-questionEn: "Telling this to someone determined to catch a rival, where would you pause and ask them to decide whether to take another step?"
-questionZh: "若把故事讲给一心想追上对手的人听，你会在哪一刻先停下来，让他自己决定还要不要往前？"
+questionEn: "Draw hoofprints leading to the cliff and paw prints close behind them. Now rub out the deer’s tracks. At what point does the tiger’s trail start to look odd?"
+questionZh: "崖边两行脚印，一行麋的，一行虎的。画到半途，把麋的那一行擦掉。剩下那行脚印，走到哪儿开始叫你觉得奇怪？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E9%BA%8B%E8%99%8E"
 weight: 227

@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "White Cloud Brook. The Man of White Cloud. Two names and I’ve mapped out a whole lifetime of leisure for him. Then Dongpo tells me what Zhang had hoped to do in public life. Back I go to the first two lines."
 authorNoteZh: "白云溪，白云居士。刚读了两个名字，就把人家一辈子的清闲日子给安排好了。东坡下一句写“本有经世志”。这一个“本”字，够我回去把刚才那两行重读一遍。"
-questionEn: "Someone points to the words “died in the country” as proof that Zhang never wanted to serve. Which earlier words change the picture when you read them together?"
-questionZh: "有人指着“老死草野”说，张愈本来就无心做事。把前面哪几个字和这四个字连起来念，意思就不同了？"
+questionEn: "Dongpo asks the monks to carve the verses in stone. Suppose there’s one line left. Is “The Man of White Cloud” enough of a signature, or does the stone need the name Zhang Yu too?"
+questionZh: "东坡偏请寺僧把诗刻在石头上。假如石上还空着一行，落“白云居士”好，还是把“张愈”两个字也刻进去？"
 sourceDate: "Northern Song"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E7%99%BD%E9%9B%B2%E5%B1%85%E5%A3%AB"
 weight: 153

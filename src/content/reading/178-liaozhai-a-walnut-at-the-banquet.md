@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "The tea and fruit have barely arrived and a walnut has settled the match. Everyone parts on excellent terms. What a relief. Now, whose grievance were we all going to settle before the meal?"
 authorNoteZh: "茶果刚摆上来，一枚胡桃就把这场比试办完了。眼看满寺的人客客气气散了，我也替大家松口气。回头一想，开席以前，大家原打算替谁出气来着？"
-questionEn: "A fellow pupil missed the meal and asks, “Did the master get even for you?” Start with the walnut. Where does the telling get awkward?"
-questionZh: "假如没赴席的师兄回来就问，“师父替你出气没有？”从那枚胡桃讲起，讲到哪儿最难往下说？"
+questionEn: "The walnut shell cracks. It’s your turn to serve the next dish of fruit. You came in hoping to put the guest in his place. What do your hands give away as you set down the dish?"
+questionZh: "胡桃壳一碎，轮到你端第二碟茶果了。刚才想给客人一个下马威，这一碟送到他跟前，手上的动作会有什么变化？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E6%99%89%E4%BA%BA"
 weight: 178

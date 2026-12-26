@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "All I wanted at first was for the young person in the courtyard to wake up. Then came a smile, and words. The story spells out the family’s private reason for rejoicing. I went back looking for a reason for that smile. That part of the story remains a mystery to me."
 authorNoteZh: "刚才只盼这人醒过来。醒了，开口还带着笑。再往下读，家里人暗自欢喜的缘故写得明明白白。我又退回去读了读，开口的那个人为什么笑，还是不知道。"
-questionEn: "The one who woke in the courtyard gets a single line. If you could hear one more, whose voice would you listen for?"
-questionZh: "院里的人醒来只说了一句话。若能再听一句，最想听谁接下去说？"
+questionEn: "A neighbour ends the story with “They were all overjoyed.” Think back to that smile in the courtyard. How sure can we be of the “all”?"
+questionZh: "有人讲完这件事，顺嘴添上一句“全家都欢喜坏了”。再看院里那一声笑，这个“都”字放得稳吗？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC08%E5%8D%B7#%E5%8C%96%E7%94%B7"
 weight: 171

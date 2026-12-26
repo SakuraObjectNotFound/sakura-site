@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "刚才只盼这人醒过来。醒了，开口还带着笑。再往下读，家里人暗自欢喜的缘故写得明明白白。我又退回去读了读，开口的那个人为什么笑，还是不知道。"
-question: "院里的人醒来只说了一句话。若能再听一句，最想听谁接下去说？"
+question: "有人讲完这件事，顺嘴添上一句“全家都欢喜坏了”。再看院里那一声笑，这个“都”字放得稳吗？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC08%E5%8D%B7#%E5%8C%96%E7%94%B7"
 weight: 171

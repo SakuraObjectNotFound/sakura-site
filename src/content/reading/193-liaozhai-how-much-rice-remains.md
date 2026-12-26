@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Forty measures of flour at two a year. Hang on. Who said two a year? The diviner gave only the total. The man supplied the other figure at home and I obligingly did the division. His wife’s complaint had very little to do with his appetite."
 authorNoteZh: "四十石面，一年两石。算到这儿我才回头找，一年两石是谁说的？方士只报了总数。那人回家添了个数，我还挺配合，老老实实跟着除了一遍。夫人原先劝他，可没嫌他吃得多。"
-questionEn: "He reckons he has more than twenty years left. Someone needs him to stop doing harm today. Is there time to argue about his arithmetic first?"
-questionZh: "他算定自己还能活二十多年。眼下有件害人的事，今天就得劝他收手。先同他争这笔账，来得及吗？"
+questionEn: "His wife lets him have his figures. “Very well, twenty years it is.” How might those same twenty years help her make her case for him to change his ways?"
+questionZh: "夫人若顺着他说一句“好，就算你还有二十年”，能不能还拿这二十年劝他收手？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC07%E5%8D%B7#%E7%A5%BF%E6%95%B8"
 weight: 193

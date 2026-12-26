@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "岸上也有人说那晚亮过一阵。好，船客总算等着证人了。再听一遍，日子倒对上了，可两轮太阳似的眼睛呢？岸上人只给他作了半个证。"
-question: "船上和岸上的话要收进同一本地方志。合写一条，还是分开记，再注上同一天？哪几个字最怕抄串了？"
+question: "假如福建岸上有人刚讲到“那晚我也瞧见了”，听的人立刻追问“两只眼睛有多大？”他该怎么把话接回来？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC08%E5%8D%B7#%E5%A4%9C%E6%98%8E"
 weight: 183

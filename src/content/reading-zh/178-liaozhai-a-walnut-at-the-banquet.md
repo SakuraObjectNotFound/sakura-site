@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "茶果刚摆上来，一枚胡桃就把这场比试办完了。眼看满寺的人客客气气散了，我也替大家松口气。回头一想，开席以前，大家原打算替谁出气来着？"
-question: "假如没赴席的师兄回来就问，“师父替你出气没有？”从那枚胡桃讲起，讲到哪儿最难往下说？"
+question: "胡桃壳一碎，轮到你端第二碟茶果了。刚才想给客人一个下马威，这一碟送到他跟前，手上的动作会有什么变化？"
 sourceDate: "清代"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E6%99%89%E4%BA%BA"
 weight: 178

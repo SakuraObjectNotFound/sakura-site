@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "He bites a game piece and my teeth ache for him. Then I reach the line about soldiers being pieces and stop laughing. The hand that made the move belongs to the man in a temper. The one who gets punished can’t even choose which way to step."
 authorNoteZh: "一看他咬棋子，我先替他的牙发酸。读到后面，说士兵就像棋子，我笑不出来了。伸手走错这一步的人还在发脾气，挨罚的那一个，连往哪儿挪半步都由不得自己。"
-questionEn: "The battle is lost. Whose account do you want to hear first? Where might the commander and the soldier at the very front tell quite different stories?"
-questionZh: "这一仗败了。头一个想听谁讲经过？下令的人和走在最前头的士兵，哪件事兴许会讲得很不一样？"
+questionEn: "“This piece made the wrong move.” Try putting the player’s “I” into that complaint, as Yulizi does. How much of the sentence has to move?"
+questionZh: "“这颗棋子走错了。”把这句埋怨写下来。照郁离子那句“行之者我也”改改，把“我”字放进去，句子得怎么挪？"
 sourceDate: "14th century"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E9%83%81%E9%9B%A2%E5%AD%90/%E8%BA%81%E4%BA%BA"
 weight: 210

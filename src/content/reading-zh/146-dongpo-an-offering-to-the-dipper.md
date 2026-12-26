@@ -8,7 +8,7 @@ signal: "文言原文与白话译文"
 sourceLabel: "核对维基文库底本"
 readBasis: "白话与英文按本页所收的文言段落翻译。"
 authorNote: "云一散，北斗出来了。要我记这件事，笔尖大概就停在这儿，抬着头写完。东坡还记了两笔。供品一撤，雨照下。他低下头，叩了个首。"
-question: "给家里写信，说到撤供以后又下起了雨，下一行是写自己猜想的缘故，还是就此搁笔？"
+question: "“阴雨如初”，雨下得跟先前一样。要是你守在供桌旁，头一场雨里盼的事，到第二场雨里还盼不盼？"
 sourceDate: "北宋"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E6%9D%B1%E5%9D%A1%E5%BF%97%E6%9E%97/%E5%8D%B7%E4%BA%8C#%E8%A8%98%E6%9C%9D%E6%96%97"
 weight: 146

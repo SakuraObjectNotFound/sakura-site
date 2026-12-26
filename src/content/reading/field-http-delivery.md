@@ -11,7 +11,7 @@ signalZh: "RFC 9110 · RFC 9112 · RFC 9113 · RFC 9218 · RFC 9114 · RFC 9000 
 sourceLabelZh: "对照文档 · RFC 9110"
 readBasisZh: "各节附原始技术文档。开篇案例由本站设计，文中不同版本的特性需按各自适用范围验证。"
 authorNoteZh: "手指只按过一回刷新，日志里却换了地址，同一张图还出现了两回。我差一点就去问人家是不是又按了一下。好在没问。换我拿着手机从屋里走到楼下，手机悄悄换了网，我上哪儿给自己的大拇指开证明去？"
-questionZh: "发票页有两条请求记录，提交编号相同，后台只有一张发票。客服正要问用户点了几次。先调出哪一份回执，才好决定下一句问什么？"
+questionZh: "同一提交编号，服务器收到两次请求，只开出一张发票。客服查到第一份成功回执已经发出，用户说屏幕一直在转。这两句话能同时是真的吗？再找一条什么记录，才知道用户那头看见了什么？"
 titleEn: "Tracing a page refresh across three HTTP versions"
 descriptionEn: "One refresh, three resources and four log lines. Follow the same page across a network switch and compare the evidence available in HTTP/1.1, HTTP/2 and HTTP/3."
 bylineEn: "objectnotfound"
@@ -19,7 +19,7 @@ signalEn: "RFC 9110 · RFC 9112 · RFC 9113 · RFC 9218 · RFC 9114 · RFC 9000 
 sourceLabelEn: "Reference · RFC 9110"
 readBasisEn: "Each section links to its technical reference. The opening scenario is our own. Check individual features against the relevant version."
 authorNoteEn: "One tap on Refresh, a change of address in the log and two entries for the same image. I nearly asked the reader if they’d tapped twice. Lucky I didn’t. When my phone switches networks on the way downstairs, where am I supposed to get an alibi for my thumb?"
-questionEn: "Two requests share a submission ID and the back office shows one invoice. Support is about to ask how many times the customer clicked. Which acknowledgement could they check first to decide what to ask?"
+questionEn: "Two requests carry the same submission ID. One invoice is issued. Support sees that the server sent the first success response. The customer saw a spinner the whole time. Could both accounts be true? What record could tell you what actually appeared on the screen?"
 ---
 One tap on Refresh produced an extra line in the trace. Which resource appears twice?
 

@@ -15,8 +15,8 @@ readBasisEn: "The English translation follows the passage reproduced on the Chin
 readBasisZh: "白话与英文按本页所收的文言段落翻译。"
 authorNoteEn: "Turn the title round. A hare turning to earth works too. Then I hit the word “still” in the line about the legs. One little word, and the storyteller has already decided which way the hare is going."
 authorNoteZh: "把题目倒过来念一遍，兔化土，也通。再读到那两条腿，偏偏有个“尚”字拦路。讲故事的人早已替这只兔子定了个来路，差点叫我一个字给漏过去。"
-questionEn: "“Its legs were earth.” “Its legs were still earth.” Which comes closer to the tale going round Guanzhong? What claim disappears along with “still”?"
-questionZh: "“两条腿是土的”和“两条腿还是土的”，哪一句离关中人传的故事更近？去掉那个“还”字，究竟少说了什么？"
+questionEn: "The hunter points at the legs. “Look. Earth.” A bystander chimes in, “Told you earth could turn into a hare.” To tell the missing part of that story, when exactly would a witness have needed to be there?"
+questionZh: "猎人回来，指着兔腿说“瞧，土”。旁边有人接了一句“我就说土能变兔子吧”。若想把中间那一阵也讲得有鼻子有眼，还缺个什么时候在场的人？"
 sourceDate: "Qing dynasty"
 sourceUrl: "https://zh.wikisource.org/zh-hans/%E8%81%8A%E9%BD%8B%E5%BF%97%E7%95%B0/%E7%AC%AC12%E5%8D%B7#%E5%9C%9F%E5%8C%96%E5%85%94"
 weight: 157
