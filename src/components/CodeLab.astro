@@ -54,12 +54,12 @@ const title = t('代码实训','Code playground');
             </div>
           </div>
           <div class="lab-question">
+            <strong id="lab-solo" hidden>{t('独立练习 · 仅提示','Independent practice · Hints only')}</strong>
             <span id="lab-meta" hidden></span>
             <h2 id="lab-goal">{first.goal}</h2>
             <p id="lab-prompt">{first.prompt}</p>
             <div id="lab-lesson" hidden>
               <p id="lab-coach"></p>
-              <pre id="lab-snippet" tabindex="0" hidden></pre>
               <details><summary>{t('检查思路','Check your reasoning')}</summary><p id="lab-explain"></p></details>
             </div>
             <p id="lab-rule" hidden></p>
@@ -68,6 +68,7 @@ const title = t('代码实训','Code playground');
               <pre id="lab-check-list" tabindex="0"></pre>
             </details>
             <a id="lab-article" hidden target="_blank" rel="noopener"></a>
+            <a id="lab-basics" hidden target="_blank" rel="noopener"></a>
             <div id="lab-related" hidden>
               <span id="lab-path"></span> <a id="lab-practice"></a>
             </div>

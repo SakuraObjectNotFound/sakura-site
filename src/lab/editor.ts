@@ -1,3 +1,4 @@
+import { practiceHint } from '../data/practice-hints';
 import { args, matchesProblem, problems, progressKey, solved, template, withTests, type Challenge, type Mode } from './problems';
 import { start, type Run, type Reply } from './client';
 import { rememberLanguage } from './practice-language';
@@ -43,18 +44,23 @@ export function mountLab() {
   const next = get<HTMLButtonElement>('next');
   const demo = get<HTMLButtonElement>('demo');
   const article = get<HTMLAnchorElement>('article');
+  const options = new URLSearchParams(location.search);
+  const solo = options.get('study') === 'solo';
+  const track = solo ? ':solo' : '';
+  const routes = (zh?'/zh':'')+'/learn/'+(solo?'?study=solo':'');
+  get('solo').hidden = !solo;
+  get<HTMLAnchorElement>('all').href = routes+'#practice';
   const tasks = exercises(zh, false);
   const challenges = tasks.filter(ex => ex.target);
-  let passed = passedExercises();
+  let passed = passedExercises(aiProgressKey+track);
   let aiLocal = true;
   const bank = problems(zh);
-  const options = new URLSearchParams(location.search);
   const selection = bank.filter(p=>matchesProblem(p,options));
   const courses = codePaths(zh);
   const guided = ['java','coding'].includes(options.get('path') ?? '');
   let course: typeof courses[number] | undefined;
-  let coursePasses = codeSteps();
-  let completed = solved();
+  let coursePasses = codeSteps(codeStepKey+track);
+  let completed = solved(progressKey+track);
   const titles = new Map([...tasks,...bank].map(ex => [ex.id,ex.title]));
   const reference = get<HTMLDetailsElement>('solution');
   const input = get<HTMLTextAreaElement>('input');
@@ -115,7 +121,7 @@ export function mountLab() {
     if (course) {
       const position = course.steps.findIndex(step=>step.id===task.value);
       const count = course.steps.filter(step=>coursePasses.has(language()+':'+step.id)).length;
-      back.href = (zh?'/zh':'')+'/learn/#'+course.id;
+      back.href = routes+'#'+course.id;
       back.textContent = '← '+course.name+' · '+(position+1)+'/'+course.steps.length;
       get('progress').textContent = t('本路线已通过 ','Passed on this path ')+count+'/'+course.steps.length;
     }
@@ -174,7 +180,7 @@ export function mountLab() {
     });
   }
   function runCode(preview=false) {
-    if (worker) return;
+    if (worker || (solo && preview)) return;
     const exercise = !challenge ? challenges.find(q=>q.id===task.value) : undefined;
     const checks = exercise && (language()==='js' || language()==='ts') ? exercise.checks : [];
     const source = preview ? get('reference').textContent : read();
@@ -243,7 +249,7 @@ export function mountLab() {
             i >= expected.length ? t('第 ' + line + ' 行是多余的输出。','Extra output on line ' + line + '.') :
             !actual || i >= lines.length ? t('缺少第 ' + line + ' 行。','Missing output on line ' + line + '.') :
             t('第 ' + line + ' 行与目标不同。','Line ' + line + ' differs from the target.');
-          const tip = exercise && actual===exercise.initial ? '\n'+exercise.feedback : '';
+          const tip = exercise && actual===exercise.initial ? '\n'+(practiceHint(exercise.id,zh) ?? (solo?'':exercise.feedback)) : '';
           finish(note + '\n' + t('预期','Expected') + '  ' + (expected[i] ?? '—') +
             '\n' + t('实际','Received') + '  ' + (lines[i]?.slice(0,100) || '—') + tip);
           state.dataset.status = 'miss';
@@ -270,16 +276,16 @@ export function mountLab() {
           if (courses.some(path=>path.steps.some(step=>step.id===task.value))) {
             coursePasses.add(mark);
             try {
-              for(const step of codeSteps()) coursePasses.add(step);
-              localStorage.setItem(codeStepKey, JSON.stringify([...coursePasses]));
+              for(const step of codeSteps(codeStepKey+track)) coursePasses.add(step);
+              localStorage.setItem(codeStepKey+track, JSON.stringify([...coursePasses]));
             } catch {
               saved.textContent = t('浏览器未允许保存路线进度。','Course progress could not be saved.');
             }
           }
           try {
-            const latest = solved();
+            const latest = solved(progressKey+track);
             latest.add(challenge.id);
-            localStorage.setItem(progressKey, JSON.stringify([...latest]));
+            localStorage.setItem(progressKey+track, JSON.stringify([...latest]));
             completed = latest;
             progressLocal = true;
           } catch { progressLocal = false; }
@@ -287,8 +293,8 @@ export function mountLab() {
           rememberLanguage(language());
           passed.add(task.value);
           try {
-            for (const id of passedExercises()) passed.add(id);
-            localStorage.setItem(aiProgressKey,JSON.stringify([...passed]));
+            for (const id of passedExercises(aiProgressKey+track)) passed.add(id);
+            localStorage.setItem(aiProgressKey+track,JSON.stringify([...passed]));
             aiLocal = true;
           } catch { aiLocal = false; }
         }
@@ -343,7 +349,7 @@ export function mountLab() {
     const scratch = task.value === 'scratch';
     const exercise = exercises(zh,lang==='ts').find(ex=>ex.id===task.value);
     const alternative = nativeMode && exercise ? port(exercise.id, lang, zh) : undefined;
-    key = 'sakura:code:v1:' + task.value + ':' + mode.value;
+    key = 'sakura:code:v1:' + task.value + ':' + mode.value + track;
     starter = challenge ? template(challenge, lang) : alternative?.code ?? exercise!.code;
     if (step?.starter) {
       starter = starter.replace('return 0;', step.starter.replaceAll('\n','\n        '));
@@ -351,8 +357,6 @@ export function mountLab() {
     get('lesson').hidden = !step;
     get('coach').textContent = step?.task ?? '';
     get('explain').textContent = step?.check ?? '';
-    get('snippet').textContent = step?.code ?? '';
-    get('snippet').hidden = !step?.code;
     get('lesson').querySelector('details')!.open = false;
     target = challenge ? challenge.examples.map(ex=>ex[1]).join('\n') : exercise!.target;
     const suffix = lang === 'js' ? '' : '/' + lang;
@@ -380,8 +384,8 @@ export function mountLab() {
     get('goal').textContent = step?.title ?? exercise?.goal ?? '';
     get('all').hidden = !!challenge || scratch;
     reference.open = false;
-    reference.hidden = scratch;
-    demo.hidden = !exercise?.target;
+    reference.hidden = solo || scratch;
+    demo.hidden = solo || !exercise?.target;
     get('complexity').hidden = !challenge;
     get('walk-title').textContent = challenge ? t('样例推演','Walkthrough') : t('再试一个边界','Try a boundary case');
     get('copy-status').textContent = '';
@@ -407,13 +411,31 @@ export function mountLab() {
     }
     saved.textContent = source !== (committed ?? starter) ? t('有未保存的修改','Unsaved edits') :
       committed !== null ? t('已恢复本机草稿','Local draft restored') : '';
-    article.hidden = !exercise?.article;
-    if (exercise?.article) {
+    const basics=get<HTMLAnchorElement>('basics');
+    basics.hidden=!exercise?.target;
+    if (!basics.hidden) {
+      const javascript=lang==='js'||lang==='ts';
+      basics.href=(zh?'/zh':'')+'/blog/'+(javascript?'js-data-first':'set-and-position')+'/';
+      basics.textContent=t('补一课 · ','Basics · ')+(javascript?t('数组、集合与判断','Arrays, sets and conditions'):t('集合与下标','Sets and positions'))+' ↗';
+    }
+    article.hidden = !exercise?.article && !step?.topic;
+    if (step?.topic) {
+      article.href=(zh?'/zh/':'/')+step.topic;
+      article.textContent=t('配套阅读','Read')+' · '+step.article+' ↗';
+    } else if (exercise?.article) {
       article.href = (zh ? '/zh' : '') + '/blog/' + exercise.article + '/' + (exercise.article==='ai-search-to-answer'?'#retrieval':'');
       article.textContent = t('配套阅读','Read') + ' · ' + task.selectedOptions[0].dataset.reading + ' ↗';
       article.title = t('在新标签页阅读配套文章','Open the article in a new tab');
     } else article.removeAttribute('href');
+    if(solo) for(const a of [basics,article]){
+      if(a.hidden)continue;
+      const url=new URL(a.href);
+      url.searchParams.set('study','solo');
+      a.href=url.href;
+    }
     let prompt = exercise?.prompt ?? '';
+    if(exercise?.id==='cosine') prompt=t('a 的两个分量为 6 和 8。保持方向不变，让 b 的长度恰好为 5。先画出直角三角形，再试着让程序验证。','Vector a has components 6 and 8. Give b the same direction and length 5. Sketch the triangle before checking it in code.');
+    if(exercise?.id==='softmax') prompt=t('初始温度是 1。把温度减半，再观察候选之间的概率差距。','Start at temperature 1. Halve it and compare the gaps between the probabilities.');
     if (challenge) prompt = challenge.text + ' ' +
       t('请补全 solve 函数并返回整数。点击运行即可检查表中全部用例。','Complete solve and return an integer. Run checks every case in the table.');
     if (scratch && nativeMode) prompt = lang === 'py'
@@ -446,7 +468,7 @@ export function mountLab() {
     }
     get('target').textContent = target;
     get('expected').hidden = !target;
-    get('hint').textContent = challenge?.guide ?? alternative?.hint ?? exercise?.hint ?? '';
+    get('hint').textContent = step?.check ?? practiceHint(task.value, zh) ?? challenge?.guide ?? alternative?.hint ?? exercise?.hint ?? '';
     get<HTMLDetailsElement>('help').open = false;
     output.textContent = t('运行代码，在此查看输出。','Run your code to see its output.');
     progress();
@@ -459,7 +481,7 @@ export function mountLab() {
     }
   }
   reference.ontoggle = async () => {
-    if (!reference.open) return;
+    if (solo || !reference.open) return;
     const before = key;
     get('reference-title').textContent = mode.selectedOptions[0].text + t(' 参考代码',' reference code');
     const steps = challenge?.steps ?? [get('hint').textContent ?? ''];
@@ -524,7 +546,7 @@ export function mountLab() {
       const value = read();
       localStorage.setItem(key, value);
       committed = value;
-      try { localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000})); } catch {}
+      if (!solo) try { localStorage.setItem('desk-last-draft',JSON.stringify({id:task.value,mode:mode.value,when:Date.now()/1000})); } catch {}
       saved.textContent=t('已保存到本机','Saved locally');
     } catch {saved.textContent=t('浏览器未允许保存。','Storage unavailable.');}
   };
@@ -533,7 +555,7 @@ export function mountLab() {
     try { localStorage.removeItem(key); } catch { saved.textContent=t('无法清除本机草稿。','Could not clear the draft.');return; }
     try {
       const last = JSON.parse(localStorage.getItem('desk-last-draft') || 'null');
-      if (last?.id === task.value && last.mode === mode.value) localStorage.removeItem('desk-last-draft');
+      if (!solo && last?.id === task.value && last.mode === mode.value) localStorage.removeItem('desk-last-draft');
     } catch { /* Last-used shortcut is optional. */ }
     drafts.delete(key);
     inputs.delete(key);
@@ -591,14 +613,14 @@ export function mountLab() {
   });
   window.addEventListener('hashchange', () => { fromHash(); open(); });
   const syncProgress = () => {
-    if (progressLocal) completed = solved();
-    for (const step of codeSteps()) coursePasses.add(step);
-    if (aiLocal) passed = passedExercises();
+    if (progressLocal) completed = solved(progressKey+track);
+    for (const step of codeSteps(codeStepKey+track)) coursePasses.add(step);
+    if (aiLocal) passed = passedExercises(aiProgressKey+track);
     progress();
   };
   window.addEventListener('pageshow',syncProgress);
   window.addEventListener('storage',event => {
-    if (!event.key || event.key === codeStepKey || event.key === progressKey || event.key === aiProgressKey) syncProgress();
+    if (!event.key || event.key === codeStepKey+track || event.key === progressKey+track || event.key === aiProgressKey+track) syncProgress();
   });
   window.addEventListener('pagehide', () => { if (worker) end(); });
   fromHash();

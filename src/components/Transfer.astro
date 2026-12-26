@@ -1,0 +1,35 @@
+---
+import { transfers } from '../data/transfer';
+interface Props {id:string;zh:boolean}
+const {id,zh}=Astro.props;
+const [question,en,hint,clue,value]=transfers[id];
+---
+<details class="transfer">
+  <summary>{zh?'换个情境算一遍':'Try a different case'}</summary>
+  <form data-transfer={value} data-hint={zh?hint:clue}>
+    <label for={'answer-'+id}>{zh?question:en}</label>
+    <input id={'answer-'+id} type="number" step="any" required placeholder={zh?'只填数字':'Number only'} />
+    <button type="submit">{zh?'核对':'Check'}</button>
+    <output aria-live="polite"></output>
+  </form>
+</details>
+<script>
+  const zh=document.documentElement.lang.startsWith('zh');
+  for(const form of document.querySelectorAll<HTMLFormElement>('[data-transfer]')){
+    const input=form.querySelector('input')!, result=form.querySelector('output')!;
+    input.addEventListener('input',()=>result.textContent='');
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const ok=input.valueAsNumber===Number(form.dataset.transfer);
+      result.textContent=ok?(zh?'✓ 算对了。试着解释每个数从哪儿来。':'✓ Correct. Can you explain where each number came from?'):
+        (zh?'再试试。':'Try again. ')+form.dataset.hint;
+    });
+  }
+</script>
+<style>
+  form{margin:.6rem 0 1rem}
+  .transfer form label,.transfer form output{display:block;font-weight:400;font-size:.95rem;line-height:1.6;margin-block:.45rem}
+  .transfer input,.transfer button{padding:.5rem .75rem;min-height:42px;font:inherit;border-radius:8px;border:1px solid var(--desk-green);background:transparent;color:inherit;max-width:100%}
+  .transfer input{width:9em}
+  .transfer button{background:var(--desk-green);color:var(--desk-bg);cursor:pointer;margin-inline-start:.35rem}
+</style>

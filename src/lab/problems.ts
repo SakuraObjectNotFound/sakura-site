@@ -279,9 +279,9 @@ export function withTests(source: string, p: Challenge, mode: Mode) {
 }
 
 export const progressKey = 'sakura:algorithms:v1';
-export function solved() {
+export function solved(key=progressKey) {
   try {
-    const ids: unknown = JSON.parse(localStorage.getItem(progressKey) ?? '[]');
+    const ids: unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
     const wanted = new Set(Array.isArray(ids) ? ids : []);
     const known = bank.map(p=>p.id).concat(records.map(([q,s])=>s ? s+'-'+q : q));
     return new Set(known.filter(id=>wanted.has(id)));

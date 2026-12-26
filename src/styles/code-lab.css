@@ -157,4 +157,6 @@
 #lab-lesson{border-inline-start:3px solid var(--desk-green);padding:12px 15px;background:var(--desk-soft);color:var(--desk-ink);overflow-wrap:anywhere}
 #lab-lesson p{line-height:1.75}
 #lab-lesson summary{font-size:14px;color:var(--desk-green);padding:9px 0 4px;cursor:pointer}
-#lab-snippet{font:14px/1.6 Consolas,monospace;max-width:100%;overflow:auto}
+#lab-solo{color:var(--desk-green);padding-inline-end:.75rem}
+#lab-basics{display:block;font-size:.87rem;margin-top:.35rem}
+.workbench #lab-basics[hidden],.workbench #lab-solution[hidden],.workbench #lab-demo[hidden]{display:none}

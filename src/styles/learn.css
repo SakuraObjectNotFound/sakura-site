@@ -92,3 +92,6 @@ li:has(+ li:not(:has(.stage-name))) .lesson-card::before{content:"";position:abs
 .practice-language{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap;margin:16px 0;font-size:14px;color:var(--desk-dim)}
 .practice-language label{display:flex;gap:10px;align-items:center;color:var(--desk-ink);font-weight:600}
 .practice-language select{padding:9px 12px;font:inherit;min-height:44px;border:1px solid var(--desk-line);background:var(--desk-side);color:inherit;border-radius:8px}
+.solo-option{display:flex;align-items:flex-start;gap:.6rem;font-size:.9rem;line-height:1.55;margin:.8rem 0;cursor:pointer}
+.solo-option input{accent-color:var(--desk-green);width:1.15rem;height:1.15rem;flex:none;margin:.18rem 0 0}
+.path-lead .lesson-reading{color:var(--desk-green);display:inline-flex;text-decoration:underline;text-underline-offset:4px}

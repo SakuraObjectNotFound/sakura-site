@@ -30,31 +30,52 @@ picker.addEventListener('change',()=>{
   rememberLanguage(picker.value);
   sync();
 });
+const switches=hub.querySelectorAll<HTMLInputElement>('[data-solo]');
+for(const toggle of switches) toggle.addEventListener('change',()=>{
+  const url=new URL(location.href);
+  if(toggle.checked) url.searchParams.set('study','solo');
+  else url.searchParams.delete('study');
+  history.replaceState(null,'',url);
+  sync();
+});
 function sync(){
+  const solo=new URLSearchParams(location.search).get('study')==='solo';
+  const suffix=solo?':solo':'';
+  for(const toggle of switches) toggle.checked=solo;
   const practiceMode=practiceLanguage();
   picker.value=practiceMode;
   hub.querySelector('#practice-checks')!.textContent=practiceMode==='java'||practiceMode==='py'
     ? t('检查示例输出。通过后可再试下方的边界情况。','Checks the sample output. Try the boundary case afterwards.')
     : t('检查示例和另外两组输入。','Checks the sample and two extra inputs.');
   const manual=values(marks);
-  const code=values(hub.dataset.codeKey!);
-  const ai=values(hub.dataset.aiKey!);
+  const code=values(hub.dataset.codeKey!+suffix);
+  const ai=values(hub.dataset.aiKey!+suffix);
   for(const [i,section] of paths.entries()){
     const id=section.id;
     const mode=id==='java'?'java':id==='coding'?'py':'';
+    for(const a of section.querySelectorAll<HTMLAnchorElement>('.lesson-reading')){
+      const url=new URL(a.href);
+      if(solo) url.searchParams.set('study','solo');
+      else url.searchParams.delete('study');
+      a.href=url.pathname+url.search+url.hash;
+    }
     const completed=id==='practice'?ai:mode?code:manual;
     const steps=[...section.querySelectorAll<HTMLElement>('[data-step]')];
     let count=0;
     let next:HTMLElement|undefined;
     for(const row of steps){
-      if (id==='practice') {
-        row.dataset.href=practiceHref(row.dataset.href!,practiceMode);
+      if (mode||id==='practice') {
+        const url=new URL(row.dataset.href!,location.origin);
+        if(solo) url.searchParams.set('study','solo');
+        else url.searchParams.delete('study');
+        row.dataset.href=url.pathname+url.search+url.hash;
+        if(id==='practice') row.dataset.href=practiceHref(row.dataset.href,practiceMode);
         row.querySelector<HTMLAnchorElement>('[data-open-step]')!.href=row.dataset.href;
       }
       const done=completed.has((mode?mode+':':'')+row.dataset.step!);
       if(done)count++;else next??=row;
       row.classList.toggle('done',done);
-      const box=row.querySelector('input');
+      const box=row.querySelector<HTMLInputElement>('input[type=checkbox]');
       if(box){box.checked=done;box.parentElement!.hidden=false}
       const pass=row.querySelector<HTMLElement>('.passed');
       if(pass)pass.hidden=!done;
@@ -68,6 +89,12 @@ function sync(){
       const destination=new URL(end.href);
       destination.searchParams.set('lang',practiceMode);
       end.href=destination.href;
+    }
+    const nextPage=new URL(end.href);
+    if(nextPage.pathname.endsWith('/learn/')){
+      if(solo)nextPage.searchParams.set('study','solo');
+      else nextPage.searchParams.delete('study');
+      end.href=nextPage.href;
     }
     link.href=next?.dataset.href??end.href;
     link.textContent=next?(count?t('继续 · ','Resume · ')+next.querySelector('strong')!.textContent:t('开始第一步','Start here'))+' →':end.textContent;
@@ -91,7 +118,7 @@ function select(focus=false){
 }
 hub.addEventListener('change',event=>{
   const box=event.target;
-  if(!(box instanceof HTMLInputElement))return;
+  if(!(box instanceof HTMLInputElement)||box.type!=='checkbox'||box.hasAttribute('data-solo'))return;
   const key=box.closest<HTMLElement>('[data-step]')?.dataset.step;
   if(!key)return;
   const set=values(marks);

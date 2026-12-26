@@ -496,9 +496,9 @@ console.log([1, 2, 3].map(square));`,
 }
 
 export const aiProgressKey = 'sakura:ai-solved:v1';
-export function passedExercises(): Set<string> {
+export function passedExercises(key=aiProgressKey): Set<string> {
   try {
-    const saved:unknown = JSON.parse(localStorage.getItem(aiProgressKey) ?? '[]');
+    const saved:unknown = JSON.parse(localStorage.getItem(key) ?? '[]');
     if (!Array.isArray(saved)) return new Set();
     const ids = new Set(saved);
     return new Set(exercises(false,false).filter(q=>q.target && ids.has(q.id)).map(q=>q.id));

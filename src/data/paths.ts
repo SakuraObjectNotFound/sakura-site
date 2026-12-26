@@ -1,7 +1,7 @@
 import { codePaths } from './code-paths';
 export type Step = {
   id:string; title:string; task:string; check:string; href:string;
-  lab?:string; article?:string; topic?:string; stage?:string; code?:string; starter?:string
+  lab?:string; article?:string; topic?:string; stage?:string; starter?:string
 };
 export type Path = {
   id:string; name:string; icon:string; level:string; title:string; intro:string;

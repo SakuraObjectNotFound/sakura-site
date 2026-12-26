@@ -1,0 +1,48 @@
+---
+import { diagrams } from '../data/reader-figures';
+interface Props { slug:string; zh:boolean }
+const {slug,zh}=Astro.props;
+const steps=diagrams[slug];
+const bars:Record<string,number[][]>={
+ 'trace-a-loop':[[10],[15],[13],[17]],
+ 'record-and-reset':[[2,2],[0,2],[1,2],[0,2]]
+};
+const series=bars[slug];
+const scale=series? Math.max(...series.flat()):1;
+---
+{steps&&<figure class="reader-figure">
+  <figcaption>
+    <span>{series?(zh?'逐步看数字':'Trace the numbers'):(zh?'图解这一篇':'Follow the example')}</span>
+    {series?.[0].length===2&&<small>{zh?'绿柱为当前，斜纹为最高':'Solid for current · Hatched for best'}</small>}
+  </figcaption>
+  <ol style={'--steps:'+steps.length}>
+    {steps.map(([title,description,name,detail],i)=><li>
+      {series?<svg viewBox="0 0 96 68" aria-hidden="true" fill="none">
+        {i===0&&<defs><pattern id="record-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fbe3b9"/><path d="M0 0V5" stroke="#a35720" stroke-width="3"/></pattern></defs>}
+        <path d="M4 62H92M4 35H92M4 8H92" stroke="currentColor" stroke-opacity=".14"/>
+        {series[i].map((v,j)=><rect x={series[i].length>1?23+27*j:29} y={62-v*54/scale} width={series[i].length>1?22:38} height={Math.max(1,v*54/scale)} rx="3" fill={j?'url(#record-hatch)':'var(--desk-green)'}/>)}
+      </svg>:<b aria-hidden="true">{String(i+1).padStart(2,'0')}</b>}
+      <div><strong>{zh?title:name}</strong><span>{zh?description:detail}</span></div>
+    </li>)}
+  </ol>
+</figure>}
+<style>
+.reader-figure{container-type:inline-size;border:1px solid var(--desk-line);background:var(--desk-side);color:var(--desk-ink);border-radius:14px;margin:1.4rem 0;padding:clamp(14px,2vw,24px);font:15px/1.55 var(--desk-sans);overflow-wrap:anywhere}
+figcaption{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:1rem;font-weight:650}
+small{font-size:.87rem;font-weight:450}
+ol{display:grid;grid-template-columns:repeat(var(--steps),1fr);gap:16px;list-style:none;margin:0;padding:0}
+li{position:relative;min-width:0}
+b{display:grid;place-items:center;width:33px;aspect-ratio:1;border-radius:50%;border:1.5px solid var(--desk-green);color:var(--desk-green);font:650 14px/1.1 monospace}
+li:has(b):not(:last-child)::after{content:'';position:absolute;inset:13px -6px auto 42px;height:8px;background:var(--desk-green);clip-path:polygon(0 40%,calc(100% - 7px) 40%,calc(100% - 7px) 0,100% 50%,calc(100% - 7px) 100%,calc(100% - 7px) 60%,0 60%)}
+strong{display:block;margin:.55rem 0 .25rem;font-size:1rem}
+li span{color:var(--desk-text)}
+svg{width:min(100%,130px);display:block}
+@container(max-width:560px){
+ ol{grid-template-columns:1fr}
+ li{display:flex;gap:12px;align-items:flex-start}
+ li:has(b):not(:last-child)::after{inset:38px auto -12px 16px;width:1px;height:auto;clip-path:none}
+ b{flex:none}
+ svg{width:68px;flex:none}
+ strong{margin:0 0 .1rem}
+}
+</style>
