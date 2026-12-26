@@ -25,17 +25,17 @@ publicDomain: false
 
 A new colleague opens a repository and asks which JDK to install. The old setup note says, “Changed versions. Works now.”
 
-Which version did we start with? Did we switch the JDK or Maven? Did we get as far as compiling the project or did we run the tests too?
+A JDK is a Java Development Kit. Its compiler, javac, turns source code into class files. Maven can coordinate compilation, tests and packaging for a project. “Changed versions” leaves the next person guessing which tool to check.
 
 The [EnvPilot paper](https://arxiv.org/abs/2609.07357) asks how much of that detective work an agent can spare the next person. Its system starts with 667 curated records of earlier tasks. Given a new repository, it looks up records that fit the current conditions and draws on them to decide what to try. That first lookup is called retrieval.
 
-## Experience needs context
+## Which version changed?
 
-Try expanding the old note like this. It’s an example for a team keeping its own records.
+Here’s a separate experiment we ran for this guide. Make an empty directory and save a file called `Probe.java` containing just `class Probe {}`. In a terminal in that directory, run `javac -version` and then `javac --release 21 Probe.java`. The 21 tells the compiler which Java release to target.
 
-Compilation failed. The JDK in use in the terminal differed from the one required in the project instructions. Switched to the specified version and reran the same compile command. Compilation passed. Tests not run.
+The first command printed `javac 17`. The second reported that release 21 was unsupported. We switched to the compiler from JDK 25, checked that it printed `javac 25.0.5.1` and repeated the compilation command. This time the terminal said nothing. A new file, `Probe.class`, appeared.
 
-Our colleague can now see which two versions to compare. If they already match, there’s good reason to set this note aside. Save the actual versions, original command and error message alongside it so the comparison is possible.
+If the terminal can’t find `javac`, the compiler hasn’t even checked the target yet. Check that a JDK is installed and its compiler is available in that terminal. If the file appears on your first try, keep that result. There’s no need to switch back to 17 just to see an error. Record your version and the outcome. This empty class checks compilation only. The project tests are still outstanding.
 
 ## Reading the benchmark result
 

@@ -23,4 +23,4 @@ weight: 147
 ---
 ## English translation
 
-This year I mean to ask for Guangling and part from my brother Ziyou for a while. A month or so there, then to Nanjun, on to Zizhou and upstream to our old home, taking every book in the house. By degrees I shall retire. A house at Mei, fruit trees in the ground, and there I shall wait for Ziyou to come home and grow old with me. Will it come to pass? Even saying it makes me wistful.
+This year I mean to ask for a posting in Guangling. It would mean a spell away from my brother Ziyou. A month or so there, then to Nanjun, on to Zizhou and upstream to our old home, taking every book in the house. By degrees I shall retire. A house at Mei, fruit trees in the ground, and there I shall wait for Ziyou to come home and grow old with me. Will it come to pass? Even saying it makes me wistful.

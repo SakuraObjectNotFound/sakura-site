@@ -25,3 +25,5 @@ weight: 135
 ## English translation
 
 Some monks call their wine “wisdom broth”, their fish “water-shuttle blossoms” and their chickens “hedge-boring greens”. The pretty names serve to fool the monks themselves, a joke the world much enjoys. When people give an act of injustice a handsome name, what exactly makes them different?
+
+Lift the lid on the dish with the fancy vegetable name and there’s a chicken. In the Chinese title, 文 is a verb. It dresses up the name. By the end the question is what people call their own conduct.

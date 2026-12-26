@@ -39,7 +39,14 @@ class LastByte {
 }
 ```
 
-The first line reads `4 e4b8ad7d` and the second reads `5 e4b8ad7d0a`. The first three bytes encode 中, `7d` closes the brace and `0a` adds a line feed. The Chinese character has the same bytes in both.
+Read the number before the space as a byte count. To its right, each pair of hexadecimal digits stands for one byte. Mark off the pairs.
+
+| Actual output | Grouped by byte |
+| --- | --- |
+| `4 e4b8ad7d` | `e4 b8 ad 7d` |
+| `5 e4b8ad7d0a` | `e4 b8 ad 7d 0a` |
+
+The first three pairs encode 中. The `7d` is the closing brace. Line them up and the extra `0a` on the second line is the newline.
 
 Now record length and final bytes at three points. An extra byte on disk sends you back to the producer. A difference on a local HTTP round trip calls for checking the response body and reader. If only the target machine fails to fetch the file, follow its connection path.
 
@@ -51,9 +58,7 @@ Now record length and final bytes at three points. An extra byte on disk sends y
 
 Comparing the printed strings lexically can put 10 before 9. Use Runtime.Version to compare version numbers and record the full build separately when reproducing a production issue.
 
-Store the strings 21.0.9 and 21.0.10 in a fixture. Ascending textual order puts the latter first; comparing parsed numeric components puts update 9 before update 10.
-
-Compare 17.0.9 with 17.0.10. Matching feature numbers isolate a lexical sorting error in the update component.
+Take `21.0.9` and `21.0.10`. After the common prefix, a text comparison sees `9` and `1`. That puts 10 first. Treat the last component as an integer and 9 comes first.
 
 [Oracle · JDK 17 · Runtime.Version.compareTo](https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Runtime.Version.html)
 

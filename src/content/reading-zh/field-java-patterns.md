@@ -43,9 +43,16 @@ class Order {
 }
 ```
 
-五行依次是 `pending`、`paid 250`、`refunded 250`、`missing payment`、`missing`。倒数第二笔没匹配上内层的 `Paid(int n)`，外层仍是 `Refunded`。最后一笔才走 `case null`。
+这个 `switch` 从上往下找第一个合适的分支。按 `main` 里的顺序读输出。前三行 `pending`、`paid 250`、`refunded 250` 对应待付、已付和全额退款。最后两个都出现了 `null`，可空的地方不同。
 
-现在加一条 `record Partial(int cents) implements State {}`，同时把 `Partial` 加进 `permits` 列表，先留着 `label` 不动。再运行，编译器会指出分支没有覆盖全部输入。补全新分支后，记得往测试数组里真正放一笔部分退款。
+| 交给 label 的值 | 缺了什么 | 输出 |
+| --- | --- | --- |
+| `new Refunded(null)` | 退款记录在，原支付为空 | `missing payment` |
+| `null` | 连订单状态也没给 | `missing` |
+
+现在故意让编译器拦一次。在 `record Pending` 那行下面加上 `record Partial(int cents) implements State {}`，并在 `permits` 的名单末尾添上 `, Partial`。这份名单列出允许直接实现 State 的类型。再跑 `java Order.java`，原来的 `switch` 漏了一种，程序会在打印第一行之前编译失败。
+
+在 `case null` 之前另起一行写 `case Partial(int n) -> "partial " + n;`，再把 `main` 数组末尾的 `new Refunded(null), null` 改成 `new Refunded(null), null, new Partial(80)`。重新运行，前五行照旧，第六行应该读到 `partial 80`。这里只试分支选择，退款余额另算。
 
 ## 先看哪几种订单能进来，再看分支顺序
 
@@ -65,11 +72,9 @@ class Order {
 
 ### JEP 441 · 模式 switch 的分支为什么讲顺序
 
-宽泛的模式写在具体模式之前，可能覆盖后者，编译器会诊断无法到达的分支。收紧一个守卫，再列出现在会落到下个分支的值。
+拿上例中的退款试试。把 `case Refunded r` 整行移到 `case Refunded(Paid(int n))` 前面，两个退款样本都能被第一行接住。编译器报后面的分支不可达时，先把顺序换回来。
 
 对字符串输入，把带守卫的空串分支放在普通字符串分支前面。分别试空串、单个空格和一个单词，明确定义判断条件到底把什么叫作空。
-
-先写覆盖所有字符串的分支，再写只处理空字符串的守卫分支。编译器指出后者不可达时，检查分支顺序。
 
 [Oracle · JDK 21 · Pattern Label Dominance](https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html)
 

@@ -34,4 +34,6 @@ Read it again, this time as far as the laughter. How easy would it be to ask tho
 
 ## After the last laugh
 
-I tried two endings for this imagined scene. In one, the room rings with laughter. In the other, a classmate waits for quiet, asks the question again and lets Sichen finish. The extra seconds give the student back the time it takes to speak.
+I tried adding two lines. As the laughter dies down, a hand goes up in the back row. Sichen braces for one more joke. The student wants to know if that bird will still be singing up on the mountain tomorrow morning.
+
+Those lines are mine. Take them out and listen to the story again. Who gets the next turn to speak?

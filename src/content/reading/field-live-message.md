@@ -23,7 +23,9 @@ questionEn: "Only “It’s” came through before the break. The chat marks it 
 ---
 “It’s” flashes in the chat. A second later the rest arrives. A colleague hands you a three-line log. Which lines carry the other person’s words?
 
-Replay this simulated trace on paper. Assume this client can see individual fragments. It previews them in grey and adds an entry to the chat history only when the message is complete. Read each frame’s final flag, FIN, together with its type.
+A message can travel in pieces. A piece and the information about its job make up a frame. Start with the frame type. A text frame starts the message, a continuation carries on, and a Ping checks whether the other end is there. Follow FIN on the text and continuation frames. A zero promises more data, and a one ends the message. The one on a Ping applies only to that Ping.
+
+In this simulation the client has access to fragments. Put two sheets of paper side by side. The left one is a temporary preview in grey. On the right, the chat history, write only messages that have arrived in full.
 
 | Time | Frame | FIN | Payload | New chat entries |
 | --- | --- | --- | --- | --- |

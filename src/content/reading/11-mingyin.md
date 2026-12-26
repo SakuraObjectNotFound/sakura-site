@@ -23,9 +23,9 @@ publicDomain: false
 ---
 ## A future told in alternating voices
 
-Try writing down two things separately. A daughter remembers her mother’s birthday. A daughter hears her mother cough and immediately lowers her voice. Ask for a date and you can hear the answer. The daughter might have spoken several sentences in a softer voice before she even noticed.
+In Mu Ming’s near-future story *Imprint*, a mother studies memory. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes an imagined procedure that transfers deep response patterns into a human-shaped recipient. She eventually chooses to undergo the procedure herself.
 
-I made up those examples while reading about Mu Ming’s near-future story *Imprint*. The [China Writers Network recommendation](https://www.chinawriter.com.cn/n1/2026/0902/c461718-40791079.html) describes an imagined procedure that transfers deep response patterns into a human-shaped recipient. The mother studies memory and eventually chooses to undergo the procedure herself.
+I set myself two small puzzles. When is the mother’s birthday? And if she coughs softly on the phone, does her daughter’s voice change in volume? A calendar might settle the first. For the second I’d have to wait for a call.
 
 ## Listen between sections
 

@@ -41,4 +41,4 @@ Across benchmarks in software, science and computer use, the [revised abstract](
 
 The opening example is a thought experiment. To try it in your own project, start both runs with identical files and hold model version, permissions and time budget fixed. Give one run a prescribed sequence and let the agent in the other decide when to inspect the fixtures. Record the first three actions after each failure and compare what the model can still read before it retries.
 
-Find the missing filename in the record and check how the fixture was restored. Did the original test run again with its assertions intact? A green tick earned by deleting the test doesn’t count.
+Find the missing filename and check that both agents restored the same fixture. Then read the line in the test that compares the result with what you expect. Suppose the amount should be 12 and the program returns 11. That check is an assertion. Restoring the file lets you see the discrepancy at last. If the agent changes the expected amount to 11 too, every test may turn green. Is the ticket ready to close?

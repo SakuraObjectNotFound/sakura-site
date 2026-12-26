@@ -24,6 +24,6 @@ weight: 165
 
 ## English translation
 
-A carter was pushing a heavy load uphill. Just as he was pushing with all his might, a wolf bit him in the backside. If he let go, his goods would smash and the cart would crush him. He pushed on through the pain. By the time he reached the top the wolf had taken a slice of meat and gone. Stealing a morsel just when the man had both hands full. What a cunning beast! You have to laugh.
+A carter was pushing a heavy load uphill. Just as he was pushing with all his might, a wolf bit him in the backside. If he let go, his goods would smash and the cart would crush him. He pushed on through the pain. By the time he reached the top the wolf had taken a slice of meat and gone. Stealing a morsel just when the man had both hands full. What a sly beast, and how comical!
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20390.html)

@@ -21,7 +21,9 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "A 520 ms request, 300 ms waiting for a connection, and now a 12 ms pause. I’m oddly pleased to have accounted for another bit of the delay. Then I draw both intervals on one line. I’ve just given the same twelve milliseconds two jobs in my report."
 questionEn: "A second 520 ms request waits from 80 to 380 ms, but its pause runs from 375 to 387 ms. How much time is still unmarked? Can you tell how much delay the pause actually caused?"
 ---
-The handover lists a slow request, 300 ms waiting for a connection and a 12 ms JVM pause. A colleague taps a calculator and asks what took the remaining 208 ms. Put the calculator down for a moment.
+The handover gives the request a total time of 520 ms. Two more entries show 300 ms waiting for a connection and a 12 ms pause in the Java virtual machine (JVM), which runs the program. Someone has scribbled 520 − 300 − 12 = 208 in the margin. My job before I leave is to account for those 208 milliseconds.
+
+I’d start by finding the twelve.
 
 Here is a simulated trace. Every time is relative to the start of the same request on one time base.
 

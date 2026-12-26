@@ -21,9 +21,11 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "One more preview? Could I borrow the mouse for a second? I just want to click Export. Twelve tidy rows on screen and, come closing time, the component that can deliver them is still back on the developer’s machine. We should have invited it to the demo."
 questionEn: "Suppose a smaller package saves a few seconds at startup but leaves people to install export support separately. What usage records would persuade you to put export back in the default package?"
 ---
-The presenter opens one report and then another. Ask for a turn at Export. In this exercise preview uses only the standard library. Export also loads a provider shipped with the application.
+The presenter opens one report after another. All twelve sales rows are there. You take the mouse, click Export and get “Provider not found”.
 
-Try the same report in the development directory and in a clean directory containing only the release package. This sample deliberately leaves one file out.
+In this exercise Java’s built-in features can draw the preview. Only when you click Export does the application look for a separate component to write the file. That component is the provider in the error message.
+
+Use the table for this exercise. There’s nothing to download. The development directory contains the files the developer normally uses. The delivery directory contains only the files unpacked from the customer’s archive. Both preview and export should show 12 rows. Which check first tells you that the two copies behave differently?
 
 | Check | Development | Release |
 | --- | --- | --- |
@@ -39,7 +41,7 @@ Restore the matching component from the package manifest, keep the launch argume
 
 ### JEP 282 · jlink: The Java Linker
 
-Give jlink its root modules and it follows their dependencies to assemble a runtime image. Launch the program using the java executable inside that image, including a run that exercises an infrequently used provider.
+Keep two inventories. The first lists the modules in the Java runtime. The `jlink` tool assembles that runtime from selected modules and their dependencies. The second lists files shipped by the application, including our missing export component.
 
 If the report uses JDBC only on export, test an export against a disposable database as well as a local report. Keep the modules found in the image beside the dependency inventory, so a missing driver has somewhere concrete to be traced.
 

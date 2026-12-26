@@ -21,9 +21,9 @@ questionEn: "The guide really is in the parent folder, right beside other people
 questionZh: "规范确实放在上级目录，旁边还有别人的未发稿。工具只能申请整目录读取。今天要交稿，怎样让它只碰到获准使用的那两份文件？办不到的话，这回还用它吗？"
 publicDomain: false
 ---
-## A skill belongs to the software supply chain
+## Why would a heading formatter need the parent folder?
 
-You install a skill to tidy the second-level headings in a draft. One draft and a style guide ought to do. Then it asks to read the whole directory above the project. What would that let it do?
+You’re considering a skill to tidy the second-level headings in a draft. One draft and a style guide ought to do. Then it asks to read the whole directory above the project. What would that let it do?
 
 A skill can include instructions, configuration files and helper programs. The editor clicks “Tidy headings.” The agent may follow a whole series of instructions in the package. Its permissions determine which files and tools are within reach.
 

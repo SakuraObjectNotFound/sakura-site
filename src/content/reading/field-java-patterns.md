@@ -51,9 +51,16 @@ class Order {
 }
 ```
 
-The five lines are `pending`, `paid 250`, `refunded 250`, `missing payment` and `missing`. The fourth item misses the inner `Paid(int n)` pattern but still matches `Refunded`. Only the last item reaches `case null`.
+The `switch` takes the first matching branch, reading downwards. Follow the array in `main`. The first three lines are `pending`, `paid 250` and `refunded 250`. Both remaining inputs contain `null`. Look at where it appears.
 
-Add `record Partial(int cents) implements State {}` and include `Partial` in the permits list. Run again with `label` unchanged. Compilation now fails on incomplete coverage. Once you add a branch, remember to put a partial refund in the test array too.
+| Input to label | What is missing | Output |
+| --- | --- | --- |
+| `new Refunded(null)` | The refund exists but its original payment is absent | `missing payment` |
+| `null` | The entire state is absent | `missing` |
+
+Try to get the compiler to stop you. Below the `record Pending` line add `record Partial(int cents) implements State {}` and append `, Partial` to the `permits` list of allowed direct implementations of State. Run `java Order.java` again. The `switch` now misses a state. Compilation fails before the first line prints.
+
+On its own line before `case null` add `case Partial(int n) -> "partial " + n;`. At the end of the array in `main` change `new Refunded(null), null` to `new Refunded(null), null, new Partial(80)`. Run again. The original five lines should be followed by `partial 80`. This checks branch selection. Computing the remaining balance is a separate task.
 
 ## Trace the permitted types and the order of the cases
 
@@ -73,11 +80,9 @@ Draw the type tree and leave a space below a non-sealed branch. A complete list 
 
 ### JEP 441 · Pattern Matching for switch
 
-In a classifier, a broad pattern placed before a more specific one can dominate it, and the compiler diagnoses unreachable cases. Try narrowing a guard and state which values should now fall through.
+Move the entire `case Refunded r` line above `case Refunded(Paid(int n))`. Both refund examples now fit the earlier branch. When the compiler flags the later one as unreachable, restore the original order.
 
 For string inputs, put a guarded empty-string case ahead of the general string case. Test the empty string, a single space and a non-empty word. Those three examples pin down exactly what the guard considers empty.
-
-Put an unconditional string case before a guarded empty-string case. The dominance error is a prompt to review their order.
 
 [Oracle · JDK 21 · Pattern Label Dominance](https://docs.oracle.com/en/java/javase/21/language/pattern-matching-switch.html)
 

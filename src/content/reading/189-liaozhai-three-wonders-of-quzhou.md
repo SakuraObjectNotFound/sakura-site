@@ -23,6 +23,10 @@ weight: 189
 ---
 ## English translation
 
-Zhang Wozhong, who served with the troops in Quzhou, said, “Once the town falls quiet nobody dares walk alone. On the bell tower lives a hideous ghost with a single horn. At the sound of footsteps it comes down. When the terrified walker runs, it too goes away. Yet people who see it fall ill, and many die. Then there’s a pond in town. At night a bolt of white cloth comes out and lies on the ground like a strip of silk. Stooping to pick it up, a passer-by is rolled into the water. There’s a duck ghost too. All is quiet and there isn’t a thing on the bank. Hear a duck call then, and you fall ill.”
+Zhang Wozhong, who served with the troops in Quzhou, said, “Once the town falls quiet nobody dares walk alone. On the bell tower lives a hideous ghost with a single horn. At the sound of footsteps it comes down. When the terrified walker runs, it too goes away. Yet people who see it fall ill, and many die.
+
+“Then there’s a pond in town. At night a bolt of white cloth comes out and lies on the ground like a strip of silk. Stooping to pick it up, a passer-by is rolled into the water.
+
+“There’s a duck ghost too. All is quiet and there isn’t a thing on the bank. Hear a duck call then, and you fall ill.”
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20360.html)

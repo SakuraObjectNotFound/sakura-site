@@ -24,7 +24,9 @@ publicDomain: false
 
 ## What is the ninth request waiting for?
 
-Suppose a gateway starts a virtual thread for every request and uses a semaphore with eight permits to cap concurrent upstream calls. The ninth request arrives while all eight calls are still streaming. There is CPU capacity to spare. The ninth thread still needs a permit.
+Nine people open a support chat. Behind the page a program forwards each question to the model and sends the reply back piece by piece. That program is the gateway.
+
+Suppose the gateway gives each request its own virtual thread to follow the conversation. Nine threads can exist, but only eight calls to the model may run at once. A semaphore keeps count of the eight places. Taking a place is called acquiring a permit. The first eight replies are still streaming back. Caller nine has to wait, even with spare CPU time.
 
 Here is an invented trace. The clock starts when the ninth request reaches the gateway.
 

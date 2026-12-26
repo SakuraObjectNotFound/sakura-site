@@ -30,11 +30,11 @@ question: "按发布时间从新到旧排，同一秒发的文章再按编号从
 
 ### RFC 3986 · 相对地址以哪个目录为起点
 
-基准最后一个路径段以及末尾是否有斜线都会影响结果。让同一图片文件名分别相对于两个只差末尾斜线的基准展开，对照浏览器最终请求的路径。
+拿笔在纸上写下 /books/intro。要找相对地址 cover.png，先从右往左找第一道斜线。把手指按在这道线上，左边保留，右边换成文件名。
 
-以 `https://example.org/books/intro` 为基准，`cover.png` 会解析到 `/books/cover.png`。若基准是 `https://example.org/books/intro/`，结果就成了 `/books/intro/cover.png`。
+得到 /books/cover.png。现在给原来的地址补一道斜线，写成 /books/intro/。手指这回按在最后，右边空着，直接接上文件名，得到 /books/intro/cover.png。
 
-基址分别以 /book 和 /book/ 结尾，同样引用 page，结果会落到 /page 和 /book/page。
+如果“下一页”把你带错了目录，先查这道斜线。若地址已经对了，文章却眼熟，往下找那份按 A、B、C 排的清单。
 
 [RFC 3986 第 5.2 节](https://www.rfc-editor.org/rfc/rfc3986.html#section-5.2)
 

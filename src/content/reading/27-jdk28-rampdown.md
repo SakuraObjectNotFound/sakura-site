@@ -29,7 +29,7 @@ Start with a small puzzle. A customer sees the same reply twice, telling them to
 
 ## Replay a small response
 
-Here’s an experiment for the reading room. Stand in for the model with a local HTTP service that sends a fixed sequence of server-sent events (SSE). In this exercise the client may mark the reply complete only after receiving an explicit end event.
+A local test service takes the model’s place. It sends several messages in a single HTTP response using server-sent events (SSE). Try playing the client on paper. Copy the text for the screen on the left. Write “waiting” on the right. Only the agreed end event lets you change that to “complete”.
 
 The first event carries the Chinese text “请点”. The second adds the button label “保存” and a full stop. Put straight double quotes around the label and escape them in the JSON string on the wire. The third event marks the end.
 

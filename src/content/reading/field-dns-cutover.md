@@ -40,9 +40,11 @@ Two minutes have used up 120 of the 300 seconds. Report that the authority has t
 
 ### RFC 2308 · Negative Caching of DNS Queries (DNS NCACHE)
 
-The authority has an SOA TTL of 900 seconds and a MINIMUM of 300 seconds. The smaller value sets the 300-second limit on this negative answer. A resolver can evict it earlier. Once it expires, make a fresh query.
+Phone A asked about a name and got a definite answer. The name did not exist. A resolver can remember that answer too. In this example the server responsible for the domain includes a record called SOA with information about the zone.
 
-Read the scope too. An existing A record with no AAAA leaves you with an IPv4 address to try even though the IPv6 lookup yielded no address.
+Suppose the zone sets a lifetime (TTL) of 900 seconds for its SOA record and a MINIMUM of 300 seconds. Before sending the negative reply, the server takes the smaller value. So the SOA that reached resolver A at 10:00 already had a TTL of 300 seconds. At 10:02, 120 seconds have elapsed, leaving 180. The resolver can discard the entry earlier. At 10:05 all we know is that a fresh lookup is due.
+
+There’s another kind of negative answer. The name exists and has an A record for IPv4, but the request for an AAAA record turns up no IPv6 address. Check which kind of address was requested before starting a countdown.
 
 [RFC 2308 §5](https://www.rfc-editor.org/rfc/rfc2308.html#section-5)
 

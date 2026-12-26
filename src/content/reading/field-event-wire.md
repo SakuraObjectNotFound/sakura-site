@@ -39,11 +39,11 @@ Stand in eight bytes for the recording. The sender has `00 FF 41 42 43 44 45 46`
 
 ### RFC 3339 · Date and Time on the Internet: Timestamps
 
-Two strings using different offsets may denote the same instant, and textual sorting is reliable only under appropriate normalisation conditions. Parse two such representations and compare the instant separately from the original text retained for display.
+Write `2026-07-01T08:00:00+08:00` beside `2026-07-01T00:00:00Z`. The Z marks a zero offset. Subtract eight hours from the local time on the left and you land on the midnight shown on the right.
 
-2026-07-01T08:00:00+08:00 and 2026-07-01T00:00:00Z denote the same instant. They make a small regression fixture for code that groups publication events or removes duplicate notifications.
+Now change 08:00 to 07:30 on the left. Subtract eight hours again and you get `2026-06-30T23:30:00Z`. Even the date has changed. Keep the original text for display and compare the instants when sorting.
 
-08:00 at +08:00 corresponds to 00:00Z that day. At 07:30 the conversion crosses into the previous date.
+That first pair checks your time conversion. If two people happen to press Record at the same instant, merging their entries on time alone would cost you a recording.
 
 [RFC 3339 §5.6](https://www.rfc-editor.org/rfc/rfc3339.html#section-5.6)
 
@@ -63,11 +63,9 @@ Extend a weekly nine o’clock meeting across a daylight saving change. The loca
 
 ### RFC 9562 · Universally Unique IDentifiers (UUIDs)
 
-Multiple IDs can still be generated within a millisecond. Compare sorting by identifier with the order two independent machines actually observed the events.
+An event ID works like a ticket number. UUIDv7 includes a time in milliseconds. Two machines can each issue an ID in the same millisecond. Sorting those IDs tells you little about whether one machine had already heard from the other.
 
-If two workers generate IDs during one millisecond, compare their application event sequence or a recorded parent operation before inferring causation from their UUIDs. Even good clock synchronisation cannot supply a missing causal link.
-
-Sort ten UUIDv7 values from one millisecond, then change message delivery order between processes. The identifiers stay put while the receive log changes.
+Swap the delivery order of two messages. Their numbers stay put and the arrival log changes. To find out which event triggered the other, look for the request and the reply that goes with it.
 
 [RFC 9562 §5.7](https://www.rfc-editor.org/rfc/rfc9562.html#section-5.7)
 

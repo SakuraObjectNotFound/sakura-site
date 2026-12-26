@@ -23,6 +23,6 @@ weight: 202
 ---
 ## English translation
 
-On Mount Zhifu, Anqi Sheng attained the Way. A flick of his red blade sent a tiger left or right. It came and went as obediently as a child. Old Huang of the Eastern Sea watched with envy. Surely the blade held the secret. He slipped it away and hung it at his own belt. When a tiger crossed his path he drew the blade to fend it off. The tiger ate him.
+On Mount Zhifu, Anqi Sheng attained the Way. He pointed left with his red blade and the tiger went left. He pointed right and it went right. It came and went as obediently as a child. Old Huang of the Eastern Sea watched with envy. Surely the blade held the secret. He slipped it away and hung it at his own belt. When a tiger crossed his path he drew the blade to fend it off. The tiger ate him.
 
 “There’s no shortage of men like that,” Yulizi said. “A fisherman from Cai hauled a piece of jade out of the Huai. It bore mysterious marks. Convinced that Heaven had chosen him, he gathered followers in the marshes for a great undertaking. When it failed, his entire clan perished with him. Much the same business.”

@@ -24,7 +24,7 @@ publicDomain: false
 
 ## The question a throughput table leaves open
 
-Imagine a team adding a throughput chart to the acceptance report for a customer support chatbot. The person signing off has one question. How long after pressing Send will a customer see the first words of the reply?
+Suppose a system produces a hundred tokens per second. Does that mean the first word appears a hundredth of a second after you press Send? Throughput counts how much work gets done in a period of time. The person in the chat window is waiting for the first sign of a reply.
 
 The [DeepInfer project notes](https://github.com/deepseek-ai/DeepInfer) describe what the offline release supports and what a complete service still needs, including a KV cache system for reusing context. When reading a comparison in the [deployment Q&A](https://github.com/deepseek-ai/DeepInfer/blob/main/doc/inference_deployment_qa.md), jot down the input length, concurrent request count and hardware assigned to prefill and decoding. If those conditions change, the chart alone gives you little basis for promising a response time on the support page.
 
@@ -37,10 +37,12 @@ These times are invented for the exercise. Assume the events have been aligned t
 - 1,100 ms — the application receives the first chunk containing reply text.
 - 1,800 ms — the browser paints those words for the first time.
 
-The first 350 ms pass before the call leaves the application. The next 750 ms include network transit, queuing and model work. An application log alone cannot isolate prefill time. For another 700 ms the application has text that the customer cannot see. Even if we halved the middle interval, with everything else held constant the first words would still take 1,425 ms to appear.
+Subtract consecutive timestamps. The app spends 350 ms preparing the request. From sending it to receiving text takes 1,100 − 350 = 750 ms. The model has to process the input before it generates a reply. That work is called prefill. Network travel and queuing share those 750 ms, so these timestamps can’t tell you how long prefill took.
+
+One wait is easy to miss. The application has the text and the screen stays blank for another 1,800 − 1,100 = 700 ms. Halve the middle interval and leave the others alone. The user still waits 350 + 375 + 700 = 1,425 ms.
 
 ## Try a control without a model
 
-Have a test endpoint send three numbered text fragments at fixed intervals down [the same SSE response path](/blog/streaming-llm-responses-spring-boot-sse/). Record when the application writes each fragment, when the browser receives it and when it appears on screen. Ignore heartbeats when timing the first text.
+You can investigate the last 700 ms with the model out of the loop. Server-sent events (SSE) let a server send a sequence of messages over one response. Have a test endpoint send three numbered text fragments at fixed intervals down [the same SSE response path](/blog/streaming-llm-responses-spring-boot-sse/). Record when the application writes each fragment, when the browser receives it and when it appears on screen. Ignore heartbeats when timing the first text.
 
 If the application spaces its writes out but the browser receives all three together, check buffering along the route. If the browser receives them separately but paints them together, check when the page schedules a render. A customer would describe both experiences the same way. “I waited, then a whole paragraph appeared at once.”

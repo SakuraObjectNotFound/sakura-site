@@ -21,9 +21,9 @@ readBasisEn: "Each section links to its technical reference. The opening scenari
 authorNoteEn: "One tap on Refresh, a change of address in the log and two entries for the same image. I nearly asked the reader if they’d tapped twice. Lucky I didn’t. When my phone switches networks on the way downstairs, where am I supposed to get an alibi for my thumb?"
 questionEn: "Two requests carry the same submission ID. One invoice is issued. Support sees that the server sent the first success response. The customer saw a spinner the whole time. Could both accounts be true? What record could tell you what actually appeared on the screen?"
 ---
-One tap on Refresh produced an extra line in the trace. Which resource appears twice?
+One tap on Refresh, three things to load, four lines in the log. Find the letter that occurs twice and draw a line between its two entries.
 
-This simulated HTTP/3 load needs the HTML and style sheet before text can appear. The large picture can wait. Times start at refresh and the test harness assigns the resource labels.
+In this simulation, browser and server exchange page content using version 3 of HTTP. H is the HTML file holding the words, S is the stylesheet that lays them out and P is a large picture. The text needs both H and S. Start the clock at the tap.
 
 | ms | Resource | Observation |
 | --- | --- | --- |
@@ -78,9 +78,9 @@ Exhaust one stream’s window while monitoring connection credit. Other streams 
 
 ### RFC 9218 · Extensible Prioritization Scheme for HTTP
 
-Take a page with a blocking stylesheet and a progressively displayed image. Assign priorities from the reader's perspective, then observe what the server actually schedules; a priority signal is an input to its decisions.
+Go back to S and P. If S is late, the text has to wait. Put P far enough down that you need to scroll to see it. Which one gets your vote for an early start?
 
-A stylesheet needed for the visible paragraph and an image below the fold make a useful pair. Run the same page with each setting and save a screenshot at first readable text alongside the network waterfall.
+Give S a more urgent priority and load the page again. In the original trace S finished at 95 ms, 55 ms after H. Did S finish earlier this time? Did the words appear earlier too? The server decides how to act on the hint.
 
 Urgency 0 outranks urgency 7. Sorting these numbers in descending order starts with the least urgent item.
 

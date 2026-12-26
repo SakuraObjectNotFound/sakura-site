@@ -23,7 +23,7 @@ questionEn: "A reader sends a screenshot of a train ticket for the 11th. “Can 
 ---
 An event deadline moves from the 12th to the 10th. The editor sees the 10th and a reader still has the 12th. Before asking for a refresh, ask the reader for the displayed date. The person investigating can save the relevant response fields and leave identity details out.
 
-These simulated responses came from the same path at the same time. An ETag identifies a version for validation. Age is the cache’s estimate of the response age in seconds.
+Here are two simulated responses for the same path at the same time. A cache keeps a response to serve to later visitors. An ETag is a label used to check a version. Age estimates how old the response is in seconds. A value of 75 tells you nothing on its own about how many more seconds you need to wait.
 
 | Access | Language | ETag | Age | Deadline |
 | --- | --- | --- | --- | --- |
@@ -38,11 +38,9 @@ The language matches and the tags differ. Replay the anonymous request and inspe
 
 ### RFC 9111 · HTTP Caching
 
-A language-negotiated page also needs the right Vary information. Request two languages through the same cache and compare the actual entity and response headers on the second visit.
+Try a site that keeps the URL fixed and chooses the language from the browser’s Accept-Language header. A response with Vary: Accept-Language tells a cache to check that header when matching a later request.
 
-For a response that varies on Accept-Language, send zh and then en through the same intermediary. Verify the language in the body as well as the Vary field. A second successful 200 alone cannot tell you which representation was reused.
-
-Request French, then English, then French again. The third read tells you whether the second write displaced the first language.
+Send three requests through the same cache, asking for Chinese, then English, then Chinese again. All three can return a successful 200. Copy the actual titles too. A Chinese title on the second request or an English one on the third is a clue worth following.
 
 [RFC 9111 §4.1](https://www.rfc-editor.org/rfc/rfc9111.html#section-4.1)
 
@@ -88,11 +86,9 @@ Two tabs are each told to wait 60 seconds. If they share a quota, watch their co
 
 ### RFC 8470 · Using Early Data in HTTP
 
-When a client sends a request in TLS early data and receives `425 Too Early`, it must retry without early data. Check both the retry mode and the number of operations recorded by the application.
+A client can send a request before the TLS handshake finishes. This is called early data. If that request gets `425 Too Early`, the client must retry. Wait for the handshake to finish and send the retry as ordinary data.
 
-Give the test client two recorded responses, a 425 followed by success on a normal handshake. Have it report both attempts and exactly one successful application result. This shows the transport retry and keeps a single user confirmation.
-
-After a 425, retry after the handshake without early data. Recording the handshake phase tells you more than counting retries.
+Give the test client two simulated responses, a 425 followed by a success. Compare the two logs. The client log should show that the second attempt went out after the handshake. The application log should show just one completed operation.
 
 [RFC 8470 §5.2](https://www.rfc-editor.org/rfc/rfc8470.html#section-5.2)
 

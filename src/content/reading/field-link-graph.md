@@ -38,11 +38,11 @@ The final slash decides whether `books` stays in the directory path or gets repl
 
 ### RFC 3986 · Uniform Resource Identifier (URI): Generic Syntax
 
-When resolving a relative path, check the last segment of the base URL and whether it ends in a slash. Resolve an image filename against two bases differing only in their final slash, then compare the paths a browser would request.
+Write /books/intro on paper. To resolve the relative name cover.png, work backwards to the first slash. Put a finger on it. Keep everything up to and including the slash and replace what follows with the filename.
 
-With `https://example.org/books/intro` as the base, `cover.png` resolves to `/books/cover.png`. With `https://example.org/books/intro/` as the base, the result is `/books/intro/cover.png`.
+That gives /books/cover.png. Now try /books/intro/ with the extra slash. Your finger lands at the very end. There’s nothing to its right, so the result is /books/intro/cover.png.
 
-Resolve page against paths ending in /book and /book/. The resulting paths are /page and /book/page.
+If Next took you to the wrong directory, check the slash. Right address but a familiar article? Skip down to the list beginning A, B, C.
 
 [RFC 3986 §5.2](https://www.rfc-editor.org/rfc/rfc3986.html#section-5.2)
 

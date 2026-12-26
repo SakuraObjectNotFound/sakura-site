@@ -23,7 +23,7 @@ questionEn: "An order goes to a background worker for a receipt. Then the custom
 ---
 A receipt job gets a copy of an order list. At the counter someone adds a line and changes the first quantity from 2 to 3. How many lines will the job print, and how many units on the first?
 
-Save this as `Rows.java` and run `java Rows.java` on JDK 17 or 21. Write down both predictions first.
+In a terminal, switch to an empty directory and run `java -version`. Use JDK 17 or 21. Save the code as `Rows.java` in that directory and run `java Rows.java`. The first number counts rows in the copy. The second gives the quantity on its first row.
 
 ```java
 import java.util.*;
@@ -41,7 +41,9 @@ class Rows {
 }
 ```
 
-The output is `1 3`. The copy has just the original row. Both lists still hold the very same object for that row. To freeze the receipt quantity, capture the value at handoff. Try a record with a single `int` component and replace the original line with a new record when the quantity changes.
+The output is `1 3`. Separate the two edits. The second `input.add` appends a row to the original list. The copy still has one row. Then `input.get(0).quantity++` finds the first item and increments its quantity. Both lists point to the same `Line`, so the receipt sees 3 too.
+
+For a receipt that must keep the original 2, read the quantity at handover and put that value in a new record. Copying the list alone leaves the quantity open to edits.
 
 The first section covers the receipt. The rest follows other boundaries along the order’s path. Check the JDK version for each separate example.
 
@@ -55,7 +57,7 @@ A final component can still refer to a mutable list. Construct a record, modify 
 
 For a record containing `List<String>`, create it from a mutable list and append a tag to the original. If the record must represent a snapshot, copying with `List.copyOf` in the constructor fixes this particular source of change.
 
-Repeat the test with order lines whose quantities can change. Copy the list with `List.copyOf` and append a row to the original. The size of the copy stays the same. Now change the quantity on the first line from 2 to 3 through the original. Read that line through the copy and you get 3 as well. Both lists still refer to the same order line.
+In the opening program, insert `copy.add(new Line());` immediately after `var copy = List.copyOf(input);` and run it again. Expect `UnsupportedOperationException`. The copy refuses a new row, yet shows you an edited quantity. Remove the line you added to get `1 3` back.
 
 [Oracle · JDK 17 · Record Classes](https://docs.oracle.com/en/java/javase/17/language/records.html)
 

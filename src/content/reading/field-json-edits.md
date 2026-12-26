@@ -23,7 +23,9 @@ questionEn: "Test each button on a fresh copy of the document with note set to \
 ---
 The note was cleared. The field looked empty after saving. Then the product gained a default note and some of those empty fields suddenly filled up. Look at the saved object.
 
-Start with `{"a/b":{"note":"window"}}`. The outer key is the single string `a/b`. In a JSON Pointer its slash becomes `~1`, giving the path `/a~1b/note`. Apply this JSON Patch in array order to one document.
+In `{"a/b":{"note":"window"}}` the only outer key is literally `a/b`. A slash separates levels in a path, so a slash inside a name is written as `~1`. This kind of address is called a JSON Pointer. The note lives at `/a~1b/note`.
+
+Read the JSON Patch below as a list of instructions. The `op` names an action, `path` says where, and `value` says what to put there. Removal needs no new value. Each operation starts with the result of the preceding one.
 
 ```json
 [
@@ -49,9 +51,7 @@ Suppose this product fills a default only when the key is absent. Render the obj
 
 ### RFC 6901 · JavaScript Object Notation (JSON) Pointer
 
-A member literally named a/b needs the escaped token a~1b, while a tilde uses ~0. Test an ordinary nested object and an object whose keys contain those characters, then compare the values the two pointers select.
-
-In an object with a/b as one key and a as another containing a nested b, /a~1b selects the literal key and /a/b selects the nested member. Give them different values so a mistaken implementation cannot pass by coincidence.
+Try both names in the same document. In `{"a/b":7,"a":{"b":9}}` the pointer `/a~1b` finds 7 in one step. The pointer `/a/b` looks up a and then b, giving 9. A literal tilde in a key is written as `~0`.
 
 An empty pointer string selects the document. With an object at the root, a single slash selects the member with an empty name. Give that member a number to see the difference.
 

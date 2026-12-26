@@ -25,3 +25,5 @@ weight: 138
 ## English translation
 
 The monk Stone Pagoda came to take leave. “Such a hurried visit,” I said. “A pity I never set eyes on Stone Pagoda.” He stood up. “And what have you here, a tower of bricks?” “This one has cracks.” “If there were no cracks, where would the ants and little creatures of this world find room?” I nodded.
+
+Stone Pagoda is also the monk’s name. You can picture a building until the pagoda gets to its feet. Now go back to the farewell. The very person Dongpo regrets missing has been there all along.

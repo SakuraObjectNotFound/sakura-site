@@ -25,3 +25,5 @@ weight: 136
 ## English translation
 
 I have finished asking things of the world. Two qing of land to keep me in porridge would do. Wherever I go, I ask. I have yet to find them. Is my way so rough just now that there is nowhere I can go? Or does each of us have an allotted share, and is even a full belly as hard to come by as fame or fortune?
+
+A qing measures land. The enquiries on his travels are about fields he might acquire. For a man who has finished asking, he has a great many questions.

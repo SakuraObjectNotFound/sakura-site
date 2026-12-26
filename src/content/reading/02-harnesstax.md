@@ -22,9 +22,22 @@ questionZh: "甲修好的十二张单子，乙也修好了。最费工的那两�
 publicDomain: false
 ---
 
+## Two bills, 24 yuan and 30 yuan. Which is cheaper?
+
+Give two coding assistants the same twenty tickets of similar difficulty. Each gets one attempt per ticket and can ask a model to edit code and run tests. Cover the last row of this made-up example.
+
+| Measure | A | B |
+| --- | ---: | ---: |
+| Total cost | ¥24 | ¥30 |
+| Cost per attempt | 24 ÷ 20 = ¥1.20 | 30 ÷ 20 = ¥1.50 |
+| Accepted fixes | 12 | 18 |
+| Cost per accepted fix | 24 ÷ 12 = ¥2 | 30 ÷ 18 ≈ ¥1.67 |
+
+Uncover the last row. Nobody refunded a cent for the failed attempts. Dividing the same bills by the number of accepted fixes puts B ahead.
+
 ## The work around a model call
 
-A coding agent sends more than a user's request to a model. Each turn can also include system instructions, tool descriptions, earlier conversation, and command output. The harness decides which material to send and which actions the model can take. Those choices can add useful capabilities, as well as tokens, latency, and extra steps.
+Who sends the previous error back to the model? Who decides whether a test can run next? The software making these decisions is the harness. It assembles a request from instructions, tool descriptions, earlier turns and command output. The model processes text in pieces called tokens. Send an old log on every turn and its tokens become input on every turn.
 
 The [HarnessTax study](https://arxiv.org/abs/2612.05657) measures these effects across eight models, three production harnesses, and four benchmarks. The authors compare cost with task success, then vary individual components to isolate their effects. This design helps separate a product's overall behavior from the contribution of one feature.
 
@@ -38,12 +51,6 @@ These examples describe specific models and test sets. An image-heavy workflow m
 
 The study points to repeated system prompts, tool definitions, and growing context as sources of expense. Tool descriptions consume input even when a model never calls those tools. Old logs may be sent again after their immediate value has passed. Parallel agents add calls and context; they can shorten a task when its parts divide cleanly.
 
-Teams can measure input and output tokens per task, repeated context, tool-call count, retries, wall-clock time, and accepted completion. A component-level experiment can then show whether an added tool or subagent changes results enough to justify its cost.
-
-## Charge the failed runs to the experiment
-
-Imagine a trial with twenty comparable repair tickets and one attempt per ticket for each harness. Harness A costs ¥24 and passes twelve tickets. Harness B costs ¥30 and passes eighteen. These are example figures.
-
-Per attempt, A costs ¥1.20 against B’s ¥1.50. Divide by accepted repairs and the order reverses. A costs ¥2 per accepted ticket and B about ¥1.67. Keep the expense of failed runs in both numerators.
+Return to the twenty tickets. For each one, keep a breakdown of input and output tokens, repeated material, tool calls, retries, elapsed time and the acceptance result.
 
 Now take a ticket that only B solved and locate the first difference between the traces. If B caught an omission by running an extra test, itemise the cost of that tool output before deciding which parts of the prompt to trim.

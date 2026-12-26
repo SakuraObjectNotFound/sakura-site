@@ -26,12 +26,8 @@ publicDomain: false
 
 Wang Yao's *Life on Paper* contains seventeen essays. A [China Writers Network report on the book event](https://www.chinawriter.com.cn/n1/2026/0819/c403994-40782144.html) offers a clue to the contents. Readers who followed Wang’s column in *Shanghai Literature* will recognise eleven essays from the magazine alongside six additions. The report describes the author's interest in thought, memory, teaching, and the forms that essay writing can borrow.
 
-## Pause before turning the page
+## Cover the next page
 
-Each of the eleven columns once had a deadline. Now, with six other essays among them, a reader can cross the interval between two acts of writing in seconds. Cover the next opening with a sheet of paper. At the end of the first piece, jot down the question you would still like to ask.
+You reach the end of an essay, thumb already under the next page. Hold it there. Picture Wang Yao still at the lectern and yourself in the back row. There’s time to pass him a note before the bell. Write that question in the margin.
 
-Lift the paper. If the next essay happens to pick up your question, look for the connection. Is it a book, a person or an ordinary word used twice? A sudden change of subject deserves a pencil mark too. Sometimes the rhythm of a collection is easiest to hear between essays.
-
-## How long is a page turn?
-
-A magazine reader had to wait for the next column. A book reader turns a page. If a friend appears in adjacent pieces, pause over the second appearance. What sounds like the next line of a conversation may once have taken months to arrive.
+Turn the page. The next essay might be about a different book, yet a passing remark about a friend happens to answer your note. It may take several essays to hear an echo. And if none comes, keep that slip. That’s probably where I’d start a conversation about the collection.

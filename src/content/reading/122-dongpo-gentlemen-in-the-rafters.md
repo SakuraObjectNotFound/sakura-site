@@ -25,3 +25,5 @@ weight: 122
 ## English translation
 
 There have been quite a few thieves about. Two nights running they have called at my room. I did receive several thousand strings of cash for overseeing the Prince of Wei’s burial. By now I have given nearly all of it away. Word of this, I take it, has yet to reach the gentlemen in the rafters.
+
+The “gentlemen” at the end are the thieves in the opening line. After two nights of uninvited visits, their host is kind enough to explain why they came away disappointed.

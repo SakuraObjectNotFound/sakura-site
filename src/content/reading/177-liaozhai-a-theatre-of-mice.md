@@ -24,6 +24,6 @@ weight: 177
 
 ## English translation
 
-A man gave mouse plays in the market at Chang’an. In a sack on his back he kept more than ten little mice. Wherever a crowd gathered, he set on his shoulder a wooden frame just like a theatre. He struck drum and clappers and sang an old play. At the first notes mice appeared from the sack in masks and tiny costumes, climbed his back to the stage, and danced upright. Men and women, grief and joy, each came precisely at its cue.
+A man gave mouse plays in the market at Chang’an. In a sack on his back he kept more than ten little mice. Wherever a crowd gathered, he set on his shoulder a wooden frame just like a theatre. He struck drum and clappers and sang an old play. As soon as the man began to sing, mice appeared from the sack in masks and tiny costumes, climbed his back to the stage, and danced upright. Men and women, grief and joy, each came precisely at its cue.
 
 [Companion Chinese translation at 5000yan](https://liaozhai.5000yan.com/20099.html)

@@ -26,3 +26,5 @@ weight: 199
 Wangsun Ru asked Yulizi, “Have you heard about the shaman and the spirit in Jing? People there revere spirits and lavish care on their shrines. A shaman competing with a spirit for divine standing secretly laid its image flat. The spirit roamed the district, with no idea who had done it. An elder came to worship, saw the image on its back, poured a libation and stood it up. Seeing him there, the spirit mistook him for the person who had toppled its image. It struck him down and he died. The whole world lies on its back today. Can you set it on its feet? Stay in its way and all you’ll gain for your pains is the blame.”
 
 [Compare volume 2 of Liu Ji’s collected works on Wikisource](https://zh.wikisource.org/zh-hant/%E5%8A%89%E5%9F%BA%E9%9B%86/02%E5%8D%B7)
+
+The word 偶 refers to the statue. The shaman tips it over and the old man sets it upright. The spirit walks in halfway through. How much is missing from those two little words, “the spirit saw”!
