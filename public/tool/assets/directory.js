@@ -130,6 +130,9 @@ if (page === 'directory') {
     }
   });
   renderDirectory();
+  search.disabled=false;
+  filters.forEach(item=>item.disabled=false);
+  cards.forEach(card=>{const star=card.querySelector('[data-favorite-button]');if(star)star.disabled=false});
 }
 
 // Explicit sample only. The catalogue search field is reflected in the URL.

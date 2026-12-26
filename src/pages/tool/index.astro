@@ -29,7 +29,7 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
    </div>
    <div>
     <label class="tool-search" for="tool-search-input">
-     <Icon name="search" size={20}/><input id="tool-search-input" type="search" maxlength="100" aria-label={t('搜索工具','Search tools')} placeholder={t('试试「合并 PDF」「计算天数」「图片压缩」','Try “merge PDF”, “days”, “resize”')} autocomplete="off"/>
+     <Icon name="search" size={20}/><input id="tool-search-input" disabled type="search" maxlength="100" aria-label={t('搜索工具','Search tools')} placeholder={t('试试「合并 PDF」「计算天数」「图片压缩」','Try “merge PDF”, “days”, “resize”')} autocomplete="off"/>
      <kbd>/</kbd>
     </label>
     <nav class="kit-shortcuts" aria-label={t('快捷入口','Shortcuts')}>
@@ -40,7 +40,7 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
   <section class="kit-directory" aria-label={t('工具目录','Tool directory')}>
    <aside>
     <div class="kit-filters" role="group" aria-label={t('按类别筛选','Filter tools')}>
-     {filters.map(({id,icon,title})=><button type="button" data-filter={id} aria-pressed={id==='all'?'true':'false'}>
+     {filters.map(({id,icon,title})=><button type="button" data-filter={id} disabled aria-pressed={id==='all'?'true':'false'}>
       <Icon name={icon} size={17}/><span>{title}</span><small>{id==='all'?cards.length:cards.filter(c=>c.category.split(' ').includes(id)).length}</small>
      </button>)}
     </div>
@@ -71,7 +71,7 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
         <small>{groups.find(g=>g.id===category.split(' ')[0])?.title}</small>
         <h2>{title}</h2><p>{description}</p>
        </a>
-       <button class="favorite-button" type="button" data-favorite-button={id} aria-label={t('收藏 ','Save ')+title} aria-pressed="false">☆</button>
+       <button class="favorite-button" type="button" data-favorite-button={id} disabled aria-label={t('收藏 ','Save ')+title} aria-pressed="false">☆</button>
       </article>)}
     </div>
       <p id="empty-tools" class="empty-tools" hidden><span></span> <button type="button" class="text-button">{zh ? '显示全部工具' : 'Show all tools'}</button></p>
@@ -85,5 +85,5 @@ const description=t('在浏览器本地处理文件、图片、文字和数据�
     </section>
   </main>
   <footer class="site-footer"><span class="eyebrow">{AUTHOR} · {zh ? "工具箱 · 浏览器本地处理" : "Toolbox · Runs in your browser"}</span><a href="privacy/">{zh ? "隐私说明" : "Privacy"}</a></footer>
-  <script is:inline src="/tool/assets/directory.js?v=2" defer></script>
+  <script is:inline src="/tool/assets/directory.js?v=3" defer></script>
 </UtilityLayout>

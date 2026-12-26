@@ -6,7 +6,7 @@
 .kit-hero p,.kit-intro p,.kit-card p,.kit-message,.kit-note{margin:0;font:14px/1.6 var(--desk-sans);color:var(--desk-dim)}
 .kit-count,.kit-shortcuts,.kit-filters button,.kit-head,.kit-top,.kit-top button,.kit-intro,.kit-head button,#kit-run,.kit-bottom,.kit-related,.kit-related a,#kit-downloads,.kit-colors,.kit-check{display:flex;align-items:center;gap:8px}
 .kit-count{font-size:14px;color:var(--desk-green);font-weight:600}
-.tool-page .kit-hero .tool-search{background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:11px;min-height:52px;padding:11px 15px;width:100%;color:var(--desk-green);box-shadow:0 3px 13px #18373407}
+.tool-page .kit-hero .tool-search{margin:0;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:11px;min-height:52px;padding:11px 15px;width:100%;color:var(--desk-green);box-shadow:0 3px 13px #18373407}
 .tool-page .kit-hero .tool-search:focus-within{outline:2px solid var(--desk-green)}
 .kit-shortcuts{flex-wrap:wrap;gap:3px 17px;font-size:14px;margin:10px 3px 0}
 .tool-page .kit-shortcuts a,.tool-page .kit-related a,.tool-page .kit-top a,.kit-bottom a{color:var(--desk-green);font-weight:600;text-decoration:none}
@@ -124,7 +124,7 @@
  .tool-page :is([data-tool=directory],.kit-tool){width:calc(100% - 28px)}
  .kit-grid{grid-template-columns:1fr;gap:9px}.kit-hero{padding:16px}.kit-hero p,.kit-card small{display:none}
  .kit-hero h1{margin-bottom:0}.kit-hero .tool-search kbd{display:none}
- .kit-shortcuts{font-size:13px;gap:3px 12px}
+ .kit-shortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;gap:4px;margin:7px -4px 0;text-align:center}.kit-shortcuts a{padding:6px 0;border-radius:6px}.kit-shortcuts a:is(:hover,:focus-visible){background:var(--desk-bg)}
  .kit-filters button{padding:6px 9px;font-size:13px}
  .kit-card a{grid-template-columns:36px 1fr;padding:14px 13px;align-items:start}
  .kit-card h2{margin:0 29px 4px 0;font-size:16px;grid-column:2}
@@ -143,3 +143,5 @@
  .kit-pane .kit-head{margin-bottom:12px;padding-bottom:7px}
  .kit-field label{font-size:14px}.kit-drop{padding:10px}
 }
+
+.kit-filters button:disabled,.kit-top button:disabled,.kit-head button:disabled,.kit-hero input:disabled,.kit-card button:disabled{opacity:.58;cursor:wait}

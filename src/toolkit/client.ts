@@ -45,6 +45,7 @@ async function setup(page:HTMLElement) {
     star.setAttribute('aria-pressed',String(active));
     star.querySelector('span')!.textContent=active?t('已收藏','Saved'):t('收藏','Save');
   }
+  star.disabled=false;
   star.onclick=()=>{
     const f=favorites(); if(f.has(id))f.delete(id);else f.add(id);
     try{localStorage.setItem(key,JSON.stringify([...f]));refresh()}
@@ -248,5 +249,7 @@ async function setup(page:HTMLElement) {
   };
   form.addEventListener('input',()=>form.dataset.edited='true');
   $('#kit-clear').onclick=()=>{clear();form.dataset.edited='';ctrl(tool.fields[0].key).focus()};
+  say('');
+  $<HTMLButtonElement>('#kit-clear').disabled=false;
   busy(false);
 }

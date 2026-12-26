@@ -15,7 +15,7 @@ const related=cards.filter(c=>c.id!==id&&c.category.split(' ').includes(category
  <main id="main" class="kit-tool" data-local-tool={id} data-group={group}>
   <nav class="kit-top" aria-label={t('工具导航','Tool navigation')}>
    <a href="../">← {t('工具箱','Toolbox')}</a><span>/</span><a href={'../?filter='+category}>{label}</a>
-   <button id="kit-star" type="button" aria-pressed="false"><Icon name="star" size={17}/><span>{t('收藏','Save')}</span></button>
+   <button id="kit-star" disabled type="button" aria-pressed="false"><Icon name="star" size={17}/><span>{t('收藏','Save')}</span></button>
   </nav>
   <header class="kit-intro">
    <span class="kit-icon"><Icon name={icon} size={25}/></span>
@@ -25,8 +25,8 @@ const related=cards.filter(c=>c.id!==id&&c.category.split(' ').includes(category
    <section class="kit-pane">
     <div class="kit-head">
      <h2>{t('输入','Input')}</h2>
-     <button type="button" id="kit-sample"><Icon name="play" size={15}/>{t('试用示例','Try sample')}</button>
-     <button type="button" id="kit-clear">{t('清空','Clear')}</button>
+     <button type="button" id="kit-sample" disabled><Icon name="play" size={15}/>{t('试用示例','Try sample')}</button>
+     <button type="button" id="kit-clear" disabled>{t('清空','Clear')}</button>
     </div>
     <form id="kit-form" autocomplete="off">
      <fieldset>
@@ -57,7 +57,7 @@ const related=cards.filter(c=>c.id!==id&&c.category.split(' ').includes(category
      {note&&<p class="kit-note">{note}</p>}
      <button id="kit-run" type="submit" disabled>{action}<Icon name="arrow-right" size={17}/></button>
     </form>
-    <p class="kit-message" role="status" aria-live="polite"></p>
+    <p class="kit-message" role="status" aria-live="polite">{t('正在加载本地工具…','Loading local tool…')}</p>
    </section>
    <section class="kit-pane kit-result" aria-label={t('结果','Result')}>
     <div class="kit-head"><h2>{t('结果','Result')}</h2><button type="button" id="kit-copy" hidden><Icon name="clipboard-check" size={15}/>{t('复制结果','Copy result')}</button></div>

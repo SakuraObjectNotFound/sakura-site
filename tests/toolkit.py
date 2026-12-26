@@ -70,6 +70,8 @@ class Toolkit(unittest.TestCase):
                     || output.querySelector('#kit-downloads a[download][href^="blob:"], #kit-table tbody td, #kit-preview > *'))
                 """), "sample produced only a status message")
                 self.assertTrue(page.evaluate("document.documentElement.scrollWidth <= innerWidth"), url)
+                if name == "wav-trim":
+                    page.wait_for_function("document.querySelector('#kit-preview audio')?.duration > 0")
                 if name == "json-pointer":
                     page.fill("#k-pointer", "/items/0/name")
                     check_empty()

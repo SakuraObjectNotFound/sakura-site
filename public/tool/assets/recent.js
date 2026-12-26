@@ -4,6 +4,7 @@
   function remember(){
     const part=location.pathname.split('/tool/')[1]?.split('/')[0];
     const id=part==='lab'?location.hash.slice(1)||'encoding':part;
+    if(part==='lab'&&!['encoding','timestamp','text','generator','regex','image'].includes(id))return;
     if(!id||!/^[a-z][a-z0-9-]{0,55}$/.test(id))return;
     try{
       const stored=JSON.parse(localStorage.getItem(key)||'[]');
