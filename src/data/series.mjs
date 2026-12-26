@@ -14,7 +14,7 @@ export function labHref(slug, lang) {
 export function comparePosts(a, b) {
   const rank = entry => {
     const slug = entry.id.replace(/^(en|zh)\//, '').replace(/\.mdx?$/, '');
-    return isRecord(slug) ? 1 : 0;
+    return isRecord(slug) ? 2 : slug.startsWith('energy-') ? 1 : 0;
   };
   return rank(a) - rank(b) || b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id);
 }

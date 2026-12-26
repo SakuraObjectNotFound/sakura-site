@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import { tracks,energyPart } from '../data/energy';
+import { postSlug } from '../utils';
+interface Props {slug:string;zh:boolean}
+const {slug,zh}=Astro.props;
+const part=energyPart(slug)!;
+const track=tracks.find(t=>t.key===part.key)!;
+const root=zh?'/zh/':'/';
+const pages=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&energyPart(postSlug(p))?.key===part.key))
+  .map(p=>({slug:postSlug(p),name:p.data.title})).sort((a,b)=>a.slug.localeCompare(b.slug));
+const i=pages.findIndex(p=>p.slug===slug);
+---
+<nav class="energy-trail" aria-label={zh?'专题目录':'Series navigation'}>
+  <a href={root+'energy/#'+track.key}>{zh?track.zh:track.en} · {i+1} / {pages.length}</a>
+  {pages[i-1]&&<a href={root+'blog/'+pages[i-1].slug+'/'}>← {zh?'上一篇':'Previous'} · {pages[i-1].name}</a>}
+  {pages[i+1]?<a href={root+'blog/'+pages[i+1].slug+'/'}>{zh?'下一篇':'Next'} · {pages[i+1].name} →</a>:
+     <a href={root+'energy/'}>{zh?'回到专题，再选一个方向':'Choose another series'} →</a>}
+</nav>
+<style>
+ .energy-trail{display:grid;gap:8px;border-block:1px solid var(--desk-line);padding-block:18px;margin:28px 0;font:600 15px/1.6 var(--desk-sans)}
+ a{color:var(--desk-green);text-decoration:none;padding:4px 0}
+ a:hover{text-decoration:underline}
+</style>

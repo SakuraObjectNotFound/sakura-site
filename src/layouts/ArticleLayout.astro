@@ -2,6 +2,8 @@
 import { workbenches } from '../data/tool-workbenches';
 import MailLab from '../components/MailLab.astro';
 import { paths } from '../data/paths';
+import EnergyTrail from '../components/EnergyTrail.astro';
+import {energyPart} from '../data/energy';
 import ReaderFigure from '../components/ReaderFigure.astro';
 import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
@@ -49,7 +51,8 @@ const minutes = zh ? readingTimeZh(post.body) : readingTime(post.body);
 const showDate = zh ? formatDateZh : formatDate;
 const published = firstPublished ?? pubDate;
 const section = ai ? sectionOf(ai) : undefined;
-const sectionHref = section ? base + '/ai/' + section + '/' : base + '/blog/';
+const energy=energyPart(slug);
+const sectionHref = energy ? base+'/energy/' : section ? base + '/ai/' + section + '/' : base + '/blog/';
 const hasToc = headings.filter(h => h.depth === 2 || h.depth === 3).length > 1;
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'BlogPosting',
@@ -65,7 +68,7 @@ const jsonLd = {
   <article class="post shell">
     <header class="post-header">
       <div class="article-tools">
-        <a href={sectionHref}>{section ? sections[section][lang] : zh ? '技术文章' : 'Tech articles'}</a>
+        <a href={sectionHref}>{energy ? (zh?'储能与电力交易':'Energy') : section ? sections[section][lang] : zh ? '技术文章' : 'Tech articles'}</a>
         <ReadingTools lang={lang} />
       </div>
       <h1>{title}</h1>
@@ -113,6 +116,7 @@ const jsonLd = {
         </a>)}
         {tool && <a class="post-practice" href={base+'/tool/'+tool.id+'/'}>{zh?'打开工具':'Open tool'} · {tool.title[zh?0:1]} →</a>}
         {!lesson && <LessonLink {lang} href={'blog/'+slug+'/'} practice={matched.length>0}/> }
+        {energy&&<EnergyTrail {slug} {zh}/>}
         <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">
           <a href={base + '/about/'}>{AUTHOR}</a>

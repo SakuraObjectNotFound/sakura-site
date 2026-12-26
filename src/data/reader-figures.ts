@@ -1,5 +1,7 @@
+import energy from './energy-figures.json';
 export type Frame=[string,string,string,string];
 export const diagrams:Record<string,Frame[]>={
+ ...energy as Record<string,Frame[]>,
  'trace-a-loop':[
     ['10 元','开门，第一位顾客还没来。','10 coins','Open the drawer before the first sale.'],
     ['15 元','收 5 元。在这里交卷，后面两笔就没了。','15 coins','Add 5. Return here and skip the next two.'],

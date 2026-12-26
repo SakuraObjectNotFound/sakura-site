@@ -29,7 +29,7 @@ const lead='gps-four-satellites';
 const list=posts.filter(p=>!isRecord(postSlug(p))&&postSlug(p)!==lead)
   .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()||a.id.localeCompare(b.id));
 const news=list.filter(p=>p.data.ai).slice(0,4);
-const tech=list.filter(p=>!p.data.ai).slice(0,4);
+const tech=list.filter(p=>!p.data.ai&&!postSlug(p).startsWith('energy-')).slice(0,4);
 const recent=[news[0],tech[0],tech[1],news[1],...news.slice(2),...tech.slice(2)].filter(Boolean);
 const handpicked=readingPicks.map(id=>books.find(b=>b.id===id)!);
 const aiCount=exercises(zh,false).filter(q=>q.target).length;
@@ -73,6 +73,12 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
     <span><b>{name}</b><small>{desc}</small></span><Icon name="chevron-right" size={16}/>
    </a>)}
   </nav>
+  <a class="energy-invite" href={root+'energy/'}><Icon name="lightbulb" size={21}/><strong>{t('储能与电力交易','Storage & power markets')}</strong> <span>{t('一块电池、一条消息、一张账单，从哪里开始？','Start with a battery, a message or a bill.')}</span> →</a>
+  <style>
+   .energy-invite{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:var(--desk-green);font:15px/1.6 var(--desk-sans);background:var(--desk-side);padding:14px 18px;border-left:3px solid var(--desk-green);margin:0 0 22px;text-decoration:none}
+   .energy-invite span{color:var(--desk-text)}
+   .energy-invite:hover strong{text-decoration:underline}
+  </style>
   <div class="home-grid">
    <div>
     <section class="feed">

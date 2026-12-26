@@ -14,13 +14,13 @@ const t=(a:string,b:string)=>zh?a:b;
 const home=zh?'/zh/':'/';
 const active=(sectionHref??path).replace(/^\/zh\//,'/').slice(1);
 const n = navigation(zh);
-const primary = [n.learn,n.blog,n.ai,n.reading,n.bank,n.labs,n.tools,n.forum,n.games];
+const primary = [n.learn,n.blog,n.ai,n.energy,n.reading,n.bank,n.tools,n.forum,n.games];
 const sections = [
   [t('我的空间','Personal'),[n.shelf,n.saved,n.recent,n.account]],
-  [t('实践与项目','Create'),[n.javaStart,n.aiStart,n.firstCode,n.aiPractice,n.code,n.projects]],
+  [t('实践与项目','Create'),[n.javaStart,n.aiStart,n.firstCode,n.aiPractice,n.code,n.labs,n.projects]],
   [t('站点信息','Site'),[n.about,n.contact,n.privacy]]
 ] as const;
-const selected = [...primary,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
+const selected = [...primary,n.labs,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
   .filter(i=>active.startsWith(i.href)).sort((a,b)=>b.href.length-a.href.length)[0];
 const shortcuts = [n.learn,n.reading,n.bank,n.tools];
 const current = (i:typeof n.blog)=>i===selected||(!active&&i===n.home);
@@ -31,7 +31,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
  <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
   <div class="primary-links">
    {primary.map(item=><a class="nav-link" href={home+item.href} title={item.label} aria-current={current(item)?active===item.href?'page':'location':undefined}>
-     <Icon name={item.icon} size={18}/><span>{zh&&item===n.learn?'路线':zh&&item===n.blog?'技术':zh&&item===n.bank?'题库':zh&&item===n.labs?'实验':zh&&item===n.tools?'工具':zh&&item===n.games?'游戏':item.label}</span>
+     <Icon name={item.icon} size={18}/><span>{zh&&item===n.learn?'路线':zh&&item===n.blog?'技术':zh&&item===n.bank?'题库':zh&&item===n.energy?'储能':zh&&item===n.tools?'工具':zh&&item===n.games?'游戏':item.label}</span>
    </a>)}
   </div>
   <button type="button" id="section-toggle" aria-expanded="false" aria-controls="section-list" class:list={[{selected:selected&&!primary.includes(selected)}]}>{t('更多','More')} <Icon name="menu" size={16}/></button>

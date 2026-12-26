@@ -1,0 +1,96 @@
+---
+import {getCollection} from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { postSlug } from '../utils';
+import { tracks,energyPart } from '../data/energy';
+import '../styles/energy.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props, zh=lang==='zh';
+const t=(a:string,b:string)=>zh?a:b;
+const root=zh?'/zh/':'/';
+const title=t('储能与电力交易','Energy storage & power markets');
+const description=t('从一块电池、一条消息、一张账单出发。先动手算，再读储能设备、云平台与电力交易的双语教程。','Start with a battery, a message or a bill. Try the meter, then read the bilingual series on storage, telemetry and power markets.');
+const articles=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
+ .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,...p.data}))
+ .sort((a,b)=>a.slug.localeCompare(b.slug));
+const units=tracks.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
+for(const unit of units) if(!unit.rows.length || unit.rows.some((row,i)=>row.part.number!==i+1))throw new Error('Gap in energy series '+unit.key);
+---
+<BaseLayout {title} {description} {lang}>
+ <div class="shell energy-page" data-energy data-lang={lang}>
+  <div class="meter-intro">
+    <div>
+      <p class="energy-caption">{t('动手算一笔','Try the meter')}  /  {articles.length} {t('篇教程','articles')}</p>
+      <h1>{title}</h1>
+      <p>{t('一台 1 MW / 2 MWh 的储能设备，能满功率供电一下午吗？把时间拉长，看看什么时候碰到容量上限。','Can a 1 MW / 2 MWh battery deliver full power all afternoon? Extend the time and watch when energy runs out.')}</p>
+      <div class="meter-control" hidden>
+        <label>{t('输出功率','Power')}
+          <select data-mw><option value="1">1 MW</option><option value="0.5">0.5 MW</option></select>
+        </label>
+        <label>{t('计划时长','Duration')} <output data-hours>2 h</output>
+          <input data-duration type="range" min="1" max="4" step=".5" value="2"/>
+        </label>
+      </div>
+    </div>
+    <figure>
+      <svg viewBox="0 0 440 158" aria-hidden="true" fill="none" stroke="#163f46" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#93b9ad" stroke-dasharray="2 5" d="M12 133H429M12 47H427M12 90H427"/>
+        <path fill="#ffcb70" d="M356 12a21 21 0 1 0 0 42 21 21 0 1 0 0-42"/>
+        <path d="M165 78h159M165 86h159"/><path d="m213 73 9 9-9 9m30-18 9 9-9 9m30-18 9 9-9 9" stroke="#116753" stroke-width="3"/>
+        <path d="M29 35l21-15h122l-21 15z" fill="#fffdf2"/>
+        <path d="M151 35l21-15v95l-21 18z" fill="#8bc6b3"/>
+        <path d="M29 35h122v98H29z" fill="#f6fff9"/>
+        <path d="M39 45h102v76H39z" fill="#173e44"/>
+        {Array.from({length:8},(_,i)=><rect data-cell width="91" height="6" rx="1.8" x="44.5" y={110-i*8.5} fill="#66d3ab" stroke="none"/>)}
+        <path fill="#ffcb70" d="M350 48l-46 41h15v44h65V89h14z"/>
+        <path fill="#fff9e8" d="M365 133h-23v-32h23zM339 81h25v13h-25z"/>
+        <path d="M351 81v13M155 44l12-10m-12 19 12-10m-12 19 12-10M292 133h120"/>
+        <path d="M194 117c8 0 8-14 16-14s9 14 17 14 9-14 17-14 8 14 16 14" stroke="#207865"/>
+      </svg>
+      <figcaption aria-live="polite"><strong data-amount>2 MWh</strong> <span data-balance>{t('刚好用完','Exactly enough')}</span></figcaption>
+      <small>{t('满电起算，绿格表示可交付量。理想模型忽略损耗、备用和功率限制变化。','Green shows deliverable energy from a full battery. This ideal model omits losses, reserves and changes in power limits.')}</small>
+    </figure>
+  </div>
+  <div class="energy-jumps">
+    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{unit.rows.length}</small></a>)}
+    <a href="#updates">{t('资料更新','Source updates')} ↓</a>
+  </div>
+  <div class="energy-find" hidden>
+    <label>{t('搜本专题','Search this collection')} <input type="search" placeholder={t('试试 SOC、MQTT、现货','Try SOC, MQTT or spot prices')} data-energy-search/></label>
+    <span role="status" data-found></span>
+  </div>
+  <div class="energy-tracks">
+   {units.map((unit,i)=><section id={unit.key} data-series>
+    <div class="series-head">
+      <small>{'0'+(i+1)} / {String(unit.rows.length).padStart(2,'0')}</small>
+      <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
+      <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从第一篇读起','Start this series')} →</a>
+    </div>
+    <ol>
+     {unit.rows.map((p,j)=><li data-tags={[...p.tags,p.description,p.summaryZh??''].join(' ')}>
+      <a href={root+'blog/'+p.slug+'/'}>
+        <span>{String(j+1).padStart(2,'0')}</span>
+        <div><b>{p.title}</b><small>{p.description}</small></div><span>↗</span>
+      </a>
+     </li>)}
+    </ol>
+   </section>)}
+  </div>
+  <section id="updates">
+   <h2>{t('资料更新','Source updates')}</h2>
+   <p>{t('每 6 小时检查政策、统计与软件版本。这里只列原题和出处，日期取自原站页面路径或发布时间。查适用范围和生效日，请打开原文。','Policy, statistics and releases are checked every six hours. Titles stay in the source language. Dates come from the source URL or publication stamp. Check the original for scope and effective dates.')}</p>
+   <p data-energy-status role="status">{t('原始资料可从下列网站查阅。','Browse the publishers below.')}</p>
+   <div data-energy-list></div>
+   <nav>
+     <a href="https://www.ndrc.gov.cn/xxgk/zcfb/tz/">{t('国家发展改革委','NDRC')}</a>
+     <a href="https://www.nea.gov.cn/">{t('国家能源局','NEA')}</a>
+     <a href="https://www.eia.gov/todayinenergy/">EIA</a>
+     <a href="https://github.com/emqx/emqx/releases">EMQX</a>
+     <a href="https://github.com/influxdata/influxdb/releases">InfluxDB</a>
+   </nav>
+  </section>
+ </div>
+</BaseLayout>
+<script>
+ import '../scripts/energy';
+</script>

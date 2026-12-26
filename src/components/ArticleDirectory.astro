@@ -37,6 +37,7 @@ const ordered = [...new Set([...priority.filter(tag => topics.includes(tag)), ..
     <nav class="directory-start" aria-label={zh?'入门学习':'Beginner paths'}>
       <a href={prefix+'/learn/#java'}><Icon name="code-xml" size={18}/>{zh?'Java 起步 · 免安装':'Java basics · No installation'}</a>
       <a href={prefix+'/learn/#ai'}><Icon name="sparkles" size={18}/>{zh?'初识 AI · 不用编程':'AI basics · No code'}</a>
+      <a href={prefix+'/energy/'}><Icon name="lightbulb" size={18}/>{zh?'储能与电力交易':'Storage and power markets'}</a>
     </nav>
     <input class="directory-query" type="search" data-article-search aria-label={zh ? '搜索文章' : 'Search articles'} placeholder={zh ? '搜索标题、摘要或主题' : 'Search titles, summaries or topics'} />
     <div class="article-topics" aria-label={zh ? '文章主题' : 'Topics'}>

@@ -1,0 +1,58 @@
+.energy-page{font:16px/1.6 var(--desk-sans);color:var(--desk-ink);padding-block:28px 72px;overflow-wrap:anywhere}
+.energy-page [hidden]{display:none!important}
+.energy-page :is(h1,h2,h3,p,figure,ol){margin:0}
+.energy-page a{text-decoration:none;color:var(--desk-green);font-weight:600}
+.energy-page a:hover{text-decoration:underline;text-underline-offset:4px}
+.energy-page :is(input,select,button){font:inherit;border:1px solid var(--desk-line);border-radius:9px;color:inherit;background:var(--desk-bg);max-width:100%;min-width:0;padding:7px 12px;min-height:42px}
+.energy-page button{cursor:pointer}
+.meter-intro{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;padding:clamp(20px,3vw,46px);align-items:center;border-radius:18px;background:color-mix(in srgb,var(--desk-side) 86%,#58bea1)}
+.meter-intro .energy-caption{color:var(--desk-green);font-weight:650;font-size:.9rem;letter-spacing:.08em}
+.meter-intro h1{font:650 clamp(1.75rem,3.1vw,2.9rem)/1.2 var(--font-display);margin:10px 0 14px;letter-spacing:-.025em}
+.meter-intro figure{padding:12px 22px 20px;border-radius:12px;background:#fcfbef;color:#163f46}
+.meter-intro figure svg{width:100%;display:block}
+.meter-intro figcaption{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;font-size:1rem;margin-bottom:4px}
+.meter-intro strong{font-size:1.55rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.meter-intro small{display:block;line-height:1.55;color:#415d59}
+.meter-control{display:grid;grid-template-columns:minmax(118px,.7fr) 1.2fr;gap:14px;margin-top:1.25rem;font-size:.92rem;font-weight:600}
+.meter-control select,.meter-control input{display:block;width:100%;margin:4px 0 0}
+.meter-control output{float:right}
+.meter-control input{accent-color:var(--desk-green);padding:0;background:transparent;cursor:pointer}
+.energy-jumps,.energy-find,.energy-page #updates nav{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap}
+.energy-jumps{padding:22px 0;border-bottom:1px solid var(--desk-line)}
+.energy-jumps a{display:inline-flex;gap:10px;align-items:baseline;color:inherit;min-height:32px}
+.energy-jumps a:last-child{margin-inline-start:auto;color:var(--desk-green)}
+.energy-jumps span,.series-head small{color:var(--desk-red);font:bold 14px/1.6 monospace}
+.energy-jumps small,.energy-find span{font-size:.9rem;color:var(--desk-dim)}
+.energy-find{padding:18px 0}
+.energy-find label{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-weight:600}
+.energy-find input{font-weight:400;width:min(380px,100%)}
+.energy-tracks section,.energy-page #updates{scroll-margin-top:100px;border-top:1px solid var(--desk-line);padding-top:26px;margin-bottom:32px}
+.energy-tracks section{display:grid;grid-template-columns:27% minmax(0,1fr);gap:4%;align-items:start}
+.series-head{position:sticky;top:96px}
+.energy-page h2{font:650 clamp(1.5rem,2.3vw,2rem)/1.35 var(--font-display);margin:6px 0}
+.series-head p,.energy-page #updates p{color:var(--desk-text);margin:6px 0 15px}
+.energy-page ol{list-style:none;padding:0}
+.energy-tracks li a{display:flex;align-items:baseline;gap:14px;padding:16px 10px;border-bottom:1px solid var(--desk-line);color:inherit}
+.energy-tracks li a:hover{background:var(--desk-side);text-decoration:none}
+.energy-tracks a:hover b{color:var(--desk-green)}
+.energy-tracks li span{color:var(--desk-green);font:600 .94rem/1.6 monospace}
+.energy-tracks li span:last-child{margin-inline-start:auto}
+.energy-tracks li b{font-size:1.07rem}
+.energy-tracks li small,.energy-page #updates small{display:block;margin-top:4px;font-size:.9rem;color:var(--desk-dim);font-weight:400}
+.energy-page #updates{padding:clamp(14px,2.5vw,36px);border:0;border-radius:16px;background:var(--desk-side)}
+.energy-page [data-energy-list]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.energy-page [data-energy-list] a{display:block;padding:8px 0;border-top:1px solid var(--desk-line);font-weight:500}
+.energy-page #updates nav{margin-top:22px}
+@media(max-width:800px){
+ .meter-intro,.energy-tracks section,.energy-page [data-energy-list]{grid-template-columns:1fr;gap:20px}
+ .meter-intro figure{padding:10px 14px 14px}
+ .meter-intro figure svg{max-height:148px}
+ .energy-jumps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .energy-jumps a{gap:5px;font-size:.9rem;align-items:center}
+ .energy-jumps a:last-child{margin:0}
+ .energy-jumps span{display:none}
+ .energy-tracks li a{padding:15px 0;gap:8px}
+ .series-head{position:static}
+ .energy-find label{gap:5px}
+ .energy-page{padding-top:16px}
+}

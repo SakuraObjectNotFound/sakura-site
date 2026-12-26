@@ -8,10 +8,23 @@ const bars:Record<string,number[][]>={
  'record-and-reset':[[2,2],[0,2],[1,2],[0,2]]
 };
 const series=bars[slug];
+const kind=slug.startsWith('energy-')?slug.split('-')[1]:'';
 const scale=series? Math.max(...series.flat()):1;
 ---
 {steps&&<figure class="reader-figure">
   <figcaption>
+    {kind&&<svg class="symbol" viewBox="0 0 72 42" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+      {kind==='storage'?<>
+        <path d="M5 10h50v24H5zM55 18h5v8h-5M12 16v12m7-12v12m7-12v12" />
+        <path fill="#ffc66a" d="M45 3 31 23h10l-4 15 16-21h-11z"/>
+      </>:kind==='cloud'?<>
+        <rect x="2" y="19" width="14" height="20" rx="3"/><path d="M9 19V9m-5 4q5-6 10 0M1 9q8-9 16 0M22 27h15m-6-5 6 5-6 5" />
+        <path d="M46 26c-9 0-10-11-3-13 2-13 19-12 21 1 9 1 7 12 0 12zM46 32h19m-19 6h19"/>
+      </>:<>
+        <path d="M2 35h64M6 35V7M11 26l13-9 10 4L50 6l15 11" />
+        <path fill="#ffc66a" d="M13 35V31h6v4m8 0V24h6v11m8 0V20h6v15m8 0V19h6v16"/>
+      </>}
+    </svg>}
     <span>{series?(zh?'逐步看数字':'Trace the numbers'):(zh?'图解这一篇':'Follow the example')}</span>
     {series?.[0].length===2&&<small>{zh?'绿柱为当前，斜纹为最高':'Solid for current · Hatched for best'}</small>}
   </figcaption>
@@ -29,6 +42,8 @@ const scale=series? Math.max(...series.flat()):1;
 <style>
 .reader-figure{container-type:inline-size;border:1px solid var(--desk-line);background:var(--desk-side);color:var(--desk-ink);border-radius:14px;margin:1.4rem 0;padding:clamp(14px,2vw,24px);font:15px/1.55 var(--desk-sans);overflow-wrap:anywhere}
 figcaption{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap;justify-content:space-between;margin-bottom:1rem;font-weight:650}
+.symbol{width:62px;color:var(--desk-green)}
+figcaption span{margin-inline-end:auto}
 small{font-size:.87rem;font-weight:450}
 ol{display:grid;grid-template-columns:repeat(var(--steps),1fr);gap:16px;list-style:none;margin:0;padding:0}
 li{position:relative;min-width:0}
