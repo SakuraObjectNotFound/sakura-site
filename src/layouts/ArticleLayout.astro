@@ -4,6 +4,7 @@ import MailLab from '../components/MailLab.astro';
 import { paths } from '../data/paths';
 import EnergyTrail from '../components/EnergyTrail.astro';
 import {energyPart} from '../data/energy';
+import LessonMap from '../components/LessonMap.astro';
 import ReaderFigure from '../components/ReaderFigure.astro';
 import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
@@ -104,6 +105,7 @@ const jsonLd = {
         {familyOf(slug) && <CasePanel slug={slug} lang={lang} body={post.body ?? ''} />}
         {lesson?.id==='mail' && <MailLab {lang}/>}
         <ScienceLab lang={lang} slug={slug} />
+        <LessonMap {slug} {zh} />
         <ReaderFigure {slug} {zh} />
         <div class="prose"><slot /></div>
         {paths(zh).flatMap(path=>path.steps.filter(s=>s.topic==='blog/'+slug+'/').map(s=>

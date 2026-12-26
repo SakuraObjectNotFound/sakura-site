@@ -1,0 +1,54 @@
+---
+import maps from '../data/lesson-maps.json';
+interface Props {slug:string;zh:boolean}
+const {slug,zh}=Astro.props;
+const row=(maps as Record<string,string[]>)[slug];
+const shape=row?.[0];
+const layout=shape==='>'?'sequence':shape==='<'?'merge':'fork';
+const words=row?.slice(1).filter((_,i)=>i%2===(zh?0:1));
+const label=layout==='sequence'?(zh?'按顺序追踪':'Trace the process'):
+ layout==='merge'?(zh?'把两份信息放在一起':'Bring the two inputs together'):(zh?'从同一起点看两种情况':'Compare two paths');
+---
+{words&&<figure class="lesson-map">
+  <figcaption>{label}</figcaption>
+  <div class:list={['lines',layout]}>
+    <span class="a">{words[0]}</span>
+    {layout==='sequence'&&<i aria-hidden="true" class="first"></i>}
+    <span class="b">{words[1]}</span>
+    {layout==='sequence'?<i aria-hidden="true" class="second"></i>:
+      <svg viewBox="0 0 80 100" preserveAspectRatio="none" aria-hidden="true" fill="none">
+       {layout==='merge'?<>
+         <path d="M0 25H24Q40 25 40 40V60Q40 75 24 75H0M40 50H73"/>
+         <path d="M80 50 68 45v10z" fill="currentColor"/>
+       </>:<>
+         <path d="M0 50H40M72 25H56Q40 25 40 40V60Q40 75 56 75H72"/>
+         <path d="M80 25 68 20v10zM80 75 68 70v10z" fill="currentColor"/>
+       </>}
+      </svg>}
+    <span class="c">{words[2]}</span>
+  </div>
+  <p>{words[3]}</p>
+</figure>}
+<style>
+.lesson-map{container-type:inline-size;margin:1.3rem 0 1.65rem;color:var(--desk-ink);font:15px/1.5 var(--desk-sans);padding:clamp(14px,2vw,22px);background:var(--desk-side);border:1px solid var(--desk-line);border-radius:15px}
+figcaption{font-weight:650;margin-bottom:.8rem}
+.lines{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 10% minmax(0,1fr);grid-template-rows:1fr 1fr;row-gap:10px}
+span{display:grid;place-content:center;text-align:center;min-height:46px;box-sizing:border-box;padding:.55em .65em;overflow-wrap:anywhere;background:var(--desk-bg);font-weight:600;border:1px solid var(--desk-line);border-radius:9px}
+.c,.fork .a{color:var(--desk-green);background:color-mix(in srgb,var(--desk-green) 8%,var(--desk-bg));border-color:color-mix(in srgb,var(--desk-green) 42%,var(--desk-bg))}
+.fork .c,.merge .b,.sequence .b{color:var(--desk-ink);background:color-mix(in srgb,#eab154 15%,var(--desk-bg));border-color:color-mix(in srgb,#eab154 60%,var(--desk-bg))}
+.sequence{grid-template-columns:minmax(0,1fr) 8% minmax(0,1fr) 8% minmax(0,1fr);grid-template-rows:1fr}
+.sequence span{height:100%}
+i{height:10px;background:var(--desk-green);clip-path:polygon(0 41%,calc(100% - 8px) 41%,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,calc(100% - 8px) 59%,0 59%)}
+.merge .a,.merge .b{grid-column:1}
+.merge .c,.fork .a{grid-row:1/3}
+.merge .c,.fork .b,.fork .c{grid-column:3}
+svg{grid-column:2;grid-row:1/3;width:100%;height:100%;color:var(--desk-green);stroke:currentColor;stroke-linejoin:round}
+path{vector-effect:non-scaling-stroke;stroke-width:1.7}
+p{color:var(--desk-text);margin:.95rem 0 0;line-height:1.65}
+@container(max-width:480px){
+  .sequence{grid-template-columns:1fr;grid-template-rows:auto 20px auto 20px auto;gap:0}
+  i{width:10px;height:100%;justify-self:center;clip-path:polygon(40% 0,60% 0,60% 60%,100% 60%,50% 100%,0 60%,40% 60%)}
+  span{font-size:.9rem;padding:.45em}
+  .lines:not(.sequence){grid-template-columns:minmax(0,1fr) 14% minmax(0,1fr)}
+}
+</style>
