@@ -8,6 +8,19 @@
         location.replace('/zh/' + location.search + location.hash);
       }
     } catch {}
+    // A reader can activate a link before the practice module has downloaded.
+    const keepStudy = event => {
+      if (new URLSearchParams(location.search).get('study') !== 'solo') return;
+      const link = event.target instanceof Element && event.target.closest('a[href]');
+      if (!link) return;
+      const target = new URL(link.href);
+      if (target.origin === location.origin && /^\/(?:zh\/)?(?:learn|ai\/lab\/code)\/$/.test(target.pathname)) {
+        target.searchParams.set('study', 'solo');
+        link.href = target.href;
+      }
+    };
+    document.addEventListener('pointerdown', keepStudy, true);
+    document.addEventListener('click', keepStudy, true);
     document.addEventListener('click', event => {
       const link = event.target instanceof Element && event.target.closest('a[data-language-switch]');
       if (!link) return;
