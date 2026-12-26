@@ -156,6 +156,26 @@ class LocalRuntimes(unittest.TestCase):
         expect(p.locator("iframe[sandbox]")).to_have_count(0)
         self.assertEqual(posts, [])
 
+    def test_retry_one_runtime_file(self):
+        p = self.page
+        requests = []
+
+        def once(route):
+            requests.append(route.request.url.split("/")[-1])
+            if requests[-1] == "sdk.bin" and requests.count("sdk.bin") == 1:
+                route.fulfill(status=503, body="Temporary outage")
+            else:
+                route.continue_()
+
+        p.route("**/lab-assets/**", once)
+        p.goto(self.base + "/zh/ai/lab/code/#scratch/java")
+        self.write_code('class Main {public static void main(String[] args){System.out.println(37);}}')
+        self.run_code()
+        expect(p.locator("#lab-output")).to_have_text("37")
+        self.assertEqual(requests.count("sdk.bin"), 2)
+        self.assertEqual(requests.count("javac.bin"), 1)
+        self.assertEqual(requests.count("classes.bin"), 1)
+
     def test_runtime_failure_keeps_editor_and_js(self):
         p = self.page
         p.route("**/lab-assets/**",lambda r:r.abort())

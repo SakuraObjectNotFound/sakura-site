@@ -193,15 +193,19 @@ export function mountLab() {
     stop.hidden = false;
     try {
       const timedOut = () => finish(t('运行超过 2 秒，已停止。','Stopped after two seconds.'),true);
-      timer = window.setTimeout(() => finish(t('运行环境加载超时，请重试。','Runtime load timed out. Please retry.'),true),60000);
+      timer = window.setTimeout(() => finish(t('运行环境加载超时。代码还在，检查网络后再点运行。','Runtime load timed out. Your code is still here. Check your connection and press Run again.'),true),60000);
       const code = challenge ? withTests(source, challenge, language()) : source;
       const w = start(language(), code, stdin.hidden ? '' : input.value, (data: Reply) => {
         if (worker !== w) return;
+        if (data.retrying) {
+          state.textContent = t('运行文件下载中断，正在重试一次…','Download interrupted. Retrying once…');
+          return;
+        }
         if (data.loaded) {
           state.textContent = t('正在准备运行文件 ','Preparing runtime files ') + data.loaded + ' / ' + data.total;
           return;
         }
-        if (data.setupFailed) return finish(t('运行文件加载失败，请检查网络后重试。','Runtime files unavailable. Check your connection and retry.'),true);
+        if (data.setupFailed) return finish(t('运行文件加载失败。代码还在编辑器里，检查网络后再点运行，不用刷新。','Runtime files unavailable. Your code is still here. Check your connection and press Run again without reloading.'),true);
         if (data.unsupported) return finish(t('此浏览器无法加载该 WebAssembly 运行环境，请更新浏览器。','Update your browser to run this WebAssembly module.'),true);
         if (data.compiling) {
           window.clearTimeout(timer);

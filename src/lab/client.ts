@@ -3,7 +3,7 @@ import type { Mode } from './problems';
 export type Verification = {target:string, calls:string[]};
 export type Reply = {
   checks?:string[], failedCall?:number,
-  loaded?: number, total?: number, running?: boolean, compiling?: boolean, error?: string, stack?: string, truncated?: boolean,
+  retrying?: boolean, loaded?: number, total?: number, running?: boolean, compiling?: boolean, error?: string, stack?: string, truncated?: boolean,
   output?: string, elapsed?: number, unsupported?: boolean, setupFailed?: boolean, timeout?: boolean
 };
 export type Run = {terminate(): void};

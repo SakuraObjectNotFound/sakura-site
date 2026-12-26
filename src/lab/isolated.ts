@@ -43,11 +43,26 @@ export function startRuntime(mode: 'java'|'py', source: string, input: string,
   const assets = Promise.all(paths.map(async ([name, integrity]) => {
     let file = cache.get(name);
     if (!file) {
-      const res = await fetch(base + name + '.bin', {
-        credentials:'omit', signal:abort.signal, redirect:'error', integrity
-      });
-      if (!res.ok) throw new Error(name);
-      file = await res.arrayBuffer();
+      // Retry only this download, never a user's program. Both requests verify the same file.
+      const download = async (retry:boolean):Promise<ArrayBuffer> => {
+        let response:Response|undefined;
+        try {
+          response = await fetch(base + name + '.bin', {
+            credentials:'omit', signal:abort.signal, redirect:'error', integrity,
+            cache:retry ? 'reload' : 'default'
+          });
+          if (!response.ok) throw new Error(name);
+          return await response.arrayBuffer();
+        } catch (error) {
+          if (retry || abort.signal.aborted ||
+              (response && !response.ok && response.status < 500 && response.status !== 408)) throw error;
+          notify({retrying:true});
+          await new Promise(resolve=>setTimeout(resolve,600));
+          if (abort.signal.aborted) throw error;
+          return download(true);
+        }
+      };
+      file = await download(false);
       cache.set(name, file);
     }
     if (!abort.signal.aborted) notify({loaded:++loaded, total:paths.length});
