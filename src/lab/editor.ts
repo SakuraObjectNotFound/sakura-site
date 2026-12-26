@@ -176,7 +176,7 @@ export function mountLab() {
       if (state.textContent !== message) return;
       const consolePane = output.closest<HTMLElement>('.lab-out')!;
       const rect = consolePane.getBoundingClientRect();
-      if (rect.top < 64 || rect.bottom > innerHeight) consolePane.scrollIntoView({block:'start'});
+      if (rect.top < 120 || rect.bottom > innerHeight) consolePane.scrollIntoView({block:'start',behavior:'instant'});
     });
   }
   function runCode(preview=false) {
@@ -351,11 +351,13 @@ export function mountLab() {
     const alternative = nativeMode && exercise ? port(exercise.id, lang, zh) : undefined;
     key = 'sakura:code:v1:' + task.value + ':' + mode.value + track;
     starter = challenge ? template(challenge, lang) : alternative?.code ?? exercise!.code;
-    if (step?.starter) {
+    if (step?.starter && !solo) {
       starter = starter.replace('return 0;', step.starter.replaceAll('\n','\n        '));
     }
     get('lesson').hidden = !step;
-    get('coach').textContent = step?.task ?? '';
+    get('coach').textContent = step?.starter && solo
+      ? t('保留 solve 的函数头，自己写函数体，替换原来的占位返回值。不会写时先读配套文章。','Keep the solve signature and replace the placeholder return with your own function body. Use the reading if you get stuck.')
+      : step?.task ?? '';
     get('explain').textContent = step?.check ?? '';
     get('lesson').querySelector('details')!.open = false;
     target = challenge ? challenge.examples.map(ex=>ex[1]).join('\n') : exercise!.target;
@@ -406,7 +408,7 @@ export function mountLab() {
       }
     } catch { /* Manual save remains available. */ }
     const source = drafts.get(key) ?? committed ?? starter;
-    if (step && source !== starter) {
+    if (step && source !== starter && !(solo && step.starter)) {
       get('coach').textContent = t('这里已有你的代码。下方说明对应初始版本。','This editor contains your previous work. The instructions describe the starter. ')+step.task;
     }
     saved.textContent = source !== (committed ?? starter) ? t('有未保存的修改','Unsaved edits') :
@@ -591,7 +593,7 @@ export function mountLab() {
     task.value = upcoming.id;
     select();
     task.focus({preventScroll:true});
-    task.closest('.lab-brief')?.scrollIntoView({block:'nearest'});
+    task.closest('.lab-brief')?.scrollIntoView({block:'start',behavior:'instant'});
   };
   native.oninput = edited;
   input.oninput = edited;

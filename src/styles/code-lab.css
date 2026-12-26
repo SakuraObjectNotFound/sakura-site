@@ -87,6 +87,7 @@
 #lab-state[data-status=error] {color:var(--accent)}
 #lab-state[data-status=pass] {color:var(--pine);font-weight:bold}
 #lab-state[data-status=preview]{color:var(--pine)}
+#lab-run,#lab-next,#lab-save{scroll-margin-block:calc(var(--bar) + 68px) 85px}
 #lab-next {display:block;margin:0 0 .8rem;border-color:var(--pine);color:var(--pine);font-weight:600}
 #lab-state {white-space:pre-line;overflow-wrap:anywhere}
 #lab-state:empty {display:none}

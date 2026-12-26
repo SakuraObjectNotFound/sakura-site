@@ -54,6 +54,23 @@ The first line is `false`. Strict equality `===` requires matching types and val
 
 The second line is `undefined`. The object has no row. The third line is `true`. Explicit `null` and a missing value can be treated separately. If the entire object is `null`, reading `.row` directly throws an error. Check for a record first. To distinguish a missing key from one explicitly holding `undefined`, check its own keys with `Object.hasOwn(entry, "row")`.
 
+## Does exactly ten minutes earn a break?
+
+Walk for at least ten minutes before resting. The first leg takes two minutes, the second four and the last another four. At the bench, do you owe the path another step?
+
+```javascript
+const times = [2, 4, 4]
+const minutes = times.reduce((soFar, next) => soFar + next, 0)
+console.log(minutes >= 10 ? "break" : "keep going")
+for (const row of [{}, { note: null }, { note: "" }, { note: 0 }]) {
+    console.log(row.note == null, row.note === null)
+}
+```
+
+`reduce` starts at the final argument, zero. The first name before the arrow receives the running result. The second takes the next leg. The steps yield 2, 6 and 10. The `>=` operator includes equality. When the condition before the question mark holds, choose `"break"` before the colon. Otherwise take `"keep going"` after it. This expression with two alternatives is a ternary. Remove just the equals sign and the walker at exactly ten minutes has to carry on. With an empty array, the initial zero comes in handy again.
+
+The next four lines read `true false`, `true true`, `false false` and `false false`. Comparing to `null` with double equals here matches both the `undefined` from an absent property and explicit `null`. Triple equals selects only the latter. Empty text and numeric zero have meanings of their own. A general truthiness test would reject them too. For a receipt check, put each kind of input on a slip of paper. Remove the cases already handled and see which ones the next line still needs to consider.
+
 ## Back in the lab
 
 The lab calls `solve` with different batches. Keep the function header and the sample call at the end. Change one thing inside first. Other inputs follow the sample, so a literal ticket count will fail. For paired data, line up both columns on paper. For money or speed, write units beside every number. A second holds a thousand milliseconds. A price per million tokens does not apply to one token. The units often tell you which way to divide.

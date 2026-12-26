@@ -22,7 +22,7 @@ export function codePaths(zh:boolean):Path[] {
       steps:[
         {id:'net-change',href:'ai/lab/code/?path=java#net-change/java',title:t('把每次借还加起来','Add up the changes'),
           topic:'blog/trace-a-loop/',article:t('变量和返回值','Variables and returns'),
-          task:t('先原样运行。每条记录都是书架上的一次变化，正数是还书，负数是借走。用纸跟着 total 走一遍，再核对程序最后交回的数。','Run it unchanged. A positive entry is a return, a negative entry is a loan. Trace total on paper and compare it with what the function hands back.'),
+          task:t('先原样运行。每条记录都是书架上的一次变化，正数是还书，负数是借走。在纸上逐笔更新余额，再核对程序最后交回的数。','Run it unchanged. A positive entry is a return, a negative entry is a loan. Trace the balance on paper and compare it with what the function hands back.'),
          starter:'int total = 0;\nfor (int change : values) {\n    total = total + change;\n}\nreturn 0;',
           check:t('借走的比还的多，结果会是什么符号？没有一笔记录，程序还会经过循环体吗？','What sign do you expect if loans exceed returns? Does an empty log ever enter the loop?')},
         {id:'uptime',href:'ai/lab/code/?path=java#uptime/java',title:t('断线后，最长纪录还在吗？','Does the record survive an outage?'),

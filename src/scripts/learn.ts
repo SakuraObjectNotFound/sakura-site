@@ -42,6 +42,7 @@ function sync(){
   const solo=new URLSearchParams(location.search).get('study')==='solo';
   const suffix=solo?':solo':'';
   for(const toggle of switches) toggle.checked=solo;
+  hub.querySelector<HTMLElement>('[data-independent-note]')!.hidden=!solo;
   const practiceMode=practiceLanguage();
   picker.value=practiceMode;
   hub.querySelector('#practice-checks')!.textContent=practiceMode==='java'||practiceMode==='py'

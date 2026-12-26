@@ -75,6 +75,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
           <span id="practice-checks" aria-live="polite"></span>
         </div>}
         {graded&&<label class="solo-option"><input type="checkbox" data-solo />{t('独立练习 · 隐藏参考解，草稿和成绩单独保存','Independent practice · Hide solutions and keep separate drafts and scores')}</label>}
+        {item.id==='java'&&<p class="course-note" data-independent-note hidden>{t('这次从空函数开始。保留函数头，用自己的代码替换占位的返回语句。','Start with a blank body. Keep the function signature and replace the placeholder return with your code.')}</p>}
         {item.id==='practice'&&<a class="lesson-reading" href={root+'blog/js-data-first/'}>{t('读不懂起始代码？先学数组、集合与条件判断','New to starter code? Read about arrays, sets and conditions')} →</a>}
         <div class="study-track"><progress value="0" max={item.steps.length} aria-label={item.name}></progress>
           <a data-continue href={root+item.steps[0].href}>{t('开始第一步','Start here')} →</a>

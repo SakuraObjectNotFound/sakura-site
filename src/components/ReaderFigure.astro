@@ -4,11 +4,15 @@ interface Props { slug:string; zh:boolean }
 const {slug,zh}=Astro.props;
 const steps=diagrams[slug];
 const bars:Record<string,number[][]>={
+ 'energy-storage-16-power-between-samples':[[10],[12],[12],[12]],
+ 'energy-market-16-two-price-clocks':[[12],[23],[14],[10.6]],
+ 'energy-market-17-demand-charge-peak':[[800],[780],[740],[820]],
  'trace-a-loop':[[10],[15],[13],[17]],
  'record-and-reset':[[2,2],[0,2],[1,2],[0,2]]
 };
 const series=bars[slug];
 const kind=slug.startsWith('energy-')?slug.split('-')[1]:'';
+const barUnit=slug.includes('market-16-')?(zh?'元':'yuan'):slug.includes('market-17-')?'kW':slug.includes('storage-16-')?'kWh':'';
 const scale=series? Math.max(...series.flat()):1;
 ---
 {steps&&<figure class="reader-figure">
@@ -26,6 +30,7 @@ const scale=series? Math.max(...series.flat()):1;
       </>}
     </svg>}
     <span>{series?(zh?'逐步看数字':'Trace the numbers'):(zh?'图解这一篇':'Follow the example')}</span>
+    {barUnit&&<small>{zh?'每根柱表示一张表的结果':'Each bar shows one calculation'} · {barUnit}</small>}
     {series?.[0].length===2&&<small>{zh?'绿柱为当前，斜纹为最高':'Solid for current · Hatched for best'}</small>}
   </figcaption>
   <ol style={'--steps:'+steps.length}>
