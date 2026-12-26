@@ -11,7 +11,7 @@ const title = t('隐私与存储', 'Privacy and storage');
 <BaseLayout title={title} description={t('管理本机阅读记录、草稿和登录 Cookie，了解数据用途与广告状态。', 'Manage reading history and drafts. Learn how sign-in cookies, account data and advertising work.')} lang={lang} rss={base + '/rss.xml'}>
   <div class="shell privacy-page">
     <header>
-      <p class="eyebrow">{AUTHOR} · <time datetime="2026-12-15">2026-12-15</time></p>
+      <p class="eyebrow">{AUTHOR} · <time datetime="2026-12-26">2026-12-26</time></p>
       <h1>{title}</h1>
       <p>{t('阅读公开文章无需登录。下面的设置只影响当前浏览器和域名。', 'Public articles are open to visitors. These controls apply to this browser and domain.')}</p>
     </header>
@@ -65,7 +65,7 @@ const title = t('隐私与存储', 'Privacy and storage');
 <style>
   .privacy-page { max-width: 48rem; padding: 2.4rem 0 4rem; }
   .privacy-page .eyebrow { text-transform: none; }
-  .privacy-page h1 { font-size: clamp(2rem,5vw,3rem); margin: .4rem 0; }
+  .privacy-page h1 { font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);margin:.4rem 0; }
   .settings { margin-block: 2rem; padding: clamp(1rem,3vw,1.5rem); background: var(--surface); border: 1px solid var(--line); border-radius: .65rem; }
   .settings h2, .settings h3 { margin: 0; }
   .setting { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1rem; align-items: start; padding-top: 1rem; border-top: 1px solid var(--line); margin-top: 1rem; }

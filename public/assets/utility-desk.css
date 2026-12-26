@@ -46,3 +46,57 @@ html.utility-page:root{
  .tool-page .tool-filters{flex-wrap:wrap;gap:6px}
  .tool-page .directory-heading{align-items:start}
 }
+
+/* Arcade uses the same catalog controls while retaining each game's controls. */
+.play-page #main .arcade-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(235px,30%);gap:20px;align-items:center;padding:clamp(20px,3vw,36px) 0 18px;border:0}
+.play-page .arcade-hero h1,.play-page .player-header h1,.play-page .game-title-row h1{font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);letter-spacing:-.03em;margin:0}
+.play-page .arcade-hero p,.play-page .player-header p{font:15px/1.65 var(--desk-sans);max-width:56ch;margin:10px 0 0;color:var(--desk-dim)}
+.play-page .arcade-hero .spotlight{min-height:100px;align-content:center;padding:16px 20px;border-radius:14px;color:#fff;background:#1e3440}
+.play-page .spotlight .spotlight-copy{display:grid;gap:5px;color:inherit;width:76%}
+.play-page .spotlight .spotlight-copy span{color:#d6ebe9;font:13px/1.4 var(--desk-sans)}
+.play-page .spotlight .spotlight-copy strong{font:650 20px/1.35 var(--desk-sans)}
+.play-page .spotlight .star-art{height:180px;width:158px;top:-48px;right:-22px;opacity:.58}
+.play-page .spotlight .star-art span{font-size:23px}
+.play-page .spotlight-arrow{right:15px;top:11px;font-size:18px}
+.play-page .catalog{padding:4px 0 38px;scroll-margin-top:calc(var(--bar) + 16px)}
+.play-page .catalog-heading{align-items:center;gap:12px;margin:0 0 12px}
+.play-page .catalog-heading h2{font:650 21px/1.4 var(--desk-sans)}
+.play-page .catalog-heading .search-label{display:flex;align-items:center;gap:12px;font:14px/1.5 var(--desk-sans);letter-spacing:0;text-transform:none;min-width:0;width:min(460px,100%);white-space:nowrap}
+.play-page .search-label input{flex:1;min-width:0;width:auto;border-radius:9px;background:var(--desk-soft);font:16px var(--desk-sans);padding:10px 12px;color:var(--desk-ink);border:1px solid var(--desk-line)}
+.play-page .catalog-filters{gap:8px;flex-wrap:wrap;margin:15px 0 8px}
+.play-page .catalog-filters button{font:14px/1.45 var(--desk-sans);padding:8px 14px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:20px;color:var(--desk-text)}
+.play-page .catalog-filters button:is([aria-pressed=true],:hover){background:var(--desk-tint);color:var(--desk-red);border-color:transparent}
+.play-page .catalog-count{margin:10px 0 15px;font:13px/1.45 var(--desk-sans);letter-spacing:normal;color:var(--desk-dim)}
+.play-page .catalog-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;border:none}
+.play-page .game-tile{border-radius:13px;border:1px solid var(--desk-line);background:var(--desk-bg)}
+.play-page .game-tile:hover{background:var(--desk-side);border-color:var(--line-strong)}
+.play-page .tile-link{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:19px 16px;min-height:132px;height:100%;color:var(--desk-ink)}
+.play-page .tile-art{border-radius:12px;height:56px;width:56px;font-size:21px}
+.play-page .tile-copy{gap:6px}
+.play-page .tile-copy strong{font:650 18px/1.45 var(--desk-sans);padding-right:22px}
+.play-page .tile-copy span{font:14px/1.55 var(--desk-sans);color:var(--desk-dim);letter-spacing:normal}
+.play-page .tile-copy .tile-category{font-size:12px;line-height:1.4;padding-right:25px}
+.play-page .favorite{border-radius:50%;border:0;top:10px;right:10px;width:38px;height:38px;font:23px/1 var(--desk-sans)}
+.play-page .favorite:is(:hover,[aria-pressed=true]){color:var(--desk-red);background:var(--desk-tint)}
+.play-page main.game-page#main{max-width:930px}
+.play-page .player-header{padding-block:24px 16px}
+.play-page .player-header h1{margin-top:12px}
+.play-page :is(.game-panel,.player-notes,.game-help){border-color:var(--desk-line);border-radius:14px}
+.play-page :is(.game-tools,.game-controls) button{border-radius:8px}
+@media(max-width:1120px){
+ .play-page .catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .play-page #main .arcade-hero{grid-template-columns:minmax(0,1fr);gap:14px}
+ .play-page .arcade-hero .spotlight{min-height:62px;padding:13px 17px}
+ .play-page .spotlight .spotlight-copy{display:flex;gap:12px;width:90%;align-items:center}
+ .play-page .spotlight .spotlight-copy strong{font-size:17px}
+ .play-page .catalog-heading{display:block}
+ .play-page .catalog-heading h2{display:none}
+ .play-page .catalog-heading .search-label{width:100%}
+ .play-page .catalog-filters{gap:6px}.play-page .catalog-filters button{font-size:13px;padding:7px 11px}
+ .play-page .catalog-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .play-page .tile-link{min-height:0;padding:15px}
+ .play-page .tile-copy{gap:2px}
+ .play-page .tile-copy strong{font-size:17px}
+}

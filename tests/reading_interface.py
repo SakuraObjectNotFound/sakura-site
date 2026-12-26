@@ -771,6 +771,96 @@ class ReadingInterface(unittest.TestCase):
         expect(page.locator("[data-community-review-status]")).to_contain_text("没有待处理")
         self.assertEqual(sent[-1], ("entry/resolve", {"id": 72, "revision": 3, "through": 11}))
 
+    def test_forum_retry_author_and_expired_session(self):
+        page = self.page
+        state = {"offline":True, "expired":False, "posts":0}
+        author = {"member":27, "name":"Reader", "moderator":0, "contributions":3}
+        entry = dict(id=3, revision=1, author_id=27, name="Reader", body="Test message", created=1700000000)
+        def mock(route):
+            path = route.request.url.split("/api/community/")[1].split("?")[0]
+            if path == "session":
+                return route.fulfill(json={"name":None} if state["expired"] else author)
+            if path == "login":
+                state.update(expired=False)
+                return route.fulfill(json=author)
+            if path == "config":
+                return route.fulfill(json={"emailRequired":False})
+            if path == "assistant":
+                return route.fulfill(status=503,json={"error":"offline"})
+            if path.startswith("posts/"):
+                if route.request.method == "POST":
+                    state.update(expired=True,posts=state["posts"]+1)
+                    return route.fulfill(status=401, json={"error":"login"})
+                if state["offline"]:
+                    return route.abort()
+                return route.fulfill(json={"items":[entry], "before":None})
+            route.abort()
+        page.route("**/api/community/**",mock)
+        page.goto(self.base + "/zh/forum/")
+        page.locator("[data-forum-picks] h3 a").first.click()
+        expect(page.locator("[data-community-retry]")).to_be_visible()
+        state["offline"] = False
+        page.click("[data-community-retry]")
+        expect(page.locator(".community-entry-actions").first).to_be_visible()
+        expect(page.locator("[data-community-list]")).to_contain_text("Test message")
+        expect(page.locator("[data-community-moderation]")).to_be_hidden()
+        page.locator("[data-community-compose] textarea").fill("Local test only")
+        page.locator("[data-community-compose] [type=submit]").click()
+        expect(page.locator("[data-community-login]")).to_be_visible()
+        expect(page.locator("[data-community-compose] [type=submit]")).to_be_disabled()
+        self.assertEqual(state["posts"], 1)
+        author.update(moderator=2)
+        login = page.locator('[data-community-login]')
+        login.locator('[name=username]').fill('Reader')
+        login.locator('[name=password]').fill(page.evaluate('crypto.randomUUID()'))
+        login.locator('[type=submit]').click()
+        expect(page.locator("[data-community-moderation]")).to_be_visible()
+        expect(page.locator("[data-sakura-entry]").first).to_be_hidden()
+        expect(page.locator("[data-community-compose] textarea")).to_have_value("Local test only")
+        self.assertEqual(state["posts"], 1)
+
+    def test_account_access_and_device_links(self):
+        page = self.page
+        who = {"name":None}
+        def mock(route):
+            path = route.request.url.split("/api/community/")[1].split("?")[0]
+            if path == "session":
+                return route.fulfill(json=who)
+            if path == "config":
+                return route.fulfill(json={"emailRequired":True})
+            if path == "reader":
+                return route.fulfill(json={"member":who.get("member",0),"items":[],"topics":[],"tracking":False,"epoch":0})
+            route.abort()
+        page.route("**/api/community/**", mock)
+        for prefix in ["/zh", ""]:
+            page.goto(self.base + prefix + "/account/?view=login#account")
+            expect(page.locator("#recent")).to_be_attached()
+            login = page.locator("[data-community-login]")
+            expect(login).to_be_in_viewport()
+            expect(login.locator("[name=username]")).to_be_in_viewport(ratio=1)
+            expect(login.locator("[type=submit]")).to_be_in_viewport(ratio=1)
+            page.locator("[data-community-register-tab]").click()
+            expect(page.locator("[data-email-field]").first).to_be_visible()
+            page.locator("[data-community-login-tab]").click()
+            expect(page.locator("[data-community-login]")).to_be_visible()
+            page.goto(self.base + prefix + "/account/#saved")
+            expect(page.locator("#saved")).to_be_in_viewport()
+            page.locator('.profile-links [href="#account"]').click()
+            expect(login.locator("[name=username]")).to_be_in_viewport(ratio=1)
+            expect(login.locator("[type=submit]")).to_be_in_viewport(ratio=1)
+            page.locator('.profile-links [href="#recent"]').click()
+            expect(page.locator("#recent")).to_be_in_viewport()
+            page.goto(self.base + prefix + "/account/?view=register#account")
+            expect(page.locator("[data-community-register] [name=username]")).to_be_in_viewport(ratio=1)
+            page.locator('a[href$="/tool/?filter=favorites"]').click()
+            expect(page.locator('[data-filter=favorites]')).to_have_attribute("aria-pressed","true")
+        who.update(name="Reader",member=31,moderator=0,contributions=5)
+        page.goto(self.base + "/zh/account/")
+        expect(page.locator("[data-community-account]")).to_be_visible()
+        expect(page.locator("[data-community-login]")).to_be_hidden()
+        expect(page.locator("[data-admin-link]")).to_be_hidden()
+        expect(page.locator("#reader")).to_contain_text("我的阅读")
+
     def test_desktop_resume_shortcuts(self):
         page = self.page
         page.set_viewport_size({"width":1440,"height":900})

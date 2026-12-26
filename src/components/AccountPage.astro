@@ -1,4 +1,6 @@
 ---
+import Icon from './Icon.astro';
+import { problemCount } from '../lab/problems';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReaderPanel from './ReaderPanel.astro';
 import CommunityAuth from './CommunityAuth.astro';
@@ -11,24 +13,47 @@ interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const t = communityCopy[lang];
 const isZh = lang === 'zh';
+const root = isZh ? '/zh/' : '/';
+const label = (cn:string, en:string) => isZh ? cn : en;
+
 ---
 <BaseLayout title={t.account} description={t.accountSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
   <div class="shell account-page">
     <header>
       <h1>{t.account}</h1>
-      <p>{t.accountSummary}</p>
+      <p>{label('在这里查看阅读记录、管理本机练习和论坛账号。','Find your reading activity, on-device practice and forum account.')}</p>
     </header>
 
-    <ReaderPanel view="account" lang={lang} />
+    <nav class="profile-links" aria-label={label('个人中心导航','Account sections')}>
+      <a href="#saved"><Icon name="bookmark" size={17}/>{label('文章收藏','Saved articles')}</a>
+      <a href="#recent"><Icon name="history" size={17}/>{label('最近阅读','Reading history')}</a>
+      <a href="#reader-settings"><Icon name="book-open" size={17}/>{label('阅读偏好','Reading settings')}</a>
+      <a href="#account"><Icon name="user-round" size={17}/>{label('账号与登录','Account access')}</a>
+    </nav>
+    <section class="device-activity" aria-labelledby="device-title">
+      <h2 id="device-title">{label('当前设备','On this device')}</h2>
+      <p>{label('下列进度、草稿和星标保存在当前浏览器，换设备后需重新设置。','Practice, drafts and stars stay in this browser. They do not sync across devices.')}</p>
+      <div class="device-links">
+        <a href={root+'ai/lab/algorithms/'}>
+          <Icon name="code-xml"/><span>{label('算法进度','Algorithm progress')}<small data-device-count="problems" data-total={problemCount}>{label('打开题库','Open problem list')}</small></span>
+        </a>
+        <a href={root+'ai/lab/code/'} data-device-draft>
+          <Icon name="square-terminal"/><span>{label('代码实训','Code lab')}<small>{label('打开编辑器','Open editor')}</small></span>
+        </a>
+        <a href={root+'tool/?filter=favorites'}>
+          <Icon name="blocks"/><span>{label('收藏工具','Starred tools')}<small data-device-count="tools">{label('打开工具箱','Open toolbox')}</small></span>
+        </a>
+        <a href={root+'play/?filter=favorites'}>
+          <Icon name="gamepad-2"/><span>{label('收藏游戏','Starred games')}<small data-device-count="games">{label('进入游戏厅','Open arcade')}</small></span>
+        </a>
+      </div>
+      <a class="device-privacy" href={root+'privacy/'}>{label('隐私与本机存储','Privacy and storage')} →</a>
+    </section>
     <div class="account-layout">
       <aside class="account-intro">
-        <p class="section-kicker">{isZh ? '账号能做什么' : 'What you get'}</p>
-        <h2>{isZh ? '发帖、评论，留下名字。' : 'Post, reply, and keep a profile.'}</h2>
-        <p>
-          {isZh
-            ? '账号可用于收藏文章、关注主题、论坛发帖和评论。发布后，你可以在原文下编辑或删除自己的发言。'
-            : 'You can save articles, follow topics and participate in forum discussions. You can edit or delete your messages where you posted them.'}
-        </p>
+        <p class="section-kicker">{label('论坛账号','Forum account')}</p>
+        <h2>{label('登录后能做什么','When you sign in')}</h2>
+        <p>{label('登录后使用单独的账号阅读档案，收藏和关注可跨设备使用。本机练习与草稿仍留在这台设备。','Your account has a separate reading profile. Bookmarks and follows sync across devices. Local practice and drafts stay here.')}</p>
         <ul>
           <li>{isZh ? '论坛发帖与文章评论' : 'Forum posts and article comments'}</li>
           <li>{isZh ? '贡献等级与邀请徽章' : 'Contribution levels and invite badges'}</li>
@@ -42,9 +67,12 @@ const isZh = lang === 'zh';
         <CommunityAuth lang={lang} accountPage />
       </section>
     </div>
+    <!-- Keep the asynchronously populated library below the sign-in anchor. -->
+    <ReaderPanel view="account" lang={lang} />
   </div>
 </BaseLayout>
 <script>
+  import '../scripts/device-activity';
   import { startAccountForms } from '../community/account-forms';
   document.querySelectorAll<HTMLElement>('[data-account-page]').forEach(startAccountForms);
 </script>

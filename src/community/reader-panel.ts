@@ -237,6 +237,7 @@ export function startReader(root: HTMLElement) {
     body.append(element('h2',member ? tr('我的阅读','My reading') : tr('本机阅读','Reading on this device')));
     if (!member) body.append(element('p',tr('关注、收藏和活跃阅读时长保存在当前浏览器。登录后使用独立的账号档案。','Your follows, bookmarks and active reading time stay in this browser. Signing in opens your separate account profile.')));
     const followed=element('section');
+    followed.id='reader-settings';
     const controls=actions();
     for (const id of Object.keys(topics)) controls.append(topicButton(p,id));
     followed.append(element('h3',tr('关注的主题','Followed topics')),controls);
@@ -247,7 +248,7 @@ export function startReader(root: HTMLElement) {
       if (window.confirm(tr('清除每篇文章的累计阅读时长？收藏和关注会保留。','Clear the recorded reading times for all articles? Your bookmarks and followed topics will be kept.'))) void change({action:'clear'});
     }));
     settings.append(element('h3',tr('阅读记录','Reading activity')),
-      element('p',tr('开启后，文章在前台且近期有操作时才计时。首页会参考近期阅读；你可以暂停计时或清除记录。','When enabled, the timer counts time on a focused article while you are recently active. Recent reading helps order your home feed. You can pause the timer or clear your history.')),a);
+      element('p',tr('开启后，文章在前台且近期有操作时才计时。首页会参考近期阅读。你可以暂停计时或清除记录。','When enabled, the timer counts time on a focused article while you are recently active. Recent reading helps order your home feed. You can pause the timer or clear your history.')),a);
     for (const saved of [true,false]) {
       const sec=element('section');
       sec.id=saved?'saved':'recent';
@@ -279,7 +280,7 @@ export function startReader(root: HTMLElement) {
     else if (view==='home') renderHome(profile);
     else {
       renderAccount(profile);
-      if (!openedLibrary && ['#reader','#recent','#saved'].includes(location.hash)) {
+      if (!openedLibrary && ['#reader','#recent','#saved','#reader-settings'].includes(location.hash)) {
         (document.getElementById(location.hash.slice(1))??root).scrollIntoView({block:'start'});
       }
       openedLibrary = true;

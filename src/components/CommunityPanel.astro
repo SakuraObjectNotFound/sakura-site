@@ -16,6 +16,7 @@ const t = communityCopy[lang];
 ---
 <section id="community" class="community" data-community data-lang={lang} data-thread={thread}
          aria-label={thread ? t.comments : t.forum}>
+  {!thread && <header class="community-heading"><h2>{lang==='zh'?'在线发言':'Reader messages'}</h2></header>}
   {thread && <header class="community-heading"><h2>{t.comments}</h2><a href={forumHref(lang, board)}>{t.accessBoard} →</a></header>}
   <a data-community-home hidden href={forumHref(lang)}>{t.forumHome}</a>
   <p class="community-status" data-community-status role="status"></p>
@@ -77,7 +78,7 @@ const t = communityCopy[lang];
   for (const panel of document.querySelectorAll<HTMLElement>('[data-community]')) {
     const retry = panel.querySelector<HTMLButtonElement>('[data-community-retry]')!;
     const open = panel.querySelector<HTMLButtonElement>('[data-community-open]')!;
-    let requested = false;
+    let requested = !panel.dataset.thread && location.hash === '#community';
     let loading = false;
     function onOpen() {
       requested = true;

@@ -11,13 +11,12 @@ const spotlight = games.find((game) => game.id === 'star-drift')!;
 <ArcadeLayout title={zh ? "浏览器小游戏" : "Browser games"} description={zh ? "等编译的空档，来一局益智、记忆、反应、街机或棋盘游戏。可以搜索、收藏，也能找回最近玩过的游戏。" : "Build still running? Search puzzles, memory games, reflex challenges, arcade and board games, or revisit favorites and recent picks."}>
   <section class="arcade-hero" aria-labelledby="intro-title">
     <div>
-      <h1 id="intro-title">{zh ? "选一局，" : "Pick a game."}<br />{zh ? "现在就玩。" : "Play now."}</h1>
-      <p>{zh ? `等编译的工夫，够玩一局吗？浏览器里备了 ${catalog.length} 款小游戏，先挑一个。` : `Time for a round while the build runs? Pick one of ${catalog.length} games in your browser.`}</p>
-      <a class="solid-button" href="#catalog">{zh ? "浏览全部游戏" : "Browse all games"} <span aria-hidden="true">↓</span></a>
+      <h1 id="intro-title">{zh ? "游戏厅" : "Arcade"}</h1>
+      <p>{zh ? catalog.length + ' 款浏览器游戏。收藏和最近玩过的游戏保存在本机。' : catalog.length + ' browser games. Favorites and recent games stay on this device.'}</p>
     </div>
     <a class="spotlight" href={`${base}${spotlight.id}/`}>
       <span class="star-art" aria-hidden="true"><span>✧</span><span>✦</span><span>✧</span><span>▲</span></span>
-      <span class="spotlight-copy"><span>{zh ? "街机 · 键盘或触屏" : "Arcade · Keyboard or touch"}</span><strong>{spotlight.title}</strong><span>{spotlight.description}</span></span>
+      <span class="spotlight-copy"><span>{zh ? "本期推荐" : "Featured game"}</span><strong>{spotlight.title}</strong></span>
       <span class="spotlight-arrow" aria-hidden="true">↗</span>
     </a>
   </section>

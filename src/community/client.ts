@@ -20,6 +20,12 @@ export function startCommunity(root: HTMLElement, opened = false) {
   const boardName = (id?: string) => boards.find((entry) => entry.id === id)?.[lang];
   const articleKey = root.dataset.thread;
   const pick = !articleKey && !forumTopic && discussions.find(d => d.slug === query.get('discuss'));
+  const summary = document.querySelector<HTMLElement>('[data-board-summary]');
+  const selected = boards.find(item => item.id === board);
+  if (summary && selected) {
+    summary.textContent = lang === 'zh' ? selected.zhNote : selected.enNote;
+    summary.hidden = false;
+  }
   const picks = document.querySelector<HTMLElement>('[data-forum-picks]');
   if (picks) picks.hidden = Boolean(forumTopic || pick || (board && board !== 'technology'));
   const key = articleKey || (pick ? 'blog:' + pick.slug : '') || (forumTopic ? 'forum:' + forumTopic : '');
@@ -289,7 +295,7 @@ export function startCommunity(root: HTMLElement, opened = false) {
   }
 
   render();
-  if (opened || forumTopic) openDiscussion();
+  if (opened || forumTopic || pick || (!articleKey && location.hash === '#community')) openDiscussion();
   document.querySelector<HTMLElement>('[data-view-messages]')?.addEventListener('click', openDiscussion);
   watchAccount(setUser);
   root.addEventListener('community:signed-in', () => {

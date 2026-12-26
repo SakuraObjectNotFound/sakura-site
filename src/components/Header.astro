@@ -15,7 +15,7 @@ const home=zh?'/zh/':'/';
 const active=(sectionHref??path).replace(/^\/zh\//,'/').slice(1);
 const groups=[
   ['', [
-    ['','house',t('首页','Home')], ['account/#reader','bookmark',t('我的收藏','Saved')],
+    ['','house',t('首页','Home')], ['account/#saved','bookmark',t('我的收藏','Saved')],
     ['account/#recent','history',t('最近浏览','Recent')],
   ]],
   [t('阅读','Explore'),[
@@ -36,7 +36,7 @@ const selected=items.filter(([href])=>href?active.startsWith(href):!active).sort
 const current=selected?.[2]??(active.startsWith('account/')?t('个人中心','Account'):active.startsWith('admin/')?t('管理','Admin'):SITE_TITLE);
 const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
-<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-2">
+<header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-3">
  <a class="brand header-home" href={home} aria-label={SITE_TITLE+' '+t('首页','home')}><span class="brand-mark" aria-hidden="true">404</span><span class="brand-text">{SITE_TITLE}</span></a>
  <nav class="site-nav" id="site-nav" aria-label={t('主导航','Main')}>
   {groups.map(([title,rows])=><div class="nav-group">
@@ -63,7 +63,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
       <kbd aria-hidden="true">/</kbd>
     </label>
     <button type="button" data-search-close aria-label={t('关闭搜索','Close search')}><Icon name="x"/></button>
-    {path===home&&<a class="quick-saved" href={home+'account/#reader'} aria-label={t('我的收藏','Saved articles')} title={t('我的收藏','Saved articles')}><Icon name="bookmark" size={17}/></a>}
+    {path===home&&<a class="quick-saved" href={home+'account/#saved'} aria-label={t('我的收藏','Saved articles')} title={t('我的收藏','Saved articles')}><Icon name="bookmark" size={17}/></a>}
    </div>
    {path!==home&&<LibrarySearch lang={lang}/>}
   </div>

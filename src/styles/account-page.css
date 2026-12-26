@@ -341,3 +341,59 @@
     width: 100%;
   }
 }
+
+/* Personal library, local shortcuts and identity are separate destinations. */
+.shell.account-page{display:flex;flex-direction:column;max-width:1060px;margin:clamp(22px,3vw,38px) auto 56px;padding:0;min-width:0}
+.account-page>*,.account-page .account-layout>*,.account-page .reader-account section{min-width:0}
+.shell.account-page>header{padding:0;border:0}
+.shell.account-page>header h1{font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);letter-spacing:-.03em}
+.account-page>header p,.account-page .device-activity>p,.account-page .reader-account p{font:14px/1.7 var(--desk-sans);margin:9px 0;color:var(--desk-dim)}
+.account-page .profile-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;padding-block:12px 16px;border-bottom:1px solid var(--desk-line)}
+.account-page .profile-links a{display:flex;align-items:center;gap:8px;font:600 15px/1.5 var(--desk-sans);text-decoration:none;color:var(--desk-text);padding:5px 0}
+.account-page .profile-links svg,.account-page .device-privacy{color:var(--desk-red)}
+.account-page .profile-links a:hover,.account-page:has(#account:target) a[href="#account"],.account-page:has(#saved:target) a[href="#saved"],.account-page:has(#recent:target) a[href="#recent"],.account-page:has(#reader-settings:target) a[href="#reader-settings"]{color:var(--desk-red)}
+.device-activity{margin:24px 0}
+.account-page :is(.device-activity,.reader-account) h2{margin:0;font:650 22px/1.4 var(--desk-sans)}
+.device-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:16px 0 8px}
+.device-links a{display:flex;gap:13px;align-items:center;padding:18px;background:var(--desk-side);border:1px solid var(--desk-line);border-radius:12px;text-decoration:none;font-size:16px;font-weight:600;color:var(--desk-ink)}
+.device-links svg{color:var(--desk-red)}.device-links a:nth-child(even) svg{color:var(--desk-green)}
+.device-links a:hover{border-color:var(--desk-red)}
+.device-links span{min-width:0;overflow-wrap:anywhere}.device-links small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font:13px/1.5 var(--desk-sans);color:var(--desk-dim);margin-top:4px}
+.device-privacy{font:13px/1.5 var(--desk-sans);text-underline-offset:3px}
+.account-page .reader-account{padding:22px 0 0;border-color:var(--desk-line)}
+.account-page .reader-account [data-reader-body]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.account-page [data-reader-body]>:is(h2,p){grid-column:1/-1}
+.account-page [data-reader-body]>p{margin:-8px 0 0}
+.account-page .reader-account section{border-radius:13px;border:1px solid var(--desk-line);padding:19px;margin:0;scroll-margin-top:calc(var(--bar) + 18px)}
+.account-page .reader-account section:target{border-color:var(--desk-red)}
+.account-page .reader-account h3{font:650 17px/1.4 var(--desk-sans);margin:0 0 14px}
+.account-page .reader-account button{background:var(--desk-bg);border-color:var(--desk-line);font-size:13px;color:var(--desk-text);border-radius:20px;padding:7px 12px}
+.account-page .reader-account button:is(:hover,[aria-pressed=true]){color:var(--desk-red);background:var(--desk-tint)}
+.account-page .reader-account li{font-size:15px;align-items:flex-start}
+.account-page .reader-account li button{flex:none;color:var(--desk-dim);padding:5px 9px}
+.account-page .account-layout{gap:30px;margin:0 0 28px;grid-template-columns:minmax(200px,.8fr) minmax(0,1.7fr)}
+.account-page .account-panel{border:1px solid var(--desk-line);scroll-margin-top:calc(var(--bar) + 16px);border-radius:14px;margin:0;padding:clamp(17px,2.3vw,30px)}
+.account-page .account-intro{margin:0;padding:18px;border:0;background:var(--desk-side);border-radius:14px;top:calc(var(--bar) + 22px);font:14px/1.7 var(--desk-sans)}
+.account-intro h2{font:650 20px/1.45 var(--desk-sans)}
+.account-page .account-layout:has([data-community-account]:not([hidden])){grid-template-columns:minmax(0,1fr)}
+.account-layout:has([data-community-account]:not([hidden])) .account-intro{display:none}
+.account-page .community input{border-radius:9px;background:var(--desk-side);min-width:0}
+.account-page .account-panel form>button[type=submit]{border-radius:9px;background:var(--desk-red);color:var(--desk-bg);border:0;min-height:44px}
+.account-page .account-profile-stats>div{border-radius:10px}
+@media(max-width:950px){
+ .device-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .account-page .account-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .account-page .account-intro{position:static;order:1;max-width:none}
+}
+@media(max-width:700px){
+ .account-page .reader-account [data-reader-body]{grid-template-columns:minmax(0,1fr);gap:12px}
+ .account-page .profile-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;padding-block:3px 9px}
+ .account-page .profile-links a{font-size:14px;min-height:38px}
+ .device-links{gap:10px}.device-links a{padding:13px 11px;gap:8px;font-size:14px;align-items:flex-start}
+ .device-links svg{width:17px;height:20px}
+ .device-activity{margin:17px 0}
+ .account-page .reader-account section{padding:15px}
+ .account-page .account-layout{margin:0 0 20px}
+ .account-page .reader-account li{flex-wrap:wrap}
+ .account-page .reader-account li>div{flex:1 1 160px}
+}

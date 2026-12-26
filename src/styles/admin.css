@@ -1,12 +1,18 @@
-.staff {max-width: 920px; padding-block: clamp(1.6rem,5vw,4rem); min-height:60vh}
+.staff {max-width:1060px;padding-block:clamp(22px,3vw,38px) 52px;min-height:60vh}
 .staff [hidden] {display:none!important}
 .staff header a, .staff nav a {color:var(--accent); font-weight:600}
-.staff h1 {font:700 clamp(2rem,5vw,3rem)/1.2 var(--font-display);margin:.8rem 0}
+.staff h1 {font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);margin:12px 0}
 .staff h2 {font-size:1.2rem;margin:1.5rem 0 .5rem}
 .staff p {color:var(--muted);font-size:.9rem;margin:.4rem 0;overflow-wrap:anywhere}
 #staff-message {color: var(--accent)}
 .staff nav,.staff form,.staff li,.staff li>div+div,#staff-result>div {display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.staff nav{border-block:1px solid var(--line);padding:.8rem 0;margin:1.3rem 0}
+.staff nav{border:1px solid var(--desk-line);background:var(--desk-side);border-radius:12px;padding:10px;margin:18px 0}
+.staff #staff-tools nav button{border-radius:9px;font-size:14px;border:1px solid var(--desk-line);color:var(--desk-text);background:var(--desk-bg)}
+.staff #staff-tools nav button[aria-pressed=true]{color:var(--desk-red);background:var(--desk-tint);font-weight:600;border-color:transparent}
+.staff #staff-locked{padding:18px;border:1px solid var(--desk-line);border-radius:14px;background:var(--desk-side);margin-top:18px;line-height:2}
+.staff #staff-items li{gap:12px;padding:18px 0}
+.staff #staff-items button{border-radius:9px;font-size:14px}
+@media(max-width:620px){.staff #staff-tools nav{gap:6px}.staff #staff-tools nav button{padding:9px 11px}.staff #staff-tools nav a{width:100%;padding:8px}}
 .staff nav a {margin-inline-start:auto}
 .staff input,.staff button {font:inherit;font-size:.92rem;min-height:42px;border-radius:6px;border:1px solid var(--line-strong);padding:.5rem .9rem;background:var(--surface);color:var(--ink)}
 .staff button {cursor:pointer}

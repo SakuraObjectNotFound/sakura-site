@@ -1,4 +1,5 @@
 ---
+import Icon from './Icon.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { mergedHref } from '../data/series.mjs';
 import { discussions } from '../community/discussions';
@@ -9,12 +10,14 @@ import { boards, forumHref } from '../community/boards';
 interface Props { lang?: 'en' | 'zh' }
 const { lang = 'en' } = Astro.props;
 const t = communityCopy[lang];
+const zh = lang === 'zh';
 ---
 <BaseLayout title={t.forum} description={t.forumSummary} lang={lang} rss={lang === 'zh' ? '/zh/rss.xml' : '/rss.xml'}>
   <div class="shell forum-page">
     <header>
       <h1>{t.forum}</h1>
-      <p>{t.forumSummary} <a href="#community" data-view-messages>{lang === 'zh' ? '查看发言' : 'View messages'}</a></p>
+      <p>{zh ? '按板块找话题，或从一篇文章开始讨论。' : 'Choose a board or start with an article.'}</p>
+      <a class="open-discussion" href="#community" data-view-messages><Icon name="messages-square" size={17}/>{zh ? '查看在线发言' : 'View messages'}</a>
     </header>
     <nav class="forum-boards" aria-label={t.board}>
       <a href={forumHref(lang)} data-forum-board="" aria-current="page">
@@ -23,17 +26,19 @@ const t = communityCopy[lang];
       {boards.map((board) => (
         <a href={forumHref(lang, board.id)} data-forum-board={board.id}>
           <strong>{board[lang]}</strong>
-          <span>{lang === 'zh' ? board.zhNote : board.enNote}</span>
         </a>
       ))}
     </nav>
+    <p class="board-summary" data-board-summary hidden></p>
     <section class="forum-picks" data-forum-picks>
       <h2>{lang === 'zh' ? '本期讨论' : 'Discussion starters'}</h2>
+      <p class="forum-note">{zh ? '以下为站内选题。进入讨论可查看读者发言。' : 'Editorial selections. Open a discussion to see reader messages.'}</p>
       <div>{discussions.map(d => (
         <article>
-          <small><time datetime={d.date}>{d.date}</time> · arXiv</small>
+          <small><time datetime={d.date}>{d.date}</time> · {zh?'技术':'Technology'} · arXiv</small>
           <h3><a href={forumHref(lang, 'technology') + '&discuss=' + d.slug + '#community'}>{d[lang].title}</a></h3>
           <p>{d[lang].detail}</p>
+          <a class="discuss-link" href={forumHref(lang,'technology') + '&discuss=' + d.slug + '#community'}>{zh?'进入讨论':'Join discussion'} →</a>
           <a href={mergedHref(d.slug, lang) ?? (lang === 'zh' ? '/zh' : '') + '/blog/' + d.slug + '/'}>{lang === 'zh' ? '站内解读' : 'Read the article'}</a>
           <a href={d.source}>{lang === 'zh' ? '论文原文' : 'Read the paper'}</a>
         </article>

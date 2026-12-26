@@ -37,7 +37,7 @@ const href = lang === 'zh' ? '/zh/account/' : '/account/';
     });
   });
   if (document.querySelector('[data-account-nav]')) {
-    void refreshAccount(location.pathname.endsWith('/admin/') || (location.pathname.endsWith('/account/') && !['#reader','#recent','#saved'].includes(location.hash)));
+    void refreshAccount(location.pathname.endsWith('/admin/') || (location.pathname.endsWith('/account/') && !['#reader','#recent','#saved','#reader-settings'].includes(location.hash)));
     window.addEventListener('pageshow', (event) => { if (event.persisted) void refreshAccount(true); });
   }
 </script>

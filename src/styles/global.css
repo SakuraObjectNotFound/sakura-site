@@ -208,16 +208,23 @@ h3 {
 }
 
 .page-head {
-  padding: clamp(1.75rem, 4vw, 3rem) 0 1.5rem;
+  padding:clamp(22px,3vw,38px) 0 22px;
   border-bottom: 1px solid var(--line);
 }
 
-.page-head h1 {
-  max-width: 20ch;
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 3.2rem);
-  letter-spacing: -0.04em;
+.shell.page-head h1 {
+  max-width:30ch;
+  margin:0;
+  font:700 clamp(27px,3vw,35px)/1.25 var(--desk-sans);
+  letter-spacing:-.03em;
 }
+.shell.page-head p{font:15px/1.75 var(--desk-sans);margin-top:10px;color:var(--desk-dim)}
+.shell.section .project-grid{gap:18px;border:0}
+.shell.section .project-card{padding:22px;border:1px solid var(--desk-line);background:var(--desk-bg);border-radius:14px}
+.shell.section .project-card h3{font:650 19px/1.5 var(--desk-sans)}
+.shell.section .project-card:hover{background:var(--desk-side)}
+.shell.about-grid .about-aside{background:var(--desk-side);padding:22px;border:1px solid var(--desk-line);border-radius:14px}
+.shell.about-grid h2{font:650 22px/1.5 var(--desk-sans)}
 
 .page-head p {
   max-width: 62ch;
