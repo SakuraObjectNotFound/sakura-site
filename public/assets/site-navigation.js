@@ -59,4 +59,5 @@ for (const type of ['click','focusin']) {
   });
 }
 desktop.addEventListener('change',()=>setMenu(false));
-window.addEventListener('pageshow',()=>setMenu(false));
+// First paint can precede the last image. Keep a menu already opened during loading.
+window.addEventListener('pageshow',event=>{ if (event.persisted) setMenu(false); });

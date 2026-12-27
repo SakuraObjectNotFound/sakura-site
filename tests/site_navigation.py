@@ -25,6 +25,31 @@ class NavigationFiles(StaticFiles):
 
 
 class SiteNavigation(unittest.TestCase):
+    def test_mobile_menu_survives_initial_show_and_closes_when_restored(self):
+        dist = Path(__file__).resolve().parents[1] / "dist"
+        with ThreadingHTTPServer(("127.0.0.1", 0), partial(NavigationFiles, directory=dist)) as server:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                with sync_playwright() as playwright:
+                    browser = playwright.chromium.launch(executable_path=os.environ.get("CHROMIUM_PATH"))
+                    page = browser.new_page(viewport={"width": 320, "height": 600})
+                    page.route("**/api/community/session", lambda route: route.fulfill(json={"name": None}))
+                    page.add_init_script("""document.addEventListener('DOMContentLoaded', () => {
+                        document.getElementById('nav-toggle').click();
+                        window.addEventListener('pageshow', () => { window.firstShow = true; }, {once:true});
+                    });""")
+                    for home in ("/", "/zh/"):
+                        page.goto(f"http://127.0.0.1:{server.server_port}" + home)
+                        page.wait_for_function("window.firstShow === true")
+                        toggle = page.locator("#nav-toggle")
+                        expect(toggle).to_have_attribute("aria-expanded", "true")
+                        expect(page.locator(f"#site-nav a[href='{home}play/']")).to_be_visible()
+                        page.evaluate("window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+                        expect(toggle).to_have_attribute("aria-expanded", "false")
+                    browser.close()
+            finally:
+                server.shutdown()
+
     def test_return_from_tools_and_games(self):
         dist = Path(__file__).resolve().parents[1] / "dist"
         self.assertTrue((dist / "tool/json/index.html").is_file(), "Build the site first.")
