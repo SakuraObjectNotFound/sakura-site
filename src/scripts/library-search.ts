@@ -150,7 +150,7 @@ function result(row: ArticleRecord, chapter?: Chapter) {
 
 let timer:number|undefined;
 function cancelDelay(){
-  window.clearTimeout(timer);
+  if(timer!==undefined)window.cancelAnimationFrame(timer);
   timer=undefined;
 }
 async function update() {
@@ -252,7 +252,13 @@ function schedule(){
   // Never let a click or Enter activate the previous query while input settles.
   if(list.childElementCount)list.replaceChildren();
   more.hidden=true;
-  timer=window.setTimeout(update,85);
+  // Batch a short burst without queuing a delayed timer behind layout work.
+  const deadline=performance.now()+75;
+  function flush(){
+    if(performance.now()<deadline)timer=window.requestAnimationFrame(flush);
+    else void update();
+  }
+  timer=window.requestAnimationFrame(flush);
 }
 search.addEventListener('input', event => {
   if (!(event as InputEvent).isComposing) schedule();

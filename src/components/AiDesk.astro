@@ -206,6 +206,9 @@ const latest = highlights[0];
   .desk-shelves h2, .desk-shelf-list h2 { font-size: 1.25rem; }
   .desk-shelves p { color: var(--muted); }
   .desk-shelf-list { max-width: 52rem; }
+  @media screen {
+    .desk-shelf-list .desk-item { content-visibility: auto; contain-intrinsic-block-size: auto 136px; }
+  }
   .desk-index h2 { font-size: 1rem; }
   .desk-index a { padding-block: .25rem; color: var(--ink-soft); }
   .desk-groups section { scroll-margin-top: 5.5rem; margin-bottom: 2rem; border-top: 2px solid var(--ink); padding-top: .85rem; }
