@@ -1,3 +1,4 @@
+import {courseLength} from '../data/energy';
 export type RecordState={draft?:string;passed?:boolean;seen?:boolean};
 const cache=new Map<string,RecordState>();
 const zh=document.documentElement.lang.startsWith('zh');
@@ -21,7 +22,7 @@ export function refresh(){
   });
   document.querySelectorAll<HTMLAnchorElement>('[data-resume]').forEach(el=>{
     const key=el.dataset.resume!;
-    const ids=Array.from({length:key==='station'?6:17},(_,i)=>key+'-'+String(i+1).padStart(2,'0'));
+    const ids=Array.from({length:courseLength(key)},(_,i)=>key+'-'+String(i+1).padStart(2,'0'));
     const todo=ids.filter(id=>!state(id).passed);
     const done=ids.length-todo.length;
     el.hash=todo[0]||ids[0];

@@ -9,7 +9,7 @@ const bars:Record<string,number[][]>={
  'record-and-reset':[[2,2],[0,2],[1,2],[0,2]]
 };
 const series=bars[slug];
-const kind=slug.startsWith('energy-station-')?['storage','storage','cloud','cloud','market','market'][Number(slug.split('-')[2])-1]:slug.startsWith('energy-')?slug.split('-')[1]:'';
+const kind=slug.startsWith('energy-solar-')?['cloud','storage','market'][Number(slug.split('-')[2])-1]:slug.startsWith('energy-station-')?['storage','storage','cloud','cloud','market','market'][Number(slug.split('-')[2])-1]:slug.startsWith('energy-')?slug.split('-')[1]:'';
 const barUnit=slug.includes('market-16-')?(zh?'元':'yuan'):'';
 const scale=series? Math.max(...series.flat()):1;
 ---

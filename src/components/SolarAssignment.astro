@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {getCollection} from 'astro:content';
+import {postSlug} from '../utils';
+import {groups} from '../data/solar-assignment.js';
+import {energyPart,inCourseOrder} from '../data/energy';
+import '../styles/solar-project.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props,zh=lang==='zh',l=zh?0:1;
+const t=(cn:string,en:string)=>zh?cn:en,root=zh?'/zh/':'/';
+const title=t('光储整月实战','Solar month project');
+const description=t('接手江湾食品厂的八月工单，独立选型、安排充放电、追查缺测和停机，再用双向电表核算整月收益。','Take over the August records at Jiangwan Foods. Size storage, schedule PV, investigate gaps and downtime and settle a full month against the meter.');
+const lessons=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&energyPart(postSlug(p))?.key==='solar')).map(p=>({slug:postSlug(p),title:p.data.title})).sort(inCourseOrder);
+const unitHref=root+'tool/energy/month/';
+const files=[['raw','原始月表','Source data'],['evidence','补录凭证','Receipts']];
+---
+<BaseLayout {title} {description} {lang} sectionHref={root+'energy/'}>
+ <div class="shell month-case" data-assignment>
+  <a href={root+'energy/'}>← {t('储能与电力交易','Energy lessons')}</a>
+  <header class="mc-hero">
+   <div><b>{t('江湾食品厂','Jiangwan Foods')}　/　2026.08</b>
+   <h1>{title}</h1>
+   <p>{t('厂长说，装了电池，八月的最高需量总该低一点了吧？把 31 天的账算完，再给他回话。','The plant manager expects a lower August peak now that the battery is in. Check all 31 days before you call back.')}</p></div>
+   <svg viewBox="0 0 316 142" aria-hidden="true" stroke="#19483f" stroke-width="2" stroke-linejoin="round">
+    <circle cx="240" cy="40" r="29" fill="#ffd484"/><path d="M240 6V0M276 41h10M271 15l8-7M205 14l-9-8" />
+    <path d="M6 130H312M21 130V74l50-25v25l49-25v25l50-25v81Z" fill="#fff6e0"/>
+    <path d="M24 64 68 42l-14-21-44 22ZM75 64l44-22-14-21-44 22ZM126 64l44-22-14-21-44 22Z" fill="#438981"/>
+    <path d="M16 54l45-23m6 23 45-23m6 23 45-23M32 32l14 21m37-21 14 21m37-21 14 21" stroke="#d5efdb" stroke-width="1.7"/>
+    <path d="M34 87h23v14H34zM73 87h23v14H73zM112 130V88h43v42M113 99h41m-41 10h41m-41 10h41" fill="#abcbbd"/>
+    <path d="M170 99h31m39 0h40" stroke-dasharray="4 3"/>
+    <rect x="196" y="73" width="42" height="57" fill="#75c7aa" rx="3"/>
+    <path d="m220 81-14 22h10l-3 14 14-23h-10z" fill="#ffdb85"/>
+    <rect x="262" y="74" width="36" height="42" fill="#fffaf0" rx="5"/><path d="M271 116v14m18-14v14m-19-24h20"/>
+    <circle cx="280" cy="90" r="9" fill="#d4e9d6"/><path d="m280 90 5-5"/>
+   </svg>
+  </header>
+  <p>{t('这是一份模拟合同。先提交运行方案，再领双向电表。两次原稿都能导出，只有最后整单验收才判分。','This contract is fictional. File your plan before taking the meter readings. Export both original submissions. Only the final review grades the work.')}</p>
+  <div class="mc-steps">
+   <a href="#phase-1">01　{t('选型与调度','Size & schedule')}</a>
+   <a href="#phase-2" data-phase-link hidden>02　{t('结算与复盘','Settle & review')}</a>
+   <b data-progress role="status"></b>
+  </div>
+  <noscript>{t('填写和验收需要 JavaScript。','Enable JavaScript for the worksheet.')}</noscript>
+  <a class="mc-skip" href="#phase-1">{t('跳到填写区','Jump to worksheet')} ↓</a>
+  <div class="mc-grid">
+   <aside>
+    <h2 id="terms">{t('当月约定','August terms')}</h2>
+    <p>{t('每天 96 个固定窗口，按北京时间的起点标记，每段 15 分钟。原负荷、光伏均为交流平均功率 kW。停机只影响电池。','Each day has 96 fixed 15-minute windows labeled by start in Beijing time. Load and PV are AC averages in kW. Outages affect storage only.')}</p>
+    <p>{t('从允许的最高电量开始，储能柜要能连续 90 分钟送出 90 kW，另须支持以 100 kW 充电。样机标双向交流功率和直流满容量。','Starting at the upper SOC limit, deliver 90 kW for 90 minutes. Separately, accept 100 kW charging. Unit labels show AC limit and full DC capacity.')}</p>
+    <dl>
+     <dt>{t('SOC 区间 / 月初','SOC range / start')}</dt><dd>20–90% / 20%</dd>
+     <dt>{t('充电 / 放电效率','Charge / discharge')}</dt><dd>90% / 90%</dd>
+     <dt>{t('放电起价','Discharge at')}</dt><dd>≥ ¥1/kWh</dd>
+     <dt>{t('月需量费','Demand rate')}</dt><dd>¥32/kW</dd>
+     <dt>{t('交流放电成本','AC delivery cost')}</dt><dd>¥0.09/kWh</dd>
+     <dt>{t('固定运维费','Fixed monthly cost')}</dt><dd>¥600</dd>
+    </dl>
+    <p>{t('光伏优先供厂内，剩余尽量充电，再余则卖出。达到放电起价时尽力填补用电缺口。禁止网充与电池反送，跨日不重置。','Serve the load with PV, store the surplus where possible and sell the rest. At eligible prices, cover deficits as far as limits allow. No grid charging or battery exports. Carry inventory across midnight.')}</p>
+    <p>{t('整月最高单格平均购电功率收一次需量费。无储能对照仍有同一套光伏，假设不停机只改设备状态。','Bill demand once on the month’s highest average import. Keep the same PV in the baseline. In the no-outage case change availability alone.')}</p>
+    <h3>{t('课文 · 独立算例','Lessons with separate examples')}</h3>
+    {lessons.map((p,i)=><a class="mc-book" href={root+'blog/'+p.slug+'/'} target="_blank" rel="noopener">{'0'+(i+1)}　{p.title} ↗</a>)}
+    <div class="mc-files">{files.map(([f,cn,en])=><a download href={'/energy/data/aug-'+f+'.csv'}>{t(cn,en)} ↓</a>)}</div>
+   </aside>
+   <div>
+    <p class="mc-local" data-local>{t('草稿只存在本浏览器，中英文共用。数值不写单位和千位分隔符，可保留两位小数。','Drafts stay in this browser across languages. Omit units and thousands separators. Two decimal places are enough.')}</p>
+    {[0,1].map(i=><section id={'phase-'+(i+1)} hidden={i===1}>
+      <h2 tabindex="-1">{i===0?t('提交运行方案','File your operating plan'):t('核表与经营复盘','Reconcile and review')}</h2>
+      <p>{i===0?t('用月度工作台载入江湾原表，按凭证补空。自行选择样机并运行全月。','Load Jiangwan’s raw records in the workbench and apply receipts. Choose your unit and run the entire month before using the meter.'):t('用独立双向电表核对推演。两方向记录都是时段电量，任一方向误差大于 0.000001 kWh 就算该格不符。','Check your replay against the independent interval meter. Flag an interval if either direction differs by more than 0.000001 kWh.')}</p>
+      <div class="mc-files">
+       <a class="mc-launch" href={unitHref+(i?'?project=bill#bill':'?project=plan')} target="_blank" rel="noopener">{t('打开月度工作台','Open workbench')} ↗</a>
+       {i===1&&<a href="/energy/data/aug-meter.csv" download>{t('双向电表','Meter CSV')} ↓</a>}
+      </div>
+      {i===1&&<p>{t('原工具页若还开着，可直接点核表。新开页面需重新载入并推演。','Check the meter in the original tab if it is open. In a fresh tab reload and run the simulation first.')}</p>}
+      <a class="mc-skip" href="#terms">↑ {t('回看当月约定','Review terms')}</a>
+      <form autocomplete="off">
+       {groups.slice(i*2,i*2+2).map(g=><fieldset>
+        <legend>{g.name[l]}</legend>
+        {g.slug==='04'&&<p>{t('先保存原参数的月账单，再做最后的变式。变式只填 12 日末 SOC，其他各项仍按原合同。','Save the original bill before running the last variation. Use the variation only for August 12 closing SOC. All other answers refer to the original contract.')}</p>}
+        <div class="mc-fields">{g.items.map(([key,cn,en,unit,options])=>
+         <label class:list={{'mc-wide':!!options}}><span>{t(cn as string,en as string)}{unit&&<small> ({unit})</small>}</span>
+           {options?<select name={String(key)}><option value="">{t('请选择','Select one')}</option>
+             {(options as string[][]).map(([v,a,b])=><option value={v}>{zh?a:b??a}</option>)}
+           </select>:<input name={String(key)} type="text" maxlength="36" inputmode={key==='time'?'text':'decimal'}/>}
+           <small data-mark></small>
+         </label>)}</div>
+       </fieldset>)}
+       <p data-notice role="status"></p>
+       <button type="submit">{i?t('验收整份工单','Check entire project'):t('提交方案并领表','File plan and get meter')} →</button>
+      </form>
+    </section>)}
+    <section data-finish tabindex="-1" hidden></section>
+    <div class="mc-files">
+     <button data-export>{t('导出个人工单','Export my work')}</button>
+     <button data-reset>{t('清空本月草稿','Clear worksheet')}</button>
+    </div>
+   </div>
+  </div>
+ </div>
+</BaseLayout>
+<script>import '../scripts/solar-form.js';</script>

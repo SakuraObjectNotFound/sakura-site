@@ -23,6 +23,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
  <main id="main" class="solar">
   <header>
    <div class="s-crumb"><a href={root+'tool/energy/'}>← {t('储能计算器','Energy calculators')}</a><a href={root+'energy/'}>{t('储能学习中心','Energy lessons')} →</a></div>
+   <a class="s-return" href={root+'energy/solar/'}>{t('光储整月实战 · 领取八月工单','Solar month project · Open the August assignment')} →</a>
    <h1>{title}</h1><p>{description}</p>
    <nav>{solarTools.map((tool,i)=><a href={'#'+tool.id}><b>{'0'+(i+1)}</b>{tool.title[l]}</a>)}</nav>
   </header>
@@ -35,7 +36,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
      <h3>{t('江湾食品厂 · 模拟数据','Jiangwan Foods · simulation')}</h3>
      <p>{t('2026 年 8 月 · 北京时间 · 31 天 × 96 点。零值保留，缺测留空。','August 2026 · UTC+8 · 31 days × 96 intervals. Zeros are readings. Empty means unknown.')}</p>
      <div class="s-actions"><button id="example">{t('载入原始月表','Load raw month')}</button><button class="s-alt" id="repair" disabled>{t('按凭证补录','Apply receipts')}</button></div>
-     <div class="s-actions">{files.map(([slug,cn,en])=><a download href={'/energy/data/aug-'+slug+'.csv'}>{t(cn,en)} ↓</a>)}</div>
+     <div class="s-actions" id="downloads">{files.map(([slug,cn,en])=><a download href={'/energy/data/aug-'+slug+'.csv'}>{t(cn,en)} ↓</a>)}</div>
     </div>
     <div class="s-panel s-custom">
      <h3>{t('用自己的月表','Use your own month')}</h3>
@@ -49,8 +50,10 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
      </details>
     </div>
    </div>
+   <div id="flow-review">
    <p data-status="flow" role="status">{t('请载入样例或选择月表。','Load the example or choose a file.')}</p>
    <div id="issues"></div>
+   </div>
    <a class="s-return" href="#dispatch">{t('继续设置策略','Set the dispatch terms')} ↓</a>
    <button class="s-alt" id="clean" disabled>{t('下载校验后的月表','Download checked month')} ↓</button>
   </section>
@@ -61,7 +64,7 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
    <p>{t('光伏先供负荷，余电尽量充入，放不下的上网。电价达到起价才放电补缺口。禁止网充和电池上网。停机期间余量不变，跨日不重置。','PV serves load, charges storage and then exports. Discharge only into deficits at or above the threshold. No grid charging or battery exports. Carry energy through outages and across midnight.')}</p>
    <form id="contract" autocomplete="off">
     <label class="s-choice">{t('样机或自定义参数','Unit or custom settings')}
-     <select id="unit">{cabinets.map(c=><option value={c.name}>{c.name} · {c.power} kW / {c.capacity} kWh</option>)}<option value="custom">{t('自定义','Custom')}</option></select>
+     <select id="unit" required><option value="" disabled hidden>{t('自行选择样机','Choose a unit')}</option>{cabinets.map(c=><option value={c.name}>{c.name} · {c.power} kW / {c.capacity} kWh</option>)}<option value="custom">{t('自定义','Custom')}</option></select>
     </label>
     <div class="s-fields">{labels.map(([key,cn,en])=><label>{t(cn,en)}<input name={key} type="number" required min="0" max="1000000" step="any" value={initial[key as keyof typeof initial]}/></label>)}</div>
     <div class="s-actions"><button type="submit">{t('逐点推演','Run dispatch')}</button>
@@ -97,7 +100,8 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
    <h2>{t('把结算表和计划分开看','Compare meter and model')}</h2>
    <p>{t('三列为时段起点、正向购电量、反向上网电量，单位 kWh，逐格填电量，不填累计表底。任一方向相差超过 0.000001 kWh 就标记待核。','Use start, imported kWh and exported kWh in each interval. Use interval energy, not cumulative registers. Hold differences above 0.000001 kWh in either direction.')}</p>
    <code>time,import_kwh,export_kwh</code>
-   <div class="s-actions"><button id="meter-demo" disabled>{t('核对江湾双向表','Check Jiangwan meter')}</button>
+   <p id="locked" hidden>{t('请在原工单提交运行方案后再来核表。','File the plan in your original project tab to unlock meter checks.')}</p>
+   <div class="s-actions" id="meter-controls"><button id="meter-demo" disabled>{t('核对江湾双向表','Check Jiangwan meter')}</button>
    <label>{t('或选择表计 CSV','Or choose meter CSV')}<input id="meter" type="file" accept=".csv,text/csv" disabled/></label></div>
    <p data-status="meter" role="status">{t('请先推演。','Run dispatch first.')}</p>
    <div id="differences"></div>
@@ -109,6 +113,11 @@ const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Rec
      <tbody id="summary"></tbody>
     </table></div>
     <p id="balance"></p>
+    <details>
+     <summary>{t('为什么用表里的金额相减，偶尔差一分？','Why might the displayed amounts differ by a cent?')}</summary>
+     <p>{t('计算时先减，再把差额取到分。表中每一笔已经分别四舍五入。下列金额多显示几位，方便复核。','We subtract before rounding. Each table entry is rounded separately. The figures below show more digits for comparison.')}</p>
+     <div id="precision"></div>
+    </details>
     <button type="button" id="summary-file" class="s-alt">{t('导出月度对照','Export comparison')} ↓</button>
    </div>
    <p class="s-fine">{t('模拟合同，简化为固定效率。无自耗、衰减、税费或余额折价，不推算回本期。切换页面会清空本页文件与计算，请先下载。','Simulated contract and fixed efficiencies. No auxiliary load, degradation, tax or terminal credit. No payback projection. Download before leaving. Files and calculations stay on this page.')}</p>

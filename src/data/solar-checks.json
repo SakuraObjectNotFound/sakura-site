@@ -1,0 +1,59 @@
+{
+  "solar-01": {
+    "ask": [
+      "一座果库按北京时间每 15 分钟记一行，起点从每天 00:00 排到 23:45。2024 年 2 月有 29 天，交来的文件有 2784 行数据，不计表头。所有时刻都在当月规定的起点上，三个不同起点各出现两遍，其余已记起点各出现一次。缺了多少个起点？",
+      "A fruit warehouse logs one row every 15 minutes in Beijing time, starting at 00:00 and ending with the 23:45 start each day. February 2024 had 29 days. Its file has 2,784 data rows, excluding the header. Every timestamp is a valid start in that month. Three distinct starts appear twice each, and every other recorded start appears once. How many starts are missing?"
+    ],
+    "answer": 3,
+    "unit": [
+      "个",
+      "starts"
+    ],
+    "hint": [
+      "先算整月该有多少起点，再把同一时刻的两行只算一次。",
+      "Count the expected starts for the month, then count each repeated timestamp only once."
+    ],
+    "why": [
+      "29 × 96 = 2784 个起点。三份多余的副本占了三行，只剩 2781 个不同起点，缺 3 个。",
+      "The month has 29 × 96 = 2,784 starts. Three extra copies leave 2,781 distinct starts, so 3 are missing."
+    ]
+  },
+  "solar-02": {
+    "ask": [
+      "茶厂接下来 15 分钟的光伏交流出力为 63 kW，厂内负荷为 35 kW，两者恒定。先供厂内，再用余电尽量充电，剩下的全部上网。柜子可用，交流充电上限 24 kW，充电效率 80%，距电池允许上限还差 3.2 kWh 直流电量。这一格上网多少度电？",
+      "For 15 minutes a tea factory has a steady 63 kW of AC solar output and a 35 kW load. Serve the factory, charge as much as possible from the surplus, then export the rest. The cabinet is available, with a 24 kW AC charge limit and 80% charging efficiency. The battery has room for 3.2 kWh DC before its upper limit. How much energy goes to the grid?"
+    ],
+    "answer": 3,
+    "unit": [
+      "度",
+      "kWh"
+    ],
+    "hint": [
+      "先把一刻钟的光伏余电算成度数。柜内剩余空间和交流充电上限，分别允许柜子从交流端拿几度？",
+      "Work out the solar surplus in kWh for a quarter hour. How much AC energy can the cabinet accept under each of the space and power limits?"
+    ],
+    "why": [
+      "余电为 (63 − 35) × 0.25 = 7 度。按功率能收 24 × 0.25 = 6 度，按剩余空间只能收 3.2 ÷ 0.80 = 4 度。充进柜子交流端 4 度，上网 7 − 4 = 3 度。",
+      "The surplus is (63 − 35) × 0.25 = 7 kWh. The power limit allows 24 × 0.25 = 6 kWh, but the space allows only 3.2 ÷ 0.80 = 4 kWh at the AC input. That leaves 7 − 4 = 3 kWh for the grid."
+    ]
+  },
+  "solar-03": {
+    "ask": [
+      "玩具厂已有光伏。按这份虚构月账，加装电池后购电费少付 76 元，需量费少付 34 元，上网少卖 70 度，每度能卖 0.40 元。电池向车间放出 48 度，每度收 0.15 元服务费，另收月费 15 元。其余不变，本月经营净省多少元？",
+      "A toy factory already has rooftop solar. In this fictional month, adding a battery cuts energy purchases by 76 yuan and demand charges by 34 yuan. Exports fall by 70 kWh at 0.40 yuan per kWh. The battery delivers 48 kWh to the shop at a service fee of 0.15 yuan per kWh plus 15 yuan for the month. All else stays the same. How many yuan does the factory save after operating costs?"
+    ],
+    "answer": 59.8,
+    "unit": [
+      "元",
+      "yuan"
+    ],
+    "hint": [
+      "先算少卖电损失的收入，再核服务商收走的两笔钱。",
+      "Find the lost export income, then work out both amounts due to the battery service provider."
+    ],
+    "why": [
+      "少付 76 + 34 元，少收 70 × 0.40 元，再付 48 × 0.15 元和 15 元，净省 59.80 元。",
+      "Savings are 76 + 34 yuan less 70 × 0.40 in lost sales, 48 × 0.15 for delivery and 15 for the month. That leaves 59.80 yuan."
+    ]
+  }
+}

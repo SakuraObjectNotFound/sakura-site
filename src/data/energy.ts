@@ -6,9 +6,14 @@ export const tracks = [
 export const courses=[...tracks,{
  key:'station',zh:'工商业储能电站',en:'Commercial storage',
  cn:'把工厂负荷、采样日志和总表账单放在一起。',detail:'Bring factory loads, sensor logs and meter bills together.'
+},{
+ key:'solar',zh:'光伏与储能月结',en:'Monthly solar & storage',
+ cn:'一张缺了读数的月表，追到停机当天和月底账单。',detail:'Follow missing intervals and a shutdown through to the monthly bill.'
 }] as const;
+export const courseLength=(key:string)=>key==='solar'?3:key==='station'?6:17;
+export const projectPath=(key:string)=>key==='solar'?'energy/solar/':key==='station'?'energy/station/':'energy/projects/#'+key;
 export function energyPart(slug:string) {
-  const m=/^energy-(station)-(0[1-6])-/.exec(slug)??/^energy-(storage|cloud|market)-(basics|0[1-9]|1[0-7]|workshop)-/.exec(slug);
+  const m=/^energy-(solar)-(0[1-3])-/.exec(slug)??/^energy-(station)-(0[1-6])-/.exec(slug)??/^energy-(storage|cloud|market)-(basics|0[1-9]|1[0-7]|workshop)-/.exec(slug);
   return m?{key:m[1],number:m[2]==='basics'?0:m[2]==='workshop'?18:Number(m[2]),id:m[1]+'-'+m[2]}:undefined;
 }
 

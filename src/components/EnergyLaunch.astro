@@ -19,6 +19,7 @@ const t=(cn:string,en:string)=>zh?cn:en;
    <span><strong>{t('接手一座电站','Run a storage project')}</strong><small>{t('选设备、查消息、核算一个月的账','Size a battery, trace a reading and check a bill')}</small></span>
    <Icon name="arrow-right" size={18}/>
  </a>
+ <a class="solar-path" href={root+'energy/solar/'}><span><strong>{t('光储整月实战','Solar month project')}</strong><small>{t('31 天 · 每天 96 点','31 days · 96 intervals per day')}</small></span></a>
  <a href={root+'tool/energy/'}><Icon name="calculator" size={18}/>{t('储能计算器','Calculators')}</a>
 </nav>
 <script>
@@ -46,18 +47,18 @@ const t=(cn:string,en:string)=>zh?cn:en;
  refresh();
 </script>
 <style>
- .power-path{display:grid;grid-template-columns:1fr 1.1fr auto;align-items:stretch;background:var(--desk-side);margin:14px 0 26px;border-block:1px solid var(--desk-line);font:600 1rem/1.5 var(--desk-sans)}
+ .power-path{display:grid;grid-template-columns:1.1fr 1.15fr .9fr auto;align-items:stretch;background:var(--desk-side);margin:14px 0 26px;border-block:1px solid var(--desk-line);font:600 1rem/1.5 var(--desk-sans)}
  .power-path a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;text-decoration:none;color:var(--desk-green);min-height:45px}
  .power-path a:first-child{justify-content:start}
  .power-path a+a{border-left:1px solid var(--desk-line)}
  .power-path a:hover{background:var(--desk-tint)}
  .power-path small{display:block;font-weight:450;font-size:.9rem;color:var(--desk-text);margin-top:3px}
  .power-path svg{flex:none}
- @media(max-width:880px){
+ @media(max-width:1020px){
   .power-path{grid-template-columns:1fr auto}
   .power-path a{padding:10px 12px;font-size:.94rem}
-  .power-path-start{grid-column:1/-1;border-bottom:1px solid var(--desk-line)}
-  .power-path a.power-path-project{border:0}
+  .power-path-start,.power-path-project{grid-column:1/-1;border-bottom:1px solid var(--desk-line)}
+  .power-path a.power-path-project{border-left:0}.power-path a.solar-path{border-left:0}
   .power-path .power-path-project small{font-size:.83rem}
  }
  @media(max-width:520px){

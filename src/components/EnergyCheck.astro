@@ -1,7 +1,8 @@
 ---
+import solar from '../data/solar-checks.json';
 import station from '../data/station-checks.json';
 import base from '../data/energy-checks.json';
-import {courses,energyPart} from '../data/energy';
+import {courses,courseLength,energyPart} from '../data/energy';
 interface Props {slug:string;zh:boolean;standalone?:boolean}
 const {slug,zh,standalone}=Astro.props;
 const root=zh?'/zh/':'/';
@@ -10,11 +11,11 @@ const track=courses.find(x=>x.key===part.key)!;
 const lang=zh?0:1;
 const t=(a:string,b:string)=>zh?a:b;
 type Q={ask:string[];choices?:string[][];unit?:string[];answer:number;hint:string[];why:string[]};
-const checks={...base,...station};
+const checks={...base,...station,...solar};
 const q:Q=checks[part.id as keyof typeof checks];
 ---
 {q&&<section id={standalone?undefined:'energy-check'} class="e-test" data-check={part.id} data-correct={q.answer}>
- <div class="test-caption"><strong>{zh?track.zh:track.en} · {part.number}/{part.key==='station'?6:17}</strong>
+ <div class="test-caption"><strong>{zh?track.zh:track.en} · {part.number}/{courseLength(part.key)}</strong>
   {!standalone&&<a href={root+'energy/practice/#'+part.id}>{t('专项练习','Practice room')} →</a>}
  </div>
  <form autocomplete="off">

@@ -46,7 +46,7 @@
  & #days button{flex:1 1 0;padding:0;border:none;color:inherit;background:transparent;border-radius:3px}
  & #days svg{display:block;width:100%;height:92px}
  & #days button[aria-pressed=true]{outline:2px solid var(--desk-green);outline-offset:1px}
- & #days small{display:block;min-height:22px;font-size:12px}
+ & #days small{display:flex;white-space:nowrap;justify-content:center;height:22px;font-size:12px}
  & .s-chart .s-actions{margin-top:0}
  & .s-chart .s-actions button{padding-inline:12px}
  & .s-legend{font-size:.92rem}

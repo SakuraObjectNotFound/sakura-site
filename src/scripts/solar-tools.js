@@ -1,3 +1,4 @@
+import {draftKey} from '../data/solar-assignment.js';
 import raw from '../data/solar/aug-raw.csv?raw';
 import receipts from '../data/solar/aug-evidence.csv?raw';
 import sampleMeter from '../data/solar/aug-meter.csv?raw';
@@ -55,6 +56,8 @@ async function load(source,isSample,patch=false){
  if(!source)return;
  data=undefined;resetRun();
  const id=sequence;
+ if(isSample)el('downloads').before(el('flow-review'));
+ else document.querySelector('#quality .s-twin').after(el('flow-review'));
  if(!patch){
    demo=isSample;
    input='';
@@ -89,7 +92,21 @@ el('source').onchange=e=>load(e.target.files[0],false);
 el('proof').onchange=e=>load(e.target.files[0],false,true);
 el('clean').onclick=()=>download(data.month+'-checked.csv',cleanCSV(data));
 const form=el('contract');
+const project=new URLSearchParams(location.search).get('project');
+let edited=false;
+function syncUnit(){
+ if(edited||model||!['plan','bill'].includes(project))return;
+ let choice;
+ try{choice=JSON.parse(localStorage.getItem(draftKey)||'null')?.entries?.cabinet}catch{}
+ const unit=cabinets.find(c=>c.name===choice);
+ el('unit').value=unit?.name??'';
+ form.elements.power.value=unit?.power??'';
+ form.elements.capacity.value=unit?.capacity??'';
+}
+syncUnit();
+window.addEventListener('storage',e=>{if(e.key===draftKey)syncUnit()});
 form.oninput=e=>{
+ if(e.target===el('unit')||['power','capacity'].includes(e.target.name))edited=true;
  if(e.target===el('unit')){
    const c=cabinets.find(u=>u.name===e.target.value);
    if(c){form.elements.power.value=c.power;form.elements.capacity.value=c.capacity}
@@ -230,6 +247,13 @@ function renderBill(){
    money(b.purchase-a.purchase)+' − '+money(b.credit-a.credit)+' + '+money(b.demand-a.demand)+' − '+money(a.spend)+' ≈ '+money(a.net)+t(' 元。依次是少买电、少收上网款、少付需量、运维成本。',' yuan. Purchase reduction, forgone exports, demand savings and costs.')+
    (unequal?t(' 注意，至少一个方案的月末电量与月初不同，不可当成等库存收益。',' End inventory differs from the start in at least one case. These cash flows are not inventory-neutral.'):'');
  el('balance').classList.toggle('s-warn',unequal);
+ const differences=[
+   [t('少付购电费','Purchase reduction'),b.purchase,a.purchase],
+   [t('少收上网款','Forgone export credit'),b.credit,a.credit],
+   [t('无停机与按记录运行的净节省之差','Savings difference, no outages minus as logged'),u.net,a.net]
+ ];
+ el('precision').replaceChildren(...differences.map(([label,x,y])=>
+   create('p',label+' · '+fmt(x,8)+' − '+fmt(y,8)+' ≈ '+money(x-y)+t(' 元',' yuan'))));
 }
 el('summary-file').onclick=()=>download(data.month+'-scenarios.csv',comparison.join('\r\n')+'\r\n');
 async function audit(file){
@@ -253,3 +277,18 @@ async function audit(file){
 }
 el('meter-demo').onclick=()=>{el('meter').value='';audit(sampleMeter)};
 el('meter').onchange=e=>audit(e.target.files[0]);
+
+// In assignment mode, leave the independent meter in the second phase.
+if(project==='plan'){
+ function syncMeter(){
+   let filed=false;
+   try{filed=!!JSON.parse(localStorage.getItem(draftKey)||'null')?.plan}catch{}
+   el('locked').hidden=filed;
+   el('meter-controls').hidden=!filed;
+   document.querySelector('a[href$="aug-meter.csv"]').hidden=!filed;
+   if(!filed)resetMeter();
+ }
+ window.addEventListener('storage',syncMeter);
+ window.addEventListener('pageshow',syncMeter);
+ syncMeter();
+}

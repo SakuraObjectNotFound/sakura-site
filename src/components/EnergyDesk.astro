@@ -4,7 +4,7 @@ import {energyTools} from '../data/energy-tools';
 import {getCollection} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { postSlug } from '../utils';
-import { courses,energyPart,inCourseOrder,stepName } from '../data/energy';
+import { courses,courseLength,projectPath,energyPart,inCourseOrder,stepName } from '../data/energy';
 import '../styles/energy.css';
 interface Props {lang:'zh'|'en'}
 const {lang}=Astro.props, zh=lang==='zh';
@@ -16,7 +16,7 @@ const articles=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energ
  .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,...p.data}))
  .sort(inCourseOrder);
 const units=courses.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
-for(const unit of units) if(unit.key==='station'?unit.rows.length!==6:unit.rows.length!==19 || unit.rows.some((row,i)=>row.part.number!==i))throw new Error('Gap in energy series '+unit.key);
+for(const unit of units) if(unit.rows.length!==(courseLength(unit.key)===17?19:courseLength(unit.key)) || unit.rows.some((row,i)=>row.part.number!==i+(courseLength(unit.key)===17?0:1)))throw new Error('Gap in energy series '+unit.key);
 ---
 <BaseLayout {title} {description} {lang}>
  <div class="shell energy-page" data-energy data-lang={lang}>
@@ -57,9 +57,13 @@ for(const unit of units) if(unit.key==='station'?unit.rows.length!==6:unit.rows.
     <span>{t('整站实战','Field project')}</span><b>{t('接手一座工商业储能电站','Take over a commercial battery site')}</b>
     <span>{t('从选型到月账单','From sizing to the monthly bill')} →</span>
   </a>
+  <a class="station-invite" href={root+'energy/solar/'}>
+   <span>{t('进阶','Next project')}</span><b>{t('光储整月实战','Solar month project')}</b>
+   <span>{t('31 天 · 每天 96 点 · 从选型到结算','31 days · 96 intervals per day · sizing to settlement')} →</span>
+  </a>
   <div class="energy-jumps">
-    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{unit.key==='station'?6:17}{t(' 课',' lessons')}</small></a>)}
-    <a href={root+'energy/practice/'}>{t('专项练习 · 57 题','Practice · 57 exercises')}</a>
+    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{courseLength(unit.key)}{t(' 课',' lessons')}</small></a>)}
+    <a href={root+'energy/practice/'}>{t('专项练习 · 60 题','Practice · 60 exercises')}</a>
     <a href={root+'energy/projects/'}>{t('综合实训 · 6 份','6 projects')}</a>
     <a href={root+'tool/energy/'}>{t('实用工具 · '+(energyTools.length+solarTools.length)+' 项',(energyTools.length+solarTools.length)+' calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
@@ -71,11 +75,11 @@ for(const unit of units) if(unit.key==='station'?unit.rows.length!==6:unit.rows.
   <div class="energy-tracks">
    {units.map((unit,i)=><section id={unit.key} data-series>
     <div class="series-head">
-      <small>{unit.key==='station'?t('6 课 + 2 座模拟电站','6 lessons + 2 case studies'):t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
+      <small>{unit.key==='solar'?t('3 课 + 整月工单','3 lessons + a monthly project'):unit.key==='station'?t('6 课 + 2 座模拟电站','6 lessons + 2 case studies'):t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
       <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
       <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从零开始','Start from scratch')} →</a>
-      <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/17</a></div>
-      <a class="project-launch" href={root+(unit.key==='station'?'energy/station/':'energy/projects/#'+unit.key)}>{t('做实训，换场景','Try both projects')} →</a>
+      <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/{courseLength(unit.key)}</a></div>
+      <a class="project-launch" href={root+(projectPath(unit.key))}>{unit.key==='solar'?t('接手一个月的工单','Run the month'):t('做实训，换场景','Try both projects')} →</a>
     </div>
     <ol>
      {unit.rows.map((p,j)=><li id={p.part.id} data-tags={[unit.zh,unit.en,...p.tags,p.description,p.summaryZh??''].join(' ')}>

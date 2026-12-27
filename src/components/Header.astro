@@ -18,10 +18,10 @@ const primary = [n.learn,n.blog,n.ai,n.energy,n.reading,n.bank,n.tools,n.forum,n
 const sections = [
   [t('我的空间','Personal'),[n.shelf,n.saved,n.recent,n.account]],
   [t('编程与 AI','Code & AI'),[n.javaStart,n.firstCode,n.aiStart,n.aiPractice,n.code]],
-  [t('储能与电力交易','Energy'),[n.station,n.energyPractice,n.energyProjects,n.powerTools]],
+  [t('储能与电力交易','Energy'),[n.station,n.solar,n.energyPractice,n.energyProjects,n.powerTools]],
   [t('探索与联系','Explore & contact'),[n.labs,n.projects,n.about,n.contact,n.privacy]]
 ] as const;
-const selected = [...primary,n.station,n.energyProjects,n.energyPractice,n.powerTools,n.labs,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
+const selected = [...primary,n.solar,n.station,n.energyProjects,n.energyPractice,n.powerTools,n.labs,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
   .filter(i=>active.startsWith(i.href)).sort((a,b)=>b.href.length-a.href.length)[0];
 const shortLabel=(item:typeof n.blog)=>item===n.station?t('整站实战','Full site project'):
   item===n.energyPractice?t('课后练习','Lesson practice'):
