@@ -13,9 +13,14 @@ const root=zh?'/zh/':'/';
   <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {stepName(part.number,zh)}{part.number>0&&part.number<18?" / 17":""}</a>
   {part.number===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'试做第一题':'Try the first exercise'} →</a>}
   {part.number>0&&part.number<18&&<a href="#energy-check">{zh?'做一道题':'Try a question'} ↓</a>}
-  {energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id}>{x.title[zh?0:1]} ↗</a>)}
+  {part.number!==18&&energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id}>{x.title[zh?0:1]} ↗</a>)}
   <a href="#energy-recap">{zh?'图解复盘':'Review'} ↓</a>
 </nav>
+{part.number===18&&<aside class="workshop-links">
+ <strong>{zh?'动手核算':'Check your figures'}</strong>
+ <p>{zh?'工具另开一页，输入框里是另一组样例。先把样例换成下面的记录。':'Tools open separately. Replace the example values with the readings below.'}</p>
+ {energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id} target="_blank" rel="noopener">{x.title[zh?0:1]} ↗</a>)}
+</aside>}
 <EnergyPlot id={part.id} {zh}/>
 <script>
  const review=document.querySelector<HTMLDetailsElement>('#energy-recap')!;

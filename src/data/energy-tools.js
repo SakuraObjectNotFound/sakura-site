@@ -1,4 +1,5 @@
 // Values are worked classroom examples. No device or market connections.
+import {projectTools} from './energy-project-tools.js';
 export const energyTools=[
  {id:'runtime',lessons:['storage-01','storage-03','storage-14','storage-workshop'],icon:'clock-3',
   title:['储能供电时长','Storage runtime'],
@@ -40,7 +41,7 @@ export const energyTools=[
   summary:['合并样本数不同的窗口，分清缺几笔和均值是多少。','Merge unequal sample windows and count missing observations.'],
   keys:'遥测 时间窗 采集 均值 温度 加权 mean weighted coverage temperature',
   note:['先去重，同一探头每笔等权。缺测不补零。空窗口填计划数和 0，均值留空。汇总值不能找回峰值。','Deduplicate first. Give each sample from one sensor equal weight. For an empty window enter the expected count and 0 with no mean. Missing readings are excluded. A mean cannot recover peaks.'],
-  fields:[['计划笔数, 实收笔数, 均温 (℃)','Expected, received, mean (°C)','6, 3, 24\n6, 5, 32','lines']]},
+  fields:[['计划笔数, 可用笔数, 均温 (℃)','Expected, usable, mean (°C)','6, 3, 24\n6, 5, 32','lines']]},
  {id:'tariff',lessons:['market-01','market-16','market-basics'],icon:'calculator',
   title:['分时电量和电费','Interval electricity cost'],
   summary:['电量用千瓦时，价格用元每兆瓦时，列出每段费用。','Price each kWh interval using a quote in yuan per MWh.'],
@@ -58,5 +59,6 @@ export const energyTools=[
   summary:['改掉最高一格后，重新找出计费峰值和费用变化。','Find the new billing peak after a change to one or more intervals.'],
   keys:'需量电费 削峰 电费 最大需量 窗口 peak charge demand kW',
   note:['模拟每月按最高固定窗口平均功率收费。每行对齐同一窗口，填前后购电量。需覆盖全部可能峰值，未计保底、滑窗或其他费用。','Use the largest fixed-window average each month. Pair the old and new imports for each window and include all possible peaks. No minimum, rolling window or other fee.'],
-  fields:[['固定窗口分钟','Fixed window (min)','15'],['月单价 (元/kW)','Monthly rate (yuan/kW)','30'],['调整前 kWh, 调整后 kWh','Before kWh, after kWh','200, 175\n195, 195\n185, 185\n170, 170','lines']]}
+  fields:[['固定窗口分钟','Fixed window (min)','15'],['月单价 (元/kW)','Monthly rate (yuan/kW)','30'],['调整前 kWh, 调整后 kWh','Before kWh, after kWh','200, 175\n195, 195\n185, 185\n170, 170','lines']]},
+ ...projectTools
 ];

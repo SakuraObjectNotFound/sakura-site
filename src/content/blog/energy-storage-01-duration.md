@@ -46,6 +46,18 @@ Check the small print in a real proposal. Four megawatt-hours might describe nom
 
 A last-minute concert could call for 2.4 MW from the battery for five minutes at 8:30. Even with plenty of squares saved elsewhere, that column would run off the page. Half-hour averages alone cannot reveal such a demand. Look for a record that resolves those five minutes.
 
+## Twenty minutes until closing
+
+A night market vendor wants to charge the lamps for tomorrow. In this example, the charger needs to draw 0.6 kWh from the outlet. The vendor can choose the power setting, which stays constant throughout the session. The plan allowed an hour. Will twenty minutes do?
+
+Open the storage runtime calculator. Enter 2 kWh for full DC capacity, 75% for starting charge, 25% for the reserve and 90% for conversion efficiency. That leaves 2 × (75% − 25%) = 1 kWh of usable DC energy. The AC side can deliver 0.9 kWh. If the sheet already gives you that AC figure, multiplying by 90% again would count the conversion loss twice.
+
+Set the AC limit to 1.6 kW and station load to 0.2 kW. The charger is the only external load. For a full hour, enter 0.6 kW as the external load. For twenty minutes, change it to 0.6 ÷ (20 ÷ 60) = 1.8 kW. Add the station load and the total reaches 2 kW, over the limit.
+
+Would ten extra minutes help? Try it on paper, then enter 1.2 kW. The calculator gives a maximum runtime of 0.642857 h. Stop after half an hour and the charger and station together use 1.4 × 0.5 = 0.7 kWh. At closing time, 0.2 kWh is still available on the AC side.
+
+If the slip already gives the energy available on the AC side, choose [Available AC energy](/tool/energy/#runtime) and enter 0.9 kWh directly. Keep the same AC limit and station load.
+
 ## Sources
 
 - [US EIA, Duration of utility-scale batteries depends on how they’re used](https://www.eia.gov/todayinenergy/detail.php?id=51798)

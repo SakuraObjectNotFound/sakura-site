@@ -1,3 +1,4 @@
+import {projectCalculation} from './energy-project-math.js';
 import {decimal} from './energy-answer.js';
 
 const fmt=n=>n!==0&&Math.abs(n)<0.0000005?n.toExponential(3):Number(n.toFixed(6)).toString();
@@ -33,7 +34,7 @@ export function calculate(id,input,zh=false){
  };
  const rows=(i,modes)=>lines(i,(line,n,prefix)=>{
    const clean=id==='samples'?line.trim().replace(/[，,]\s*$/,''):line.trim();
-   const tokens=clean.split(/[,，]/).map(s=>s.trim());
+   const tokens=clean.split(/[,，\t]/).map(s=>s.trim());
    if(id==='samples'&&tokens.length===2&&decimal(tokens[1])===0)tokens.push('0');
    else if(id==='samples'&&tokens.length===3&&decimal(tokens[1])===0)fail(prefix+t('空窗口请把均温留空。','Leave the mean blank for empty windows.'));
    if(tokens.length!==modes.length)fail(prefix+t('请用逗号分隔 '+modes.length+' 列。','Use '+modes.length+' comma-separated columns.'));
@@ -43,10 +44,12 @@ export function calculate(id,input,zh=false){
  const money=n=>fmt(n)+t(' 元',' yuan');
  switch(id){
   case 'runtime':{
-   const capacity=field(0,'positive'),now=field(1),reserve=field(2),eff=field(3,'positive');
+   const acOnly=input[7]==='ac';
+   const capacity=field(0,acOnly?'nonnegative':'positive');
+   const [now,reserve,eff]=acOnly?[100,0,100]:[field(1),field(2),field(3,'positive')];
    const cap=field(4,'positive'),power=field(5,'positive'),aux=field(6);
    if(now>100||eff>100||reserve>now)fail(t('百分数不能超过 100，保留量不能高于起始量。','Percentages cannot exceed 100. Reserve must not exceed initial charge.'));
-   const available=capacity*(now-reserve)/100*eff/100;
+   const available=acOnly?capacity:capacity*(now-reserve)/100*eff/100;
    const load=Number((power+aux).toFixed(6));
    const info=fmt(available)+' kWh ÷ '+fmt(load)+' kW';
    if(load-cap>1e-9)return result(t('无法全额供电','Full load unavailable'),fmt(load)+' kW > '+cap+' kW',t('功率缺口 ','Power shortfall ')+fmt(load-cap)+' kW');
@@ -90,7 +93,7 @@ export function calculate(id,input,zh=false){
      if(!n||m>n||(!m&&v))fail(t('请核对计划数、重复样本与空窗口。第 ','Check expected counts, duplicates and empty windows in row ')+(i+1));
      expected+=n;got+=m;total+=v*m;
    }
-   return result(got?fmt(total/got)+' °C':t('没有有效样本','No samples'),t('实收 / 计划 ','Received / expected ')+got+' / '+expected,t('缺测 ','Missing ')+(expected-got),...(got?[t('加权合计 ÷ 笔数 ','Weighted sum ÷ count ')+fmt(total)+' ÷ '+got]:[]));
+   return result(got?fmt(total/got)+' °C':t('没有有效样本','No samples'),t('可用 / 计划 ','Usable / expected ')+got+' / '+expected,t('可用样本缺口 ','Usable sample gap ')+(expected-got),t('仅有计数无法区分待核、迟到和未收到。','Counts alone cannot distinguish conflicts, delays or absent records.'),...(got?[t('加权合计 ÷ 笔数 ','Weighted sum ÷ count ')+fmt(total)+' ÷ '+got]:[]));
   }
   case 'tariff':
   case 'deviation':{
@@ -107,6 +110,6 @@ export function calculate(id,input,zh=false){
    const [a,b]=[0,1].map(i=>Math.max(...table.map(r=>r[i]))*60/min);
    return result(t('节省 ','Savings ')+money((a-b)*price),t('前后峰值 ','Peaks ')+fmt(a)+' → '+fmt(b)+' kW',money(price*a)+' → '+money(price*b),t('节省为负表示费用上升。','Negative savings mean a higher charge.'));
   }
-  default:fail(t('工具不存在。','Unknown tool.'));
+  default:return projectCalculation(id,input,{t,num,field,lines,rows,result,fail});
  }
 }

@@ -52,6 +52,29 @@ Add one extra copy of the ten-second card to the five remaining slips and we hav
 
 For a two-minute summary in the missing-sample trial, five lots of 26 and six of 28 total 298. Divide by eleven to get about 27.09. Averaging the two means, 26 and 28, gives only 27. Those sample counts tell us how much weight to give each mean.
 
+## Six messages came in. What do we divide by?
+
+Watch one simulated probe for a minute. The clocks agree and the probe hasn’t restarted. Starting at 11:12:00 it samples every 10 seconds, numbering the readings 91 through 96. We go by sample time. At exactly 11:13:00, reading 97 starts the next minute.
+
+At 11:13:00 the receipt log already has six messages for the minute just ended. Run a finger down the table. Which numbers can go into the mean?
+
+|Sequence|Temperatures received (°C)|
+|---|---|
+|91|18|
+|92|16 and 34|
+|93|Nothing yet|
+|94|20|
+|95|20|
+|96|22|
+
+For this exercise, count identical copies once. The two values for 92 disagree, so set both aside until verified. The four usable readings give a mean of 80 ÷ 4 = 20 °C. We’re two short, but only 93 has no entry in the log.
+
+At 11:13:05, reading 93 arrives. At 11:12:20 the probe measured 30 °C. The message is late and the sample still belongs to the original minute. The revised mean is 110 ÷ 5 = 22 °C. If you wrote “two lost” a moment ago, how would you amend that note?
+
+Suppose an independent record from the probe confirms that reading 92 was 34 °C. What are the highest reading and the mean for that minute now? Multiply your new mean by 6 and subtract 110. You should get back the reading you just verified.
+
+Try [Sample deduplication & windows](/tool/energy/#events) with the times above. Give 92 two rows with the same sample time. Put `91,92,93,94,95,96` on the expected list. Add the late reading and check which list changes.
+
 ## How long did a high reading last?
 
 With the table intact we saw 38 at twenty seconds and 26 on either side. We have no record of the rise between ten and twenty or the fall between twenty and thirty. “One sample at 38” is supported. A claim that it lasted ten seconds needs evidence between readings. Explaining the value would take further information about the probe and equipment.
