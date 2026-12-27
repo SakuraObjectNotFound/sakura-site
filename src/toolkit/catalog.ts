@@ -1,3 +1,4 @@
+import {energyTools} from '../data/energy-tools';
 import {workbenches} from '../data/tool-workbenches';
 import {loaders} from './loaders';
 import type {Tool} from './types';
@@ -19,7 +20,7 @@ export function categories(zh:boolean){
     ['files','folder-open','文件处理','Files'],['media','image','图片影音','Image & audio'],
     ['office','clipboard-check','办公','Office'],['text','case-sensitive','文字','Text'],
     ['time','clock-3','日期时间','Date & time'],['life','lightbulb','日常','Everyday'],
-    ['math','calculator','计算','Calculators'],['convert','binary','格式转换','Conversion'],['dev','code-xml','开发','Developer']
+    ['energy','lightbulb','储能与电力','Energy'],['math','calculator','计算','Calculators'],['convert','binary','格式转换','Conversion'],['dev','code-xml','开发','Developer']
   ].map(([id,icon,cn,en])=>({id,icon,title:zh?cn:en}));
 }
 
@@ -72,6 +73,10 @@ export async function catalog(zh:boolean):Promise<Card[]> {
       cards.push({id,href:id+'/',icon,category,title,description,keywords,group,tool});
     }
   }
+  for(const x of energyTools)cards.push({
+    id:'energy-'+x.id,href:'energy/#'+x.id,category:'energy',icon:x.icon,
+    title:x.title[l],description:x.summary[l],keywords:['储能 电力 云平台 energy',...x.title,x.keys].join(' ')
+  });
   for(const card of cards)card.keywords+=' '+card.id+' '+(aliases[card.id]??'');
   return cards;
 }

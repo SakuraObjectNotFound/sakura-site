@@ -54,6 +54,7 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
   <div class="energy-jumps">
     {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>17{t(' 课',' lessons')}</small></a>)}
     <a href={root+'energy/practice/'}>{t('专项练习 · 51 题','Practice · 51 exercises')}</a>
+    <a href={root+'tool/energy/'}>{t('实用工具 · 9 项','9 calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
   </div>
   <div class="energy-find" hidden>

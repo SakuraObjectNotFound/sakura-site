@@ -1,4 +1,5 @@
 ---
+import {energyTools} from '../data/energy-tools';
 import EnergyPlot from './EnergyPlot.astro';
 import {tracks,energyPart,stepName} from '../data/energy';
 import '../styles/energy-reading.css';
@@ -12,7 +13,8 @@ const root=zh?'/zh/':'/';
   <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {stepName(part.number,zh)}{part.number>0&&part.number<18?" / 17":""}</a>
   {part.number===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'试做第一题':'Try the first exercise'} →</a>}
   {part.number>0&&part.number<18&&<a href="#energy-check">{zh?'做一道题':'Try a question'} ↓</a>}
-  <a href="#energy-recap" >{zh?'图解复盘':'Review'} ↓</a>
+  {energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id}>{x.title[zh?0:1]} ↗</a>)}
+  <a href="#energy-recap">{zh?'图解复盘':'Review'} ↓</a>
 </nav>
 <EnergyPlot id={part.id} {zh}/>
 <script>

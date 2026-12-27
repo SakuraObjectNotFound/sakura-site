@@ -1,4 +1,5 @@
 ---
+import {energyTools} from '../data/energy-tools';
 import {getCollection} from 'astro:content';
 import {tracks,energyPart,inCourseOrder} from '../data/energy';
 import {postSlug} from '../utils';
@@ -31,6 +32,7 @@ const series=tracks.map(x=>({...x,items:lessons.filter(p=>p.part.key===x.key)}))
     <div data-page={item.part.id} hidden={item.part.id!=='storage-01'}>
      <EnergyCheck slug={item.slug} {zh} standalone/>
      <a class="back" href={root+'blog/'+item.slug+'/'}>{t('配套课文','Read lesson')} · {item.title} ↗</a>
+     {energyTools.filter(x=>x.lessons.includes(item.part.id)).map(x=><a class="back" href={root+'tool/energy/#'+x.id}>{t('工具','Tool')} · {x.title[zh?0:1]} ↗</a>)}
      <nav>
        {j>0?<a href={'#'+s.items[j].part.id}>← {t('上一题','Previous')}</a>:<a href={root+'blog/'+s.items[0].slug+'/'}>← {t('先补基础','Read the primer')}</a>}
        <a href={root+'energy/#'+s.key}>{t('本组目录','All lessons')}</a>

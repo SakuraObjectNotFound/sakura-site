@@ -1,0 +1,118 @@
+---
+import {getCollection} from 'astro:content';
+import {postSlug} from '../utils';
+import {tracks,energyPart} from '../data/energy';
+import {energyTools} from '../data/energy-tools';
+import UtilityLayout from '../layouts/UtilityLayout.astro';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props,zh=lang==='zh',l=zh?0:1;
+const root=zh?'/zh/':'/';
+const t=(a:string,b:string)=>zh?a:b;
+const title=t('储能与电力计算工具','Energy calculators');
+const description=t('用样例试算时长、复盘消息和对账。只在本页运算，不连接设备。','Estimate runtime, trace messages and check bills. These examples run locally without connecting to devices.');
+const posts=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
+  .map(p=>({title:p.data.title,href:root+'blog/'+postSlug(p)+'/',id:energyPart(postSlug(p))!.id}));
+const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[0].startsWith(track.key))}));
+---
+<UtilityLayout {title} {description} stylesheet="/tool/assets/site.css">
+ <link rel="stylesheet" href="/tool/assets/energy.css" />
+ <main id="main" class="energy-page energy-tools">
+  <div class="crumb"><a href={root+'tool/'}>← {t('工具箱','Toolbox')}</a><a href={root+'energy/'}>{t('学习路线','Learning paths')} →</a></div>
+  <h1>{title}</h1>
+  <p>{description} {t('用于教学，不能代替工程校核或实际结算。','For learning only. Use verified engineering data and local rules for real decisions.')}</p>
+  <div class="work-area">
+   <nav aria-label={t('选择工具','Select tool')}>
+    {series.map(g=><div><b>{zh?g.zh:g.en}</b>
+      {g.tools.map(x=><a href={'#'+x.id} data-picker={x.id}>{x.title[l]}</a>)}
+    </div>)}
+   </nav>
+   <div class="right">
+    <label class="compact">{t('选择工具','Select tool')}
+     <select>{series.map(g=><optgroup label={zh?g.zh:g.en}>{g.tools.map(x=><option value={x.id}>{x.title[l]}</option>)}</optgroup>)}</select>
+    </label>
+    <noscript>{t('请启用 JavaScript 使用这九项计算。','Enable JavaScript for the nine calculators.')}</noscript>
+    {energyTools.map((tool,index)=>{
+     const article=posts.find(x=>x.id===tool.lessons[0])!;
+     return <section data-engine={tool.id} hidden={index!==0}>
+      <h2>{tool.title[l]}</h2>
+      <p>{tool.note[l]}</p>
+      <form autocomplete="off">
+       <div class="inputs">
+       {tool.fields.map(([cn,en,value,type])=>
+        <label class:list={{wide:!!type}}>{zh?cn:en}
+          {type==='lines'?<textarea rows={Math.min(8,Math.max(3,value.split('\n').length))} spellcheck="false" maxlength="32000">{value}</textarea>:
+            <input type="text" inputmode={type?'text':'decimal'} spellcheck="false" maxlength={type?2048:25} value={value}/>}
+        </label>)}
+       </div>
+       {tool.fields.some(a=>a[3]==='lines')&&tool.id!=='topics'&&<small>{t('每行一组，用逗号分列，最多 200 行。数字不加千位分隔符。','One comma-separated row per interval, up to 200 rows. Omit thousands separators.')}</small>}
+       <div class="actions"><button type="submit">{t('计算','Calculate')}</button><button type="reset">{t('恢复样例','Reset example')}</button></div>
+      </form>
+      <div class="ticket">
+       <div role="status" aria-live="polite"><strong data-total></strong><div data-breakdown></div></div>
+       {tool.id!=='topics'&&<small>{t('结果最多显示六位小数。','Results show up to six decimal places.')}</small>}
+       <button type="button" data-copy>{t('复制结果','Copy result')}</button>
+       <small data-copied role="status"></small>
+      </div>
+      <div class="handback">
+       <a href={article.href}>{t('配套课文','Read lesson')} · {article.title} ↗</a>
+       <a href={root+'energy/practice/#'+article.id}>{t('换一组数据，独立做一题','Try a related exercise')} →</a>
+      </div>
+     </section>
+    })}
+   </div>
+  </div>
+ </main>
+</UtilityLayout>
+<script>
+ import {calculate} from '../scripts/energy-math.js';
+ const zh=document.documentElement.lang.startsWith('zh');
+ const t=(a:string,b:string)=>zh?a:b;
+ const select=document.querySelector<HTMLSelectElement>('.compact select')!;
+ const engines=[...document.querySelectorAll<HTMLElement>('[data-engine]')];
+ function choose(){
+   const target=engines.find(el=>el.dataset.engine===location.hash.slice(1))??engines[0];
+   for(const el of engines)el.hidden=el!==target;
+   select.value=target.dataset.engine!;
+   document.querySelectorAll<HTMLElement>('[data-picker]').forEach(a=>{
+     if(a.dataset.picker===select.value)a.setAttribute('aria-current','page');
+     else a.removeAttribute('aria-current');
+   });
+ }
+ window.addEventListener('hashchange',choose);
+ select.onchange=()=>location.hash=select.value;
+ choose();
+ for(const box of engines){
+  const form=box.querySelector('form')!;
+  const total=box.querySelector<HTMLElement>('[data-total]')!;
+  const detail=box.querySelector<HTMLElement>('[data-breakdown]')!;
+  const copy=box.querySelector<HTMLButtonElement>('[data-copy]')!;
+  const note=box.querySelector('[data-copied]')!;
+  const title=box.querySelector('h2')!.textContent;
+  let report='';
+  function update(){
+    note.textContent='';
+    copy.hidden=true;
+    detail.textContent='';
+    try{
+      const fields=[...form.querySelectorAll('input,textarea')] as (HTMLInputElement|HTMLTextAreaElement)[];
+      const {heading,lines}=calculate(box.dataset.engine!,fields.map(x=>x.value),zh);
+      total.textContent=heading;
+      total.classList.remove('error');
+      detail.textContent=lines.join('\n');
+      report=[title,heading,...lines].join('\n');
+      copy.hidden=false;
+    }catch(error){
+      total.classList.add('error');
+      total.textContent=(error as Error).message;
+    }
+  }
+  form.oninput=update;
+  form.onsubmit=e=>{e.preventDefault();update();total.closest('.ticket')?.scrollIntoView({block:'nearest'})};
+  form.onreset=()=>setTimeout(update,0);
+  copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(report);note.textContent=t('已复制','Copied')}
+    catch{note.textContent=t('请选中结果手动复制。','Select the result and copy manually.')}
+  };
+  update();
+ }
+</script>
