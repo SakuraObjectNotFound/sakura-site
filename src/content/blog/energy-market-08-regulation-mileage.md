@@ -14,11 +14,13 @@ Find some squared paper and draw the two lines. When the pencil has to turn back
 
 ## Count the steps in a power profile
 
-Power produced and power used need to stay in balance. A mismatch affects system frequency. Qualified resources can adjust active power to reduce frequency deviations or tie-line control errors. This is an ancillary service. The regulation product discussed here mainly concerns secondary regulation using automatic controls.
+Power produced and power used need to stay in balance. A mismatch affects system frequency. Qualified resources can adjust active power to reduce frequency deviations or tie-line control errors. This is an ancillary service. A tie-line connects two grid areas. Power crossing it can differ from the scheduled transfer. The service discussed here mainly involves secondary regulation. Picture an automatic controller setting successive power targets and a generator moving up or down to follow them.
 
-Slow the movement down considerably for a drawing exercise. These intervals are fictional. Both sources start at 10 MW. Each then has four fifteen-minute plateaus. At the beginning of each interval, output changes instantly to the value shown and holds there. Include the transition into the first interval. We are reading historical traces, with no equipment instructions.
+Slow the movement down considerably for a drawing exercise. These intervals are fictional. Both sources start at 10 MW. Each then has four fifteen-minute plateaus. At the beginning of each interval, output changes instantly to the value shown and holds there. Include the transition into the first interval. Work from the simulated readings alone.
 
-| Simulated output (MW) | Start | First | Second | Third | Fourth |
+For A, use fifteen minutes per horizontal square and one megawatt per vertical square. Mark 10 on the left edge. Go straight up to 13, then move one square to the right. Only at the end of that square do you drop to 9. A diagonal from 10 to 13 would give you part of an interval below 13 MW, contrary to the instantaneous step we assumed.
+
+| MW | Start | 1 | 2 | 3 | 4 |
 | ---| ---: | ---: | ---: | ---: | ---: |
 | A | 10 | 13 | 9 | 12 | 10 |
 | B | 10 | 11 | 11 | 12 | 10 |

@@ -22,7 +22,9 @@ An arrow to the right means export. An arrow to the left means supply from outsi
 
 ## Read the hour in halves
 
-For thirty minutes the converter supplies a steady 100 kW. The station branch averages 6 kW, leaving 94 kW for export. Multiplication by half an hour gives 50, 3 and 47 kWh. That explains the three missing from the export register.
+For thirty minutes the converter supplies a steady 100 kW. The station branch draws a steady 6 kW, so the gate meter sees 94 kW of export throughout. Multiplication by half an hour gives 50, 3 and 47 kWh. That explains the three missing from the export register.
+
+Could we still record zero imports if we only knew the average station load? Suppose the station used 180 kW for the first minute and nothing for the other 29. It would still consume 3 kWh. In that first minute, though, it would import 80 × 1/60, about 1.33 kWh. Net export would stay at 47 kWh while both directional readings changed. Keep the steady 6 kW assumption for the rest of the exercise.
 
 For the next thirty minutes there is no battery charging or discharge. Monitoring, temperature control and other station loads still need 2 kW. Power now comes from outside, supplying 1 kWh in half an hour. Both registers on the first meter stand still while the second meter’s import register advances.
 
@@ -47,6 +49,8 @@ For an audit retain cumulative readings by direction and the time each was taken
 Public project reviews sometimes list overall efficiency, storage loss rate and station consumption rate separately. Check denominators, measurement points and reporting periods before comparing percentages. Four divided by fifty gives 8% for station use relative to AC discharge in this particular hour. It would be a poor basis for judging another station over a year.
 
 ## Sources
+
+- [US DOE, flows hidden by net interval data, §5.5](https://www.energy.gov/sites/default/files/2024-01/bess-evaluation-method.pdf#page=19)
 
 - [Zhongshan Development and Reform Bureau, efficiency indicators for a storage project](https://www.zs.gov.cn/fgj/xmspxx/jnsc/content/post_2632333.html)
 - [Huadu District Development and Reform Bureau, auxiliary facilities and energy paths](https://www.huadu.gov.cn/zfxxgkml/gzshdqfzhggj/content/mpost_11093574.html)

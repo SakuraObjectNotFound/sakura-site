@@ -1,5 +1,5 @@
 ---
-title: "四支探头，目录怎么长到了五千七百六十项？"
+title: "四支探头，怎么会有五千七百六十种序列键？"
 description: "把事件号分别放在标签和字段里，手算一天出现的序列组合，看看查询方便的代价落在哪里。"
 pubDate: "2026-12-27"
 tags: ["储能云平台", "InfluxDB", "TSM"]
@@ -55,6 +55,7 @@ air,cab=A,probe=inlet celsius=26.0,event="E01" 1751356800000
 
 ## 资料来源
 
+- [InfluxDB OSS 2.x · 序列键与数据点](https://docs.influxdata.com/influxdb/v2/reference/key-concepts/data-elements/)
 - [InfluxDB OSS 2.x · 设计标签与字段](https://docs.influxdata.com/influxdb/v2/write-data/best-practices/schema-design/)
 - [InfluxDB OSS 2.x · 序列基数与内存](https://docs.influxdata.com/influxdb/v2/write-data/best-practices/resolve-high-cardinality/)
 

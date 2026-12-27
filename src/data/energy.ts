@@ -4,6 +4,13 @@ export const tracks = [
  {key:'market',zh:'电力交易',en:'Power markets',cn:'拿一张模拟账单，追到合同、计量和当地规则。',detail:'Trace a sample bill back to a contract, a meter and local rules.'},
 ] as const;
 export function energyPart(slug:string) {
-  const m=/^energy-(storage|cloud|market)-(\d\d)-/.exec(slug);
-  return m?{key:m[1],number:Number(m[2]),id:m[1]+'-'+m[2]}:undefined;
+  const m=/^energy-(storage|cloud|market)-(basics|0[1-9]|1[0-7]|workshop)-/.exec(slug);
+  return m?{key:m[1],number:m[2]==='basics'?0:m[2]==='workshop'?18:Number(m[2]),id:m[1]+'-'+m[2]}:undefined;
+}
+
+export function stepName(n:number,zh:boolean) {
+  return n===0?(zh?'入门':'Intro'):n===18?(zh?'实训':'Project'):String(n).padStart(2,'0');
+}
+export function inCourseOrder(a:{slug:string},b:{slug:string}){
+  return energyPart(a.slug)!.number-energyPart(b.slug)!.number;
 }

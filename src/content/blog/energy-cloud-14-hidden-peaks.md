@@ -31,7 +31,7 @@ Add two columns. The first row has a maximum of 38 and a count of six. The secon
 
 ## Which time goes beside 38?
 
-Use Flux in InfluxDB OSS 2.x. Suppose we already selected the measurement, cabinet, probe and temperature field, leaving one input table for one probe over exactly those two minutes in UTC. Feed the same `samples` into these separate mean and maximum calculations.
+Use Flux in InfluxDB OSS 2.x. Suppose we already selected the measurement, cabinet, probe and temperature field, leaving one input table for one probe over exactly those two minutes in UTC. Lay out the twelve cells as twelve rows with a sample time in `_time` and a temperature in `_value`. Call the selected input `samples`. These two lines show only the calculation. Running them on their own would leave the input undefined. For a paper run, follow the arrows. Group by one minute (`1m`), then use `mean` for the average or `max` for the highest reading.
 
 ```flux
 samples |> aggregateWindow(every: 1m, fn: mean) |> yield(name: "average")
@@ -48,7 +48,7 @@ Cover the sample at second twenty in row one to simulate a delayed message. The 
 
 Fortunately we kept a count. At one reading every ten seconds we expect six distinct sample times in a full minute. Mark the window one short. Resist filling the gap with zero. Five lots of 26 plus zero, divided by six, give about 21.67 °C. Nothing in the raw table was that low. A missing delivery has produced a cooling trend on paper.
 
-Copy the ten-second card twice and we have six again. Check the expected seconds and twenty is still absent. A count can prompt a closer look and still be fooled. With irregular samples a time-weighted mean can also differ from a simple sample mean. These rows demonstrate the latter.
+Add one extra copy of the ten-second card to the five remaining slips and we have six again. Check the expected seconds and twenty is still absent. A count can prompt a closer look and still be fooled. With irregular samples a time-weighted mean can also differ from a simple sample mean. These rows demonstrate the latter.
 
 For a two-minute summary in the missing-sample trial, five lots of 26 and six of 28 total 298. Divide by eleven to get about 27.09. Averaging the two means, 26 and 28, gives only 27. Those sample counts tell us how much weight to give each mean.
 

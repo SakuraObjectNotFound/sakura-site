@@ -14,7 +14,7 @@ Hold on to all three answers. A simulated handover slip changes the question.
 
 ## The little box cropped out of the photograph
 
-A register is a cumulative reading, like an odometer. Both pictures were cropped down to the digits. Widen the frame to the left for the meter ID and to the right for the register name and unit. Import and export can have separate registers. We will follow export only, in kilowatt-hours, initially with a multiplier of one.
+The meter reading is the cumulative figure you see at a given time, like the number on an odometer. The register is where the meter keeps that figure. Both pictures were cropped down to the digits. Widen the frame to the left for the meter ID and to the right for the register name and unit. Import and export can have separate registers. We will follow export only, in kilowatt-hours, initially with a multiplier of one.
 
 Can the register wrap? Some interfaces display four digits while the underlying system stores a longer value. If the full readings are 9998 and 10003, simply subtract them. The screen does not determine the range of the instrument.
 
@@ -39,7 +39,7 @@ Cover the opening reading on B. How much can you still confirm? The one unit on 
 
 A reading taken at 14:08 gets stuck in transit and arrives at 14:20. Sort by arrival and the old meter appears to have returned for an eight-minute shift. Show measurement time beside arrival time. Use the ID and its validity period to assign the reading before examining the timeline. If the device clock is also suspect, mark a conflict. Arrival order cannot fix it.
 
-Scaling offers another surprise. Suppose an auxiliary feed gives a secondary-side difference of 2 and the approved multiplier is 5. That makes 10 on the primary side. Another export already contains the primary value 10. Multiplying again gives 50. Keep raw readings, units, multiplier, conversion status and record version together. A multiplier change in the middle calls for a split at its effective time. This exercise concerns data interpretation. Qualified personnel handle physical metering work.
+Scaling offers another surprise. In this example, the primary side is the line carrying power. The secondary side supplies a scaled-down signal to the meter. Suppose an auxiliary feed reports a secondary-side difference of 2 kWh with a documented multiplier of 5. That gives 2 × 5 = 10 kWh on the primary side. Another export already contains that primary value of 10 kWh. Multiplying again gives 50 kWh. Keep raw readings, units, multiplier, conversion status and record version together. A multiplier change in the middle calls for a split at its effective time. This exercise concerns data interpretation. Qualified personnel handle physical metering work.
 
 Give the reporting team three fixtures. Keep the handover intact for a total of three. Repeat the opening row for B twice and expect the same total. Then move A’s end to 14:16 while B still starts at 14:12. Are the four extra minutes clock skew, late paperwork or two channels measuring simultaneously? Have the system flag those four minutes. Nobody needs to invent a plausible number.
 

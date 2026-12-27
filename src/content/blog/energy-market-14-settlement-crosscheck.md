@@ -37,6 +37,11 @@ Now apply the longer-term contract. Each of eight units has a contract price of 
 
 Check by grouping quantities instead. Split the ten day-ahead units into eight covered by contract and two remaining. The eight have already been valued at the buyer's day-ahead price of 400, then reduced by sixty each, leaving 340 per unit. Equivalently, take the contract price of 320, add the buyer's day-ahead price of 400 and subtract the reference price of 380. The eight cost 2,720 yuan. Two more remain at 400 each and one real-time unit at 600. Again the total is 4,120.
 
+Put the calculations side by side. Circle the term that stays the same in both.
+
+- Price differences give 10 × 400 + (11 − 10) × 600 + 8 × (320 − 380) = 4,120 yuan.
+- Volume differences give 8 × (320 + 400 − 380) + (10 − 8) × 400 + (11 − 10) × 600 = 4,120 yuan.
+
 The first worksheet missed twenty yuan on each of eight units, exactly 160. Under our assumptions these methods regroup the same inputs. Use one to check the other. Adding their results together would charge twice for the same business.
 
 ## Leave a useful review note

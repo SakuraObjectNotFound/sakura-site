@@ -31,7 +31,7 @@ Add 1 MW of western load for an hour. The western plant moves from ninety to nin
 
 The increase in system supply cost per unit of extra demand at a specific electrical location gives an intuitive reading of the locational marginal price. Each plant offers a single block here, so a small increment has the same unit cost as a whole MWh. The prices differ by 300 yuan across a single line.
 
-Give each point its own zone and the zonal calculation here would work the same way. Add several points to the western zone and we would need to ask about internal constraints. Zonal pricing applies one price across an area. Nodal pricing can retain differences among locations within it. In a real interconnected grid a load change may alter flows on multiple lines. The nearest plant on a map can be a poor guide to the marginal source.
+Give each point its own zone and the zonal calculation here would work the same way. Add several points to the western zone and we would need to ask about internal constraints. Zonal pricing applies one price across an area. Nodal pricing can retain differences among locations within it. Read the arrow between the two points. Its direction is west to east and the active power carried is 50 MW. That is the line flow we are tracking here. In a real interconnected grid a load change may alter flows on multiple lines. The nearest plant on a map can be a poor guide to the marginal source.
 
 ## Two different gaps
 

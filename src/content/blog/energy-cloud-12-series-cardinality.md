@@ -1,5 +1,5 @@
 ---
-title: "How did four probes fill 5,760 index entries?"
+title: "How did four probes produce 5,760 series keys?"
 description: "Try the event ID as a tag and as a field, then count a day of series keys to see what convenient filtering costs."
 pubDate: "2026-12-27"
 tags: ["Energy cloud", "InfluxDB", "TSM"]
@@ -56,6 +56,7 @@ For a comparison, take two empty test buckets with identical retention. Replay t
 
 ## Sources
 
+- [InfluxDB OSS 2.x · Series keys and points](https://docs.influxdata.com/influxdb/v2/reference/key-concepts/data-elements/)
 - [InfluxDB OSS 2.x · Schema design](https://docs.influxdata.com/influxdb/v2/write-data/best-practices/schema-design/)
 - [InfluxDB OSS 2.x · Resolve high series cardinality](https://docs.influxdata.com/influxdb/v2/write-data/best-practices/resolve-high-cardinality/)
 

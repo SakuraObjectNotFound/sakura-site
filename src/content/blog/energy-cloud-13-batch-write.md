@@ -10,7 +10,7 @@ summaryZh: "用六次到达演算批量写入的等待，再拆开一次部分�
 
 Let’s save a simulated cabinet a few trips. A writer used to submit a database request for every reading. Today it has an envelope for three. Three readings arrive in the first two seconds and the first envelope leaves. Four and five follow. Six arrives late and faces an awkward fact. There will be no seventh reading today.
 
-Surely six should leave with four and five? Exactly. We first need to agree on how many rules can seal an envelope.
+Surely six should leave with four and five? It will if we only count slips. Now add a timer and check whether four and five are still there when six arrives.
 
 ## Set an alarm for the first slip
 

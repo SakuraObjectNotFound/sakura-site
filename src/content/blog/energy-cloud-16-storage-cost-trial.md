@@ -39,7 +39,7 @@ On paper, the service requires two online copies. Each has the sizes shown above
 
 Change the purchasing unit to a minimum 50 GB disk per online copy. Both pay 100 yuan online. The backup difference is all of forty cents. What if B briefly reaches 56 GB during compaction? The stable figure of 24 cannot tell us whether the disk is large enough. A real bill can also include compute, operations, transfer and maintenance. If the old machines stay on rent, the saving may merely postpone expansion.
 
-Leave one calculation for the next trial. Divide each stable online footprint by the shared scalar count. A costs about 331 bytes per reading and B about 198, including the allocated index and recent-write costs in this run. Neither value is an intrinsic property of the engine. Replace a hundred devices with ten thousand reporting less frequently. Even if the scalar count stays fixed, series and index costs can change. Give device count and frequency separate fields on the next input sheet.
+Leave one calculation for the next trial. Take one stable online copy and convert GB to bytes. Count twenty scalar readings per message. For A, 40,000,000,000 ÷ 120,960,000 gives about 331 bytes per reading. Use 24,000,000,000 in the numerator for B and get about 198. Both include the allocated index and recent-write costs in this run. Neither value is an intrinsic property of the engine. Replace a hundred devices with ten thousand reporting less frequently. Even if the scalar count stays fixed, series and index costs can change. Give device count and frequency separate fields on the next input sheet.
 
 ## Invite an old curve back
 

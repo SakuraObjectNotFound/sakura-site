@@ -2,7 +2,7 @@
 import {getCollection} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { postSlug } from '../utils';
-import { tracks,energyPart } from '../data/energy';
+import { tracks,energyPart,inCourseOrder,stepName } from '../data/energy';
 import '../styles/energy.css';
 interface Props {lang:'zh'|'en'}
 const {lang}=Astro.props, zh=lang==='zh';
@@ -12,9 +12,9 @@ const title=t('储能与电力交易','Energy storage & power markets');
 const description=t('从一块电池、一条消息、一张账单出发。先动手算，再读储能设备、云平台与电力交易的双语教程。','Start with a battery, a message or a bill. Try the meter, then read the bilingual series on storage, telemetry and power markets.');
 const articles=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
  .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,...p.data}))
- .sort((a,b)=>a.slug.localeCompare(b.slug));
+ .sort(inCourseOrder);
 const units=tracks.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
-for(const unit of units) if(!unit.rows.length || unit.rows.some((row,i)=>row.part.number!==i+1))throw new Error('Gap in energy series '+unit.key);
+for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row.part.number!==i))throw new Error('Gap in energy series '+unit.key);
 ---
 <BaseLayout {title} {description} {lang}>
  <div class="shell energy-page" data-energy data-lang={lang}>
@@ -52,7 +52,8 @@ for(const unit of units) if(!unit.rows.length || unit.rows.some((row,i)=>row.par
     </figure>
   </div>
   <div class="energy-jumps">
-    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{unit.rows.length}</small></a>)}
+    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>17{t(' 课',' lessons')}</small></a>)}
+    <a href={root+'energy/practice/'}>{t('专项练习 · 51 题','Practice · 51 exercises')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
   </div>
   <div class="energy-find" hidden>
@@ -62,15 +63,16 @@ for(const unit of units) if(!unit.rows.length || unit.rows.some((row,i)=>row.par
   <div class="energy-tracks">
    {units.map((unit,i)=><section id={unit.key} data-series>
     <div class="series-head">
-      <small>{'0'+(i+1)} / {String(unit.rows.length).padStart(2,'0')}</small>
+      <small>{t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
       <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
-      <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从第一篇读起','Start this series')} →</a>
+      <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从零开始','Start from scratch')} →</a>
+      <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/17</a></div>
     </div>
     <ol>
      {unit.rows.map((p,j)=><li id={p.part.id} data-tags={[unit.zh,unit.en,...p.tags,p.description,p.summaryZh??''].join(' ')}>
       <a href={root+'blog/'+p.slug+'/'}>
-        <span>{String(j+1).padStart(2,'0')}</span>
-        <div><b>{p.title}</b><small>{p.description}</small></div><span>↗</span>
+        <span>{stepName(j,zh)}</span>
+        <div><b>{p.title}</b>{j>0&&j<18&&<em data-badge={p.part.id}></em>}<small>{p.description}</small></div><span>↗</span>
       </a>
      </li>)}
     </ol>
@@ -93,4 +95,5 @@ for(const unit of units) if(!unit.rows.length || unit.rows.some((row,i)=>row.par
 </BaseLayout>
 <script>
  import '../scripts/energy';
+ import '../scripts/energy-progress';
 </script>

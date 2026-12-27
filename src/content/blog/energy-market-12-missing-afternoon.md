@@ -58,4 +58,4 @@ The centre can sign beside 75 kW with confidence. Beside 25 kW I would give the 
 
 ## A question to consider
 
-A later check establishes that B opened normally and had fewer customers. A, however, participated in a different event. Apply the original classroom rule again and estimate the change in demand. If it is negative, how could you describe it in one sentence while keeping the estimate distinct from an observation?
+The outage record was filed against the wrong date. B had normal power and opening hours, fewer customers and no other event. A, however, participated in a different event. Apply the original classroom rule again and estimate the change in demand. If it is negative, how could you describe it in one sentence while keeping the estimate distinct from an observation?

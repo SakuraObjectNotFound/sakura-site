@@ -14,7 +14,7 @@ Three numbers from a simulated station add up to 60. The average is 20 kilowatts
 
 ## Give the average a little room
 
-Widen the table. The original view hid the end times. Each row here gives **average active power over its own interval**. Positive is export. Clocks, measurement boundaries and primary-side values agree. Each interval starts where the previous one ends, with no double counting at the seam.
+Widen the table. The original view hid the end times. Each row here gives **average active power over its own interval**. Export is positive and there is no reverse flow during these intervals. Power and meter readings share a clock and measurement point. The primary-side values already reflect the actual power and energy on that line. No further multiplier is needed. Each interval starts where the previous one ends, with no double counting at the seam.
 
 | Start | End | Mean power | Duration | Export |
 | --- | --- | --- | --- | --- |

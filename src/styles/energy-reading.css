@@ -36,3 +36,6 @@ figure.e-plot p,figure.e-plot output{display:block;margin:10px 0 0;font: .94rem/
 @media(max-width:380px){.e-plot .topics{font-size:10px}.e-plot .thermo{font-size:10px}}
 @media print{.energy-recap>*{display:block}.e-plot{break-inside:avoid}}
 .energy-rail~.prose .table-scroll[hidden]{display:none}
+
+.energy-solution{border-block:1px solid var(--desk-line);margin:1.6em 0}
+.energy-solution summary{cursor:pointer;font:650 1rem/1.65 var(--desk-sans);color:var(--desk-green);padding:14px 8px}

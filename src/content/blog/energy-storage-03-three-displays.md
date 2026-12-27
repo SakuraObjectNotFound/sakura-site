@@ -18,7 +18,7 @@ The cafeteria has accepted a booking and will need a few extra electric cookers 
 
 The battery management system, or BMS, follows cell voltages, temperatures and battery current. Measurements and models help estimate remaining charge and report charging and discharging capability. The BMS needs no details of the menu. The middle column is the maximum DC power the battery allows under current conditions.
 
-The power conversion system, or PCS, sits between the DC battery and the AC system. During discharge it converts DC energy into AC energy. During charging the energy flows the other way. The right column gives average measured active power at the AC terminals over this minute. Active power tells us the rate of energy transfer, which we will use to calculate energy.
+The discharging battery supplies direct current (DC), which flows in one direction. The campus uses alternating current (AC), which reverses direction periodically. The power conversion system, or PCS, sits between the two. During discharge it converts DC energy into AC energy. During charging the energy flows the other way. The right column gives average measured active power at the AC terminals over this minute. Active power tells us the rate of energy transfer, which we will use to calculate energy.
 
 Only the third value belongs in the actual AC output field. Real designs may distribute functions among several controllers. A battery might report a current limit alone. Check the field definitions for the particular system.
 
@@ -45,6 +45,8 @@ The 396 kW average over one sixtieth of an hour still gives 6.6 kWh. The 500 kW 
 Add start and end times, the schedule version, the validity period of the limit and the measurement point. The next reader can then tell which figures go together. A question about reduced grid purchases would also require the campus boundary meter and changes in campus consumption.
 
 ## Sources
+
+- [College Physics §20.5, alternating and direct current](https://pressbooks-dev.oer.hawaii.edu/collegephysics/chapter/20-5-alternating-current-versus-direct-current/)
 
 - [Yuxi project filing, battery, conversion and management systems](https://www.yuxi.gov.cn/u/cms/yxszfxxgk/202504/03112712jzly.pdf#page=57)
 - [Qingxin project filing, converters, energy management and scheduling](https://www.qingxin.gov.cn/attachment/0/186/186313/1618389.pdf#page=18)

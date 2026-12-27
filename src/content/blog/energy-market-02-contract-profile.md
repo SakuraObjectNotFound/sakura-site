@@ -30,7 +30,7 @@ Page one tells us that twelve times 360 gives an energy charge of 4,320 yuan for
 
 For A the differences are −1, −1, 0 and +2 MWh. They sum to zero. In money we credit 200 and 240 yuan in the first two hours, then charge 1,200 in the last. The net addition is 760 yuan, bringing A to 5,080.
 
-B covers the first two hours exactly. It bought one extra counter in hour three and one too few in hour four. The charge exceeds the credit by 200 yuan, bringing B to 4,520. Check the 560 yuan difference by following the two counters. The move from the 200 slot to the 400 slot accounts for 200. The move from 240 to 600 accounts for 360.
+B covers the first two hours exactly. In hour three, use is three against a contract for four. The difference of 3 − 4 = −1 earns a 400 yuan credit. In hour four, use is five against four. The difference of 5 − 4 = 1 costs 600 yuan. The net increase of 200 yuan brings B to 4,520. Check the 560 yuan difference by following the two counters. The move from the 200 slot to the 400 slot accounts for 200. The move from 240 to 600 accounts for 360.
 
 Try a flat 350 yuan in all four hours. Each contract's charges and credits cancel. Varying hourly prices brought the difference to light. Before those prices were known, nobody had the benefit of today's completed table.
 

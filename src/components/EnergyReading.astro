@@ -1,6 +1,6 @@
 ---
 import EnergyPlot from './EnergyPlot.astro';
-import {tracks,energyPart} from '../data/energy';
+import {tracks,energyPart,stepName} from '../data/energy';
 import '../styles/energy-reading.css';
 interface Props {slug:string;zh:boolean}
 const {slug,zh}=Astro.props;
@@ -9,8 +9,10 @@ const track=tracks.find(t=>t.key===part.key)!;
 const root=zh?'/zh/':'/';
 ---
 <nav class="energy-rail" aria-label={zh?'这篇课文':'Lesson shortcuts'}>
-  <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {part.number}/17</a>
-  <a href="#energy-recap">{zh?'图解复盘':'Review'} ↓</a>
+  <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {stepName(part.number,zh)}{part.number>0&&part.number<18?" / 17":""}</a>
+  {part.number===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'试做第一题':'Try the first exercise'} →</a>}
+  {part.number>0&&part.number<18&&<a href="#energy-check">{zh?'做一道题':'Try a question'} ↓</a>}
+  <a href="#energy-recap" >{zh?'图解复盘':'Review'} ↓</a>
 </nav>
 <EnergyPlot id={part.id} {zh}/>
 <script>

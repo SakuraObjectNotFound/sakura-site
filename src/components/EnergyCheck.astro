@@ -1,0 +1,60 @@
+---
+import checks from '../data/energy-checks.json';
+import {tracks,energyPart} from '../data/energy';
+interface Props {slug:string;zh:boolean;standalone?:boolean}
+const {slug,zh,standalone}=Astro.props;
+const root=zh?'/zh/':'/';
+const part=energyPart(slug)!;
+const track=tracks.find(x=>x.key===part.key)!;
+const lang=zh?0:1;
+const t=(a:string,b:string)=>zh?a:b;
+type Q={ask:string[];choices?:string[][];unit?:string[];answer:number;hint:string[];why:string[]};
+const q:Q=checks[part.id as keyof typeof checks];
+---
+{q&&<section id={standalone?undefined:'energy-check'} class="e-test" data-check={part.id} data-correct={q.answer}>
+ <div class="test-caption"><strong>{zh?track.zh:track.en} · {part.number}/17</strong>
+  {!standalone&&<a href={root+'energy/practice/#'+part.id}>{t('专项练习','Practice room')} →</a>}
+ </div>
+ <form autocomplete="off">
+  <fieldset>
+    <legend>{q.ask[lang]}</legend>
+    {q.choices?q.choices.map((opt,i)=><label class="e-option"><input type="radio" name="option" value={i}/>{opt[lang]}</label>):
+    <label class="e-number">{t('答案','Answer')} <input type="text" inputmode="decimal" name="n" maxlength="26" placeholder={t('只填数字','Number only')}/>{q.unit?.[lang]}</label>}
+  </fieldset>
+  <details><summary>{t('想看一点提示','Get a hint')}</summary><p>{q.hint[lang]}</p></details>
+  <div class="test-actions">
+   <button type="submit" disabled>{t('核对答案','Check answer')}</button>
+   <button type="button" data-reveal hidden>{t('看解法，稍后重做','See solution and retry later')}</button>
+   <button type="button" data-retry hidden>{t('重新做','Try again')}</button>
+  </div>
+ </form>
+ <div role="status"><strong data-result></strong><p data-why hidden>{q.why[lang]}</p></div>
+ {(!standalone)&&<small data-local>{t('进度保存在本浏览器，中英文共用。','Progress stays in this browser and follows you across languages.')}</small>}
+ <noscript>{t('请启用 JavaScript 核对本题。','Enable JavaScript for feedback.')}</noscript>
+</section>}
+<script>
+ import '../scripts/energy-check';
+</script>
+<style>
+ .e-test{padding:clamp(16px,3vw,28px);font:1rem/1.65 var(--desk-sans);color:var(--desk-ink);background:var(--desk-side);border-inline-start:4px solid var(--desk-green);scroll-margin-top:106px;overflow-wrap:anywhere}
+ .e-test [hidden]{display:none}
+ .test-caption,.test-actions,.e-number{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+ .test-caption{justify-content:space-between;color:var(--desk-green)}
+ a,summary{font-weight:600;color:var(--desk-green);cursor:pointer;text-underline-offset:3px}
+ fieldset,legend{padding:0;border:none;min-inline-size:0;margin:0}
+ fieldset{margin:14px 0}
+ legend{font-weight:580;font-size:1.08rem;padding-bottom:16px}
+ .e-option{display:flex;align-items:baseline;gap:.6rem;padding:10px 12px;margin-bottom:6px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:7px;cursor:pointer}
+ .e-option:has(:checked){border-color:var(--desk-green)}
+ input[type=radio]{accent-color:var(--desk-green);flex:none}
+ .e-number input,button{color:inherit;font:inherit;padding:8px 13px;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:7px;min-height:44px}
+ .e-number input{width:min(55%,190px);min-width:80px}
+ .test-actions{margin-block:14px}
+ button{cursor:pointer;font-weight:600}
+ button[type=submit]{background:#166657;color:white;border-color:#166657}
+ button:disabled{cursor:default;opacity:.6}
+ p{margin:8px 0}
+ [data-result]{color:var(--desk-green)}
+ [data-result].miss{color:var(--desk-red)}
+ small{display:block;margin-top:12px;color:var(--desk-dim)}
+</style>

@@ -6,6 +6,7 @@ import AiReadingTrail from '../components/AiReadingTrail.astro';
 import EnergyTrail from '../components/EnergyTrail.astro';
 import {energyPart} from '../data/energy';
 import LessonMap from '../components/LessonMap.astro';
+import EnergyCheck from '../components/EnergyCheck.astro';
 import EnergyReading from '../components/EnergyReading.astro';
 import ReaderFigure from '../components/ReaderFigure.astro';
 import LessonLink from '../components/LessonLink.astro';
@@ -131,6 +132,7 @@ const jsonLd = {
         {tool && <a class="post-practice" href={base+'/tool/'+tool.id+'/'}>{zh?'打开工具':'Open tool'} · {tool.title[zh?0:1]} →</a>}
         {!lesson && <LessonLink {lang} href={'blog/'+slug+'/'} practice={matched.length>0}/> }
         {ai&&!lesson&&<AiReadingTrail {slug} {zh}/>}
+        {energy&&energy.number>0&&energy.number<18&&<EnergyCheck {slug} {zh}/>}
         {energy&&<EnergyTrail {slug} {zh}/>}
         <QuestionDraft lang={lang} mode="article" title={title}/>
         <footer class="post-credit">

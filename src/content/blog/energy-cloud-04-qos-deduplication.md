@@ -42,7 +42,7 @@ Process these five slips in order. Read the last column too. All five come from 
 |4|8|18|Inlet|
 |5|7|18|Outlet|
 
-Create a ticket for the first. The second has identical identity and content. Record a repeat arrival and return the existing ticket number. The third has the same words but a new sequence. The fourth changes the boot number. Each gets a ticket. The fifth is awkward. One identity now has two meanings. Keep both payloads for review and leave the old ticket alone. Three tickets, one repeat and one conflict account for five arrivals.
+Enter `A/7/18` for the first slip, using cabinet, boot and sequence in that order. The 1 in the left column records arrival order and stays out of the ID. Create a ticket. The second has identical identity and content. Record a repeat arrival and return the existing ticket number. The third has the same words but a new sequence. The fourth changes the boot number. Each gets a ticket. The fifth is awkward. One identity now has two meanings. Keep both payloads for review and leave the old ticket alone. Three tickets, one repeat and one conflict account for five arrivals.
 
 Two writers can both check the ledger before either inserts a row. Give the database a unique constraint over those three fields and commit the identity and ticket together. On a duplicate, read the stored content for comparison. We’re only creating tickets in this database. Sending a text message outside it would also require tracking the outgoing job and the identifier accepted by that service.
 

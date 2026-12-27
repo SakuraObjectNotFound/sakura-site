@@ -37,7 +37,7 @@ The grid company provides transmission and distribution, manages metering data a
 
 ## Leave just one line on the bill
 
-Convert 880 kWh to 0.88 MWh. Suppose the retail energy price stays at 420 yuan per MWh throughout the day. The charge is 369.60 yuan. Using the workshop figure would understate it by 25.20 yuan. If the calculation comes to 369,600 yuan, check the column headings. Someone multiplied a quantity in kWh by a price per MWh.
+The rate is per megawatt-hour (MWh). Each MWh contains 1,000 kilowatt-hours (kWh), so divide the gate total of 880 kWh by 1,000 to obtain 0.88 MWh. Suppose the retail energy price stays at 420 yuan per MWh throughout the day. The charge is 369.60 yuan. Using the workshop figure would understate it by 25.20 yuan. If the calculation comes to 369,600 yuan, check the column headings. Someone multiplied a quantity in kWh by a price per MWh.
 
 We have reconstructed only the energy charge. A real bill includes other items such as transmission and distribution, governed by local policy and contract terms. An average obtained by dividing the bill by consumption depends on which charges made it into the numerator.
 

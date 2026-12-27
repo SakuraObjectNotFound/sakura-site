@@ -16,7 +16,7 @@ Let it stand there for a moment. We need to open the bill and find where that th
 
 Energy purchased and a charge based on capacity or demand answer different questions. China’s NDRC circular 526 of 2023 discusses single-part and two-part pricing and demand charges. It took effect on 1 June 2023. We use it as historical background for the terminology. For a particular customer today, identify the region, applicable tariff for the billing period, contract and actual statement.
 
-Invent a simple contract. Each month take the highest average import power at the grid connection over fixed fifteen-minute windows. Charge 30 yuan per kilowatt per month on that value. No minimum billing demand or other constraints. Windows start on the quarter hour and do not slide. Changing any of those terms could change the exercise. In particular, a capacity-based charge would need a different calculation.
+Invent a simple contract. Each month take the highest average import power at the grid connection over fixed fifteen-minute windows. Charge 30 yuan per kilowatt per month on that value. No minimum billing demand or other constraints. Each hour has four fixed windows starting at minutes 00, 15, 30 and 45. They meet at the edges without overlapping. Changing any of those terms could change the exercise. In particular, a capacity-based charge would need a different calculation.
 
 ## Find the winner in four readings
 

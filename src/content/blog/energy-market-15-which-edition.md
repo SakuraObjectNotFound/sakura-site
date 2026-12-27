@@ -42,7 +42,13 @@ Keep that old row if the question is why someone reported 6,600 at ten. To check
 
 The third card contains a deceptively familiar word. The Chinese National Energy Administration issued its basic disclosure rules in January 2024. Cover the definitions of the three categories. Which would you forward to a friend who does not participate in the power market?
 
-The first two are easy to confuse. 公众信息 is for the general public. 公开信息 is open to relevant market members. 特定信息 is for specified members. The NEA’s February 2024 explanation points to tables grouped by six types of disclosing entity. Find the entity, the precise item and its audience, then check applicable local procedures. Between reading a row on a platform and posting it on a public website sits a column defining its audience.
+| Category | Intended audience |
+| --- | --- |
+| 公众信息 | General public |
+| 公开信息 | Relevant market members |
+| 特定信息 | Specified market members |
+
+The first two are easy to confuse. Find your friend in the right column. A friend outside the market still belongs to the general public. The NEA’s February 2024 explanation points to tables grouped by six types of disclosing entity. Find the entity, the precise item and its audience, then check applicable local procedures. Between reading a row on a platform and posting it on a public website sits a column defining its audience.
 
 The three invented rows are enough to teach the correction. For a real review, retain source links, original attachments, publication times, replacement relationships and conclusions within authorized boundaries. Check for later revisions. One small line fits on all three cards, recording the date through which the search was made.
 

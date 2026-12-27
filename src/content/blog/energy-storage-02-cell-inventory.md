@@ -26,7 +26,7 @@ Count back up. Eight times sixteen makes 128 cells per string. Two strings give 
 
 The directory gives quantities. Voltage and charge capacity require information about the grouping. We will read a fictional specification and calculate nominal values only. Real products have their own electrical arrangements.
 
-Assume a nominal cell voltage of 3.2 volts and a rated capacity of 100 ampere-hours. Ampere-hours measure charge. Multiply by nominal voltage to estimate nominal energy. One cell gives 320 watt-hours. The 512 cells give 163,840 watt-hours, or 163.84 kWh.
+Assume a nominal cell voltage of 3.2 volts (V) and a rated capacity of 100 ampere-hours (Ah). Ampere-hours measure charge. Multiply by nominal voltage to estimate nominal energy. One cell gives 3.2 × 100 = 320 watt-hours (Wh). There are 1,000 Wh in a kWh, so the table shows 320 ÷ 1,000 = 0.32 kWh per cell. The 512 cells give 163,840 watt-hours, or 163.84 kWh.
 
 Take a second route. The sixteen cells in a module are in series. The same current passes through each, so voltages add while ideal charge capacity stays at 100 Ah. The eight modules are also in series.
 

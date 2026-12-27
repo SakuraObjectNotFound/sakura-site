@@ -34,6 +34,16 @@ Second, keep 01:59 through 02:01 and select B in the cabinet variable. Read the 
 
 Third, keep querying A’s one point. Add a panel transformation keeping only temperatures strictly greater than 26. First check the query response. There’s 26. Now look at Data in the inspector. It shows data after transformations, leaving an empty table here. Change the condition to greater than or equal to 26 or temporarily remove that transformation in the test copy. Does the row return?
 
+Keep two counts on paper. Every query starts at 01:59 and returns raw temperature rows. With no temperature transformation, keep every row.
+
+|Cabinet|Stop|Temperature filter|Response rows|Rows after transformation|
+|---|---|---|---|---|
+|A|02:00|None|0|0|
+|A|02:01|None|1|1|
+|B|02:01|None|0|0|
+|A|02:01|Above 26 °C|1|0|
+|A|02:01|At least 26 °C|1|1|
+
 Run these trials separately, starting each from a known one-row result. Changing the time, variable and transformation together could bring the chart back without telling us what needs fixing tomorrow.
 
 ## A row of data and still no line

@@ -14,9 +14,9 @@ Leave some room there. Two people might have read the label correctly and writte
 
 ## Read the letters on either side of the slash
 
-A watt measures power, the rate at which energy moves. A megawatt equals a thousand kilowatts, the unit familiar from appliance labels. Assume the battery can deliver up to two megawatts continuously at the school. A request for three would exceed that rating even with a full battery.
+A watt (W) measures power, the rate at which energy moves. A megawatt (MW) equals a thousand kilowatts (kW), the unit familiar from appliance labels. Assume the battery can deliver up to two megawatts continuously at the school. A request for three would exceed that rating even with a full battery.
 
-Multiply power by time to get energy. A kilowatt sustained for an hour delivers one kilowatt-hour. Four megawatt-hours equal 4,000 kilowatt-hours. For this exercise that is the entire energy initially available to the school, after losses on the way. We measure both quantities at the same point.
+Multiply steady power by time to get energy. The h in kWh and MWh stands for hours. A kilowatt sustained for an hour delivers one kilowatt-hour. Four megawatt-hours equal 4,000 kilowatt-hours. For this exercise that is the entire energy initially available to the school, after losses on the way. We measure both quantities at the same point.
 
 At two megawatts, four megawatt-hours divided by two megawatts gives two hours. This is the duration at rated power. The US Energy Information Administration also divides energy capacity by power capacity for its battery statistics. The slash on a project label often separates two specifications. To get hours, divide the number on the right by the one on the left. Read it as ordinary division in printed order and even the units come out backwards.
 

@@ -22,9 +22,9 @@ Change one input. If the device insists on MQTT 5.0 QoS 2 publications, RabbitMQ
 
 ## The backend already reads queues
 
-In round two the backend can change. The cabinet still uses MQTT 5.0 at QoS 1. The writers and auditor can all use AMQP 0-9-1 as existing workers do. Draw a RabbitMQ exchange. Its job is to route messages to queues according to bindings.
+In round two the backend can change. The cabinet still uses MQTT 5.0 at QoS 1. The writers and auditor can use AMQP 0-9-1, the messaging protocol already in use at the backend. Draw one box for a RabbitMQ exchange and two queues beside it. The exchange routes messages. The queues hold them for the workers. Draw a line from the exchange to a queue. This binding needs a rule. Which readings should go that way?
 
-The plugin maps this simple topic to `demo.A.temp`. In the same virtual host, bind a writing queue and a checking queue to the plugin’s topic exchange with that routing key before publishing. Both writers consume the writing queue. The auditor consumes the other queue alone. Assume correct permissions and routing, with each delivery handled successfully once. Six publications give each queue six messages, six for the writers together and six for the auditor.
+The plugin maps this simple topic to `demo.A.temp`. Enclose the exchange and queues in a circle for one virtual host, a logical division within RabbitMQ. Inside it, bind a writing queue and a checking queue to the plugin’s topic exchange with that routing key before publishing. Both writers consume the writing queue. The auditor consumes the other queue alone. Assume correct permissions and routing, with each delivery handled successfully once. Six publications give each queue six messages, six for the writers together and six for the auditor.
 
 The receiving arrangement changed. Give each writer its own queue with the same binding and you have six extra writing jobs. Put the auditor on the writing queue and it takes work away from the writers. Count queues before counting machines.
 
@@ -40,6 +40,7 @@ Round one froze the subscriptions, round two allowed backend changes and round t
 
 ## Sources
 
+- [RabbitMQ 4.2 · Exchanges and bindings](https://www.rabbitmq.com/docs/4.2/exchanges)
 - [RabbitMQ 4.2 · MQTT Plugin and limitations](https://www.rabbitmq.com/docs/4.2/mqtt)
 - [RabbitMQ 4.2 · Consumer Acknowledgements and Publisher Confirms](https://www.rabbitmq.com/docs/4.2/confirms)
 - [EMQX · MQTT Shared Subscription](https://docs.emqx.com/en/emqx/latest/get-started/messaging/mqtt-shared-subscription.html)

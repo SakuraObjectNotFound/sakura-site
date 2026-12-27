@@ -60,4 +60,4 @@ A glass of water and 2,000 fewer sheets in the first pile. What a picture. If my
 
 ## A question to consider
 
-After 10:10 keep admitting 30 per second but acknowledge only 20 per second for two minutes before recovering to 60. Add a row for 10:12 and work out the new empty time. If admission also falls to 20 for those two minutes, how much extra space will the source need?
+After 10:10 keep admitting 30 per second but acknowledge only 20 per second for two minutes before recovering to 60. Add a row for 10:12 and work out the new empty time. In a separate trial the source still produces 30 records per second for those two minutes but only 20 per second enter the queue. How many extra records must the source hold?

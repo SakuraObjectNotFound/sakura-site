@@ -14,7 +14,7 @@ The short assignment calls for 12 kW throughout those ten seconds. Once you calc
 
 ## What earned the score?
 
-State of health, or SOH, describes capability relative to a reference state. The scoring rule tells us which capability. These files use capacity retention relative to each battery’s own initial measured capacity. Both tests use the same temperature, discharge rate and start and end conditions.
+State of health, or SOH, describes capability relative to a reference state. The scoring rule tells us which capability. These files use capacity retention relative to each battery’s own initial measured capacity. Both tests use the same temperature, discharge rate and start and end conditions. Here we express the rate as a current relative to a reference capacity. With an initial 100 Ah as the reference, a 50 A discharge is 0.5C.
 
 A and B both measured 100 Ah initially and 90 Ah recently. Ninety divided by a hundred gives 90% for each. Ampere-hours measure charge. If both were full this morning, their state of charge could read 100% while the health scores stayed at 90%.
 
@@ -22,7 +22,7 @@ The choice of reference matters. Suppose the initial test gave 100 Ah but the na
 
 ## Let those ten seconds fill the page
 
-A separate record covers power. Both batteries start at the same state of charge and temperature. The figures describe power sustainable for ten seconds at the battery system’s DC terminals under those conditions. All numbers are simulated.
+A separate record covers power. Both batteries start at the same state of charge and temperature. The task and the tests share those starting conditions and the same DC terminals. The table lists the maximum power sustainable for ten seconds under those conditions. All numbers are simulated.
 
 | Measure | A | B |
 | --- | --- | --- |

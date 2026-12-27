@@ -26,7 +26,7 @@ First save the statement and then queue the notification. Suppose the process ex
 
 Reverse the order. A fast reader follows the link before the statement commits. A rollback could leave the link broken next week. Changing the order cannot close the gap between two independent systems.
 
-A transactional outbox stores the statement version and the intention to notify in one local database transaction. Both commit or both roll back. Assume a unique constraint on site, period, document kind and version. Constrain notifications by version, channel, recipient identity and business request ID. The original request must have a stable identity across reruns. Start two workers together and inspect the tables. Expect one statement version and one outbox row. A separate process handles delivery.
+A transactional outbox stores the statement version and the intention to notify in one local database transaction. Both commit or both roll back. Assume a unique constraint on site, period, document kind and version. Enforce a unique combination of statement version ID, channel, recipient identity and business request ID for each notification. The version ID must identify a particular document, such as `B11 / version 1`. A bare 1 could also mean the first version of a different statement. The original request must have a stable identity across reruns. Start two workers together and inspect the tables. Expect one statement version and one outbox row. A separate process handles delivery.
 
 ## The hardest minute
 

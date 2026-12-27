@@ -26,7 +26,9 @@ Our simulated facility has a rated discharge power of 2 MW. Take a 24-hour day f
 
 Merging the two morning records gives an interruption from 08:00 to 10:30, or two and a half hours. Keep both durations for an analysis of causes. For whole-site service loss, deduct 09:30 to 10:00 only once.
 
-The paper method also works for records crossing midnight. Clip each ticket to today’s window and sort by start time. When the next ticket starts before the current interval ends, keep the later of the two end times. A short ticket entirely inside another should never move the end backwards.
+The paper method also works for records crossing midnight. Clip each ticket to today’s window and sort by start time. Write the first interval in the margin. If the next ticket starts at or before that interval’s end, keep the later of the two end times in the margin. If it starts later, record the completed interval and begin a new one.
+
+Try inserting a short ticket from 08:30 to 09:00 between the original two. Your margin still reads 08:00 to 10:00. Compare the 09:30 start with that 10:00 end. Using only the preceding ticket’s 09:00 end would invent a half-hour gap.
 
 ## Where do the evening hours belong?
 

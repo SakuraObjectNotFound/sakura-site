@@ -23,9 +23,9 @@ demo/A/inlet/temperature
 {"seq":41,"at":"2025-07-01T02:00:00Z","celsius":26}
 ```
 
-The first line is the topic and the second is the payload. Keeping them separate lets a subscriber select a topic before it has to interpret a reading. Sequence number 41 is local to our exercise. The Z on the timestamp means UTC. This 26 is a simulated measurement. The remote displayed a setting. The units agree even if you put the value in the wrong box.
+The first line names the topic. The second is the message content, or payload, written in JSON. Read `seq` as the sequence number, `at` as the sampling time and `celsius` as the temperature in degrees Celsius. Keeping them separate lets a subscriber select a topic before it has to interpret a reading. Sequence number 41 is local to our exercise. The Z on the timestamp indicates Coordinated Universal Time (UTC). This 26 is a simulated measurement. The remote displayed a setting. The units agree even if you put the value in the wrong box.
 
-Use MQTT 5.0 with EMQX as the broker, the program that receives and routes messages. Have a recorder connect, subscribe to that exact topic and wait for confirmation of a successful subscription. Then have another program publish. Give each a different client ID, keep both connected and leave retained publishing off. The order matters. We’d hate to finish calling out the readings while the recorder is still pulling up a chair.
+The programs agree on rules for exchanging messages. We’ll use a protocol called MQTT, version 5.0, with EMQX as the broker, the program that receives and routes messages. Have a recorder connect, subscribe to that exact topic and wait for confirmation of a successful subscription. Then have another program publish. Give each a different client ID, keep both connected and leave retained publishing off. The order matters. We’d hate to finish calling out the readings while the recorder is still pulling up a chair.
 
 ## Put each receipt where it belongs
 
@@ -37,7 +37,7 @@ Suppose the publisher reports completion. Leave the pencil down for a moment. He
 
 The topic, sequence number and value agree. Tick the first box. The sample was taken on the hour and logged three seconds later. To blame the network for all three seconds, we’d need to check both clocks, any queues along the way and when the program writes its log.
 
-Let the recorder also write to a test bucket in InfluxDB OSS 2.x. Group these points in a measurement called `air`, use the cabinet and position for filtering, and store temperature and sequence number as fields. Use the sampling time as the point timestamp. Query that cabinet and position from one minute before the hour to one minute after it. Here’s a simplified, simulated view of the result.
+Have the recorder save the samples in a time series database, InfluxDB OSS 2.x. It groups data in containers called buckets. Pick a test bucket just for this exercise. Group these points in a measurement called `air`, use the cabinet and position for filtering, and store temperature and sequence number as fields. Use the sampling time as the point timestamp. Query that cabinet and position from one minute before the hour to one minute after it. Here’s a simplified, simulated view of the result.
 
 |Sample time (UTC)|Cabinet|Position|Sequence|Temperature (°C)|
 |---|---|---|---|---|
@@ -59,6 +59,7 @@ Add a second sample to the exercise, 27 °C at 02:12 from the same location, seq
 
 ## Sources
 
+- [EMQX · MQTT clients, topics and brokers](https://docs.emqx.com/en/emqx/latest/get-started/messaging/mqtt-concepts.html)
 - [EMQX · Publish and Subscribe](https://docs.emqx.com/en/emqx/latest/get-started/publish-subscribe.html)
 - [InfluxDB OSS 2.x · Line protocol](https://docs.influxdata.com/influxdb/v2/reference/syntax/line-protocol/)
 - [Grafana · Use dashboards](https://grafana.com/docs/grafana/latest/visualizations/dashboards/use-dashboards/)

@@ -10,6 +10,7 @@ export function navigation(zh: boolean) {
     firstCode:item('learn/#coding','code-xml','Python 起步','Python basics','学编程 Python 入门 编程起步 coding basics'),
     science:item('learn/#science','flask-conical','生活实验','Everyday labs','科普 手机 照片 定位 science'),
     bookclub:item('learn/#reading','book-open','共读与讨论','Read together','故事 共读 读后有感 reading club'),
+    energyPractice:item('energy/practice/','list-checks','储能与电力交易专项练习','Energy practice','储能 练习 测验 计算 电力交易 题库 云平台 MQTT energy quiz exercises'),
     energy:item('energy/','lightbulb','储能与电力交易','Energy','储能 设备 电力交易 能源 云平台 MQTT SOC 电价 现货 电力市场 电网 光储 充放电 energy storage power trading electricity battery EMS BMS PCS'),
     blog:item('blog/','newspaper','技术文章','Tech','博客 技术 Java blog articles'),
     ai:item('ai/','sparkles','AI 专栏','AI','人工智能 资讯 AI Desk'),
