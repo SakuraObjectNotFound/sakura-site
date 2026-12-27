@@ -57,7 +57,7 @@ const shelves = shelf ? [shelf] : readingShelves;
           <a href={shelf ? forumHref(lang, s.id) : home + 'shelf/' + s.id + '/'}>{shelf ? zh ? '进入本栏讨论' : 'Discuss this shelf' : zh ? `查看全部 ${group.length} 篇` : `Browse all ${group.length}`} →</a>
         </div>
         <ul class:list={['catalogue-list', { 'catalogue-preview': !shelf }]}>
-          {(shelf ? group : preview).map(row => <li><a href={row.href}>
+          {(shelf ? group : preview).map(row => <li><a href={row.href} data-alternate={shelf?row.alternate:undefined}>
             <strong>{row.title}</strong>
             <span>{row.description}</span>
             <small>{row.author} · {row.signal} · {row.action} →</small>

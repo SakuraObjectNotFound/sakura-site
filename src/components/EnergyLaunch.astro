@@ -1,0 +1,68 @@
+---
+import Icon from './Icon.astro';
+interface Props {zh:boolean}
+const {zh}=Astro.props;
+const root=zh?'/zh/':'/';
+const t=(cn:string,en:string)=>zh?cn:en;
+---
+<nav class="power-path" aria-label={t('储能与电力交易','Storage & power markets')}>
+ <a href={root+'energy/'} class="power-path-start">
+  <svg viewBox="0 0 74 52" width="74" height="52" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+   <path d="M1 47H73M10 47V20L28 9l18 11v27M7 21 28 7l21 14M15 45V26h14v19" />
+   <path d="M19 31h6m-6 5h6m-6 5h6M35 26h5v5h-5z"/>
+   <rect x="41" y="22" width="25" height="25" rx="3" fill="#91cdb9"/>
+   <path fill="#ffda81" d="m55 24-8 12h6l-2 8 9-12h-6z"/><path d="M58 16v-4M63 17l4-4M52 17l-3-4"/>
+  </svg>
+  <span><strong>{t('储能与电力交易','Storage & power markets')}</strong><small>{t('从看懂第一张铭牌开始','Start by reading a battery label')}</small></span>
+ </a>
+ <a class="power-path-project" data-site-launch href={root+'energy/station/'}>
+   <span><strong>{t('接手一座电站','Run a storage project')}</strong><small>{t('选设备、查消息、核算一个月的账','Size a battery, trace a reading and check a bill')}</small></span>
+   <Icon name="arrow-right" size={18}/>
+ </a>
+ <a href={root+'tool/energy/'}><Icon name="calculator" size={18}/>{t('储能计算器','Calculators')}</a>
+</nav>
+<script>
+ import {steps,sites} from '../data/station-cases.js';
+ const link=document.querySelector<HTMLAnchorElement>('[data-site-launch]')!;
+ const label=link.querySelector('strong')!,hint=link.querySelector('small')!;
+ const original=[label.textContent,hint.textContent];
+ const lang=document.documentElement.lang.startsWith('zh')?0:1;
+ function refresh(){
+  try{
+   const last=localStorage.getItem('station:last');
+   const site=sites.find(s=>s.id===last);
+   const draft=site&&JSON.parse(localStorage.getItem('station:1:'+last)||'null');
+   if(!draft||!steps[draft.page]||!Object.keys(draft.entries).length){
+    label.textContent=original[0];hint.textContent=original[1];link.hash='';return;
+   }
+   const done=draft.checked.length===6;
+   label.textContent=(done?['回顾','Review ']:['继续','Resume '])[lang]+site.name[lang];
+   hint.textContent=steps[draft.page][lang]+' · '+draft.checked.length+' / 6';
+   link.hash='step-'+(draft.page+1);
+  }catch{}
+ }
+ window.addEventListener('pageshow',refresh);
+ window.addEventListener('storage',refresh);
+ refresh();
+</script>
+<style>
+ .power-path{display:grid;grid-template-columns:1fr 1.1fr auto;align-items:stretch;background:var(--desk-side);margin:14px 0 26px;border-block:1px solid var(--desk-line);font:600 1rem/1.5 var(--desk-sans)}
+ .power-path a{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;text-decoration:none;color:var(--desk-green);min-height:45px}
+ .power-path a:first-child{justify-content:start}
+ .power-path a+a{border-left:1px solid var(--desk-line)}
+ .power-path a:hover{background:var(--desk-tint)}
+ .power-path small{display:block;font-weight:450;font-size:.9rem;color:var(--desk-text);margin-top:3px}
+ .power-path svg{flex:none}
+ @media(max-width:880px){
+  .power-path{grid-template-columns:1fr auto}
+  .power-path a{padding:10px 12px;font-size:.94rem}
+  .power-path-start{grid-column:1/-1;border-bottom:1px solid var(--desk-line)}
+  .power-path a.power-path-project{border:0}
+  .power-path .power-path-project small{font-size:.83rem}
+ }
+ @media(max-width:520px){
+  .power-path a:last-child{flex-direction:column;justify-content:center;font-size:.84rem;gap:4px}
+  .power-path-start svg{width:56px}
+  .power-path a{padding:9px 10px;gap:6px}
+ }
+</style>

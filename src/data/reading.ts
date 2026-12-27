@@ -26,6 +26,7 @@ export function catalogueEntry(entry: CollectionEntry<'reading'>, lang: ReadingL
     action: d.publicDomain
       ? excerpt ? (zh ? '阅读选段' : 'Read passage') : (zh ? '阅读全文' : 'Read full text')
       : d.category === 'technology' ? (zh ? '阅读文章' : 'Read article') : (zh ? '查看导读' : 'Read guide'),
+    alternate: zh ? d.titleEn+' '+d.bylineEn : d.titleZh+' '+d.bylineZh,
     title: lang === 'zh' ? d.titleZh : d.titleEn,
     author: lang === 'zh' ? d.bylineZh : d.bylineEn,
     description: lang === 'zh' ? d.descriptionZh : d.descriptionEn,

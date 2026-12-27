@@ -10,6 +10,8 @@ export function navigation(zh: boolean) {
     firstCode:item('learn/#coding','code-xml','Python 起步','Python basics','学编程 Python 入门 编程起步 coding basics'),
     science:item('learn/#science','flask-conical','生活实验','Everyday labs','科普 手机 照片 定位 science'),
     bookclub:item('learn/#reading','book-open','共读与讨论','Read together','故事 共读 读后有感 reading club'),
+    station:item('energy/station/','lightbulb','工商业储能电站实战','Commercial storage project','电站 储能项目 整站实战 储能实训 工商业储能 南桥冷库 北港织造厂 BESS battery site energy project load sizing 设备选型 电费结算 需量 削峰 收益 dispatch settlement'),
+    powerTools:item('tool/energy/','calculator','储能计算器','Energy calculators','电费计算 总表 电力 需量计算 削峰 电站工具 样本 功率 充放电工具 energy tools kWh'),
     energyProjects:item('energy/projects/','list-checks','储能与电力综合实训','Energy projects','储能 供电 云平台 电力交易 对账 图书馆 小剧场 冰场 交班 实训 练习 综合实训 换场景 worksheet project handover rink theater bill storage energy'),
     energyPractice:item('energy/practice/','list-checks','储能与电力交易专项练习','Energy practice','储能 练习 测验 计算 电力交易 题库 云平台 MQTT energy quiz exercises'),
     energy:item('energy/','lightbulb','储能与电力交易','Energy','储能 设备 电力交易 能源 云平台 MQTT SOC 电价 现货 电力市场 电网 光储 充放电 energy storage power trading electricity battery EMS BMS PCS'),

@@ -139,11 +139,12 @@ const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'i
           <label><input type="checkbox" data-differences aria-controls="lab-aligned-rows" />{t('只看差异','Differences only')}</label>
         </div>
         <p data-alignment-count role="status"></p>
+        <div class="method-legend"><span data-method-a></span><span data-method-b></span></div>
         <table id="lab-aligned-rows" aria-labelledby="lab-alignment-title">
           <thead><tr>
             <th scope="col">{t('输入','Input')}</th>
-            <th scope="col" data-method-a></th>
-            <th scope="col" data-method-b></th>
+            <th scope="col">A</th>
+            <th scope="col">B</th>
           </tr></thead>
           <tbody></tbody>
         </table>
@@ -187,4 +188,8 @@ const helper = family === 'ai-onnx' ? 'onnx_lab.py' : family === 'ai-wheel' ? 'i
   .lab-setup li { margin-block:.6rem; }
   .lab-setup pre { white-space:pre-wrap; }
   .lab-setup a { text-decoration:underline; margin-inline-end:.4rem; }
+</style>
+
+<style>
+ .method-legend{display:flex;gap:5px 22px;flex-wrap:wrap;margin:10px 0;font-size:.94rem;font-weight:600;overflow-wrap:anywhere}
 </style>

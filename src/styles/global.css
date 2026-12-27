@@ -29,7 +29,7 @@ html:not(.js) :is(.front-search, [data-search-box], [data-article-kind]) { displ
   --accent-soft: #f1ded3;
   --accent-2: var(--pine);
   --pine: #22463a;
-  --gold: #96702a;
+  --gold: #825d1c;
 
   /* Code */
   --code-bg: #14150f;

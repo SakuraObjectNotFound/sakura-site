@@ -1,4 +1,5 @@
 ---
+import EnergyLaunch from "./EnergyLaunch.astro";
 import { getCollection } from 'astro:content';
 import { postSlug } from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -44,7 +45,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
     <path d="M72 17v16m-8-8h16m109 64v12m-6-6h12M103 95v9m-4-5h8" stroke="#d68b3d"/>
    </svg>
   </header>
-  <a class="energy-route" href={root+'energy/'}><Icon name="lightbulb" /> {t('想学储能？从看懂铭牌、追踪消息到读电费单','Explore storage, from a battery label to a message and a bill')} →</a>
+  <EnergyLaunch {zh}/>
   <div class="learn-grid">
    <aside class="learn-picker">
     <nav aria-label={title}>
@@ -64,7 +65,7 @@ const stageList=Array.from(new Set(tasks.map(q=>q.stage)));
         <div class="path-summary"><span>{item.level}</span><span data-count aria-live="polite"></span></div>
         <h2 tabindex="-1" id={'title-'+item.id}>{item.title}</h2>
         <p>{item.intro}</p>
-        {(item.id==='coding'||item.id==='java')&&<p class="course-note">{t('每种语言分开计进度。通过会记题号，想留下代码请点保存。','Each language has its own progress. Passing records the problem. Use Save to keep your code.')}</p>}
+        {(item.id==='coding'||item.id==='java')&&<p class="course-note">{t('路线按语言分开计进度，题库任一语言通过就算完成。通过会记题号，想留下代码请点保存。','Paths track languages separately. The problem bank counts a pass in any language. Passing records the problem. Use Save to keep your code.')}</p>}
         {item.id==='practice'&&<div class="practice-language">
           <label>{t('练习语言','Code language')}
             <select data-practice-language aria-describedby="practice-checks">

@@ -119,6 +119,7 @@ if (page === 'directory') {
     renderDirectory();
   });
   search.addEventListener('keydown',event=>{
+    if(event.isComposing||event.keyCode===229)return;
     if(event.key==='Enter')grid.querySelector('[data-tool-card]:not([hidden]) a')?.click();
   });
   document.addEventListener('keydown', (event) => {

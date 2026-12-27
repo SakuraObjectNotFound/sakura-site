@@ -100,3 +100,6 @@ html.utility-page:root{
  .play-page .tile-copy{gap:2px}
  .play-page .tile-copy strong{font-size:17px}
 }
+
+.utility-page .utility-info{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;padding:18px var(--pad);border-top:1px solid var(--desk-line);font:500 15px/1.5 var(--desk-sans)}
+.utility-page .utility-info a{color:var(--desk-green);padding-block:10px;text-underline-offset:4px}

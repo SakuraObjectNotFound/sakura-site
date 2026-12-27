@@ -8,6 +8,9 @@ const base = zh ? '/zh/play/' : '/play/';
 const { categories, classics, games } = arcade(zh);
 const symbols:Record<string,string>={puzzle:'lightbulb',memory:'history',reflex:'clock-3',arcade:'gamepad-2',tabletop:'blocks'};
 const catalog = [...games, ...classics];
+const other=arcade(!zh);
+const alternate=new Map([...other.games,...other.classics].map(g=>[g.id,
+  [g.title,other.categories[g.category as keyof typeof other.categories],g.description].join(' ')]));
 const spotlight = games.find((game) => game.id === 'star-drift')!;
 ---
 <ArcadeLayout title={zh ? "浏览器小游戏" : "Browser games"} description={zh ? "等编译的空档，来一局益智、记忆、反应、街机或棋盘游戏。可以搜索、收藏，也能找回最近玩过的游戏。" : "Build still running? Search puzzles, memory games, reflex challenges, arcade and board games, or revisit favorites and recent picks."}>
@@ -37,7 +40,7 @@ const spotlight = games.find((game) => game.id === 'star-drift')!;
     <p class="catalog-count" id="game-count" role="status">{zh ? `${catalog.length} 款游戏` : `${catalog.length} games`}</p>
     <div class="catalog-grid" id="game-catalog">
       {catalog.map(({id, title, category, icon, description}) => (
-        <article class="game-tile" data-game={id} data-category={category} data-search={`${title} ${categories[category as keyof typeof categories]} ${description}`}>
+        <article class="game-tile" data-game={id} data-category={category} data-search={`${title} ${categories[category as keyof typeof categories]} ${description} ${alternate.get(id)}`}>
           <a class="tile-link" href={`${base}${id}/`}>
             <span class={`tile-art tone-${category}`} aria-hidden="true">{icon}</span>
             <span class="tile-copy"><span class="tile-category">{categories[category as keyof typeof categories]}</span><strong>{title}</strong><span>{description}</span></span>

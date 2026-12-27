@@ -46,8 +46,7 @@ import { GITHUB_URL } from '../consts';
     </div>
 
     <p class="page-note">
-      Follow along on <a href={GITHUB_URL}>GitHub</a>. If you want a specific example, send me a
-      note.
+      Follow along on <a href={GITHUB_URL}>GitHub</a>. If you want a specific example, <a href="/contact/">send me a note</a>.
     </p>
   </section>
 </BaseLayout>
@@ -61,6 +60,7 @@ import { GITHUB_URL } from '../consts';
 
   .page-note a {
     color: var(--accent);
-    text-decoration: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 </style>

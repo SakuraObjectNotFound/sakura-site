@@ -20,7 +20,7 @@ async function setup(library: HTMLElement) {
   function readIndex() {
     if (library.dataset.shelf) {
       data ??= Promise.resolve(Array.from(shelves.querySelectorAll<HTMLAnchorElement>('li a'), a => ({
-        title: a.querySelector('strong')!.textContent!, href: a.href, description: a.querySelector('span')!.textContent!,
+        alternate: a.dataset.alternate??'', title: a.querySelector('strong')!.textContent!, href: a.href, description: a.querySelector('span')!.textContent!,
         author: a.querySelector('small')!.textContent!, signal: '', action: '', category: library.dataset.shelf as CatalogueEntry['category'],
       })));
     } else {
@@ -62,7 +62,7 @@ async function setup(library: HTMLElement) {
       if (request !== revision) return;
       const words = q.toLowerCase().split(/\s+/);
       matches = rows.filter(row => {
-        const text = [row.title, row.author, row.description, row.signal].join(' ').toLowerCase();
+        const text = [row.title, row.author, row.description, row.signal, row.alternate].join(' ').toLowerCase();
         return words.every(word => text.includes(word));
       });
       shelves.hidden = true;

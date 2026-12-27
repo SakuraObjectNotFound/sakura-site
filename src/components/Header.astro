@@ -17,13 +17,18 @@ const n = navigation(zh);
 const primary = [n.learn,n.blog,n.ai,n.energy,n.reading,n.bank,n.tools,n.forum,n.games];
 const sections = [
   [t('我的空间','Personal'),[n.shelf,n.saved,n.recent,n.account]],
-  [t('实践与项目','Create'),[n.javaStart,n.aiStart,n.firstCode,n.aiPractice,n.code,n.labs,n.projects]],
-  [t('站点信息','Site'),[n.about,n.contact,n.privacy]]
+  [t('编程与 AI','Code & AI'),[n.javaStart,n.firstCode,n.aiStart,n.aiPractice,n.code]],
+  [t('储能与电力交易','Energy'),[n.station,n.energyPractice,n.energyProjects,n.powerTools]],
+  [t('探索与联系','Explore & contact'),[n.labs,n.projects,n.about,n.contact,n.privacy]]
 ] as const;
-const selected = [...primary,n.labs,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
+const selected = [...primary,n.station,n.energyProjects,n.energyPractice,n.powerTools,n.labs,n.account,n.projects,n.code,n.about,n.contact,n.privacy]
   .filter(i=>active.startsWith(i.href)).sort((a,b)=>b.href.length-a.href.length)[0];
+const shortLabel=(item:typeof n.blog)=>item===n.station?t('整站实战','Full site project'):
+  item===n.energyPractice?t('课后练习','Lesson practice'):
+  item===n.energyProjects?t('分组实训','Track projects'):
+  item===n.powerTools?t('储能计算器','Calculators'):item.label;
 const shortcuts = [n.learn,n.reading,n.bank,n.tools];
-const current = (i:typeof n.blog)=>i===selected||(!active&&i===n.home);
+const current = (i:typeof n.blog)=>i===selected||(i===n.energy&&active.startsWith('energy/'))||(i===n.tools&&active.startsWith('tool/'))||(!active&&i===n.home);
 const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
 ---
 <header class="site-header" data-shared-section={sharedSection||undefined} data-edition="desk-4">
@@ -39,7 +44,7 @@ const alternate=alternatePath??(zh?path.slice(3):'/zh'+path);
    {sections.map(([title,items],i)=><div class="nav-group">
     <p>{title}</p>
     {items.map(item=><a class="nav-link" href={home+item.href} aria-current={current(item)?'page':undefined}>
-      <Icon name={item.icon}/><span>{item.label}</span>
+      <Icon name={item.icon}/><span>{shortLabel(item)}</span>
     </a>)}
     {i===0&&!sharedSection&&<a class="nav-link" data-admin-link hidden href={home+'admin/'}><Icon name="settings-2"/><span>{t('管理','Admin')}</span></a>}
    </div>)}

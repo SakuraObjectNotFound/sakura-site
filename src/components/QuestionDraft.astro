@@ -1,9 +1,10 @@
 ---
 import Icon from './Icon.astro';
-interface Props { lang:'zh'|'en'; title?:string; mode:'article'|'lab'|'forum' }
+interface Props { lang:'zh'|'en'; title?:string; mode:'article'|'lab'|'forum'|'station' }
 const {lang,title,mode}=Astro.props;
 const zh=lang==='zh';
 const t=(a:string,b:string)=>zh?a:b;
+const external=mode==='lab'||mode==='station';
 const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理提问','Prepare a question');
 ---
 <div class="question-draft" data-draft-mode={mode} data-title={title} hidden>
@@ -15,7 +16,7 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
    <label>{t('可编辑草稿','Editable draft')}<textarea rows="9" maxlength="3000" spellcheck="false"></textarea></label>
    <div>
     <button type="button" data-copy>{t('复制草稿','Copy draft')}</button>
-    <a data-view-messages={mode==='article'?'':undefined} href={mode==='lab'?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={mode==='lab'?'_blank':undefined} rel="noopener">{t('前往讨论区','Open discussion')} {mode==='lab'?'↗':'↓'}</a>
+    <a data-view-messages={mode==='article'?'':undefined} href={external?(zh?'/zh/forum/':'/forum/')+'?board=technology#community':'#community'} target={external?'_blank':undefined} rel="noopener">{t('前往讨论区','Open discussion')} {external?'↗':'↓'}</a>
    </div>
    <output aria-live="polite"></output>
   </form>
@@ -56,6 +57,11 @@ const name=mode==='article'?t('引用到讨论','Quote in discussion'):t('整理
        start+='\n'+t('公开样例 ','Public example ')+value('lab-sample-input')+' → '+value('lab-sample-output');
      }
      prompts=t('我的实际结果（自行填写）','My actual result (fill in)')+'\n\n'+prompts;
+   } else if(mode==='station'){
+     const site=document.querySelector<HTMLSelectElement>('[data-switch]')!.selectedOptions[0].textContent;
+     const step=document.querySelector('.st-steps [aria-current]')?.textContent?.trim().replace(/^(?:✓|0\d)\s*/,'')??'';
+     start=panel.dataset.title+' · '+site+' · '+step;
+     prompts=t('我采用的单位与时间范围','Units and time window I used')+'\n\n'+prompts;
    } else if(mode==='article'){
      const selected=selection()||(event.detail ? quote : '');
      quote='';

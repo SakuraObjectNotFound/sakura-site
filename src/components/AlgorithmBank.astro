@@ -50,7 +50,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
       <button id="bank-reset" title={t('重置筛选','Reset filters')} aria-label={t('重置筛选','Reset filters')}>↺</button>
     </div>
     <div class="bank-actions">
-      <label><input type="checkbox" id="bank-todo"/> {t('只看未完成','Unsolved only')}</label>
+      <label><input type="checkbox" id="bank-todo"/> {t('只看各语言均未通过的题','Unsolved in every language')}</label>
       <span id="bank-total" role="status"></span>
 
     </div>
@@ -92,7 +92,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
      </section>
      <p>{t('使用公开样例核对输出，不含隐藏测试。','Output is checked against public examples. No hidden tests.')}</p>
     <div class="bank-actions">
-      <span id="bank-storage" role="status">{t('通过的题号保存在当前浏览器，四种语言共用进度。','This browser remembers solved problems across all four languages.')}</span>
+      <span id="bank-storage" role="status">{t('任一语言通过，题库就算完成。起步路线按语言分别记录。进度存在本浏览器。','Passing in any language counts here. Starter paths track languages separately. Progress stays in this browser.')}</span>
       <button id="bank-clear">{t('清除进度','Clear progress')}</button>
     </div>
 
@@ -164,7 +164,8 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     const path = location.pathname + (filters.size ? '?' + filters : '');
     if (path !== location.pathname + location.search) history.replaceState(null,'',path);
 
-    const nextTask=results.find(p=>!ids.has(p.id))??results[0];
+    const visible=results.slice(start,start+pageSize);
+    const nextTask=visible.find(p=>!ids.has(p.id))??visible[0];
     const startLink=bank.querySelector<HTMLAnchorElement>('.bank-start')!;
     startLink.hidden=!nextTask;
     if(nextTask){
@@ -174,7 +175,7 @@ const intro = t('从单项题入手，再挑战树、图、网格和字符串综
     for (const link of bank.querySelectorAll<HTMLAnchorElement>('.lab-tabs [data-ex]')) {
       link.hash = link.dataset.ex + '/' + mode.value;
     }
-    list.replaceChildren(...results.slice(start,start+pageSize).map(p=>{
+    list.replaceChildren(...visible.map(p=>{
       const link = row.cloneNode(true) as HTMLAnchorElement;
       link.dataset.ex = p.id;
       link.dataset.topic = p.topic;

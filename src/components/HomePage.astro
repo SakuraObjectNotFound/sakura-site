@@ -1,4 +1,5 @@
 ---
+import EnergyLaunch from "./EnergyLaunch.astro";
 import {readingPicks} from '../data/reading-picks';
 import { getCollection } from 'astro:content';
 import { isRecord } from '../data/series.mjs';
@@ -30,7 +31,8 @@ const list=posts.filter(p=>!isRecord(postSlug(p))&&postSlug(p)!==lead)
   .sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf()||a.id.localeCompare(b.id));
 const news=list.filter(p=>p.data.ai).slice(0,4);
 const tech=list.filter(p=>!p.data.ai&&!postSlug(p).startsWith('energy-')).slice(0,4);
-const recent=[news[0],tech[0],tech[1],news[1],...news.slice(2),...tech.slice(2)].filter(Boolean);
+const energy=list.filter(p=>postSlug(p).startsWith('energy-')).slice(0,4);
+const recent=[news[0],tech[0],tech[1],energy[0],...news.slice(1),...tech.slice(2),...energy.slice(1)].filter(Boolean);
 const handpicked=readingPicks.map(id=>books.find(b=>b.id===id)!);
 const aiCount=exercises(zh,false).filter(q=>q.target).length;
 const shortcuts=[
@@ -49,7 +51,7 @@ const routes=[
 ];
 const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,url:new URL(root,Astro.site),description,inLanguage:t('zh-CN','en'),author:{'@type':'Person',name:AUTHOR,url:new URL(root+'about/',Astro.site)}};
 ---
-<BaseLayout title={t('Java 与 AI 实战教程、双语阅读和在线工具','Java and AI tutorials, bilingual reading and browser tools')} {description} {lang} rss={root+'rss.xml'}>
+<BaseLayout title={t('编程、AI 与储能实战，双语阅读和在线工具','Programming, AI and energy projects, reading and tools')} {description} {lang} rss={root+'rss.xml'}>
  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
  <div class="shell front">
   <LibrarySearch {lang}/>
@@ -73,23 +75,19 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
     <span><b>{name}</b><small>{desc}</small></span><Icon name="chevron-right" size={16}/>
    </a>)}
   </nav>
-  <a class="energy-invite" href={root+'energy/'}><Icon name="lightbulb" size={21}/><strong>{t('储能与电力交易','Storage & power markets')}</strong> <span>{t('储能设备、云平台、电费账单，选一条入门路线，动手做 17 道练习。','Explore batteries, storage cloud or electricity bills. Try 17 exercises per path.')}</span> →</a>
-  <style>
-   .energy-invite{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;color:var(--desk-green);font:15px/1.6 var(--desk-sans);background:var(--desk-side);padding:14px 18px;border-left:3px solid var(--desk-green);margin:0 0 22px;text-decoration:none}
-   .energy-invite span{color:var(--desk-text)}
-   .energy-invite:hover strong{text-decoration:underline}
-  </style>
+  <EnergyLaunch {zh}/>
   <div class="home-grid">
    <div>
     <section class="feed">
      <div class="section-row"><h2>{t('近期更新','Recent posts')}</h2>
-      <div class="feed-tabs">{[t('全部','All'),t('技术文章','Tech'),t('AI 专栏','AI')].map((label,i)=><button type="button" data-feed={['all','tech','ai'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
+      <div class="feed-tabs">{[t('全部','All'),t('技术','Tech'),'AI',t('储能','Energy')].map((label,i)=><button type="button" data-feed={['all','tech','ai','energy'][i]} aria-pressed={i===0?'true':'false'}>{label}</button>)}</div>
      </div>
      {recent.map((post,i)=>{
        const ai=!!post.data.ai;
-       const topic=ai?t('AI 专栏','AI Desk'):post.data.tags.includes('Java')?t('Java 开发','Java'):t('技术文章','Tech articles');
+       const power=postSlug(post).startsWith('energy-');
+       const topic=power?t('储能与电力交易','Energy'):ai?t('AI 专栏','AI Desk'):post.data.tags.includes('Java')?t('Java 开发','Java'):t('技术文章','Tech articles');
        const slug=postSlug(post);
-       return <article class="feed-row" data-type={ai?'ai':'tech'} hidden={i>3}>
+       return <article class="feed-row" data-type={power?'energy':ai?'ai':'tech'} hidden={i>3}>
         <a href={root+'blog/'+slug+'/'}>
          {i<3&&<span class={'desk-art art-'+i} aria-hidden="true"/>}
          <div>
@@ -158,7 +156,7 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
    tabs.forEach(b=>b.setAttribute('aria-pressed',String(tab===b)));
    const filter=tab.dataset.feed;
    document.querySelectorAll<HTMLElement>('.feed-row').forEach((row,i)=>row.hidden=filter==='all'?i>3:row.dataset.type!==filter);
-   more.href=(zh?'/zh/':'/')+(filter==='ai'?'ai/':'blog/');
-   more.textContent=(filter==='ai'?(zh?'更多 AI 内容':'More from AI Desk'):(zh?'浏览更多技术文章':'More tech articles'))+' →';
+   more.href=(zh?'/zh/':'/')+(filter==='energy'?'energy/':filter==='ai'?'ai/':'blog/');
+   more.textContent=(filter==='energy'?(zh?'储能专题全部教程':'All energy lessons'):filter==='ai'?(zh?'更多 AI 内容':'More from AI Desk'):(zh?'浏览更多技术文章':'More tech articles'))+' →';
  });
 </script>

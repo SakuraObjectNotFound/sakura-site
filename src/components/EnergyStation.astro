@@ -6,6 +6,7 @@ import {sites,steps} from '../data/station-cases';
 import {worksheet} from '../data/station-fields';
 import {energyTools} from '../data/energy-tools';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import QuestionDraft from './QuestionDraft.astro';
 import StationRecords from './StationRecords.astro';
 import '../styles/station.css';
 interface Props {lang:'zh'|'en'}
@@ -81,6 +82,7 @@ const ref=(id:string)=>energyTools.find(e=>e.id===id)!.title[l];
    <button type="button" class="st-primary" data-file>{t('提交前四步','Submit steps 1–4')}</button>
   </section>
   <footer class="st-foot">
+    <QuestionDraft {lang} {title} mode="station"/>
     <p>{t('核对可选。领表时保留首次方案。可导出我的填写记录，不附参考答案。','Check only when ready. Unlocking readings preserves your first plan. Export includes your entries only.')}</p>
     <div class="st-actions"><button type="button" data-export>{t('导出工单','Export entries')}</button><button type="button" data-clear>{t('清空本厂记录','Clear this site')}</button></div>
   </footer>
