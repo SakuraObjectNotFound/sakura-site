@@ -1,0 +1,118 @@
+---
+import UtilityLayout from '../layouts/UtilityLayout.astro';
+import {solarTools} from '../data/solar-tools';
+import {terms,cabinets} from '../scripts/solar-month';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props,zh=lang==='zh',l=zh?0:1;
+const t=(a:string,b:string)=>zh?a:b;
+const root=zh?'/zh/':'/';
+const title=t('光储电站月度工作台','Solar & storage workbench');
+const description=t('导入整月 15 分钟数据，补录、推演、核电表。计算只在本浏览器中完成。','Import one month of 15-minute records, restore missing values, simulate dispatch and reconcile the meter locally.');
+const labels=[
+ ['power','双向交流上限 kW','AC limit kW'],['capacity','直流满容量 kWh','DC capacity kWh'],
+ ['min','最低 SOC %','Min SOC %'],['start','起始 SOC %','Initial SOC %'],['max','最高 SOC %','Max SOC %'],
+ ['charge','充电效率 %','Charge efficiency %'],['discharge','放电效率 %','Discharge efficiency %'],
+ ['trigger','放电起价 元/kWh','Discharge at ≥ yuan/kWh'],['rate','月需量 元/kW','Demand yuan/kW'],
+ ['variable','按交流放出 元/kWh','Variable yuan/kWh out'],['fixed','月固定成本 元','Monthly fixed yuan']
+];
+const initial={...terms,...cabinets[0]};
+const files=[['raw','原始月表','Source CSV'],['evidence','补录凭证','Receipts'],['complete','完整月表','Complete CSV'],['meter','双向电表','Meter CSV']];
+---
+<UtilityLayout {title} {description} stylesheet="/tool/assets/site.css">
+ <link rel="stylesheet" href="/tool/assets/solar.css" />
+ <main id="main" class="solar">
+  <header>
+   <div class="s-crumb"><a href={root+'tool/energy/'}>← {t('储能计算器','Energy calculators')}</a><a href={root+'energy/'}>{t('储能学习中心','Energy lessons')} →</a></div>
+   <h1>{title}</h1><p>{description}</p>
+   <nav>{solarTools.map((tool,i)=><a href={'#'+tool.id}><b>{'0'+(i+1)}</b>{tool.title[l]}</a>)}</nav>
+  </header>
+  <noscript>{t('请启用 JavaScript 进行本地计算。','Enable JavaScript for local calculations.')}</noscript>
+  <section id="quality">
+   <div class="s-kicker">01 / CSV</div>
+   <h2>{t('先查时间，再补数据','Check the clock and restore missing readings')}</h2>
+   <div class="s-twin">
+    <div class="s-panel">
+     <h3>{t('江湾食品厂 · 模拟数据','Jiangwan Foods · simulation')}</h3>
+     <p>{t('2026 年 8 月 · 北京时间 · 31 天 × 96 点。零值保留，缺测留空。','August 2026 · UTC+8 · 31 days × 96 intervals. Zeros are readings. Empty means unknown.')}</p>
+     <div class="s-actions"><button id="example">{t('载入原始月表','Load raw month')}</button><button class="s-alt" id="repair" disabled>{t('按凭证补录','Apply receipts')}</button></div>
+     <div class="s-actions">{files.map(([slug,cn,en])=><a download href={'/energy/data/aug-'+slug+'.csv'}>{t(cn,en)} ↓</a>)}</div>
+    </div>
+    <div class="s-panel s-custom">
+     <h3>{t('用自己的月表','Use your own month')}</h3>
+     <label>{t('月表 CSV','Monthly CSV')}<input id="source" type="file" accept=".csv,text/csv"/></label>
+     <label>{t('补录凭证 CSV，可选','Optional receipt CSV')}<input id="proof" type="file" accept=".csv,text/csv" disabled/></label>
+     <details><summary>{t('格式、单位与限制','Formats, units and limits')}</summary>
+      <p>{t('UTF-8，逗号分列，每文件至多 1 MB。按月初 00:00 至月末 23:45 顺排，固定 UTC+8。要求全月每个时段都有一行。第一列如 2026-08-01 00:00。','UTF-8, comma delimited, 1 MB per file. Include every start from 00:00 on day one to 23:45 on the last day, in order, UTC+8. Example 2026-08-01 00:00.')}</p>
+      <code>time,load_kw,pv_kw,buy,sell,online</code>
+      <p>{t('原负荷和光伏为交流平均功率 kW，买卖电价为元/kWh，储能可用填 1，停机填 0。仅接收非负数。','Load and PV are AC averages in kW. Buy and sell prices are yuan/kWh. Storage available = 1, offline = 0. Nonnegative values only.')}</p>
+      <code>time,field,value,receipt</code><p>{t('凭证按起点和列名补空值，需要凭证号，不覆盖原数。缺整行须先找回时间记录。换文件会重新计算，原文件不变。','Supply start, field name, value and receipt ID. Only blanks can be filled. Restore missing rows first. Replacing a file leaves the original untouched.')}</p>
+     </details>
+    </div>
+   </div>
+   <p data-status="flow" role="status">{t('请载入样例或选择月表。','Load the example or choose a file.')}</p>
+   <div id="issues"></div>
+   <a class="s-return" href="#dispatch">{t('继续设置策略','Set the dispatch terms')} ↓</a>
+   <button class="s-alt" id="clean" disabled>{t('下载校验后的月表','Download checked month')} ↓</button>
+  </section>
+  <section id="dispatch">
+   <a class="s-return" href="#quality">{t("先载入月表","Load monthly data")} ↑</a>
+   <div class="s-kicker">02 / SOC</div>
+   <h2>{t('让电池跑完这个月','Replay the whole month')}</h2>
+   <p>{t('光伏先供负荷，余电尽量充入，放不下的上网。电价达到起价才放电补缺口。禁止网充和电池上网。停机期间余量不变，跨日不重置。','PV serves load, charges storage and then exports. Discharge only into deficits at or above the threshold. No grid charging or battery exports. Carry energy through outages and across midnight.')}</p>
+   <form id="contract" autocomplete="off">
+    <label class="s-choice">{t('样机或自定义参数','Unit or custom settings')}
+     <select id="unit">{cabinets.map(c=><option value={c.name}>{c.name} · {c.power} kW / {c.capacity} kWh</option>)}<option value="custom">{t('自定义','Custom')}</option></select>
+    </label>
+    <div class="s-fields">{labels.map(([key,cn,en])=><label>{t(cn,en)}<input name={key} type="number" required min="0" max="1000000" step="any" value={initial[key as keyof typeof initial]}/></label>)}</div>
+    <div class="s-actions"><button type="submit">{t('逐点推演','Run dispatch')}</button>
+    <button id="export" class="s-alt" type="button" disabled>{t('导出逐点台账','Export interval ledger')} ↓</button></div>
+   </form>
+   <p role="status" data-status="run">{t('须先通过月表校验。','Validate a complete month first.')}</p>
+   <div id="results" hidden>
+    <div class="s-totals" id="metrics"></div>
+    <a class="s-return" href="#bill">{t('继续核对电表','Continue to meter check')} ↓</a>
+    <h3>{t('每天的最高购电功率','Daily peak grid imports')} · kW</h3>
+    <p>{t('选一根柱看当天 96 点。斜纹表示当天有停机。','Select a bar for 96 intervals. Hatching marks days with downtime.')}</p>
+    <div id="days"></div>
+    <div class="s-chart">
+     <div class="s-actions">
+      <button type="button" class="s-alt" id="previous" aria-label={t('前一天','Previous day')}>←</button>
+      <select id="day" aria-label={t('查看日期','Inspect day')}></select>
+      <button type="button" class="s-alt" id="next" aria-label={t('后一天','Next day')}>→</button>
+      <button id="peak" type="button" class="s-alt">{t('定位月峰','Go to peak')}</button>
+     </div>
+     <p id="daily"></p>
+     <div class="s-legend"><span>{t('原负荷','Load')}</span><span>{t('光伏','PV')}</span><span>{t('购电','Grid imports')}</span><span>{t('停机','Offline')}</span></div>
+     <svg id="trace" viewBox="0 0 680 246" role="img" aria-label={t('当日交流功率曲线，单位千瓦','AC power by interval in kW')}></svg>
+     <label>{t('拖动或按方向键检查单个时段','Drag or use arrow keys to inspect an interval')}
+       <input type="range" id="point" min="0" max="95" step="1" value="0"/>
+     </label>
+     <div id="reading" aria-live="polite"></div>
+    </div>
+   </div>
+  </section>
+  <section id="bill">
+   <a class="s-return" href="#quality">{t("先载入月表","Load monthly data")} ↑</a>
+   <div class="s-kicker">03 / kWh</div>
+   <h2>{t('把结算表和计划分开看','Compare meter and model')}</h2>
+   <p>{t('三列为时段起点、正向购电量、反向上网电量，单位 kWh，逐格填电量，不填累计表底。任一方向相差超过 0.000001 kWh 就标记待核。','Use start, imported kWh and exported kWh in each interval. Use interval energy, not cumulative registers. Hold differences above 0.000001 kWh in either direction.')}</p>
+   <code>time,import_kwh,export_kwh</code>
+   <div class="s-actions"><button id="meter-demo" disabled>{t('核对江湾双向表','Check Jiangwan meter')}</button>
+   <label>{t('或选择表计 CSV','Or choose meter CSV')}<input id="meter" type="file" accept=".csv,text/csv" disabled/></label></div>
+   <p data-status="meter" role="status">{t('请先推演。','Run dispatch first.')}</p>
+   <div id="differences"></div>
+   <div id="bills" hidden>
+    <h3>{t('同一个月，三种运行条件','Same month, three operating cases')}</h3>
+    <p>{t('对照保留光伏。月需量按全月最高一格平均购电功率计一次。净节省在电费差额上扣交流放电成本和月固定成本。表内金额以元计，不用展示值回算。','The baseline retains PV. Charge once for the highest interval-average import. Net savings deduct AC delivery and fixed costs from the bill difference. Yuan amounts are rounded only for display.')}</p>
+    <div class="s-table" tabindex="0" role="region" aria-label={t('月账单对照，可左右滚动','Scrollable bill comparison')}><table>
+     <thead><tr><th>{t('项目','Metric')}</th><th>{t('只有光伏','PV only')}</th><th>{t('按停机记录','As logged')}</th><th>{t('假设不停机','No outages')}</th></tr></thead>
+     <tbody id="summary"></tbody>
+    </table></div>
+    <p id="balance"></p>
+    <button type="button" id="summary-file" class="s-alt">{t('导出月度对照','Export comparison')} ↓</button>
+   </div>
+   <p class="s-fine">{t('模拟合同，简化为固定效率。无自耗、衰减、税费或余额折价，不推算回本期。切换页面会清空本页文件与计算，请先下载。','Simulated contract and fixed efficiencies. No auxiliary load, degradation, tax or terminal credit. No payback projection. Download before leaving. Files and calculations stay on this page.')}</p>
+  </section>
+ </main>
+</UtilityLayout>
+<script>import '../scripts/solar-tools.js';</script>

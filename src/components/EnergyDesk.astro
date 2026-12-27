@@ -1,4 +1,5 @@
 ---
+import {solarTools} from '../data/solar-tools.js';
 import {energyTools} from '../data/energy-tools';
 import {getCollection} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -60,7 +61,7 @@ for(const unit of units) if(unit.key==='station'?unit.rows.length!==6:unit.rows.
     {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{unit.key==='station'?6:17}{t(' 课',' lessons')}</small></a>)}
     <a href={root+'energy/practice/'}>{t('专项练习 · 57 题','Practice · 57 exercises')}</a>
     <a href={root+'energy/projects/'}>{t('综合实训 · 6 份','6 projects')}</a>
-    <a href={root+'tool/energy/'}>{t('实用工具 · '+energyTools.length+' 项',energyTools.length+' calculators')}</a>
+    <a href={root+'tool/energy/'}>{t('实用工具 · '+(energyTools.length+solarTools.length)+' 项',(energyTools.length+solarTools.length)+' calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
   </div>
   <div class="energy-find" hidden>

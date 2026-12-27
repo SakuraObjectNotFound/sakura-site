@@ -39,7 +39,7 @@ export function stationCalculation(id,{t,field,rows,result,fail}){
    const count=s.details.filter(x=>x.flags.length).length;
    return result((count?t('越界时段 ','Violations ')+count:t('各段在限内','Within limits'))+' · '+t('末段 SOC ','Final SOC ')+f(s.details.at(-1).soc)+'%',
     t('交流充入 ','AC charge ')+kwh(s.fill)+t(' · 交流放出 ',' · AC discharge ')+kwh(s.sent),
-    t('直流净变化 ','Net DC change ')+kwh(s.delta)+(Math.abs(s.delta)>1e-7?t(' · 尚未回到起点',' · Ending SOC differs from the start'):''),
+    t('直流净变化 ','Net DC change ')+kwh(s.delta)+(Number(f(s.delta))!==0?t(' · 尚未回到起点',' · Ending SOC differs from the start'):''),
     t('总表功率 · 段末直流余量 · SOC','Grid · stored DC at end · SOC'),
     ...s.details.map(({grid,dc,soc,flags},i)=>(flags.length?'◆ ':'')+'#'+(i+1)+' · '+[kw(grid),kwh(dc),f(soc)+'%',...flags.map(x=>warnings[x])].join(' · ')));
  }

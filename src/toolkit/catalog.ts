@@ -1,3 +1,4 @@
+import {solarTools} from '../data/solar-tools.js';
 import {energyTools} from '../data/energy-tools';
 import {workbenches} from '../data/tool-workbenches';
 import {loaders} from './loaders';
@@ -73,6 +74,10 @@ export async function catalog(zh:boolean):Promise<Card[]> {
       cards.push({id,href:id+'/',icon,category,title,description,keywords,group,tool});
     }
   }
+  for(const x of solarTools)cards.push({
+    id:'solar-'+x.id,href:'energy/month/#'+x.id,category:'energy',icon:x.icon,
+    title:x.title[l],description:x.summary[l],keywords:['光伏 储能 电力 solar storage',...x.title,x.keys].join(' ')
+  });
   for(const x of energyTools)cards.push({
     id:'energy-'+x.id,href:'energy/#'+x.id,category:'energy',icon:x.icon,
     title:x.title[l],description:x.summary[l],keywords:['储能 电力 云平台 energy',...x.title,x.keys].join(' ')

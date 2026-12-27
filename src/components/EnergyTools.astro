@@ -2,6 +2,7 @@
 import {getCollection} from 'astro:content';
 import {postSlug} from '../utils';
 import {tracks,energyPart} from '../data/energy';
+import {solarTools} from '../data/solar-tools.js';
 import {energyTools} from '../data/energy-tools';
 import UtilityLayout from '../layouts/UtilityLayout.astro';
 interface Props {lang:'zh'|'en'}
@@ -20,6 +21,10 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
   <div class="crumb"><a href={root+'tool/'}>← {t('工具箱','Toolbox')}</a><a href={root+'energy/'}>{t('学习路线','Learning paths')} →</a></div>
   <h1>{title}</h1>
   <p>{description} {t('用于教学，不能代替工程校核或实际结算。','For learning only. Use verified engineering data and local rules for real decisions.')}</p>
+  <div class="solar-links">
+    <b>{t('整月光储 · 每天 96 点','Monthly solar · 96 intervals a day')}</b>
+    {solarTools.map(tool=><a href={root+'tool/energy/month/#'+tool.id}>{tool.title[l]} →</a>)}
+  </div>
   <div class="work-area">
    <nav aria-label={t('选择工具','Select tool')}>
     {series.map(g=><div><b>{zh?g.zh:g.en}</b>
@@ -53,6 +58,10 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
        {tool.fields.some(a=>a[3]==='lines')&&tool.id!=='topics'&&<small>{t('每行一组，用逗号或制表符分列，最多 200 行。数字不加千位分隔符。','Use commas or tabs, up to 200 rows. Omit thousands separators.')}</small>}
        <div class="actions"><button type="submit">{t('计算','Calculate')}</button><button type="reset">{t('恢复样例','Reset example')}</button></div>
       </form>
+      <p hidden data-long role="alert">
+       {t('这次粘贴超过输入框容量，原值未变。整月数据请用','Paste exceeds this field. Original input kept. For a whole month use')}
+       <a href={root+'tool/energy/month/'}>{t('光储月表校验','Solar CSV audit')} →</a>
+      </p>
       <div class="ticket">
        <div role="status" aria-live="polite"><strong data-total></strong><div data-breakdown></div></div>
        {tool.id!=='topics'&&<small>{t('结果最多显示六位小数。','Results show up to six decimal places.')}</small>}
@@ -161,9 +170,22 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
       total.textContent=(error as Error).message;
     }
   }
-  form.oninput=()=>{sizeInputs();update()};
-  form.onsubmit=e=>{e.preventDefault();update();total.closest('.ticket')?.scrollIntoView({block:'start'})};
+  const warning=box.querySelector<HTMLElement>('[data-long]')!;
+  const ticket=box.querySelector<HTMLElement>('.ticket')!;
+  form.addEventListener('paste',event=>{
+    const el=event.target;
+    if(!(el instanceof HTMLTextAreaElement)||!event.clipboardData)return;
+    if(el.value.length-el.selectionEnd+el.selectionStart+event.clipboardData.getData('text').length>el.maxLength){
+      event.preventDefault();
+      warning.hidden=false;
+      ticket.hidden=true;
+      warning.scrollIntoView({block:'nearest'});
+    }
+  });
+  form.oninput=()=>{warning.hidden=true;ticket.hidden=false;sizeInputs();update()};
+  form.onsubmit=e=>{e.preventDefault();if(!warning.hidden){warning.scrollIntoView({block:"nearest"});return}update();total.closest('.ticket')?.scrollIntoView({block:'start'})};
   form.onreset=()=>setTimeout(()=>{
+    warning.hidden=true;ticket.hidden=false;
     if(basis?.value==='ac')form.querySelector('input')!.value='10';
     sizeInputs();update();
   },0);

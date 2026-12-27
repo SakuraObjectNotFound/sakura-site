@@ -1,0 +1,255 @@
+import raw from '../data/solar/aug-raw.csv?raw';
+import receipts from '../data/solar/aug-evidence.csv?raw';
+import sampleMeter from '../data/solar/aug-meter.csv?raw';
+import {readFlow,readMeter,cleanCSV} from './solar-csv.js';
+import {fields,cabinets,replay,reconcile,ledgerCSV} from './solar-month.js';
+const zh=document.documentElement.lang.startsWith('zh');
+const t=(a,b)=>zh?a:b;
+const el=id=>document.getElementById(id);
+const fmt=(n,d=4)=>Number(n.toFixed(d)).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:d});
+const money=n=>n.toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+const create=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node};
+let input='',data,model,meter,comparison,sequence=0,demo=false;
+function status(key,text,warning=false){
+ const n=document.querySelector('[data-status="'+key+'"]');
+ n.textContent=text;
+ n.classList.toggle('s-warn',warning);
+}
+function report(target,items,summary){
+ const box=el(target);
+ box.replaceChildren();
+ if(!items.length)return;
+ const details=create('details');
+ details.append(create('summary',summary));
+ const list=create('ul');
+ items.slice(0,30).forEach(x=>list.append(create('li',x)));
+ details.append(list);
+ if(items.length>30)details.append(create('small',t('仅列前 30 项。','First 30 entries shown.')));
+ box.append(details);
+}
+function download(filename,text){
+ const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/csv;charset=utf-8'}));
+ const a=create('a');
+ a.href=url;a.download=filename;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function resetMeter(){
+ meter=undefined;
+ el('meter').value='';
+ el('differences').replaceChildren();
+ status('meter',model?t('未核对独立电表。下表为模拟结果。','Meter not checked. The table shows simulated values.'):t('请先推演。','Run dispatch first.'));
+}
+function resetRun(){
+ sequence++;
+ model=undefined;
+ resetMeter();
+ for(const id of ['results','bills'])el(id).hidden=true;
+ for(const id of ['export','meter','meter-demo'])el(id).disabled=true;
+ status('run',data&&!data.blanks.length?t('参数就绪，请重新推演。','Ready. Run again to apply changes.'):t('须先通过月表校验。','Validate a complete month first.'));
+}
+async function textOf(f) {
+ if(f.size>1000000)throw Error(t('文件超过 1 MB。','File exceeds 1 MB.'));
+ return f.text();
+}
+async function load(source,isSample,patch=false){
+ if(!source)return;
+ data=undefined;resetRun();
+ const id=sequence;
+ if(!patch){
+   demo=isSample;
+   input='';
+   if(isSample)el('source').value='';
+   el('proof').value='';
+ }
+ el('issues').replaceChildren();
+ el('clean').disabled=el('proof').disabled=el('repair').disabled=true;
+ try{
+   const text=typeof source==='string'?source:await textOf(source);
+   if(id!==sequence)return;
+   if(!patch)input=text;
+   data=readFlow(input,patch?text:'',zh);
+   const {rows,month,blanks,patches}=data;
+   const n=blanks.length;
+   status('flow',month+' · '+rows.length+t(' 点 · 缺测 ',' intervals · Missing ')+n+t(' · 已补 ',' · Restored ')+patches.length+
+     (n?t('。缺测期间暂停推演。',' · Replay blocked until complete.'):t(' · 完整',' · Complete')),!!n);
+   report('issues',[...blanks.map(x=>x.stamp+' · '+x.key+' —'),...patches.map(x=>x.stamp+' · '+x.key+' = '+x.value+' · '+x.receipt)],
+     t('查看缺测与补录记录','Review gaps and receipts'));
+   el('repair').disabled=!demo||!n;
+   el('proof').disabled=!n;
+   el('clean').disabled=!!n;
+   if(!n)status('run',t('请设置样机和合同参数，逐点推演。','Choose a unit and terms to replay the month.'));
+ }catch(e){
+   status('flow',e.message,true);
+   if(patch){el('proof').disabled=false;el('repair').disabled=!demo}
+ }
+}
+el('example').onclick=()=>load(raw,true);
+el('repair').onclick=()=>load(receipts,true,true);
+el('source').onchange=e=>load(e.target.files[0],false);
+el('proof').onchange=e=>load(e.target.files[0],false,true);
+el('clean').onclick=()=>download(data.month+'-checked.csv',cleanCSV(data));
+const form=el('contract');
+form.oninput=e=>{
+ if(e.target===el('unit')){
+   const c=cabinets.find(u=>u.name===e.target.value);
+   if(c){form.elements.power.value=c.power;form.elements.capacity.value=c.capacity}
+ }else if(['power','capacity'].includes(e.target.name))el('unit').value='custom';
+ resetRun();
+};
+form.onsubmit=e=>{
+ e.preventDefault();resetRun();
+ if(!data||data.blanks.length){
+   status('run',t('请返回第一步，载入并补齐月表。','Go to step 1. Load a complete month first.'),true);
+   return;
+ }
+ try{
+   const params=Object.fromEntries(fields.map(k=>[k,form.elements[k].valueAsNumber]));
+   model=replay(data,params,zh);
+ }catch(e){status('run',e.message,true);return}
+ resetMeter();
+ el('results').hidden=el('bills').hidden=false;
+ el('export').disabled=el('meter').disabled=false;
+ el('meter-demo').disabled=!demo;
+ const {total:m,days}=model.actual;
+ status('run',data.month+' · '+model.actual.series.length+t(' 点已推演 · 月峰 ',' intervals replayed · Peak ')+m.at);
+ const stats=[[t('停机','Down'),fmt(m.off)+' h'],[t('交流充入','AC charge'),fmt(m.input)+' kWh'],[t('交流放出','AC out'),fmt(m.output)+' kWh'],
+   [t('月末 SOC','End SOC'),fmt(m.soc)+'%'],[t('最高购电','Peak import'),fmt(m.peak)+' kW']];
+ el('metrics').replaceChildren(...stats.map(([label,v])=>{const n=create('div');n.append(create('small',label),create('strong',v));return n}));
+ const scale=Math.max(1,m.peak);
+ el('days').replaceChildren(...days.map((d,i)=>{
+   const btn=create('button');
+   btn.type='button';btn.title=d.date+' · '+fmt(d.peak)+' kW · '+t('停机 ','Down ')+d.off+' h';
+   btn.setAttribute('aria-label',btn.title);btn.setAttribute('aria-pressed','false');
+   const svg=graphic('svg',{viewBox:'0 0 18 100','aria-hidden':true,preserveAspectRatio:'none'});
+   const height=Math.max(1,d.peak/scale*97);
+   svg.append(graphic('rect',{x:1,y:100-height,width:16,height,rx:1,fill:d.off?'#d78c45':'#408777'}));
+   if(d.off)for(let y=99;y>104-height;y-=7)svg.append(graphic('path',{d:'M1 '+y+'l16 -5',stroke:'#613912','stroke-width':1.5}));
+   btn.append(svg,create('small',(i===0||(i+1)%5===0)?String(i+1):''));
+   btn.onclick=()=>selectDay(i);
+   return btn;
+ }));
+ el('day').replaceChildren(...days.map((day,i)=>new Option(day.date,String(i))));
+ goPeak();
+ renderBill();
+ el('metrics').scrollIntoView({block:'start'});
+};
+function graphic(tag,props){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+ for(const [k,v] of Object.entries(props))n.setAttribute(k,v);
+ return n;
+}
+function goPeak(){
+ const i=model.actual.series.findIndex(r=>r.time===model.actual.total.at);
+ selectDay(Math.floor(i/96),i%96);
+}
+function selectDay(day,point){
+ el('day').value=String(day);
+ el('previous').disabled=day===0;el('next').disabled=day===model.actual.days.length-1;
+ [...el('days').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===day)));
+ const r=model.actual.days[day];
+ const series=model.actual.series.slice(day*96,day*96+96);
+ el('daily').textContent=t('购电 ','Imports ')+fmt(r.imported)+' kWh · '+t('上网 ','Exports ')+fmt(r.exported)+' kWh · '+t('停机 ','Down ')+r.off+' h · '+t('日末 SOC ','End SOC ')+fmt(r.soc)+'%';
+ const svg=el('trace');svg.replaceChildren();
+ const x=i=>48+6.4*i;
+ const top=Math.max(50,50*Math.ceil(Math.max(...series.map(r=>4*Math.max(r.pv,r.load)))/50));
+ const y=value=>207-180*value/top;
+ function txt(s,X,Y){
+   const n=graphic('text',{x:X,y:Y,fill:'currentColor','text-anchor':'middle'});n.textContent=s;svg.append(n);
+ }
+ for(let i=0;i<=4;i++){
+   const a=i*top/4;
+   txt(fmt(a,1),20,y(a)+6);
+   svg.append(graphic('path',{d:'M48 '+y(a)+'H663',stroke:'currentColor',opacity:.15}));
+ }
+ for(let i=0;i<=96;i+=16)txt(i/4+'h',x(i)-(i===96?8:0),235);
+ series.forEach((r,i)=>{if(!r.active)svg.append(graphic('rect',{x:x(i),width:6.5,y:27,height:180,fill:'#e7a168',opacity:.45}))});
+ for(const [k,color,dash] of [['load','currentColor','6 4'],['pv','#cf891c',''],['imported','#2c9587','']]){
+   const d=series.map((r,i)=>(i?'V':'M48 ')+y(4*r[k])+'H'+x(i+1)).join('');
+   svg.append(graphic('path',{d,fill:'none',stroke:color,'stroke-width':3,'stroke-dasharray':dash}));
+ }
+ svg.append(graphic('path',{id:'cursor',stroke:'currentColor','stroke-width':2,'stroke-dasharray':'2 2'}));
+ el('point').value=point??series.findIndex(v=>v.time===r.at);
+ inspect();
+}
+function inspect(){
+ const i=+el('point').value,r=model.actual.series[+el('day').value*96+i];
+ el('cursor').setAttribute('d','M'+(48+6.4*(i+.5))+' 18V209');
+ const detail=el('reading');
+ detail.replaceChildren(create('strong',r.time+' · '+(r.active?t('可用','Available'):t('停机','Offline'))));
+ const lines=[
+   t('负荷 / 光伏 / 购电 ','Load / PV / grid ')+[r.load,r.pv,r.imported].map(q=>fmt(4*q)).join(' / ')+' kW',
+   t('购电 / 上网单价 ','Buy / sell ')+r.buy+' / '+r.sell+t(' 元/kWh',' yuan/kWh'),
+   t('充入 / 放出 ','Charge / discharge ')+fmt(r.input)+' / '+fmt(r.output)+' kWh',
+   t('购电 / 上网 ','Imported / exported ')+fmt(r.imported)+' / '+fmt(r.exported)+' kWh',
+   t('段末直流 ','End DC ')+fmt(r.dc)+' kWh · SOC '+fmt(r.soc)+'%'
+ ];
+ for(const line of lines)detail.append(create('span',line));
+}
+el('point').oninput=inspect;
+el('trace').onclick=e=>{
+ const bounds=el('trace').getBoundingClientRect();
+ el('point').value=Math.max(0,Math.min(95,Math.floor(((e.clientX-bounds.left)*680/bounds.width-48)/6.4)));
+ inspect();
+};
+el('previous').onclick=()=>selectDay(+el('day').value-1);
+el('next').onclick=()=>selectDay(+el('day').value+1);
+el('peak').onclick=goPeak;
+el('day').onchange=()=>selectDay(+el('day').value);
+el('export').onclick=()=>download(data.month+'-ledger.csv',ledgerCSV(model,meter));
+
+function renderBill(){
+ const scenarios=[model.base.total,model.actual.total,model.up.total];
+ const rows=[
+  ['load','原负荷 kWh','Load kWh'],['pv','光伏 kWh','PV kWh'],
+  ['input','交流充入 kWh','Charge kWh'],['output','交流放出 kWh','Discharge kWh'],
+  ['imported','购电 kWh','Import kWh'],['exported','上网 kWh','Export kWh'],
+  ['purchase','购电费','Purchase'],['credit','上网收入','Export credit'],
+  ['peak','月最高 kW','Peak kW'],['at','月峰起点','Peak start'],
+  ['demand','需量费','Demand'],['bill','应付账单','Bill'],
+  ['spend','放电成本及固定费','Operating cost'],['change','直流余量变化 kWh','DC change kWh'],['net','月净节省','Net savings']
+ ];
+ comparison=['metric,pv_only,as_logged,no_outages'];
+ el('summary').replaceChildren(...rows.map(([k,cn,en])=>{
+   const tr=create('tr');
+   tr.dataset.item=k;
+   const title=create('th',t(cn,en));title.scope='row';
+   tr.append(title);
+   const values=scenarios.map((m,i)=>{
+     const v=m[k];
+     const omit=v===undefined||!i&&k==='change';
+     const isCost=['purchase','credit','demand','bill','spend','net'].includes(k);
+     tr.append(create('td',omit?'—':k==='at'?v.slice(5):isCost?money(v):fmt(v)));
+     return omit?'':k==='at'?v:Number(v.toFixed(8));
+   });
+   comparison.push([k,...values].join(','));
+   return tr;
+ }));
+ const [b,a,u]=scenarios;
+ const unequal=[a,u].some(r=>Math.abs(r.change)>1e-6);
+ el('balance').textContent=t('本月模拟净节省 ','Simulated savings ')+
+   money(b.purchase-a.purchase)+' − '+money(b.credit-a.credit)+' + '+money(b.demand-a.demand)+' − '+money(a.spend)+' ≈ '+money(a.net)+t(' 元。依次是少买电、少收上网款、少付需量、运维成本。',' yuan. Purchase reduction, forgone exports, demand savings and costs.')+
+   (unequal?t(' 注意，至少一个方案的月末电量与月初不同，不可当成等库存收益。',' End inventory differs from the start in at least one case. These cash flows are not inventory-neutral.'):'');
+ el('balance').classList.toggle('s-warn',unequal);
+}
+el('summary-file').onclick=()=>download(data.month+'-scenarios.csv',comparison.join('\r\n')+'\r\n');
+async function audit(file){
+ if(!file)return;
+ const id=++sequence;
+ meter=undefined;
+ el('differences').replaceChildren();
+ status('meter',t('正在核表…','Checking meter…'));
+ try{
+   const text=typeof file==='string'?file:await textOf(file);
+   if(sequence!==id)return;
+   meter=readMeter(text,data.month,zh);
+   const r=reconcile(model,meter,zh);
+   const mismatch=r.errors.length;
+   const reportText=t('表计应付 ','Meter bill ')+money(r.bill)+t(' 元 · 月峰 ',' yuan · Peak ')+fmt(r.peak)+' kW · '+r.at;
+   status('meter',mismatch?mismatch+t(' 个时段不符，暂不认定实际净节省。',' intervals differ. Actual savings withheld. ')+reportText:
+    meter.length+t(' 个时段双向一致。',' intervals match both ways. ')+reportText+t(' · 核对后净节省 ',' · Reconciled savings ')+money(r.net)+t(' 元',' yuan'),!!mismatch);
+   report('differences',r.errors.map(r=>r.time+' · '+fmt(r.deltaIn,8)+' / '+fmt(r.deltaOut,8)+' kWh'),
+     t('电表减推演，购电 / 上网。完整差异见逐点台账。','Meter minus replay, import / export. Export the ledger for all differences.'));
+ }catch(e){if(sequence===id)status('meter',e.message,true)}
+}
+el('meter-demo').onclick=()=>{el('meter').value='';audit(sampleMeter)};
+el('meter').onchange=e=>audit(e.target.files[0]);
