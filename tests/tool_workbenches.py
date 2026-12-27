@@ -61,7 +61,9 @@ class ToolWorkbenches(unittest.TestCase):
             expect(el('#wb-status.wb-error')).to_be_visible()
             assert el('#wb-downloads a').count()==0
         open_tool()
-        assert el('[data-tool-card]:not([data-kit])').count()==13
+        cards = el('[data-tool-card]:not([data-kit])')
+        assert cards.count() == 32  # 13 file/text utilities and 19 energy calculators.
+        assert cards.evaluate_all("els=>new Set(els.map(e=>e.dataset.id)).size") == 32
         el('[data-filter="files"]').click()
         assert el('[data-tool-card]:not([data-kit]):visible').count()==3
         el('#tool-search-input').fill('PDF')

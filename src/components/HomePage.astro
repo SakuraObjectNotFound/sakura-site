@@ -150,6 +150,15 @@ const jsonLd={'@context':'https://schema.org','@type':'WebSite',name:SITE_TITLE,
     (zh?'答对了。最后 3 分钟一直在线。':'Correct. The last three minutes form the longest streak.'):
     (zh?'0 会打断连续计数，再试一次。':'A zero ends a streak. Try again.');
  });
+ if ('IntersectionObserver' in window) {
+   const observer=new IntersectionObserver(entries=>{
+     for(const entry of entries) if(entry.isIntersecting) {
+       entry.target.classList.add('near');
+       observer.unobserve(entry.target);
+     }
+   },{rootMargin:'160px'});
+   document.querySelectorAll('.desk-art').forEach(el=>observer.observe(el));
+ } else document.querySelectorAll('.desk-art').forEach(el=>el.classList.add('near'));
  const tabs=document.querySelectorAll<HTMLButtonElement>('[data-feed]');
  const more=document.querySelector<HTMLAnchorElement>('[data-more-feed]')!;
  tabs.forEach(tab=>tab.onclick=()=>{

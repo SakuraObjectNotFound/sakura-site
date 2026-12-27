@@ -31,7 +31,7 @@
 #tool-count{color:var(--desk-dim);font-size:14px}
 .kit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .kit-card,.kit-pane{position:relative;background:var(--desk-bg);border:1px solid var(--desk-line);border-radius:15px}
-.kit-card{--tool-tone:var(--desk-green);transition:border-color .16s}
+.kit-card{content-visibility:auto;contain-intrinsic-block-size:auto 165px;--tool-tone:var(--desk-green);transition:border-color .16s}
 .kit-card:is([data-category~=dev],[data-category~=math]){--tool-tone:var(--desk-blue)}
 .kit-card:is([data-category~=media],[data-category~=files],[data-category~=life]){--tool-tone:var(--desk-red)}
 .kit-card:hover,.kit-card:focus-within{border-color:var(--tool-tone)}

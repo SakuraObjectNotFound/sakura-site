@@ -135,7 +135,7 @@ class ReadingInterface(unittest.TestCase):
             expect(output).to_contain_text(initial)
             lab.locator("input").first.press(key)
             expect(output).to_contain_text(expected)
-            lab.locator("button").click()
+            lab.get_by_role("button", name="Reset", exact=True).click()
             expect(output).to_contain_text(initial)
 
     def test_search_and_retry(self):
@@ -149,7 +149,7 @@ class ReadingInterface(unittest.TestCase):
             else:
                 route.continue_()
 
-        page.route("**/reader-index/zh.json", fail_once)
+        page.route("**/_astro/catalog-zh-*.json", fail_once)
         page.goto(self.base + "/zh/")
         self.assertFalse(requests)
         page.keyboard.press("/")

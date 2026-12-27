@@ -24,7 +24,7 @@ const sources = [...aliases].filter(([, target]) => target === slug).map(([id]) 
     for (const anchor of links) {
       const marker = document.getElementById('case-' + anchor.dataset.previous);
       const heading = marker?.nextElementSibling ?? marker?.parentElement?.nextElementSibling;
-      if (heading?.tagName === 'H2') anchor.textContent = heading.textContent;
+      if (heading?.matches('h2,h3')) anchor.textContent = heading.textContent;
     }
     const link = links.find(a => a.dataset.previous === from);
     if (!link) return;

@@ -179,7 +179,12 @@ class BeginnerPaths(unittest.TestCase):
             for href in p.locator("#practice [data-open-step]").evaluate_all(
                     "links => links.map(link=>link.hash)"):
                 self.assertEqual(href.partition("/")[2], suffix.lstrip("/"))
-        p.locator("#practice .lesson-reading").first.click()
+        p.locator("#practice .path-lead .lesson-reading").click()
+        guide = p.locator(".post-practice[data-code-task]").first
+        expect(guide).to_have_attribute("href", "/zh/learn/#practice")
+        guide.click()
+        expect(menu).to_have_value("java")
+        p.locator("#practice [data-step] .lesson-reading").first.click()
         link = p.locator(".post-practice").first
         expect(link).to_have_attribute("href", "/zh/ai/lab/code/#cosine/java")
         link.click()

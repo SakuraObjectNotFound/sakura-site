@@ -16,19 +16,56 @@ const destinations = Object.values(navigation(zh));
 const labels:Record<string,string> = zh ? {pages:'直达',tools:'工具箱',games:'游戏厅',problems:'练习',samples:'对比实验'} :
   {pages:'Open page',tools:'Toolbox',games:'Arcade',problems:'Practice',samples:'Experiments'};
 type Extra = [string,string,string,string];
-type Data = [ArticleRecord[],Extra[]];
-let pending: Promise<Data>|undefined;
-function catalogue(){
-  if (!pending) {
-    const path='/discovery/'+lang;
-    const request: Promise<Data> = shared ? import(/* @vite-ignore */ path+'.js').then(m=>m.default) :
-      Promise.all([loadLibrary(lang),fetch(path+'.json').then(res=>{
-        if(!res.ok) throw Error('catalogue');
-        return res.json() as Promise<Extra[]>;
-      })]);
-    pending=request.catch(e=>{pending=undefined;throw e});
+const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
+const paths=search.dataset.index?.split(' ');
+type Packed = [string,string,string?,string[]?,string?,boolean?,Chapter[]?];
+function unpack(rows:Packed[],record:boolean):ArticleRecord[] {
+  return rows.map(([id,title,aliases,topics,byline,ai,chapters])=>
+    ({id,title,aliases,topics:topics??[],byline,ai,chapters,record,date:'',minutes:0}));
+}
+function once<T>(read:()=>Promise<T>) {
+  let pending:Promise<T>|undefined;
+  return ()=>pending??=read().catch(e=>{pending=undefined;throw e});
+}
+async function read<T>(path:string):Promise<T> {
+  if (shared) {
+    const module=path.replace(/\.json$/,'.js');
+    return (await import(/* @vite-ignore */ module)).default;
   }
-  return pending;
+  const res=await fetch(path);
+  if(!res.ok)throw Error('catalogue');
+  return res.json();
+}
+const original=once(async():Promise<[ArticleRecord[],Extra[]]>=>shared
+  ? read('/discovery/'+lang+'.json')
+  : Promise.all([loadLibrary(lang),read<Extra[]>('/discovery/'+lang+'.json')]));
+function prepare(row:ArticleRecord) {
+  const title=normalize(row.title);
+  const fields=[title,row.id.split(':')[1],row.byline,row.aliases,section(row),
+    ...row.topics.map(id=>topicName(id,lang))].join(' ').toLowerCase();
+  const chapters=row.chapters?.map(entry=>({entry,names:normalize(entry.join(' ')),exact:entry.map(v=>v&&normalize(v))}));
+  return {row,title,fields,chapters};
+}
+function records(sample:boolean){
+  return once(async()=>{
+    const rows=paths ? unpack(await read<Packed[]>(paths[Number(sample)]),sample)
+      : (await original())[0].filter(r=>!!r.record===sample);
+    return rows.map(prepare);
+  });
+}
+const articles=records(false), samples=records(true);
+const links=once(async()=>{
+  const data=paths ? await read<Extra[]>(paths[2]) : (await original())[1];
+  return data.map(item=>({
+    item,label:normalize(item[0]),fields:normalize([item[0],item[3],labels[item[2]]].join(' '))
+  }));
+});
+async function catalogue(scope:string) {
+  return Promise.all([
+    ['all','articles','reading'].includes(scope)?articles():[],
+    ['all','samples'].includes(scope)?samples():[],
+    ['all','tools','games','problems','samples'].includes(scope)?links():[]
+  ] as const);
 }
 let scope='all';
 const icons:Record<string,string>={tools:'blocks',games:'gamepad-2',problems:'code-xml',samples:'flask-conical'};
@@ -76,22 +113,16 @@ function section(row: ArticleRecord) {
   return zh ? '技术文章' : 'Tech articles';
 }
 
-const normalize = (s: string) => s.normalize('NFKC').toLowerCase();
-function rank(records: ArticleRecord[], query: string) {
-  const words = query.split(/\s+/);
+function rank(records: ReturnType<typeof prepare>[], query: string, words:string[]) {
   const matches = [];
-  for (const row of records) {
-    const title = normalize(row.title);
-    const fields = [title, row.id.split(':')[1], row.byline, row.aliases, section(row),
-      ...row.topics.map(id => topicName(id, lang))].join(' ').toLowerCase();
+  for (const {row,title,fields,chapters} of records) {
     const direct = words.every(word => fields.includes(word));
     let score = title === query ? 6 : title.startsWith(query) ? 4 : title.includes(query) ? 3 :
       words.some(word => title.includes(word)) ? 1 : 0;
     let chapter: Chapter | undefined;
-    for (const section of row.chapters ?? []) {
-      const names = normalize(section.join(' '));
+    for (const {entry:section,names,exact:values} of chapters ?? []) {
       if (!words.every(word => fields.includes(word) || names.includes(word))) continue;
-      const exact = section.some(value => value && normalize(value) === query);
+      const exact = values.includes(query);
       const weight = exact ? 5 : names.includes(query) ? 2 : 0;
       if (direct && score >= weight) continue;
       if (!chapter || weight > score) {
@@ -117,7 +148,13 @@ function result(row: ArticleRecord, chapter?: Chapter) {
   return li;
 }
 
+let timer:number|undefined;
+function cancelDelay(){
+  window.clearTimeout(timer);
+  timer=undefined;
+}
 async function update() {
+  cancelDelay();
   const query = search.value.trim();
   const seq = ++revision;
   const url = new URL(location.href);
@@ -132,11 +169,11 @@ async function update() {
   if (!query) return;
   summary.textContent = zh ? '正在搜索…' : 'Searching…';
   try {
-    const [rows,extras] = await catalogue();
+    const [rows,records,extras] = await catalogue(scope);
     if (seq !== revision) return;
     const needle=normalize(query);
     const words=needle.split(/\s+/);
-    const matches=rank(rows,needle).flatMap(({row,score,chapter})=>{
+    const matches=rank(rows.concat(records),needle,words).flatMap(({row,score,chapter})=>{
       const group=row.record?'samples':row.id.startsWith('reading:')?'reading':'articles';
       return scope==='all'||scope===group ? [{score,group,create:()=>result(row,chapter)}] : [];
     });
@@ -148,12 +185,10 @@ async function update() {
         matches.push({score:exact?10:2,group:'pages',create:()=>resource([label,href,'pages',keys],icon)});
       }
     }
-    for(const item of extras){
-      const [title,,group,keys]=item;
+    for(const {item,label,fields} of extras){
+      const group=item[2];
       if(scope!=='all'&&scope!==group)continue;
-      const label=normalize(title);
       const number=group==='problems' && /^\d{1,3}$/.test(needle) && label.startsWith(needle.padStart(3,'0')+' ');
-      const fields=normalize([title,keys,labels[group]].join(' '));
       if(number||words.every(w=>fields.includes(w)))matches.push({
         score:number || label===needle || label.replace(/^\d+\s+/,'')===needle?8:label.startsWith(needle)?5:label.includes(needle)?3:1,
         group:group==='samples'?'series':group,create:()=>resource(item)
@@ -209,20 +244,34 @@ more.addEventListener('click', async () => {
   await update();
   list.querySelectorAll('a')[before]?.focus();
 });
+function schedule(){
+  cancelDelay();
+  revision++;
+  limit=batch;
+  if(!search.value.trim()) {allScopes();void update();return;}
+  // Never let a click or Enter activate the previous query while input settles.
+  if(list.childElementCount)list.replaceChildren();
+  more.hidden=true;
+  timer=window.setTimeout(update,85);
+}
 search.addEventListener('input', event => {
-  if ((event as InputEvent).isComposing) return;
-  if (!search.value.trim()) allScopes();
-  limit = batch;
-  void update();
+  if (!(event as InputEvent).isComposing) schedule();
 });
-search.addEventListener('compositionend', () => { limit = batch; void update(); });
+search.addEventListener('compositionstart',()=>{cancelDelay();revision++});
+search.addEventListener('compositionend',schedule);
 search.addEventListener('keydown', event => {
   if (event.isComposing || event.keyCode===229) return;
   if (event.key === 'Escape') { event.preventDefault();clear(); }
   if (event.key === 'ArrowDown' || event.key === 'Enter') {
     event.preventDefault();
-    const first=list.querySelector('a');
-    if(event.key==='Enter') first?.click();else first?.focus();
+    const open=()=>{
+      const first=list.querySelector('a');
+      if(event.key==='Enter') first?.click();else first?.focus();
+    };
+    if(timer!==undefined || (!list.childElementCount && search.value.trim())){
+      const task=update(), seq=revision;
+      void task.then(()=>{if(seq===revision && document.activeElement===search)open()});
+    } else open();
   }
 });
 document.addEventListener('keydown', event => {
@@ -242,7 +291,7 @@ results.addEventListener('keydown',event=>{
 });
 if (!home) {
   document.addEventListener('pointerdown',e=>{
-    if (!(e.target as Element).closest('.desk-search')) {revision++;results.hidden=true;}
+    if (!(e.target as Element).closest('.desk-search')) {cancelDelay();revision++;results.hidden=true;}
   });
   search.addEventListener('focus',()=>{if(search.value)void update()});
 }

@@ -5,7 +5,9 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { transform } from 'esbuild';
 
+import { publicAssets } from './public-assets.mjs';
 const dir = 'dist';
+const assets = await publicAssets(dir);
 const files = new Map();
 const bundles = new Map();
 const link = /<link rel="stylesheet" href="(\/(?:_astro|assets|play\/assets|tool\/assets)\/[^"]+\.css)">/g;
@@ -16,19 +18,19 @@ const load = path => {
 for (const file of readdirSync(dir,{recursive:true})) {
   if (!file.endsWith('.html')) continue;
   const path = file.replaceAll('\\','/').replace(/^zh\//,'');
-  const html = load(file);
+  const html = assets.html(load(file),file.startsWith('zh')?'zh':'en');
   // Small imports may be inlined by Astro. These routes allow only the
   // single fingerprinted directory style inserted below.
   if (/^(?:tool|play)\//.test(path) && /<style[\s>]/i.test(html)) {
     throw Error('Unexpected inline style on restricted page ' + path);
   }
   const links = [...html.matchAll(link)];
-  if (!links.length) continue;
+  if (!links.length) { writeFileSync(join(dir,file),html); continue; }
   const css = links.map(m => load(m[1])).join('\n');
   if (/url\(\s*['"]?(?!\/|data:|https:|#)[a-zA-Z.]/i.test(css) || css.includes('@import')) continue;
   const key = links.map(m => m[1]).join(',');
   if (!bundles.has(key)) {
-    const compressed = (await transform(css, {loader:'css', minify:true, legalComments:'inline',target:'es2020'})).code.trim();
+    const compressed = (await transform(assets.styles(css), {loader:'css', minify:true, legalComments:'inline',target:'es2020'})).code.trim();
     const hash = createHash('sha256').update(compressed).digest('hex').slice(0,16);
     const href = '/_astro/screen-'+hash+'.css';
     writeFileSync(join(dir,href),compressed);
