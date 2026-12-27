@@ -6,7 +6,7 @@ import {readFileSync} from 'node:fs';
 
 test('Energy calculators use paired lessons and reproduce their examples in both languages',()=>{
  const keys=Object.keys(JSON.parse(readFileSync('src/data/energy-figures.json','utf8')));
- const expected=['4 h','12 kWh','82%','4 / 7','400 s','29 °C','26','500','600','7.5 kWh','8 kWh','26.5 °C','16.4'];
+ const expected=['4 h','12 kWh','82%','4 / 7','400 s','29 °C','26','500','600','7.5 kWh','8 kWh','26.5 °C','16.4','20%','33.6 → 33.9','702'];
  assert.equal(energyTools.length,expected.length);
  for(const [i,tool] of energyTools.entries()){
   for(const ref of tool.lessons)assert.ok(keys.some(x=>x.startsWith('energy-'+ref+'-')),ref);

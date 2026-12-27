@@ -1,4 +1,5 @@
 // Values are worked classroom examples. No device or market connections.
+import {stationTools} from './station-tools.js';
 import {projectTools} from './energy-project-tools.js';
 export const energyTools=[
  {id:'runtime',lessons:['storage-01','storage-03','storage-14','storage-workshop'],icon:'clock-3',
@@ -60,5 +61,6 @@ export const energyTools=[
   keys:'需量电费 削峰 电费 最大需量 窗口 peak charge demand kW',
   note:['模拟每月按最高固定窗口平均功率收费。每行对齐同一窗口，填前后购电量。需覆盖全部可能峰值，未计保底、滑窗或其他费用。','Use the largest fixed-window average each month. Pair the old and new imports for each window and include all possible peaks. No minimum, rolling window or other fee.'],
   fields:[['固定窗口分钟','Fixed window (min)','15'],['月单价 (元/kW)','Monthly rate (yuan/kW)','30'],['调整前 kWh, 调整后 kWh','Before kWh, after kWh','200, 175\n195, 195\n185, 185\n170, 170','lines']]},
- ...projectTools
+ ...projectTools,
+ ...stationTools
 ];

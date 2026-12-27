@@ -1,3 +1,4 @@
+import {stationCalculation} from './station-math.js';
 import {projectCalculation} from './energy-project-math.js';
 import {decimal} from './energy-answer.js';
 
@@ -110,6 +111,7 @@ export function calculate(id,input,zh=false){
    const [a,b]=[0,1].map(i=>Math.max(...table.map(r=>r[i]))*60/min);
    return result(t('节省 ','Savings ')+money((a-b)*price),t('前后峰值 ','Peaks ')+fmt(a)+' → '+fmt(b)+' kW',money(price*a)+' → '+money(price*b),t('节省为负表示费用上升。','Negative savings mean a higher charge.'));
   }
+  case 'dispatch':case 'tou-meter':case 'monthly':return stationCalculation(id,{t,field,rows,result,fail});
   default:return projectCalculation(id,input,{t,num,field,lines,rows,result,fail});
  }
 }

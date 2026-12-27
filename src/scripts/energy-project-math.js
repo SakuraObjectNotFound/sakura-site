@@ -93,13 +93,30 @@ export function projectCalculation(id,input,api){
    if(start>=end)fail(t('终点要晚于起点。跨日请拆开，午夜可填 24:00。','Stop must follow start. Split at midnight and use 24:00 for the end of day.'));
    const events=lines(2,(s,i,prefix)=>{
      const values=s.split(/[,，\t]/);
-     if(values.length!==3)error(i,t('请填采样时刻、序号和温度三列。','Use sample time, sequence and temperature.'));
+     if(values.length!==3)error(i,t('请填采样时刻、序号和测值三列。','Use sample time, sequence and reading.'));
      return [parse(values[0],false,prefix),num(values[1],'count',prefix),num(values[2],'signed',prefix)];
    });
-   const {accepted,repeats,conflicts,outside,total,mean}=analyzeEvents(events,start,end);
+   const {accepted,repeats,conflicts,outside,mean}=analyzeEvents(events,start,end);
    const list=ids=>ids.length?ids.join(', '):'—';
    const expected=(input[3]||'').trim();
-   const check=[];
+   const unit=input[4]??'°C';
+   if(!['°C','kW','MW','V','A','%'].includes(unit))fail(t('请选择测值单位。','Select a unit.'));
+   const clock=s=>[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+   // Staleness concerns the whole batch, independent of the historical aggregation window.
+   const latest=analyzeEvents(events,0,86400).accepted.at(-1);
+   const check=[t('最后到达序号 ','Last arrival ')+events.at(-1)[1],
+     t('全批最新有效样本 ','Latest usable in batch ')+(latest?'#'+latest.id+' · '+clock(latest.time)+' · '+f(latest.value)+' '+unit:t('无数据','No data'))];
+   if(input[5]?.trim()){
+     const now=parse(input[5],true),limit=field(6);
+     if(events.some(([time])=>time>now))fail(t('有采样晚于查看时刻，请核对时区和日期。','Sample after review time. Check zone and date.'));
+     if(latest){
+       const age=now-latest.time;
+       check.push(t('样本年龄 ','Sample age ')+f(age/60)+t(' 分钟 · ',' min · ')+
+        (age>limit*60?t('已过期','Stale'):t('未过期','Fresh')));
+     }else check.push(t('没有有效样本，无法判定新鲜度。','No usable sample to assess.'));
+   }
+   if(unit==='kW'||unit==='MW')check.push(t('这是瞬时功率的算术平均，不能直接当作计费电量。','This is an arithmetic mean of power samples, not metered energy.'));
+
    if(expected){
      const ids=expected.split(/[,，\t]/).map(s=>num(s,'count'));
      if(ids.length>200||new Set(ids).size!==ids.length)fail(t('请填写最多 200 个不同的计划序号。','List up to 200 distinct expected IDs.'));
@@ -110,8 +127,8 @@ export function projectCalculation(id,input,api){
        t('窗内计划外序号 ','Unscheduled in window ')+list(accepted.filter(e=>!ids.includes(e.id)).map(e=>e.id)),
        t('计划清单只用于核对，均值包含窗内所有有效记录。','The list is a cross-check. The mean includes all valid records in the window.'));
    }
-   return result(accepted.length+t(' 笔有效',' usable')+' · '+(mean===null?t('无均值','No mean'):f(mean)+' °C'),
-    t('入选序号 ','Included ')+list(accepted.map(x=>x.id))+t(' · 合计 ',' · Sum ')+f(total)+' °C',
+   return result(accepted.length+t(' 笔有效',' usable')+' · '+(mean===null?t('无均值','No mean'):f(mean)+' '+unit),
+    t('入选序号 ','Included ')+list(accepted.map(x=>x.id)),
     t('重复行 ','Identical retries ')+repeats,t('待核序号（整批） ','Conflicts (whole batch) ')+list(conflicts),
     t('窗外序号 ','Outside ')+list(outside),...check);
  }
