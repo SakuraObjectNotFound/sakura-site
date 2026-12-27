@@ -8,9 +8,9 @@ draft: false
 summaryZh: "接手一份延时开放的模拟用电记录，查一次重发、一次换表，算清图书馆哪半小时没分到约好的电。"
 ---
 
-The lending desk stayed open until eight. After closing, a slip arrived from the storage operator. “Energy left over,” it said. On the back, the librarian checking the meter wrote, “Then why are we short?”
+The lending desk stayed open until eight. After closing, two slips landed on the desk in the duty office. The storage operator had written “Energy left over.” The library’s meter reader had written “Delivery short.” The reader lined up the two slips and tapped the seam with a pen. Could the electricity have fallen through there?
 
-Keep both sides of that slip. Tomorrow you owe the library a small table based on this simulation. Put the energy promised over two hours in the first column, the energy received in the second and the interval of any shortfall in the third. There are three attachments. Which one will let you start the first column?
+Hang on to both slips. Tomorrow you owe the library a small table based on this simulation. Put the energy promised over two hours in the first column, the energy received in the second and the interval of any shortfall in the third. There are three attachments. Which one will let you start the first column?
 
 ## Where was the delivery promised?
 
