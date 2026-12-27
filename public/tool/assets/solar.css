@@ -42,9 +42,10 @@
  & .s-totals{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-block:1px solid var(--desk-line);padding:16px 0;margin-bottom:24px}
  & .s-totals strong{display:block;font-size:clamp(1rem,2vw,1.23rem)}
  & small,& .s-fine{color:var(--desk-dim);font-size:.9rem}
+ & #bills{content-visibility:auto;contain-intrinsic-block-size:auto 1080px}
  & #days{display:flex;gap:1px;margin:10px 0 18px}
- & #days button{flex:1 1 0;padding:0;border:none;color:inherit;background:transparent;border-radius:3px}
- & #days svg{display:block;width:100%;height:92px}
+ & #days button{flex:1 1 0;min-width:0;contain:layout;padding:0;border:none;color:inherit;background:transparent;border-radius:3px}
+ & #days svg{contain:strict;display:block;width:100%;height:92px}
  & #days button[aria-pressed=true]{outline:2px solid var(--desk-green);outline-offset:1px}
  & #days small{display:flex;white-space:nowrap;justify-content:center;height:22px;font-size:12px}
  & .s-chart .s-actions{margin-top:0}

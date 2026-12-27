@@ -37,6 +37,9 @@ for (const file of readdirSync(dir,{recursive:true})) {
     bundles.set(key,{href,compressed});
   }
   const {href,compressed} = bundles.get(key);
+  if(html.includes('/design/prints.webp')||compressed.includes('/design/prints.webp')){
+    throw Error('Unsplit illustration sheet on '+path);
+  }
   // Entry pages benefit from avoiding a round trip. Deep links and article
   // series reuse the same long-lived stylesheet across navigations.
   const landing = /^(?:blog\/|ai\/(?:news\/)?)?index\.html$/.test(path);

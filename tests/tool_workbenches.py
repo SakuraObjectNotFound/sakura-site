@@ -36,6 +36,60 @@ class ToolWorkbenches(unittest.TestCase):
     def test_en_desktop(self):
         self.check_tools('', 1280)
 
+    def test_local_month_worker(self):
+        files = Path(__file__).resolve().parents[1] / 'src/data/solar'
+        for prefix, width in (('/zh', 375), ('', 1280)):
+            p = self.browser.new_page(viewport={'width': width, 'height': 810})
+            seen, errors = [], []
+            p.on('request', lambda r: seen.append((r.url, r.method)))
+            p.on('pageerror', lambda e: errors.append(str(e)))
+            p.goto(self.base + prefix + '/tool/energy/month/')
+            self.assertFalse(any('aug-' in u for u, _ in seen))
+            # An in-flight sample or parse must not resurrect a cancelled table.
+            p.click('#example')
+            expect(p.locator('#repair')).to_be_enabled()
+            p.evaluate("""() => {
+              document.querySelector('#repair').click();
+              const stop = document.querySelector('#cancel-month');
+              new MutationObserver((_, observer) => {
+                if (!stop.hidden) { observer.disconnect(); stop.click(); }
+              }).observe(stop, {attributes:true});
+            }""")
+            expect(p.locator('[data-status=flow]')).to_contain_text('已清空' if prefix else 'Month cleared')
+            expect(p.locator('#clean')).to_be_disabled()
+            expect(p.locator('#export')).to_be_disabled()
+            p.reload()
+            seen.clear()
+            p.set_input_files('#source', files / 'aug-raw.csv')
+            expect(p.locator('#proof')).to_be_enabled()
+            p.set_input_files('#proof', files / 'aug-evidence.csv')
+            expect(p.locator('#clean')).to_be_enabled()
+            p.select_option('#unit', 'C')
+            p.click('#contract [type=submit]')
+            expect(p.locator('#metrics')).to_contain_text('3922.29')
+            expect(p.locator('#meter-demo')).to_be_disabled()
+            p.set_input_files('#meter', files / 'aug-meter.csv')
+            expect(p.locator('[data-status=meter]')).to_contain_text('2525.82')
+            expect(p.locator('#days button')).to_have_count(31)
+            self.assertFalse(any('aug-' in u for u, _ in seen))
+            for button, n in [('export',2977), ('clean',2977), ('summary-file',16)]:
+                with p.expect_download() as item:
+                    p.click('#' + button)
+                result = item.value.path().read_text('utf-8-sig').splitlines()
+                self.assertEqual(len(result), n)
+                if button == 'export':
+                    self.assertIn('meter_import_kwh', result[0])
+            p.select_option('#unit', 'B')
+            expect(p.locator('#export')).to_be_disabled()
+            p.click('#contract [type=submit]')
+            expect(p.locator('#meter')).to_be_enabled()
+            p.set_input_files('#meter', files / 'aug-meter.csv')
+            expect(p.locator('#differences summary')).to_be_visible()
+            self.assertNotIn('2525.82', p.inner_text('[data-status=meter]'))
+            self.assertTrue(all(method=='GET' and u.startswith(self.base+'/') for u,method in seen))
+            self.assertEqual(errors, [])
+            p.context.close()
+
     def check_tools(self, lang, width):
         base = self.base
         errors=[]

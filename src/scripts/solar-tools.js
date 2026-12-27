@@ -1,16 +1,74 @@
 import {draftKey} from '../data/solar-assignment.js';
-import raw from '../data/solar/aug-raw.csv?raw';
-import receipts from '../data/solar/aug-evidence.csv?raw';
-import sampleMeter from '../data/solar/aug-meter.csv?raw';
-import {readFlow,readMeter,cleanCSV} from './solar-csv.js';
-import {fields,cabinets,replay,reconcile,ledgerCSV} from './solar-month.js';
+import {fields,cabinets} from './solar-month.js';
+const sample={
+ raw:()=>import('../data/solar/aug-raw.csv?raw'),
+ proof:()=>import('../data/solar/aug-evidence.csv?raw'),
+ meter:()=>import('../data/solar/aug-meter.csv?raw')
+};
 const zh=document.documentElement.lang.startsWith('zh');
 const t=(a,b)=>zh?a:b;
 const el=id=>document.getElementById(id);
-const fmt=(n,d=4)=>Number(n.toFixed(d)).toLocaleString('en-US',{useGrouping:false,maximumFractionDigits:d});
-const money=n=>n.toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2});
+const decimals=new Map([1,4,8].map(d=>[d,new Intl.NumberFormat('en-US',{useGrouping:false,maximumFractionDigits:d})]));
+const fmt=(n,d=4)=>decimals.get(d).format(Number(n.toFixed(d)));
+const money=new Intl.NumberFormat('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2}).format;
 const create=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node};
 let input='',data,model,meter,comparison,sequence=0,demo=false;
+let worker,fallback,pending;
+const cancel=el('cancel-month');
+const submit=document.querySelector('#contract [type="submit"]');
+function closeSession(){
+ worker?.terminate();
+ worker=fallback=undefined;
+ pending?.reject(new Error('Cancelled'));
+ pending=undefined;
+ cancel.hidden=true;
+ submit.disabled=false;
+}
+function compute(key,payload){
+ const request={...payload,zh};
+ const failure=t('无法启动本地计算，请重新载入月表。','Local processing failed. Reload the month.');
+ if(!worker&&!fallback){
+   try{worker=new Worker(new URL('./solar-worker.js',import.meta.url),{type:'module'})}
+   catch{fallback=import('./solar-session.js').then(m=>m.createSession())}
+ }
+ if(pending) return Promise.reject(Error(t('请等待当前任务完成。','Wait for the current task.')));
+ document.querySelector('[data-status="'+key+'"]').after(cancel);
+ cancel.hidden=false;
+ submit.disabled=true;
+ const task=new Promise((resolve,reject)=>{
+   pending={reject};
+   if(fallback){fallback.then(run=>run(request)).then(resolve,reject);return}
+   worker.onmessage=({data})=>data.error?reject(Error(data.error)):resolve(data.value);
+   worker.onerror=()=>reject(Error(failure));
+   worker.onmessageerror=()=>reject(Error(failure));
+   worker.postMessage(request);
+ });
+ const current=pending;
+ return task.finally(()=>{
+   if(pending!==current)return;
+   pending=undefined;
+   if(worker)worker.onmessage=worker.onerror=worker.onmessageerror=null;
+   cancel.hidden=true;
+   submit.disabled=false;
+ });
+}
+cancel.onclick=()=>{
+ closeSession();
+ data=undefined;input='';demo=false;resetRun();
+ el('proof').value=el('source').value='';
+ el('clean').disabled=el('proof').disabled=el('repair').disabled=true;
+ el('issues').replaceChildren();
+ status('flow',t('已清空，可重新选表。','Month cleared. Choose another file.'));
+};
+async function exportFile(action){
+ if(pending||!data)return;
+ const id=sequence;
+ const ledger=action==='ledger', key=ledger?'run':'flow';
+ try{
+   const bytes=await compute(key,{action,includeMeter:!!meter});
+   if(id===sequence)download(data.month+(ledger?'-ledger.csv':'-checked.csv'),bytes);
+ }catch(e){if(id===sequence)status(key,e.message,true)}
+}
 function status(key,text,warning=false){
  const n=document.querySelector('[data-status="'+key+'"]');
  n.textContent=text;
@@ -49,12 +107,18 @@ function resetRun(){
  status('run',data&&!data.blanks.length?t('参数就绪，请重新推演。','Ready. Run again to apply changes.'):t('须先通过月表校验。','Validate a complete month first.'));
 }
 async function textOf(f) {
+ if(typeof f==='function'){
+   try{return (await f()).default}
+   catch{throw Error(t('示例加载失败，请重试或选择本地文件。','Sample unavailable. Retry or choose a local file.'))}
+ }
  if(f.size>1000000)throw Error(t('文件超过 1 MB。','File exceeds 1 MB.'));
  return f.text();
 }
 async function load(source,isSample,patch=false){
  if(!source)return;
+ closeSession();
  data=undefined;resetRun();
+ status('flow',t('正在校验月表…','Checking intervals…'));
  const id=sequence;
  if(isSample)el('downloads').before(el('flow-review'));
  else document.querySelector('#quality .s-twin').after(el('flow-review'));
@@ -67,13 +131,15 @@ async function load(source,isSample,patch=false){
  el('issues').replaceChildren();
  el('clean').disabled=el('proof').disabled=el('repair').disabled=true;
  try{
-   const text=typeof source==='string'?source:await textOf(source);
+   const text=await textOf(source);
    if(id!==sequence)return;
    if(!patch)input=text;
-   data=readFlow(input,patch?text:'',zh);
-   const {rows,month,blanks,patches}=data;
+   const checked=await compute('flow',{action:'flow',source:input,proof:patch?text:''});
+   if(id!==sequence)return;
+   data=checked;
+   const {count,month,blanks,patches}=data;
    const n=blanks.length;
-   status('flow',month+' · '+rows.length+t(' 点 · 缺测 ',' intervals · Missing ')+n+t(' · 已补 ',' · Restored ')+patches.length+
+   status('flow',month+' · '+count+t(' 点 · 缺测 ',' intervals · Missing ')+n+t(' · 已补 ',' · Restored ')+patches.length+
      (n?t('。缺测期间暂停推演。',' · Replay blocked until complete.'):t(' · 完整',' · Complete')),!!n);
    report('issues',[...blanks.map(x=>x.stamp+' · '+x.key+' —'),...patches.map(x=>x.stamp+' · '+x.key+' = '+x.value+' · '+x.receipt)],
      t('查看缺测与补录记录','Review gaps and receipts'));
@@ -82,15 +148,16 @@ async function load(source,isSample,patch=false){
    el('clean').disabled=!!n;
    if(!n)status('run',t('请设置样机和合同参数，逐点推演。','Choose a unit and terms to replay the month.'));
  }catch(e){
+   if(id!==sequence)return;
    status('flow',e.message,true);
    if(patch){el('proof').disabled=false;el('repair').disabled=!demo}
  }
 }
-el('example').onclick=()=>load(raw,true);
-el('repair').onclick=()=>load(receipts,true,true);
+el('example').onclick=()=>load(sample.raw,true);
+el('repair').onclick=()=>load(sample.proof,true,true);
 el('source').onchange=e=>load(e.target.files[0],false);
 el('proof').onchange=e=>load(e.target.files[0],false,true);
-el('clean').onclick=()=>download(data.month+'-checked.csv',cleanCSV(data));
+el('clean').onclick=()=>exportFile('clean');
 const form=el('contract');
 const project=new URLSearchParams(location.search).get('project');
 let edited=false;
@@ -111,18 +178,23 @@ form.oninput=e=>{
    const c=cabinets.find(u=>u.name===e.target.value);
    if(c){form.elements.power.value=c.power;form.elements.capacity.value=c.capacity}
  }else if(['power','capacity'].includes(e.target.name))el('unit').value='custom';
- resetRun();
+ if(data)resetRun();
 };
-form.onsubmit=e=>{
- e.preventDefault();resetRun();
+form.onsubmit=async e=>{
+ e.preventDefault();if(pending)return;
+ resetRun();
+ const id=sequence;
  if(!data||data.blanks.length){
    status('run',t('请返回第一步，载入并补齐月表。','Go to step 1. Load a complete month first.'),true);
    return;
  }
  try{
    const params=Object.fromEntries(fields.map(k=>[k,form.elements[k].valueAsNumber]));
-   model=replay(data,params,zh);
- }catch(e){status('run',e.message,true);return}
+   status('run',t('正在推演三个场景…','Replaying three scenarios…'));
+   const next=await compute('run',{action:'dispatch',params});
+   if(id!==sequence)return;
+   model=next;
+ }catch(e){if(id===sequence)status('run',e.message,true);return}
  resetMeter();
  el('results').hidden=el('bills').hidden=false;
  el('export').disabled=el('meter').disabled=false;
@@ -148,7 +220,11 @@ form.onsubmit=e=>{
  el('day').replaceChildren(...days.map((day,i)=>new Option(day.date,String(i))));
  goPeak();
  renderBill();
- el('metrics').scrollIntoView({block:'start'});
+ // Let the browser lay out the new chart before scrolling. A changed
+ // contract or a replaced file invalidates the scroll along with the result.
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(sequence===id)el('metrics').scrollIntoView({block:'start'});
+ }));
 };
 function graphic(tag,props){
  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
@@ -212,7 +288,7 @@ el('previous').onclick=()=>selectDay(+el('day').value-1);
 el('next').onclick=()=>selectDay(+el('day').value+1);
 el('peak').onclick=goPeak;
 el('day').onchange=()=>selectDay(+el('day').value);
-el('export').onclick=()=>download(data.month+'-ledger.csv',ledgerCSV(model,meter));
+el('export').onclick=()=>exportFile('ledger');
 
 function renderBill(){
  const scenarios=[model.base.total,model.actual.total,model.up.total];
@@ -257,25 +333,33 @@ function renderBill(){
 }
 el('summary-file').onclick=()=>download(data.month+'-scenarios.csv',comparison.join('\r\n')+'\r\n');
 async function audit(file){
- if(!file)return;
+ if(!file||!model)return;
  const id=++sequence;
+ el('export').disabled=el('meter-demo').disabled=el('meter').disabled=true;
  meter=undefined;
  el('differences').replaceChildren();
  status('meter',t('正在核表…','Checking meter…'));
  try{
-   const text=typeof file==='string'?file:await textOf(file);
+   const text=await textOf(file);
    if(sequence!==id)return;
-   meter=readMeter(text,data.month,zh);
-   const r=reconcile(model,meter,zh);
+   const r=await compute('meter',{action:'meter',source:text});
+   if(id!==sequence)return;
+   meter=true;
    const mismatch=r.errors.length;
    const reportText=t('表计应付 ','Meter bill ')+money(r.bill)+t(' 元 · 月峰 ',' yuan · Peak ')+fmt(r.peak)+' kW · '+r.at;
    status('meter',mismatch?mismatch+t(' 个时段不符，暂不认定实际净节省。',' intervals differ. Actual savings withheld. ')+reportText:
-    meter.length+t(' 个时段双向一致。',' intervals match both ways. ')+reportText+t(' · 核对后净节省 ',' · Reconciled savings ')+money(r.net)+t(' 元',' yuan'),!!mismatch);
+    r.count+t(' 个时段双向一致。',' intervals match both ways. ')+reportText+t(' · 核对后净节省 ',' · Reconciled savings ')+money(r.net)+t(' 元',' yuan'),!!mismatch);
    report('differences',r.errors.map(r=>r.time+' · '+fmt(r.deltaIn,8)+' / '+fmt(r.deltaOut,8)+' kWh'),
      t('电表减推演，购电 / 上网。完整差异见逐点台账。','Meter minus replay, import / export. Export the ledger for all differences.'));
  }catch(e){if(sequence===id)status('meter',e.message,true)}
+ finally{
+   if(sequence===id&&model){
+     el('export').disabled=el('meter').disabled=false;
+     el('meter-demo').disabled=!demo;
+   }
+ }
 }
-el('meter-demo').onclick=()=>{el('meter').value='';audit(sampleMeter)};
+el('meter-demo').onclick=()=>{el('meter').value='';audit(sample.meter)};
 el('meter').onchange=e=>audit(e.target.files[0]);
 
 // In assignment mode, leave the independent meter in the second phase.

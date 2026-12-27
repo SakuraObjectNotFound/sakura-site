@@ -60,6 +60,10 @@ export async function publicAssets(dir) {
     }).join(' ');
   }
   function html(doc,lang) {
+    if(doc.includes('/design/prints.webp')){
+      doc=doc.replace(/<style>([\s\S]*?)<\/style>/g,
+        (_,css)=>'<style>'+styles(css)+'</style>');
+    }
     return doc.replace('id="library-search"', 'id="library-search" data-index="'+paths[lang]+'"')
       .replace(/\/design\/(?:satellite(?:-small)?\.webp|nav-[\w-]+\.svg)/g,path=>art.get(path)??path);
   }
