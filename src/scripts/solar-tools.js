@@ -13,7 +13,7 @@ const fmt=(n,d=4)=>decimals.get(d).format(Number(n.toFixed(d)));
 const money=new Intl.NumberFormat('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:2}).format;
 const create=(tag,text='')=>{const node=document.createElement(tag);node.textContent=text;return node};
 let input='',data,model,meter,comparison,sequence=0,demo=false;
-let worker,fallback,pending;
+let worker,fallback,pending,painted=false;
 const cancel=el('cancel-month');
 const submit=document.querySelector('#contract [type="submit"]');
 function closeSession(){
@@ -196,11 +196,14 @@ form.onsubmit=async e=>{
    model=next;
  }catch(e){if(id===sequence)status('run',e.message,true);return}
  resetMeter();
- el('results').hidden=el('bills').hidden=false;
+ const chart=document.querySelector('#results .s-chart');
+ const current=model;
+ el('results').hidden=false;
+ chart.hidden=el('bills').hidden=!painted&&!document.hidden;
  el('export').disabled=el('meter').disabled=false;
  el('meter-demo').disabled=!demo;
  const {total:m,days}=model.actual;
- status('run',data.month+' · '+model.actual.series.length+t(' 点已推演 · 月峰 ',' intervals replayed · Peak ')+m.at);
+ status('run',data.month+' · '+model.actual.series.time.length+t(' 点已推演 · 月峰 ',' intervals replayed · Peak ')+m.at);
  const stats=[[t('停机','Down'),fmt(m.off)+' h'],[t('交流充入','AC charge'),fmt(m.input)+' kWh'],[t('交流放出','AC out'),fmt(m.output)+' kWh'],
    [t('月末 SOC','End SOC'),fmt(m.soc)+'%'],[t('最高购电','Peak import'),fmt(m.peak)+' kW']];
  el('metrics').replaceChildren(...stats.map(([label,v])=>{const n=create('div');n.append(create('small',label),create('strong',v));return n}));
@@ -220,10 +223,18 @@ form.onsubmit=async e=>{
  el('day').replaceChildren(...days.map((day,i)=>new Option(day.date,String(i))));
  goPeak();
  renderBill();
- // Let the browser lay out the new chart before scrolling. A changed
- // contract or a replaced file invalidates the scroll along with the result.
+ // Spread first layout of the totals, day trace and bill across frames.
+ // Starting a meter check cancels the scroll but retains this same model.
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   if(model!==current)return;
    if(sequence===id)el('metrics').scrollIntoView({block:'start'});
+   if(!chart.hidden)return;
+   chart.hidden=false;
+   requestAnimationFrame(()=>{
+     if(model!==current)return;
+     el('bills').hidden=false;
+     painted=true;
+   });
  }));
 };
 function graphic(tag,props){
@@ -232,15 +243,20 @@ function graphic(tag,props){
  return n;
 }
 function goPeak(){
- const i=model.actual.series.findIndex(r=>r.time===model.actual.total.at);
+ const i=model.actual.series.time.indexOf(model.actual.total.at);
  selectDay(Math.floor(i/96),i%96);
+}
+function pointAt(i){
+ const {series}=model.actual,row={};
+ for(const key of Object.keys(series))row[key]=series[key][i];
+ return row;
 }
 function selectDay(day,point){
  el('day').value=String(day);
  el('previous').disabled=day===0;el('next').disabled=day===model.actual.days.length-1;
  [...el('days').children].forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===day)));
  const r=model.actual.days[day];
- const series=model.actual.series.slice(day*96,day*96+96);
+ const series=Array.from({length:96},(_,i)=>pointAt(day*96+i));
  el('daily').textContent=t('购电 ','Imports ')+fmt(r.imported)+' kWh · '+t('上网 ','Exports ')+fmt(r.exported)+' kWh · '+t('停机 ','Down ')+r.off+' h · '+t('日末 SOC ','End SOC ')+fmt(r.soc)+'%';
  const svg=el('trace');svg.replaceChildren();
  const x=i=>48+6.4*i;
@@ -265,7 +281,7 @@ function selectDay(day,point){
  inspect();
 }
 function inspect(){
- const i=+el('point').value,r=model.actual.series[+el('day').value*96+i];
+ const i=+el('point').value,r=pointAt(+el('day').value*96+i);
  el('cursor').setAttribute('d','M'+(48+6.4*(i+.5))+' 18V209');
  const detail=el('reading');
  detail.replaceChildren(create('strong',r.time+' · '+(r.active?t('可用','Available'):t('停机','Offline'))));

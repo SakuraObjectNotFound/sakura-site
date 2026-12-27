@@ -16,7 +16,14 @@ export function createSession(){
        model=meter=undefined;
        model=replay(data,params,zh);
        const {base,actual,up}=model;
-       return {actual,base:{total:base.total},up:{total:up.total}};
+       // Send only chart columns. These buffers belong to the view, never to
+       // the full ledger used for later reconciliation and CSV export.
+       const {total,days,series:rows}=actual;
+       const series={time:rows.map(r=>r.time),active:Uint8Array.from(rows,r=>r.active)};
+       for(const key of ['load','pv','imported','exported','input','output','dc','soc','buy','sell']){
+         series[key]=Float64Array.from(rows,r=>r[key]);
+       }
+       return {actual:{total,days,series},base:{total:base.total},up:{total:up.total}};
      }
      case 'meter': {
        meter=undefined;

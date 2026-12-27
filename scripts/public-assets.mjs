@@ -22,17 +22,20 @@ export async function publicAssets(dir) {
   const {width,height} = await sharp(sheet).metadata();
   const tiles = await Promise.all([[12,1],[91,1],[12,50],[98,50],[2,99],[98,99]].map(async ([x,y],i)=>{
     const w=Math.round(width/(i<3?2.88:2.22)), h=Math.round(height/(i<3?3.08:3.10));
-    const bytes=await sharp(sheet).extract({left:Math.round((width-w)*x/100),top:Math.round((height-h)*y/100),width:w,height:h})
-      .webp({quality:87}).toBuffer();
-    return asset('print'+i,'webp',bytes);
+    const crop=sharp(sheet).extract({left:Math.round((width-w)*x/100),top:Math.round((height-h)*y/100),width:w,height:h});
+    const url=asset('print'+i,'webp',await crop.clone().webp({quality:87}).toBuffer());
+    // Only the first three tiles appear in the narrow post list (up to 162 CSS px).
+    const compact=i<3?asset('print'+i+'-small','webp',await crop.resize({width:192}).webp({quality:88}).toBuffer()):null;
+    return {url,compact};
   }));
   const styles = css => {
     if (!css.includes('/design/prints.webp')) return css;
     // Retain the slightly tighter crop on narrow screens.
     const home=css.includes('.desk-art'), books=css.includes('.book-print');
     css=css.replaceAll(/url\(['"]?\/design\/prints\.webp['"]?\)/g,'none');
-    tiles.forEach((url,i)=>{
+    tiles.forEach(({url,compact},i)=>{
       if(home)css+=' .desk-art.art-'+i+':before{background-image:url('+url+');background-size:100% 100%}';
+      if(home&&compact)css+=' @media(max-resolution:1dppx){.desk-art.art-'+i+':before{background-image:url('+compact+')}}';
       if(books&&i>=3)css+=' .book-print.print-'+i+'{background-image:url('+url+');background-size:100% 100%}';
     });
     if(home) css+=' @media(max-width:660px){.front .feed-row .desk-art:before{background-size:124% 100%}.front .book-strip .desk-art:before{background-size:136% 100%}}';

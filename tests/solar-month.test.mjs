@@ -3,12 +3,31 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readFlow,readMeter,cleanCSV} from '../src/scripts/solar-csv.js';
 import {replay,terms,cabinets,ledgerCSV,reconcile} from '../src/scripts/solar-month.js';
+import {createSession} from '../src/scripts/solar-session.js';
 const csv=k=>readFileSync('src/data/solar/aug-'+k+'.csv','utf8');
 const raw=csv('raw'),proof=csv('evidence'),complete=csv('complete');
 const data=readFlow(raw,proof),params={...terms,...cabinets[2]};
 const result=replay(data,params);
 const meter=readMeter(csv('meter'),data.month);
 const close=(x,y)=>assert.ok(Math.abs(x-y)<0.000001,x+' != '+y);
+test('Transferring chart columns preserves every reading and leaves the full ledger in the worker',()=>{
+ const run=createSession();
+ run({action:'flow',source:raw,proof});
+ const view=run({action:'dispatch',params});
+ const transfer=Object.values(view.actual.series).filter(ArrayBuffer.isView).map(column=>column.buffer);
+ const {actual}=structuredClone(view,{transfer});
+ assert.equal(view.actual.series.load.byteLength,0);
+ assert.deepEqual(actual.days,result.actual.days);
+ assert.deepEqual(actual.total,result.actual.total);
+ const keys=['time','active','load','pv','imported','exported','input','output','dc','soc','buy','sell'];
+ for(const key of keys){
+  const values=result.actual.series.map(r=>key==='active'?Number(r[key]):r[key]);
+  assert.deepEqual(Array.from(actual.series[key]),values);
+ }
+ run({action:'meter',source:csv('meter')});
+ const ledger=run({action:'ledger',includeMeter:true});
+ assert.equal(new TextDecoder().decode(ledger),ledgerCSV(result,meter));
+});
 test('One August, 31 continuous days, explicit receipts and actual zeros',()=>{
  const gaps=readFlow('\uFEFF'+raw);
  assert.equal(gaps.blanks.length,9);
