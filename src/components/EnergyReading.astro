@@ -17,6 +17,7 @@ const root=zh?'/zh/':'/';
   <a href="#energy-recap">{zh?'图解复盘':'Review'} ↓</a>
 </nav>
 {part.number===18&&<aside class="workshop-links">
+ <div class="launch-sheet"><a href={root+'energy/projects/#'+part.key}>{zh?'打开独立答题页':'Open worksheet'} →</a><a href={root+'energy/projects/#'+part.key+'-next'}>{zh?'换成冰场数据':'Try the rink scenario'} →</a></div>
  <strong>{zh?'动手核算':'Check your figures'}</strong>
  <p>{zh?'工具另开一页，输入框里是另一组样例。先把样例换成下面的记录。':'Tools open separately. Replace the example values with the readings below.'}</p>
  {energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id} target="_blank" rel="noopener">{x.title[zh?0:1]} ↗</a>)}

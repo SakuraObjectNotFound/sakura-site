@@ -43,3 +43,6 @@ figure.e-plot p,figure.e-plot output{display:block;margin:10px 0 0;font: .94rem/
 .workshop-links{margin:1rem 0 1.5rem;padding:14px 18px;border-left:3px solid var(--desk-green);background:var(--desk-side);color:var(--desk-ink);font:1rem/1.55 var(--desk-sans)}
 .workshop-links p{font-size:.92rem;color:var(--desk-text);margin:4px 0}
 .workshop-links a{display:inline-block;padding:8px 0;margin-right:18px;color:var(--desk-green);font-weight:600;text-underline-offset:4px}
+
+.launch-sheet{border-bottom:1px solid var(--desk-line);padding-bottom:8px;margin-bottom:12px}
+.launch-sheet a:first-child{color:white;background:#176555;padding:9px 12px;text-decoration:none;border-radius:7px}

@@ -17,6 +17,8 @@ const i=pages.findIndex(p=>p.slug===slug);
   {pages[i+1]?<a href={root+'blog/'+pages[i+1].slug+'/'}>{zh?'下一篇':'Next'} · {pages[i+1].name} →</a>:
      <a href={root+'energy/practice/#'+track.key+'-01'}>{zh?'回顾本组 17 题':'Review all 17 exercises'} →</a>}
   {i===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'先做第一题':'Try the first exercise'} →</a>}
+  {i===18&&<a href={root+'energy/projects/#'+part.key}>{zh?'填写实训底稿，逐步核对':'Check the project step by step'} →</a>}
+  {i===18&&<a href={root+'energy/projects/#'+part.key+'-next'}>{zh?'换一份冰场记录试试':'Audit the rink records'} →</a>}
   {i===18&&<a href={root+'energy/'}>{zh?'回到专题，再选一个方向':'Choose another series'} →</a>}
 </nav>
 <style>

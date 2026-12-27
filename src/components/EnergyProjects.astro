@@ -1,0 +1,122 @@
+---
+import {getCollection} from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {postSlug} from '../utils';
+import {energyPart,tracks} from '../data/energy';
+import {projects} from '../data/energy-projects.js';
+import {energyTools} from '../data/energy-tools.js';
+import '../styles/energy-projects.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props,zh=lang==='zh',l=zh?0:1;
+const root=zh?'/zh/':'/';
+const t=(cn:string,en:string)=>zh?cn:en;
+const title=t('储能与电力综合实训','Energy projects');
+const description=t('在图书馆、值班室和小剧场核对三份记录，再用冰场的新数据检验同一套方法。','Audit a library delivery, a sensor log and a theater bill. Test your method on fresh data from a rink.');
+const posts=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
+ .map(p=>({key:energyPart(postSlug(p))!.id,href:root+'blog/'+postSlug(p)+'/',title:p.data.title}));
+const article=(key:string)=>posts.find(p=>p.key===key)!;
+const tool=(key:string)=>energyTools.find(p=>p.id===key)!;
+const clean=(str:string)=>str.replace('[]','');
+---
+<BaseLayout {title} {description} {lang}>
+ <div class="shell projects">
+  <div class="project-crumb">
+    <a href={root+'energy/'}>← {t('三条学习路线','Energy paths')}</a>
+    <a href={root+'energy/practice/'}>{t('课后练习','Lesson practice')} →</a>
+  </div>
+  <header class="project-header">
+   <h1>{title}</h1>
+   <span data-progress role="status"></span>
+  </header>
+  <p>{t('先看记录，填完一组就能核对。过关后换一组数据再试，也可以直接选冰场。','Read the records and check one step at a time. Then change the setting, or start at the rink.')}</p>
+  <nav class="project-index" aria-label={t('选择实训','Choose a project')}>
+   {tracks.map(track=><div>
+    <b>{zh?track.zh:track.en}</b>
+    {[track.key,track.key+'-next'].map((key,i)=>
+     <a href={'#'+key} data-case-link={key}>
+      {i?t('冰场变式','At the rink'):t('原题','Original')} <span aria-hidden="true"></span>
+     </a>)}
+   </div>)}
+  </nav>
+  <noscript>{t('在线核对需要启用 JavaScript。也可以从专题目录进入各路线的实训课文。','Enable JavaScript to check your work, or use the project articles on the energy paths page.')}</noscript>
+  {projects.map((item,i)=>{
+    const next=projects[(i+1)%projects.length];
+    const track=item.id.split('-')[0];
+    return <section class="project-case" data-project={item.id} hidden={i>0}>
+     <header class="project-title">
+      <div><small>{t('模拟记录','Simulation')} · 0{i+1} / 06</small>
+       <h2 tabindex="-1">{item.title[l]}</h2></div>
+      <a href={'#'+projects[i%2?i-1:i+1].id}>{i%2?t('回到原题','View original'):t('换个场景','Change setting')} ⇄</a>
+     </header>
+     <p>{item.intro[l]}</p>
+     <div class="project-actions">
+      <button data-jump="sheet" type="button">{t('去填写','Go to worksheet')} ↓</button>
+      <span>{t('另页核算','Open tools separately')}</span>
+      {item.tools.map(key=><a href={root+'tool/energy/#'+key} target="_blank" rel="noopener">{tool(key).title[l]} ↗</a>)}
+     </div>
+     <div class="case-body">
+      <div class="source-log">
+       <h3 tabindex="-1">{t('原始记录','Source records')}</h3>
+       {item.facts.map(para=><p>{para[l]}</p>)}
+       {item.tables.map(tab=><div class="case-table" tabindex="0" role="region" aria-label={tab.head[l].join(' ')}>
+        <table>
+         <thead><tr>{tab.head[l].map(name=><th scope="col">{name}</th>)}</tr></thead>
+         <tbody>{tab.rows.map(row=><tr>{row.map(value=><td>{value}</td>)}</tr>)}</tbody>
+        </table>
+       </div>)}
+       <details class="project-study"><summary>{t('回课文查方法','Look up the method')}</summary>
+        {item.lessons.map(k=><a href={article(k).href} target="_blank" rel="noopener">{article(k).title} ↗</a>)}
+       </details>
+      </div>
+      <form class="project-sheet" autocomplete="off" novalidate>
+       <header><h3 tabindex="-1">{t('我的底稿','My worksheet')}</h3>
+       <button type="button" data-jump="records">↑ {t('看记录','Records')}</button></header>
+       <p>{track==='storage'?t('只填数字。功率用 kW，分段电量用 kWh，时长先换成小时。','Use numbers only. Power is in kW and energy in kWh. Convert minutes to hours first.'):
+         track==='cloud'?t('按采样先后填写序号，用逗号分开。计划包含最后一次采样，图窗不含终点。','List IDs in sample order, separated by commas. The schedule includes the final sample. The chart excludes its stop.'):
+         t('按时段顺序填数字，用逗号分开。账单金额用元，偏差价的单位是元/MWh。','Separate the intervals with commas, in time order. Enter charges in yuan. Deviation prices are in yuan/MWh.')} {t('工具里记得替换样例。','Replace the example data in the tools.')}</p>
+       {item.groups.map((group,j)=>
+        <fieldset data-step>
+         <legend><span>0{j+1}</span> {group.name[l]}</legend>
+         <div class="case-fields">
+          {group.fields.map((f,k)=>{
+            const id=item.id+'-'+j+'-'+k;
+            const wide=f.unit.endsWith('[]');
+            return <label class:list={{wide:!!f.options||wide}}>
+             <span>{f.name[l]} {f.unit&&<small>{clean(f.unit)}</small>}</span>
+             {f.options?<select id={id} aria-describedby={'msg-'+id} data-entry>
+                <option value="">{t('请选择','Select one')}</option>
+                {f.options.map((o,n)=><option value={n}>{o[l]}</option>)}
+              </select>:<input id={id} inputmode={wide?'text':'decimal'} maxlength={wide?80:24} data-entry aria-describedby={'msg-'+id}
+                placeholder={wide?t('按顺序，逗号分隔','In order, comma-separated'):undefined}/>}
+             <small id={'msg-'+id} data-note></small>
+            </label>
+          })}
+         </div>
+         <div class="step-footer">
+          <button type="button" data-verify disabled>{t('核对这一步','Check step')}</button>
+          <details><summary>{t('提示','Hint')}</summary><p>{group.hint[l]}</p></details>
+         </div>
+         <p role="status" data-feedback></p>
+        </fieldset>
+       )}
+       <div class="finish">
+         <strong role="status" data-verdict></strong>
+         <button type="submit" disabled>{t('核对整份底稿','Check worksheet')}</button>
+         <button type="button" data-copy-sheet>{t('复制我的记录','Copy my work')}</button>
+         <button type="button" data-clear>{t('重做本题','Start over')}</button>
+         <small role="status" data-copy-status></small>
+         <small data-save>{t('草稿与进度保存在本浏览器。中英文共用，不会上传。','Drafts and progress stay in this browser and carry across languages.')}</small>
+       </div>
+      </form>
+     </div>
+     <nav class="project-end">
+       <a href={article(track+'-workshop').href}>← {t('回实训课文','Project article')}</a>
+       <a href={'#'+next.id}>{i%2?t('下一组','Next project'):t('换数据练习','Try fresh data')} · {next.title[l]} →</a>
+     </nav>
+    </section>
+  })}
+ </div>
+</BaseLayout>
+<script>
+ import '../scripts/energy-projects';
+</script>

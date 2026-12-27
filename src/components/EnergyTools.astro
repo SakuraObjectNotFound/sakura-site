@@ -66,6 +66,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
       </aside>
       <div class="handback">
        {tool.lessons.some(id=>id.endsWith('-workshop'))&&<a href={posts.find(x=>x.id===tool.lessons.find(id=>id.endsWith('-workshop')))!.href}>{t('拿实训试一遍','Use this in the final project')} →</a>}
+       {tool.lessons.some(id=>id.endsWith('-workshop'))&&<a href={root+'energy/projects/#'+tool.lessons[0].split('-')[0]}>{t('打开独立答题页','Open worksheet')} →</a>}
        <a href={article.href}>{t('配套课文','Read lesson')} · {article.title} ↗</a>
        <a href={root+'energy/practice/#'+article.id}>{t('换一组数据，独立做一题','Try a related exercise')} →</a>
       </div>

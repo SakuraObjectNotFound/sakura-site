@@ -67,3 +67,6 @@
 .series-resume a{display:inline-block;min-height:40px;padding:6px 12px;border:1px solid var(--desk-line);border-radius:7px}
 .energy-tracks em{display:inline-block;font:600 .85rem var(--desk-sans);color:var(--desk-green);margin-inline-start:8px}
 .energy-jumps a[href*="practice"]{color:var(--desk-green)}
+
+.energy-page .project-launch{display:inline-block;padding-block:8px}
+.energy-jumps a[href*="projects"]{color:var(--desk-green)}

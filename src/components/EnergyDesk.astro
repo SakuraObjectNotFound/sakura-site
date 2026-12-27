@@ -55,6 +55,7 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
   <div class="energy-jumps">
     {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>17{t(' 课',' lessons')}</small></a>)}
     <a href={root+'energy/practice/'}>{t('专项练习 · 51 题','Practice · 51 exercises')}</a>
+    <a href={root+'energy/projects/'}>{t('综合实训 · 6 份','6 projects')}</a>
     <a href={root+'tool/energy/'}>{t('实用工具 · '+energyTools.length+' 项',energyTools.length+' calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
   </div>
@@ -69,6 +70,7 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
       <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
       <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从零开始','Start from scratch')} →</a>
       <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/17</a></div>
+      <a class="project-launch" href={root+'energy/projects/#'+unit.key}>{t('做实训，换场景','Try both projects')} →</a>
     </div>
     <ol>
      {unit.rows.map((p,j)=><li id={p.part.id} data-tags={[unit.zh,unit.en,...p.tags,p.description,p.summaryZh??''].join(' ')}>
