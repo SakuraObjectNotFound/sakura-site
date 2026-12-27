@@ -1,11 +1,14 @@
 import json
 import sqlite3
 import unittest
+from contextlib import closing
+from http.client import HTTPConnection
+from threading import BoundedSemaphore, Thread
 from unittest.mock import patch
 
 import answer
 import corpus
-from retrieve import retrieve
+from retrieve import _headline_terms, retrieve
 
 
 class SearchTests(unittest.TestCase):
@@ -36,6 +39,28 @@ class SearchTests(unittest.TestCase):
         self.assertFalse(retrieve(self.db, "RAG", "en"))
         self.assertFalse(retrieve(self.db, "ObjectZyxx 资料", "zh"))
         self.assertFalse(retrieve(self.db, "最新 RAG", "zh"))
+
+    def test_repeated_titles_do_not_displace_a_guide_below_rank_fifty(self):
+        rows = [dict(title=f"MQTT example {i}", text="MQTT "*10, href=f"/blog/example-{i}/", date="")
+                for i in range(64)]
+        rows.append(dict(title="Handbook", text="MQTT", href="/blog/ai-guide-mqtt/", date=""))
+        corpus.ingest(self.db, "en", json.dumps(rows).encode())
+        hits = retrieve(self.db, "Explain MQTT", "en")
+        self.assertIn("ai-guide-mqtt", hits[0]["url"])
+
+    def test_terms_are_whole_and_refresh_changes_cached_generation(self):
+        _headline_terms.cache_clear()
+        self.addCleanup(_headline_terms.cache_clear)
+        rows = [dict(title="RAG", text="前端 AIwork", href="/zh/blog/updated/", date="")]
+        corpus.ingest(self.db, "zh", json.dumps(rows).encode())
+        self.assertFalse(retrieve(self.db, "RAG AI", "zh"))
+        self.assertFalse(retrieve(self.db, "RAG AI", "zh"))
+        self.assertEqual(_headline_terms.cache_info().hits, 1)
+        rows[0]["text"] = "AI 前端"
+        corpus.ingest(self.db, "zh", json.dumps(rows).encode())
+        self.assertEqual(retrieve(self.db, "ＲＡＧ AI 前端", "zh")[0]["text"], "AI 前端")
+        self.assertEqual(_headline_terms.cache_info().misses, 2)
+        self.assertLessEqual(_headline_terms.cache_info().maxsize, 128)
 
     def test_worker_context_is_bounded_and_does_not_generate(self):
         db = sqlite3.connect(":memory:")
@@ -169,6 +194,27 @@ class SearchTests(unittest.TestCase):
     def test_rate_limit(self):
         with patch("answer.time.monotonic", return_value=100):
             self.assertEqual([answer.permit("test") for _ in range(6)], [True]*5 + [False])
+
+    def test_busy_service_returns_uncached_hint_without_question_or_visitor_logs(self):
+        with answer.Server(("127.0.0.1", 0), answer.Service) as http:
+            worker = Thread(target=http.serve_forever, args=(0.02,), daemon=True)
+            worker.start()
+            try:
+                with patch.object(answer, "SLOT", BoundedSemaphore(0)), patch.object(answer, "BUCKETS", {}):
+                    with closing(HTTPConnection(*http.server_address, timeout=2)) as client:
+                        body = json.dumps(dict(question="private phrase", lang="en", visitor="private user"))
+                        client.request("POST", "/ask", body)
+                        reply = client.getresponse()
+                        self.assertEqual(reply.status, 200)
+                        self.assertEqual(reply.getheader("Retry-After"), "1")
+                        self.assertEqual(reply.getheader("Cache-Control"), "no-store")
+                        self.assertEqual(json.loads(reply.read()), {"available": True, "busy": True})
+            finally:
+                http.shutdown()
+                worker.join()
+            self.assertEqual(http.metrics.warning_mib, 307)
+            self.assertEqual(http.metrics.requests["POST /ask"]["busy"], 1)
+            self.assertNotIn("private", repr(http.metrics.requests))
 
 
 if __name__ == "__main__":

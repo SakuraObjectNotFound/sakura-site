@@ -50,8 +50,19 @@ export function parseIndex([source,url], body, now){
   if(!recognized)throw new Error('Source format unavailable');
   return [...records.values()];
 }
-async function collect(feed,now,request){
-  const response=await request(feed[1],{redirect:'error',signal:AbortSignal.timeout(9000),headers:{Accept:'text/html,application/atom+xml,application/rss+xml,application/xml'}});
+// Keep validators in KV metadata, separate from the public JSON. Only replay a
+// bounded, single entity tag or an HTTP date to the exact URL that supplied it.
+const entityTag=value=>typeof value==='string'&&/^(?:W\/)?"[\x21\x23-\x5b\x5d-\x7e]{0,96}"$/.test(value);
+const httpDate=value=>typeof value==='string'&&value.length===29&&new Date(value).toUTCString()===value;
+async function collect(feed,now,request,previous){
+  const headers={Accept:'text/html,application/atom+xml,application/rss+xml,application/xml'};
+  if(previous)headers[entityTag(previous)?'If-None-Match':'If-Modified-Since']=previous;
+  const response=await request(feed[1],{redirect:'error',signal:AbortSignal.timeout(9000),headers});
+  const tag=response.headers.get('ETag'),modified=response.headers.get('Last-Modified');
+  const validator=entityTag(tag)?tag:httpDate(modified)?modified:null;
+  if(response.status===304&&previous){
+    return {records:[],validator:validator||previous};
+  }
   if(!response.ok||!response.body)throw new Error('Source unavailable');
   const reader=response.body.getReader();
   const decoder=new TextDecoder();
@@ -63,22 +74,30 @@ async function collect(feed,now,request){
     if(bytes>512*1024){await reader.cancel();throw new Error('Index exceeds limit');}
     text+=decoder.decode(value,{stream:true});
   }
-  return parseIndex(feed,text+decoder.decode(),now);
+  return {records:parseIndex(feed,text+decoder.decode(),now),validator};
 }
 const newest=(a,b)=>b.day.localeCompare(a.day)||a.href.localeCompare(b.href);
 export async function syncEnergy(kv,now,request=fetch){
-  const saved=await kv.get(key,'json');
+  const {value:saved,metadata}=await kv.getWithMetadata(key,'json');
   if(saved&&feeds.every(([id])=>saved.sources?.some(s=>s.id===id))&&now-saved.checkedAt<(saved.sources?.every(s=>s.ok)?interval:3600000))return;
-  const results=await Promise.allSettled(feeds.map(feed=>collect(feed,now,request)));
+  const previous=feeds.map(([id,url])=>{
+    if(!Array.isArray(saved?.items)||!saved.sources?.some(s=>s.id===id&&s.lastSuccess))return null;
+    const value=metadata?.[url];
+    return entityTag(value)||httpDate(value)?value:null;
+  });
+  const results=await Promise.allSettled(feeds.map((feed,i)=>collect(feed,now,request,previous[i])));
   const items=new Map((saved?.items||[]).map(r=>[r.href,r]));
+  const validators={};
   const sources=results.map((result,i)=>{
-    const id=feeds[i][0],ok=result.status==='fulfilled';
-    if(ok)for(const record of result.value)items.set(record.href,record);
+    const [id,url]=feeds[i],ok=result.status==='fulfilled';
+    if(ok)for(const record of result.value.records)items.set(record.href,record);
+    const validator=ok?result.value.validator:previous[i];
+    if(validator)validators[url]=validator;
     return {id,ok,lastSuccess:ok?now:saved?.sources?.find(s=>s.id===id)?.lastSuccess||null};
   });
   const all=[...items.values()].sort(newest);
   const keep=feeds.flatMap(([id])=>all.filter(i=>i.source===id).slice(0,12));
-  await kv.put(key,JSON.stringify({checkedAt:now,sources,items:keep.sort(newest)}));
+  await kv.put(key,JSON.stringify({checkedAt:now,sources,items:keep.sort(newest)}),{metadata:validators});
 }
 export async function energyIndex(request,kv){
   if(!['GET','HEAD'].includes(request.method))return new Response(null,{status:405,headers:{Allow:'GET, HEAD'}});

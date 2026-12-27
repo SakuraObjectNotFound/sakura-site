@@ -20,5 +20,7 @@ ProtectHome=yes
 CapabilityBoundingSet=
 LimitCORE=0
 Nice=10
+CPUAccounting=yes
+MemoryAccounting=yes
 MemoryMax=384M
 CPUQuota=90%

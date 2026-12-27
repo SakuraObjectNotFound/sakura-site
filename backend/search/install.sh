@@ -10,7 +10,7 @@ getent passwd sakura-search >/dev/null || useradd --system --no-create-home \
   --home-dir /var/lib/sakura-search --shell /usr/sbin/nologin sakura-search
 
 
-install -m 0644 corpus.py retrieve.py answer.py "$base/"
+install -m 0644 ../sakura_metrics.py corpus.py retrieve.py answer.py "$base/"
 install -m 0644 sakura-index.service sakura-answer.service sakura-index.timer sakura-search.target /etc/systemd/system/
 install -m 0755 sakura-ai /usr/local/bin/sakura-ai
 if test -f ../../dist/search-corpus/zh.json; then

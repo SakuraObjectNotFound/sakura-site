@@ -17,10 +17,14 @@ from email.message import EmailMessage
 from email.utils import formatdate, make_msgid
 from http.client import HTTPConnection, HTTPException
 from http.cookies import SimpleCookie
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import BoundedSemaphore
 from urllib.parse import parse_qs, unquote, urlsplit
+
+# Installed beside this script, shared from backend/ in the source tree.
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from sakura_metrics import BoundedServer, Connection, Metrics, acquire, measured
 
 DB = Path(os.environ.get("COMMUNITY_DB", "community.sqlite3"))
 SESSION = "__Host-sakura-community"
@@ -32,6 +36,7 @@ LIMIT = 24
 BOARDS = ("general", "technology", "essays", "short-fiction", "chinese-fables")
 PASSWORD_WORKERS = BoundedSemaphore(2)
 ASSISTANT_WORKERS = BoundedSemaphore(2)
+PUBLIC_READERS = BoundedSemaphore(12)
 USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
 OWNER = "sakuraobjectnotfound"
 SUPER_ADMIN = "objectnotfound"
@@ -102,7 +107,7 @@ class ApiError(Exception):
 
 @contextmanager
 def database(write=False):
-    db = sqlite3.connect(DB, timeout=5)
+    db = sqlite3.connect(DB, timeout=5, factory=Connection)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys=ON")
     try:
@@ -580,6 +585,18 @@ def issue_registration_invite(db, issuer=None):
     return code
 
 
+class Server(BoundedServer):
+    def __init__(self, address, handler):
+        routes = """
+            /health /config /session /session/renew /reader /reader/time /reader/topic /reader/bookmark
+            /reader/tracking /reader/clear /posts /topics /moderation /admin/users /admin/log /admin/invites
+            /admin/access /admin/revoke /entry/report /entry/resolve /entry/edit /entry/delete
+            /email/code /email/bind /account/name /account/password /login /logout /register
+            /activate /invite /assistant /assistant/context
+        """
+        super().__init__(address, handler, Metrics(routes, 128))
+
+
 class Service(BaseHTTPRequestHandler):
     server_version = "SakuraCommunity"
     protocol_version = "HTTP/1.0"
@@ -596,6 +613,8 @@ class Service(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Cache-Control", "no-store")
+        if status == 503 and self.command == "GET":
+            self.send_header("Retry-After", "1")
         self.send_header("Content-Length", str(len(payload)))
         if cookie is not None:
             self.send_header("Set-Cookie", cookie)
@@ -680,7 +699,7 @@ class Service(BaseHTTPRequestHandler):
             # Private Worker request, reusing the same role, publication and revision checks.
             return 200, {"comment": payload["comment"], "lang": payload["lang"]}, None
         body = json.dumps(payload, ensure_ascii=False).encode() if post else None
-        if not ASSISTANT_WORKERS.acquire(blocking=False):
+        if not acquire(ASSISTANT_WORKERS):
             return 200, {"available": False}, None
         conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if post else 1)
         try:
@@ -721,6 +740,13 @@ class Service(BaseHTTPRequestHandler):
             # Never forward this route through the public community proxy.
             return self.assistant(context=True)
         if self.command == "GET":
+            if path == "/topics" or path.startswith("/posts/"):
+                if not acquire(PUBLIC_READERS):
+                    raise ApiError(503, "unavailable")
+                try:
+                    return self.read(path, request.query)
+                finally:
+                    PUBLIC_READERS.release()
             return self.read(path, request.query)
         return self.write(path, self.read_json())
 
@@ -761,19 +787,24 @@ class Service(BaseHTTPRequestHandler):
                 db.execute("BEGIN")
                 return 200, staff_read(db, self.current_user(db), path, params, before), None
             if path == "/moderation":
+                db.execute("BEGIN")
                 user = self.current_user(db)
                 if not manager(user):
                     raise ApiError(403, "forbidden")
-                only_reports = params.get("reports", [""])[0] == "1"
+                # Apply the filter before the cursor limit. Aggregate only the selected
+                # posts, across all revisions, in the same snapshot as the role check.
+                reported = (" AND EXISTS (SELECT 1 FROM reports WHERE post=posts.id)"
+                            if params.get("reports", [""])[0] == "1" else "")
                 rows = db.execute(
+                    "WITH selected AS (SELECT * FROM posts WHERE approved=1 AND id<?"
+                    f"{reported} ORDER BY id DESC LIMIT ?) "
                     f"SELECT posts.id,posts.revision,posts.thread,posts.body,posts.created,{PUBLIC_AUTHOR},"
                     "flags.reasons,flags.through,flags.first_revision,"
-                    "topics.title,topics.board,(topics.root=posts.id) AS is_topic FROM posts "
+                    "topics.title,topics.board,(topics.root=posts.id) AS is_topic FROM selected AS posts "
                     "JOIN users ON users.id=posts.author LEFT JOIN topics ON topics.key=posts.thread "
                     "LEFT JOIN (SELECT post,group_concat(DISTINCT reason) AS reasons,max(id) AS through,"
-                    "min(revision) AS first_revision FROM reports GROUP BY post) flags ON flags.post=posts.id "
-                    "WHERE posts.approved=1 AND posts.id<? AND (?=0 OR flags.post IS NOT NULL) "
-                    "ORDER BY posts.id DESC LIMIT ?", (before, int(only_reports), LIMIT+1)
+                    "min(revision) AS first_revision FROM reports WHERE post IN (SELECT id FROM selected) "
+                    "GROUP BY post) flags ON flags.post=posts.id ORDER BY posts.id DESC", (before, LIMIT+1)
                 ).fetchall()
                 return 200, page(rows), None
             if path == "/topics":
@@ -1183,6 +1214,7 @@ class Service(BaseHTTPRequestHandler):
             db.execute("DELETE FROM registration_invites WHERE token=?", (invite,))
         return self.sign_in(db, user_id)
 
+    @measured
     def dispatch(self):
         try:
             try:
@@ -1298,25 +1330,6 @@ def main():
     key = os.environ.get("COMMUNITY_PROXY_KEY", "")
     if len(key) < 32:
         raise SystemExit("Set COMMUNITY_PROXY_KEY to a random secret of at least 32 characters.")
-    class Server(ThreadingHTTPServer):
-        slots = BoundedSemaphore(16)
-
-        def process_request(self, request, address):
-            if not self.slots.acquire(blocking=False):
-                self.shutdown_request(request)
-                return
-            try:
-                super().process_request(request, address)
-            except BaseException:
-                self.slots.release()
-                raise
-
-        def process_request_thread(self, request, address):
-            try:
-                super().process_request_thread(request, address)
-            finally:
-                self.slots.release()
-
     with Server(("127.0.0.1", int(os.environ.get("COMMUNITY_PORT", "8791"))), Service) as server:
         server.proxy_key = key
         server.serve_forever()

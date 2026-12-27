@@ -2,13 +2,19 @@
 import json
 import re
 import sqlite3
+import sys
 import time
 from contextlib import closing
-from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+from pathlib import Path
 from threading import BoundedSemaphore, Lock
 
 from corpus import DB
 from retrieve import RECENT, query_terms, passage, retrieve
+
+# Installed beside this script, shared from backend/ in the source tree.
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+from sakura_metrics import BoundedServer, Connection, Metrics, acquire, measured
 
 SLOT = BoundedSemaphore(4)
 LIMIT_LOCK = Lock()
@@ -32,7 +38,7 @@ def permit(visitor):
 
 
 def index():
-    return sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=0.4)
+    return sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=0.4, factory=Connection)
 
 
 def ready():
@@ -57,8 +63,9 @@ def context(q, lang):
     """Return bounded evidence for the authenticated Worker without using the model."""
     with closing(index()) as db:
         hits = retrieve(db, q, lang, limit=6)
+    terms = set(query_terms(q))
     for hit in hits:
-        excerpt = passage(hit, q).split("\n", 1)[-1]
+        excerpt = passage(hit, q, terms).split("\n", 1)[-1]
         text = hit["text"]
         start = max(0, text.find(excerpt) - 100)
         hit["text"] = text[:1100] if start < 160 else text[:120] + " … " + text[start:start + 960]
@@ -102,8 +109,12 @@ def answer(q, lang):
             "sources": [{k: v for k, v in hit.items() if k != "text"} for hit in hits]}
 
 
-class Server(ThreadingHTTPServer):
+class Server(BoundedServer):
+    def __init__(self, address, handler):
+        super().__init__(address, handler, Metrics("/health /ask /context", 307))
+
     def service_actions(self):
+        super().service_actions()
         with LIMIT_LOCK:
             minute = int(time.monotonic() // 60)
             for key, (start, _) in list(BUCKETS.items()):
@@ -112,6 +123,10 @@ class Server(ThreadingHTTPServer):
 
 
 class Service(BaseHTTPRequestHandler):
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(3)
+
     def log_message(self, *_):
         pass
 
@@ -121,9 +136,12 @@ class Service(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json")
         self.send_header("Content-Length", str(len(raw)))
         self.send_header("Cache-Control", "no-store")
+        if obj.get("busy"):
+            self.send_header("Retry-After", "1")
         self.end_headers()
         self.wfile.write(raw)
 
+    @measured
     def do_GET(self):
         try:
             ok = self.path == "/health" and ready()
@@ -131,8 +149,8 @@ class Service(BaseHTTPRequestHandler):
             ok = False
         self.send(available=ok)
 
+    @measured
     def do_POST(self):
-        self.connection.settimeout(3)
         try:
             size = int(self.headers.get("Content-Length", "0"))
             if self.path not in ("/ask", "/context") or not 0 < size <= 16384:
@@ -146,7 +164,10 @@ class Service(BaseHTTPRequestHandler):
             q = body["question"]
             if not isinstance(q, str) or not 2 <= len(q.strip()) <= 1000:
                 return self.send(available=False)
-            if not permit(self.path + ":" + visitor) or not SLOT.acquire(blocking=False):
+            if not permit(self.path + ":" + visitor):
+                self.server.metrics.event("rate_limited")
+                return self.send(available=True, busy=True)
+            if not acquire(SLOT):
                 return self.send(available=True, busy=True)
             try:
                 if self.path == "/context":

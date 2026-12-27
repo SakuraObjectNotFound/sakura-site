@@ -19,6 +19,8 @@ ProtectSystem=strict
 ProtectHome=yes
 UMask=0077
 TasksMax=32
+CPUAccounting=yes
+MemoryAccounting=yes
 MemoryMax=160M
 
 [Install]

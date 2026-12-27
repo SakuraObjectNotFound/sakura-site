@@ -32,6 +32,35 @@ class DiscussionTest(unittest.TestCase):
             call(*args, **kwargs)
         self.assertEqual(caught.exception.code, code)
 
+    def test_moderation_filters_before_paging_and_groups_across_revisions(self):
+        self.member = 4
+        with server.database(write=True) as db:
+            for i in range(1, 182):
+                db.execute("INSERT INTO posts (id,thread,author,body,created,approved,revision) "
+                           "VALUES (?, 'blog:test', 1, 'public', ?, ?, 2)", (i, i, -2 if i % 7 == 0 else 1))
+                if i % 3 == 0:
+                    db.executemany("INSERT INTO reports (post,reporter,revision,reason,created) "
+                                   "VALUES (?, ?, ?, ?, 1)",
+                                   [(i, 2, 0, "privacy"), (i, 3, 1, "rights"), (i, 2, 2, "privacy")])
+        for flagged in (0, 1):
+            actual = []
+            query = f"reports={flagged}"
+            while True:
+                result = self.read("/moderation", query)
+                for row in result["items"]:
+                    i = row["id"]
+                    actual.append(i)
+                    flags = row["reasons"], row["first_revision"], row["through"]
+                    self.assertEqual(flags, ("privacy,rights", 0, i) if i % 3 == 0 else (None, None, None))
+                    self.assertEqual(row["revision"], 2)
+                    self.assertNotIn("reporter", row)
+                if result["before"] is None:
+                    break
+                self.assertEqual(len(result["items"]), server.LIMIT)
+                self.assertEqual(result["before"], actual[-1])
+                query = f"reports={flagged}&before={result['before']}"
+            self.assertEqual(actual, [i for i in range(181, 0, -1) if i % 7 and (not flagged or i % 3 == 0)])
+
     def test_report_privacy_and_concurrent_resolution(self):
         route = "/posts/blog:test"
         self.post(route, body="Check the source")
