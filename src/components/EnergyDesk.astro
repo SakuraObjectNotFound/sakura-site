@@ -3,7 +3,7 @@ import {energyTools} from '../data/energy-tools';
 import {getCollection} from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { postSlug } from '../utils';
-import { tracks,energyPart,inCourseOrder,stepName } from '../data/energy';
+import { courses,energyPart,inCourseOrder,stepName } from '../data/energy';
 import '../styles/energy.css';
 interface Props {lang:'zh'|'en'}
 const {lang}=Astro.props, zh=lang==='zh';
@@ -14,8 +14,8 @@ const description=t('从一块电池、一条消息、一张账单出发。先�
 const articles=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
  .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,...p.data}))
  .sort(inCourseOrder);
-const units=tracks.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
-for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row.part.number!==i))throw new Error('Gap in energy series '+unit.key);
+const units=courses.map(track=>({...track,rows:articles.filter(p=>p.part.key===track.key)}));
+for(const unit of units) if(unit.key==='station'?unit.rows.length!==6:unit.rows.length!==19 || unit.rows.some((row,i)=>row.part.number!==i))throw new Error('Gap in energy series '+unit.key);
 ---
 <BaseLayout {title} {description} {lang}>
  <div class="shell energy-page" data-energy data-lang={lang}>
@@ -28,8 +28,8 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
         <label>{t('输出功率','Power')}
           <select data-mw><option value="1">1 MW</option><option value="0.5">0.5 MW</option></select>
         </label>
-        <label>{t('计划时长','Duration')} <output data-hours>2 h</output>
-          <input data-duration type="range" min="1" max="4" step=".5" value="2"/>
+        <label for="plan-duration">{t('计划时长','Duration')} <output data-hours>2 h</output>
+          <input id="plan-duration" aria-label={t("计划时长（小时）","Duration in hours")} data-duration type="range" min="1" max="4" step=".5" value="2"/>
         </label>
       </div>
     </div>
@@ -52,9 +52,13 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
       <small data-demand></small><small>{t('满电起算，绿格表示可交付量。理想模型忽略损耗、备用和功率限制变化。','Green shows deliverable energy from a full battery. This ideal model omits losses, reserves and changes in power limits.')}</small>
     </figure>
   </div>
+  <a class="station-invite" href={root+'energy/station/'}>
+    <span>{t('整站实战','Field project')}</span><b>{t('接手一座工商业储能电站','Take over a commercial battery site')}</b>
+    <span>{t('从选型到月账单','From sizing to the monthly bill')} →</span>
+  </a>
   <div class="energy-jumps">
-    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>17{t(' 课',' lessons')}</small></a>)}
-    <a href={root+'energy/practice/'}>{t('专项练习 · 51 题','Practice · 51 exercises')}</a>
+    {units.map((unit,i)=><a href={'#'+unit.key}><span>{'0'+(i+1)}</span>{zh?unit.zh:unit.en} <small>{unit.key==='station'?6:17}{t(' 课',' lessons')}</small></a>)}
+    <a href={root+'energy/practice/'}>{t('专项练习 · 57 题','Practice · 57 exercises')}</a>
     <a href={root+'energy/projects/'}>{t('综合实训 · 6 份','6 projects')}</a>
     <a href={root+'tool/energy/'}>{t('实用工具 · '+energyTools.length+' 项',energyTools.length+' calculators')}</a>
     <a href="#updates">{t('资料更新','Source updates')} ↓</a>
@@ -66,17 +70,17 @@ for(const unit of units) if(unit.rows.length!==19 || unit.rows.some((row,i)=>row
   <div class="energy-tracks">
    {units.map((unit,i)=><section id={unit.key} data-series>
     <div class="series-head">
-      <small>{t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
+      <small>{unit.key==='station'?t('6 课 + 2 座模拟电站','6 lessons + 2 case studies'):t('入门 + 17 课 + 实训','Intro + 17 lessons + project')}</small>
       <h2>{zh?unit.zh:unit.en}</h2><p>{zh?unit.cn:unit.detail}</p>
       <a href={root+'blog/'+unit.rows[0].slug+'/'}>{t('从零开始','Start from scratch')} →</a>
       <div class="series-resume"><a href={root+'energy/practice/#'+unit.key+'-01'} data-resume={unit.key}>{t('练习','Practice')} · 0/17</a></div>
-      <a class="project-launch" href={root+'energy/projects/#'+unit.key}>{t('做实训，换场景','Try both projects')} →</a>
+      <a class="project-launch" href={root+(unit.key==='station'?'energy/station/':'energy/projects/#'+unit.key)}>{t('做实训，换场景','Try both projects')} →</a>
     </div>
     <ol>
      {unit.rows.map((p,j)=><li id={p.part.id} data-tags={[unit.zh,unit.en,...p.tags,p.description,p.summaryZh??''].join(' ')}>
       <a href={root+'blog/'+p.slug+'/'}>
-        <span>{stepName(j,zh)}</span>
-        <div><b>{p.title}</b>{j>0&&j<18&&<em data-badge={p.part.id}></em>}<small>{p.description}</small></div><span>↗</span>
+        <span>{stepName(p.part.number,zh)}</span>
+        <div><b>{p.title}</b>{p.part.number>0&&p.part.number<18&&<em data-badge={p.part.id}></em>}<small>{p.description}</small></div><span>↗</span>
       </a>
      </li>)}
     </ol>

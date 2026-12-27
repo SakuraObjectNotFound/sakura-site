@@ -11,7 +11,7 @@ export const projectTools=[
   summary:['同一只表的止数减起数，再按各段倍率合计。','Take differences on each meter, then apply its own multiplier.'],
   note:['每换一块表或倍率变更就另起一行，已折算的读数填倍率 1。只核算同一支路的单向电量。请确认各段首尾相接、无回绕，不能把总表和分表相加。','Start a row per meter or multiplier change. Use 1 for scaled readings. Use one direction on one branch with no gaps, overlap or rollover. Never add a main meter to its submeter.'],
   fields:[['同表起数 kWh, 同表止数 kWh, 倍率','Start kWh, end kWh on the same meter, multiplier','138.5, 141, 2\n7, 10, 1','lines']]},
- {id:'events',lessons:['cloud-04','cloud-10','cloud-14','cloud-15','cloud-workshop'],icon:'code-xml',
+ {id:'events',lessons:['cloud-04','cloud-10','cloud-14','cloud-15','cloud-workshop','station-04'],icon:'code-xml',
   title:['样本去重与时间窗','Sample deduplication & windows'],
   keys:'乱序 迟到 重复 冲突 半开区间 序号 温度 功率 过期 kW stale fresh 样本 MQTT sample time window retries duplicate late',
   summary:['找出重发和同号异值，按采样时间核对平均值与过期状态。','Separate retries from conflicts and check the latest valid sample for staleness.'],

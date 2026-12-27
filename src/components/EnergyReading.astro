@@ -1,16 +1,17 @@
 ---
 import {energyTools} from '../data/energy-tools';
 import EnergyPlot from './EnergyPlot.astro';
-import {tracks,energyPart,stepName} from '../data/energy';
+import {courses,energyPart,stepName} from '../data/energy';
 import '../styles/energy-reading.css';
 interface Props {slug:string;zh:boolean}
 const {slug,zh}=Astro.props;
 const part=energyPart(slug)!;
-const track=tracks.find(t=>t.key===part.key)!;
+const track=courses.find(t=>t.key===part.key)!;
 const root=zh?'/zh/':'/';
 ---
 <nav class="energy-rail" aria-label={zh?'这篇课文':'Lesson shortcuts'}>
-  <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {stepName(part.number,zh)}{part.number>0&&part.number<18?" / 17":""}</a>
+  <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {stepName(part.number,zh)}{part.number>0&&part.number<18?(part.key==='station'?' / 6':' / 17'):""}</a>
+  {part.key==='station'&&<a href={root+'energy/station/#step-'+part.number}>{zh?'回到整站实战':'Work on the case'} →</a>}
   {part.number===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'试做第一题':'Try the first exercise'} →</a>}
   {part.number>0&&part.number<18&&<a href="#energy-check">{zh?'做一道题':'Try a question'} ↓</a>}
   {part.number!==18&&energyTools.filter(x=>x.lessons.includes(part.id)).map(x=><a href={root+'tool/energy/#'+x.id}>{x.title[zh?0:1]} ↗</a>)}

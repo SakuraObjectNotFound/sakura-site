@@ -1,0 +1,116 @@
+{
+  "station-01": {
+    "ask": [
+      "另一台电池直流满容量为 125 kWh，按存量占满容量的比例计算 SOC。从 72% 放到 24%，直流到交流的效率是 92%，不计其他损耗，时间和功率均足够。交流端能交付多少电量？",
+      "A battery has 125 kWh of full DC capacity. SOC is stored energy as a fraction of that capacity. It discharges from 72% to 24% at 92% DC-to-AC efficiency. With ample time and power and no other losses, how much energy reaches the AC side?"
+    ],
+    "unit": [
+      "kWh",
+      "kWh"
+    ],
+    "hint": [
+      "先算两次 SOC 相差多少，再把直流减少量换成交流交付量。",
+      "Find the change in SOC, then convert the DC withdrawal to an AC delivery."
+    ],
+    "why": [
+      "直流减少 125 × (0.72 − 0.24) = 60 kWh，交流端交付 60 × 0.92 = 55.2 kWh。",
+      "DC energy falls by 125 × (0.72 − 0.24) = 60 kWh. The AC side receives 60 × 0.92 = 55.2 kWh."
+    ],
+    "answer": 55.2
+  },
+  "station-02": {
+    "ask": [
+      "一家小厂下午要从储能柜交流端取得 18.48 kWh。放电效率 84%，充电效率 88%，不计其他损耗。只在早晨两个连续的 20 分钟时段等功率充电，容量和功率上限都足够，收工要回到起始存量。早晨交流充电功率应是多少？",
+      "A shop needs 18.48 kWh from a cabinet's AC output in the afternoon. Discharge efficiency is 84% and charge efficiency is 88%, with no other losses. Charging is limited to two consecutive 20-minute periods at the same power. Capacity and power ratings are sufficient. What AC charging power restores the opening balance by the end of the day?"
+    ],
+    "unit": [
+      "kW",
+      "kW"
+    ],
+    "hint": [
+      "先求要补回的直流电量，再求交流充入量，最后把两段的总时长换成小时。",
+      "Find the DC energy to replace and the AC energy needed to replace it. Convert the combined charging time to hours."
+    ],
+    "why": [
+      "直流要补 18.48 ÷ 0.84 = 22 kWh，交流需取 22 ÷ 0.88 = 25 kWh。两段共 40 分钟，充电功率为 25 ÷ (40 ÷ 60) = 37.5 kW。",
+      "Replace 18.48 ÷ 0.84 = 22 kWh on the DC side by drawing 22 ÷ 0.88 = 25 kWh of AC energy. Charging for 40 minutes takes 25 ÷ (40 ÷ 60) = 37.5 kW."
+    ],
+    "answer": 37.5
+  },
+  "station-03": {
+    "ask": [
+      "一家面包房除储能柜外用电 95 kW。柜子交流功率以送电为正，报 −11 kW。无其他电源，忽略线路损耗。此刻总表购电功率是多少千瓦？",
+      "A bakery draws 95 kW apart from its battery cabinet. The cabinet reports −11 kW on the AC side, with supply to the bakery positive. There are no other sources and line losses are negligible. How many kilowatts does the bakery import now?"
+    ],
+    "unit": [
+      "千瓦",
+      "kW"
+    ],
+    "hint": [
+      "先画出负号所代表的功率方向，再把这份用电算到总表。",
+      "Draw an arrow for the direction of power flow before accounting for the cabinet at the main meter."
+    ],
+    "why": [
+      "柜子从店里取 11 kW。总表购电为 95 − (−11) = 106 kW。",
+      "The cabinet draws 11 kW from the bakery. Grid imports are 95 − (−11) = 106 kW."
+    ],
+    "answer": 106
+  },
+  "station-04": {
+    "ask": [
+      "同一天、同一时区、同一测点与启动。按到达顺序列出序号和采样时分，依次为 31/13:20、33/13:22、34/13:23、34/13:23、32/13:21。两笔 34 数值不同，整组待核，其余有效。此后无消息。13:29 整，最新有效样本已有几分钟？以上时刻均为整分。",
+      "One point, one run, one day and one time zone. The sequence numbers and sample times in arrival order are 31/13:20, 33/13:22, 34/13:23, 34/13:23 and 32/13:21. The two values for 34 disagree, so hold both. All others are valid. Nothing else arrives. At 13:29 how many minutes old is the latest valid sample? All times are on the minute."
+    ],
+    "unit": [
+      "分钟",
+      "min"
+    ],
+    "hint": [
+      "划去待核的两行，按采样时刻找最晚的一笔。",
+      "Cross out the two disputed rows and find the latest sampling time left."
+    ],
+    "why": [
+      "末到的是 32，最新可用的是 33。13:29 减 13:22，样本年龄为 7 分钟。",
+      "Sample 32 arrived last. The newest usable one is 33, taken at 13:22, seven minutes before 13:29."
+    ],
+    "answer": 7
+  },
+  "station-05": {
+    "ask": [
+      "同一正向总表已折算且无回绕，09:30、09:45、10:00 累计为 2200、2238、2270 度。中间读数更正为 2242。模拟合同前后两格分别收 0.45、0.85 元/度。两格电能费合计比初稿少了多少元？",
+      "A cumulative import meter reads 2200, 2238 and 2270 kWh at 09:30, 09:45 and 10:00. Scaling is complete and there is no rollover. The middle reading is corrected to 2242. The fictional rates are 0.45 and 0.85 yuan/kWh in order. By how many yuan does the combined energy charge fall?"
+    ],
+    "unit": [
+      "元",
+      "yuan"
+    ],
+    "hint": [
+      "中间读数既是前一格的止数，也是后一格的起数。",
+      "Use the middle reading to close the first interval and open the second."
+    ],
+    "why": [
+      "前后两格从 38、32 度变成 42、28 度。四度从高价移到低价，少付 4 × (0.85 − 0.45) = 1.60 元。",
+      "The two intervals change from 38 and 32 kWh to 42 and 28. Moving 4 kWh to the cheaper rate saves 4 × (0.85 − 0.45) = 1.60 yuan."
+    ],
+    "answer": 1.6
+  },
+  "station-06": {
+    "ask": [
+      "模拟月账有 12 个运行日，每日省电能费 9 元、交流放电 10 度。储能动作时段无储能与有储能的最高十五分钟平均购电功率分别为 168、144 千瓦，其余时段两方共同最高 153 千瓦。按全月最高一格收一次需量费，每千瓦 16 元。放电每度另付 0.15 元，每月另付固定费 125 元，无其他差额。月运营净省多少元？",
+      "Over 12 operating days a battery saves 9 yuan in energy charges and delivers 10 kWh AC each day. In those battery intervals, peak quarter-hour demand is 168 kW without storage and 144 kW with it. The remaining intervals peak at 153 kW in both cases. Charge once for the monthly maximum at 16 yuan/kW. Storage costs an extra 0.15 yuan per kWh delivered and 125 yuan per month. There are no other differences. What are the net monthly operating savings in yuan?"
+    ],
+    "unit": [
+      "元",
+      "yuan"
+    ],
+    "hint": [
+      "把 153 千瓦分别放入两边的月记录，挑完最大值再相减。",
+      "Include 153 kW in each monthly record before comparing the two maxima."
+    ],
+    "why": [
+      "月需量从 168 降至 153 千瓦。净节省为 12 × 9 + (168 − 153) × 16 − 12 × 10 × 0.15 − 125 = 205 元。",
+      "Monthly demand falls from 168 to 153 kW. Net savings are 12 × 9 + (168 − 153) × 16 − 12 × 10 × 0.15 − 125 = 205 yuan."
+    ],
+    "answer": 205
+  }
+}

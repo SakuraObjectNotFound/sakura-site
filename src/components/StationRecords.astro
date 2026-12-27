@@ -1,0 +1,78 @@
+---
+import {times,clock} from '../data/station-cases.js';
+const {site:s,zh,i}=Astro.props;
+const t=(a:string,b:string)=>zh?a:b;
+const labels=times(s), hour=s.utc+8;
+const upper=Math.max(...s.load)*1.1;
+const y=(n:number)=>+(163-n*134/upper).toFixed(2);
+---
+<div class="st-records">
+ {i<2&&<>
+   <figure>
+    <figcaption>{t('未装储能 · 厂区负荷','Site load before storage')} <b>kW</b></figcaption>
+    <svg viewBox="0 0 342 194" role="img" aria-label={labels.map((v,j)=>v+' '+s.load[j]+' kW').join(', ')}>
+     <defs><pattern id={'stripe-'+s.id+i} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+       <rect width="6" height="6" fill="#ffd18a"/><path d="M0 0V6" stroke="#774015" stroke-width="2"/>
+     </pattern></defs>
+     {s.load.map((p:number,j:number)=>{
+       const x=19+77*j+(j>1?22:0);
+       return <>
+        <rect x={x} y={y(Math.min(p,s.target))} width="50" height={163-y(Math.min(p,s.target))} fill="#6db5a3" rx="3"/>
+        {p>s.target&&<rect x={x} y={y(p)} width="50" height={y(s.target)-y(p)} fill={'url(#stripe-'+s.id+i+')'}/>}
+        <text x={x+25} y={p>=s.target?y(p)-10:y(p)+19} text-anchor="middle" fill={p>=s.target?'currentColor':'#0a252e'}>{p}</text>
+        <text x={x+25} y="184" text-anchor="middle">{labels[j]}</text>
+       </>})}
+     <path d={'M4 '+y(s.target)+'H338'} stroke="currentColor" stroke-dasharray="4 4"/>
+     <path d="M4 163H151 M186 163H338 M161 169l6-12m4 12 6-12" stroke="currentColor"/>
+    </svg>
+    <small>{t('虚线为购电上限，斜纹为超出部分。','Dashes mark the import ceiling. Hatching shows excess.')} <b>{s.target} kW</b></small>
+   </figure>
+   <p>{t('北京时间，每格 15 分钟，负荷恒定。只在前两格等功率充电，后两格按需少放，四格均不得超限或反送。其余时间静置。','Beijing time. Each window lasts 15 minutes at constant load. Charge equally in the first two, discharge only the minimum in the last two. No export or excess import. Idle otherwise.')}</p>
+   <dl>
+    <dt>{t('SOC 起点与终点','Start and end SOC')}</dt><dd>{s.low}%</dd>
+    <dt>{t('允许区间','SOC limits')}</dt><dd>{s.low}–{s.high}%</dd>
+    <dt>{t('充电 / 放电效率','Charge / discharge')}</dt><dd>{s.inEff}% / {s.outEff}%</dd>
+   </dl>
+   <p>{t('样机依次标双向交流上限、直流满容量。充入交流乘充电效率得到直流增量。直流减少量乘放电效率得到交流送出量。含全部损耗。','Ratings give the bidirectional AC limit and full DC capacity. AC input times charge efficiency gives DC gain. DC draw times discharge efficiency gives AC output. Losses included.')}</p>
+   <b>{s.choices.map(([p,c]:number[],j:number)=>'ABC'[j]+' · '+p+' kW / '+c+' kWh').join('　')}</b>
+ </>}
+ {i===2||i===3?<>
+    <h3>{t('柜端功率 · 交流送出为正','Cabinet power · positive AC output')}</h3>
+    <p>{t('目标柜','Target')} <code>{s.topic}</code><br/>{t('相邻柜','Neighbor')} <code>{s.other}</code></p>
+    <table>
+      <caption>{t('目标柜日志 · 到达顺序','Target cabinet in arrival order')}</caption>
+      <thead><tr><th>{t('采样 UTC','Sample UTC')}</th><th>{t('序号','ID')}</th><th>kW</th></tr></thead>
+      <tbody>{s.log.map(([m,id,v]:number[])=><tr><td>{clock(s.utc,m)}</td><td>{id}</td><td>{v}</td></tr>)}</tbody>
+    </table>
+    <p>{t('柜端的送出记正，与调度表里充电记正的约定相反。','The cabinet reports positive output. The schedule used positive input.')}</p>
+    <p>{t('同一次启动，每分钟一笔，取北京时间','One boot, one reading per minute. Beijing window')} [{labels[2]}, {clock(hour,4)}){t('。','. ')}{t('同号、同时、同值只算一次。同号异值整组待核。','Count identical records once. Hold the entire ID if values differ.')}</p>
+    <p>{t('截至北京','As of Beijing time')} {clock(hour,s.review)}{t('，未再收到新样本。样本年龄严格超过',' no further samples have arrived. Mark stale only when the age exceeds ')} {s.threshold} {t('分钟才过期。','minutes.')}</p>
+ </>:null}
+ {i>=4&&<>
+   <h3>{t('厂门正向购电表','Site import meter')} · kWh</h3>
+   <table>
+    <caption>{t('首版 · 已折算，无回绕','Initial version · scaled, no rollover')}</caption>
+    <thead><tr><th>{t('起点','Start')}</th><th>+0 min</th><th>+15 min</th><th>+30 min</th></tr></thead>
+    <tbody>{[s.night,s.peak].map((v:number[],j)=><tr><td>{labels[j*2]}</td>{v.map(x=><td>{x}</td>)}</tr>)}</tbody>
+   </table>
+   <p class="st-note">{t('复核照片只改一处','One verified correction')} · {labels[3]}<br/><s>{s.peak[1]}</s> → <b>{s.revision} kWh</b></p>
+   <table>
+    <caption>{t('每格 15 分钟，按开始时刻定价','15 minutes each, priced at start')}</caption>
+    <thead><tr><th>{t('时刻','Start')}</th><th>{t('原负荷','Baseline')} kW</th><th>{t('元','yuan')}/kWh</th></tr></thead>
+    <tbody>{labels.map((v,j)=><tr><td>{v}</td><td>{s.load[j]}</td><td>{s.prices[j].toFixed(2)}</td></tr>)}</tbody>
+   </table>
+   <p>{t('只比四格，跳过中间的空档。按原始值计算，中途不舍入。','Compare only the four windows. Skip the gap and keep unrounded amounts throughout.')}</p>
+   {i===5&&<>
+    <h3>{t('本月模拟合同','Simulated monthly terms')}</h3>
+    <dl>{[
+      [t('运行天数','Operating days'),s.days],
+      [t('其余时段共同最高','Other peak'),s.otherPeak+' kW'],
+      [t('另试共同峰值','Alternate peak'),s.alternate+' kW'],
+      [t('月需量单价','Monthly demand'),s.rate+t(' 元/kW',' yuan/kW')],
+      [t('交流放电成本','AC discharge cost'),s.unitCost+t(' 元/kWh',' yuan/kWh')],
+      [t('每月固定费','Monthly fixed'),s.fixed+t(' 元',' yuan')]
+     ].map(([a,b])=><><dt>{a}</dt><dd>{b}</dd></>)}</dl>
+     <p>{t('每天按更正后的四格重复，交流放电另经确认与计划一致。其他时段电能费不变。按全月最高 15 分钟平均购电功率收一次需量费。','Repeat the revised windows each operating day. AC delivery is independently confirmed at plan. Other energy charges stay equal. Demand is billed once on the highest 15-minute average import of the month.')}</p>
+   </>}
+ </>}
+</div>

@@ -70,3 +70,7 @@
 
 .energy-page .project-launch{display:inline-block;padding-block:8px}
 .energy-jumps a[href*="projects"]{color:var(--desk-green)}
+
+.energy-page .station-invite{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;margin-top:20px;padding:15px 18px;color:var(--desk-ink);border:1px solid var(--desk-green);border-left:5px solid var(--desk-green);border-radius:8px}
+.station-invite span{color:var(--desk-green);font-size:.94rem}
+.station-invite span:last-child{margin-inline-start:auto}

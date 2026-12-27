@@ -21,9 +21,10 @@ const clean=(str:string)=>str.replace('[]','');
 <BaseLayout {title} {description} {lang}>
  <div class="shell projects">
   <div class="project-crumb">
-    <a href={root+'energy/'}>← {t('三条学习路线','Energy paths')}</a>
+    <a href={root+'energy/'}>← {t('储能学习路线','Energy paths')}</a>
     <a href={root+'energy/practice/'}>{t('课后练习','Lesson practice')} →</a>
   </div>
+  <a class="station-invite" href={root+'energy/station/'}>{t('整站实战 · 把三组记录连起来','Commercial project · connect all three tracks')} →</a>
   <header class="project-header">
    <h1>{title}</h1>
    <span data-progress role="status"></span>

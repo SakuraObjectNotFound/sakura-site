@@ -1,7 +1,7 @@
 ---
 import {energyTools} from '../data/energy-tools';
 import {getCollection} from 'astro:content';
-import {tracks,energyPart,inCourseOrder} from '../data/energy';
+import {courses,energyPart,inCourseOrder} from '../data/energy';
 import {postSlug} from '../utils';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnergyCheck from './EnergyCheck.astro';
@@ -11,33 +11,37 @@ const {lang}=Astro.props,zh=lang==='zh';
 const t=(a:string,b:string)=>zh?a:b;
 const root=zh?'/zh/':'/';
 const title=t('储能与电力交易专项练习','Energy practice');
-const description=t('51 道练习，每课换一组数据。遇到卡点可以看提示或回到对应文章。','51 exercises, one new example per lesson. Use hints or return to the matching article.');
+const description=t('57 道练习，每课换一组数据。遇到卡点可以看提示或回到对应文章。','57 exercises, one new example per lesson. Use hints or return to the matching article.');
 const lessons=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&!!energyPart(postSlug(p))))
  .map(p=>({slug:postSlug(p),part:energyPart(postSlug(p))!,title:p.data.title}))
  .sort(inCourseOrder);
-const series=tracks.map(x=>({...x,items:lessons.filter(p=>p.part.key===x.key)}));
+const series=courses.map(x=>{
+ const list=lessons.filter(p=>p.part.key===x.key);
+ return {...x,first:list[0],items:list.filter(p=>p.part.number>0&&p.part.number<18)};
+});
 ---
 <BaseLayout {title} {description} {lang}>
  <div class="shell energy-page practice">
-  <a href={root+'energy/'}>← {t('三条学习路线','All energy paths')}</a>
+  <a href={root+'energy/'}>← {t('储能学习路线','All energy paths')}</a>
   <h1>{title}</h1>
   <p>{description}</p>
   <a class="back" href={root+'energy/projects/'}>{t('想把几课连起来用？试试六份综合实训','Use several lessons together in six projects')} →</a>
+  <a class="back" href={root+'energy/station/'}>{t('整站实战 · 从设备选型到结算','Commercial storage · from sizing to settlement')} →</a>
   <section data-room>
    <label>{t('选择练习','Choose an exercise')}
     <select>{series.map(s=><optgroup label={zh?s.zh:s.en}>
-     {s.items.slice(1,-1).map(item=><option value={item.part.id}>{zh?s.zh:s.en} {item.part.number} · {item.title}</option>)}
+     {s.items.map(item=><option value={item.part.id}>{zh?s.zh:s.en} {item.part.number} · {item.title}</option>)}
     </optgroup>)}</select>
    </label>
-   {series.map(s=>s.items.slice(1,-1).map((item,j)=>
+   {series.map(s=>s.items.map((item,j)=>
     <div data-page={item.part.id} hidden={item.part.id!=='storage-01'}>
      <EnergyCheck slug={item.slug} {zh} standalone/>
      <a class="back" href={root+'blog/'+item.slug+'/'}>{t('配套课文','Read lesson')} · {item.title} ↗</a>
      {energyTools.filter(x=>x.lessons.includes(item.part.id)).map(x=><a class="back" href={root+'tool/energy/#'+x.id}>{t('工具','Tool')} · {x.title[zh?0:1]} ↗</a>)}
      <nav>
-       {j>0?<a href={'#'+s.items[j].part.id}>← {t('上一题','Previous')}</a>:<a href={root+'blog/'+s.items[0].slug+'/'}>← {t('先补基础','Read the primer')}</a>}
+       {j>0?<a href={'#'+s.items[j-1].part.id}>← {t('上一题','Previous')}</a>:<a href={root+'blog/'+s.first.slug+'/'}>← {t('先补基础','Read the primer')}</a>}
        <a href={root+'energy/#'+s.key}>{t('本组目录','All lessons')}</a>
-       {j===16?<a href={root+'energy/projects/#'+s.key}>{t('综合实训','Final project')} →</a>:<a href={'#'+s.items[j+2].part.id}>{t('下一题','Next')} →</a>}
+       {j===s.items.length-1?<a href={root+(s.key==='station'?'energy/station/':'energy/projects/#'+s.key)}>{t('综合实训','Final project')} →</a>:<a href={'#'+s.items[j+1].part.id}>{t('下一题','Next')} →</a>}
      </nav>
     </div>
    ))}

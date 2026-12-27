@@ -1,22 +1,23 @@
 ---
 import { getCollection } from 'astro:content';
-import { tracks,energyPart,inCourseOrder,stepName } from '../data/energy';
+import { courses,energyPart,inCourseOrder,stepName } from '../data/energy';
 import { postSlug } from '../utils';
 interface Props {slug:string;zh:boolean}
 const {slug,zh}=Astro.props;
 const part=energyPart(slug)!;
-const track=tracks.find(t=>t.key===part.key)!;
+const track=courses.find(t=>t.key===part.key)!;
 const root=zh?'/zh/':'/';
 const pages=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&energyPart(postSlug(p))?.key===part.key))
   .map(p=>({slug:postSlug(p),name:p.data.title})).sort(inCourseOrder);
 const i=pages.findIndex(p=>p.slug===slug);
 ---
 <nav class="energy-trail" aria-label={zh?'专题目录':'Series navigation'}>
-  <a href={root+'energy/#'+part.id}>{zh?track.zh:track.en} · {stepName(i,zh)}{i>0&&i<18?' / 17':''}</a>
+  <a href={root+'energy/#'+part.id}>{zh?track.zh:track.en} · {stepName(part.number,zh)}{part.key==='station'?' / 6':i>0&&i<18?' / 17':''}</a>
   {pages[i-1]&&<a href={root+'blog/'+pages[i-1].slug+'/'}>← {zh?'上一篇':'Previous'} · {pages[i-1].name}</a>}
   {pages[i+1]?<a href={root+'blog/'+pages[i+1].slug+'/'}>{zh?'下一篇':'Next'} · {pages[i+1].name} →</a>:
+     part.key==='station'?<a href={root+'energy/station/'}>{zh?'独立完成整站实战':'Run the whole case'} →</a>:
      <a href={root+'energy/practice/#'+track.key+'-01'}>{zh?'回顾本组 17 题':'Review all 17 exercises'} →</a>}
-  {i===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'先做第一题':'Try the first exercise'} →</a>}
+  {part.key!=='station'&&i===0&&<a href={root+'energy/practice/#'+part.key+'-01'}>{zh?'先做第一题':'Try the first exercise'} →</a>}
   {i===18&&<a href={root+'energy/projects/#'+part.key}>{zh?'填写实训底稿，逐步核对':'Check the project step by step'} →</a>}
   {i===18&&<a href={root+'energy/projects/#'+part.key+'-next'}>{zh?'换一份冰场记录试试':'Audit the rink records'} →</a>}
   {i===18&&<a href={root+'energy/'}>{zh?'回到专题，再选一个方向':'Choose another series'} →</a>}

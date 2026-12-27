@@ -1,0 +1,91 @@
+---
+import {getCollection} from 'astro:content';
+import {postSlug} from '../utils';
+import {energyPart,inCourseOrder} from '../data/energy';
+import {sites,steps} from '../data/station-cases';
+import {worksheet} from '../data/station-fields';
+import {energyTools} from '../data/energy-tools';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StationRecords from './StationRecords.astro';
+import '../styles/station.css';
+interface Props {lang:'zh'|'en'}
+const {lang}=Astro.props,zh=lang==='zh',l=zh?0:1;
+const t=(a:string,b:string)=>zh?a:b,root=zh?'/zh/':'/';
+const title=t('工商业储能电站实战','Commercial storage project');
+const description=t('接手一家工厂的电池、数据和账单。独立完成选型、调度、采集、监控、结算与月度测算。','Take charge of a factory battery, its data and its bill. Size it, schedule it, audit its telemetry and reconcile a month of costs.');
+const lessons=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&energyPart(postSlug(p))?.key==='station'))
+  .map(p=>({slug:postSlug(p),title:p.data.title})).sort(inCourseOrder);
+const ref=(id:string)=>energyTools.find(e=>e.id===id)!.title[l];
+---
+<BaseLayout {title} {description} {lang}>
+ <div class="shell station" data-station>
+  <header class="st-head">
+   <div>
+    <a href={root+'energy/'}>← {t('储能与电力交易','Energy paths')}</a>
+    <h1>{title}</h1>
+    <p>{t('两份模拟工单。先交方案，再领电表记录。全程不连接设备。','Two simulated assignments. File a plan to receive the meter readings. No device connection.')}</p>
+   </div>
+   <label>{t('选择工厂 · 分开保存','Choose a site · separate drafts')}
+    <select data-switch>{sites.map(s=><option value={s.id}>{s.name[l]}</option>)}</select>
+   </label>
+  </header>
+  <nav class="st-steps" aria-label={t('电站任务','Project steps')}>
+   {steps.map((step,i)=><a href={'#step-'+(i+1)}><span>{'0'+(i+1)}</span>{step[l]}</a>)}
+  </nav>
+  <noscript>{t('需启用 JavaScript 才能交卷核算。','Enable JavaScript to work on the case.')}</noscript>
+  <div class="st-meta"><b data-meter role="status"></b><span data-storage>{t('草稿仅存本浏览器，中英文共用。','Drafts stay in this browser and follow you across languages.')}</span></div>
+  {sites.map((site,j)=><section data-site={site.id} hidden={j!==0}>
+   {worksheet(site,zh).map((step,i)=><section data-step={i} hidden={i!==0}>
+     <div class="st-top">
+      <div>
+       <h2 tabindex="-1">{site.name[l]} <span>/</span> {steps[i][l]}</h2>
+       <p>{step.brief}</p>
+      </div>
+      <div class="st-help">
+       <a class="st-skip" href={'#form-'+site.id+'-'+i}>{t('跳到填写区','Jump to fields')} ↓</a>
+       <a href={root+'blog/'+lessons[i].slug+'/'} target="_blank" rel="noopener">{t('读课文','Lesson')} · {lessons[i].title} ↗</a>
+       <a href={root+'tool/energy/#'+steps[i][2]} target="_blank" rel="noopener">{t('工具','Tool')} · {ref(steps[i][2])} ↗</a>
+       <small>{t('另开页，工具样例请换成工单数据。','Opens separately. Replace tool examples with this case’s data.')}</small>
+      </div>
+     </div>
+     <div class="st-desk">
+      <div>
+       <StationRecords {site} {zh} {i}/>
+       {i>0&&<details class="st-prior"><summary>{t('查看我前面填的记录','My earlier entries')}</summary><div data-prior></div></details>}
+      </div>
+      <form id={'form-'+site.id+'-'+i} tabindex="-1" autocomplete="off" novalidate>
+       <h3>{t('我的工单','My worksheet')} <button type="button" class="st-skip" data-records>{t('回看数据','See records')} ↑</button></h3>
+       {step.fields.some(f=>f.count>1)&&<p class="st-format">{t('多项用空格或逗号分隔，按题面顺序填数字，不带单位，保留原精度。','Separate values with spaces or commas. Use the order shown, omit units and keep full precision.')}</p>}
+       {step.fields.map(f=><label>
+        <span>{f.label}{f.count>1&&<small> × {f.count}</small>} {f.unit&&<small>({f.unit})</small>}</span>
+        {f.options?<select name={f.key}><option value="">{t('请选择','Choose one')}</option>{f.options.map(([value,name])=><option {value}>{name}</option>)}</select>:
+          <input name={f.key} maxlength="120" spellcheck="false" autocapitalize="off" inputmode={f.count>1||['start','topic'].includes(f.key)?'text':'decimal'}/>}
+        <small aria-live="polite" data-mark></small>
+       </label>)}
+       <details><summary>{t('给一点提示','Get a hint')}</summary><p>{step.hint}</p></details>
+       <div data-note role="status"></div>
+       <div class="st-actions">
+        {i>0&&<a href={'#step-'+i}>← {t('上一步','Back')}</a>}
+        <button type="submit">{t('核对本步','Check step')}</button>
+        {i!==5&&<button type="button" class="st-primary" data-next>{i===3?t('交方案，领表底','File plan & get readings'):t('下一步','Next')} →</button>}
+        {i===5&&<button type="button" class="st-primary" data-finish>{t('验收整份工单','Review whole project')}</button>}
+       </div>
+      </form>
+     </div>
+   </section>)}
+   <section class="st-receipt" tabindex="-1" data-receipt hidden></section>
+  </section>)}
+  <section data-gate hidden class="st-gate">
+   <h2>{t('先留下自己的方案','Save your own plan first')}</h2>
+   <p>{t('填完前四步即可领表，不用先核对。首次提交的方案会保留在导出记录里，后面仍可修订。','Complete steps 1–4 to unlock the meter. Checking is optional. The first submission stays in your export even if you revise the plan.')}</p>
+   <button type="button" class="st-primary" data-file>{t('提交前四步','Submit steps 1–4')}</button>
+  </section>
+  <footer class="st-foot">
+    <p>{t('核对可选。领表时保留首次方案。可导出我的填写记录，不附参考答案。','Check only when ready. Unlocking readings preserves your first plan. Export includes your entries only.')}</p>
+    <div class="st-actions"><button type="button" data-export>{t('导出工单','Export entries')}</button><button type="button" data-clear>{t('清空本厂记录','Clear this site')}</button></div>
+  </footer>
+ </div>
+</BaseLayout>
+<script>
+ import '../scripts/station';
+</script>

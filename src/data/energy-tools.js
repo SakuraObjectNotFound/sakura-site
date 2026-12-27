@@ -25,7 +25,7 @@ export const energyTools=[
   keys:'储能 效率 充放电 循环 次数 EFC battery efficiency throughput',
   note:['仅在同一边界、起止储能状态相同且记录完整时，放出量除以充入量才是本例的往返效率。等效循环按双向吞吐量除以两倍参考电量。','For round-trip efficiency use full records at one boundary with equal initial and final stored energy. This convention divides total throughput by twice the reference energy.'],
   fields:[['总充入 (kWh)','Charge in (kWh)','150'],['总放出 (kWh)','Discharge out (kWh)','123'],['参考电量 (kWh)','Reference (kWh)','100']]},
- {id:'topics',lessons:['cloud-02','cloud-01','cloud-basics'],icon:'code-xml',
+ {id:'topics',lessons:['cloud-02','cloud-01','cloud-basics','station-03'],icon:'code-xml',
   title:['MQTT 主题匹配','MQTT topic matcher'],
   summary:['逐行试 + 和 #，辨认空层、少一层与大小写。','Test + and # against empty, missing and case-sensitive levels.'],
   keys:'订阅 消息 通配符 过滤器 topic filter MQTT wildcard broker',

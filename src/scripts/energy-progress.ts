@@ -21,11 +21,11 @@ export function refresh(){
   });
   document.querySelectorAll<HTMLAnchorElement>('[data-resume]').forEach(el=>{
     const key=el.dataset.resume!;
-    const ids=Array.from({length:17},(_,i)=>key+'-'+String(i+1).padStart(2,'0'));
+    const ids=Array.from({length:key==='station'?6:17},(_,i)=>key+'-'+String(i+1).padStart(2,'0'));
     const todo=ids.filter(id=>!state(id).passed);
-    const done=17-todo.length;
+    const done=ids.length-todo.length;
     el.hash=todo[0]||ids[0];
-    el.textContent=(done===17?t('全部答对 · 回顾','Review'):done?t('继续练习','Resume'):t('开始练习','Practice'))+' · '+done+'/17';
+    el.textContent=(done===ids.length?t('全部答对 · 回顾','Review'):done?t('继续练习','Resume'):t('开始练习','Practice'))+' · '+done+'/'+ids.length;
   });
 }
 window.addEventListener('pageshow',refresh);

@@ -65,6 +65,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
        <div data-previous></div>
       </aside>
       <div class="handback">
+       {tool.lessons.filter(id=>id.startsWith('station-')).map(id=><a href={root+'energy/station/#step-'+Number(id.slice(-2))}>{t('整站实战','Site project')} · {posts.find(x=>x.id===id)!.title} →</a>)}
        {tool.lessons.some(id=>id.endsWith('-workshop'))&&<a href={posts.find(x=>x.id===tool.lessons.find(id=>id.endsWith('-workshop')))!.href}>{t('拿实训试一遍','Use this in the final project')} →</a>}
        {tool.lessons.some(id=>id.endsWith('-workshop'))&&<a href={root+'energy/projects/#'+tool.lessons[0].split('-')[0]}>{t('打开独立答题页','Open worksheet')} →</a>}
        <a href={article.href}>{t('配套课文','Read lesson')} · {article.title} ↗</a>
@@ -161,7 +162,7 @@ const series=tracks.map(track=>({...track,tools:energyTools.filter(x=>x.lessons[
     }
   }
   form.oninput=()=>{sizeInputs();update()};
-  form.onsubmit=e=>{e.preventDefault();update();total.closest('.ticket')?.scrollIntoView({block:'nearest'})};
+  form.onsubmit=e=>{e.preventDefault();update();total.closest('.ticket')?.scrollIntoView({block:'start'})};
   form.onreset=()=>setTimeout(()=>{
     if(basis?.value==='ac')form.querySelector('input')!.value='10';
     sizeInputs();update();

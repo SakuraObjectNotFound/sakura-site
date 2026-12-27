@@ -3,8 +3,12 @@ export const tracks = [
  {key:'cloud',zh:'储能云平台',en:'Energy storage cloud',cn:'跟着一条 MQTT 消息，看数据怎样到达报表。',detail:'Follow an MQTT message from a sensor to a report.'},
  {key:'market',zh:'电力交易',en:'Power markets',cn:'拿一张模拟账单，追到合同、计量和当地规则。',detail:'Trace a sample bill back to a contract, a meter and local rules.'},
 ] as const;
+export const courses=[...tracks,{
+ key:'station',zh:'工商业储能电站',en:'Commercial storage',
+ cn:'把工厂负荷、采样日志和总表账单放在一起。',detail:'Bring factory loads, sensor logs and meter bills together.'
+}] as const;
 export function energyPart(slug:string) {
-  const m=/^energy-(storage|cloud|market)-(basics|0[1-9]|1[0-7]|workshop)-/.exec(slug);
+  const m=/^energy-(station)-(0[1-6])-/.exec(slug)??/^energy-(storage|cloud|market)-(basics|0[1-9]|1[0-7]|workshop)-/.exec(slug);
   return m?{key:m[1],number:m[2]==='basics'?0:m[2]==='workshop'?18:Number(m[2]),id:m[1]+'-'+m[2]}:undefined;
 }
 
