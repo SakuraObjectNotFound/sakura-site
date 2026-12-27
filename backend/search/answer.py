@@ -4,7 +4,7 @@ import re
 import sqlite3
 import sys
 import time
-from contextlib import closing
+from contextlib import closing, contextmanager
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from threading import BoundedSemaphore, Lock
@@ -16,29 +16,45 @@ from retrieve import RECENT, query_terms, passage, retrieve
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 from sakura_metrics import BoundedServer, Connection, Metrics, acquire, measured
 
-SLOT = BoundedSemaphore(4)
+# The private gateway has two workers and a two-second socket deadline.
+# Keep CPU-heavy FTS/reranking to two at once, including direct local calls.
+READERS = 2
+WAIT_SECONDS = 0.4
+SLOT = BoundedSemaphore(READERS)
 LIMIT_LOCK = Lock()
 BUCKETS = {}
+BUCKET_MINUTE = None
 ERRORS = (OSError, sqlite3.Error, ValueError, KeyError, IndexError, TypeError)
 
 
-def permit(visitor):
+def expire_buckets():
+    # Called under LIMIT_LOCK. All counters share the same fixed minute.
+    global BUCKET_MINUTE
     minute = int(time.monotonic() // 60)
+    if BUCKET_MINUTE != minute:
+        BUCKETS.clear()
+        BUCKET_MINUTE = minute
+
+
+def permit(visitor):
     with LIMIT_LOCK:
-        if len(BUCKETS) >= 2048:
-            for key in list(BUCKETS):
-                if BUCKETS[key][0] < minute:
-                    del BUCKETS[key]
-            if visitor not in BUCKETS and len(BUCKETS) >= 2048:
-                return False
-        previous, count = BUCKETS.get(visitor, (minute, 0))
-        count = count + 1 if previous == minute else 1
-        BUCKETS[visitor] = minute, count
+        expire_buckets()
+        if len(BUCKETS) >= 2048 and visitor not in BUCKETS:
+            return False
+        count = BUCKETS.get(visitor, 0) + 1
+        BUCKETS[visitor] = count
         return count <= 5
 
 
 def index():
-    return sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=0.4, factory=Connection)
+    # Each checkout has a single owner. Don't retain bound search terms in
+    # prepared statements between requests.
+    return sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True, timeout=0.4, factory=Connection,
+                           check_same_thread=False, cached_statements=0)
+
+
+def one_read():
+    return closing(index())
 
 
 def ready():
@@ -59,9 +75,9 @@ def summarize(q, lang, hit):
     return ""
 
 
-def context(q, lang):
+def context(q, lang, reader=one_read):
     """Return bounded evidence for the authenticated Worker without using the model."""
-    with closing(index()) as db:
+    with reader() as db:
         hits = retrieve(db, q, lang, limit=6)
     terms = set(query_terms(q))
     for hit in hits:
@@ -92,11 +108,11 @@ def site_answer(q, lang):
                         "url":"https://objectnotfound.top/" + ("zh/" if zh else "") + "about/", "date":"", "checked":""}]}
 
 
-def answer(q, lang):
+def answer(q, lang, reader=one_read):
     site = site_answer(q, lang)
     if site:
         return site
-    with closing(index()) as db:
+    with reader() as db:
         hits = retrieve(db, q, lang)
     if not hits:
         live = SITE.search(q) or LIVE.search(q) or RECENT.search(q.lower())
@@ -111,15 +127,45 @@ def answer(q, lang):
 
 class Server(BoundedServer):
     def __init__(self, address, handler):
+        self.pool_lock = Lock()
+        self.idle = []
+        self.closed = False
         super().__init__(address, handler, Metrics("/health /ask /context", 307))
+
+    @contextmanager
+    def reader(self):
+        # WAL commits become visible on the next SELECT. Also handle an index
+        # file swapped by an operator, without holding a transaction open.
+        info = DB.stat()
+        identity = (DB, info.st_dev, info.st_ino)
+        with self.pool_lock:
+            previous, db = self.idle.pop() if self.idle else (None, None)
+        if previous != identity:
+            if db is not None:
+                db.close()
+            db = index()
+        try:
+            yield db
+            with self.pool_lock:
+                if not self.closed and not db.in_transaction and len(self.idle) < READERS:
+                    self.idle.append((identity, db))
+                    db = None
+        finally:
+            if db is not None:
+                db.close()
+
+    def server_close(self):
+        super().server_close()
+        with self.pool_lock:
+            self.closed = True
+            for _, db in self.idle:
+                db.close()
+            self.idle.clear()
 
     def service_actions(self):
         super().service_actions()
         with LIMIT_LOCK:
-            minute = int(time.monotonic() // 60)
-            for key, (start, _) in list(BUCKETS.items()):
-                if start < minute:
-                    del BUCKETS[key]
+            expire_buckets()
 
 
 class Service(BaseHTTPRequestHandler):
@@ -167,12 +213,13 @@ class Service(BaseHTTPRequestHandler):
             if not permit(self.path + ":" + visitor):
                 self.server.metrics.event("rate_limited")
                 return self.send(available=True, busy=True)
-            if not acquire(SLOT):
+            if not acquire(SLOT, timeout=WAIT_SECONDS):
                 return self.send(available=True, busy=True)
             try:
                 if self.path == "/context":
-                    return self.send(available=True, sources=context(q.strip(), lang))
-                result = answer(q.strip(), lang)
+                    result = {"sources": context(q.strip(), lang, self.server.reader)}
+                else:
+                    result = answer(q.strip(), lang, self.server.reader)
             finally:
                 SLOT.release()
         except ERRORS:

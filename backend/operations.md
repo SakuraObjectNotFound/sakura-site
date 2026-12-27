@@ -40,7 +40,7 @@ systemctl show sakura-community sakura-answer -p Result -p NRestarts -p MemoryMa
 | `rss_p95_bytes` / `cgroup_p95_bytes` | 每秒左右采样一次，分别来自进程 VmRSS 和服务 cgroup v2 的 memory.current。后者还含页缓存。两者任一达到预警值，`memory_warning` 就为 true。社区预警 128 MiB、硬上限 160 MiB，检索预警 307 MiB、硬上限 384 MiB。 |
 | `cpu_us` / `cpu_source` / `oom_kill` | 本分钟 cgroup CPU 微秒和 OOM 终止次数增量。找不到 cgroup 时仅回退进程 CPU。不可读的指标返回 null，不能据此认定为零。 |
 | `routes` | 各路由的请求数 `count`、累计请求用时 `elapsed_us` 与线程 CPU `cpu_us`。内存由服务共享，按整个服务统计。 |
-| `queue_us` / `busy` | 应用并发槽的累计等待微秒与超时次数。公开话题、帖子读取最多 12 槽，社区问答网关 2 槽，检索 4 槽。每次最多等 20 毫秒，不自动重试写操作。 |
+| `queue_us` / `busy` | 应用并发槽的累计等待微秒与超时次数。公开话题、帖子读取最多 12 槽，社区问答网关 2 槽，等待预算均为 20 毫秒。检索服务 2 槽，等待预算 400 毫秒，响应写入前释放槽。社区转发检索 POST 的套接字超时仍为 2 秒。不自动重试写操作。 |
 | `lock_us` / `locked` | SQLite 获取写锁的 `BEGIN IMMEDIATE` 用时及执行失败时报忙或锁冲突的语句用时，单位微秒。`locked` 仅统计冲突失败次数。成功读查询内部的短暂等待无法由 Python sqlite3 单独计量。 |
 | `events` | 两个服务都将 HTTP 工作线程限制为 16。连接在请求头解析前被拒绝时计入 `connections_rejected`，无法归属路由。另统计检索账号限频 `rate_limited` 和未处理的请求异常 `handler_errors`。 |
 

@@ -1,8 +1,12 @@
 import json
 import sqlite3
+import tempfile
+import time
 import unittest
 from contextlib import closing
 from http.client import HTTPConnection
+from io import BytesIO
+from pathlib import Path
 from threading import BoundedSemaphore, Thread
 from unittest.mock import patch
 
@@ -192,8 +196,95 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(len(retrieve(self.db, q, "zh", limit=6)), 6)
 
     def test_rate_limit(self):
-        with patch("answer.time.monotonic", return_value=100):
+        with patch("answer.time.monotonic", return_value=100) as now, patch.object(answer, "BUCKETS", {}):
             self.assertEqual([answer.permit("test") for _ in range(6)], [True]*5 + [False])
+            for i in range(2047):
+                self.assertTrue(answer.permit(str(i)))
+            self.assertFalse(answer.permit("overflow"))
+            self.assertTrue(answer.permit("0"))
+            now.return_value = 120
+            self.assertTrue(answer.permit("overflow"))
+            self.assertEqual(len(answer.BUCKETS), 1)
+            self.assertTrue(answer.permit("test"))
+
+    def test_readers_see_wal_commits_removal_and_refreshed_dates(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(answer, "DB", Path(tmp) / "search.db"):
+            with closing(sqlite3.connect(answer.DB)) as writer, answer.Server(("127.0.0.1", 0), answer.Service) as http:
+                corpus.prepare(writer)
+                original = [dict(title="RAG", text="one", href="/blog/rag/", date="")]
+                corpus.ingest(writer, "en", json.dumps(original).encode())
+                with http.reader() as first, http.reader() as second:
+                    self.assertIsNot(first, second)
+                    for db in (first, second):
+                        self.assertEqual(retrieve(db, "RAG", "en")[0]["text"], "one")
+                replacement = [dict(title="MQTT", text="two", href="/blog/mqtt/", date="")]
+                corpus.ingest(writer, "en", json.dumps(replacement).encode())
+                with http.reader() as a, http.reader() as b:
+                    self.assertEqual({a, b}, {first, second})
+                    for db in (a, b):
+                        self.assertFalse(retrieve(db, "RAG", "en"))
+                        self.assertEqual(retrieve(db, "MQTT", "en")[0]["text"], "two")
+                self.assertEqual(writer.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()[0], 0)
+                xml = b"""<rss><channel><item><title>RAG</title><link>https://openai.com/news/1</link>
+                    <pubDate>Thu, 09 May 2024 10:00:00 GMT</pubDate></item></channel></rss>"""
+                corpus.ingest(writer, "OpenAI", xml)
+                with writer:
+                    writer.execute("UPDATE docs SET published=date('now') WHERE source='OpenAI'")
+                for seconds, expected in ((0, 1), (1801, 0), (0, 1)):
+                    with writer:
+                        writer.execute("UPDATE refresh SET checked=? WHERE source='OpenAI'",
+                                       (int(time.time())-seconds,))
+                    self.assertEqual(len(answer.context("OpenAI news today", "en", http.reader)), expected)
+            for db in (first, second):
+                with self.assertRaises(sqlite3.ProgrammingError):
+                    db.execute("SELECT 1")
+
+    def test_reader_discards_failed_connections_and_switches_index(self):
+        with tempfile.TemporaryDirectory() as tmp, answer.Server(("127.0.0.1", 0), answer.Service) as http:
+            for i in (1, 2):
+                with patch.object(answer, "DB", Path(tmp) / f"{i}.db"):
+                    with closing(sqlite3.connect(answer.DB)) as writer:
+                        writer.execute(f"PRAGMA user_version={i}")
+                    with http.reader() as db:
+                        self.assertEqual(db.execute("PRAGMA user_version").fetchone()[0], i)
+            with patch.object(answer, "DB", Path(tmp) / "2.db"):
+                with self.assertRaises(sqlite3.OperationalError), http.reader() as reader:
+                    self.assertIs(reader, db)
+                    reader.execute("CREATE TABLE forbidden (id)")
+                self.assertEqual(http.idle, [])
+                with self.assertRaises(sqlite3.ProgrammingError):
+                    reader.execute("SELECT 1")
+
+    def test_each_request_is_limited_before_admission_and_responses_release_slots(self):
+        with answer.Server(("127.0.0.1", 0), answer.Service) as http:
+            test = self
+
+            class Reply:
+                path = "/ask"
+                command = "POST"
+                server = http
+
+                def send(self, **result):
+                    self.result = result
+                    if not result.get("busy"):
+                        test.assertTrue(answer.SLOT.acquire(blocking=False))
+                        answer.SLOT.release()
+
+            with patch.object(answer, "SLOT", BoundedSemaphore(1)), patch.object(answer, "BUCKETS", {}), \
+                    patch.object(answer, "context", return_value=[]) as search, \
+                    patch("answer.time.monotonic", return_value=100):
+                reply = Reply()
+                for endpoint in ("/ask", "/context"):
+                    reply.path = endpoint
+                    for request in range(6):
+                        payload = json.dumps(dict(question="Who is the site owner?", lang="en",
+                                                  visitor="same user")).encode()
+                        reply.rfile = BytesIO(payload)
+                        reply.headers = {"Content-Length": str(len(payload))}
+                        answer.Service.do_POST(reply)
+                        self.assertEqual(reply.result.get("busy", False), request == 5)
+                self.assertEqual(search.call_count, 5)
+                self.assertEqual(http.metrics.events["rate_limited"], 2)
 
     def test_busy_service_returns_uncached_hint_without_question_or_visitor_logs(self):
         with answer.Server(("127.0.0.1", 0), answer.Service) as http:
