@@ -1,0 +1,39 @@
+---
+import EnergyPlot from './EnergyPlot.astro';
+import {tracks,energyPart} from '../data/energy';
+import '../styles/energy-reading.css';
+interface Props {slug:string;zh:boolean}
+const {slug,zh}=Astro.props;
+const part=energyPart(slug)!;
+const track=tracks.find(t=>t.key===part.key)!;
+const root=zh?'/zh/':'/';
+---
+<nav class="energy-rail" aria-label={zh?'这篇课文':'Lesson shortcuts'}>
+  <a href={root+'energy/#'+part.id}>← {zh?track.zh:track.en} · {part.number}/17</a>
+  <a href="#energy-recap">{zh?'图解复盘':'Review'} ↓</a>
+</nav>
+<EnergyPlot id={part.id} {zh}/>
+<script>
+ const review=document.querySelector<HTMLDetailsElement>('#energy-recap')!;
+ function openReview(){if(location.hash==='#energy-recap')review.open=true}
+ document.querySelector('.energy-rail a[href="#energy-recap"]')?.addEventListener('click',()=>review.open=true);
+ window.addEventListener('hashchange',openReview);
+ openReview();
+ const zh=document.documentElement.lang.startsWith('zh');
+ const sizing=new ResizeObserver(entries=>{
+    for(const {target} of entries){
+      const wide=target.scrollWidth>target.clientWidth+2;
+      target.previousElementSibling?.toggleAttribute('hidden',!wide);
+      if(wide)target.setAttribute('tabindex','0');
+      else target.removeAttribute('tabindex');
+    }
+ });
+ document.querySelectorAll('.prose table').forEach(table=>{
+    const hint=document.createElement('span');
+    hint.className='table-scroll';
+    hint.textContent=zh?'↔ 左右滑动看完整表格':'↔ Scroll sideways for the full table';
+    hint.hidden=true;
+    table.before(hint);
+    sizing.observe(table);
+ });
+</script>

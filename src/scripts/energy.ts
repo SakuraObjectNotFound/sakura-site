@@ -8,7 +8,8 @@ function update(){
   const wanted=Number(power.value)*time.valueAsNumber;
   const amount=Math.min(2,wanted);
   get('[data-hours]').textContent=time.value+' h';
-  get('[data-amount]').textContent=amount+' MWh';
+  get('[data-amount]').textContent=t('可供 ','Delivers ')+amount+' MWh';
+  get('[data-demand]').textContent=t('计划需要 ','Requested ')+power.value+' MW × '+time.value+' h = '+wanted+' MWh';
   get('[data-balance]').textContent=wanted===2?t('刚好用完','Exactly enough'):
    (wanted>2?t('还缺 ','Short by '):t('还剩 ','Left over '))+Math.abs(2-wanted)+' MWh';
   hub.querySelectorAll('[data-cell]').forEach((cell,i)=>cell.setAttribute('fill',i<amount*4?'#66d3ab':'#315e62'));
@@ -40,6 +41,9 @@ function search(){
 }
 get('.energy-find').hidden=false;
 query.oninput=search;
+window.addEventListener('pageshow',()=>{
+  if(location.hash&&document.getElementById(location.hash.slice(1))?.closest('[hidden]'))reset();
+});
 hub.querySelectorAll('.energy-jumps a:not([href="#updates"])').forEach(a=>a.addEventListener('click',reset));
 window.addEventListener('pageshow',search);
 search();

@@ -31,7 +31,7 @@
       }
       const prose = document.querySelector('article .prose');
       const sharedCase = target.hash.startsWith('#case-') && document.getElementById(target.hash.slice(1));
-      const lab = [...document.querySelectorAll('#mail-lab, #experiment, #retrieval')]
+      const lab = [...document.querySelectorAll('#mail-lab, #experiment, #retrieval, #energy-check, #energy-plot, #energy-recap')]
         .find(node => node.getBoundingClientRect().top < innerHeight / 2 && node.getBoundingClientRect().bottom > 100);
       if (prose && lab) target.hash = lab.id;
       else if (prose && !sharedCase && target.pathname !== location.pathname) {

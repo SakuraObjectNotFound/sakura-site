@@ -12,7 +12,7 @@ const pages=(await getCollection(zh?'blogZh':'blog',p=>!p.data.draft&&energyPart
 const i=pages.findIndex(p=>p.slug===slug);
 ---
 <nav class="energy-trail" aria-label={zh?'专题目录':'Series navigation'}>
-  <a href={root+'energy/#'+track.key}>{zh?track.zh:track.en} · {i+1} / {pages.length}</a>
+  <a href={root+'energy/#'+part.id}>{zh?track.zh:track.en} · {i+1} / {pages.length}</a>
   {pages[i-1]&&<a href={root+'blog/'+pages[i-1].slug+'/'}>← {zh?'上一篇':'Previous'} · {pages[i-1].name}</a>}
   {pages[i+1]?<a href={root+'blog/'+pages[i+1].slug+'/'}>{zh?'下一篇':'Next'} · {pages[i+1].name} →</a>:
      <a href={root+'energy/'}>{zh?'回到专题，再选一个方向':'Choose another series'} →</a>}

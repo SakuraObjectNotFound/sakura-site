@@ -1,0 +1,130 @@
+---
+import PowerTrace from './PowerTrace.astro';
+interface Props {id:string;zh:boolean}
+const {id,zh}=Astro.props;
+const t=(a:string,b:string)=>zh?a:b;
+const index:Record<string,number>={
+ 'storage-01':2,'storage-04':2,'storage-06':2,'storage-09':1,'storage-13':1,'storage-14':3,'storage-16':1,
+ 'cloud-01':2,'cloud-02':1,'cloud-03':2,'cloud-09':2,'cloud-14':1,
+ 'market-01':1,'market-04':1,'market-06':1,'market-08':1,'market-17':2
+};
+const topics=['demo/A/inlet/temperature','demo/B/inlet/temperature','demo/B/outlet/temperature','demo/B/inlet/temperature/raw','demo//inlet/temperature','demo/a/inlet/temperature','demo/B'];
+const hours=['15','16','17','18','19'];
+const minutes=['00','15','30','45','60'];
+---
+{index[id]&&<figure class="e-plot" id="energy-plot" data-section={index[id]}>
+ {id==='storage-01'&&<>
+  <figcaption>{t('涂一张晚自习用电表','Shade the evening schedule')}</figcaption>
+  <p>{t('每列半小时，纵轴为 MW。点一下选高度，再点同一格可退一格。上限 16 格，每格 0.25 MWh。','Each column lasts 30 minutes. Heights are in MW. Tap a height, tap it again to step down. Spend up to 16 cells of 0.25 MWh each.')}</p>
+  <div class="cell-grid">
+   {['18:00','18:30','19:00','19:30','20:00','20:30'].map((time,i)=><div>
+     {[4,3,2,1].map(n=><button type="button" data-col={i} data-height={n} aria-label={time+' · '+n/2+' MW'} aria-pressed="false">{n/2}</button>)}
+     {time}
+   </div>)}
+  </div>
+  <output id="cell-status" aria-live="polite">{t('手边还有 4 MWh。','Start with 4 MWh.')}</output>
+  <div class="cell-actions"><button type="button" data-plan="4,2,2,2,3,3">{t('按课表涂','Use schedule')}</button>
+  <button type="button" data-plan="4,4,4,4,0,0">{t('持续 2 MW','Steady 2 MW')}</button>
+  <button type="button" data-plan="0,0,0,0,0,0">{t('擦掉','Clear')}</button></div>
+ </>}
+ {id==='storage-04'&&<>
+   <PowerTrace points unit="Ah" times={['22:00','00:00','02:00','04:00','06:00']} floor={57} reference={60} data={[60,59.5,59,58.5,58]} label={t('两轮中估算的余量都在降','Estimated charge falls in both trials')}/>
+   <p>{t('虚线是假设整夜没有电流时的真实余量。到六点，两条线差多少？','The dashed line shows actual charge if no current flowed overnight. How wide is the gap at six?')}</p>
+ </>}
+ {id==='storage-06'&&<PowerTrace unit="A" label={t('横轴是经过的分钟数，哪一段占的面积最大？','Minutes elapsed. Which interval covers the largest area?')} times={['0','15','25','30']} widths={[15,10,5]} data={[40,30,12]}/>}
+ {id==='storage-09'&&<>
+  <figcaption>{t('先逐列读温度，再看看丁的时间戳','Read across each row, then check the time on D')}</figcaption>
+  {[[27,28,28,29],[25,26,27,34]].map((row,j)=><div class="thermo">{row.map((v,i)=><span style={'--fill:'+((v-24)*8)+'%'}>{t('甲乙丙丁'[i],'ABCD'[i])} · {v}°C</span>)}</div>)}
+  <p>{t('第一行是一号柜，第二行是二号柜。底纹从 24 ℃ 起计。','Cabinet 1 above, cabinet 2 below. Shading starts at 24 °C.')}</p>
+ </>}
+ {id==='storage-13'&&<>
+  <figcaption>{t('一列半小时，叠着的两格算多久？','One column per half hour. How long is the overlap?')}</figcaption>
+  <div class="outages">{['08','08:30','09','09:30','10','10:30'].map(tick=><span>{tick}</span>)}
+   <b>{t('计划检修','Planned')}</b><b>{t('另一次','Other')}</b>
+  </div>
+  <p>{t('另记 18:00 至 19:30 可用 1 MW，额定 2 MW。','Separately, 1 MW of 2 MW is available from 18:00 to 19:30.')}</p>
+ </>}
+ {id==='storage-14'&&<>
+  <PowerTrace unit="kW" times={hours} data={[2,4,4,3]} top={5} reference={4} label={t('原计划 · 虚线是 4 kW 上限','Original load after solar · dashed limit at 4 kW')}/>
+  <PowerTrace unit="kW" times={hours} data={[1,5,4,3]} top={5} reference={4} label={t('把 1 kWh 光伏挪到前一小时后，哪一小时越线？','Move 1 kWh of solar earlier. Which hour crosses the limit?')}/>
+ </>}
+ {id==='storage-16'&&<PowerTrace unit="kW" times={['09:45','09:50','10:05','10:15']} widths={[5,15,10]} data={[12,36,12]} label={t('从 09:45 起，三段平均功率各占多宽？','From 09:45, how long does each average last?')}/>}
+ {id==='cloud-01'&&<>
+   <figcaption>{t('序号 41 走到哪一步了？有证据才打勾。','How far did reading 41 get? Tick only what you can prove.')}</figcaption>
+   <div class="receipts">{[[t('收到','Received'),'02:00:03Z'],[t('查到','In storage'),'02:00:00Z'],[t('画出来','On chart'),t('检查时间窗','Check range')]].map(([name,time])=><label><input type="checkbox"/>{name}<small>{time}</small></label>)}</div>
+   <p>{t('左边记程序打印时间，中间记样本的测量时间。','The first clock is the log time. The second is the time attached to the sample.')}</p>
+ </>}
+ {id==='cloud-02'&&<>
+   <figcaption>{t('每遇到一个 / 就换一列','Move one column for every slash')}</figcaption>
+   <div class="topics">{topics.map((s,i)=><Fragment><b>{i+1}</b>{Array.from({length:5},(_,j)=>s.split('/')[j]).map(v=><span class:list={{missing:v==null,empty:v===''}}>{v==null?'–':v||t('空','∅')}</span>)}</Fragment>)}</div>
+   <p>{t('空表示这一层存在，名字长度为零。短横线表示根本没有这一层。','∅ marks a level with an empty name. A dash means the level is absent.')}</p>
+ </>}
+ {id==='cloud-03'&&<>
+  <figcaption>{t('两次独立重演 · 会话断开后保留 120 秒','Two separate runs · retain the session for 120 seconds')}</figcaption>
+  <div class="clocks">{['09:11','09:12','09:13','09:14',t('断开','Offline'),t('重连','Retry'),t('原期限','Expiry*'),'·',t('断开','Offline'),'·',t('到期','Expiry'),t('重连','Retry')].map(x=><span>{x}</span>)}</div>
+  <p>{t('第一行若在 09:12 续上，原定的 09:13 就不再是失效时刻。','* If the session resumes at 09:12 in the first run, the original 09:13 deadline no longer applies.')}</p>
+ </>}
+ {id==='cloud-09'&&<PowerTrace unit={t('条','items')} times={['10:10:00','10:13:20','10:16:40']} data={[12000,6000,0]} points label={t('还有多少条没确认？每两点相隔 200 秒','Unconfirmed records at 200-second intervals')}/>}
+ {id==='cloud-14'&&<>
+   {[0,1].map(j=><PowerTrace unit="°C" times={['00','10','20','30','40','50']} top={40} floor={20} points reference={28} label={'09:0'+j+t(' · 横轴为秒，虚线为均值',' · seconds, dashed mean')} data={j?[28,28,28,28,28,28]:[26,26,38,26,26,26]}/>)}
+   <p>{t('圆点是原始样本。连线只为看清差异，点与点之间没测。','Dots are observations. The lines guide the eye. Nothing was measured between dots.')}</p>
+ </>}
+ {id==='market-01'&&<>
+  <figcaption>{t('沿着线走一遍，食堂的电经过哪只表？','Trace the canteen branch. Which meter sees it?')}</figcaption>
+  <svg class="meter-map" viewBox="0 0 340 162" role="img" aria-label={t('总表后分两路，车间一路经过分表，另一路直达食堂门房。','After the main meter only the workshop branch crosses the submeter.')}>
+    <path d="M0 80H103V34H336M103 80V128H336" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="103" cy="80" r="4" fill="currentColor"/>
+    {[[45,80,t('总表','Main')],[177,34,t('分表','Sub')]].map(([x,y,name],i)=><g transform={'translate('+x+','+y+')'}>
+     <rect x="-41" y="-31" width="82" height="62" fill="#d7f1e6" stroke="#18624e" rx="7"/>
+     <text y="-12">{name}</text><text y="4">{i?'7,100':'18,420'}</text><text y="21">{i?'→ 7,920':'→ 19,300'}</text>
+    </g>)}
+    <rect x="239" y="15" width="100" height="38" rx="6" fill="#ffdf9c"/>
+    <rect x="177" y="108" width="162" height="40" rx="6" fill="#ffdf9c"/>
+    <text x="289" y="39">{t('车间','Workshop')}</text><text x="258" y="133">{t('食堂和门房','Canteen + gate')}</text>
+    <text x="45" y="134" fill="currentColor">kWh</text>
+  </svg>
+ </>}
+ {id==='market-04'&&<>
+   <PowerTrace unit="MWh" times={['14:00','14:15','14:30']} data={[6,4]} reference={5} label={t('实用电量与日前出清量（虚线）','Actual energy vs day-ahead schedule (dashed)')}/>
+   <p>{t('前一格每兆瓦时 650 元，后一格 150 元。','Real-time prices are 650 then 150 yuan/MWh.')}</p>
+ </>}
+ {id==='market-06'&&<>
+   <figcaption>{t('只准向东送 50 MW，哪边还得发电？','With only 50 MW flowing east, who else has to generate?')}</figcaption>
+   <div class="nodes"><span>{t('西 · 200','West · 200')}<br/>40 / 120</span><strong>50 MW<br/>⟶</strong><span>{t('东 · 500','East · 500')}<br/>70 / 45</span></div>
+   <p>{t('地名后是报价（元/MWh），下行是需求 / 最大发电功率（MW）。','Each name is followed by its offer in yuan/MWh. Below it are demand / maximum generation in MW.')}</p>
+ </>}
+ {id==='market-08'&&<>
+   {[[13,9,12,10],[11,11,12,10]].map((data,i)=><PowerTrace unit="MW" times={minutes} data={data} start={10} floor={8} top={13} label={i?t('乙 · 同样从 10 MW 起步','B · same 10 MW start'):t('甲 · 每 15 分钟换一档','A · 15 minutes per step')}/>)}
+   <p>{t('纵轴从 8 MW 画起。数竖边时，别漏了左端从 10 出发的那一段。','The axis starts at 8 MW. Count the first vertical move from 10 as well.')}</p>
+ </>}
+ {id==='market-17'&&<PowerTrace unit="kW" points times={['03','08','21','29']} floor={650} data={[800,780,740,680]} label={t('四个候选需量值 · 横轴按日期列出，间隔不按比例','Four possible peaks by day of month · spacing not to scale')}/>}
+</figure>}
+<script>
+ const plot=document.querySelector<HTMLElement>('#energy-plot');
+ if(plot){
+   const section=document.querySelectorAll('.prose h2')[Number(plot.dataset.section)-1];
+   section?.after(plot);
+   const cells=plot.querySelectorAll<HTMLButtonElement>('button[data-col]');
+   const level=[0,0,0,0,0,0];
+   const zh=document.documentElement.lang.startsWith('zh');
+   function paint(){
+     const spent=level.reduce((a,b)=>a+b);
+     for(const cell of cells)cell.setAttribute('aria-pressed',String(level[Number(cell.dataset.col)]>=Number(cell.dataset.height)));
+     const result=document.getElementById('cell-status')!;
+     result.textContent=spent+'/16 · '+(zh?'已用 ':'Used ')+spent/4+' MWh · '+(zh?'剩余 ':'Left ')+(16-spent)/4+' MWh';
+   }
+   for(const cell of cells)cell.onclick=()=>{
+      const i=Number(cell.dataset.col),v=Number(cell.dataset.height);
+      const n=v===level[i]?v-1:v;
+      if(level.reduce((a,b)=>a+b)+n-level[i]>16){
+        document.getElementById('cell-status')!.textContent=zh?'超过 16 格了，先擦掉几格。':'Over 16 cells. Lower another column first.';
+        return;
+      }
+      level[i]=n;
+      paint();
+   };
+   plot.querySelectorAll<HTMLButtonElement>('[data-plan]').forEach(button=>button.onclick=()=>{
+      level.splice(0,level.length,...button.dataset.plan!.split(',').map(Number));paint();
+   });
+ }
+</script>

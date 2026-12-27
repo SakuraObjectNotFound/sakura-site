@@ -56,3 +56,8 @@
  .energy-find label{gap:5px}
  .energy-page{padding-top:16px}
 }
+
+.energy-tracks li{scroll-margin-top:104px}
+.energy-tracks li:target{box-shadow:inset 3px 0 var(--desk-green);background:var(--desk-side);padding-left:12px}
+.meter-intro [data-demand]{font-weight:650;margin-bottom:4px}
+.energy-jumps a{min-height:42px}

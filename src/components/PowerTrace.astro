@@ -1,0 +1,41 @@
+---
+interface Props {
+ unit:string; times:string[]; data:number[]; widths?:number[]; floor?:number;
+ start?:number; top?:number; label:string; reference?:number; points?:boolean;
+}
+const {unit,times,data,widths=data.map(()=>1),floor=0,start,top=Math.max(...data),label,reference,points}=Astro.props;
+const sum=widths.reduce((a,b)=>a+b);
+const x=(i:number)=>38+272*widths.slice(0,i).reduce((a,b)=>a+b,0)/(sum-(points?widths.at(-1)!:0));
+const y=(v:number)=>112-80*(v-floor)/(top-floor);
+const trace=points?data.map((d,i)=>(i?'L':'M')+x(i)+' '+y(d)).join(' '):
+ (start!=null?'M22 '+y(start)+'H38':'M38 '+y(data[0]))+data.map((d,i)=>'V'+y(d)+'H'+x(i+1)).join('');
+const aria=label+' · '+unit+' · '+data.map((d,i)=>times[i]+' → '+d).join(', ');
+---
+<div class="power-trace">
+<strong>{label}</strong>
+<svg viewBox="0 0 344 148" role="img" aria-label={aria}>
+ <text x="6" y="15">{unit}</text>
+ {times.map((tick,i)=><g>
+   <line x1={x(i)} y1="27" x2={x(i)} y2="117" stroke="currentColor" stroke-opacity=".22"/>
+   <text x={x(i)} y="136" text-anchor="middle">{tick}</text>
+ </g>)}
+ <path d="M38 112H310" stroke="currentColor" opacity=".6"/>
+ <text x="29" y="116" text-anchor="end">{floor}</text>
+ {!points&&<path d={trace+'V112H38Z'} fill="var(--desk-green)" opacity=".11"/>}
+ {reference!=null&&<g fill="var(--desk-red)">
+    <line x1="33" y1={y(reference)} x2="310" y2={y(reference)} stroke="var(--desk-red)" stroke-dasharray="7 4"/>
+    <text x="15" y={y(reference)+4} text-anchor="middle">{reference}</text>
+ </g>}
+ <path d={trace} fill="none" stroke="var(--desk-green)" stroke-width="2.4" stroke-dasharray={points?"2 2":undefined}/>
+ {start!=null&&<g><circle cx="22" cy={y(start)} r="3" fill="var(--desk-green)"/><text x="5" y={y(start)-6}>{start}</text></g>}
+ {data.map((v,i)=><g>
+   {points&&<circle cx={x(i)} cy={y(v)} r="3" fill="var(--desk-green)"/>}
+   <text x={points?x(i):(x(i)+x(i+1))/2} y={y(v)-8} text-anchor="middle">{v}</text>
+ </g>)}
+</svg>
+</div>
+<style>
+ .power-trace{min-width:0}
+ strong{font-size:.95rem}
+ svg{display:block;width:min(100%,494px);margin:auto;fill:currentColor;font:600 13px var(--desk-sans);font-variant-numeric:tabular-nums;overflow:visible}
+</style>

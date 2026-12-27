@@ -6,6 +6,7 @@ import AiReadingTrail from '../components/AiReadingTrail.astro';
 import EnergyTrail from '../components/EnergyTrail.astro';
 import {energyPart} from '../data/energy';
 import LessonMap from '../components/LessonMap.astro';
+import EnergyReading from '../components/EnergyReading.astro';
 import ReaderFigure from '../components/ReaderFigure.astro';
 import LessonLink from '../components/LessonLink.astro';
 import QuestionDraft from '../components/QuestionDraft.astro';
@@ -113,8 +114,12 @@ const jsonLd = {
             <a href="#example-python">Python ↓</a>
           </nav>}
         <LessonMap {slug} {zh} />
-        <ReaderFigure {slug} {zh} />
+        {energy?<EnergyReading {slug} {zh}/>:<ReaderFigure {slug} {zh} />}
         <div class="prose"><slot /></div>
+        {energy&&<details class="energy-recap" id="energy-recap">
+          <summary>{zh?'读后复盘 · 展开图解核对思路':'Review the illustrated solution after reading'}</summary>
+          <ReaderFigure {slug} {zh}/>
+        </details>}
         {paths(zh).flatMap(path=>path.steps.filter(s=>s.topic==='blog/'+slug+'/').map(s=>
           <a class="post-practice" data-code-task href={base+'/'+s.href}>{path.name} · {s.title} →</a>))}
         {slug==='js-data-first'&&<a class="post-practice" data-code-task href={base+'/learn/#practice'}>{zh?'回到 AI 专项练习':'Back to AI practice'} →</a>}

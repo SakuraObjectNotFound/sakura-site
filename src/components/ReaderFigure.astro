@@ -2,17 +2,15 @@
 import { diagrams } from '../data/reader-figures';
 interface Props { slug:string; zh:boolean }
 const {slug,zh}=Astro.props;
-const steps=diagrams[slug];
+const steps=diagrams[slug]?.map(row=>row.map(s=>s.replace(/(\d) (?=(?:MWh|kWh|MW|kW|Ah|°C|℃)(?![a-zA-Z]))/g,'$1\u00a0')));
 const bars:Record<string,number[][]>={
- 'energy-storage-16-power-between-samples':[[10],[12],[12],[12]],
  'energy-market-16-two-price-clocks':[[12],[23],[14],[10.6]],
- 'energy-market-17-demand-charge-peak':[[800],[780],[740],[820]],
  'trace-a-loop':[[10],[15],[13],[17]],
  'record-and-reset':[[2,2],[0,2],[1,2],[0,2]]
 };
 const series=bars[slug];
 const kind=slug.startsWith('energy-')?slug.split('-')[1]:'';
-const barUnit=slug.includes('market-16-')?(zh?'元':'yuan'):slug.includes('market-17-')?'kW':slug.includes('storage-16-')?'kWh':'';
+const barUnit=slug.includes('market-16-')?(zh?'元':'yuan'):'';
 const scale=series? Math.max(...series.flat()):1;
 ---
 {steps&&<figure class="reader-figure">
