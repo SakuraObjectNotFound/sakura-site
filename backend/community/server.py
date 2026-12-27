@@ -24,7 +24,7 @@ from urllib.parse import parse_qs, unquote, urlsplit
 
 # Installed beside this script, shared from backend/ in the source tree.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from sakura_metrics import BoundedServer, Connection, Metrics, acquire, measured
+from sakura_metrics import BoundedServer, Connection, Metrics, ReadSlots, acquire, measured
 
 DB = Path(os.environ.get("COMMUNITY_DB", "community.sqlite3"))
 SESSION = "__Host-sakura-community"
@@ -35,7 +35,7 @@ KEY = r"(?:blog|reading):[a-z0-9-]{1,100}|forum:[0-9a-f]{32}"
 LIMIT = 24
 BOARDS = ("general", "technology", "essays", "short-fiction", "chinese-fables")
 PASSWORD_WORKERS = BoundedSemaphore(2)
-ASSISTANT_WORKERS = BoundedSemaphore(2)
+ASSISTANT_WORKERS = ReadSlots(2)
 PUBLIC_READERS = BoundedSemaphore(12)
 USERNAME = r"[a-z0-9][a-z0-9_]{2,23}"
 OWNER = "sakuraobjectnotfound"
@@ -699,10 +699,19 @@ class Service(BaseHTTPRequestHandler):
             # Private Worker request, reusing the same role, publication and revision checks.
             return 200, {"comment": payload["comment"], "lang": payload["lang"]}, None
         body = json.dumps(payload, ensure_ascii=False).encode() if post else None
-        if not acquire(ASSISTANT_WORKERS):
-            return 200, {"available": False}, None
-        conn = HTTPConnection("127.0.0.1", 18087, timeout=2 if post else 1)
+        # Search can outlast the short wait used for public database reads.
+        # Charge queueing against the upstream timeout and never retry the request.
+        started = time.monotonic()
+        if not acquire(ASSISTANT_WORKERS, timeout=0.6 if post else 0.02):
+            return 200, {"available": True, "busy": True}, None
+        conn = None
         try:
+            if post and time.monotonic() - started >= 0.02 and self.assistant_payload(data) != payload:
+                raise ApiError(409, "stale")
+            remaining = (2 if post else 1) - (time.monotonic() - started)
+            if remaining <= 0:
+                return 200, {"available": True, "busy": True}, None
+            conn = HTTPConnection("127.0.0.1", 18087, timeout=remaining)
             endpoint = "/context" if context else "/ask" if post else "/health"
             conn.request(self.command, endpoint, body, {"Content-Type": "application/json"})
             response = conn.getresponse()
@@ -715,8 +724,11 @@ class Service(BaseHTTPRequestHandler):
         except (HTTPException, OSError, ValueError):
             pass
         finally:
-            conn.close()
-            ASSISTANT_WORKERS.release()
+            try:
+                if conn is not None:
+                    conn.close()
+            finally:
+                ASSISTANT_WORKERS.release()
         return 200, {"available": False}, None
 
     def route(self):

@@ -7,7 +7,7 @@ from contextlib import closing
 from http.client import HTTPConnection
 from io import BytesIO
 from pathlib import Path
-from threading import BoundedSemaphore, Thread
+from threading import BoundedSemaphore, Event, Thread
 from unittest.mock import patch
 
 import answer
@@ -254,6 +254,53 @@ class SearchTests(unittest.TestCase):
                 self.assertEqual(http.idle, [])
                 with self.assertRaises(sqlite3.ProgrammingError):
                     reader.execute("SELECT 1")
+
+    def test_fifo_handoff_cannot_be_taken_by_newcomers(self):
+        slots = answer.ReadSlots(1)
+        self.assertTrue(slots.acquire(timeout=0))
+        self.assertFalse(slots.acquire(timeout=0))
+        order = []
+        # Allow each worker to signal that it has joined the queue before starting the next.
+        entered = Event()
+
+        class Waiting(Event):
+            def wait(self, timeout=None):
+                entered.set()
+                return super().wait(timeout)
+
+        def worker(index):
+            if slots.acquire(timeout=2):
+                order.append(index)
+                slots.release()
+
+        with patch("sakura_metrics.Event", Waiting):
+            threads = [Thread(target=worker, args=(i,)) for i in range(4)]
+            for thread in threads:
+                entered.clear()
+                thread.start()
+                self.assertTrue(entered.wait(1))
+            slots.release()
+            for thread in threads:
+                thread.join(3)
+        self.assertEqual(order, [0, 1, 2, 3])
+        self.assertTrue(slots.acquire(timeout=0))
+        slots.release()
+        with self.assertRaises(ValueError):
+            slots.release()
+
+    def test_deadline_race_does_not_lose_the_handoff(self):
+        slots = answer.ReadSlots(1)
+        self.assertTrue(slots.acquire(timeout=0))
+
+        class AtDeadline(Event):
+            def wait(self, timeout=None):
+                slots.release()
+                return False
+
+        with patch("sakura_metrics.Event", AtDeadline):
+            self.assertTrue(slots.acquire(timeout=0))
+        self.assertFalse(slots.acquire(timeout=0))
+        slots.release()
 
     def test_each_request_is_limited_before_admission_and_responses_release_slots(self):
         with answer.Server(("127.0.0.1", 0), answer.Service) as http:

@@ -3,12 +3,12 @@ import json
 import sqlite3
 import sys
 import time
-from collections import Counter, defaultdict
+from collections import Counter, defaultdict, deque
 from contextlib import contextmanager
 from functools import wraps
 from http.server import ThreadingHTTPServer
 from pathlib import Path
-from threading import BoundedSemaphore, Lock, local
+from threading import BoundedSemaphore, Event, Lock, local
 
 MIB = 1024 * 1024
 _active = local()
@@ -43,7 +43,7 @@ def _p95(samples):
 
 
 def acquire(slots, timeout=0.02):
-    """Wait at most 20 ms for an optional read. Never retry a write."""
+    """Wait up to the read budget (default 20 ms). Never retry a write."""
     start = time.monotonic_ns()
     ok = slots.acquire(timeout=timeout)
     values = getattr(_active, "values", None)
@@ -161,9 +161,45 @@ def measured(handler):
     return wrapped
 
 
+class ReadSlots:
+    """Transfer each released slot to the oldest waiter before admitting newcomers."""
+
+    def __init__(self, capacity):
+        self.capacity = self.free = capacity
+        self.lock = Lock()
+        self.waiters = deque()
+
+    def acquire(self, *, timeout):
+        with self.lock:
+            if self.free:
+                self.free -= 1
+                return True
+            ready = Event()
+            self.waiters.append(ready)
+        if ready.wait(timeout):
+            return True
+        # A release may race with the deadline. Never lose a transferred slot.
+        with self.lock:
+            if ready.is_set():
+                return True
+            self.waiters.remove(ready)
+            return False
+
+    def release(self):
+        with self.lock:
+            if self.waiters:
+                self.waiters.popleft().set()
+            elif self.free < self.capacity:
+                self.free += 1
+            else:
+                raise ValueError("read slot released twice")
+
+
 class BoundedServer(ThreadingHTTPServer):
     """Cap threads before parsing HTTP. Application slots are a separate limit."""
-    request_queue_size = 16
+    # Buffer one additional burst in the kernel, never in extra handler threads.
+    request_queue_size = 32
+    admission_timeout = 0.15
 
     def __init__(self, address, handler, metrics):
         self.metrics = metrics
@@ -171,7 +207,7 @@ class BoundedServer(ThreadingHTTPServer):
         super().__init__(address, handler)
 
     def process_request(self, request, address):
-        if not self.slots.acquire(blocking=False):
+        if not self.slots.acquire(timeout=self.admission_timeout):
             self.metrics.event("connections_rejected")
             self.shutdown_request(request)
             return

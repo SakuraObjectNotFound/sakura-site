@@ -149,6 +149,52 @@ class AdminTest(unittest.TestCase):
             self.service.command = "GET"
             self.rejected("method", self.service.assistant, True)
 
+    def test_gateway_exhaustion_reports_busy_without_calling_search(self):
+        svc = self.service
+        with patch.object(svc, "read_json", return_value={"lang":"en", "question":"What is Java?"}), \
+                patch.object(server, "acquire", return_value=False) as reserve, \
+                patch.object(server, "HTTPConnection") as connect:
+            for svc.command, wait in (("POST", .6), ("GET", .02)):
+                self.assertEqual(svc.assistant()[1], {"available":True, "busy":True})
+                reserve.assert_called_with(server.ASSISTANT_WORKERS, timeout=wait)
+            self.as_user(1)
+            self.rejected("forbidden", svc.assistant)
+            self.assertEqual(reserve.call_count, 2)
+            connect.assert_not_called()
+
+    def test_gateway_debits_wait_and_rechecks_session_before_and_after(self):
+        svc = self.service
+        svc.command = "POST"
+        svc.read_json = lambda: {"lang":"en", "question":"What is Java?"}
+        original = {"question":"What is Java?", "visitor":"original"}
+        changed = dict(original, visitor="another")
+        with patch.object(server, "ASSISTANT_WORKERS", server.BoundedSemaphore(1)) as slots, \
+                patch.object(server.time, "monotonic") as clock, \
+                patch.object(server, "HTTPConnection") as connect, \
+                patch.object(svc, "assistant_payload") as payload:
+            clock.side_effect = [1, 1.4]
+            payload.side_effect = [original, changed]
+            self.rejected("stale", svc.assistant)
+            connect.assert_not_called()
+            clock.side_effect = [2, 2.4, 2.41]
+            payload.side_effect = [original, original, changed]
+            response = connect.return_value.getresponse.return_value
+            response.status = 200
+            response.read.return_value = b'{"available":true}'
+            self.rejected("stale", svc.assistant)
+            self.assertAlmostEqual(connect.call_args.kwargs["timeout"], 1.59)
+            connect.return_value.request.assert_called_once()
+            connect.return_value.close.assert_called_once()
+            self.assertTrue(slots.acquire(blocking=False))
+
+    def test_gateway_connection_failure_does_not_lose_a_slot(self):
+        svc = self.service
+        svc.command = "GET"
+        with patch.object(server, "ASSISTANT_WORKERS", server.BoundedSemaphore(1)) as slots, \
+                patch.object(server, "HTTPConnection", side_effect=ConnectionRefusedError):
+            self.assertEqual(svc.assistant()[1], {"available":False})
+            self.assertTrue(slots.acquire(blocking=False))
+
     def test_private_context_checks_role_and_revision(self):
         self.service.command = "POST"
         data = {"mode":"review", "id":123, "revision":0, "lang":"zh"}

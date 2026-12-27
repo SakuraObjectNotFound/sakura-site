@@ -6,7 +6,7 @@
 
 先在仓库根目录运行 `python3 -m unittest discover -s backend/community` 和 `python3 -m unittest discover -s backend/search`。部署前确认主机上的服务文件、依赖和本地改动，保留原脚本与 unit 副本，并按现有流程备份 SQLite。账户环境文件、私钥、数据目录及索引定时器留在原处。
 
-以下命令供 Debian 上已有的标准目录布局使用。在同一版本的仓库根目录执行。先安装共享模块，确认两个服务的文件都齐备再重启。
+以下命令供 Debian 上已有的标准目录布局使用。在同一版本的仓库根目录执行。新版本的两个入口都依赖共享模块中的 `ReadSlots`。升级时先安装共享模块，再安装入口。回退时先恢复入口，再恢复模块，避免旧模块和新入口混用。确认两个服务的文件都齐备再重启。
 
 ```sh
 sudo install -m 0644 backend/sakura_metrics.py backend/community/server.py /opt/sakura-community/
@@ -40,8 +40,8 @@ systemctl show sakura-community sakura-answer -p Result -p NRestarts -p MemoryMa
 | `rss_p95_bytes` / `cgroup_p95_bytes` | 每秒左右采样一次，分别来自进程 VmRSS 和服务 cgroup v2 的 memory.current。后者还含页缓存。两者任一达到预警值，`memory_warning` 就为 true。社区预警 128 MiB、硬上限 160 MiB，检索预警 307 MiB、硬上限 384 MiB。 |
 | `cpu_us` / `cpu_source` / `oom_kill` | 本分钟 cgroup CPU 微秒和 OOM 终止次数增量。找不到 cgroup 时仅回退进程 CPU。不可读的指标返回 null，不能据此认定为零。 |
 | `routes` | 各路由的请求数 `count`、累计请求用时 `elapsed_us` 与线程 CPU `cpu_us`。内存由服务共享，按整个服务统计。 |
-| `queue_us` / `busy` | 应用并发槽的累计等待微秒与超时次数。公开话题、帖子读取最多 12 槽，社区问答网关 2 槽，等待预算均为 20 毫秒。检索服务 2 槽，等待预算 400 毫秒，响应写入前释放槽。社区转发检索 POST 的套接字超时仍为 2 秒。不自动重试写操作。 |
+| `queue_us` / `busy` | 应用并发槽的累计等待微秒与超时次数。公开话题、帖子读取最多 12 槽，等待 20 毫秒。社区问答网关 2 槽，已授权 POST 最多等 600 毫秒，GET 最多等 20 毫秒。排队超时返回 `busy`，连接失败返回不可用。转发时从 POST 2 秒、GET 1 秒的套接字超时中扣除等待用时。检索服务 2 槽，等待预算 600 毫秒。问答网关和检索服务按入队顺序交接空位，响应写入前释放槽。不自动重试写操作。 |
 | `lock_us` / `locked` | SQLite 获取写锁的 `BEGIN IMMEDIATE` 用时及执行失败时报忙或锁冲突的语句用时，单位微秒。`locked` 仅统计冲突失败次数。成功读查询内部的短暂等待无法由 Python sqlite3 单独计量。 |
-| `events` | 两个服务都将 HTTP 工作线程限制为 16。连接在请求头解析前被拒绝时计入 `connections_rejected`，无法归属路由。另统计检索账号限频 `rate_limited` 和未处理的请求异常 `handler_errors`。 |
+| `events` | 两个服务都将 HTTP 工作线程限制为 16。监听队列参数为 32，接收循环最多等 150 毫秒取得线程名额。连接在请求头解析前被拒绝时计入 `connections_rejected`，无法归属路由。另统计检索账号限频 `rate_limited` 和未处理的请求异常 `handler_errors`。 |
 
 计数器中未出现的键表示该分钟没有发生对应事件。出现内存预警、非零 OOM 或连续拥塞时，先对照同一分钟的查询量、锁等待、CPU 和连接拒绝数定位，再评估资源上限。

@@ -7,20 +7,20 @@ import time
 from contextlib import closing, contextmanager
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
-from threading import BoundedSemaphore, Lock
+from threading import Lock
 
 from corpus import DB
 from retrieve import RECENT, query_terms, passage, retrieve
 
 # Installed beside this script, shared from backend/ in the source tree.
 sys.path.append(str(Path(__file__).resolve().parents[1]))
-from sakura_metrics import BoundedServer, Connection, Metrics, acquire, measured
+from sakura_metrics import BoundedServer, Connection, Metrics, ReadSlots, acquire, measured
 
 # The private gateway has two workers and a two-second socket deadline.
 # Keep CPU-heavy FTS/reranking to two at once, including direct local calls.
 READERS = 2
-WAIT_SECONDS = 0.4
-SLOT = BoundedSemaphore(READERS)
+WAIT_SECONDS = 0.6
+SLOT = ReadSlots(READERS)
 LIMIT_LOCK = Lock()
 BUCKETS = {}
 BUCKET_MINUTE = None
